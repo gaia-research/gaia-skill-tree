@@ -10,11 +10,15 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
 # ── constants ────────────────────────────────────────────────────────────────
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from gaia_cli.redaction import publicProfileHandles  # noqa: E402
+
 DOCS_DIR = ROOT / "docs"
 BASE_URL = "https://gaiaskilltree.com"
 # Frozen canonical date — avoids timestamp drift on unrelated PRs (CLAUDE.md §Decorative).
@@ -74,18 +78,14 @@ def _contributor_profile_urls() -> list[tuple[str, float]]:
     if not u_dir.is_dir():
         return []
     urls: list[tuple[str, float]] = []
-    # Sort by name string (case-sensitive, str-codepoint order) rather than by
-    # Path object. `Path.__lt__` is case-insensitive on Windows and case-sensitive
-    # on Linux, so sorting Path objects produces platform-dependent output — the
-    # committed sitemap ends up differing from the CI-regenerated one on any repo
-    # that has mixed-case handles (e.g. `Manavarya09`, `Taoidle`). Sorting on the
-    # bare name string is deterministic across OSes.
-    for handle_dir in sorted(u_dir.iterdir(), key=lambda p: p.name):
-        if not handle_dir.is_dir():
-            continue
-        # Skip utility pages (index.html at root, report.html)
-        if (handle_dir / "index.html").exists():
-            urls.append((f"/u/{handle_dir.name}/", 0.7))
+    # A stale profile file must not produce a URL after its holder is demoted.
+    named = DOCS_DIR / "graph" / "named" / "index.json"
+    if not named.is_file():
+        return []
+    handles = publicProfileHandles(json.loads(named.read_text(encoding="utf-8")))
+    for handle in sorted(handles):
+        if (u_dir / handle / "index.html").is_file():
+            urls.append((f"/u/{handle}/", 0.7))
     return urls
 
 

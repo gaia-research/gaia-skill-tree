@@ -12,13 +12,13 @@ The install pipeline reads `meta.get("links", {}).get("github")` and nothing els
 | Wrong key | Fix |
 |---|---|
 | `links.repo:` | rename to `links.github:` |
-| `links.docs:` | rename to `links.github:` (strip any `#fragment`) |
+| `links.docs:` holding the install source | rename to `links.github:` (strip any `#fragment`). A real documentation or landing page stays in `links.docs` (set it with `gaia dev update-named <id> --docs-link <https-url>`); the installer never reads it |
 | `links.arxiv:` | add `links.github:` alongside (keep arxiv) |
 | `origin: https://...` | move URL to `links.github:`, set `origin: false` |
 
 ## 3. Suites never need `links.github` — do not flag them as uninstallable
 Any skill with `suiteComponents` (e.g. `mattpocock/skills`, `garrytan/gstack`) installs by iterating its components. It has no installation directory of its own and does not need `links.github`. Only **non-suite** individual skills need `links.github`.
-For non-suite skills at 2★ or below with no known public repo: mark `installable: false` in frontmatter and do not re-research on repeated audit passes. See **CONTRIBUTING.md §12** for the full exempt list and the 3★+ demotion rule.
+For non-suite skills at 2★ or below with no known public repo: run `gaia dev update-named <id> --installable false` and do not re-research on repeated audit passes. That removes `links.github` but keeps `links.docs`, so a registry-only record can still point at its documentation or landing page. See **CONTRIBUTING.md §12** for the full exempt list and the 3★+ demotion rule.
 
 ## 4. Suite component links need subpaths
 A suite skill (has `suiteComponents`) whose `links.github` is a bare repo root will install symlinks pointing to the repo root. Every component must have a `blob/branch/subpath` URL pointing to its actual skill directory.

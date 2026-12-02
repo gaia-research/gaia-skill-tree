@@ -82,11 +82,6 @@
       "notes": "Larridin podcast: Jesse Vincent explains obra/superpowers methodology covering brainstorming, plans, subagents, debugging, and git worktrees. 4,402 views (2026-06-19).",
       "views": 4402,
       "grade": "B"
-    },
-    {
-      "source": "https://www.youtube.com/watch?v=6YltXh12W-g",
-      "evaluator": "unknown",
-      "date": "2026-06-19"
     }
   ],
   "timeline": [
@@ -166,6 +161,18 @@
       "action": "recalibrate_trust_magnitude",
       "contributor": "mbtiongson1",
       "details": "TM 95.15 -> 95.15, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+    },
+    {
+      "timestamp": "2026-11-27T20:45:20Z",
+      "action": "evidence_removed",
+      "contributor": "mbtiongson1",
+      "details": "Removed dead/invalid evidence: https://www.youtube.com/watch?v=6YltXh12W-g"
+    },
+    {
+      "timestamp": "2026-11-27T20:45:32Z",
+      "action": "recalibrate_trust_magnitude",
+      "contributor": "mbtiongson1",
+      "details": "TM 95.15 -> 95.15, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
     }
   ],
   "links": {

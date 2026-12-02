@@ -1,8 +1,8 @@
 {
   "applicability": {
-    "applicable": true,
+    "applicable": false,
     "behavioralSha256": "d31438ce7e8d700f7805dba468ef90e8d5a0320892a0d3d25d405e72a0ff3cc9",
-    "canonical": "behavior-equivalent",
+    "canonical": "behavior-changed",
     "identityVersion": "gaia.arbor-behavioral-identity/v1",
     "instruction": {
       "baselineSha256": "fb5c5e25103e38226e4d8ae28db84a01de42a11da4be1918fa72f833699f9d0d",

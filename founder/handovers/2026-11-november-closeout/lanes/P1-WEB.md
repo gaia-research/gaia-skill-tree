@@ -323,7 +323,12 @@ Explorer: whole tree with labels, hover linking, random flight, Suite Ultimate c
 
 - `node --test` on every `tests/*.js`: pass. `build_docs.py --check`: exit 0 (warn-only drift). `check_nav_mounts.py`: pass. Full Python suite: not run locally.
 
-## Open item: share-card title spacing in cairosvg PNGs (2026-11-28)
+## Known local-render limitation: share-card title spacing in cairosvg PNGs (2026-11-28)
+
+**Ruling (Lead, 07:37 PHT, 2026-11-28): option 1.** Left as is. The PNGs the site serves come from sharp/librsvg and are right; a PNG rendered locally or in the rehearsal by cairosvg shows the gaps until the regeneration workflow replaces it. Not an open item.
+
+**Tolerance logged by the Lead for the Origin value (#2552):** at the 14 px floor the value fits 32 characters. Three capability names are 33 to 34 characters, so they can run about 15 px into the right margin, still inside the frame.
+
 
 **Symptom.** A card rendered to PNG by cairosvg shows the slash title with gaps: `/g stack`, `/graphif y`, `/writing -plans`.
 
@@ -334,13 +339,13 @@ Explorer: whole tree with labels, hover linking, random flight, Suite Ultimate c
 - cairosvg is used by `generateOgCards.py` in a local `gaia dev docs` and in the publication rehearsal. Those PNGs carry the flaw until the workflow regenerates them.
 - Not checked: what the ubuntu runner draws. It has no PT Serif, so the title falls to the next family in the stack; I could not run the workflow.
 
-**Options, none taken (each changes the approved card or adds a dependency):**
+**Options considered (option 1 chosen):**
 1. Leave it: the served PNGs come from sharp and are correct. Cost: a locally generated PNG looks wrong until the workflow runs.
 2. Make `try_render_png` prefer a Pango-based renderer (sharp or `rsvg-convert`) when one is installed, cairosvg otherwise. Fixes local output; adds a second code path.
 3. Convert the title to outlines with fontTools from a font file committed to the repo. Identical on every renderer and machine; needs a licensed font file in the repo and more code.
 4. Set the title upright. Removes the dependence on kerning; changes the stamped card.
 
-**Fixed alongside (PR on `design/nov26-atlas-og-title`):** the "Origin of" value ran past the card's right edge when a true monospace font is used, which is what sharp does ("Founder Mode Orchestration" on the gstack card). It is now sized for a 0.62 em advance, with a floor of 14 px.
+**Fixed alongside (PR #2552, merged):** the "Origin of" value ran past the card's right edge when a true monospace font is used, which is what sharp does ("Founder Mode Orchestration" on the gstack card). It is now sized for a 0.62 em advance, with a floor of 14 px.
 
 ## Ownership
 

@@ -22,7 +22,7 @@ tags:
 - multi-agent
 - platform
 createdAt: '2026-05-19'
-updatedAt: '2026-10-24'
+updatedAt: '2026-11-28'
 suiteComponents:
 - ruvnet/agentdb
 - ruvnet/agentdb-advanced
@@ -101,13 +101,6 @@ evidence:
   class: A
   notes: Multi-agent orchestration paper — ~20 citations as of 2026-06-19 (arXiv:2602.06547)
   citations: 20
-- source: https://github.com/ruvnet/ruflo
-  evaluator: mbtiongson1
-  date: '2026-06-19'
-  type: benchmark-result
-  class: A
-  notes: 'SWE-bench swarm solve rate: 84.8% (vendor claim, Feb 2026). Multi-agent
-    SONA routing, up to 75% API cost savings.'
 - source: https://www.youtube.com/@ReuvenCohen
   evaluator: mbtiongson1
   date: '2026-06-19'
@@ -230,6 +223,16 @@ timeline:
   previousValue: v3.63.5
   newValue: v3.67.0
   details: synced from https://github.com/ruvnet/ruflo/releases/tag/v3.67.0
+- timestamp: '2026-11-27T20:38:33Z'
+  action: evidence_removed
+  contributor: mbtiongson1
+  details: 'Removed dead/invalid evidence: https://github.com/ruvnet/ruflo'
+- timestamp: '2026-11-27T20:38:45Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 175.34 -> 175.34, grade A -> A (gaia dev calibrate-trust-magnitude;
+    Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only,
+    star level unchanged; Issue #1642)'
 trustMagnitude: 175.34
 overallTrustGrade: A
 apexGateStatus:
@@ -245,7 +248,7 @@ apexGateStatus:
   systemWideCap: null
 verification:
   firstEvidenceAt: '2026-06-19T09:21:01Z'
-trustMagnitudeInputHash: c2571f5347c8645a5e5767d7099ff551eddec8ef3105dd81d14cc57afa263bf6
+trustMagnitudeInputHash: c356520bd721b6cb854f89658dbbf5aa25ee86bfda90b1d15ccd16bcc5e43415
 upstream:
   mode: components
   releasedAt: '2026-10-31T22:06:47Z'

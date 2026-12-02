@@ -7,12 +7,13 @@
 | ○ [ruvnet](../docs/u/ruvnet/)/reasoningbank-intelligence | Basic | 2★ | `/adaptive-pattern-learning` |
 | · [ruvnet](../docs/u/ruvnet/)/swarm-advanced | Fusion | 2★ | `/advanced-swarm-coordination` |
 | · /adversarial-robustness-testing | Fusion | — | `/adversarial-robustness-testing` |
-| · [mattpocock](../docs/u/mattpocock/)/setup-matt-pocock-skills | Fusion | 3★ | `/agent-environment-setup` |
+| · [addy-osmani](../docs/u/addy-osmani/)/context-engineering | Fusion | 2★ | `/agent-environment-setup` |
 | · /agent-eval | Fusion | — | `/agent-eval` |
 | · [disler](../docs/u/disler/)/agent-fusion | Fusion | 2★ | `/agent-fusion` |
 | · [mattpocock](../docs/u/mattpocock/)/handoff | Fusion | 3★ | `/agent-handoff` |
 | · ████████/agentdb-learning | Fusion | — | `/agent-memory-learning` |
 | · [ruvnet](../docs/u/ruvnet/)/agentdb | Fusion | 3★ | `/agent-memory-platform` |
+| ○ [panniantong](../docs/u/panniantong/)/agent-reach | Basic | 4★ | `/agent-reach` |
 | · ████████/sparc-methodology | Fusion | — | `/agentic-workflow-design` |
 | · [emilkowalski](../docs/u/emilkowalski/)/animation-performance | Fusion | 4★ | `/animation-performance` |
 | ○ ████████/hf-cli | Basic | — | `/api-call` |
@@ -30,7 +31,7 @@
 | · [obra](../docs/u/obra/)/brainstorming | Fusion | 4★ | `/brainstorming` |
 | ○ [anthropics](../docs/u/anthropics/)/brand-guidelines | Basic | 4★ | `/brand-guideline-application` |
 | · [firecrawl](../docs/u/firecrawl/)/firecrawl-build | Fusion | 2★ | `/browser-automation` |
-| ○ [browser-use](../docs/u/browser-use/)/browser-harness | Basic | 3★ | `/browser-control` |
+| ○ [browser-use](../docs/u/browser-use/)/browser-harness | Basic | 4★ | `/browser-control` |
 | · [santifer](../docs/u/santifer/)/career-ops | Fusion | 2★ | `/career-operations` |
 | · [aj-geddes](../docs/u/aj-geddes/)/causal-inference | Fusion | 2★ | `/causal-inference` |
 | ○ /chain-of-thought | Basic | — | `/chain-of-thought` |
@@ -44,7 +45,7 @@
 | ○ ████████/zoom-out | Basic | — | `/code-explain` |
 | ○ [emilkowalski](../docs/u/emilkowalski/)/write-swift | Basic | 4★ | `/code-generation` |
 | · [garrytan](../docs/u/garrytan/)/plan-eng-review | Fusion | 3★ | `/code-review-pipeline` |
-| · [trailhq](../docs/u/trailhq/)/graft | Fusion | 4★ | `/codebase-graph-retrieval` |
+| · [trailhq](../docs/u/trailhq/)/trail-code | Fusion | 4★ | `/codebase-graph-retrieval` |
 | · /collaborative-diagramming | Fusion | — | `/collaborative-diagramming` |
 | · [garrytan](../docs/u/garrytan/)/company-brainify | Fusion | 2★ | `/company-knowledge-management` |
 | · /computational-biology-workflows | Fusion | — | `/computational-biology-workflows` |
@@ -75,7 +76,7 @@
 | ○ [mattpocock](../docs/u/mattpocock/)/domain-modeling | Basic | 2★ | `/domain-modeling` |
 | · [ruvnet](../docs/u/ruvnet/)/dual-mode | Fusion | 2★ | `/dual-mode` |
 | · [garrytan](../docs/u/garrytan/)/qa | Fusion | 2★ | `/e2e-testing` |
-| · ████████/edge-model-compression | Fusion | — | `/edge-optimization` |
+| · /edge-optimization | Fusion | — | `/edge-optimization` |
 | ○ /embed-text | Basic | — | `/embed-text` |
 | · [mattpocock](../docs/u/mattpocock/)/engineering | Fusion | 4★ | `/engineering-discipline` |
 | ○ [garrytan](../docs/u/garrytan/)/correction-pipeline | Basic | 2★ | `/error-interpretation` |
@@ -104,7 +105,7 @@
 | · [addy-osmani](../docs/u/addy-osmani/)/agent-skills | Fusion | 4★ | `/git-ship-done-pipeline` |
 | ○ [nvidia](../docs/u/nvidia/)/accelerated-computing-cudf | Basic | 4★ | `/gpu-dataframe-acceleration` |
 | · [mbtiongson1](../docs/u/mbtiongson1/)/graphify-triage | Fusion | 2★ | `/graph-driven-issue-triage` |
-| · ████████/torch-geometric | Fusion | — | `/graph-neural-network-modeling` |
+| · [k-dense-ai](../docs/u/k-dense-ai/)/torch-geometric | Fusion | 3★ | `/graph-neural-network-modeling` |
 | · [mattpocock](../docs/u/mattpocock/)/grill-with-docs | Fusion | 3★ | `/grill-with-docs` |
 | · [addy-osmani](../docs/u/addy-osmani/)/source-driven-development | Fusion | 2★ | `/grounding` |
 | · [garrytan](../docs/u/garrytan/)/careful | Fusion | 3★ | `/guardrails` |
@@ -140,7 +141,7 @@
 | · /ml-artifact-management | Fusion | — | `/ml-artifact-management` |
 | · /ml-pipeline | Fusion | — | `/ml-pipeline` |
 | ○ /molecular-databases | Basic | — | `/molecular-databases` |
-| · ████████/deepchem | Fusion | — | `/molecular-machine-learning` |
+| · [k-dense-ai](../docs/u/k-dense-ai/)/deepchem | Fusion | 3★ | `/molecular-machine-learning` |
 | · /molecular-visualization | Fusion | — | `/molecular-visualization` |
 | · [t3dotgg](../docs/u/t3dotgg/)/council | Fusion | 4★ | `/multi-agent-debate` |
 | · [garrytan](../docs/u/garrytan/)/minion-orchestrator | Fusion | 2★ | `/multi-agent-orchestration-v` |
@@ -148,7 +149,7 @@
 | ○ [ruvnet](../docs/u/ruvnet/)/github-multi-repo | Basic | 2★ | `/multi-repo-coordination` |
 | · [ruvnet](../docs/u/ruvnet/)/ruflo | Fusion | 4★ | `/multi-topology-orchestration` |
 | · ████████/transformers-js | Fusion | — | `/multimodal-reasoning` |
-| · ████████/pytorch-lightning | Fusion | — | `/neural-training-orchestration` |
+| · [k-dense-ai](../docs/u/k-dense-ai/)/pytorch-lightning | Fusion | 2★ | `/neural-training-orchestration` |
 | · /ontology-alignment | Fusion | — | `/ontology-alignment` |
 | ○ [disler](../docs/u/disler/)/opinion | Basic | 2★ | `/opinion` |
 | ○ /optical-character-recognition | Basic | — | `/optical-character-recognition` |
@@ -168,7 +169,7 @@
 | · [t3dotgg](../docs/u/t3dotgg/)/tstack | Fusion | 4★ | `/pr-lifecycle-orchestration` |
 | · [addy-osmani](../docs/u/addy-osmani/)/spec-driven-development | Fusion | 3★ | `/prd-generation` |
 | · /prediction-market-analysis | Fusion | — | `/prediction-market-analysis` |
-| ○ ████████/pymc | Basic | — | `/probabilistic-programming` |
+| ○ [k-dense-ai](../docs/u/k-dense-ai/)/pymc | Basic | 3★ | `/probabilistic-programming` |
 | · ████████/product-design-harness | Fusion | — | `/product-design-review` |
 | · [mattpocock](../docs/u/mattpocock/)/productivity | Fusion | 4★ | `/productivity` |
 | · [latent-spaces](../docs/u/latent-spaces/)/brag | Fusion | 4★ | `/project-launch-video-production` |
@@ -195,7 +196,7 @@
 | · [mbtiongson1](../docs/u/mbtiongson1/)/gaia-audit | Fusion | 2★ | `/registry-entry-audit` |
 | · [mbtiongson1](../docs/u/mbtiongson1/)/gaia-meta-audit | Fusion | 2★ | `/registry-health-scan` |
 | · [dralgorhythm](../docs/u/dralgorhythm/)/compliance | Fusion | 2★ | `/regulatory-compliance-mapping` |
-| · ████████/stable-baselines3 | Fusion | — | `/reinforcement-learning-training` |
+| · [k-dense-ai](../docs/u/k-dense-ai/)/stable-baselines3 | Fusion | 3★ | `/reinforcement-learning-training` |
 | · ████████/release | Fusion | — | `/release-automation` |
 | · [obra](../docs/u/obra/)/requesting-code-review | Fusion | 2★ | `/requesting-code-review` |
 | ○ ████████/requirements-engineer | Basic | — | `/requirements-analysis` |
@@ -210,7 +211,7 @@
 | · /scientific-writing | Fusion | — | `/scientific-writing` |
 | ○ /score-relevance | Basic | — | `/score-relevance` |
 | · /search-engine-optimization | Fusion | — | `/search-engine-optimization` |
-| · [zhaoxuya520](../docs/u/zhaoxuya520/)/reverse-skill | Fusion | 2★ | `/security-audit` |
+| · [zhaoxuya520](../docs/u/zhaoxuya520/)/reverse-skill | Fusion | 4★ | `/security-audit` |
 | ○ /self-critique | Basic | — | `/self-critique` |
 | ○ /sentiment-analysis | Basic | — | `/sentiment-analysis` |
 | · ████████/scvi-tools | Fusion | — | `/single-cell-omics-modeling` |
@@ -228,7 +229,7 @@
 | · [obra](../docs/u/obra/)/subagent-driven-development | Fusion | 4★ | `/subagent-driven-development` |
 | ○ /summarize | Basic | — | `/summarize` |
 | · [obra](../docs/u/obra/)/superpowers | Fusion | 4★ | `/superpowers` |
-| · ████████/inventory-optimization | Fusion | — | `/supply-chain-optimization` |
+| · [kishorkukreja](../docs/u/kishorkukreja/)/inventory-optimization | Fusion | 2★ | `/supply-chain-optimization` |
 | ○ [ruvnet](../docs/u/ruvnet/)/swarm-orchestration | Basic | 2★ | `/swarm-topology-management` |
 | ○ [ruvnet](../docs/u/ruvnet/)/v3-integration-deep | Basic | 2★ | `/system-integration` |
 | · [obra](../docs/u/obra/)/systematic-debugging | Fusion | 3★ | `/systematic-debugging` |
@@ -242,7 +243,7 @@
 | · [mattpocock](../docs/u/mattpocock/)/write-a-skill | Fusion | 2★ | `/tool-creation` |
 | ○ /tool-select | Basic | — | `/tool-select` |
 | ○ /tool-use | Basic | — | `/tool-use` |
-| · ████████/transformers | Fusion | — | `/transformer-model-engineering` |
+| · [k-dense-ai](../docs/u/k-dense-ai/)/transformers | Fusion | 3★ | `/transformer-model-engineering` |
 | ○ /translate | Basic | — | `/translate` |
 | · /translation-pipeline | Fusion | — | `/translation-pipeline` |
 | · /tree-of-thought | Fusion | — | `/tree-of-thought` |
@@ -277,7 +278,7 @@
 | · [garrytan](../docs/u/garrytan/)/daily-task-prep | Fusion | 2★ | `/workspace-automation` |
 | ○ [garrytan](../docs/u/garrytan/)/retro | Basic | 3★ | `/write-report` |
 | · [obra](../docs/u/obra/)/writing-plans | Fusion | 4★ | `/writing-plans` |
-| · /x-twitter-automation | Fusion | — | `/x-twitter-automation` |
+| · [xquik-dev](../docs/u/xquik-dev/)/hermes-tweet | Fusion | 2★ | `/x-twitter-automation` |
 
 ## Uniques
 
@@ -285,14 +286,16 @@
 
 | Name | Class | Top ★ | Skill Call |
 |---|---|---|---|
+| ◉ [panniantong](../docs/u/panniantong/)/agent-reach | Unique Skill | 4★ | `/agent-reach` |
 | ◉ [emilkowalski](../docs/u/emilkowalski/)/animation-performance | Unique Skill | 4★ | `/animation-performance` |
 | ◉ [cathrynlavery](../docs/u/cathrynlavery/)/diagram-design | Unique Skill | 4★ | `/architecture-diagram` |
 | ◉ [t3dotgg](../docs/u/t3dotgg/)/full-send | Unique Skill | 4★ | `/autonomous-pr-delivery` |
 | ◉ [mvanhorn](../docs/u/mvanhorn/)/last30days | Unique Skill | 4★ | `/autonomous-web-research` |
 | ◉ [obra](../docs/u/obra/)/brainstorming | Unique Skill | 4★ | `/brainstorming` |
 | ◉ [anthropics](../docs/u/anthropics/)/brand-guidelines | Unique Skill | 4★ | `/brand-guideline-application` |
+| ◉ [browser-use](../docs/u/browser-use/)/browser-harness | Unique Skill | 4★ | `/browser-control` |
 | ◉ [emilkowalski](../docs/u/emilkowalski/)/write-swift | Unique Skill | 4★ | `/code-generation` |
-| ◉ [trailhq](../docs/u/trailhq/)/graft | Unique Skill | 4★ | `/codebase-graph-retrieval` |
+| ◉ [trailhq](../docs/u/trailhq/)/trail-code | Unique Skill | 4★ | `/codebase-graph-retrieval` |
 | ◉ [mksglu](../docs/u/mksglu/)/context-mode | Unique Skill | 4★ | `/context-safe-execution` |
 | ◉ [emilkowalski](../docs/u/emilkowalski/)/prototype | Unique Skill | 4★ | `/design-review` |
 | ◉ [anthropics](../docs/u/anthropics/)/creating-financial-models | Unique Skill | 4★ | `/financial-modeling` |
@@ -308,6 +311,7 @@
 | ◉ [t3dotgg](../docs/u/t3dotgg/)/sol-loop | Unique Skill | 4★ | `/receiving-code-review` |
 | ◉ [addy-osmani](../docs/u/addy-osmani/)/code-simplification | Unique Skill | 4★ | `/refactor-code` |
 | ◉ [leonxlnx](../docs/u/leonxlnx/)/cook | Unique Skill | 4★ | `/reference-guided-visual-iteration` |
+| ◉ [zhaoxuya520](../docs/u/zhaoxuya520/)/reverse-skill | Unique Skill | 4★ | `/security-audit` |
 | ◉ [obra](../docs/u/obra/)/subagent-driven-development | Unique Skill | 4★ | `/subagent-driven-development` |
 | ◉ [emilkowalski](../docs/u/emilkowalski/)/animate | Unique Skill | 4★ | `/timeline-animation` |
 | ◉ [emilkowalski](../docs/u/emilkowalski/)/find-animation-opportunities | Unique Skill | 4★ | `/ui-audit` |
@@ -325,7 +329,6 @@
 | Name | Class | Top ★ | Skill Call |
 |---|---|---|---|
 | ○ Adversarial Review | Intrinsic Skill | 2★ | `/adversarial-review` |
-| ○ Agent Reach | Intrinsic Skill | 3★ | `/agent-reach` |
 | ○ Audio Mixing | Intrinsic Skill | 3★ | `/audio-mixing` |
 | ○ CI Churn Analysis | Intrinsic Skill | 2★ | `/ci-churn-analysis` |
 | ○ Clinical Data Retrieval | Intrinsic Skill | — | `/clinical-data-retrieval` |
@@ -339,7 +342,7 @@
 | ○ Event Ticket Transfer | Intrinsic Skill | — | `/event-ticket-transfer` |
 | ○ evidence-attestation | Intrinsic Skill | — | `/evidence-attestation` |
 | ○ Few-Shot Learning | Intrinsic Skill | — | `/few-shot-learning` |
-| ○ Framework Upgrade | Intrinsic Skill | 2★ | `/framework-upgrade` |
+| ○ Framework Upgrade | Intrinsic Skill | — | `/framework-upgrade` |
 | ○ Google Workspace Automation | Intrinsic Skill | 2★ | `/google-workspace-automation` |
 | ○ Grant Application Processing | Intrinsic Skill | — | `/grant-application-processing` |
 | ○ Image Generate | Intrinsic Skill | 2★ | `/image-generate` |
@@ -352,14 +355,14 @@
 | ○ Pathway Ontology Retrieval | Intrinsic Skill | — | `/pathway-ontology-retrieval` |
 | ○ postgres-best-practices | Intrinsic Skill | 3★ | `/postgres-best-practices` |
 | ○ Prompt Caching | Intrinsic Skill | — | `/prompt-caching` |
-| ○ Quantum Circuit Programming | Intrinsic Skill | — | `/quantum-circuit-programming` |
+| ○ Quantum Circuit Programming | Intrinsic Skill | 2★ | `/quantum-circuit-programming` |
 | ○ Scroll-Driven Web Design | Intrinsic Skill | 3★ | `/scroll-driven-web-design` |
 | ○ Scroll World | Intrinsic Skill | 3★ | `/scroll-world` |
 | ○ Self-Consistency | Intrinsic Skill | — | `/self-consistency` |
 | ○ Semantic Cache | Intrinsic Skill | — | `/semantic-cache` |
 | ○ Sequential Agent Pipeline | Intrinsic Skill | 2★ | `/sequential-agent-pipeline` |
 | ○ Session Journaling | Intrinsic Skill | 2★ | `/session-journaling` |
-| ○ Single-Cell Analysis | Intrinsic Skill | — | `/single-cell-analysis` |
+| ○ Single-Cell Analysis | Intrinsic Skill | 3★ | `/single-cell-analysis` |
 | ○ Software Design | Intrinsic Skill | 2★ | `/software-design` |
 | ○ Static Artwork Design | Intrinsic Skill | 2★ | `/static-artwork-design` |
 | ○ supabase | Intrinsic Skill | — | `/supabase` |

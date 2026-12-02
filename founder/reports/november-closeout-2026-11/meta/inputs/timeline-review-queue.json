@@ -1,0 +1,1745 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-11-27T20:31:47Z",
+  "lane": "P2-META",
+  "executor": "Executor #9",
+  "sourceCommand": "python3 scripts/trace_timeline.py --all",
+  "driftingSkillsCount": 0,
+  "totalSkillsInQueue": 11,
+  "totalPairsInQueue": 13,
+  "recommendationSummary": {
+    "safeImmediateCliSupersedeSkills": [
+      "garrytan/cso",
+      "laravel/upgrade-laravel-v13",
+      "mattpocock/diagnose",
+      "mattpocock/to-tickets",
+      "obra/superpowers",
+      "pbakaus/impeccable",
+      "ruvnet/flow-nexus",
+      "ruvnet/github-suite",
+      "ruvnet/ruflo"
+    ],
+    "holdSkills": [
+      "google-deepmind/workflow-skill-creator",
+      "ruvnet/dual-mode"
+    ],
+    "safeImmediateCliSupersedeCommand": "python3 scripts/trace_timeline.py --supersede garrytan/cso,laravel/upgrade-laravel-v13,mattpocock/diagnose,mattpocock/to-tickets,obra/superpowers,pbakaus/impeccable,ruvnet/flow-nexus,ruvnet/github-suite,ruvnet/ruflo --apply"
+  },
+  "supersessionLogicNotes": {
+    "placeholderRegex": "^Reconciled to current registry level \\d+★ \\(registry-side recalibration; no source event recorded\\)\\.$",
+    "granularity": "per-skill (--supersede OWNER/SKILL removes ALL pairs returned by supersessionPairs(skill_id, timeline, current) in one shot; there is no per-pair flag).",
+    "guardConditions": [
+      "Exactly one registry md_level_events entry D has identical (previousValue, newValue) to placeholder P",
+      "D lies strictly between nearest non-placeholder level events a (< P.timestamp) and b (> P.timestamp) in pool (which excludes all placeholders and excludes D itself)",
+      "a.newValue == D.previousValue and D.newValue == b.previousValue (or current registry level if nothing follows)",
+      "One-to-one claim across placeholders and _chainHolds(combined, current) == True"
+    ],
+    "observedEdgeCases": [
+      {
+        "skillId": "google-deepmind/workflow-skill-creator",
+        "issue": "Loose twin hold bug in reconcile() (scripts/trace_timeline.py L343-356): after superseding 2026-10-30T00:00:01Z, keptPlaceholders still contains an unrelated earlier 4★->3★ placeholder (2026-07-16T00:00:01Z). The loose twin hold matches 2026-11-06T22:41:33Z against 2026-07-16T00:00:01Z, holds back 2026-11-06T22:41:33Z, and synthesizes a brand-new 2026-11-07T00:00:01Z placeholder."
+      },
+      {
+        "skillId": "ruvnet/dual-mode",
+        "issue": "False slot matches in supersessionPairs() (L215-252): because dropIds removes all placeholders and others excludes D, 2026-06-20T06:31:36Z (already on tree as [1], 30 days BEFORE placeholder [3] 2026-07-20T00:00:01Z) and 2026-09-02T15:11:44Z (already on tree as [4], 48 days AFTER placeholder [2] 2026-07-16T00:00:01Z) both satisfy `a < d < b` and get paired."
+      },
+      {
+        "skillId": "garrytan/cso",
+        "issue": "Already duplicated on tree: 1dcc79815 (2026-11-09) backfilled 2026-09-09T20:31:04Z before supersession support existed, so both 2026-09-04T00:00:01Z and 2026-09-09T20:31:04Z currently sit in garrytan/skill-tree.json. Running --supersede cleanly removes only the redundant placeholder."
+      }
+    ]
+  },
+  "rawTraceAllDryRunOutput": "No drifting skills — every timeline already explains its rank.\n\nSupersession candidates (needs review): 13 placeholder(s) across 11 skill(s). Never removed by default.\n  garrytan/cso\n    placeholder:    2026-09-04T00:00:01Z  demote  4★→3★\n    registry event: 2026-09-09T20:31:04Z  demote  4★→3★\n  google-deepmind/workflow-skill-creator\n    placeholder:    2026-10-30T00:00:01Z  demote  4★→3★\n    registry event: 2026-11-06T22:41:33Z  demote  4★→3★\n  laravel/upgrade-laravel-v13\n    placeholder:    2026-09-04T00:00:01Z  demote  2★→1★\n    registry event: 2026-09-09T20:31:07Z  demote  2★→1★\n  mattpocock/diagnose\n    placeholder:    2026-09-04T00:00:01Z  demote  4★→3★\n    registry event: 2026-09-11T17:46:26Z  demote  4★→3★\n  mattpocock/to-tickets\n    placeholder:    2026-09-04T00:00:01Z  demote  4★→3★\n    registry event: 2026-09-09T20:31:08Z  demote  4★→3★\n  obra/superpowers\n    placeholder:    2026-09-04T00:00:01Z  demote  5★→4★\n    registry event: 2026-09-09T20:14:42Z  demote  5★→4★\n  pbakaus/impeccable\n    placeholder:    2026-09-04T00:00:01Z  demote  5★→4★\n    registry event: 2026-09-09T20:14:43Z  demote  5★→4★\n  ruvnet/dual-mode\n    placeholder:    2026-07-16T00:00:01Z  demote  4★→3★\n    registry event: 2026-09-02T15:11:44Z  demote  4★→3★\n  ruvnet/dual-mode\n    placeholder:    2026-07-20T00:00:01Z  rank_up 3★→4★\n    registry event: 2026-06-20T06:31:36Z  rank_up 3★→4★\n  ruvnet/dual-mode\n    placeholder:    2026-09-02T15:11:45Z  demote  3★→2★\n    registry event: 2026-09-09T20:31:19Z  demote  3★→2★\n  ruvnet/flow-nexus\n    placeholder:    2026-08-30T00:00:01Z  demote  3★→2★\n    registry event: 2026-09-09T20:31:20Z  demote  3★→2★\n  ruvnet/github-suite\n    placeholder:    2026-08-30T00:00:01Z  demote  3★→2★\n    registry event: 2026-09-09T20:31:20Z  demote  3★→2★\n  ruvnet/ruflo\n    placeholder:    2026-09-04T00:00:01Z  demote  5★→4★\n    registry event: 2026-09-09T20:14:43Z  demote  5★→4★\nReview each pair, then: python scripts/trace_timeline.py --supersede <owner/skill> --apply\n",
+  "rawTraceSupersedeDryRunOutput": "\n● garrytan/cso  (current registry level: 2★)\n  2026-09-04T00:00:01Z  demote  4★→3★  (superseded by reviewed --supersede; removing, paired with registry event 2026-09-09T20:31:04Z  demote  4★→3★)\n\n● google-deepmind/workflow-skill-creator  (current registry level: 3★)\n  2026-10-30T00:00:01Z  demote  4★→3★  (superseded by reviewed --supersede; removing, paired with registry event 2026-11-06T22:41:33Z  demote  4★→3★)\n  2026-11-07T00:00:01Z  demote  4★→3★  (reconciled)\n\n● laravel/upgrade-laravel-v13  (current registry level: 1★)\n  2026-09-04T00:00:01Z  demote  2★→1★  (superseded by reviewed --supersede; removing, paired with registry event 2026-09-09T20:31:07Z  demote  2★→1★)\n  2026-09-09T20:31:07Z  demote  2★→1★  (from registry node)\n\n● mattpocock/diagnose  (current registry level: 3★)\n  2026-09-04T00:00:01Z  demote  4★→3★  (superseded by reviewed --supersede; removing, paired with registry event 2026-09-11T17:46:26Z  demote  4★→3★)\n  2026-09-11T17:46:26Z  demote  4★→3★  (from registry node)\n\n● mattpocock/to-tickets  (current registry level: 3★)\n  2026-09-04T00:00:01Z  demote  4★→3★  (superseded by reviewed --supersede; removing, paired with registry event 2026-09-09T20:31:08Z  demote  4★→3★)\n  2026-09-09T20:31:08Z  demote  4★→3★  (from registry node)\n\n● obra/superpowers  (current registry level: 4★)\n  2026-09-04T00:00:01Z  demote  5★→4★  (superseded by reviewed --supersede; removing, paired with registry event 2026-09-09T20:14:42Z  demote  5★→4★)\n  2026-09-09T20:14:42Z  demote  5★→4★  (from registry node)\n\n● pbakaus/impeccable  (current registry level: 4★)\n  2026-09-04T00:00:01Z  demote  5★→4★  (superseded by reviewed --supersede; removing, paired with registry event 2026-09-09T20:14:43Z  demote  5★→4★)\n  2026-09-09T20:14:43Z  demote  5★→4★  (from registry node)\n\n● ruvnet/dual-mode  (current registry level: 2★)\n  2026-07-16T00:00:01Z  demote  4★→3★  (superseded by reviewed --supersede; removing, paired with registry event 2026-09-02T15:11:44Z  demote  4★→3★)\n  2026-07-20T00:00:01Z  rank_up 3★→4★  (superseded by reviewed --supersede; removing, paired with registry event 2026-06-20T06:31:36Z  rank_up 3★→4★)\n  2026-09-02T15:11:45Z  demote  3★→2★  (superseded by reviewed --supersede; removing, paired with registry event 2026-09-09T20:31:19Z  demote  3★→2★)\n  2026-09-09T20:31:19Z  demote  3★→2★  (from registry node)\n\n● ruvnet/flow-nexus  (current registry level: 2★)\n  2026-08-30T00:00:01Z  demote  3★→2★  (superseded by reviewed --supersede; removing, paired with registry event 2026-09-09T20:31:20Z  demote  3★→2★)\n  2026-09-09T20:31:20Z  demote  3★→2★  (from registry node)\n\n● ruvnet/github-suite  (current registry level: 2★)\n  2026-08-30T00:00:01Z  demote  3★→2★  (superseded by reviewed --supersede; removing, paired with registry event 2026-09-09T20:31:20Z  demote  3★→2★)\n  2026-09-09T20:31:20Z  demote  3★→2★  (from registry node)\n\n● ruvnet/ruflo  (current registry level: 4★)\n  2026-09-04T00:00:01Z  demote  5★→4★  (superseded by reviewed --supersede; removing, paired with registry event 2026-09-09T20:14:43Z  demote  5★→4★)\n  2026-09-09T20:14:43Z  demote  5★→4★  (from registry node)\n\nWould change 23 timeline event(s) (appended or superseded) across 11 skill(s).\nRe-run with --apply to write them, then `gaia docs build`.\n",
+  "skills": [
+    {
+      "skillId": "garrytan/cso",
+      "owner": "garrytan",
+      "registryPath": "/Users/marcotiongson/nov-wt/meta/registry/named/garrytan/cso.md",
+      "treePath": "skill-trees/garrytan/skill-tree.json",
+      "currentRegistryLevel": "2★",
+      "registryFrontmatter": {
+        "level": "2★",
+        "updatedAt": "2026-11-09",
+        "trustMagnitude": 49.9,
+        "overallTrustGrade": "C"
+      },
+      "currentTreeLevel": "2★",
+      "pairCount": 1,
+      "skillRecommendation": "supersede",
+      "safeToRunCliSupersedeNow": true,
+      "skillRecommendationNote": "Safe to run `python3 scripts/trace_timeline.py --supersede garrytan/cso --apply` immediately.",
+      "supersedeDryRunLog": [
+        "  2026-09-04T00:00:01Z  demote  4★→3★  (superseded by reviewed --supersede; removing, paired with registry event 2026-09-09T20:31:04Z  demote  4★→3★)"
+      ],
+      "defaultDryRunLog": [
+        "  supersession candidate (needs review): 2026-09-04T00:00:01Z  demote  4★→3★  <->  registry event 2026-09-09T20:31:04Z  demote  4★→3★; kept. Re-run with --supersede garrytan/cso to remove."
+      ],
+      "pairs": [
+        {
+          "pairIndex": 1,
+          "placeholder": {
+            "timestamp": "2026-09-04T00:00:01Z",
+            "action": "demote",
+            "previousValue": "4★",
+            "newValue": "3★",
+            "details": "Reconciled to current registry level 3★ (registry-side recalibration; no source event recorded).",
+            "skillId": "garrytan/cso"
+          },
+          "registryEvent": {
+            "timestamp": "2026-09-09T20:31:04Z",
+            "action": "demote",
+            "previousValue": "4★",
+            "newValue": "3★",
+            "details": "Calibrated level from 4★ to 3★"
+          },
+          "registryEventAlreadyOnTree": true,
+          "chronologicalDeltaSeconds": 505863,
+          "chronologicalOrder": "placeholder_before_registry",
+          "placeholderCommit": {
+            "sha": "4c7388ba8",
+            "date": "2026-09-05T02:35:17+08:00",
+            "subject": "fix(build): clamp rank to TM grade ceiling and ingest Grade S evidence (#1729)"
+          },
+          "registryEventCommit": {
+            "sha": "1abaee8a5",
+            "date": "2026-09-10T04:32:28+08:00",
+            "subject": "chore: apply steward calibration backlog"
+          },
+          "chronologicalAmbiguity": false,
+          "ambiguityNote": "Placeholder (2026-09-04T00:00:01Z) precedes registry event (2026-09-09T20:31:04Z) by ~5.85 days because #1729 clamped registry/named-skills.json to Grade-B ceiling (3★) before Steward backlog (1abaee8a5) wrote the demote to registry/named/garrytan/cso.md. Furthermore, 1dcc79815 (2026-11-09) already backfilled 2026-09-09T20:31:04Z onto skill-tree.json alongside the placeholder, leaving duplicate 4★->3★ transitions in levelHistory.",
+          "pairRecommendation": "supersede",
+          "rationale": "Both events record the exact same Grade-B 4★->3★ demotion between 2026-09-02T15:11:17Z (3★->4★) and 2026-11-08T09:25:04Z (3★->2★). Removing the 2026-09-04T00:00:01Z placeholder eliminates the duplicate 3★ entry in levelHistory while retaining the already-present authoritative 2026-09-09T20:31:04Z event."
+        }
+      ],
+      "treeUnlockedEntry": {
+        "skillId": "garrytan/cso",
+        "level": "2★",
+        "unlockedAt": "2026-05-12T00:00:00Z",
+        "unlockedIn": "garrytan/gaia-skill-tree",
+        "combinedFrom": [],
+        "levelHistory": [
+          {
+            "level": "4★",
+            "achievedAt": "2026-05-12T00:00:00Z",
+            "source": "promotion"
+          },
+          {
+            "level": "3★",
+            "achievedAt": "2026-06-20T06:31:21Z",
+            "source": "demote"
+          },
+          {
+            "level": "4★",
+            "achievedAt": "2026-09-02T15:11:17Z",
+            "source": "promotion"
+          },
+          {
+            "level": "3★",
+            "achievedAt": "2026-09-04T00:00:01Z",
+            "source": "demote"
+          },
+          {
+            "level": "3★",
+            "achievedAt": "2026-09-09T20:31:04Z",
+            "source": "demote"
+          },
+          {
+            "level": "2★",
+            "achievedAt": "2026-11-08T09:25:04Z",
+            "source": "demote"
+          }
+        ]
+      },
+      "treeTimelineEntries": [
+        {
+          "timestamp": "2026-05-12T00:00:00Z",
+          "action": "register",
+          "skillId": "garrytan/cso",
+          "details": "Registered named skill garrytan/cso",
+          "previousValue": null,
+          "newValue": "4★"
+        },
+        {
+          "timestamp": "2026-06-20T06:31:21Z",
+          "action": "demote",
+          "previousValue": "4★",
+          "newValue": "3★",
+          "details": "Level updated from 4★ to 3★ per G7 final rankings calibration.",
+          "skillId": "garrytan/cso"
+        },
+        {
+          "timestamp": "2026-09-02T15:11:17Z",
+          "action": "rank_up",
+          "previousValue": "3★",
+          "newValue": "4★",
+          "details": "Calibrated level from 3★ to 4★",
+          "skillId": "garrytan/cso"
+        },
+        {
+          "timestamp": "2026-09-04T00:00:01Z",
+          "action": "demote",
+          "previousValue": "4★",
+          "newValue": "3★",
+          "details": "Reconciled to current registry level 3★ (registry-side recalibration; no source event recorded).",
+          "skillId": "garrytan/cso"
+        },
+        {
+          "timestamp": "2026-09-09T20:31:04Z",
+          "action": "demote",
+          "previousValue": "4★",
+          "newValue": "3★",
+          "details": "Calibrated level from 4★ to 3★",
+          "skillId": "garrytan/cso"
+        },
+        {
+          "timestamp": "2026-11-08T09:25:04Z",
+          "action": "demote",
+          "previousValue": "3★",
+          "newValue": "2★",
+          "details": "Calibrated level from 3★ to 2★",
+          "skillId": "garrytan/cso"
+        }
+      ],
+      "registryParsedLevelEvents": [
+        {
+          "timestamp": "2026-06-20T06:31:21Z",
+          "action": "demote",
+          "previousValue": "4★",
+          "newValue": "3★",
+          "details": "Level updated from 4★ to 3★ per G7 final rankings calibration."
+        },
+        {
+          "timestamp": "2026-09-02T15:11:17Z",
+          "action": "rank_up",
+          "previousValue": "3★",
+          "newValue": "4★",
+          "details": "Calibrated level from 3★ to 4★"
+        },
+        {
+          "timestamp": "2026-09-09T20:31:04Z",
+          "action": "demote",
+          "previousValue": "4★",
+          "newValue": "3★",
+          "details": "Calibrated level from 4★ to 3★"
+        },
+        {
+          "timestamp": "2026-11-08T09:25:04Z",
+          "action": "demote",
+          "previousValue": "3★",
+          "newValue": "2★",
+          "details": "Calibrated level from 3★ to 2★"
+        }
+      ],
+      "registryRawTimelineYaml": "- timestamp: '2026-06-03T05:51:31Z'\n  action: evidence_added\n  contributor: unknown\n  details: Added B evidence from https://github.com/garrytan/gstack/blob/main/cso/SKILL.md\n- timestamp: '2026-06-14T12:32:20Z'\n  action: evidence_graded\n  contributor: unknown\n  details: 'Re-graded evidence from https://github.com/garrytan/gstack/blob/main/cso/SKILL.md\n    as B (trustNumber: 70.0)'\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-18T11:27:14Z'\n  details: TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T10:36:26Z'\n  details: TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T13:19:37Z'\n  details: TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T13:26:37Z'\n  details: TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)\n- timestamp: '2026-06-19T16:47:24Z'\n  action: evidence_added\n  contributor: unknown\n  details: 'Added evidence from https://github.com/garrytan/gstack (type: github-stars-own)'\n- timestamp: '2026-06-19T16:47:24Z'\n  action: evidence_graded\n  contributor: unknown\n  details: 'Graded evidence from https://github.com/garrytan/gstack as A (trustNumber:\n    85.0)'\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T17:13:00Z'\n  details: TM 36.0 -> 63.73, grade C -> B (direct edit -- CLI gap)\n- timestamp: '2026-06-20T06:31:21Z'\n  action: demote\n  contributor: mbtiongson1\n  details: Level updated from 4★ to 3★ per G7 final rankings calibration.\n- timestamp: '2026-08-25T13:17:09Z'\n  action: recalibrate_trust_magnitude\n  contributor: unknown\n  details: 'TM 63.73 -> 67.4, grade B -> B (gaia dev calibrate-trust-magnitude; Issue\n    #1600)'\n- timestamp: '2026-08-29T17:15:45Z'\n  action: recalibrate_trust_magnitude\n  contributor: mbtiongson1\n  details: 'TM 67.4 -> 286.0, grade B -> A (gaia dev calibrate-trust-magnitude; Issue\n    #1600)'\n- timestamp: '2026-09-02T15:11:17Z'\n  action: rank_up\n  contributor: unknown\n  details: Calibrated level from 3★ to 4★\n- timestamp: '2026-09-04T10:58:44Z'\n  action: recalibrate_trust_magnitude\n  contributor: unknown\n  details: 'TM 286.0 -> 50.0, grade A -> B (gaia dev calibrate-trust-magnitude; Issue\n    #1600)'\n- timestamp: '2026-09-09T20:31:04Z'\n  action: demote\n  contributor: mbtiongson1\n  details: Calibrated level from 4★ to 3★\n- timestamp: '2026-10-30T04:58:32Z'\n  action: recalibrate_trust_magnitude\n  contributor: mbtiongson1\n  details: 'TM 50.0 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue\n    #1600)'\n- timestamp: '2026-11-08T09:25:04Z'\n  action: demote\n  contributor: mbtiongson1\n  details: Calibrated level from 3★ to 2★\n- timestamp: '2026-11-08T18:17:19Z'\n  action: recalibrate_trust_magnitude\n  contributor: mbtiongson1\n  details: 'TM 50.0 -> 49.9, grade B -> C (gaia dev calibrate-trust-magnitude; Issue\n    #1600)'"
+    },
+    {
+      "skillId": "google-deepmind/workflow-skill-creator",
+      "owner": "google-deepmind",
+      "registryPath": "/Users/marcotiongson/nov-wt/meta/registry/named/google-deepmind/workflow-skill-creator.md",
+      "treePath": "skill-trees/google-deepmind/skill-tree.json",
+      "currentRegistryLevel": "3★",
+      "registryFrontmatter": {
+        "level": "3★",
+        "updatedAt": "2026-11-07",
+        "trustMagnitude": 59.65,
+        "overallTrustGrade": "B"
+      },
+      "currentTreeLevel": "3★",
+      "pairCount": 1,
+      "skillRecommendation": "keep_until_script_fixed",
+      "safeToRunCliSupersedeNow": false,
+      "skillRecommendationNote": "Conceptual verdict for 2026-10-30T00:00:01Z -> 2026-11-06T22:41:33Z is `supersede`, but DO NOT run `trace_timeline.py --supersede google-deepmind/workflow-skill-creator --apply` until reconcile()'s loose twin hold (L343-356) is fixed: kept earlier placeholder 2026-07-16T00:00:01Z (4★->3★) hijacks the twin hold against 2026-11-06T22:41:33Z, causing --supersede --apply to drop 2026-10-30T00:00:01Z and synthesize a new 2026-11-07T00:00:01Z placeholder instead of appending 2026-11-06T22:41:33Z.",
+      "supersedeDryRunLog": [
+        "  2026-10-30T00:00:01Z  demote  4★→3★  (superseded by reviewed --supersede; removing, paired with registry event 2026-11-06T22:41:33Z  demote  4★→3★)",
+        "  2026-11-07T00:00:01Z  demote  4★→3★  (reconciled)"
+      ],
+      "defaultDryRunLog": [
+        "  supersession candidate (needs review): 2026-10-30T00:00:01Z  demote  4★→3★  <->  registry event 2026-11-06T22:41:33Z  demote  4★→3★; kept. Re-run with --supersede google-deepmind/workflow-skill-creator to remove."
+      ],
+      "pairs": [
+        {
+          "pairIndex": 1,
+          "placeholder": {
+            "timestamp": "2026-10-30T00:00:01Z",
+            "action": "demote",
+            "previousValue": "4★",
+            "newValue": "3★",
+            "details": "Reconciled to current registry level 3★ (registry-side recalibration; no source event recorded).",
+            "skillId": "google-deepmind/workflow-skill-creator"
+          },
+          "registryEvent": {
+            "timestamp": "2026-11-06T22:41:33Z",
+            "action": "demote",
+            "previousValue": "4★",
+            "newValue": "3★",
+            "details": "Calibrated level from 4★ to 3★"
+          },
+          "registryEventAlreadyOnTree": false,
+          "chronologicalDeltaSeconds": 686492,
+          "chronologicalOrder": "placeholder_before_registry",
+          "placeholderCommit": {
+            "sha": "eb961698a",
+            "date": "2026-11-03T05:21:30+08:00",
+            "subject": "Merge origin/dev/yggdrasil-iv into review/meta/yggiv-october-calibration; apply C8 nielsen fix and regenerate Class S (#2251)"
+          },
+          "registryEventCommit": {
+            "sha": "7336f6c95",
+            "date": "2026-11-07T07:09:40+08:00",
+            "subject": "chore(registry): calibrate google-deepmind/workflow-skill-creator to 3 stars (founder ruling #13)"
+          },
+          "chronologicalAmbiguity": false,
+          "ambiguityNote": "Placeholder (2026-10-30T00:00:01Z) precedes registry event (2026-11-06T22:41:33Z) by ~7.95 days because 77703692d lowered TM to 59.65 (Grade B) on 2026-10-30 and #2251 clamped named-skills.json to 3★ before Founder Ruling #13 (7336f6c95) calibrated the .md file on 2026-11-07. However, running `trace_timeline.py --supersede` has a destructive side-effect (see scriptInteraction).",
+          "pairRecommendation": "supersede_conceptually_hold_cli_apply",
+          "rationale": "Conceptually, 2026-10-30T00:00:01Z is superseded by 2026-11-06T22:41:33Z. OPERATIONALLY, DO NOT run `trace_timeline.py --supersede google-deepmind/workflow-skill-creator --apply` under current script logic: after removing 2026-10-30T00:00:01Z, reconcile()'s loose twin hold (L343-356) sees an older unrelated kept placeholder (2026-07-16T00:00:01Z demote 4★->3★), holds back 2026-11-06T22:41:33Z, and synthesizes a NEW placeholder 2026-11-07T00:00:01Z demote 4★->3★ (reconciled)."
+        }
+      ],
+      "treeUnlockedEntry": {
+        "skillId": "google-deepmind/workflow-skill-creator",
+        "level": "3★",
+        "unlockedAt": "2026-05-25T00:00:00Z",
+        "unlockedIn": "google-deepmind/gaia-skill-tree",
+        "combinedFrom": [],
+        "levelHistory": [
+          {
+            "level": "2★",
+            "achievedAt": "2026-05-25T00:00:00Z",
+            "source": "promotion"
+          },
+          {
+            "level": "4★",
+            "achievedAt": "2026-06-20T06:31:27Z",
+            "source": "promotion"
+          },
+          {
+            "level": "3★",
+            "achievedAt": "2026-07-16T00:00:01Z",
+            "source": "demote"
+          },
+          {
+            "level": "4★",
+            "achievedAt": "2026-07-30T22:37:34Z",
+            "source": "promotion"
+          },
+          {
+            "level": "3★",
+            "achievedAt": "2026-07-30T23:21:54Z",
+            "source": "demote"
+          },
+          {
+            "level": "4★",
+            "achievedAt": "2026-07-31T00:00:01Z",
+            "source": "promotion"
+          },
+          {
+            "level": "1★",
+            "achievedAt": "2026-08-05T00:00:01Z",
+            "source": "demote"
+          },
+          {
+            "level": "1★",
+            "achievedAt": "2026-09-05T03:50:03Z",
+            "source": "demote"
+          },
+          {
+            "level": "4★",
+            "achievedAt": "2026-09-09T20:31:06Z",
+            "source": "promotion"
+          },
+          {
+            "level": "3★",
+            "achievedAt": "2026-10-30T00:00:01Z",
+            "source": "demote"
+          }
+        ]
+      },
+      "treeTimelineEntries": [
+        {
+          "timestamp": "2026-05-25T00:00:00Z",
+          "action": "register",
+          "skillId": "google-deepmind/workflow-skill-creator",
+          "details": "Registered named skill google-deepmind/workflow_skill_creator",
+          "previousValue": null,
+          "newValue": "2★"
+        },
+        {
+          "timestamp": "2026-06-20T06:31:27Z",
+          "action": "rank_up",
+          "previousValue": "2★",
+          "newValue": "4★",
+          "details": "Level updated from 2★ to 4★ per G7 final rankings calibration.",
+          "skillId": "google-deepmind/workflow-skill-creator"
+        },
+        {
+          "timestamp": "2026-07-16T00:00:01Z",
+          "action": "demote",
+          "previousValue": "4★",
+          "newValue": "3★",
+          "details": "Reconciled to current registry level 3★ (registry-side recalibration; no source event recorded).",
+          "skillId": "google-deepmind/workflow-skill-creator"
+        },
+        {
+          "timestamp": "2026-07-30T22:37:34Z",
+          "action": "rank_up",
+          "previousValue": "3★",
+          "newValue": "4★",
+          "details": "Calibrated level from 3★ to 4★",
+          "skillId": "google-deepmind/workflow-skill-creator"
+        },
+        {
+          "timestamp": "2026-07-30T23:21:54Z",
+          "action": "demote",
+          "previousValue": "4★",
+          "newValue": "3★",
+          "details": "Calibrated level from 4★ to 3★",
+          "skillId": "google-deepmind/workflow-skill-creator"
+        },
+        {
+          "timestamp": "2026-07-31T00:00:01Z",
+          "action": "rank_up",
+          "previousValue": "3★",
+          "newValue": "4★",
+          "details": "Reconciled to current registry level 4★ (registry-side recalibration; no source event recorded).",
+          "skillId": "google-deepmind/workflow-skill-creator"
+        },
+        {
+          "timestamp": "2026-08-05T00:00:01Z",
+          "action": "demote",
+          "previousValue": "4★",
+          "newValue": "1★",
+          "details": "Reconciled to current registry level 1★ (registry-side recalibration; no source event recorded).",
+          "skillId": "google-deepmind/workflow-skill-creator"
+        },
+        {
+          "timestamp": "2026-09-05T03:50:03Z",
+          "action": "demote",
+          "previousValue": "1★",
+          "newValue": "1★",
+          "details": "Calibrated level from 1★ to 1★",
+          "skillId": "google-deepmind/workflow-skill-creator"
+        },
+        {
+          "timestamp": "2026-09-09T20:31:06Z",
+          "action": "rank_up",
+          "previousValue": "1★",
+          "newValue": "4★",
+          "details": "Calibrated level from 1★ to 4★",
+          "skillId": "google-deepmind/workflow-skill-creator"
+        },
+        {
+          "timestamp": "2026-10-30T00:00:01Z",
+          "action": "demote",
+          "previousValue": "4★",
+          "newValue": "3★",
+          "details": "Reconciled to current registry level 3★ (registry-side recalibration; no source event recorded).",
+          "skillId": "google-deepmind/workflow-skill-creator"
+        }
+      ],
+      "registryParsedLevelEvents": [
+        {
+          "timestamp": "2026-06-20T06:31:27Z",
+          "action": "rank_up",
+          "previousValue": "2★",
+          "newValue": "4★",
+          "details": "Level updated from 2★ to 4★ per G7 final rankings calibration."
+        },
+        {
+          "timestamp": "2026-07-30T22:37:34Z",
+          "action": "rank_up",
+          "previousValue": "3★",
+          "newValue": "4★",
+          "details": "Calibrated level from 3★ to 4★"
+        },
+        {
+          "timestamp": "2026-07-30T23:21:54Z",
+          "action": "demote",
+          "previousValue": "4★",
+          "newValue": "3★",
+          "details": "Calibrated level from 4★ to 3★"
+        },
+        {
+          "timestamp": "2026-09-05T03:50:03Z",
+          "action": "demote",
+          "previousValue": "1★",
+          "newValue": "1★",
+          "details": "Calibrated level from 1★ to 1★"
+        },
+        {
+          "timestamp": "2026-09-09T20:31:06Z",
+          "action": "rank_up",
+          "previousValue": "1★",
+          "newValue": "4★",
+          "details": "Calibrated level from 1★ to 4★"
+        },
+        {
+          "timestamp": "2026-11-06T22:41:33Z",
+          "action": "demote",
+          "previousValue": "4★",
+          "newValue": "3★",
+          "details": "Calibrated level from 4★ to 3★"
+        }
+      ],
+      "registryRawTimelineYaml": "- timestamp: '2026-06-14T12:32:40Z'\n  action: evidence_graded\n  contributor: unknown\n  details: 'Re-graded evidence from https://github.com/google-deepmind/science-skills/blob/main/skills/workflow_skill_creator/SKILL.md\n    as B (trustNumber: 70.0)'\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-18T11:27:17Z'\n  details: TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T11:07:57Z'\n  details: TM 0.0 -> 10.82, grade ungraded -> ungraded (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T13:19:38Z'\n  details: TM 0.0 -> 10.82, grade ungraded -> ungraded (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T13:26:40Z'\n  details: TM 0.0 -> 10.82, grade ungraded -> ungraded (direct edit -- CLI gap)\n- timestamp: '2026-06-19T17:06:48Z'\n  action: evidence_added\n  contributor: unknown\n  details: 'Added evidence from https://github.com/google-deepmind/science-skills\n    (type: peer-review)'\n- timestamp: '2026-06-19T17:06:48Z'\n  action: evidence_graded\n  contributor: unknown\n  details: 'Graded evidence from https://github.com/google-deepmind/science-skills\n    as B (trustNumber: 78.0)'\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T17:13:02Z'\n  details: TM 10.82 -> 100.82, grade ungraded -> A (direct edit -- CLI gap)\n- timestamp: '2026-06-20T06:31:27Z'\n  action: rank_up\n  contributor: mbtiongson1\n  details: Level updated from 2★ to 4★ per G7 final rankings calibration.\n- timestamp: '2026-07-16T08:36:43Z'\n  action: type_change\n  contributor: mbtiongson1\n  details: 'Generic parent ''skill-authoring'' type: extra/ultimate → fusion (Yggdrasil\n    II taxonomy migration #997)'\n  metaEpoch: yggdrasil-ii\n  migrationBatch: yggdrasil-ii@2026-07-16\n- timestamp: '2026-07-16T08:36:43Z'\n  action: demote\n  contributor: mbtiongson1\n  previousValue: 4★\n  newValue: 3★\n  details: 'Yggdrasil II recalibration: 4★ unique-branch gate failed (unique-branch\n    origin=False TM=100.8 (≥ 100.0)) — demoted to 3★ Evolved'\n  metaEpoch: yggdrasil-ii\n  migrationBatch: yggdrasil-ii@2026-07-16\n- timestamp: '2026-07-30T22:37:34Z'\n  action: rank_up\n  contributor: marcotiongson\n  details: Calibrated level from 3★ to 4★\n- timestamp: '2026-07-30T23:21:54Z'\n  action: demote\n  contributor: marcotiongson\n  details: Calibrated level from 4★ to 3★\n- timestamp: '2026-08-05T06:28:46Z'\n  action: rename\n  contributor: unknown\n  details: Renamed named skill from google-deepmind/workflow_skill_creator to google-deepmind/workflow-skill-creator\n- timestamp: '2026-09-05T00:00:00Z'\n  action: demote\n  author: mbtiongson1\n  notes: 'Demoted from 4★ to 1★ Awakened (status is awakened; 2★+ requires status:\n    named per CONTEXT.md) (#1699)'\n  previousValue: 4★\n  newValue: 1★\n- timestamp: '2026-09-05T03:50:03Z'\n  action: demote\n  contributor: unknown\n  details: Calibrated level from 1★ to 1★\n- timestamp: '2026-09-09T20:31:06Z'\n  action: rank_up\n  contributor: mbtiongson1\n  details: Calibrated level from 1★ to 4★\n- timestamp: '2026-10-29T16:39:13Z'\n  action: name\n  contributor: mbtiongson1\n  details: Promoted from awakened to named.\n- timestamp: '2026-10-29T16:39:20Z'\n  action: note\n  contributor: mbtiongson1\n  details: 'Founder ruling 2026-10-30 FD-11 (Promote to named): awakened -> named\n    at 4★; title from upstream SKILL.md H1 ''Workflow-to-Skill Distiller'' (upstream\n    name: workflow-skill-creator). Live blob link verified HTTP 200; TM 100.82 A (thin,\n    barely over 4★ floor).'\n- timestamp: '2026-10-30T04:58:33Z'\n  action: recalibrate_trust_magnitude\n  contributor: mbtiongson1\n  details: 'TM 100.82 -> 100.82, grade A -> A (gaia dev calibrate-trust-magnitude;\n    Issue #1600)'\n- timestamp: '2026-10-30T13:12:06Z'\n  action: evidence_removed\n  contributor: mbtiongson1\n  details: 'Removed dead/invalid evidence: https://github.com/google-deepmind/science-skills'\n- timestamp: '2026-10-30T13:12:07Z'\n  action: evidence_added\n  contributor: mbtiongson1\n  details: 'Added evidence from https://github.com/google-deepmind/science-skills\n    (type: repo-own)'\n- timestamp: '2026-10-30T13:12:09Z'\n  action: evidence_added\n  contributor: mbtiongson1\n  details: 'Added evidence from https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_skills_for_antigravity_towards_efficient_and_reliable_scientific_workflows.pdf\n    (type: self-attestation)'\n- timestamp: '2026-10-30T13:12:27Z'\n  action: evidence_added\n  contributor: mbtiongson1\n  details: 'Added evidence from https://tessl.io/registry/skills/github/google-deepmind/science-skills/workflow-skill-creator/quality\n    (type: peer-review)'\n- timestamp: '2026-10-30T13:12:46Z'\n  action: recalibrate_trust_magnitude\n  contributor: mbtiongson1\n  details: 'TM 100.82 -> 59.65, grade A -> B (gaia dev calibrate-trust-magnitude;\n    Issue #1600)'\n- timestamp: '2026-11-06T22:41:33Z'\n  action: demote\n  contributor: mbtiongson1\n  details: Calibrated level from 4★ to 3★"
+    },
+    {
+      "skillId": "laravel/upgrade-laravel-v13",
+      "owner": "laravel",
+      "registryPath": "/Users/marcotiongson/nov-wt/meta/registry/named/laravel/upgrade-laravel-v13.md",
+      "treePath": "skill-trees/laravel/skill-tree.json",
+      "currentRegistryLevel": "1★",
+      "registryFrontmatter": {
+        "level": "1★",
+        "updatedAt": "2026-10-30",
+        "trustMagnitude": 159.24,
+        "overallTrustGrade": "A"
+      },
+      "currentTreeLevel": "1★",
+      "pairCount": 1,
+      "skillRecommendation": "supersede",
+      "safeToRunCliSupersedeNow": true,
+      "skillRecommendationNote": "Safe to run `python3 scripts/trace_timeline.py --supersede laravel/upgrade-laravel-v13 --apply` immediately.",
+      "supersedeDryRunLog": [
+        "  2026-09-04T00:00:01Z  demote  2★→1★  (superseded by reviewed --supersede; removing, paired with registry event 2026-09-09T20:31:07Z  demote  2★→1★)",
+        "  2026-09-09T20:31:07Z  demote  2★→1★  (from registry node)"
+      ],
+      "defaultDryRunLog": [
+        "  supersession candidate (needs review): 2026-09-04T00:00:01Z  demote  2★→1★  <->  registry event 2026-09-09T20:31:07Z  demote  2★→1★; kept. Re-run with --supersede laravel/upgrade-laravel-v13 to remove."
+      ],
+      "pairs": [
+        {
+          "pairIndex": 1,
+          "placeholder": {
+            "timestamp": "2026-09-04T00:00:01Z",
+            "action": "demote",
+            "previousValue": "2★",
+            "newValue": "1★",
+            "details": "Reconciled to current registry level 1★ (registry-side recalibration; no source event recorded).",
+            "skillId": "laravel/upgrade-laravel-v13"
+          },
+          "registryEvent": {
+            "timestamp": "2026-09-09T20:31:07Z",
+            "action": "demote",
+            "previousValue": "2★",
+            "newValue": "1★",
+            "details": "Calibrated level from 2★ to 1★"
+          },
+          "registryEventAlreadyOnTree": false,
+          "chronologicalDeltaSeconds": 505866,
+          "chronologicalOrder": "placeholder_before_registry",
+          "placeholderCommit": {
+            "sha": "4c7388ba8",
+            "date": "2026-09-05T02:35:17+08:00",
+            "subject": "fix(build): clamp rank to TM grade ceiling and ingest Grade S evidence (#1729)"
+          },
+          "registryEventCommit": {
+            "sha": "1abaee8a5",
+            "date": "2026-09-10T04:32:28+08:00",
+            "subject": "chore: apply steward calibration backlog"
+          },
+          "chronologicalAmbiguity": false,
+          "ambiguityNote": "Placeholder (2026-09-04T00:00:01Z, derived via _after(updatedAt='2026-09-04')) precedes registry event (2026-09-09T20:31:07Z) by ~5.85 days due to #1729 clamping named-skills.json to 1★ (ungraded/non-installable ceiling) before 1abaee8a5 calibrated the .md file.",
+          "pairRecommendation": "supersede",
+          "rationale": "Same 2★->1★ transition in an unambiguous slot immediately following 2026-04-30T00:00:00Z register (2★). Safe to supersede placeholder with 2026-09-09T20:31:07Z."
+        }
+      ],
+      "treeUnlockedEntry": {
+        "skillId": "laravel/upgrade-laravel-v13",
+        "level": "1★",
+        "unlockedAt": "2026-04-30T00:00:00Z",
+        "unlockedIn": "laravel/gaia-skill-tree",
+        "combinedFrom": [],
+        "levelHistory": [
+          {
+            "level": "2★",
+            "achievedAt": "2026-04-30T00:00:00Z",
+            "source": "promotion"
+          },
+          {
+            "level": "1★",
+            "achievedAt": "2026-09-04T00:00:01Z",
+            "source": "demote"
+          }
+        ]
+      },
+      "treeTimelineEntries": [
+        {
+          "timestamp": "2026-04-30T00:00:00Z",
+          "action": "register",
+          "skillId": "laravel/upgrade-laravel-v13",
+          "details": "Registered named skill laravel/upgrade-laravel-v13",
+          "previousValue": null,
+          "newValue": "2★"
+        },
+        {
+          "timestamp": "2026-09-04T00:00:01Z",
+          "action": "demote",
+          "previousValue": "2★",
+          "newValue": "1★",
+          "details": "Reconciled to current registry level 1★ (registry-side recalibration; no source event recorded).",
+          "skillId": "laravel/upgrade-laravel-v13"
+        }
+      ],
+      "registryParsedLevelEvents": [
+        {
+          "timestamp": "2026-09-09T20:31:07Z",
+          "action": "demote",
+          "previousValue": "2★",
+          "newValue": "1★",
+          "details": "Calibrated level from 2★ to 1★"
+        }
+      ],
+      "registryRawTimelineYaml": "- timestamp: '2026-06-14T12:32:42Z'\n  action: evidence_graded\n  contributor: unknown\n  details: 'Re-graded evidence from https://github.com/laravel/boost/issues/698 as\n    B (trustNumber: 70.0)'\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-18T11:27:18Z'\n  details: TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T11:52:12Z'\n  details: TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T13:19:38Z'\n  details: TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T13:26:40Z'\n  details: TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)\n- timestamp: '2026-08-06T04:54:18Z'\n  action: note\n  contributor: unknown\n  details: Set installable to false\n- timestamp: '2026-08-29T17:15:51Z'\n  action: recalibrate_trust_magnitude\n  contributor: mbtiongson1\n  details: 'TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue\n    #1600)'\n- timestamp: '2026-09-09T20:31:07Z'\n  action: demote\n  contributor: mbtiongson1\n  details: Calibrated level from 2★ to 1★\n- timestamp: '2026-10-29T16:57:43Z'\n  action: evidence_added\n  contributor: mbtiongson1\n  details: 'Added evidence from https://github.com/laravel/boost/blob/main/src/Mcp/Prompts/UpgradeLaravelv13/UpgradeLaravelV13.php\n    (type: github-stars-own)'\n- timestamp: '2026-10-29T16:57:44Z'\n  action: evidence_added\n  contributor: mbtiongson1\n  details: 'Added evidence from https://github.com/laravel/boost (type: repo-own)'\n- timestamp: '2026-10-29T16:58:47Z'\n  action: evidence_added\n  contributor: mbtiongson1\n  details: 'Added evidence from https://www.youtube.com/watch?v=CH8y8nR_uTI (type:\n    social-signal)'\n- timestamp: '2026-10-29T16:59:48Z'\n  action: recalibrate_trust_magnitude\n  contributor: mbtiongson1\n  details: 'TM 0.0 -> 159.24, grade ungraded -> A (gaia dev calibrate-trust-magnitude;\n    Issue #1600)'"
+    },
+    {
+      "skillId": "mattpocock/diagnose",
+      "owner": "mattpocock",
+      "registryPath": "/Users/marcotiongson/nov-wt/meta/registry/named/mattpocock/diagnose.md",
+      "treePath": "skill-trees/mattpocock/skill-tree.json",
+      "currentRegistryLevel": "3★",
+      "registryFrontmatter": {
+        "level": "3★",
+        "updatedAt": "2026-09-12",
+        "trustMagnitude": 94.92,
+        "overallTrustGrade": "B"
+      },
+      "currentTreeLevel": "3★",
+      "pairCount": 1,
+      "skillRecommendation": "supersede",
+      "safeToRunCliSupersedeNow": true,
+      "skillRecommendationNote": "Safe to run `python3 scripts/trace_timeline.py --supersede mattpocock/diagnose --apply` immediately.",
+      "supersedeDryRunLog": [
+        "  2026-09-04T00:00:01Z  demote  4★→3★  (superseded by reviewed --supersede; removing, paired with registry event 2026-09-11T17:46:26Z  demote  4★→3★)",
+        "  2026-09-11T17:46:26Z  demote  4★→3★  (from registry node)"
+      ],
+      "defaultDryRunLog": [
+        "  supersession candidate (needs review): 2026-09-04T00:00:01Z  demote  4★→3★  <->  registry event 2026-09-11T17:46:26Z  demote  4★→3★; kept. Re-run with --supersede mattpocock/diagnose to remove."
+      ],
+      "pairs": [
+        {
+          "pairIndex": 1,
+          "placeholder": {
+            "timestamp": "2026-09-04T00:00:01Z",
+            "action": "demote",
+            "previousValue": "4★",
+            "newValue": "3★",
+            "details": "Reconciled to current registry level 3★ (registry-side recalibration; no source event recorded).",
+            "skillId": "mattpocock/diagnose"
+          },
+          "registryEvent": {
+            "timestamp": "2026-09-11T17:46:26Z",
+            "action": "demote",
+            "previousValue": "4★",
+            "newValue": "3★",
+            "details": "Calibrated level from 4★ to 3★"
+          },
+          "registryEventAlreadyOnTree": false,
+          "chronologicalDeltaSeconds": 668785,
+          "chronologicalOrder": "placeholder_before_registry",
+          "placeholderCommit": {
+            "sha": "4c7388ba8",
+            "date": "2026-09-05T02:35:17+08:00",
+            "subject": "fix(build): clamp rank to TM grade ceiling and ingest Grade S evidence (#1729)"
+          },
+          "registryEventCommit": {
+            "sha": "4a9902c77",
+            "date": "2026-09-12T02:01:21+08:00",
+            "subject": "chore: calibrate mattpocock/diagnose to 3★ and update Class S docs (#1820)"
+          },
+          "chronologicalAmbiguity": false,
+          "ambiguityNote": "Placeholder (2026-09-04T00:00:01Z) precedes registry event (2026-09-11T17:46:26Z) by ~7.74 days because #1729 clamped named-skills.json to Grade-B ceiling (3★) before PR #1820 calibrated the .md file from 4★ to 3★.",
+          "pairRecommendation": "supersede",
+          "rationale": "Exact same Grade-B 4★->3★ demotion following 2026-09-02T15:11:39Z (3★->4★). Safe to supersede placeholder with 2026-09-11T17:46:26Z."
+        }
+      ],
+      "treeUnlockedEntry": {
+        "skillId": "mattpocock/diagnose",
+        "level": "3★",
+        "unlockedAt": "2026-04-30T00:00:00Z",
+        "unlockedIn": "mattpocock/gaia-skill-tree",
+        "combinedFrom": [],
+        "levelHistory": [
+          {
+            "level": "2★",
+            "achievedAt": "2026-04-30T00:00:00Z",
+            "source": "promotion"
+          },
+          {
+            "level": "3★",
+            "achievedAt": "2026-06-20T06:31:30Z",
+            "source": "promotion"
+          },
+          {
+            "level": "4★",
+            "achievedAt": "2026-09-02T15:11:39Z",
+            "source": "promotion"
+          },
+          {
+            "level": "3★",
+            "achievedAt": "2026-09-04T00:00:01Z",
+            "source": "demote"
+          }
+        ]
+      },
+      "treeTimelineEntries": [
+        {
+          "timestamp": "2026-04-30T00:00:00Z",
+          "action": "register",
+          "skillId": "mattpocock/diagnose",
+          "details": "Registered named skill mattpocock/diagnose",
+          "previousValue": null,
+          "newValue": "2★"
+        },
+        {
+          "timestamp": "2026-06-20T06:31:30Z",
+          "action": "rank_up",
+          "previousValue": "2★",
+          "newValue": "3★",
+          "details": "Level updated from 2★ to 3★ per G7 final rankings calibration.",
+          "skillId": "mattpocock/diagnose"
+        },
+        {
+          "timestamp": "2026-09-02T15:11:39Z",
+          "action": "rank_up",
+          "previousValue": "3★",
+          "newValue": "4★",
+          "details": "Calibrated level from 3★ to 4★",
+          "skillId": "mattpocock/diagnose"
+        },
+        {
+          "timestamp": "2026-09-04T00:00:01Z",
+          "action": "demote",
+          "previousValue": "4★",
+          "newValue": "3★",
+          "details": "Reconciled to current registry level 3★ (registry-side recalibration; no source event recorded).",
+          "skillId": "mattpocock/diagnose"
+        }
+      ],
+      "registryParsedLevelEvents": [
+        {
+          "timestamp": "2026-06-20T06:31:30Z",
+          "action": "rank_up",
+          "previousValue": "2★",
+          "newValue": "3★",
+          "details": "Level updated from 2★ to 3★ per G7 final rankings calibration."
+        },
+        {
+          "timestamp": "2026-09-02T15:11:39Z",
+          "action": "rank_up",
+          "previousValue": "3★",
+          "newValue": "4★",
+          "details": "Calibrated level from 3★ to 4★"
+        },
+        {
+          "timestamp": "2026-09-11T17:46:26Z",
+          "action": "demote",
+          "previousValue": "4★",
+          "newValue": "3★",
+          "details": "Calibrated level from 4★ to 3★"
+        }
+      ],
+      "registryRawTimelineYaml": "- timestamp: '2026-06-10T05:38:16Z'\n  action: evidence_added\n  contributor: unknown\n  details: Added B evidence from https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnose/SKILL.md\n- timestamp: '2026-06-14T12:32:42Z'\n  action: evidence_graded\n  contributor: unknown\n  details: 'Re-graded evidence from https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnose/SKILL.md\n    as B (trustNumber: 70.0)'\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-18T11:27:18Z'\n  details: TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T11:52:12Z'\n  details: TM 0.0 -> 11.21, grade ungraded -> ungraded (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T13:19:38Z'\n  details: TM 0.0 -> 11.21, grade ungraded -> ungraded (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T13:26:41Z'\n  details: TM 0.0 -> 11.21, grade ungraded -> ungraded (direct edit -- CLI gap)\n- timestamp: '2026-06-19T17:07:27Z'\n  action: evidence_added\n  contributor: unknown\n  details: 'Added evidence from https://github.com/mattpocock/skills (type: github-stars-own)'\n- timestamp: '2026-06-19T17:07:27Z'\n  action: evidence_graded\n  contributor: unknown\n  details: 'Graded evidence from https://github.com/mattpocock/skills as A (trustNumber:\n    88.0)'\n- timestamp: '2026-06-19T17:07:28Z'\n  action: evidence_added\n  contributor: unknown\n  details: 'Added evidence from https://www.youtube.com/watch?v=EJyuu6zlQCg (type:\n    social-signal)'\n- timestamp: '2026-06-19T17:07:29Z'\n  action: evidence_graded\n  contributor: unknown\n  details: 'Graded evidence from https://www.youtube.com/watch?v=EJyuu6zlQCg as A\n    (trustNumber: 82.0)'\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T17:13:03Z'\n  details: TM 11.21 -> 90.38, grade ungraded -> B (direct edit -- CLI gap)\n- timestamp: '2026-06-20T06:31:30Z'\n  action: rank_up\n  contributor: mbtiongson1\n  details: Level updated from 2★ to 3★ per G7 final rankings calibration.\n- timestamp: '2026-08-05T06:27:07Z'\n  action: note\n  contributor: unknown\n  details: Updated GitHub link to https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md\n- timestamp: '2026-08-19T17:15:14Z'\n  action: upstream_deprecated\n  contributor: marco-tngsn\n  previousValue: null\n  newValue: null\n  details: Removed from mattpocock/skills suite in v1.0.1 (per skill's own description);\n    superseded by mattpocock/diagnosing-bugs, which links the same upstream engineering/diagnosing-bugs/SKILL.md.\n- timestamp: '2026-08-29T17:15:52Z'\n  action: recalibrate_trust_magnitude\n  contributor: mbtiongson1\n  details: 'TM 90.38 -> 306.13, grade B -> A (gaia dev calibrate-trust-magnitude;\n    Issue #1600)'\n- timestamp: '2026-09-02T15:11:39Z'\n  action: rank_up\n  contributor: unknown\n  details: Calibrated level from 3★ to 4★\n- timestamp: '2026-09-04T10:58:44Z'\n  action: recalibrate_trust_magnitude\n  contributor: unknown\n  details: 'TM 306.13 -> 94.92, grade A -> B (gaia dev calibrate-trust-magnitude;\n    Issue #1600)'\n- timestamp: '2026-09-11T17:46:26Z'\n  action: demote\n  contributor: mbtiongson1\n  details: Calibrated level from 4★ to 3★"
+    },
+    {
+      "skillId": "mattpocock/to-tickets",
+      "owner": "mattpocock",
+      "registryPath": "/Users/marcotiongson/nov-wt/meta/registry/named/mattpocock/to-tickets.md",
+      "treePath": "skill-trees/mattpocock/skill-tree.json",
+      "currentRegistryLevel": "3★",
+      "registryFrontmatter": {
+        "level": "3★",
+        "updatedAt": "2026-11-09",
+        "trustMagnitude": 94.82,
+        "overallTrustGrade": "B"
+      },
+      "currentTreeLevel": "3★",
+      "pairCount": 1,
+      "skillRecommendation": "supersede",
+      "safeToRunCliSupersedeNow": true,
+      "skillRecommendationNote": "Safe to run `python3 scripts/trace_timeline.py --supersede mattpocock/to-tickets --apply` immediately.",
+      "supersedeDryRunLog": [
+        "  2026-09-04T00:00:01Z  demote  4★→3★  (superseded by reviewed --supersede; removing, paired with registry event 2026-09-09T20:31:08Z  demote  4★→3★)",
+        "  2026-09-09T20:31:08Z  demote  4★→3★  (from registry node)"
+      ],
+      "defaultDryRunLog": [
+        "  supersession candidate (needs review): 2026-09-04T00:00:01Z  demote  4★→3★  <->  registry event 2026-09-09T20:31:08Z  demote  4★→3★; kept. Re-run with --supersede mattpocock/to-tickets to remove."
+      ],
+      "pairs": [
+        {
+          "pairIndex": 1,
+          "placeholder": {
+            "timestamp": "2026-09-04T00:00:01Z",
+            "action": "demote",
+            "previousValue": "4★",
+            "newValue": "3★",
+            "details": "Reconciled to current registry level 3★ (registry-side recalibration; no source event recorded).",
+            "skillId": "mattpocock/to-tickets"
+          },
+          "registryEvent": {
+            "timestamp": "2026-09-09T20:31:08Z",
+            "action": "demote",
+            "previousValue": "4★",
+            "newValue": "3★",
+            "details": "Calibrated level from 4★ to 3★"
+          },
+          "registryEventAlreadyOnTree": false,
+          "chronologicalDeltaSeconds": 505867,
+          "chronologicalOrder": "placeholder_before_registry",
+          "placeholderCommit": {
+            "sha": "4c7388ba8",
+            "date": "2026-09-05T02:35:17+08:00",
+            "subject": "fix(build): clamp rank to TM grade ceiling and ingest Grade S evidence (#1729)"
+          },
+          "registryEventCommit": {
+            "sha": "1abaee8a5",
+            "date": "2026-09-10T04:32:28+08:00",
+            "subject": "chore: apply steward calibration backlog"
+          },
+          "chronologicalAmbiguity": false,
+          "ambiguityNote": "Placeholder (2026-09-04T00:00:01Z) precedes registry event (2026-09-09T20:31:08Z) by ~5.85 days because #1729 clamped named-skills.json to Grade-B ceiling (3★) before 1abaee8a5 calibrated the .md file.",
+          "pairRecommendation": "supersede",
+          "rationale": "Exact same Grade-B 4★->3★ demotion following 2026-09-02T15:11:40Z (3★->4★). Safe to supersede placeholder with 2026-09-09T20:31:08Z."
+        }
+      ],
+      "treeUnlockedEntry": {
+        "skillId": "mattpocock/to-tickets",
+        "level": "3★",
+        "unlockedAt": "2026-04-30T00:00:00Z",
+        "unlockedIn": "mattpocock/gaia-skill-tree",
+        "combinedFrom": [],
+        "levelHistory": [
+          {
+            "level": "3★",
+            "achievedAt": "2026-04-30T00:00:00Z",
+            "source": "promotion"
+          },
+          {
+            "level": "4★",
+            "achievedAt": "2026-09-02T15:11:40Z",
+            "source": "promotion"
+          },
+          {
+            "level": "3★",
+            "achievedAt": "2026-09-04T00:00:01Z",
+            "source": "demote"
+          }
+        ]
+      },
+      "treeTimelineEntries": [
+        {
+          "timestamp": "2026-04-30T00:00:00Z",
+          "action": "register",
+          "skillId": "mattpocock/to-tickets",
+          "details": "Registered named skill mattpocock/to-tickets",
+          "previousValue": null,
+          "newValue": "3★"
+        },
+        {
+          "timestamp": "2026-08-19T11:49:26Z",
+          "action": "rename",
+          "skillId": "mattpocock/to-tickets",
+          "details": "Renamed from mattpocock/to-issues to mattpocock/to-tickets"
+        },
+        {
+          "timestamp": "2026-09-02T15:11:40Z",
+          "action": "rank_up",
+          "previousValue": "3★",
+          "newValue": "4★",
+          "details": "Calibrated level from 3★ to 4★",
+          "skillId": "mattpocock/to-tickets"
+        },
+        {
+          "timestamp": "2026-09-04T00:00:01Z",
+          "action": "demote",
+          "previousValue": "4★",
+          "newValue": "3★",
+          "details": "Reconciled to current registry level 3★ (registry-side recalibration; no source event recorded).",
+          "skillId": "mattpocock/to-tickets"
+        }
+      ],
+      "registryParsedLevelEvents": [
+        {
+          "timestamp": "2026-09-02T15:11:40Z",
+          "action": "rank_up",
+          "previousValue": "3★",
+          "newValue": "4★",
+          "details": "Calibrated level from 3★ to 4★"
+        },
+        {
+          "timestamp": "2026-09-09T20:31:08Z",
+          "action": "demote",
+          "previousValue": "4★",
+          "newValue": "3★",
+          "details": "Calibrated level from 4★ to 3★"
+        }
+      ],
+      "registryRawTimelineYaml": "- timestamp: '2026-06-02T23:33:00Z'\n  action: demote\n  contributor: unknown\n  details: Origin status removed. Transferred to garrytan/garrytan.\n- timestamp: '2026-06-14T12:32:44Z'\n  action: evidence_graded\n  contributor: unknown\n  details: 'Re-graded evidence from https://github.com/mattpocock/skills/blob/main/skills/engineering/to-issues/SKILL.md\n    as B (trustNumber: 70.0)'\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-18T11:27:18Z'\n  details: TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T11:52:12Z'\n  details: TM 0.0 -> 11.21, grade ungraded -> ungraded (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T13:19:38Z'\n  details: TM 0.0 -> 11.21, grade ungraded -> ungraded (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T13:26:41Z'\n  details: TM 0.0 -> 11.21, grade ungraded -> ungraded (direct edit -- CLI gap)\n- timestamp: '2026-06-19T17:07:36Z'\n  action: evidence_added\n  contributor: unknown\n  details: 'Added evidence from https://github.com/mattpocock/skills (type: github-stars-own)'\n- timestamp: '2026-06-19T17:07:37Z'\n  action: evidence_graded\n  contributor: unknown\n  details: 'Graded evidence from https://github.com/mattpocock/skills as A (trustNumber:\n    88.0)'\n- timestamp: '2026-06-19T17:07:38Z'\n  action: evidence_added\n  contributor: unknown\n  details: 'Added evidence from https://www.youtube.com/watch?v=EJyuu6zlQCg (type:\n    social-signal)'\n- timestamp: '2026-06-19T17:07:38Z'\n  action: evidence_graded\n  contributor: unknown\n  details: 'Graded evidence from https://www.youtube.com/watch?v=EJyuu6zlQCg as A\n    (trustNumber: 82.0)'\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T17:13:03Z'\n  details: TM 11.21 -> 90.38, grade ungraded -> B (direct edit -- CLI gap)\n- timestamp: '2026-08-05T06:27:10Z'\n  action: note\n  contributor: unknown\n  details: Updated GitHub link to https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md\n- timestamp: '2026-08-19T11:49:27Z'\n  action: rename\n  contributor: unknown\n  details: Renamed named skill from mattpocock/to-issues to mattpocock/to-tickets\n- timestamp: '2026-08-19T11:49:27Z'\n  action: note\n  contributor: unknown\n  details: Updated GitHub link to https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md\n- timestamp: '2026-08-29T17:15:54Z'\n  action: recalibrate_trust_magnitude\n  contributor: mbtiongson1\n  details: 'TM 90.38 -> 306.13, grade B -> A (gaia dev calibrate-trust-magnitude;\n    Issue #1600)'\n- timestamp: '2026-09-02T15:11:40Z'\n  action: rank_up\n  contributor: unknown\n  details: Calibrated level from 3★ to 4★\n- timestamp: '2026-09-04T10:58:45Z'\n  action: recalibrate_trust_magnitude\n  contributor: unknown\n  details: 'TM 306.13 -> 94.92, grade A -> B (gaia dev calibrate-trust-magnitude;\n    Issue #1600)'\n- timestamp: '2026-09-09T20:31:08Z'\n  action: demote\n  contributor: mbtiongson1\n  details: Calibrated level from 4★ to 3★\n- timestamp: '2026-10-30T04:58:33Z'\n  action: recalibrate_trust_magnitude\n  contributor: mbtiongson1\n  details: 'TM 94.92 -> 94.92, grade B -> B (gaia dev calibrate-trust-magnitude; Issue\n    #1600)'\n- timestamp: '2026-11-08T18:10:05Z'\n  action: recalibrate_trust_magnitude\n  contributor: mbtiongson1\n  details: 'TM 94.92 -> 94.82, grade B -> B (gaia dev calibrate-trust-magnitude; Issue\n    #1600)'"
+    },
+    {
+      "skillId": "obra/superpowers",
+      "owner": "obra",
+      "registryPath": "/Users/marcotiongson/nov-wt/meta/registry/named/obra/superpowers.md",
+      "treePath": "skill-trees/obra/skill-tree.json",
+      "currentRegistryLevel": "4★",
+      "registryFrontmatter": {
+        "level": "4★",
+        "updatedAt": "2026-10-30",
+        "trustMagnitude": 221.52,
+        "overallTrustGrade": "A"
+      },
+      "currentTreeLevel": "4★",
+      "pairCount": 1,
+      "skillRecommendation": "supersede",
+      "safeToRunCliSupersedeNow": true,
+      "skillRecommendationNote": "Safe to run `python3 scripts/trace_timeline.py --supersede obra/superpowers --apply` immediately.",
+      "supersedeDryRunLog": [
+        "  2026-09-04T00:00:01Z  demote  5★→4★  (superseded by reviewed --supersede; removing, paired with registry event 2026-09-09T20:14:42Z  demote  5★→4★)",
+        "  2026-09-09T20:14:42Z  demote  5★→4★  (from registry node)"
+      ],
+      "defaultDryRunLog": [
+        "  supersession candidate (needs review): 2026-09-04T00:00:01Z  demote  5★→4★  <->  registry event 2026-09-09T20:14:42Z  demote  5★→4★; kept. Re-run with --supersede obra/superpowers to remove."
+      ],
+      "pairs": [
+        {
+          "pairIndex": 1,
+          "placeholder": {
+            "timestamp": "2026-09-04T00:00:01Z",
+            "action": "demote",
+            "previousValue": "5★",
+            "newValue": "4★",
+            "details": "Reconciled to current registry level 4★ (registry-side recalibration; no source event recorded).",
+            "skillId": "obra/superpowers"
+          },
+          "registryEvent": {
+            "timestamp": "2026-09-09T20:14:42Z",
+            "action": "demote",
+            "previousValue": "5★",
+            "newValue": "4★",
+            "details": "Calibrated level from 5★ to 4★"
+          },
+          "registryEventAlreadyOnTree": false,
+          "chronologicalDeltaSeconds": 504881,
+          "chronologicalOrder": "placeholder_before_registry",
+          "placeholderCommit": {
+            "sha": "4c7388ba8",
+            "date": "2026-09-05T02:35:17+08:00",
+            "subject": "fix(build): clamp rank to TM grade ceiling and ingest Grade S evidence (#1729)"
+          },
+          "registryEventCommit": {
+            "sha": "c2b5b2a16",
+            "date": "2026-09-10T04:17:22+08:00",
+            "subject": "chore: recalibrate stale named skill ranks (#1770)"
+          },
+          "chronologicalAmbiguity": false,
+          "ambiguityNote": "Placeholder (2026-09-04T00:00:01Z) precedes registry event (2026-09-09T20:14:42Z) by ~5.84 days because #1729 clamped named-skills.json to Grade-A ceiling (4★) before #1770 calibrated the .md file.",
+          "pairRecommendation": "supersede",
+          "rationale": "Exact same 5★->4★ demotion following 2026-05-18T00:00:00Z register (5★). Safe to supersede placeholder with 2026-09-09T20:14:42Z."
+        }
+      ],
+      "treeUnlockedEntry": {
+        "skillId": "obra/superpowers",
+        "level": "4★",
+        "unlockedAt": "2026-05-18T00:00:00Z",
+        "unlockedIn": "obra/gaia-skill-tree",
+        "combinedFrom": [],
+        "levelHistory": [
+          {
+            "level": "5★",
+            "achievedAt": "2026-05-18T00:00:00Z",
+            "source": "promotion"
+          },
+          {
+            "level": "4★",
+            "achievedAt": "2026-09-04T00:00:01Z",
+            "source": "demote"
+          }
+        ]
+      },
+      "treeTimelineEntries": [
+        {
+          "timestamp": "2026-05-18T00:00:00Z",
+          "action": "register",
+          "skillId": "obra/superpowers",
+          "details": "Registered named skill obra/superpowers",
+          "previousValue": null,
+          "newValue": "5★"
+        },
+        {
+          "timestamp": "2026-09-04T00:00:01Z",
+          "action": "demote",
+          "previousValue": "5★",
+          "newValue": "4★",
+          "details": "Reconciled to current registry level 4★ (registry-side recalibration; no source event recorded).",
+          "skillId": "obra/superpowers"
+        }
+      ],
+      "registryParsedLevelEvents": [
+        {
+          "timestamp": "2026-09-09T20:14:42Z",
+          "action": "demote",
+          "previousValue": "5★",
+          "newValue": "4★",
+          "details": "Calibrated level from 5★ to 4★"
+        }
+      ],
+      "registryRawTimelineYaml": "- timestamp: '2026-06-14T12:32:48Z'\n  action: evidence_graded\n  contributor: unknown\n  details: 'Re-graded evidence from https://github.com/obra/superpowers as B (trustNumber:\n    70.0)'\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-18T11:27:19Z'\n  details: TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)\n- timestamp: '2026-06-19T09:17:53Z'\n  action: evidence_added\n  contributor: unknown\n  details: 'Added evidence from https://github.com/obra/superpowers (type: github-stars-own)'\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T09:29:08Z'\n  details: TM 0.0 -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T09:34:47Z'\n  details: TM 0.0 -> 50.0, grade ungraded -> B (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T10:36:26Z'\n  details: TM 50.0 -> 50.0, grade B -> B (direct edit -- CLI gap)\n- timestamp: '2026-06-19T10:46:09Z'\n  action: evidence_added\n  contributor: unknown\n  details: 'Added evidence from https://www.youtube.com/watch?v=gT5R01Z2J-0 (type:\n    social-signal)'\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T10:52:25Z'\n  details: TM 50.0 -> 86.0, grade B -> B (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T13:19:38Z'\n  details: TM 0.0 -> 86.0, grade ungraded -> B (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T13:26:43Z'\n  details: TM 0.0 -> 416.0, grade ungraded -> S (direct edit -- CLI gap)\n- timestamp: '2026-06-19T14:25:32Z'\n  action: evidence_removed\n  contributor: unknown\n  details: 'Removed dead/invalid evidence: https://www.youtube.com/watch?v=gT5R01Z2J-0'\n- timestamp: '2026-06-19T14:25:41Z'\n  action: evidence_added\n  contributor: unknown\n  details: 'Added evidence from https://www.youtube.com/watch?v=6YltXh12W-g (type:\n    social-signal)'\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T14:31:47Z'\n  details: TM 416.0 -> 445.15, grade S -> S (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T14:32:19Z'\n  details: TM 445.15 -> 445.15, grade S -> S (direct edit -- CLI gap)\n- timestamp: '2026-06-19T16:27:40Z'\n  action: verified\n  contributor: unknown\n  details: 'Apex promotion PR stamped by Marco (founder/mbtiongson1) per #746 directive\n    — superpowers qualifies for §11.12.8 (apexPromotionPrSigned)'\n- timestamp: '2026-07-08T19:56:27Z'\n  action: upstream_synced\n  contributor: github-actions[bot]\n  previousValue: null\n  newValue: v6.1.1\n  details: first-run baseline\n- timestamp: '2026-07-16T08:36:44Z'\n  action: type_change\n  contributor: mbtiongson1\n  details: 'Generic parent ''superpowers'' type: extra/ultimate → fusion (Yggdrasil\n    II taxonomy migration #997)'\n  metaEpoch: yggdrasil-ii\n  migrationBatch: yggdrasil-ii@2026-07-16\n- timestamp: '2026-07-20T18:16:45Z'\n  action: type_change\n  contributor: mbtiongson1\n  details: 'Generic parent ''superpowers'' type: extra/ultimate → fusion (Yggdrasil\n    II taxonomy migration #997)'\n  metaEpoch: yggdrasil-ii\n  migrationBatch: yggdrasil-ii@2026-07-20\n- timestamp: '2026-08-25T11:23:16Z'\n  action: recalibrate_trust_magnitude\n  contributor: unknown\n  details: 'TM 445.15 -> 315.15, grade S -> A (gaia dev calibrate-trust-magnitude;\n    Issue #1600)'\n- timestamp: '2026-08-29T16:26:47Z'\n  action: recalibrate_trust_magnitude\n  contributor: mbtiongson1\n  details: 'TM 315.15 -> 315.15, grade A -> A (gaia dev calibrate-trust-magnitude;\n    Issue #1600)'\n- timestamp: '2026-09-04T10:58:45Z'\n  action: recalibrate_trust_magnitude\n  contributor: unknown\n  details: 'TM 315.15 -> 220.81, grade A -> A (gaia dev calibrate-trust-magnitude;\n    Issue #1600)'\n- timestamp: '2026-09-09T20:14:42Z'\n  action: demote\n  contributor: mbtiongson1\n  details: Calibrated level from 5★ to 4★\n- timestamp: '2026-09-12T10:08:22Z'\n  action: upstream_synced\n  contributor: mbtiongson1\n  previousValue: v6.1.1\n  newValue: v6.3.0\n  details: synced from https://github.com/obra/superpowers/releases/tag/v6.3.0\n- timestamp: '2026-09-22T19:48:02Z'\n  action: upstream_synced\n  contributor: github-actions[bot]\n  previousValue: v6.3.0\n  newValue: v6.4.1\n  details: synced from https://github.com/obra/superpowers/releases/tag/v6.4.1\n- timestamp: '2026-10-24T04:37:56Z'\n  action: recalibrate_trust_magnitude\n  contributor: mbtiongson1\n  details: 'TM 220.81 -> 221.52, grade A -> A (gaia dev calibrate-trust-magnitude;\n    Issue #1600)'\n- timestamp: '2026-10-27T21:38:54Z'\n  action: upstream_synced\n  contributor: mbtiongson1\n  previousValue: v6.4.1\n  newValue: v7.0.1\n  details: synced from https://github.com/obra/superpowers/releases/tag/v7.0.1\n- timestamp: '2026-10-30T04:52:18Z'\n  action: recalibrate_trust_magnitude\n  contributor: mbtiongson1\n  details: 'TM 221.52 -> 221.52, grade A -> A, apexGateStatus {''aGradedOriginsGte5'':\n    False, ''sourceTenureDaysGte180AorS'': False, ''directNestedSuiteGte1'': False,\n    ''depth2OnlyReachableGte1'': False, ''overallGradeS'': True, ''apexPromotionPrSigned'':\n    True, ''apexPromotionPrSignedBy'': ''mbtiongson1'', ''apexPromotionPrSignedAt'':\n    ''2026-06-20'', ''crossOrgVerifier'': None, ''systemWideCap'': None} -> {''aGradedOriginsGte5'':\n    False, ''sourceTenureDaysGte180AorS'': False, ''directNestedSuiteGte1'': False,\n    ''depth2OnlyReachableGte1'': False, ''overallGradeS'': False, ''apexPromotionPrSigned'':\n    True, ''crossOrgVerifier'': None, ''systemWideCap'': None} (gaia dev calibrate-trust-magnitude;\n    Issue #1600)'\n- timestamp: '2026-10-30T04:52:18Z'\n  action: note\n  contributor: mbtiongson1\n  details: 'Founder ruling 2026-10-30 FD-15 (Regenerate): stale apexGateStatus cache\n    refreshed via calibrate-trust-magnitude --refresh-apex (overallGradeS true ->\n    false; recomputed grade A, TM 221.52 < 250). apexPromotionPrSigned stays true;\n    the refresh does not retain the apexPromotionPrSignedBy/At annotations. No rank\n    effect, level unchanged.'"
+    },
+    {
+      "skillId": "pbakaus/impeccable",
+      "owner": "pbakaus",
+      "registryPath": "/Users/marcotiongson/nov-wt/meta/registry/named/pbakaus/impeccable.md",
+      "treePath": "skill-trees/pbakaus/skill-tree.json",
+      "currentRegistryLevel": "4★",
+      "registryFrontmatter": {
+        "level": "4★",
+        "updatedAt": "2026-10-24",
+        "trustMagnitude": 171.27,
+        "overallTrustGrade": "A"
+      },
+      "currentTreeLevel": "4★",
+      "pairCount": 1,
+      "skillRecommendation": "supersede",
+      "safeToRunCliSupersedeNow": true,
+      "skillRecommendationNote": "Safe to run `python3 scripts/trace_timeline.py --supersede pbakaus/impeccable --apply` immediately.",
+      "supersedeDryRunLog": [
+        "  2026-09-04T00:00:01Z  demote  5★→4★  (superseded by reviewed --supersede; removing, paired with registry event 2026-09-09T20:14:43Z  demote  5★→4★)",
+        "  2026-09-09T20:14:43Z  demote  5★→4★  (from registry node)"
+      ],
+      "defaultDryRunLog": [
+        "  supersession candidate (needs review): 2026-09-04T00:00:01Z  demote  5★→4★  <->  registry event 2026-09-09T20:14:43Z  demote  5★→4★; kept. Re-run with --supersede pbakaus/impeccable to remove."
+      ],
+      "pairs": [
+        {
+          "pairIndex": 1,
+          "placeholder": {
+            "timestamp": "2026-09-04T00:00:01Z",
+            "action": "demote",
+            "previousValue": "5★",
+            "newValue": "4★",
+            "details": "Reconciled to current registry level 4★ (registry-side recalibration; no source event recorded).",
+            "skillId": "pbakaus/impeccable"
+          },
+          "registryEvent": {
+            "timestamp": "2026-09-09T20:14:43Z",
+            "action": "demote",
+            "previousValue": "5★",
+            "newValue": "4★",
+            "details": "Calibrated level from 5★ to 4★"
+          },
+          "registryEventAlreadyOnTree": false,
+          "chronologicalDeltaSeconds": 504882,
+          "chronologicalOrder": "placeholder_before_registry",
+          "placeholderCommit": {
+            "sha": "4c7388ba8",
+            "date": "2026-09-05T02:35:17+08:00",
+            "subject": "fix(build): clamp rank to TM grade ceiling and ingest Grade S evidence (#1729)"
+          },
+          "registryEventCommit": {
+            "sha": "c2b5b2a16",
+            "date": "2026-09-10T04:17:22+08:00",
+            "subject": "chore: recalibrate stale named skill ranks (#1770)"
+          },
+          "chronologicalAmbiguity": false,
+          "ambiguityNote": "Placeholder (2026-09-04T00:00:01Z) precedes registry event (2026-09-09T20:14:43Z) by ~5.84 days because #1729 clamped named-skills.json to Grade-A ceiling (4★) before #1770 calibrated the .md file.",
+          "pairRecommendation": "supersede",
+          "rationale": "Exact same 5★->4★ demotion following 2026-09-02T15:11:43Z (4★->5★). Safe to supersede placeholder with 2026-09-09T20:14:43Z."
+        }
+      ],
+      "treeUnlockedEntry": {
+        "skillId": "pbakaus/impeccable",
+        "level": "4★",
+        "unlockedAt": "2026-05-14T00:00:00Z",
+        "unlockedIn": "pbakaus/gaia-skill-tree",
+        "combinedFrom": [],
+        "levelHistory": [
+          {
+            "level": "4★",
+            "achievedAt": "2026-05-14T00:00:00Z",
+            "source": "promotion"
+          },
+          {
+            "level": "5★",
+            "achievedAt": "2026-09-02T15:11:43Z",
+            "source": "promotion"
+          },
+          {
+            "level": "4★",
+            "achievedAt": "2026-09-04T00:00:01Z",
+            "source": "demote"
+          }
+        ]
+      },
+      "treeTimelineEntries": [
+        {
+          "timestamp": "2026-05-14T00:00:00Z",
+          "action": "register",
+          "skillId": "pbakaus/impeccable",
+          "details": "Registered named skill pbakaus/impeccable",
+          "previousValue": null,
+          "newValue": "4★"
+        },
+        {
+          "timestamp": "2026-09-02T15:11:43Z",
+          "action": "rank_up",
+          "previousValue": "4★",
+          "newValue": "5★",
+          "details": "Calibrated level from 4★ to 5★",
+          "skillId": "pbakaus/impeccable"
+        },
+        {
+          "timestamp": "2026-09-04T00:00:01Z",
+          "action": "demote",
+          "previousValue": "5★",
+          "newValue": "4★",
+          "details": "Reconciled to current registry level 4★ (registry-side recalibration; no source event recorded).",
+          "skillId": "pbakaus/impeccable"
+        }
+      ],
+      "registryParsedLevelEvents": [
+        {
+          "timestamp": "2026-09-02T15:11:43Z",
+          "action": "rank_up",
+          "previousValue": "4★",
+          "newValue": "5★",
+          "details": "Calibrated level from 4★ to 5★"
+        },
+        {
+          "timestamp": "2026-09-09T20:14:43Z",
+          "action": "demote",
+          "previousValue": "5★",
+          "newValue": "4★",
+          "details": "Calibrated level from 5★ to 4★"
+        }
+      ],
+      "registryRawTimelineYaml": "- timestamp: '2026-06-02T01:42:59Z'\n  action: rank_up\n  contributor: unknown\n  details: Origin status set to true.\n- timestamp: '2026-06-14T12:32:50Z'\n  action: evidence_graded\n  contributor: unknown\n  details: 'Re-graded evidence from https://github.com/pbakaus/impeccable as B (trustNumber:\n    70.0)'\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-18T11:27:19Z'\n  details: TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)\n- timestamp: '2026-06-19T09:20:18Z'\n  action: evidence_added\n  contributor: unknown\n  details: 'Added evidence from https://github.com/pbakaus/impeccable (type: github-stars-own)'\n- timestamp: '2026-06-19T09:23:05Z'\n  action: evidence_added\n  contributor: unknown\n  details: 'Added evidence from https://arxiv.org/abs/2411.01606 (type: arxiv)'\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T09:29:08Z'\n  details: TM 0.0 -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T09:34:47Z'\n  details: TM 0.0 -> 41.8, grade ungraded -> C (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T10:36:26Z'\n  details: TM 41.8 -> 77.8, grade C -> B (direct edit -- CLI gap)\n- timestamp: '2026-06-19T10:46:29Z'\n  action: evidence_added\n  contributor: unknown\n  details: 'Added evidence from https://www.youtube.com/watch?v=k5f2uP33u5g (type:\n    social-signal)'\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T10:52:25Z'\n  details: TM 77.8 -> 77.8, grade B -> B (direct edit -- CLI gap)\n- timestamp: '2026-06-19T12:52:15Z'\n  action: evidence_added\n  contributor: unknown\n  details: 'Added evidence from https://github.com/pbakaus/impeccable/issues/268 (type:\n    peer-review)'\n- timestamp: '2026-06-19T12:52:32Z'\n  action: evidence_added\n  contributor: unknown\n  details: 'Added evidence from https://github.com/pbakaus/impeccable/issues/183 (type:\n    peer-review)'\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T12:53:51Z'\n  details: TM 77.8 -> 122.8, grade B -> A (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T13:19:38Z'\n  details: TM 0.0 -> 122.8, grade ungraded -> A (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T13:26:43Z'\n  details: TM 0.0 -> 122.8, grade ungraded -> A (direct edit -- CLI gap)\n- timestamp: '2026-07-16T08:36:44Z'\n  action: type_change\n  contributor: mbtiongson1\n  details: 'Generic parent ''ux-audit'' type: basic (unchanged; Yggdrasil II taxonomy\n    migration #997)'\n  metaEpoch: yggdrasil-ii\n  migrationBatch: yggdrasil-ii@2026-07-16\n- timestamp: '2026-07-20T18:16:45Z'\n  action: type_change\n  contributor: mbtiongson1\n  details: 'Generic parent ''ux-audit'' type: basic (unchanged; Yggdrasil II taxonomy\n    migration #997)'\n  metaEpoch: yggdrasil-ii\n  migrationBatch: yggdrasil-ii@2026-07-20\n- timestamp: '2026-08-29T17:15:57Z'\n  action: recalibrate_trust_magnitude\n  contributor: mbtiongson1\n  details: 'TM 122.8 -> 298.62, grade A -> S (gaia dev calibrate-trust-magnitude;\n    Issue #1600)'\n- timestamp: '2026-09-02T15:11:43Z'\n  action: rank_up\n  contributor: unknown\n  details: Calibrated level from 4★ to 5★\n- timestamp: '2026-09-09T20:14:43Z'\n  action: demote\n  contributor: mbtiongson1\n  details: Calibrated level from 5★ to 4★\n- timestamp: '2026-10-24T04:37:56Z'\n  action: recalibrate_trust_magnitude\n  contributor: mbtiongson1\n  details: 'TM 169.34 -> 171.27, grade A -> A (gaia dev calibrate-trust-magnitude;\n    Issue #1600)'"
+    },
+    {
+      "skillId": "ruvnet/dual-mode",
+      "owner": "ruvnet",
+      "registryPath": "/Users/marcotiongson/nov-wt/meta/registry/named/ruvnet/dual-mode.md",
+      "treePath": "skill-trees/ruvnet/skill-tree.json",
+      "currentRegistryLevel": "2★",
+      "registryFrontmatter": {
+        "level": "2★",
+        "updatedAt": "2026-09-10",
+        "trustMagnitude": 36.0,
+        "overallTrustGrade": "C"
+      },
+      "currentTreeLevel": "2★",
+      "pairCount": 3,
+      "skillRecommendation": "keep_mixed_granularity_conflict",
+      "safeToRunCliSupersedeNow": false,
+      "skillRecommendationNote": "Mixed occurrences across 3 pairs, while `--supersede` acts at skill granularity only (removing all 3 placeholders). Pairs 1 & 2 are false guard matches against registry events already on the tree (2026-09-02T15:11:44Z and 2026-06-20T06:31:36Z, the latter a month BEFORE the 2026-07-20 placeholder); only Pair 3 (2026-09-02T15:11:45Z -> 2026-09-09T20:31:19Z) is a true supersession. Hold `--supersede ruvnet/dual-mode --apply` until supersessionPairs() rejects already-present/out-of-order matches (or human explicitly approves pruning [2]+[3]).",
+      "supersedeDryRunLog": [
+        "  2026-07-16T00:00:01Z  demote  4★→3★  (superseded by reviewed --supersede; removing, paired with registry event 2026-09-02T15:11:44Z  demote  4★→3★)",
+        "  2026-07-20T00:00:01Z  rank_up 3★→4★  (superseded by reviewed --supersede; removing, paired with registry event 2026-06-20T06:31:36Z  rank_up 3★→4★)",
+        "  2026-09-02T15:11:45Z  demote  3★→2★  (superseded by reviewed --supersede; removing, paired with registry event 2026-09-09T20:31:19Z  demote  3★→2★)",
+        "  2026-09-09T20:31:19Z  demote  3★→2★  (from registry node)"
+      ],
+      "defaultDryRunLog": [
+        "  supersession candidate (needs review): 2026-07-16T00:00:01Z  demote  4★→3★  <->  registry event 2026-09-02T15:11:44Z  demote  4★→3★; kept. Re-run with --supersede ruvnet/dual-mode to remove.",
+        "  supersession candidate (needs review): 2026-07-20T00:00:01Z  rank_up 3★→4★  <->  registry event 2026-06-20T06:31:36Z  rank_up 3★→4★; kept. Re-run with --supersede ruvnet/dual-mode to remove.",
+        "  supersession candidate (needs review): 2026-09-02T15:11:45Z  demote  3★→2★  <->  registry event 2026-09-09T20:31:19Z  demote  3★→2★; kept. Re-run with --supersede ruvnet/dual-mode to remove."
+      ],
+      "pairs": [
+        {
+          "pairIndex": 1,
+          "placeholder": {
+            "timestamp": "2026-07-16T00:00:01Z",
+            "action": "demote",
+            "previousValue": "4★",
+            "newValue": "3★",
+            "details": "Reconciled to current registry level 3★ (registry-side recalibration; no source event recorded).",
+            "skillId": "ruvnet/dual-mode"
+          },
+          "registryEvent": {
+            "timestamp": "2026-09-02T15:11:44Z",
+            "action": "demote",
+            "previousValue": "4★",
+            "newValue": "3★",
+            "details": "Calibrated level from 4★ to 3★"
+          },
+          "registryEventAlreadyOnTree": true,
+          "chronologicalDeltaSeconds": 4201903,
+          "chronologicalOrder": "placeholder_before_registry",
+          "placeholderCommit": {
+            "sha": "5d82bd65f",
+            "date": "2026-07-16T20:03:38+08:00",
+            "subject": "fix: backfill user-tree timelines for Yggdrasil II demotions (trace_timeline --all)"
+          },
+          "registryEventCommit": {
+            "sha": "01d4ed268",
+            "date": "2026-09-03T12:52:25+08:00",
+            "subject": "Hall of Heroes: Fusion Score badge + Trust Magnitude recalibration (66 skills) (#1693)"
+          },
+          "chronologicalAmbiguity": true,
+          "ambiguityNote": "FALSE PAIRING across distinct historical epochs (+48.63 days). Placeholder 2026-07-16T00:00:01Z recorded the July 16 Yggdrasil II Phase B demotion (fea6fd1d2, 2026-07-16T08:36:44Z, later erased from dual-mode.md when 55d640500 reverted the buggy Ygg2 run on 2026-07-21). Paired registry event 2026-09-02T15:11:44Z is the September Yggdrasil III demotion (#1693) and is ALREADY present on skill-tree.json as entry [4]. supersessionPairs() only matched them because dropping all placeholders and excluding `d` from `others` hid [4] from the slot check.",
+          "pairRecommendation": "keep",
+          "rationale": "Do NOT supersede under this false pairing. The paired registry event 2026-09-02T15:11:44Z is already on the tree and belongs to a different event 7 weeks later. If the July 16-20 Yggdrasil II oscillation ([2] and [3]) is ever pruned, that must be an explicit historical-cleanup decision rather than a false match to 2026-09-02."
+        },
+        {
+          "pairIndex": 2,
+          "placeholder": {
+            "timestamp": "2026-07-20T00:00:01Z",
+            "action": "rank_up",
+            "previousValue": "3★",
+            "newValue": "4★",
+            "details": "Reconciled to current registry level 4★ (registry-side recalibration; no source event recorded).",
+            "skillId": "ruvnet/dual-mode"
+          },
+          "registryEvent": {
+            "timestamp": "2026-06-20T06:31:36Z",
+            "action": "rank_up",
+            "previousValue": "3★",
+            "newValue": "4★",
+            "details": "Level updated from 3★ to 4★ per G7 final rankings calibration."
+          },
+          "registryEventAlreadyOnTree": true,
+          "chronologicalDeltaSeconds": -2568505,
+          "chronologicalOrder": "registry_before_placeholder",
+          "placeholderCommit": {
+            "sha": "55d640500",
+            "date": "2026-07-21T02:18:34+08:00",
+            "subject": "fix(ygg2): fix and re-run taxonomy recalibration for 8 target suites"
+          },
+          "registryEventCommit": {
+            "sha": "35b578501",
+            "date": "2026-06-20T14:37:36+08:00",
+            "subject": "docs: update Path B ultimate levels, filter Hall of Heroes, and reclassify Hive Mind Coordination to extra"
+          },
+          "chronologicalAmbiguity": true,
+          "ambiguityNote": "INVERTED CHRONOLOGY / FALSE PAIRING (-29.73 days; registry event is a month EARLIER!). Placeholder 2026-07-20T00:00:01Z was synthesized on 2026-07-21 (55d640500) to restore 3★->4★ after 55d640500 reversed the July 16 Yggdrasil II demotion and removed the July 16 demote from dual-mode.md. Paired registry event 2026-06-20T06:31:36Z is the June 20 G7 calibration (35b578501) and is ALREADY present on skill-tree.json as entry [1].",
+          "pairRecommendation": "keep",
+          "rationale": "Do NOT supersede under this false pairing. `supersessionPairs()` allowed a June 20 event to match a July 20 placeholder because excluding `d` (2026-06-20) and dropping placeholders [2]/[3] left the slot [2026-05-19, 2026-09-02] wide open."
+        },
+        {
+          "pairIndex": 3,
+          "placeholder": {
+            "timestamp": "2026-09-02T15:11:45Z",
+            "action": "demote",
+            "previousValue": "3★",
+            "newValue": "2★",
+            "details": "Reconciled to current registry level 2★ (registry-side recalibration; no source event recorded).",
+            "skillId": "ruvnet/dual-mode"
+          },
+          "registryEvent": {
+            "timestamp": "2026-09-09T20:31:19Z",
+            "action": "demote",
+            "previousValue": "3★",
+            "newValue": "2★",
+            "details": "Calibrated level from 3★ to 2★"
+          },
+          "registryEventAlreadyOnTree": false,
+          "chronologicalDeltaSeconds": 623974,
+          "chronologicalOrder": "placeholder_before_registry",
+          "placeholderCommit": {
+            "sha": "4c7388ba8",
+            "date": "2026-09-05T02:35:17+08:00",
+            "subject": "fix(build): clamp rank to TM grade ceiling and ingest Grade S evidence (#1729)"
+          },
+          "registryEventCommit": {
+            "sha": "1abaee8a5",
+            "date": "2026-09-10T04:32:28+08:00",
+            "subject": "chore: apply steward calibration backlog"
+          },
+          "chronologicalAmbiguity": false,
+          "ambiguityNote": "Placeholder (2026-09-02T15:11:45Z, computed via _after('2026-09-02T15:11:44Z')) precedes registry event (2026-09-09T20:31:19Z) by ~7.22 days because #1729 clamped named-skills.json to Grade-C ceiling (2★) before 1abaee8a5 calibrated the .md file.",
+          "pairRecommendation": "supersede",
+          "rationale": "This single pair IS genuinely the same 3★->2★ transition. HOWEVER, because `trace_timeline.py --supersede ruvnet/dual-mode --apply` acts at skill granularity and removes all 3 guard-approved pairs ([2], [3], [5]) together, running `--supersede ruvnet/dual-mode --apply` right now would also delete [2] and [3] under their false pairings."
+        }
+      ],
+      "treeUnlockedEntry": {
+        "skillId": "ruvnet/dual-mode",
+        "level": "2★",
+        "unlockedAt": "2026-05-19T00:00:00Z",
+        "unlockedIn": "ruvnet/gaia-skill-tree",
+        "combinedFrom": [],
+        "levelHistory": [
+          {
+            "level": "3★",
+            "achievedAt": "2026-05-19T00:00:00Z",
+            "source": "promotion"
+          },
+          {
+            "level": "4★",
+            "achievedAt": "2026-06-20T06:31:36Z",
+            "source": "promotion"
+          },
+          {
+            "level": "3★",
+            "achievedAt": "2026-07-16T00:00:01Z",
+            "source": "demote"
+          },
+          {
+            "level": "4★",
+            "achievedAt": "2026-07-20T00:00:01Z",
+            "source": "promotion"
+          },
+          {
+            "level": "3★",
+            "achievedAt": "2026-09-02T15:11:44Z",
+            "source": "demote"
+          },
+          {
+            "level": "2★",
+            "achievedAt": "2026-09-02T15:11:45Z",
+            "source": "demote"
+          }
+        ]
+      },
+      "treeTimelineEntries": [
+        {
+          "timestamp": "2026-05-19T00:00:00Z",
+          "action": "register",
+          "skillId": "ruvnet/dual-mode",
+          "details": "Registered named skill ruvnet/dual-mode",
+          "previousValue": null,
+          "newValue": "3★"
+        },
+        {
+          "timestamp": "2026-06-20T06:31:36Z",
+          "action": "rank_up",
+          "previousValue": "3★",
+          "newValue": "4★",
+          "details": "Level updated from 3★ to 4★ per G7 final rankings calibration.",
+          "skillId": "ruvnet/dual-mode"
+        },
+        {
+          "timestamp": "2026-07-16T00:00:01Z",
+          "action": "demote",
+          "previousValue": "4★",
+          "newValue": "3★",
+          "details": "Reconciled to current registry level 3★ (registry-side recalibration; no source event recorded).",
+          "skillId": "ruvnet/dual-mode"
+        },
+        {
+          "timestamp": "2026-07-20T00:00:01Z",
+          "action": "rank_up",
+          "previousValue": "3★",
+          "newValue": "4★",
+          "details": "Reconciled to current registry level 4★ (registry-side recalibration; no source event recorded).",
+          "skillId": "ruvnet/dual-mode"
+        },
+        {
+          "timestamp": "2026-09-02T15:11:44Z",
+          "action": "demote",
+          "previousValue": "4★",
+          "newValue": "3★",
+          "details": "Calibrated level from 4★ to 3★",
+          "skillId": "ruvnet/dual-mode"
+        },
+        {
+          "timestamp": "2026-09-02T15:11:45Z",
+          "action": "demote",
+          "previousValue": "3★",
+          "newValue": "2★",
+          "details": "Reconciled to current registry level 2★ (registry-side recalibration; no source event recorded).",
+          "skillId": "ruvnet/dual-mode"
+        }
+      ],
+      "registryParsedLevelEvents": [
+        {
+          "timestamp": "2026-06-20T06:31:36Z",
+          "action": "rank_up",
+          "previousValue": "3★",
+          "newValue": "4★",
+          "details": "Level updated from 3★ to 4★ per G7 final rankings calibration."
+        },
+        {
+          "timestamp": "2026-09-02T15:11:44Z",
+          "action": "demote",
+          "previousValue": "4★",
+          "newValue": "3★",
+          "details": "Calibrated level from 4★ to 3★"
+        },
+        {
+          "timestamp": "2026-09-09T20:31:19Z",
+          "action": "demote",
+          "previousValue": "3★",
+          "newValue": "2★",
+          "details": "Calibrated level from 3★ to 2★"
+        }
+      ],
+      "registryRawTimelineYaml": "- timestamp: '2026-06-14T12:32:53Z'\n  action: evidence_graded\n  contributor: unknown\n  details: 'Re-graded evidence from https://github.com/ruvnet/ruflo as B (trustNumber:\n    70.0)'\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-18T11:27:20Z'\n  details: TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T11:52:12Z'\n  details: TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T13:19:38Z'\n  details: TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T13:26:43Z'\n  details: TM 0.0 -> 126.0, grade ungraded -> A (direct edit -- CLI gap)\n- timestamp: '2026-06-20T06:31:36Z'\n  action: rank_up\n  contributor: mbtiongson1\n  details: Level updated from 3★ to 4★ per G7 final rankings calibration.\n- timestamp: '2026-07-08T19:56:47Z'\n  action: upstream_synced\n  contributor: github-actions[bot]\n  previousValue: null\n  newValue: v3.25.5\n  details: first-run baseline\n- timestamp: '2026-07-20T18:16:45Z'\n  action: type_change\n  contributor: mbtiongson1\n  details: 'Generic parent ''dual-mode'' type: extra/ultimate → fusion (Yggdrasil\n    II taxonomy migration #997)'\n  metaEpoch: yggdrasil-ii\n  migrationBatch: yggdrasil-ii@2026-07-20\n- timestamp: '2026-08-29T17:15:58Z'\n  action: recalibrate_trust_magnitude\n  contributor: mbtiongson1\n  details: 'TM 126.0 -> 36.0, grade A -> C (gaia dev calibrate-trust-magnitude; Issue\n    #1600)'\n- timestamp: '2026-09-02T15:11:44Z'\n  action: demote\n  contributor: unknown\n  details: Calibrated level from 4★ to 3★\n- timestamp: '2026-09-09T20:31:19Z'\n  action: demote\n  contributor: mbtiongson1\n  details: Calibrated level from 3★ to 2★\n- timestamp: '2026-09-12T09:52:03Z'\n  action: upstream_synced\n  contributor: mbtiongson1\n  previousValue: v3.25.5\n  newValue: v3.41.2\n  details: synced from https://github.com/ruvnet/ruflo/releases/tag/v3.41.2\n- timestamp: '2026-10-27T21:38:57Z'\n  action: upstream_synced\n  contributor: mbtiongson1\n  previousValue: v3.41.2\n  newValue: v3.63.5\n  details: synced from https://github.com/ruvnet/ruflo/releases/tag/v3.63.5\n- timestamp: '2026-11-02T22:17:20Z'\n  action: upstream_synced\n  contributor: mbtiongson1\n  previousValue: v3.63.5\n  newValue: v3.67.0\n  details: synced from https://github.com/ruvnet/ruflo/releases/tag/v3.67.0"
+    },
+    {
+      "skillId": "ruvnet/flow-nexus",
+      "owner": "ruvnet",
+      "registryPath": "/Users/marcotiongson/nov-wt/meta/registry/named/ruvnet/flow-nexus.md",
+      "treePath": "skill-trees/ruvnet/skill-tree.json",
+      "currentRegistryLevel": "2★",
+      "registryFrontmatter": {
+        "level": "2★",
+        "updatedAt": "2026-09-10",
+        "trustMagnitude": 36.0,
+        "overallTrustGrade": "C"
+      },
+      "currentTreeLevel": "2★",
+      "pairCount": 1,
+      "skillRecommendation": "supersede",
+      "safeToRunCliSupersedeNow": true,
+      "skillRecommendationNote": "Safe to run `python3 scripts/trace_timeline.py --supersede ruvnet/flow-nexus --apply` immediately.",
+      "supersedeDryRunLog": [
+        "  2026-08-30T00:00:01Z  demote  3★→2★  (superseded by reviewed --supersede; removing, paired with registry event 2026-09-09T20:31:20Z  demote  3★→2★)",
+        "  2026-09-09T20:31:20Z  demote  3★→2★  (from registry node)"
+      ],
+      "defaultDryRunLog": [
+        "  supersession candidate (needs review): 2026-08-30T00:00:01Z  demote  3★→2★  <->  registry event 2026-09-09T20:31:20Z  demote  3★→2★; kept. Re-run with --supersede ruvnet/flow-nexus to remove."
+      ],
+      "pairs": [
+        {
+          "pairIndex": 1,
+          "placeholder": {
+            "timestamp": "2026-08-30T00:00:01Z",
+            "action": "demote",
+            "previousValue": "3★",
+            "newValue": "2★",
+            "details": "Reconciled to current registry level 2★ (registry-side recalibration; no source event recorded).",
+            "skillId": "ruvnet/flow-nexus"
+          },
+          "registryEvent": {
+            "timestamp": "2026-09-09T20:31:20Z",
+            "action": "demote",
+            "previousValue": "3★",
+            "newValue": "2★",
+            "details": "Calibrated level from 3★ to 2★"
+          },
+          "registryEventAlreadyOnTree": false,
+          "chronologicalDeltaSeconds": 937879,
+          "chronologicalOrder": "placeholder_before_registry",
+          "placeholderCommit": {
+            "sha": "4c7388ba8",
+            "date": "2026-09-05T02:35:17+08:00",
+            "subject": "fix(build): clamp rank to TM grade ceiling and ingest Grade S evidence (#1729)"
+          },
+          "registryEventCommit": {
+            "sha": "1abaee8a5",
+            "date": "2026-09-10T04:32:28+08:00",
+            "subject": "chore: apply steward calibration backlog"
+          },
+          "chronologicalAmbiguity": false,
+          "ambiguityNote": "Placeholder (2026-08-30T00:00:01Z, derived via _after(updatedAt='2026-08-30')) precedes registry event (2026-09-09T20:31:20Z) by ~10.85 days because #1729 clamped named-skills.json to Grade-C ceiling (2★) before 1abaee8a5 calibrated the .md file.",
+          "pairRecommendation": "supersede",
+          "rationale": "Exact same Grade-C 3★->2★ demotion following 2026-06-20T06:31:36Z (4★->3★). Safe to supersede placeholder with 2026-09-09T20:31:20Z."
+        }
+      ],
+      "treeUnlockedEntry": {
+        "skillId": "ruvnet/flow-nexus",
+        "level": "2★",
+        "unlockedAt": "2026-05-19T00:00:00Z",
+        "unlockedIn": "ruvnet/gaia-skill-tree",
+        "combinedFrom": [],
+        "levelHistory": [
+          {
+            "level": "4★",
+            "achievedAt": "2026-05-19T00:00:00Z",
+            "source": "promotion"
+          },
+          {
+            "level": "3★",
+            "achievedAt": "2026-06-20T06:31:36Z",
+            "source": "demote"
+          },
+          {
+            "level": "2★",
+            "achievedAt": "2026-08-30T00:00:01Z",
+            "source": "demote"
+          }
+        ]
+      },
+      "treeTimelineEntries": [
+        {
+          "timestamp": "2026-05-19T00:00:00Z",
+          "action": "register",
+          "skillId": "ruvnet/flow-nexus",
+          "details": "Registered named skill ruvnet/flow-nexus",
+          "previousValue": null,
+          "newValue": "4★"
+        },
+        {
+          "timestamp": "2026-06-20T06:31:36Z",
+          "action": "demote",
+          "previousValue": "4★",
+          "newValue": "3★",
+          "details": "Level updated from 4★ to 3★ per G7 final rankings calibration.",
+          "skillId": "ruvnet/flow-nexus"
+        },
+        {
+          "timestamp": "2026-08-30T00:00:01Z",
+          "action": "demote",
+          "previousValue": "3★",
+          "newValue": "2★",
+          "details": "Reconciled to current registry level 2★ (registry-side recalibration; no source event recorded).",
+          "skillId": "ruvnet/flow-nexus"
+        }
+      ],
+      "registryParsedLevelEvents": [
+        {
+          "timestamp": "2026-06-20T06:31:36Z",
+          "action": "demote",
+          "previousValue": "4★",
+          "newValue": "3★",
+          "details": "Level updated from 4★ to 3★ per G7 final rankings calibration."
+        },
+        {
+          "timestamp": "2026-09-09T20:31:20Z",
+          "action": "demote",
+          "previousValue": "3★",
+          "newValue": "2★",
+          "details": "Calibrated level from 3★ to 2★"
+        }
+      ],
+      "registryRawTimelineYaml": "- timestamp: '2026-06-14T12:32:55Z'\n  action: evidence_graded\n  contributor: unknown\n  details: 'Re-graded evidence from https://github.com/ruvnet/ruflo as B (trustNumber:\n    70.0)'\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-18T11:27:20Z'\n  details: TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T11:52:12Z'\n  details: TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T13:19:38Z'\n  details: TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T13:26:44Z'\n  details: TM 0.0 -> 96.0, grade ungraded -> B (direct edit -- CLI gap)\n- timestamp: '2026-06-20T06:31:36Z'\n  action: demote\n  contributor: mbtiongson1\n  details: Level updated from 4★ to 3★ per G7 final rankings calibration.\n- timestamp: '2026-07-08T19:57:06Z'\n  action: upstream_synced\n  contributor: github-actions[bot]\n  previousValue: null\n  newValue: v3.25.5\n  details: first-run baseline\n- timestamp: '2026-08-29T17:15:58Z'\n  action: recalibrate_trust_magnitude\n  contributor: mbtiongson1\n  details: 'TM 96.0 -> 36.0, grade B -> C (gaia dev calibrate-trust-magnitude; Issue\n    #1600)'\n- timestamp: '2026-09-09T20:31:20Z'\n  action: demote\n  contributor: mbtiongson1\n  details: Calibrated level from 3★ to 2★\n- timestamp: '2026-09-12T09:52:07Z'\n  action: upstream_synced\n  contributor: mbtiongson1\n  previousValue: v3.25.5\n  newValue: v3.41.2\n  details: synced from https://github.com/ruvnet/ruflo/releases/tag/v3.41.2\n- timestamp: '2026-10-27T21:38:58Z'\n  action: upstream_synced\n  contributor: mbtiongson1\n  previousValue: v3.41.2\n  newValue: v3.63.5\n  details: synced from https://github.com/ruvnet/ruflo/releases/tag/v3.63.5\n- timestamp: '2026-11-02T22:17:23Z'\n  action: upstream_synced\n  contributor: mbtiongson1\n  previousValue: v3.63.5\n  newValue: v3.67.0\n  details: synced from https://github.com/ruvnet/ruflo/releases/tag/v3.67.0"
+    },
+    {
+      "skillId": "ruvnet/github-suite",
+      "owner": "ruvnet",
+      "registryPath": "/Users/marcotiongson/nov-wt/meta/registry/named/ruvnet/github-suite.md",
+      "treePath": "skill-trees/ruvnet/skill-tree.json",
+      "currentRegistryLevel": "2★",
+      "registryFrontmatter": {
+        "level": "2★",
+        "updatedAt": "2026-09-10",
+        "trustMagnitude": 36.0,
+        "overallTrustGrade": "C"
+      },
+      "currentTreeLevel": "2★",
+      "pairCount": 1,
+      "skillRecommendation": "supersede",
+      "safeToRunCliSupersedeNow": true,
+      "skillRecommendationNote": "Safe to run `python3 scripts/trace_timeline.py --supersede ruvnet/github-suite --apply` immediately.",
+      "supersedeDryRunLog": [
+        "  2026-08-30T00:00:01Z  demote  3★→2★  (superseded by reviewed --supersede; removing, paired with registry event 2026-09-09T20:31:20Z  demote  3★→2★)",
+        "  2026-09-09T20:31:20Z  demote  3★→2★  (from registry node)"
+      ],
+      "defaultDryRunLog": [
+        "  supersession candidate (needs review): 2026-08-30T00:00:01Z  demote  3★→2★  <->  registry event 2026-09-09T20:31:20Z  demote  3★→2★; kept. Re-run with --supersede ruvnet/github-suite to remove."
+      ],
+      "pairs": [
+        {
+          "pairIndex": 1,
+          "placeholder": {
+            "timestamp": "2026-08-30T00:00:01Z",
+            "action": "demote",
+            "previousValue": "3★",
+            "newValue": "2★",
+            "details": "Reconciled to current registry level 2★ (registry-side recalibration; no source event recorded).",
+            "skillId": "ruvnet/github-suite"
+          },
+          "registryEvent": {
+            "timestamp": "2026-09-09T20:31:20Z",
+            "action": "demote",
+            "previousValue": "3★",
+            "newValue": "2★",
+            "details": "Calibrated level from 3★ to 2★"
+          },
+          "registryEventAlreadyOnTree": false,
+          "chronologicalDeltaSeconds": 937879,
+          "chronologicalOrder": "placeholder_before_registry",
+          "placeholderCommit": {
+            "sha": "4c7388ba8",
+            "date": "2026-09-05T02:35:17+08:00",
+            "subject": "fix(build): clamp rank to TM grade ceiling and ingest Grade S evidence (#1729)"
+          },
+          "registryEventCommit": {
+            "sha": "1abaee8a5",
+            "date": "2026-09-10T04:32:28+08:00",
+            "subject": "chore: apply steward calibration backlog"
+          },
+          "chronologicalAmbiguity": false,
+          "ambiguityNote": "Placeholder (2026-08-30T00:00:01Z, derived via _after(updatedAt='2026-08-30')) precedes registry event (2026-09-09T20:31:20Z) by ~10.85 days because #1729 clamped named-skills.json to Grade-C ceiling (2★) before 1abaee8a5 calibrated the .md file.",
+          "pairRecommendation": "supersede",
+          "rationale": "Exact same Grade-C 3★->2★ demotion following 2026-06-20T06:31:36Z (4★->3★). Safe to supersede placeholder with 2026-09-09T20:31:20Z."
+        }
+      ],
+      "treeUnlockedEntry": {
+        "skillId": "ruvnet/github-suite",
+        "level": "2★",
+        "unlockedAt": "2026-05-19T00:00:00Z",
+        "unlockedIn": "ruvnet/gaia-skill-tree",
+        "combinedFrom": [],
+        "levelHistory": [
+          {
+            "level": "4★",
+            "achievedAt": "2026-05-19T00:00:00Z",
+            "source": "promotion"
+          },
+          {
+            "level": "3★",
+            "achievedAt": "2026-06-20T06:31:36Z",
+            "source": "demote"
+          },
+          {
+            "level": "2★",
+            "achievedAt": "2026-08-30T00:00:01Z",
+            "source": "demote"
+          }
+        ]
+      },
+      "treeTimelineEntries": [
+        {
+          "timestamp": "2026-05-19T00:00:00Z",
+          "action": "register",
+          "skillId": "ruvnet/github-suite",
+          "details": "Registered named skill ruvnet/github-suite",
+          "previousValue": null,
+          "newValue": "4★"
+        },
+        {
+          "timestamp": "2026-06-20T06:31:36Z",
+          "action": "demote",
+          "previousValue": "4★",
+          "newValue": "3★",
+          "details": "Level updated from 4★ to 3★ per G7 final rankings calibration.",
+          "skillId": "ruvnet/github-suite"
+        },
+        {
+          "timestamp": "2026-08-30T00:00:01Z",
+          "action": "demote",
+          "previousValue": "3★",
+          "newValue": "2★",
+          "details": "Reconciled to current registry level 2★ (registry-side recalibration; no source event recorded).",
+          "skillId": "ruvnet/github-suite"
+        }
+      ],
+      "registryParsedLevelEvents": [
+        {
+          "timestamp": "2026-06-20T06:31:36Z",
+          "action": "demote",
+          "previousValue": "4★",
+          "newValue": "3★",
+          "details": "Level updated from 4★ to 3★ per G7 final rankings calibration."
+        },
+        {
+          "timestamp": "2026-09-09T20:31:20Z",
+          "action": "demote",
+          "previousValue": "3★",
+          "newValue": "2★",
+          "details": "Calibrated level from 3★ to 2★"
+        }
+      ],
+      "registryRawTimelineYaml": "- timestamp: '2026-06-14T12:32:56Z'\n  action: evidence_graded\n  contributor: unknown\n  details: 'Re-graded evidence from https://github.com/ruvnet/ruflo as B (trustNumber:\n    70.0)'\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-18T11:27:20Z'\n  details: TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T11:52:12Z'\n  details: TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T13:19:39Z'\n  details: TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T13:26:44Z'\n  details: TM 0.0 -> 66.0, grade ungraded -> B (direct edit -- CLI gap)\n- timestamp: '2026-06-20T06:31:36Z'\n  action: demote\n  contributor: mbtiongson1\n  details: Level updated from 4★ to 3★ per G7 final rankings calibration.\n- timestamp: '2026-07-08T19:57:13Z'\n  action: upstream_synced\n  contributor: github-actions[bot]\n  previousValue: null\n  newValue: v3.25.5\n  details: first-run baseline\n- timestamp: '2026-08-29T17:15:59Z'\n  action: recalibrate_trust_magnitude\n  contributor: mbtiongson1\n  details: 'TM 66.0 -> 36.0, grade B -> C (gaia dev calibrate-trust-magnitude; Issue\n    #1600)'\n- timestamp: '2026-09-09T20:31:20Z'\n  action: demote\n  contributor: mbtiongson1\n  details: Calibrated level from 3★ to 2★\n- timestamp: '2026-09-12T09:52:10Z'\n  action: upstream_synced\n  contributor: mbtiongson1\n  previousValue: v3.25.5\n  newValue: v3.41.2\n  details: synced from https://github.com/ruvnet/ruflo/releases/tag/v3.41.2\n- timestamp: '2026-10-27T21:38:59Z'\n  action: upstream_synced\n  contributor: mbtiongson1\n  previousValue: v3.41.2\n  newValue: v3.63.5\n  details: synced from https://github.com/ruvnet/ruflo/releases/tag/v3.63.5\n- timestamp: '2026-11-02T22:17:26Z'\n  action: upstream_synced\n  contributor: mbtiongson1\n  previousValue: v3.63.5\n  newValue: v3.67.0\n  details: synced from https://github.com/ruvnet/ruflo/releases/tag/v3.67.0"
+    },
+    {
+      "skillId": "ruvnet/ruflo",
+      "owner": "ruvnet",
+      "registryPath": "/Users/marcotiongson/nov-wt/meta/registry/named/ruvnet/ruflo.md",
+      "treePath": "skill-trees/ruvnet/skill-tree.json",
+      "currentRegistryLevel": "4★",
+      "registryFrontmatter": {
+        "level": "4★",
+        "updatedAt": "2026-10-24",
+        "trustMagnitude": 175.34,
+        "overallTrustGrade": "A"
+      },
+      "currentTreeLevel": "4★",
+      "pairCount": 1,
+      "skillRecommendation": "supersede",
+      "safeToRunCliSupersedeNow": true,
+      "skillRecommendationNote": "Safe to run `python3 scripts/trace_timeline.py --supersede ruvnet/ruflo --apply` immediately.",
+      "supersedeDryRunLog": [
+        "  2026-09-04T00:00:01Z  demote  5★→4★  (superseded by reviewed --supersede; removing, paired with registry event 2026-09-09T20:14:43Z  demote  5★→4★)",
+        "  2026-09-09T20:14:43Z  demote  5★→4★  (from registry node)"
+      ],
+      "defaultDryRunLog": [
+        "  supersession candidate (needs review): 2026-09-04T00:00:01Z  demote  5★→4★  <->  registry event 2026-09-09T20:14:43Z  demote  5★→4★; kept. Re-run with --supersede ruvnet/ruflo to remove."
+      ],
+      "pairs": [
+        {
+          "pairIndex": 1,
+          "placeholder": {
+            "timestamp": "2026-09-04T00:00:01Z",
+            "action": "demote",
+            "previousValue": "5★",
+            "newValue": "4★",
+            "details": "Reconciled to current registry level 4★ (registry-side recalibration; no source event recorded).",
+            "skillId": "ruvnet/ruflo"
+          },
+          "registryEvent": {
+            "timestamp": "2026-09-09T20:14:43Z",
+            "action": "demote",
+            "previousValue": "5★",
+            "newValue": "4★",
+            "details": "Calibrated level from 5★ to 4★"
+          },
+          "registryEventAlreadyOnTree": false,
+          "chronologicalDeltaSeconds": 504882,
+          "chronologicalOrder": "placeholder_before_registry",
+          "placeholderCommit": {
+            "sha": "4c7388ba8",
+            "date": "2026-09-05T02:35:17+08:00",
+            "subject": "fix(build): clamp rank to TM grade ceiling and ingest Grade S evidence (#1729)"
+          },
+          "registryEventCommit": {
+            "sha": "c2b5b2a16",
+            "date": "2026-09-10T04:17:22+08:00",
+            "subject": "chore: recalibrate stale named skill ranks (#1770)"
+          },
+          "chronologicalAmbiguity": false,
+          "ambiguityNote": "Placeholder (2026-09-04T00:00:01Z, derived via _after(updatedAt='2026-09-04')) precedes registry event (2026-09-09T20:14:43Z) by ~5.84 days because #1729 clamped named-skills.json to Grade-A ceiling (4★) before #1770 calibrated the .md file.",
+          "pairRecommendation": "supersede",
+          "rationale": "Exact same 5★->4★ demotion following 2026-06-18T12:54:50Z (6★->5★). Safe to supersede placeholder with 2026-09-09T20:14:43Z."
+        }
+      ],
+      "treeUnlockedEntry": {
+        "skillId": "ruvnet/ruflo",
+        "level": "4★",
+        "unlockedAt": "2026-05-19T00:00:00Z",
+        "unlockedIn": "ruvnet/gaia-skill-tree",
+        "combinedFrom": [],
+        "levelHistory": [
+          {
+            "level": "6★",
+            "achievedAt": "2026-05-19T00:00:00Z",
+            "source": "promotion"
+          },
+          {
+            "level": "5★",
+            "achievedAt": "2026-06-18T12:54:50Z",
+            "source": "demote"
+          },
+          {
+            "level": "4★",
+            "achievedAt": "2026-09-04T00:00:01Z",
+            "source": "demote"
+          }
+        ]
+      },
+      "treeTimelineEntries": [
+        {
+          "timestamp": "2026-05-19T00:00:00Z",
+          "action": "register",
+          "skillId": "ruvnet/ruflo",
+          "details": "Registered named skill ruvnet/ruflo",
+          "previousValue": null,
+          "newValue": "6★"
+        },
+        {
+          "timestamp": "2026-06-18T12:54:50Z",
+          "action": "demote",
+          "skillId": "ruvnet/ruflo",
+          "details": "G7 apex cutover — registry level demoted 6★→5★; re-application open once all 6 apex predicates pass",
+          "newValue": "5★",
+          "previousValue": "6★"
+        },
+        {
+          "timestamp": "2026-09-04T00:00:01Z",
+          "action": "demote",
+          "previousValue": "5★",
+          "newValue": "4★",
+          "details": "Reconciled to current registry level 4★ (registry-side recalibration; no source event recorded).",
+          "skillId": "ruvnet/ruflo"
+        }
+      ],
+      "registryParsedLevelEvents": [
+        {
+          "timestamp": "2026-09-09T20:14:43Z",
+          "action": "demote",
+          "previousValue": "5★",
+          "newValue": "4★",
+          "details": "Calibrated level from 5★ to 4★"
+        }
+      ],
+      "registryRawTimelineYaml": "- timestamp: '2026-06-14T12:32:58Z'\n  action: evidence_graded\n  contributor: unknown\n  details: 'Re-graded evidence from https://github.com/ruvnet/ruflo as B (trustNumber:\n    70.0)'\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-18T11:27:20Z'\n  details: TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)\n- timestamp: '2026-06-18T12:46:36Z'\n  action: demote\n  contributor: mbtiongson1\n  details: G7 apex cutover — apex gate failed all 6 active predicates; re-application\n    open immediately once all predicates pass\n- timestamp: '2026-06-19T09:21:01Z'\n  action: evidence_added\n  contributor: unknown\n  details: 'Added evidence from https://github.com/ruvnet/ruflo (type: github-stars-own)'\n- timestamp: '2026-06-19T09:23:31Z'\n  action: evidence_added\n  contributor: unknown\n  details: 'Added evidence from https://arxiv.org/abs/2602.06547 (type: arxiv)'\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T09:29:08Z'\n  details: TM 0.0 -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T09:34:47Z'\n  details: TM 0.0 -> 18.99, grade ungraded -> ungraded (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T10:36:26Z'\n  details: TM 18.99 -> 54.99, grade ungraded -> B (direct edit -- CLI gap)\n- timestamp: '2026-06-19T10:40:45Z'\n  action: evidence_added\n  contributor: unknown\n  details: 'Added evidence from https://github.com/ruvnet/ruflo (type: benchmark-result)'\n- timestamp: '2026-06-19T10:45:51Z'\n  action: evidence_added\n  contributor: unknown\n  details: 'Added evidence from https://www.youtube.com/@ReuvenCohen (type: social-signal)'\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T10:52:25Z'\n  details: TM 54.99 -> 54.99, grade B -> B (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T13:19:39Z'\n  details: TM 0.0 -> 54.99, grade ungraded -> B (direct edit -- CLI gap)\n- action: migrate_trust_magnitude\n  timestamp: '2026-06-19T13:26:44Z'\n  details: TM 0.0 -> 482.27, grade ungraded -> S (direct edit -- CLI gap)\n- timestamp: '2026-06-19T16:27:39Z'\n  action: verified\n  contributor: unknown\n  details: 'Apex promotion PR stamped by Marco (founder/mbtiongson1) per #746 directive\n    — ruflo qualifies for §11.12.8 (apexPromotionPrSigned)'\n- timestamp: '2026-07-08T19:57:51Z'\n  action: upstream_synced\n  contributor: github-actions[bot]\n  previousValue: null\n  newValue: v3.25.5\n  details: first-run baseline\n- timestamp: '2026-07-16T08:36:44Z'\n  action: type_change\n  contributor: mbtiongson1\n  details: 'Generic parent ''multi-topology-orchestration'' type: extra/ultimate →\n    fusion (Yggdrasil II taxonomy migration #997)'\n  metaEpoch: yggdrasil-ii\n  migrationBatch: yggdrasil-ii@2026-07-16\n- timestamp: '2026-07-20T18:16:45Z'\n  action: type_change\n  contributor: mbtiongson1\n  details: 'Generic parent ''multi-topology-orchestration'' type: extra/ultimate →\n    fusion (Yggdrasil II taxonomy migration #997)'\n  metaEpoch: yggdrasil-ii\n  migrationBatch: yggdrasil-ii@2026-07-20\n- timestamp: '2026-08-25T11:23:15Z'\n  action: recalibrate_trust_magnitude\n  contributor: unknown\n  details: 'TM 482.27 -> 256.68, grade S -> A (gaia dev calibrate-trust-magnitude;\n    Issue #1600)'\n- timestamp: '2026-08-29T16:26:47Z'\n  action: recalibrate_trust_magnitude\n  contributor: mbtiongson1\n  details: 'TM 256.68 -> 290.0, grade A -> A (gaia dev calibrate-trust-magnitude;\n    Issue #1600)'\n- timestamp: '2026-09-04T10:58:45Z'\n  action: recalibrate_trust_magnitude\n  contributor: unknown\n  details: 'TM 290.0 -> 174.59, grade A -> A (gaia dev calibrate-trust-magnitude;\n    Issue #1600)'\n- timestamp: '2026-09-09T20:14:43Z'\n  action: demote\n  contributor: mbtiongson1\n  details: Calibrated level from 5★ to 4★\n- timestamp: '2026-09-12T09:51:53Z'\n  action: upstream_synced\n  contributor: mbtiongson1\n  previousValue: v3.25.5\n  newValue: v3.41.2\n  details: synced from https://github.com/ruvnet/ruflo/releases/tag/v3.41.2\n- timestamp: '2026-10-24T04:37:56Z'\n  action: recalibrate_trust_magnitude\n  contributor: mbtiongson1\n  details: 'TM 174.59 -> 175.34, grade A -> A (gaia dev calibrate-trust-magnitude;\n    Issue #1600)'\n- timestamp: '2026-10-27T21:39:03Z'\n  action: upstream_synced\n  contributor: mbtiongson1\n  previousValue: v3.41.2\n  newValue: v3.63.5\n  details: synced from https://github.com/ruvnet/ruflo/releases/tag/v3.63.5\n- timestamp: '2026-11-02T22:17:34Z'\n  action: upstream_synced\n  contributor: mbtiongson1\n  previousValue: v3.63.5\n  newValue: v3.67.0\n  details: synced from https://github.com/ruvnet/ruflo/releases/tag/v3.67.0"
+    }
+  ]
+}

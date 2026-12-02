@@ -240,7 +240,7 @@ def _recordDigests(registryPath: str) -> dict[str, str]:
 def protectedState(registryPath: str) -> ProtectedState:
     """Fresh read of level, grades, frozen set, Origin standings and record bytes."""
 
-    from gaia_cli.frozen import frozenIds
+    from gaia_cli.frozen import registryFrozenIds
     from gaia_cli.origin import contenderPool, registryOrigins
     from gaia_cli.registryMaps import buildMergedSkillMap
 
@@ -255,7 +255,7 @@ def protectedState(registryPath: str) -> ProtectedState:
         levels={skillId: skill.get("level") for skillId, skill in named.items()},
         storedGrades={skillId: skill.get("overallTrustGrade") for skillId, skill in named.items()},
         computedGrades={skillId: item.grade for skillId, item in fingerprints.items()},
-        frozen=frozenset(frozenIds(named.values())),
+        frozen=frozenset(registryFrozenIds(named.values(), registryPath)),
         origins=origins,
         digests=_recordDigests(registryPath),
         unevaluable=frozenset(unevaluable),
@@ -358,13 +358,13 @@ def _restampBody(
     dryRun: bool,
 ) -> RestampReport:
     from gaia_cli.commands.dev.calibrate import calibrate_trust_magnitude_command
-    from gaia_cli.frozen import frozenIds
+    from gaia_cli.frozen import registryFrozenIds
     from gaia_cli.registryMaps import buildMergedSkillMap
 
     skillMap = buildMergedSkillMap(registryPath)
     after, unevaluable = _fingerprints(skillMap)
     named = _namedSkills(skillMap)
-    frozen = frozenIds(named.values())
+    frozen = registryFrozenIds(named.values(), registryPath)
     affected = affectedSkillIds(before, after, targetId)
     # A skill whose fingerprint could not be computed before OR after the write
     # cannot be proven unaffected. It is held and reported, never skipped silently.

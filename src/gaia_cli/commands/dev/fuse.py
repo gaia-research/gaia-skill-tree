@@ -11,8 +11,8 @@ Usage
     gaia dev fuse <generic-id> \\
       --name "Get Shit Done" \\
       --prereqs a,b,c,d \\
-      --named-capstone gsd-build/get-shit-done \\
-      --suite-components gsd-build/discuss-phase,gsd-build/plan-phase,...
+      --named-capstone open-gsd/get-shit-done \\
+      --suite-components open-gsd/gsd-discuss-phase,open-gsd/gsd-plan-phase,...
 
 The generic id (positional) is the starless anchor skill. Passing
 --named-capstone additionally writes a suite manifest at
@@ -278,7 +278,7 @@ def _upsert_suite_manifest(registry_path: str,
     """Create or update registry/suites/<contributor>/<slug>.json.
 
     Returns (path, created_new). The manifest 'id' matches the capstone id and
-    the file layout mirrors the existing suites we ship (see registry/suites/gsd-build/get-shit-done.json).
+    the file layout mirrors the existing suites we ship (see registry/suites/open-gsd/get-shit-done.json).
     """
     contributor, slug = capstone_id.split("/", 1)
     suites_dir = Path(registry_path) / "registry" / "suites" / contributor

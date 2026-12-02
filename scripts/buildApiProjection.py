@@ -89,10 +89,10 @@ def _suite_components(entry: dict) -> list | None:
 def _slim_projection(entry: dict) -> dict:
     """Return the slim fields used in list/pagination responses.
 
-    `suiteComponents` and `genericSkillRef` are carried here (not only in the
-    full per-skill record) so list consumers never have to fan out to N detail
-    files just to read one field.  Both follow the full projection's
-    convention: omitted entirely when absent, never emitted as null.
+    `suiteComponents` and `genericSkillRef` are carried here
+    (not only in the full per-skill record) so list consumers never have to fan
+    out to N detail files just to read one field.  All follow the full
+    projection's convention: omitted entirely when absent, never emitted as null.
     """
     contributor, slug = _slug_from_id(entry.get("id", ""))
     result = {
@@ -337,25 +337,32 @@ def build_contributors(out_dir: Path, skills: list[dict]) -> None:
         _write_json(contribs_dir / f"{handle}.json", detail)
 
 
-def build_leaderboard(out_dir: Path, ledger_path: Path) -> None:
-    """Write leaderboard.json by reshaping docs/graph/ledger/data.json."""
+def build_leaderboard(out_dir: Path, ledger_path: Path, visibleIds: set[str], originStandings: dict | None = None) -> None:
+    """Reshape the ledger, withholding anything without a public skill detail."""
     if not ledger_path.exists():
         _write_json(out_dir / "leaderboard.json", {
             "generatedAt": "",
             "distribution": {},
             "rows": [],
+            "originStandings": originStandings or {},
             "_links": {"self": "/api/v1/leaderboard.json"},
         })
         return
 
     ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
 
+    ledgerRows = ledger.get("rows", [])
+    visibleRows = [row for row in ledgerRows
+                   if row.get("skillId") in visibleIds and not is_redacted(row.get("currentStars"))]
     distribution = ledger.get("summary", {})
+    if len(visibleRows) != len(ledgerRows):
+        from generateLeaderboardData import buildSummary
+        distribution = buildSummary(visibleRows)
 
     # Reshape rows
     _STRIP_ROW = {"mayStars", "juneStars", "g7Stars", "flag", "apexResults"}
     rows = []
-    for row in ledger.get("rows", []):
+    for row in visibleRows:
         reshaped = {}
         for k, v in row.items():
             if k in _STRIP_ROW:
@@ -379,7 +386,7 @@ def build_leaderboard(out_dir: Path, ledger_path: Path) -> None:
         "generatedAt": ledger.get("generatedAt", ""),
         "distribution": distribution,
         "rows": rows,
-        "originStandings": ledger.get("originStandings", {}),
+        "originStandings": originStandings or {},
         "_links": {"self": "/api/v1/leaderboard.json"},
     })
 
@@ -468,12 +475,13 @@ def run(out_dir: Path) -> int:
     # Build all endpoints
     build_health(out_dir, version, generated_at, len(visible_skills))
     from gaia_cli.origin import publicOriginStandings
-    standings = publicOriginStandings(data["buckets"], data.get("awaitingClassification", []))
+    standings = publicOriginStandings(data["buckets"])
     build_skills_pages(out_dir, visible_skills, standings)
     build_skill_detail_files(out_dir, visible_skills)
     build_contributors(out_dir, visible_skills)
     build_leaderboard(
-        out_dir, ROOT / "docs" / "graph" / "ledger" / "data.json"
+        out_dir, ROOT / "docs" / "graph" / "ledger" / "data.json",
+        {entry["id"] for entry in visible_skills}, standings,
     )
     build_evidence_types(out_dir, ROOT / "registry" / "schema" / "meta.json")
     build_search_index(out_dir, visible_skills)

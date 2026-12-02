@@ -14,15 +14,16 @@
       "source": "https://arxiv.org/abs/2301.02111",
       "evaluator": "mbtiongson1",
       "date": "2026-04-28",
-      "notes": "VALL-E (Microsoft) â€” neural codec language model achieving SOTA speech synthesis with 3-second voice cloning on LibriSpeech. (backfilled — class-to-type migration)",
+      "notes": "VALL-E (Microsoft) — neural codec language model achieving benchmark-leading speech synthesis with 3-second voice cloning on LibriSpeech. (backfilled — class-to-type migration)",
       "type": "arxiv",
-      "trustNumber": 85.0
+      "trustNumber": 85.0,
+      "grade": "B"
     }
   ],
   "knownAgents": [],
   "status": "provisional",
   "createdAt": "2026-04-28",
-  "updatedAt": "2026-06-21",
+  "updatedAt": "2026-11-28",
   "version": "0.2.0",
   "timeline": [
     {
@@ -38,6 +39,12 @@
       "action": "evidence_graded",
       "contributor": "unknown",
       "details": "Re-graded evidence from https://arxiv.org/abs/2301.02111 as A (trustNumber: 85.0)"
+    },
+    {
+      "timestamp": "2026-11-27T20:50:46Z",
+      "action": "evidence_graded",
+      "contributor": "mbtiongson1",
+      "details": "Updated evidence #0 from https://arxiv.org/abs/2301.02111; changed grade, notes (grade: ungraded → B)"
     }
   ]
 }

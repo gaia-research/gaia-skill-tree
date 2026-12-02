@@ -21,15 +21,16 @@
       "source": "https://arxiv.org/abs/2504.18804",
       "evaluator": "mbtiongson1",
       "date": "2026-04-30",
-      "notes": "LLMs transform unstructured bug reports into high-quality structured formats; fine-tuned Qwen 2.5 achieves 77% CTQRS. (backfilled — class-to-type migration)",
+      "notes": "LLMs transform unstructured bug reports into well-formed structured formats; fine-tuned Qwen 2.5 achieves 77% CTQRS. (backfilled — class-to-type migration)",
       "type": "arxiv",
-      "trustNumber": 85.0
+      "trustNumber": 85.0,
+      "grade": "B"
     }
   ],
   "knownAgents": [],
   "status": "provisional",
   "createdAt": "2026-04-30",
-  "updatedAt": "2026-06-21",
+  "updatedAt": "2026-11-28",
   "version": "0.1.0",
   "timeline": [
     {
@@ -51,6 +52,12 @@
       "action": "evidence_graded",
       "contributor": "unknown",
       "details": "Re-graded evidence from https://arxiv.org/abs/2504.18804 as A (trustNumber: 85.0)"
+    },
+    {
+      "timestamp": "2026-11-27T20:50:17Z",
+      "action": "evidence_graded",
+      "contributor": "mbtiongson1",
+      "details": "Updated evidence #1 from https://arxiv.org/abs/2504.18804; changed grade, notes (grade: ungraded → B)"
     }
   ]
 }

@@ -1,0 +1,271 @@
+{
+  "currentRepoStars": 11927,
+  "archivedRepoStars": 64113,
+  "replays": [
+    {
+      "scenario": "Base current rows",
+      "rows": [
+        {
+          "id": "gsd-build/get-shit-done",
+          "ref": "git-ship-done-pipeline",
+          "stored": "4\u2605",
+          "published": 4,
+          "tm": 169.3141,
+          "grade": "A"
+        },
+        {
+          "id": "gsd-build/gsd-discuss-phase",
+          "ref": "brainstorming",
+          "stored": "2\u2605",
+          "published": 2,
+          "tm": 49.9,
+          "grade": "C"
+        },
+        {
+          "id": "gsd-build/gsd-execute-phase",
+          "ref": "subagent-driven-development",
+          "stored": "2\u2605",
+          "published": 2,
+          "tm": 49.9,
+          "grade": "C"
+        },
+        {
+          "id": "gsd-build/gsd-plan-phase",
+          "ref": "writing-plans",
+          "stored": "2\u2605",
+          "published": 2,
+          "tm": 49.9,
+          "grade": "C"
+        },
+        {
+          "id": "gsd-build/gsd-ship",
+          "ref": "finishing-a-development-branch",
+          "stored": "2\u2605",
+          "published": 2,
+          "tm": 49.9,
+          "grade": "C"
+        },
+        {
+          "id": "gsd-build/gsd-verify-work",
+          "ref": "verification-before-completion",
+          "stored": "3\u2605",
+          "published": 3,
+          "tm": 52.56,
+          "grade": "B"
+        }
+      ]
+    },
+    {
+      "scenario": "Rename only; existing rows unchanged",
+      "rows": [
+        {
+          "id": "open-gsd/get-shit-done",
+          "ref": "git-ship-done-pipeline",
+          "stored": "4\u2605",
+          "published": 4,
+          "tm": 169.3141,
+          "grade": "A"
+        },
+        {
+          "id": "open-gsd/gsd-discuss-phase",
+          "ref": "brainstorming",
+          "stored": "2\u2605",
+          "published": 2,
+          "tm": 169.3141,
+          "grade": "A"
+        },
+        {
+          "id": "open-gsd/gsd-execute-phase",
+          "ref": "subagent-driven-development",
+          "stored": "2\u2605",
+          "published": 2,
+          "tm": 169.3141,
+          "grade": "A"
+        },
+        {
+          "id": "open-gsd/gsd-plan-phase",
+          "ref": "writing-plans",
+          "stored": "2\u2605",
+          "published": 2,
+          "tm": 169.3141,
+          "grade": "A"
+        },
+        {
+          "id": "open-gsd/gsd-ship",
+          "ref": "finishing-a-development-branch",
+          "stored": "2\u2605",
+          "published": 2,
+          "tm": 169.3141,
+          "grade": "A"
+        },
+        {
+          "id": "open-gsd/gsd-verify-work",
+          "ref": "verification-before-completion",
+          "stored": "3\u2605",
+          "published": 3,
+          "tm": 171.9741,
+          "grade": "A"
+        }
+      ]
+    },
+    {
+      "scenario": "Rename with active repository stars only (independent rows preserved; no new repo-own verification)",
+      "rows": [
+        {
+          "id": "open-gsd/get-shit-done",
+          "ref": "git-ship-done-pipeline",
+          "stored": "4\u2605",
+          "published": 4,
+          "tm": 107.6786,
+          "grade": "A"
+        },
+        {
+          "id": "open-gsd/gsd-discuss-phase",
+          "ref": "brainstorming",
+          "stored": "2\u2605",
+          "published": 2,
+          "tm": 49.9,
+          "grade": "C"
+        },
+        {
+          "id": "open-gsd/gsd-execute-phase",
+          "ref": "subagent-driven-development",
+          "stored": "2\u2605",
+          "published": 2,
+          "tm": 49.9,
+          "grade": "C"
+        },
+        {
+          "id": "open-gsd/gsd-plan-phase",
+          "ref": "writing-plans",
+          "stored": "2\u2605",
+          "published": 2,
+          "tm": 49.9,
+          "grade": "C"
+        },
+        {
+          "id": "open-gsd/gsd-ship",
+          "ref": "finishing-a-development-branch",
+          "stored": "2\u2605",
+          "published": 2,
+          "tm": 49.9,
+          "grade": "C"
+        },
+        {
+          "id": "open-gsd/gsd-verify-work",
+          "ref": "verification-before-completion",
+          "stored": "3\u2605",
+          "published": 3,
+          "tm": 52.56,
+          "grade": "B"
+        }
+      ]
+    },
+    {
+      "scenario": "Rename with additive archive + active stars (current cap logic)",
+      "rows": [
+        {
+          "id": "open-gsd/get-shit-done",
+          "ref": "git-ship-done-pipeline",
+          "stored": "4\u2605",
+          "published": 4,
+          "tm": 169.2431,
+          "grade": "A"
+        },
+        {
+          "id": "open-gsd/gsd-discuss-phase",
+          "ref": "brainstorming",
+          "stored": "2\u2605",
+          "published": 2,
+          "tm": 169.2431,
+          "grade": "A"
+        },
+        {
+          "id": "open-gsd/gsd-execute-phase",
+          "ref": "subagent-driven-development",
+          "stored": "2\u2605",
+          "published": 2,
+          "tm": 169.2431,
+          "grade": "A"
+        },
+        {
+          "id": "open-gsd/gsd-plan-phase",
+          "ref": "writing-plans",
+          "stored": "2\u2605",
+          "published": 2,
+          "tm": 169.2431,
+          "grade": "A"
+        },
+        {
+          "id": "open-gsd/gsd-ship",
+          "ref": "finishing-a-development-branch",
+          "stored": "2\u2605",
+          "published": 2,
+          "tm": 169.2431,
+          "grade": "A"
+        },
+        {
+          "id": "open-gsd/gsd-verify-work",
+          "ref": "verification-before-completion",
+          "stored": "3\u2605",
+          "published": 3,
+          "tm": 171.9031,
+          "grade": "A"
+        }
+      ]
+    },
+    {
+      "scenario": "Rename with additive archive + active stars (counterfactual continuity cap)",
+      "rows": [
+        {
+          "id": "open-gsd/get-shit-done",
+          "ref": "git-ship-done-pipeline",
+          "stored": "4\u2605",
+          "published": 4,
+          "tm": 169.2431,
+          "grade": "A"
+        },
+        {
+          "id": "open-gsd/gsd-discuss-phase",
+          "ref": "brainstorming",
+          "stored": "2\u2605",
+          "published": 2,
+          "tm": 49.9,
+          "grade": "C"
+        },
+        {
+          "id": "open-gsd/gsd-execute-phase",
+          "ref": "subagent-driven-development",
+          "stored": "2\u2605",
+          "published": 2,
+          "tm": 49.9,
+          "grade": "C"
+        },
+        {
+          "id": "open-gsd/gsd-plan-phase",
+          "ref": "writing-plans",
+          "stored": "2\u2605",
+          "published": 2,
+          "tm": 49.9,
+          "grade": "C"
+        },
+        {
+          "id": "open-gsd/gsd-ship",
+          "ref": "finishing-a-development-branch",
+          "stored": "2\u2605",
+          "published": 2,
+          "tm": 49.9,
+          "grade": "C"
+        },
+        {
+          "id": "open-gsd/gsd-verify-work",
+          "ref": "verification-before-completion",
+          "stored": "3\u2605",
+          "published": 3,
+          "tm": 52.56,
+          "grade": "B"
+        }
+      ]
+    }
+  ]
+}

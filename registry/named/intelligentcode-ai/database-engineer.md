@@ -19,7 +19,7 @@ tags:
 - graph-db
 - time-series
 - normalization
-updatedAt: '2026-08-30'
+updatedAt: '2026-12-02'
 evidence:
 - class: C
   source: https://github.com/intelligentcode-ai/skills/blob/main/skills/database-engineer/SKILL.md
@@ -85,6 +85,10 @@ timeline:
   contributor: mbtiongson1
   details: 'TM 6.3 -> 6.3, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
+- timestamp: '2026-12-02T16:36:32Z'
+  action: note
+  contributor: mbtiongson1
+  details: Backfilled createdAt=2026-04-30 from Git introduction 502e37a5f05962e127226dd53fee3159d5c53eca.
 trustMagnitude: 6.3
 overallTrustGrade: ungraded
 apexGateStatus:
@@ -99,6 +103,7 @@ apexGateStatus:
 trustMagnitudeInputHash: d1654c8a2e9593ca10d9990fff2ee51bf2fbb96ba3eb7f887d53278c6e9eb6f6
 verification:
   firstEvidenceAt: '2026-06-19T17:10:42Z'
+createdAt: '2026-04-30'
 ---
 
 ## Overview

@@ -1,6 +1,6 @@
 {
   "$schema": "https://gaiaskilltree.com/schema/graph.schema.json",
-  "generatedAt": "2026-11-24T04:26:08Z",
+  "generatedAt": "2026-12-02T20:42:28Z",
   "meta": {
     "typeLabels": {
       "basic": "Basic",
@@ -515,10 +515,10 @@
         ]
       },
       "branch": "standard",
-      "rank": 3,
-      "rankWord": "Evolved",
+      "rank": 2,
+      "rankWord": "Named",
       "medallion": "◇",
-      "namedMaxLevel": "3★"
+      "namedMaxLevel": "2★"
     },
     {
       "id": "agent-eval",
@@ -788,30 +788,11 @@
       ],
       "derivatives": [],
       "conditions": "",
-      "evidence": [
-        {
-          "class": "B",
-          "source": "https://github.com/ruvnet/ruflo",
-          "evaluator": "mbtiongson1",
-          "date": "2026-05-19",
-          "notes": "Ruflo orchestration platform — 34k+ GitHub stars. (backfilled — class-to-type migration)",
-          "type": "github-stars",
-          "trustNumber": 50.0
-        },
-        {
-          "class": "B",
-          "source": "https://github.com/ruvnet/ruflo",
-          "evaluator": "mbtiongson1",
-          "date": "2026-05-19",
-          "notes": "Ruflo orchestration platform — 34k+ GitHub stars. (backfilled — class-to-type migration)",
-          "type": "github-stars",
-          "trustNumber": 50.0
-        }
-      ],
+      "evidence": [],
       "knownAgents": [],
       "status": "provisional",
       "createdAt": "2026-05-19",
-      "updatedAt": "2026-07-16",
+      "updatedAt": "2026-11-28",
       "version": "0.1.0",
       "timeline": [
         {
@@ -847,6 +828,18 @@
           "details": "Reclassified from extra to fusion (Yggdrasil II taxonomy migration #997)",
           "metaEpoch": "yggdrasil-ii",
           "migrationBatch": "yggdrasil-ii@2026-07-16"
+        },
+        {
+          "timestamp": "2026-11-27T21:21:12Z",
+          "action": "evidence_removed",
+          "contributor": "mbtiongson1",
+          "details": "Removed dead/invalid evidence: https://github.com/ruvnet/ruflo"
+        },
+        {
+          "timestamp": "2026-11-27T21:21:20Z",
+          "action": "evidence_removed",
+          "contributor": "mbtiongson1",
+          "details": "Removed dead/invalid evidence: https://github.com/ruvnet/ruflo"
         }
       ],
       "cluster": 0,
@@ -869,12 +862,7 @@
           0.8647317057868681,
           -0.5475377018403568
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "agent-memory-platform",
@@ -999,11 +987,15 @@
           0.0008524240926211932
         ]
       },
-      "branch": "standard",
-      "rank": 3,
-      "rankWord": "Evolved",
-      "medallion": "◇",
-      "namedMaxLevel": "3★"
+      "branch": "unique",
+      "rank": 4,
+      "rankWord": "Unique",
+      "medallion": "◉",
+      "namedMaxLevel": "4★",
+      "ultimateGateStatus": {
+        "passes": false,
+        "reason": "only 0/3 graded evidence sources"
+      }
     },
     {
       "id": "agentic-workflow-design",
@@ -1088,12 +1080,7 @@
           0.3365576979076272,
           0.18729366901736072
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "animation-performance",
@@ -1215,12 +1202,7 @@
           0.05075365542343287,
           0.002690433852848868
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "architecture-diagram",
@@ -2518,11 +2500,15 @@
           -0.054077257054748765
         ]
       },
-      "branch": "standard",
-      "rank": 3,
-      "rankWord": "Evolved",
-      "medallion": "◇",
-      "namedMaxLevel": "3★"
+      "branch": "unique",
+      "rank": 4,
+      "rankWord": "Unique",
+      "medallion": "◉",
+      "namedMaxLevel": "4★",
+      "ultimateGateStatus": {
+        "passes": false,
+        "reason": "only 0/3 graded evidence sources"
+      }
     },
     {
       "id": "career-operations",
@@ -2828,12 +2814,7 @@
           0.8012008918788205,
           -0.00016184804923203563
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "chunk-document",
@@ -3476,9 +3457,10 @@
           "source": "https://arxiv.org/abs/2109.00859",
           "evaluator": "mbtiongson1",
           "date": "2026-04-30",
-          "notes": "CodeT5 (Wang et al., 2021) -- unified pre-trained model for code understanding and generation; 73.7 BLEU on CodeSearchNet code summarization (Python), SOTA across 4 programming languages on the NL4Code benchmark. (backfilled — class-to-type migration)",
+          "notes": "CodeT5 (Wang et al., 2021) -- unified pre-trained model for code understanding and generation; 73.7 BLEU on CodeSearchNet code summarization (Python), top-performing across 4 programming languages on the NL4Code benchmark. (backfilled — class-to-type migration)",
           "type": "arxiv",
-          "trustNumber": 85.0
+          "trustNumber": 85.0,
+          "grade": "B"
         },
         {
           "class": "B",
@@ -3493,7 +3475,7 @@
       "knownAgents": [],
       "status": "provisional",
       "createdAt": "2026-04-30",
-      "updatedAt": "2026-06-21",
+      "updatedAt": "2026-11-28",
       "version": "0.2.0",
       "timeline": [
         {
@@ -3515,6 +3497,12 @@
           "action": "evidence_graded",
           "contributor": "unknown",
           "details": "Re-graded evidence from https://github.com/salesforce/CodeT5 as B (trustNumber: 70.0)"
+        },
+        {
+          "timestamp": "2026-11-27T20:49:49Z",
+          "action": "evidence_graded",
+          "contributor": "mbtiongson1",
+          "details": "Updated evidence #0 from https://arxiv.org/abs/2109.00859; changed grade, notes (grade: ungraded → B)"
         }
       ],
       "cluster": 6,
@@ -3538,11 +3526,7 @@
           0.1426785659830447
         ]
       },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      "overallTrustGrade": "B"
     },
     {
       "id": "code-generation",
@@ -4697,12 +4681,7 @@
           -0.2537383144920416,
           -0.21427880679864425
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "cultural-localization",
@@ -4887,12 +4866,7 @@
           -0.4397150123861379,
           -0.054309131114445366
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "data-visualize",
@@ -6291,12 +6265,7 @@
           0.5771384512714266,
           0.06866471635512647
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "embed-text",
@@ -6721,12 +6690,7 @@
           -0.10957359403722712,
           -0.28625215815895694
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "event-attendee-management",
@@ -6769,12 +6733,7 @@
           -0.0023483894979497255,
           -0.12092118472403789
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "event-support-triage",
@@ -6817,12 +6776,7 @@
           -0.040888182864168725,
           -0.2871675670624332
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "event-ticket-transfer",
@@ -6865,12 +6819,7 @@
           0.08073193532108996,
           -0.2191779897115392
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "evidence-attestation",
@@ -7028,11 +6977,6 @@
           -0.7203424832615918
         ]
       },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★",
       "overallTrustGrade": "C"
     },
     {
@@ -7383,15 +7327,16 @@
           "source": "https://arxiv.org/abs/2005.14165",
           "evaluator": "mbtiongson1",
           "date": "2026-04-29",
-          "notes": "Brown et al. (2020) â€” Language Models are Few-Shot Learners (GPT-3); in-context learning from 1-100 examples achieves near-SOTA on SuperGLUE, translation, and QA benchmarks. (backfilled — class-to-type migration)",
+          "notes": "Brown et al. (2020) — Language Models are Few-Shot Learners (GPT-3); in-context learning from 1-100 examples achieves competitive benchmark results on SuperGLUE, translation, and QA benchmarks. (backfilled — class-to-type migration)",
           "type": "arxiv",
-          "trustNumber": 85.0
+          "trustNumber": 85.0,
+          "grade": "B"
         }
       ],
       "knownAgents": [],
       "status": "provisional",
       "createdAt": "2026-04-29",
-      "updatedAt": "2026-06-21",
+      "updatedAt": "2026-11-28",
       "version": "0.2.0",
       "timeline": [
         {
@@ -7443,6 +7388,12 @@
           "action": "evidence_graded",
           "contributor": "unknown",
           "details": "Re-graded evidence from https://arxiv.org/abs/2005.14165 as A (trustNumber: 85.0)"
+        },
+        {
+          "timestamp": "2026-11-27T20:49:56Z",
+          "action": "evidence_graded",
+          "contributor": "mbtiongson1",
+          "details": "Updated evidence #0 from https://arxiv.org/abs/2005.14165; changed grade, notes (grade: ungraded → B)"
         }
       ],
       "cluster": 5,
@@ -7465,7 +7416,8 @@
           0.5327967275774972,
           0.020494312588185327
         ]
-      }
+      },
+      "overallTrustGrade": "B"
     },
     {
       "id": "financial-modeling",
@@ -7618,9 +7570,10 @@
           "source": "https://github.com/huggingface/peft",
           "evaluator": "mbtiongson1",
           "date": "2026-04-30",
-          "notes": "HuggingFace PEFT -- state-of-the-art LoRA/QLoRA/IA3 fine-tuning; 100k+ stars, CI, active maintenance. (backfilled — class-to-type migration)",
-          "type": "repo",
-          "trustNumber": 70.0
+          "notes": "HuggingFace PEFT -- parameter-efficient LoRA/QLoRA/IA3 fine-tuning; 100k+ stars, CI, active maintenance. (backfilled — class-to-type migration)",
+          "type": "repo-own",
+          "trustNumber": 70.0,
+          "grade": "B"
         },
         {
           "class": "B",
@@ -7635,7 +7588,7 @@
       "knownAgents": [],
       "status": "provisional",
       "createdAt": "2026-04-30",
-      "updatedAt": "2026-06-21",
+      "updatedAt": "2026-11-28",
       "version": "0.1.0",
       "timeline": [
         {
@@ -7669,6 +7622,12 @@
           "action": "evidence_graded",
           "contributor": "unknown",
           "details": "Re-graded evidence from https://github.com/hiyouga/LlamaFactory as B (trustNumber: 70.0)"
+        },
+        {
+          "timestamp": "2026-11-27T20:50:03Z",
+          "action": "evidence_graded",
+          "contributor": "mbtiongson1",
+          "details": "Updated evidence #1 from https://github.com/huggingface/peft; changed grade, notes, type (grade: ungraded → B)"
         }
       ],
       "cluster": 2,
@@ -7692,11 +7651,7 @@
           -0.22670940449838958
         ]
       },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      "overallTrustGrade": "B"
     },
     {
       "id": "finishing-a-development-branch",
@@ -8086,12 +8041,7 @@
           -0.18788709760808828,
           -0.20147861359280725
         ]
-      },
-      "branch": "standard",
-      "rank": 2,
-      "rankWord": "Named",
-      "medallion": "◇",
-      "namedMaxLevel": "2★"
+      }
     },
     {
       "id": "full-stack-developer",
@@ -8639,12 +8589,7 @@
           0.17850434464233791,
           0.5717283582139278
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "genomic-data-retrieval",
@@ -9187,12 +9132,7 @@
           -0.3122883185116652,
           -0.1526808557280475
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "graph-driven-issue-triage",
@@ -9361,10 +9301,10 @@
         ]
       },
       "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
+      "rank": 3,
+      "rankWord": "Evolved",
       "medallion": "◇",
-      "namedMaxLevel": "1★",
+      "namedMaxLevel": "3★",
       "overallTrustGrade": "S"
     },
     {
@@ -9886,12 +9826,7 @@
           0.11581546888820735,
           -0.28300037269381817
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "hybrid-workflow-coordination",
@@ -10055,15 +9990,16 @@
           "source": "https://arxiv.org/abs/2301.12597",
           "evaluator": "mbtiongson1",
           "date": "2026-04-28",
-          "notes": "BLIP-2 â€” bootstrapped language-image pre-training achieving SOTA on COCO Captions (CIDEr 145.8) and NoCaps benchmarks. (backfilled — class-to-type migration)",
+          "notes": "BLIP-2 — bootstrapped language-image pre-training achieving top-performing results on COCO Captions (CIDEr 145.8) and NoCaps benchmarks. (backfilled — class-to-type migration)",
           "type": "arxiv",
-          "trustNumber": 85.0
+          "trustNumber": 85.0,
+          "grade": "B"
         }
       ],
       "knownAgents": [],
       "status": "provisional",
       "createdAt": "2026-04-28",
-      "updatedAt": "2026-06-21",
+      "updatedAt": "2026-11-28",
       "version": "0.2.0",
       "timeline": [
         {
@@ -10079,6 +10015,12 @@
           "action": "evidence_graded",
           "contributor": "unknown",
           "details": "Re-graded evidence from https://arxiv.org/abs/2301.12597 as A (trustNumber: 85.0)"
+        },
+        {
+          "timestamp": "2026-11-27T20:50:10Z",
+          "action": "evidence_graded",
+          "contributor": "mbtiongson1",
+          "details": "Updated evidence #0 from https://arxiv.org/abs/2301.12597; changed grade, notes (grade: ungraded → B)"
         }
       ],
       "cluster": 5,
@@ -10101,7 +10043,8 @@
           0.2606430767658142,
           0.29335447228491046
         ]
-      }
+      },
+      "overallTrustGrade": "B"
     },
     {
       "id": "image-generate",
@@ -10548,15 +10491,16 @@
           "source": "https://arxiv.org/abs/2504.18804",
           "evaluator": "mbtiongson1",
           "date": "2026-04-30",
-          "notes": "LLMs transform unstructured bug reports into high-quality structured formats; fine-tuned Qwen 2.5 achieves 77% CTQRS. (backfilled — class-to-type migration)",
+          "notes": "LLMs transform unstructured bug reports into well-formed structured formats; fine-tuned Qwen 2.5 achieves 77% CTQRS. (backfilled — class-to-type migration)",
           "type": "arxiv",
-          "trustNumber": 85.0
+          "trustNumber": 85.0,
+          "grade": "B"
         }
       ],
       "knownAgents": [],
       "status": "provisional",
       "createdAt": "2026-04-30",
-      "updatedAt": "2026-06-21",
+      "updatedAt": "2026-11-28",
       "version": "0.1.0",
       "timeline": [
         {
@@ -10578,6 +10522,12 @@
           "action": "evidence_graded",
           "contributor": "unknown",
           "details": "Re-graded evidence from https://arxiv.org/abs/2504.18804 as A (trustNumber: 85.0)"
+        },
+        {
+          "timestamp": "2026-11-27T20:50:17Z",
+          "action": "evidence_graded",
+          "contributor": "mbtiongson1",
+          "details": "Updated evidence #1 from https://arxiv.org/abs/2504.18804; changed grade, notes (grade: ungraded → B)"
         }
       ],
       "cluster": 0,
@@ -10605,7 +10555,8 @@
       "rank": 3,
       "rankWord": "Evolved",
       "medallion": "◇",
-      "namedMaxLevel": "3★"
+      "namedMaxLevel": "3★",
+      "overallTrustGrade": "B"
     },
     {
       "id": "knowledge-aware-frontend",
@@ -10749,15 +10700,15 @@
           "source": "https://arxiv.org/abs/2408.03910",
           "evaluator": "mbtiongson1",
           "date": "2026-06-19",
-          "type": "benchmark-result",
+          "type": "arxiv",
           "class": "A",
-          "notes": "RAG token compression benchmark: up to 71.5x token reduction per query vs raw file reading. AST-based knowledge graph (May 2026). [generic layer; inherits to safishamsi/graphify]"
+          "notes": "CodexGraph (Liu et al., 2024; arXiv:2408.03910) — bridges LLMs with code graph databases for repository-level code tasks."
         }
       ],
       "knownAgents": [],
       "status": "provisional",
       "createdAt": "2026-04-28",
-      "updatedAt": "2026-07-16",
+      "updatedAt": "2026-11-28",
       "version": "0.2.0",
       "timeline": [
         {
@@ -10793,6 +10744,12 @@
           "details": "Reclassified from extra to fusion (Yggdrasil II taxonomy migration #997)",
           "metaEpoch": "yggdrasil-ii",
           "migrationBatch": "yggdrasil-ii@2026-07-16"
+        },
+        {
+          "timestamp": "2026-11-27T20:38:56Z",
+          "action": "evidence_graded",
+          "contributor": "mbtiongson1",
+          "details": "Updated evidence #2 metadata from https://arxiv.org/abs/2408.03910; changed notes, type"
         }
       ],
       "verification": {
@@ -11110,12 +11067,7 @@
           -0.24005079382436958,
           -0.14284558336730518
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "literature-search",
@@ -11325,12 +11277,7 @@
           0.09256902734854892,
           0.0009784820397139378
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "math-reason",
@@ -11722,9 +11669,10 @@
           "source": "https://github.com/anthropics/skills/blob/main/skills/mcp-builder/SKILL.md",
           "evaluator": "codex",
           "date": "2026-05-10",
-          "notes": "Anthropic mcp-builder skill gives a reproducible guide for building high-quality MCP servers in Python FastMCP or the Node/TypeScript MCP SDK. (backfilled — class-to-type migration)",
-          "type": "repo",
-          "trustNumber": 70.0
+          "notes": "Anthropic mcp-builder skill gives a reproducible guide for building structured MCP servers in Python FastMCP or the Node/TypeScript MCP SDK. (backfilled — class-to-type migration)",
+          "type": "repo-own",
+          "trustNumber": 70.0,
+          "grade": "B"
         },
         {
           "class": "B",
@@ -11750,7 +11698,7 @@
       ],
       "status": "provisional",
       "createdAt": "2026-05-10",
-      "updatedAt": "2026-07-16",
+      "updatedAt": "2026-11-28",
       "version": "0.1.0",
       "timeline": [
         {
@@ -11784,6 +11732,12 @@
           "details": "Reclassified from extra to fusion (Yggdrasil II taxonomy migration #997)",
           "metaEpoch": "yggdrasil-ii",
           "migrationBatch": "yggdrasil-ii@2026-07-16"
+        },
+        {
+          "timestamp": "2026-11-27T20:51:07Z",
+          "action": "evidence_graded",
+          "contributor": "mbtiongson1",
+          "details": "Updated evidence #0 from https://github.com/anthropics/skills/blob/main/skills/mcp-builder/SKILL.md; changed grade, notes, type (grade: ungraded → B)"
         }
       ],
       "cluster": 3,
@@ -11806,7 +11760,8 @@
           -0.02512335320238518,
           0.19238568930207364
         ]
-      }
+      },
+      "overallTrustGrade": "B"
     },
     {
       "id": "mcp-server-deployment",
@@ -12449,10 +12404,10 @@
         ]
       },
       "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
+      "rank": 3,
+      "rankWord": "Evolved",
       "medallion": "◇",
-      "namedMaxLevel": "1★",
+      "namedMaxLevel": "3★",
       "overallTrustGrade": "S"
     },
     {
@@ -13011,12 +12966,7 @@
           0.49339971004291194,
           0.12271866098946559
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "neural-training-orchestration",
@@ -13092,10 +13042,10 @@
         ]
       },
       "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
+      "rank": 2,
+      "rankWord": "Named",
       "medallion": "◇",
-      "namedMaxLevel": "1★",
+      "namedMaxLevel": "2★",
       "overallTrustGrade": "B"
     },
     {
@@ -13176,12 +13126,7 @@
           0.3074856961310846,
           -0.045079535539547896
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "observability-instrumentation",
@@ -13266,15 +13211,16 @@
           "source": "https://skillsmp.com/skills/qhjqhj00-research-skills-pool-skill-factory-output-ontology-alignment-eval-skill-md",
           "evaluator": "unknown",
           "date": "2026-06-03",
-          "notes": "ontology-alignment-eval skill on SkillsMP — benchmarks semantic/lexical mapping of topic labels to 13 scientific ontologies, F1 vs 300-item gold standard (backfilled — class-to-type migration)",
-          "type": "repo",
-          "trustNumber": 70.0
+          "notes": "ontology-alignment-eval skill on SkillsMP — benchmarks semantic/lexical mapping of topic labels to 13 scientific ontologies, F1 vs 300-item curated reference set (backfilled — class-to-type migration)",
+          "type": "repo-own",
+          "trustNumber": 70.0,
+          "grade": "B"
         }
       ],
       "knownAgents": [],
       "status": "provisional",
       "createdAt": "2026-06-03",
-      "updatedAt": "2026-07-16",
+      "updatedAt": "2026-11-28",
       "version": "0.1.0",
       "timeline": [
         {
@@ -13326,6 +13272,12 @@
           "details": "Reclassified from extra to fusion (Yggdrasil II taxonomy migration #997)",
           "metaEpoch": "yggdrasil-ii",
           "migrationBatch": "yggdrasil-ii@2026-07-16"
+        },
+        {
+          "timestamp": "2026-11-27T20:51:13Z",
+          "action": "evidence_graded",
+          "contributor": "mbtiongson1",
+          "details": "Updated evidence #2 from https://skillsmp.com/skills/qhjqhj00-research-skills-pool-skill-factory-output-ontology-alignment-eval-skill-md; changed grade, notes, type (grade: ungraded → B)"
         }
       ],
       "cluster": 4,
@@ -13348,7 +13300,8 @@
           0.07211798860776887,
           0.06868693322987654
         ]
-      }
+      },
+      "overallTrustGrade": "B"
     },
     {
       "id": "opinion",
@@ -13414,9 +13367,10 @@
           "source": "https://arxiv.org/abs/2109.10282",
           "evaluator": "mbtiongson1",
           "date": "2026-04-30",
-          "notes": "TrOCR (Li et al., 2021) -- transformer-based OCR model achieving SOTA on IIIT-5K (97.9%), SVT (97.0%), and CUTE80 (97.9%) scene-text benchmarks, outperforming CNN+attention baselines across all datasets. (backfilled — class-to-type migration)",
+          "notes": "TrOCR (Li et al., 2021) -- transformer-based OCR model achieving benchmark-leading accuracy on IIIT-5K (97.9%), SVT (97.0%), and CUTE80 (97.9%) scene-text benchmarks, outperforming CNN+attention baselines across all datasets. (backfilled — class-to-type migration)",
           "type": "arxiv",
-          "trustNumber": 85.0
+          "trustNumber": 85.0,
+          "grade": "B"
         },
         {
           "class": "B",
@@ -13431,7 +13385,7 @@
       "knownAgents": [],
       "status": "provisional",
       "createdAt": "2026-04-30",
-      "updatedAt": "2026-06-21",
+      "updatedAt": "2026-11-28",
       "version": "0.2.0",
       "timeline": [
         {
@@ -13453,6 +13407,12 @@
           "action": "evidence_graded",
           "contributor": "unknown",
           "details": "Re-graded evidence from https://github.com/JaidedAI/EasyOCR as B (trustNumber: 70.0)"
+        },
+        {
+          "timestamp": "2026-11-27T20:50:24Z",
+          "action": "evidence_graded",
+          "contributor": "mbtiongson1",
+          "details": "Updated evidence #0 from https://arxiv.org/abs/2109.10282; changed grade, notes (grade: ungraded → B)"
         }
       ],
       "cluster": 5,
@@ -13475,7 +13435,8 @@
           0.17391747010108444,
           0.13425151120110274
         ]
-      }
+      },
+      "overallTrustGrade": "B"
     },
     {
       "id": "parallel-execution",
@@ -13523,12 +13484,7 @@
           0.45257828767574365,
           0.279707621377677
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "parse-html",
@@ -13824,21 +13780,11 @@
       "prerequisites": [],
       "derivatives": [],
       "conditions": "",
-      "evidence": [
-        {
-          "class": "B",
-          "source": "https://github.com/ruvnet/ruflo",
-          "evaluator": "mbtiongson1",
-          "date": "2026-05-19",
-          "notes": "Ruflo orchestration platform — 34k+ GitHub stars. (backfilled — class-to-type migration)",
-          "type": "github-stars",
-          "trustNumber": 50.0
-        }
-      ],
+      "evidence": [],
       "knownAgents": [],
       "status": "provisional",
       "createdAt": "2026-05-19",
-      "updatedAt": "2026-06-21",
+      "updatedAt": "2026-11-28",
       "version": "0.1.0",
       "timeline": [
         {
@@ -13860,6 +13806,12 @@
           "action": "evidence_graded",
           "contributor": "unknown",
           "details": "Re-graded evidence from https://github.com/ruvnet/ruflo as C (trustNumber: 50.0)"
+        },
+        {
+          "timestamp": "2026-11-27T21:21:05Z",
+          "action": "evidence_removed",
+          "contributor": "mbtiongson1",
+          "details": "Removed dead/invalid evidence: https://github.com/ruvnet/ruflo"
         }
       ],
       "cluster": 3,
@@ -14925,10 +14877,10 @@
         ]
       },
       "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
+      "rank": 3,
+      "rankWord": "Evolved",
       "medallion": "◇",
-      "namedMaxLevel": "1★",
+      "namedMaxLevel": "3★",
       "overallTrustGrade": "S"
     },
     {
@@ -14981,12 +14933,7 @@
           -0.21386637352940643,
           0.00034676218712290894
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "productivity",
@@ -15969,10 +15916,10 @@
         ]
       },
       "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
+      "rank": 2,
+      "rankWord": "Named",
       "medallion": "◇",
-      "namedMaxLevel": "1★",
+      "namedMaxLevel": "2★",
       "overallTrustGrade": "B"
     },
     {
@@ -16217,12 +16164,7 @@
           0.15258408451676905,
           0.30083217329607137
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "rank",
@@ -16453,9 +16395,10 @@
           "source": "https://arxiv.org/abs/2312.11805",
           "evaluator": "mbtiongson1",
           "date": "2026-04-28",
-          "notes": "AudioPaLM (Google) â€” unified audio language model supporting real-time spoken dialogue; SOTA on ASR and speech translation, demonstrating end-to-end voice assistant capability. (backfilled — class-to-type migration)",
+          "notes": "AudioPaLM (Google) — unified audio language model supporting real-time spoken dialogue; benchmark-leading results on ASR and speech translation, demonstrating end-to-end voice assistant capability. (backfilled — class-to-type migration)",
           "type": "arxiv",
-          "trustNumber": 85.0
+          "trustNumber": 85.0,
+          "grade": "B"
         },
         {
           "class": "A",
@@ -16479,7 +16422,7 @@
       "knownAgents": [],
       "status": "provisional",
       "createdAt": "2026-04-28",
-      "updatedAt": "2026-07-16",
+      "updatedAt": "2026-11-28",
       "version": "0.2.0",
       "title": "Eternal Herald",
       "timeline": [
@@ -16524,6 +16467,12 @@
           "details": "Reclassified from extra to fusion (Yggdrasil II taxonomy migration #997)",
           "metaEpoch": "yggdrasil-ii",
           "migrationBatch": "yggdrasil-ii@2026-07-16"
+        },
+        {
+          "timestamp": "2026-11-27T20:51:20Z",
+          "action": "evidence_graded",
+          "contributor": "mbtiongson1",
+          "details": "Updated evidence #0 from https://arxiv.org/abs/2312.11805; changed grade, notes (grade: ungraded → B)"
         }
       ],
       "cluster": 0,
@@ -16546,7 +16495,8 @@
           0.6330135579800424,
           -0.013739943315972737
         ]
-      }
+      },
+      "overallTrustGrade": "B"
     },
     {
       "id": "reasoning-pattern-bank",
@@ -17028,12 +16978,7 @@
           -0.26055174569332984,
           -0.46974222569335505
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "registry-entry-audit",
@@ -17405,10 +17350,10 @@
         ]
       },
       "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
+      "rank": 3,
+      "rankWord": "Evolved",
       "medallion": "◇",
-      "namedMaxLevel": "1★",
+      "namedMaxLevel": "3★",
       "overallTrustGrade": "B"
     },
     {
@@ -17467,12 +17412,7 @@
           -0.47835660795752377,
           0.16274659427560834
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "requesting-code-review",
@@ -17594,12 +17534,7 @@
           -0.5929418532006547,
           -0.0671066342880021
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "research",
@@ -18612,11 +18547,15 @@
           -0.5018954343713182
         ]
       },
-      "branch": "standard",
-      "rank": 2,
-      "rankWord": "Named",
-      "medallion": "◇",
-      "namedMaxLevel": "2★"
+      "branch": "unique",
+      "rank": 4,
+      "rankWord": "Unique",
+      "medallion": "◉",
+      "namedMaxLevel": "4★",
+      "ultimateGateStatus": {
+        "passes": false,
+        "reason": "only 0/3 graded evidence sources"
+      }
     },
     {
       "id": "self-consistency",
@@ -18908,17 +18847,17 @@
           "source": "https://arxiv.org/abs/1810.04805",
           "evaluator": "mbtiongson1",
           "date": "2026-04-28",
-          "notes": "BERT paper — achieves SOTA on SST-2 sentiment benchmark (93.5% accuracy), foundational evidence for LLM-based sentiment analysis. (backfilled — class-to-type migration)",
+          "notes": "BERT paper — achieves benchmark-leading results on SST-2 sentiment benchmark (93.5% accuracy), foundational evidence for LLM-based sentiment analysis. (backfilled — class-to-type migration)",
           "type": "arxiv",
           "trustNumber": 85.0,
-          "grade": "S"
+          "grade": "B"
         },
         {
           "class": "A",
           "source": "https://arxiv.org/abs/2202.03829",
           "evaluator": "pexp13",
           "date": "2026-05-17",
-          "notes": "TimeLMs: Diachronic Language Models from Twitter (Barbieri et al., 2022) — 366 citations; Twitter-RoBERTa SOTA baseline for social-media SA.",
+          "notes": "TimeLMs: Diachronic Language Models from Twitter (Barbieri et al., 2022) — 366 citations; Twitter-RoBERTa benchmark baseline for social-media SA.",
           "type": "arxiv",
           "trustNumber": 85.0,
           "citations": 366,
@@ -19001,7 +18940,7 @@
       "knownAgents": [],
       "status": "provisional",
       "createdAt": "2026-04-28",
-      "updatedAt": "2026-07-05",
+      "updatedAt": "2026-11-28",
       "version": "1.0.0",
       "timeline": [
         {
@@ -19141,6 +19080,18 @@
           "action": "evidence_graded",
           "contributor": "unknown",
           "details": "Updated evidence #4 metadata from https://huggingface.co/nlptown/bert-base-multilingual-uncased-sentiment; changed notes, stars, type"
+        },
+        {
+          "timestamp": "2026-11-27T20:50:31Z",
+          "action": "evidence_graded",
+          "contributor": "mbtiongson1",
+          "details": "Updated evidence #0 from https://arxiv.org/abs/1810.04805; changed grade, notes (grade: S → B)"
+        },
+        {
+          "timestamp": "2026-11-27T20:50:38Z",
+          "action": "evidence_graded",
+          "contributor": "mbtiongson1",
+          "details": "Updated evidence #1 metadata from https://arxiv.org/abs/2202.03829; changed notes"
         }
       ],
       "cluster": 5,
@@ -19345,10 +19296,10 @@
         ]
       },
       "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
+      "rank": 3,
+      "rankWord": "Evolved",
       "medallion": "◇",
-      "namedMaxLevel": "1★",
+      "namedMaxLevel": "3★",
       "overallTrustGrade": "B"
     },
     {
@@ -19402,12 +19353,7 @@
           -0.5522221286654821,
           -0.0006019932295668812
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "skill-authoring",
@@ -20693,11 +20639,6 @@
           0.0008340128187314282
         ]
       },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★",
       "overallTrustGrade": "C"
     },
     {
@@ -20906,10 +20847,10 @@
         ]
       },
       "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
+      "rank": 2,
+      "rankWord": "Named",
       "medallion": "◇",
-      "namedMaxLevel": "1★"
+      "namedMaxLevel": "2★"
     },
     {
       "id": "swarm-topology-management",
@@ -21380,15 +21321,16 @@
           "source": "https://arxiv.org/abs/2301.02111",
           "evaluator": "mbtiongson1",
           "date": "2026-04-28",
-          "notes": "VALL-E (Microsoft) â€” neural codec language model achieving SOTA speech synthesis with 3-second voice cloning on LibriSpeech. (backfilled — class-to-type migration)",
+          "notes": "VALL-E (Microsoft) — neural codec language model achieving benchmark-leading speech synthesis with 3-second voice cloning on LibriSpeech. (backfilled — class-to-type migration)",
           "type": "arxiv",
-          "trustNumber": 85.0
+          "trustNumber": 85.0,
+          "grade": "B"
         }
       ],
       "knownAgents": [],
       "status": "provisional",
       "createdAt": "2026-04-28",
-      "updatedAt": "2026-06-21",
+      "updatedAt": "2026-11-28",
       "version": "0.2.0",
       "timeline": [
         {
@@ -21404,6 +21346,12 @@
           "action": "evidence_graded",
           "contributor": "unknown",
           "details": "Re-graded evidence from https://arxiv.org/abs/2301.02111 as A (trustNumber: 85.0)"
+        },
+        {
+          "timestamp": "2026-11-27T20:50:46Z",
+          "action": "evidence_graded",
+          "contributor": "mbtiongson1",
+          "details": "Updated evidence #0 from https://arxiv.org/abs/2301.02111; changed grade, notes (grade: ungraded → B)"
         }
       ],
       "cluster": 5,
@@ -21426,7 +21374,8 @@
           0.31163636679072027,
           0.3694120677979683
         ]
-      }
+      },
+      "overallTrustGrade": "B"
     },
     {
       "id": "text-to-sql-pipeline",
@@ -21657,9 +21606,10 @@
           "source": "https://arxiv.org/abs/2602.18465",
           "evaluator": "unknown",
           "date": "2026-06-03",
-          "notes": "Revisiting the Seasonal Trend Decomposition for Enhanced Time Series Forecasting (ICASSP 2026): component-specific normalization strategy; ~10% MSE reduction across four SOTA baselines; validated on USGS hydrological data (backfilled — class-to-type migration)",
+          "notes": "Revisiting the Seasonal Trend Decomposition for Enhanced Time Series Forecasting (ICASSP 2026): component-specific normalization strategy; ~10% MSE reduction across four benchmark baselines; validated on USGS hydrological data (backfilled — class-to-type migration)",
           "type": "arxiv",
-          "trustNumber": 85.0
+          "trustNumber": 85.0,
+          "grade": "B"
         },
         {
           "class": "C",
@@ -21674,7 +21624,7 @@
       "knownAgents": [],
       "status": "provisional",
       "createdAt": "2026-06-03",
-      "updatedAt": "2026-06-21",
+      "updatedAt": "2026-11-28",
       "version": "0.1.0",
       "timeline": [
         {
@@ -21718,6 +21668,12 @@
           "action": "evidence_graded",
           "contributor": "unknown",
           "details": "Re-graded evidence from https://github.com/unit8co/darts as B (trustNumber: 70.0)"
+        },
+        {
+          "timestamp": "2026-11-27T20:50:52Z",
+          "action": "evidence_graded",
+          "contributor": "mbtiongson1",
+          "details": "Updated evidence #1 from https://arxiv.org/abs/2602.18465; changed grade, notes (grade: ungraded → B)"
         }
       ],
       "cluster": 1,
@@ -21740,7 +21696,8 @@
           0.07693012840295409,
           -0.2733201023773025
         ]
-      }
+      },
+      "overallTrustGrade": "B"
     },
     {
       "id": "timeline-animation",
@@ -21843,12 +21800,7 @@
           0.057632593937970995,
           -0.1762423947161487
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "tokenize",
@@ -22289,12 +22241,7 @@
           -0.02321662582641861,
           -0.17980706523819967
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "transformer-model-engineering",
@@ -22386,10 +22333,10 @@
         ]
       },
       "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
+      "rank": 3,
+      "rankWord": "Evolved",
       "medallion": "◇",
-      "namedMaxLevel": "1★",
+      "namedMaxLevel": "3★",
       "overallTrustGrade": "B"
     },
     {
@@ -23482,12 +23429,7 @@
           -0.8905778838015574,
           -0.0010157592877882001
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "video-preview",
@@ -23530,12 +23472,7 @@
           -0.8969619546531814,
           -0.0010152651791477474
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "video-rendering",
@@ -23626,12 +23563,7 @@
           -0.9097300963564295,
           -0.0009840022254393053
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "video-scaffolding",
@@ -23695,9 +23627,10 @@
           "source": "https://arxiv.org/abs/2604.17488",
           "evaluator": "mbtiongson1",
           "date": "2026-04-30",
-          "notes": "AutoVQA-G (ICASSP 2026) — self-improving agentic framework for automated VQA and grounding annotation; uses Chain-of-Thought verification + prompt optimization to generate high-quality VQA-G datasets. (backfilled — class-to-type migration)",
+          "notes": "AutoVQA-G (ICASSP 2026) — self-improving agentic framework for automated VQA and grounding annotation; uses Chain-of-Thought verification + prompt optimization to generate structured VQA-G datasets. (backfilled — class-to-type migration)",
           "type": "arxiv",
-          "trustNumber": 85.0
+          "trustNumber": 85.0,
+          "grade": "B"
         },
         {
           "class": "C",
@@ -23712,7 +23645,7 @@
       "knownAgents": [],
       "status": "provisional",
       "createdAt": "2026-04-30",
-      "updatedAt": "2026-06-21",
+      "updatedAt": "2026-11-28",
       "version": "0.1.0",
       "timeline": [
         {
@@ -23748,6 +23681,12 @@
           "action": "evidence_graded",
           "contributor": "unknown",
           "details": "Re-graded evidence from https://skillsmp.com/api/v1/skills/search?q=vision-qa as B (trustNumber: 70.0)"
+        },
+        {
+          "timestamp": "2026-11-27T20:51:00Z",
+          "action": "evidence_graded",
+          "contributor": "mbtiongson1",
+          "details": "Updated evidence #0 from https://arxiv.org/abs/2604.17488; changed grade, notes (grade: ungraded → B)"
         }
       ],
       "cluster": 5,
@@ -23775,7 +23714,8 @@
       "rank": 2,
       "rankWord": "Named",
       "medallion": "◇",
-      "namedMaxLevel": "2★"
+      "namedMaxLevel": "2★",
+      "overallTrustGrade": "B"
     },
     {
       "id": "voice-agent",
@@ -24427,12 +24367,7 @@
           0.01277079018931319,
           -0.13530174137351358
         ]
-      },
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "namedMaxLevel": "1★"
+      }
     },
     {
       "id": "worker-agent-dispatch",
@@ -24892,7 +24827,12 @@
           0.2615075174586864,
           0.056099394869018444
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 2,
+      "rankWord": "Named",
+      "medallion": "◇",
+      "namedMaxLevel": "2★"
     }
   ],
   "edges": [

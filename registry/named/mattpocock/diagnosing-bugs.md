@@ -11,7 +11,7 @@ level: 2★
 description: Systematic diagnosis loop for hard bugs and performance regressions using
   a tight feedback loop.
 createdAt: '2026-06-19'
-updatedAt: '2026-09-05'
+updatedAt: '2026-12-01'
 timeline:
 - timestamp: '2026-06-19T12:58:59Z'
   action: add
@@ -79,11 +79,22 @@ timeline:
   contributor: unknown
   details: 'TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
     #1600)'
+- timestamp: '2026-11-27T20:39:56Z'
+  action: evidence_removed
+  contributor: mbtiongson1
+  details: 'Removed dead/invalid evidence: https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md'
+- timestamp: '2026-11-27T20:40:07Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
+    #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star
+    level unchanged; Issue #1642)'
+- timestamp: '2026-12-01T10:12:54Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
+    #1600)'
 evidence:
-- source: https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md
-  evaluator: unknown
-  date: '2026-06-19'
-  class: B
 - source: https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md
   evaluator: mbtiongson1
   date: '2026-06-20'
@@ -120,8 +131,9 @@ apexGateStatus:
   apexPromotionPrSigned: false
   crossOrgVerifier: null
   systemWideCap: null
-trustMagnitudeInputHash: 1c58591da2296c6d1ee1215c3c448c470754d93ca4c00e24480ff11187c37623
+trustMagnitudeInputHash: 999f7bbea677ef46c5e3738dcb313dd312e42f1f9003199ad5bee4ea95909947
 title: Diagnosing Bugs
+suiteRef: mattpocock/skills
 ---
 
 ## Installation

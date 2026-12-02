@@ -11,10 +11,11 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from datetime import datetime, timezone
 from urllib.parse import unquote
 
-from gaia_cli.registry import named_skills_dir
+from gaia_cli.registry import named_skills_dir, named_skills_index_path
 from gaia_cli.formatting import _fg, _reset, get_harness_color
 from gaia_cli.windowsLinks import makeLink, isLinkOrJunction
 
@@ -287,9 +288,76 @@ def _run_git(args: list[str], cwd: str | None = None) -> bool:
         return False
 
 
+def isCommitPin(ref: str | None) -> bool:
+    """True when a links.github ref is a full 40-hex commit, not a branch or tag."""
+    return bool(ref) and re.fullmatch(r"[0-9a-f]{40}", ref) is not None
+
+
+def pinnedCacheName(repoName: str, commit: str) -> str:
+    """Cache folder for one pinned commit, kept apart from the repo's branch checkout."""
+    return f"{repoName}@{commit[:12]}"
+
+
+def pinnedCacheReady(path: str, commit: str) -> bool:
+    """True when a pinned cache folder is a complete checkout of exactly ``commit``.
+
+    An interrupted fetch can leave a ``.git`` folder with no commit, another
+    commit, or a half-written work tree; none of those may be trusted as the pin.
+    """
+    if not os.path.isdir(os.path.join(path, ".git")):
+        return False
+    try:
+        head = subprocess.run(
+            ["git", "-C", path, "rev-parse", "--verify", "-q", "HEAD"],
+            check=True, capture_output=True, text=True,
+        ).stdout.strip()
+        dirty = subprocess.run(
+            ["git", "-C", path, "status", "--porcelain", "--untracked-files=no"],
+            check=True, capture_output=True, text=True,
+        ).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return False
+    return head == commit and not dirty
+
+
+def fetchPinnedCommit(repo_url: str, commit: str, dest: str) -> bool:
+    """Shallow-fetch exactly ``commit`` into dest (`git clone -b` accepts only branches and tags).
+
+    The fetch runs in a temporary sibling folder that is renamed into place only
+    once the checkout is complete, so a failure never exposes a half-built cache.
+    """
+    parent = os.path.dirname(os.path.abspath(dest))
+    os.makedirs(parent, exist_ok=True)
+    staging = tempfile.mkdtemp(prefix=f".{os.path.basename(dest)}.partial-", dir=parent)
+    steps = (
+        ["init", "-q", staging],
+        ["-C", staging, "remote", "add", "origin", repo_url],
+        ["-C", staging, "fetch", "-q", "--depth", "1", "origin", commit],
+        ["-C", staging, "-c", "advice.detachedHead=false", "checkout", "-q", "--detach", commit],
+    )
+    for step in steps:
+        if not _run_git(list(step)):
+            shutil.rmtree(staging, ignore_errors=True)
+            return False
+    if not pinnedCacheReady(staging, commit):
+        shutil.rmtree(staging, ignore_errors=True)
+        return False
+    if os.path.lexists(dest):
+        shutil.rmtree(dest, ignore_errors=True)
+    try:
+        os.rename(staging, dest)
+    except OSError:
+        shutil.rmtree(staging, ignore_errors=True)
+        # Another install may have placed the same pin first.
+        return pinnedCacheReady(dest, commit)
+    return True
+
+
 def _clone_repo(repo_url: str, branch: str | None, dest: str) -> bool:
     """Clone repo_url into dest, creating parent dirs as needed."""
     os.makedirs(os.path.dirname(dest), exist_ok=True)
+    if isCommitPin(branch):
+        return fetchPinnedCommit(repo_url, branch, dest)
     args = ["clone", "--single-branch", "--depth", "1"]
     if branch:
         if branch.startswith("-"):
@@ -300,8 +368,58 @@ def _clone_repo(repo_url: str, branch: str | None, dest: str) -> bool:
     return _run_git(args)
 
 
+class SupportPieceIdError(ValueError):
+    """The id of a retired Named Skill that now ships only as a support piece."""
+
+
+def namedAliases(registry_path) -> dict[str, str]:
+    """The published ``aliases`` map (old named id -> current id) of the named index.
+
+    The compiled index (``registry/named-skills.json``, Class P) is absent in a
+    source checkout until ``gaia dev docs`` runs, while current ids still resolve
+    from ``registry/named/``; the tracked site copy of the same index
+    (``docs/graph/named/index.json``, Class S) keeps old ids resolving there too.
+    """
+    candidates = [
+        os.path.join(registry_path, "registry", "named-skills.json"),
+        named_skills_index_path(registry_path),
+        os.path.join(registry_path, "docs", "graph", "named", "index.json"),
+    ]
+    for candidate in dict.fromkeys(candidates):
+        if not os.path.isfile(candidate):
+            continue
+        try:
+            with open(candidate, "r", encoding="utf-8") as f:
+                aliases = json.load(f).get("aliases")
+        except (OSError, ValueError, AttributeError):
+            continue
+        if isinstance(aliases, dict):
+            return {old: new for old, new in aliases.items() if isinstance(old, str) and isinstance(new, str)}
+        return {}
+    return {}
+
+
+def supportFormerIds(registry_path) -> dict[str, list[str]]:
+    """``formerNamedId`` -> supported skill ids, for every support piece migrated from a Named Skill."""
+    from gaia_cli.support import readSupportManifestRaw
+    try:
+        components = readSupportManifestRaw(registry_path)["components"]
+    except (OSError, ValueError):
+        return {}
+    former: dict[str, list[str]] = {}
+    for component in components:
+        if isinstance(component, dict) and isinstance(component.get("formerNamedId"), str):
+            supports = component.get("supports") if isinstance(component.get("supports"), list) else []
+            former[component["formerNamedId"]] = sorted(item for item in supports if isinstance(item, str))
+    return former
+
+
 def resolve_named_skill_reference(skill_ref, registry_path):
-    """Resolve an install reference to (canonical_id, meta_dict)."""
+    """Resolve an install reference to (canonical_id, meta_dict).
+
+    Raises SupportPieceIdError for the old id of a Named Skill that is now a
+    support piece, so it is never cloned from github.com/<old id>.
+    """
     skill_ref = skill_ref.lstrip("/")
     available = list_available(registry_path)
     
@@ -309,6 +427,21 @@ def resolve_named_skill_reference(skill_ref, registry_path):
     for sid, meta in available:
         if sid == skill_ref:
             return sid, meta
+
+    # 1b. An old id renamed by `gaia dev rename` (the published aliases map).
+    if "/" in skill_ref:
+        current = namedAliases(registry_path).get(skill_ref)
+        currentMeta = next((meta for sid, meta in available if sid == current), None) if current else None
+        if currentMeta is not None:
+            print(f"Note: {skill_ref} was renamed to {current}.", file=sys.stderr)
+            return current, currentMeta
+        supports = supportFormerIds(registry_path).get(skill_ref)
+        if supports is not None:
+            owners = ", ".join(supports) if supports else "no current skill"
+            raise SupportPieceIdError(
+                f"'{skill_ref}' is now a support piece of {owners}; install one of those "
+                "(the piece is installed with them)."
+            )
 
     # 2. catalogRef match
     catalog_matches = [(sid, meta) for sid, meta in available if meta.get("catalogRef") == skill_ref]
@@ -323,6 +456,52 @@ def resolve_named_skill_reference(skill_ref, registry_path):
         raise ValueError(f"Ambiguous bare name '{skill_ref}' matches multiple skills.")
 
     return None, None
+
+
+def supportPieceRefusal(localPath: str, location: str) -> str | None:
+    """Why ``localPath`` must not be replaced, when it holds an installed support piece.
+
+    A support piece is a pinned, hash-checked copy owned by the support install
+    receipt, not a named install, so a named or direct install at the same slug
+    must not delete it. Ownership is decided without following a link at
+    ``localPath``: a receipt names the path lexically (its parent resolved), and
+    the marker file is only read inside a real directory.
+    """
+    from gaia_cli.support import _read_receipts, _support_receipt_path
+
+    pieceId = os.path.basename(localPath)
+    candidate = os.path.normcase(os.path.join(os.path.realpath(os.path.dirname(localPath)), pieceId))
+    isLink = os.path.islink(localPath) or isLinkOrJunction(localPath)
+    receipt = None
+    try:
+        if _support_receipt_path(location).exists():
+            receipt = next(
+                (entry for entry in _read_receipts(location)["installed"]
+                 if os.path.normcase(os.path.abspath(entry["localPath"])) == candidate),
+                None,
+            )
+    except (OSError, ValueError) as exc:
+        print(f"Warning: could not read support receipts ({location}): {exc}", file=sys.stderr)
+    if receipt is not None:
+        pieceId = receipt["id"]
+        targets = sorted(receipt.get("targets", []))
+        owner = ", ".join(targets) if targets else "no skill (stale receipt)"
+        commit = receipt.get("commit")
+        pin = f" pinned to {commit[:12]}" if isinstance(commit, str) and commit else ""
+        remedy = (
+            f" Uninstall {owner} first (`gaia skills uninstall <id>`) to release it."
+            if targets else ""
+        )
+        return (
+            f"refusing to replace {localPath}: it is the support piece '{pieceId}'{pin}, "
+            f"installed for {owner}.{remedy}"
+        )
+    if not isLink and os.path.isdir(localPath) and os.path.isfile(os.path.join(localPath, ".gaia-support-component")):
+        return (
+            f"refusing to replace {localPath}: it is the support piece '{pieceId}' "
+            "(marked .gaia-support-component), managed by the support install of the skill it supports."
+        )
+    return None
 
 
 def _install_single(sid: str, meta: dict, registry_path: str, visited: set[str], location: str = "local") -> bool:
@@ -369,10 +548,21 @@ def _install_single(sid: str, meta: dict, registry_path: str, visited: set[str],
         print(f"Error: Skill '{sid}' has an unsafe source link: {e}", file=sys.stderr)
         return False
 
-    # 1. Clone/Fetch to global cache
-    global_cache = os.path.join(get_global_cache_dir(), owner, repo_name)
-    cache_is_valid_repo = os.path.isdir(os.path.join(global_cache, ".git"))
-    if os.path.exists(global_cache) and not cache_is_valid_repo:
+    # 1. Clone/Fetch to global cache. A commit-pinned link gets its own folder
+    # (never pulled: a pin does not move), so it cannot detach the branch checkout
+    # that other skills from the same repository share.
+    pinned = isCommitPin(branch)
+    cacheName = pinnedCacheName(repo_name, branch) if pinned else repo_name
+    global_cache = os.path.join(get_global_cache_dir(), owner, cacheName)
+    if pinned:
+        if os.path.lexists(global_cache) and not pinnedCacheReady(global_cache, branch):
+            print(
+                f"Warning: {global_cache} is not a complete checkout of commit {branch[:12]} "
+                "(likely an interrupted fetch); rebuilding it...",
+                file=sys.stderr,
+            )
+            shutil.rmtree(global_cache, ignore_errors=True)
+    elif os.path.exists(global_cache) and not os.path.isdir(os.path.join(global_cache, ".git")):
         print(
             f"Warning: {global_cache} exists but is not a git repo (likely a partial "
             "clone); removing and re-cloning...",
@@ -384,6 +574,8 @@ def _install_single(sid: str, meta: dict, registry_path: str, visited: set[str],
         print(f"Cloning {repo_url}...")
         if not _clone_repo(repo_url, branch, global_cache):
             return False
+    elif pinned:
+        print(f"Using {repo_name} at pinned commit {branch[:12]}.")
     else:
         print(f"Updating {repo_name}...")
         if not _run_git(["pull"], cwd=global_cache):
@@ -460,6 +652,10 @@ def _install_single(sid: str, meta: dict, registry_path: str, visited: set[str],
         return False
 
     if os.path.exists(local_skill_path) or os.path.islink(local_skill_path) or isLinkOrJunction(local_skill_path):
+        refusal = supportPieceRefusal(local_skill_path, location)
+        if refusal:
+            print(f"Error: {refusal}", file=sys.stderr)
+            return False
         if os.path.islink(local_skill_path) or isLinkOrJunction(local_skill_path):
             try:
                 os.remove(local_skill_path)
@@ -502,7 +698,13 @@ def _install_single(sid: str, meta: dict, registry_path: str, visited: set[str],
     }
     if isinstance(meta, dict) and meta.get("unindexed"):
         entry["unindexed"] = True
+    if pinned:
+        # `gaia update` must never pull a pin, nor the branch cache it is not using.
+        entry["pinnedCommit"] = branch
+        entry["cachePath"] = global_cache
     if existing:
+        existing.pop("pinnedCommit", None)
+        existing.pop("cachePath", None)
         # If reinstalling with different location, clean up old path
         old_path = existing.get("localPath")
         old_location = existing.get("location", "local")
@@ -621,11 +823,14 @@ def install_suite(suite_id: str, registry_path: str, visited: set[str] | None = 
     if meta.get("links", {}).get("github"):
         root_attempted = True
         root_ok = _install_single(sid, meta, registry_path, visited, location=location)
-        if root_ok:
-            from gaia_cli.support import install_support_components
-            root_ok = install_support_components(sid, registry_path, location=location)
         if not root_ok:
             failed.append(sid)
+    # Support pieces attach to the suite itself (HOLD-047), so they install even
+    # when the capstone has no installable source of its own (no links.github, or
+    # one that is not a SKILL.md directory); a root failure is still reported.
+    from gaia_cli.support import install_support_components
+    if not install_support_components(sid, registry_path, location=location):
+        failed.append(f"{sid} (support pieces)")
 
     total = len(components) + (1 if root_attempted else 0)
     achieved = success_count + (1 if root_attempted and root_ok else 0)
@@ -659,7 +864,11 @@ def update_skills(registry_path: str):
     for entry in manifest["installed"]:
         repo_url = entry.get("repoUrl")
         if not repo_url: continue
-        
+        pin = entry.get("pinnedCommit")
+        if pin:
+            print(f"Skipping {entry['id']}: pinned to commit {pin[:12]}; a pin is never pulled.")
+            continue
+
         # Determine global cache path for this repo
         owner = entry["id"].split("/", 1)[0]
         repo_name = repo_url.split("/")[-1].replace(".git", "")
@@ -685,7 +894,29 @@ def uninstall_skill(skill_id):
         if s["id"] == skill_id or s["id"].split("/", 1)[-1] == skill_id
     ]
 
+    # A suite root with no source of its own has no manifest entry, but its
+    # support pieces (HOLD-047) still hold a receipt naming it as a target, so a
+    # bare slug resolves against those targets too, under the same ambiguity rule.
+    supportOnly = sorted(
+        target for target in supportTargetIds()
+        if (target == skill_id or ("/" not in skill_id and target.split("/", 1)[-1] == skill_id))
+        and target not in {s["id"] for s in matches}
+    )
+    candidates = sorted({s["id"] for s in matches} | set(supportOnly))
+
+    if len(candidates) > 1:
+        matched_ids = ", ".join(candidates)
+        print(
+            f"Error: Ambiguous bare slug '{skill_id}' matches multiple installed skills: {matched_ids}. "
+            "Please specify the full ID (owner/slug) to uninstall.",
+            file=sys.stderr,
+        )
+        return False
+
     if not matches:
+        if supportOnly and releaseSupportOnly(supportOnly[0]):
+            print(f"Uninstalled support pieces for: {supportOnly[0]}")
+            return True
         print(f"Skill {skill_id} is not installed.")
         return False
 
@@ -702,7 +933,13 @@ def uninstall_skill(skill_id):
     target_id = entry["id"]
     if "localPath" in entry:
         lp = entry["localPath"]
-        if os.path.exists(lp) or os.path.islink(lp) or isLinkOrJunction(lp):
+        present = os.path.exists(lp) or os.path.islink(lp) or isLinkOrJunction(lp)
+        # A stale entry (for example a former Named Skill whose folder a support
+        # migration took over) must never delete a support piece.
+        refusal = supportPieceRefusal(lp, entry.get("location", "local")) if present else None
+        if refusal:
+            print(f"Note: kept {lp}; {refusal.split(': ', 1)[-1]}", file=sys.stderr)
+        elif present:
             if os.path.islink(lp) or isLinkOrJunction(lp):
                 try:
                     os.remove(lp)
@@ -722,6 +959,37 @@ def uninstall_skill(skill_id):
         print(f"Warning: could not clean up support components for {target_id}: {exc}", file=sys.stderr)
     print(f"Uninstalled: {target_id}")
     return True
+
+
+def supportTargetIds() -> set[str]:
+    """Every skill id a support receipt (local or global) names as a target."""
+    from gaia_cli.support import _read_receipts, _support_receipt_path
+    targets: set[str] = set()
+    for location in ("local", "global"):
+        try:
+            if not _support_receipt_path(location).exists():
+                continue
+            for entry in _read_receipts(location)["installed"]:
+                targets.update(item for item in entry.get("targets", []) if isinstance(item, str))
+        except (OSError, ValueError) as exc:
+            print(f"Warning: could not read support receipts ({location}): {exc}", file=sys.stderr)
+    return targets
+
+
+def releaseSupportOnly(targetId: str) -> bool:
+    """Release ``targetId``'s support receipts in every location; True if any held it."""
+    from gaia_cli.support import _read_receipts, _support_receipt_path, uninstall_target_support
+    released = False
+    for location in ("local", "global"):
+        try:
+            if not _support_receipt_path(location).exists():
+                continue
+            if any(targetId in entry.get("targets", []) for entry in _read_receipts(location)["installed"]):
+                uninstall_target_support(targetId, location=location)
+                released = True
+        except (OSError, ValueError) as exc:
+            print(f"Warning: could not clean up support components for {targetId}: {exc}", file=sys.stderr)
+    return released
 
 
 def list_available(registry_path):

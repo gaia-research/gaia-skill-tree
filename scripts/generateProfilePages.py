@@ -458,7 +458,9 @@ def _field_origin_star(ns: dict) -> str:
     # SVG sprite-driven origin badge shown inline beside @handle
     return (
         '<span class="plaque__origin ns-origin"'
-        ' data-tooltip="Origin: Current highest-merit implementation (ties share Origin)"'
+        ' data-tooltip="Origin: the highest-merit eligible implementation of its generic skill'
+        ' (named, 2★ or above, not a support skill). Ties share Origin; a generic skill with no'
+        ' eligible implementation has none."'
         ' aria-label="Origin contributor">'
         f'<svg class="ico" width="14" height="14" aria-hidden="true">'
         f'<use href="{ICON_SPRITE_REL}#origin-badge"></use></svg>'
@@ -1288,17 +1290,27 @@ def build_directory_page(by_contributor: dict) -> str:
 
 def generate_pages(named_path: Path, out_dir: Path) -> int:
     """Generate all profile pages. Returns number of pages written."""
+    from gaia_cli.redaction import publicProfileHandles
+
     data = load_named_data(named_path)
+    if not isinstance(data.get("buckets"), dict):
+        raise ValueError("Named-index snapshot must contain a buckets object")
     by_contributor = collect_by_contributor(data)
-
-    if not by_contributor:
-        print("No contributors found in named-skills.json — no pages generated.")
-        return 0
-
+    publicHandles = publicProfileHandles(data)
     out_dir.mkdir(parents=True, exist_ok=True)
-    count = 0
 
-    for handle, skills in sorted(by_contributor.items()):
+    # Standalone runs write into the live output tree, not a staging directory.
+    # Revoke old pages when a contributor is demoted or disappears from the index.
+    for page in out_dir.glob("*/index.html"):
+        handleDir = page.parent
+        if handleDir.name not in publicHandles and not handleDir.is_symlink():
+            page.unlink()
+            if not any(handleDir.iterdir()):
+                handleDir.rmdir()
+
+    count = 0
+    for handle in sorted(publicHandles):
+        skills = by_contributor[handle]
         handle_dir = out_dir / handle
         handle_dir.mkdir(parents=True, exist_ok=True)
         page_html = build_profile_page(handle, skills)
@@ -1313,30 +1325,23 @@ def generate_pages(named_path: Path, out_dir: Path) -> int:
     dir_file = out_dir / "index.html"
     with open(dir_file, "w", encoding="utf-8") as f:
         f.write(dir_html)
-    print(f"  Generated: docs/u/index.html ({len(by_contributor)} contributor(s))")
+    print(f"  Generated: docs/u/index.html ({len(publicHandles)} contributor(s))")
 
-    prerender_pages(out_dir)
+    prerender_pages(out_dir, named_path)
     return count
 
 
-def _atlas_region(text: str) -> str | None:
-    """The built markup between the gaia:atlas markers, or None when the page has none."""
-    if ATLAS_START not in text or ATLAS_END not in text:
-        return None
-    return text.split(ATLAS_START, 1)[1].split(ATLAS_END, 1)[0]
-
-
-def prerender_pages(out_dir: Path) -> bool:
+def prerender_pages(out_dir: Path, named_path: Path) -> bool:
     """Fill every generated shell with its view, rendered from the current data.
 
-    Runs scripts/atlas/prerender.mjs over the generated tree. The data is always read
-    from the repository's docs/ (the pages may be written to a scratch directory), with
-    one exception: the graph. This step runs before the build copies the assembled graph
+    Runs scripts/atlas/prerender.mjs over the generated tree. The shell and renderer
+    use the same named index; other data comes from the repository's docs/ even if
+    the pages are written to scratch. This step runs before the build copies the assembled graph
     into docs/graph/gaia.json, so the pages read registry/gaia.json, which the assembly
     step has already written. They then depend only on data produced at or before this
     step, and are never one build behind.
-    Without Node the shells cannot be rendered; the last committed render is carried
-    over instead, so a build on such a machine does not blank or restamp the pages.
+    Without Node, keep fresh shells from the selected snapshot. A previous
+    Atlas render may contain identities that the new snapshot withholds.
     Returns True when the pages were rendered.
     """
     import shutil
@@ -1345,7 +1350,8 @@ def prerender_pages(out_dir: Path) -> bool:
     node = shutil.which("node")
     script = REPO_ROOT / "scripts" / "atlas" / "prerender.mjs"
     if node and script.exists():
-        command = [node, str(script), "--docs", str(out_dir.parent), "--only", out_dir.name, "--data", str(DOCS_DIR)]
+        command = [node, str(script), "--docs", str(out_dir.parent), "--only", out_dir.name,
+                   "--data", str(DOCS_DIR), "--named-index", str(named_path)]
         assembled = REPO_ROOT / "registry" / "gaia.json"
         if assembled.exists():
             command += ["--graph", str(assembled)]
@@ -1358,23 +1364,8 @@ def prerender_pages(out_dir: Path) -> bool:
             raise RuntimeError("atlas prerender failed for the contributor pages")
         return True
 
-    print("WARNING: Node.js not found; keeping the last committed render of the contributor pages.",
+    print("WARNING: Atlas prerender unavailable; keeping fresh contributor shells without stale rendered HTML.",
           file=sys.stderr)
-    for page in sorted(out_dir.rglob("index.html")):
-        committed = OUT_DIR / page.relative_to(out_dir)
-        if committed.resolve() == page.resolve() or not committed.exists():
-            continue
-        region = _atlas_region(committed.read_text(encoding="utf-8"))
-        text = page.read_text(encoding="utf-8")
-        if region is None or _atlas_region(text) is None:
-            continue
-        before, rest = text.split(ATLAS_START, 1)
-        after = rest.split(ATLAS_END, 1)[1]
-        # The render's snapshot stamp on <main> travels with the render it describes.
-        stamp = re.search(r'<main\b[^>]*?(\sdata-snapshot="[^"]*")', committed.read_text(encoding="utf-8"))
-        if stamp and "data-snapshot=" not in before:
-            before = re.sub(r'(<main\b[^>]*)>(?![\s\S]*<main\b)', lambda m: m.group(1) + stamp.group(1) + ">", before, count=1)
-        page.write_text(before + ATLAS_START + region + ATLAS_END + after, encoding="utf-8")
     return False
 
 

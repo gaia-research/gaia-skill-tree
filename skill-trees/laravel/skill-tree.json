@@ -1,27 +1,7 @@
 {
   "userId": "laravel",
   "updatedAt": "2026-05-25",
-  "unlockedSkills": [
-    {
-      "skillId": "laravel/upgrade-laravel-v13",
-      "level": "1★",
-      "unlockedAt": "2026-04-30T00:00:00Z",
-      "unlockedIn": "laravel/gaia-skill-tree",
-      "combinedFrom": [],
-      "levelHistory": [
-        {
-          "level": "2★",
-          "achievedAt": "2026-04-30T00:00:00Z",
-          "source": "promotion"
-        },
-        {
-          "level": "1★",
-          "achievedAt": "2026-09-04T00:00:01Z",
-          "source": "demote"
-        }
-      ]
-    }
-  ],
+  "unlockedSkills": [],
   "timeline": [
     {
       "timestamp": "2026-04-30T00:00:00Z",
@@ -32,16 +12,23 @@
       "newValue": "2★"
     },
     {
-      "timestamp": "2026-09-04T00:00:01Z",
+      "timestamp": "2026-09-09T20:31:07Z",
       "action": "demote",
       "previousValue": "2★",
       "newValue": "1★",
-      "details": "Reconciled to current registry level 1★ (registry-side recalibration; no source event recorded).",
+      "details": "Calibrated level from 2★ to 1★",
       "skillId": "laravel/upgrade-laravel-v13"
+    },
+    {
+      "timestamp": "2026-12-01T07:39:56Z",
+      "action": "demote",
+      "skillId": "laravel/upgrade-laravel-v13",
+      "previousValue": "1★",
+      "details": "Removed from the skill tree by founder ruling 2026-12-01 (#2527 HOLD-017): not a skill. laravel/boost @5d88075 ships the Laravel 13 upgrade only as an MCP prompt (src/Mcp/Prompts/UpgradeLaravelv13/), with no SKILL.md. Unlocked entry withdrawn from this tree; prior register and demote history preserved."
     }
   ],
   "stats": {
-    "totalUnlocked": 1,
+    "totalUnlocked": 0,
     "deepestLineage": 1
   },
   "pendingCombinations": []

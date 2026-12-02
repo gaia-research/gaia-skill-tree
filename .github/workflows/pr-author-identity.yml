@@ -30,6 +30,7 @@ jobs:
   verify-author-identity:
     name: Verify commit authors are attributed
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     if: >-
       !contains(github.event.pull_request.labels.*.name, 'skip-author-identity-check')
     permissions:

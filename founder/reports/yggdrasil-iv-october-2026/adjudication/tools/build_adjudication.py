@@ -39,6 +39,7 @@ SPECIALS = {
     "martin-stepanoski/nielsen-heuristics-audit": "FD-14", "obra/superpowers": "FD-15",
     "heygen-com/hyperframes": "FD-8",
 }
+REMOVED = "named-removed"
 UNIQUE5 = ["vercel-labs/vercel-react-best-practices", "addy-osmani/code-simplification",
            "ayghri/i-have-adhd", "dietrichgebert/ponytail"]
 ABSENCE = re.compile(r"\b(?:no|zero|absent) origin(?![-\w]| event)|origin absent|holds no origin|has no origin(?![-\w])|none holds|no origin holder", re.I)
@@ -98,7 +99,34 @@ def buildCtx(approvals_path: Path | None = None):
         c.nodePath[p.stem] = str(p.relative_to(ROOT))
     c.d6 = sorted(k for k, s in c.base["named"].items() if s["storedN"] > s["ceilingN"])
     c.scen = {}
+    c.removedNamed, c.pinned = removedAfterAdjudication(c)
     return c
+
+
+def removedAfterAdjudication(c):
+    """Named records present at the sweep's registry revision but no longer in the registry.
+
+    A founder ruling may remove a record after the sweep (for example #2527 HOLD-017 removed
+    laravel/upgrade-laravel-v13 on 2026-12-01). Its findings and special packet still belong
+    to it, so it keeps its candidate: the before-state is pinned to the committed ledger's
+    candidate for the same target, and nothing is recomputed against the live registry.
+    """
+    listing = sh("git", "ls-tree", "-r", "--name-only", c.sweep["registryRevision"], "--", "registry/named")
+    swept = {m.group(1) for m in (re.match(r"registry/named/(.+)\.md$", line) for line in listing.splitlines()) if m}
+    removed = {sid for sid in swept if sid not in c.reg.named}
+    pinned = {}
+    committed = ADJ / "ledger.json"
+    if committed.exists():
+        doc = jload(committed)
+        for cd in doc.get("candidates", []):
+            if cd.get("target") not in removed or cd.get("before", {}).get("removed"):
+                continue
+            before = dict(cd["before"])
+            # A regenerated ledger already carries the pin: keep its original source.
+            source = before.pop("pinnedLedger", None) or {"registryRevision": doc.get("registryRevision"),
+                                                          "candidateId": cd.get("id")}
+            pinned[cd["target"]] = {"before": before, **source}
+    return removed, pinned
 
 
 def surfaces(c, sid):
@@ -131,6 +159,8 @@ def normTarget(c, t):
         t = m.group(1)
     if t in c.reg.named or t in c.reg.generic:
         return t, ("named" if t in c.reg.named else "generic")
+    if t in c.removedNamed:
+        return t, REMOVED
     m = re.match(r"^(\S+) \(", t)
     if m and (m.group(1) in c.reg.generic or m.group(1) in c.reg.named):
         return m.group(1), ("named" if m.group(1) in c.reg.named else "generic")
@@ -500,16 +530,20 @@ def mapApproval(cd, approvals: dict, c: Ctx):
     decisions = approvals.get("decisions", [])
     matched_dec = None
 
+    # Candidate ids are positional (ADJ-001...) and shift whenever the corpus gains
+    # or loses a candidate, so a ruling that names targets matches by target only,
+    # and a target match always wins over an id. candidate_ids are a fallback that
+    # maps only rulings carrying no target list.
     for d in decisions:
-        if cid in d.get("candidate_ids", []):
+        targets = d.get("targets", [])
+        exempt = (d.get("constraints") or {}).get("exemptTargets", [])
+        if tgt in targets and tgt not in exempt:
             matched_dec = d
             break
 
     if not matched_dec:
         for d in decisions:
-            targets = d.get("targets", [])
-            exempt = (d.get("constraints") or {}).get("exemptTargets", [])
-            if tgt in targets and tgt not in exempt:
+            if cid in d.get("candidate_ids", []) and not d.get("targets"):
                 matched_dec = d
                 break
 
@@ -597,12 +631,15 @@ def build(c):
         kinds[sid] = "named"
     for sid in SPECIALS:
         groups.setdefault(sid, [])
-        kinds[sid] = "named"
+        kinds[sid] = REMOVED if sid in c.removedNamed else "named"
     cands = []
     for tgt in sorted(groups):
         kd = kinds[tgt]
         fl = sorted(groups[tgt], key=lambda f: int(f["key"][1:]))
         dims = sorted({f["dimension"] for f in fl} | ({"D6-ceiling-clamp"} if tgt in c.d6 else set()))
+        if kd == REMOVED:
+            cands.append(removedCandidate(c, tgt, fl, dims))
+            continue
         rc = [recheck(c, f, tgt, kd) for f in fl]
         special = SPECIALS.get(tgt)
         if tgt in c.d6 and not special:
@@ -679,6 +716,34 @@ def build(c):
     return cands
 
 
+def removedCandidate(c, tgt, fl, dims):
+    """Candidate for a record removed after the sweep: pinned before-state, no recompute."""
+    pin = c.pinned.get(tgt)
+    if pin:
+        before = dict(pin["before"], pinnedLedger={"registryRevision": pin["registryRevision"], "candidateId": pin["candidateId"]})
+    else:
+        before = {"removed": True}
+    special = SPECIALS.get(tgt)
+    return {
+        "target": tgt, "kind": "named", "removedAfterAdjudication": True, "dimensions": dims,
+        "priority": min([f["priority"] for f in fl], key=lambda p: PRIO[p]) if fl else "P2",
+        "before": before,
+        "recheck": [{"key": f["key"], "verdict": "removed-after-adjudication",
+                     "note": "record no longer in the registry; not re-checked"} for f in fl],
+        "outcome": "removed-after-adjudication",
+        "proposed": {"kind": "removed-after-adjudication",
+                     "reason": "the record was removed from the registry after the sweep; nothing is recomputed"},
+        "affectedDependents": {},
+        "evidence": [{"key": f["key"], "dimension": f["dimension"], "priority": f["priority"], "reason": f["reason"],
+                      "suggestedAction": f["suggestedAction"], "votes": f["votes"], "upheld": f["upheld"],
+                      "verdictReasons": f["verdictReasons"], "sources": f.get("sources")} for f in fl],
+        "requiredDecision": {"who": None, "packet": special or ("FD-16" if set(dims) & {"origin", "origin-attribution"} else
+                                                                  "FD-17" if "starBar" in dims else "FD-18"),
+                             "doctrine": "no lowering from age, outages, competitor existence, model confidence or audit findings alone; IDs/hashes are not authentication"},
+        "approved": None, "status": "held",
+    }
+
+
 def counts(c, cands):
     byDim = Counter(d for cd in cands for d in cd["dimensions"])
     return {"candidates": len(cands), "byOutcome": dict(sorted(Counter(cd["outcome"] for cd in cands).items())),
@@ -728,6 +793,8 @@ def one(cd):
     k = p["kind"]
     if k == "none":
         return "refuted on re-check"
+    if k == "removed-after-adjudication":
+        return "removed after adjudication (record no longer in the registry)"
     if k == "needs-decision":
         return "needs-decision" + (f" ({p['reason'][:70]})" if p.get("reason") else "")
     if k == "gate-recompute":
@@ -743,6 +810,8 @@ def one(cd):
 
 def bef(cd):
     b = cd["before"]
+    if b.get("removed"):
+        return "removed"
     if "stored" not in b or "level" not in b["stored"]:
         return "-" if "systemic" in b else f"TM {b['derived']['tm']} {b['derived']['grade']}"
     return f"{b['stored']['level']} {b['derived']['grade']} TM {b['derived']['tm']} o={int(bool(b['stored']['origin']))}"
@@ -865,6 +934,11 @@ def decisionsMd(c, L):
     o += ["## FD-14 - status `named` at 1-star (laravel/upgrade-laravel-v13, martin-stepanoski/nielsen-heuristics-audit)", ""]
     for t in ("laravel/upgrade-laravel-v13", "martin-stepanoski/nielsen-heuristics-audit"):
         x = by[t]["before"]
+        if by[t].get("removedAfterAdjudication"):
+            was = (f"status {x['stored']['status']}, level {x['stored']['level']}, TM {x['derived']['tm']} {x['derived']['grade']} "
+                   f"(pinned from ledger {x['pinnedLedger']['registryRevision'][:9]})") if "stored" in x else "before-state not pinned"
+            o.append(f"- `{t}`: removed from the registry after adjudication; was {was}. Nothing is recomputed.")
+            continue
         o.append(f"- `{t}`: status {x['stored']['status']}, level {x['stored']['level']}, TM {x['derived']['tm']} {x['derived']['grade']}. Alternative A (status awakened) recomputed in ledger; earning 2-star needs evidence, not a label edit.")
     s = by["obra/superpowers"]["proposed"]
     o += ["", "## FD-15 - obra/superpowers stale apex cache", "",

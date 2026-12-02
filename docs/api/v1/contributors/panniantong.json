@@ -4,15 +4,15 @@
     {
       "id": "panniantong/agent-reach",
       "name": "Agent Reach",
-      "level": "3★",
+      "level": "4★",
       "trustMagnitude": 260.83,
       "overallTrustGrade": "A",
       "fusionScore": 0.0,
       "contributor": "panniantong",
       "type": "basic",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
+      "branch": "unique",
+      "rankWord": "Unique",
+      "medallion": "◉",
       "_links": {
         "self": "/api/v1/skills/panniantong/agent-reach.json"
       },
@@ -22,7 +22,7 @@
   "namedSkillsCount": 1,
   "topSkill": {
     "id": "panniantong/agent-reach",
-    "level": "3★",
+    "level": "4★",
     "trustMagnitude": 260.83
   },
   "prestigeScore": 260.83,

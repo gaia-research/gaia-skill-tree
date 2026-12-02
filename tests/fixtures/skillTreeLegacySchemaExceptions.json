@@ -1,0 +1,73 @@
+{
+  "description": "Pre-existing skill-tree schema errors in historical timeline records, kept as they are by founder decision 2026-12-03 (#2645: 'Exception, as is'). History is not rewritten. tests/test_named_schema_census.py requires every skill tree to validate except exactly these entries, and fails if one disappears or a new error appears.",
+  "exceptions": [
+    {
+      "tree": "skill-trees/gaiabot/skill-tree.json",
+      "path": "timeline/4/action",
+      "validator": "enum",
+      "value": "add"
+    },
+    {
+      "tree": "skill-trees/gaiabot/skill-tree.json",
+      "path": "timeline/5/action",
+      "validator": "enum",
+      "value": "evidence_added"
+    },
+    {
+      "tree": "skill-trees/jules/skill-tree.json",
+      "path": "timeline/0/action",
+      "validator": "enum",
+      "value": "evidence_added"
+    },
+    {
+      "tree": "skill-trees/jules/skill-tree.json",
+      "path": "timeline/3/action",
+      "validator": "enum",
+      "value": "evidence_added"
+    },
+    {
+      "tree": "skill-trees/jules/skill-tree.json",
+      "path": "timeline/4/action",
+      "validator": "enum",
+      "value": "evidence_added"
+    },
+    {
+      "tree": "skill-trees/jules/skill-tree.json",
+      "path": "timeline/6/skillId",
+      "validator": "anyOf",
+      "value": "jules/langgenius/backend-code-review"
+    },
+    {
+      "tree": "skill-trees/jules/skill-tree.json",
+      "path": "timeline/7/skillId",
+      "validator": "anyOf",
+      "value": "jules/langgenius/component-refactoring"
+    },
+    {
+      "tree": "skill-trees/jules/skill-tree.json",
+      "path": "timeline/8/skillId",
+      "validator": "anyOf",
+      "value": "jules/langgenius/e2e-cucumber-playwright"
+    },
+    {
+      "tree": "skill-trees/jules/skill-tree.json",
+      "path": "timeline/9/skillId",
+      "validator": "anyOf",
+      "value": "jules/langgenius/frontend-code-review"
+    },
+    {
+      "tree": "skill-trees/jules/skill-tree.json",
+      "path": "timeline/10/skillId",
+      "validator": "anyOf",
+      "value": "jules/langgenius/frontend-testing"
+    },
+    {
+      "tree": "skill-trees/mattpocock/skill-tree.json",
+      "path": "unlockedSkills/11/levelHistory/1",
+      "validator": "additionalProperties",
+      "value": [
+        "note"
+      ]
+    }
+  ]
+}

@@ -75,6 +75,51 @@ fingerprints when present), counts current expansions, and lists orphan IDs.
 It does not generate data. Expansion changes remain reviewed data changes; the
 builder and CI do not contact a model or the network.
 
+## Refresh procedure
+
+`expansions.raw.jsonl` keeps the ids its phrases were generated under, and
+Skill Heaven's `packages/core/scripts/filter-expansions.ts` skips every id it
+does not find in the named projection. A skill renamed since generation
+(`gaia dev rename`) would therefore lose its phrases on every refresh. Step 2,
+the re-key, is **required** before the filter runs, even when no rename is
+expected: it is a no-op when no raw id is an old id.
+
+```sh
+# 1. Fresh named candidate: the same input `gaia dev docs` uses.
+mkdir -p /tmp/arbor-refresh
+python scripts/generateNamedIndex.py --no-frontmatter-sync \
+  --out /tmp/arbor-refresh/named-skills.json
+
+# 2. Required: rewrite renamed ids to their current ids (phrases unchanged).
+python scripts/rekeyArborExpansions.py \
+  --in registry/arbor/retrieval/expansions.raw.jsonl \
+  --out /tmp/arbor-refresh/expansions.rekeyed.jsonl \
+  --projection /tmp/arbor-refresh/named-skills.json
+
+# 3. In the Skill Heaven checkout, with its named-projection.json replaced by
+#    /tmp/arbor-refresh/named-skills.json under the original snapshot header:
+npx tsx@4.23.1 packages/core/scripts/filter-expansions.ts --rank-cutoff none \
+  --in /tmp/arbor-refresh/expansions.rekeyed.jsonl
+```
+
+The re-key reads the old → current map from the projection's `aliases`, which
+`generateNamedIndex.py` derives from `rename` timeline events
+(`gaia_cli.identityAliases.buildAliases`), and follows rename chains. It prints
+each re-keyed row with its phrase count, copies every other row verbatim, never
+writes inside `registry/`, and exits non-zero without writing when an old id and
+its current id both have rows (decide which phrases to keep first). Without
+`--projection` it reads the committed mirror `docs/graph/named/index.json`.
+
+Then review the filter output row by row as in the refresh records below, write
+the taken rows to `expansions.json`, and run `python scripts/buildArborSkillIndex.py
+plan` and `gaia dev docs`. A missed re-key is caught: `gaia dev docs --check`
+(the `arbor-skill-index` step) and the standalone `check` fail when an
+`expansions.json` key is an old id in the projection's `aliases`, naming each
+`old -> current` pair; `build` and `gaia dev docs` only warn.
+
+`expansions.raw.jsonl` itself is not re-keyed: it stays the unfiltered
+generator record under the ids its phrases were generated for.
+
 ## Expansion provenance
 
 The three expansion files were imported as byte-for-byte copies of
@@ -111,3 +156,69 @@ exactly. Against the current Tree it changes three rows and nothing else:
 expansion are out of this sprint by founder decision A4 = B (2026-11-23: "no its
 not, file backlog"). They are backlog, tracked in #2517; until then they stay
 indexed on their original fields only.
+
+**Refresh, 2026-12-01 (#2527, December 1 packet).** The same command (Skill
+Heaven `cc8888d5` `filter-expansions.ts --rank-cutoff none`, run with
+`tsx@4.23.1`, `named-projection.json` replaced by the Tree's fresh
+`generateNamedIndex.py` candidate under the original snapshot header) changes:
+
+- `mattpocock/engineering`: `expandedFrom` re-stamped after its DEF-1
+  description refresh. The six phrasings were reviewed against the new text
+  (the Engineering suite of mattpocock/skills, for code work) and kept.
+- Five rows dropped because their named records are gone:
+  `gaiabot/gaia-triage`, `laravel/upgrade-laravel-v13` and
+  `remotion-dev/remotion-upgrade` (removed by founder rulings on 2026-12-01), and
+  `mbtiongson1/gaia-integrity` and `mbtiongson1/gaia-wiki-sync` (removed
+  earlier; the filter skips every unknown ID). Their rows stay in
+  `expansions.raw.jsonl`.
+- The tool also re-stamps `mattpocock/resolving-merge-conflicts` (a frozen
+  skill) and `xquik-dev/hermes-tweet`. Both were already stale before this
+  packet and their phrasings were not reviewed, so those two rows were kept as
+  committed and stay stale.
+
+`expansions.json` now holds 394 skills. `plan` reports corpus 477, current 392,
+missing 83, stale 2, orphaned 0.
+
+**Re-stamp, 2026-12-01 (#2527, `xquik-dev/hermes-tweet`).** The same command
+(Skill Heaven `cc8888d5` `filter-expansions.ts --rank-cutoff none`, run with
+`tsx@4.23.1` against the Tree's fresh `generateNamedIndex.py` candidate under
+the original snapshot header) was rerun. Its output differs from the committed
+file in exactly two `expandedFrom` values and no phrasings. Only
+`xquik-dev/hermes-tweet` is taken (`sha256:08c082d6b357` → `sha256:cd83b8360dcf`;
+stale since its HOLD-022 restore to Named 2★, 09ccf4f64). Its eight phrasings
+were reviewed against the current description (X/Twitter search, reply reading,
+user lookup, monitoring, follower export and approval-gated write actions) and
+kept. `mattpocock/resolving-merge-conflicts` is frozen and stays stale. `plan`
+reports corpus 477, current 393, missing 83, stale 1, orphaned 0.
+
+**Re-key and prune, 2026-12-02 (founder ruling, November closeout).** Founder
+ruling, recorded in `founder/handovers/2026-11-november-closeout/CAMPAIGN.md`:
+"This sprint: re-key the 7 renamed skills' existing phrases to their new ids and
+fingerprints (the phrases themselves unchanged) and prune the 8 orphans". The
+same command (Skill Heaven `cc8888d5` `filter-expansions.ts --rank-cutoff none`,
+run with `tsx@4.23.1`, `named-projection.json` replaced by the Tree's fresh
+`generateNamedIndex.py` candidate under the original snapshot header) was run
+with `--in` pointing at a scratch copy of `expansions.raw.jsonl` in which only
+the seven renamed IDs were rewritten to their new IDs; every phrase is
+byte-identical. (That hand rewrite is now step 2 of the refresh procedure above;
+`scripts/rekeyArborExpansions.py` reproduces it: 7 rows, 47 phrases.) Its output
+was taken except for one row:
+
+- Re-keyed, `expandedFrom` stamped by the tool for the new record:
+  `trailhq/graft` → `trailhq/trail-code` (`sha256:e699a00cec66` →
+  `sha256:6036204ee715`), and `gsd-build/{get-shit-done, gsd-discuss-phase,
+  gsd-execute-phase, gsd-plan-phase, gsd-ship, gsd-verify-work}` →
+  `open-gsd/…` with the same slugs. 47 phrases move unchanged.
+- Pruned, because their named records were support-migrated away (the filter
+  skips every unknown ID): `firecrawl/firecrawl-build-onboarding`,
+  `garrytan/{gstack-upgrade, setup-browser-cookies, setup-deploy, setup-gbrain,
+  sync-gbrain}`, `heygen-com/remotion-to-hyperframes` and
+  `mattpocock/setup-matt-pocock-skills` (57 phrases). `garrytan/gbrain-upgrade`
+  never had an expansion row.
+- `mattpocock/resolving-merge-conflicts` is frozen; the tool's re-stamp of it
+  was not taken and the row stays stale.
+
+`expansions.raw.jsonl` is unchanged: it stays the unfiltered generator record
+under the original IDs. `expansions.json` now holds 386 skills and 2,733
+phrases. `plan` reports corpus 468, current 385, missing 82, stale 1,
+orphaned 0.

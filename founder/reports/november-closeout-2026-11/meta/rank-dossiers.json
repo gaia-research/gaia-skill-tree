@@ -1,0 +1,1730 @@
+{
+  "HOLD-001": {
+    "sourceCommit": "fda5d2723",
+    "sourcesRef": "rank-dossier-sources.json#/byHold/HOLD-001",
+    "target": "majiayu000/edge-model-compression",
+    "storedLevel": "2★",
+    "published": [
+      {
+        "location": "buckets",
+        "bucket": "edge-optimization",
+        "level": "1★",
+        "status": "named"
+      }
+    ],
+    "candidateLevel": "1★",
+    "trustMagnitude": 0.0,
+    "overallTrustGrade": "ungraded",
+    "evidence": [
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-001/rows/0",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1majiayu000~1claude-skill-registry-data~1blob~1main~1ai-ml~1edge-model-compression~1SKILL.md"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-001/rows/1",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1arxiv.org~1abs~12505.01821"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-001/rows/2",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1majiayu000~1claude-skill-registry-data~1blob~1main~1ai-ml~1edge-model-compression~1SKILL.md"
+      }
+    ],
+    "currentGates": [
+      {
+        "gate": "status and rank floor",
+        "result": "pass",
+        "citation": "META.md §1.1; GOVERNANCE.md §2.1",
+        "reason": "Named status at 2★ meets the named floor."
+      },
+      {
+        "gate": "implementation link",
+        "result": "not-applicable",
+        "citation": "META.md §2.4",
+        "reason": "No verified blob link is required at 0★–2★."
+      },
+      {
+        "gate": "4★ evidence and Origin",
+        "result": "not-applicable",
+        "citation": "META.md §§2.4, 4.1",
+        "reason": "Current rank is below 4★."
+      },
+      {
+        "gate": "demerits",
+        "result": "not-applicable",
+        "citation": "META.md §3.1; GOVERNANCE.md §3",
+        "reason": "No independently adjudicated demerit is recorded in these sources; HTTP failure alone is not one."
+      },
+      {
+        "gate": "current grade ceiling",
+        "result": "fail",
+        "citation": "META.md §§1.1, 2.1c, 4.1",
+        "reason": "Effective grade is ungraded, below Grade C for 2★; META §4.1 projects published 1★, not an automatic canonical demotion."
+      }
+    ],
+    "proposedGates": [
+      {
+        "gate": "rank label and named status",
+        "result": "pass",
+        "citation": "META.md §§1.1, 4.1; GOVERNANCE.md §2.1",
+        "reason": "At 1★ the display rank label is Awakened; META §4.1 permits records with status named at 1★. No automatic status change is implied, and named status alone does not block the proposed rank."
+      },
+      {
+        "gate": "verified material degradation",
+        "result": "fail",
+        "citation": "META.md §§2.2, 2.4, 3.1; GOVERNANCE.md §3; founder/YGGDRASIL_IV_RATIFICATION_2026-10-25.md",
+        "reason": "Own skill file returned 404; a single liveness failure is review debt, not independently verified material degradation. The generic paper does not establish use of this implementation. The 1★ published grade-ceiling projection is not itself a verified canonical defect."
+      },
+      {
+        "gate": "implementation blob",
+        "result": "not-applicable",
+        "citation": "META.md §2.4",
+        "reason": "No 3★+ blob requirement at proposed 1★."
+      },
+      {
+        "gate": "rank history",
+        "result": "not-applicable",
+        "citation": "META.md §5",
+        "reason": "No rank change is recommended; a future approved change requires a timeline event."
+      }
+    ],
+    "recommendation": {
+      "action": "retain",
+      "level": "2★",
+      "reason": "No verified material degradation justifies the proposed canonical demotion. Own skill file returned 404; a single liveness failure is review debt, not independently verified material degradation. The generic paper does not establish use of this implementation. Investigate any real defect independently; retain the hold for authorized review."
+    }
+  },
+  "HOLD-002": {
+    "sourceCommit": "fda5d2723",
+    "sourcesRef": "rank-dossier-sources.json#/byHold/HOLD-002",
+    "target": "kishorkukreja/inventory-optimization",
+    "storedLevel": "2★",
+    "published": [
+      {
+        "location": "buckets",
+        "bucket": "supply-chain-optimization",
+        "level": "1★",
+        "status": "named"
+      }
+    ],
+    "candidateLevel": "1★",
+    "trustMagnitude": 13.31,
+    "overallTrustGrade": "ungraded",
+    "evidence": [
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-002/rows/0",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1kishorkukreja~1awesome-supply-chain~1blob~1main~1skills~1inventory-optimization~1SKILL.md"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-002/rows/1",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1arxiv.org~1abs~12509.03673"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-002/rows/2",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1arxiv.org~1abs~12503.14556"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-002/rows/3",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1kishorkukreja~1awesome-supply-chain~1blob~1main~1skills~1inventory-optimization~1SKILL.md"
+      }
+    ],
+    "currentGates": [
+      {
+        "gate": "status and rank floor",
+        "result": "pass",
+        "citation": "META.md §1.1; GOVERNANCE.md §2.1",
+        "reason": "Named status at 2★ meets the named floor."
+      },
+      {
+        "gate": "implementation link",
+        "result": "not-applicable",
+        "citation": "META.md §2.4",
+        "reason": "No verified blob link is required at 0★–2★."
+      },
+      {
+        "gate": "4★ evidence and Origin",
+        "result": "not-applicable",
+        "citation": "META.md §§2.4, 4.1",
+        "reason": "Current rank is below 4★."
+      },
+      {
+        "gate": "demerits",
+        "result": "not-applicable",
+        "citation": "META.md §3.1; GOVERNANCE.md §3",
+        "reason": "No independently adjudicated demerit is recorded in these sources; HTTP failure alone is not one."
+      },
+      {
+        "gate": "current grade ceiling",
+        "result": "fail",
+        "citation": "META.md §§1.1, 2.1c, 4.1",
+        "reason": "Effective grade is ungraded, below Grade C for 2★; META §4.1 projects published 1★, not an automatic canonical demotion."
+      }
+    ],
+    "proposedGates": [
+      {
+        "gate": "rank label and named status",
+        "result": "pass",
+        "citation": "META.md §§1.1, 4.1; GOVERNANCE.md §2.1",
+        "reason": "At 1★ the display rank label is Awakened; META §4.1 permits records with status named at 1★. No automatic status change is implied, and named status alone does not block the proposed rank."
+      },
+      {
+        "gate": "verified material degradation",
+        "result": "fail",
+        "citation": "META.md §§2.2, 2.4, 3.1; GOVERNANCE.md §3; founder/YGGDRASIL_IV_RATIFICATION_2026-10-25.md",
+        "reason": "Own implementation probe returned 200; two generic papers are inherited capability evidence, not proof of this implementation’s usage or degradation. The 1★ published grade-ceiling projection is not itself a verified canonical defect."
+      },
+      {
+        "gate": "implementation blob",
+        "result": "not-applicable",
+        "citation": "META.md §2.4",
+        "reason": "No 3★+ blob requirement at proposed 1★."
+      },
+      {
+        "gate": "rank history",
+        "result": "not-applicable",
+        "citation": "META.md §5",
+        "reason": "No rank change is recommended; a future approved change requires a timeline event."
+      }
+    ],
+    "recommendation": {
+      "action": "retain",
+      "level": "2★",
+      "reason": "No verified material degradation justifies the proposed canonical demotion. Own implementation probe returned 200; two generic papers are inherited capability evidence, not proof of this implementation’s usage or degradation. Investigate any real defect independently; retain the hold for authorized review."
+    }
+  },
+  "HOLD-003": {
+    "sourceCommit": "fda5d2723",
+    "sourcesRef": "rank-dossier-sources.json#/byHold/HOLD-003",
+    "target": "jpoutrin/create-plugin",
+    "storedLevel": "2★",
+    "published": [
+      {
+        "location": "buckets",
+        "bucket": "skill-authoring",
+        "level": "1★",
+        "status": "named"
+      }
+    ],
+    "candidateLevel": "1★",
+    "trustMagnitude": 7.14,
+    "overallTrustGrade": "ungraded",
+    "evidence": [
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-003/rows/0",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1jpoutrin~1product-forge~1blob~1main~1plugins~1claude-code-dev~1skills~1create-plugin~1SKILL.md"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-003/rows/1",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1arxiv.org~1abs~12602.08004"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-003/rows/2",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1anthropics~1skills~1blob~1main~1skills~1skill-creator~1SKILL.md"
+      }
+    ],
+    "currentGates": [
+      {
+        "gate": "status and rank floor",
+        "result": "pass",
+        "citation": "META.md §1.1; GOVERNANCE.md §2.1",
+        "reason": "Named status at 2★ meets the named floor."
+      },
+      {
+        "gate": "implementation link",
+        "result": "not-applicable",
+        "citation": "META.md §2.4",
+        "reason": "No verified blob link is required at 0★–2★."
+      },
+      {
+        "gate": "4★ evidence and Origin",
+        "result": "not-applicable",
+        "citation": "META.md §§2.4, 4.1",
+        "reason": "Current rank is below 4★."
+      },
+      {
+        "gate": "demerits",
+        "result": "not-applicable",
+        "citation": "META.md §3.1; GOVERNANCE.md §3",
+        "reason": "No independently adjudicated demerit is recorded in these sources; HTTP failure alone is not one."
+      },
+      {
+        "gate": "current grade ceiling",
+        "result": "fail",
+        "citation": "META.md §§1.1, 2.1c, 4.1",
+        "reason": "Effective grade is ungraded, below Grade C for 2★; META §4.1 projects published 1★, not an automatic canonical demotion."
+      }
+    ],
+    "proposedGates": [
+      {
+        "gate": "rank label and named status",
+        "result": "pass",
+        "citation": "META.md §§1.1, 4.1; GOVERNANCE.md §2.1",
+        "reason": "At 1★ the display rank label is Awakened; META §4.1 permits records with status named at 1★. No automatic status change is implied, and named status alone does not block the proposed rank."
+      },
+      {
+        "gate": "verified material degradation",
+        "result": "fail",
+        "citation": "META.md §§2.2, 2.4, 3.1; GOVERNANCE.md §3; founder/YGGDRASIL_IV_RATIFICATION_2026-10-25.md",
+        "reason": "Own implementation probe returned 200; the generic repo row names Anthropic skill-creator, not this implementation, and cannot alone prove its degradation or usage. The 1★ published grade-ceiling projection is not itself a verified canonical defect."
+      },
+      {
+        "gate": "implementation blob",
+        "result": "not-applicable",
+        "citation": "META.md §2.4",
+        "reason": "No 3★+ blob requirement at proposed 1★."
+      },
+      {
+        "gate": "rank history",
+        "result": "not-applicable",
+        "citation": "META.md §5",
+        "reason": "No rank change is recommended; a future approved change requires a timeline event."
+      }
+    ],
+    "recommendation": {
+      "action": "retain",
+      "level": "2★",
+      "reason": "No verified material degradation justifies the proposed canonical demotion. Own implementation probe returned 200; the generic repo row names Anthropic skill-creator, not this implementation, and cannot alone prove its degradation or usage. Investigate any real defect independently; retain the hold for authorized review."
+    }
+  },
+  "HOLD-004": {
+    "sourceCommit": "fda5d2723",
+    "sourcesRef": "rank-dossier-sources.json#/byHold/HOLD-004",
+    "target": "cis2042/product-design-harness",
+    "storedLevel": "2★",
+    "published": [
+      {
+        "location": "buckets",
+        "bucket": "product-design-review",
+        "level": "1★",
+        "status": "named"
+      }
+    ],
+    "candidateLevel": "1★",
+    "trustMagnitude": 9.76,
+    "overallTrustGrade": "ungraded",
+    "evidence": [
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-004/rows/0",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1cis2042~1ux3-product-design-harness~1blob~17f9f724c5e31813d1c35767f9f454fe9a1e96891~1skills~1product-design-harness~1SKILL.md"
+      }
+    ],
+    "currentGates": [
+      {
+        "gate": "status and rank floor",
+        "result": "pass",
+        "citation": "META.md §1.1; GOVERNANCE.md §2.1",
+        "reason": "Named status at 2★ meets the named floor."
+      },
+      {
+        "gate": "implementation link",
+        "result": "not-applicable",
+        "citation": "META.md §2.4",
+        "reason": "No verified blob link is required at 0★–2★."
+      },
+      {
+        "gate": "4★ evidence and Origin",
+        "result": "not-applicable",
+        "citation": "META.md §§2.4, 4.1",
+        "reason": "Current rank is below 4★."
+      },
+      {
+        "gate": "demerits",
+        "result": "not-applicable",
+        "citation": "META.md §3.1; GOVERNANCE.md §3",
+        "reason": "No independently adjudicated demerit is recorded in these sources; HTTP failure alone is not one."
+      },
+      {
+        "gate": "current grade ceiling",
+        "result": "fail",
+        "citation": "META.md §§1.1, 2.1c, 4.1",
+        "reason": "Effective grade is ungraded, below Grade C for 2★; META §4.1 projects published 1★, not an automatic canonical demotion."
+      }
+    ],
+    "proposedGates": [
+      {
+        "gate": "rank label and named status",
+        "result": "pass",
+        "citation": "META.md §§1.1, 4.1; GOVERNANCE.md §2.1",
+        "reason": "At 1★ the display rank label is Awakened; META §4.1 permits records with status named at 1★. No automatic status change is implied, and named status alone does not block the proposed rank."
+      },
+      {
+        "gate": "verified material degradation",
+        "result": "fail",
+        "citation": "META.md §§2.2, 2.4, 3.1; GOVERNANCE.md §3; founder/YGGDRASIL_IV_RATIFICATION_2026-10-25.md",
+        "reason": "Pinned own implementation probe returned 200; the only evidence row is own repository stars, with no independently verified material degradation. The 1★ published grade-ceiling projection is not itself a verified canonical defect."
+      },
+      {
+        "gate": "implementation blob",
+        "result": "not-applicable",
+        "citation": "META.md §2.4",
+        "reason": "No 3★+ blob requirement at proposed 1★."
+      },
+      {
+        "gate": "rank history",
+        "result": "not-applicable",
+        "citation": "META.md §5",
+        "reason": "No rank change is recommended; a future approved change requires a timeline event."
+      }
+    ],
+    "recommendation": {
+      "action": "retain",
+      "level": "2★",
+      "reason": "No verified material degradation justifies the proposed canonical demotion. Pinned own implementation probe returned 200; the only evidence row is own repository stars, with no independently verified material degradation. Investigate any real defect independently; retain the hold for authorized review."
+    }
+  },
+  "HOLD-005": {
+    "sourceCommit": "fda5d2723",
+    "sourcesRef": "rank-dossier-sources.json#/byHold/HOLD-005",
+    "target": "yylo-dev/plan-ledger-tasks-yylo",
+    "storedLevel": "2★",
+    "published": [
+      {
+        "location": "buckets",
+        "bucket": "project-management",
+        "level": "1★",
+        "status": "named"
+      }
+    ],
+    "candidateLevel": "1★",
+    "trustMagnitude": 0.0,
+    "overallTrustGrade": "ungraded",
+    "evidence": [
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-005/rows/0",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1yylo-dev~1yylo-skills~1blob~1main~1skills~1plan-ledger-tasks-yylo~1SKILL.md"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-005/rows/1",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1hermes-agent.nousresearch.com~1docs~1skills"
+      }
+    ],
+    "currentGates": [
+      {
+        "gate": "status and rank floor",
+        "result": "pass",
+        "citation": "META.md §1.1; GOVERNANCE.md §2.1",
+        "reason": "Named status at 2★ meets the named floor."
+      },
+      {
+        "gate": "implementation link",
+        "result": "not-applicable",
+        "citation": "META.md §2.4",
+        "reason": "No verified blob link is required at 0★–2★."
+      },
+      {
+        "gate": "4★ evidence and Origin",
+        "result": "not-applicable",
+        "citation": "META.md §§2.4, 4.1",
+        "reason": "Current rank is below 4★."
+      },
+      {
+        "gate": "demerits",
+        "result": "not-applicable",
+        "citation": "META.md §3.1; GOVERNANCE.md §3",
+        "reason": "No independently adjudicated demerit is recorded in these sources; HTTP failure alone is not one."
+      },
+      {
+        "gate": "current grade ceiling",
+        "result": "fail",
+        "citation": "META.md §§1.1, 2.1c, 4.1",
+        "reason": "Effective grade is ungraded, below Grade C for 2★; META §4.1 projects published 1★, not an automatic canonical demotion."
+      }
+    ],
+    "proposedGates": [
+      {
+        "gate": "rank label and named status",
+        "result": "pass",
+        "citation": "META.md §§1.1, 4.1; GOVERNANCE.md §2.1",
+        "reason": "At 1★ the display rank label is Awakened; META §4.1 permits records with status named at 1★. No automatic status change is implied, and named status alone does not block the proposed rank."
+      },
+      {
+        "gate": "verified material degradation",
+        "result": "fail",
+        "citation": "META.md §§2.2, 2.4, 3.1; GOVERNANCE.md §3; founder/YGGDRASIL_IV_RATIFICATION_2026-10-25.md",
+        "reason": "Own implementation probe returned 200; the generic Hermes documentation is capability context, not direct proof of this implementation’s usage or degradation. The 1★ published grade-ceiling projection is not itself a verified canonical defect."
+      },
+      {
+        "gate": "implementation blob",
+        "result": "not-applicable",
+        "citation": "META.md §2.4",
+        "reason": "No 3★+ blob requirement at proposed 1★."
+      },
+      {
+        "gate": "rank history",
+        "result": "not-applicable",
+        "citation": "META.md §5",
+        "reason": "No rank change is recommended; a future approved change requires a timeline event."
+      }
+    ],
+    "recommendation": {
+      "action": "retain",
+      "level": "2★",
+      "reason": "No verified material degradation justifies the proposed canonical demotion. Own implementation probe returned 200; the generic Hermes documentation is capability context, not direct proof of this implementation’s usage or degradation. Investigate any real defect independently; retain the hold for authorized review."
+    }
+  },
+  "HOLD-007": {
+    "sourceCommit": "fda5d2723",
+    "sourcesRef": "rank-dossier-sources.json#/byHold/HOLD-007",
+    "target": "emilkowalski/apple-design",
+    "storedLevel": "2★",
+    "published": [
+      {
+        "location": "buckets",
+        "bucket": "design-generation",
+        "level": "2★",
+        "status": "named"
+      }
+    ],
+    "candidateLevel": "4★",
+    "trustMagnitude": 129.67,
+    "overallTrustGrade": "A",
+    "evidence": [
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-007/rows/0",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1emilkowalski~1skills~1blob~12d228630ba1446365f614a108cb8252f1feda202~1skills~1apple-design~1SKILL.md"
+      }
+    ],
+    "currentGates": [
+      {
+        "gate": "status and rank floor",
+        "result": "pass",
+        "citation": "META.md §1.1; GOVERNANCE.md §2.1",
+        "reason": "Named status at 2★ meets the named floor."
+      },
+      {
+        "gate": "implementation link",
+        "result": "not-applicable",
+        "citation": "META.md §2.4",
+        "reason": "No verified blob link is required at 0★–2★."
+      },
+      {
+        "gate": "4★ evidence and Origin",
+        "result": "not-applicable",
+        "citation": "META.md §§2.4, 4.1",
+        "reason": "Current rank is below 4★."
+      },
+      {
+        "gate": "demerits",
+        "result": "not-applicable",
+        "citation": "META.md §3.1; GOVERNANCE.md §3",
+        "reason": "No independently adjudicated demerit is recorded in these sources; HTTP failure alone is not one."
+      }
+    ],
+    "proposedGates": [
+      {
+        "gate": "trust grade",
+        "result": "pass",
+        "citation": "META.md §1.1",
+        "reason": "Inspector reports TM 129.67 and Overall Trust Grade A, meeting 4★ A / 100 numerically."
+      },
+      {
+        "gate": "naming and status",
+        "result": "pass",
+        "citation": "GOVERNANCE.md §2.1; META.md §4.1",
+        "reason": "Named and titled."
+      },
+      {
+        "gate": "verified implementation blob",
+        "result": "pass",
+        "citation": "META.md §2.4",
+        "reason": "The specific configured pinned GitHub blob has a recorded HTTP 200 raw-file probe; it is distinct from usage evidence."
+      },
+      {
+        "gate": "live attributable usage",
+        "result": "fail",
+        "citation": "META.md §2.4",
+        "reason": "Only an own github-stars row is supplied. A live skill file and repository popularity do not independently demonstrate actual use of this particular skill."
+      },
+      {
+        "gate": "hypothetical 4★ Unique bucket Origin",
+        "result": "fail",
+        "citation": "META.md §4.1; src/gaia_cli/promotion.py::checkUniqueBranchGate",
+        "reason": "Evaluate this candidate independently at 4★ and TM 129.67, not at its current 2★. In the current published design-generation bucket leonxlnx/taste-skill is 4★ / 174.68 and pbakaus/impeccable is 4★ / 171.27; each outranks this hypothetical contender. The other Emil candidate is not assumed promoted simultaneously."
+      },
+      {
+        "gate": "rank history",
+        "result": "not-applicable",
+        "citation": "META.md §5",
+        "reason": "No promotion recommended; an approved future rank change must emit a timeline event."
+      }
+    ],
+    "recommendation": {
+      "action": "retain",
+      "level": "2★",
+      "reason": "4★ remains blocked by attributable usage and hypothetical Origin against stronger design-generation contenders."
+    }
+  },
+  "HOLD-008": {
+    "sourceCommit": "fda5d2723",
+    "sourcesRef": "rank-dossier-sources.json#/byHold/HOLD-008",
+    "target": "emilkowalski/emil-design-eng",
+    "storedLevel": "2★",
+    "published": [
+      {
+        "location": "buckets",
+        "bucket": "design-generation",
+        "level": "2★",
+        "status": "named"
+      }
+    ],
+    "candidateLevel": "4★",
+    "trustMagnitude": 129.67,
+    "overallTrustGrade": "A",
+    "evidence": [
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-008/rows/0",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1emilkowalski~1skills~1blob~12d228630ba1446365f614a108cb8252f1feda202~1skills~1emil-design-eng~1SKILL.md"
+      }
+    ],
+    "currentGates": [
+      {
+        "gate": "status and rank floor",
+        "result": "pass",
+        "citation": "META.md §1.1; GOVERNANCE.md §2.1",
+        "reason": "Named status at 2★ meets the named floor."
+      },
+      {
+        "gate": "implementation link",
+        "result": "not-applicable",
+        "citation": "META.md §2.4",
+        "reason": "No verified blob link is required at 0★–2★."
+      },
+      {
+        "gate": "4★ evidence and Origin",
+        "result": "not-applicable",
+        "citation": "META.md §§2.4, 4.1",
+        "reason": "Current rank is below 4★."
+      },
+      {
+        "gate": "demerits",
+        "result": "not-applicable",
+        "citation": "META.md §3.1; GOVERNANCE.md §3",
+        "reason": "No independently adjudicated demerit is recorded in these sources; HTTP failure alone is not one."
+      }
+    ],
+    "proposedGates": [
+      {
+        "gate": "trust grade",
+        "result": "pass",
+        "citation": "META.md §1.1",
+        "reason": "Inspector reports TM 129.67 and Overall Trust Grade A, meeting 4★ A / 100 numerically."
+      },
+      {
+        "gate": "naming and status",
+        "result": "pass",
+        "citation": "GOVERNANCE.md §2.1; META.md §4.1",
+        "reason": "Named and titled."
+      },
+      {
+        "gate": "verified implementation blob",
+        "result": "pass",
+        "citation": "META.md §2.4",
+        "reason": "The specific configured pinned GitHub blob has a recorded HTTP 200 raw-file probe; it is distinct from usage evidence."
+      },
+      {
+        "gate": "live attributable usage",
+        "result": "fail",
+        "citation": "META.md §2.4",
+        "reason": "Only an own github-stars row is supplied. A live skill file and repository popularity do not independently demonstrate actual use of this particular skill."
+      },
+      {
+        "gate": "hypothetical 4★ Unique bucket Origin",
+        "result": "fail",
+        "citation": "META.md §4.1; src/gaia_cli/promotion.py::checkUniqueBranchGate",
+        "reason": "Evaluate this candidate independently at 4★ and TM 129.67, not at its current 2★. In the current published design-generation bucket leonxlnx/taste-skill is 4★ / 174.68 and pbakaus/impeccable is 4★ / 171.27; each outranks this hypothetical contender. The other Emil candidate is not assumed promoted simultaneously."
+      },
+      {
+        "gate": "rank history",
+        "result": "not-applicable",
+        "citation": "META.md §5",
+        "reason": "No promotion recommended; an approved future rank change must emit a timeline event."
+      }
+    ],
+    "recommendation": {
+      "action": "retain",
+      "level": "2★",
+      "reason": "4★ remains blocked by attributable usage and hypothetical Origin against stronger design-generation contenders."
+    }
+  },
+  "HOLD-009": {
+    "sourceCommit": "fda5d2723",
+    "sourcesRef": "rank-dossier-sources.json#/byHold/HOLD-009",
+    "target": "k-dense-ai/deepchem",
+    "storedLevel": "1★",
+    "published": [
+      {
+        "location": "buckets",
+        "bucket": "molecular-machine-learning",
+        "level": "1★",
+        "status": "named"
+      }
+    ],
+    "candidateLevel": "4★",
+    "trustMagnitude": 111.0,
+    "overallTrustGrade": "A",
+    "evidence": [
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-009/rows/0",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1K-Dense-AI~1scientific-agent-skills~1blob~1main~1skills~1deepchem~1SKILL.md"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-009/rows/1",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1deepchem~1deepchem"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-009/rows/2",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1arxiv.org~1abs~11703.00564"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-009/rows/3",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1doi.org~110.1039~1c7sc02664a"
+      }
+    ],
+    "currentGates": [
+      {
+        "gate": "named record at 1★",
+        "result": "pass",
+        "citation": "META.md §§1.1, 4.1",
+        "reason": "Published 1★ displays Awakened; named status may remain on the record."
+      },
+      {
+        "gate": "grade ceiling",
+        "result": "pass",
+        "citation": "META.md §§1.1, 2.1c, 4.1",
+        "reason": "Effective Grade A, TM 111.0, supports the current 1★ projection."
+      },
+      {
+        "gate": "implementation link and 4★ usage",
+        "result": "not-applicable",
+        "citation": "META.md §2.4",
+        "reason": "Neither a verified blob nor live usage is required at current 1★."
+      }
+    ],
+    "proposedGates": [
+      {
+        "gate": "trust grade",
+        "result": "pass",
+        "citation": "META.md §§1.1, 2.1c, 4.1",
+        "reason": "Effective TM 111.0 / Grade A meets the numeric 4★ ceiling; inherited capability evidence is not proof of implementation eligibility."
+      },
+      {
+        "gate": "naming and status",
+        "result": "pass",
+        "citation": "GOVERNANCE.md §2.1; META.md §§1.1, 4.1",
+        "reason": "Named, titled DeepChem Prompt Wrapper; not frozen in the source packet."
+      },
+      {
+        "gate": "verified implementation blob",
+        "result": "pass",
+        "citation": "META.md §2.4",
+        "reason": "Configured concrete GitHub blob has a recorded HTTP 200 raw-file probe; this establishes reachability only."
+      },
+      {
+        "gate": "live attributable usage",
+        "result": "fail",
+        "citation": "META.md §§2.1a, 2.4",
+        "reason": "Own row is self-attestation; inherited upstream repositories and papers, and a reachable wrapper, do not verify live use attributable to this wrapper. HTTP 403 is an access observation, not proof of a dead source."
+      },
+      {
+        "gate": "hypothetical 4★ Unique bucket Origin",
+        "result": "pass",
+        "citation": "META.md §4.1; src/gaia_cli/promotion.py::checkUniqueBranchGate",
+        "reason": "Independently at hypothetical 4★ / 111.0, the candidate outranks published molecular-machine-learning contenders: docs/graph/gaia.json records namedMaxLevel 1★ for this bucket. This is prospective merit, not current Origin, and does not approve promotion."
+      },
+      {
+        "gate": "product generalization and maker attribution",
+        "result": "fail",
+        "citation": "GOVERNANCE.md §4.2",
+        "reason": "The 2026-09-04 adjudication removed unearned monorepo stars and reduced 4★ to 1★; the historical award does not restore rank. GOVERNANCE §4.2 Tier 4 retains product-coupled wrappers at baseline pending generalization and maker attribution; no inference of attribution from nondetection. Review remains open; absence from a detector is not proof of credit."
+      },
+      {
+        "gate": "rank history",
+        "result": "not-applicable",
+        "citation": "META.md §5",
+        "reason": "No rank change recommended; any authorized future change requires a timeline event."
+      }
+    ],
+    "recommendation": {
+      "action": "retain",
+      "level": "1★",
+      "reason": "Retain 1★: A-grade numeric TM and prospective Origin do not establish live attributable use or resolve the Tier 4 adjudication."
+    }
+  },
+  "HOLD-010": {
+    "sourceCommit": "fda5d2723",
+    "sourcesRef": "rank-dossier-sources.json#/byHold/HOLD-010",
+    "target": "k-dense-ai/pymc",
+    "storedLevel": "1★",
+    "published": [
+      {
+        "location": "buckets",
+        "bucket": "probabilistic-programming",
+        "level": "1★",
+        "status": "named"
+      }
+    ],
+    "candidateLevel": "4★",
+    "trustMagnitude": 120.0,
+    "overallTrustGrade": "A",
+    "evidence": [
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-010/rows/0",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1K-Dense-AI~1scientific-agent-skills~1blob~1main~1skills~1pymc~1SKILL.md"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-010/rows/1",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1arxiv.org~1abs~12509.05877"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-010/rows/2",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1arxiv.org~1abs~12407.04967"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-010/rows/3",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1K-Dense-AI~1scientific-agent-skills~1blob~1main~1skills~1pymc~1SKILL.md"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-010/rows/4",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1pymc-devs~1pymc"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-010/rows/5",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1doi.org~110.7717~1peerj-cs.1516"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-010/rows/6",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1arxiv.org~1abs~11111.4246"
+      }
+    ],
+    "currentGates": [
+      {
+        "gate": "named record at 1★",
+        "result": "pass",
+        "citation": "META.md §§1.1, 4.1",
+        "reason": "Published 1★ displays Awakened; named status may remain on the record."
+      },
+      {
+        "gate": "grade ceiling",
+        "result": "pass",
+        "citation": "META.md §§1.1, 2.1c, 4.1",
+        "reason": "Effective Grade A, TM 120.0, supports the current 1★ projection."
+      },
+      {
+        "gate": "implementation link and 4★ usage",
+        "result": "not-applicable",
+        "citation": "META.md §2.4",
+        "reason": "Neither a verified blob nor live usage is required at current 1★."
+      }
+    ],
+    "proposedGates": [
+      {
+        "gate": "trust grade",
+        "result": "pass",
+        "citation": "META.md §§1.1, 2.1c, 4.1",
+        "reason": "Effective TM 120.0 / Grade A meets the numeric 4★ ceiling; inherited capability evidence is not proof of implementation eligibility."
+      },
+      {
+        "gate": "naming and status",
+        "result": "pass",
+        "citation": "GOVERNANCE.md §2.1; META.md §§1.1, 4.1",
+        "reason": "Named, titled PyMC Prompt Wrapper; not frozen in the source packet."
+      },
+      {
+        "gate": "verified implementation blob",
+        "result": "pass",
+        "citation": "META.md §2.4",
+        "reason": "Configured concrete GitHub blob has a recorded HTTP 200 raw-file probe; this establishes reachability only."
+      },
+      {
+        "gate": "live attributable usage",
+        "result": "fail",
+        "citation": "META.md §§2.1a, 2.4",
+        "reason": "Own row is self-attestation; inherited upstream repositories and papers, and a reachable wrapper, do not verify live use attributable to this wrapper. HTTP 403 is an access observation, not proof of a dead source."
+      },
+      {
+        "gate": "hypothetical 4★ Unique bucket Origin",
+        "result": "pass",
+        "citation": "META.md §4.1; src/gaia_cli/promotion.py::checkUniqueBranchGate",
+        "reason": "Independently at hypothetical 4★ / 120.0, the candidate outranks published probabilistic-programming contenders: docs/graph/gaia.json records namedMaxLevel 1★ for this bucket. This is prospective merit, not current Origin, and does not approve promotion."
+      },
+      {
+        "gate": "product generalization and maker attribution",
+        "result": "fail",
+        "citation": "GOVERNANCE.md §4.2",
+        "reason": "The 2026-09-04 adjudication removed unearned monorepo stars and reduced 4★ to 1★; the historical award does not restore rank. GOVERNANCE §4.2 Tier 4 retains product-coupled wrappers at baseline pending generalization and maker attribution; no inference of attribution from nondetection. Review remains open; absence from a detector is not proof of credit."
+      },
+      {
+        "gate": "rank history",
+        "result": "not-applicable",
+        "citation": "META.md §5",
+        "reason": "No rank change recommended; any authorized future change requires a timeline event."
+      }
+    ],
+    "recommendation": {
+      "action": "retain",
+      "level": "1★",
+      "reason": "Retain 1★: A-grade numeric TM and prospective Origin do not establish live attributable use or resolve the Tier 4 adjudication."
+    }
+  },
+  "HOLD-011": {
+    "sourceCommit": "fda5d2723",
+    "sourcesRef": "rank-dossier-sources.json#/byHold/HOLD-011",
+    "target": "k-dense-ai/pytorch-lightning",
+    "storedLevel": "1★",
+    "published": [
+      {
+        "location": "buckets",
+        "bucket": "neural-training-orchestration",
+        "level": "1★",
+        "status": "named"
+      }
+    ],
+    "candidateLevel": "2★",
+    "trustMagnitude": 41.0,
+    "overallTrustGrade": "C",
+    "evidence": [
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-011/rows/0",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1K-Dense-AI~1scientific-agent-skills~1blob~1main~1skills~1pytorch-lightning~1SKILL.md"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-011/rows/1",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1Lightning-AI~1pytorch-lightning"
+      }
+    ],
+    "currentGates": [
+      {
+        "gate": "named record at 1★",
+        "result": "pass",
+        "citation": "META.md §§1.1, 4.1",
+        "reason": "Published 1★ displays Awakened; named status may remain on the record."
+      },
+      {
+        "gate": "grade ceiling",
+        "result": "pass",
+        "citation": "META.md §§1.1, 2.1c, 4.1",
+        "reason": "Effective Grade C, TM 41.0, supports the current 1★ projection."
+      },
+      {
+        "gate": "implementation link and 4★ usage",
+        "result": "not-applicable",
+        "citation": "META.md §2.4",
+        "reason": "Neither a verified blob nor live usage is required at current 1★."
+      }
+    ],
+    "proposedGates": [
+      {
+        "gate": "trust grade",
+        "result": "pass",
+        "citation": "META.md §§1.1, 2.1c, 4.1",
+        "reason": "Effective TM 41.0 / Grade C meets the numeric 2★ ceiling; inherited capability evidence is not proof of implementation eligibility."
+      },
+      {
+        "gate": "naming and status",
+        "result": "pass",
+        "citation": "GOVERNANCE.md §2.1; META.md §§1.1, 4.1",
+        "reason": "Named, titled PyTorch Lightning Prompt Wrapper; not frozen in the source packet."
+      },
+      {
+        "gate": "implementation link and usage",
+        "result": "not-applicable",
+        "citation": "META.md §2.4",
+        "reason": "Neither a blob link nor verified live usage is a 2★ gate; HTTP 200 is reachability only."
+      },
+      {
+        "gate": "product generalization and maker attribution",
+        "result": "unresolved",
+        "citation": "GOVERNANCE.md §4.2; META.md §2.1a",
+        "reason": "The linked source identifies K-Dense as skill author and describes a Lightning workflow; the inherited Lightning repository establishes the upstream product, not maker credit in the wrapper. The 2026-09-04 adjudication removed unearned monorepo stars and reduced 4★ to 1★; the historical award does not restore rank. GOVERNANCE §4.2 Tier 4 retains product-coupled wrappers at baseline pending generalization and maker attribution; no inference of attribution from nondetection. The registry body is 51 characters and own evidence is self-attestation; source content is substantive but maker attribution/generalization has not been adjudicated. These observations and the prior adjudication provide provenance, not proof of a current attribution defect. Review remains unresolved; no 2★ usage or link gate or approval is implied."
+      },
+      {
+        "gate": "rank history",
+        "result": "not-applicable",
+        "citation": "META.md §5",
+        "reason": "No rank change recommended; any authorized future change requires a timeline event."
+      }
+    ],
+    "recommendation": {
+      "action": "retain",
+      "level": "1★",
+      "reason": "Retain 1★ pending Tier 4 generalization and maker-attribution review; named/title and Grade C satisfy the numeric 2★ criteria, but do not override the prior adjudication. No 2★ link or usage gate is imposed."
+    }
+  },
+  "HOLD-012": {
+    "sourceCommit": "fda5d2723",
+    "sourcesRef": "rank-dossier-sources.json#/byHold/HOLD-012",
+    "target": "k-dense-ai/qiskit",
+    "storedLevel": "1★",
+    "published": [
+      {
+        "location": "buckets",
+        "bucket": "quantum-circuit-programming",
+        "level": "1★",
+        "status": "named"
+      }
+    ],
+    "candidateLevel": "2★",
+    "trustMagnitude": 48.96,
+    "overallTrustGrade": "C",
+    "evidence": [
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-012/rows/0",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1K-Dense-AI~1scientific-agent-skills~1blob~1main~1skills~1qiskit~1SKILL.md"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-012/rows/1",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1arxiv.org~1abs~11707.03429"
+      }
+    ],
+    "currentGates": [
+      {
+        "gate": "named record at 1★",
+        "result": "pass",
+        "citation": "META.md §§1.1, 4.1",
+        "reason": "Published 1★ displays Awakened; named status may remain on the record."
+      },
+      {
+        "gate": "grade ceiling",
+        "result": "pass",
+        "citation": "META.md §§1.1, 2.1c, 4.1",
+        "reason": "Effective Grade C, TM 48.96, supports the current 1★ projection."
+      },
+      {
+        "gate": "implementation link and 4★ usage",
+        "result": "not-applicable",
+        "citation": "META.md §2.4",
+        "reason": "Neither a verified blob nor live usage is required at current 1★."
+      }
+    ],
+    "proposedGates": [
+      {
+        "gate": "trust grade",
+        "result": "pass",
+        "citation": "META.md §§1.1, 2.1c, 4.1",
+        "reason": "Effective TM 48.96 / Grade C meets the numeric 2★ ceiling; inherited capability evidence is not proof of implementation eligibility."
+      },
+      {
+        "gate": "naming and status",
+        "result": "pass",
+        "citation": "GOVERNANCE.md §2.1; META.md §§1.1, 4.1",
+        "reason": "Named, titled Qiskit Prompt Wrapper; not frozen in the source packet."
+      },
+      {
+        "gate": "implementation link and usage",
+        "result": "not-applicable",
+        "citation": "META.md §2.4",
+        "reason": "Neither a blob link nor verified live usage is a 2★ gate; HTTP 200 is reachability only."
+      },
+      {
+        "gate": "product generalization and maker attribution",
+        "result": "unresolved",
+        "citation": "GOVERNANCE.md §4.2; META.md §2.1a",
+        "reason": "The linked source identifies K-Dense as skill author and describes a Qiskit workflow; the inherited paper establishes capability context, not maker credit in the wrapper. The 2026-09-04 adjudication removed unearned monorepo stars and reduced 4★ to 1★; the historical award does not restore rank. GOVERNANCE §4.2 Tier 4 retains product-coupled wrappers at baseline pending generalization and maker attribution; no inference of attribution from nondetection. The registry body is 51 characters and own evidence is self-attestation; source content is substantive but maker attribution/generalization has not been adjudicated. These observations and the prior adjudication provide provenance, not proof of a current attribution defect. Review remains unresolved; no 2★ usage or link gate or approval is implied."
+      },
+      {
+        "gate": "rank history",
+        "result": "not-applicable",
+        "citation": "META.md §5",
+        "reason": "No rank change recommended; any authorized future change requires a timeline event."
+      }
+    ],
+    "recommendation": {
+      "action": "retain",
+      "level": "1★",
+      "reason": "Retain 1★ pending Tier 4 generalization and maker-attribution review; named/title and Grade C satisfy the numeric 2★ criteria, but do not override the prior adjudication. No 2★ link or usage gate is imposed."
+    }
+  },
+  "HOLD-013": {
+    "sourceCommit": "fda5d2723",
+    "sourcesRef": "rank-dossier-sources.json#/byHold/HOLD-013",
+    "target": "k-dense-ai/scanpy",
+    "storedLevel": "1★",
+    "published": [
+      {
+        "location": "buckets",
+        "bucket": "single-cell-analysis",
+        "level": "1★",
+        "status": "named"
+      }
+    ],
+    "candidateLevel": "3★",
+    "trustMagnitude": 50.0,
+    "overallTrustGrade": "B",
+    "evidence": [
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-013/rows/0",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1K-Dense-AI~1scientific-agent-skills~1blob~1main~1skills~1scanpy~1SKILL.md"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-013/rows/1",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1scverse~1scanpy"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-013/rows/2",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1doi.org~110.1186~1s13059-017-1382-0"
+      }
+    ],
+    "currentGates": [
+      {
+        "gate": "named record at 1★",
+        "result": "pass",
+        "citation": "META.md §§1.1, 4.1",
+        "reason": "Published 1★ displays Awakened; named status may remain on the record."
+      },
+      {
+        "gate": "grade ceiling",
+        "result": "pass",
+        "citation": "META.md §§1.1, 2.1c, 4.1",
+        "reason": "Effective Grade B, TM 50.0, supports the current 1★ projection."
+      },
+      {
+        "gate": "implementation link and 4★ usage",
+        "result": "not-applicable",
+        "citation": "META.md §2.4",
+        "reason": "Neither a verified blob nor live usage is required at current 1★."
+      }
+    ],
+    "proposedGates": [
+      {
+        "gate": "trust grade",
+        "result": "pass",
+        "citation": "META.md §§1.1, 2.1c, 4.1",
+        "reason": "Effective TM 50.0 / Grade B meets the numeric 3★ ceiling; inherited capability evidence is not proof of implementation eligibility."
+      },
+      {
+        "gate": "naming and status",
+        "result": "pass",
+        "citation": "GOVERNANCE.md §2.1; META.md §§1.1, 4.1",
+        "reason": "Named, titled Scanpy Prompt Wrapper; not frozen in the source packet."
+      },
+      {
+        "gate": "verified implementation blob",
+        "result": "pass",
+        "citation": "META.md §2.4",
+        "reason": "Configured concrete GitHub blob has a recorded HTTP 200 raw-file probe; that establishes reachability, not reproducibility."
+      },
+      {
+        "gate": "demonstrated reproducibility and stability",
+        "result": "fail",
+        "citation": "META.md §§1.1, 2.1a, 2.4",
+        "reason": "The only own row is self-attestation; inherited upstream product evidence and HTTP 200 do not demonstrate repeatable stable execution of this wrapper. No tests are asserted."
+      },
+      {
+        "gate": "product generalization and maker attribution",
+        "result": "fail",
+        "citation": "GOVERNANCE.md §4.2",
+        "reason": "The 2026-09-04 adjudication removed unearned monorepo stars and reduced 4★ to 1★; the historical award does not restore rank. GOVERNANCE §4.2 Tier 4 retains product-coupled wrappers at baseline pending generalization and maker attribution; no inference of attribution from nondetection. Review remains open; absence from a detector is not proof of credit."
+      },
+      {
+        "gate": "rank history",
+        "result": "not-applicable",
+        "citation": "META.md §5",
+        "reason": "No rank change recommended; any authorized future change requires a timeline event."
+      }
+    ],
+    "recommendation": {
+      "action": "retain",
+      "level": "1★",
+      "reason": "Retain 1★: Grade B and reachable blob do not establish wrapper stability or reproducibility; Tier 4 review remains open."
+    }
+  },
+  "HOLD-014": {
+    "sourceCommit": "fda5d2723",
+    "sourcesRef": "rank-dossier-sources.json#/byHold/HOLD-014",
+    "target": "k-dense-ai/stable-baselines3",
+    "storedLevel": "1★",
+    "published": [
+      {
+        "location": "buckets",
+        "bucket": "reinforcement-learning-training",
+        "level": "1★",
+        "status": "named"
+      }
+    ],
+    "candidateLevel": "3★",
+    "trustMagnitude": 50.0,
+    "overallTrustGrade": "B",
+    "evidence": [
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-014/rows/0",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1K-Dense-AI~1scientific-agent-skills~1blob~1main~1skills~1stable-baselines3~1SKILL.md"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-014/rows/1",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1DLR-RM~1stable-baselines3"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-014/rows/2",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1jmlr.org~1papers~1v22~120-1364.html"
+      }
+    ],
+    "currentGates": [
+      {
+        "gate": "named record at 1★",
+        "result": "pass",
+        "citation": "META.md §§1.1, 4.1",
+        "reason": "Published 1★ displays Awakened; named status may remain on the record."
+      },
+      {
+        "gate": "grade ceiling",
+        "result": "pass",
+        "citation": "META.md §§1.1, 2.1c, 4.1",
+        "reason": "Effective Grade B, TM 50.0, supports the current 1★ projection."
+      },
+      {
+        "gate": "implementation link and 4★ usage",
+        "result": "not-applicable",
+        "citation": "META.md §2.4",
+        "reason": "Neither a verified blob nor live usage is required at current 1★."
+      }
+    ],
+    "proposedGates": [
+      {
+        "gate": "trust grade",
+        "result": "pass",
+        "citation": "META.md §§1.1, 2.1c, 4.1",
+        "reason": "Effective TM 50.0 / Grade B meets the numeric 3★ ceiling; inherited capability evidence is not proof of implementation eligibility."
+      },
+      {
+        "gate": "naming and status",
+        "result": "pass",
+        "citation": "GOVERNANCE.md §2.1; META.md §§1.1, 4.1",
+        "reason": "Named, titled Stable Baselines3 Prompt Wrapper; not frozen in the source packet."
+      },
+      {
+        "gate": "verified implementation blob",
+        "result": "pass",
+        "citation": "META.md §2.4",
+        "reason": "Configured concrete GitHub blob has a recorded HTTP 200 raw-file probe; that establishes reachability, not reproducibility."
+      },
+      {
+        "gate": "demonstrated reproducibility and stability",
+        "result": "fail",
+        "citation": "META.md §§1.1, 2.1a, 2.4",
+        "reason": "The only own row is self-attestation; inherited upstream product evidence and HTTP 200 do not demonstrate repeatable stable execution of this wrapper. No tests are asserted."
+      },
+      {
+        "gate": "product generalization and maker attribution",
+        "result": "fail",
+        "citation": "GOVERNANCE.md §4.2",
+        "reason": "The 2026-09-04 adjudication removed unearned monorepo stars and reduced 4★ to 1★; the historical award does not restore rank. GOVERNANCE §4.2 Tier 4 retains product-coupled wrappers at baseline pending generalization and maker attribution; no inference of attribution from nondetection. Review remains open; absence from a detector is not proof of credit."
+      },
+      {
+        "gate": "rank history",
+        "result": "not-applicable",
+        "citation": "META.md §5",
+        "reason": "No rank change recommended; any authorized future change requires a timeline event."
+      }
+    ],
+    "recommendation": {
+      "action": "retain",
+      "level": "1★",
+      "reason": "Retain 1★: Grade B and reachable blob do not establish wrapper stability or reproducibility; Tier 4 review remains open."
+    }
+  },
+  "HOLD-015": {
+    "sourceCommit": "fda5d2723",
+    "sourcesRef": "rank-dossier-sources.json#/byHold/HOLD-015",
+    "target": "k-dense-ai/torch-geometric",
+    "storedLevel": "1★",
+    "published": [
+      {
+        "location": "buckets",
+        "bucket": "graph-neural-network-modeling",
+        "level": "1★",
+        "status": "named"
+      }
+    ],
+    "candidateLevel": "4★",
+    "trustMagnitude": 111.0,
+    "overallTrustGrade": "A",
+    "evidence": [
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-015/rows/0",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1K-Dense-AI~1scientific-agent-skills~1blob~1main~1skills~1torch-geometric~1SKILL.md"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-015/rows/1",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1pyg-team~1pytorch_geometric"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-015/rows/2",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1arxiv.org~1abs~11903.02428"
+      }
+    ],
+    "currentGates": [
+      {
+        "gate": "named record at 1★",
+        "result": "pass",
+        "citation": "META.md §§1.1, 4.1",
+        "reason": "Published 1★ displays Awakened; named status may remain on the record."
+      },
+      {
+        "gate": "grade ceiling",
+        "result": "pass",
+        "citation": "META.md §§1.1, 2.1c, 4.1",
+        "reason": "Effective Grade A, TM 111.0, supports the current 1★ projection."
+      },
+      {
+        "gate": "implementation link and 4★ usage",
+        "result": "not-applicable",
+        "citation": "META.md §2.4",
+        "reason": "Neither a verified blob nor live usage is required at current 1★."
+      }
+    ],
+    "proposedGates": [
+      {
+        "gate": "trust grade",
+        "result": "pass",
+        "citation": "META.md §§1.1, 2.1c, 4.1",
+        "reason": "Effective TM 111.0 / Grade A meets the numeric 4★ ceiling; inherited capability evidence is not proof of implementation eligibility."
+      },
+      {
+        "gate": "naming and status",
+        "result": "pass",
+        "citation": "GOVERNANCE.md §2.1; META.md §§1.1, 4.1",
+        "reason": "Named, titled Torch Geometric Prompt Wrapper; not frozen in the source packet."
+      },
+      {
+        "gate": "verified implementation blob",
+        "result": "pass",
+        "citation": "META.md §2.4",
+        "reason": "Configured concrete GitHub blob has a recorded HTTP 200 raw-file probe; this establishes reachability only."
+      },
+      {
+        "gate": "live attributable usage",
+        "result": "fail",
+        "citation": "META.md §§2.1a, 2.4",
+        "reason": "Own row is self-attestation; inherited upstream repositories and papers, and a reachable wrapper, do not verify live use attributable to this wrapper. HTTP 403 is an access observation, not proof of a dead source."
+      },
+      {
+        "gate": "hypothetical 4★ Unique bucket Origin",
+        "result": "pass",
+        "citation": "META.md §4.1; src/gaia_cli/promotion.py::checkUniqueBranchGate",
+        "reason": "Independently at hypothetical 4★ / 111.0, the candidate outranks published graph-neural-network-modeling contenders: docs/graph/gaia.json records namedMaxLevel 1★ for this bucket. This is prospective merit, not current Origin, and does not approve promotion."
+      },
+      {
+        "gate": "product generalization and maker attribution",
+        "result": "fail",
+        "citation": "GOVERNANCE.md §4.2",
+        "reason": "The 2026-09-04 adjudication removed unearned monorepo stars and reduced 4★ to 1★; the historical award does not restore rank. GOVERNANCE §4.2 Tier 4 retains product-coupled wrappers at baseline pending generalization and maker attribution; no inference of attribution from nondetection. Review remains open; absence from a detector is not proof of credit."
+      },
+      {
+        "gate": "rank history",
+        "result": "not-applicable",
+        "citation": "META.md §5",
+        "reason": "No rank change recommended; any authorized future change requires a timeline event."
+      }
+    ],
+    "recommendation": {
+      "action": "retain",
+      "level": "1★",
+      "reason": "Retain 1★: A-grade numeric TM and prospective Origin do not establish live attributable use or resolve the Tier 4 adjudication."
+    }
+  },
+  "HOLD-016": {
+    "sourceCommit": "fda5d2723",
+    "sourcesRef": "rank-dossier-sources.json#/byHold/HOLD-016",
+    "target": "k-dense-ai/transformers",
+    "storedLevel": "1★",
+    "published": [
+      {
+        "location": "buckets",
+        "bucket": "transformer-model-engineering",
+        "level": "1★",
+        "status": "named"
+      }
+    ],
+    "candidateLevel": "3★",
+    "trustMagnitude": 50.0,
+    "overallTrustGrade": "B",
+    "evidence": [
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-016/rows/0",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1K-Dense-AI~1scientific-agent-skills~1blob~1main~1skills~1transformers~1SKILL.md"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-016/rows/1",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1huggingface~1transformers"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-016/rows/2",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1aclanthology.org~12020.emnlp-demos.6~1"
+      }
+    ],
+    "currentGates": [
+      {
+        "gate": "named record at 1★",
+        "result": "pass",
+        "citation": "META.md §§1.1, 4.1",
+        "reason": "Published 1★ displays Awakened; named status may remain on the record."
+      },
+      {
+        "gate": "grade ceiling",
+        "result": "pass",
+        "citation": "META.md §§1.1, 2.1c, 4.1",
+        "reason": "Effective Grade B, TM 50.0, supports the current 1★ projection."
+      },
+      {
+        "gate": "implementation link and 4★ usage",
+        "result": "not-applicable",
+        "citation": "META.md §2.4",
+        "reason": "Neither a verified blob nor live usage is required at current 1★."
+      }
+    ],
+    "proposedGates": [
+      {
+        "gate": "trust grade",
+        "result": "pass",
+        "citation": "META.md §§1.1, 2.1c, 4.1",
+        "reason": "Effective TM 50.0 / Grade B meets the numeric 3★ ceiling; inherited capability evidence is not proof of implementation eligibility."
+      },
+      {
+        "gate": "naming and status",
+        "result": "pass",
+        "citation": "GOVERNANCE.md §2.1; META.md §§1.1, 4.1",
+        "reason": "Named, titled Transformers Prompt Wrapper; not frozen in the source packet."
+      },
+      {
+        "gate": "verified implementation blob",
+        "result": "pass",
+        "citation": "META.md §2.4",
+        "reason": "Configured concrete GitHub blob has a recorded HTTP 200 raw-file probe; that establishes reachability, not reproducibility."
+      },
+      {
+        "gate": "demonstrated reproducibility and stability",
+        "result": "fail",
+        "citation": "META.md §§1.1, 2.1a, 2.4",
+        "reason": "The only own row is self-attestation; inherited upstream product evidence and HTTP 200 do not demonstrate repeatable stable execution of this wrapper. No tests are asserted."
+      },
+      {
+        "gate": "product generalization and maker attribution",
+        "result": "fail",
+        "citation": "GOVERNANCE.md §4.2",
+        "reason": "The 2026-09-04 adjudication removed unearned monorepo stars and reduced 4★ to 1★; the historical award does not restore rank. GOVERNANCE §4.2 Tier 4 retains product-coupled wrappers at baseline pending generalization and maker attribution; no inference of attribution from nondetection. Review remains open; absence from a detector is not proof of credit."
+      },
+      {
+        "gate": "rank history",
+        "result": "not-applicable",
+        "citation": "META.md §5",
+        "reason": "No rank change recommended; any authorized future change requires a timeline event."
+      }
+    ],
+    "recommendation": {
+      "action": "retain",
+      "level": "1★",
+      "reason": "Retain 1★: Grade B and reachable blob do not establish wrapper stability or reproducibility; Tier 4 review remains open."
+    }
+  },
+  "HOLD-017": {
+    "sourceCommit": "fda5d2723",
+    "sourcesRef": "rank-dossier-sources.json#/byHold/HOLD-017",
+    "target": "laravel/upgrade-laravel-v13",
+    "storedLevel": "1★",
+    "published": [
+      {
+        "location": "buckets",
+        "bucket": "framework-upgrade",
+        "level": "1★",
+        "status": "named"
+      }
+    ],
+    "candidateLevel": "4★",
+    "trustMagnitude": 159.24,
+    "overallTrustGrade": "A",
+    "evidence": [
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-017/rows/0",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1laravel~1boost~1blob~1main~1src~1Mcp~1Prompts~1UpgradeLaravelv13~1UpgradeLaravelV13.php"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-017/rows/1",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1laravel~1boost"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-017/rows/2",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1www.youtube.com~1watch?v=CH8y8nR_uTI"
+      }
+    ],
+    "currentGates": [
+      {
+        "gate": "status and rank floor",
+        "result": "pass",
+        "citation": "META.md §§1.1, 4.1; GOVERNANCE.md §2.1",
+        "reason": "META §4.1 allows retained named status at 1★."
+      },
+      {
+        "gate": "implementation link",
+        "result": "not-applicable",
+        "citation": "META.md §2.4",
+        "reason": "No verified blob link is required at 0★–2★."
+      },
+      {
+        "gate": "4★ evidence and Origin",
+        "result": "not-applicable",
+        "citation": "META.md §§2.4, 4.1",
+        "reason": "Current rank is below 4★."
+      },
+      {
+        "gate": "demerits",
+        "result": "not-applicable",
+        "citation": "META.md §3.1; GOVERNANCE.md §3",
+        "reason": "No independently adjudicated demerit is recorded in these sources; HTTP failure alone is not one."
+      }
+    ],
+    "proposedGates": [
+      {
+        "gate": "trust grade",
+        "result": "pass",
+        "citation": "META.md §1.1",
+        "reason": "Inspector reports TM 159.24 and Overall Trust Grade A, meeting 4★ A / 100 numerically."
+      },
+      {
+        "gate": "naming and status",
+        "result": "pass",
+        "citation": "GOVERNANCE.md §2.1; META.md §4.1",
+        "reason": "Named and titled."
+      },
+      {
+        "gate": "verified implementation blob",
+        "result": "fail",
+        "citation": "META.md §2.4",
+        "reason": "links.github is absent. The 200 source-code blob in an evidence row is not the configured required implementation link."
+      },
+      {
+        "gate": "live attributable usage",
+        "result": "fail",
+        "citation": "META.md §2.4",
+        "reason": "The repo, source file and video respond 200, but response codes alone do not verify real usage of this specific upgrade prompt."
+      },
+      {
+        "gate": "hypothetical 4★ Unique bucket Origin",
+        "result": "pass",
+        "citation": "META.md §4.1; src/gaia_cli/promotion.py::checkUniqueBranchGate",
+        "reason": "At hypothetical 4★ / 159.24 this candidate outranks the current published framework-upgrade contenders, whose highest level is 2★; this does not satisfy the separate link or usage gates."
+      },
+      {
+        "gate": "rank history",
+        "result": "not-applicable",
+        "citation": "META.md §5",
+        "reason": "No promotion recommended; an approved future rank change must emit a timeline event."
+      }
+    ],
+    "recommendation": {
+      "action": "retain",
+      "level": "1★",
+      "reason": "4★ remains blocked by the absent configured blob link and unverified attributable usage."
+    }
+  },
+  "HOLD-021": {
+    "sourceCommit": "fda5d2723",
+    "sourcesRef": "rank-dossier-sources.json#/byHold/HOLD-021",
+    "target": "pexp13/sentiment-analysis",
+    "storedLevel": "1★",
+    "published": [
+      {
+        "location": "awaitingClassification",
+        "level": "1★",
+        "status": "awakened"
+      }
+    ],
+    "candidateLevel": "4★",
+    "trustMagnitude": 126.07,
+    "overallTrustGrade": "A",
+    "evidence": [
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-021/rows/0",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1arxiv.org~1abs~11810.04805"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-021/rows/1",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1arxiv.org~1abs~12202.03829"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-021/rows/2",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1aclanthology.org~1S17-2088~1"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-021/rows/3",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1ojs.aaai.org~1index.php~1ICWSM~1article~1view~114550"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-021/rows/4",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1huggingface.co~1nlptown~1bert-base-multilingual-uncased-sentiment"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-021/rows/5",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1declare-lab~1conv-emotion"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-021/rows/6",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1gluebenchmark.com~1tasks"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-021/rows/7",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1arxiv.org~1abs~12203.01054"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-021/rows/8",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1declare-lab~1awesome-sentiment-analysis"
+      }
+    ],
+    "currentGates": [
+      {
+        "gate": "status and rank floor",
+        "result": "pass",
+        "citation": "META.md §1.1; GOVERNANCE.md §2.1",
+        "reason": "Awakened, untitled intake at 1★ is not yet Named."
+      },
+      {
+        "gate": "implementation link",
+        "result": "not-applicable",
+        "citation": "META.md §2.4",
+        "reason": "No verified blob link is required at 0★–2★."
+      },
+      {
+        "gate": "4★ evidence and Origin",
+        "result": "not-applicable",
+        "citation": "META.md §§2.4, 4.1",
+        "reason": "Current rank is below 4★."
+      },
+      {
+        "gate": "demerits",
+        "result": "not-applicable",
+        "citation": "META.md §3.1; GOVERNANCE.md §3",
+        "reason": "No independently adjudicated demerit is recorded in these sources; HTTP failure alone is not one."
+      }
+    ],
+    "proposedGates": [
+      {
+        "gate": "trust grade",
+        "result": "pass",
+        "citation": "META.md §1.1",
+        "reason": "Inspector reports TM 126.07 and Overall Trust Grade A, meeting 4★ A / 100 numerically."
+      },
+      {
+        "gate": "naming and status",
+        "result": "fail",
+        "citation": "GOVERNANCE.md §2.1; META.md §4.1",
+        "reason": "Awakened and untitled: reviewer naming is required before competing as Named."
+      },
+      {
+        "gate": "verified implementation blob",
+        "result": "fail",
+        "citation": "META.md §2.4",
+        "reason": "links.github is absent; inherited generic papers and repositories do not supply the named implementation link."
+      },
+      {
+        "gate": "live attributable usage",
+        "result": "fail",
+        "citation": "META.md §§2.1a, 2.4",
+        "reason": "All listed rows are direct-generic sources. Their liveness does not establish live usage attributable to this awakened implementation."
+      },
+      {
+        "gate": "hypothetical 4★ Unique bucket Origin",
+        "result": "unresolved",
+        "citation": "META.md §4.1; src/gaia_cli/promotion.py::checkUniqueBranchGate",
+        "reason": "Current Awakened status and the naming gate do not decide hypothetical merit as a named 4★ candidate. Runtime and specification differ, so actual contender eligibility is not asserted; no Origin is asserted from generic TM."
+      },
+      {
+        "gate": "rank history",
+        "result": "not-applicable",
+        "citation": "META.md §5",
+        "reason": "No promotion recommended; an approved future rank change must emit a timeline event."
+      }
+    ],
+    "recommendation": {
+      "action": "retain",
+      "level": "1★",
+      "reason": "Remain Awakened: reviewer naming, configured implementation link and attributable usage are missing."
+    }
+  },
+  "HOLD-022": {
+    "sourceCommit": "fda5d2723",
+    "sourcesRef": "rank-dossier-sources.json#/byHold/HOLD-022",
+    "target": "xquik-dev/hermes-tweet",
+    "storedLevel": "1★",
+    "published": [
+      {
+        "location": "awaitingClassification",
+        "level": "1★",
+        "status": "awakened"
+      }
+    ],
+    "candidateLevel": "2★",
+    "trustMagnitude": 42.47,
+    "overallTrustGrade": "C",
+    "evidence": [
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-022/rows/0",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1github.com~1Xquik-dev~1hermes-tweet"
+      },
+      {
+        "rowRef": "rank-dossier-sources.json#/byHold/HOLD-022/rows/1",
+        "probeRef": "rank-dossier-sources.json#/probes/https:~1~1www.youtube.com~1watch?v=8VJKkftUY3M"
+      }
+    ],
+    "currentGates": [
+      {
+        "gate": "status and rank floor",
+        "result": "pass",
+        "citation": "META.md §1.1; GOVERNANCE.md §2.1",
+        "reason": "Awakened, untitled intake at 1★ is not yet Named."
+      },
+      {
+        "gate": "implementation link",
+        "result": "not-applicable",
+        "citation": "META.md §2.4",
+        "reason": "No verified blob link is required at 0★–2★."
+      },
+      {
+        "gate": "4★ evidence and Origin",
+        "result": "not-applicable",
+        "citation": "META.md §§2.4, 4.1",
+        "reason": "Current rank is below 4★."
+      },
+      {
+        "gate": "demerits",
+        "result": "not-applicable",
+        "citation": "META.md §3.1; GOVERNANCE.md §3",
+        "reason": "No independently adjudicated demerit is recorded in these sources; HTTP failure alone is not one."
+      }
+    ],
+    "proposedGates": [
+      {
+        "gate": "naming and status",
+        "result": "fail",
+        "citation": "GOVERNANCE.md §2.1; META.md §§1.1, 4.1",
+        "reason": "Awakened and untitled: a reviewer must assign a unique RPG title or catalogRef and promote status to Named before 2★ calibration."
+      },
+      {
+        "gate": "trust grade ceiling",
+        "result": "pass",
+        "citation": "META.md §§1.1, 4.1",
+        "reason": "C grade, TM 42.47, supports the 2★ projection ceiling; TM does not complete the naming gate."
+      },
+      {
+        "gate": "implementation link",
+        "result": "not-applicable",
+        "citation": "META.md §2.4",
+        "reason": "2★ does not require a verified blob; configured link is not independently probed in this source packet."
+      },
+      {
+        "gate": "evidence provenance",
+        "result": "unresolved",
+        "citation": "META.md §2.1a; GOVERNANCE.md §3",
+        "reason": "Own repo and social rows exist, but HTTP 200 alone does not verify attribution or actual usage; provenance review remains open as review debt. Live use is not a 2★ gate."
+      },
+      {
+        "gate": "rank history",
+        "result": "not-applicable",
+        "citation": "META.md §5",
+        "reason": "No change recommended; any approved rank action requires a timeline event."
+      }
+    ],
+    "recommendation": {
+      "action": "retain",
+      "level": "1★",
+      "reason": "Keep Awakened pending reviewer naming and provenance review; C-grade TM alone does not authorize 2★."
+    }
+  }
+}

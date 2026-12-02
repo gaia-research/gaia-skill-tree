@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-24T04:26:23Z",
+  "generatedAt": "2026-12-02T20:42:48Z",
   "buckets": [
     {
       "genericSkillRef": "knowledge-graph-build",
@@ -24,7 +24,7 @@
     },
     {
       "genericSkillRef": "ux-audit",
-      "implementations": 4,
+      "implementations": 5,
       "topTM": 227.51,
       "skills": [
         {
@@ -51,6 +51,13 @@
         {
           "id": "garrytan/devex-review",
           "trustMagnitude": 36.0,
+          "level": "2★",
+          "overallTrustGrade": "C",
+          "origin": false
+        },
+        {
+          "id": "martin-stepanoski/nielsen-heuristics-audit",
+          "trustMagnitude": 31.93,
           "level": "2★",
           "overallTrustGrade": "C",
           "origin": false
@@ -140,7 +147,7 @@
           "origin": true
         },
         {
-          "id": "gsd-build/get-shit-done",
+          "id": "open-gsd/get-shit-done",
           "trustMagnitude": 169.31,
           "level": "4★",
           "overallTrustGrade": "A",
@@ -485,7 +492,7 @@
         {
           "id": "zhaoxuya520/reverse-skill",
           "trustMagnitude": 127.37,
-          "level": "2★",
+          "level": "4★",
           "overallTrustGrade": "A",
           "origin": true
         },
@@ -528,13 +535,13 @@
     },
     {
       "genericSkillRef": "browser-control",
-      "implementations": 7,
+      "implementations": 6,
       "topTM": 118.59,
       "skills": [
         {
           "id": "browser-use/browser-harness",
           "trustMagnitude": 118.59,
-          "level": "3★",
+          "level": "4★",
           "overallTrustGrade": "A",
           "origin": true
         },
@@ -572,13 +579,6 @@
           "level": "2★",
           "overallTrustGrade": "C",
           "origin": false
-        },
-        {
-          "id": "garrytan/setup-browser-cookies",
-          "trustMagnitude": 36.0,
-          "level": "2★",
-          "overallTrustGrade": "C",
-          "origin": false
         }
       ]
     },
@@ -595,7 +595,7 @@
           "origin": true
         },
         {
-          "id": "gsd-build/gsd-execute-phase",
+          "id": "open-gsd/gsd-execute-phase",
           "trustMagnitude": 49.9,
           "level": "2★",
           "overallTrustGrade": "C",
@@ -630,7 +630,7 @@
           "origin": false
         },
         {
-          "id": "gsd-build/gsd-discuss-phase",
+          "id": "open-gsd/gsd-discuss-phase",
           "trustMagnitude": 49.9,
           "level": "2★",
           "overallTrustGrade": "C",
@@ -651,7 +651,7 @@
           "origin": true
         },
         {
-          "id": "gsd-build/gsd-plan-phase",
+          "id": "open-gsd/gsd-plan-phase",
           "trustMagnitude": 49.9,
           "level": "2★",
           "overallTrustGrade": "C",

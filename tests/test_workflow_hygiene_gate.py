@@ -319,3 +319,16 @@ def test_a_pin_added_after_the_baseline_exists_is_growth(tmp_path, capsys):
     write_repo(root, {"new.lock.yml": BANNER + UNTIMED, "new.md": "source\n"}, [], pins=(wf("new.lock.yml"),))
     assert main(["--base-ref", "main"], repo_root=root) == 1
     assert "[GROWN] .github/workflows/new.lock.yml is pinned" in capsys.readouterr().err
+
+
+def test_release_full_suite_job_has_room_for_the_full_suite():
+    """s7-F3: release.yml test-python runs the whole unfiltered suite (~34 min in CI).
+
+    A 10-minute timeout made every tag-triggered release fail before the
+    needs-gated GitHub Release job could run.
+    """
+    workflow = yaml.safe_load((REPO_ROOT / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8"))
+    job = workflow["jobs"]["test-python"]
+    runs = [step.get("run", "") for step in job["steps"]]
+    assert "python -m pytest tests/" in runs, "the job still runs the full suite"
+    assert job["timeout-minutes"] >= 45

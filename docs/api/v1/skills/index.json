@@ -6,7 +6,7 @@
       "level": "5★",
       "trustMagnitude": 356.11,
       "overallTrustGrade": "S",
-      "fusionScore": 392.87,
+      "fusionScore": 387.62,
       "contributor": "garrytan",
       "type": "fusion",
       "branch": "suite",
@@ -35,7 +35,6 @@
         "garrytan/document-release",
         "garrytan/freeze",
         "garrytan/garrytan",
-        "garrytan/gstack-upgrade",
         "garrytan/guard",
         "garrytan/health",
         "garrytan/investigate",
@@ -56,12 +55,8 @@
         "garrytan/retro",
         "garrytan/review",
         "garrytan/scrape",
-        "garrytan/setup-browser-cookies",
-        "garrytan/setup-deploy",
-        "garrytan/setup-gbrain",
         "garrytan/ship",
         "garrytan/skillify",
-        "garrytan/sync-gbrain",
         "garrytan/unfreeze"
       ]
     },
@@ -88,7 +83,7 @@
       "level": "5★",
       "trustMagnitude": 280.39,
       "overallTrustGrade": "S",
-      "fusionScore": 364.92,
+      "fusionScore": 373.21,
       "contributor": "mattpocock",
       "type": "fusion",
       "branch": "suite",
@@ -99,20 +94,25 @@
       },
       "genericSkillRef": "skill-mastery",
       "suiteComponents": [
+        "mattpocock/ask-matt",
         "mattpocock/code-review",
+        "mattpocock/codebase-design",
         "mattpocock/diagnose",
+        "mattpocock/diagnosing-bugs",
+        "mattpocock/domain-modeling",
         "mattpocock/edit-article",
         "mattpocock/engineering",
         "mattpocock/grill-me",
         "mattpocock/grill-with-docs",
         "mattpocock/handoff",
+        "mattpocock/implement",
         "mattpocock/improve-codebase-architecture",
         "mattpocock/obsidian-vault",
         "mattpocock/personal",
         "mattpocock/productivity",
         "mattpocock/prototype",
         "mattpocock/research",
-        "mattpocock/setup-matt-pocock-skills",
+        "mattpocock/tdd",
         "mattpocock/teach",
         "mattpocock/to-questionnaire",
         "mattpocock/to-spec",
@@ -129,15 +129,15 @@
     {
       "id": "panniantong/agent-reach",
       "name": "Agent Reach",
-      "level": "3★",
+      "level": "4★",
       "trustMagnitude": 260.83,
       "overallTrustGrade": "A",
       "fusionScore": 0.0,
       "contributor": "panniantong",
       "type": "basic",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
+      "branch": "unique",
+      "rankWord": "Unique",
+      "medallion": "◉",
       "_links": {
         "self": "/api/v1/skills/panniantong/agent-reach.json"
       },
@@ -438,7 +438,7 @@
       "level": "4★",
       "trustMagnitude": 171.92,
       "overallTrustGrade": "A",
-      "fusionScore": 280.0,
+      "fusionScore": 277.46,
       "contributor": "heygen-com",
       "type": "fusion",
       "branch": "suite",
@@ -464,7 +464,6 @@
         "heygen-com/music-to-video",
         "heygen-com/pr-to-video",
         "heygen-com/product-launch-video",
-        "heygen-com/remotion-to-hyperframes",
         "heygen-com/slideshow",
         "heygen-com/talking-head-recut"
       ]
@@ -487,27 +486,27 @@
       "genericSkillRef": "design-generation"
     },
     {
-      "id": "gsd-build/get-shit-done",
+      "id": "open-gsd/get-shit-done",
       "name": "Get Shit Done",
       "level": "4★",
       "trustMagnitude": 169.31,
       "overallTrustGrade": "A",
       "fusionScore": 272.11,
-      "contributor": "gsd-build",
+      "contributor": "open-gsd",
       "type": "fusion",
       "branch": "suite",
       "rankWord": "Extra",
       "medallion": "◆",
       "_links": {
-        "self": "/api/v1/skills/gsd-build/get-shit-done.json"
+        "self": "/api/v1/skills/open-gsd/get-shit-done.json"
       },
       "genericSkillRef": "git-ship-done-pipeline",
       "suiteComponents": [
-        "gsd-build/gsd-discuss-phase",
-        "gsd-build/gsd-execute-phase",
-        "gsd-build/gsd-plan-phase",
-        "gsd-build/gsd-ship",
-        "gsd-build/gsd-verify-work"
+        "open-gsd/gsd-discuss-phase",
+        "open-gsd/gsd-execute-phase",
+        "open-gsd/gsd-plan-phase",
+        "open-gsd/gsd-ship",
+        "open-gsd/gsd-verify-work"
       ]
     },
     {
@@ -562,7 +561,7 @@
       "genericSkillRef": "context-safe-execution"
     },
     {
-      "id": "trailhq/graft",
+      "id": "trailhq/trail-code",
       "name": "graft",
       "level": "4★",
       "trustMagnitude": 145.16,
@@ -574,7 +573,7 @@
       "rankWord": "Unique",
       "medallion": "◉",
       "_links": {
-        "self": "/api/v1/skills/trailhq/graft.json"
+        "self": "/api/v1/skills/trailhq/trail-code.json"
       },
       "genericSkillRef": "codebase-graph-retrieval"
     },
@@ -904,15 +903,15 @@
     {
       "id": "zhaoxuya520/reverse-skill",
       "name": "reverse-skill-router",
-      "level": "2★",
+      "level": "4★",
       "trustMagnitude": 127.37,
       "overallTrustGrade": "A",
       "fusionScore": 80.0,
       "contributor": "zhaoxuya520",
       "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
+      "branch": "unique",
+      "rankWord": "Unique",
+      "medallion": "◉",
       "_links": {
         "self": "/api/v1/skills/zhaoxuya520/reverse-skill.json"
       },
@@ -992,17 +991,34 @@
       ]
     },
     {
+      "id": "k-dense-ai/pymc",
+      "name": "PyMC Prompt Wrapper",
+      "level": "3★",
+      "trustMagnitude": 120.0,
+      "overallTrustGrade": "A",
+      "fusionScore": 0.0,
+      "contributor": "k-dense-ai",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/k-dense-ai/pymc.json"
+      },
+      "genericSkillRef": "probabilistic-programming"
+    },
+    {
       "id": "browser-use/browser-harness",
       "name": "Browser Harness",
-      "level": "3★",
+      "level": "4★",
       "trustMagnitude": 118.59,
       "overallTrustGrade": "A",
       "fusionScore": 0.0,
       "contributor": "browser-use",
       "type": "basic",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
+      "branch": "unique",
+      "rankWord": "Unique",
+      "medallion": "◉",
       "_links": {
         "self": "/api/v1/skills/browser-use/browser-harness.json"
       },
@@ -1041,28 +1057,11 @@
         "self": "/api/v1/skills/obra/using-git-worktrees.json"
       },
       "genericSkillRef": "using-git-worktrees"
-    },
-    {
-      "id": "obra/brainstorming",
-      "name": "Brainstorming",
-      "level": "4★",
-      "trustMagnitude": 110.15,
-      "overallTrustGrade": "A",
-      "fusionScore": 40.0,
-      "contributor": "obra",
-      "type": "fusion",
-      "branch": "unique",
-      "rankWord": "Unique",
-      "medallion": "◉",
-      "_links": {
-        "self": "/api/v1/skills/obra/brainstorming.json"
-      },
-      "genericSkillRef": "brainstorming"
     }
   ],
   "page": 1,
-  "totalPages": 7,
-  "totalSkills": 348,
+  "totalPages": 8,
+  "totalSkills": 351,
   "_links": {
     "self": "/api/v1/skills/index.json",
     "next": "/api/v1/skills/page-2.json"
@@ -1109,11 +1108,11 @@
     "agent-environment-setup": [
       {
         "origin": true,
-        "level": "3★",
+        "level": "2★",
         "status": "named",
         "redacted": false,
-        "id": "mattpocock/setup-matt-pocock-skills",
-        "contributor": "mattpocock"
+        "id": "addy-osmani/context-engineering",
+        "contributor": "addy-osmani"
       }
     ],
     "agent-fusion": [
@@ -1136,20 +1135,6 @@
         "contributor": "mattpocock"
       }
     ],
-    "agent-memory-learning": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "agent-memory-platform": [
       {
         "origin": true,
@@ -1163,19 +1148,11 @@
     "agent-reach": [
       {
         "origin": true,
-        "level": "3★",
+        "level": "4★",
         "status": "named",
         "redacted": false,
         "id": "panniantong/agent-reach",
         "contributor": "panniantong"
-      }
-    ],
-    "agentic-workflow-design": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "animation-performance": [
@@ -1186,14 +1163,6 @@
         "redacted": false,
         "id": "emilkowalski/animation-performance",
         "contributor": "emilkowalski"
-      }
-    ],
-    "api-call": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "architecture-diagram": [
@@ -1284,14 +1253,6 @@
         "contributor": "mvanhorn"
       }
     ],
-    "bioinformatic-sequence-analysis": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      }
-    ],
     "brain-publishing": [
       {
         "origin": true,
@@ -1335,7 +1296,7 @@
     "browser-control": [
       {
         "origin": true,
-        "level": "3★",
+        "level": "4★",
         "status": "named",
         "redacted": false,
         "id": "browser-use/browser-harness",
@@ -1360,14 +1321,6 @@
         "redacted": false,
         "id": "aj-geddes/causal-inference",
         "contributor": "aj-geddes"
-      }
-    ],
-    "cheminformatics-analysis": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "ci-churn-analysis": [
@@ -1400,32 +1353,6 @@
         "contributor": "ruvnet"
       }
     ],
-    "clinical-data-retrieval": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      }
-    ],
     "cloud-platform-management": [
       {
         "origin": true,
@@ -1434,14 +1361,6 @@
         "redacted": false,
         "id": "ruvnet/flow-nexus-platform",
         "contributor": "ruvnet"
-      }
-    ],
-    "code-explain": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "code-generation": [
@@ -1470,7 +1389,7 @@
         "level": "4★",
         "status": "named",
         "redacted": false,
-        "id": "trailhq/graft",
+        "id": "trailhq/trail-code",
         "contributor": "trailhq"
       }
     ],
@@ -1482,34 +1401,6 @@
         "redacted": false,
         "id": "garrytan/company-brainify",
         "contributor": "garrytan"
-      }
-    ],
-    "computational-biology-workflows": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      }
-    ],
-    "computational-science-platform": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
       }
     ],
     "concept-synthesis": [
@@ -1568,22 +1459,6 @@
         "redacted": false,
         "id": "heygen-com/hyperframes-creative",
         "contributor": "heygen-com"
-      }
-    ],
-    "crm-data-cleanup": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
-    "data-analysis": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "decision-ticket-planning": [
@@ -1788,14 +1663,6 @@
         "contributor": "garrytan"
       }
     ],
-    "edge-optimization": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "engineering-discipline": [
       {
         "origin": true,
@@ -1834,52 +1701,6 @@
         "contributor": "garrytan"
       }
     ],
-    "event-attendance-metrics": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
-    "event-attendee-management": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
-    "event-support-triage": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
-    "event-ticket-transfer": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
-    "evidence-attestation": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "executing-plans": [
       {
         "origin": true,
@@ -1908,14 +1729,6 @@
         "redacted": false,
         "id": "anthropics/creating-financial-models",
         "contributor": "anthropics"
-      }
-    ],
-    "fine-tune": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "finishing-a-development-branch": [
@@ -1958,24 +1771,6 @@
         "contributor": "garrytan"
       }
     ],
-    "framework-upgrade": [
-      {
-        "origin": true,
-        "level": "2★",
-        "status": "named",
-        "redacted": false,
-        "id": "garrytan/gbrain-upgrade",
-        "contributor": "garrytan"
-      },
-      {
-        "origin": true,
-        "level": "2★",
-        "status": "named",
-        "redacted": false,
-        "id": "heygen-com/remotion-to-hyperframes",
-        "contributor": "heygen-com"
-      }
-    ],
     "gbrain": [
       {
         "origin": true,
@@ -1994,70 +1789,6 @@
         "redacted": false,
         "id": "upsonic/unittest-generator",
         "contributor": "upsonic"
-      }
-    ],
-    "generative-media": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
-    "genomic-data-retrieval": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
       }
     ],
     "ghostwrite": [
@@ -2120,14 +1851,6 @@
         "contributor": "nvidia"
       }
     ],
-    "grant-application-processing": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "graph-driven-issue-triage": [
       {
         "origin": true,
@@ -2141,9 +1864,11 @@
     "graph-neural-network-modeling": [
       {
         "origin": true,
-        "level": "1★",
+        "level": "3★",
         "status": "named",
-        "redacted": true
+        "redacted": false,
+        "id": "k-dense-ai/torch-geometric",
+        "contributor": "k-dense-ai"
       }
     ],
     "grill-with-docs": [
@@ -2220,14 +1945,6 @@
         "redacted": false,
         "id": "ruvnet/dual-spawn",
         "contributor": "ruvnet"
-      }
-    ],
-    "humanize-prose": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "hybrid-workflow-coordination": [
@@ -2456,14 +2173,6 @@
         "contributor": "garrytan"
       }
     ],
-    "literature-review": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "literature-search": [
       {
         "origin": true,
@@ -2472,14 +2181,6 @@
         "redacted": false,
         "id": "firecrawl/firecrawl-research-index",
         "contributor": "firecrawl"
-      }
-    ],
-    "map-animation": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "mattpocock-misc": [
@@ -2508,14 +2209,6 @@
         "redacted": false,
         "id": "garrytan/mcp-access",
         "contributor": "garrytan"
-      }
-    ],
-    "mcp-server-creation": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
       }
     ],
     "mcp-server-deployment": [
@@ -2568,34 +2261,14 @@
         "contributor": "t3dotgg"
       }
     ],
-    "molecular-databases": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      }
-    ],
     "molecular-machine-learning": [
       {
         "origin": true,
-        "level": "1★",
+        "level": "3★",
         "status": "named",
-        "redacted": true
-      }
-    ],
-    "molecular-visualization": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
+        "redacted": false,
+        "id": "k-dense-ai/deepchem",
+        "contributor": "k-dense-ai"
       }
     ],
     "multi-agent-debate": [
@@ -2648,28 +2321,14 @@
         "contributor": "ruvnet"
       }
     ],
-    "multimodal-reasoning": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "neural-training-orchestration": [
       {
         "origin": true,
-        "level": "1★",
+        "level": "2★",
         "status": "named",
-        "redacted": true
-      }
-    ],
-    "object-detection": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
+        "redacted": false,
+        "id": "k-dense-ai/pytorch-lightning",
+        "contributor": "k-dense-ai"
       }
     ],
     "observability-instrumentation": [
@@ -2690,34 +2349,6 @@
         "redacted": false,
         "id": "disler/opinion",
         "contributor": "disler"
-      }
-    ],
-    "parallel-execution": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
-    "pathway-ontology-retrieval": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
       }
     ],
     "performance-tuning": [
@@ -2831,17 +2462,11 @@
     "probabilistic-programming": [
       {
         "origin": true,
-        "level": "1★",
+        "level": "3★",
         "status": "named",
-        "redacted": true
-      }
-    ],
-    "product-design-review": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
+        "redacted": false,
+        "id": "k-dense-ai/pymc",
+        "contributor": "k-dense-ai"
       }
     ],
     "productivity": [
@@ -2884,46 +2509,6 @@
         "contributor": "garrytan"
       }
     ],
-    "protein-structure-analysis": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      }
-    ],
-    "proteomic-data-retrieval": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      }
-    ],
     "prototype": [
       {
         "origin": true,
@@ -2947,9 +2532,11 @@
     "quantum-circuit-programming": [
       {
         "origin": true,
-        "level": "1★",
+        "level": "2★",
         "status": "named",
-        "redacted": true
+        "redacted": false,
+        "id": "k-dense-ai/qiskit",
+        "contributor": "k-dense-ai"
       }
     ],
     "question-answer": [
@@ -2970,14 +2557,6 @@
         "redacted": false,
         "id": "garrytan/ask-user",
         "contributor": "garrytan"
-      }
-    ],
-    "rag-pipeline": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "react-performance-optimization": [
@@ -3030,44 +2609,6 @@
         "contributor": "leonxlnx"
       }
     ],
-    "registry-curation": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "registry-entry-audit": [
       {
         "origin": true,
@@ -3109,17 +2650,11 @@
     "reinforcement-learning-training": [
       {
         "origin": true,
-        "level": "1★",
+        "level": "3★",
         "status": "named",
-        "redacted": true
-      }
-    ],
-    "release-automation": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
+        "redacted": false,
+        "id": "k-dense-ai/stable-baselines3",
+        "contributor": "k-dense-ai"
       }
     ],
     "requesting-code-review": [
@@ -3130,14 +2665,6 @@
         "redacted": false,
         "id": "obra/requesting-code-review",
         "contributor": "obra"
-      }
-    ],
-    "requirements-analysis": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "research": [
@@ -3212,38 +2739,6 @@
         "contributor": "garrytan"
       }
     ],
-    "scientific-literature-retrieval": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      }
-    ],
     "scroll-driven-web-design": [
       {
         "origin": true,
@@ -3267,19 +2762,11 @@
     "security-audit": [
       {
         "origin": true,
-        "level": "2★",
+        "level": "4★",
         "status": "named",
         "redacted": false,
         "id": "zhaoxuya520/reverse-skill",
         "contributor": "zhaoxuya520"
-      }
-    ],
-    "sentiment-analysis": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
       }
     ],
     "sequential-agent-pipeline": [
@@ -3305,17 +2792,11 @@
     "single-cell-analysis": [
       {
         "origin": true,
-        "level": "1★",
+        "level": "3★",
         "status": "named",
-        "redacted": true
-      }
-    ],
-    "single-cell-omics-modeling": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
+        "redacted": false,
+        "id": "k-dense-ai/scanpy",
+        "contributor": "k-dense-ai"
       }
     ],
     "skill-authoring": [
@@ -3408,14 +2889,6 @@
         "contributor": "obra"
       }
     ],
-    "supabase": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "superpowers": [
       {
         "origin": true,
@@ -3429,9 +2902,11 @@
     "supply-chain-optimization": [
       {
         "origin": true,
-        "level": "1★",
+        "level": "2★",
         "status": "named",
-        "redacted": true
+        "redacted": false,
+        "id": "kishorkukreja/inventory-optimization",
+        "contributor": "kishorkukreja"
       }
     ],
     "swarm-topology-management": [
@@ -3512,14 +2987,6 @@
         "contributor": "emilkowalski"
       }
     ],
-    "token-observability": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "tool-creation": [
       {
         "origin": true,
@@ -3530,20 +2997,14 @@
         "contributor": "mattpocock"
       }
     ],
-    "transactional-email-resend": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "transformer-model-engineering": [
       {
         "origin": true,
-        "level": "1★",
+        "level": "3★",
         "status": "named",
-        "redacted": true
+        "redacted": false,
+        "id": "k-dense-ai/transformers",
+        "contributor": "k-dense-ai"
       }
     ],
     "ubiquitous-language": [
@@ -3682,22 +3143,6 @@
         "contributor": "bradautomates"
       }
     ],
-    "video-interactivity": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
-    "video-preview": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "video-rendering": [
       {
         "origin": true,
@@ -3706,14 +3151,6 @@
         "redacted": false,
         "id": "heygen-com/hyperframes-core",
         "contributor": "heygen-com"
-      }
-    ],
-    "video-saas": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "video-scaffolding": [
@@ -3774,14 +3211,6 @@
         "redacted": false,
         "id": "firecrawl/firecrawl-build-search",
         "contributor": "firecrawl"
-      }
-    ],
-    "wiki-search": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "worker-agent-dispatch": [
@@ -3845,9 +3274,11 @@
     "x-twitter-automation": [
       {
         "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "xquik-dev/hermes-tweet",
+        "contributor": "xquik-dev"
       }
     ]
   }

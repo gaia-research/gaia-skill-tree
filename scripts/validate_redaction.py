@@ -21,6 +21,7 @@ Surfaces covered (static, deterministic — no headless browser needed):
   • Per-skill badges     : docs/badges/_assets/<handle>/<slug>.svg
   • OG cards             : docs/og/<handle>/<slug>.(svg|png)
   • Badge manifest       : docs/badges/registry.json
+  • Contributor profiles : docs/u/<handle>/index.html and docs/sitemap.xml
 
 Client-rendered JS surfaces (graph, starless, plaques, breadcrumb, Hall of
 Heroes, share modal) redact at render time from the shared browser gate in
@@ -36,11 +37,13 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
+from xml.etree import ElementTree
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from gaia_cli.redaction import is_redacted, level_num  # noqa: E402
+from gaia_cli.redaction import is_redacted, level_num, publicProfileHandles  # noqa: E402
 
 NAMED_JSON = REPO_ROOT / "registry" / "named-skills.json"
 BADGES_DIR = REPO_ROOT / "docs" / "badges" / "_assets"
@@ -91,6 +94,24 @@ def _slug(entry: dict) -> str:
 def _badge_filename(slug: str) -> str:
     fname = slug.replace("/", "-") or "skill"
     return f"{fname}~" if fname in RESERVED_BADGE_FILENAMES else fname
+
+
+def profileRedactionViolations(docs: Path, publicHandles: set[str]) -> list[str]:
+    """Detect actual stale pages as well as stale sitemap links."""
+    violations = []
+    for page in sorted((docs / "u").glob("*/index.html")):
+        if page.parent.name not in publicHandles:
+            violations.append(f"[profile] non-public contributor @{page.parent.name} has a generated page")
+    sitemap = docs / "sitemap.xml"
+    if sitemap.is_file():
+        for location in ElementTree.parse(sitemap).iterfind(".//{*}loc"):
+            path = unquote(urlsplit(location.text or "").path)
+            if path == "/u/index.html":
+                continue
+            if match := re.fullmatch(r"/u/([^/]+)(?:/index\.html|/?)", path):
+                if match[1] not in publicHandles:
+                    violations.append(f"[sitemap] non-public contributor @{match[1]} has a profile URL")
+    return violations
 
 
 def main() -> int:
@@ -182,6 +203,9 @@ def main() -> int:
                     f"[registry.json] entirely pre-named contributor '@{h}' "
                     f"must not appear in the public badge manifest"
                 )
+
+    # ── E. Public contributor profile URLs and their rendered files. ──────────
+    violations.extend(profileRedactionViolations(REPO_ROOT / "docs", publicProfileHandles(data)))
 
     # ── Report ───────────────────────────────────────────────────────────────
     print(

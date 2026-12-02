@@ -18,5 +18,6 @@
 | `founder/GAIA_FRONTIER_RULING_2026-10-26.md` | Founder ruling: Frontier discovers, Meta evaluates, Steward maintains, Governance decides |
 | `founder/handovers/` | Temporary/dated handovers, grouped per initiative. Start with `founder/handovers/archive/yggdrasil-iv/README.md` for the Yggdrasil IV campaign — **root `founder/` keeps only durable, governing material.** |
 | `founder/handovers/archive/yggdrasil-iv/` | Yggdrasil IV pause/resume/recovery checkpoints and the current roster-agnostic resume brief |
+| `founder/handovers/2026-11-november-closeout/` | November 2026 closeout campaign record (EPIC #2527), kept in place because registry records and `META.md` cite its path; close-out record `founder/handovers/archive/EPIC2527_CLOSEOUT_2026-12-02.md` |
 | `founder/reports/` | Investigation and verification reports with their local evidence |
 | `founder/steward/` | Steward policy, playbooks, decisions ledger and rehearsals |

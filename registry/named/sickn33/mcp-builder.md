@@ -10,7 +10,7 @@ installable: false
 description: A community implementation of the MCP builder skill from the antigravity-awesome-skills
   repository, capable of creating Model Context Protocol servers in Python and Node.js.
 createdAt: '2026-05-27'
-updatedAt: '2026-06-10'
+updatedAt: '2026-11-24'
 timeline:
 - timestamp: '2026-05-27T23:24:24Z'
   action: add
@@ -33,6 +33,11 @@ timeline:
   action: demote
   contributor: mbtiongson1
   details: Level updated from 3★ to 1★ per G7 final rankings calibration.
+- timestamp: '2026-11-24T10:28:54Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude;
+    Issue #1600)'
 trustMagnitude: 0.0
 overallTrustGrade: ungraded
 apexGateStatus:
@@ -44,7 +49,7 @@ apexGateStatus:
   apexPromotionPrSigned: false
   crossOrgVerifier: null
   systemWideCap: null
-trustMagnitudeInputHash: 29aaab30000ac114bcf0293dc42016584f4ba66c3918f07d0ebe835ce90c17e3
+trustMagnitudeInputHash: b5e93ed0805696ae74354178570d53680e74eb6137b0571a4f0996a0f7b8e808
 ---
 
 ## Overview

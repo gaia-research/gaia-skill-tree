@@ -20,8 +20,11 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^[a-z0-9][a-z0-9_-]*/[a-z0-9][a-z0-9_-]*$",
-      "description": "Unique identifier in contributor/skill-name format."
+      "anyOf": [
+        {"pattern": "^[a-z0-9][a-z0-9_-]*/[a-z0-9][a-z0-9_-]*$"},
+        {"const": "Manavarya09/design-extract", "description": "Exception by founder ruling 2026-12-03 (#2645): this frozen record keeps its uppercase id; frozen skills are never edited. No other id may use uppercase."}
+      ],
+      "description": "Unique identifier in contributor/skill-name format, lowercase. The one exception is the frozen record Manavarya09/design-extract."
     },
     "name": {
       "type": "string",
@@ -258,6 +261,67 @@
     "installable": {
       "type": "boolean",
       "description": "Whether installation is enabled. Canonical freeze and update-named writers persist this independently of rank."
+    },
+    "repositoryLineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repo",
+        "predecessors",
+        "approvalRef",
+        "declaredAt"
+      ],
+      "description": "Declared repository lineage (META.md section 2.1c, founder ratification 2026-12-01, HOLD-037, RFC #2567 lineage rule only): the continuing repository and its renamed or archived predecessors, each verified publicly reachable when declared. github-stars-own rows from any lineage repository count as one source (higher row kept), and on a suite component every lineage repository is suite-root evidence under the 49.9 TM cap. No star threshold applies; rarity and adoption are judged at approval time. Written only by `gaia dev lineage`.",
+      "properties": {
+        "repo": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9._-]+$",
+          "description": "owner/repo of the continuing (active) repository."
+        },
+        "predecessors": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Renamed or archived repositories that the continuing repository succeeds.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "repo",
+              "reachableAt",
+              "reachabilityRef"
+            ],
+            "properties": {
+              "repo": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9._-]+$",
+                "description": "owner/repo of the predecessor (archive) repository."
+              },
+              "reachableAt": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "description": "Date (YYYY-MM-DD) the predecessor was verified publicly reachable."
+              },
+              "reachabilityRef": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "description": "Receipt for that verification (URL, command receipt or report path)."
+              }
+            }
+          }
+        },
+        "approvalRef": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Founder ruling that approved this lineage; reference metadata, not authenticated approval."
+        },
+        "declaredAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Date (YYYY-MM-DD) the lineage was declared."
+        }
+      }
     },
     "attribution": {
       "type": "object",

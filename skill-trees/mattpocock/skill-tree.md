@@ -1,6 +1,6 @@
 # Skill Tree — mattpocock
 **Last Updated:** 2026-05-25
-**Total Skills Unlocked:** 34
+**Total Skills Unlocked:** 33
 **Highest Tier:** —
 **Deepest Lineage:** 1
 
@@ -21,7 +21,6 @@
 | ○ mattpocock/personal | Basic | 3★ | Evolved | mattpocock/gaia-skill-tree | 2026-05-21T00:00:00Z |
 | ○ mattpocock/productivity | Basic | 4★ | Extra | mattpocock/gaia-skill-tree | 2026-05-21T00:00:00Z |
 | ○ mattpocock/prototype | Basic | 2★ | Named | mattpocock/gaia-skill-tree | 2026-05-21T00:00:00Z |
-| ○ mattpocock/setup-matt-pocock-skills | Basic | 3★ | Evolved | mattpocock/gaia-skill-tree | 2026-05-21T00:00:00Z |
 | ○ mattpocock/skills | Basic | 5★ | Ultimate | mattpocock/gaia-skill-tree | 2026-05-22T00:00:00Z |
 | ○ mattpocock/to-tickets | Basic | 3★ | Evolved | mattpocock/gaia-skill-tree | 2026-04-30T00:00:00Z |
 | ○ mattpocock/to-spec | Basic | 3★ | Evolved | mattpocock/gaia-skill-tree | 2026-04-30T00:00:00Z |
@@ -40,7 +39,7 @@
 | ○ mattpocock/resolving-merge-conflicts | Basic | 2★ | Named | mattpocock/gaia-skill-tree | 2026-06-20T00:00:00Z |
 | ○ mattpocock/scaffold-exercises | Basic | 2★ | Named | mattpocock/gaia-skill-tree | 2026-06-20T00:00:00Z |
 | ○ mattpocock/setup-pre-commit | Basic | 2★ | Named | mattpocock/gaia-skill-tree | 2026-06-20T00:00:00Z |
-| ○ mattpocock/tdd | Basic | 2★ | Named | mattpocock/gaia-skill-tree | 2026-06-20T00:00:00Z |
+| ○ mattpocock/tdd | Basic | 3★ | Evolved | mattpocock/gaia-skill-tree | 2026-06-20T00:00:00Z |
 | ○ mattpocock/teach | Basic | 2★ | Named | mattpocock/gaia-skill-tree | 2026-06-20T00:00:00Z |
 | ○ mattpocock/writing-for-agents | Basic | 2★ | Named | mattpocock/gaia-skill-tree | 2026-06-20T00:00:00Z |
 
@@ -49,7 +48,7 @@
 ## Upgrade Path
 
 ```
-GAIA SKILL TREE — mattpocock  ·  generated 2026-11-24
+GAIA SKILL TREE — mattpocock  ·  generated 2026-12-02
 ══════════════════════════════════════════════════════════════════════
 ✓ = owned   · = unowned   ◆ Suite (4★ Extra · 5★ Ultimate · 6★ Apex) · ◉ Unique (4★ · 5★ Unique Ultimate · 6★ Unique Impossible) · ○ Basic   ·   · = fusion (requires component skills)   ·   [N★] = top named-variant stars (blank = no named implementation yet) · (↑ see above) = shared prerequisite
 Shared prerequisites marked (↑ see above) on second occurrence.
@@ -98,10 +97,10 @@ Shared prerequisites marked (↑ see above) on second occurrence.
   │  └─ · ○ garrytan/correction-pipeline  [2★]  (↑ see above)
   ├─ ✓ ○ mattpocock/edit-article  [3★]
   ├─ · · firecrawl/firecrawl-build  [2★]  (↑ see above)
-  ├─ · · zhaoxuya520/reverse-skill  [2★]
+  ├─ · · zhaoxuya520/reverse-skill  [4★]
   │  ├─ · · garrytan/plan-eng-review  [3★]  (↑ see above)
   │  └─ · ○ garrytan/benchmark  [2★]  (↑ see above)
-  ├─ · ○ browser-use/browser-harness  [3★]
+  ├─ · ○ browser-use/browser-harness  [4★]
   ├─ · · firecrawl/firecrawl-build-scrape  [4★]
   │  ├─ · ○ firecrawl/firecrawl-build-search  [3★]  (↑ see above)
   │  ├─ · ○ /parse-html  (↑ see above)
@@ -147,7 +146,7 @@ Shared prerequisites marked (↑ see above) on second occurrence.
 ✓ ◆ mattpocock/skills  [5★]
   ├─ ✓ ○ mattpocock/domain-modeling  [2★]
   ├─ ✓ · mattpocock/engineering  [4★]
-  │  ├─ ✓ · mattpocock/setup-matt-pocock-skills  [3★]
+  │  ├─ · · addy-osmani/context-engineering  [2★]
   │  │  ├─ ✓ ○ mattpocock/edit-article  [3★]
   │  │  └─ · ○ /tool-use
   │  ├─ ✓ · mattpocock/diagnose  [3★]
@@ -412,8 +411,8 @@ Shared prerequisites marked (↑ see above) on second occurrence.
   │  ├─ · ○ /parse-html
   │  └─ · ○ /extract-entities
   ├─ · ○ firecrawl/firecrawl-build-search  [3★]  (↑ see above)
-  ├─ · ○ browser-use/browser-harness  [3★]
-  ├─ ✓ · mattpocock/setup-matt-pocock-skills  [3★]
+  ├─ · ○ browser-use/browser-harness  [4★]
+  ├─ · · addy-osmani/context-engineering  [2★]
   │  ├─ ✓ ○ mattpocock/edit-article  [3★]
   │  └─ · ○ /tool-use
   └─ · ○ firecrawl/firecrawl-research-index  [2★]

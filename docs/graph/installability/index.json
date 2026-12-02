@@ -777,7 +777,7 @@
         "entrypoint": "SKILL.md",
         "installSubpath": ""
       },
-      "currentSkillContentSha256": "60cc6883ac4d6d697e6bc557ffefd832398fe7653891b5a3f08afbaf19052331",
+      "currentSkillContentSha256": "b088f2a21bace21d9e5b23bd55ddf835184c64cd5096f000ffade167b4800980",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -857,7 +857,7 @@
         "entrypoint": "skills/product-design-harness/SKILL.md",
         "installSubpath": "skills/product-design-harness"
       },
-      "currentSkillContentSha256": "a001727a3287f02ce6e3b37cba6ee00e72e74bd86c5dff06bac389b5097b06bb",
+      "currentSkillContentSha256": "4f86d4b5736150e8b3cdb353de1b17b512632ecf7a52c57e276e5db107cdef3b",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -1357,7 +1357,7 @@
         "entrypoint": "speak-like-favor/SKILL.md",
         "installSubpath": "speak-like-favor"
       },
-      "currentSkillContentSha256": "4b87ba3c376dd126c8d3eae5f5d3636448e1b9f2e84f87bfad6f01e5df90e5a5",
+      "currentSkillContentSha256": "344bfa85d208ac574884e25a7dfcbf0b94bce8d87c2e671985f5896557eb1fa8",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -1463,26 +1463,6 @@
       "resolvedRevision": null,
       "deliveredContentSha256": null
     },
-    "firecrawl/firecrawl-build-onboarding": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/firecrawl/skills/blob/main/skills/build/firecrawl-build-onboarding/SKILL.md",
-        "owner": "firecrawl",
-        "repo": "skills",
-        "ref": "main",
-        "subpath": "skills/build/firecrawl-build-onboarding",
-        "entrypoint": "skills/build/firecrawl-build-onboarding/SKILL.md",
-        "installSubpath": "skills/build/firecrawl-build-onboarding"
-      },
-      "currentSkillContentSha256": "5885e7a769f2e58afa971e67bf87378bfb08e382fbf358bac44f6fd83e146577",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
     "firecrawl/firecrawl-build-scrape": {
       "state": "unknown",
       "reason": "not-observed",
@@ -1548,16 +1528,8 @@
       "reason": "not-observed",
       "observationDigest": null,
       "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/firecrawl/firecrawl",
-        "owner": "firecrawl",
-        "repo": "firecrawl",
-        "ref": null,
-        "subpath": "",
-        "entrypoint": "",
-        "installSubpath": ""
-      },
-      "currentSkillContentSha256": "eaf549eeabaad3520354e2116d5ba1556aad384490bf1e7c345f6d5dd65b1a46",
+      "currentSourceRoute": null,
+      "currentSkillContentSha256": "3e8a610e2f5dfa54bee993f548a065c5a6b213dd983c03aa503983bbd9c976dc",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -1618,26 +1590,6 @@
         "installSubpath": ""
       },
       "currentSkillContentSha256": "4ed7d62d31fc704e7d13510d0c78e9bad1a156a381fec7a39f05e2d8cfafdd90",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
-    "gaiabot/gaia-triage": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/gaia-research/gaia-skill-tree/blob/main/.agents/skills/gaia-triage/SKILL.md",
-        "owner": "gaia-research",
-        "repo": "gaia-skill-tree",
-        "ref": "main",
-        "subpath": ".agents/skills/gaia-triage",
-        "entrypoint": ".agents/skills/gaia-triage/SKILL.md",
-        "installSubpath": ".agents/skills/gaia-triage"
-      },
-      "currentSkillContentSha256": "81f6312190d3e35fdb73acd6343eafc20b0bb328f0d80917d858d549faf682c9",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -1937,7 +1889,7 @@
         "entrypoint": "browse/SKILL.md",
         "installSubpath": "browse"
       },
-      "currentSkillContentSha256": "f97c6b15e1ae37373abf9f6646cf2e67cacca378d19ae0b041660341df05a6b8",
+      "currentSkillContentSha256": "9ba98e92a845ce6d4c582102647de0348d0028507347b76bd474fa1bd1c44147",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -2309,15 +2261,15 @@
       "observationDigest": null,
       "observedAt": null,
       "currentSourceRoute": {
-        "url": "https://github.com/garrytan/gstack/blob/main/cso/SKILL.md",
+        "url": "https://github.com/garrytan/gstack/blob/1bd2330350a6aa978f5c91de3c0be97004d0617b/cso/SKILL.md",
         "owner": "garrytan",
         "repo": "gstack",
-        "ref": "main",
+        "ref": "1bd2330350a6aa978f5c91de3c0be97004d0617b",
         "subpath": "cso",
         "entrypoint": "cso/SKILL.md",
         "installSubpath": "cso"
       },
-      "currentSkillContentSha256": "322f0a0f31931a7b6313b173c6ab5b779ed9a5ddfde9378a7f1559e6f9e19cfc",
+      "currentSkillContentSha256": "3df27d7bb6eb0c7385e704728e895d4e1d6bf3cf2e71e58ad8a29eed8c842f46",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -2728,36 +2680,8 @@
       "reason": "not-observed",
       "observationDigest": null,
       "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/garrytan/gbrain/blob/8c70f6255047a7647adb30b1d6333a48068d9fa5/README.md",
-        "owner": "garrytan",
-        "repo": "gbrain",
-        "ref": "8c70f6255047a7647adb30b1d6333a48068d9fa5",
-        "subpath": "",
-        "entrypoint": "README.md",
-        "installSubpath": ""
-      },
-      "currentSkillContentSha256": "75677ee2e69073ae0a97e43bdf312637776a274e399d5e0406164192075d21e5",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
-    "garrytan/gbrain-upgrade": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/gbrain-upgrade/SKILL.md",
-        "owner": "garrytan",
-        "repo": "gbrain",
-        "ref": "v0.60.474.0",
-        "subpath": "skills/gbrain-upgrade",
-        "entrypoint": "skills/gbrain-upgrade/SKILL.md",
-        "installSubpath": "skills/gbrain-upgrade"
-      },
-      "currentSkillContentSha256": "68c3af4692d2d418d140b8b7ffde1b79cba85ca34a3e11b34aa83dc970a0c5e2",
+      "currentSourceRoute": null,
+      "currentSkillContentSha256": "685d1b4933fea1d0079f6c2212910fe8eb7b7b2469932b7e2a797ba212332403",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -2797,27 +2721,7 @@
         "entrypoint": "SKILL.md",
         "installSubpath": ""
       },
-      "currentSkillContentSha256": "defd78bb88fda1f14e66274aab7a86361550bee540a57337d025bc1990a88694",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
-    "garrytan/gstack-upgrade": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/garrytan/gstack/blob/main/gstack-upgrade/SKILL.md",
-        "owner": "garrytan",
-        "repo": "gstack",
-        "ref": "main",
-        "subpath": "gstack-upgrade",
-        "entrypoint": "gstack-upgrade/SKILL.md",
-        "installSubpath": "gstack-upgrade"
-      },
-      "currentSkillContentSha256": "2d966a9b14f237b4a2e53c4cfd61e0f44b93a81d8460486fde0960894260aef6",
+      "currentSkillContentSha256": "e774658290ac7a31aaa370d13663be387991aec1e9117938bfcb3571249f7639",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -2957,7 +2861,7 @@
         "entrypoint": "land-and-deploy/SKILL.md",
         "installSubpath": "land-and-deploy"
       },
-      "currentSkillContentSha256": "3e4638a7937f1bd8ffcb8985ee09988d0910ed2626402cdf24993d1b03652d16",
+      "currentSkillContentSha256": "295c0a8506e1c5d61dc46f90d5c2b99f1e4eb561905dd4c2bcab46514970f649",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -3603,66 +3507,6 @@
       "resolvedRevision": null,
       "deliveredContentSha256": null
     },
-    "garrytan/setup-browser-cookies": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/garrytan/gstack/blob/main/setup-browser-cookies/SKILL.md",
-        "owner": "garrytan",
-        "repo": "gstack",
-        "ref": "main",
-        "subpath": "setup-browser-cookies",
-        "entrypoint": "setup-browser-cookies/SKILL.md",
-        "installSubpath": "setup-browser-cookies"
-      },
-      "currentSkillContentSha256": "02caa052b576cee8a8506ce9b9ec7fbdeb50a378e8c80dec86fd05a16a4c6261",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
-    "garrytan/setup-deploy": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/garrytan/gstack/blob/main/setup-deploy/SKILL.md",
-        "owner": "garrytan",
-        "repo": "gstack",
-        "ref": "main",
-        "subpath": "setup-deploy",
-        "entrypoint": "setup-deploy/SKILL.md",
-        "installSubpath": "setup-deploy"
-      },
-      "currentSkillContentSha256": "efbf4f4cbeb64618d02ec6cbb5cbb05bf9b9fb5e657241140a81d2174a8b46fd",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
-    "garrytan/setup-gbrain": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/garrytan/gstack/blob/main/setup-gbrain/SKILL.md",
-        "owner": "garrytan",
-        "repo": "gstack",
-        "ref": "main",
-        "subpath": "setup-gbrain",
-        "entrypoint": "setup-gbrain/SKILL.md",
-        "installSubpath": "setup-gbrain"
-      },
-      "currentSkillContentSha256": "f8599f51051a67792aa9ccffc7ac4cce17841e2aee36d10cb29f6f8418076f8c",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
     "garrytan/ship": {
       "state": "unknown",
       "reason": "not-observed",
@@ -3858,26 +3702,6 @@
         "installSubpath": "plugin/skills/strategic-reading"
       },
       "currentSkillContentSha256": "c7fdb0606fb0a37f279535702084261a4fdd92e3bb9c4447ee1ada45a176a956",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
-    "garrytan/sync-gbrain": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/garrytan/gstack/blob/main/sync-gbrain/SKILL.md",
-        "owner": "garrytan",
-        "repo": "gstack",
-        "ref": "main",
-        "subpath": "sync-gbrain",
-        "entrypoint": "sync-gbrain/SKILL.md",
-        "installSubpath": "sync-gbrain"
-      },
-      "currentSkillContentSha256": "5f8fd4108d5bd2b604bd5c9ae8bee37c11dd0310ab479c299fbcb97b63cea40a",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -4737,119 +4561,7 @@
         "entrypoint": "skills/research-tools/capabilities/browser-automation-notte/SKILL.md",
         "installSubpath": "skills/research-tools/capabilities/browser-automation-notte"
       },
-      "currentSkillContentSha256": "102125dac9066533609ee953cc0885e706d0f27df6f8786023f76b63d7129c3b",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
-    "gsd-build/get-shit-done": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": null,
-      "currentSkillContentSha256": "cdfc675a0c5ef0e9f5a58fe5a8297b0cb99126c89fba31ed8fa862a50b235bc7",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
-    "gsd-build/gsd-discuss-phase": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-discuss-phase/SKILL.md",
-        "owner": "open-gsd",
-        "repo": "gsd-core",
-        "ref": "next",
-        "subpath": "skills/gsd-discuss-phase",
-        "entrypoint": "skills/gsd-discuss-phase/SKILL.md",
-        "installSubpath": "skills/gsd-discuss-phase"
-      },
-      "currentSkillContentSha256": "df5649b60302cd71c596b826304c46a903db7d702099bae52a04cc468a606c21",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
-    "gsd-build/gsd-execute-phase": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-execute-phase/SKILL.md",
-        "owner": "open-gsd",
-        "repo": "gsd-core",
-        "ref": "next",
-        "subpath": "skills/gsd-execute-phase",
-        "entrypoint": "skills/gsd-execute-phase/SKILL.md",
-        "installSubpath": "skills/gsd-execute-phase"
-      },
-      "currentSkillContentSha256": "c096c891ecc9081fe6fe16d71cd33d368cc7764b9c820ce316824fc2fd051055",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
-    "gsd-build/gsd-plan-phase": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-plan-phase/SKILL.md",
-        "owner": "open-gsd",
-        "repo": "gsd-core",
-        "ref": "next",
-        "subpath": "skills/gsd-plan-phase",
-        "entrypoint": "skills/gsd-plan-phase/SKILL.md",
-        "installSubpath": "skills/gsd-plan-phase"
-      },
-      "currentSkillContentSha256": "3c0834ed09229ad1f2d950344c8c1528a2bcc742f8fe10b8007021e271855180",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
-    "gsd-build/gsd-ship": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-ship/SKILL.md",
-        "owner": "open-gsd",
-        "repo": "gsd-core",
-        "ref": "next",
-        "subpath": "skills/gsd-ship",
-        "entrypoint": "skills/gsd-ship/SKILL.md",
-        "installSubpath": "skills/gsd-ship"
-      },
-      "currentSkillContentSha256": "29c94c10d8bee5c32d9637fad9bb50b0a1ee874ce3d7a213b13990e6c7bf6be8",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
-    "gsd-build/gsd-verify-work": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-verify-work/SKILL.md",
-        "owner": "open-gsd",
-        "repo": "gsd-core",
-        "ref": "next",
-        "subpath": "skills/gsd-verify-work",
-        "entrypoint": "skills/gsd-verify-work/SKILL.md",
-        "installSubpath": "skills/gsd-verify-work"
-      },
-      "currentSkillContentSha256": "7766dfabc5bde8d1c27e7b6dc23e712c6c071c28b51b0fd38f97464d9e9fbb77",
+      "currentSkillContentSha256": "008bb73555fd319e32eca4b16262396ecff0369d68dba4d0c3512abe20b84b8b",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -4949,7 +4661,7 @@
         "entrypoint": "skills/hyperframes/SKILL.md",
         "installSubpath": "skills/hyperframes"
       },
-      "currentSkillContentSha256": "6158e2e728a2e0e3655894c639766e6b81310061620070e68ee705c8b78167f6",
+      "currentSkillContentSha256": "1c6fe3b212502e9440a1823cb770caf7f42f95266111d71d50576c678bc09632",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5195,26 +4907,6 @@
       "resolvedRevision": null,
       "deliveredContentSha256": null
     },
-    "heygen-com/remotion-to-hyperframes": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/remotion-to-hyperframes/SKILL.md",
-        "owner": "heygen-com",
-        "repo": "hyperframes",
-        "ref": "7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd",
-        "subpath": "skills/remotion-to-hyperframes",
-        "entrypoint": "skills/remotion-to-hyperframes/SKILL.md",
-        "installSubpath": "skills/remotion-to-hyperframes"
-      },
-      "currentSkillContentSha256": "c02c6342dd3b8dd7bad8eb8ac7576c10b1c530e5c1ee13148cf580e5fcb52db5",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
     "heygen-com/slideshow": {
       "state": "unknown",
       "reason": "not-observed",
@@ -5340,16 +5032,8 @@
       "reason": "not-observed",
       "observationDigest": null,
       "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/huggingface/skills/blob/main/skills/huggingface-llm-trainer/SKILL.md",
-        "owner": "huggingface",
-        "repo": "skills",
-        "ref": "main",
-        "subpath": "skills/huggingface-llm-trainer",
-        "entrypoint": "skills/huggingface-llm-trainer/SKILL.md",
-        "installSubpath": "skills/huggingface-llm-trainer"
-      },
-      "currentSkillContentSha256": "2049574b22c767a5f6e88cd7a669c6843cbcaf239deff3437b3a3b617d28ec7a",
+      "currentSourceRoute": null,
+      "currentSkillContentSha256": "309cdfb41c7ba58a96607c729c1118e786ae4d4ee59c5d42bcf20c9f12ef8d6a",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5429,7 +5113,7 @@
         "entrypoint": "skills/database-engineer/SKILL.md",
         "installSubpath": "skills/database-engineer"
       },
-      "currentSkillContentSha256": "bad6345ce163e280ca6a73c1ec6e5b860e42dc1014f3e5eba207bc4907b0e6ad",
+      "currentSkillContentSha256": "111a13b3ffb5d7cc7a9d1d20203da35b4d84127532a90e689cdf1dc419ff6976",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5449,7 +5133,7 @@
         "entrypoint": "skills/devops-engineer/SKILL.md",
         "installSubpath": "skills/devops-engineer"
       },
-      "currentSkillContentSha256": "7fb794e6aeeca32ac55a67891dd4749decb46158fd65521eb7c117e226fb195f",
+      "currentSkillContentSha256": "862c67f94d923b918453b3aae8ed513f28649ce02e037bfe178ed3fc8c8bfbd2",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5469,7 +5153,7 @@
         "entrypoint": "skills/mcp-client/SKILL.md",
         "installSubpath": "skills/mcp-client"
       },
-      "currentSkillContentSha256": "b782ea915de2fdabba22889a553a45666d793cf1ef54dcfd14ad8398583b451a",
+      "currentSkillContentSha256": "6fc42a82e00949b2c53b244c21db673c8e5ed7eedad76b6cfe76f502adf6e99c",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5489,7 +5173,7 @@
         "entrypoint": "skills/parallel-execution/SKILL.md",
         "installSubpath": "skills/parallel-execution"
       },
-      "currentSkillContentSha256": "070d22560c991dece4f668826e890b937c63151befde9e316161ca51d05e8804",
+      "currentSkillContentSha256": "0dfe65e1f042d9be892fbe5b83f46737ad84812a0141c0e83bc4a481407f838d",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5509,7 +5193,7 @@
         "entrypoint": "skills/release/SKILL.md",
         "installSubpath": "skills/release"
       },
-      "currentSkillContentSha256": "890fc881208285045e29a5e51515c283027c357a3db29379b3e574ab16150abf",
+      "currentSkillContentSha256": "6dd659bb3f8b6cb39ad2f348e8ff5a276b3ca9b3d67193d8841447fd0f86cece",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5529,7 +5213,7 @@
         "entrypoint": "skills/requirements-engineer/SKILL.md",
         "installSubpath": "skills/requirements-engineer"
       },
-      "currentSkillContentSha256": "a386ae070890893510ac8f6645dc031ee32e9182c3a99c228e7c117413121531",
+      "currentSkillContentSha256": "086b59bf269c5e69bf40d41c0b26ab56a5521e9bee3e428b08704c22dafe918e",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5549,7 +5233,7 @@
         "entrypoint": "skills/security-engineer/SKILL.md",
         "installSubpath": "skills/security-engineer"
       },
-      "currentSkillContentSha256": "dbefc0a23d67a9f0697ed5cdb248696dff5e6c7867b6192255df6f868f4f268a",
+      "currentSkillContentSha256": "df5f9e64b0761b314d4823184204bd464a7c7341dced46068c84348d24738737",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5569,7 +5253,7 @@
         "entrypoint": "skills/user-tester/SKILL.md",
         "installSubpath": "skills/user-tester"
       },
-      "currentSkillContentSha256": "a727bc245d500ee0cdce25986bb835fab8669cf9775e9a4913916792876d9ac7",
+      "currentSkillContentSha256": "8e16c0eb62daa9dcb9d7f687d95b02ba69120ad33a0a2b1f3e97628321fac6b1",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5629,7 +5313,7 @@
         "entrypoint": "skills/deepchem/SKILL.md",
         "installSubpath": "skills/deepchem"
       },
-      "currentSkillContentSha256": "ce77b3db9cd9b101cc9ae19ed8eda781e8f83be5ffa71d88586f2d591297e1d4",
+      "currentSkillContentSha256": "d69a091db274ca4c6e9046816cb9d74bc2480d803249c85cf312460562ca78a5",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5649,7 +5333,7 @@
         "entrypoint": "skills/pymc/SKILL.md",
         "installSubpath": "skills/pymc"
       },
-      "currentSkillContentSha256": "893d7f3f2b7987895245a3ad204ab41f96e32ddcd4b07ab0ffefa77478f02af2",
+      "currentSkillContentSha256": "98c6af1505eed90f85603c2db5d3fdb947bc013241f3f5f82748fc37d12a1413",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5669,7 +5353,7 @@
         "entrypoint": "skills/pytorch-lightning/SKILL.md",
         "installSubpath": "skills/pytorch-lightning"
       },
-      "currentSkillContentSha256": "0bc69ac5a398553391df00ab62b11c5371f9f6b2f647ef88be25607aaf1cdfa9",
+      "currentSkillContentSha256": "3d947864b941d80c3d5286dfe85eb03f469fdd0f37450c3b056d1ec061bda6f4",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5689,7 +5373,7 @@
         "entrypoint": "skills/qiskit/SKILL.md",
         "installSubpath": "skills/qiskit"
       },
-      "currentSkillContentSha256": "21c0a3e4133992d2a5c84781dbc62f5b08ebae9ae8bfd12860e040b9a89fe264",
+      "currentSkillContentSha256": "2c5f5ac3c1cbec8203a2fb87b893e6b67225dabc45d888dcbf540a56da8bafeb",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5729,7 +5413,7 @@
         "entrypoint": "skills/scanpy/SKILL.md",
         "installSubpath": "skills/scanpy"
       },
-      "currentSkillContentSha256": "b9a9173a25fea7f900eb1c32b56b7160df3b19d1a826990b91bbc1c5f2af6369",
+      "currentSkillContentSha256": "13250e47601a092b00402953f54e8578329134f70b79d21c8810b645c2deed31",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5769,7 +5453,7 @@
         "entrypoint": "skills/stable-baselines3/SKILL.md",
         "installSubpath": "skills/stable-baselines3"
       },
-      "currentSkillContentSha256": "5645b07b3737b719e84d3981d057cdafcecdb037aa889ed371f098c7b077af66",
+      "currentSkillContentSha256": "e148be99c52559cec7596bb47360d8f7a20e43cb0ec9d91946146e48b5e8f127",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5789,7 +5473,7 @@
         "entrypoint": "skills/torch-geometric/SKILL.md",
         "installSubpath": "skills/torch-geometric"
       },
-      "currentSkillContentSha256": "751adc18239a58b4a50e6ca777c821b12105016f3932ba6c1b9d924abd0e1b59",
+      "currentSkillContentSha256": "03c3a8f82ccf85ca69ba834b6e2c93c7643f1a0e9301fbbdbff123108bc580e0",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5809,7 +5493,7 @@
         "entrypoint": "skills/transformers/SKILL.md",
         "installSubpath": "skills/transformers"
       },
-      "currentSkillContentSha256": "4fba767d14a9bb70d4d7fe64c70552fbf7b137a9730aafe691319f8bab976420",
+      "currentSkillContentSha256": "4ec13cd6a5b0e2f77cd803b6189d926391fe075db23de44e6841fdf22b1d1cf2",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5829,7 +5513,7 @@
         "entrypoint": "skills/inventory-optimization/SKILL.md",
         "installSubpath": "skills/inventory-optimization"
       },
-      "currentSkillContentSha256": "b8270c3f1d7d5b5e1c3782a6e8fe51035e0ba9efd892453dd9e1bd68f0f14b60",
+      "currentSkillContentSha256": "8657a2eea269b64a0c301b986f25c1966158926ea66cc6fd5c1738cbc35e7f17",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5849,7 +5533,7 @@
         "entrypoint": ".agents/skills/backend-code-review/SKILL.md",
         "installSubpath": ".agents/skills/backend-code-review"
       },
-      "currentSkillContentSha256": "9e19d4cc45f719478fd32b54869a900a036fb90cd1f9513e08174a4a2662edf5",
+      "currentSkillContentSha256": "f183b4c4d33574240eafd031c71dc75f5dc2bc40be3e883f82dcde6a72fc49fc",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5889,7 +5573,7 @@
         "entrypoint": ".agents/skills/e2e-cucumber-playwright/SKILL.md",
         "installSubpath": ".agents/skills/e2e-cucumber-playwright"
       },
-      "currentSkillContentSha256": "7707affc5f78d1b328b4ff2bdd667a896705defb201c63c97640be15a9963cfd",
+      "currentSkillContentSha256": "a1eabbbe001db2e51237c92fbbf10785e426b8cc54b14ecf32ba905dad182358",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5909,7 +5593,7 @@
         "entrypoint": ".agents/skills/frontend-code-review/SKILL.md",
         "installSubpath": ".agents/skills/frontend-code-review"
       },
-      "currentSkillContentSha256": "51e78bcee27451a98f1a461f24b1964281b9aafeb7d436c0969b85d95a8d5ef9",
+      "currentSkillContentSha256": "04fe9b7168d0b75296412af68b7446602ef712cab2cfaca7bcb732799114f0a3",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5929,19 +5613,7 @@
         "entrypoint": ".agents/skills/frontend-testing/SKILL.md",
         "installSubpath": ".agents/skills/frontend-testing"
       },
-      "currentSkillContentSha256": "41c2469421254cb4f73ae74c649b84b11bc6a8f1ae552dd97ba0b384ef0481d9",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
-    "laravel/upgrade-laravel-v13": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": null,
-      "currentSkillContentSha256": "842c1852907a3adb4580d23f17c7a5514b5e7412b43ef33060274b24c7ba71c2",
+      "currentSkillContentSha256": "5050a198d8807855c7a8af5ce0a39008e58748628d0c16408a31c28299fecf49",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6247,26 +5919,6 @@
       "resolvedRevision": null,
       "deliveredContentSha256": null
     },
-    "majiayu000/edge-model-compression": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/majiayu000/claude-skill-registry-data/blob/main/ai-ml/edge-model-compression/SKILL.md",
-        "owner": "majiayu000",
-        "repo": "claude-skill-registry-data",
-        "ref": "main",
-        "subpath": "ai-ml/edge-model-compression",
-        "entrypoint": "ai-ml/edge-model-compression/SKILL.md",
-        "installSubpath": "ai-ml/edge-model-compression"
-      },
-      "currentSkillContentSha256": "c4de568339972dbf2cb2563c55118fabf26b542afa6760dc8fc4ff6a420db891",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
     "martin-stepanoski/nielsen-heuristics-audit": {
       "state": "unknown",
       "reason": "not-observed",
@@ -6281,7 +5933,7 @@
         "entrypoint": "skills/nielsen-heuristics-audit/SKILL.md",
         "installSubpath": "skills/nielsen-heuristics-audit"
       },
-      "currentSkillContentSha256": "521bf58fb4155cd0d86f8eb826a45d8ee7ba35372559ea35aa6528f13bd700aa",
+      "currentSkillContentSha256": "f64c4c28b0c1fd36184693081e4f15ad46bb3581bd057da68cf10dbd1fdb4ac1",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6301,7 +5953,7 @@
         "entrypoint": "skills/engineering/ask-matt/SKILL.md",
         "installSubpath": "skills/engineering/ask-matt"
       },
-      "currentSkillContentSha256": "2382c92d9219034b4e8e7b3847a12bd60cac0d0788efcfee30a299db963a852b",
+      "currentSkillContentSha256": "30e9bdb4b581f90476ee5044c3cb44cc035d668679d7c8bb27c75fdaeb4c8135",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6341,7 +5993,7 @@
         "entrypoint": "skills/engineering/codebase-design/SKILL.md",
         "installSubpath": "skills/engineering/codebase-design"
       },
-      "currentSkillContentSha256": "e5e82baa66354cd535d6162b058a7a3d3445a92e371d737e7f56752370eda02e",
+      "currentSkillContentSha256": "c63b09c3eb71f7a3606f2d6069e6160a4efbc54b860b2460ea45ff19749577dc",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6381,7 +6033,7 @@
         "entrypoint": "skills/engineering/diagnosing-bugs/SKILL.md",
         "installSubpath": "skills/engineering/diagnosing-bugs"
       },
-      "currentSkillContentSha256": "df77b1351da3886ab547a226d8d0b33a00842bca1e541b805b4e0169e7453972",
+      "currentSkillContentSha256": "776034cb27168bc4a2c2a51beafe8fb9489c232ee886e135826daf331dd4112b",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6401,7 +6053,7 @@
         "entrypoint": "skills/engineering/domain-modeling/SKILL.md",
         "installSubpath": "skills/engineering/domain-modeling"
       },
-      "currentSkillContentSha256": "7eddca5d56c10a2541ae9051e2af14ab8393c06968ae12993bf56db15e9b95ca",
+      "currentSkillContentSha256": "55cf53e75343306cacc2c0d3a49a20d6a853028d7a92704e760f55b0e828cffe",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6433,7 +6085,7 @@
       "observationDigest": null,
       "observedAt": null,
       "currentSourceRoute": null,
-      "currentSkillContentSha256": "8ed755eb133d35feba2645254e3de3f6a2727207d8c669bd4b3ec93d6489d774",
+      "currentSkillContentSha256": "1c3385563c0983ea7d0d561de65d71a9380d8cf39a05f40725863466ddd84041",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6453,7 +6105,7 @@
         "entrypoint": "skills/misc/git-guardrails-claude-code/SKILL.md",
         "installSubpath": "skills/misc/git-guardrails-claude-code"
       },
-      "currentSkillContentSha256": "df1c82b3c540de85d9d8fcd79dd4047692878f7036a7fbbe8a4d2f2b7cedd4ba",
+      "currentSkillContentSha256": "0c55460175ad40c766541bb78e5897874d2fc84b046363b6024a65676723c2ac",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6513,7 +6165,7 @@
         "entrypoint": "skills/productivity/grilling/SKILL.md",
         "installSubpath": "skills/productivity/grilling"
       },
-      "currentSkillContentSha256": "8d8a891fb9effd773c71484ef01699dd452bfab66c6b9fc24b918649c4339ee7",
+      "currentSkillContentSha256": "673f23fecff0fce7b6a43dbeed544aba89044452eda241637a61b9b75b634e61",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6553,7 +6205,7 @@
         "entrypoint": "skills/engineering/implement/SKILL.md",
         "installSubpath": "skills/engineering/implement"
       },
-      "currentSkillContentSha256": "74b2febd776d1ac45a7201fed275addd5faade0d6e87d29b2ea678de5fa09695",
+      "currentSkillContentSha256": "5b8f5c29c3fd4d7b8ae92da1b711bbdbdd7ef33f755f9d1b2c52a51466763a01",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6593,7 +6245,7 @@
         "entrypoint": "skills/misc/migrate-to-shoehorn/SKILL.md",
         "installSubpath": "skills/misc/migrate-to-shoehorn"
       },
-      "currentSkillContentSha256": "fa07e550a0179f7b359f11a02a8b9857bfcb95300751b11fda1907177cc736c8",
+      "currentSkillContentSha256": "4bb84f67e9de866ab844e85aa11ce12ffcd53eaf61b8e11bf749872f5bd7dd9d",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6701,15 +6353,15 @@
       "observationDigest": null,
       "observedAt": null,
       "currentSourceRoute": {
-        "url": "https://github.com/mattpocock/skills/blob/main/skills/engineering/resolving-merge-conflicts/SKILL.md",
+        "url": "https://github.com/mattpocock/skills/blob/153fc1b93de6584562765cdce299324e1ff9e661/skills/engineering/resolving-merge-conflicts/SKILL.md",
         "owner": "mattpocock",
         "repo": "skills",
-        "ref": "main",
+        "ref": "153fc1b93de6584562765cdce299324e1ff9e661",
         "subpath": "skills/engineering/resolving-merge-conflicts",
         "entrypoint": "skills/engineering/resolving-merge-conflicts/SKILL.md",
         "installSubpath": "skills/engineering/resolving-merge-conflicts"
       },
-      "currentSkillContentSha256": "0262249f7cc4d25e458e733e39883bd84016b03895336fbfda60f1f2f03339b2",
+      "currentSkillContentSha256": "fb974c35714a97791685e09ce54f960e3fe48d54f1d021a4de903dd393d88eca",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6729,27 +6381,7 @@
         "entrypoint": "skills/misc/scaffold-exercises/SKILL.md",
         "installSubpath": "skills/misc/scaffold-exercises"
       },
-      "currentSkillContentSha256": "3c0545e4c236870fbf241ec6ff687c2c6de0ac4f51a97e8310b025055ab23860",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
-    "mattpocock/setup-matt-pocock-skills": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills",
-        "owner": "mattpocock",
-        "repo": "skills",
-        "ref": "main",
-        "subpath": "skills/engineering/setup-matt-pocock-skills",
-        "entrypoint": "skills/engineering/setup-matt-pocock-skills",
-        "installSubpath": "skills/engineering/setup-matt-pocock-skills"
-      },
-      "currentSkillContentSha256": "dd6f630caea77010a6e932c4da095ab159aedcb01cd5e29b39654e1943461082",
+      "currentSkillContentSha256": "dea8407c41fae261918c47130981417b2df0a6f563c7ea9e904e6e6c1f187339",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6769,7 +6401,7 @@
         "entrypoint": "skills/misc/setup-pre-commit/SKILL.md",
         "installSubpath": "skills/misc/setup-pre-commit"
       },
-      "currentSkillContentSha256": "8e4e976ce08174b45db8ecdd245ad4c45f164147ce776ddc78bcad3f2570587b",
+      "currentSkillContentSha256": "4e295cfd72dfc5450a83bf1eb046d7a7ec294578390beb26b99fa5d80d879b8c",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6789,7 +6421,7 @@
         "entrypoint": "",
         "installSubpath": ""
       },
-      "currentSkillContentSha256": "84f8fed0f1627ea9909e8cee7f7ac3ebab5d5d5220ac085e737a7c6b205a68d8",
+      "currentSkillContentSha256": "c23e0a74bc3849984b5151f918b7426d0c54c9ad33ba7775051695fac4fea22b",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6809,7 +6441,7 @@
         "entrypoint": "skills/engineering/tdd/SKILL.md",
         "installSubpath": "skills/engineering/tdd"
       },
-      "currentSkillContentSha256": "93e3858da7346a5368035ca1efb3b4a92a91e41760826c091f7faff7032fbc31",
+      "currentSkillContentSha256": "312a2886d1b4a2c7cd70845bb1cf58897aa515b712c24b796930b6edeb4827b6",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6829,7 +6461,7 @@
         "entrypoint": "skills/productivity/teach/SKILL.md",
         "installSubpath": "skills/productivity/teach"
       },
-      "currentSkillContentSha256": "e37fa55be125dbf8e7508f85cfa4bc5bd4dc14fcd76cec90f39359f4a2a61406",
+      "currentSkillContentSha256": "8bb16a9aec494dd9ddcb1af79cfbbe07f521fb0f32d0989620b7b4e8ac266bdf",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -7029,7 +6661,7 @@
         "entrypoint": "skills/productivity/writing-for-agents/SKILL.md",
         "installSubpath": "skills/productivity/writing-for-agents"
       },
-      "currentSkillContentSha256": "4e554ab28dc539d1524262fc3a697c3fb079fa3418c8c72a456dbd8121008b92",
+      "currentSkillContentSha256": "142c213e9458c26a6ed8a6497bfba8e25e165484cae4e2b72b61d5cef2c95010",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -7175,26 +6807,6 @@
       "resolvedRevision": null,
       "deliveredContentSha256": null
     },
-    "mbtiongson1/gaia-integrity": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/gaia-research/gaia-skill-tree/blob/main/.agents/skills/gaia-integrity/SKILL.md",
-        "owner": "gaia-research",
-        "repo": "gaia-skill-tree",
-        "ref": "main",
-        "subpath": ".agents/skills/gaia-integrity",
-        "entrypoint": ".agents/skills/gaia-integrity/SKILL.md",
-        "installSubpath": ".agents/skills/gaia-integrity"
-      },
-      "currentSkillContentSha256": "afb6a1adb995bd9034fc9f0d05f8cb2d290a135f5b50c9d6463297c46d2702cf",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
     "mbtiongson1/gaia-meta-audit": {
       "state": "unknown",
       "reason": "not-observed",
@@ -7250,26 +6862,6 @@
         "installSubpath": ".agents/skills/gaia-triage"
       },
       "currentSkillContentSha256": "80d1d5722419c551b463bbcceff643579086d586948ac50b51c20cb3231f13db",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
-    "mbtiongson1/gaia-wiki-sync": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/gaia-research/gaia-skill-tree/blob/main/.agents/skills/gaia-wiki-sync/SKILL.md",
-        "owner": "gaia-research",
-        "repo": "gaia-skill-tree",
-        "ref": "main",
-        "subpath": ".agents/skills/gaia-wiki-sync",
-        "entrypoint": ".agents/skills/gaia-wiki-sync/SKILL.md",
-        "installSubpath": ".agents/skills/gaia-wiki-sync"
-      },
-      "currentSkillContentSha256": "22d6eb0d5f6f42e6c15443ebf4ebfedf730eefeb7e3428abfcd15d22f153e0c4",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -7441,7 +7033,7 @@
         "entrypoint": "skills/brainstorming/SKILL.md",
         "installSubpath": "skills/brainstorming"
       },
-      "currentSkillContentSha256": "4b88547826efb8a6e989119a49267a85107bdd349d0de77ed71aa679923932b9",
+      "currentSkillContentSha256": "82e287851f647debaead996ee2911dcf51ec3175b41e31521d9a976d5dc8c980",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -7481,7 +7073,7 @@
         "entrypoint": "skills/executing-plans/SKILL.md",
         "installSubpath": "skills/executing-plans"
       },
-      "currentSkillContentSha256": "17b6dbb5903798fd3cc06871b95e4c7ce16763dcc5182b8da5114845b9469b7a",
+      "currentSkillContentSha256": "9a0263b3e2c9fb282f6fbaee50d4c5ee4e9b0f8408c00c3bc6f124bc766fb9ff",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -7561,7 +7153,7 @@
         "entrypoint": "skills/subagent-driven-development/SKILL.md",
         "installSubpath": "skills/subagent-driven-development"
       },
-      "currentSkillContentSha256": "1de89db6429470eefe80ab16c65e7742ad96b1155ba4d3aef38715293baacf2e",
+      "currentSkillContentSha256": "b88d2cdc114117793ce40154d8fb8cff7a0956337d2c817526dfac9d6c74c5f4",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -7601,7 +7193,7 @@
         "entrypoint": "skills/systematic-debugging/SKILL.md",
         "installSubpath": "skills/systematic-debugging"
       },
-      "currentSkillContentSha256": "cab03ead911bc4726d2f8249d84ab377e0256015e84bcfa53e686999526a70d9",
+      "currentSkillContentSha256": "422e1b251c3838dc417fc6ecc60603c67af4ef85487110396c3fe61d1d03fbf1",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -7641,7 +7233,7 @@
         "entrypoint": "skills/using-git-worktrees/SKILL.md",
         "installSubpath": "skills/using-git-worktrees"
       },
-      "currentSkillContentSha256": "32fd01430149e078415349f761124ab4ed2d857fcb6bc1bc675e5ecc00b185e3",
+      "currentSkillContentSha256": "3b593e8ccf28bcb51aa6222ac368c30823cbb64da3e569ad83ec83cb1e60ba7b",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -7661,7 +7253,7 @@
         "entrypoint": "skills/verification-before-completion/SKILL.md",
         "installSubpath": "skills/verification-before-completion"
       },
-      "currentSkillContentSha256": "c5a7509a90d254f630fde69d1a1dbf05e3c238bcd113b5257e642094a6d27326",
+      "currentSkillContentSha256": "2b9d6dfc2418e1a8e21d12c28805b9b8bdd2c0acbb97eec1e259f718faecc9cc",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -7681,7 +7273,7 @@
         "entrypoint": "skills/writing-plans/SKILL.md",
         "installSubpath": "skills/writing-plans"
       },
-      "currentSkillContentSha256": "5bc14056ff66b931caf802ce1683318f300930a81c891ab03dff8ab2b96e7fa3",
+      "currentSkillContentSha256": "25e14282769f56864138871dbe069110932e68f4489db5dbb64d780612cc43cb",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -7727,6 +7319,118 @@
       "resolvedRevision": null,
       "deliveredContentSha256": null
     },
+    "open-gsd/get-shit-done": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": null,
+      "currentSkillContentSha256": "ee887ee5fe84efc0c767a2ba1b7d147f6e20d9e63a5dd74a6f3621a88a464b89",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "open-gsd/gsd-discuss-phase": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-discuss-phase/SKILL.md",
+        "owner": "open-gsd",
+        "repo": "gsd-core",
+        "ref": "next",
+        "subpath": "skills/gsd-discuss-phase",
+        "entrypoint": "skills/gsd-discuss-phase/SKILL.md",
+        "installSubpath": "skills/gsd-discuss-phase"
+      },
+      "currentSkillContentSha256": "1aef93cb75f9df68d120a7aae977c793021bdfd996d427adfcf92bdc49b70bdd",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "open-gsd/gsd-execute-phase": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-execute-phase/SKILL.md",
+        "owner": "open-gsd",
+        "repo": "gsd-core",
+        "ref": "next",
+        "subpath": "skills/gsd-execute-phase",
+        "entrypoint": "skills/gsd-execute-phase/SKILL.md",
+        "installSubpath": "skills/gsd-execute-phase"
+      },
+      "currentSkillContentSha256": "d31c7b1f87742108825d4a3a740d8669bf78851293e3cad9b36115dd47d00dd5",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "open-gsd/gsd-plan-phase": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-plan-phase/SKILL.md",
+        "owner": "open-gsd",
+        "repo": "gsd-core",
+        "ref": "next",
+        "subpath": "skills/gsd-plan-phase",
+        "entrypoint": "skills/gsd-plan-phase/SKILL.md",
+        "installSubpath": "skills/gsd-plan-phase"
+      },
+      "currentSkillContentSha256": "380e4b99454af74bffa8bef9ed0b5e9eb7ecc440759544a436c3e177c1e36f13",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "open-gsd/gsd-ship": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-ship/SKILL.md",
+        "owner": "open-gsd",
+        "repo": "gsd-core",
+        "ref": "next",
+        "subpath": "skills/gsd-ship",
+        "entrypoint": "skills/gsd-ship/SKILL.md",
+        "installSubpath": "skills/gsd-ship"
+      },
+      "currentSkillContentSha256": "7fc781f7e3a405fcd854293328050adfcbdbe3861936241b468879d0c474c9f4",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "open-gsd/gsd-verify-work": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-verify-work/SKILL.md",
+        "owner": "open-gsd",
+        "repo": "gsd-core",
+        "ref": "next",
+        "subpath": "skills/gsd-verify-work",
+        "entrypoint": "skills/gsd-verify-work/SKILL.md",
+        "installSubpath": "skills/gsd-verify-work"
+      },
+      "currentSkillContentSha256": "45c340585aba011a05a2478a195f0ccde98630fc9b8c7a8ee9d493d32f08fb5f",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
     "oso95/scroll-world": {
       "state": "unknown",
       "reason": "not-observed",
@@ -7761,7 +7465,7 @@
         "entrypoint": "agent_reach/skill/SKILL.md",
         "installSubpath": "agent_reach/skill"
       },
-      "currentSkillContentSha256": "8a9d987f06a22c79ec7a530a7447469cea84e327eb4e2c023ab2960ca82ca94d",
+      "currentSkillContentSha256": "3129b90888fa7ffe7af5567998f1a92af10b1198f6afef0be7da8a106d69609a",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -7781,7 +7485,7 @@
         "entrypoint": ".agents/skills/impeccable/SKILL.md",
         "installSubpath": ".agents/skills/impeccable"
       },
-      "currentSkillContentSha256": "21dea0b1b2a6da9e474bb60ac843537181d37b4e3526064220aa38f434142724",
+      "currentSkillContentSha256": "3df232562c2ccb261b020429ae477f7b2c5a279462a0518fa365fd794018bb58",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -7805,7 +7509,7 @@
       "observationDigest": null,
       "observedAt": null,
       "currentSourceRoute": null,
-      "currentSkillContentSha256": "6a9de9b6c07506ec3750a8c8390ae0de7bd2b57bb06243c683eaa44a683d0d58",
+      "currentSkillContentSha256": "fdfdcab944422d5b1c141d07fbef12f37121a9dcdeb34a55af8da7dae6726428",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -7926,18 +7630,6 @@
       "observedAt": null,
       "currentSourceRoute": null,
       "currentSkillContentSha256": "5c57fe8a963d7313e18a48bda128f1a96d879d3ca759d395074fa7f57eb6a351",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
-    "remotion-dev/remotion-upgrade": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": null,
-      "currentSkillContentSha256": "9e202aabfe6e4e08def69bd2d3178f016e5ca074aecf5919a9a6f806c6a1f0b2",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -8549,7 +8241,7 @@
         "entrypoint": "",
         "installSubpath": ""
       },
-      "currentSkillContentSha256": "1da7e7ea0bb23aae8c6814b812c13799e508208dcb1630f36874299480a50b1e",
+      "currentSkillContentSha256": "99e4e549be24b0fc3fb8e80fada7014e58c3e044f2b1608181a0f4196f4be62e",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -8961,7 +8653,7 @@
       "observationDigest": null,
       "observedAt": null,
       "currentSourceRoute": null,
-      "currentSkillContentSha256": "1fdb44012f444b4e24112135146c7c350c2546ddd8e6cb03d09a309923d69f3b",
+      "currentSkillContentSha256": "1c7d0df59d14825541112ff844d0b0a9d198f7a2a6e10694e220aef5e9610ad0",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -8973,7 +8665,7 @@
       "observationDigest": null,
       "observedAt": null,
       "currentSourceRoute": null,
-      "currentSkillContentSha256": "4007fb7074a434ce79f5f3db4423a6e89646c2a61eee887685130cf6f32eb739",
+      "currentSkillContentSha256": "e007d881d7ec7344d6a14867b4e5439d36dbd536446d40a6f4c9330a86396571",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -8985,7 +8677,7 @@
       "observationDigest": null,
       "observedAt": null,
       "currentSourceRoute": null,
-      "currentSkillContentSha256": "379c27ef9903854fc635d84bcb1128d5e6860f7c3e37fb6b1d3ccec558b74954",
+      "currentSkillContentSha256": "1fe26549b5e8874167697e72a45e8389a21b5e307b3dd2dc1fb19438443bc454",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -9255,21 +8947,21 @@
       "resolvedRevision": null,
       "deliveredContentSha256": null
     },
-    "trailhq/graft": {
+    "trailhq/trail-code": {
       "state": "unknown",
       "reason": "not-observed",
       "observationDigest": null,
       "observedAt": null,
       "currentSourceRoute": {
-        "url": "https://github.com/trailhq/Graft/blob/main/.claude/skills/graft/SKILL.md",
+        "url": "https://github.com/trailhq/trail-code/blob/main/test/fixtures/skills/graft/SKILL.md",
         "owner": "trailhq",
-        "repo": "Graft",
+        "repo": "trail-code",
         "ref": "main",
-        "subpath": ".claude/skills/graft",
-        "entrypoint": ".claude/skills/graft/SKILL.md",
-        "installSubpath": ".claude/skills/graft"
+        "subpath": "test/fixtures/skills/graft",
+        "entrypoint": "test/fixtures/skills/graft/SKILL.md",
+        "installSubpath": "test/fixtures/skills/graft"
       },
-      "currentSkillContentSha256": "a76d12056cba501f32b86dbeb0870dc7b0e8cee80045c30289219e60b0e19890",
+      "currentSkillContentSha256": "3b5eb51b84ec98f6017019a8638c09ba67de173c182ef399b532a9db7feb0c3b",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -9361,7 +9053,7 @@
         "entrypoint": "skills/hermes-tweet/SKILL.md",
         "installSubpath": "skills/hermes-tweet"
       },
-      "currentSkillContentSha256": "9e33f4acf3a3ac9004ba6465067dc323bb7c5698d2c8858991f17c0531db9b1b",
+      "currentSkillContentSha256": "3ddc7b2f7f6201bf569c9026f7a5e2884ea4fc12f319849deca1e71642a26da3",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -9373,15 +9065,15 @@
       "observationDigest": null,
       "observedAt": null,
       "currentSourceRoute": {
-        "url": "https://github.com/yonatangross/orchestkit/blob/main/plugins/ork/skills/rag-retrieval/SKILL.md",
+        "url": "https://github.com/yonatangross/orchestkit/blob/main/plugins/ork-extras/skills/rag-retrieval/SKILL.md",
         "owner": "yonatangross",
         "repo": "orchestkit",
         "ref": "main",
-        "subpath": "plugins/ork/skills/rag-retrieval",
-        "entrypoint": "plugins/ork/skills/rag-retrieval/SKILL.md",
-        "installSubpath": "plugins/ork/skills/rag-retrieval"
+        "subpath": "plugins/ork-extras/skills/rag-retrieval",
+        "entrypoint": "plugins/ork-extras/skills/rag-retrieval/SKILL.md",
+        "installSubpath": "plugins/ork-extras/skills/rag-retrieval"
       },
-      "currentSkillContentSha256": "01934b3d281cf96f02ed5b5c44798abf5077e187cceca2e59112b8559dd18165",
+      "currentSkillContentSha256": "414aedb7524b43e60c24afb838a7b58ccce8a16c248ca79adc66c440cda93630",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -9421,7 +9113,7 @@
         "entrypoint": "skills/plan-ledger-tasks-yylo/SKILL.md",
         "installSubpath": "skills/plan-ledger-tasks-yylo"
       },
-      "currentSkillContentSha256": "fa0eec171da49a8aec8c1d4815137047f7c5adf2954bd0aa62afdceae398c9f4",
+      "currentSkillContentSha256": "0f3bf23ee2809d149a672da6efc7ff2f6c5f6fed52806ee6bee468be9cf0a1c9",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -9441,7 +9133,7 @@
         "entrypoint": "skills/SKILL.md",
         "installSubpath": "skills"
       },
-      "currentSkillContentSha256": "906787cd30f9026cf999ff67739a65ac62f3bd507a6f0398938559940638e9ee",
+      "currentSkillContentSha256": "92c355665824690809f232b9184109973f2d74445132b8ed15d8e63ea4450b7e",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,

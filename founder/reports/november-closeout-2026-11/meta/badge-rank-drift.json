@@ -1,0 +1,869 @@
+{
+  "schemaVersion": "gaia-badge-rank-drift/v1",
+  "sourceBranch": "docs/nov26-meta-appraisal",
+  "asOfCommit": "fda5d2723",
+  "authority": "docs/graph/named/index.json (published level is authoritative); badges are human-reviewed infra artifacts and are not auto-synced.",
+  "scope": {
+    "badgeRegistry": "docs/badges/registry.json contributors.*.namedSkills[].{id,rank}",
+    "publishedIndex": "docs/graph/named/index.json buckets.*[].{id,level}",
+    "comparisonCommits": {
+      "current": "fda5d2723",
+      "main": "5eafdeb71",
+      "octoberSnapshot": "525f3c937"
+    },
+    "historyMethod": "Read-only first-parent Git history limited to the two named paths; exact path commit snapshots from 525f3c937 through fda5d2723. Dates are first proven mismatch snapshots or explicitly bounded; no dates inferred before the available snapshot."
+  },
+  "counts": {
+    "currentMismatchCount": 50,
+    "main5eafdeb71MismatchCount": 47,
+    "octoberSnapshot525f3c937MismatchCount": 3,
+    "unchangedMismatchPairsVsMain": 47,
+    "changedPairsVsMain": 3,
+    "newMismatchesVsMain": 3,
+    "knownOctoberBaselineInCurrent": 2
+  },
+  "items": [
+    {
+      "id": "addy-osmani/code-review-and-quality",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "addy-osmani"
+    },
+    {
+      "id": "addy-osmani/performance-optimization",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "addy-osmani"
+    },
+    {
+      "id": "addy-osmani/shipping-and-launch",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "addy-osmani"
+    },
+    {
+      "id": "browser-use/browser-harness",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "4★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "changed pair; new mismatch",
+      "since": "2026-11-28T04:23:56+08:00",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "ab18be4d4e29c4072049a7d6fa4302c419322b0b",
+          "date": "2026-11-28T04:23:56+08:00",
+          "subject": "Merge pull request #2524: Steward continuation (Waves 2A–2D) into November Meta integration"
+        }
+      },
+      "badgeContributor": "browser-use"
+    },
+    {
+      "id": "firecrawl/firecrawl-build-interact",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "firecrawl"
+    },
+    {
+      "id": "firecrawl/firecrawl-build-onboarding",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "firecrawl"
+    },
+    {
+      "id": "firecrawl/firecrawl-research-index",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "firecrawl"
+    },
+    {
+      "id": "garrytan/benchmark",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "garrytan"
+    },
+    {
+      "id": "garrytan/brain-ops",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "garrytan"
+    },
+    {
+      "id": "garrytan/canary",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "garrytan"
+    },
+    {
+      "id": "garrytan/capture",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "garrytan"
+    },
+    {
+      "id": "garrytan/concept-synthesis",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "garrytan"
+    },
+    {
+      "id": "garrytan/cso",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "garrytan"
+    },
+    {
+      "id": "garrytan/design-consultation",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "garrytan"
+    },
+    {
+      "id": "garrytan/design-html",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "garrytan"
+    },
+    {
+      "id": "garrytan/design-shotgun",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "garrytan"
+    },
+    {
+      "id": "garrytan/document-generate",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "garrytan"
+    },
+    {
+      "id": "garrytan/land-and-deploy",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "garrytan"
+    },
+    {
+      "id": "garrytan/plan-ceo-review",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "garrytan"
+    },
+    {
+      "id": "garrytan/plan-design-review",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "garrytan"
+    },
+    {
+      "id": "garrytan/plan-devex-review",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "garrytan"
+    },
+    {
+      "id": "garrytan/qa",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "garrytan"
+    },
+    {
+      "id": "garrytan/review",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "garrytan"
+    },
+    {
+      "id": "garrytan/ship",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "garrytan"
+    },
+    {
+      "id": "garrytan/skillify",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "garrytan"
+    },
+    {
+      "id": "google-deepmind/workflow-skill-creator",
+      "actualBadgeRank": "4★",
+      "publishedLevel": "3★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least as early as 2026-10-24 snapshot 525f3c937; exact first divergence predates available snapshot",
+      "historyEvidence": {
+        "octoberSnapshot": {
+          "commit": "525f3c937",
+          "badgeRank": "4",
+          "publishedLevel": "3★",
+          "provesMismatchBy": "2026-10-24"
+        },
+        "limitation": "No earlier first-divergence date inferred."
+      },
+      "badgeContributor": "google-deepmind"
+    },
+    {
+      "id": "gsd-build/gsd-discuss-phase",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "gsd-build"
+    },
+    {
+      "id": "gsd-build/gsd-execute-phase",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "gsd-build"
+    },
+    {
+      "id": "gsd-build/gsd-plan-phase",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "gsd-build"
+    },
+    {
+      "id": "gsd-build/gsd-ship",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "gsd-build"
+    },
+    {
+      "id": "heygen-com/figma",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "heygen-com"
+    },
+    {
+      "id": "heygen-com/hyperframes-cli",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "heygen-com"
+    },
+    {
+      "id": "heygen-com/hyperframes-registry",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "heygen-com"
+    },
+    {
+      "id": "heygen-com/media-use",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "heygen-com"
+    },
+    {
+      "id": "heygen-com/remotion-to-hyperframes",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "heygen-com"
+    },
+    {
+      "id": "heygen-com/slideshow",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "heygen-com"
+    },
+    {
+      "id": "latent-spaces/brag",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "4★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least as early as 2026-10-24 snapshot 525f3c937; exact first divergence predates available snapshot",
+      "historyEvidence": {
+        "octoberSnapshot": {
+          "commit": "525f3c937",
+          "badgeRank": "3",
+          "publishedLevel": "4★",
+          "provesMismatchBy": "2026-10-24"
+        },
+        "limitation": "No earlier first-divergence date inferred."
+      },
+      "badgeContributor": "latent-spaces"
+    },
+    {
+      "id": "leonxlnx/brandkit",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "leonxlnx"
+    },
+    {
+      "id": "leonxlnx/brutalist-skill",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "leonxlnx"
+    },
+    {
+      "id": "leonxlnx/gpt-tasteskill",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "leonxlnx"
+    },
+    {
+      "id": "leonxlnx/image-to-code-skill",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "leonxlnx"
+    },
+    {
+      "id": "leonxlnx/imagegen-frontend-mobile",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "leonxlnx"
+    },
+    {
+      "id": "leonxlnx/imagegen-frontend-web",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "leonxlnx"
+    },
+    {
+      "id": "leonxlnx/minimalist-skill",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "leonxlnx"
+    },
+    {
+      "id": "leonxlnx/redesign-skill",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "leonxlnx"
+    },
+    {
+      "id": "leonxlnx/soft-skill",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "leonxlnx"
+    },
+    {
+      "id": "leonxlnx/stitch-skill",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "leonxlnx"
+    },
+    {
+      "id": "mattpocock/tdd",
+      "actualBadgeRank": "2★",
+      "publishedLevel": "3★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "changed pair; new mismatch",
+      "since": "2026-11-28T04:23:56+08:00",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "ab18be4d4e29c4072049a7d6fa4302c419322b0b",
+          "date": "2026-11-28T04:23:56+08:00",
+          "subject": "Merge pull request #2524: Steward continuation (Waves 2A–2D) into November Meta integration"
+        }
+      },
+      "badgeContributor": "mattpocock"
+    },
+    {
+      "id": "obra/dispatching-parallel-agents",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "2★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "unchanged known mismatch",
+      "since": "at least 2026-11-09 (first proven mismatch snapshot; continuous mismatch established from then)",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+          "date": "2026-11-09T05:25:15+08:00",
+          "subject": "Merge #2427: Steward #2283 closeout — deliver campaign to main [skip-gen]"
+        }
+      },
+      "badgeContributor": "obra"
+    },
+    {
+      "id": "panniantong/agent-reach",
+      "actualBadgeRank": "3★",
+      "publishedLevel": "4★",
+      "staleSide": "badge is stale relative to authoritative published index",
+      "comparisonToMain": "changed pair; new mismatch",
+      "since": "2026-11-28T04:23:56+08:00",
+      "historyEvidence": {
+        "firstMismatchSnapshot": {
+          "commit": "ab18be4d4e29c4072049a7d6fa4302c419322b0b",
+          "date": "2026-11-28T04:23:56+08:00",
+          "subject": "Merge pull request #2524: Steward continuation (Waves 2A–2D) into November Meta integration"
+        }
+      },
+      "badgeContributor": "panniantong"
+    }
+  ],
+  "decision": {
+    "holdId": "HOLD-085",
+    "options": [
+      "refresh badges via infra/badge-* PR for founder review",
+      "defer"
+    ],
+    "selected": "refresh badges via infra/badge-* PR for founder review",
+    "authorization": "Founder-directed PR #2558 merged to main at 340ec39db. No further badge regeneration, merge, or registry/site mutation is authorized for this lane.",
+    "gates": [
+      "CLAUDE.md §Known Frontend Issues — badges only via human-reviewed infra/badge-* PRs; auto-sync never touches docs/badges/.",
+      "CLAUDE.md §Curation PR — Class S published graph artifacts are not to be regenerated/changed for this badge-only hold."
+    ],
+    "receiptPath": "founder/reports/november-closeout-2026-11/meta/badge-rank-drift.json",
+    "status": "resolved-by-founder-ruling",
+    "resolvedInCommit": "340ec39db",
+    "approvalRef": "Campaign PR #2529, CAMPAIGN.md §Founder rulings, 2026-11-28 08:55 PST",
+    "pullRequest": "https://github.com/gaia-research/gaia-skill-tree/pull/2558",
+    "autoApplied": false
+  },
+  "postRefreshComparison": {
+    "method": "Join all badge registry namedSkills by ID against published levels in named index buckets plus awaitingClassification at each pinned revision. Earlier counts and items above are the historical receipt.",
+    "mainAtRefresh": {"commit": "340ec39db", "contributors": 53, "compared": 348, "unmapped": 0, "mismatches": 0},
+    "mainAtShareCards": {"commit": "f7bb02cc3", "contributors": 53, "compared": 348, "unmapped": 0, "mismatches": 0},
+    "meta": {
+      "commit": "d97750c3ac5c812d45feba7ee1118e0a1e6e7587",
+      "contributors": 53,
+      "compared": 348,
+      "unmapped": 0,
+      "mismatches": 4,
+      "pairs": [
+        {"id": "browser-use/browser-harness", "badge": "3★", "published": "4★", "note": "Previously resolved #2524 custody overlap"},
+        {"id": "mattpocock/tdd", "badge": "2★", "published": "3★"},
+        {"id": "panniantong/agent-reach", "badge": "3★", "published": "4★"},
+        {"id": "zhaoxuya520/reverse-skill", "badge": "2★", "published": "4★"}
+      ],
+      "disposition": "Four branch-only mismatches including #2524; reevaluate the badge projection when Phase II lands through the same human-reviewed infra process, without reopening HOLD-085 or changing any rank."
+    }
+  }
+}

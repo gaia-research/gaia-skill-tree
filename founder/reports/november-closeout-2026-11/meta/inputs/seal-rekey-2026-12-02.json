@@ -1,0 +1,366 @@
+{
+  "base": "3bc5241b1f0a1f0d53cb43f15c0a5a4a2c8c9dcd",
+  "tip": "817f029a804f0d0f9245fc5a4707019b010bc873",
+  "method": "git rev-list --first-parent BASE..TIP; git diff --name-status -M <commit>^1 <commit> -- registry/nodes registry/named; ids read from file content at each side",
+  "firstParentCommits": 51,
+  "currentRecords": 786,
+  "baseDispositionKeys": 801,
+  "unchangedCarried": 747,
+  "changedRecords": 39,
+  "goneKeys": {
+    "named:firecrawl/firecrawl-build-onboarding": [
+      "deleted by PR #2614, merged 2026-12-02T05:55:24Z (002a53c4f)"
+    ],
+    "named:gaiabot/gaia-triage": [
+      "deleted by PR #2602, merged 2026-12-01T11:01:34Z (235d0cc8f)"
+    ],
+    "named:garrytan/gbrain-upgrade": [
+      "deleted by PR #2614, merged 2026-12-02T05:55:24Z (002a53c4f)"
+    ],
+    "named:garrytan/gstack-upgrade": [
+      "deleted by PR #2614, merged 2026-12-02T05:55:24Z (002a53c4f)"
+    ],
+    "named:garrytan/setup-browser-cookies": [
+      "deleted by PR #2614, merged 2026-12-02T05:55:24Z (002a53c4f)"
+    ],
+    "named:garrytan/setup-deploy": [
+      "deleted by PR #2614, merged 2026-12-02T05:55:24Z (002a53c4f)"
+    ],
+    "named:garrytan/setup-gbrain": [
+      "deleted by PR #2614, merged 2026-12-02T05:55:24Z (002a53c4f)"
+    ],
+    "named:garrytan/sync-gbrain": [
+      "deleted by PR #2614, merged 2026-12-02T05:55:24Z (002a53c4f)"
+    ],
+    "named:gsd-build/get-shit-done": [
+      "renamed from named:gsd-build/get-shit-done by PR #2617, merged 2026-12-02T06:31:11Z (5644b1ad7) -> named:open-gsd/get-shit-done"
+    ],
+    "named:gsd-build/gsd-discuss-phase": [
+      "renamed from named:gsd-build/gsd-discuss-phase by PR #2617, merged 2026-12-02T06:31:11Z (5644b1ad7) -> named:open-gsd/gsd-discuss-phase"
+    ],
+    "named:gsd-build/gsd-execute-phase": [
+      "renamed from named:gsd-build/gsd-execute-phase by PR #2617, merged 2026-12-02T06:31:11Z (5644b1ad7) -> named:open-gsd/gsd-execute-phase"
+    ],
+    "named:gsd-build/gsd-plan-phase": [
+      "renamed from named:gsd-build/gsd-plan-phase by PR #2617, merged 2026-12-02T06:31:11Z (5644b1ad7) -> named:open-gsd/gsd-plan-phase"
+    ],
+    "named:gsd-build/gsd-ship": [
+      "renamed from named:gsd-build/gsd-ship by PR #2617, merged 2026-12-02T06:31:11Z (5644b1ad7) -> named:open-gsd/gsd-ship"
+    ],
+    "named:gsd-build/gsd-verify-work": [
+      "renamed from named:gsd-build/gsd-verify-work by PR #2617, merged 2026-12-02T06:31:11Z (5644b1ad7) -> named:open-gsd/gsd-verify-work"
+    ],
+    "named:heygen-com/remotion-to-hyperframes": [
+      "deleted by PR #2614, merged 2026-12-02T05:55:24Z (002a53c4f)"
+    ],
+    "named:laravel/upgrade-laravel-v13": [
+      "deleted by PR #2602, merged 2026-12-01T11:01:34Z (235d0cc8f)"
+    ],
+    "named:majiayu000/edge-model-compression": [
+      "deleted by PR #2602, merged 2026-12-01T11:01:34Z (235d0cc8f)"
+    ],
+    "named:mattpocock/setup-matt-pocock-skills": [
+      "deleted by PR #2614, merged 2026-12-02T05:55:24Z (002a53c4f)"
+    ],
+    "named:mbtiongson1/gaia-integrity": [
+      "deleted by PR #2581, merged 2026-12-01T04:53:22Z (af303bd79)"
+    ],
+    "named:mbtiongson1/gaia-wiki-sync": [
+      "deleted by PR #2581, merged 2026-12-01T04:53:22Z (af303bd79)"
+    ],
+    "named:remotion-dev/remotion-upgrade": [
+      "deleted by PR #2602, merged 2026-12-01T11:01:34Z (235d0cc8f)"
+    ],
+    "named:trailhq/graft": [
+      "renamed from named:trailhq/graft by PR #2615, merged 2026-12-02T06:37:11Z (0bcfde53f) -> named:trailhq/trail-code"
+    ]
+  },
+  "changed": {
+    "named:cis2042/product-design-harness": {
+      "priorKey": "named:cis2042/product-design-harness",
+      "priorDisposition": "proposed-change",
+      "events": [
+        "modified by PR #2581, merged 2026-12-01T04:53:22Z (af303bd79)"
+      ]
+    },
+    "named:firecrawl/firecrawl-skills": {
+      "priorKey": "named:firecrawl/firecrawl-skills",
+      "priorDisposition": "reviewed-no-change",
+      "events": [
+        "modified by PR #2614, merged 2026-12-02T05:55:24Z (002a53c4f)",
+        "modified by PR #2621, merged 2026-12-02T06:06:50Z (7060b1e99)"
+      ]
+    },
+    "named:garrytan/browse": {
+      "priorKey": "named:garrytan/browse",
+      "priorDisposition": "reviewed-no-change",
+      "events": [
+        "modified by PR #2614, merged 2026-12-02T05:55:24Z (002a53c4f)"
+      ]
+    },
+    "named:garrytan/cso": {
+      "priorKey": "named:garrytan/cso",
+      "priorDisposition": "proposed-change",
+      "events": [
+        "modified by PR #2581, merged 2026-12-01T04:53:22Z (af303bd79)"
+      ]
+    },
+    "named:garrytan/gbrain": {
+      "priorKey": "named:garrytan/gbrain",
+      "priorDisposition": "reviewed-no-change",
+      "events": [
+        "modified by PR #2613, merged 2026-12-01T14:34:40Z (2f2ede730)",
+        "modified by PR #2614, merged 2026-12-02T05:55:24Z (002a53c4f)"
+      ]
+    },
+    "named:garrytan/gstack": {
+      "priorKey": "named:garrytan/gstack",
+      "priorDisposition": "reviewed-no-change",
+      "events": [
+        "modified by PR #2614, merged 2026-12-02T05:55:24Z (002a53c4f)"
+      ]
+    },
+    "named:garrytan/land-and-deploy": {
+      "priorKey": "named:garrytan/land-and-deploy",
+      "priorDisposition": "reviewed-no-change",
+      "events": [
+        "modified by PR #2614, merged 2026-12-02T05:55:24Z (002a53c4f)"
+      ]
+    },
+    "named:gooseworks/browser-automation-notte": {
+      "priorKey": "named:gooseworks/browser-automation-notte",
+      "priorDisposition": "proposed-change",
+      "events": [
+        "modified by PR #2571, merged 2026-11-30T07:01:50Z (825118791)"
+      ]
+    },
+    "named:heygen-com/hyperframes": {
+      "priorKey": "named:heygen-com/hyperframes",
+      "priorDisposition": "reviewed-no-change",
+      "events": [
+        "modified by PR #2614, merged 2026-12-02T05:55:24Z (002a53c4f)"
+      ]
+    },
+    "named:huggingface/huggingface-llm-trainer": {
+      "priorKey": "named:huggingface/huggingface-llm-trainer",
+      "priorDisposition": "proposed-change",
+      "events": [
+        "modified by PR #2630, merged 2026-12-02T09:15:39Z (4f4bd90d2)"
+      ]
+    },
+    "named:k-dense-ai/deepchem": {
+      "priorKey": "named:k-dense-ai/deepchem",
+      "priorDisposition": "proposed-change",
+      "events": [
+        "modified by PR #2602, merged 2026-12-01T11:01:34Z (235d0cc8f)"
+      ]
+    },
+    "named:k-dense-ai/pymc": {
+      "priorKey": "named:k-dense-ai/pymc",
+      "priorDisposition": "proposed-change",
+      "events": [
+        "modified by PR #2602, merged 2026-12-01T11:01:34Z (235d0cc8f)"
+      ]
+    },
+    "named:k-dense-ai/pytorch-lightning": {
+      "priorKey": "named:k-dense-ai/pytorch-lightning",
+      "priorDisposition": "proposed-change",
+      "events": [
+        "modified by PR #2602, merged 2026-12-01T11:01:34Z (235d0cc8f)"
+      ]
+    },
+    "named:k-dense-ai/qiskit": {
+      "priorKey": "named:k-dense-ai/qiskit",
+      "priorDisposition": "proposed-change",
+      "events": [
+        "modified by PR #2602, merged 2026-12-01T11:01:34Z (235d0cc8f)"
+      ]
+    },
+    "named:k-dense-ai/scanpy": {
+      "priorKey": "named:k-dense-ai/scanpy",
+      "priorDisposition": "proposed-change",
+      "events": [
+        "modified by PR #2602, merged 2026-12-01T11:01:34Z (235d0cc8f)"
+      ]
+    },
+    "named:k-dense-ai/stable-baselines3": {
+      "priorKey": "named:k-dense-ai/stable-baselines3",
+      "priorDisposition": "proposed-change",
+      "events": [
+        "modified by PR #2602, merged 2026-12-01T11:01:34Z (235d0cc8f)"
+      ]
+    },
+    "named:k-dense-ai/torch-geometric": {
+      "priorKey": "named:k-dense-ai/torch-geometric",
+      "priorDisposition": "proposed-change",
+      "events": [
+        "modified by PR #2602, merged 2026-12-01T11:01:34Z (235d0cc8f)"
+      ]
+    },
+    "named:k-dense-ai/transformers": {
+      "priorKey": "named:k-dense-ai/transformers",
+      "priorDisposition": "proposed-change",
+      "events": [
+        "modified by PR #2602, merged 2026-12-01T11:01:34Z (235d0cc8f)"
+      ]
+    },
+    "named:kishorkukreja/inventory-optimization": {
+      "priorKey": "named:kishorkukreja/inventory-optimization",
+      "priorDisposition": "proposed-change",
+      "events": [
+        "modified by PR #2602, merged 2026-12-01T11:01:34Z (235d0cc8f)"
+      ]
+    },
+    "named:langgenius/frontend-code-review": {
+      "priorKey": "named:langgenius/frontend-code-review",
+      "priorDisposition": "proposed-change",
+      "events": [
+        "modified by PR #2570, merged 2026-11-30T06:08:51Z (bb152547d)"
+      ]
+    },
+    "named:mattpocock/ask-matt": {
+      "priorKey": "named:mattpocock/ask-matt",
+      "priorDisposition": "reviewed-no-change",
+      "events": [
+        "modified by PR #2580, merged 2026-11-30T09:21:39Z (dfcc9ce74)",
+        "modified by PR #2607, merged 2026-12-01T12:05:36Z (c38395ccd)"
+      ]
+    },
+    "named:mattpocock/codebase-design": {
+      "priorKey": "named:mattpocock/codebase-design",
+      "priorDisposition": "reviewed-no-change",
+      "events": [
+        "modified by PR #2580, merged 2026-11-30T09:21:39Z (dfcc9ce74)",
+        "modified by PR #2607, merged 2026-12-01T12:05:36Z (c38395ccd)"
+      ]
+    },
+    "named:mattpocock/diagnosing-bugs": {
+      "priorKey": "named:mattpocock/diagnosing-bugs",
+      "priorDisposition": "reviewed-no-change",
+      "events": [
+        "modified by PR #2580, merged 2026-11-30T09:21:39Z (dfcc9ce74)",
+        "modified by PR #2607, merged 2026-12-01T12:05:36Z (c38395ccd)"
+      ]
+    },
+    "named:mattpocock/domain-modeling": {
+      "priorKey": "named:mattpocock/domain-modeling",
+      "priorDisposition": "reviewed-no-change",
+      "events": [
+        "modified by PR #2580, merged 2026-11-30T09:21:39Z (dfcc9ce74)",
+        "modified by PR #2607, merged 2026-12-01T12:05:36Z (c38395ccd)"
+      ]
+    },
+    "named:mattpocock/engineering": {
+      "priorKey": "named:mattpocock/engineering",
+      "priorDisposition": "proposed-change",
+      "events": [
+        "modified by PR #2580, merged 2026-11-30T09:21:39Z (dfcc9ce74)",
+        "modified by PR #2602, merged 2026-12-01T11:01:34Z (235d0cc8f)",
+        "modified by PR #2614, merged 2026-12-02T05:55:24Z (002a53c4f)"
+      ]
+    },
+    "named:mattpocock/implement": {
+      "priorKey": "named:mattpocock/implement",
+      "priorDisposition": "reviewed-no-change",
+      "events": [
+        "modified by PR #2580, merged 2026-11-30T09:21:39Z (dfcc9ce74)",
+        "modified by PR #2607, merged 2026-12-01T12:05:36Z (c38395ccd)"
+      ]
+    },
+    "named:mattpocock/resolving-merge-conflicts": {
+      "priorKey": "named:mattpocock/resolving-merge-conflicts",
+      "priorDisposition": "proposed-change",
+      "events": [
+        "modified by PR #2581, merged 2026-12-01T04:53:22Z (af303bd79)"
+      ]
+    },
+    "named:mattpocock/skills": {
+      "priorKey": "named:mattpocock/skills",
+      "priorDisposition": "reviewed-no-change",
+      "events": [
+        "modified by PR #2580, merged 2026-11-30T09:21:39Z (dfcc9ce74)",
+        "modified by PR #2614, merged 2026-12-02T05:55:24Z (002a53c4f)"
+      ]
+    },
+    "named:mattpocock/tdd": {
+      "priorKey": "named:mattpocock/tdd",
+      "priorDisposition": "reviewed-no-change",
+      "events": [
+        "modified by PR #2580, merged 2026-11-30T09:21:39Z (dfcc9ce74)",
+        "modified by PR #2607, merged 2026-12-01T12:05:36Z (c38395ccd)"
+      ]
+    },
+    "named:open-gsd/get-shit-done": {
+      "priorKey": "named:gsd-build/get-shit-done",
+      "priorDisposition": "proposed-change",
+      "events": [
+        "renamed from named:gsd-build/get-shit-done by PR #2617, merged 2026-12-02T06:31:11Z (5644b1ad7)"
+      ]
+    },
+    "named:open-gsd/gsd-discuss-phase": {
+      "priorKey": "named:gsd-build/gsd-discuss-phase",
+      "priorDisposition": "reviewed-no-change",
+      "events": [
+        "renamed from named:gsd-build/gsd-discuss-phase by PR #2617, merged 2026-12-02T06:31:11Z (5644b1ad7)"
+      ]
+    },
+    "named:open-gsd/gsd-execute-phase": {
+      "priorKey": "named:gsd-build/gsd-execute-phase",
+      "priorDisposition": "reviewed-no-change",
+      "events": [
+        "renamed from named:gsd-build/gsd-execute-phase by PR #2617, merged 2026-12-02T06:31:11Z (5644b1ad7)"
+      ]
+    },
+    "named:open-gsd/gsd-plan-phase": {
+      "priorKey": "named:gsd-build/gsd-plan-phase",
+      "priorDisposition": "reviewed-no-change",
+      "events": [
+        "renamed from named:gsd-build/gsd-plan-phase by PR #2617, merged 2026-12-02T06:31:11Z (5644b1ad7)"
+      ]
+    },
+    "named:open-gsd/gsd-ship": {
+      "priorKey": "named:gsd-build/gsd-ship",
+      "priorDisposition": "reviewed-no-change",
+      "events": [
+        "renamed from named:gsd-build/gsd-ship by PR #2617, merged 2026-12-02T06:31:11Z (5644b1ad7)"
+      ]
+    },
+    "named:open-gsd/gsd-verify-work": {
+      "priorKey": "named:gsd-build/gsd-verify-work",
+      "priorDisposition": "reviewed-no-change",
+      "events": [
+        "renamed from named:gsd-build/gsd-verify-work by PR #2617, merged 2026-12-02T06:31:11Z (5644b1ad7)"
+      ]
+    },
+    "named:remotion-dev/remotion-best-practices": {
+      "priorKey": "named:remotion-dev/remotion-best-practices",
+      "priorDisposition": "reviewed-no-change",
+      "events": [
+        "modified by PR #2602, merged 2026-12-01T11:01:34Z (235d0cc8f)"
+      ]
+    },
+    "named:trailhq/trail-code": {
+      "priorKey": "named:trailhq/graft",
+      "priorDisposition": "proposed-change",
+      "events": [
+        "modified by PR #2607, merged 2026-12-01T12:05:36Z (c38395ccd)",
+        "renamed from named:trailhq/graft by PR #2615, merged 2026-12-02T06:37:11Z (0bcfde53f)"
+      ]
+    },
+    "named:xquik-dev/hermes-tweet": {
+      "priorKey": "named:xquik-dev/hermes-tweet",
+      "priorDisposition": "proposed-change",
+      "events": [
+        "modified by PR #2569, merged 2026-12-01T05:30:17Z (1732a1f9b)",
+        "modified by PR #2607, merged 2026-12-01T12:05:36Z (c38395ccd)"
+      ]
+    },
+    "named:yylo-dev/plan-ledger-tasks-yylo": {
+      "priorKey": "named:yylo-dev/plan-ledger-tasks-yylo",
+      "priorDisposition": "proposed-change",
+      "events": [
+        "modified by PR #2582, merged 2026-12-01T06:08:23Z (4aea889c8)"
+      ]
+    }
+  }
+}

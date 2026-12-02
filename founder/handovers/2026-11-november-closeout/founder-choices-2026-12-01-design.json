@@ -1,0 +1,10 @@
+{
+  "pr2604": {
+    "choice": "approve",
+    "note": ""
+  },
+  "pr2605": {
+    "choice": "approve",
+    "note": "double-check why garrytan is not origin here. Set as origin if truly origin, otherwise keep."
+  }
+}

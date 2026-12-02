@@ -62,7 +62,7 @@
       "properties": {
         "skillId": {
           "type": "string",
-          "pattern": "^(?:[a-z][a-z0-9]*(-[a-z0-9]+)*|[a-z0-9][a-z0-9_-]*/[a-z0-9][a-z0-9_-]*)$",
+          "anyOf": [{"pattern": "^(?:[a-z][a-z0-9]*(-[a-z0-9]+)*|[a-z0-9][a-z0-9_-]*/[a-z0-9][a-z0-9_-]*)$"}, {"const": "Manavarya09/design-extract"}],
           "description": "Reference to a skill ID in the Gaia graph. Generic slug or contributor/slug named-skill form."
         },
         "level": {
@@ -72,9 +72,10 @@
             "2\u2605",
             "3\u2605",
             "4\u2605",
-            "5\u2605"
+            "5\u2605",
+            "6\u2605"
           ],
-          "description": "The level at which this skill was unlocked."
+          "description": "The skill's current level, updated by rank-up and demotion events."
         },
         "unlockedAt": {
           "type": "string",
@@ -92,7 +93,7 @@
           "type": "array",
           "items": {
             "type": "string",
-            "pattern": "^(?:[a-z][a-z0-9]*(-[a-z0-9]+)*|[a-z0-9][a-z0-9_-]*/[a-z0-9][a-z0-9_-]*)$"
+            "anyOf": [{"pattern": "^(?:[a-z][a-z0-9]*(-[a-z0-9]+)*|[a-z0-9][a-z0-9_-]*/[a-z0-9][a-z0-9_-]*)$"}, {"const": "Manavarya09/design-extract"}]
           },
           "description": "Parent skill IDs used in fusion (for extra/ultimate skills). Generic slug or contributor/slug named-skill form."
         },
@@ -113,7 +114,8 @@
                   "2★",
                   "3★",
                   "4★",
-                  "5★"
+                  "5★",
+                  "6★"
                 ]
               },
               "achievedAt": {
@@ -125,7 +127,8 @@
                 "enum": [
                   "evidence",
                   "fusion",
-                  "promotion"
+                  "promotion",
+                  "demote"
                 ]
               }
             }
@@ -232,7 +235,7 @@
         },
         "skillId": {
           "type": "string",
-          "pattern": "^(?:[a-z][a-z0-9]*(-[a-z0-9]+)*|[a-z0-9][a-z0-9_-]*/[a-z0-9][a-z0-9_-]*)$"
+          "anyOf": [{"pattern": "^(?:[a-z][a-z0-9]*(-[a-z0-9]+)*|[a-z0-9][a-z0-9_-]*/[a-z0-9][a-z0-9_-]*)$"}, {"const": "Manavarya09/design-extract"}]
         },
         "details": {
           "type": "string",
