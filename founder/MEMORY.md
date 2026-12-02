@@ -36,12 +36,12 @@ Covers everything since the previous snapshot (2026-11-26, Phase I paused). Noth
 | Origin rule (HOLD-086) | ✅ Named 2★ or above only; families with a holder 244 to 195 on `main`'s basis; 34 buckets have no Origin |
 | Support pieces (HOLD-047) | ✅ 9 migrated to `registry/support/`; `supportSkill` mark retired (#2619) |
 | Champion | ✅ Retired (#2597) |
-| Renames and lineage (HOLD-037, 049) | ✅ Six to `open-gsd`, one to `trail-code`; 64 aliases in the named index; installer does not read aliases |
+| Renames and lineage (HOLD-037, 049) | ✅ Six to `open-gsd`, one to `trail-code`; 69 aliases in the named index; `gaia skills install` follows them (#2640, #2642) |
 | Live-usage gate | ✅ #2612 (`gaia dev calibrate` refuses a 4★+ raise without it) |
 | Post-seal changes | ✅ Only #2634 (seal), #2637 (main's #2589 Arbor pair), #2638 (lint baseline); no registry source or sealed figure changed. Record: `POST-SEAL-ADDENDUM-2026-12-02.md` |
 | Final code review | <<LEAD: final review verdict and ledger path>> |
-| Release | ⏳ 10.0.0 proposed; not approved, not merged |
-| November Meta report | ⏳ Prepared for preview only; not published |
+| Release | ✅ 10.0.0 approved; merge pre-stamped by the founder 2026-12-02 once Phases A to C finish |
+| November Meta report | ✅ Approved and published on the integration branch (#2639, #2643); live after the merge |
 | Founder records | ✅ Close-out record, archive marker, this snapshot, cost entry, reference fixes drafted for the integration branch |
 | Held items | ⏳ 20, untouched by design |
 
@@ -73,7 +73,7 @@ Covers everything since the previous snapshot (2026-11-26, Phase I paused). Noth
 | Archive index marker | `founder/handovers/archive/README.md`, "EPIC 2527 (November 2026 Closeout)" |
 | Proof of work, sealed ledger, dispositions for the 92 decisions | `founder/reports/november-closeout-2026-11/` |
 | Post-seal addendum | `founder/reports/november-closeout-2026-11/POST-SEAL-ADDENDUM-2026-12-02.md` |
-| Cost report and ledger entry | <<LEAD: cost report path>>; top of `founder/handovers/archive/COST.md` (`founder/COST.md` no longer exists) |
+| Cost report and ledger entry | `founder/reports/november-closeout-2026-11/cost/COST-REPORT.md`; top of `founder/handovers/archive/COST.md` (`founder/COST.md` no longer exists) |
 | Site failover method (Cloudflare standby Worker kept) | `founder/SITE_FAILOVER_RUNBOOK.md` |
 | Rules | `META.md` 2.4, 4.1, 6.1; `CONTEXT.md` "Support Skill" |
 
@@ -99,7 +99,7 @@ Covers everything since the previous snapshot (2026-11-26, Phase I paused). Noth
 - Whether to formalise the token-spend-logging directive (today only `founder/CLAUDE.md` line 18 plus precedent).
 
 ### Token cost (this session)
-<<LEAD: cost summary>>
+Campaign-core: **1,039.20 USD public-rate API equivalent, not a bill (billed spend unknown)**, at the 2026-12-02T13:38:35Z snapshot: pre-merge 908.01 USD; final integration and review 131.18 USD (a floor, the session was still running). Post-merge closeout is added after the merge. Across every call in the window and every class, 3,665.37 USD is counted, plus about 133.5 USD of known uncounted adjacent and unrelated logs. Self-check 36 of 36; two independent verification rounds.
 
 ## State Snapshot (2026-11-26, November 2026 Closeout — Phase I PAUSED by founder)
 

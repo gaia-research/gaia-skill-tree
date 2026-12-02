@@ -113,11 +113,11 @@ Console: no errors or warnings on the dossier page. The interpretation link targ
 - **The 20 holds are unchanged and still held.** Nothing in #2634, #2637 or #2638 touches them: DEF-3; HOLD-039, 042, 045 and 069 to 077 (twelve L4 reviews); HOLD-066; HOLD-068; HOLD-078, 080, 081; HOLD-083; HOLD-084. The ledger records all 20 as `held`, `autoApplied: false`, `canonicalPenaltyApplied: false`. Each is described in `EPIC2527_CLOSEOUT_2026-12-02.md` (in `founder/handovers/archive/`).
 - **The two contested challengers** (`garrytan/gbrain` and `addy-osmani`, stage `candidate-lead`, disposition `contested-no-penalty`, `canonicalPenaltyApplied: false`, `verified: false`) still carry no penalty. They are Steward upstream-shift leads, not admitted Trust Challenges.
 - **#1957 is open and not executed.** The founder's 2026-12-02 answer keeps rule A1 and closes it through the issue-hygiene playbook; that route cannot run because `issueHygiene.writesEnabled` is false in `founder/steward/POLICY.yaml` and #1957 is Class B. Closing it is a founder action.
-- **Release.** PR #2556 is not merged. The merge, the version and the release are the founder's decision.
+- **Release.** On 2026-12-02 the founder approved the design gate and pre-stamped the merge of PR #2556 once the closeout phases finish; the release is the major 10.0.0 ruled on 2026-11-28. The fixes that landed after the seal on review findings (#2639 to #2643) touch no sealed figure: no registry source record changes, and the alias map grows from 64 to 69 entries because every earlier id change is now published.
 
 ## 8. Release cross-reference
 
-<<LEAD: release version, release PR, merge commit SHA, and where the `gaia-release` and `gaia-post` outputs are recorded>>
+Version 10.0.0. The merge commit, the release PR, the tag, PyPI and the production checks are recorded after the merge in the Phase D section of `founder/handovers/archive/EPIC2527_CLOSEOUT_2026-12-02.md`. The Meta report was published through `scripts/add_post.py report` (#2639).
 
 ## Sources
 

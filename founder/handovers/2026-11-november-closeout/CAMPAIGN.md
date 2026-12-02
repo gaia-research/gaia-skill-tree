@@ -1440,7 +1440,7 @@ Appended on 2026-12-02. This section replaces the three RESUME blocks above as t
 - **After the seal:** exactly three first-parent merges, #2634 (the seal), #2637 (main's #2589, the Arbor pair `t3dotgg/sol-loop` x `hikari9/auto-office`) and #2638 (one stale lint baseline entry). No registry source or sealed figure changed. Record: `founder/reports/november-closeout-2026-11/POST-SEAL-ADDENDUM-2026-12-02.md`.
 - **Final code review:** <<LEAD: final review verdict and ledger path>>
 - **Release (proposal, not decided):** 10.0.0, a major, from 9.5.1. The CLI surface is additive; the major comes from breaks in public data and URLs (22 named ids leave the public named index, Origin semantics change, support skills stop being Named Skills). The merge-commit message that makes the classifier cut a major is in the close-out record. A default GitHub merge message would cut a patch (9.5.2) on the Canary channel and only update the stale PR #2554.
-- **Cost:** <<LEAD: cost summary and report path>>
+- **Cost:** Campaign-core: **1,039.20 USD public-rate API equivalent, not a bill (billed spend unknown)**, at the 2026-12-02T13:38:35Z snapshot: pre-merge 908.01 USD; final integration and review 131.18 USD (a floor, the session was still running). Post-merge closeout is added after the merge. Across every call in the window and every class, 3,665.37 USD is counted, plus about 133.5 USD of known uncounted adjacent and unrelated logs. Self-check 36 of 36; two independent verification rounds. Report: `../../reports/november-closeout-2026-11/cost/COST-REPORT.md`.
 - **Founder records written:** close-out record, archive index marker, memory snapshot, cost ledger entry, reference reconciliation (below).
 
 ### What waits on the founder
@@ -1470,12 +1470,12 @@ Keep `main` frozen until the v10.0.0 release PR is merged. Then: confirm the mer
 | Sealed ledger, checkpoint, report | `founder/reports/november-closeout-2026-11/meta/closeout-ledger.json`, `checkpoint.json`, `closeout-report.md` (not edited) |
 | Dispositions for the 92 decisions | `founder/reports/november-closeout-2026-11/meta/founder-decisions-2026-11-30-dispositions.json` |
 | Post-seal addendum | `founder/reports/november-closeout-2026-11/POST-SEAL-ADDENDUM-2026-12-02.md` |
-| Cost report | <<LEAD: cost report path>> (campaign totals), and the summary entry at the top of `founder/handovers/archive/COST.md` |
+| Cost report | `founder/reports/november-closeout-2026-11/cost/COST-REPORT.md` (campaign totals), and the summary entry at the top of `founder/handovers/archive/COST.md` |
 | Memory snapshot | `founder/MEMORY.md`, the 2026-12-02 State Snapshot at the top |
 | Support-piece plan and records | `founder/reports/november-closeout-2026-11/meta/support-unranked/` |
 | Website evidence | `founder/reports/november-closeout-2026-11/phase-1-website/` |
 | Site failover method (kept as a standby) | `founder/SITE_FAILOVER_RUNBOOK.md` |
-| November Meta report (preview only, not published) | <<LEAD: report source path and publication state>> |
+| November Meta report | `docs/meta/2026-11-NOVEMBER-CLOSEOUT.md`, published with `scripts/add_post.py report` after the founder approved the design gate on 2026-12-02 (#2639; JSON-LD and the alias count corrected in #2643). Page: `docs/meta/reports/2026-12-02-november-2026-every-record-re-read-origin-earned-at-2-support-skills-unranked.html`, live on the site once #2556 reaches `main`. |
 | Changelog | `CHANGELOG.md`, entry `[10.0.0]`, written as a proposal on the integration branch; its date and version stay provisional until the release is approved |
 
 ## Founder message 2026-12-02 ~22:05 PST — design gate approved, merge pre-stamped (verbatim)
