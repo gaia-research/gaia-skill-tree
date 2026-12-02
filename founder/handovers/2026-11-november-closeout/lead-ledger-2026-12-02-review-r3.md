@@ -68,3 +68,12 @@ The Lead accepts the S1 trade-off: support pieces do a full shallow checkout ins
   - The renames agent continues under the founder's config-copy authorization.
   - The support-migration agent: plan step 4 covers the 9 moves plus removing `remotion-upgrade`; steps 6 and 7 retire the `supportSkill` mark and close HOLD-047.
   - Step 5 (badges) stays with the Lead and is founder-gated.
+
+## Disk, session cut, and #2614 (2026-12-02)
+
+- **Disk full** (130 MB free). The Lead removed 7 of its own merged, fully pushed worktrees: claude-rename, -lineage, -usage, -docslink, -support, -gbrain and -follow. That brought free space to 2.4 GB. `claude-regen` was kept because it has 71 uncommitted changes. Free space later stood at 12 GB.
+- **Session cut.** Both agents were resumed. The Graft agent discards the possibly truncated output of its interrupted docs build and rebuilds it from `78e100d60`.
+- **#2614 (step 4): 3 of 9 records migrated** (gbrain-upgrade, remotion-to-hyperframes, firecrawl-build-onboarding). `remotion-upgrade` was already removed in #2602.
+  - Six were refused: five gstack pieces and setup-matt-pocock-skills. They are still listed in `unlockedSkills` in `skill-trees/garrytan` and `skill-trees/mattpocock`, and the CLI only offers a hand-edit workaround.
+  - **Lead decision:** this is a CLI gap the sprint created, so it is fixed this sprint with no follow-up issue. `support migrate` will remove the unlocked entry and log a `demote` timeline event inside its transaction, refusing when the record is frozen (branch `cli/dec02-support-migrate-unlocked`). Then the 6 migrations are rerun on #2614.
+  - HOLD-047 closes only once all 9 records have moved.
