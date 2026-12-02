@@ -178,11 +178,17 @@ def injectStructuredData(pages: list[Path]) -> list[str]:
     )
     injector = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(injector)
-    injector.DOCS_DIR = ROOT / "docs"
+    docs = (ROOT / "docs").resolve()
+    injector.DOCS_DIR = docs
     changed = []
     for page in pages:
-        if page.is_file() and injector.inject_file(page, check=False):
-            changed.append(page.relative_to(ROOT).as_posix())
+        resolved = page.resolve()
+        if page.is_symlink() or not resolved.is_relative_to(docs) or not resolved.is_file():
+            if page.exists() or page.is_symlink():
+                print(f"  [warn] JSON-LD skipped for {page}: not a regular file under docs/", file=sys.stderr)
+            continue
+        if injector.inject_file(resolved, check=False):
+            changed.append(resolved.relative_to(docs.parent).as_posix())
     print(
         f"  [ok] JSON-LD refreshed on {len(changed)} page(s)"
         + (f": {', '.join(changed)}" if changed else " (already current)")

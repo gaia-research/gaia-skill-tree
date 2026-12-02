@@ -1242,3 +1242,19 @@ def test_main_report_gets_json_ld(tmp_path, monkeypatch):
     page = docs / "meta" / "reports" / "2026-12-02-closeout.html"
     assert page.exists()
     assert 'data-injector="gaia-json-ld"' in page.read_text(encoding="utf-8")
+
+
+def test_inject_structured_data_stays_inside_docs(tmp_path, monkeypatch, capsys):
+    module = _load_add_post()
+    docs = _isolatedMain(module, tmp_path, monkeypatch, ["report", "x", "y"])
+    outside = tmp_path / "outside.html"
+    outside.write_text("<html><head></head><body></body></html>\n", encoding="utf-8")
+    link = docs / "meta" / "linked.html"
+    link.parent.mkdir(parents=True)
+    link.symlink_to(outside)
+
+    changed = module.injectStructuredData([docs / ".." / "outside.html", link])
+
+    assert changed == []
+    assert "gaia-json-ld" not in outside.read_text(encoding="utf-8")
+    assert capsys.readouterr().err.count("JSON-LD skipped") == 2
