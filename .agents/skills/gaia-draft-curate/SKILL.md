@@ -131,7 +131,7 @@ To assist batch classification without altering intake state, an operator may op
 python scripts/jev_advisory.py --mode mapping --input registry-for-review/skill-batches/<batch>.json
 ```
 
-The runner provides non-authoritative candidate alignment hints and falls back to `worker-luna` when uncertain, offline, or budget-limited. All batch decisions remain human-confirmed.
+The runner provides non-authoritative candidate alignment hints and falls back to `worker-luna` when uncertain, offline, or past its per-run call ceiling. All batch decisions remain human-confirmed.
 
 ## Final report
 

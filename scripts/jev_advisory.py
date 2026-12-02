@@ -5,7 +5,13 @@ Usage:
   python scripts/jev_advisory.py --mode {mapping,issues,upstream,evidence,meta,steward} \\
       --input file.json [--output generated-output/jev/report.json] \\
       [--live] [--init-budget] [--state-dir .gaia/jev] \\
-      [--max-calls 20] [--monthly-limit-usd 0.5] [--collect-repo] [--offset 0]
+      [--max-calls 20] [--collect-repo] [--offset 0]
+
+The switch is --live: with it the runner uses Jev; without it (the default)
+every item takes the normal fallback route. Jev being unavailable (no
+TYPESAFE_API_KEY, network or HTTP failure, invalid answer, low confidence, or
+the per-run --max-calls ceiling) also takes the fallback route. There is no
+monthly dollar cap (founder ruling 2026-11-30, DEF-3).
 """
 
 from __future__ import annotations
@@ -59,31 +65,31 @@ def main(argv: list[str] | None = None, client: Any = None) -> int:
         "--live",
         action="store_true",
         default=False,
-        help="Enable live network calls (requires TYPESAFE_API_KEY and initialized budget)",
+        help=(
+            "Use Jev (live calls; needs TYPESAFE_API_KEY). Off by default: without it, "
+            "or whenever Jev is unavailable, every item takes the normal fallback route"
+        ),
     )
     parser.add_argument(
         "--init-budget",
         action="store_true",
         default=False,
-        help="Explicitly initialize the current UTC-month entry in the local budget ledger",
+        help=(
+            "Pre-create the current UTC-month entry in the local usage ledger "
+            "(optional; live calls create it automatically)"
+        ),
     )
     parser.add_argument(
         "--state-dir",
         type=str,
         default=".gaia/jev",
-        help="State directory for ledger and cache (default: .gaia/jev)",
+        help="State directory for usage ledger and cache (default: .gaia/jev)",
     )
     parser.add_argument(
         "--max-calls",
         type=int,
         default=20,
-        help="Maximum HTTP calls permitted in this process (0..20, default: 20)",
-    )
-    parser.add_argument(
-        "--monthly-limit-usd",
-        type=float,
-        default=0.5,
-        help="Monthly limit in USD (0..5, default: 0.5)",
+        help="Per-run call ceiling: maximum HTTP calls in this process (0..20, default: 20)",
     )
     parser.add_argument(
         "--collect-repo",
@@ -100,7 +106,7 @@ def main(argv: list[str] | None = None, client: Any = None) -> int:
 
     args = parser.parse_args(argv)
 
-    # 1. State and path validation must happen BEFORE budget initialization or writes
+    # 1. State and path validation must happen BEFORE ledger initialization or writes
     try:
         validate_paths(
             input_path=args.input,
@@ -119,19 +125,18 @@ def main(argv: list[str] | None = None, client: Any = None) -> int:
                 args.state_dir,
                 live=args.live,
                 maxCalls=args.max_calls,
-                monthlyLimitUsd=args.monthly_limit_usd,
             )
         except Exception as err:
             sys.stderr.write(f"Client initialization error: {err}\n")
             return 1
 
-    # 3. Budget initialization if requested
+    # 3. Optional usage-ledger initialization (live calls also create the entry)
     if args.init_budget:
         try:
             budget_info = client.initializeBudget()
-            print(f"Jev budget initialized: {budget_info}")
+            print(f"Jev usage ledger initialized: {budget_info}")
         except Exception as err:
-            sys.stderr.write(f"Budget initialization error: {err}\n")
+            sys.stderr.write(f"Usage ledger initialization error: {err}\n")
             return 1
         if not args.input and not args.collect_repo:
             return 0

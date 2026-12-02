@@ -13,7 +13,6 @@ import pytest
 from gaia_cli.jev import (
     DEFAULT_ENDPOINT,
     DEFAULT_MAX_CALLS,
-    DEFAULT_MONTHLY_LIMIT_USD,
     MAX_INPUT_TOKENS,
     MAX_QUESTIONS,
     MAX_REQUEST_BYTES,
@@ -74,7 +73,6 @@ def test_init_defaults(tmp_path: Path):
     assert client.state_dir == tmp_path
     assert client.live is False
     assert client.maxCalls == DEFAULT_MAX_CALLS
-    assert client.monthlyLimitUsd == DEFAULT_MONTHLY_LIMIT_USD
     assert client.transport is None
 
 
@@ -83,11 +81,9 @@ def test_init_custom_valid(tmp_path: Path):
         tmp_path,
         live=True,
         maxCalls=5,
-        monthlyLimitUsd=0.06,
     )
     assert client.live is True
     assert client.maxCalls == 5
-    assert client.monthlyLimitUsd == 0.06
 
 
 def test_init_invalid_state_dir():
@@ -114,21 +110,13 @@ def test_init_invalid_max_calls(tmp_path: Path):
         JevClient(tmp_path, maxCalls=True)  # type: ignore
 
 
-def test_init_invalid_monthly_limit(tmp_path: Path):
-    with pytest.raises(ValueError, match="monthlyLimitUsd must be a finite number between 0.0 and 5.0"):
-        JevClient(tmp_path, monthlyLimitUsd=-0.01)
-
-    with pytest.raises(ValueError, match="monthlyLimitUsd must be a finite number between 0.0 and 5.0"):
-        JevClient(tmp_path, monthlyLimitUsd=5.01)
-
-    with pytest.raises(ValueError, match="monthlyLimitUsd must be a finite number between 0.0 and 5.0"):
-        JevClient(tmp_path, monthlyLimitUsd=float("inf"))
-
-    with pytest.raises(ValueError, match="monthlyLimitUsd must be a finite number between 0.0 and 5.0"):
-        JevClient(tmp_path, monthlyLimitUsd=float("nan"))
-
-    with pytest.raises(ValueError, match="monthlyLimitUsd must be a finite number between 0.0 and 5.0"):
-        JevClient(tmp_path, monthlyLimitUsd=True)  # type: ignore
+def test_monthly_dollar_limit_parameter_is_gone(tmp_path: Path):
+    # DEF-3 (founder ruling 2026-11-30): "use jev or dont". The client has no
+    # monthly dollar envelope, so the old parameter is rejected outright rather
+    # than silently ignored.
+    with pytest.raises(TypeError):
+        JevClient(tmp_path, live=True, monthlyLimitUsd=5.0)  # type: ignore[call-arg]
+    assert not hasattr(JevClient(tmp_path), "monthlyLimitUsd")
 
 
 def test_init_invalid_transport(tmp_path: Path):
@@ -253,33 +241,178 @@ def test_evaluate_missing_api_key_fallback(tmp_path: Path, sample_question: dict
 
 
 # =========================================================================
-# 4. Budget Gates and Failsafe Behavior
+# 4. The switch, usage ledger and call ceiling (no monthly dollar cap)
 # =========================================================================
 
-def test_evaluate_uninitialized_budget_fails_closed(tmp_path: Path, sample_question: dict, monkeypatch):
+def test_switch_off_never_calls_transport_even_with_key(
+    tmp_path: Path, sample_question: dict, sample_response_payload: dict, monkeypatch
+):
+    """The switch alone decides: live=False is the normal route, whatever else is set up."""
     monkeypatch.setenv("TYPESAFE_API_KEY", "test-key-mock")
-    client = JevClient(tmp_path, live=True)
-    # budget.json not initialized
+    calls = []
+
+    def transport(url, headers, body, timeout):
+        calls.append(url)
+        return 200, json.dumps(sample_response_payload).encode("utf-8")
+
+    client = JevClient(tmp_path, live=False, transport=transport)
+    client.initializeBudget()
+    result = client.evaluate("state", sample_question)
+
+    assert result["status"] == "fallback"
+    assert result["reason"] == "dry_run"
+    assert result["fallback"]["agent"] == "worker-luna"
+    assert calls == []
+    persisted = json.loads((tmp_path / "budget.json").read_text(encoding="utf-8"))
+    assert persisted[_current_utc_month()]["attempts"] == 0
+
+
+def test_switch_on_needs_no_init_step(
+    tmp_path: Path, sample_question: dict, sample_response_payload: dict, monkeypatch
+):
+    """live=True plus a key is enough: the usage ledger entry is created on first use."""
+    monkeypatch.setenv("TYPESAFE_API_KEY", "test-key-mock")
+
+    def transport(url, headers, body, timeout):
+        return 200, json.dumps(sample_response_payload).encode("utf-8")
+
+    state_dir = tmp_path / "fresh"
+    client = JevClient(state_dir, live=True, transport=transport)
+    # No initializeBudget() call and no budget.json on disk.
+    assert not (state_dir / "budget.json").exists()
 
     result = client.evaluate("state", sample_question)
-    assert result["status"] == "fallback"
-    assert result["reason"] == "budget_uninitialized"
-    assert result["reservedUsd"] == 0.0
+    assert result["status"] == "advisory"
+    assert result["reason"] == "ok"
+
+    persisted = json.loads((state_dir / "budget.json").read_text(encoding="utf-8"))
+    entry = persisted[_current_utc_month()]
+    assert entry["attempts"] == 1
+    assert entry["successes"] == 1
+    assert entry["reserved_usd"] == RESERVATION_AMOUNT_USD
 
 
-def test_evaluate_missing_current_month_in_budget_fails_closed(tmp_path: Path, sample_question: dict, monkeypatch):
+def test_switch_on_adds_current_month_and_keeps_history(
+    tmp_path: Path, sample_question: dict, sample_response_payload: dict, monkeypatch
+):
     monkeypatch.setenv("TYPESAFE_API_KEY", "test-key-mock")
-    budget_file = tmp_path / "budget.json"
-    budget_file.write_text(
-        json.dumps({"2020-01": {"reserved_usd": 0.0, "spent_usd": 0.0, "attempts": 0, "successes": 0}}),
-        encoding="utf-8",
-    )
+    old_entry = {"reserved_usd": 0.0, "spent_usd": 0.0, "attempts": 0, "successes": 0}
+    (tmp_path / "budget.json").write_text(json.dumps({"2020-01": old_entry}), encoding="utf-8")
 
-    client = JevClient(tmp_path, live=True)
+    def transport(url, headers, body, timeout):
+        return 200, json.dumps(sample_response_payload).encode("utf-8")
+
+    client = JevClient(tmp_path, live=True, transport=transport)
+    result = client.evaluate("state", sample_question)
+    assert result["status"] == "advisory"
+
+    persisted = json.loads((tmp_path / "budget.json").read_text(encoding="utf-8"))
+    assert persisted["2020-01"] == old_entry
+    assert persisted[_current_utc_month()]["attempts"] == 1
+
+
+def test_no_monthly_dollar_cap(
+    tmp_path: Path, sample_question: dict, sample_response_payload: dict, monkeypatch
+):
+    """However much the usage ledger records, a live call still goes through (DEF-3)."""
+    monkeypatch.setenv("TYPESAFE_API_KEY", "test-key-mock")
+    month_key = _current_utc_month()
+    heavy = {"reserved_usd": 1000.0, "spent_usd": 10.0, "attempts": 100000, "successes": 100000}
+    (tmp_path / "budget.json").write_text(json.dumps({month_key: heavy}), encoding="utf-8")
+    calls = []
+
+    def transport(url, headers, body, timeout):
+        calls.append(url)
+        return 200, json.dumps(sample_response_payload).encode("utf-8")
+
+    client = JevClient(tmp_path, live=True, transport=transport)
+    result = client.evaluate("state", sample_question)
+
+    assert result["status"] == "advisory"
+    assert result["reason"] == "ok"
+    assert len(calls) == 1
+    persisted = json.loads((tmp_path / "budget.json").read_text(encoding="utf-8"))
+    assert persisted[month_key]["attempts"] == 100001
+    assert persisted[month_key]["reserved_usd"] == round(1000.0 + RESERVATION_AMOUNT_USD, 6)
+
+
+def test_switch_on_but_jev_fails_takes_fallback_route(tmp_path: Path, sample_question: dict, monkeypatch):
+    """Jev failing is the same as Jev off for the caller: a worker-luna fallback packet."""
+    monkeypatch.setenv("TYPESAFE_API_KEY", "test-key-mock")
+
+    def transport(url, headers, body, timeout):
+        return 503, b"unavailable"
+
+    client = JevClient(tmp_path, live=True, transport=transport)
     result = client.evaluate("state", sample_question)
     assert result["status"] == "fallback"
-    assert result["reason"] == "budget_uninitialized"
+    assert result["reason"] == "http_503"
+    assert result["answers"] == {}
+    assert result["fallback"]["agent"] == "worker-luna"
+
+
+def test_call_ceiling_checked_before_ledger_write(tmp_path: Path, sample_question: dict, monkeypatch):
+    """The per-run call ceiling (runaway guard) stops the call before any ledger write."""
+    monkeypatch.setenv("TYPESAFE_API_KEY", "test-key-mock")
+    calls = []
+
+    def transport(url, headers, body, timeout):
+        calls.append(url)
+        return 500, b""
+
+    state_dir = tmp_path / "ceiling"
+    client = JevClient(state_dir, live=True, maxCalls=0, transport=transport)
+    result = client.evaluate("state", sample_question)
+    assert result["status"] == "fallback"
+    assert result["reason"] == "max_calls_exceeded"
     assert result["reservedUsd"] == 0.0
+    assert calls == []
+    assert not (state_dir / "budget.json").exists()
+
+
+def test_concurrent_evaluations_respect_call_ceiling(
+    tmp_path: Path, sample_question: dict, sample_response_payload: dict, monkeypatch
+):
+    """The ceiling check and counter increment share one critical section: maxCalls=1 allows one transport call."""
+    import threading
+    import time
+
+    monkeypatch.setenv("TYPESAFE_API_KEY", "test-key-mock")
+    lock = threading.Lock()
+    calls = []
+
+    def transport(url, headers, body, timeout):
+        with lock:
+            calls.append(url)
+        time.sleep(0.05)
+        return 200, json.dumps(sample_response_payload).encode("utf-8")
+
+    client = JevClient(tmp_path, live=True, maxCalls=1, transport=transport)
+    threadCount = 8
+    start = threading.Event()
+    results = []
+
+    def worker(index):
+        start.wait()
+        outcome = client.evaluate(f"state-{index}", sample_question)
+        with lock:
+            results.append(outcome)
+
+    threads = [threading.Thread(target=worker, args=(i,)) for i in range(threadCount)]
+    for thread in threads:
+        thread.start()
+    start.set()
+    for thread in threads:
+        thread.join(timeout=30)
+
+    assert len(results) == threadCount
+    assert len(calls) == 1
+    advisories = [r for r in results if r["status"] == "advisory"]
+    refused = [r for r in results if r["reason"] == "max_calls_exceeded"]
+    assert len(advisories) == 1
+    assert len(refused) == threadCount - 1
+    persisted = json.loads((tmp_path / "budget.json").read_text(encoding="utf-8"))
+    assert persisted[_current_utc_month()]["attempts"] == 1
 
 
 def test_evaluate_corrupt_budget_fails_closed(tmp_path: Path, sample_question: dict, monkeypatch):
@@ -292,31 +425,6 @@ def test_evaluate_corrupt_budget_fails_closed(tmp_path: Path, sample_question: d
     assert result["status"] == "fallback"
     assert result["reason"] == "budget_corrupt"
     assert result["reservedUsd"] == 0.0
-
-
-def test_evaluate_monthly_limit_exceeded(tmp_path: Path, sample_question: dict, monkeypatch):
-    monkeypatch.setenv("TYPESAFE_API_KEY", "test-key-mock")
-    client = JevClient(tmp_path, live=True, monthlyLimitUsd=0.005)
-    client.initializeBudget()
-
-    # Pre-set reserved_usd to 0.003 with 1 attempt
-    budget_file = tmp_path / "budget.json"
-    data = json.loads(budget_file.read_text(encoding="utf-8"))
-    month_key = _current_utc_month()
-    data[month_key]["reserved_usd"] = 0.003
-    data[month_key]["attempts"] = 1
-    budget_file.write_text(json.dumps(data), encoding="utf-8")
-
-    # Attempting another call would require 0.003 + 0.003 = 0.006 > 0.005 limit
-    result = client.evaluate("state", sample_question)
-    assert result["status"] == "fallback"
-    assert result["reason"] == "budget_exceeded"
-    assert result["reservedUsd"] == 0.0
-
-    # Ensure ledger was not incremented
-    persisted = json.loads(budget_file.read_text(encoding="utf-8"))
-    assert persisted[month_key]["reserved_usd"] == 0.003
-    assert persisted[month_key]["attempts"] == 1
 
 
 def test_evaluate_process_max_calls_exceeded(tmp_path: Path, sample_question: dict, sample_response_payload: dict, monkeypatch):
@@ -488,13 +596,22 @@ def test_evaluate_caching_and_offline_replay(
     assert res2["usage"] == res1["usage"]
     assert transport_call_count == 1  # No extra HTTP call!
 
-    # Offline replay: client with live=False also returns cached advisory
-    offline_client = JevClient(tmp_path, live=False)
-    res_offline = offline_client.evaluate(state, sample_question)
-    assert res_offline["status"] == "advisory"
-    assert res_offline["cached"] is True
-    assert res_offline["estimatedCostUsd"] == 0.0
-    assert res_offline["answers"] == res1["answers"]
+    # Cache-only replay (explicit mode): returns the cached advisory, no network
+    replay_client = JevClient(tmp_path, cacheOnly=True)
+    res_replay = replay_client.evaluate(state, sample_question)
+    assert res_replay["status"] == "advisory"
+    assert res_replay["cached"] is True
+    assert res_replay["estimatedCostUsd"] == 0.0
+    assert res_replay["answers"] == res1["answers"]
+    assert transport_call_count == 1
+
+    # Off (live=False, no cacheOnly) is the normal route: no cached Jev answer
+    off_client = JevClient(tmp_path, live=False)
+    res_off = off_client.evaluate(state, sample_question)
+    assert res_off["status"] == "fallback"
+    assert res_off["reason"] == "dry_run"
+    assert res_off["cached"] is False
+    assert res_off["answers"] == {}
 
     # Verify persisted cache does NOT leak state or prompt texts
     cache_file = tmp_path / "cache.json"
@@ -509,14 +626,99 @@ def test_evaluate_caching_and_offline_replay(
 
 
 def test_corrupt_cache_fails_safely_as_miss(tmp_path: Path, sample_question: dict):
-    client = JevClient(tmp_path, live=False)
+    client = JevClient(tmp_path, cacheOnly=True)
     cache_file = tmp_path / "cache.json"
     cache_file.write_text("{ corrupt cache content", encoding="utf-8")
 
-    # Corrupt cache does NOT crash; fails safely to cache miss (dry_run fallback)
+    # Corrupt cache does NOT crash; fails safely to a cache miss fallback
+    result = client.evaluate("state", sample_question)
+    assert result["status"] == "fallback"
+    assert result["reason"] == "cache_miss"
+
+
+def populateCache(tmp_path: Path, state, question: dict, payload: dict, monkeypatch) -> dict:
+    """Run one live call through a fake transport so the cache holds a real Jev answer."""
+    monkeypatch.setenv("TYPESAFE_API_KEY", "test-key-mock")
+    seeder = JevClient(
+        tmp_path,
+        live=True,
+        transport=lambda url, headers, body, timeout: (200, json.dumps(payload).encode("utf-8")),
+    )
+    seeded = seeder.evaluate(state, question)
+    assert seeded["status"] == "advisory"
+    assert (tmp_path / "cache.json").is_file()
+    return seeded
+
+
+def noTransport(url, headers, body, timeout):
+    raise AssertionError("transport must not be called")
+
+
+def test_off_ignores_populated_cache(
+    tmp_path: Path, sample_question: dict, sample_response_payload: dict, monkeypatch
+):
+    populateCache(tmp_path, "state", sample_question, sample_response_payload, monkeypatch)
+    client = JevClient(tmp_path, live=False, transport=noTransport)
     result = client.evaluate("state", sample_question)
     assert result["status"] == "fallback"
     assert result["reason"] == "dry_run"
+    assert result["cached"] is False
+    assert result["answers"] == {}
+    assert result["fallback"]["agent"] == "worker-luna"
+
+
+def test_missing_key_ignores_populated_cache(
+    tmp_path: Path, sample_question: dict, sample_response_payload: dict, monkeypatch
+):
+    populateCache(tmp_path, "state", sample_question, sample_response_payload, monkeypatch)
+    monkeypatch.delenv("TYPESAFE_API_KEY", raising=False)
+    client = JevClient(tmp_path, live=True, transport=noTransport)
+    result = client.evaluate("state", sample_question)
+    assert result["status"] == "fallback"
+    assert result["reason"] == "missing_api_key"
+    assert result["cached"] is False
+    assert result["answers"] == {}
+
+
+def test_ceiling_reached_ignores_populated_cache(
+    tmp_path: Path, sample_question: dict, sample_response_payload: dict, monkeypatch
+):
+    populateCache(tmp_path, "state", sample_question, sample_response_payload, monkeypatch)
+    client = JevClient(tmp_path, live=True, maxCalls=0, transport=noTransport)
+    result = client.evaluate("state", sample_question)
+    assert result["status"] == "fallback"
+    assert result["reason"] == "max_calls_exceeded"
+    assert result["cached"] is False
+    assert result["answers"] == {}
+
+
+def test_live_with_key_still_dedups_through_cache(
+    tmp_path: Path, sample_question: dict, sample_response_payload: dict, monkeypatch
+):
+    seeded = populateCache(tmp_path, "state", sample_question, sample_response_payload, monkeypatch)
+    client = JevClient(tmp_path, live=True, transport=noTransport)
+    result = client.evaluate("state", sample_question)
+    assert result["status"] == "advisory"
+    assert result["cached"] is True
+    assert result["answers"] == seeded["answers"]
+
+
+def test_cache_only_and_live_are_mutually_exclusive(tmp_path: Path):
+    with pytest.raises(ValueError, match="mutually exclusive"):
+        JevClient(tmp_path, live=True, cacheOnly=True)
+    with pytest.raises(TypeError, match="cacheOnly must be boolean"):
+        JevClient(tmp_path, cacheOnly="yes")  # type: ignore
+
+
+def test_cache_only_miss_falls_back_without_network_or_ledger(
+    tmp_path: Path, sample_question: dict, monkeypatch
+):
+    monkeypatch.setenv("TYPESAFE_API_KEY", "test-key-mock")
+    client = JevClient(tmp_path, cacheOnly=True, transport=noTransport)
+    result = client.evaluate("never-seen", sample_question)
+    assert result["status"] == "fallback"
+    assert result["reason"] == "cache_miss"
+    assert not (tmp_path / "budget.json").exists()
 
 
 # =========================================================================

@@ -11,6 +11,8 @@ Verifies:
 - Cached responses adding zero new costs.
 - Bounded input loading with malformed row preservation and offset pagination.
 - CLI argument parsing, clean error handling, and execution with mock client.
+- DEF-3: one on/off switch (--live) for upstream decisions; off, unavailable or
+  failing Jev takes the normal fallback route; no monthly dollar cap.
 """
 
 from __future__ import annotations
@@ -62,7 +64,6 @@ class MockJevClient:
         *,
         live: bool = False,
         maxCalls: int = 20,
-        monthlyLimitUsd: float = 0.5,
         transport: Any = None,
         defaultChoice: str | None = None,
         defaultConfidence: float = 0.9,
@@ -73,7 +74,6 @@ class MockJevClient:
         self.stateDir = stateDir
         self.live = live
         self.maxCalls = maxCalls
-        self.monthlyLimitUsd = monthlyLimitUsd
         self.transport = transport
         self.defaultChoice = defaultChoice
         self.defaultConfidence = defaultConfidence
@@ -85,7 +85,7 @@ class MockJevClient:
 
     def initializeBudget(self) -> dict[str, Any]:
         self.budgetInitialized = True
-        return {"status": "initialized", "month": "2026-08", "limitUsd": self.monthlyLimitUsd}
+        return {"status": "initialized", "month": "2026-08"}
 
     def evaluate(self, state: Any, questions: dict[str, Any]) -> dict[str, Any]:
         # Bound assertions per contract
@@ -1055,3 +1055,143 @@ def test_cli_validation_error_clean_exit(tmp_path: Path, capsys):
     assert code == 2
     captured = capsys.readouterr()
     assert "Validation error:" in captured.err
+
+
+# ===========================================================================
+# 12. DEF-3: one switch for upstream decisions, fallback to the normal route
+# ===========================================================================
+# Founder ruling 2026-11-30: "use jev or dont". These tests drive the real
+# runner and the real JevClient through --mode upstream. The HTTP transport is
+# replaced by a local fake, so no network call or paid request can happen.
+
+_UPSTREAM_FINDING = {
+    "skillId": "acme/widget-skill",
+    "sourceUrl": "https://github.com/acme/widget/blob/main/SKILL.md",
+    "findingType": "update",
+    "currentVersion": "1.0.0",
+    "newVersion": "1.1.0",
+    "releaseNotes": "Adds a new export command.",
+}
+
+
+def _upstream_response(choice: str = "changed_capability", confidence: float = 0.92) -> dict[str, Any]:
+    options = ["breakage", "changed_capability", "docs_only", "uncertain"]
+    rest = (1.0 - confidence) / (len(options) - 1)
+    probabilities = {option: (confidence if option == choice else rest) for option in options}
+    return {
+        "model": "jev-1.13.0",
+        "answers": {
+            "release_impact": {
+                "type": "choice",
+                "choice": choice,
+                "confidence": confidence,
+                "probabilities": probabilities,
+            }
+        },
+        "usage": {"input_tokens": 300, "output_tokens": 10},
+    }
+
+
+def _run_upstream(tmp_path: Path, monkeypatch, *, live: bool, status: int = 200, withKey: bool = True):
+    import gaia_cli.jev as jevModule
+
+    sent: list[str] = []
+
+    def fakeTransport(url, headers, body, timeout):
+        sent.append(url)
+        if status != 200:
+            return status, b"unavailable"
+        return 200, json.dumps(_upstream_response()).encode("utf-8")
+
+    monkeypatch.setattr(jevModule, "_default_transport", fakeTransport)
+    if withKey:
+        monkeypatch.setenv("TYPESAFE_API_KEY", "synthetic-test-token")
+    else:
+        monkeypatch.delenv("TYPESAFE_API_KEY", raising=False)
+
+    inFile = tmp_path / "findings.json"
+    outFile = tmp_path / "upstream-report.json"
+    stateDir = tmp_path / "jev_state"
+    inFile.write_text(json.dumps({"findings": [dict(_UPSTREAM_FINDING)]}), encoding="utf-8")
+    argv = ["--mode", "upstream", "--input", str(inFile), "--output", str(outFile), "--state-dir", str(stateDir)]
+    if live:
+        argv.append("--live")
+    assert cli_main(argv) == 0
+    report = json.loads(outFile.read_text(encoding="utf-8"))
+    assert report["advisoryOnly"] is True
+    assert len(report["items"]) == 1
+    return report, sent, stateDir
+
+
+def test_upstream_switch_off_ignores_cache_left_by_a_live_run(tmp_path: Path, monkeypatch):
+    liveReport, liveSent, stateDir = _run_upstream(tmp_path, monkeypatch, live=True)
+    assert len(liveSent) == 1
+    assert liveReport["items"][0]["status"] == "advisory"
+    assert (stateDir / "cache.json").is_file()
+
+    offReport, offSent, _ = _run_upstream(tmp_path, monkeypatch, live=False)
+    item = offReport["items"][0]
+    assert offSent == []
+    assert item["status"] == "fallback"
+    assert item["reason"] == "dry_run"
+    assert item["advisoryResult"] is None
+    assert item["fallback"]["agent"] == "worker-luna"
+
+
+def test_upstream_switch_off_is_the_normal_route(tmp_path: Path, monkeypatch):
+    report, sent, stateDir = _run_upstream(tmp_path, monkeypatch, live=False)
+    item = report["items"][0]
+    assert sent == []
+    assert item["status"] == "fallback"
+    assert item["reason"] == "dry_run"
+    assert item["advisoryResult"] is None
+    assert item["fallback"]["agent"] == "worker-luna"
+    assert item["fallback"]["context"]["skillId"] == "acme/widget-skill"
+    assert "release_impact" in item["fallback"]["questions"]
+    assert not (stateDir / "budget.json").exists()
+
+
+def test_upstream_switch_on_uses_jev_without_init_step(tmp_path: Path, monkeypatch):
+    report, sent, stateDir = _run_upstream(tmp_path, monkeypatch, live=True)
+    item = report["items"][0]
+    assert len(sent) == 1
+    assert item["status"] == "advisory"
+    assert item["advisoryResult"]["impact"] == "changed_capability"
+    assert item["fallback"] is None
+    assert report["summary"]["totalCalls"] == 1
+    # No --init-budget was run: the usage ledger entry was created on first use.
+    ledger = json.loads((stateDir / "budget.json").read_text(encoding="utf-8"))
+    assert sum(entry["attempts"] for entry in ledger.values()) == 1
+
+
+def test_upstream_switch_on_but_jev_unavailable_falls_back(tmp_path: Path, monkeypatch):
+    report, sent, _ = _run_upstream(tmp_path, monkeypatch, live=True, status=503)
+    item = report["items"][0]
+    assert len(sent) == 1
+    assert item["status"] == "fallback"
+    assert item["reason"] == "http_503"
+    assert item["advisoryResult"] is None
+    assert item["fallback"]["agent"] == "worker-luna"
+    assert item["fallback"]["context"]["skillId"] == "acme/widget-skill"
+
+
+def test_upstream_switch_on_without_key_falls_back(tmp_path: Path, monkeypatch):
+    report, sent, _ = _run_upstream(tmp_path, monkeypatch, live=True, withKey=False)
+    item = report["items"][0]
+    assert sent == []
+    assert item["status"] == "fallback"
+    assert item["reason"] == "missing_api_key"
+    assert item["fallback"]["agent"] == "worker-luna"
+
+
+def test_runner_has_no_monthly_dollar_flag(tmp_path: Path):
+    inFile = tmp_path / "findings.json"
+    inFile.write_text(json.dumps({"findings": [dict(_UPSTREAM_FINDING)]}), encoding="utf-8")
+    with pytest.raises(SystemExit) as excinfo:
+        cli_main([
+            "--mode", "upstream",
+            "--input", str(inFile),
+            "--output", str(tmp_path / "report.json"),
+            "--monthly-limit-usd", "0.5",
+        ], client=MockJevClient())
+    assert excinfo.value.code == 2

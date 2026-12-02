@@ -761,11 +761,11 @@
       "ledgerDisposition": "unchanged; parent-owned",
       "status": "harmless",
       "originalSourceSha256": "4c94eefdab1a6fe402333a6059c2bf563e621c1171252d29635cd4348cc80c02",
-      "reviewedSourceSha256": "4c94eefdab1a6fe402333a6059c2bf563e621c1171252d29635cd4348cc80c02",
+      "reviewedSourceSha256": "1b35440198edff213133ba920eb5975cab59769d7e293dde5f291c2cb710d403",
       "findings": [
         {
           "fingerprint": "98d5d12ef43f",
-          "line": 387,
+          "line": 381,
           "pattern": "credential-assignment",
           "status": "harmless",
           "reason": "Generic assignment regex crosses the if-token colon/newline into return; this is a branch, not a literal assignment."
@@ -872,18 +872,18 @@
       "ledgerDisposition": "unchanged; parent-owned",
       "status": "harmless",
       "originalSourceSha256": "08f8f6661918abd99e262781e593715d2e93f13ce57a19e07f9b692dbf4c9e3a",
-      "reviewedSourceSha256": "08f8f6661918abd99e262781e593715d2e93f13ce57a19e07f9b692dbf4c9e3a",
+      "reviewedSourceSha256": "5e952ec3fe0121f110e7ae503c0ddf12087ddbb3f8f14f51fc8a283d7891f479",
       "findings": [
         {
           "fingerprint": "b17e86ead565",
-          "line": 634,
+          "line": 652,
           "pattern": "credential-assignment",
           "status": "harmless",
           "reason": "Generic regex crosses an if-not-api_key branch colon/newline into return; key is read from TYPESAFE_API_KEY, not source bytes."
         }
       ],
       "callerAndProvenanceEvidence": [
-        "JevClient.evaluate reads env only in live mode after validation/cache/offline checks, then budget reservation; curation.assessment and jev_advisory are callers."
+        "JevClient.evaluate reads env only in live mode after validation and the off/cache-only checks, then the call-ceiling and cache checks, then usage reservation; curation.assessment and jev_advisory are callers."
       ],
       "repairAndVerification": "test_jev.py and test_curation_assessment.py use injected transports; no advice/model calls.",
       "remainingRisk": "Classification applies only to exact original matches, not whole-file or runtime safety. Any changed source requires re-review; no rotation asserted."
@@ -1302,11 +1302,11 @@
       "ledgerDisposition": "unchanged; parent-owned",
       "status": "fixture",
       "originalSourceSha256": "c638be0dae76277bd2b35c5c0e7a36856c9ffdf1eb1da494bb81061af2f3b19c",
-      "reviewedSourceSha256": "8a4477dfe35bda8995f3b382e3ea63c99e61bedbc306ea980584e12a247d6d90",
+      "reviewedSourceSha256": "32303999992c88900434de99ad629c6fba4a53641499764bfc7a7f1aa8e56031",
       "findings": [
         {
           "fingerprint": "5a3ec2abc81e",
-          "line": 433,
+          "line": 437,
           "pattern": "bearer-token",
           "status": "fixture",
           "reason": "Injected transport asserts the explicitly monkeypatched synthetic TYPESAFE_API_KEY sentinel."
@@ -1392,11 +1392,11 @@
       "ledgerDisposition": "unchanged; parent-owned",
       "status": "fixture",
       "originalSourceSha256": "dd7d454cf39f5beae4959cef751e44123d19bf1c0c6d8cfc0bb0f9c45d72ac5a",
-      "reviewedSourceSha256": "af7e194bb7777f7fe1120884eb6b2b14ed6a196ba539f62c3b71a07d46e281f5",
+      "reviewedSourceSha256": "548a3972b6394f5495684058aacc4ff6658f9e06d5a16dd46b049b5ea1c74a80",
       "findings": [
         {
           "fingerprint": "be6e8e2fecc9",
-          "line": 438,
+          "line": 547,
           "pattern": "bearer-token",
           "status": "fixture",
           "reason": "Mock transport header assertion matches monkeypatch.setenv synthetic TYPESAFE_API_KEY."

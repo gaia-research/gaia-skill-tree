@@ -24,7 +24,9 @@ MAX_ITEMS_PER_RUN = 50
 MAX_COLLECT_ITEMS = 20
 MAX_INPUT_FILE_BYTES = 2_000_000  # ~2MB bounded read
 SUPPORTED_MODES = frozenset({"mapping", "issues", "upstream", "evidence", "meta", "steward"})
-EXHAUSTION_REASONS = frozenset({"budget_exceeded", "max_calls_exceeded", "limit_reached"})
+# Per-run call ceiling reasons: once one trips, later rows take the fallback
+# route without calling Jev. There is no monthly dollar cap (DEF-3).
+EXHAUSTION_REASONS = frozenset({"max_calls_exceeded", "limit_reached"})
 
 _STOPWORDS = frozenset({
     "and", "the", "for", "with", "that", "this", "from", "are", "which",
