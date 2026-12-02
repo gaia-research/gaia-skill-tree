@@ -47,7 +47,6 @@
           "garrytan/frontmatter-guard",
           "garrytan/functional-area-resolver",
           "garrytan/gbrain",
-          "garrytan/gbrain-upgrade",
           "garrytan/google-loops",
           "garrytan/idea-ingest",
           "garrytan/idea-lineage",
@@ -101,7 +100,6 @@
           "garrytan/freeze",
           "garrytan/garrytan",
           "garrytan/gstack",
-          "garrytan/gstack-upgrade",
           "garrytan/guard",
           "garrytan/health",
           "garrytan/investigate",
@@ -122,12 +120,8 @@
           "garrytan/retro",
           "garrytan/review",
           "garrytan/scrape",
-          "garrytan/setup-browser-cookies",
-          "garrytan/setup-deploy",
-          "garrytan/setup-gbrain",
           "garrytan/ship",
           "garrytan/skillify",
-          "garrytan/sync-gbrain",
           "garrytan/unfreeze"
         ]
       },
@@ -747,16 +741,6 @@
           "fileSeal": "garrytan-seal.svg"
         },
         {
-          "id": "garrytan/gbrain-upgrade",
-          "name": "gbrain-upgrade",
-          "rank": 2,
-          "type": "basic",
-          "branch": "standard",
-          "slash": "/gbrain-upgrade",
-          "file": "gbrain-upgrade.svg",
-          "fileSeal": "gbrain-upgrade-seal.svg"
-        },
-        {
           "id": "garrytan/google-loops",
           "name": "google-loops",
           "rank": 2,
@@ -765,16 +749,6 @@
           "slash": "/google-loops",
           "file": "google-loops.svg",
           "fileSeal": "google-loops-seal.svg"
-        },
-        {
-          "id": "garrytan/gstack-upgrade",
-          "name": "GStack Upgrade",
-          "rank": 2,
-          "type": "fusion",
-          "branch": "standard",
-          "slash": "/gstack-upgrade",
-          "file": "gstack-upgrade.svg",
-          "fileSeal": "gstack-upgrade-seal.svg"
         },
         {
           "id": "garrytan/guard",
@@ -1117,36 +1091,6 @@
           "fileSeal": "scrape-seal.svg"
         },
         {
-          "id": "garrytan/setup-browser-cookies",
-          "name": "Setup Browser Cookies",
-          "rank": 2,
-          "type": "basic",
-          "branch": "standard",
-          "slash": "/setup-browser-cookies",
-          "file": "setup-browser-cookies.svg",
-          "fileSeal": "setup-browser-cookies-seal.svg"
-        },
-        {
-          "id": "garrytan/setup-deploy",
-          "name": "Setup Deploy",
-          "rank": 2,
-          "type": "fusion",
-          "branch": "standard",
-          "slash": "/setup-deploy",
-          "file": "setup-deploy.svg",
-          "fileSeal": "setup-deploy-seal.svg"
-        },
-        {
-          "id": "garrytan/setup-gbrain",
-          "name": "Setup GBrain",
-          "rank": 2,
-          "type": "fusion",
-          "branch": "standard",
-          "slash": "/setup-gbrain",
-          "file": "setup-gbrain.svg",
-          "fileSeal": "setup-gbrain-seal.svg"
-        },
-        {
           "id": "garrytan/ship",
           "name": "Ship",
           "rank": 2,
@@ -1245,16 +1189,6 @@
           "slash": "/strategic-reading",
           "file": "strategic-reading.svg",
           "fileSeal": "strategic-reading-seal.svg"
-        },
-        {
-          "id": "garrytan/sync-gbrain",
-          "name": "Sync GBrain",
-          "rank": 2,
-          "type": "fusion",
-          "branch": "standard",
-          "slash": "/sync-gbrain",
-          "file": "sync-gbrain.svg",
-          "fileSeal": "sync-gbrain-seal.svg"
         },
         {
           "id": "garrytan/testing",
@@ -1921,7 +1855,6 @@
           "mattpocock/research",
           "mattpocock/resolving-merge-conflicts",
           "mattpocock/scaffold-exercises",
-          "mattpocock/setup-matt-pocock-skills",
           "mattpocock/setup-pre-commit",
           "mattpocock/skills",
           "mattpocock/tdd",
@@ -2052,16 +1985,6 @@
           "slash": "/personal",
           "file": "personal.svg",
           "fileSeal": "personal-seal.svg"
-        },
-        {
-          "id": "mattpocock/setup-matt-pocock-skills",
-          "name": "Setup Matt Pocock Skills",
-          "rank": 3,
-          "type": "fusion",
-          "branch": "standard",
-          "slash": "/setup-matt-pocock-skills",
-          "file": "setup-matt-pocock-skills.svg",
-          "fileSeal": "setup-matt-pocock-skills-seal.svg"
         },
         {
           "id": "mattpocock/to-spec",
@@ -2396,7 +2319,6 @@
         "firecrawl/skills": [
           "firecrawl/firecrawl-build",
           "firecrawl/firecrawl-build-interact",
-          "firecrawl/firecrawl-build-onboarding",
           "firecrawl/firecrawl-build-scrape",
           "firecrawl/firecrawl-build-search",
           "firecrawl/firecrawl-research-index"
@@ -2459,16 +2381,6 @@
           "slash": "/firecrawl-build-interact",
           "file": "firecrawl-build-interact.svg",
           "fileSeal": "firecrawl-build-interact-seal.svg"
-        },
-        {
-          "id": "firecrawl/firecrawl-build-onboarding",
-          "name": "Firecrawl Onboarding",
-          "rank": 2,
-          "type": "fusion",
-          "branch": "standard",
-          "slash": "/firecrawl-build-onboarding",
-          "file": "firecrawl-build-onboarding.svg",
-          "fileSeal": "firecrawl-build-onboarding-seal.svg"
         },
         {
           "id": "firecrawl/firecrawl-research-index",
@@ -3901,7 +3813,6 @@
           "heygen-com/music-to-video",
           "heygen-com/pr-to-video",
           "heygen-com/product-launch-video",
-          "heygen-com/remotion-to-hyperframes",
           "heygen-com/slideshow",
           "heygen-com/talking-head-recut"
         ]
@@ -4090,16 +4001,6 @@
           "slash": "/media-use",
           "file": "media-use.svg",
           "fileSeal": "media-use-seal.svg"
-        },
-        {
-          "id": "heygen-com/remotion-to-hyperframes",
-          "name": "Remotion To Hyperframes",
-          "rank": 2,
-          "type": "basic",
-          "branch": "standard",
-          "slash": "/remotion-to-hyperframes",
-          "file": "remotion-to-hyperframes.svg",
-          "fileSeal": "remotion-to-hyperframes-seal.svg"
         },
         {
           "id": "heygen-com/slideshow",

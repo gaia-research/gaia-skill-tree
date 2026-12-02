@@ -542,14 +542,15 @@ def test_multi_badge_five_to_eight_skill_repo():
     reg = load_registry(DEFAULT_REGISTRY)
     manifest = plan_campaign(reg, {})
 
+    # firecrawl-build-onboarding became a support piece (#2614), leaving 5.
     rec = manifest["repositories"]["firecrawl/skills"]
-    assert rec["eligible_skill_count"] == 6
-    assert len(rec["eligible_skills"]) == 6
+    assert rec["eligible_skill_count"] == 5
+    assert len(rec["eligible_skills"]) == 5
 
     pres = rec["badge_presentation"]
     assert pres["tier"] == "LABELED_SECTION"
-    assert pres["eligible_count"] == 6
-    assert pres["displayed_count"] == 6
+    assert pres["eligible_count"] == 5
+    assert pres["displayed_count"] == 5
     assert pres["is_curated_selection"] is False
     assert "### Gaia Skill Tree Recognition" in pres["markdown"]
     assert "gaia-badge-section" in pres["html"]
