@@ -22,3 +22,18 @@ Fix lanes, with concurrency held at 2:
 - **B:** #2611 first, then #2609 rebased onto #2611's cache design.
 
 Each PR returns to pi for a focused re-review of only these findings.
+
+## Lane A fixes landed (2026-12-02)
+
+| PR | New head | Fixes |
+|---|---|---|
+| #2600 | `b1b5650c3` | R4, nested-bracket URL scan. The 4 new tests fail without the fix. |
+| #2601 | `e61f717d2` | L4 and L5, via a shared `suiteMembership.py` and `componentSuiteRef`. All 6 new tests fail without the fix. Undeclared records score identically across the live registry. |
+| #2612 | `d9950674f` | G1, host and path normalisation. 13 new tests fail without the fix. 0 of 52 4★+ records fail. |
+
+Lead decisions on the agent's points:
+- **Accepted:** the input hash is unchanged, because the TM comparison still catches a membership change.
+- **Accepted:** plain-dict maps fall back to `suiteComponents` and `suiteRef` until the next `gaia dev docs`.
+- **Kept:** the `steward/sensors.py` change, so the Steward cap check agrees with scoring.
+
+Focused pi re-reviews are queued (queue 8). These are the last rounds; only realistic findings will be acted on.
