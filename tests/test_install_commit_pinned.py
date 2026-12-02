@@ -98,3 +98,112 @@ def test_pinned_then_branch_from_same_repo_both_install(env):
     # Re-installing the pin reuses its folder and still gives the pinned bytes.
     assert install_skill("acme/pinned", str(tmp)) is True
     assert installedText("acme/pinned") == "pinned v1\n"
+
+
+# H1: a pinned cache folder is trusted only when it is a complete checkout of the pin.
+
+def pinFolder(cache, first):
+    return cache / "acme" / f"repo@{first[:12]}"
+
+
+def test_interrupted_pinned_fetch_is_rebuilt(env):
+    tmp, cache, _, first = env
+    folder = pinFolder(cache, first)
+    folder.mkdir(parents=True)
+    git("init", "-q", cwd=folder)  # .git exists, but no commit was ever checked out
+    assert install_skill("acme/pinned", str(tmp)) is True
+    assert installedText("acme/pinned") == "pinned v1\n"
+    assert git("rev-parse", "HEAD", cwd=folder) == first
+
+
+def test_pinned_cache_at_wrong_commit_is_rebuilt(env):
+    tmp, cache, repo, first = env
+    folder = pinFolder(cache, first)
+    git("clone", "-q", repo.as_uri(), str(folder), cwd=tmp)  # checkout of v2, not the pin
+    assert install_skill("acme/pinned", str(tmp)) is True
+    assert installedText("acme/pinned") == "pinned v1\n"
+    assert git("rev-parse", "HEAD", cwd=folder) == first
+
+
+def test_pinned_cache_with_incomplete_work_tree_is_rebuilt(env):
+    tmp, cache, _, first = env
+    assert install_skill("acme/pinned", str(tmp)) is True
+    folder = pinFolder(cache, first)
+    os.remove(folder / "pinned" / "SKILL.md")  # HEAD is right, the checkout is not
+    assert install_skill("acme/pinned", str(tmp)) is True
+    assert installedText("acme/pinned") == "pinned v1\n"
+
+
+def test_failed_pinned_fetch_leaves_no_cache_folder(env):
+    tmp, cache, _, _ = env
+    missing = "0" * 40
+    _write_json_registry(tmp, [
+        {"id": "acme/pinned", "name": "Pinned",
+         "links": {"github": f"https://github.com/acme/repo/blob/{missing}/pinned/SKILL.md"}},
+    ])
+    assert install_skill("acme/pinned", str(tmp)) is False
+    owner = cache / "acme"
+    assert not owner.exists() or sorted(os.listdir(owner)) == []
+
+
+# H2: the manifest records the pin, and `gaia update` never pulls for a pinned entry.
+
+def manifestEntry(sid):
+    return next(s for s in load_manifest()["installed"] if s["id"] == sid)
+
+
+def test_manifest_records_the_pin(env):
+    tmp, cache, _, first = env
+    assert install_skill("acme/pinned", str(tmp)) is True
+    assert install_skill("acme/branchy", str(tmp)) is True
+    assert manifestEntry("acme/pinned")["pinnedCommit"] == first
+    assert manifestEntry("acme/pinned")["cachePath"] == str(pinFolder(cache, first))
+    assert "pinnedCommit" not in manifestEntry("acme/branchy")
+
+
+def test_update_skips_pinned_entries_and_leaves_shared_branch_cache_alone(env, capsys):
+    tmp, cache, repo, first = env
+    assert install_skill("acme/pinned", str(tmp)) is True
+    # Another project's branch checkout of the same repository, in the shared cache.
+    shared = cache / "acme" / "repo"
+    git("clone", "-q", "--depth", "1", repo.as_uri(), str(shared), cwd=tmp)
+    before = git("rev-parse", "HEAD", cwd=shared)
+    (repo / "branchy" / "SKILL.md").write_text("branchy v3\n")
+    git("commit", "-q", "-am", "v3", cwd=repo)
+    capsys.readouterr()
+    installMod.update_skills(str(tmp))
+    out = capsys.readouterr().out
+    assert "Skipping acme/pinned: pinned to commit" in out
+    assert git("rev-parse", "HEAD", cwd=shared) == before
+    assert installedText("acme/pinned") == "pinned v1\n"
+
+
+def test_update_still_pulls_legacy_entries_without_pin_field(env):
+    tmp, cache, repo, _ = env
+    assert install_skill("acme/branchy", str(tmp)) is True
+    manifest = load_manifest()
+    for entry in manifest["installed"]:
+        entry.pop("pinnedCommit", None)
+        entry.pop("cachePath", None)
+    installMod.save_manifest(manifest)
+    (repo / "branchy" / "SKILL.md").write_text("branchy v3\n")
+    git("commit", "-q", "-am", "v3", cwd=repo)
+    installMod.update_skills(str(tmp))
+    assert installedText("acme/branchy") == "branchy v3\n"
+
+
+def test_pinned_cache_folder_is_never_visible_half_built(env, monkeypatch):
+    tmp, cache, _, first = env
+    folder = pinFolder(cache, first)
+    seen = []
+    realRun = installMod._run_git
+
+    def watchingRun(args, cwd=None):
+        seen.append(folder.exists())
+        return realRun(args, cwd=cwd)
+
+    monkeypatch.setattr(installMod, "_run_git", watchingRun)
+    assert install_skill("acme/pinned", str(tmp)) is True
+    assert seen and not any(seen)
+    assert folder.is_dir()
+    assert not [n for n in os.listdir(cache / "acme") if ".partial-" in n]

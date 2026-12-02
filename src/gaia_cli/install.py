@@ -11,6 +11,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from datetime import datetime, timezone
 from urllib.parse import unquote
 
@@ -297,19 +298,58 @@ def pinnedCacheName(repoName: str, commit: str) -> str:
     return f"{repoName}@{commit[:12]}"
 
 
+def pinnedCacheReady(path: str, commit: str) -> bool:
+    """True when a pinned cache folder is a complete checkout of exactly ``commit``.
+
+    An interrupted fetch can leave a ``.git`` folder with no commit, another
+    commit, or a half-written work tree; none of those may be trusted as the pin.
+    """
+    if not os.path.isdir(os.path.join(path, ".git")):
+        return False
+    try:
+        head = subprocess.run(
+            ["git", "-C", path, "rev-parse", "--verify", "-q", "HEAD"],
+            check=True, capture_output=True, text=True,
+        ).stdout.strip()
+        dirty = subprocess.run(
+            ["git", "-C", path, "status", "--porcelain", "--untracked-files=no"],
+            check=True, capture_output=True, text=True,
+        ).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return False
+    return head == commit and not dirty
+
+
 def fetchPinnedCommit(repo_url: str, commit: str, dest: str) -> bool:
-    """Shallow-fetch exactly ``commit`` into dest (`git clone -b` accepts only branches and tags)."""
-    os.makedirs(dest, exist_ok=True)
+    """Shallow-fetch exactly ``commit`` into dest (`git clone -b` accepts only branches and tags).
+
+    The fetch runs in a temporary sibling folder that is renamed into place only
+    once the checkout is complete, so a failure never exposes a half-built cache.
+    """
+    parent = os.path.dirname(os.path.abspath(dest))
+    os.makedirs(parent, exist_ok=True)
+    staging = tempfile.mkdtemp(prefix=f".{os.path.basename(dest)}.partial-", dir=parent)
     steps = (
-        ["init", "-q", dest],
-        ["-C", dest, "remote", "add", "origin", repo_url],
-        ["-C", dest, "fetch", "-q", "--depth", "1", "origin", commit],
-        ["-C", dest, "-c", "advice.detachedHead=false", "checkout", "-q", "--detach", commit],
+        ["init", "-q", staging],
+        ["-C", staging, "remote", "add", "origin", repo_url],
+        ["-C", staging, "fetch", "-q", "--depth", "1", "origin", commit],
+        ["-C", staging, "-c", "advice.detachedHead=false", "checkout", "-q", "--detach", commit],
     )
     for step in steps:
         if not _run_git(list(step)):
-            shutil.rmtree(dest, ignore_errors=True)
+            shutil.rmtree(staging, ignore_errors=True)
             return False
+    if not pinnedCacheReady(staging, commit):
+        shutil.rmtree(staging, ignore_errors=True)
+        return False
+    if os.path.lexists(dest):
+        shutil.rmtree(dest, ignore_errors=True)
+    try:
+        os.rename(staging, dest)
+    except OSError:
+        shutil.rmtree(staging, ignore_errors=True)
+        # Another install may have placed the same pin first.
+        return pinnedCacheReady(dest, commit)
     return True
 
 
@@ -403,8 +443,15 @@ def _install_single(sid: str, meta: dict, registry_path: str, visited: set[str],
     pinned = isCommitPin(branch)
     cacheName = pinnedCacheName(repo_name, branch) if pinned else repo_name
     global_cache = os.path.join(get_global_cache_dir(), owner, cacheName)
-    cache_is_valid_repo = os.path.isdir(os.path.join(global_cache, ".git"))
-    if os.path.exists(global_cache) and not cache_is_valid_repo:
+    if pinned:
+        if os.path.lexists(global_cache) and not pinnedCacheReady(global_cache, branch):
+            print(
+                f"Warning: {global_cache} is not a complete checkout of commit {branch[:12]} "
+                "(likely an interrupted fetch); rebuilding it...",
+                file=sys.stderr,
+            )
+            shutil.rmtree(global_cache, ignore_errors=True)
+    elif os.path.exists(global_cache) and not os.path.isdir(os.path.join(global_cache, ".git")):
         print(
             f"Warning: {global_cache} exists but is not a git repo (likely a partial "
             "clone); removing and re-cloning...",
@@ -536,7 +583,13 @@ def _install_single(sid: str, meta: dict, registry_path: str, visited: set[str],
     }
     if isinstance(meta, dict) and meta.get("unindexed"):
         entry["unindexed"] = True
+    if pinned:
+        # `gaia update` must never pull a pin, nor the branch cache it is not using.
+        entry["pinnedCommit"] = branch
+        entry["cachePath"] = global_cache
     if existing:
+        existing.pop("pinnedCommit", None)
+        existing.pop("cachePath", None)
         # If reinstalling with different location, clean up old path
         old_path = existing.get("localPath")
         old_location = existing.get("location", "local")
@@ -696,7 +749,11 @@ def update_skills(registry_path: str):
     for entry in manifest["installed"]:
         repo_url = entry.get("repoUrl")
         if not repo_url: continue
-        
+        pin = entry.get("pinnedCommit")
+        if pin:
+            print(f"Skipping {entry['id']}: pinned to commit {pin[:12]}; a pin is never pulled.")
+            continue
+
         # Determine global cache path for this repo
         owner = entry["id"].split("/", 1)[0]
         repo_name = repo_url.split("/")[-1].replace(".git", "")
