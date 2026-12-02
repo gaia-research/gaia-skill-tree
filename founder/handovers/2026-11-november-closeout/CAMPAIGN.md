@@ -1425,3 +1425,55 @@ Closed sessions are copied (not moved) to `~/gaia-archive/november-closeout-2026
 ## Founder decisions requested
 
 See the "Founder decisions requested" section of [`founder/reports/november-closeout-2026-11/README.md`](../../reports/november-closeout-2026-11/README.md).
+
+## CLOSEOUT STATE — 2026-12-02
+
+Appended on 2026-12-02. This section replaces the three RESUME blocks above as the place to start; it does not delete or edit them. The file is an audit log, the registry records and `META.md` cite sections of it by anchor, and the RESUME blocks are stale (the last one still names integration `6fcededfb`). If this section and an older block disagree, this section is current as of its date.
+
+**Status: AWAITING FOUNDER MERGE APPROVAL.** Nothing below says the merge, the release or any post-merge check has happened. The Lead updates this line after the merge.
+
+### Where things stand
+
+- **Integration PR [#2556](https://github.com/gaia-research/gaia-skill-tree/pull/2556)** (`dev/november-2026-meta` into `main`): head `8c271ab57eff599dae4450990faa506c87bc1ef6`, open, mergeable, `mergeStateStatus: CLEAN`; 24 checks pass, 3 skipping, 0 failing. 563 commits, 850 files changed, +175,940 and -47,662 lines. `main` (`5e5aad73e`) is an ancestor of the head. There are no open child PRs targeting the integration branch.
+- **Phase I, the website:** already on `main` since 2026-11-28 (PR #2537, `3eba99640`). Rive motion (#2483) and the Yggdrasil Blender world (#2463) were paused by the founder as open issues.
+- **Phase II, the November Meta reappraisal:** sealed once, `final`, on `817f029a8` (run 2026-12-02T09:37:14Z), verdict **`held`**: 786 of 786 records reviewed, 110 independent verifications (102 verified, 8 refuted), 0 projection mismatches, 92 founder decisions (52 executed, 20 no-op, 20 founder-gated).
+- **After the seal:** exactly three first-parent merges, #2634 (the seal), #2637 (main's #2589, the Arbor pair `t3dotgg/sol-loop` x `hikari9/auto-office`) and #2638 (one stale lint baseline entry). No registry source or sealed figure changed. Record: `founder/reports/november-closeout-2026-11/POST-SEAL-ADDENDUM-2026-12-02.md`.
+- **Final code review:** <<LEAD: final review verdict and ledger path>>
+- **Release (proposal, not decided):** 10.0.0, a major, from 9.5.1. The CLI surface is additive; the major comes from breaks in public data and URLs (22 named ids leave the public named index, Origin semantics change, support skills stop being Named Skills). The merge-commit message that makes the classifier cut a major is in the close-out record. A default GitHub merge message would cut a patch (9.5.2) on the Canary channel and only update the stale PR #2554.
+- **Cost:** <<LEAD: cost summary and report path>>
+- **Founder records written:** close-out record, archive index marker, memory snapshot, cost ledger entry, reference reconciliation (below).
+
+### What waits on the founder
+
+1. **The merge of #2556** (the one mandated human gate), with the proposed message and version 10.0.0, or a different version.
+2. **20 intentionally held items.** Held, not follow-ups: DEF-3; HOLD-039, 042, 045 and 069 to 077 (twelve taxonomy cases awaiting L4 review: 3 existing brand-coupled generics, 4 proposed Fusions, 5 proposed generics); HOLD-066 (46 Awakened records as the gate was written, 44 at the head; next L4 page); HOLD-068 (`garrytan` suite breadth, its own founder document); HOLD-078, 080, 081 (Steward and security custody); HOLD-083 (issue #1996); HOLD-084 (`ruvnet/dual-mode` timelines). One line each, with ids and reasons, is in the close-out record.
+3. **#1957** (`[intake] garrytan/gbrain-upgrade`): open. The issue-hygiene route cannot run (`issueHygiene.writesEnabled` is false and the issue is Class B), so closing it is a founder action, or it waits for issue-hygiene writes.
+4. **`GAIA_JEV_ENABLED=true`**, after draft PR #2587 (base `main`) lands, which happens only after #2556.
+5. **`trailhq/Trail-Code#581`** embeds the old badge URL `graft.svg`, which returns 404 once #2556 is live. The fix is in that repository.
+6. Rive R1 branding and the Blender world: paused, to be reopened or left.
+
+### After the merge (the Lead's checklist, from the founder's 2026-12-02 mission)
+
+Keep `main` frozen until the v10.0.0 release PR is merged. Then: confirm the merge commit and the auto-sync bump; confirm the release PR, tag, GitHub Release (Latest), manifest lockstep and the PyPI wheel with the bundled registry; verify the production site, badges, share cards and public APIs; close release PRs #2554 and #2595 and draft #2611 unmerged; land #2587 only on the founder's word; close #2562 and #2261 with the epic and close the EPIC only when its mandatory closeout requirements are met; post the proof-of-work comment on #2527; finalize the cost report including the final sessions; reconcile merged branches, worktrees and preservation refs without deleting unmerged or unrecoverable work. Do not read a held item as permission to execute it.
+
+### Where each record lives
+
+| Record | Path |
+|---|---|
+| This campaign record (stays in place permanently; cited by `META.md`, the Yggdrasil IV ratification, six `open-gsd` records, `trail-code`, Arbor profiles and the sealed ledger) | `founder/handovers/2026-11-november-closeout/CAMPAIGN.md` |
+| Founder answers of 30 November and 1 and 2 December, verbatim | `FOUNDER_DECISIONS_2026-11-30.md` and `founder-choices-*.json` in this folder; the "Founder rulings (verbatim)" sections above |
+| Lead decision ledgers | `lead-ledger-2026-12-01-review-r2.md`, `lead-ledger-2026-12-02-review-r3.md` in this folder |
+| Lane hand-offs | `lanes/` in this folder |
+| Standalone close-out record (what shipped, release, held items, lessons, open questions) | `founder/handovers/archive/EPIC2527_CLOSEOUT_2026-12-02.md` |
+| Archive index marker | `founder/handovers/archive/README.md`, section "EPIC 2527 (November 2026 Closeout)" |
+| Proof of work | `founder/reports/november-closeout-2026-11/README.md` |
+| Sealed ledger, checkpoint, report | `founder/reports/november-closeout-2026-11/meta/closeout-ledger.json`, `checkpoint.json`, `closeout-report.md` (not edited) |
+| Dispositions for the 92 decisions | `founder/reports/november-closeout-2026-11/meta/founder-decisions-2026-11-30-dispositions.json` |
+| Post-seal addendum | `founder/reports/november-closeout-2026-11/POST-SEAL-ADDENDUM-2026-12-02.md` |
+| Cost report | <<LEAD: cost report path>> (campaign totals), and the summary entry at the top of `founder/handovers/archive/COST.md` |
+| Memory snapshot | `founder/MEMORY.md`, the 2026-12-02 State Snapshot at the top |
+| Support-piece plan and records | `founder/reports/november-closeout-2026-11/meta/support-unranked/` |
+| Website evidence | `founder/reports/november-closeout-2026-11/phase-1-website/` |
+| Site failover method (kept as a standby) | `founder/SITE_FAILOVER_RUNBOOK.md` |
+| November Meta report (preview only, not published) | <<LEAD: report source path and publication state>> |
+| Changelog | `CHANGELOG.md`, entry `[10.0.0]`, written as a proposal on the integration branch; its date and version stay provisional until the release is approved |

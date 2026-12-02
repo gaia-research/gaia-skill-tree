@@ -15,6 +15,92 @@ Maintained by the Orchestrator agent. Newest entries first within each section.
 > [Frontier ruling](GAIA_FRONTIER_RULING_2026-10-26.md), and the orchestrator rules.
 > **New pause/resume/recovery documents go in `founder/handovers/<initiative>/`.**
 
+## State Snapshot (2026-12-02, November 2026 Closeout — final integration ready for founder merge gate)
+
+Covers everything since the previous snapshot (2026-11-26, Phase I paused). Nothing below says PR #2556 is merged; the merge, the version and the release are the founder's decision.
+
+### TLDR
+- **PR #2556** (`dev/november-2026-meta` into `main`) is open, mergeable and CI-green at `8c271ab57eff599dae4450990faa506c87bc1ef6`: 563 commits, 850 files, +175,940 and -47,662 lines, 63 pull requests merged into the integration branch, no open child PRs. **Awaiting founder merge approval.** Do not merge, auto-merge or push to `main`.
+- **Website redesign is already on `main`** (PR #2537, merge `3eba99640`, 2026-11-28). Rive motion (#2483) and the Yggdrasil Blender world (#2463) were paused by the founder as open issues.
+- **November Meta reappraisal sealed `final` on `817f029a8`, verdict `held`:** 786 of 786 records reviewed, 110 independent verifications (102 verified, 8 refuted), 0 projection mismatches. 92 founder decisions: 52 executed, 20 no-op, **20 founder-gated and intentionally held** (DEF-3; HOLD-039, 042, 045, 066, 068, 069 to 077, 078, 080, 081, 083, 084). Held, not follow-ups.
+- **Rules settled in November** (a monthly closeout inside Yggdrasil IV, not a new generation): Origin needs a Named skill at 2★ or above (supersedes "no star floor"); support skills are unranked support pieces (9 migrated); "Champion" retired (META 6.1 "Origin First"); a repository-lineage rule for renames (`gsd-build/*` to `open-gsd/*`, `trailhq/graft` to `trailhq/trail-code`); 4★ and above raises need live-usage evidence (META 2.4).
+- **Release proposal (founder decides): 10.0.0, a major, from 9.5.1.** The merge-commit message must be supplied by the founder: a default merge message would cut a patch (9.5.2) and only update stale PR #2554; any line starting `feat:` or `feat(...)` would downgrade it to a minor. Message text is in `EPIC2527_CLOSEOUT_2026-12-02.md`.
+- **Next action for the next orchestrator:** read `founder/handovers/2026-11-november-closeout/CAMPAIGN.md` section "CLOSEOUT STATE — 2026-12-02", then wait for the founder's word on the merge.
+
+### What changed this session
+| Layer | State |
+|---|---|
+| Website (Phase I) | ✅ On `main` since 2026-11-28 (#2537); follow-ups in #2556 (By capability lists Origin first #2605, two unloaded scripts removed #2599, 3D mouse controls #2604, CLI-reference card #2610, badges and share cards #2623) |
+| Steward continuation | ✅ #2524 merged into the integration branch 2026-11-27 UTC (`ab18be4d4`): timeout repairs, 5 governed calibrations, renderer HTML sinks closed (#2405). Issue-hygiene writes stay off |
+| Reappraisal (Phase II) | ✅ Sealed `817f029a8`, verdict `held`; 71 stored levels moved (30 up, 41 down; 39 downs are the 49.9 suite cap from 2026-11-08) |
+| Origin rule (HOLD-086) | ✅ Named 2★ or above only; families with a holder 244 to 195 on `main`'s basis; 34 buckets have no Origin |
+| Support pieces (HOLD-047) | ✅ 9 migrated to `registry/support/`; `supportSkill` mark retired (#2619) |
+| Champion | ✅ Retired (#2597) |
+| Renames and lineage (HOLD-037, 049) | ✅ Six to `open-gsd`, one to `trail-code`; 64 aliases in the named index; installer does not read aliases |
+| Live-usage gate | ✅ #2612 (`gaia dev calibrate` refuses a 4★+ raise without it) |
+| Post-seal changes | ✅ Only #2634 (seal), #2637 (main's #2589 Arbor pair), #2638 (lint baseline); no registry source or sealed figure changed. Record: `POST-SEAL-ADDENDUM-2026-12-02.md` |
+| Final code review | <<LEAD: final review verdict and ledger path>> |
+| Release | ⏳ 10.0.0 proposed; not approved, not merged |
+| November Meta report | ⏳ Prepared for preview only; not published |
+| Founder records | ✅ Close-out record, archive marker, this snapshot, cost entry, reference fixes drafted for the integration branch |
+| Held items | ⏳ 20, untouched by design |
+
+### Branches at end of session
+| Branch | Head SHA | Status |
+|---|---|---|
+| `main` | `5e5aad73e` | Ancestor of the integration head; carries nothing the head lacks. Latest release on it: v9.5.1 |
+| `dev/november-2026-meta` | `8c271ab57` | PR #2556, ready, founder-gated. `delete_branch_on_merge` deletes it on merge |
+| seal source | `817f029a8` | Sealed ledger source; ancestor of the head |
+| website landing on `main` | `3eba99640` | PR #2537 merge, 2026-11-28 |
+| `chore/auto-release-v9.5.2` | `8e6f6f152` | PR #2554, stale; close unmerged after the v10.0.0 release PR exists |
+| `chore/auto-release-v9.6.0` | `5ef6864b7` | PR #2595, stale; close unmerged, same time |
+| `cli/hotfix-commit-pinned-install` | not recorded here | Draft #2611, superseded by the same fix inside #2556; close after the merge |
+| `cli/dec01-jev-switch` | not recorded here | Draft #2587 into `main` (DEF-3); lands only after #2556 and on the founder's word |
+| `docs/november-closeout-campaign` | not recorded here | #2529 merged into the integration branch; the branch was recreated for later updates |
+
+### Issues + PRs touched
+- **Umbrella:** EPIC #2527 (open); integration PR #2556.
+- **Website and Phase I:** #2537 (landed 2026-11-28), #2530, #2532, #2533, #2534, #2536 (conductor), #2538, #2539 (security merge gate), #2540 (Blender canon), #2541, #2543, #2548; main hotfixes #2558 (badges), #2559 (share cards), #2560 (nav), #2561 (badge test pins, merged to `main` by the Lead without the founder naming it; reported).
+- **Steward:** #2524, #2544. **Curation:** #2545 (answers October's deferred issue #2262), #2546.
+- **Meta and governance:** #2542 (plan), #2569, #2570, #2571, #2579, #2580, #2581, #2582, #2597, #2599, #2602, #2605, #2607, #2613, #2614, #2615, #2617, #2621, #2626, #2630, #2631; CLI and schema #2572, #2575, #2576, #2577, #2596, #2598, #2600, #2603, #2609, #2610, #2612, #2616, #2619, #2620, #2622, #2628; closeout records #2529, #2627, #2629, #2632, #2633, #2634 (seal), #2637, #2638.
+- **Open and relevant:** #1957 (open, not executed; route blocked), #1996 (HOLD-083, open), #2261 (HOLD-066, closes with the epic), #2276 (HOLD-068), #2562 (flaky test, fixed by #2588, closes with the epic), #2567 (RFC, lineage part ratified, rest open), #2587 (draft, DEF-3), #2635 and #2636 (tech-debt, open), #2618, #2625 (tech-debt filed), #2517 (82 skills without Arbor search phrases, backlog), #2483 and #2463 (paused).
+
+### Routing — where things live now
+| Need | Path |
+|---|---|
+| Campaign record (stays in place; path-locked by registry records and `META.md`) | `founder/handovers/2026-11-november-closeout/CAMPAIGN.md`, section "CLOSEOUT STATE — 2026-12-02" first |
+| Close-out record: what shipped, release, 20 held items, lessons, open questions | `founder/handovers/archive/EPIC2527_CLOSEOUT_2026-12-02.md` |
+| Archive index marker | `founder/handovers/archive/README.md`, "EPIC 2527 (November 2026 Closeout)" |
+| Proof of work, sealed ledger, dispositions for the 92 decisions | `founder/reports/november-closeout-2026-11/` |
+| Post-seal addendum | `founder/reports/november-closeout-2026-11/POST-SEAL-ADDENDUM-2026-12-02.md` |
+| Cost report and ledger entry | <<LEAD: cost report path>>; top of `founder/handovers/archive/COST.md` (`founder/COST.md` no longer exists) |
+| Site failover method (Cloudflare standby Worker kept) | `founder/SITE_FAILOVER_RUNBOOK.md` |
+| Rules | `META.md` 2.4, 4.1, 6.1; `CONTEXT.md` "Support Skill" |
+
+### Lessons / hazards preserved
+- **The merge-commit message sets the version** (`.github/workflows/sync-artifacts.yml`): default is patch, a breaking token makes a major, then any `feat:` or `feat(...)` line overrides to minor; `[skip-gen]` or `chore(auto): release v` skips the release. Never squash. Keep `main` frozen until the release PR is merged.
+- **No bulk GitHub API calls on the personal token (standing founder rule since 2026-11-28).** Clone instead, make serial requests only, use a few capped `gh` list calls, and run no link-probe bursts (this is why liveness at the seal is the 2026-11-27 result).
+- **Graft hooks rewrite `.claude` files in every worktree.** Stage explicit paths only; never `git add -A`.
+- **`git show <commit>:<path>` alters binary blobs;** use `git cat-file blob <id>` for hash-checked files.
+- **A sprint-created CLI gap is fixed inside the sprint** (#2616), not filed as a follow-up. The founder's rule for this epic: "no follow ups for the whole epic except the ones I mentioned."
+- **Generated-file merge conflicts:** take the integration side and regenerate with `gaia dev docs`; commit the deterministic set only.
+- **Background review queues must not wait on stdin** (the Pi queue hung 15.5 hours); the wrapper passes `</dev/null` and has a 45-minute watchdog.
+- **Founder review surface is local HTML on localhost, not a claude.ai Artifact** (founder 2026-11-06 and 2026-11-08). Frontend changes are founder-gated; visual review is done by the Lead looking at the page.
+- **Disk:** the machine hit 130 MB free on 2026-12-02; remove merged, fully pushed worktrees first.
+- **Origin wording changed:** never say a 1★ skill can hold Origin; the 2026-10-30 "no star floor" ruling was superseded on 2026-11-30.
+
+### Open questions for next orchestrator
+- Founder merge approval for #2556 and the version (10.0.0 proposed).
+- #1957: close as a founder human-review action, or wait for issue-hygiene writes (`issueHygiene.writesEnabled` is false and the issue is Class B).
+- `GAIA_JEV_ENABLED=true` after #2587 lands.
+- `trailhq/Trail-Code#581` embeds the old `graft.svg` badge URL, which 404s after the merge; the fix is in that repository.
+- Rive R1 branding and the Blender world: reopen or leave paused.
+- Link liveness is the 2026-11-27 result and current liveness is unknown; whether to run a bounded probe from a non-personal token is the founder's call.
+- Whether to formalise the token-spend-logging directive (today only `founder/CLAUDE.md` line 18 plus precedent).
+
+### Token cost (this session)
+<<LEAD: cost summary>>
+
 ## State Snapshot (2026-11-26, November 2026 Closeout — Phase I PAUSED by founder)
 
 ### TLDR
