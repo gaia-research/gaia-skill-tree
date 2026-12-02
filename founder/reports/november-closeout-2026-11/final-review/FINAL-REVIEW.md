@@ -277,15 +277,15 @@ The Lead triaged every finding on 2026-12-02. Fixes landed on the integration br
 | S1-F1 | **Fixed.** `origin.carryManifests` keeps suite manifests on the Origin path. Test added. | #2642 |
 | S1-F2 | **Fixed.** `frozen.manifestCustodyEdges` and `frozen.registryFrozenIds` are used by every consumer the finding lists. | #2642 |
 | S1-F3 | **Fixed.** META §6.1 sentence and the CLAUDE.md verifier list. | #2642 |
-| S1-F4 | **Pre-existing; tech debt.** | #2644 |
+| S1-F4 | **Fixed** (pre-existing). Named add runs calibrate's 3★+ preflights; one custody loader. | #2649 (#2644) |
 | S2-F1 | **No code change; founder visibility.** The five Steward-custody calibrations stand. The founder saw the resulting state in HOLD-046 ("Keep.") and HOLD-058 and did not reverse it, and the calibration drift gate passes. Listed in the readiness packet so the founder can ratify or re-calibrate. | readiness packet |
-| S2-F2 | **Pre-existing; tech debt.** | #2645 |
+| S2-F2 | **Fixed** (pre-existing) except one frozen record. Nine records repaired through `gaia dev repair-named-metadata`; frozen `Manavarya09/design-extract` keeps its uppercase id (FD-7: never touch frozen skills). | #2653 (#2645) |
 | S3-F1 | **Fixed.** The alias map covers reattributions and note-logged renames: 64 to 69 entries. | #2642, #2643 |
 | S5-F1 | **Accepted.** The 2026-32 weekly report is a frozen historical page, and three dead ids on it predate this release. A support piece has no alias by design. | — |
 | S5-F2 | **Accepted, as part of the breaking change.** The CHANGELOG 10.0.0 entry and the merge message state that the old badge, OG, API and profile URLs are removed. The graft badge in Trail-Code#581 is the founder's item O12. | CHANGELOG |
-| S5-F3 | **Pre-existing; tech debt** (founder decision inside). | #2645 |
-| S6-F1 | **Pre-existing; tech debt.** | #2646 |
-| S6-F2 | **Pre-existing; tech debt.** | #2646 |
+| S5-F3 | **Fixed** by founder ruling 2026-12-02 ("Redact please. 1 stars = redact default"): 18 `/u/` pages and their sitemap entries removed. | #2654 (#2645) |
+| S6-F1 | **Fixed** (pre-existing). Only real `YYYY-MM-DD` report dates; no fallback to today. | #2650 (#2646) |
+| S6-F2 | **Fixed** (pre-existing). Report output must resolve inside the reports folder, with no symlinked component. | #2650 (#2646) |
 | S6-F3 | **Fixed.** `workflowhistory` reuses the head SHAs from the run list. | #2642 |
 | S6-F4 | **Fixed.** The stale "Acceptance state: OPEN" entry is marked superseded by the acceptance below it. | campaign records PR |
 | S7-F3 | **Fixed.** The `release.yml` `test-python` timeout is raised from 10 to 45 minutes. | #2642 |
@@ -293,14 +293,14 @@ The Lead triaged every finding on 2026-12-02. Fixes landed on the integration br
 | S8-1 | **Accepted, as part of the breaking change.** The `gsd-build` to `open-gsd` move is stated in the CHANGELOG and the merge message. | CHANGELOG |
 | S8-2 | **Fixed.** README rows updated (`@open-gsd`; `firecrawl-build`). | #2641 |
 | S8-3 | **Fixed.** A post-seal note in the closeout README names the later merges. | `b01c50a88` |
-| S8-4 | **Pre-existing; tech debt.** | #2645 |
-| S8-5 | **Pre-existing; tech debt.** | #2645 |
+| S8-4 | **Fixed** by the same founder ruling: the rank-clamped 1★ row is withheld from the leaderboard and Trust Ledger (352 to 351). | #2654 (#2645) |
+| S8-5 | **Fixed by relabelling.** `registry/real-skills.json` is a tracked, hand-maintained catalog source, not Class P; bytes, path and readers unchanged. | #2652 (#2645) |
 | S9-3 | **Accepted** by founder ruling ("keep the IDs"). The runbook holds no token value and says never to print the token. | — |
 | S9-4 | **Accepted.** The same username is already public on `main` in many tracked files. | — |
 
 Accepted review nits on the fix PRs:
 - #2640 had four wording and test-naming nits.
-- #2642 has three loaders for custody edges that agree today. Consolidating them is tracked in #2644.
+- #2642 has three loaders for custody edges that agree today. Consolidated into one in #2649.
 - #2642 also had one docstring nit.
 
 No finding is unresolved at critical or high severity.
@@ -318,4 +318,19 @@ Reviewer: Pi `reviewer` agent (`openai-codex/gpt-6.1-terra:high`), through the c
 Reviewer verification: 384 targeted tests passed, and the `injectJsonLd`, prerender and skill-mirror checks passed. Its own `build_docs.py --check` timed out at 120 seconds. The Lead ran the same check on the identical tree (trial merge `73aef1885`, tree-equal to `02eb1a334`) and it exited 0.
 
 Re-review of #2647 by the same independent reviewer: **clean**, no findings. 143 targeted tests passed. The reviewer noted that the stale-entry test builds the resulting state rather than inducing a manifest-save failure. Full output: `delta-review-r2.md`.
+
+## Tech-debt lane (#2644, #2645, #2646)
+
+The founder chose to finish the pre-existing findings before the merge rather than leave them as follow-up work. Sol (Pi, `openai/gpt-6.2-sol`) implemented them in six child PRs; each was independently reviewed at its exact head by the Pi `reviewer` agent (`openai-codex/gpt-6.1-terra:high`), which wrote none of the code. Receipts with run ids: `debt-lane-reviews.md`. The Lead merged each at its reviewed head with `--match-head-commit` and looked at the #2654 before and after renders.
+
+| PR | Issue | Reviewed head | Verdict | Merge |
+|---|---|---|---|---|
+| #2649 named-add preflight, one custody loader | #2644 | `3cd1398f6` | clean | `b34b67603` |
+| #2650 report date and output path | #2646 | `8f48a33cc` | clean | `503dd5f84` |
+| #2651 skill-tree schema accepts CLI history | #2645 | `ca7d1e71b` | clean | `ba8257889` |
+| #2652 `real-skills.json` label | #2645 | `e86c74dcd` | clean | `32618f0cf` |
+| #2653 nine record repairs | #2645 | `e057f2e39` | clean | `ebdd7c575` |
+| #2654 profile and leaderboard redaction | #2645 | `6ea8a0236` | clean | `f82d64473` |
+
+#2644 and #2646 are fully fixed and close when this release reaches `main`. #2645 stays open with two residuals the lane may not change on its own authority: the frozen `Manavarya09/design-extract` record (uppercase id; FD-7 forbids touching frozen skills) and 13 errors in four legacy user skill trees (one extra history `note`, seven legacy id patterns, five legacy action values). They predate this release, CI does not gate them, and fixing them means editing user data, which needs the founder's approval.
 
