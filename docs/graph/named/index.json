@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01",
+  "generatedAt": "2026-12-02",
   "originStandings": {
     "adaptive-pattern-learning": [
       {
@@ -24854,7 +24854,6 @@
           "crawler"
         ],
         "links": {
-          "github": "https://github.com/firecrawl/firecrawl",
           "docs": "https://docs.firecrawl.dev/sdks/cli"
         },
         "evidence": [
@@ -24882,7 +24881,7 @@
           }
         ],
         "createdAt": "2026-05-17",
-        "updatedAt": "2026-11-28",
+        "updatedAt": "2026-12-02",
         "timeline": [
           {
             "timestamp": "2026-06-02T23:33:01Z",
@@ -25013,6 +25012,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 72.86 -> 72.86, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
+          },
+          {
+            "timestamp": "2026-12-02T05:29:27Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Cleared GitHub link."
           }
         ],
         "suiteComponents": [

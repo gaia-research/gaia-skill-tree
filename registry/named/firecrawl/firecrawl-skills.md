@@ -12,7 +12,6 @@ description: 'Suite of Firecrawl skills for web scraping, search, browser intera
   environment setup, and research. Install all skills: `npx -y firecrawl-cli@latest
   init --all --browser`'
 links:
-  github: https://github.com/firecrawl/firecrawl
   docs: https://docs.firecrawl.dev/sdks/cli
 tags:
 - web-scrape
@@ -20,7 +19,7 @@ tags:
 - extraction
 - crawler
 createdAt: '2026-05-17'
-updatedAt: '2026-11-28'
+updatedAt: '2026-12-02'
 timeline:
 - timestamp: '2026-06-02T23:33:01Z'
   action: demote
@@ -117,6 +116,10 @@ timeline:
   details: 'TM 72.86 -> 72.86, grade B -> B (gaia dev calibrate-trust-magnitude; Issue
     #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star
     level unchanged; Issue #1642)'
+- timestamp: '2026-12-02T05:29:27Z'
+  action: note
+  contributor: mbtiongson1
+  details: Cleared GitHub link.
 evidence:
 - class: B
   source: https://github.com/firecrawl/firecrawl

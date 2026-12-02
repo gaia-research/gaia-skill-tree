@@ -197,10 +197,15 @@
       "action": "recalibrate_trust_magnitude",
       "contributor": "mbtiongson1",
       "details": "TM 72.86 -> 72.86, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
+    },
+    {
+      "timestamp": "2026-12-02T05:29:27Z",
+      "action": "note",
+      "contributor": "mbtiongson1",
+      "details": "Cleared GitHub link."
     }
   ],
   "links": {
-    "github": "https://github.com/firecrawl/firecrawl",
     "docs": "https://docs.firecrawl.dev/sdks/cli"
   },
   "suiteComponents": [

@@ -1548,16 +1548,8 @@
       "reason": "not-observed",
       "observationDigest": null,
       "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/firecrawl/firecrawl",
-        "owner": "firecrawl",
-        "repo": "firecrawl",
-        "ref": null,
-        "subpath": "",
-        "entrypoint": "",
-        "installSubpath": ""
-      },
-      "currentSkillContentSha256": "1533eb97bd64310f070171e9cc8d4dfc1a0c2e2ef5e5d31e555f4913e3e5de5d",
+      "currentSourceRoute": null,
+      "currentSkillContentSha256": "027feb458fa3f3e26d60bb3a6332d44b9eca08dd2100d2df674d6bc606eb2af7",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
