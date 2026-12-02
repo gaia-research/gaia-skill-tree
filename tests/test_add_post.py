@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 from pathlib import Path
 
 import pytest
@@ -1056,3 +1057,151 @@ def test_discovery_report_figures_render_sanitized():
         assert f'src="{img_src}"' in rendered
         assert "<figcaption><strong>Figure" in rendered
         assert f"&lt;figure id=&quot;{fig_id}&quot;&gt;" not in rendered
+
+
+# ---------------------------------------------------------------------------
+# Prerender refresh after a post is added (the marker zones are gone from the
+# redesigned pages; they render from docs/meta/posts.json)
+# ---------------------------------------------------------------------------
+
+
+def _isolatedMain(module, tmp_path, monkeypatch, argv):
+    docs = tmp_path / "docs"
+    docs.mkdir()
+    monkeypatch.setattr(module, "ROOT", tmp_path)
+    monkeypatch.setattr(module, "POSTS_FILE", docs / "meta" / "posts.json")
+    monkeypatch.setattr(module, "REPORTS_DIR", docs / "meta" / "reports")
+    monkeypatch.setattr(module, "INDEX_FILE", docs / "index.html")
+    monkeypatch.setattr(module, "META_FILE", docs / "meta.html")
+    (docs / "index.html").write_text(
+        "<main><!-- gaia:atlas-start -->\n<p>old</p>\n<!-- gaia:atlas-end --></main>\n",
+        encoding="utf-8",
+    )
+    (docs / "meta.html").write_text(
+        "<main><!-- gaia:atlas-start -->\n<p>old</p>\n<!-- gaia:atlas-end --></main>\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr("sys.argv", ["add_post.py"] + argv)
+    return docs
+
+
+def _fakeRun(calls, stdoutByMode):
+    def run(cmd, **kwargs):
+        mode = "check" if "--check" in cmd else "write"
+        calls.append(mode)
+        out, code = stdoutByMode[mode]
+        return type("Done", (), {"stdout": out, "stderr": "", "returncode": code})()
+
+    return run
+
+
+def test_main_runs_prerender_after_saving_posts(tmp_path, monkeypatch, capsys):
+    module = _load_add_post()
+    docs = _isolatedMain(module, tmp_path, monkeypatch, ["announcement", "Hello", "A summary", "--date", "2026-12-02"])
+    calls = []
+    monkeypatch.setattr(module.shutil, "which", lambda name: "/usr/bin/node")
+    monkeypatch.setattr(
+        module.subprocess,
+        "run",
+        _fakeRun(calls, {
+            "check": ("diff docs/index.html (atlas prerender)\ndiff docs/meta.html (atlas prerender)\n", 1),
+            "write": ("atlas prerender: 9 page(s), 2 updated\n", 0),
+        }),
+    )
+
+    module.main()
+
+    out = capsys.readouterr().out
+    assert calls == ["check", "write"]
+    assert "[ok] Refreshed 2 prerendered page(s): docs/index.html, docs/meta.html" in out
+    saved = json.loads((docs / "meta" / "posts.json").read_text(encoding="utf-8"))
+    assert saved["posts"][0]["id"] == "2026-12-02-hello"
+
+
+def test_main_skips_write_pass_when_pages_are_current(tmp_path, monkeypatch, capsys):
+    module = _load_add_post()
+    _isolatedMain(module, tmp_path, monkeypatch, ["announcement", "Hello", "A summary", "--date", "2026-12-02"])
+    calls = []
+    monkeypatch.setattr(module.shutil, "which", lambda name: "/usr/bin/node")
+    monkeypatch.setattr(module.subprocess, "run", _fakeRun(calls, {"check": ("", 0), "write": ("", 0)}))
+
+    module.main()
+
+    assert calls == ["check"]
+    assert "[ok] Refreshed 0 prerendered page(s) (already current)" in capsys.readouterr().out
+
+
+def test_main_without_node_keeps_posts_json_and_says_to_run_gaia_dev_docs(tmp_path, monkeypatch, capsys):
+    module = _load_add_post()
+    docs = _isolatedMain(module, tmp_path, monkeypatch, ["announcement", "Hello", "A summary", "--date", "2026-12-02"])
+    monkeypatch.setattr(module.shutil, "which", lambda name: None)
+
+    def boom(*args, **kwargs):
+        raise AssertionError("subprocess must not run without node")
+
+    monkeypatch.setattr(module.subprocess, "run", boom)
+
+    with pytest.raises(SystemExit) as exc:
+        module.main()
+
+    assert exc.value.code == 1
+    err = capsys.readouterr().err
+    assert "Node.js not found" in err
+    assert "gaia dev docs" in err
+    saved = json.loads((docs / "meta" / "posts.json").read_text(encoding="utf-8"))
+    assert [p["id"] for p in saved["posts"]] == ["2026-12-02-hello"]
+
+
+def test_prerender_failure_reports_detail_and_keeps_posts_json(tmp_path, monkeypatch, capsys):
+    module = _load_add_post()
+    docs = _isolatedMain(module, tmp_path, monkeypatch, ["announcement", "Hello", "A summary", "--date", "2026-12-02"])
+    monkeypatch.setattr(module.shutil, "which", lambda name: "/usr/bin/node")
+
+    def failing(cmd, **kwargs):
+        return type("Done", (), {"stdout": "", "stderr": "kaboom", "returncode": 2})()
+
+    monkeypatch.setattr(module.subprocess, "run", failing)
+
+    with pytest.raises(SystemExit) as exc:
+        module.main()
+
+    assert exc.value.code == 1
+    assert "kaboom" in capsys.readouterr().err
+    assert (docs / "meta" / "posts.json").exists()
+
+
+def test_pages_without_legacy_markers_produce_no_warning(tmp_path, monkeypatch, capsys):
+    module = _load_add_post()
+    docs = _isolatedMain(module, tmp_path, monkeypatch, ["report", "x", "y"])
+    post = {
+        "id": "p", "type": "report", "title": "T", "summary": "S", "label": "Audit",
+        "url": "meta/reports/p.html", "date": "2026-12-02",
+    }
+
+    module.patch_index(posts=[post], hero_url="meta/reports/p.html", hero_label="Audit")
+    module.patch_meta_html(posts=[post])
+
+    out = capsys.readouterr().out
+    assert "[warn]" not in out
+    assert "<p>old</p>" in (docs / "index.html").read_text(encoding="utf-8")
+
+
+def test_page_with_neither_legacy_nor_prerender_markers_still_warns(tmp_path, monkeypatch, capsys):
+    module = _load_add_post()
+    docs = _isolatedMain(module, tmp_path, monkeypatch, ["report", "x", "y"])
+    (docs / "meta.html").write_text("<main>plain</main>\n", encoding="utf-8")
+
+    module.patch_meta_html(posts=[])
+
+    assert "[warn] gaia-meta-cards markers not found" in capsys.readouterr().out
+
+
+def test_hero_flag_is_still_accepted(tmp_path, monkeypatch):
+    module = _load_add_post()
+    for flag in ("--hero", "--no-hero"):
+        heroDir = tmp_path / flag.strip("-")
+        heroDir.mkdir()
+        _isolatedMain(module, heroDir, monkeypatch, ["announcement", "Hi", "Sum", flag, "--date", "2026-12-02"])
+        monkeypatch.setattr(module.shutil, "which", lambda name: "/usr/bin/node")
+        monkeypatch.setattr(module.subprocess, "run", _fakeRun([], {"check": ("", 0), "write": ("", 0)}))
+        module.main()
