@@ -62,7 +62,7 @@
       "properties": {
         "skillId": {
           "type": "string",
-          "pattern": "^(?:[a-z][a-z0-9]*(-[a-z0-9]+)*|[a-z0-9][a-z0-9_-]*/[a-z0-9][a-z0-9_-]*|Manavarya09/design-extract)$",
+          "anyOf": [{"pattern": "^(?:[a-z][a-z0-9]*(-[a-z0-9]+)*|[a-z0-9][a-z0-9_-]*/[a-z0-9][a-z0-9_-]*)$"}, {"const": "Manavarya09/design-extract"}],
           "description": "Reference to a skill ID in the Gaia graph. Generic slug or contributor/slug named-skill form."
         },
         "level": {
@@ -93,7 +93,7 @@
           "type": "array",
           "items": {
             "type": "string",
-            "pattern": "^(?:[a-z][a-z0-9]*(-[a-z0-9]+)*|[a-z0-9][a-z0-9_-]*/[a-z0-9][a-z0-9_-]*|Manavarya09/design-extract)$"
+            "anyOf": [{"pattern": "^(?:[a-z][a-z0-9]*(-[a-z0-9]+)*|[a-z0-9][a-z0-9_-]*/[a-z0-9][a-z0-9_-]*)$"}, {"const": "Manavarya09/design-extract"}]
           },
           "description": "Parent skill IDs used in fusion (for extra/ultimate skills). Generic slug or contributor/slug named-skill form."
         },
@@ -235,7 +235,7 @@
         },
         "skillId": {
           "type": "string",
-          "pattern": "^(?:[a-z][a-z0-9]*(-[a-z0-9]+)*|[a-z0-9][a-z0-9_-]*/[a-z0-9][a-z0-9_-]*|Manavarya09/design-extract)$"
+          "anyOf": [{"pattern": "^(?:[a-z][a-z0-9]*(-[a-z0-9]+)*|[a-z0-9][a-z0-9_-]*/[a-z0-9][a-z0-9_-]*)$"}, {"const": "Manavarya09/design-extract"}]
         },
         "details": {
           "type": "string",

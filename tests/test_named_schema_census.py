@@ -61,7 +61,7 @@ def testIdExceptionIsTheFrozenRecordOnly():
     assert uppercase == [EXCEPTION_ID]
 
 
-@pytest.mark.parametrize("candidate", ["Manavarya09/other-skill", "SomeUser/design-extract", "manavarya09/Design-Extract"])
+@pytest.mark.parametrize("candidate", ["Manavarya09/other-skill", "SomeUser/design-extract", "manavarya09/Design-Extract", EXCEPTION_ID + "\n"])
 def testOtherUppercaseIdsAreRejected(candidate):
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
     idCheck = jsonschema.Draft7Validator(schema["properties"]["id"])
@@ -77,28 +77,36 @@ def testFrozenRecordTreeMatchesTheSkillTreeSchema():
     assert not errors, errors
 
 
-def patternsNaming(node, name):
+def exceptionRules(node):
     if isinstance(node, dict):
-        value = node.get("pattern")
-        if isinstance(value, str) and name in value:
-            yield value
+        if any(isinstance(item, dict) and item.get("const") == EXCEPTION_ID for item in node.get("anyOf", ())):
+            yield node
         for item in node.values():
-            yield from patternsNaming(item, name)
+            yield from exceptionRules(item)
     elif isinstance(node, list):
         for item in node:
-            yield from patternsNaming(item, name)
+            yield from exceptionRules(item)
+
+
+UPPERCASE_CANDIDATES = (
+    "Manavarya09/other-skill",
+    "SomeUser/design-extract",
+    "manavarya09/Design-Extract",
+    EXCEPTION_ID + "\n",
+    " " + EXCEPTION_ID,
+)
 
 
 def testSkillTreeExceptionAdmitsNoOtherUppercaseId():
     schema = json.loads((ROOT / "registry" / "schema" / "skillTree.schema.json").read_text(encoding="utf-8"))
-    patterns = list(patternsNaming(schema, EXCEPTION_ID))
-    assert len(patterns) == 3
-    for raw in patterns:
-        rule = re.compile(raw)
-        assert rule.match(EXCEPTION_ID)
-        assert rule.match("manavarya09/design-extract")
-        for candidate in ("Manavarya09/other-skill", "SomeUser/design-extract", "manavarya09/Design-Extract"):
-            assert not rule.match(candidate), (raw, candidate)
+    rules = list(exceptionRules(schema))
+    assert len(rules) == 3
+    for rule in rules:
+        check = jsonschema.Draft7Validator(rule)
+        assert check.is_valid(EXCEPTION_ID)
+        assert check.is_valid("manavarya09/design-extract")
+        for candidate in UPPERCASE_CANDIDATES:
+            assert not check.is_valid(candidate), (rule, candidate)
 
 
 def treeErrorKey(tree, error):

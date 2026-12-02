@@ -34,31 +34,31 @@
     {
       "tree": "skill-trees/jules/skill-tree.json",
       "path": "timeline/6/skillId",
-      "validator": "pattern",
+      "validator": "anyOf",
       "value": "jules/langgenius/backend-code-review"
     },
     {
       "tree": "skill-trees/jules/skill-tree.json",
       "path": "timeline/7/skillId",
-      "validator": "pattern",
+      "validator": "anyOf",
       "value": "jules/langgenius/component-refactoring"
     },
     {
       "tree": "skill-trees/jules/skill-tree.json",
       "path": "timeline/8/skillId",
-      "validator": "pattern",
+      "validator": "anyOf",
       "value": "jules/langgenius/e2e-cucumber-playwright"
     },
     {
       "tree": "skill-trees/jules/skill-tree.json",
       "path": "timeline/9/skillId",
-      "validator": "pattern",
+      "validator": "anyOf",
       "value": "jules/langgenius/frontend-code-review"
     },
     {
       "tree": "skill-trees/jules/skill-tree.json",
       "path": "timeline/10/skillId",
-      "validator": "pattern",
+      "validator": "anyOf",
       "value": "jules/langgenius/frontend-testing"
     },
     {
