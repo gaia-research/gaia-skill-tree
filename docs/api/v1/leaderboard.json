@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T14:26:43Z",
+  "generatedAt": "2026-12-02T05:38:56Z",
   "distribution": {
     "total": 361,
     "S": 3,
@@ -307,7 +307,7 @@
       "branch": "unique"
     },
     {
-      "id": "trailhq/graft",
+      "id": "trailhq/trail-code",
       "trustMagnitude": 145.16,
       "grade": "A",
       "level": "4★",
@@ -4932,7 +4932,7 @@
         "level": "4★",
         "status": "named",
         "redacted": false,
-        "id": "trailhq/graft",
+        "id": "trailhq/trail-code",
         "contributor": "trailhq"
       }
     ],

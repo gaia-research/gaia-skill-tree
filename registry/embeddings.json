@@ -1,7 +1,7 @@
 {
   "model": "all-MiniLM-L6-v2",
   "dimensions": 384,
-  "generatedAt": "2026-12-01",
+  "generatedAt": "2026-12-02",
   "encoderContract": "sentence-transformers-eval-single-thread-v2",
   "entries": [
     {
@@ -306926,7 +306926,7 @@
       ]
     },
     {
-      "id": "trailhq/graft",
+      "id": "trailhq/trail-code",
       "vector": [
         -0.11704163998365402,
         -0.009677190333604813,
@@ -310816,7 +310816,7 @@
       ]
     }
   ],
-  "fingerprint": "06b969e4aaf63157e583bdda8a163b875da760df322741f08b12a1d401f9b33e",
+  "fingerprint": "d2acacead0deb289cc2ca724be96307dee1e210aadebdca2fd3d0ebc3ad32a8e",
   "config": {
     "backend": "torch",
     "dimensions": 384,

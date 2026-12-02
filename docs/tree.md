@@ -467,7 +467,7 @@ Uniques — Basic Skills that reached elite mastery (4★+) through depth alone,
     └─ ○ garrytan/office-hours  [3★]
   ◉ anthropics/brand-guidelines  [4★]
   ◉ browser-use/browser-harness  [4★]
-  ◉ trailhq/graft  [4★]
+  ◉ trailhq/trail-code  [4★]
     ├─ · safishamsi/graphify  [5★]
     │  ├─ ○ /extract-entities
     │  └─ ○ /logical-inference

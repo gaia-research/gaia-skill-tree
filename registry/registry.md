@@ -45,7 +45,7 @@
 | ○ ████████/zoom-out | Basic | — | `/code-explain` |
 | ○ [emilkowalski](../docs/u/emilkowalski/)/write-swift | Basic | 4★ | `/code-generation` |
 | · [garrytan](../docs/u/garrytan/)/plan-eng-review | Fusion | 3★ | `/code-review-pipeline` |
-| · [trailhq](../docs/u/trailhq/)/graft | Fusion | 4★ | `/codebase-graph-retrieval` |
+| · [trailhq](../docs/u/trailhq/)/trail-code | Fusion | 4★ | `/codebase-graph-retrieval` |
 | · /collaborative-diagramming | Fusion | — | `/collaborative-diagramming` |
 | · [garrytan](../docs/u/garrytan/)/company-brainify | Fusion | 2★ | `/company-knowledge-management` |
 | · /computational-biology-workflows | Fusion | — | `/computational-biology-workflows` |
@@ -295,7 +295,7 @@
 | ◉ [anthropics](../docs/u/anthropics/)/brand-guidelines | Unique Skill | 4★ | `/brand-guideline-application` |
 | ◉ [browser-use](../docs/u/browser-use/)/browser-harness | Unique Skill | 4★ | `/browser-control` |
 | ◉ [emilkowalski](../docs/u/emilkowalski/)/write-swift | Unique Skill | 4★ | `/code-generation` |
-| ◉ [trailhq](../docs/u/trailhq/)/graft | Unique Skill | 4★ | `/codebase-graph-retrieval` |
+| ◉ [trailhq](../docs/u/trailhq/)/trail-code | Unique Skill | 4★ | `/codebase-graph-retrieval` |
 | ◉ [mksglu](../docs/u/mksglu/)/context-mode | Unique Skill | 4★ | `/context-safe-execution` |
 | ◉ [emilkowalski](../docs/u/emilkowalski/)/prototype | Unique Skill | 4★ | `/design-review` |
 | ◉ [anthropics](../docs/u/anthropics/)/creating-financial-models | Unique Skill | 4★ | `/financial-modeling` |

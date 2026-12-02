@@ -63,7 +63,7 @@
 ## Upgrade Path
 
 ```
-GAIA SKILL TREE — garrytan  ·  generated 2026-12-01
+GAIA SKILL TREE — garrytan  ·  generated 2026-12-02
 ══════════════════════════════════════════════════════════════════════
 ✓ = owned   · = unowned   ◆ Suite (4★ Extra · 5★ Ultimate · 6★ Apex) · ◉ Unique (4★ · 5★ Unique Ultimate · 6★ Unique Impossible) · ○ Basic   ·   · = fusion (requires component skills)   ·   [N★] = top named-variant stars (blank = no named implementation yet) · (↑ see above) = shared prerequisite
 Shared prerequisites marked (↑ see above) on second occurrence.
@@ -490,7 +490,7 @@ Uniques — Basic Skills that reached elite mastery (4★+) through depth alone,
     ├─ · ○ ████████/requirements-engineer
     └─ ✓ ○ garrytan/office-hours  [3★]
   ✓ ◉ browser-use/browser-harness  [4★]
-  · ◉ trailhq/graft  [4★]
+  · ◉ trailhq/trail-code  [4★]
     ├─ · · safishamsi/graphify  [5★]
     │  ├─ · ○ /extract-entities
     │  └─ · ○ /logical-inference

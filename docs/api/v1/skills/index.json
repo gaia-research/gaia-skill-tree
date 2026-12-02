@@ -568,7 +568,7 @@
       "genericSkillRef": "context-safe-execution"
     },
     {
-      "id": "trailhq/graft",
+      "id": "trailhq/trail-code",
       "name": "graft",
       "level": "4★",
       "trustMagnitude": 145.16,
@@ -580,7 +580,7 @@
       "rankWord": "Unique",
       "medallion": "◉",
       "_links": {
-        "self": "/api/v1/skills/trailhq/graft.json"
+        "self": "/api/v1/skills/trailhq/trail-code.json"
       },
       "genericSkillRef": "codebase-graph-retrieval"
     },
@@ -1396,7 +1396,7 @@
         "level": "4★",
         "status": "named",
         "redacted": false,
-        "id": "trailhq/graft",
+        "id": "trailhq/trail-code",
         "contributor": "trailhq"
       }
     ],
