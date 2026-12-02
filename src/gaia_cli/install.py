@@ -393,6 +393,52 @@ def resolve_named_skill_reference(skill_ref, registry_path):
     return None, None
 
 
+def supportPieceRefusal(localPath: str, location: str) -> str | None:
+    """Why ``localPath`` must not be replaced, when it holds an installed support piece.
+
+    A support piece is a pinned, hash-checked copy owned by the support install
+    receipt, not a named install, so a named or direct install at the same slug
+    must not delete it. Ownership is decided without following a link at
+    ``localPath``: a receipt names the path lexically (its parent resolved), and
+    the marker file is only read inside a real directory.
+    """
+    from gaia_cli.support import _read_receipts, _support_receipt_path
+
+    pieceId = os.path.basename(localPath)
+    candidate = os.path.normcase(os.path.join(os.path.realpath(os.path.dirname(localPath)), pieceId))
+    isLink = os.path.islink(localPath) or isLinkOrJunction(localPath)
+    receipt = None
+    try:
+        if _support_receipt_path(location).exists():
+            receipt = next(
+                (entry for entry in _read_receipts(location)["installed"]
+                 if os.path.normcase(os.path.abspath(entry["localPath"])) == candidate),
+                None,
+            )
+    except (OSError, ValueError) as exc:
+        print(f"Warning: could not read support receipts ({location}): {exc}", file=sys.stderr)
+    if receipt is not None:
+        pieceId = receipt["id"]
+        targets = sorted(receipt.get("targets", []))
+        owner = ", ".join(targets) if targets else "no skill (stale receipt)"
+        commit = receipt.get("commit")
+        pin = f" pinned to {commit[:12]}" if isinstance(commit, str) and commit else ""
+        remedy = (
+            f" Uninstall {owner} first (`gaia skills uninstall <id>`) to release it."
+            if targets else ""
+        )
+        return (
+            f"refusing to replace {localPath}: it is the support piece '{pieceId}'{pin}, "
+            f"installed for {owner}.{remedy}"
+        )
+    if not isLink and os.path.isdir(localPath) and os.path.isfile(os.path.join(localPath, ".gaia-support-component")):
+        return (
+            f"refusing to replace {localPath}: it is the support piece '{pieceId}' "
+            "(marked .gaia-support-component), managed by the support install of the skill it supports."
+        )
+    return None
+
+
 def _install_single(sid: str, meta: dict, registry_path: str, visited: set[str], location: str = "local") -> bool:
     """Clone/symlink a single skill entry, bypassing suite-component detection.
 
@@ -541,6 +587,10 @@ def _install_single(sid: str, meta: dict, registry_path: str, visited: set[str],
         return False
 
     if os.path.exists(local_skill_path) or os.path.islink(local_skill_path) or isLinkOrJunction(local_skill_path):
+        refusal = supportPieceRefusal(local_skill_path, location)
+        if refusal:
+            print(f"Error: {refusal}", file=sys.stderr)
+            return False
         if os.path.islink(local_skill_path) or isLinkOrJunction(local_skill_path):
             try:
                 os.remove(local_skill_path)

@@ -376,3 +376,33 @@ class TestBundleInstallFlow:
         out = install_bundle(bundle, str(tmp_path), auto="all", out=lambda *a: None)
         assert out["unresolved"] == ["z/ghost"]
         assert out["installed"] == []
+
+
+class TestBundleSupportPieceProtection:
+    def test_bundle_fallback_does_not_replace_support_piece(self, tmp_path, monkeypatch, capsys):
+        """S4-F2: an old bundle entry whose github link lands on an installed
+        support piece's slug fails instead of deleting the pinned payload."""
+        monkeypatch.chdir(tmp_path)
+        monkeypatch.setattr("gaia_cli.install.get_gaia_home", lambda: str(tmp_path / "home"))
+        monkeypatch.setattr("gaia_cli.support.get_gaia_home", lambda: str(tmp_path / "home"))
+        _write_registry(tmp_path, [], [])
+        _mock_git(monkeypatch, tmp_path, subpaths=("setup-deploy",))
+        piece = tmp_path / ".agents" / "skills" / "setup-deploy"
+        piece.mkdir(parents=True)
+        (piece / "SKILL.md").write_text("pinned payload\n", encoding="utf-8")
+        (piece / ".gaia-support-component").write_text("support-only\n", encoding="utf-8")
+
+        bundle = {
+            "kind": BUNDLE_KIND,
+            "bundleVersion": BUNDLE_VERSION,
+            "sharer": "z",
+            "skillMeta": {"someone/setup-deploy": {"name": "Setup", "level": "2★", "type": "basic", "named": True, "prereqs": []}},
+            "install": [{"id": "someone/setup-deploy", "name": "Setup", "level": "2★", "type": "basic",
+                         "github": "https://github.com/someone/gstack/blob/main/setup-deploy/SKILL.md"}],
+        }
+        out = install_bundle(bundle, str(tmp_path), auto="all", out=lambda *a: None)
+
+        assert out["failed"] == ["someone/setup-deploy"]
+        assert not piece.is_symlink()
+        assert (piece / ".gaia-support-component").is_file()
+        assert "support piece 'setup-deploy'" in capsys.readouterr().err

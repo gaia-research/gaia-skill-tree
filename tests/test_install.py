@@ -1171,3 +1171,61 @@ class TestPathConfinement:
     @pytest.mark.parametrize("fail_link", [False, True])
     def test_nested_symlink_inside_clone_allowed(self, tmp_path, monkeypatch, fail_link):
         assert self._nested(tmp_path, monkeypatch, "inside", fail_link) is True
+
+
+class TestSupportPayloadProtection:
+    """S4-F2: a named or direct install never deletes an installed support piece."""
+
+    def _stage(self, tmp_path, monkeypatch, marker=True, receipt=True):
+        monkeypatch.chdir(tmp_path)
+        monkeypatch.setattr("gaia_cli.install.get_gaia_home", lambda: str(tmp_path / "home"))
+        monkeypatch.setattr("gaia_cli.support.get_gaia_home", lambda: str(tmp_path / "home"))
+        monkeypatch.setattr(
+            "gaia_cli.install.get_global_cache_dir", lambda: str(tmp_path / ".gaia" / "skills")
+        )
+
+        def mock_run_git(args, cwd=None):
+            if args and args[0] == "clone":
+                skill = os.path.join(args[-1], "setup-deploy")
+                os.makedirs(skill, exist_ok=True)
+                with open(os.path.join(skill, "SKILL.md"), "w", encoding="utf-8") as f:
+                    f.write("branch content\n")
+            return True
+
+        monkeypatch.setattr("gaia_cli.install._run_git", mock_run_git)
+        _write_json_registry(tmp_path, [])
+        piece = tmp_path / ".agents" / "skills" / "setup-deploy"
+        piece.mkdir(parents=True)
+        (piece / "SKILL.md").write_text("pinned payload\n", encoding="utf-8")
+        if marker:
+            (piece / ".gaia-support-component").write_text("support-only\n", encoding="utf-8")
+        if receipt:
+            receiptPath = tmp_path / ".gaia" / "support-install-manifest.json"
+            receiptPath.parent.mkdir(parents=True, exist_ok=True)
+            receiptPath.write_text(json.dumps({"installed": [{
+                "id": "setup-deploy", "localPath": str(piece.resolve()), "commit": "a" * 40,
+                "targets": ["garrytan/gstack"], "location": "local",
+            }]}), encoding="utf-8")
+        return piece
+
+    @pytest.mark.parametrize("marker,receipt", [(True, True), (True, False), (False, True)])
+    def test_direct_install_refuses_to_replace_support_piece(self, tmp_path, monkeypatch, capsys, marker, receipt):
+        piece = self._stage(tmp_path, monkeypatch, marker=marker, receipt=receipt)
+
+        url = "https://github.com/garrytan/gstack/blob/main/setup-deploy/SKILL.md"
+        assert install_skill(url, str(tmp_path)) is False
+
+        err = capsys.readouterr().err
+        assert "support piece 'setup-deploy'" in err
+        if receipt:
+            assert "garrytan/gstack" in err
+        assert not piece.is_symlink()
+        assert (piece / "SKILL.md").read_text(encoding="utf-8") == "pinned payload\n"
+        assert load_manifest()["installed"] == []
+
+    def test_ordinary_existing_directory_is_still_replaced(self, tmp_path, monkeypatch):
+        piece = self._stage(tmp_path, monkeypatch, marker=False, receipt=False)
+
+        url = "https://github.com/garrytan/gstack/blob/main/setup-deploy/SKILL.md"
+        assert install_skill(url, str(tmp_path)) is True
+        assert piece.is_symlink()
