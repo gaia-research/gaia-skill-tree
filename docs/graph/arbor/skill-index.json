@@ -2,8 +2,8 @@
   "schema": "gaia.skill-index/v2",
   "generatedAt": "2026-12-02T00:00:00.000Z",
   "source": "https://gaiaskilltree.com",
-  "sourceDigest": "sha256:d607147785a5f4d1d03feb426b6d14b4a636fce11ba08e7b51ccb97da6a219ba",
-  "sourceRevision": "sha256:d607147785a5f4d1d03feb426b6d14b4a636fce11ba08e7b51ccb97da6a219ba",
+  "sourceDigest": "sha256:122edc26c25af91289fbdd8811c2b368eaabe7e27a572ec38f4bffb64ac8b1ab",
+  "sourceRevision": "sha256:122edc26c25af91289fbdd8811c2b368eaabe7e27a572ec38f4bffb64ac8b1ab",
   "sourceWorkflow": "gaia-skill-tree/scripts/generateNamedIndex.py -> registry/named-skills.json",
   "builder": {
     "version": "skill-index-builder/0.2.0",
@@ -6355,9 +6355,7 @@
         "extraction",
         "crawler"
       ],
-      "links": {
-        "github": "https://github.com/firecrawl/firecrawl"
-      },
+      "links": {},
       "installable": false,
       "suiteComponents": [
         "firecrawl/firecrawl-build-interact",

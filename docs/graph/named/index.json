@@ -24372,7 +24372,6 @@
           "crawler"
         ],
         "links": {
-          "github": "https://github.com/firecrawl/firecrawl",
           "docs": "https://docs.firecrawl.dev/sdks/cli"
         },
         "evidence": [
@@ -24543,6 +24542,12 @@
             "action": "note",
             "contributor": "mbtiongson1",
             "details": "Support piece 'firecrawl-build-onboarding' attached (unranked; formerly named skill firecrawl/firecrawl-build-onboarding, last rank 2★). Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
+          },
+          {
+            "timestamp": "2026-12-02T05:29:27Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Cleared GitHub link."
           }
         ],
         "suiteComponents": [
