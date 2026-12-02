@@ -2600,7 +2600,7 @@
               <tbody>
                 <tr>
                   <td>migrate &lt;named-id&gt;</td>
-                  <td style="max-width: 420px;">Turns a Named Skill into a support piece in one step: writes the manifest entry and a migration record, then removes the Named Skill and its suite references. Refuses frozen records, suite capstones and unpinned sources; restores every file if a step fails.</td>
+                  <td style="max-width: 420px;">Turns a Named Skill into a support piece in one step: writes the manifest entry and a migration record, then removes the Named Skill and its suite references. Refuses before writing if the record, a target or a parent suite listing it is frozen, if the record is a suite capstone, if the source is not commit-pinned, or if a user skill tree cannot be read. A user tree that still unlocks the record has that entry removed, with a <code>demote</code> event logged on the tree. These writes form one transaction: if a step fails, every file is restored. <code>--build</code> runs after the transaction, so a build failure exits non-zero with the migration already committed; run <code>gaia dev docs</code> to recover.</td>
                   <td>—</td>
                 </tr>
                 <tr>
@@ -2619,6 +2619,16 @@
                   <td>—</td>
                 </tr>
                 <tr>
+                  <td>--id &lt;piece-id&gt;</td>
+                  <td style="max-width: 420px;">migrate: the support piece id.</td>
+                  <td>the named slug</td>
+                </tr>
+                <tr>
+                  <td>--name &lt;text&gt;</td>
+                  <td style="max-width: 420px;">Display name. Required for add; migrate defaults to the record's name.</td>
+                  <td>the record's name</td>
+                </tr>
+                <tr>
                   <td>--supports &lt;a,b&gt;</td>
                   <td style="max-width: 420px;">migrate/add: the registered, non-frozen Named Skill(s) the piece supports. Required.</td>
                   <td>required</td>
@@ -2630,8 +2640,13 @@
                 </tr>
                 <tr>
                   <td>--license-path / --license</td>
-                  <td style="max-width: 420px;">Licence file at the repository root and its name. The name is detected for MIT and Apache-2.0.</td>
+                  <td style="max-width: 420px;">Licence file at the repository root and its name. The path defaults to the first of LICENSE, LICENSE.md, LICENSE.txt and COPYING; the name is detected for MIT and Apache-2.0.</td>
                   <td>LICENSE…</td>
+                </tr>
+                <tr>
+                  <td>--upstream-author &lt;handle&gt;</td>
+                  <td style="max-width: 420px;">migrate/add: the upstream author.</td>
+                  <td>repository owner</td>
                 </tr>
                 <tr>
                   <td>--expect-skill-sha256 / --expect-license-sha256</td>
@@ -2645,8 +2660,13 @@
                 </tr>
                 <tr>
                   <td>--dry-run / --yes</td>
-                  <td style="max-width: 420px;">Print the plan and write nothing / skip the confirmation prompt.</td>
+                  <td style="max-width: 420px;">Run every preflight and print the plan, writing nothing / skip the confirmation prompt.</td>
                   <td>false</td>
+                </tr>
+                <tr>
+                  <td>--build / --no-build</td>
+                  <td style="max-width: 420px;">migrate: rebuild docs and graph assets after the migration is committed. Not part of the transaction.</td>
+                  <td>--no-build</td>
                 </tr>
               </tbody>
             </table>
