@@ -639,8 +639,14 @@ generated drift
 CLI contract drift
 → Routine 6
 
-knowledge contradiction
+knowledge contradiction (including inherited `docs/en/` Page Map, link/anchor, version-stamp, and retired-guidance drift; #2658)
 → Routine 17
+
+`docs/en/` HTML contract or browser-render drift (visual/markup fixes remain founder-gated)
+→ Routine 15
+
+in-flight or Steward-routed `docs/routines/*` PR maintenance and ship-gate (draft/approval holds stay Class C)
+→ Routine 19
 
 flake evidence
 → Routine 5
