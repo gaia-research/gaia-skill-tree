@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build, check, or plan the Tree-owned Arbor retrieval index offline."""
+"""Build, check, or plan the Tree-owned Arbor retrieval index and identity artifact offline."""
 
 from __future__ import annotations
 
@@ -20,6 +20,7 @@ if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
 from gaia_cli.arbor import ArborError, managedPath  # noqa: E402
+from gaia_cli.arborIdentity import buildIdentity, serializeIdentity  # noqa: E402
 from gaia_cli.arborSkillIndex import (  # noqa: E402
     allProjectionSkills,
     buildSkillIndex,
@@ -29,8 +30,11 @@ from gaia_cli.arborSkillIndex import (  # noqa: E402
 )
 
 ARTIFACT = "skill-index.json"
+# The Tree-owned identity artifact, built in the same step from the same input.
+IDENTITY_ARTIFACT = "identity.json"
 # Staging files are siblings of the index named with this prefix; the Arbor
 # projection ignores it (build_docs.ARBOR_INDEX_STAGING_PREFIX, kept equal by a test).
+# The identity artifact stages through the same prefix.
 STAGING_PREFIX = ".skill-index-"
 CLASS_P = "registry/named-skills.json"
 NAMED_MIRROR = "docs/graph/named/index.json"
@@ -129,6 +133,26 @@ def futureDatedSkills(projection: dict, latestDay: date | None = None) -> list[s
     return sorted(flagged)
 
 
+def derivedInput(root: Path, projectionPath: Path) -> tuple[dict, dict, str, str]:
+    """Normalize one named input once: (projection, expansions, revision, generatedAt).
+
+    The index and the identity both start here, so they carry exactly the same
+    `sourceRevision` and `generatedAt` for the same input.
+    """
+    projection, expansions = loadInputs(root, projectionPath)
+    normalized = normalizeProjection(projection)
+    canonical = json.dumps(normalized, sort_keys=True, separators=(",", ":"),
+                           ensure_ascii=True, allow_nan=False).encode("utf-8")
+    digest = "sha256:" + hashlib.sha256(canonical).hexdigest()
+    return normalized, expansions, digest, normalized["asOf"] + "T00:00:00.000Z"
+
+
+def validateAgainst(root: Path, schemaName: str, payload: bytes) -> None:
+    schema = readObject(managedPath(root, "registry", "arbor", "contracts", schemaName))
+    Draft7Validator.check_schema(schema)
+    Draft7Validator(schema, format_checker=FormatChecker()).validate(json.loads(payload))
+
+
 def expectedSkillIndexBytes(root: Path, projectionPath: Path) -> bytes:
     """Compute validated publication bytes without writes or ambient inputs.
 
@@ -137,18 +161,30 @@ def expectedSkillIndexBytes(root: Path, projectionPath: Path) -> bytes:
     accepted up to UTC+14 (see `futureDatedSkills`), it may be up to one UTC
     day ahead of the wall clock by design.
     """
-    projection, expansions = loadInputs(root, projectionPath)
-    normalized = normalizeProjection(projection)
-    canonical = json.dumps(normalized, sort_keys=True, separators=(",", ":"),
-                           ensure_ascii=True, allow_nan=False).encode("utf-8")
-    digest = "sha256:" + hashlib.sha256(canonical).hexdigest()
+    normalized, expansions, digest, generatedAt = derivedInput(root, projectionPath)
     payload = serializeSkillIndex(buildSkillIndex(
         normalized, expansions, sourceDigest=digest, sourceRevision=digest,
-        generatedAt=normalized["asOf"] + "T00:00:00.000Z",
+        generatedAt=generatedAt,
     ))
-    schema = readObject(managedPath(root, "registry", "arbor", "contracts", "skill-index.schema.json"))
-    Draft7Validator.check_schema(schema)
-    Draft7Validator(schema, format_checker=FormatChecker()).validate(json.loads(payload))
+    validateAgainst(root, "skill-index.schema.json", payload)
+    return payload
+
+
+def expectedIdentityBytes(root: Path, projectionPath: Path) -> bytes:
+    """Compute the validated `gaia.arbor-identity/v1` bytes from the index's input.
+
+    Reads `registry/named/<id>.md` under `root` for every skill the index carries;
+    a missing file is an error, never an omitted entry.
+    """
+    normalized, _, digest, generatedAt = derivedInput(root, projectionPath)
+
+    def readCanonical(path: str) -> bytes:
+        return managedPath(root, *Path(path).parts).read_bytes()
+
+    payload = serializeIdentity(buildIdentity(
+        normalized, readCanonical, sourceRevision=digest, generatedAt=generatedAt,
+    ))
+    validateAgainst(root, "identity.schema.json", payload)
     return payload
 
 
@@ -244,23 +280,31 @@ def execute(args: argparse.Namespace, scratch: Path) -> int:
               f"scripts/rekeyArborExpansions.py: {', '.join(renamed)}", file=sys.stderr)
         if args.mode == "check":
             return 1
-    destination = managedPath(ROOT, "docs", "graph", "arbor", ARTIFACT)
-    if destination.exists() and not destination.is_file():
-        # A directory (or other non-file) at this path is not a missing index.
+    # Identity is built from the same input; a missing canonical file fails here,
+    # before either artifact is written.
+    outputs = ((ARTIFACT, expected, "skill index"),
+               (IDENTITY_ARTIFACT, expectedIdentityBytes(ROOT, projectionPath), "Arbor identity"))
+    pending = []
+    for name, payload, label in outputs:
+        destination = managedPath(ROOT, "docs", "graph", "arbor", name)
+        if destination.exists() and not destination.is_file():
+            # A directory (or other non-file) at this path is not a missing artifact.
+            if args.mode == "check":
+                print(f"diff {destination.relative_to(ROOT)} (not a regular file)", file=sys.stderr)
+                return 1
+            raise ValueError(f"destination is not a regular file: {destination.relative_to(ROOT)}")
+        if destination.exists() and destination.read_bytes() == payload:
+            print(f"Arbor {label} is current.")
+            continue
         if args.mode == "check":
-            print(f"diff {destination.relative_to(ROOT)} (not a regular file)", file=sys.stderr)
+            print(f"diff {destination.relative_to(ROOT)}", file=sys.stderr)
             return 1
-        raise ValueError(f"destination is not a regular file: {destination.relative_to(ROOT)}")
-    if destination.exists() and destination.read_bytes() == expected:
-        print("Arbor skill index is current.")
-        return 0
-    if args.mode == "check":
-        print(f"diff {destination.relative_to(ROOT)}", file=sys.stderr)
-        return 1
-    # This scoped entry point replaces only the index, not other Arbor data.
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    publishIndexBytes(destination, expected)
-    print(f"Wrote {destination.relative_to(ROOT)}")
+        pending.append((destination, payload))
+    # This scoped entry point replaces only the index and identity, not other Arbor data.
+    for destination, payload in pending:
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        publishIndexBytes(destination, payload)
+        print(f"Wrote {destination.relative_to(ROOT)}")
     return 0
 
 
