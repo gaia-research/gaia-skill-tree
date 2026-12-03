@@ -22,6 +22,9 @@ names is done by the skill or person named next to it.
 
 Everything measured in this campaign is workstation smoke evidence (B5), not a
 benchmark result. No Hell-Heaven stamp exists or can be issued from this report.
+Trials launched after B7 (gaia-research `founder/RATIFICATION.md`, 2026-12-03)
+come from `claude-zero-bench`; when the queue lists a retest, name that launcher
+as the route, never a native `claude` run.
 
 ## Run order
 

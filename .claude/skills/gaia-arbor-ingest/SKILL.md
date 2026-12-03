@@ -50,7 +50,12 @@ steps:
       gaia.hh-observation-ref/v1 or gaia.hh-acceptance/v1, unless the operator supplied the curator's own
       approval reference and authority.actor names that person. REJECTED for a
       draft that carries a conclusion, a verdict word, a support value it did
-      not earn, or an artifact hash you could not resolve. Order the IMPORTABLE
+      not earn, or an artifact hash you could not resolve. REJECTED also for a
+      receipt or observation whose trials were launched after B7 (gaia-research
+      RATIFICATION, 2026-12-03) when any trial record lacks a claude-zero-bench
+      launch receipt (record field launchReceipt) or that receipt fails
+      claude-zero-bench verify-receipt, and for any *.qualification.receipt.json
+      draft, which is lint-only and never imported. Order the IMPORTABLE
       set: edge and single-skill declarations first, then receipts and
       observations that target them.
   - id: lint-draft
@@ -125,6 +130,13 @@ site projection; hand that to `gaia-arbor-publish` once this one is done.
 
 Everything measured in these drafts is workstation smoke evidence (B5). Nothing
 here is a benchmark result, and no Hell-Heaven stamp can be issued from it.
+
+Since B7 (gaia-research `founder/RATIFICATION.md`, 2026-12-03), every Claude Code
+trial behind a receipt must have been launched by `claude-zero-bench`. Its launch
+receipt (`gaia.claude-zero-bench.launch-receipt/v2`) records `evidenceClass:
+smoke` and `b5.status: not-established` on the workstation backend; that is the
+honest label, not a defect to fix here. A higher class needs a backend the founder
+has approved. Admission itself still waits on the founder's L1 and L2 rulings.
 
 ## Dependency order
 
