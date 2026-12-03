@@ -133,6 +133,9 @@ def docsRepo(tmp_path, monkeypatch):
                                     "description": "A fixture skill", "updatedAt": "2026-11-02"}],
         "aliases": ALIASES,
     }), encoding="utf-8")
+    canonical = registry / "named" / "newowner" / "new-skill.md"
+    canonical.parent.mkdir(parents=True)
+    canonical.write_bytes(b"A fixture skill\n")
     return buildDocs
 
 
