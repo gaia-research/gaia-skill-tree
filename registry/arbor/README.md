@@ -234,6 +234,7 @@ not reconstruct or maintain a competing identity.
   "skills": {
     "<owner>/<slug>": {
       "contentSha256": "<hex>",
+      "behavioralSha256": "<hex>",
       "canonicalPath": "registry/named/<owner>/<slug>.md",
       "sourceUrl": "<links.github or null>"
     }
@@ -244,16 +245,34 @@ not reconstruct or maintain a competing identity.
 Every skill in the retrieval index is present, keys are sorted, and the bytes
 are deterministic for the same input. `contentSha256` is the bare hex SHA-256
 of the exact bytes of the canonical file, the same value a runtime subject in
-`docs/graph/arbor/runtime/index.json` carries as `contentSha256`. `sourceRevision`
+`docs/graph/arbor/runtime/index.json` carries as `contentSha256`.
+`behavioralSha256` is bare hex `gaia_cli.arbor.behavioralDigest(id, current bytes)`,
+the very function Arbor pins use: the canonical record minus standing and
+history (evidence, timeline, level, trust, timestamps), so it survives
+prestige-only curation edits that change `contentSha256`. `sourceRevision`
 and `sourceDigest` use the index's `sha256:` prefixed form. `sourceRevision`
 pairs the identity with its index (it is the named-corpus revision, not a Git
 commit and not a content address of the canonical files); `sourceDigest` is the
 identity's own content address, so two identity files with the same
 `sourceDigest` pin the same bytes for every skill.
 
+**Join semantics for consumers.** A runtime subject (`runtime/index.json`) names
+`{id, contentSha256, behavioralSha256, applicable}` as pinned when its knowledge
+was recorded. Look up `skills[id]` and compare:
+
+| Identity entry vs the subject's pin | State | Meaning |
+|---|---|---|
+| `contentSha256` equal | content-pinned | The canonical bytes are exactly the pinned bytes. |
+| `contentSha256` differs, `behavioralSha256` equal | behaviour-equivalent | Only standing/history changed; the pinned knowledge still describes this skill. Whether it may be used still comes from the runtime record's `applicable`, which also weighs instruction-link status. |
+| neither equal | mismatch | The pin is stale: the skill's behaviour changed since the knowledge was recorded. The identity is known and current; it is the pin that is stale, not unknown identity. |
+| id absent from `skills` | retired | No canonical file in the current corpus. |
+
+Joining on `contentSha256` alone discards behaviour-equivalent knowledge on every
+curation edit (#2441); always test `behavioralSha256` before declaring a mismatch.
+
 Freshness follows the index's split. `gaia dev docs --check` hard-fails when the
 file is missing, is not valid JSON, or differs materially: a skill added or
-removed, any changed `contentSha256`, `canonicalPath` or `sourceUrl`, or a
+removed, any changed `contentSha256`, `behavioralSha256`, `canonicalPath` or `sourceUrl`, or a
 schema/corpus/derivation/count change. Because the pin is the hash of the whole
 canonical file, any edit to a `registry/named/` record, including a timeline or
 evidence event, changes it and requires regenerating the file. Only

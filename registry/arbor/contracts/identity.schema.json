@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "gaia.arbor-identity/v1",
   "title": "Arbor identity",
-  "description": "Tree-published canonical identity of every named skill: the sha256 of the exact bytes of its canonical file registry/named/<id>.md, so a consumer can prove a candidate is the subject an Arbor record describes. Built in the same step, from the same input, as gaia.skill-index/v2 and carrying that index's sourceRevision and generatedAt. Consumers read it verbatim and must not reconstruct or maintain a competing identity.",
+  "description": "Tree-published canonical identity of every named skill: the sha256 of the exact bytes of its canonical file registry/named/<id>.md and its behavioural digest, so a consumer can prove a candidate is the subject an Arbor record describes. Built in the same step, from the same input, as gaia.skill-index/v2 and carrying that index's sourceRevision and generatedAt. Consumers read it verbatim and must not reconstruct or maintain a competing identity.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema", "sourceRevision", "sourceDigest", "generatedAt", "corpus", "derivation", "counts", "skills"],
@@ -41,9 +41,10 @@
     "skill": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["contentSha256", "canonicalPath", "sourceUrl"],
+      "required": ["contentSha256", "behavioralSha256", "canonicalPath", "sourceUrl"],
       "properties": {
-        "contentSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "contentSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "sha256 of the exact bytes of the canonical file."},
+        "behavioralSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "gaia_cli.arbor.behavioralDigest(id, current bytes): the digest Arbor pins carry, the canonical record minus standing and history. Equal to a runtime subject's behavioralSha256 exactly when the Tree treats the current behaviour as equivalent."},
         "canonicalPath": {"type": "string", "pattern": "^registry/named/[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*[.]md$"},
         "sourceUrl": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]}
       }
