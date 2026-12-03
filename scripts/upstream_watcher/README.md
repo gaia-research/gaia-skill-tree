@@ -1,6 +1,6 @@
 # Upstream Watcher
 
-> **Runtime boundary:** The daily 06:00 UTC schedule keeps `main`'s unstaged legacy fanout writer and fail-closed checks. Manual dispatch and local CLI runs use **read-only repository-envelope planning**; envelope `--apply` exits `4` when it reaches the guard. Scheduled weekly configuration is rejected before invocation, even if the old staging variables are set. No repository-envelope or weekly write route is enabled.
+> **Runtime boundary:** The daily 06:00 UTC schedule keeps `main`'s unstaged legacy fanout writer and fail-closed checks. Manual dispatch and local CLI runs use **read-only repository-envelope planning**; envelope `--apply` exits `4` when it reaches the guard. With `UPSTREAM_BATCH_STAGING=weekly` (not set by this change; interim, not envelope batching) the schedule instead runs the weekly-gated legacy fanout (`--staged-fanout`, `staged_fanout.py`): daily journaled observation, writes only on the flush day or for an urgent finding, through the same legacy writer; it needs `UPSTREAM_STAGING_INITIALIZED=true` and `STEWARD_ISSUE_HYGIENE_V2=true` and fails closed without them. No repository-envelope write route is enabled.
 
 See the [full design spec](../../docs/agents/upstream-watcher.md) for historical architecture, rationale, phased rollout plan, and P1 candidate boundaries.
 
@@ -69,7 +69,7 @@ python scripts/upstream_watcher/watcher.py --apply
 3. Optionally fill in `skill_id` to scope to one suite.
 4. Leave `apply` at `false` (default) for an ordinary dry-run (`exit 0` on a valid run with findings/planned counters and `writeReadiness: false`). Setting `apply` to `true` passes `--apply`, which on this candidate branch is deliberately plan-only: it exits `4` with zero issue effects if planning reaches the apply hold (invalid/rollout checks exit `1`; genuine earlier unknown/poll errors exit `3`). Pinned-`main` deployed behavior is separate and not newly modified or qualified here.
 
-> **Scheduled runs:** `.github/workflows/upstream-watcher.yml` explicitly selects the existing legacy fanout writer at `06:00 UTC` with `--apply` and staging off. It does not use the weekly journal or fall back to envelope planning. Manual dispatch cannot select this scheduled lane.
+> **Scheduled runs:** `.github/workflows/upstream-watcher.yml` explicitly selects the existing legacy fanout writer at `06:00 UTC` with `--apply` and staging off (the default). With `UPSTREAM_BATCH_STAGING=weekly` it selects `--staged-fanout` instead, never both, and uses the journal; neither path falls back to envelope planning. See docs/agents/upstream-watcher.md F3b for activation and rollback. Manual dispatch cannot select this scheduled lane.
 
 ---
 

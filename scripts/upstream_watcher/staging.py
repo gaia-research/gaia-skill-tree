@@ -309,6 +309,8 @@ class Journal:
                 bucket["provenanceReset"] = True
             self.data["repos"][repo.lower()] = bucket
         version = finding.get("newVersion", "")
+        # Which suites (skill ids) contributed to this repository's bucket, so a settle never clears a sibling's state.
+        bucket.setdefault("suites", {})[finding.get("skillId", "")] = stamp
         known = next((row for row in bucket["versions"] if row["version"] == version), None)
         if known is None:
             known = {"version": version, "releasedAt": finding.get("releasedAt", ""), "firstObserved": stamp}
@@ -327,6 +329,11 @@ class Journal:
 
     def clear(self, repo: str) -> None:
         self.data["repos"].pop(repo.lower(), None)
+
+    def suitesOf(self, repo: str) -> set[str]:
+        """The skill ids that have contributed pending observations to *repo*'s bucket (empty for a legacy bucket)."""
+        bucket = self.bucket(repo)
+        return set((bucket or {}).get("suites") or {})
 
     def window(self, repo: str, currentIds: set[str]) -> dict:
         """The pending summary for *repo*: versions seen, and candidates seen but absent from *currentIds*."""
@@ -474,8 +481,17 @@ class Stager:
         if suiteRow["outcome"] in SETTLEDOUTCOMES and not self.blocked:
             self.journal.clear(repo)
 
-    def finish(self, report: dict, apply: bool) -> None:
-        """Attach the staging section to *report*; persist the journal on an apply or explicit-bootstrap run."""
+    def checkpoint(self, apply: bool) -> None:
+        """Persist today's observations NOW, before any remote write, so a crash, kill or exception after a possibly
+        successful write can never lose them. Same persistence rule as ``finish``; never over a blocked journal."""
+        if not self.blocked and (apply or self.config.bootstrap) and self.config.journalPath:
+            self.journal.save(self.config.journalPath)
+
+    def finish(self, report: dict, apply: bool, persist: bool = True) -> None:
+        """Attach the staging section to *report*; persist the journal on an apply or explicit-bootstrap run.
+
+        ``persist=False`` attaches the report only (a run that must leave the journal exactly as it found it).
+        """
         now = self.config.asOf()
         absent: list[dict] = []
         # A run that stopped on a failed read has not seen every suite; absence would be an artefact, so say nothing.
@@ -503,5 +519,5 @@ class Stager:
             "absent": absent,
             "closedDuringWrite": list(self.closedDuringWrite),
         }
-        if not self.blocked and (apply or self.config.bootstrap) and self.config.journalPath:
+        if persist and not self.blocked and (apply or self.config.bootstrap) and self.config.journalPath:
             self.journal.save(self.config.journalPath)

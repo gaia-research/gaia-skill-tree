@@ -797,16 +797,25 @@ def test_workflow_default_has_no_staging_and_keeps_the_deployed_contract(tmp_pat
     assert result.returncode == 0 and "--staging" not in calls[0]
 
 
-def test_workflow_scheduled_weekly_is_refused_and_dispatch_weekly_still_needs_v2(tmp_path):
-    for name, env in [
-        ("ready", {"STAGING_VAR": "weekly", "V2_ENABLED": "true", "STAGING_INITIALIZED": "true"}),
-        ("no-v2", {"STAGING_VAR": "weekly", "V2_ENABLED": ""}),
+def test_workflow_scheduled_weekly_routes_to_staged_fanout_and_still_needs_v2_and_the_marker(tmp_path):
+    (tmp_path / "ready").mkdir()
+    result, calls = _run_block_with(tmp_path / "ready", "schedule", {
+        "STAGING_VAR": "weekly", "V2_ENABLED": "true", "STAGING_INITIALIZED": "true"})
+    assert result.returncode == 0 and len(calls) == 1
+    call = calls[0]
+    # The weekly-gated legacy fanout replaces the unstaged writer: exactly one writer selector, never both.
+    assert "--staged-fanout" in call and "--scheduled-legacy-fanout" not in call
+    assert "--child-mode fanout" in call and "--apply" in call and "--staging-initialized" in call
+    assert "--staging weekly --staging-journal generated-output/staging-journal.json" in call
+    assert "--staging-bootstrap" not in call
+    for name, env, why in [
+        ("no-v2", {"STAGING_VAR": "weekly", "V2_ENABLED": "", "STAGING_INITIALIZED": "true"}, "STEWARD_ISSUE_HYGIENE_V2"),
+        ("no-marker", {"STAGING_VAR": "weekly", "V2_ENABLED": "true"}, "UPSTREAM_STAGING_INITIALIZED"),
     ]:
         (tmp_path / name).mkdir()
         result, calls = _run_block_with(tmp_path / name, "schedule", env)
-        assert result.returncode == 1 and calls == [], (
-            name, "the schedule keeps legacy fanout; weekly staging needs a separate rollout")
-        assert "separate rollout" in result.stdout + result.stderr
+        assert result.returncode == 1 and calls == [], (name, "fails closed before the watcher runs")
+        assert why in result.stdout + result.stderr
     # The dispatch route retains the rollout contract an authorized weekly cutover will need.
     (tmp_path / "dispatch-no-v2").mkdir()
     result, calls = _run_block_with(tmp_path / "dispatch-no-v2", "workflow_dispatch", {
@@ -822,9 +831,17 @@ def test_workflow_scheduled_weekly_is_refused_and_dispatch_weekly_still_needs_v2
     assert "--staging-bootstrap" not in calls[0]
 
 
+def test_workflow_dispatched_weekly_fanout_apply_is_rejected_before_the_watcher(tmp_path):
+    result, calls = _run_block_with(tmp_path, "workflow_dispatch", {
+        "INPUT_STAGING": "weekly", "INPUT_CHILD_MODE": "fanout", "INPUT_APPLY": "true", "V2_ENABLED": "true",
+        "STAGING_INITIALIZED": "true"})
+    assert result.returncode == 1 and calls == []
+    assert "writes only on the schedule" in result.stdout + result.stderr
+
+
 def test_workflow_dispatch_staging_rules(tmp_path):
     for name, env, code, staged in [
-        ("weekly-fanout", {"INPUT_STAGING": "weekly", "INPUT_CHILD_MODE": "fanout"}, 1, None),
+        ("weekly-fanout", {"INPUT_STAGING": "weekly", "INPUT_CHILD_MODE": "fanout"}, 0, True),
         ("weekly-batch-dry", {"INPUT_STAGING": "weekly", "INPUT_CHILD_MODE": "batch"}, 0, True),
         ("off-overrides-var", {"INPUT_STAGING": "off", "STAGING_VAR": "weekly", "INPUT_CHILD_MODE": "batch"}, 0, False),
         ("inherit-follows-var", {"INPUT_STAGING": "inherit", "STAGING_VAR": "weekly", "INPUT_CHILD_MODE": "batch"}, 0, True),
@@ -849,7 +866,7 @@ def test_workflow_bootstrap_is_an_explicit_dispatch_input_only(tmp_path):
     (tmp_path / "b").mkdir()
     result, calls = _run_block_with(tmp_path / "b", "schedule", {
         "STAGING_VAR": "weekly", "V2_ENABLED": "true", "STAGING_INITIALIZED": "true", "INPUT_STAGING_BOOTSTRAP": "true"})
-    assert result.returncode == 1 and calls == [], "the schedule never bootstraps: it never runs staged"
+    assert result.returncode == 0 and "--staging-bootstrap" not in calls[0], "the schedule never bootstraps"
 
 
 def test_workflow_escalation_never_stages(tmp_path):
@@ -876,15 +893,15 @@ def test_workflow_cache_steps_run_only_when_staging_is_on_and_triggers_are_uncha
     assert doc["permissions"] == {"issues": "write", "contents": "read"}
 
 
-def test_workflow_scheduled_staging_is_refused_for_every_marker_value(tmp_path):
-    # The durable marker still governs a dispatched staged cutover (see the test below); the
-    # schedule refuses weekly staging before that branch, so no marker value can enable it.
-    for name, marker in [("unset", ""), ("false", "false"), ("true", "true")]:
+def test_workflow_scheduled_staging_requires_the_initialized_marker(tmp_path):
+    # An unset or false marker refuses the staged schedule before the watcher runs, so a cache eviction can never be
+    # mistaken for a first run. Only the explicit marker lets the schedule run staged.
+    for name, marker, code in [("unset", "", 1), ("false", "false", 1), ("true", "true", 0)]:
         (tmp_path / name).mkdir()
         result, calls = _run_block_with(tmp_path / name, "schedule", {
             "STAGING_VAR": "weekly", "V2_ENABLED": "true", "STAGING_INITIALIZED": marker})
-        assert result.returncode == 1 and calls == [], (name, result.stdout)
-        assert "separate rollout" in result.stdout
+        assert result.returncode == code, (name, result.stdout)
+        assert bool(calls) is (code == 0), name
 
 
 def test_workflow_dispatch_passes_the_initialized_marker_so_a_loss_is_recognised(tmp_path):

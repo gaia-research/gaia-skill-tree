@@ -81,14 +81,15 @@ def test_schedule_matches_main_fanout_apply(staging, tmp_path):
     assert new_call.stdout.splitlines() == [*base_call.stdout.splitlines(), SELECTOR]
 
 
-def test_schedule_refuses_weekly_even_with_old_rollout_flags(tmp_path):
-    main = yaml.safe_load(main_blob(WORKFLOW))
+def test_schedule_weekly_replaces_the_unstaged_writer_and_never_selects_both(tmp_path):
     current = yaml.safe_load((ROOT / WORKFLOW).read_text())
-    base_call = schedule_args(watcher_step(main), tmp_path, "weekly")
     new_call = schedule_args(watcher_step(current), tmp_path, "weekly")
-    assert base_call.returncode == 0 and "--staging\nweekly\n" in base_call.stdout
-    assert new_call.returncode == 1 and "separate rollout" in new_call.stdout
-    assert "watcher.py" not in new_call.stdout
+    args = new_call.stdout.splitlines()
+    assert new_call.returncode == 0
+    # The staged weekly route is the only writer selector: the unstaged legacy selector must be absent.
+    assert "--staged-fanout" in args and SELECTOR not in args
+    assert args[args.index("--staging") + 1] == "weekly"
+    # Off or unset keeps the deployed selector byte-for-byte (see test_schedule_matches_main_fanout_apply).
 
 
 FINDING = {

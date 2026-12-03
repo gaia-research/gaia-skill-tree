@@ -35,6 +35,12 @@ Note: --staging cannot be combined with --escalate, --challenge-watch or --chall
 paths that never load the journal); the CLI rejects the combination before anything runs.
 --staging-flush-day DAY       Flush weekday for --staging weekly (default monday, UTC).
 --staging-as-of ISO           Treat this instant as now (dry-run replays and tests).
+--staged-fanout   Weekly-gated legacy fanout (UPSTREAM_BATCH_STAGING=weekly): observe every day into the journal and
+                  hand only flushed or urgent findings (and one-time bootstrap baselines) to the deployed legacy writer.
+                  Requires --staging weekly and --child-mode fanout. --apply is accepted only on the schedule event
+                  (GITHUB_EVENT_NAME=schedule) with STEWARD_ISSUE_HYGIENE_V2=true; a dry run with --staging-bootstrap
+                  creates the journal without any GitHub write. Refused with --scheduled-legacy-fanout, so no
+                  observation can be written by both writers. See staged_fanout.py.
 --escalate ID     Create (or adopt) ONE intake child for the batch row ``ID``
                   (for example ``garrytan/gbrain:foo``) and exit.
 --report FILE     Write the JSON run report (issuesCreated, issuesUpdated,
@@ -402,8 +408,11 @@ def resolveStaging(args: argparse.Namespace) -> staging.StagingConfig:
     """Validate the staging switch. ``--staging off`` (the default) is inert and ignores the other staging flags."""
     if args.staging == "off":
         return staging.StagingConfig()
-    if args.child_mode != "batch":
-        raise ValueError("--staging weekly requires --child-mode batch; fanout cannot be staged.")
+    if args.staged_fanout:
+        if args.child_mode != "fanout":
+            raise ValueError("--staged-fanout requires --child-mode fanout.")
+    elif args.child_mode != "batch":
+        raise ValueError("--staging weekly requires --child-mode batch (or --staged-fanout with --child-mode fanout).")
     if not args.staging_journal:
         raise ValueError("--staging weekly requires --staging-journal: pending observations are durable state.")
     now = None
@@ -442,6 +451,12 @@ def main(argv: list[str] | None = None) -> int:
         "--scheduled-legacy-fanout",
         action="store_true",
         help="Internal: retain the deployed unstaged fanout writer on the scheduled workflow only.",
+    )
+    parser.add_argument(
+        "--staged-fanout",
+        action="store_true",
+        help="Weekly-gated legacy fanout: daily journaled observation, writes only on flush or urgent. Requires "
+        "--staging weekly --child-mode fanout; --apply only on the schedule event.",
     )
     parser.add_argument(
         "--skill",
@@ -603,6 +618,28 @@ def main(argv: list[str] | None = None) -> int:
               "unstaged fanout --apply; refusing before polling.", file=sys.stderr)
         return 1
 
+    if args.staged_fanout:
+        # The weekly-gated legacy fanout is the only staged route that can write. Every precondition is checked before
+        # polling, so a misconfigured run makes no GitHub call at all and never reaches the writer.
+        problem = None
+        if not stagingConfig.active:
+            problem = "requires --staging weekly (staging off is the unstaged deployed path)"
+        elif args.scheduled_legacy_fanout:
+            problem = "cannot be combined with --scheduled-legacy-fanout: one writer per observation"
+        elif args.skill is not None or args.escalate is not None or args.reset_records is not None:
+            problem = "runs unscoped: no --skill, --escalate or --reset-records"
+        elif args.challenge_only or challenge_watch_enabled:
+            problem = "cannot be combined with the challenge watch (a separate write path)"
+        elif apply and os.environ.get("GITHUB_EVENT_NAME") != "schedule":
+            problem = "writes only on the schedule event; a dispatched run is an observation (dry run)"
+        elif apply and args.staging_as_of:
+            problem = "--staging-as-of is for dry-run replays; a write uses the real clock"
+        elif apply and stagingConfig.bootstrap:
+            problem = "never bootstraps on a write: --staging-bootstrap is a no-write dispatch observation"
+        if problem:
+            print(f"[watcher] --staged-fanout {problem}; refusing before polling.", file=sys.stderr)
+            return 1
+
     if args.challenge_only:
         if args.escalate or args.reset_records:
             print("[watcher] --challenge-only cannot be combined with --escalate or --reset-records.", file=sys.stderr)
@@ -735,6 +772,19 @@ def main(argv: list[str] | None = None) -> int:
             f"[watcher] Challenge watch: {len(challenge_result.packets)} verification packet(s) written, "
             f"{challenge_result.active_count} active challenge(s) monitored."
         )
+
+    if args.staged_fanout:
+        # Weekly-gated legacy fanout: daily journaled observation, the deployed writer only for flushed or urgent
+        # findings. A blocked journal stops here with exit 3 before any write; no envelope or second writer runs.
+        from scripts.upstream_watcher.staged_fanout import runStagedFanout
+
+        report, code = runStagedFanout(full_findings, stagingConfig, apply, unavailable, verbose)
+        _write_report(report, args.report)
+        print(json.dumps({"staging": {k: report.get("staging", {}).get(k) for k in
+                                      ("flushDay", "flushedSuites", "heldSuites", "writerCalls")},
+                          "issuesCreated": report["issuesCreated"], "issuesUpdated": report["issuesUpdated"],
+                          "unknownEvidence": report["unknownEvidence"]}, ensure_ascii=False), file=sys.stderr)
+        return code
 
     if args.scheduled_legacy_fanout:
         # Preserve main's unstaged fanout contract. Never fall back here from
