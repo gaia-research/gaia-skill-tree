@@ -65,6 +65,10 @@ def repo(tmp_path, monkeypatch):
                                    "expandedFrom": expansionFingerprint(skill)}
     (tmp_path / "registry/arbor/retrieval/expansions.json").write_text(
         json.dumps(expansions), encoding="utf-8")
+    for skillId in ("a/one", "a/two", "b/three"):
+        canonical = tmp_path / "registry" / "named" / f"{skillId}.md"
+        canonical.parent.mkdir(parents=True, exist_ok=True)
+        canonical.write_bytes(f"# {skillId}\n".encode())
     monkeypatch.setattr(builder, "ROOT", tmp_path)
 
     def standIn(root, out):  # the fixture file plays the freshly generated projection
@@ -347,7 +351,7 @@ def test_standalone_build_stages_a_sibling_file_and_cleans_up_on_failure(repo, m
     assert builder.main(["build"]) == 1
     assert staged and staged[0].parent == index.parent and staged[0].name.startswith(builder.STAGING_PREFIX)
     assert index.read_bytes() == before
-    assert sorted(path.name for path in index.parent.iterdir()) == ["skill-index.json"]
+    assert sorted(path.name for path in index.parent.iterdir()) == ["identity.json", "skill-index.json"]
 
 BLOCK_NETWORK = '''
 import socket
