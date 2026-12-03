@@ -51,9 +51,16 @@ Sub-branches are merged into the campaign branches by merge commit; the PRs stay
 | 20:50 | New decision id **B7**, not B6 | Open item 12 of the oracle reserves B6 for a downstream citation; reusing it would make that citation resolve to the wrong rule. |
 | 20:50 | B7 status recorded as INVARIANT, flagged as the recorder's reading | It governs evidence credibility like B2–B5; the owner may reclassify. |
 | 20:50 | Contract for the identity artifact fixed by the lead before dispatch | Tree and Heaven lanes run in parallel and must not invent two shapes. |
+| ~21:40 | Identity entries carry `behavioralSha256`; consumers join content-pinned, behaviour-equivalent or stale | The first cut published raw bytes only; 7 of 11 byte-changed pins are behaviour-equivalent, and a raw-byte join would drop them on every curation edit (Tree #2441). |
+| ~22:30 | Pipeline lane merged before the launcher lane finished | Tested against the launcher's committed v1 schemas with a fake backend and one live wiring run; follow-ups land after the launcher's final report. |
+| ~22:30 | Arm asymmetry sent back to the launcher lane as must-fix | On 2.1.335 skill arms list bundled `design`, `doctor`, `plugin-authoring`; the doorless placebo lists none. A treatment contrast needs a route-matched placebo; the doorless floor stays the placebo-of-record for product-level comparisons. |
 
 ## Status log (newest first)
 
+- ~22:30 Pipeline repair merged (gaia-research `ee0031f`; 55 + 61 tests pass). Retrospective suitability labels put 27 of 31 Arbor I cells at saturated, including the passed gates (anchors at one bound).
+- ~22:15 Heaven identity and H3 done on #307 (`41b0497`; 2226 tests pass; all four identity states disclosed).
+- ~22:00 Tree identity merged (`cd30dddab`); `--check` passes.
+- ~21:30 Rubric (S2) and payload (S3) proposals merged (gaia-research `5715b30`, `0b74b14`).
 - 20:55 Six lanes dispatched; governance recorded (B7).
 - 20:49 Rulings recorded verbatim and pushed (`e631aef23`).
 - 20:44 State reconciled: three draft PRs open, worktrees clean, Claude Code 2.1.335.
