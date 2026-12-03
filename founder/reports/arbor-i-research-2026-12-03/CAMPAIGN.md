@@ -1,6 +1,6 @@
 # Arbor I: first broad empirical research campaign (2026-12-03)
 
-Campaign record and handoff. **State: closed for founder review at 06:50 Asia/Manila, 2026-12-03.**
+Campaign record and handoff. **State: closed for founder review at 06:50 Asia/Manila, 2026-12-03; founder rulings on five cards at 20:40 opened the foundation-repair phase (`../arbor-i-foundation-2026-12-03/`).**
 The review itself is `FOUNDER-REVIEW.md` in this folder (page: `review.html`; manifest:
 `review-manifest.json`). This file records how the campaign ran, what the lead decided on each
 review finding, and what a successor needs in order to continue after the founder's decisions.
@@ -103,8 +103,26 @@ Skill Heaven (PR #307, issue #306): one test file, no source change.
 
 ## Founder rulings
 
-No ruling on the 14 review decisions yet. Paste the page's copied JSON here verbatim, with the date,
-before acting.
+**2026-12-03, about 20:40 Asia/Manila: five cards ruled, nine left open.** The founder's brief "Arbor
+I: foundation repair and benchmark readiness" is recorded verbatim in
+`founder/reports/arbor-i-foundation-2026-12-03/FOUNDER-BRIEF.md` (its section 2 is the ruling text),
+committed before anything acted on it. In short:
+
+| Card | Ruling |
+|---|---|
+| H1 | Approved. The Tree publishes the canonical Arbor identity artifact under its own versioned schema; Skill Heaven consumes it and keeps no competing identity. |
+| H3 | Approved. Disclose inapplicable human-led claims at the Skill Ultra gate; keep explicit invocation restrictions. |
+| S2 | Approved for proposal development. Boundary cases and a relabeling method, for founder ratification. |
+| S3 | Approved as a working proposal through gaia-research#207. Not schema ratification. |
+| E1 | Superseded by the Claude Zero Bench decision (brief section 3): no container or remote sandbox is assumed. |
+| S1, L1–L4, E2, H2, P1, P2 | **Open.** Nothing is admitted, interpreted, published or merged; RFC #347 is not ratified; H2 behaviour is unchanged. |
+
+**2026-12-03 20:47, same session:** on Claude Code version pinning the founder wrote "dont pin"
+(recorded verbatim, with the lead's reading, at the end of `FOUNDER-BRIEF.md`).
+
+The work these rulings start is recorded in `founder/reports/arbor-i-foundation-2026-12-03/`.
+
+Earlier note kept: before 2026-12-03 20:40 no ruling on the 14 review decisions existed.
 
 **Founder instruction relayed after close (recorded 2026-12-03 07:44, before acting on it).** Source:
 the founder's own queued message in the November Closeout session (Claude session

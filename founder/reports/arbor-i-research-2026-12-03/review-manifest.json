@@ -45,7 +45,13 @@
     "defer"
    ],
    "leadRecommendation": "have an agent draft boundary cases for your ratification",
-   "whatHappensNext": "Either way the eight worksheets stay drafts until the splits are settled. A draft would be a proposed amendment to the R1 rubric with the four cases worked, for you to ratify or change."
+   "whatHappensNext": "Either way the eight worksheets stay drafts until the splits are settled. A draft would be a proposed amendment to the R1 rubric with the four cases worked, for you to ratify or change.",
+   "founderRuling": {
+    "date": "2026-12-03",
+    "source": "founder/reports/arbor-i-foundation-2026-12-03/FOUNDER-BRIEF.md, section 2",
+    "outcome": "approved for proposal development",
+    "summary": "An agent drafts boundary cases, counterexamples, decision rules and a relabeling method for the S1 to S3 splits, and explains why row agreement did not give verdict agreement. The revised rubric stays subject to founder ratification."
+   }
   },
   {
    "id": "S3",
@@ -58,7 +64,13 @@
     "defer"
    ],
    "leadRecommendation": "take it to gaia-research#207 as the working proposal",
-   "whatHappensNext": "On the first option the proposal is linked from #207 for discussion. Nothing is ratified by that; your answers to its six questions come later."
+   "whatHappensNext": "On the first option the proposal is linked from #207 for discussion. Nothing is ratified by that; your answers to its six questions come later.",
+   "founderRuling": {
+    "date": "2026-12-03",
+    "source": "founder/reports/arbor-i-foundation-2026-12-03/FOUNDER-BRIEF.md, section 2",
+    "outcome": "approved as a working proposal",
+    "summary": "Advance the payload proposal through gaia-research#207 and reconcile the Research-to-Arbor contract. Development and review only, not schema ratification."
+   }
   },
   {
    "id": "L1",
@@ -118,7 +130,13 @@
     "neither for now"
    ],
    "leadRecommendation": "authorize one of the first two; which one is yours",
-   "whatHappensNext": "With a route authorized, the two contrasts are rerun with a second fixture each as benchmark arms. With neither, the campaign's results stay smoke evidence."
+   "whatHappensNext": "With a route authorized, the two contrasts are rerun with a second fixture each as benchmark arms. With neither, the campaign's results stay smoke evidence.",
+   "founderRuling": {
+    "date": "2026-12-03",
+    "source": "founder/reports/arbor-i-foundation-2026-12-03/FOUNDER-BRIEF.md, section 2",
+    "outcome": "superseded by the Claude Zero Bench decision",
+    "summary": "No container or remote sandbox is assumed. Existing Skill Zero launchers, floors and sandbox tooling are consolidated into claude-zero-bench, the canonical Claude Code research launcher (brief section 3)."
+   }
   },
   {
    "id": "E2",
@@ -142,7 +160,13 @@
     "defer"
    ],
    "leadRecommendation": "the Tree publishes an identity file under its own schema",
-   "whatHappensNext": "The first option is a Tree change to the published projection (a founder-gated surface); the second is a Skill Heaven change."
+   "whatHappensNext": "The first option is a Tree change to the published projection (a founder-gated surface); the second is a Skill Heaven change.",
+   "founderRuling": {
+    "date": "2026-12-03",
+    "source": "founder/reports/arbor-i-foundation-2026-12-03/FOUNDER-BRIEF.md, section 2",
+    "outcome": "approved",
+    "summary": "The Tree publishes the canonical Arbor identity artifact under its own versioned schema; Skill Heaven consumes it and keeps no competing identity. Repair the /graph/arbor/identity.json publication path and verify missing, malformed, stale and incompatible identity data."
+   }
   },
   {
    "id": "H2",
@@ -166,7 +190,13 @@
     "defer"
    ],
    "leadRecommendation": "disclose at the gate",
-   "whatHappensNext": "On disclose, a line is added where the gate reports its decision; no restriction is restored."
+   "whatHappensNext": "On disclose, a line is added where the gate reports its decision; no restriction is restored.",
+   "founderRuling": {
+    "date": "2026-12-03",
+    "source": "founder/reports/arbor-i-foundation-2026-12-03/FOUNDER-BRIEF.md, section 2",
+    "outcome": "approved",
+    "summary": "Disclose inapplicable human-led claims at the Skill Ultra gate; never imply a restriction is enforced when it is not; keep explicit invocation restrictions."
+   }
   },
   {
    "id": "P1",

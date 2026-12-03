@@ -159,6 +159,22 @@ def render_decisions(decisions):
     for d in decisions:
         did = d["id"]
         opts = d.get("options") or []
+        ruling = d.get("founderRuling")
+        if ruling:
+            cards.append(
+                '<article class="card ruled" id="decision-%(id)s" data-ruled="%(id)s">'
+                '<h3><span class="did">%(id)s</span> %(title)s</h3>'
+                '<p class="ruling"><strong>Founder ruling, %(date)s: %(outcome)s.</strong> %(summary)s</p>'
+                '<p class="muted">Recorded verbatim in %(source)s. Original context: %(context)s</p>'
+                '<p class="rec"><strong>Lead\'s recommendation at the time:</strong> %(rec)s</p>'
+                '</article>' % {
+                    "id": esc(did), "title": esc(d["title"]), "date": esc(ruling["date"]),
+                    "outcome": esc(ruling["outcome"]), "summary": esc(ruling["summary"]),
+                    "source": esc(ruling["source"]), "context": esc(d["context"]),
+                    "rec": esc(d["leadRecommendation"]),
+                }
+            )
+            continue
         if opts:
             radios = []
             for k, label in enumerate(opts):
@@ -324,6 +340,8 @@ tbody tr:last-child td{border-bottom:0}
 .muted{color:var(--muted)}
 .card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:4px;padding:1.1rem 1.4rem 1.2rem;margin:1.75rem 0;break-inside:avoid}
 .card h3{margin-top:0}
+.card.ruled{border-top-color:var(--line)}
+.ruling{padding:.5rem .8rem;border-left:4px solid var(--accent);background:var(--accent-soft)}
 .did{display:inline-block;min-width:2.2rem;padding:.05rem .5rem;margin-right:.4rem;background:var(--accent);color:#fff;border-radius:3px;font-size:.9rem;text-align:center}
 .rec{padding:.5rem .8rem;background:var(--accent-soft);border-radius:3px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:.92rem}
 fieldset{border:1px solid var(--line);border-radius:3px;margin:1rem 0;padding:.5rem .9rem .7rem}
@@ -455,7 +473,7 @@ def build(folder):
 </header>
 <nav class="jump" aria-label="Sections of this page">
 <a href="#narrative">Review</a>
-<a href="#decisions-h">Decisions (<span id="decided">0</span> of %(count)s chosen)</a>
+<a href="#decisions-h">Decisions (<span id="decided">0</span> of %(count)s open chosen; %(ruled)s ruled)</a>
 <a href="#results-h">Results</a>
 <a href="#receipts-h">Receipts</a>
 <a href="#where-h">Repositories and artifacts</a>
@@ -467,7 +485,7 @@ def build(folder):
 
 <section id="decisions" aria-labelledby="decisions-h">
 <h2 id="decisions-h">Decisions</h2>
-<p>Each card approves only what it states. Nothing is pre-selected.</p>
+<p>Each card approves only what it states. Nothing is pre-selected. Cards the founder has already ruled on show the recorded ruling and take no further choice.</p>
 %(cards)s
 <div class="actions">
 <button type="button" id="copy-json">Copy choices as JSON</button>
@@ -502,7 +520,8 @@ def build(folder):
 </html>
 """ % {
         "title": esc(man["campaign"]),
-        "count": len(man["decisions"]),
+        "count": sum(1 for d in man["decisions"] if not d.get("founderRuling")),
+        "ruled": sum(1 for d in man["decisions"] if d.get("founderRuling")),
         "css": CSS,
         "evidence": esc(man["evidenceClass"]),
         "narrative": render_markdown(review),

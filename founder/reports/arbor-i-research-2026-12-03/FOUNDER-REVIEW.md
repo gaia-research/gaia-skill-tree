@@ -279,24 +279,27 @@ two Tree-side changes that would let an accepted record project.
 
 ## 10. Decision queue
 
-Each row is one card on the page. Nothing is pre-selected.
+Each row is one card on the page. Nothing is pre-selected. On 2026-12-03 at about 20:40 the founder ruled on five
+cards (H1, H3, S2, S3, E1) and left the other nine open; the rulings are recorded verbatim in
+`founder/reports/arbor-i-foundation-2026-12-03/FOUNDER-BRIEF.md` and summarized in `CAMPAIGN.md` § Founder rulings.
+The open cards keep their options; the current governed behaviour stands while they are open.
 
-| Id | Decision | Options | Lead recommends |
-|---|---|---|---|
-| S1 | Record probe notes beside the R1 predictions | approve · reject · defer | approve |
-| S2 | Rubric rows S1 to S3: the four splits between two labelers | adjudicate the four splits yourself · have an agent draft boundary cases for your ratification · defer | have an agent draft boundary cases for your ratification |
-| S3 | Result payload proposal for gaia-research#207 | take it to gaia-research#207 as the working proposal · revise first (say what in the note) · reject · defer | take it to gaia-research#207 as the working proposal |
-| L1 | Admit the 17 receipts and edge observations from cells whose calibration gate passed | approve · reject · defer | approve |
-| L2 | Admit the 10 drafts (9 receipts, 1 edge observation) from saturated or unrealised cells | approve · reject · defer | approve |
-| L3 | The two new duplicates edge declarations | draft again against v10 and admit as declared hypotheses · defer · reject | defer |
-| L4 | Interpretations for the claims and edges touched | leave all as expert-declared with receipts · record inconclusive on named claims (name them in the note) · other, in your words | leave all as expert-declared with receipts |
-| E1 | A clean sandbox route for B5 | authorize a container runtime on this host · authorize a remote sandbox · neither for now | authorize one of the first two; which one is yours |
-| E2 | RFC gaia-research#347 (evidence classification on four axes) | ratify · ratify with changes (say what in the note) · leave open | your ruling; the lead makes no recommendation |
-| H1 | The identity gap on the live Tree | the Tree publishes an identity file under its own schema · Skill Heaven derives it on a 404 · defer | the Tree publishes an identity file under its own schema |
-| H2 | Should an ungoverned human-led claim restrict at the Ultra gate? | keep: any human-led claim restricts · change: only governed claims restrict · defer | your ruling; the lead makes no recommendation |
-| H3 | A human-led claim on an inapplicable subject | disclose at the gate · keep the silent drop · defer | disclose at the gate |
-| P1 | Merge order | research, then tree, then heaven · another order (say which in the note) · defer | research, then tree, then heaven |
-| P2 | Publish the research report on the research site | publish now, labelled as smoke evidence · defer until a second fixture exists · do not publish | defer until a second fixture exists |
+| Id | Decision | Options | Lead recommends | Founder ruling |
+|---|---|---|---|---|
+| S1 | Record probe notes beside the R1 predictions | approve · reject · defer | approve | open |
+| S2 | Rubric rows S1 to S3: the four splits between two labelers | adjudicate the four splits yourself · have an agent draft boundary cases for your ratification · defer | have an agent draft boundary cases for your ratification | **approved for proposal development** (2026-12-03) |
+| S3 | Result payload proposal for gaia-research#207 | take it to gaia-research#207 as the working proposal · revise first (say what in the note) · reject · defer | take it to gaia-research#207 as the working proposal | **approved as a working proposal** (2026-12-03) |
+| L1 | Admit the 17 receipts and edge observations from cells whose calibration gate passed | approve · reject · defer | approve | open |
+| L2 | Admit the 10 drafts (9 receipts, 1 edge observation) from saturated or unrealised cells | approve · reject · defer | approve | open |
+| L3 | The two new duplicates edge declarations | draft again against v10 and admit as declared hypotheses · defer · reject | defer | open |
+| L4 | Interpretations for the claims and edges touched | leave all as expert-declared with receipts · record inconclusive on named claims (name them in the note) · other, in your words | leave all as expert-declared with receipts | open |
+| E1 | A clean sandbox route for B5 | authorize a container runtime on this host · authorize a remote sandbox · neither for now | authorize one of the first two; which one is yours | **superseded by the Claude Zero Bench decision** (2026-12-03) |
+| E2 | RFC gaia-research#347 (evidence classification on four axes) | ratify · ratify with changes (say what in the note) · leave open | your ruling; the lead makes no recommendation | open |
+| H1 | The identity gap on the live Tree | the Tree publishes an identity file under its own schema · Skill Heaven derives it on a 404 · defer | the Tree publishes an identity file under its own schema | **approved** (2026-12-03) |
+| H2 | Should an ungoverned human-led claim restrict at the Ultra gate? | keep: any human-led claim restricts · change: only governed claims restrict · defer | your ruling; the lead makes no recommendation | open |
+| H3 | A human-led claim on an inapplicable subject | disclose at the gate · keep the silent drop · defer | disclose at the gate | **approved** (2026-12-03) |
+| P1 | Merge order | research, then tree, then heaven · another order (say which in the note) · defer | research, then tree, then heaven | open |
+| P2 | Publish the research report on the research site | publish now, labelled as smoke evidence · defer until a second fixture exists · do not publish | defer until a second fixture exists | open |
 
 ## 11. Where everything is
 
