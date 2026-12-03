@@ -1,0 +1,59 @@
+# Arbor I, phase 2: foundation repair and benchmark readiness
+
+Campaign record for the phase the founder opened on 2026-12-03 at about 20:40 Asia/Manila. The
+brief and the founder's later message are recorded verbatim in `FOUNDER-BRIEF.md` in this folder.
+The earlier phase (the overnight research campaign) is `../arbor-i-research-2026-12-03/`.
+
+**Lead:** Claude Opus 5.5 (took over from Fable 5.2 in the same Claude Code session,
+`6b77da16-b57c-482c-ab66-369d047cd046`). **State: in progress.**
+
+## Founder rulings in force
+
+- H1, H3 approved; S2 approved for proposal development; S3 approved as a working proposal; E1
+  superseded by the Claude Zero Bench decision. Recorded in `../arbor-i-research-2026-12-03/`
+  (`CAMPAIGN.md` § Founder rulings, `FOUNDER-REVIEW.md` § 10, `review-manifest.json`
+  `founderRuling`, page rebuilt) in commit `e631aef23`, before any work acted on them.
+- S1, L1–L4, E2, H2, P1, P2 stay open. Nothing is admitted, interpreted, published or merged.
+- Claude Zero Bench (brief §3–§5) recorded as **B7** in gaia-research `founder/RATIFICATION.md`,
+  with lexicon terms `benchmark launcher` and `claude-zero-bench` (gaia-research `9254b89`).
+- "dont pin" (20:47): no Claude Code version pin and no auto-update suppression; version and binary
+  hash recorded on every receipt; inventory and isolation verified on every launch.
+
+## Starting state (reconciled 20:44)
+
+| Repo | Branch | Head at start | PR |
+|---|---|---|---|
+| gaia-skill-tree | `dev/arbor-i-research-20261203` | `83ea61676` (main merged after close) | draft #2660 |
+| gaia-research | `research/arbor-i-campaign-20261203` | `55a77ae` | draft #349 |
+| gaia-skill-heaven | `feat/arbor-i-consumer-lane-steering` | `37ac4b6` (contains main `2d8530f`) | draft #307 |
+
+Claude Code on this host: 2.1.335 (the campaign ran on 2.1.334; it updated itself).
+
+## Workstreams
+
+| Lane | Owner | Repo, worktree, branch | Deliverable |
+|---|---|---|---|
+| Launcher | agent (Opus) | heaven, `~/arbor-wt/heaven-bench`, `feat/claude-zero-bench` (new, from main) | `packages/claude-zero-bench`, installed; reuse audit; receipts; Herdr skill |
+| Tree identity (H1) | agent (Sonnet) | tree, `~/arbor-wt/tree-identity`, `dev/arbor-identity-publication` | `docs/graph/arbor/identity.json` under `gaia.arbor-identity/v1` |
+| Heaven identity (H1) and H3 | agent (Opus) | heaven, `~/arbor-wt/heaven`, `feat/arbor-i-consumer-lane-steering` (#307) | consume the Tree file on every path; four failure states; gate disclosure |
+| Pipeline repair | agent (Opus) | research, `~/arbor-wt/research-lab`, `research/arbor-bench-integration` | arbor-lab through the launcher; defects; fixture suitability classes; skills |
+| Rubric (S2) | agent (Opus) | research, `~/arbor-wt/research-rubric`, `research/arbor-rubric-boundaries` | boundary proposal, analysis, relabel method |
+| Payload (S3) | agent (Opus) | research, `~/arbor-wt/research-payload`, `research/arbor-payload-contract` | reconciled contract proposal; #207 comment draft |
+| Governance, integration, handoff | lead | campaign branches | B7, merges, readiness artifact |
+| Qualification and acceptance | independent agents, after the launcher lands | — | B5 adversarial probes; the eight demonstrations; review |
+
+Sub-branches are merged into the campaign branches by merge commit; the PRs stay drafts.
+
+## Decision ledger (lead)
+
+| When | Decision | Why |
+|---|---|---|
+| 20:50 | New decision id **B7**, not B6 | Open item 12 of the oracle reserves B6 for a downstream citation; reusing it would make that citation resolve to the wrong rule. |
+| 20:50 | B7 status recorded as INVARIANT, flagged as the recorder's reading | It governs evidence credibility like B2–B5; the owner may reclassify. |
+| 20:50 | Contract for the identity artifact fixed by the lead before dispatch | Tree and Heaven lanes run in parallel and must not invent two shapes. |
+
+## Status log (newest first)
+
+- 20:55 Six lanes dispatched; governance recorded (B7).
+- 20:49 Rulings recorded verbatim and pushed (`e631aef23`).
+- 20:44 State reconciled: three draft PRs open, worktrees clean, Claude Code 2.1.335.
