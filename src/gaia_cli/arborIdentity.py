@@ -1,6 +1,6 @@
 """Pure Arbor identity projection: the Tree-owned `gaia.arbor-identity/v1` artifact.
 
-The artifact pins every named skill id to the content hash of its canonical file, so a
+The artifact pins every named skill id to the content hash and the behavioural identity of its canonical file, so a
 consumer can prove a retrieved candidate IS the subject a published Arbor record
 describes. It is built from the same normalized named projection, in the same step, as
 the retrieval index (`arborSkillIndex.py`) and carries that index's `sourceRevision` and
@@ -13,6 +13,7 @@ import json
 import re
 from typing import Callable
 
+from gaia_cli.arbor import behavioralDigest
 from gaia_cli.arborSkillIndex import allProjectionSkills, serializeSkillIndex, utf16Bytes
 
 IDENTITY_SCHEMA = "gaia.arbor-identity/v1"
@@ -59,8 +60,12 @@ def buildIdentity(
         skillId = skill["id"]
         path = canonicalPath(skillId)
         github = (skill.get("links") or {}).get("github")
+        data = readCanonical(path)
         skills[skillId] = {
-            "contentSha256": hashlib.sha256(readCanonical(path)).hexdigest(),
+            "contentSha256": hashlib.sha256(data).hexdigest(),
+            # The Tree's own behavioural identity (the digest Arbor pins carry), so a
+            # prestige-only edit does not strand knowledge pinned to older bytes.
+            "behavioralSha256": behavioralDigest(skillId, data),
             "canonicalPath": path,
             "sourceUrl": github if isinstance(github, str) and github else None,
         }
@@ -84,7 +89,7 @@ def serializeIdentity(identity: dict) -> bytes:
 def evaluateIdentityFreshness(committed: dict, fresh: dict) -> tuple[bool, list[str], list[str]]:
     """Classify drift between a committed and a fresh identity as material or routine.
 
-    Material: a skill added or removed, a changed content hash, path or source route,
+    Material: a skill added or removed, a changed content or behavioural hash, path or source route,
     or any schema/corpus/derivation/count change. Routine: only the envelope's
     `generatedAt`, `sourceDigest` and `sourceRevision` moved with named records.
     """

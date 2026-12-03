@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "src"))
 
+from gaia_cli.arbor import behavioralDigest, identityState, subjectApplicability  # noqa: E402
 from gaia_cli.arborIdentity import (  # noqa: E402
     IDENTITY_SCHEMA,
     buildIdentity,
@@ -107,7 +108,9 @@ def test_committed_pins_equal_the_bytes_of_the_canonical_files_and_the_index_rou
     docs = {doc["id"]: doc for doc in COMMITTED_INDEX["docs"]}
     for skillId, entry in COMMITTED["skills"].items():
         assert entry["canonicalPath"] == f"registry/named/{skillId}.md"
-        assert entry["contentSha256"] == hashlib.sha256((ROOT / entry["canonicalPath"]).read_bytes()).hexdigest()
+        data = (ROOT / entry["canonicalPath"]).read_bytes()
+        assert entry["contentSha256"] == hashlib.sha256(data).hexdigest()
+        assert entry["behavioralSha256"] == behavioralDigest(skillId, data)
         assert entry["sourceUrl"] == docs[skillId]["links"].get("github")
 
 
@@ -136,6 +139,60 @@ def test_runtime_subjects_join_the_identity_on_current_canonical_bytes():
     assert joined > 0  # the pinned subjects the pathway exists for do join
 
 
+def test_behavioral_hash_matches_runtime_exactly_when_the_tree_calls_the_behaviour_equivalent():
+    """Reproduce the Tree's own equivalence (`subjectApplicability`) against the identity.
+
+    For every runtime subject whose canonical file exists, the identity's
+    `behavioralSha256` equals the subject's pinned `behavioralSha256` exactly when
+    the Tree's canonical status is behavior-equivalent. Of the subjects whose bytes
+    changed since the pin, the behaviour-equivalent ones are the #2441 case a raw
+    `contentSha256` join would wrongly drop.
+    """
+    runtime = json.loads((ROOT / "docs/graph/arbor/runtime/index.json").read_text("utf-8"))
+    state = identityState(ROOT)
+    byteChanged = equivalentAmongChanged = 0
+    for subject in runtime["subjects"]:
+        if subject["id"] not in COMMITTED["skills"]:
+            continue
+        entry = COMMITTED["skills"][subject["id"]]
+        status = subjectApplicability(
+            {"id": subject["id"], "contentSha256": subject["contentSha256"]}, state, ROOT
+        )
+        equivalent = status["canonical"] == "behavior-equivalent"
+        assert (entry["behavioralSha256"] == subject["behavioralSha256"]) is equivalent, subject["id"]
+        if entry["contentSha256"] == subject["contentSha256"]:
+            assert equivalent, subject["id"]  # identical bytes are always equivalent
+        else:
+            byteChanged += 1
+            equivalentAmongChanged += equivalent
+    assert 0 <= equivalentAmongChanged <= byteChanged
+
+
+FRONTMATTER = "---\nname: One\nlevel: 2★\nevidence: []\ndescription: Does the thing\n---\nBody text\n"
+
+
+def test_prestige_edits_move_content_but_not_behaviour_and_behaviour_edits_move_both(repo):
+    canonical = repo / canonicalPath("a/one")
+    canonical.write_text(FRONTMATTER, encoding="utf-8")
+    base = identityOf(repo)["skills"]["a/one"]
+    canonical.write_text(FRONTMATTER.replace("level: 2★", "level: 3★").replace("evidence: []", "evidence: [x]"),
+                         encoding="utf-8")
+    prestige = identityOf(repo)["skills"]["a/one"]
+    assert prestige["contentSha256"] != base["contentSha256"]
+    assert prestige["behavioralSha256"] == base["behavioralSha256"]
+    canonical.write_text(FRONTMATTER.replace("Does the thing", "Does another thing"), encoding="utf-8")
+    behaviour = identityOf(repo)["skills"]["a/one"]
+    assert behaviour["contentSha256"] != base["contentSha256"]
+    assert behaviour["behavioralSha256"] != base["behavioralSha256"]
+
+
+def test_a_behavioural_hash_change_alone_is_a_hard_freshness_failure(repo, docsRepo, capsys):
+    assert runStep(docsRepo, check=False) is True
+    rewriteIdentity(repo, lambda d: d["skills"]["a/two"].update(behavioralSha256="0" * 64))
+    assert runStep(docsRepo, check=True) is True
+    assert "a/two: identity fields changed: ['behavioralSha256']" in capsys.readouterr().out
+
+
 def test_a_runtime_pin_equals_its_identity_entry_while_the_bytes_are_unchanged(repo):
     identity = identityOf(repo)
     pin = hashlib.sha256(SKILLS["a/one"]).hexdigest()
@@ -157,6 +214,8 @@ def test_contract_is_closed_to_unknown_and_malformed_fields():
         lambda d: d["skills"][first].update(extra=1),
         lambda d: d["skills"][first].update(contentSha256="ABC"),
         lambda d: d["skills"][first].pop("sourceUrl"),
+        lambda d: d["skills"][first].pop("behavioralSha256"),
+        lambda d: d["skills"][first].update(behavioralSha256="ABC"),
         lambda d: d["skills"][first].update(canonicalPath="registry/named/../x.md"),
         lambda d: d["skills"].update({"no-slash": d["skills"][first]}),
         lambda d: d["skills"].clear(),
@@ -179,6 +238,7 @@ def test_built_file_validates_and_carries_the_indexs_revision_and_day(repo):
     assert identity["counts"] == {"skills": 3}
     for skillId, content in SKILLS.items():
         assert identity["skills"][skillId]["contentSha256"] == hashlib.sha256(content).hexdigest()
+        assert identity["skills"][skillId]["behavioralSha256"] == behavioralDigest(skillId, content)
     assert identity["skills"]["a/one"]["sourceUrl"] == "https://github.com/a/one/blob/main/SKILL.md"
     assert identity["skills"]["a/two"]["sourceUrl"] is None  # an empty route is no route
     assert identity["skills"]["b/three"]["sourceUrl"] is None
@@ -246,6 +306,7 @@ def test_freshness_splits_routine_envelope_drift_from_material_drift(repo):
         lambda d: d["skills"].pop("a/one"),
         lambda d: d["skills"].update({"z/extra": copy.deepcopy(d["skills"]["a/one"])}),
         lambda d: d["skills"]["a/one"].update(contentSha256="0" * 64),
+        lambda d: d["skills"]["a/one"].update(behavioralSha256="0" * 64),
         lambda d: d["skills"]["a/one"].update(sourceUrl="https://example.com/x"),
         lambda d: d["skills"]["a/one"].update(canonicalPath="registry/named/a/other.md"),
         lambda d: d.update(schema="gaia.arbor-identity/v2"),
@@ -295,6 +356,7 @@ def test_docs_check_hard_fails_when_identity_is_malformed(repo, docsRepo, capsys
 
 @pytest.mark.parametrize("change", [
     lambda d: d["skills"]["a/one"].update(contentSha256="0" * 64),
+    lambda d: d["skills"]["a/one"].update(behavioralSha256="0" * 64),
     lambda d: d["skills"].pop("b/three"),
     lambda d: d["skills"].update({"z/extra": copy.deepcopy(d["skills"]["a/one"])}),
     lambda d: d["skills"]["a/one"].update(sourceUrl=None),
@@ -310,7 +372,7 @@ def test_docs_check_hard_fails_when_a_canonical_file_changes_after_publication(r
     assert runStep(docsRepo, check=False) is True
     (repo / canonicalPath("a/two")).write_bytes(b"edited\n")
     assert runStep(docsRepo, check=True) is True
-    assert "a/two: identity fields changed: ['contentSha256']" in capsys.readouterr().out
+    assert "a/two: identity fields changed: ['behavioralSha256', 'contentSha256']" in capsys.readouterr().out
 
 
 def test_docs_check_treats_envelope_only_drift_as_warn_only(repo, docsRepo, capsys):
