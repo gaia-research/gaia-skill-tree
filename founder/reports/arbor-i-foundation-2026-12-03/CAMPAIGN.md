@@ -59,6 +59,19 @@ Sub-branches are merged into the campaign branches by merge commit; the PRs stay
 
 ## Status log (newest first)
 
+- 01:25 (12-04) Independent acceptance of `7de342d` merged (gaia-research `73a7ba2`):
+  - **Passed:** items 1, 2, 4, 5, 6, 7 and 8 demonstrated. Item 3 (isolation between arms) is
+    partial.
+  - **Defects:** R1 notifyd cross-arm channel; R2 tty access; R3 skill-name path traversal writing
+    outside the trial before refusal; R4 processes outliving the launch.
+  - **Pipeline docs:** eight gaps.
+  - **Fix round dispatched:** launcher R1–R4 plus the scan, env and residual docs, and the eight
+    pipeline doc gaps. The verifier will re-test the new release.
+- ~00:55 (12-04) Pipeline v2 adoption merged (gaia-research `f932b0c`): arbor-lab on receipt v2; live
+  proof `bench-wiring-3`.
+- ~00:30 (12-04) Tree ingest and audit playbooks follow B7 (`dbd6efcd6`); rubric boundary rules
+  renamed BR1–BR9 (gaia-research `fbbbbbf`).
+
 - ~00:40 Adversarial B5 qualification merged (gaia-research `6f34c11`): files, network, keychain and other arms' trial dirs held; system services (clipboard, screen, preferences, shared memory), placebo contamination by case variant, harness identity and receipt tamper detection failed. No credential found in any file.
 - ~00:00 Launcher draft PR gaia-skill-heaven#311; contrast fix for per-arm triggers (`0780b30`).
 - ~22:30 Pipeline repair merged (gaia-research `ee0031f`; 55 + 61 tests pass). Retrospective suitability labels put 27 of 31 Arbor I cells at saturated, including the passed gates (anchors at one bound).
