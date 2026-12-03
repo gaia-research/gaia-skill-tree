@@ -791,7 +791,7 @@ def test_cli_off_apply_needs_no_v2_gate(monkeypatch):
 
 def test_workflow_default_has_no_staging_and_keeps_the_deployed_contract(tmp_path):
     result, calls = _run_block_with(tmp_path, "schedule", {})
-    assert result.returncode == 0 and "--child-mode fanout" in calls[0] and "--staging" not in calls[0]
+    assert result.returncode == 0 and "--child-mode batch" in calls[0] and "--scheduled-repo-envelope" in calls[0] and "--staging" not in calls[0]
     (tmp_path / "d").mkdir()
     result, calls = _run_block_with(tmp_path / "d", "workflow_dispatch", {"INPUT_STAGING": "inherit", "STAGING_VAR": ""})
     assert result.returncode == 0 and "--staging" not in calls[0]

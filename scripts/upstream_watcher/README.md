@@ -1,6 +1,6 @@
 # Upstream Watcher
 
-> **Runtime boundary:** The daily 06:00 UTC schedule keeps `main`'s unstaged legacy fanout writer and fail-closed checks. Manual dispatch and local CLI runs use **read-only repository-envelope planning**; envelope `--apply` exits `4` when it reaches the guard. Scheduled weekly configuration is rejected before invocation, even if the old staging variables are set. No repository-envelope or weekly write route is enabled.
+> **Runtime boundary (Founder Decision U3=A / #2512):** The daily `06:00 UTC` schedule (`staging=off`) runs unstaged repository-envelope batch reconciliation (`--child-mode batch --apply --scheduled-repo-envelope` via `repository_batch.run_repository_batch(..., plan_only=False)`), preserving legacy holds (`#1833`, `#2203`, `#2226`) read-only (`outcome: "held"`). Manual dispatch and local CLI runs remain **read-only repository-envelope planning**; manual envelope `--apply` exits `4` when it reaches the guard. Scheduled weekly configuration (`UPSTREAM_BATCH_STAGING=weekly`) remains rejected before invocation.
 
 See the [full design spec](../../docs/agents/upstream-watcher.md) for historical architecture, rationale, phased rollout plan, and P1 candidate boundaries.
 
@@ -20,7 +20,7 @@ For each eligible named skill with `suiteComponents` at 2★+:
    - Diffs the upstream release tree to detect component adds/removes.
    - HEAD-checks each component's `links.github` URL for liveness.
    - **Name drift** (issue #1457): fetches each component's upstream `SKILL.md`, sanitizes its frontmatter `name` the same way `npx skills add` does, and compares it to the registry slug. A mismatch is reported with the exact `gaia dev rename <old-id> <new-id>` fix — this is the same divergence `scripts/install_parity.py` would eventually catch as `DIRNAME_MISMATCH`, surfaced earlier, at release time.
-5. **Outputs (plan-only on this P1 candidate):** emits findings as a markdown report (`--dry-run`) and plans repository envelopes (`writeReadiness: false`). Valid ordinary `--dry-run` may exit `0` with planned reports; invalid invocation/rollout checks may exit `1`; unknown/poll errors may exit `3`; ordinary watcher envelope `--apply` routes reaching the hold fail closed at `exit 4` with zero GitHub issue writes; and `--escalate` is separately held read-only at `exit 3`. Scheduled unstaged fanout alone retains the legacy issue writer.
+5. **Outputs:** emits findings as a markdown report (`--dry-run`) and plans repository envelopes (`writeReadiness: false` on manual/plan-only routes). Valid ordinary `--dry-run` exits `0`; invalid invocation/rollout checks exit `1`; unknown/poll/plan errors exit `3`; manual watcher envelope `--apply` routes reaching the hold fail closed at `exit 4` with zero GitHub issue writes; and `--escalate` is separately held read-only at `exit 3`. The scheduled `--scheduled-repo-envelope` lane (`--child-mode batch --apply --scheduled-repo-envelope`, unstaged) writes native `gaia-upstream-repository` v2 envelopes for unheld repositories while holding legacy targets (`#1833`, `#2203`, `#2226`) untouched (`outcome: "held"`).
 
 ---
 
@@ -69,7 +69,7 @@ python scripts/upstream_watcher/watcher.py --apply
 3. Optionally fill in `skill_id` to scope to one suite.
 4. Leave `apply` at `false` (default) for an ordinary dry-run (`exit 0` on a valid run with findings/planned counters and `writeReadiness: false`). Setting `apply` to `true` passes `--apply`, which on this candidate branch is deliberately plan-only: it exits `4` with zero issue effects if planning reaches the apply hold (invalid/rollout checks exit `1`; genuine earlier unknown/poll errors exit `3`). Pinned-`main` deployed behavior is separate and not newly modified or qualified here.
 
-> **Scheduled runs:** `.github/workflows/upstream-watcher.yml` explicitly selects the existing legacy fanout writer at `06:00 UTC` with `--apply` and staging off. It does not use the weekly journal or fall back to envelope planning. Manual dispatch cannot select this scheduled lane.
+> **Scheduled runs (U3=A / #2512):** `.github/workflows/upstream-watcher.yml` runs at `06:00 UTC` with `MODE=batch`, `--apply`, `STAGING=off`, and `--scheduled-repo-envelope` (fetching `historicalAuthorityCommit` first for legacy-hold verification, without requiring `STEWARD_ISSUE_HYGIENE_V2` or `UPSTREAM_BATCH_STAGING`). It rejects `STAGING=weekly` on schedule (exit `1`), does not use the weekly journal, groups shared-source siblings into 1 canonical umbrella per repository, and keeps legacy holds (`#1833`, `#2203`, `#2226`) untouched. A repository with a legacy umbrella is held wholesale (`outcome: "held"`, no write) until a separately approved migration. Today that covers `garrytan/gstack` (`#2203`, `#2226`) and `ruvnet/ruflo` (`#1833`), so their sibling reconciliation does not run live yet. Each held repository the run reaches is surfaced as a `::warning::` annotation naming its legacy umbrellas and the upstream versions found (complete on exit 0; an exit-3 run reports only what it reached). Manual dispatch never passes `--scheduled-repo-envelope`.
 
 ---
 

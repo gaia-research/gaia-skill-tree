@@ -36,9 +36,9 @@ def test_deployed_main_job_steps_retained_verbatim_until_opt_in(name, digest):
         assert legacy["permissions"] == {"issues": "write"}
 
 
-def test_schedule_and_manual_default_stay_fanout_even_if_batch_input_present(tmp_path):
-    result, calls = _run_block_with(tmp_path, "schedule", {"INPUT_CHILD_MODE": "batch"})
-    assert result.returncode == 0 and "--child-mode fanout" in calls[0]
+def test_schedule_uses_repo_envelope_and_manual_default_stays_fanout(tmp_path):
+    result, calls = _run_block_with(tmp_path, "schedule", {"INPUT_CHILD_MODE": "fanout"})
+    assert result.returncode == 0 and "--child-mode batch" in calls[0] and "--scheduled-repo-envelope" in calls[0]
     doc = load("watcher")
     triggers = doc.get("on", doc.get(True))
     assert triggers["schedule"] == [{"cron": "0 6 * * *"}]

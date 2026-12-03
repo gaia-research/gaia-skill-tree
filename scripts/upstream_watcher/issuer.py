@@ -700,7 +700,9 @@ def create_issues(
             key = ("/".join(parsed) if parsed else finding["skillId"]).lower()
             identity = finding["skillId"].lower()
             if key in identities and identities[key] != identity:
-                raise IdempotencyLookupError(f"same-run umbrella identity conflicts for {key}; no writes made")
+                raise IdempotencyLookupError(
+                    f"same-run umbrella identity conflicts for {key} ({identities[key]} vs {identity}); no writes made"
+                )
             identities[key] = identity
     if not full_findings:
         return summaries
