@@ -54,9 +54,13 @@ Sub-branches are merged into the campaign branches by merge commit; the PRs stay
 | ~21:40 | Identity entries carry `behavioralSha256`; consumers join content-pinned, behaviour-equivalent or stale | The first cut published raw bytes only; 7 of 11 byte-changed pins are behaviour-equivalent, and a raw-byte join would drop them on every curation edit (Tree #2441). |
 | ~22:30 | Pipeline lane merged before the launcher lane finished | Tested against the launcher's committed v1 schemas with a fake backend and one live wiring run; follow-ups land after the launcher's final report. |
 | ~22:30 | Arm asymmetry sent back to the launcher lane as must-fix | On 2.1.335 skill arms list bundled `design`, `doctor`, `plugin-authoring`; the doorless placebo lists none. A treatment contrast needs a route-matched placebo; the doorless floor stays the placebo-of-record for product-level comparisons. |
+| ~00:40 | Launcher sent back for a hardening round; evidence class on this host capped at `smoke` with a separate `b5` block | The independent qualification found B5 unmet and two receipt checks asserted rather than measured; B5 says workstation runs are smoke and must say so. A higher class needs a backend the founder approves (dedicated trial user or per-trial VM), not a renamed label. |
+| ~00:40 | No VM or dedicated-user backend built without approval | No VM tool is installed; a dedicated macOS user needs an admin step. Both are host changes for the founder to authorize. |
 
 ## Status log (newest first)
 
+- ~00:40 Adversarial B5 qualification merged (gaia-research `6f34c11`): files, network, keychain and other arms' trial dirs held; system services (clipboard, screen, preferences, shared memory), placebo contamination by case variant, harness identity and receipt tamper detection failed. No credential found in any file.
+- ~00:00 Launcher draft PR gaia-skill-heaven#311; contrast fix for per-arm triggers (`0780b30`).
 - ~22:30 Pipeline repair merged (gaia-research `ee0031f`; 55 + 61 tests pass). Retrospective suitability labels put 27 of 31 Arbor I cells at saturated, including the passed gates (anchors at one bound).
 - ~22:15 Heaven identity and H3 done on #307 (`41b0497`; 2226 tests pass; all four identity states disclosed).
 - ~22:00 Tree identity merged (`cd30dddab`); `--check` passes.
