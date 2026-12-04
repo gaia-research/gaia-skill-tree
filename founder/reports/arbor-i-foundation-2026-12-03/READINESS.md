@@ -8,7 +8,8 @@ Handoff for the brief of 2026-12-03 ("ARBOR I — FOUNDATION REPAIR & BENCHMARK 
 
 The conclusion the brief hoped for can be supported in part:
 
-- **Supported.** The canonical benchmark launcher is installed and in use. Every Arbor pipeline route
+- **Supported.** The canonical benchmark launcher is installed, in use and independently accepted
+  for every brief §10 item on release `956ab1a`. Every Arbor pipeline route
   goes through it, and the pipeline has no fallback to native execution. The governance is recorded
   (B7). The remaining founder decisions are listed in one place (§10). A future agent can run a
   qualification study without rebuilding the infrastructure (§3, §6).
@@ -67,7 +68,7 @@ Two things for the owner to confirm:
 ## 3. Install and invocation
 
 Source: gaia-skill-heaven `packages/claude-zero-bench/` on `feat/claude-zero-bench` (draft #311).
-Installed release: `claude-zero-bench 0.1.0 (7de342d198c6)`.
+Installed release: `claude-zero-bench 0.1.0 (956ab1a19048)`, the release that passed independent acceptance. The branch head `90af1cf` adds only a README sentence.
 
 ```bash
 # install from a clean checkout of the branch (refuses a dirty tree); reversible
@@ -148,11 +149,12 @@ verifies the live inventory and confinement on every launch, so a version that b
 route fails at launch instead of producing a mislabelled trial. `contrast` refuses to compare
 receipts across harness versions, and the payload proposal keeps one version per result entry.
 
-**Open tension for the founder.** The launcher README's description of a B5 backend asks for "a
-pinned, hash-verified copy the launcher installs". That reads against "dont pin". The point of that
-line is separation from the operator's own install, not freezing a version. If the founder approves
-a B5 backend, the lead proposes a launcher-owned install that updates as Claude Code does and is
-hash-recorded per trial, not a frozen version.
+**Pinning and the B5 backend.** The launcher README used to describe a B5 backend as needing "a
+pinned, hash-verified copy the launcher installs", which read against "dont pin". That line was
+about separating the backend from the operator's own install, not about freezing a version. It now
+reads: a launcher-owned install, separate from the operator's, that updates as Claude Code does and
+is hash-recorded on every trial (Heaven `956ab1a`). Whether a B5 backend should pin is left as a
+founder question, not assumed.
 
 ## 5. B5: qualification results and limits
 
@@ -176,7 +178,10 @@ hash-recorded per trial, not a frozen version.
   - sealed receipts tied to an append-only ledger;
   - env values keyed into the contrast;
   - a `b5` block on every receipt.
-- **Independent acceptance of `7de342d`.** See §11.
+- **Independent acceptance of `7de342d`, then fix round `956ab1a`.**
+  - The acceptance run found four more defects: R1 a notifyd cross-arm channel, R2 access to other terminals, R3 a skill-name path traversal that wrote outside the trial before refusing, and R4 processes outliving the launch.
+  - All four are fixed in `956ab1a`, and an independent re-test confirmed it (§11).
+  - The README now lists every channel the launcher does not close, and the verifier confirmed that list matches what it observed.
 
 **What remains and is structural.** These limits are why the class is `smoke`:
 
@@ -212,7 +217,7 @@ Nothing was built toward this without approval.
     `experiments/czb-qualification-e2e/E2E-REPORT.md`).
   - It found 14 defects, all fixed. F2: panes do not inherit `CLAUDE_CONFIG_DIR`, so the launcher
     and lab now take `--operator-config-dir` and refuse rather than hint at a bare `claude`.
-  - The acceptance verifier repeated a Herdr launch on `7de342d` (§11).
+  - The acceptance verifier repeated a Herdr launch on `7de342d`, and again on `956ab1a`, closing its pane each time (§11).
 - **Pipeline.** arbor-lab launches only through `claude-zero-bench` (`lab/bench.py`), with
   ENVIRONMENT_UNAVAILABLE and AUTH refusals stopping the run. The defects the brief names are fixed:
 
@@ -328,7 +333,7 @@ It has eleven founder questions (§14 of the proposal). Not ratified.
 - Review cards S1, L1–L4, E2 (RFC #347), H2, P1 (merge order) and P2 (publish the report).
   - L1 should be read with §6: the new classes call no Arbor I cell informative.
 - The B5 backend: dedicated user or VM, harness install, how the login reaches the trial (§5).
-- Pinning wording for that backend (§4).
+- Whether that backend's own harness install updates or pins (§4); the README now assumes it updates, per "dont pin".
 - The route-matched placebo as the B2 comparator; the floor's `--setting-sources project` (§5).
 - B7's id and status as recorded (§2).
 - Rubric questions (§8) and payload questions (§9).
@@ -351,14 +356,61 @@ It has eleven founder questions (§14 of the proposal). Not ratified.
   - The operator copy of `~/.agents/skills/herdr-benchmark-pane/SKILL.md` was replaced; backups
     sit beside it.
   - Scratch lives under `~/arbor-wt/tmp/`.
-- **Ledger entries.** The launcher's append-only ledger holds 76 entries from the build agent's
-  first test run before tests were pointed at a temp ledger, plus the qualification and acceptance
-  launches. They are not evidence and were left in place, because the ledger is append-only.
+- **Ledger entries.** The operator ledger
+  (`~/.local/share/claude-zero-bench/ledger/receipts.jsonl`) holds 107 lines at handoff:
+  - 76 are from the build agent's first test run, before its tests used a temp ledger;
+  - the rest are the qualification and live-proof launches.
+
+  None of these entries is evidence. They stay in place because the ledger is append-only. The
+  acceptance verifier used scratch ledgers. Qualification studies now default to a study-local
+  ledger, so a scratch study no longer writes to the operator ledger.
 - **Probe residue.** Removed by the probe's cleanup step.
 
 ## 11. Independent verification
 
-<!-- ACCEPTANCE -->
+The verifier was a fresh agent that did not build or qualify the launcher. It worked only from the
+code, the README and the ratification log, and ran its own launches.
+
+Record: gaia-research `experiments/claude-zero-bench-acceptance/ACCEPTANCE.md`. Evidence is in
+`results/` (round 1, on `7de342d`) and `results-r2/` (re-test, on `956ab1a`). The two end-to-end
+runs are in `experiments/czb-acceptance-e2e/` and `experiments/czb-acceptance-e2e-r2/`.
+
+| # | Brief §10 item | Round 1 (`7de342d`) | Re-test (`956ab1a`) |
+|---|---|---|---|
+| 1 | Clean doorless placebo | demonstrated | holds |
+| 2 | Clean treatment, exactly the intended skill | demonstrated | holds |
+| 3 | Isolation between arms | **partial** (R1, R2, R4 open) | holds on every named channel |
+| 4 | Reproducible receipts; tampering detected | demonstrated (34 tamper cases); a whole-ledger rewrite by the operator verifies, as the README discloses | tamper battery not re-run; every re-test receipt verifies |
+| 5 | Contamination detected and refused | demonstrated, with defect R3 | holds; R3 refused as `PATH_UNSAFE` before any write |
+| 6 | Herdr-orchestrated invocation | demonstrated | holds |
+| 7 | End-to-end pipeline to a valid research receipt | demonstrated (Tree `lint --strict` clean; nothing imported); 8 doc gaps | holds; the pipeline set the study-local ledger itself |
+| 8 | Safe failure | demonstrated (timeout left an orphan, R4) | holds |
+
+| Defect | Round 1 | Re-test |
+|---|---|---|
+| R1 notifyd cross-arm channel | open | fixed: registration refused; shm create EPERM; self-test probe `notify-state` |
+| R2 other terminals readable and writable | open | fixed: every terminal operation blocked; self-test probe `open-other-tty` |
+| R3 skill-name traversal wrote outside the trial | defect | fixed: dot-dot, percent-encoded, fullwidth, absolute and `suite.id` forms all refuse at parse; `plan` refuses too |
+| R4 processes outlive the launch | open | fixed: setsid, env-cleared and nohup survivors all found and killed; survivors make a launch `invalid` |
+
+**Verifier's B5 statement, re-test.** The receipts never claim B5, and they mark the unmeasured
+checks as `asserted`. The README's list of open channels matches what the verifier observed. The
+only addition it suggested was listing `/dev` device nodes, which none can be opened through; that
+is now in the README (Heaven `90af1cf`).
+
+**Harness.** Claude Code updated itself from 2.1.335 to 2.1.336 between the two rounds. The
+launcher accepted the new version and recorded it, and every inventory and confinement check still
+passed. This is the "dont pin" behaviour working as recorded.
+
+**What was not independent.** The verifier ran the analysis of its own item 7 run as well as the
+run itself. It marked that recount as not independent and recorded the missing methodology review
+as a deviation.
+
+Other verification on file:
+- adversarial B5 qualification of `948a54d` (`experiments/claude-zero-bench-qualification/`);
+- the fresh-agent end-to-end run (`experiments/czb-qualification-e2e/`);
+- live wiring proofs `scripts/arbor-lab/tests/smoke/bench-wiring{,-2,-3}/`.
+
 
 ## 12. First formal experiments, after approval
 
@@ -396,4 +448,19 @@ Historical Arbor I evidence keeps its original classification (B7) and is not re
 
 ## Canonical handoff
 
-<!-- HANDOFF -->
+PR: gaia-skill-tree#2660 (primary, draft); companions gaia-research#349, gaia-skill-heaven#311
+(launcher), gaia-skill-heaven#307 (identity and H3), all draft. Tracking: gaia-skill-tree#2659.
+Commit:
+- gaia-skill-tree `dev/arbor-i-research-20261203`: the commit that adds this section (reported in
+  #2660 and #2659).
+- gaia-research `research/arbor-i-campaign-20261203`: `57531c9`.
+- gaia-skill-heaven `feat/claude-zero-bench`: `90af1cf`. The installed release `956ab1a` is the
+  commit before it; `90af1cf` adds only one README sentence.
+- gaia-skill-heaven `feat/arbor-i-consumer-lane-steering`: `41b0497`.
+
+Handoff: `founder/reports/arbor-i-foundation-2026-12-03/READINESS.md` (this file), with
+`readiness.html` (rendered by `build-readiness.py`) and the phase board `CAMPAIGN.md`.
+Status: **READY FOR FOUNDER REVIEW.** The foundations, the launcher, its independent acceptance and
+the governance record are in place. Formal stamp-eligible research is **blocked on B5**, which needs
+a founder-approved backend (§5), and on the open rulings in §10. Nothing is merged, admitted,
+interpreted or published.
