@@ -68,7 +68,7 @@ Two things for the owner to confirm:
 ## 3. Install and invocation
 
 Source: gaia-skill-heaven `packages/claude-zero-bench/` on `feat/claude-zero-bench` (draft #311).
-Installed release: `claude-zero-bench 0.1.0 (956ab1a19048)`, the release that passed independent acceptance. The branch head `90af1cf` adds only a README sentence.
+Installed release: `claude-zero-bench 0.1.0 (956ab1a19048)`, the release that passed independent acceptance. The branch head `8cead30` adds one README sentence (`90af1cf`) and a platform-aware CI test (`8cead30`); neither changes the launcher.
 
 ```bash
 # install from a clean checkout of the branch (refuses a dirty tree); reversible
@@ -342,7 +342,7 @@ It has eleven founder questions (§14 of the proposal). Not ratified.
 
 | Gate | State |
 |---|---|
-| Heaven #311 (launcher) and #307 (identity, H3) | CI green; founder merge |
+| Heaven #311 (launcher) and #307 (identity, H3) | CI green (#311 on `8cead30`); founder merge |
 | Tree #2660 | CI as of the handoff in `CAMPAIGN.md`; founder merge; then Heaven re-vendors identity |
 | Research #349 | founder merge |
 | Launcher release used for formal work | must be rebuilt from the merged `main` commit and reinstalled; the receipts record that commit |
@@ -454,8 +454,9 @@ Commit:
 - gaia-skill-tree `dev/arbor-i-research-20261203`: the commit that adds this section (reported in
   #2660 and #2659).
 - gaia-research `research/arbor-i-campaign-20261203`: `57531c9`.
-- gaia-skill-heaven `feat/claude-zero-bench`: `90af1cf`. The installed release `956ab1a` is the
-  commit before it; `90af1cf` adds only one README sentence.
+- gaia-skill-heaven `feat/claude-zero-bench`: `8cead30`. The installed release is `956ab1a`. The
+  commits after it are one README sentence and one test made platform-aware for Linux CI; neither
+  changes the launcher.
 - gaia-skill-heaven `feat/arbor-i-consumer-lane-steering`: `41b0497`.
 
 Handoff: `founder/reports/arbor-i-foundation-2026-12-03/READINESS.md` (this file), with
