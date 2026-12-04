@@ -5,7 +5,7 @@ brief and the founder's later message are recorded verbatim in `FOUNDER-BRIEF.md
 The earlier phase (the overnight research campaign) is `../arbor-i-research-2026-12-03/`.
 
 **Lead:** Claude Opus 5.5 (took over from Fable 5.2 in the same Claude Code session,
-`6b77da16-b57c-482c-ab66-369d047cd046`). **State: in progress.**
+`6b77da16-b57c-482c-ab66-369d047cd046`). **State: ready for founder review** (handoff `READINESS.md`; formal research blocked on B5).
 
 ## Founder rulings in force
 
@@ -58,6 +58,17 @@ Sub-branches are merged into the campaign branches by merge commit; the PRs stay
 | ~00:40 | No VM or dedicated-user backend built without approval | No VM tool is installed; a dedicated macOS user needs an admin step. Both are host changes for the founder to authorize. |
 
 ## Status log (newest first)
+
+- 11:20 (12-04) Handoff written: `READINESS.md` and `readiness.html`.
+- ~11:10 (12-04) Re-test of `956ab1a` merged (gaia-research `57531c9`):
+  - R1–R4 fixed; all regression items hold; no new defect.
+  - The README now names `/dev` listing under the metadata residual (Heaven `90af1cf`).
+  - Claude Code updated itself to 2.1.336 between the two rounds; the launcher recorded the new
+    version and every check passed.
+- ~10:30 (12-04) Launcher fix round `956ab1a` installed. arbor-lab's spec env namespaces now match
+  the launcher's (gaia-research `64e708c`).
+- ~10:00 (12-04) Eight pipeline doc gaps fixed (gaia-research `dfe4998`). Qualification studies now
+  write to a study-local ledger.
 
 - 01:25 (12-04) Independent acceptance of `7de342d` merged (gaia-research `73a7ba2`):
   - **Passed:** items 1, 2, 4, 5, 6, 7 and 8 demonstrated. Item 3 (isolation between arms) is
