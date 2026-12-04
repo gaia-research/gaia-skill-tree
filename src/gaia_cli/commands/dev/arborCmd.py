@@ -63,9 +63,21 @@ def arborCommand(args):
             if errors or (drift and not args.record):
                 return 1
             return 0
+        if args.arbor_command == "status":
+            from gaia_cli.arborInspect import buildStatus, renderStatus, toJson
+
+            report = buildStatus(args.registry, args.subject)
+            print(toJson(report) if args.json else renderStatus(report))
+            return 0
+        if args.arbor_command == "lint":
+            from gaia_cli.arborInspect import lintExitCode, lintRecord, renderLint, toJson
+
+            report = lintRecord(args.input, args.registry)
+            print(toJson(report) if args.json else renderLint(report, args.strict))
+            return lintExitCode(report, args.strict)
         print(
             "ERROR: choose an Arbor operation: import, check, replay, pin, "
-            "observe-instruction, or upstream-check",
+            "observe-instruction, upstream-check, status, or lint",
             file=sys.stderr,
         )
         return 1

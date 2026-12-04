@@ -212,6 +212,74 @@ current date in every time zone (UTC+14) fails `--check` (see
 [`retrieval/README.md`](retrieval/README.md)).
 Only `gaia dev docs --check` gates the index; `gaia dev arbor check` does not
 read it.
+
+## Identity artifact
+
+The Tree is the single publisher of Arbor skill identity. `gaia dev docs`
+publishes [`gaia.arbor-identity/v1`](contracts/identity.schema.json) at
+`docs/graph/arbor/identity.json` (public path `/graph/arbor/identity.json`),
+built in the same `arbor-skill-index` step and from the same normalized named
+input as `skill-index.json`. Consumers (Skill Heaven) read it verbatim and must
+not reconstruct or maintain a competing identity.
+
+```json
+{
+  "schema": "gaia.arbor-identity/v1",
+  "sourceRevision": "sha256:<the index's sourceRevision for the same build>",
+  "sourceDigest": "sha256:<hash of the canonical serialization of `skills`>",
+  "generatedAt": "<the index's generatedAt, midnight UTC of the latest named updatedAt day>",
+  "corpus": "https://gaiaskilltree.com",
+  "derivation": "contentSha256 = sha256 of the bytes of registry/named/<id>.md at sourceRevision",
+  "counts": {"skills": 0},
+  "skills": {
+    "<owner>/<slug>": {
+      "contentSha256": "<hex>",
+      "behavioralSha256": "<hex>",
+      "canonicalPath": "registry/named/<owner>/<slug>.md",
+      "sourceUrl": "<links.github or null>"
+    }
+  }
+}
+```
+
+Every skill in the retrieval index is present, keys are sorted, and the bytes
+are deterministic for the same input. `contentSha256` is the bare hex SHA-256
+of the exact bytes of the canonical file, the same value a runtime subject in
+`docs/graph/arbor/runtime/index.json` carries as `contentSha256`.
+`behavioralSha256` is bare hex `gaia_cli.arbor.behavioralDigest(id, current bytes)`,
+the very function Arbor pins use: the canonical record minus standing and
+history (evidence, timeline, level, trust, timestamps), so it survives
+prestige-only curation edits that change `contentSha256`. `sourceRevision`
+and `sourceDigest` use the index's `sha256:` prefixed form. `sourceRevision`
+pairs the identity with its index (it is the named-corpus revision, not a Git
+commit and not a content address of the canonical files); `sourceDigest` is the
+identity's own content address, so two identity files with the same
+`sourceDigest` pin the same bytes for every skill.
+
+**Join semantics for consumers.** A runtime subject (`runtime/index.json`) names
+`{id, contentSha256, behavioralSha256, applicable}` as pinned when its knowledge
+was recorded. Look up `skills[id]` and compare:
+
+| Identity entry vs the subject's pin | State | Meaning |
+|---|---|---|
+| `contentSha256` equal | content-pinned | The canonical bytes are exactly the pinned bytes. |
+| `contentSha256` differs, `behavioralSha256` equal | behaviour-equivalent | Only standing/history changed; the pinned knowledge still describes this skill. Whether it may be used still comes from the runtime record's `applicable`, which also weighs instruction-link status. |
+| neither equal | mismatch | The pin is stale: the skill's behaviour changed since the knowledge was recorded. The identity is known and current; it is the pin that is stale, not unknown identity. |
+| id absent from `skills` | retired | No canonical file in the current corpus. |
+
+Joining on `contentSha256` alone discards behaviour-equivalent knowledge on every
+curation edit (#2441); always test `behavioralSha256` before declaring a mismatch.
+
+Freshness follows the index's split. `gaia dev docs --check` hard-fails when the
+file is missing, is not valid JSON, or differs materially: a skill added or
+removed, any changed `contentSha256`, `behavioralSha256`, `canonicalPath` or `sourceUrl`, or a
+schema/corpus/derivation/count change. Because the pin is the hash of the whole
+canonical file, any edit to a `registry/named/` record, including a timeline or
+evidence event, changes it and requires regenerating the file. Only
+`generatedAt`, `sourceDigest` and `sourceRevision` moving with identical pins is
+warn-only. A missing canonical file for an indexed skill stops the build with an
+error naming the id; the builder never omits or invents an entry. Like the index,
+only `gaia dev docs --check` gates it; `gaia dev arbor check` does not read it.
 `gaia dev docs` replays `registry/arbor/{profiles,runtime,edges.json}` and the published
 `docs/graph/arbor/` copy in one step; `gaia dev docs --check` and
 `gaia dev arbor check --require-history` (run by `validate.yml`) fail on
@@ -233,7 +301,24 @@ gaia dev arbor check
 gaia dev arbor pin obra/receiving-code-review --from-git <rev>   # legacy backfill
 gaia dev arbor observe-instruction <id> --content-sha256 <pin> --commit <sha> --expect-sha256 <cited>
 gaia dev arbor upstream-check            # report-only; --record writes drift
+gaia dev arbor status [--json] [--subject <skill id>]   # read-only view of the ledger
+gaia dev arbor lint <record.json> [--json] [--strict]   # read-only advisory lint
 ```
+
+`status` and `lint` never write and are not operator-gated. `status` reports
+totals, the claims and edges awaiting a curator (observed, no active
+interpretation), the research backlog (no observations), and the claims and edges
+whose subject is not applicable, split by whether they carry observations. Its
+JSON carries `"report": "gaia.arbor-status/v1"`; that is a CLI report, not a
+ledger contract, and no contract file backs it. `lint` first runs the contract
+validation (errors, exit 1), then prints advisory warnings with JSON paths: a
+`difference` that is not treatment minus control, `count` on one arm only, an
+`observedAt` earlier than the target declaration's `declaredAt`, conclusion-style
+words in a conclusion-free record, duplicate artifact `uri` or `sha256`, a claim
+`authority.basis` with no `<owner>/<repo>@<40-hex>:<path> (sha256 <64-hex>)`
+source, and an interpretation actor that reads as an agent. Warnings exit 0
+unless `--strict`. Neither verb replaces the human review of an admission, and an
+interpretation stays a curator act.
 
 `import` validates and canonicalizes JSON, computes its SHA-256, then atomically
 publishes it under:
