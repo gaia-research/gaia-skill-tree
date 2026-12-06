@@ -610,17 +610,18 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     if args.scheduled_repo_envelope and (
-        not apply
+        os.environ.get("GITHUB_EVENT_NAME") != "schedule"
+        or not apply
         or args.child_mode != "batch"
         or stagingConfig.active
         or args.reset_records is not None
         or args.escalate is not None
-        or args.challenge_only
+        or challenge_watch_enabled
         or args.scheduled_legacy_fanout
     ):
-        print("[watcher] --scheduled-repo-envelope requires unstaged --child-mode batch --apply "
-              "without --reset-records, --escalate, --challenge-only, or --scheduled-legacy-fanout; "
-              "refusing before polling.", file=sys.stderr)
+        print("[watcher] --scheduled-repo-envelope requires the schedule event and unstaged "
+              "--child-mode batch --apply without --reset-records, --escalate, challenge watch, "
+              "or --scheduled-legacy-fanout; refusing before polling.", file=sys.stderr)
         return 1
 
     if args.challenge_only:
