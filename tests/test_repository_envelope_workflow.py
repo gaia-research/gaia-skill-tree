@@ -24,7 +24,6 @@ from test_upstream_approve_workflow import run_step, world
 ROOT = Path(__file__).resolve().parents[1]
 PINNED_MAIN = "80fb535bb7d77840fe9a52be558e6127e03f3850"
 CONSUMER_WORKFLOWS = (
-    ".github/workflows/upstream-approve.yml",
     ".github/workflows/upstream-reject.yml",
     ".github/workflows/upstream-close-children.yml",
 )
@@ -172,8 +171,116 @@ def test_consumer_workflows_match_pinned_main_with_no_new_callable_paths():
     trigger = approve_doc.get("on", approve_doc.get(True))
     dispatch_inputs = trigger["workflow_dispatch"]["inputs"]
     for selector in ("named_skill_id", "finding_sha256", "approved_source_url"):
-        assert selector not in dispatch_inputs
+        assert selector in dispatch_inputs
+        assert dispatch_inputs[selector]["required"] is False
+        assert dispatch_inputs[selector]["default"] == ""
+    assert "vars.STEWARD_ISSUE_HYGIENE_V2 == 'true'" in approve_doc["jobs"]["approve"]["if"]
+    assert "vars.STEWARD_ISSUE_HYGIENE_V2 == 'true'" in approve_doc["jobs"]["skip-child-gate-guard"]["if"]
     assert not hasattr(approval, "verify_unaffected_legacy_target")
+
+
+def _approve_step(name: str) -> str:
+    approve_doc = yaml.safe_load((ROOT / ".github/workflows/upstream-approve.yml").read_text(encoding="utf-8"))
+    for step in approve_doc["jobs"]["approve"]["steps"]:
+        if step.get("name") == name:
+            return step["run"]
+    raise AssertionError(f"step {name!r} not found in upstream-approve.yml")
+
+
+def test_real_upstream_approve_workflow_handles_repository_envelope_and_legacy(tmp_path):
+    root, issue, payload, env = fixture_tree(tmp_path)
+    repo_env = {**env, "REPO": "gaia-research/gaia-skill-tree"}
+    # 1. Extract payload selects ONLY fixture/a via real workflow step.
+    extracted = run_step(phase(tmp_path, "wf-extract"), _approve_step("Extract payload from issue body"), world(issue), repo_env, cwd=root)
+    assert extracted.code == 0, extracted.output
+    assert extracted.outputs["is_envelope"] == "true"
+    assert extracted.outputs["envelope_findings"] == "2"
+    assert extracted.outputs["skill_id"] == "fixture/a"
+    assert extracted.outputs["payload_sha256"] == env["FINDING_SHA256"]
+
+    # 2. Check approval records binding marker on explicit non-refire envelope workflow_dispatch.
+    checked = run_step(
+        phase(tmp_path, "wf-approval"),
+        _approve_step("Check approval covers this payload"),
+        world(issue),
+        {**repo_env, "PAYLOAD_SHA": extracted.outputs["payload_sha256"], "IS_ENVELOPE": "true", "EVENT_BODY": ""},
+        cwd=root,
+    )
+    assert checked.code == 0, checked.output
+    marker_comments = [c for c in checked.calls if c[:2] == ["issue", "comment"]]
+    assert len(marker_comments) == 1 and env["FINDING_SHA256"] in " ".join(marker_comments[0])
+    comments = {"100": [{"id": 1, "body": approval.approval_marker(extracted.outputs["payload_sha256"]),
+                          "user": {"login": "github-actions[bot]", "type": "Bot"}}]}
+
+    # 3. Real Check child gate honors selected finding's candidate child and passes when closed.
+    gate = run_step(
+        phase(tmp_path, "wf-gate"),
+        _approve_step("Check child gate"),
+        world(issue),
+        {**repo_env, "IS_ENVELOPE": "true", "PAYLOAD": extracted.outputs["payload"]},
+        cwd=root,
+    )
+    assert gate.code == 0, gate.output
+    assert gate.outputs["gate_passed"] == "true"
+
+    # 4. Real Re-verify approval before sync passes with marker comment and fails if body drifts.
+    reverified = run_step(
+        phase(tmp_path, "wf-reverify"),
+        _approve_step("Re-verify approval before sync"),
+        world(issue, comment_rows=comments),
+        {**repo_env, "IS_ENVELOPE": "true", "PAYLOAD_SHA": extracted.outputs["payload_sha256"]},
+        cwd=root,
+    )
+    assert reverified.code == 0, reverified.output
+
+    # 5. Real Open draft PR emits Refs (not Fixes) when sibling findings share the umbrella.
+    pr_step = run_step(
+        phase(tmp_path, "wf-open-pr"),
+        _approve_step("Open draft PR"),
+        world(issue),
+        {
+            **repo_env,
+            "BRANCH": "review/meta/upstream-fixture-a-v2-0-0",
+            "SKILL_ID": "fixture/a",
+            "NEW_VERSION": "v2.0.0",
+            "UNRESOLVED": "0",
+            "FROZEN": "0",
+            "IS_ENVELOPE": "true",
+            "ENVELOPE_FINDINGS": "2",
+            "RUNNER_TEMP": str(tmp_path),
+        },
+        cwd=root,
+    )
+    assert pr_step.code == 0, pr_step.output
+    pr_body = (tmp_path / "upstream-pr-body.md").read_text(encoding="utf-8")
+    assert "Refs #100" in pr_body and "Fixes #100" not in pr_body
+
+    # 6. Envelope label-only or automatic refire fails closed at Extract payload without sync writes.
+    for bad_env in ({"EVENT_NAME": "issues"}, {"INPUT_REFIRE": "true"}, {"FINDING_SHA256": "0" * 64}):
+        bad = run_step(
+            phase(tmp_path, f"wf-bad-{len(bad_env)}-{list(bad_env.keys())[0]}"),
+            _approve_step("Extract payload from issue body"),
+            world(issue),
+            {**repo_env, **bad_env},
+            cwd=root,
+        )
+        assert bad.code != 0 and "skill_id" not in bad.outputs
+
+    # 7. Legacy single-skill v2 payload still extracts through the real workflow step cleanly.
+    legacy_payload = copy.deepcopy(payload["findings"][0])
+    legacy_issue = {"number": 200, "state": "open", "title": "[upstream] fixture/a → v2.0.0",
+                    "body": "<!-- gaia-upstream-payload\n" + json.dumps(legacy_payload) + "\n-->",
+                    "labels": [{"name": "upstream:release"}, {"name": "upstream:approved"}]}
+    legacy_ex = run_step(
+        phase(tmp_path, "wf-legacy"),
+        _approve_step("Extract payload from issue body"),
+        world(legacy_issue),
+        {"ISSUE_NUMBER": "200", "EVENT_NAME": "issues", "REPO": "gaia-research/gaia-skill-tree", "PYTHONPATH": env["PYTHONPATH"]},
+        cwd=root,
+    )
+    assert legacy_ex.code == 0, legacy_ex.output
+    assert legacy_ex.outputs["is_envelope"] == "false"
+    assert legacy_ex.outputs["skill_id"] == "fixture/a"
 
 
 def test_offline_native_per_named_approval_and_real_cli_sync_mutate_only_selected_record(tmp_path):

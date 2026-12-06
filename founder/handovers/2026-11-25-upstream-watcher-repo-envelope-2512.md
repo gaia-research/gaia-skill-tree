@@ -78,4 +78,4 @@ The workflow input description and exit-3 comment are byte-pinned by `test_permi
 - `test_permission_ab_workflow.py` needs two historical commits fetched in a shallow clone.
 - Ruff multi-tier gate: passed.
 
-**Status:** BLOCKED on the approval consumer. Do not merge without founder approval.
+**Status:** Reconciled 2026-12-06 — `.github/workflows/upstream-approve.yml` wired for explicit `workflow_dispatch` per-named repository-envelope selection (`named_skill_id`, `finding_sha256`, `approved_source_url` via `approval.workflow_payload` + `approval.verify_repository_target`) with `vars.STEWARD_ISSUE_HYGIENE_V2` guard intact, legacy umbrellas preserved, and end-to-end tests added in `tests/test_repository_envelope_workflow.py`.
