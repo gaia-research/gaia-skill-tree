@@ -793,11 +793,17 @@ def main(argv: list[str] | None = None) -> int:
         plan_only=not args.scheduled_repo_envelope,
     )
     report["unavailable"] = unavailable
-    if args.scheduled_repo_envelope:
-        warnHeldRepositories(report)
     # Bootstrap observations share the same verified-repository envelope and
     # exact per-named approval scope. Never run the old per-suite bootstrap writer.
     _write_report(report, args.report)
+    if args.scheduled_repo_envelope:
+        # After the report is saved, so a warning problem can never lose the
+        # audit record of writes already made.
+        try:
+            warnHeldRepositories(report)
+        except Exception as exc:  # noqa: BLE001 - annotations are best-effort
+            print(f"::warning title=upstream-watcher held repository::could not list held repositories: "
+                  f"{workflowCommandData(exc)}")
     print(json.dumps({k: report[k] for k in ("issuesCreated", "issuesUpdated", "suppressedDuplicates",
                                              "retainedCandidates", "unknownEvidence")},
                      ensure_ascii=False), file=sys.stderr)
@@ -823,8 +829,8 @@ def warnHeldRepositories(report: dict) -> None:
         legacy = sorted({h.get("issue") for h in row.get("knownLegacyHolds", []) if h.get("issue")})
         refs = ", ".join(f"#{n}" for n in legacy) or "none recorded"
         versions = sorted({f"{f.get('skillId')}@{f.get('newVersion')}" for f in row.get("findings", [])
-                           if f.get("newVersion") and f.get("action") != "suppressed-processed"})
-        found = ", ".join(versions) or "no new version"
+                           if f.get("newVersion") and f.get("action") not in {"suppressed-processed", "noop"}})
+        found = ", ".join(versions) or "no new version since the stored state"
         message = (f"{row.get('repository')} is held: legacy umbrella(s) {refs} pending migration; "
                    f"upstream found {found}; nothing was written.")
         print(f"::warning title=upstream-watcher held repository::{workflowCommandData(message)}")
