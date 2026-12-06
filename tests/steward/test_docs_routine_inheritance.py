@@ -232,6 +232,29 @@ def test_python310_pyproject_fallback_and_unavailable_inputs_fail_unknown(
     with pytest.raises(OSError, match="empty docs/en"):
         check_english_docs(root)
 
+    # Empty Page Map (DOCS.md exists but empty) or zero HTML corpus raises OSError.
+    _write(root / "docs/en/DOCS.md", "")
+    with pytest.raises(OSError, match="without HTML pages"):
+        check_english_docs(root)
+
+    # Non-empty HTML with empty Page Map or empty HTML page also fails to unknown coverage.
+    root2 = _make_steward_docs_fixture(tmp_path / "empty_cases", version="9.5.1")
+    seeded2 = StewardController(sensors=[KnowledgeContradictionSensor()], clock=lambda: FROZEN).scan(root2)
+    assert seeded2.open_debts == ()
+
+    _write(root2 / "docs/en/DOCS.md", "# DOCS.md\n\n(no table rows)\n")
+    with pytest.raises(OSError, match="no Page Map rows"):
+        check_english_docs(root2)
+    scan_empty_map = StewardController(sensors=[KnowledgeContradictionSensor()], clock=lambda: FROZEN + timedelta(days=1)).scan(root2)
+    assert "knowledge-contradiction" in scan_empty_map.receipt.coverage_unknown
+
+    root3 = _make_steward_docs_fixture(tmp_path / "empty_html", version="9.5.1")
+    _write(root3 / "docs/en/index.html", "   \n")
+    with pytest.raises(OSError, match="is empty"):
+        check_english_docs(root3)
+    scan_empty_html = StewardController(sensors=[KnowledgeContradictionSensor()], clock=lambda: FROZEN + timedelta(days=2)).scan(root3)
+    assert "knowledge-contradiction" in scan_empty_html.receipt.coverage_unknown
+
 
 def test_detects_retired_guidance_and_evidence_policy_contradictions(tmp_path: Path) -> None:
     root = _make_steward_docs_fixture(tmp_path)

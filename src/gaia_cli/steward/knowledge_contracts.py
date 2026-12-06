@@ -512,8 +512,8 @@ def check_english_docs(repo_root: Path) -> list[dict[str, str]]:
         if p.suffix == ".html" and (p.is_file() or p.is_symlink())
     )
     docs_md_path = repo_root / DOCS_EN_PAGE_MAP
-    if not html_paths and not docs_md_path.exists():
-        raise OSError(f"required docs/en input unavailable: empty {DOCS_EN_DIR} without {DOCS_EN_PAGE_MAP}")
+    if not html_paths:
+        raise OSError(f"required docs/en input unavailable: empty {DOCS_EN_DIR} without HTML pages")
 
     expected_version = _pyproject_semver(repo_root)
 
@@ -536,6 +536,8 @@ def check_english_docs(repo_root: Path) -> list[dict[str, str]]:
             })
         else:
             listed = _DOCS_EN_PAGE_MAP_ROW.findall(docs_md_text)
+            if not listed:
+                raise OSError(f"required docs/en input unavailable: {DOCS_EN_PAGE_MAP} contains no Page Map rows")
             seen_listed: set[str] = set()
             duplicates: set[str] = set()
             for name in listed:
@@ -573,6 +575,8 @@ def check_english_docs(repo_root: Path) -> list[dict[str, str]]:
                 "detail": f"{relative} {err}",
             })
             continue
+        if not text.strip():
+            raise OSError(f"required docs/en input unavailable: {relative} is empty")
         parser = _DocsEnHtmlParser()
         try:
             parser.feed(text)
