@@ -10,7 +10,8 @@ Flags
 -----
 --dry-run         (default) Print findings as a markdown report; do NOT create issues.
 --apply           Envelope routes hold --apply fail-closed (exit 4, zero writes).
-                  The scheduled workflow alone selects the existing legacy fanout writer.
+                  The scheduled workflow uses --scheduled-repo-envelope (unstaged
+                  batch repo_envelope writer).
 --skill <id>      Scope to a single suite skill-id (e.g. mattpocock/skills).
 --child-mode M    fanout (default): preserve the deployed emission contract.
                   batch: opt-in payloadVersion 2 record, no per-candidate children.
@@ -444,6 +445,11 @@ def main(argv: list[str] | None = None) -> int:
         help="Internal: retain the deployed unstaged fanout writer on the scheduled workflow only.",
     )
     parser.add_argument(
+        "--scheduled-repo-envelope",
+        action="store_true",
+        help="Internal: run unstaged repository-envelope writer on the scheduled workflow.",
+    )
+    parser.add_argument(
         "--skill",
         metavar="SKILL_ID",
         default=None,
@@ -597,10 +603,24 @@ def main(argv: list[str] | None = None) -> int:
         os.environ.get("GITHUB_EVENT_NAME") != "schedule" or not apply
         or args.child_mode != "fanout" or stagingConfig.active
         or args.skill is not None or args.escalate is not None or args.reset_records is not None
-        or challenge_watch_enabled
+        or challenge_watch_enabled or args.scheduled_repo_envelope
     ):
         print("[watcher] scheduled legacy writer requires the schedule event and unscoped, "
               "unstaged fanout --apply; refusing before polling.", file=sys.stderr)
+        return 1
+
+    if args.scheduled_repo_envelope and (
+        not apply
+        or args.child_mode != "batch"
+        or stagingConfig.active
+        or args.reset_records is not None
+        or args.escalate is not None
+        or args.challenge_only
+        or args.scheduled_legacy_fanout
+    ):
+        print("[watcher] --scheduled-repo-envelope requires unstaged --child-mode batch --apply "
+              "without --reset-records, --escalate, --challenge-only, or --scheduled-legacy-fanout; "
+              "refusing before polling.", file=sys.stderr)
         return 1
 
     if args.challenge_only:
@@ -761,13 +781,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[watcher] Issue creation complete. {len(summaries)} finding(s) processed.")
         return 0
 
-    # All envelope routes (including manual fanout, batch, staging and reset)
-    # stay plan-only. The existing scheduled legacy writer is not a fallback.
+    # All non-scheduled envelope routes (including manual fanout, batch, staging and reset)
+    # stay plan-only. Only --scheduled-repo-envelope routes to plan_only=False.
     from scripts.upstream_watcher.repository_batch import run_repository_batch
     report, code = run_repository_batch(
         full_findings, LiveGh(), apply=apply, authority=registry_map,
-        mode=args.child_mode, staging=stagingConfig, reset_records=args.reset_records,
-        plan_only=True,
+        mode=args.child_mode, staging=stagingConfig,
+        reset_records=False if args.scheduled_repo_envelope else args.reset_records,
+        plan_only=not args.scheduled_repo_envelope,
     )
     report["unavailable"] = unavailable
     # Bootstrap observations share the same verified-repository envelope and

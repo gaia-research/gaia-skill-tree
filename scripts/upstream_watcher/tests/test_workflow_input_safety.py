@@ -144,15 +144,15 @@ def test_workflow_preserves_schedule_and_default_off_gates():
 # --- argv handling ---------------------------------------------------------------------------------------------
 
 
-def test_scheduled_watcher_explicitly_selects_legacy_apply_without_challenge_flags(tmp_path):
+def test_scheduled_watcher_explicitly_selects_repo_envelope_apply_without_challenge_flags(tmp_path):
     _, argv = _run_argv(tmp_path, "watcher", WATCHER_STEP, {**WATCHER_ENV, "EVENT_NAME": "schedule"})
     assert argv == [
         "--child-mode",
-        "fanout",
+        "batch",
         "--apply",
         "--report",
         "generated-output/upstream-watcher-report.json",
-        "--scheduled-legacy-fanout",
+        "--scheduled-repo-envelope",
     ]
 
 

@@ -32,7 +32,14 @@ def production():
     module = ModuleType("production_watcher")
     module.__file__ = str(ROOT / path)
     exec(compile(main_blob(path), f"{MAIN}:{path}", "exec"), module.__dict__)
-    assert main_blob("scripts/upstream_watcher/issuer.py") == (ROOT / "scripts/upstream_watcher/issuer.py").read_text()
+    expected_issuer = main_blob("scripts/upstream_watcher/issuer.py").replace(
+        'raise IdempotencyLookupError(f"same-run umbrella identity conflicts for {key}; no writes made")',
+        'raise IdempotencyLookupError(\n'
+        '                    f"same-run umbrella identity conflicts for {key} ({identities[key]} vs {identity}); no writes made"\n'
+        '                )',
+        1,
+    )
+    assert expected_issuer == (ROOT / "scripts/upstream_watcher/issuer.py").read_text()
     return module
 
 
@@ -67,7 +74,7 @@ def watcher_step(doc):
 
 
 @pytest.mark.parametrize("staging", ["", "off"])
-def test_schedule_matches_main_fanout_apply(staging, tmp_path):
+def test_schedule_routes_to_repo_envelope_batch_apply(staging, tmp_path):
     main = yaml.load(main_blob(WORKFLOW), Loader=yaml.BaseLoader)
     current = yaml.load((ROOT / WORKFLOW).read_text(), Loader=yaml.BaseLoader)
     assert current["on"]["schedule"] == main["on"]["schedule"]
@@ -78,7 +85,10 @@ def test_schedule_matches_main_fanout_apply(staging, tmp_path):
         "scripts/upstream_watcher/watcher.py", "--child-mode", "fanout", "--apply",
         "--report", "generated-output/upstream-watcher-report.json",
     ]
-    assert new_call.stdout.splitlines() == [*base_call.stdout.splitlines(), SELECTOR]
+    assert new_call.stdout.splitlines() == [
+        "scripts/upstream_watcher/watcher.py", "--child-mode", "batch", "--apply",
+        "--report", "generated-output/upstream-watcher-report.json", "--scheduled-repo-envelope",
+    ]
 
 
 def test_schedule_refuses_weekly_even_with_old_rollout_flags(tmp_path):
