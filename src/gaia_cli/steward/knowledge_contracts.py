@@ -11,8 +11,16 @@ from __future__ import annotations
 from html.parser import HTMLParser
 import json
 import re
-import tomllib
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+
+try:
+    import tomllib
+except ModuleNotFoundError:  # Python 3.10 compatibility
+    try:
+        import tomli as tomllib  # type: ignore[import-not-found]
+    except ModuleNotFoundError:
+        tomllib = None  # type: ignore[assignment]
 
 from gaia_cli.steward.primitives.redact import scrub
 
@@ -86,10 +94,11 @@ _DOCS_EN_PAGE_MAP_ROW = re.compile(
     r"^\|\s*\d+\s*\|\s*`([A-Za-z0-9._-]+\.html)`\s*\|",
     re.MULTILINE,
 )
-_LOCAL_ASSET_VERSION = re.compile(r"\?v=(\d+\.\d+\.\d+)\b")
 _NAV_VERSION_SEMVER = re.compile(r"^v?(\d+\.\d+\.\d+)$")
 _SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+$")
-_SKIP_LINK_SCHEMES = ("http://", "https://", "mailto:", "javascript:", "tel:", "data:")
+_TOML_SECTION_RE = re.compile(r"^\[([^\]]+)\]$")
+_TOML_VERSION_RE = re.compile(r'^version\s*=\s*(?:"([^"\r\n]+)"|\'([^\'\r\n]+)\')\s*$')
+_SKIP_LINK_SCHEMES = ("http://", "https://", "mailto:", "javascript:", "tel:", "data:", "//")
 _VOID_TAGS = frozenset({
     "area", "base", "br", "col", "embed", "hr", "img", "input",
     "link", "meta", "param", "source", "track", "wbr",
@@ -388,11 +397,11 @@ class _DocsEnHtmlParser(HTMLParser):
         if lower == "link":
             href = attr_map.get("href", "").strip()
             if href and not href.lower().startswith(_SKIP_LINK_SCHEMES):
-                self.asset_versions.extend(_LOCAL_ASSET_VERSION.findall(href))
+                self.asset_versions.extend(_extract_asset_versions(href))
         elif lower == "script":
             src = attr_map.get("src", "").strip()
             if src and not src.lower().startswith(_SKIP_LINK_SCHEMES):
-                self.asset_versions.extend(_LOCAL_ASSET_VERSION.findall(src))
+                self.asset_versions.extend(_extract_asset_versions(src))
 
         if lower in {"script", "style"}:
             self._ignored_depth += 1
@@ -458,22 +467,61 @@ def _read_bounded_utf8(path: Path) -> tuple[str | None, str | None]:
         return None, "is not valid UTF-8"
 
 
-def _pyproject_semver(repo_root: Path) -> str | None:
+def _extract_asset_versions(url: str) -> list[str]:
+    """Return every raw `?v=` query parameter value on a local asset reference."""
+    query = urlsplit(url).query
+    if not query:
+        return []
+    values = parse_qs(query, keep_blank_values=True).get("v")
+    return list(values) if values else []
+
+
+def _extract_project_version_fallback(text: str) -> str | None:
+    """Extract `[project].version` on Python 3.10 when `tomli` is not installed."""
+    section: str | None = None
+    in_multiline = False
+    for raw_line in text.splitlines():
+        line = raw_line.split("#", 1)[0].strip()
+        if not line:
+            continue
+        if in_multiline:
+            if '"""' in line or "'''" in line:
+                in_multiline = False
+            continue
+        if '"""' in line or "'''" in line:
+            if line.count('"""') % 2 == 1 or line.count("'''") % 2 == 1:
+                in_multiline = True
+            continue
+        sec_match = _TOML_SECTION_RE.fullmatch(line)
+        if sec_match:
+            section = sec_match.group(1).strip()
+            continue
+        if section == "project":
+            ver_match = _TOML_VERSION_RE.fullmatch(line)
+            if ver_match:
+                return (ver_match.group(1) or ver_match.group(2) or "").strip()
+    return None
+
+
+def _pyproject_semver(repo_root: Path) -> str:
     pyproject = repo_root / "pyproject.toml"
     if not pyproject.is_file() or pyproject.is_symlink():
-        return None
+        raise OSError("required docs/en input unavailable: pyproject.toml")
     text, err = _read_bounded_utf8(pyproject)
     if err or text is None:
-        return None
-    try:
-        data = tomllib.loads(text)
-    except tomllib.TOMLDecodeError:
-        return None
-    project = data.get("project")
-    version = project.get("version") if isinstance(project, dict) else None
-    if isinstance(version, str) and _SEMVER_RE.fullmatch(version.strip()):
-        return version.strip()
-    return None
+        raise OSError(f"required docs/en input unavailable: pyproject.toml {err}")
+    if tomllib is not None:
+        try:
+            data = tomllib.loads(text)
+        except tomllib.TOMLDecodeError as exc:
+            raise OSError(f"required docs/en input unavailable: pyproject.toml invalid TOML ({exc})") from exc
+        project = data.get("project")
+        version = project.get("version") if isinstance(project, dict) else None
+    else:
+        version = _extract_project_version_fallback(text)
+    if not isinstance(version, str) or not _SEMVER_RE.fullmatch(version.strip()):
+        raise OSError("required docs/en input unavailable: pyproject.toml missing valid project.version")
+    return version.strip()
 
 
 def check_english_docs(repo_root: Path) -> list[dict[str, str]]:
@@ -484,8 +532,8 @@ def check_english_docs(repo_root: Path) -> list[dict[str, str]]:
     against pyproject.toml, and retired trust/CLI/Yggdrasil I guidance.
     """
     en_dir = repo_root / DOCS_EN_DIR
-    if not en_dir.is_dir():
-        return []
+    if not en_dir.is_dir() or en_dir.is_symlink():
+        raise OSError(f"required docs/en input unavailable: {DOCS_EN_DIR}")
 
     html_paths = sorted(
         p for p in en_dir.iterdir()
@@ -493,7 +541,9 @@ def check_english_docs(repo_root: Path) -> list[dict[str, str]]:
     )
     docs_md_path = repo_root / DOCS_EN_PAGE_MAP
     if not html_paths and not docs_md_path.exists():
-        return []
+        raise OSError(f"required docs/en input unavailable: empty {DOCS_EN_DIR} without {DOCS_EN_PAGE_MAP}")
+
+    expected_version = _pyproject_semver(repo_root)
 
     raw_violations: list[dict[str, str]] = []
     disk_names = {p.name for p in html_paths}
@@ -565,8 +615,6 @@ def check_english_docs(repo_root: Path) -> list[dict[str, str]]:
         parsed_pages[path.name] = parser
         raw_html_pages[path.name] = text
 
-    expected_version = _pyproject_semver(repo_root)
-
     for name in sorted(parsed_pages):
         relative = f"{DOCS_EN_DIR}/{name}"
         parser = parsed_pages[name]
@@ -605,22 +653,27 @@ def check_english_docs(repo_root: Path) -> list[dict[str, str]]:
                         "detail": f"broken anchor {scrub(target)[:80]}#{scrub(fragment)[:80]}",
                     })
 
-        if expected_version is not None:
-            for found in sorted(set(parser.asset_versions)):
-                if found != expected_version:
-                    raw_violations.append({
-                        "source": relative,
-                        "rule": "docs-en-version-drift",
-                        "detail": f"local asset ?v={found} disagrees with pyproject.toml {expected_version}",
-                    })
-            for chip in sorted(set(parser.nav_versions)):
-                match = _NAV_VERSION_SEMVER.fullmatch(chip)
-                if match and match.group(1) != expected_version:
-                    raw_violations.append({
-                        "source": relative,
-                        "rule": "docs-en-version-drift",
-                        "detail": f"nav-version {chip} disagrees with pyproject.toml v{expected_version}",
-                    })
+        for found in sorted(set(parser.asset_versions)):
+            if found != expected_version:
+                raw_violations.append({
+                    "source": relative,
+                    "rule": "docs-en-version-drift",
+                    "detail": f"local asset ?v={found} disagrees with pyproject.toml {expected_version}",
+                })
+        for chip in sorted(set(parser.nav_versions)):
+            match = _NAV_VERSION_SEMVER.fullmatch(chip)
+            if not match:
+                raw_violations.append({
+                    "source": relative,
+                    "rule": "docs-en-version-drift",
+                    "detail": f"nav-version {chip!r} is invalid; expected pyproject.toml v{expected_version}",
+                })
+            elif match.group(1) != expected_version:
+                raw_violations.append({
+                    "source": relative,
+                    "rule": "docs-en-version-drift",
+                    "detail": f"nav-version {chip} disagrees with pyproject.toml v{expected_version}",
+                })
 
         visible = parser.visible_text
         for pattern_name, pattern in DOCS_EN_RETIRED_PATTERNS.items():
