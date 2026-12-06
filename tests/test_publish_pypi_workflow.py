@@ -43,6 +43,17 @@ def test_test_job_runs_the_python_suite_like_release():
     assert [r for r in stepRuns(test) if r][-2:] == [r for r in stepRuns(release) if r][-2:]
 
 
+def test_test_jobs_build_class_p_before_the_suite():
+    # Five repository tests read gitignored Class P files; without this build
+    # step the gate fails on every fresh checkout (F2 review round 1).
+    release = workflowDoc("release.yml")["jobs"]["test-python"]
+    for job in (jobs()["test"], release):
+        runs = stepRuns(job)
+        pytestAt = runs.index("python -m pytest tests/")
+        build = [i for i, r in enumerate(runs) if "scripts/assemble_gaia.py" in r and "scripts/generateNamedIndex.py" in r]
+        assert build and build[0] < pytestAt
+
+
 def test_publish_job_only_runs_on_a_v_tag_ref():
     condition = jobs()["publish"].get("if", "")
     assert TAG_GUARD in condition and "!" not in condition

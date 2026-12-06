@@ -72,6 +72,8 @@ def test_suite_root_without_link_and_skill_md_links_are_clean(tmp_path, capsys):
     writeNamed(tmp_path, "plain-skill", "https://github.com/o/r/blob/main/skills/x/SKILL.md", suite=False)
     writeNamed(tmp_path, "plain-readme", "https://github.com/o/r/blob/main/README.md", suite=False)
     writeNamed(tmp_path, "plain-bare", "https://github.com/o/r", suite=False)
+    # A blob link to a directory (no "." in the last segment) can install, so it is not flagged.
+    writeNamed(tmp_path, "dir-suite", "https://github.com/o/r/blob/main/skills/x")
     assert run(tmp_path, capsys) == ([], [])
 
 

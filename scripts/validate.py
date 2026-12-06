@@ -535,16 +535,19 @@ def suiteRootLinkFinding(githubUrl):
 
     `gaia skills install` installs a suite root whenever links.github is set and
     reports the whole suite as failed when that source has no SKILL.md. Returns
-    "file" for a blob link to a file other than SKILL.md (always uninstallable),
-    "bare" for a bare repository root (a root SKILL.md cannot be confirmed
-    offline), or None. SKILL.md casing is checked separately.
+    "file" for a blob link to a file other than SKILL.md (likely uninstallable;
+    the installer only succeeds if that file's directory happens to hold a
+    SKILL.md), "bare" for a bare repository root (a root SKILL.md cannot be
+    confirmed offline), or None. A blob link whose last segment has no "." is
+    treated as a directory and not flagged. SKILL.md casing is checked
+    separately.
     """
     parts = githubUrl.strip().split("?", 1)[0].split("#", 1)[0].rstrip("/").split("/")
     if len(parts) < 5 or parts[2].lower() not in ("github.com", "www.github.com"):
         return None
     if len(parts) == 5:
         return "bare"
-    if len(parts) >= 8 and parts[5] == "blob" and parts[-1].lower() != "skill.md":
+    if len(parts) >= 8 and parts[5] == "blob" and "." in parts[-1] and parts[-1].lower() != "skill.md":
         return "file"
     return None
 
@@ -715,8 +718,9 @@ def validate_named_skills(graph, named_dir=None, catalog_path=None):
                 if finding == "file" and skillId not in knownSuiteRootFileLinks:
                     errors.append(
                         f"Named skill {rel}: suite root '{skillId}' has 'links.github' "
-                        f"'{github_url}', which is not a SKILL.md, so `gaia skills install` "
-                        f"reports the suite as failed. Suites need no links.github; {clearHint}."
+                        f"'{github_url}', which is not a SKILL.md and is likely uninstallable; "
+                        f"`gaia skills install` then reports the suite as failed. Suites need "
+                        f"no links.github; {clearHint}."
                     )
                 elif finding == "file":
                     print(f"   ⚠  [WARN] Named skill {rel}: suite root '{skillId}' links a "

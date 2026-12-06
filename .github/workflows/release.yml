@@ -25,6 +25,15 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -e ".[dev]"
 
+      # registry/gaia.json and registry/named-skills.json are gitignored Class P
+      # artifacts, absent on a fresh checkout. Five repository tests read them
+      # (test_evidence_inheritance, test_redaction, test_timelines), so without
+      # this step the suite fails on every run (five-rule audit F2 review, #2668).
+      - name: Build intermediate registry artifacts (Class P)
+        run: |
+          python scripts/assemble_gaia.py
+          python scripts/generateNamedIndex.py
+
       - name: Run tests
         run: python -m pytest tests/
 
