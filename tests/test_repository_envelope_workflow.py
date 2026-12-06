@@ -285,6 +285,24 @@ def test_real_upstream_approve_workflow_handles_repository_envelope_and_legacy(t
     conflict_env_payload["findings"][1] = envelope.seal(conflict_env_payload["findings"][1])
     conflict_env_payload = envelope.seal(conflict_env_payload)
     conflict_issue = {**issue, "body": envelope.render(conflict_env_payload)}
+    # Unlisted sibling-linked child missing upstream:child / Umbrella marker still checked fail-closed.
+    unlisted_conflict_child = {
+        "number": 104, "state": "open", "title": "[intake] fixture/own-a",
+        "labels": [],
+        "body": "**Suggested ID:** `fixture/own-a`\n",
+    }
+    # Title vs body conflict (title names fixture/own-a while body names fixture/sib-b).
+    title_conflict_child = {
+        "number": 105, "state": "open", "title": "[intake] fixture/own-a",
+        "labels": [{"name": "upstream:child"}],
+        "body": "Umbrella: #100\n\n**Suggested ID:** `fixture/sib-b`\n",
+    }
+    # Duplicate body Suggested IDs (fixture/sib-b followed by fixture/own-a).
+    dup_body_child = {
+        "number": 106, "state": "open", "title": "[intake] fixture/sib-b",
+        "labels": [{"name": "upstream:child"}],
+        "body": "Umbrella: #100\n\n**Suggested ID:** `fixture/sib-b`\n**Suggested ID:** `fixture/own-a`\n",
+    }
     a_row = {"id": "fixture/repository:own-a", "slug": "own-a", "suggestedId": "fixture/own-a",
              "evidenceUrl": "https://github.com/fixture/repository/blob/v2.0.0/skills/own-a/SKILL.md",
              "status": "tracked", "child": 101, "firstSeenVersion": "v2.0.0", "lastSeenVersion": "v2.0.0"}
@@ -297,6 +315,9 @@ def test_real_upstream_approve_workflow_handles_repository_envelope_and_legacy(t
         ("own", world(own_issue, own_child), own_env_payload["findings"][0]),
         ("unknown", world(issue, unknown_child), payload["findings"][0]),
         ("conflict", world(conflict_issue, conflict_child), conflict_env_payload["findings"][0]),
+        ("unlisted-sib", world(conflict_issue, unlisted_conflict_child), conflict_env_payload["findings"][0]),
+        ("title-conflict", world(conflict_issue, title_conflict_child), conflict_env_payload["findings"][0]),
+        ("dup-body", world(conflict_issue, dup_body_child), conflict_env_payload["findings"][0]),
     ):
         gate_blk = run_step(
             phase(tmp_path, f"wf-gate-{tag}"),

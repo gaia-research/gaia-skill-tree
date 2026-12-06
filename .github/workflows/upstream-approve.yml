@@ -706,29 +706,36 @@ jobs:
               if live and live.get("state") == "open" and not live.get("pull_request"):
                   children[number] = live.get("title", "")
 
+          open_lookup_titles = {item["number"]: item.get("title", "") for item in json.loads(os.environ["OPEN_JSON"])}
+          candidate_numbers = sorted((set(open_lookup_titles) | sib_nums) - sel_nums)
+
+          def _all_attributions(live):
+              body_text = live.get("body") or ""
+              title_text = live.get("title") or ""
+              signals = {
+                  m.strip().lower()
+                  for m in re.findall(r"\*\*Suggested ID:\*\*\s*`([^`]+)`", body_text)
+                  if m.strip()
+              }
+              title_match = re.match(r"^\[intake\]\s+(.+?)\s*$", title_text)
+              if title_match and title_match.group(1).strip():
+                  signals.add(title_match.group(1).strip().lower())
+              return signals, title_text
+
           for item in json.loads(os.environ["OPEN_JSON"]):
-              number = item["number"]
-              title = item.get("title", "")
-              if number in sel_nums:
-                  children[number] = title
-                  continue
+              if item["number"] in sel_nums:
+                  children[item["number"]] = item.get("title", "")
+
+          for number in candidate_numbers:
               live = gh_api_issue(number)
               if not live or live.get("state") != "open" or live.get("pull_request"):
                   continue
-              body_text = live.get("body") or ""
-              title_text = live.get("title") or title
-              match = re.search(r"\*\*Suggested ID:\*\*\s*`([^`]+)`", body_text)
-              title_match = re.match(r"^\[intake\]\s+(.+?)\s*$", title_text)
-              cid = (match.group(1) if match else (title_match.group(1) if title_match else "")).strip().lower()
-              if cid and cid in sel_ids:
-                  children[number] = title_text
-              elif number in sib_nums and cid and cid in sib_ids:
+              signals, title_text = _all_attributions(live)
+              if len(signals) == 1 and not (signals & sel_ids) and signals <= sib_ids:
+                  # Proven exclusively sibling-owned: single unambiguous sibling identity across title and all body fields.
                   continue
-              elif cid and cid in sib_ids and number not in sib_nums:
-                  continue
-              else:
-                  # Fail closed: unattributed, ambiguous, or conflicting child ownership still blocks.
-                  children[number] = title_text
+              # Fail closed: selected ID, multiple/conflicting signals, or unattributed open child blocks.
+              children[number] = title_text or open_lookup_titles.get(number, "")
 
           print(json.dumps([{"number": n, "title": children[n]} for n in sorted(children)]))
           PY
