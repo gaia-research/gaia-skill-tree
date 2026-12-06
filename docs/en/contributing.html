@@ -600,7 +600,7 @@ gaia dev validate</pre>
           <li><code>gaia dev validate</code> passes with no errors</li>
           <li>Evidence meets the level / type requirements for the proposed star rating</li>
           <li>PR title format: <code>[type] skill-name — short description</code></li>
-          <li>Timeline events written for any rank change (demotion / promotion)</li>
+          <li>Timeline events written for any star change (demotion / promotion)</li>
           <li>No rarity references in any copy (deprecated axis)</li>
           <li>Named Skill <code>links.github</code> uses <code>blob/branch/subpath</code> URL format — not <code>tree/</code></li>
         </ul>
@@ -609,7 +609,7 @@ gaia dev validate</pre>
         <div class="code-fence">
           <div class="code-fence-label">examples</div>
           <pre>[basic] parse-csv — add CSV parsing primitive
-[extra] autonomous-debug — compose debug workflow
+[extra] autonomous-debug — fuse debug workflow
 [reclassify] web-scrape — promote with new evidence
 [evidence] karpathy/web-scrape — add Grade B (Silver) source
 [merge] extract-data ← parse-table + extract-table</pre>
@@ -641,7 +641,7 @@ gaia dev validate --intake   <span class="c"># validate intake batch too</span><
 
         <h3>Transparency Gate</h3>
         <div class="section-body">
-          <p>Enforces the transparency mandate — every rank change must leave a timeline event explaining why. A silent demotion or promotion (rank change with no <code>demote</code> / <code>rank_up</code> event) fails the build.</p>
+          <p>Enforces the transparency mandate — every star change must leave a timeline event explaining why. A silent demotion or promotion (star change with no <code>demote</code> / <code>rank_up</code> event) fails the build.</p>
           <p>Reconcile drift with the <code>/gaia-trace-timeline</code> skill, or run <code>scripts/trace_timeline.py --all --apply</code>.</p>
         </div>
 
