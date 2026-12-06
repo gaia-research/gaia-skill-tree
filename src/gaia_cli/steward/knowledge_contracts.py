@@ -520,6 +520,8 @@ def check_english_docs(repo_root: Path) -> list[dict[str, str]]:
     raw_violations: list[dict[str, str]] = []
     disk_names = {p.name for p in html_paths}
 
+    if docs_md_path.is_symlink():
+        raise OSError(f"required docs/en input unavailable: {DOCS_EN_PAGE_MAP} is a symlink")
     if not docs_md_path.exists():
         raw_violations.append({
             "source": DOCS_EN_PAGE_MAP,

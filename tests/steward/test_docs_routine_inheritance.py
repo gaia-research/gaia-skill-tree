@@ -245,6 +245,11 @@ def test_python310_pyproject_fallback_and_unavailable_inputs_fail_unknown(
         path.unlink()
         path.symlink_to(target)
 
+    def _dangling_map_symlink(root_dir: Path) -> None:
+        map_path = root_dir / "docs/en/DOCS.md"
+        map_path.unlink()
+        map_path.symlink_to(root_dir / "docs/en/does-not-exist.md")
+
     for case_idx, (case_name, match_re, mutator) in enumerate((
         ("zero_html_empty_map", "without HTML pages", lambda r: (
             (r / "docs/en/index.html").unlink(),
@@ -257,6 +262,7 @@ def test_python310_pyproject_fallback_and_unavailable_inputs_fail_unknown(
         ("invalid_utf8_map", "not valid UTF-8", lambda r: _break_utf8(r / "docs/en/DOCS.md")),
         ("invalid_utf8_html", "not valid UTF-8", lambda r: _break_utf8(r / "docs/en/index.html")),
         ("symlink_html_page", "is a symlink", lambda r: _replace_with_symlink(r / "docs/en/index.html")),
+        ("dangling_symlink_map", "is a symlink", _dangling_map_symlink),
     ), start=1):
         case_root = _make_steward_docs_fixture(tmp_path / case_name, version="9.5.1")
         _write(case_root / "docs/en/index.html", '<html lang="en"><body><a href="missing.html">x</a></body></html>')
