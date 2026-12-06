@@ -490,6 +490,11 @@ def test_explicit_cli_carries_operation_identity_and_shared_terminal_proof(tmp_p
 
 
 def test_https_mutation_transport_never_retries_or_follows_redirects(monkeypatch):
+    # Hermetic: a proxied dev/agent box often exports a CA override, which the
+    # transport rightly refuses (pinned in test_r19_review_regressions.py). This
+    # test is about retry/redirect behaviour, so it must not inherit one.
+    for key in ("SSL_CERT_FILE", "SSL_CERT_DIR", "REQUESTS_CA_BUNDLE"):
+        monkeypatch.delenv(key, raising=False)
     calls = []
     class Response:
         status = 302
