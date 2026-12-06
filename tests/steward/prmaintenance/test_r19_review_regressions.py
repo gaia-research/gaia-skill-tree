@@ -532,6 +532,8 @@ def test_ceiling_returns_only_after_completed_charges_age_past_the_hour(tmp_path
 
 @pytest.mark.parametrize("name", ["SSL_CERT_FILE", "SSL_CERT_DIR"])
 def test_ssl_trust_overrides_are_refused_like_git_overrides(monkeypatch, tmp_path, name):
+    for key in ("SSL_CERT_FILE", "SSL_CERT_DIR"):  # hermetic: only the override under test is set
+        monkeypatch.delenv(key, raising=False)
     monkeypatch.setenv(name, str(tmp_path))
     with pytest.raises(core.CoordinationError, match="TLS trust overrides"):
         ex.HttpsTransport("https://forge.invalid", "synthetic")
@@ -564,6 +566,8 @@ def test_refused_connection_is_reported_as_not_sent(monkeypatch):
 
 
 def test_invalid_route_is_reported_as_not_sent(monkeypatch):
+    for key in ("SSL_CERT_FILE", "SSL_CERT_DIR"):  # hermetic: an inherited override is refused first
+        monkeypatch.delenv(key, raising=False)
     with pytest.raises(core.NotSent):
         ex.HttpsTransport("https://forge.invalid", "synthetic").request("PUT", "//escape", {})
 
