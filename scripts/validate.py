@@ -517,6 +517,37 @@ _NAMED_REQUIRED_FIELDS = [
 
 _NAMED_VALID_LEVELS = {"1★", "2★", "3★", "4★", "5★", "6★"}
 
+# Suite roots whose links.github already points at a non-SKILL.md file. They are
+# downgraded to warnings until the pending, founder-approved data correction
+# (`gaia dev update-named <id> --github-link ""` on a review/meta/ branch) lands;
+# remove each entry in that PR. Do not add new IDs here — fix the data instead.
+# Five-rule audit F1 (#2668).
+knownSuiteRootFileLinks = frozenset({
+    "addy-osmani/agent-skills",
+    "disler/agent-fusion",
+    "ruvnet/agentdb",
+    "t3dotgg/tstack",
+})
+
+
+def suiteRootLinkFinding(githubUrl):
+    """Classify a suite root's links.github offline.
+
+    `gaia skills install` installs a suite root whenever links.github is set and
+    reports the whole suite as failed when that source has no SKILL.md. Returns
+    "file" for a blob link to a file other than SKILL.md (always uninstallable),
+    "bare" for a bare repository root (a root SKILL.md cannot be confirmed
+    offline), or None. SKILL.md casing is checked separately.
+    """
+    parts = githubUrl.strip().split("?", 1)[0].split("#", 1)[0].rstrip("/").split("/")
+    if len(parts) < 5 or parts[2].lower() not in ("github.com", "www.github.com"):
+        return None
+    if len(parts) == 5:
+        return "bare"
+    if len(parts) >= 8 and parts[5] == "blob" and parts[-1].lower() != "skill.md":
+        return "file"
+    return None
+
 
 def _parse_named_frontmatter(text):
     """Parse YAML frontmatter from a named skill markdown file.
@@ -553,6 +584,8 @@ def validate_named_skills(graph, named_dir=None, catalog_path=None):
       - status 'named' requires title OR catalogRef (reviewer gate).
       - title/catalogRef requires status 'named' (prevents contributor bypassing).
       - catalogRef (if set) resolves to an item id in real_skill_catalog.json.
+      - A suite root's links.github, if set, is not a non-SKILL.md file (error)
+        or a bare repository root (warning).
 
     Returns a list of error strings.
     """
@@ -673,6 +706,26 @@ def validate_named_skills(graph, named_dir=None, catalog_path=None):
                         f"Named skill {rel}: 'links.github' URL '{github_url}' "
                         f"has invalid casing. Project convention requires uppercase 'SKILL.md'."
                     )
+                # Suite roots never need links.github (curation-guidelines.md);
+                # one that is set must be installable, or install reports the
+                # whole suite as failed (five-rule audit F1, #2668).
+                finding = suiteRootLinkFinding(github_url) if fm.get("suiteComponents") else None
+                skillId = fm.get("id", rel)
+                clearHint = f'clear it with `gaia dev update-named {skillId} --github-link ""`'
+                if finding == "file" and skillId not in knownSuiteRootFileLinks:
+                    errors.append(
+                        f"Named skill {rel}: suite root '{skillId}' has 'links.github' "
+                        f"'{github_url}', which is not a SKILL.md, so `gaia skills install` "
+                        f"reports the suite as failed. Suites need no links.github; {clearHint}."
+                    )
+                elif finding == "file":
+                    print(f"   ⚠  [WARN] Named skill {rel}: suite root '{skillId}' links a "
+                          f"non-SKILL.md file ('{github_url}'); known offender pending the "
+                          f"founder-approved data correction ({clearHint}).")
+                elif finding == "bare":
+                    print(f"   ⚠  [WARN] Named skill {rel}: suite root '{skillId}' links a bare "
+                          f"repository root ('{github_url}'); install fails unless the repo "
+                          f"root has a SKILL.md. If it does not, {clearHint}.")
 
         if not missing and level in _NAMED_VALID_LEVELS:
             buckets[ref].append(fm)
