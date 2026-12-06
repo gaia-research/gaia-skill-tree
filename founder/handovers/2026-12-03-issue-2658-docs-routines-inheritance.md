@@ -1,7 +1,7 @@
 # Issue #2658 Handoff — Gaia Steward Inheritance of Retired Documentation Routines
 
 - **Issue:** https://github.com/gaia-research/gaia-skill-tree/issues/2658
-- **Branch:** `dev/steward-inherit-docs-routines-2658` (rebased onto `origin/main` @ `0e3320886f`)
+- **Branch:** `dev/steward-inherit-docs-routines-2658` (rebased onto `origin/main` @ `3f9fe0e9e`)
 - **Implementation runtime:** Pi (`antigravity/claude-opus-5-5`, thinking `medium`), solo implementation
 - **Independent review:** Submitted for independent review via centralized `pi-reviewer` (`openai-codex/gpt-6.1-terra:high`, RO tools `[read, grep, find, ls]`); the PR review receipt and hosted CI checks appear on PR #2661.
 - **Status:** **READY FOR FOUNDER REVIEW** (F401 unused `pytest` import + Python 3.10 TOML compatibility + fail-closed `coverageUnknown` + strict stamp validation implemented; PR kept OPEN pending explicit founder merge authorization per #2658)

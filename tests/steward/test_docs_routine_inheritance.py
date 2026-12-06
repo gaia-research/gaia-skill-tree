@@ -232,20 +232,31 @@ def test_python310_pyproject_fallback_and_unavailable_inputs_fail_unknown(
     with pytest.raises(OSError, match="empty docs/en"):
         check_english_docs(root)
 
-    # Empty corpus with empty DOCS.md raises OSError and keeps seeded debt open via coverage_unknown.
-    _write(root / "docs/en/DOCS.md", "")
-    with pytest.raises(OSError, match="without HTML pages"):
-        check_english_docs(root)
-    zero_html_scan = StewardController(sensors=[KnowledgeContradictionSensor()], clock=lambda: FROZEN + timedelta(days=3)).scan(root)
-    assert "knowledge-contradiction" in zero_html_scan.receipt.coverage_unknown
-    assert seeded.open_debts[0].id in {d.id for d in zero_html_scan.open_debts}
+    # For empty corpus (with empty DOCS.md), empty DOCS.md (with valid HTML), rowless DOCS.md,
+    # empty HTML page, invalid UTF-8 DOCS.md, and invalid UTF-8 / symlinked HTML page:
+    # seed real debt first on isolated fixtures, then confirm each raises OSError,
+    # records coverage_unknown, opens sensor_coverage_unknown, and retains the seeded open debt.
+    def _break_utf8(path: Path) -> None:
+        path.write_bytes(b"\xff\xfe\xfd")
 
-    # For empty DOCS.md (with valid HTML), rowless DOCS.md, and empty HTML page:
-    # seed real debt first, then confirm each failure preserves that open debt and records coverage_unknown.
+    def _replace_with_symlink(path: Path) -> None:
+        target = path.with_suffix(".target")
+        target.write_text("<html lang='en'><body>ok</body></html>", encoding="utf-8")
+        path.unlink()
+        path.symlink_to(target)
+
     for case_idx, (case_name, match_re, mutator) in enumerate((
+        ("zero_html_empty_map", "without HTML pages", lambda r: (
+            (r / "docs/en/index.html").unlink(),
+            (r / "docs/en/evidence-classes.html").unlink(),
+            _write(r / "docs/en/DOCS.md", ""),
+        )),
         ("empty_map_with_html", "no Page Map rows", lambda r: _write(r / "docs/en/DOCS.md", "")),
         ("rowless_map_with_html", "no Page Map rows", lambda r: _write(r / "docs/en/DOCS.md", "# DOCS.md\n\n(no table rows)\n")),
         ("empty_html_page", "is empty", lambda r: _write(r / "docs/en/index.html", "   \n")),
+        ("invalid_utf8_map", "not valid UTF-8", lambda r: _break_utf8(r / "docs/en/DOCS.md")),
+        ("invalid_utf8_html", "not valid UTF-8", lambda r: _break_utf8(r / "docs/en/index.html")),
+        ("symlink_html_page", "is a symlink", lambda r: _replace_with_symlink(r / "docs/en/index.html")),
     ), start=1):
         case_root = _make_steward_docs_fixture(tmp_path / case_name, version="9.5.1")
         _write(case_root / "docs/en/index.html", '<html lang="en"><body><a href="missing.html">x</a></body></html>')

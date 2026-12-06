@@ -529,11 +529,7 @@ def check_english_docs(repo_root: Path) -> list[dict[str, str]]:
     else:
         docs_md_text, docs_md_err = _read_bounded_utf8(docs_md_path)
         if docs_md_err or docs_md_text is None:
-            raw_violations.append({
-                "source": DOCS_EN_PAGE_MAP,
-                "rule": "docs-en-unreadable",
-                "detail": f"docs/en/DOCS.md {docs_md_err}",
-            })
+            raise OSError(f"required docs/en input unavailable: {DOCS_EN_PAGE_MAP} {docs_md_err}")
         else:
             listed = _DOCS_EN_PAGE_MAP_ROW.findall(docs_md_text)
             if not listed:
@@ -569,12 +565,7 @@ def check_english_docs(repo_root: Path) -> list[dict[str, str]]:
         relative = f"{DOCS_EN_DIR}/{path.name}"
         text, err = _read_bounded_utf8(path)
         if err or text is None:
-            raw_violations.append({
-                "source": relative,
-                "rule": "docs-en-unreadable",
-                "detail": f"{relative} {err}",
-            })
-            continue
+            raise OSError(f"required docs/en input unavailable: {relative} {err}")
         if not text.strip():
             raise OSError(f"required docs/en input unavailable: {relative} is empty")
         parser = _DocsEnHtmlParser()
@@ -582,12 +573,7 @@ def check_english_docs(repo_root: Path) -> list[dict[str, str]]:
             parser.feed(text)
             parser.close()
         except Exception as exc:
-            raw_violations.append({
-                "source": relative,
-                "rule": "docs-en-unreadable",
-                "detail": f"{relative} HTML parser failed ({type(exc).__name__})",
-            })
-            continue
+            raise OSError(f"required docs/en input unavailable: {relative} HTML parser failed ({type(exc).__name__})") from exc
         parsed_pages[path.name] = parser
         raw_html_pages[path.name] = text
 
