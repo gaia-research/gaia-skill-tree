@@ -198,7 +198,8 @@ def serve(certificate, body: bytes = b"{}", status: str = "200 OK", extra: str =
 
 
 def test_untrusted_certificate_is_rejected_before_any_request_or_credential_is_sent(certificate, monkeypatch):
-    monkeypatch.delenv("SSL_CERT_FILE", raising=False)
+    for key in ("SSL_CERT_FILE", "SSL_CERT_DIR", "REQUESTS_CA_BUNDLE"):  # hermetic: no inherited CA override
+        monkeypatch.delenv(key, raising=False)
     server = serve(certificate)
     try:
         transport = ex.HttpsTransport(f"https://127.0.0.1:{server.port}", "synthetic-credential-never-sent")
