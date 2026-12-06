@@ -232,28 +232,35 @@ def test_python310_pyproject_fallback_and_unavailable_inputs_fail_unknown(
     with pytest.raises(OSError, match="empty docs/en"):
         check_english_docs(root)
 
-    # Empty Page Map (DOCS.md exists but empty) or zero HTML corpus raises OSError.
+    # Empty corpus with empty DOCS.md raises OSError and keeps seeded debt open via coverage_unknown.
     _write(root / "docs/en/DOCS.md", "")
     with pytest.raises(OSError, match="without HTML pages"):
         check_english_docs(root)
+    zero_html_scan = StewardController(sensors=[KnowledgeContradictionSensor()], clock=lambda: FROZEN + timedelta(days=3)).scan(root)
+    assert "knowledge-contradiction" in zero_html_scan.receipt.coverage_unknown
+    assert seeded.open_debts[0].id in {d.id for d in zero_html_scan.open_debts}
 
-    # Non-empty HTML with empty Page Map or empty HTML page also fails to unknown coverage.
-    root2 = _make_steward_docs_fixture(tmp_path / "empty_cases", version="9.5.1")
-    seeded2 = StewardController(sensors=[KnowledgeContradictionSensor()], clock=lambda: FROZEN).scan(root2)
-    assert seeded2.open_debts == ()
-
-    _write(root2 / "docs/en/DOCS.md", "# DOCS.md\n\n(no table rows)\n")
-    with pytest.raises(OSError, match="no Page Map rows"):
-        check_english_docs(root2)
-    scan_empty_map = StewardController(sensors=[KnowledgeContradictionSensor()], clock=lambda: FROZEN + timedelta(days=1)).scan(root2)
-    assert "knowledge-contradiction" in scan_empty_map.receipt.coverage_unknown
-
-    root3 = _make_steward_docs_fixture(tmp_path / "empty_html", version="9.5.1")
-    _write(root3 / "docs/en/index.html", "   \n")
-    with pytest.raises(OSError, match="is empty"):
-        check_english_docs(root3)
-    scan_empty_html = StewardController(sensors=[KnowledgeContradictionSensor()], clock=lambda: FROZEN + timedelta(days=2)).scan(root3)
-    assert "knowledge-contradiction" in scan_empty_html.receipt.coverage_unknown
+    # For empty DOCS.md (with valid HTML), rowless DOCS.md, and empty HTML page:
+    # seed real debt first, then confirm each failure preserves that open debt and records coverage_unknown.
+    for case_idx, (case_name, match_re, mutator) in enumerate((
+        ("empty_map_with_html", "no Page Map rows", lambda r: _write(r / "docs/en/DOCS.md", "")),
+        ("rowless_map_with_html", "no Page Map rows", lambda r: _write(r / "docs/en/DOCS.md", "# DOCS.md\n\n(no table rows)\n")),
+        ("empty_html_page", "is empty", lambda r: _write(r / "docs/en/index.html", "   \n")),
+    ), start=1):
+        case_root = _make_steward_docs_fixture(tmp_path / case_name, version="9.5.1")
+        _write(case_root / "docs/en/index.html", '<html lang="en"><body><a href="missing.html">x</a></body></html>')
+        case_seeded = StewardController(sensors=[KnowledgeContradictionSensor()], clock=lambda: FROZEN).scan(case_root)
+        assert len(case_seeded.open_debts) == 1
+        mutator(case_root)
+        with pytest.raises(OSError, match=match_re):
+            check_english_docs(case_root)
+        failed_scan = StewardController(
+            sensors=[KnowledgeContradictionSensor()],
+            clock=lambda idx=case_idx: FROZEN + timedelta(days=idx),
+        ).scan(case_root)
+        assert "knowledge-contradiction" in failed_scan.receipt.coverage_unknown
+        assert case_seeded.open_debts[0].id in {d.id for d in failed_scan.open_debts}
+        assert any(d.kind == "sensor_coverage_unknown" for d in failed_scan.open_debts)
 
 
 def test_detects_retired_guidance_and_evidence_policy_contradictions(tmp_path: Path) -> None:
