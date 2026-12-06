@@ -1,7 +1,8 @@
 # Five-rule audit remediation: gaia-skill-tree lane (2026-12-06)
 
 Refs #2668 (umbrella). Branch `ccr-3de282f5-mnhd9g`, draft PR. Independent review:
-pending (separate reviewer, recorded by campaign lead).
+round 1 requested changes (one blocking finding on F2); see "Review round 1 response"
+below.
 
 This lane fixes three audit findings with small changes to existing files. Each fix
 comes with a check that fails without it. It does not change registry data, run
@@ -24,7 +25,7 @@ comes with a check that fails without it. It does not change registry data, run
   - Bare roots print the existing `⚠  [WARN]` line format. An offline check cannot tell whether the repo root has a SKILL.md.
 - **F2.** Changes in `.github/workflows/publish-pypi.yml`:
   - The header comment now documents the gates.
-  - New `test` job: `contents: read`, Python 3.12, `pip install -e ".[dev]"`, `python -m pytest tests/`, timeout 45 minutes, the same as release.yml.
+  - New `test` job: `contents: read`, a full-history checkout (`fetch-depth: 0`), Python 3.12, `pip install -e ".[dev]"`, a Class P build (`assemble_gaia.py`, `generateNamedIndex.py`), then `python -m pytest tests/`, timeout 45 minutes. release.yml's `test-python` gets the same checkout depth and Class P step, so the two jobs stay mirrored (both added in review round 1).
   - `publish`: `needs: [test]`, plus a job-level tag guard. With no status function in the guard, GitHub keeps the implicit `success()` check on `needs`.
   - `sync-artifacts.yml` already dispatches with `--ref "v${GAIA_VERSION}"`, so the automated Production path still passes the guard. A test pins that line.
 - **F4.** `tests/steward/prmaintenance/test_executor.py::test_https_mutation_transport_never_retries_or_follows_redirects`, as in the brief. Running the whole directory with the variable inherited exposed two more tests with the same cause in `test_r19_review_regressions.py`, so both got the same one-line fix:
@@ -50,13 +51,13 @@ This environment exports `SSL_CERT_FILE=/root/.ccr/ca-bundle.crt`, so every prma
   - `tests/test_validate.py`, run in the built scratch clone: 24 passed before the change and 24 passed after it (33 counting the new file).
   - In this clone, `tests/test_validate.py` has 4 failures before and after the change, all `Graph file not found: registry/gaia.json`. That file is Class P and not built here, so the failures come from the environment and are unrelated.
   - The other tests that import or run `validate.py`, in the fast tier (`test_graph_schema`, `test_skillbatch_schema_intake`, `test_dev_rename_namespace`, `cli/test_dev_evidence_benchmark`, `steward/test_steward_verification`, `steward/test_routing_models`): 159 passed.
-- **F2 test, with the fix.** `python -m pytest tests/test_publish_pypi_workflow.py tests/test_auto_merge_workflow.py tests/test_workflow_permissions.py tests/test_workflow_hygiene_gate.py`: 56 passed.
+- **F2 test, with the fix.** `python -m pytest tests/test_publish_pypi_workflow.py tests/test_auto_merge_workflow.py tests/test_workflow_permissions.py tests/test_workflow_hygiene_gate.py`: 56 passed. After review round 1, those four files plus `tests/test_validate_suite_root_links.py`: 67 passed.
 - **F2 test, without the fix.** Against the original `publish-pypi.yml`: 4 failed, 2 passed. The 2 passes are the kept trigger and the sync-artifacts tag ref.
 - **F2 mutations.** Deleting only `needs: [test]` fails `test_publish_needs_the_test_job` (1 failed, 5 passed). Deleting only the publish tag guard fails `test_publish_job_only_runs_on_a_v_tag_ref` (1 failed, 5 passed).
-- **F2 lint.** actionlint 1.x (`actionlint-py`, run with shellcheck disabled) exits 0 on the new workflow and on the original. `yaml.safe_load` parses it.
+- **F2 lint.** actionlint 1.x (`actionlint-py`, run with shellcheck disabled) exits 0 on the new workflow and on the original. After review round 1, actionlint 1.7.12 (shellcheck disabled) exits 0 on both publish-pypi.yml and release.yml. `yaml.safe_load` parses it.
 - **F2 publish history** (read-only `gh api .../publish-pypi.yml/runs`). The guard would have refused these past runs:
   - `workflow_dispatch` runs on `main`: 2026-10-16, 10-30, 11-03 (github-actions[bot]) and 11-10.
-  - The `push` of `v9.5.0`, whose release.yml Python Tests failed. The new test job would have run first.
+  - The `push` of `v9.5.0`, whose release.yml Python Tests failed. Its job log shows `5 failed, 10403 passed`, and all 5 failures are `FileNotFoundError` or "cannot find" for the gitignored `registry/gaia.json` / `registry/named-skills.json`. So release.yml's Python Tests was red for an environment reason (Class P not built), not a code defect. Every tagged release.yml run from v7.1.0 to v9.5.0 concluded `failure` (read-only `gh api .../release.yml/runs`). A test job mirroring that broken job would have refused every publish; review round 1 caught this, and both jobs now build Class P first.
   - The 2026-12-02 bot dispatch on `v10.0.0` passes the guard.
 - **F4 reproduction.** With the variable inherited, `python -m pytest tests/steward/prmaintenance/test_executor.py` gave 1 failed (the named test, `CoordinationError` from `executor.py:56`) and 64 passed. With `env -u SSL_CERT_FILE`, 65 passed.
 - **F4, targeted.** The three fixed tests, plus the redirect and TLS tests in `test_r19_review_regressions.py`, with the variable inherited: 4 passed after the fix. With only the test changes reverted (git stash), 2 failed.
@@ -64,6 +65,31 @@ This environment exports `SSL_CERT_FILE=/root/.ccr/ca-bundle.crt`, so every prma
   - Before the r19 fixes: 2 failed, 413 passed. Those two are the r19 tests listed under Implementation.
   - Final state, after all three test fixes: 415 passed, 0 failed (229.9 s).
 - **Vocabulary.** `python scripts/check_rank_vocabulary.py` exits 0. `npx tsx scripts/lexicon/check-lexicon.ts` reports "lexicon clean — 0 new findings".
+
+## Review round 1 response
+
+Round 1 reviewed the first push and requested changes: one blocking finding on F2 and three non-blocking ones.
+
+1. **Blocking: the new test job could never pass.** Accepted, and it went further than reported.
+   - Confirmed first. Every tagged release.yml run from v7.1.0 to v9.5.0 concluded `failure`. The v9.5.0 Python Tests log reads `5 failed, 10403 passed`, and all 5 failures are the missing Class P files.
+   - Added a step named "Build intermediate registry artifacts (Class P)" (`python scripts/assemble_gaia.py`, `python scripts/generateNamedIndex.py`) before `Run tests`. It goes in both publish-pypi.yml `test` and release.yml `test-python`.
+   - Running the gate's steps on a fresh checkout then showed 9 more failures, which were hidden in CI only because Class P was never built:
+     - 8 come from a shallow checkout. `test_adjudication_approvals` (6) and `upstream_watcher/test_permission_ab_workflow` (2) read past revisions with `git ls-tree`/`diff`. Since #2527 removed `laravel/upgrade-laravel-v13` on 2026-12-01, the adjudication tool needs the sweep revision to know the record existed. python-package.yml, which runs the same `pytest tests/` through `gaia dev test all`, already uses `fetch-depth: 0` for this reason. Both test jobs now do too.
+     - 1 (`test_pr_writer::test_issue_body_resolves_batch_branch_from_git_when_unset`) is local only. It needs a branch name, and on Actions `GITHUB_REF_NAME` provides one on a detached tag checkout. With that variable set it passes.
+   - New pin tests in `tests/test_publish_pypi_workflow.py`: `test_test_jobs_build_class_p_before_the_suite` and `test_test_jobs_check_out_full_history`, each covering both jobs. With either workflow reverted, the matching pin fails. The existing check on the last two `run:` lines still passes.
+   - Fresh-checkout runs of the gate's steps, using a Python 3.12 venv with `pip install -e ".[dev]"` as CI does:
+     - Without Class P: the 5 known tests fail. With Class P: those 3 files pass, 52 tests.
+     - Class P on a shallow, detached checkout: 5 failed and 4 errors, i.e. the 9 failures above.
+     - Re-checked by a second pass on a shallow `git clone --depth 1` of the branch with Class P built: the 8 shallow-history failures reproduce (4 failed, 4 errors in those two files). After `git fetch --unshallow` the same three files pass (77). `test_pr_writer.py` fails 1 without `GITHUB_REF_NAME` and passes with it.
+     - The whole gate on a fresh `git worktree` of the branch head (full history, detached HEAD, no Class P at checkout), with a new Python 3.12.3 venv and `pip install -e ".[dev]"`, then `assemble_gaia.py` and `generateNamedIndex.py`, then `python -m pytest tests/` with `GITHUB_ACTIONS=true`, `GITHUB_REF=refs/tags/v10.0.0`, `GITHUB_REF_NAME=v10.0.0`: **12581 passed, 15 skipped, 0 failed, exit 0** (8 min 23 s). Two differences from CI: it ran with `-n 4` (pytest-xdist) for time, where the workflow runs serially, and this machine also exports `SSL_CERT_FILE`, which the F4 fix covers. A serial run on Actions has not happened yet, because publish-pypi.yml and release.yml run only on a tag or a dispatch.
+     - `scripts/validate.py` on the same fresh worktree still exits 0 with the 12 suite-root warnings (4 README.md, 8 bare roots).
+   - Supporting CI evidence: "Test, Build, and Smoke Test" (python-package.yml: full history, Class P, then a fast tier and `gaia dev test all`) passed on the reviewed head.
+2. **Non-blocking: the handoff understated F2.** Fixed. The F2 publish-history bullet and the "Full suite gates publishing" limitation now say that release.yml's Python Tests was red because Class P was missing, not because of code defects, and that a mirror of it would have refused every publish.
+3. **Non-blocking: wording in `suiteRootLinkFinding`.** Fixed, since it was trivial and in scope.
+   - The docstring and error now say a non-SKILL.md blob link is likely, not always, uninstallable.
+   - A blob link whose last segment contains no `.` counts as a directory and is not flagged. A fixture covers this.
+   - On the real registry the output is the same: 4 known-offender warnings, 8 bare-root warnings, exit 0.
+4. **Non-blocking: branch-scope check.** No code change, as the brief requires. It still classifies the branch as `other`, with no label or bypass applied.
 
 ## Real-usage exercise
 
@@ -79,7 +105,7 @@ None of the three selected findings was left out. F3 and the others were not sel
 
 - **Bare roots.** They stay warnings. Whether a bare root has a SKILL.md can only be checked online. This lane did not confirm the 8 live bare roots one by one; only `obra/superpowers` was reproduced as failing.
 - **No ratchet on the baseline.** Nothing flags a baseline entry once it stops offending. A test pins the set to exactly four, so the data-fix PR has to update both.
-- **Full suite gates publishing.** The new test job runs the full `tests/` suite, like release.yml, including integration and slow tests. A flaky test (see #2510) now blocks a PyPI publish until it is re-run. That is intended, but it costs time.
+- **Full suite gates publishing.** The new test job runs the full `tests/` suite, like release.yml, including integration and slow tests. Before review round 1 that job would have failed on every run, because the 5 Class P tests always fail on a fresh checkout. It now builds Class P first and was checked on a fresh checkout (see "Review round 1 response"). A genuinely flaky test (see #2510) can still block a publish until it is re-run; that is intended, but it costs time.
 - **Branch scope check.** The required "Verify branch scope" check classifies `ccr-3de282f5-mnhd9g` as `other`. As instructed, no label or bypass was applied.
 - **Protected path.** `.github/**` is protected, so this PR needs a founder merge.
 
