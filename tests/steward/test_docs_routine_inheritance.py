@@ -156,6 +156,7 @@ def test_detects_local_asset_and_nav_version_drift(tmp_path: Path) -> None:
         '</head><body>'
         '<span class="nav-version"><strong>v9.4.0</strong></span>'
         '<span class="nav-version">v9.4</span>'
+        '<span class="nav-version"></span>'
         "</body></html>",
     )
 
@@ -165,17 +166,39 @@ def test_detects_local_asset_and_nav_version_drift(tmp_path: Path) -> None:
     assert any("?v=old" in d and "9.5.1" in d for d in details)
     assert any("nav-version v9.4.0" in d and "v9.5.1" in d for d in details)
     assert any("nav-version 'v9.4'" in d and "v9.5.1" in d for d in details)
+    assert any("nav-version ''" in d and "v9.5.1" in d for d in details)
 
 
 def test_python310_pyproject_fallback_and_unavailable_inputs_fail_unknown(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    from pip._vendor import tomli as py310_tomli
+
     root = _make_steward_docs_fixture(tmp_path, version="9.5.1")
-    # Simulate Python 3.10 environment where stdlib tomllib and tomli are both unavailable.
-    monkeypatch.setattr(knowledge_contracts, "tomllib", None)
+    # Simulate Python 3.10 environment using the real tomli parser fallback.
+    monkeypatch.setattr(knowledge_contracts, "tomllib", py310_tomli)
     assert check_english_docs(root) == []
 
-    # Invalid TOML / missing project.version fails to unknown coverage.
+    # Valid version followed by corrupt TOML must fail closed to unknown coverage, not parse partially.
+    controller = StewardController(sensors=[KnowledgeContradictionSensor()], clock=lambda: FROZEN)
+    _write(root / "docs/en/index.html", '<html lang="en"><body><a href="missing.html">x</a></body></html>')
+    seeded = controller.scan(root)
+    assert len(seeded.open_debts) == 1
+
+    _write(root / "pyproject.toml", '[project]\nversion = "9.5.1"\ninvalid = [\n')
+    with pytest.raises(OSError, match="invalid TOML"):
+        check_english_docs(root)
+    corrupt_scan = StewardController(sensors=[KnowledgeContradictionSensor()], clock=lambda: FROZEN + timedelta(days=1)).scan(root)
+    assert "knowledge-contradiction" in corrupt_scan.receipt.coverage_unknown
+    assert seeded.open_debts[0].id in {d.id for d in corrupt_scan.open_debts}
+    assert any(d.kind == "sensor_coverage_unknown" for d in corrupt_scan.open_debts)
+
+    # Missing parser or missing project.version also fail to unknown coverage.
+    monkeypatch.setattr(knowledge_contracts, "tomllib", None)
+    with pytest.raises(OSError, match="TOML parser"):
+        check_english_docs(root)
+    monkeypatch.setattr(knowledge_contracts, "tomllib", py310_tomli)
+
     _write(root / "pyproject.toml", '[project]\nname = "gaia-skill-tree"\n')
     with pytest.raises(OSError, match="pyproject.toml"):
         check_english_docs(root)
@@ -183,15 +206,10 @@ def test_python310_pyproject_fallback_and_unavailable_inputs_fail_unknown(
     # Restore valid pyproject.toml, then verify empty docs/en and missing docs/en raise OSError
     # and surface coverageUnknown in StewardController instead of resolving existing debt.
     _write(root / "pyproject.toml", '[project]\nname = "gaia-skill-tree"\nversion = "9.5.1"\n')
-    controller = StewardController(sensors=[KnowledgeContradictionSensor()], clock=lambda: FROZEN)
-    _write(root / "docs/en/index.html", '<html lang="en"><body><a href="missing.html">x</a></body></html>')
-    seeded = controller.scan(root)
-    assert len(seeded.open_debts) == 1
-
     shutil.rmtree(root / "docs/en")
     with pytest.raises(OSError, match="docs/en"):
         check_english_docs(root)
-    missing_scan = StewardController(sensors=[KnowledgeContradictionSensor()], clock=lambda: FROZEN + timedelta(days=1)).scan(root)
+    missing_scan = StewardController(sensors=[KnowledgeContradictionSensor()], clock=lambda: FROZEN + timedelta(days=2)).scan(root)
     assert "knowledge-contradiction" in missing_scan.receipt.coverage_unknown
     assert seeded.open_debts[0].id in {d.id for d in missing_scan.open_debts}
     assert any(d.kind == "sensor_coverage_unknown" for d in missing_scan.open_debts)

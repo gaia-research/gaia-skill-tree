@@ -3,8 +3,8 @@
 - **Issue:** https://github.com/gaia-research/gaia-skill-tree/issues/2658
 - **Branch:** `dev/steward-inherit-docs-routines-2658` (rebased onto `origin/main` @ `0e3320886f`)
 - **Implementation runtime:** Pi (`antigravity/claude-opus-5-5`, thinking `medium`), solo implementation
-- **Independent review:** Verified clean via centralized `pi-reviewer` (`openai-codex/gpt-6.1-terra:high`, RO tools `[read, grep, find, ls]`) on the final PR HEAD (recorded on PR #2661).
-- **Status:** **READY FOR FOUNDER MERGE** (F401 unused `pytest` import fixed, checks & independent review green; PR marked ready and kept OPEN pending explicit founder merge authorization per #2658)
+- **Independent review:** Review rounds via centralized `pi-reviewer` (`openai-codex/gpt-6.1-terra:high`, RO tools `[read, grep, find, ls]`); review receipt for the final HEAD is recorded as a comment on PR #2661.
+- **Status:** **READY FOR FOUNDER REVIEW** (F401 unused `pytest` import + Python 3.10 TOML compatibility + fail-closed `coverageUnknown` + strict stamp validation implemented; PR kept OPEN pending explicit founder merge authorization per #2658)
 - **Policy / authority delta:** None (`founder/steward/POLICY.yaml` unchanged; zero mutation or merge authority expansion)
 
 ## Retired Routine Inventory & Old-to-New Mapping
@@ -45,4 +45,4 @@
 
 ## Remaining Gate
 
-- **Founder merge authorization (per #2658):** Independent review via `pi-reviewer` (`openai-codex/gpt-6.1-terra:high`) and CI checks are recorded on PR #2661 for the final HEAD. Per #2658 ("Stop at reviewed PR, no merge or deployment without explicit founder authorization"), this PR stays OPEN for Marco's explicit merge approval.
+- **Founder merge authorization (per #2658):** Final independent review receipt via `pi-reviewer` (`openai-codex/gpt-6.1-terra:high`) and hosted CI results are recorded on PR #2661. Per #2658 ("Stop at reviewed PR, no merge or deployment without explicit founder authorization"), this PR stays OPEN for Marco's explicit merge approval.

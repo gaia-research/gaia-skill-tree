@@ -20,7 +20,10 @@ except ModuleNotFoundError:  # Python 3.10 compatibility
     try:
         import tomli as tomllib  # type: ignore[import-not-found]
     except ModuleNotFoundError:
-        tomllib = None  # type: ignore[assignment]
+        try:
+            from pip._vendor import tomli as tomllib  # type: ignore[import-not-found]
+        except ModuleNotFoundError:
+            tomllib = None  # type: ignore[assignment]
 
 from gaia_cli.steward.primitives.redact import scrub
 
@@ -96,8 +99,6 @@ _DOCS_EN_PAGE_MAP_ROW = re.compile(
 )
 _NAV_VERSION_SEMVER = re.compile(r"^v?(\d+\.\d+\.\d+)$")
 _SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+$")
-_TOML_SECTION_RE = re.compile(r"^\[([^\]]+)\]$")
-_TOML_VERSION_RE = re.compile(r'^version\s*=\s*(?:"([^"\r\n]+)"|\'([^\'\r\n]+)\')\s*$')
 _SKIP_LINK_SCHEMES = ("http://", "https://", "mailto:", "javascript:", "tel:", "data:", "//")
 _VOID_TAGS = frozenset({
     "area", "base", "br", "col", "embed", "hr", "img", "input",
@@ -439,8 +440,7 @@ class _DocsEnHtmlParser(HTMLParser):
             self._nav_version_depth -= 1
             if self._nav_version_depth == 0:
                 chip = "".join(self._nav_buffer).strip()
-                if chip:
-                    self.nav_versions.append(chip)
+                self.nav_versions.append(chip)
                 self._nav_buffer = []
 
     def handle_data(self, data: str) -> None:
@@ -476,49 +476,21 @@ def _extract_asset_versions(url: str) -> list[str]:
     return list(values) if values else []
 
 
-def _extract_project_version_fallback(text: str) -> str | None:
-    """Extract `[project].version` on Python 3.10 when `tomli` is not installed."""
-    section: str | None = None
-    in_multiline = False
-    for raw_line in text.splitlines():
-        line = raw_line.split("#", 1)[0].strip()
-        if not line:
-            continue
-        if in_multiline:
-            if '"""' in line or "'''" in line:
-                in_multiline = False
-            continue
-        if '"""' in line or "'''" in line:
-            if line.count('"""') % 2 == 1 or line.count("'''") % 2 == 1:
-                in_multiline = True
-            continue
-        sec_match = _TOML_SECTION_RE.fullmatch(line)
-        if sec_match:
-            section = sec_match.group(1).strip()
-            continue
-        if section == "project":
-            ver_match = _TOML_VERSION_RE.fullmatch(line)
-            if ver_match:
-                return (ver_match.group(1) or ver_match.group(2) or "").strip()
-    return None
-
-
 def _pyproject_semver(repo_root: Path) -> str:
+    if tomllib is None:
+        raise OSError("required docs/en input unavailable: TOML parser (tomllib/tomli) not available")
     pyproject = repo_root / "pyproject.toml"
     if not pyproject.is_file() or pyproject.is_symlink():
         raise OSError("required docs/en input unavailable: pyproject.toml")
     text, err = _read_bounded_utf8(pyproject)
     if err or text is None:
         raise OSError(f"required docs/en input unavailable: pyproject.toml {err}")
-    if tomllib is not None:
-        try:
-            data = tomllib.loads(text)
-        except tomllib.TOMLDecodeError as exc:
-            raise OSError(f"required docs/en input unavailable: pyproject.toml invalid TOML ({exc})") from exc
-        project = data.get("project")
-        version = project.get("version") if isinstance(project, dict) else None
-    else:
-        version = _extract_project_version_fallback(text)
+    try:
+        data = tomllib.loads(text)
+    except (tomllib.TOMLDecodeError, ValueError) as exc:
+        raise OSError(f"required docs/en input unavailable: pyproject.toml invalid TOML ({exc})") from exc
+    project = data.get("project")
+    version = project.get("version") if isinstance(project, dict) else None
     if not isinstance(version, str) or not _SEMVER_RE.fullmatch(version.strip()):
         raise OSError("required docs/en input unavailable: pyproject.toml missing valid project.version")
     return version.strip()
