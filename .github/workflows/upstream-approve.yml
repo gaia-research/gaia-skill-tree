@@ -712,8 +712,6 @@ jobs:
               if number in sel_nums:
                   children[number] = title
                   continue
-              if number in sib_nums:
-                  continue
               live = gh_api_issue(number)
               if not live or live.get("state") != "open" or live.get("pull_request"):
                   continue
@@ -724,10 +722,12 @@ jobs:
               cid = (match.group(1) if match else (title_match.group(1) if title_match else "")).strip().lower()
               if cid and cid in sel_ids:
                   children[number] = title_text
-              elif cid and cid in sib_ids:
+              elif number in sib_nums and cid and cid in sib_ids:
+                  continue
+              elif cid and cid in sib_ids and number not in sib_nums:
                   continue
               else:
-                  # Fail closed: unattributed or ambiguous open child referencing this umbrella still blocks.
+                  # Fail closed: unattributed, ambiguous, or conflicting child ownership still blocks.
                   children[number] = title_text
 
           print(json.dumps([{"number": n, "title": children[n]} for n in sorted(children)]))

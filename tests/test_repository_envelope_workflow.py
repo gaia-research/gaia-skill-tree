@@ -270,6 +270,21 @@ def test_real_upstream_approve_workflow_handles_repository_envelope_and_legacy(t
         "labels": [{"name": "upstream:child"}],
         "body": "Umbrella: #100\n",
     }
+    conflict_child = {
+        "number": 104, "state": "open", "title": "[intake] fixture/own-a",
+        "labels": [{"name": "upstream:child"}],
+        "body": "Umbrella: #100\n\n**Suggested ID:** `fixture/own-a`\n",
+    }
+    conflict_row = {"id": "fixture/repository:sib-b", "slug": "sib-b", "suggestedId": "fixture/sib-b",
+                    "evidenceUrl": "https://github.com/fixture/repository/blob/v2.0.0/skills/sib-b/SKILL.md",
+                    "status": "tracked", "child": 104, "firstSeenVersion": "v2.0.0", "lastSeenVersion": "v2.0.0"}
+    conflict_env_payload = copy.deepcopy(payload)
+    conflict_env_payload["findings"][0]["componentAdds"] = ["own-a"]
+    conflict_env_payload["findings"][0] = envelope.seal(conflict_env_payload["findings"][0])
+    conflict_env_payload["findings"][1]["candidates"] = [conflict_row]
+    conflict_env_payload["findings"][1] = envelope.seal(conflict_env_payload["findings"][1])
+    conflict_env_payload = envelope.seal(conflict_env_payload)
+    conflict_issue = {**issue, "body": envelope.render(conflict_env_payload)}
     a_row = {"id": "fixture/repository:own-a", "slug": "own-a", "suggestedId": "fixture/own-a",
              "evidenceUrl": "https://github.com/fixture/repository/blob/v2.0.0/skills/own-a/SKILL.md",
              "status": "tracked", "child": 101, "firstSeenVersion": "v2.0.0", "lastSeenVersion": "v2.0.0"}
@@ -281,6 +296,7 @@ def test_real_upstream_approve_workflow_handles_repository_envelope_and_legacy(t
     for tag, gate_world, gate_payload in (
         ("own", world(own_issue, own_child), own_env_payload["findings"][0]),
         ("unknown", world(issue, unknown_child), payload["findings"][0]),
+        ("conflict", world(conflict_issue, conflict_child), conflict_env_payload["findings"][0]),
     ):
         gate_blk = run_step(
             phase(tmp_path, f"wf-gate-{tag}"),

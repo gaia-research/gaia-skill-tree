@@ -108,7 +108,7 @@ def before_schedule_correction(current):
          "        if: ${{ (inputs.staging == 'weekly'"),
         ("        if: ${{ always() && github.event_name == 'workflow_dispatch' && (inputs.staging == 'weekly' || (vars.UPSTREAM_BATCH_STAGING == 'weekly' && (inputs.staging == '' || inputs.staging == 'inherit'))) && inputs.escalate_candidate == '' }}",
          "        if: ${{ always() && ((inputs.staging == 'weekly' || (vars.UPSTREAM_BATCH_STAGING == 'weekly' && (inputs.staging == '' || inputs.staging == 'inherit')))) && inputs.escalate_candidate == '' }}"),
-        ('          MODE=fanout\n          if [ "$EVENT_NAME" = "schedule" ]; then\n            MODE=batch\n'
+        ('          MODE=fanout\n          if [ "$EVENT_NAME" = "schedule" ] && [ "${V2_ENABLED:-}" = true ]; then\n            MODE=batch\n'
          '          elif [ "$EVENT_NAME" = "workflow_dispatch" ]; then\n            MODE="${INPUT_CHILD_MODE:-fanout}"\n          fi\n',
          '          MODE=fanout\n          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then\n            MODE="${INPUT_CHILD_MODE:-fanout}"\n          fi\n'),
         ('              echo "::error::Scheduled weekly staging requires a separate rollout; the schedule requires staging off."\n'
@@ -121,9 +121,7 @@ def before_schedule_correction(current):
          '                exit 1\n'
          '              fi\n'
          '              MODE=batch\n'),
-        ('          if [ "$EVENT_NAME" = "workflow_dispatch" ] && { [ "$MODE" = batch ] || [ -n "$INPUT_ESCALATE" ]; } && [ "${APPLY[0]}" = --apply ] && [ "${V2_ENABLED:-}" != true ]; then\n',
-         '          if { [ "$MODE" = batch ] || [ -n "$INPUT_ESCALATE" ]; } && [ "${APPLY[0]}" = --apply ] && [ "${V2_ENABLED:-}" != true ]; then\n'),
-        ('          if [ "$EVENT_NAME" = schedule ]; then\n            ARGS+=(--scheduled-repo-envelope)\n          fi\n', ""),
+        ('          if [ "$EVENT_NAME" = schedule ]; then\n            if [ "${V2_ENABLED:-}" = true ]; then\n              ARGS+=(--scheduled-repo-envelope)\n            else\n              ARGS+=(--scheduled-legacy-fanout)\n            fi\n          fi\n', ""),
         ('          # Exit 3 before writes (unknown poll or repository-plan) means zero issue writes. The report is still uploaded below.\n',
          '          # Exit 3 = unknown evidence (zero writes); the report is still uploaded below.\n'),
     )

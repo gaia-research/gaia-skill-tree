@@ -81,7 +81,17 @@ def _run_block_with(tmp_path, event, env_inputs, python_exit=0):
 
 
 def test_the_daily_schedule_uses_scheduled_repo_envelope_and_no_closure_flag(tmp_path):
-    result, calls = _run_block_with(tmp_path, "schedule", {})
+    legacy_dir = tmp_path / "legacy"
+    legacy_dir.mkdir()
+    legacy_res, legacy_calls = _run_block_with(legacy_dir, "schedule", {"V2_ENABLED": ""})
+    assert legacy_res.returncode == 0, legacy_res.stderr
+    assert len(legacy_calls) == 1
+    assert "--apply" in legacy_calls[0] and "--child-mode fanout" in legacy_calls[0]
+    assert "--scheduled-legacy-fanout" in legacy_calls[0]
+
+    v2_dir = tmp_path / "v2"
+    v2_dir.mkdir()
+    result, calls = _run_block_with(v2_dir, "schedule", {"V2_ENABLED": "true"})
 
     assert result.returncode == 0, result.stderr
     assert len(calls) == 1
