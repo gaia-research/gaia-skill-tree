@@ -7,8 +7,6 @@ import json
 from pathlib import Path
 import shutil
 
-import pytest
-
 from gaia_cli.steward.controller import StewardController
 from gaia_cli.steward.knowledge_contracts import (
     AUTHORITY_MAP,

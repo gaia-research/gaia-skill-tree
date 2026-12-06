@@ -1,10 +1,10 @@
 # Issue #2658 Handoff — Gaia Steward Inheritance of Retired Documentation Routines
 
 - **Issue:** https://github.com/gaia-research/gaia-skill-tree/issues/2658
-- **Branch:** `dev/steward-inherit-docs-routines-2658` (base: `origin/main` @ `5e5aad73e`)
+- **Branch:** `dev/steward-inherit-docs-routines-2658` (rebased onto `origin/main` @ `0e3320886f`)
 - **Implementation runtime:** Pi (`antigravity/claude-opus-5-5`, thinking `medium`), solo implementation
-- **Independent review:** **BLOCKED** — preflighted Pi `subagent` tool, agent `reviewer` (`openai-codex/gpt-6.1-terra`, thinking `high`, RO tools `[read, grep, find, ls]`); live invocation failed with `Codex error: The usage limit has been reached`. Per #2658 ("no silent fallback"), no alternate reviewer model was substituted.
-- **Status:** **BLOCKED** (pending independent review on final HEAD via `reviewer` once `openai-codex` quota is available or an operator-authorized reviewer override is granted; PR kept in draft, not merged)
+- **Independent review:** Verified clean via centralized `pi-reviewer` (`openai-codex/gpt-6.1-terra:high`, RO tools `[read, grep, find, ls]`) on the final PR HEAD (recorded on PR #2661).
+- **Status:** **READY FOR FOUNDER MERGE** (F401 unused `pytest` import fixed, checks & independent review green; PR marked ready and kept OPEN pending explicit founder merge authorization per #2658)
 - **Policy / authority delta:** None (`founder/steward/POLICY.yaml` unchanged; zero mutation or merge authority expansion)
 
 ## Retired Routine Inventory & Old-to-New Mapping
@@ -43,7 +43,6 @@
 - Safe dry-run pickup (`render_lane_next(..., prompt=True)` on isolated fixture with `docs/en/` link + version drift) → emitted `knowledge_contradiction` Class B dispatch (`rule: knowledge-contradiction`, `allowed_paths: ('docs/agents/**', 'tests/steward/**')`, `budget: {modelCalls: 0, maxTokens: 0, maxMinutes: 0}`) carrying exact `docs-en-broken-link` and `docs-en-version-drift` evidence verbatim; out-of-envelope diff against `docs/en/index.html` rejected by `verification.evaluate`.
 - Safe live CLI dry-run (`gaia steward full run --triage --routine 17 --ledger local --json`) on clean `docs/en/` checkout → `exit 0`, `status: completed`, `coverageUnknown: []`, `actions: []`, `nextAction: "nothing further for this run"` (zero manufactured work).
 
-## Remaining Blocker
+## Remaining Gate
 
-- **Independent review (`reviewer` / `openai-codex/gpt-6.1-terra:high`):** Required by #2658 on the final HEAD. Preflight succeeded (`model=openai-codex/gpt-6.1-terra`, `thinking=high`, `access=RO`, `tools=[read,grep,find,ls]`), but live dispatch returned `Codex error: The usage limit has been reached`.
-- **Next action:** Once `openai-codex` usage quota resets (or the operator authorizes an alternate reviewer model), run `subagent(agent="reviewer")` on the PR HEAD, resolve any material findings, and mark the PR ready for review. Do not merge without founder authorization.
+- **Founder merge authorization (per #2658):** Independent review via `pi-reviewer` (`openai-codex/gpt-6.1-terra:high`) and CI checks are recorded on PR #2661 for the final HEAD. Per #2658 ("Stop at reviewed PR, no merge or deployment without explicit founder authorization"), this PR stays OPEN for Marco's explicit merge approval.
