@@ -54,6 +54,15 @@ def test_test_jobs_build_class_p_before_the_suite():
         assert build and build[0] < pytestAt
 
 
+def test_test_jobs_check_out_full_history():
+    # Adjudication and upstream_watcher tests read past revisions with git;
+    # a shallow checkout fails them, as python-package.yml already accounts for.
+    release = workflowDoc("release.yml")["jobs"]["test-python"]
+    for job in (jobs()["test"], release):
+        checkouts = [s for s in job["steps"] if s.get("uses", "").startswith("actions/checkout@")]
+        assert checkouts and checkouts[0].get("with", {}).get("fetch-depth") == "0"
+
+
 def test_publish_job_only_runs_on_a_v_tag_ref():
     condition = jobs()["publish"].get("if", "")
     assert TAG_GUARD in condition and "!" not in condition

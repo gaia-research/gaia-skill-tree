@@ -38,7 +38,12 @@ jobs:
           echo "::error::PyPI publishes only from a v* tag; got ${GITHUB_REF}. Re-run on the release tag."
           exit 1
 
+      # Full history: test_adjudication_approvals and upstream_watcher tests read
+      # past revisions with git ls-tree/diff, as python-package.yml allows with
+      # fetch-depth: 0. A shallow tag checkout fails them (F2 review round 1).
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
