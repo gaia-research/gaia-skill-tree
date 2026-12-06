@@ -461,8 +461,14 @@ type of each merge to `main`. The version bump determines the channel:
   to `main` bumps, tags, and creates a channel-labelled GitHub Release). Production
   merges additionally dispatch `publish-pypi.yml`.
 - **Manual publish:** Actions → *Publish gaia-cli to PyPI* → Run workflow, picking
-  the branch **or tag** to build from (publishes whatever version is in
-  `pyproject.toml` at that ref; idempotent via `skip-existing`).
+  a `v*` **tag** to build from (publishes whatever version is in `pyproject.toml`
+  at that tag; idempotent via `skip-existing`). A branch ref is refused.
+- **Publish gates:** `publish-pypi.yml` uploads only from a `refs/tags/v*` ref, and
+  only after its own full Python test job (mirroring `release.yml`) passes. Events
+  that can reach it: the major-bump dispatch above, a manual tag dispatch, and the
+  legacy push of a `v*` tag by a human or PAT. While that legacy trigger stays, a
+  hand-pushed Beta or Canary tag can still reach PyPI once its tests pass;
+  whether to keep it is an owner decision.
 - Because the channel keys off the **merge commit message**, only a breaking-change
   commit (`!:` or `BREAKING CHANGE`) cuts a Production/PyPI release. Use `feat:` for
   Beta and ordinary types for Canary.

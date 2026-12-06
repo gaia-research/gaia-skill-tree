@@ -3,11 +3,17 @@ name: Publish gaia-cli to PyPI
 # Triggers:
 #   • push tag v*       — legacy path (only fires for human/PAT-pushed tags).
 #   • workflow_dispatch — MANUAL PUBLISH. Actions tab → "Publish gaia-cli to
-#     PyPI" → Run workflow, and pick the branch *or tag* to build from. It
-#     builds whatever version is in pyproject.toml at that ref, so you can
-#     publish a specific past version by selecting its tag (e.g. v3.30.0).
+#     PyPI" → Run workflow, and pick a v* *tag* to build from. It builds
+#     whatever version is in pyproject.toml at that tag, so you can publish a
+#     specific past version by selecting its tag (e.g. v3.30.0).
 #   Automated production publishes are dispatched here by sync-artifacts.yml
-#   on MAJOR bumps (see CONTEXT.md § Release Channels).
+#   on MAJOR bumps, with --ref v<version> (see CONTEXT.md § Release Channels).
+#
+# Gates (five-rule audit F2, #2668; pinned by tests/test_publish_pypi_workflow.py):
+#   • Only a refs/tags/v* ref can publish. A branch dispatch (e.g. from main)
+#     fails in the test job and never reaches the upload.
+#   • The full Python suite (mirroring release.yml's test-python) must pass
+#     before the publish job starts.
 on:
   push:
     tags:
@@ -19,8 +25,37 @@ permissions:
   id-token: write
 
 jobs:
+  test:
+    name: Python Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - name: Refuse non-tag refs
+        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+        run: |
+          echo "::error::PyPI publishes only from a v* tag; got ${GITHUB_REF}. Re-run on the release tag."
+          exit 1
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install dependencies
+        run: python -m pip install -e ".[dev]"
+
+      - name: Run tests
+        run: python -m pytest tests/
+
   publish:
     name: Build and Publish
+    needs: [test]
+    if: ${{ startsWith(github.ref, 'refs/tags/v') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     environment:
