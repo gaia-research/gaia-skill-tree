@@ -100,16 +100,18 @@ def defaults():
 def before_schedule_correction(current):
     """Undo only the audited schedule compatibility patch for the older byte pins."""
     changes = (
-        ("        if: ${{ github.event_name != 'schedule' }}\n", ""),
         ("      # Staged batching (#2283) remains dispatch-only planning until its separate rollout.\n"
-         "      # The scheduled legacy writer never reads or saves the staging cache.\n",
+         "      # The scheduled repo-envelope path runs unstaged (staging off) and never reads or saves the staging cache.\n",
          "      # Staged batching switch (#2283). Present only when staging resolves to weekly; with the repository variable\n"
          "      # UPSTREAM_BATCH_STAGING unset (the default) these two steps are skipped and the job is exactly as before.\n"),
         ("        if: ${{ github.event_name == 'workflow_dispatch' && (inputs.staging == 'weekly'",
          "        if: ${{ (inputs.staging == 'weekly'"),
         ("        if: ${{ always() && github.event_name == 'workflow_dispatch' && (inputs.staging == 'weekly' || (vars.UPSTREAM_BATCH_STAGING == 'weekly' && (inputs.staging == '' || inputs.staging == 'inherit'))) && inputs.escalate_candidate == '' }}",
          "        if: ${{ always() && ((inputs.staging == 'weekly' || (vars.UPSTREAM_BATCH_STAGING == 'weekly' && (inputs.staging == '' || inputs.staging == 'inherit')))) && inputs.escalate_candidate == '' }}"),
-        ('              echo "::error::Scheduled weekly staging requires a separate rollout; the legacy schedule requires staging off."\n'
+        ('          MODE=fanout\n          if [ "$EVENT_NAME" = "schedule" ] && [ "${V2_ENABLED:-}" = true ]; then\n            MODE=batch\n'
+         '          elif [ "$EVENT_NAME" = "workflow_dispatch" ]; then\n            MODE="${INPUT_CHILD_MODE:-fanout}"\n          fi\n',
+         '          MODE=fanout\n          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then\n            MODE="${INPUT_CHILD_MODE:-fanout}"\n          fi\n'),
+        ('              echo "::error::Scheduled weekly staging requires a separate rollout; the schedule requires staging off."\n'
          '              exit 1\n',
          '              # Activation: the repository variable moves the daily run onto the staged batch contract. The durable\n'
          '              # initialized marker (outside the cache) must already be set, so a later cache eviction is recognised\n'
@@ -119,9 +121,8 @@ def before_schedule_correction(current):
          '                exit 1\n'
          '              fi\n'
          '              MODE=batch\n'),
-        ('          if [ "$EVENT_NAME" = schedule ]; then\n            ARGS+=(--scheduled-legacy-fanout)\n          fi\n', ""),
-        ('          # Exit 3 before the writer (unknown poll) means zero issue writes. A later legacy writer\n'
-         '          # failure can leave partial effects. The report is still uploaded below.\n',
+        ('          if [ "$EVENT_NAME" = schedule ]; then\n            if [ "${V2_ENABLED:-}" = true ]; then\n              ARGS+=(--scheduled-repo-envelope)\n            else\n              ARGS+=(--scheduled-legacy-fanout)\n            fi\n          fi\n', ""),
+        ('          # Exit 3 before writes (unknown poll or repository-plan) means zero issue writes. The report is still uploaded below.\n',
          '          # Exit 3 = unknown evidence (zero writes); the report is still uploaded below.\n'),
     )
     for after, before in changes:
