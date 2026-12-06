@@ -305,6 +305,7 @@ def test_legacy_holds_1833_2203_2226_untouched_alongside_native_repo_creation(mo
     ruflo_warning = next(w for w in warnings if "ruvnet/ruflo" in w)
     assert "#2203" in gstack_warning and "#2226" in gstack_warning
     assert "#1833" in ruflo_warning
+    assert "v1.92.0.0" in gstack_warning and "v3.68.0" in ruflo_warning
     assert not any("t3dotgg/tstack" in w for w in warnings)
     for num, before in legacy_before.items():
         after = next(r for r in runner.issues if r["number"] == num)
@@ -322,6 +323,14 @@ def test_legacy_holds_1833_2203_2226_untouched_alongside_native_repo_creation(mo
         "ruvnet/ruflo": "held",
         "t3dotgg/tstack": "noop",
     }
+    assert runner.writes == []
+
+    # Manual (non-scheduled) apply stays plan-only and prints no held warnings.
+    capsys.readouterr()
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")
+    code3 = watcher.main(["--child-mode", "batch", "--apply", "--report", str(tmp_path / "r3.json")])
+    assert code3 == 4  # reached the plan-only apply hold
+    assert "upstream-watcher held repository" not in capsys.readouterr().out
     assert runner.writes == []
 
 
@@ -478,6 +487,20 @@ def test_ambiguous_or_conflicting_identities_fail_closed_exit_3_zero_writes():
                                         index_loader=lambda: {"byId": {}, "bySlug": {}}, policy={}, plan_only=False)
     assert code == 3 and bad_runner.writes == []
 
+
+
+def test_held_repository_warning_escapes_and_skips_noop(capsys):
+    watcher.warnHeldRepositories({"repositories": [
+        {"repository": "owner/a%b\nx", "outcome": "held", "action": "create",
+         "knownLegacyHolds": [{"issue": 9}],
+         "findings": [{"skillId": "owner/a", "newVersion": "v2", "action": "update"}]},
+        {"repository": "owner/noop", "outcome": "held", "action": "noop", "knownLegacyHolds": [], "findings": []},
+        {"repository": "owner/ok", "outcome": "created", "action": "create", "knownLegacyHolds": [], "findings": []},
+    ]})
+    lines = capsys.readouterr().out.splitlines()
+    assert len(lines) == 1
+    assert lines[0].startswith("::warning title=upstream-watcher held repository::owner/a%25b%0Ax is held")
+    assert "#9" in lines[0] and "owner/a@v2" in lines[0]
 
 # 7) CLI bounds & workflow Bash step contracts
 @pytest.mark.parametrize("bad_args", [
