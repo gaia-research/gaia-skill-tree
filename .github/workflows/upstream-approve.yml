@@ -635,26 +635,101 @@ jobs:
 
           if [ "${IS_ENVELOPE:-false}" = "true" ]; then
             ENV_RC=0
-            OPEN_JSON=$(OPEN_JSON="$OPEN_JSON" PAYLOAD="$PAYLOAD" REPO="$REPO" python3 - <<'PY'
+            OPEN_JSON=$(OPEN_JSON="$OPEN_JSON" PAYLOAD="$PAYLOAD" REPO="$REPO" ISSUE_NUMBER="$ISSUE_NUMBER" python3 - <<'PY'
           import json, os, re, subprocess, sys
           sys.path.insert(0, os.getcwd())
-          children = {row["number"]: row.get("title", "") for row in json.loads(os.environ["OPEN_JSON"])}
-          payload = json.loads(os.environ["PAYLOAD"])
+          from scripts.upstream_watcher import approval, envelope
+
           repo = os.environ["REPO"]
-          for row in payload.get("candidates", []):
+          issue_number = os.environ["ISSUE_NUMBER"]
+
+          def gh_api_issue(num):
+              res = subprocess.run(["gh", "api", f"repos/{repo}/issues/{num}"], capture_output=True, text=True, timeout=120)
+              if res.returncode != 0:
+                  if re.search(r"HTTP (301|404|410)\b", res.stderr or ""):
+                      return None
+                  raise RuntimeError(f"gh api repos/{repo}/issues/{num} exited {res.returncode}: {res.stderr.strip()}")
+              return json.loads(res.stdout)
+
+          view = subprocess.run(
+              ["gh", "issue", "view", str(issue_number), "--json", "title,body"],
+              capture_output=True, text=True, timeout=120,
+          )
+          if view.returncode != 0:
+              raise RuntimeError(f"gh issue view #{issue_number} exited {view.returncode}: {view.stderr.strip()}")
+          umbrella_issue = json.loads(view.stdout)
+          raw_env, _ = approval.extract_payload(umbrella_issue.get("body"))
+          envelope_doc = envelope.read(
+              umbrella_issue.get("body"),
+              approval.named_authority(),
+              title_text=umbrella_issue.get("title", ""),
+              comments=approval.envelope_comments(raw_env, issue_number),
+          )
+          selected_payload = json.loads(os.environ["PAYLOAD"])
+          selected_id = selected_payload.get("skillId")
+
+          def _refs(finding):
+              nums = {
+                  r.get("child")
+                  for r in finding.get("candidates", [])
+                  if isinstance(r.get("child"), int) and not isinstance(r.get("child"), bool)
+              }
+              contrib = (finding.get("skillId") or "").split("/", 1)[0]
+              ids = {
+                  str(r.get("suggestedId")).strip().lower()
+                  for r in finding.get("candidates", [])
+                  if r.get("suggestedId")
+              }
+              for slug in finding.get("componentAdds", []):
+                  if contrib and slug:
+                      ids.add(f"{contrib}/{slug}".strip().lower())
+              return nums, ids
+
+          sel_nums, sel_ids = _refs(selected_payload)
+          sib_nums, sib_ids = set(), set()
+          for finding in envelope_doc.get("findings", []):
+              if finding.get("skillId") != selected_id:
+                  f_nums, f_ids = _refs(finding)
+                  sib_nums.update(f_nums)
+                  sib_ids.update(f_ids)
+          sib_nums -= sel_nums
+          sib_ids -= sel_ids
+
+          children = {}
+          for row in selected_payload.get("candidates", []):
               number = row.get("child")
               if number is None:
                   continue
               if not isinstance(number, int) or isinstance(number, bool):
                   raise RuntimeError(f"candidate {row.get('id')!r} has a non-numeric child link")
-              res = subprocess.run(["gh", "api", f"repos/{repo}/issues/{number}"], capture_output=True, text=True, timeout=120)
-              if res.returncode != 0:
-                  if re.search(r"HTTP (301|404|410)\b", res.stderr or ""):
-                      continue
-                  raise RuntimeError(f"gh api repos/{repo}/issues/{number} exited {res.returncode}: {res.stderr.strip()}")
-              live = json.loads(res.stdout)
-              if live.get("state") == "open" and not live.get("pull_request"):
+              live = gh_api_issue(number)
+              if live and live.get("state") == "open" and not live.get("pull_request"):
                   children[number] = live.get("title", "")
+
+          for item in json.loads(os.environ["OPEN_JSON"]):
+              number = item["number"]
+              title = item.get("title", "")
+              if number in sel_nums:
+                  children[number] = title
+                  continue
+              if number in sib_nums:
+                  continue
+              live = gh_api_issue(number)
+              if not live or live.get("state") != "open" or live.get("pull_request"):
+                  continue
+              body_text = live.get("body") or ""
+              title_text = live.get("title") or title
+              match = re.search(r"\*\*Suggested ID:\*\*\s*`([^`]+)`", body_text)
+              title_match = re.match(r"^\[intake\]\s+(.+?)\s*$", title_text)
+              cid = (match.group(1) if match else (title_match.group(1) if title_match else "")).strip().lower()
+              if cid and cid in sel_ids:
+                  children[number] = title_text
+              elif cid and cid in sib_ids:
+                  continue
+              else:
+                  # Fail closed: unattributed or ambiguous open child referencing this umbrella still blocks.
+                  children[number] = title_text
+
           print(json.dumps([{"number": n, "title": children[n]} for n in sorted(children)]))
           PY
           ) || ENV_RC=$?
@@ -995,16 +1070,17 @@ jobs:
             PR_NUMBER=$(echo "$PR_URL" | grep -oE '[0-9]+$')
             echo "created=false" >> $GITHUB_OUTPUT
           else
-            # Fixes closes the umbrella on merge only when no candidate row is still owed a
-            # decision AND no sibling named finding shares the repository umbrella.
+            # Fixes closes the umbrella on merge only when it is a non-envelope single-skill
+            # umbrella with zero unresolved candidate rows; repository envelopes can receive
+            # additional sibling findings while open, so envelope PRs always emit Refs.
             if [ "${UNRESOLVED:-0}" -gt 0 ]; then
               CLOSE_BLOCK="Refs #${ISSUE_NUMBER}
 
           Umbrella stays open: ${UNRESOLVED} unresolved candidate row(s). This PR references the umbrella and does not close it."
-            elif [ "${IS_ENVELOPE:-false}" = "true" ] && [ "${ENVELOPE_FINDINGS:-0}" -gt 1 ]; then
+            elif [ "${IS_ENVELOPE:-false}" = "true" ]; then
               CLOSE_BLOCK="Refs #${ISSUE_NUMBER}
 
-          Umbrella stays open: ${ENVELOPE_FINDINGS} named findings share this repository umbrella. This PR references the umbrella and does not close it."
+          Umbrella stays open: repository envelopes track per-named findings independently and may accrue sibling findings before merge. This PR references the umbrella (${ENVELOPE_FINDINGS:-1} current finding(s)) and does not close it."
             else
               CLOSE_BLOCK="Fixes #${ISSUE_NUMBER}"
             fi
@@ -1048,8 +1124,8 @@ jobs:
           fi
           if [ "${UNRESOLVED:-0}" -gt 0 ]; then
             CLOSE_NOTE="Umbrella stays open: ${UNRESOLVED} unresolved candidate row(s). The PR references it (Refs) and does not close it."
-          elif [ "${IS_ENVELOPE:-false}" = "true" ] && [ "${ENVELOPE_FINDINGS:-0}" -gt 1 ]; then
-            CLOSE_NOTE="Umbrella stays open: ${ENVELOPE_FINDINGS} named findings share this repository umbrella. The PR references it (Refs) and does not close it."
+          elif [ "${IS_ENVELOPE:-false}" = "true" ]; then
+            CLOSE_NOTE="Umbrella stays open: repository envelopes isolate per-named findings (${ENVELOPE_FINDINGS:-1} current finding(s)). The PR references it (Refs) and does not close it."
           else
             CLOSE_NOTE="Auto-closes this umbrella on merge (Fixes #${ISSUE_NUMBER} is in the PR body)."
           fi

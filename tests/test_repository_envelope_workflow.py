@@ -175,6 +175,7 @@ def test_consumer_workflows_match_pinned_main_with_no_new_callable_paths():
         assert dispatch_inputs[selector]["required"] is False
         assert dispatch_inputs[selector]["default"] == ""
     assert "vars.STEWARD_ISSUE_HYGIENE_V2 == 'true'" in approve_doc["jobs"]["approve"]["if"]
+    assert "vars.STEWARD_ISSUE_HYGIENE_V2 != 'true'" in approve_doc["jobs"]["legacy-approve"]["if"]
     assert "vars.STEWARD_ISSUE_HYGIENE_V2 == 'true'" in approve_doc["jobs"]["skip-child-gate-guard"]["if"]
     assert not hasattr(approval, "verify_unaffected_legacy_target")
 
@@ -190,6 +191,28 @@ def _approve_step(name: str) -> str:
 def test_real_upstream_approve_workflow_handles_repository_envelope_and_legacy(tmp_path):
     root, issue, payload, env = fixture_tree(tmp_path)
     repo_env = {**env, "REPO": "gaia-research/gaia-skill-tree"}
+    sibling = root / "registry/named/fixture/b.md"
+    before_b = sibling.read_bytes()
+
+    # 0. Real Check labeler is a Verifier passes for allowlisted actor and denies unauthorized actor.
+    auth_ok = run_step(
+        phase(tmp_path, "wf-auth-ok"),
+        _approve_step("Check labeler is a Verifier"),
+        world(issue),
+        {**repo_env, "LABELER": "mbtiongson1", "LABELER_TYPE": "User", "LABELER_ID": "153011150"},
+        cwd=root,
+    )
+    assert auth_ok.code == 0, auth_ok.output
+    auth_deny = run_step(
+        phase(tmp_path, "wf-auth-deny"),
+        _approve_step("Check labeler is a Verifier"),
+        world(issue),
+        {**repo_env, "LABELER": "mallory", "LABELER_TYPE": "User", "LABELER_ID": "2"},
+        cwd=root,
+    )
+    assert auth_deny.code != 0
+    assert ["issue", "edit", "100", "--remove-label", "upstream:approved"] in auth_deny.calls
+
     # 1. Extract payload selects ONLY fixture/a via real workflow step.
     extracted = run_step(phase(tmp_path, "wf-extract"), _approve_step("Extract payload from issue body"), world(issue), repo_env, cwd=root)
     assert extracted.code == 0, extracted.output
@@ -212,18 +235,63 @@ def test_real_upstream_approve_workflow_handles_repository_envelope_and_legacy(t
     comments = {"100": [{"id": 1, "body": approval.approval_marker(extracted.outputs["payload_sha256"]),
                           "user": {"login": "github-actions[bot]", "type": "Bot"}}]}
 
-    # 3. Real Check child gate honors selected finding's candidate child and passes when closed.
-    gate = run_step(
-        phase(tmp_path, "wf-gate"),
+    # 3. Real Check child gate honors selected finding's candidate child and ignores sibling open child.
+    b_row = {"id": "fixture/repository:sib-b", "slug": "sib-b", "suggestedId": "fixture/sib-b",
+             "evidenceUrl": "https://github.com/fixture/repository/blob/v2.0.0/skills/sib-b/SKILL.md",
+             "status": "tracked", "child": 102, "firstSeenVersion": "v2.0.0", "lastSeenVersion": "v2.0.0"}
+    sib_env_payload = copy.deepcopy(payload)
+    sib_env_payload["findings"][1]["candidates"] = [b_row]
+    sib_env_payload["findings"][1] = envelope.seal(sib_env_payload["findings"][1])
+    sib_env_payload = envelope.seal(sib_env_payload)
+    sib_issue = {**issue, "body": envelope.render(sib_env_payload)}
+    sib_child = {
+        "number": 102, "state": "open", "title": "[intake] fixture/sib-b",
+        "labels": [{"name": "upstream:child"}],
+        "body": "Umbrella: #100\n\n**Suggested ID:** `fixture/sib-b`\n",
+    }
+    gate_sib = run_step(
+        phase(tmp_path, "wf-gate-sib"),
         _approve_step("Check child gate"),
-        world(issue),
-        {**repo_env, "IS_ENVELOPE": "true", "PAYLOAD": extracted.outputs["payload"]},
+        world(sib_issue, sib_child),
+        {**repo_env, "IS_ENVELOPE": "true", "PAYLOAD": json.dumps(sib_env_payload["findings"][0], separators=(",", ":"))},
         cwd=root,
     )
-    assert gate.code == 0, gate.output
-    assert gate.outputs["gate_passed"] == "true"
+    assert gate_sib.code == 0, gate_sib.output
+    assert gate_sib.outputs["gate_passed"] == "true"
 
-    # 4. Real Re-verify approval before sync passes with marker comment and fails if body drifts.
+    # Selected-finding open child (or unattributed open child) blocks Check child gate cleanly.
+    own_child = {
+        "number": 101, "state": "open", "title": "[intake] fixture/own-a",
+        "labels": [{"name": "upstream:child"}],
+        "body": "Umbrella: #100\n\n**Suggested ID:** `fixture/own-a`\n",
+    }
+    unknown_child = {
+        "number": 103, "state": "open", "title": "[intake] unattributed/item",
+        "labels": [{"name": "upstream:child"}],
+        "body": "Umbrella: #100\n",
+    }
+    a_row = {"id": "fixture/repository:own-a", "slug": "own-a", "suggestedId": "fixture/own-a",
+             "evidenceUrl": "https://github.com/fixture/repository/blob/v2.0.0/skills/own-a/SKILL.md",
+             "status": "tracked", "child": 101, "firstSeenVersion": "v2.0.0", "lastSeenVersion": "v2.0.0"}
+    own_env_payload = copy.deepcopy(payload)
+    own_env_payload["findings"][0]["candidates"] = [a_row]
+    own_env_payload["findings"][0] = envelope.seal(own_env_payload["findings"][0])
+    own_env_payload = envelope.seal(own_env_payload)
+    own_issue = {**issue, "body": envelope.render(own_env_payload)}
+    for tag, gate_world, gate_payload in (
+        ("own", world(own_issue, own_child), own_env_payload["findings"][0]),
+        ("unknown", world(issue, unknown_child), payload["findings"][0]),
+    ):
+        gate_blk = run_step(
+            phase(tmp_path, f"wf-gate-{tag}"),
+            _approve_step("Check child gate"),
+            gate_world,
+            {**repo_env, "IS_ENVELOPE": "true", "PAYLOAD": json.dumps(gate_payload, separators=(",", ":"))},
+            cwd=root,
+        )
+        assert gate_blk.code == 0 and gate_blk.outputs["gate_passed"] == "false"
+
+    # 4. Real Re-verify approval before sync passes on matching digest and fails closed on body drift.
     reverified = run_step(
         phase(tmp_path, "wf-reverify"),
         _approve_step("Re-verify approval before sync"),
@@ -232,30 +300,103 @@ def test_real_upstream_approve_workflow_handles_repository_envelope_and_legacy(t
         cwd=root,
     )
     assert reverified.code == 0, reverified.output
+    drifted_payload = copy.deepcopy(payload)
+    drifted_payload["findings"][0]["newVersion"] = "v2.0.1"
+    drifted_payload["findings"][0] = envelope.seal(drifted_payload["findings"][0])
+    drifted_payload = envelope.seal(drifted_payload)
+    drifted_issue = {**issue, "title": envelope.title(drifted_payload), "body": envelope.render(drifted_payload)}
+    reverify_drift = run_step(
+        phase(tmp_path, "wf-reverify-drift"),
+        _approve_step("Re-verify approval before sync"),
+        world(drifted_issue, comment_rows=comments),
+        {**repo_env, "IS_ENVELOPE": "true", "PAYLOAD_SHA": extracted.outputs["payload_sha256"]},
+        cwd=root,
+    )
+    assert reverify_drift.code != 0
 
-    # 5. Real Open draft PR emits Refs (not Fixes) when sibling findings share the umbrella.
-    pr_step = run_step(
-        phase(tmp_path, "wf-open-pr"),
+    # 5. Real Run gaia dev sync-upstream executes cleanly and updates ONLY fixture/a.
+    sync_step = run_step(
+        phase(tmp_path, "wf-sync"),
+        _approve_step("Run gaia dev sync-upstream"),
+        world(issue),
+        {
+            **repo_env,
+            "SKILL_ID": extracted.outputs["skill_id"],
+            "NEW_VERSION": extracted.outputs["new_version"],
+            "SOURCE_URL": extracted.outputs["source_url"],
+            "RELEASED_AT": extracted.outputs["released_at"],
+            "MODE": extracted.outputs["mode"],
+        },
+        cwd=root,
+    )
+    assert sync_step.code == 0, sync_step.output
+    assert "v2.0.0" in (root / "registry/named/fixture/a.md").read_text(encoding="utf-8")
+    assert sibling.read_bytes() == before_b
+
+    # 6. Real Open draft PR & Comment PR link emit Refs (never Fixes) for both 1-finding and 2-finding envelopes.
+    for count in ("1", "2"):
+        step_dir = phase(tmp_path, f"wf-open-pr-{count}")
+        pr_step = run_step(
+            step_dir,
+            _approve_step("Open draft PR"),
+            world(issue),
+            {
+                **repo_env,
+                "BRANCH": f"review/meta/upstream-fixture-a-v2-0-0-{count}",
+                "SKILL_ID": "fixture/a",
+                "NEW_VERSION": "v2.0.0",
+                "UNRESOLVED": "0",
+                "FROZEN": "0",
+                "IS_ENVELOPE": "true",
+                "ENVELOPE_FINDINGS": count,
+                "RUNNER_TEMP": str(step_dir),
+            },
+            cwd=root,
+        )
+        assert pr_step.code == 0, pr_step.output
+        pr_body = (step_dir / "upstream-pr-body.md").read_text(encoding="utf-8")
+        assert "Refs #100" in pr_body and "Fixes #100" not in pr_body
+
+        cm_step = run_step(
+            phase(tmp_path, f"wf-comment-pr-{count}"),
+            _approve_step("Comment PR link on umbrella"),
+            world(issue, comment_rows={"100": []}),
+            {
+                **repo_env,
+                "NEW_VERSION": "v2.0.0",
+                "PR_NUMBER": "901",
+                "PR_URL": "https://github.com/gaia-research/gaia-skill-tree/pull/901",
+                "UNRESOLVED": "0",
+                "IS_ENVELOPE": "true",
+                "ENVELOPE_FINDINGS": count,
+            },
+            cwd=root,
+        )
+        assert cm_step.code == 0 and any("Refs" in " ".join(c) and "Fixes #100" not in " ".join(c) for c in cm_step.calls)
+
+    # Non-envelope legacy PR with 0 unresolved still emits Fixes #100.
+    leg_dir = phase(tmp_path, "wf-open-pr-legacy")
+    leg_pr = run_step(
+        leg_dir,
         _approve_step("Open draft PR"),
         world(issue),
         {
             **repo_env,
-            "BRANCH": "review/meta/upstream-fixture-a-v2-0-0",
+            "BRANCH": "review/meta/upstream-legacy",
             "SKILL_ID": "fixture/a",
             "NEW_VERSION": "v2.0.0",
             "UNRESOLVED": "0",
             "FROZEN": "0",
-            "IS_ENVELOPE": "true",
-            "ENVELOPE_FINDINGS": "2",
-            "RUNNER_TEMP": str(tmp_path),
+            "IS_ENVELOPE": "false",
+            "ENVELOPE_FINDINGS": "1",
+            "RUNNER_TEMP": str(leg_dir),
         },
         cwd=root,
     )
-    assert pr_step.code == 0, pr_step.output
-    pr_body = (tmp_path / "upstream-pr-body.md").read_text(encoding="utf-8")
-    assert "Refs #100" in pr_body and "Fixes #100" not in pr_body
+    assert leg_pr.code == 0
+    assert "Fixes #100" in (leg_dir / "upstream-pr-body.md").read_text(encoding="utf-8")
 
-    # 6. Envelope label-only or automatic refire fails closed at Extract payload without sync writes.
+    # 7. Envelope label-only or automatic refire fails closed at Extract payload without sync writes.
     for bad_env in ({"EVENT_NAME": "issues"}, {"INPUT_REFIRE": "true"}, {"FINDING_SHA256": "0" * 64}):
         bad = run_step(
             phase(tmp_path, f"wf-bad-{len(bad_env)}-{list(bad_env.keys())[0]}"),
@@ -266,7 +407,7 @@ def test_real_upstream_approve_workflow_handles_repository_envelope_and_legacy(t
         )
         assert bad.code != 0 and "skill_id" not in bad.outputs
 
-    # 7. Legacy single-skill v2 payload still extracts through the real workflow step cleanly.
+    # 8. Legacy single-skill v2 payload still extracts through the real workflow step cleanly.
     legacy_payload = copy.deepcopy(payload["findings"][0])
     legacy_issue = {"number": 200, "state": "open", "title": "[upstream] fixture/a → v2.0.0",
                     "body": "<!-- gaia-upstream-payload\n" + json.dumps(legacy_payload) + "\n-->",

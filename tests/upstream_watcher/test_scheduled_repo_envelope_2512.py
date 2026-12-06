@@ -285,6 +285,7 @@ def test_legacy_holds_1833_2203_2226_untouched_alongside_native_repo_creation(mo
     monkeypatch.setattr(subprocess, "run", transport)
     monkeypatch.setattr(watcher, "LiveGh", LiveGh)
     monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule")
+    monkeypatch.setenv("STEWARD_ISSUE_HYGIENE_V2", "true")
     monkeypatch.delenv("GAIA_CHALLENGE_WATCH_ENABLED", raising=False)
 
     report1_path = tmp_path / "r1.json"
@@ -398,6 +399,7 @@ def test_namedrift_and_404_liveness_preserved_and_410_unavailable_nonblocking(mo
     gh = FakeGh()
     monkeypatch.setattr(watcher, "LiveGh", lambda: gh)
     monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule")
+    monkeypatch.setenv("STEWARD_ISSUE_HYGIENE_V2", "true")
     monkeypatch.delenv("GAIA_CHALLENGE_WATCH_ENABLED", raising=False)
     report_path = tmp_path / "r.json"
     code = watcher.main(["--child-mode", "batch", "--apply", "--scheduled-repo-envelope", "--report", str(report_path)])
@@ -423,6 +425,7 @@ def test_unexpected_poll_error_exits_3_zero_writes(monkeypatch, tmp_path):
     gh = FakeGh()
     monkeypatch.setattr(watcher, "LiveGh", lambda: gh)
     monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule")
+    monkeypatch.setenv("STEWARD_ISSUE_HYGIENE_V2", "true")
     monkeypatch.delenv("GAIA_CHALLENGE_WATCH_ENABLED", raising=False)
     report_path = tmp_path / "err.json"
     code = watcher.main(["--child-mode", "batch", "--apply", "--scheduled-repo-envelope", "--report", str(report_path)])
@@ -540,6 +543,19 @@ def test_scheduled_repo_envelope_requires_schedule_event(monkeypatch, event_name
         monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
     else:
         monkeypatch.setenv("GITHUB_EVENT_NAME", event_name)
+    monkeypatch.setenv("STEWARD_ISSUE_HYGIENE_V2", "true")
+    monkeypatch.delenv("GAIA_CHALLENGE_WATCH_ENABLED", raising=False)
+    monkeypatch.setattr(watcher, "_build_registry_map", lambda: (_ for _ in ()).throw(AssertionError("should not poll")))
+    assert watcher.main(["--child-mode", "batch", "--apply", "--scheduled-repo-envelope"]) == 1
+
+
+@pytest.mark.parametrize("v2_val", [None, "", "false"])
+def test_scheduled_repo_envelope_requires_v2_env_gate(monkeypatch, v2_val):
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule")
+    if v2_val is None:
+        monkeypatch.delenv("STEWARD_ISSUE_HYGIENE_V2", raising=False)
+    else:
+        monkeypatch.setenv("STEWARD_ISSUE_HYGIENE_V2", v2_val)
     monkeypatch.delenv("GAIA_CHALLENGE_WATCH_ENABLED", raising=False)
     monkeypatch.setattr(watcher, "_build_registry_map", lambda: (_ for _ in ()).throw(AssertionError("should not poll")))
     assert watcher.main(["--child-mode", "batch", "--apply", "--scheduled-repo-envelope"]) == 1
@@ -547,6 +563,7 @@ def test_scheduled_repo_envelope_requires_schedule_event(monkeypatch, event_name
 
 def test_scheduled_repo_envelope_rejects_challenge_watch_env_gate(monkeypatch):
     monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule")
+    monkeypatch.setenv("STEWARD_ISSUE_HYGIENE_V2", "true")
     monkeypatch.setenv("GAIA_CHALLENGE_WATCH_ENABLED", "true")
     monkeypatch.setattr(watcher, "_build_registry_map", lambda: (_ for _ in ()).throw(AssertionError("should not poll")))
     assert watcher.main(["--child-mode", "batch", "--apply", "--scheduled-repo-envelope"]) == 1
@@ -581,10 +598,18 @@ def test_workflow_step_contracts_for_schedule_and_manual_dispatch(tmp_path):
             capture_output=True, text=True, check=False,
         )
 
-    # schedule + staging=off works WITHOUT STEWARD_ISSUE_HYGIENE_V2 or UPSTREAM_BATCH_STAGING
-    sched = invoke("schedule", {"STAGING_VAR": "", "V2_ENABLED": ""})
-    assert sched.returncode == 0, sched.stdout + sched.stderr
-    assert sched.stdout.splitlines() == [
+    # schedule without STEWARD_ISSUE_HYGIENE_V2 keeps deployed legacy fanout untouched
+    sched_legacy = invoke("schedule", {"STAGING_VAR": "", "V2_ENABLED": ""})
+    assert sched_legacy.returncode == 0, sched_legacy.stdout + sched_legacy.stderr
+    assert sched_legacy.stdout.splitlines() == [
+        "scripts/upstream_watcher/watcher.py", "--child-mode", "fanout", "--apply",
+        "--report", "generated-output/upstream-watcher-report.json", "--scheduled-legacy-fanout",
+    ]
+
+    # schedule + staging=off + STEWARD_ISSUE_HYGIENE_V2=true activates repository-envelope mode
+    sched_v2 = invoke("schedule", {"STAGING_VAR": "", "V2_ENABLED": "true"})
+    assert sched_v2.returncode == 0, sched_v2.stdout + sched_v2.stderr
+    assert sched_v2.stdout.splitlines() == [
         "scripts/upstream_watcher/watcher.py", "--child-mode", "batch", "--apply",
         "--report", "generated-output/upstream-watcher-report.json", "--scheduled-repo-envelope",
     ]

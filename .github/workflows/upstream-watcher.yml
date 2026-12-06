@@ -145,7 +145,7 @@ jobs:
             exit 1
           fi
           MODE=fanout
-          if [ "$EVENT_NAME" = "schedule" ]; then
+          if [ "$EVENT_NAME" = "schedule" ] && [ "${V2_ENABLED:-}" = true ]; then
             MODE=batch
           elif [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             MODE="${INPUT_CHILD_MODE:-fanout}"
@@ -172,7 +172,7 @@ jobs:
               exit 1
             fi
           fi
-          if [ "$EVENT_NAME" = "workflow_dispatch" ] && { [ "$MODE" = batch ] || [ -n "$INPUT_ESCALATE" ]; } && [ "${APPLY[0]}" = --apply ] && [ "${V2_ENABLED:-}" != true ]; then
+          if { [ "$MODE" = batch ] || [ -n "$INPUT_ESCALATE" ]; } && [ "${APPLY[0]}" = --apply ] && [ "${V2_ENABLED:-}" != true ]; then
             echo "::error::Staged issue writes require STEWARD_ISSUE_HYGIENE_V2=true and founder rollout approval."
             exit 1
           fi
@@ -183,7 +183,11 @@ jobs:
           fi
           ARGS=(--child-mode "$MODE" "${APPLY[@]}" --report generated-output/upstream-watcher-report.json)
           if [ "$EVENT_NAME" = schedule ]; then
-            ARGS+=(--scheduled-repo-envelope)
+            if [ "${V2_ENABLED:-}" = true ]; then
+              ARGS+=(--scheduled-repo-envelope)
+            else
+              ARGS+=(--scheduled-legacy-fanout)
+            fi
           fi
           if [ "$STAGING" = weekly ]; then
             ARGS+=(--staging weekly --staging-journal generated-output/staging-journal.json)
