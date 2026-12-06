@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAIA Pre-Dec 6 PR Reconciliation — Founder Decision Packet (2026-12-06)</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #131823;
+    --surface-2: #1a2130;
+    --border: #273147;
+    --text: #e6edf7;
+    --muted: #98a6bd;
+    --accent: #ec4899;
+    --blue: #38bdf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --purple: #a78bfa;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.5;
+    padding: 24px 16px 80px;
+  }
+  .container { max-width: 1120px; margin: 0 auto; }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: rgba(56, 189, 248, 0.1);
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #bae6fd;
+  }
+  header {
+    border: 1px solid var(--border);
+    background: linear-gradient(135deg, #131823 0%, #191326 100%);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.2; }
+  .subtitle { color: var(--muted); margin: 0 0 18px; font-size: 14px; }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+  }
+  .stat {
+    background: rgba(11, 14, 20, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .stat-num { font-size: 22px; font-weight: 700; font-family: var(--mono); }
+  .stat-label { font-size: 12px; color: var(--muted); }
+  .toolbar {
+    position: sticky;
+    top: 10px;
+    z-index: 20;
+    background: rgba(19, 24, 35, 0.94);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .toolbar-left, .toolbar-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .pill {
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .pill.active {
+    background: rgba(236, 72, 153, 0.16);
+    color: #fbcfe8;
+    border-color: var(--accent);
+  }
+  .search-input {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 13px;
+    min-width: 190px;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn-blue {
+    background: rgba(56, 189, 248, 0.15);
+    border-color: var(--blue);
+    color: #bae6fd;
+  }
+  .progress-wrap {
+    width: 100%;
+    height: 6px;
+    background: var(--bg);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--blue));
+    transition: width 0.2s ease;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .card.answered { border-color: rgba(52, 211, 153, 0.55); }
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .card-id {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(236, 72, 153, 0.14);
+    color: #f9a8d4;
+    border: 1px solid rgba(236, 72, 153, 0.4);
+  }
+  .badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .badge-high { color: #fecaca; border-color: rgba(248,113,113,0.45); background: rgba(248,113,113,0.12); }
+  .badge-ship { color: #a7f3d0; border-color: rgba(52,211,153,0.45); background: rgba(52,211,153,0.12); }
+  .badge-fd { color: #fbcfe8; border-color: rgba(236,72,153,0.45); background: rgba(236,72,153,0.12); }
+  .badge-sup { color: #ddd6fe; border-color: rgba(167,139,250,0.45); background: rgba(167,139,250,0.12); }
+  .badge-hold { color: #fde68a; border-color: rgba(251,191,36,0.45); background: rgba(251,191,36,0.12); }
+  .card h2 { margin: 4px 0 6px; font-size: 18px; }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .summary { font-size: 14px; margin-bottom: 12px; }
+  .evidence {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .evidence ul { margin: 4px 0 0; padding-left: 18px; }
+  .options { display: grid; gap: 8px; margin-bottom: 12px; }
+  .option {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .option:hover { border-color: var(--blue); }
+  .option.selected {
+    border-color: var(--green);
+    background: rgba(52, 211, 153, 0.1);
+  }
+  .option input { margin-top: 3px; accent-color: var(--accent); }
+  .rec-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: rgba(56, 189, 248, 0.14);
+    color: #bae6fd;
+    margin-left: 6px;
+  }
+  textarea {
+    width: 100%;
+    min-height: 60px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-family: var(--sans);
+    font-size: 13px;
+    resize: vertical;
+  }
+  .section-title {
+    margin: 28px 0 12px;
+    font-size: 19px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  th, td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: var(--surface-2); font-size: 12px; color: var(--muted); }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--green);
+    color: #06281c;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 10px;
+    display: none;
+    z-index: 50;
+  }
+  .excluded-box {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px dashed var(--border);
+    background: rgba(19, 24, 35, 0.6);
+    font-size: 13px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="eyebrow">Campaign 20261206-gaia-pr-reconciliation · Snapshot 2026-12-06 UTC</div>
+    <h1>GAIA Pre-December 6 PR Reconciliation — Founder Decision Packet</h1>
+    <p class="subtitle">
+      Interactive offline packet for Marco (<code>mbtiongson1</code>). Choices save automatically in browser <code>localStorage</code> and nothing is pre-selected. Export via Copy or Download JSON once ready.
+    </p>
+    <div class="stats-grid">
+      <div class="stat"><div class="stat-num" style="color:var(--green)">14</div><div class="stat-label">SHIP (Merged; +follow-up #19)</div></div>
+      <div class="stat"><div class="stat-num" style="color:var(--purple)">5</div><div class="stat-label">SUPERSEDED (Closed + Evidence)</div></div>
+      <div class="stat"><div class="stat-num" style="color:var(--accent)">10</div><div class="stat-label">FOUNDER DECISION PRs (8 Cards)</div></div>
+      <div class="stat"><div class="stat-num" style="color:var(--amber)">1</div><div class="stat-label">DELIBERATE HOLD (#342)</div></div>
+      <div class="stat"><div class="stat-num" style="color:var(--blue)">30 / 30</div><div class="stat-label">Pre-Dec 6 PRs Accounted</div></div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <button class="pill active" data-filter="all">All Decisions (8)</button>
+      <button class="pill" data-filter="unanswered">Unanswered</button>
+      <button class="pill" data-filter="answered">Answered</button>
+      <button class="pill" data-filter="high">High Priority</button>
+      <input id="searchBox" class="search-input" type="search" placeholder="Filter by PR, repo, card...">
+    </div>
+    <div class="toolbar-right">
+      <span id="progressText" style="font-size:12px;font-family:var(--mono);color:var(--muted)">0 / 8 answered</span>
+      <button class="btn btn-primary" id="copyBtn">Copy Decisions JSON</button>
+      <button class="btn btn-blue" id="dlBtn">Download JSON</button>
+      <button class="btn" id="resetBtn">Reset</button>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+  </div>
+
+  <div id="cardsRoot"></div>
+
+  <h2 class="section-title">Informational Hold &amp; Operational Reminders (Non-Voting)</h2>
+  <div class="card">
+    <div class="card-header">
+      <div><span class="card-id">HOLD-01</span> <span class="badge badge-hold">DELIBERATE HOLD</span></div>
+      <a href="https://github.com/gaia-research/gaia-research/pull/342" target="_blank" rel="noopener">gaia-research#342</a>
+    </div>
+    <h2>BM25F Research Publication (<code>/research/gaia-reach-bm25f</code>)</h2>
+    <p class="summary">
+      Preserved in draft per explicit hold: <em>"Do not merge yet: the founder merges once the conference paper has been submitted and the manuscript is final."</em> Live check on 2026-12-06 confirms <code>gaia-research/gaia-reach-bm25f-public</code> is now public, tracking issue <code>#337</code> remains open, and the PR branch currently has conflicts with <code>main</code> awaiting manuscript finalization, editorial review, thumbnail, and <code>/research</code> status refresh.
+    </p>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div><span class="card-id">OPS-R3</span> <span class="badge badge-hold">SECRET ROTATION REMINDER</span></div>
+      <a href="https://github.com/gaia-research/gaia-skill-tree/pull/2506" target="_blank" rel="noopener">Carried from #2506</a>
+    </div>
+    <h2>Rotate / Replace <code>RELEASE_PAT</code> on <code>gaia-research/gaia-skill-tree</code></h2>
+    <p class="summary">
+      Action item <code>R3</code> from the closed 34-card reconciliation packet (<code>#2506</code>): secrets rotation requires repository owner/admin credentials. Until rotated, automated release PRs require manual workflow approval when falling back.
+    </p>
+  </div>
+
+  <h2 class="section-title">Complete 30-PR Chronological Reconciliation Inventory</h2>
+  <div style="overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Created</th>
+          <th>Repository / PR</th>
+          <th>Target</th>
+          <th>Disposition</th>
+          <th>Final State / Evidence</th>
+        </tr>
+      </thead>
+      <tbody id="inventoryBody"></tbody>
+    </table>
+  </div>
+
+  <div class="excluded-box">
+    <strong>Explicitly Excluded (December 6 Five-Rule Governance Campaign — Untouched):</strong>
+    <code>gaia-security#3</code>, <code>gaia-skill-tree#2669</code>, <code>gaia-operator#12</code>, <code>gaia-research#351</code>, <code>agent-playbook#9</code>, <code>skill-cost#17</code>, <code>marketing-tasks#321</code>.
+    Governance changes already present on <code>main</code> were preserved as part of the current baseline.
+  </div>
+</div>
+
+<div class="toast" id="toast">Copied JSON to clipboard</div>
+
+<script>
+const STORAGE_KEY = "gaia-pr-reconcile-20261206";
+
+const CARDS = [
+  {
+    id: "FD-01",
+    priority: "high",
+    prs: [{ label: "gaia-research#326", url: "https://github.com/gaia-research/gaia-research/pull/326" }],
+    title: "Cloudflare Workflow Durability & Deployment Mode",
+    summary: "PR #326 adds OpenNext PR verification and isolated CI deployment, while Cloudflare Workers & Pages Git Integration currently deploys main directly. Live GitHub secrets lack CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, and research.gaiaskilltree.com/api/version returns 404.",
+    evidence: [
+      "MERGEABLE / CLEAN at 62373215 (all 4 checks green); status comment posted (#issuecomment-7460419464).",
+      "Secret check verified missing CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.",
+      "Sibling #329 (worker resource-limit) and #330 (review) were closed as SUPERSEDED."
+    ],
+    options: [
+      { key: "A", label: "Provision CLOUDFLARE_API_TOKEN & CLOUDFLARE_ACCOUNT_ID secrets, rebase onto current main, re-review via pi-reviewer, and merge #326.", recommended: true },
+      { key: "B", label: "Keep Cloudflare Workers Git Integration as sole deployer and close #326 as unnecessary." },
+      { key: "C", label: "Split out /api/version + OpenNext CI build check without GitHub-triggered production deployment." }
+    ]
+  },
+  {
+    id: "FD-02",
+    priority: "normal",
+    prs: [{ label: "gaia-skill-tree v10.0.1 (#2666)", url: "https://github.com/gaia-research/gaia-skill-tree/releases/tag/v10.0.1" }],
+    title: "Promote gaia-cli v10.0.1 Canaries to PyPI Stable",
+    summary: "November Closeout DEF-3 landed in #2665 and generated GitHub Release v10.0.1 (#2666, 2026-12-02T23:30:53Z) as a canary prerelease, while PyPI gaia-cli latest stable remains 10.0.0. Live repo variable GAIA_JEV_ENABLED=true is already active.",
+    evidence: [
+      "PyPI live latest verified at 10.0.0; v10.0.1 is GitHub prerelease=true.",
+      "DEF-3 Jev switch & GAIA_JEV_ENABLED=true verified running cleanly in jev-advisory.yml."
+    ],
+    options: [
+      { key: "A", label: "Promote v10.0.1 to PyPI stable via publish-pypi.yml manual dispatch from tag v10.0.1.", recommended: true },
+      { key: "B", label: "Keep v10.0.1 as GitHub canary prerelease until next release cycle (e.g. post-Arbor I)." }
+    ]
+  },
+  {
+    id: "FD-03",
+    priority: "high",
+    prs: [{ label: "gaia-skill-tree#2661", url: "https://github.com/gaia-research/gaia-skill-tree/pull/2661" }],
+    title: "Merge Steward Inheritance of Retired Documentation Routines (#2658)",
+    summary: "Steward now inherits english docs/en/ maintenance contracts (version stamps, DOCS.md coverage, HTML anchor/layout guards) with fail-closed OSError->coverageUnknown handling and isolated seeded-debt controller tests. Held open solely per issue #2658's founder merge gate.",
+    evidence: [
+      "Includes real TOML parser chain (tomllib / tomli>=2.0.1 on Python <3.11) and updated clean-repo fixtures in test_sensors.py + sensor_fixtures.py.",
+      "HEAD 08f588ce5: pi-reviewer v8 & v9 clean, 4,235 local steward tests pass, all hosted CI checks green (incl. Ruff PR/push + Python Package/Test, Build, and Smoke Test run 47695044736)."
+    ],
+    options: [
+      { key: "A", label: "Authorize immediate merge of gaia-skill-tree#2661 into main (--merge commit).", recommended: true },
+      { key: "B", label: "Hold open for further Steward / docs contract adjustments." }
+    ]
+  },
+  {
+    id: "FD-04",
+    priority: "normal",
+    prs: [
+      { label: "gaia-research#338", url: "https://github.com/gaia-research/gaia-research/pull/338" },
+      { label: "gaia-research#343", url: "https://github.com/gaia-research/gaia-research/pull/343" }
+    ],
+    title: "Accept Skill Tree Redesign Candidates A1–A5 (#338) & A3 Floor (#343)",
+    summary: "Five redesign candidates (A1–A5, #338) plus stacked Observatory floor candidate A3 (#343) carry status='candidate' in content/assets/asset-ledger.json, where founder visual acceptance of the dev preview is the approval stamp.",
+    evidence: [
+      "Both PRs are MERGEABLE/CLEAN with green website-ci + Cloudflare Workers previews.",
+      "Independent Terra recheck PASS on #338 (#issuecomment-7047235393); A3 master SHA-256 Drive backup verified (1Ntv4B3f1LZPzMNq147K8XzpQFWL3k66e).",
+      "Zero PNGs committed in Git (matches WebP-only policy #344)."
+    ],
+    options: [
+      { key: "A", label: "Accept Cloudflare preview renders: promote ledger rows to 'approved' and merge #343 -> #338 -> main.", recommended: true },
+      { key: "B", label: "Keep both open in 'candidate' status while reviewing design direction." },
+      { key: "C", label: "Request visual revisions (specify which asset A1–A5 needs rework in notes)." }
+    ]
+  },
+  {
+    id: "FD-05",
+    priority: "high",
+    prs: [{ label: "gaia-operator#9", url: "https://github.com/gaia-research/gaia-operator/pull/9" }],
+    title: "Approve Interactive Marketing Publishing Boundary Policy",
+    summary: "Distinguishes a separately operator-authorized interactive marketing-tasks /auto browser session from Gaia Operator L4 prohibitions and retires the legacy cua-driver X composition runbook. Explicitly keeps ENABLE_PUBLIC_WRITE disabled in Operator.",
+    evidence: [
+      "Trial merge onto post-#12 main (4bad4588) completed with 0 conflicts.",
+      "81/81 Vitest tests (including 49 security capability-boundary tests) + tsc --noEmit passed.",
+      "marketing-tasks/docs/autonomous-marketing.md verified present (21,124 B); pi-reviewer clean (Status: clean)."
+    ],
+    options: [
+      { key: "A", label: "Authorize merge of gaia-operator#9 into main onto current baseline (#12).", recommended: true },
+      { key: "B", label: "Hold open until marketing-tasks/docs/autonomous-marketing.md controls are re-audited alongside Operator." },
+      { key: "C", label: "Close without merging (disallow separate interactive /auto documentation in gaia-operator)." }
+    ]
+  },
+  {
+    id: "FD-06",
+    priority: "normal",
+    prs: [{ label: "gaia-skill-tree#2566", url: "https://github.com/gaia-research/gaia-skill-tree/pull/2566" }],
+    title: "Arbor Operational Dependency Audit (Q1–Q9) & Final D1 Relink",
+    summary: "Contains the Nov 29 dependency intelligence audit (founder/reports/arbor-dependency-2026-11-29/, Q1–Q9, draft gaia.arbor-operational contract) plus Part-2 D1 relinks. Live check confirms 2 of the 3 D1 relinks already landed on v10.0.0 main; only mattpocock/prototype remains unlinked cleanly. Companion Skill Heaven docs audit (#302) shipped separately.",
+    evidence: [
+      "Main already has yonatangross/rag-retrieval -> ork-extras and migrated mattpocock/setup-matt-pocock-skills (#2556).",
+      "Only mattpocock/prototype still uses directory link skills/engineering/prototype.",
+      "Branch currently CONFLICTING against main; Q1–Q9 govern slices T1–T3, H1–H3."
+    ],
+    options: [
+      { key: "A", label: "Rebase audit report onto main with the remaining mattpocock/prototype D1 relink fix, keeping T1–T3 gated on Q1–Q9 answers.", recommended: true },
+      { key: "B", label: "Split out and merge mattpocock/prototype D1 fix cleanly, close/archive #2566 report once Q1–Q9 are recorded." },
+      { key: "C", label: "Hold #2566 as-is until full Q1–Q9 Architecture Review." }
+    ]
+  },
+  {
+    id: "FD-07",
+    priority: "high",
+    prs: [
+      { label: "gaia-skill-tree#2660", url: "https://github.com/gaia-research/gaia-skill-tree/pull/2660" },
+      { label: "gaia-research#349", url: "https://github.com/gaia-research/gaia-research/pull/349" },
+      { label: "gaia-skill-heaven#307", url: "https://github.com/gaia-research/gaia-skill-heaven/pull/307" }
+    ],
+    title: "Coordinated Arbor I Foundation & Research Campaign (Identity H1, H3 & L1–L4)",
+    summary: "Three-repo coordinated Arbor I release: Tree #2660 publishes canonical gaia.arbor-identity/v1 (/graph/arbor/identity.json), CLI arbor status/lint verbs, and 27 smoke drafts (open cards S1, L1–L4, E2, H2, P1, P2); Research #349 carries 20 experiments + 548 trials + B7 ratchet row (currently conflicting main); Heaven #307 consumes Tree identity (H1) & discloses H3 (must re-vendor identity.json after #2660 merges).",
+    evidence: [
+      "READINESS.md classifies retrospective Arbor I cells as 27 saturated / 4 inconclusive (0 informative) -> directly informs L1 admission.",
+      "#2660 has 19/19 checks green (MERGEABLE/BEHIND); #307 has 16/16 checks green (MERGEABLE/CLEAN); #349 has CONFLICTING files on main.",
+      "Strict dependency sequence: Tree #2660 -> re-vendor in Heaven #307 -> Research #349 rebase."
+    ],
+    options: [
+      { key: "A", label: "Land infrastructure & smoke report cleanly without admitting L1–L4 drafts: approve #2660 -> re-vendor #307 -> rebase & merge #349 (confirming B7 as CURRENT/INVARIANT).", recommended: true },
+      { key: "B", label: "Approve full L1–L4 admission & curated receipts too alongside coordinated #2660 -> #307 -> #349 landing (specify L1–L4 rulings in notes)." },
+      { key: "C", label: "Hold entire 3-PR campaign open pending formal FOUNDER-REVIEW.md packet walkthrough." }
+    ]
+  },
+  {
+    id: "FD-08",
+    priority: "high",
+    prs: [{ label: "gaia-skill-heaven#311", url: "https://github.com/gaia-research/gaia-skill-heaven/pull/311" }],
+    title: "Claude Zero Bench Canonical Research Launcher (B7) & B5 Backend Choice",
+    summary: "Adds packages/claude-zero-bench/ (Seatbelt + loopback proxy + auth broker + sealed v2 receipts + 18 startup probes). Passed adversarial qualification & re-test at 956ab1a; currently capped at 'smoke' until a dedicated non-operator user or per-trial VM backend is approved for B5.",
+    evidence: [
+      "MERGEABLE / CLEAN at 8cead30 (all 16 CI checks green; 126 launcher + 226 claude-zero + 666 core tests reported passing).",
+      "Explicitly held as Draft ('Merge is the owner's call'); open comparator & B5 backend decisions listed in READINESS.md §5 & §10."
+    ],
+    options: [
+      { key: "A", label: "Merge #311 into gaia-skill-heaven main as canonical smoke launcher while keeping B5 open for dedicated user/VM design.", recommended: true },
+      { key: "B", label: "Merge #311 AND authorize building a dedicated macOS non-login user or VM B5 backend + route-matched placebo comparator." },
+      { key: "C", label: "Hold #311 until B5 backend design and B7 status confirmation are finalized." }
+    ]
+  }
+];
+
+const INVENTORY = [
+  [1,"2026-09-14","skill-context-diet#7","https://github.com/gaia-research/skill-context-diet/pull/7","Context optimization","SHIP","Merged 530798d7"],
+  [2,"2026-10-10","skill-cost#8","https://github.com/gaia-research/skill-cost/pull/8","Offline regression tests","SUPERSEDED","Closed; ported in #19 (c15c6b1c)"],
+  [3,"2026-11-06","gaia-operator#9","https://github.com/gaia-research/gaia-operator/pull/9","Publishing authorization","FOUNDER DECISION","Open — FD-05 (81/81 tests + clean)"],
+  [4,"2026-11-08","gaia-research#326","https://github.com/gaia-research/gaia-research/pull/326","CF workflow durability","FOUNDER DECISION","Open — FD-01 (missing CF secrets)"],
+  [5,"2026-11-08","gaia-research#329","https://github.com/gaia-research/gaia-research/pull/329","Worker resource limit","SUPERSEDED","Closed; main force-static 200"],
+  [6,"2026-11-08","gaia-research#330","https://github.com/gaia-research/gaia-research/pull/330","Review of #326/#329","SUPERSEDED","Closed historical SHA review"],
+  [7,"2026-11-12","agent-playbook#3","https://github.com/gaia-research/agent-playbook/pull/3","Hydrogen guidance","SHIP","Merged bbe85f45"],
+  [8,"2026-11-13","gaia-skill-heaven#254","https://github.com/gaia-research/gaia-skill-heaven/pull/254","Hono 4.13.18 bump","SHIP","Merged af4f889f"],
+  [9,"2026-11-20","gaia-research#338","https://github.com/gaia-research/gaia-research/pull/338","Redesign assets A1-A5","FOUNDER DECISION","Open — FD-04 (candidate stamp)"],
+  [10,"2026-11-23","gaia-skill-tree#2493","https://github.com/gaia-research/gaia-skill-tree/pull/2493","Interim weekly watcher","SUPERSEDED","Closed; superseded by #2526"],
+  [11,"2026-11-23","gaia-skill-tree#2506","https://github.com/gaia-research/gaia-skill-tree/pull/2506","34-card decision packet","SUPERSEDED","Closed; R3 carried forward"],
+  [12,"2026-11-25","gaia-skill-tree#2525","https://github.com/gaia-research/gaia-skill-tree/pull/2525","Docs routines 081-083","SHIP","Merged 76c0123f"],
+  [13,"2026-11-25","gaia-research#340","https://github.com/gaia-research/gaia-research/pull/340","Craft registry sync","SHIP","Merged f1aadf33"],
+  [14,"2026-11-25","marketing-tasks#311","https://github.com/gaia-research/marketing-tasks/pull/311","Syndication repair","SHIP","Merged 1a89110f"],
+  [15,"2026-11-25","gaia-skill-tree#2526","https://github.com/gaia-research/gaia-skill-tree/pull/2526","Watcher envelope V2","SHIP","Merged 6efc4467 (var unset)"],
+  [16,"2026-11-25","gaia-research#341","https://github.com/gaia-research/gaia-research/pull/341","Nov 25 CI repair report","SHIP","Merged c5e56575"],
+  [17,"2026-11-25","skill-cost#15","https://github.com/gaia-research/skill-cost/pull/15","Gemini/Pi cost fixes","SHIP","Merged b17a656f"],
+  [18,"2026-11-26","gaia-research#342","https://github.com/gaia-research/gaia-research/pull/342","BM25F publication","DELIBERATE HOLD","Open — HOLD-01 (paper hold)"],
+  [19,"2026-11-26","gaia-research#343","https://github.com/gaia-research/gaia-research/pull/343","A3 floor candidate","FOUNDER DECISION","Open — FD-04 (stacked on #338)"],
+  [20,"2026-11-26","gaia-research#344","https://github.com/gaia-research/gaia-research/pull/344","WebP-only asset policy","SHIP","Merged 13be5b49"],
+  [21,"2026-11-27","gaia-skill-heaven#293","https://github.com/gaia-research/gaia-skill-heaven/pull/293","Theme spike #150 NO-GO","SHIP","Merged 5d137828"],
+  [22,"2026-11-29","gaia-skill-tree#2566","https://github.com/gaia-research/gaia-skill-tree/pull/2566","Arbor dependency audit","FOUNDER DECISION","Open — FD-06 (2/3 D1 on main)"],
+  [23,"2026-11-29","gaia-skill-heaven#302","https://github.com/gaia-research/gaia-skill-heaven/pull/302","Env prep audit (#301)","SHIP","Merged 2a28593b"],
+  [24,"2026-12-01","gaia-skill-heaven#305","https://github.com/gaia-research/gaia-skill-heaven/pull/305","React Router 7.18.7","SHIP","Merged aaada37b"],
+  [25,"2026-12-02","gaia-skill-tree#2660","https://github.com/gaia-research/gaia-skill-tree/pull/2660","Arbor I campaign","FOUNDER DECISION","Open — FD-07 (root of stack)"],
+  [26,"2026-12-02","gaia-research#349","https://github.com/gaia-research/gaia-research/pull/349","Arbor research pipeline","FOUNDER DECISION","Open — FD-07 (conflicts main)"],
+  [27,"2026-12-02","gaia-skill-tree#2661","https://github.com/gaia-research/gaia-skill-tree/pull/2661","Steward docs routines","FOUNDER DECISION","Open — FD-03 (#2658 merge gate)"],
+  [28,"2026-12-02","gaia-skill-heaven#307","https://github.com/gaia-research/gaia-skill-heaven/pull/307","Arbor identity H1/H3","FOUNDER DECISION","Open — FD-07 (after #2660)"],
+  [29,"2026-12-03","gaia-skill-heaven#309","https://github.com/gaia-research/gaia-skill-heaven/pull/309","Skill Ultra D-091 pass","SHIP","Merged 03ae4ad1"],
+  [30,"2026-12-03","gaia-skill-heaven#311","https://github.com/gaia-research/gaia-skill-heaven/pull/311","Claude Zero Bench (B7)","FOUNDER DECISION","Open — FD-08 (draft gate)"]
+];
+
+let state = loadState();
+let currentFilter = "all";
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : { choices: {}, notes: {} };
+  } catch {
+    return { choices: {}, notes: {} };
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {}
+}
+
+function badgeForDisp(disp) {
+  if (disp === "SHIP") return "badge-ship";
+  if (disp === "SUPERSEDED") return "badge-sup";
+  if (disp === "DELIBERATE HOLD") return "badge-hold";
+  return "badge-fd";
+}
+
+function renderCards() {
+  const q = document.getElementById("searchBox").value.trim().toLowerCase();
+  const root = document.getElementById("cardsRoot");
+  root.innerHTML = "";
+  let answeredCount = 0;
+
+  for (const card of CARDS) {
+    const chosen = state.choices[card.id] || "";
+    const note = state.notes[card.id] || "";
+    if (chosen) answeredCount++;
+
+    const matchesFilter =
+      currentFilter === "all" ||
+      (currentFilter === "answered" && Boolean(chosen)) ||
+      (currentFilter === "unanswered" && !chosen) ||
+      (currentFilter === "high" && card.priority === "high");
+
+    const textBlob = (card.id + " " + card.title + " " + card.summary + " " + card.prs.map(p => p.label).join(" ")).toLowerCase();
+    if (!matchesFilter || (q && !textBlob.includes(q))) continue;
+
+    const div = document.createElement("div");
+    div.className = "card" + (chosen ? " answered" : "");
+    const prLinks = card.prs.map(p => `<a href="${p.url}" target="_blank" rel="noopener">${p.label}</a>`).join(" · ");
+    const prioBadge = card.priority === "high" ? `<span class="badge badge-high">HIGH PRIORITY</span>` : `<span class="badge">STANDARD</span>`;
+
+    div.innerHTML = `
+      <div class="card-header">
+        <div><span class="card-id">${card.id}</span> ${prioBadge}</div>
+        <div style="font-size:12px;font-family:var(--mono);">${prLinks}</div>
+      </div>
+      <h2>${card.title}</h2>
+      <p class="summary">${card.summary}</p>
+      <div class="evidence">
+        <strong>Verified Evidence:</strong>
+        <ul>${card.evidence.map(e => `<li>${e}</li>`).join("")}</ul>
+      </div>
+      <div class="options"></div>
+      <textarea placeholder="Optional founder notes or directives for ${card.id}..."></textarea>
+    `;
+
+    const optsEl = div.querySelector(".options");
+    for (const opt of card.options) {
+      const lbl = document.createElement("label");
+      lbl.className = "option" + (chosen === opt.key ? " selected" : "");
+      const rec = opt.recommended ? `<span class="rec-tag">Recommended</span>` : "";
+      lbl.innerHTML = `<input type="radio" name="opt-${card.id}" value="${opt.key}" ${chosen === opt.key ? "checked" : ""}><span><strong>${opt.key}.</strong> ${opt.label}${rec}</span>`;
+      lbl.querySelector("input").addEventListener("change", () => {
+        state.choices[card.id] = opt.key;
+        saveState();
+        renderCards();
+      });
+      optsEl.appendChild(lbl);
+    }
+
+    const ta = div.querySelector("textarea");
+    ta.value = note;
+    ta.addEventListener("input", () => {
+      state.notes[card.id] = ta.value;
+      saveState();
+    });
+
+    root.appendChild(div);
+  }
+
+  document.getElementById("progressText").textContent = `${answeredCount} / ${CARDS.length} answered`;
+  document.getElementById("progressBar").style.width = `${Math.round((answeredCount / CARDS.length) * 100)}%`;
+}
+
+function renderInventory() {
+  const tbody = document.getElementById("inventoryBody");
+  tbody.innerHTML = INVENTORY.map(([idx, dt, pr, url, target, disp, note]) => `
+    <tr>
+      <td style="font-family:var(--mono)">${idx}</td>
+      <td style="font-family:var(--mono);white-space:nowrap">${dt}</td>
+      <td><a href="${url}" target="_blank" rel="noopener">${pr}</a></td>
+      <td>${target}</td>
+      <td><span class="badge ${badgeForDisp(disp)}">${disp}</span></td>
+      <td>${note}</td>
+    </tr>
+  `).join("");
+}
+
+function buildExportPayload() {
+  const decisions = CARDS.map(c => {
+    const key = state.choices[c.id] || null;
+    const opt = c.options.find(o => o.key === key);
+    return {
+      id: c.id,
+      prs: c.prs.map(p => p.label),
+      choice: key,
+      choiceLabel: opt ? opt.label : null,
+      note: (state.notes[c.id] || "").trim()
+    };
+  });
+  return {
+    campaignId: "20261206-gaia-pr-reconciliation",
+    exportedAtUtc: new Date().toISOString(),
+    decisions
+  };
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  setTimeout(() => { t.style.display = "none"; }, 2200);
+}
+
+document.querySelectorAll(".pill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentFilter = btn.dataset.filter;
+    renderCards();
+  });
+});
+
+document.getElementById("searchBox").addEventListener("input", renderCards);
+
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  const json = JSON.stringify(buildExportPayload(), null, 2);
+  try {
+    await navigator.clipboard.writeText(json);
+    showToast("Copied Decisions JSON to clipboard");
+  } catch {
+    prompt("Copy the JSON below:", json);
+  }
+});
+
+document.getElementById("dlBtn").addEventListener("click", () => {
+  const json = JSON.stringify(buildExportPayload(), null, 2);
+  const blob = new Blob([json], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "20261206-gaia-founder-decisions-output.json";
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("Downloaded Decisions JSON");
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (confirm("Clear all saved selections and notes?")) {
+    state = { choices: {}, notes: {} };
+    saveState();
+    renderCards();
+    showToast("Cleared saved selections");
+  }
+});
+
+renderCards();
+renderInventory();
+</script>
+</body>
+</html>

@@ -1,0 +1,2275 @@
+{
+  "campaignId": "20261206-gaia-pr-reconciliation",
+  "capturedAtUtc": "2026-12-06T15:41:40Z",
+  "g0Tooling": {
+    "skill_heaven_plugin": {
+      "name": "skill-heaven",
+      "version": "0.1.3",
+      "source": "https://gaia-research.github.io/gaia-skill-heaven/install-agent-plugin.sh",
+      "upstream_repo": "https://github.com/gaia-research/gaia-skill-heaven",
+      "upstream_main_sha": "d008b67",
+      "installed_path": "~/.gemini/config/plugins/skill-heaven",
+      "staged_path": "~/.local/share/gaia-skill-heaven-agent-plugin/marketplace/plugins/skill-heaven",
+      "validation": "agy plugin validate passed (skills 5, mcpServers 1, 1 informational warning on legacy commands dir)",
+      "mcp_server": "skill-heaven_skill-summon",
+      "mcp_tools": [
+        "summon",
+        "campaign"
+      ],
+      "invocation_receipts": [
+        "<local-scratch>/g0-skill-heaven-summon-probe.jsonl",
+        "<local-scratch>/g0-skill-ultra-probe.jsonl",
+        "<local-scratch>/g0-skill-ultra-cmd-probe.jsonl"
+      ]
+    },
+    "theo_tstack": {
+      "source": "https://github.com/t3dotgg/tstack",
+      "commit_sha": "1a1d7b076a633d31a33b2f3b984b7f9a9351246d",
+      "local_clone": "~/.local/share/tstack",
+      "installed_path": "~/.gemini/config/skills",
+      "skills": [
+        "babysit-pr",
+        "catch-up",
+        "council",
+        "file-pr",
+        "full-send",
+        "full-stop",
+        "leaving-pr-comments",
+        "modernize",
+        "sol-loop",
+        "takeover"
+      ],
+      "pr_wait_bin": "~/.gemini/config/skills/babysit-pr/scripts/pr-wait",
+      "invocation_receipts": [
+        "<local-scratch>/g0-skill-heaven-summon-probe.jsonl",
+        "<local-scratch>/g0-skill-ultra-probe.jsonl"
+      ]
+    },
+    "pi_reviewer": {
+      "pi_version": "1.7.0",
+      "pi_reviewer_bin": "~/.local/bin/pi-reviewer",
+      "pi_reviewer_target": "~/.pi/agent/bin/pi-reviewer",
+      "agent_file": "~/.pi/agent/agents/reviewer.md",
+      "model": "openai-codex/gpt-6.1-terra:high",
+      "smoke_receipt": "<local-scratch>/g0-pi-reviewer-smoke.json"
+    }
+  },
+  "excludedFiveRulePrs": [
+    {
+      "repo": "gaia-security",
+      "number": 3
+    },
+    {
+      "repo": "gaia-skill-tree",
+      "number": 2669
+    },
+    {
+      "repo": "gaia-operator",
+      "number": 12
+    },
+    {
+      "repo": "gaia-research",
+      "number": 351
+    },
+    {
+      "repo": "agent-playbook",
+      "number": 9
+    },
+    {
+      "repo": "skill-cost",
+      "number": 17
+    },
+    {
+      "repo": "marketing-tasks",
+      "number": 321
+    }
+  ],
+  "pypi": {
+    "gaia_skill_tree": {
+      "package": "gaia-cli",
+      "latest_version": "10.0.0",
+      "recent_versions": [
+        "7.8.1",
+        "8.0.0",
+        "8.12.0",
+        "8.25.0",
+        "8.29.1",
+        "8.8.2",
+        "9.0.0",
+        "9.4.0",
+        "9.5.0",
+        "9.5.1"
+      ]
+    }
+  },
+  "repos": {
+    "skill-context-diet": {
+      "commits": [
+        {
+          "sha": "cdd0efd1bccc9be4aa87b74aeb71b993c1df0c83",
+          "date": "2026-12-06T10:46:40Z",
+          "message": "Add CI and disclose self-judged ablation sessions (#9)"
+        },
+        {
+          "sha": "5da176602d617b0cc31344ebb76b4d6e6c17677a",
+          "date": "2026-08-07T02:36:02Z",
+          "message": "docs: sharpen context-diet README boundaries and FAQ (#6)"
+        },
+        {
+          "sha": "03a4ec200040431a1272ed541274d92988bc5048",
+          "date": "2026-08-07T01:01:21Z",
+          "message": "Merge pull request #5 from gaia-research/feat/guided-context-ablation"
+        },
+        {
+          "sha": "b737911e5068a00d63ce7078860dfbc02b5bd6ce",
+          "date": "2026-08-07T01:00:54Z",
+          "message": "fix: harden ablation review gates"
+        },
+        {
+          "sha": "76f3f9acee6cf68b89c979585d2de811a8891ed2",
+          "date": "2026-08-07T00:52:27Z",
+          "message": "feat: extend guided ablation controls"
+        },
+        {
+          "sha": "8a095b26e026989b35d0b09b931a529caf7019f0",
+          "date": "2026-08-07T00:36:30Z",
+          "message": "feat: add reversible guided context ablation"
+        },
+        {
+          "sha": "c0ead9793bd3cb8ca53f21bd94f416bec9952112",
+          "date": "2026-07-22T15:34:09Z",
+          "message": "Merge pull request #3 from gaia-research/mbtiongson1-patch-1"
+        },
+        {
+          "sha": "e682ed02019bb335001550b48a0c8fd966b280a7",
+          "date": "2026-07-22T15:33:52Z",
+          "message": "Update README with CLAUDE.md character limit warning"
+        },
+        {
+          "sha": "af81b72d602015d44a6eab7cac35fb015fc564d2",
+          "date": "2026-07-10T19:51:46Z",
+          "message": "Merge pull request #1 from gaia-research/chore/add-faq-table"
+        },
+        {
+          "sha": "66d1f89d32ac92f57a6f2a9029f4945193c5a26f",
+          "date": "2026-07-10T19:20:55Z",
+          "message": "docs(readme): add FAQ table"
+        }
+      ],
+      "releases": []
+    },
+    "skill-cost": {
+      "commits": [
+        {
+          "sha": "4933530b6f39d1b1113981010444cd858cc84e55",
+          "date": "2026-11-18T13:09:19Z",
+          "message": "chore(prices): refresh from LiteLLM (4162 models)"
+        },
+        {
+          "sha": "a3b0ad8d2568c9212fcac5a70d20dcee50af10c0",
+          "date": "2026-11-17T13:33:41Z",
+          "message": "chore(prices): refresh from LiteLLM (4128 models)"
+        },
+        {
+          "sha": "82344f5b929b56570d0f9fc07a23dce1f5dd79a4",
+          "date": "2026-11-16T12:51:38Z",
+          "message": "chore(prices): refresh from LiteLLM (4073 models)"
+        },
+        {
+          "sha": "c17bd8f7ba60b65754110b13cf5b2fbb77718467",
+          "date": "2026-11-16T06:15:31Z",
+          "message": "chore(prices): refresh from LiteLLM (4073 models)"
+        },
+        {
+          "sha": "da4b43fdf4104dda8514277c68c703c574a4b038",
+          "date": "2026-11-16T06:15:21Z",
+          "message": "Merge pull request #14 from gaia-research/feat/agy-antigravity-parser"
+        },
+        {
+          "sha": "cd7a911a8fc81c6f49dffcfbc0104140accfdb7a",
+          "date": "2026-11-16T06:11:05Z",
+          "message": "fix(agy): keep model identity apart from the effort display label"
+        },
+        {
+          "sha": "254be0d7c1bf2c400ce2d2c0215441f5f1392fa9",
+          "date": "2026-11-16T06:09:32Z",
+          "message": "fix(agy): bracketed literal models, newest-copy dedupe, label partial cache savings"
+        },
+        {
+          "sha": "b5a086388452225673f73157ac933edef265ce4c",
+          "date": "2026-11-16T06:07:39Z",
+          "message": "fix(agy): resolve path aliases, dedupe conversations, strict effort labels, model-only repeats"
+        },
+        {
+          "sha": "80f03a177cbb926f40159515773876fd64aa5f57",
+          "date": "2026-11-15T23:39:17Z",
+          "message": "fix(agy): literal-key pricing, canonical explicit paths, partial step repeats"
+        },
+        {
+          "sha": "8b3888e257830a8f4093ae7e8513085f28460d41",
+          "date": "2026-11-15T23:37:09Z",
+          "message": "docs: document Antigravity (agy) support and caveats"
+        }
+      ],
+      "releases": []
+    },
+    "gaia-operator": {
+      "commits": [
+        {
+          "sha": "4bad4588010e258c3bd935f31f5d19ff7a0995c2",
+          "date": "2026-12-06T15:30:21Z",
+          "message": "fix: five-rule audit remediation: failed-run exit codes, preflight policy gate, test isolation (#11) (#12)"
+        },
+        {
+          "sha": "02c5e0f18baedd5aa555ec570b679d8d01eb901a",
+          "date": "2026-11-27T08:40:00Z",
+          "message": "fix(security): enforce capability boundary + hostile-input fixtures (#7) (#10)"
+        },
+        {
+          "sha": "06d90b606a423cd87845f06eed98b35747e632b0",
+          "date": "2026-11-27T08:39:23Z",
+          "message": "docs(security): add repository security contract (#8)"
+        },
+        {
+          "sha": "325bbfba4e3c885233f60b9c271dd474cd3150a9",
+          "date": "2026-09-12T09:08:18Z",
+          "message": "docs: add shared dogfooding feedback policy (#6)"
+        },
+        {
+          "sha": "161fb92455cddfbd22652270427ccb7f691f3def",
+          "date": "2026-08-09T15:20:49Z",
+          "message": "docs(x-post): add cua-driver compose/post runbook (#5)"
+        },
+        {
+          "sha": "c3d62a0e0c927a64e2f65347a20e894dee735ee2",
+          "date": "2026-07-05T21:31:18Z",
+          "message": "Merge pull request #3 from gaia-research/docs/hermes-marketing-workflow"
+        },
+        {
+          "sha": "19514ee243c2eeeffd9ce83429e3a2b397d976e5",
+          "date": "2026-07-05T21:31:06Z",
+          "message": "docs: add Hermes + Marketing Tasks workflow section"
+        },
+        {
+          "sha": "0e0a92c51e605200aa25b3b32ce13949c51d0d9a",
+          "date": "2026-07-05T21:29:14Z",
+          "message": "Merge pull request #1 from gaia-research/feature/mobile-handoff"
+        },
+        {
+          "sha": "8f5788ef14178d2b63b7170111eaa9e2bd5f45a8",
+          "date": "2026-07-05T21:28:56Z",
+          "message": "Merge branch 'main' into feature/mobile-handoff"
+        },
+        {
+          "sha": "902b84ac191c48979316749eea365cbb6ceeb626",
+          "date": "2026-07-05T21:28:44Z",
+          "message": "Merge pull request #2 from gaia-research/chore/queue-cli-validation"
+        }
+      ],
+      "releases": []
+    },
+    "gaia-research": {
+      "commits": [
+        {
+          "sha": "83b6d56be2183e4da568b3c04f9e7a7368761262",
+          "date": "2026-12-03T17:56:39Z",
+          "message": "Merge pull request #336 from gaia-research/feat/ws6-ultra-u3-oracle-lexicon"
+        },
+        {
+          "sha": "3f2d7426f1794dbc2dee0a59ff57034d450bacc1",
+          "date": "2026-12-03T16:27:37Z",
+          "message": "feat(oracle,lexicon): N14 after #126 closed: lift the controller note, add direction"
+        },
+        {
+          "sha": "6c08f5690f639d0bf4fcea2c2328ee144691cd18",
+          "date": "2026-12-01T06:02:53Z",
+          "message": "Merge pull request #348 from gaia-research/research/arbor-pair-independent-20261129"
+        },
+        {
+          "sha": "fe129e5a18e32b8b8fa90b3969f2a7233fe72a71",
+          "date": "2026-12-01T06:02:34Z",
+          "message": "Merge pull request #346 from gaia-research/research/arbor-pair-bench-sol-loop-x-auto-office-20261129"
+        },
+        {
+          "sha": "dc272811923ed22316168c625455a44891f5d52c",
+          "date": "2026-12-01T05:50:43Z",
+          "message": "research(arbor): final Arbor digests after pre-merge review"
+        },
+        {
+          "sha": "cdafbbc72b8faeffa72fd6c4ed66fcd4a87b299b",
+          "date": "2026-12-01T05:45:36Z",
+          "message": "research(arbor): pre-merge review fixes - amendment 5 (deviations), reproducible paired interval, committed operator log and trial evidence, errata, corrected observation drafts"
+        },
+        {
+          "sha": "985495ccb13645c8d1388681bc64dffc35384bf4",
+          "date": "2026-12-01T04:42:12Z",
+          "message": "research(arbor): record founder ruling, correct observation timestamps to UTC, point to the Arbor posting"
+        },
+        {
+          "sha": "a8b4891c0df69c8e2095f975a0aa907a12f57db6",
+          "date": "2026-12-01T04:12:01Z",
+          "message": "research(arbor): report, comparison with prior rounds, staged Arbor observation drafts, handoff"
+        },
+        {
+          "sha": "2168139b8d0171af9cf5bc90eeadb3376a4d6fa2",
+          "date": "2026-12-01T04:08:13Z",
+          "message": "research(arbor): correct waiver count in frozen conclusions (count re-derived from gate logs, before prior work was read)"
+        },
+        {
+          "sha": "007973da75254399b349ab2304543c20d309766e",
+          "date": "2026-12-01T04:07:57Z",
+          "message": "research(arbor): r6 paired composition arm and frozen conclusions"
+        }
+      ],
+      "releases": []
+    },
+    "agent-playbook": {
+      "commits": [
+        {
+          "sha": "e0ff86a9c67920181dae4cca214801619bc7a70c",
+          "date": "2026-12-06T15:30:15Z",
+          "message": "docs: clarify independent review, validation method, and fix guards (#9)"
+        },
+        {
+          "sha": "f05b636dd56b718df22fc07945bef12c9013340b",
+          "date": "2026-11-29T20:56:03Z",
+          "message": "Merge pull request #7 from gaia-research/docs/agy-native-swarm-policy-2026-11-30"
+        },
+        {
+          "sha": "c6488e20f35191a308b13cf2e7fcabdf9b95591e",
+          "date": "2026-11-29T20:51:17Z",
+          "message": "docs: clarify AGY swarm supports any authorized model-picker agent"
+        },
+        {
+          "sha": "fe844517c91c4ab9d3600561463796a8d9d1587d",
+          "date": "2026-11-29T20:51:14Z",
+          "message": "docs: clarify AGY swarm supports any authorized model-picker agent"
+        },
+        {
+          "sha": "c1263ce0ac91c10cf04c16b93f98473f81ce0648",
+          "date": "2026-11-29T20:51:12Z",
+          "message": "docs: clarify AGY swarm supports any authorized model-picker agent"
+        },
+        {
+          "sha": "29c1d12eef6b69a4f815b5a1d742e62000deff54",
+          "date": "2026-11-29T20:51:10Z",
+          "message": "docs: clarify AGY swarm supports any authorized model-picker agent"
+        },
+        {
+          "sha": "dd744cb814418cd91fb8898626826621eefb2c02",
+          "date": "2026-11-29T20:51:07Z",
+          "message": "docs: clarify AGY swarm supports any authorized model-picker agent"
+        },
+        {
+          "sha": "c90d611c8f00dde76399713198e71ee0467a604c",
+          "date": "2026-11-29T20:50:30Z",
+          "message": "docs: add AGY native swarm guidance and handoff"
+        },
+        {
+          "sha": "576230951b0d50a563154919a94c5235adfd922b",
+          "date": "2026-11-29T20:50:27Z",
+          "message": "docs: add AGY native swarm guidance and handoff"
+        },
+        {
+          "sha": "f04ab84c84fc12ead8444aec569c5f7cc613e4a3",
+          "date": "2026-11-29T20:50:25Z",
+          "message": "docs: establish authorized AGY swarm routing in README.md"
+        }
+      ],
+      "releases": []
+    },
+    "gaia-skill-heaven": {
+      "commits": [
+        {
+          "sha": "d008b6736ba98494e58c3822f5dc3f750b8d15da",
+          "date": "2026-12-06T10:46:28Z",
+          "message": "fix(site,docs): say the bundled MCP exposes summon and campaign, and pin it in site-truth (#313)"
+        },
+        {
+          "sha": "2d8530f3662fb515ee633a4d59ae4e23e95ccbad",
+          "date": "2026-12-01T03:24:00Z",
+          "message": "Skill Ultra Phase C: alternatives, grilling, direction shown, review items (#126) (#304)"
+        },
+        {
+          "sha": "58a74576b7657216b9b8fb768c07b8528200a31f",
+          "date": "2026-11-29T20:50:52Z",
+          "message": "docs(ultra-126): reshape plan, skill-first campaign controller (D-081 to D-083) (#298)"
+        },
+        {
+          "sha": "4bcb144dc6bfedef6ea4036de2f9779540104070",
+          "date": "2026-11-28T13:26:30Z",
+          "message": "docs(ultra-126): D-078 record the #256 merge; proof runbook builds from main (#295)"
+        },
+        {
+          "sha": "cdb91b2e49e186b122601ec361078b00dae9bd28",
+          "date": "2026-11-28T13:25:53Z",
+          "message": "feat(campaign): native work units when reconnaissance finds no skill (#126, U11, D-079) (#297)"
+        },
+        {
+          "sha": "39b6489c8778e1ea935dd0573f497d39f458719c",
+          "date": "2026-11-27T03:59:13Z",
+          "message": "feat(plugin): CI gate rejecting secrets and unsupported MCP declarations (#40) (#294)"
+        },
+        {
+          "sha": "8446803502bab7e44e46627ba27bb98b0fac89ea",
+          "date": "2026-11-24T04:25:07Z",
+          "message": "Skill Ultra campaign control \u2014 integration (#126) (#256)"
+        },
+        {
+          "sha": "cc8888d50e682748a8be9414d8fb553d9d2786d6",
+          "date": "2026-11-22T21:04:19Z",
+          "message": "docs: authorize GPT Image 2.6 and Nano Banana Pro via AGY (#285)"
+        },
+        {
+          "sha": "0ae085b0b59d7ea5116cbd157000db733d00bdbc",
+          "date": "2026-11-22T21:00:34Z",
+          "message": "fix(windows): use ZipFile.ExtractToDirectory for PowerShell 5.1 compat (#286)"
+        },
+        {
+          "sha": "13ddcf2c3a93670602d401f2e6ef882b5b2e8a90",
+          "date": "2026-11-18T10:25:39Z",
+          "message": "fix(site): Safari compositing for Lucy Zero, Hell and Ultra (#267) (#270)"
+        }
+      ],
+      "releases": []
+    },
+    "gaia-skill-tree": {
+      "commits": [
+        {
+          "sha": "0e3320886ffd415de3abbc5340a34ca96dbc2d10",
+          "date": "2026-12-02T23:39:12Z",
+          "message": "docs(closeout): Phase D record, v10.0.0 release and final cost (EPIC #2527, PR #2667) [skip-gen]"
+        },
+        {
+          "sha": "d68b5e04d5c195fe299cce73494674897bf102e5",
+          "date": "2026-12-02T23:36:28Z",
+          "message": "docs(closeout): record Phase D, merge, v10.0.0 release and final cost (EPIC #2527)"
+        },
+        {
+          "sha": "7061a8db3a93f6ce8ab15b0dd829eb46cdacf5df",
+          "date": "2026-12-02T23:23:27Z",
+          "message": "Merge pull request #2666 from gaia-research/chore/auto-release-v10.0.1"
+        },
+        {
+          "sha": "db4b476f395505bd4507c69a3eed0f6c8b1c9eb3",
+          "date": "2026-12-02T22:57:46Z",
+          "message": "chore(auto): release v10.0.1 [skip-gen]"
+        },
+        {
+          "sha": "f8cab4a33fb4e466b5a6ff09402dafbed2041053",
+          "date": "2026-12-02T22:54:22Z",
+          "message": "Merge pull request #2665 from gaia-research/claude/def3-jev-switch"
+        },
+        {
+          "sha": "197056579043d4f6b0ccfa9d3284c6cb47230d6f",
+          "date": "2026-12-02T21:55:03Z",
+          "message": "Merge main (v10.0.0) into DEF-3 Jev switch"
+        },
+        {
+          "sha": "b2dffb8d78422976c20acb9937ed4cd1212c1a0d",
+          "date": "2026-12-02T21:31:29Z",
+          "message": "Merge pull request #2664 from gaia-research/chore/auto-release-v10.0.0"
+        },
+        {
+          "sha": "7f0992cddb1b370ca061cb9dd91c6bbee221a1fa",
+          "date": "2026-12-02T20:44:23Z",
+          "message": "chore(auto): release v10.0.0 [skip-gen]"
+        },
+        {
+          "sha": "0f9042949ec0b741037723f9ae2d5a1d4aff415c",
+          "date": "2026-12-02T20:40:52Z",
+          "message": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+        },
+        {
+          "sha": "abe32503d09a1d5b274e91ae7628478b542eabb4",
+          "date": "2026-12-02T19:58:32Z",
+          "message": "Merge pull request #2663 from gaia-research/infra/rename-test-anyof"
+        }
+      ],
+      "releases": [
+        {
+          "tag_name": "v10.0.1",
+          "name": "v10.0.1 (canary)",
+          "prerelease": true,
+          "draft": false,
+          "published_at": "2026-12-02T23:30:53Z"
+        },
+        {
+          "tag_name": "v10.0.0",
+          "name": "v10.0.0 (production)",
+          "prerelease": false,
+          "draft": false,
+          "published_at": "2026-12-02T21:37:16Z"
+        },
+        {
+          "tag_name": "v9.5.1",
+          "name": "v9.5.1 (canary)",
+          "prerelease": true,
+          "draft": false,
+          "published_at": "2026-11-24T05:14:35Z"
+        },
+        {
+          "tag_name": "v9.5.0",
+          "name": "v9.5.0",
+          "prerelease": false,
+          "draft": false,
+          "published_at": "2026-11-14T08:57:35Z"
+        },
+        {
+          "tag_name": "v9.4.0",
+          "name": "v9.4.0",
+          "prerelease": false,
+          "draft": false,
+          "published_at": "2026-11-10T22:19:11Z"
+        }
+      ]
+    },
+    "marketing-tasks": {
+      "commits": [
+        {
+          "sha": "344539a67801b52769c360e416e8b0e812fe2d78",
+          "date": "2026-12-04T11:37:09Z",
+          "message": "docs(marketing): reconcile the LinkedIn-only Returned \u2260 Read closeout (#319)"
+        },
+        {
+          "sha": "8493cf933b8618c57a9fbb3a95ffb07aaac8dd8a",
+          "date": "2026-12-03T04:28:06Z",
+          "message": "docs(marketing): add Hydrogen X handoff and reconcile queue receipts (#318)"
+        },
+        {
+          "sha": "47a346322cd56a45b968b53ae829bb72d517b07b",
+          "date": "2026-11-29T21:14:13Z",
+          "message": "feat(marketing): publish MARKETING-2026-115..118 Right to Ship campaign and reconcile 111-114 receipts (#316)"
+        },
+        {
+          "sha": "844a57ab5a2ad19d4d16c1c4e35c8e1cb4c0dc09",
+          "date": "2026-11-07T17:22:30Z",
+          "message": "feat(linkedin): publish MARKETING-2026-107 to Gaia Skill Tree showcase with founder repost"
+        },
+        {
+          "sha": "ebffe4c585b500e30c063f326e4236b60a18dd88",
+          "date": "2026-11-07T16:32:37Z",
+          "message": "feat(campaign): publish MARKETING-2026-107 \u2014 SOUL > CONTENT: The Skill Author (Closes #296) (#297)"
+        },
+        {
+          "sha": "19b1495aeba94f061a0ba694827241e602fb344f",
+          "date": "2026-11-06T22:49:51Z",
+          "message": "docs: record ungated campaign runtime blocker (#294)"
+        },
+        {
+          "sha": "ae22d1da6188c744e85e253c3670bb731937563a",
+          "date": "2026-11-06T22:45:34Z",
+          "message": "chore(auto): disable operator review gates per directive"
+        },
+        {
+          "sha": "2e666e6d9c59840b7d17eb35374eb5a00cb78f14",
+          "date": "2026-11-05T07:45:42Z",
+          "message": "feat(skills): update image generation standard and configs to gpt-image-2.6 (#290)"
+        },
+        {
+          "sha": "0a0a0df14d4f7f803760dc9703182cc4bc1fd8fd",
+          "date": "2026-11-04T23:06:04Z",
+          "message": "feat(social): publish approved Gaia Research post on role intelligence & capability floors (MARKETING-2026-106) (#289)"
+        },
+        {
+          "sha": "c7f1347f9ae5eced6c6eafec7df34258db0914b3",
+          "date": "2026-11-04T21:37:26Z",
+          "message": "feat(queue): intake Gaia Research post for agent role intelligence & capability floors (MARKETING-2026-106) (#288)"
+        }
+      ],
+      "releases": []
+    }
+  },
+  "novemberHistorical": [
+    {
+      "number": 2556,
+      "title": "November 2026 closeout \u2014 Phase II: November Meta reappraisal (meta aggregate)",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2556",
+      "state": "MERGED",
+      "mergedAt": "2026-12-02T20:40:53Z",
+      "closedAt": "2026-12-02T20:40:53Z",
+      "baseRefName": "main",
+      "mergeCommit": "0f9042949ec0b741037723f9ae2d5a1d4aff415c",
+      "bodySnippet": "## What this PR is\n\nThis is the aggregate pull request for the November 2026 closeout, umbrella issue #2527. It merges the integration branch `dev/november-2026-meta` into `main`. November is a monthly closeout inside Yggdrasil IV (the trust governance ratified on 2026-10-25), not a new meta generation. The branch collects the November Meta reappraisal (a review of every registry record against the current rules), the support-skill and Origin rule changes, id renames, Steward maintenance work, CLI changes, and the campaign records. CI runs against the branch as a whole here.\n\nThe founder approved the design gate and pre-stamped this merge on 2026-12-02 (\"Approved the design gate. Founder gate merge also pre-stamped (once you finish). Finish strong. Continue end to end.\"). The conditions of that pre-stamp are checked against the exact head in the readiness packet. The release is 10.0.0, a major bump from 9.5.1, as ruled by the founder on 2026-11-28. The `CHANGELOG.md` entry for 10.0.0 lists what breaks for consumers of the public registry data and URLs, what is new, and what was corrected.\n\n## State at the final head\n\n| Item | Value |\n|---|---|\n| Head | `abe32503d09a1d5b274e91ae7628478b542eabb4` |\n| Base | `main` at `5e5aad73e` |\n| Size | 633 commits ahead and 0 behind, so the merge is a true merge commit; 936 files changed, +188,486 / -49,589 |\n| Checks | 24 passing, 3 skipped by design (Apex gate check, Quick checks for small PRs, route-bot-proposal), none failing; merge sta"
+    },
+    {
+      "number": 2629,
+      "title": "docs(closeout): dispositions ledger for DEF-1..6 and HOLD-001..086",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2629",
+      "state": "MERGED",
+      "mergedAt": "2026-12-02T09:22:35Z",
+      "closedAt": "2026-12-02T09:22:35Z",
+      "baseRefName": "dev/november-2026-meta",
+      "mergeCommit": "75a0b5194d76fb16cfbabd2cb6d7140d67113e58",
+      "bodySnippet": "## What this is\n\nThis is step 5 of the November closeout plan (CAMPAIGN.md, RESUME HERE): the dispositions ledger for every founder-ruled item. The PR is docs-only and touches nothing outside `founder/reports/november-closeout-2026-11/`.\n\n- `meta/founder-decisions-2026-11-30-dispositions.json` has one entry each for DEF-1..6 and HOLD-001..086. Each entry carries:\n  - the founder ruling, cut verbatim from the recorded files: `FOUNDER_DECISIONS_2026-11-30.md`, the `founder-choices-*.json` files, and the verbatim CAMPAIGN.md sections;\n  - its disposition, with the merge PR, merge SHA and UTC merge time on `dev/november-2026-meta`;\n  - the state observed at the tip.\n- `meta/dossiers/` holds the Phase II research dossiers (Pi handoff, `p2-meta-*`) and the 1 December founder packet pages. These were in a local archive and not in the repo. Upstream verbatim copies (READMEs, third-party SKILL.md files) were left out.\n- `meta/tools/build-dispositions.py` regenerates the JSON from local git and the record. It calls no GitHub API.\n- `README.md`: the layout table now matches the real folders, a Phase II disposition summary is added, and FD-N1..4 are marked as answered on 2026-11-26.\n\n## How it was traced\n\n- Every PR/SHA is a first-parent merge commit that is an ancestor of the integration tip (`c7fe7630c` at the latest regeneration) and names its PR in the subject. The script fails if either check does not hold.\n- #2558 landed on `main` and reached the integration branch through `d97750c"
+    },
+    {
+      "number": 2667,
+      "title": "docs(closeout): Phase D record, v10.0.0 release and final cost (EPIC #2527)",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2667",
+      "state": "MERGED",
+      "mergedAt": "2026-12-02T23:39:13Z",
+      "closedAt": "2026-12-02T23:39:13Z",
+      "baseRefName": "main",
+      "mergeCommit": "0e3320886ffd415de3abbc5340a34ca96dbc2d10",
+      "bodySnippet": "Phase D records for the November 2026 closeout (EPIC #2527), after #2556 merged and 10.0.0 was released.\n\n- `founder/handovers/archive/EPIC2527_CLOSEOUT_2026-12-02.md`: status banner changed to CLOSEOUT COMPLETE; new section \"Phase D: merge, release and production\" (the final head and CI, the merge, release PR #2664, tag, GitHub Release, the PyPI wheel snapshot, lockstep, production checks, DEF-3 via #2665 and v10.0.1, issue dispositions); open question 3 and the token-spend paragraph updated.\n- `founder/reports/november-closeout-2026-11/cost/COST-REPORT.md` section 8, plus the `founder/handovers/archive/COST.md` rows, from the cost build rerun with `--merge-at 2026-12-02T20:40:53Z` (snapshot 23:32:19Z). Campaign-core is 1,100.72 USD public-rate equivalent, or 1,111.77 with the tech-debt lane lead; this is not a bill. The self-check note is disclosed.\n- `founder/handovers/2026-11-november-closeout/CAMPAIGN.md`: the founder's 2026-12-03 merge directive verbatim, and the Phase D summary.\n- `founder/MEMORY.md`: final state snapshot, including the hazards learned in Phase D.\n\nThese are records only, with no generated artifacts. The merge subject carries `[skip-gen]`, so these record edits cut no release. PR guards pass.\n\nRefs #2527\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_018A6ag4epxarPbGcxNFZ19b\n"
+    },
+    {
+      "number": 2587,
+      "title": "Jev: single on/off switch with fallback; drop the monthly dollar envelope (DEF-3, #2527)",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2587",
+      "state": "CLOSED",
+      "mergedAt": null,
+      "closedAt": "2026-12-02T22:24:03Z",
+      "baseRefName": "main",
+      "mergeCommit": null,
+      "bodySnippet": "Draft, held for the learnings phase of the November 2026 closeout (#2527). Do not merge before then.\n\n## Founder ruling (DEF-3, 2026-11-30, verbatim)\n\n> Allow with a switch to remove / fallback to normal route. Jev is incredibly cheap, i haven't reached the token limit. Also its not 5 dollars per month anymore. Remove that--just \"use jev or dont\". I care more about the answers.\n\n## What changes\n\nLive Jev advice, including for upstream decisions (`scripts/jev_advisory.py --mode upstream`), is controlled by one on/off switch per surface. Nothing else turns it off except Jev being unavailable or failing, and then the existing normal route runs unchanged.\n\n| Surface | On (use Jev) | Off (normal route, default) |\n|---|---|---|\n| Advisory runner, all six modes incl. `upstream` | `--live` | omit `--live` |\n| `gaia dev assess` | `--jev live` | `--jev off` (or `offline`: cached answers only) |\n| CI scheduled runs | repo variable `GAIA_JEV_ENABLED=true` | unset |\n| CI manual run | `live: true` input | `live: false` |\n\nOff stays the default, so live advice remains opt-in (CLAUDE.md: \"live advice is opt-in\").\n\n### Removed: the monthly dollar envelope\n- `JevClient(monthlyLimitUsd=...)`, `DEFAULT_MONTHLY_LIMIT_USD` (0.50), `MAX_MONTHLY_LIMIT_USD` (5.00) and the `budget_exceeded` fallback.\n- The required `--init-budget` step. A live call now creates the current month's usage-ledger entry itself, so `budget_uninitialized` no longer exists. `--init-budget` stays as an optional pre-create.\n- `"
+    },
+    {
+      "number": 2665,
+      "title": "Jev: single on/off switch with fallback; drop the monthly dollar envelope (DEF-3, #2527)",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2665",
+      "state": "MERGED",
+      "mergedAt": "2026-12-02T22:54:23Z",
+      "closedAt": "2026-12-02T22:54:23Z",
+      "baseRefName": "main",
+      "mergeCommit": "f8cab4a33fb4e466b5a6ff09402dafbed2041053",
+      "bodySnippet": "Lands DEF-3 for the November 2026 closeout (#2527), after the v10.0.0 release. This carries the four commits of draft #2587 unchanged, merged with `main` at v10.0.0 (`b2dffb8d7`), on an unrestricted `claude/` branch so the branch-scope check passes without `skip-scope-check`. #2587 is closed as superseded.\n\nFounder decision (campaign record, DEF-3 row): \"#2587 lands as is (learnings phase); the founder sets the repo variable `GAIA_JEV_ENABLED=true`\". The shared reviewer passed #2587 in round 2.\n\nWhat the merge adds beyond #2587:\n- Conflict in `gaia-meta-sweep/SKILL.md` (both mirrors): keeps main's Champion retirement and this branch's \"call-ceiling\" wording.\n- `CLAUDE.md`: live Jev advice is \"call-bounded\", not \"budget-bounded\" (the item #2587 left for the founder; a one-word factual correction that matches this change).\n\nLocal gates on the merged tree: security dispositions (39 rows), skill mirror, workflow hygiene, skill validation and the Ruff ratchet pass. Jev, advisory, CI budget and curation assessment suites pass. 8 steward custody-ledger tests fail locally on pristine `main` too (machine state); CI is the authority.\n\nThe repository variable `GAIA_JEV_ENABLED` is not set by this PR; that stays a founder action.\n\n---\n\nOriginal #2587 description:\n\n## Founder ruling (DEF-3, 2026-11-30, verbatim)\n\n> Allow with a switch to remove / fallback to normal route. Jev is incredibly cheap, i haven't reached the token limit. Also its not 5 dollars per month anymore. Remove that--jus"
+    },
+    {
+      "number": 2666,
+      "title": "chore(auto): release v10.0.1 [skip-gen]",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2666",
+      "state": "MERGED",
+      "mergedAt": "2026-12-02T23:23:29Z",
+      "closedAt": "2026-12-02T23:23:29Z",
+      "baseRefName": "main",
+      "mergeCommit": "7061a8db3a93f6ce8ab15b0dd829eb46cdacf5df",
+      "bodySnippet": "Automated version and generated-artifact proposal for v10.0.1. This PR must pass the required main status checks before merge. Release tags and publication are created only after merge."
+    },
+    {
+      "number": 2586,
+      "title": "infra(upstream): change sensor and trace ledger (DEF-2, #2527)",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2586",
+      "state": "CLOSED",
+      "mergedAt": null,
+      "closedAt": "2026-12-01T04:20:42Z",
+      "baseRefName": "main",
+      "mergeCommit": null,
+      "bodySnippet": "## Summary\n\nDEF-2 of the November 2026 closeout (umbrella #2527). Landing ruling (founder, verbatim): \"land. Reviewer will decide if this is nowhere near terms of service of Github. If it is near, drop.\"\n\nThis is a **learnings-phase PR. It is held until the November closeout lands.** Nothing here may merge before then, and the shared reviewer decides on GitHub-terms distance first: if the reviewer finds the sensor near the GitHub terms of service, the PR is dropped, not amended into compliance by the author.\n\nWhat the branch adds (F9, `docs/agents/upstream-watcher.md`):\n- A read-only **trace ledger** (`scripts/upstream_watcher/trace*.py`) that classifies every named skill's upstream link (classes C0-C14: rename, move, transfer, removal, new component, ref missing, repo unreachable, and so on) and emits a ledger, an auto-propose plan (only `update-named --github-link` argv lists) and a closeout packet.\n- A **dispatch-only** workflow `.github/workflows/upstream-trace.yml` (no schedule; the weekly cron is commented out pending a founder decision).\n- A one-argument extension to `scripts/lib/github_api.py` (`allow_list`) so strict GETs accept JSON arrays.\n- A pre-step line in the monthly closeout skill (both mirrored trees).\n\nIt writes nothing to GitHub or the registry: no issues, no PR, no registry change. Retries count against the hard request limit (since 6f95a5f32).\n\nBranch state: `infra/upstream-change-sensor` at `0ecf190f1`, 7 commits, already contains `origin/main` (`cdc9c3"
+    },
+    {
+      "number": 2611,
+      "title": "fix(install): commit-pinned links.github fail to install (git clone -b <sha>)",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2611",
+      "state": "CLOSED",
+      "mergedAt": null,
+      "closedAt": "2026-12-02T16:07:17Z",
+      "baseRefName": "main",
+      "mergeCommit": null,
+      "bodySnippet": "## Problem\n\n`gaia skills install` fails for every named skill whose `links.github` is pinned to a commit (`.../blob/<40-hex>/.../SKILL.md`). The installer runs `git clone --single-branch --depth 1 -b <ref>`, and `-b` accepts only branch and tag names. On `main`, 54 named records are commit-pinned (heygen-com 19, emilkowalski 12, t3dotgg 10, garrytan 4, and others), so all of them are uninstallable today. Found by the support-skill build (#2609), confirmed on `origin/main`.\n\n## Fix\n\n- `isCommitPin(ref)`: a full 40-hex lowercase ref is a commit pin.\n- A pinned link shallow-fetches exactly that commit (`git init` \u2192 `fetch --depth 1 origin <sha>` \u2192 detached checkout) into its own cache folder `<owner>/<repo>@<sha12>`. A pin never moves, so that folder is never pulled.\n- Branch-linked skills keep the existing `<owner>/<repo>` checkout and `git pull`, unchanged.\n\nThe separate folder matters: `garrytan/gbrain` (4 pinned, 66 branch links) and `heygen-com/hyperframes` (19 pinned, 1 branch) mix both styles. Sharing one checkout (the approach in #2609) would leave it detached after a pinned install, and the next branch-linked `git pull` would fail. #2609 will be aligned to this design.\n\n## Tests\n\n`tests/test_install_commit_pinned.py`, against a real local git repository:\n- a pinned skill installs the file as it was at the pinned commit, into `repo@<sha12>`;\n- pinned \u2192 branch-linked \u2192 upstream commit \u2192 branch-linked again \u2192 pinned again, all from one repository: the branch checkout stays"
+    },
+    {
+      "number": 2609,
+      "title": "cli(support): gaia dev support migrate|add|rm|list, rm cascade, installer fixes (HOLD-047)",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2609",
+      "state": "MERGED",
+      "mergedAt": "2026-12-02T03:03:30Z",
+      "closedAt": "2026-12-02T03:03:30Z",
+      "baseRefName": "schema/dec01-support-former-id",
+      "mergeCommit": "248bdd6668198b3671d0bb90099f0867945c8e6f",
+      "bodySnippet": "## What\n\nFounder ruling 2026-12-01, HOLD-047 option A: support skills hold no rank and must name a registered skill they support, otherwise they are removed. This PR adds the writer for `registry/support/components.json` (October installer model) and the installer fixes the path needs now that it goes live. Plan steps 2 and 3 of `support-unranked-plan.md`. **No registry data changes** in this PR; the real migration is step 4 (`review/meta/`).\n\nStacked on #2603 (`formerNamedId` schema field). The base retargets to `dev/november-2026-meta` when #2603 merges.\n\n### CLI\n- `gaia dev support migrate <named_id> --supports a,b [--pin URL] --reason \u2026` (atomic). Pre-flight refuses:\n  - empty `--supports`\n  - an unregistered, self, frozen or already-support target\n  - a frozen or suite-capstone record, or a record other pieces support\n  - a pin that is not `blob/<40-hex>/<dir>/SKILL.md`\n  - no licence at the repo root\n  - a hash that differs from `--expect-skill-sha256` / `--expect-license-sha256`\n  - an unrecognised licence without `--license`\n  - a duplicate piece id\n\n  It fetches the one pinned commit shallowly and runs the installer's own verification on the would-be entry. It then writes the manifest entry (with `formerNamedId`) and a migration record at `registry/support/migrations/<contributor>/<slug>.json` (final frontmatter, body, last rank/TM/grade, commit). It removes the record through the existing `gaia dev rm` path (suite refs stripped, parent suites logged) and logs a `not"
+    },
+    {
+      "number": 2565,
+      "title": "feat(arbor): propose Sol Loop x Auto Office pair drafts (edge declaration + 2 observations)",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2565",
+      "state": "CLOSED",
+      "mergedAt": null,
+      "closedAt": "2026-12-01T06:16:12Z",
+      "baseRefName": "main",
+      "mergeCommit": null,
+      "bodySnippet": "## What\n\nReviewable **drafts** for the first Arbor skill-pair: `hikari9/auto-office` \u2194 `t3dotgg/sol-loop`, in the existing edge contracts. Evidence and harness: [gaia-research#346](https://github.com/gaia-research/gaia-research/pull/346). Issue: #2564.\n\n- `edge-declaration.json` (`gaia.arbor-edge-declaration/v1`, claims `conflicts` and `duplicates`): `gaia dev arbor check` passed.\n- Two `gaia.arbor-edge-observation/v1` receipts (Office default vs Sol as reviewer; Office alone vs Office then Sol Loop): passed against a throwaway store containing the declaration.\n- `HANDOFF.md`: evidence tiers, curator notes, two *proposed* interpretations as text, Skill Heaven implications, governance asks.\n\nLives in `evidence/` on a `review/meta/` branch. It touches no guarded path.\n\n## What it does not do\n\nNo import, no pin, no stamp, no interpretation, no canonical edit, no contract or schema change, no Hell-Heaven record. No new schema was needed.\n\n## Read before reviewing\n\n- Fixtures have no headroom (the no-skill placebo already fixes the seeded defects), so the receipts support at most `inconclusive`. Smoke evidence, N=1 per arm.\n- `t3dotgg/sol-loop` has no Arbor record yet; admitting the declaration is a Verifier action.\n- `hikari9/auto-office`'s registry pin is 1,065 commits behind the release measured; flagged, not refreshed.\n- The declaration is dated after the observations (hypotheses were pre-registered in the research repo); flagged for the curator, not backdated.\n- Auto Office i"
+    },
+    {
+      "number": 2589,
+      "title": "feat(arbor): Auto Office x Sol Loop pair findings (declaration, 2 observations, founder reading) + observed-relation labels",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2589",
+      "state": "MERGED",
+      "mergedAt": "2026-12-01T06:15:52Z",
+      "closedAt": "2026-12-01T06:15:52Z",
+      "baseRefName": "main",
+      "mergeCommit": "5e5aad73e097512f9d6279e528888b51d68bb727",
+      "bodySnippet": "## What\n\nPosts the Auto Office \u00d7 Sol Loop pair findings into Arbor and makes the site state them, on the founder's instruction of 2026-12-01. Research record: [gaia-research#348](https://github.com/gaia-research/gaia-research/pull/348) (independent round 3) and [#346](https://github.com/gaia-research/gaia-research/pull/346) (rounds 1 and 2). Refs #2564. Supersedes the declaration draft in #2565.\n\n| Record | Digest | Note |\n|---|---|---|\n| Edge declaration | `dc13f6b5\u202659e9` | The #2565 draft, content unchanged (same canonical digest): claims `duplicates` and `conflicts` |\n| Edge observation, exploratory fixture | `67b13b72\u2026cd3a` | Office alone 0.50 vs Office then Sol Loop 0.50, 3 trials each |\n| Edge observation, held-out fixture | `0597b8fe\u2026a308` | 0.75 vs 0.80 over 5 pairs; one pair gained one repair |\n| Edge interpretation (`duplicates` claim) | `c1ac3c98\u20262836` | Support `inconclusive`; authority: the founder's ruling, text prepared by an agent |\n\nThese are the first edge observations and the first edge interpretation in the store. Projection: 5 edges (was 3), `pairsEvaluated` 1 (was 0), first pin and runtime record for `t3dotgg/sol-loop`.\n\n## Frontend change (founder-gated)\n\nThe dossier and home page labelled every declared relation \"unmeasured\", which is false once an observed, interpreted edge exists. Every dossier relation card now states its evidence: one with observations reads \"inconclusive \u00b7 2 observations \u00b7 governed reading\" and links to its interpretation record; "
+    },
+    {
+      "number": 2657,
+      "title": "docs(closeout): founder ruling on #2645 frozen residual; merge message synced",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2657",
+      "state": "MERGED",
+      "mergedAt": "2026-12-02T17:18:51Z",
+      "closedAt": "2026-12-02T17:18:51Z",
+      "baseRefName": "dev/november-2026-meta",
+      "mergeCommit": "474bea65809432eb300ce6b7d870107bebc97e21",
+      "bodySnippet": "Records only:\n\n- `CAMPAIGN.md`: founder ruling 2026-12-03 on the #2645 frozen residual, verbatim.\n- `EPIC2527_CLOSEOUT_2026-12-02.md`: the recorded #2556 merge message now includes the tech-debt fixes, the 1\u2605 profile redaction and `Closes #2644` / `Closes #2646`. Classifier simulated on the full text: major, not skipped.\n\nRefs #2527\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_018A6ag4epxarPbGcxNFZ19b\n"
+    }
+  ],
+  "prs": [
+    {
+      "queueIndex": 1,
+      "targetDateLabel": "2026-09-14",
+      "repo": "skill-context-diet",
+      "number": 7,
+      "url": "https://github.com/gaia-research/skill-context-diet/pull/7",
+      "title": "feat: add rule-preserving any-size bakeoff",
+      "reconciliationTarget": "Rule-preserving, any-size context optimization",
+      "createdAt": "2026-09-14T16:38:31Z",
+      "author": "mbtiongson1",
+      "liveState": "MERGED",
+      "isDraft": false,
+      "baseRefName": "main",
+      "headRefName": "feat/context-diet-any-size",
+      "initialHeadSha": "fbd4cf53b0d80173834ba51786c2d257e4945358",
+      "finalHeadSha": "e32c2b757a7e54c26b3d4065f76bc24fda87f38d",
+      "mergeable": "UNKNOWN",
+      "mergeStateStatus": "UNKNOWN",
+      "reviewDecision": "",
+      "checksTotal": 0,
+      "failedChecks": [],
+      "filesCount": 6,
+      "initialDisposition": "PENDING_INVESTIGATION",
+      "finalDisposition": "SHIP",
+      "assignedAgent": "Hydrogen",
+      "skillsInvoked": [
+        "t3dotgg/tstack",
+        "t3dotgg/modernize",
+        "addy-osmani/code-review-and-quality"
+      ],
+      "modernizationSummary": "Rebased cleanly onto origin/main (cdd0efd); fixed deterministic code-point chars/originalChars, unique IDs, per-item fail-closed exactAudit, unrounded 1% gate, unmet-limit winner=null, and behavioral tests.",
+      "testsExecuted": "24/24 pytest (test_context_diet_ablation.py), node --check *.workflow.js, bash -n install.sh, hosted CI green via pr-wait",
+      "independentReviewReceipt": "scratch/reviews/skill-context-diet-pr7-v4.json (pi-reviewer clean)",
+      "mergeCommitSha": "530798d734df2e19b4dbbdb62258de67e699ca5b",
+      "releaseOrDeploymentEvidence": "Squash-merged to main; 2026-12-06",
+      "supersessionEvidence": null,
+      "founderDecisionId": null,
+      "remainingBlockers": [],
+      "followUpPrs": []
+    },
+    {
+      "queueIndex": 2,
+      "targetDateLabel": "2026-10-10",
+      "repo": "skill-cost",
+      "number": 8,
+      "url": "https://github.com/gaia-research/skill-cost/pull/8",
+      "title": "Add offline regression coverage for cost",
+      "reconciliationTarget": "External offline regression test contribution",
+      "createdAt": "2026-10-10T13:01:08Z",
+      "author": "1nfernet",
+      "liveState": "CLOSED",
+      "isDraft": true,
+      "baseRefName": "main",
+      "headRefName": "1nfer-fix-2f9253049ccd82d7b42ba19b",
+      "initialHeadSha": "89813cf98cf9a43b223a4cf921f999bb47befc94",
+      "finalHeadSha": "89813cf98cf9a43b223a4cf921f999bb47befc94",
+      "mergeable": "CONFLICTING",
+      "mergeStateStatus": "DIRTY",
+      "reviewDecision": "",
+      "checksTotal": 0,
+      "failedChecks": [],
+      "filesCount": 1,
+      "initialDisposition": "PENDING_INVESTIGATION",
+      "finalDisposition": "SUPERSEDED",
+      "assignedAgent": "Hydrogen",
+      "skillsInvoked": [
+        "t3dotgg/tstack",
+        "t3dotgg/modernize"
+      ],
+      "modernizationSummary": "Ported ParseSinceTests with @1nfernet attribution onto post-#15 main in follow-up PR #19 without force-pushing contributor fork branch; closed #8 cleanly.",
+      "testsExecuted": "173/173 python3 -m unittest discover -v; GitHub Actions Offline tests / test (3.14) SUCCESS on #19",
+      "independentReviewReceipt": "scratch/reviews/skill-cost-pr8-successor-v1.json (pi-reviewer clean on #19 @ 178c657)",
+      "mergeCommitSha": null,
+      "releaseOrDeploymentEvidence": null,
+      "supersessionEvidence": "Superseded by merged follow-up PR gaia-research/skill-cost#19 (merge SHA c15c6b1c42e25e18851b151e1f50e20d18d9b5a3)",
+      "founderDecisionId": null,
+      "remainingBlockers": [],
+      "followUpPrs": [
+        {
+          "repo": "skill-cost",
+          "number": 19,
+          "url": "https://github.com/gaia-research/skill-cost/pull/19",
+          "state": "MERGED",
+          "headSha": "178c65748dd6093762e9d8d2c663018453332e60",
+          "mergeCommitSha": "c15c6b1c42e25e18851b151e1f50e20d18d9b5a3"
+        }
+      ]
+    },
+    {
+      "queueIndex": 3,
+      "targetDateLabel": "2026-11-06",
+      "repo": "gaia-operator",
+      "number": 9,
+      "url": "https://github.com/gaia-research/gaia-operator/pull/9",
+      "title": "docs: define interactive marketing publishing boundary",
+      "reconciliationTarget": "Interactive marketing publishing authorization",
+      "createdAt": "2026-11-06T23:10:54Z",
+      "author": "mbtiongson1",
+      "liveState": "OPEN",
+      "isDraft": false,
+      "baseRefName": "main",
+      "headRefName": "fix/interactive-publishing-boundary",
+      "initialHeadSha": "261c28cf670ed6e9244ede6b123bd3333dd1fa13",
+      "finalHeadSha": "261c28cf670ed6e9244ede6b123bd3333dd1fa13",
+      "mergeable": "MERGEABLE",
+      "mergeStateStatus": "CLEAN",
+      "reviewDecision": "",
+      "checksTotal": 1,
+      "failedChecks": [],
+      "filesCount": 7,
+      "initialDisposition": "PENDING_INVESTIGATION",
+      "finalDisposition": "FOUNDER_DECISION",
+      "assignedAgent": "Hydrogen",
+      "skillsInvoked": [
+        "addy-osmani/security-and-hardening",
+        "garrytan/review"
+      ],
+      "modernizationSummary": null,
+      "testsExecuted": "Trial merge onto origin/main (4bad4588): 0 conflicts; 8/8 vitest files, 81/81 tests passing; tsc --noEmit exit 0; marketing-tasks/docs/autonomous-marketing.md verified present (21,124 B).",
+      "independentReviewReceipt": "scratch/reviews/gaia-operator-pr9-v1.json (pi-reviewer clean on trial merge)",
+      "mergeCommitSha": null,
+      "releaseOrDeploymentEvidence": null,
+      "supersessionEvidence": null,
+      "founderDecisionId": "FD-05",
+      "remainingBlockers": [
+        "Requires explicit founder/owner merge approval for safety-model interactive publishing boundary (external marketing-tasks contract controls to be verified before interactive use)"
+      ],
+      "followUpPrs": []
+    },
+    {
+      "queueIndex": 4,
+      "targetDateLabel": "2026-11-08",
+      "repo": "gaia-research",
+      "number": 326,
+      "url": "https://github.com/gaia-research/gaia-research/pull/326",
+      "title": "fix(ci): harden Cloudflare workflow resilience, add PR OpenNext verification, and isolate deployment",
+      "reconciliationTarget": "Cloudflare workflow durability",
+      "createdAt": "2026-11-08T00:02:34Z",
+      "author": "mbtiongson1",
+      "liveState": "OPEN",
+      "isDraft": false,
+      "baseRefName": "main",
+      "headRefName": "fix/cloudflare-workflow-durability",
+      "initialHeadSha": "62373215f577a8d42edb3a4c0dc36b6b1ce49747",
+      "finalHeadSha": "6237321",
+      "mergeable": "MERGEABLE",
+      "mergeStateStatus": "CLEAN",
+      "reviewDecision": "",
+      "checksTotal": 4,
+      "failedChecks": [],
+      "filesCount": 8,
+      "initialDisposition": "PENDING_INVESTIGATION",
+      "finalDisposition": "FOUNDER_DECISION",
+      "assignedAgent": "Neon/Hydrogen",
+      "skillsInvoked": [
+        "t3dotgg/modernize",
+        "addy-osmani/ci-cd-and-automation"
+      ],
+      "modernizationSummary": "Verified gh secret list lacks CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, cloudflare-workers-and-pages Git Integration remains active, and /api/version returns 404 on production; posted reconciliation status comment (#issuecomment-7460419464). (tsx devDep overlaps with #340).",
+      "testsExecuted": [],
+      "independentReviewReceipt": null,
+      "mergeCommitSha": null,
+      "releaseOrDeploymentEvidence": null,
+      "supersessionEvidence": null,
+      "founderDecisionId": "FD-01",
+      "remainingBlockers": [
+        "Founder authorization + Cloudflare secrets (CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID) and decision to switch deploy authority from Cloudflare Git Integration to GitHub Actions workflow"
+      ],
+      "followUpPrs": []
+    },
+    {
+      "queueIndex": 5,
+      "targetDateLabel": "2026-11-08",
+      "repo": "gaia-research",
+      "number": 329,
+      "url": "https://github.com/gaia-research/gaia-research/pull/329",
+      "title": "perf(guide): runtime memoization mitigation for Worker isolate load (#327)",
+      "reconciliationTarget": "Worker resource-limit mitigation",
+      "createdAt": "2026-11-08T00:38:11Z",
+      "author": "mbtiongson1",
+      "liveState": "CLOSED",
+      "isDraft": false,
+      "baseRefName": "main",
+      "headRefName": "fix/327-worker-resource-limits",
+      "initialHeadSha": "265f6c101ba5acba7490fb9c43301afe384235fc",
+      "finalHeadSha": "265f6c1",
+      "mergeable": "MERGEABLE",
+      "mergeStateStatus": "CLEAN",
+      "reviewDecision": "",
+      "checksTotal": 3,
+      "failedChecks": [],
+      "filesCount": 6,
+      "initialDisposition": "PENDING_INVESTIGATION",
+      "finalDisposition": "SUPERSEDED",
+      "assignedAgent": "Hydrogen",
+      "skillsInvoked": [
+        "t3dotgg/tstack",
+        "garrytan/canary"
+      ],
+      "modernizationSummary": null,
+      "testsExecuted": [],
+      "independentReviewReceipt": null,
+      "mergeCommitSha": null,
+      "releaseOrDeploymentEvidence": null,
+      "supersessionEvidence": "Superseded by main (#327 + static prerender): app/research/orchestration-guide/page.tsx exports dynamic='force-static' + revalidate=false; production /research/orchestration-guide returns HTTP/2 200, x-nextjs-prerender: 1, cache-control: s-maxage=31536000 for document & RSC/prefetch requests.",
+      "founderDecisionId": null,
+      "remainingBlockers": [],
+      "followUpPrs": []
+    },
+    {
+      "queueIndex": 6,
+      "targetDateLabel": "2026-11-08",
+      "repo": "gaia-research",
+      "number": 330,
+      "url": "https://github.com/gaia-research/gaia-research/pull/330",
+      "title": "docs: independent review of PRs #326 and #329",
+      "reconciliationTarget": "Independent review of #326 and #329",
+      "createdAt": "2026-11-08T07:08:39Z",
+      "author": "mbtiongson1",
+      "liveState": "CLOSED",
+      "isDraft": false,
+      "baseRefName": "main",
+      "headRefName": "review/326-329-independent",
+      "initialHeadSha": "cd6c2b97917b878431f15e33a9ebf622c8be3abd",
+      "finalHeadSha": "cd6c2b9",
+      "mergeable": "MERGEABLE",
+      "mergeStateStatus": "CLEAN",
+      "reviewDecision": "",
+      "checksTotal": 1,
+      "failedChecks": [],
+      "filesCount": 1,
+      "initialDisposition": "PENDING_INVESTIGATION",
+      "finalDisposition": "SUPERSEDED",
+      "assignedAgent": "Hydrogen",
+      "skillsInvoked": [
+        "t3dotgg/tstack"
+      ],
+      "modernizationSummary": null,
+      "testsExecuted": [],
+      "independentReviewReceipt": null,
+      "mergeCommitSha": null,
+      "releaseOrDeploymentEvidence": null,
+      "supersessionEvidence": "Intermediate review artifact bound to historical SHAs 95647f9 / 9aea677; superseded by #326 (FD-01) and closed #329.",
+      "founderDecisionId": null,
+      "remainingBlockers": [],
+      "followUpPrs": []
+    },
+    {
+      "queueIndex": 7,
+      "targetDateLabel": "2026-11-12",
+      "repo": "agent-playbook",
+      "number": 3,
+      "url": "https://github.com/gaia-research/agent-playbook/pull/3",
+      "title": "docs: adopt Gemini 4 Hydrogen as Gemini Flash successor",
+      "reconciliationTarget": "Hydrogen migration guidance",
+      "createdAt": "2026-11-12T20:53:23Z",
+      "author": "mbtiongson1",
+      "liveState": "MERGED",
+      "isDraft": false,
+      "baseRefName": "main",
+      "headRefName": "docs/hydrogen-flash-migration-20261113",
+      "initialHeadSha": "fef771e08fa6b7ab52560374b7c83a4079870cea",
+      "finalHeadSha": "ebc5f5ad56a510a4e71be5a87b278130443c5b53",
+      "mergeable": "UNKNOWN",
+      "mergeStateStatus": "UNKNOWN",
+      "reviewDecision": "",
+      "checksTotal": 0,
+      "failedChecks": [],
+      "filesCount": 7,
+      "initialDisposition": "PENDING_INVESTIGATION",
+      "finalDisposition": "SHIP",
+      "assignedAgent": "Hydrogen",
+      "skillsInvoked": [
+        "t3dotgg/tstack",
+        "t3dotgg/modernize",
+        "addy-osmani/code-review-and-quality"
+      ],
+      "modernizationSummary": "Rebased onto origin/main (e0ff86a); dropped edits already delivered via #5/#7/#9; kept & reconciled profiles/marco/gemini-4-hydrogen.md + PROFILE.md link.",
+      "testsExecuted": [],
+      "independentReviewReceipt": "scratch/reviews/agent-playbook-pr3-modern-v2.json (pi-reviewer clean)",
+      "mergeCommitSha": "bbe85f45fdaed98863e83c9a5122bd9d2441dc01",
+      "releaseOrDeploymentEvidence": "Squash-merged to main",
+      "supersessionEvidence": null,
+      "founderDecisionId": null,
+      "remainingBlockers": [],
+      "followUpPrs": []
+    },
+    {
+      "queueIndex": 8,
+      "targetDateLabel": "2026-11-13",
+      "repo": "gaia-skill-heaven",
+      "number": 254,
+      "url": "https://github.com/gaia-research/gaia-skill-heaven/pull/254",
+      "title": "build(deps-dev): bump hono from 4.13.13 to 4.13.18",
+      "reconciliationTarget": "Hono dependency security update",
+      "createdAt": "2026-11-13T15:41:01Z",
+      "author": "app/dependabot",
+      "liveState": "MERGED",
+      "isDraft": false,
+      "baseRefName": "main",
+      "headRefName": "dependabot/npm_and_yarn/hono-4.13.18",
+      "initialHeadSha": "1d4d05c6cacffac069268960c8c66092e14f3915",
+      "finalHeadSha": "1d4d05c",
+      "mergeable": "UNKNOWN",
+      "mergeStateStatus": "UNKNOWN",
+      "reviewDecision": "",
+      "checksTotal": 13,
+      "failedChecks": [],
+      "filesCount": 1,
+      "initialDisposition": "PENDING_INVESTIGATION",
+      "finalDisposition": "SHIP",
+      "assignedAgent": "Hydrogen",
+      "skillsInvoked": [
+        "t3dotgg/babysit-pr",
+        "addy-osmani/security-and-hardening"
+      ],
+      "modernizationSummary": null,
+      "testsExecuted": "12/12 hosted CI checks green",
+      "independentReviewReceipt": "scratch/reviews/gaia-skill-heaven-pr254-1d4d05c-v2.json (pi-reviewer clean)",
+      "mergeCommitSha": "af4f889f8ddbf77b4d13dae58cb3d588ab9161bc",
+      "releaseOrDeploymentEvidence": "Squash-merged to main",
+      "supersessionEvidence": null,
+      "founderDecisionId": null,
+      "remainingBlockers": [],
+      "followUpPrs": []
+    },
+    {
+      "queueIndex": 9,
+      "targetDateLabel": "2026-11-20",
+      "repo": "gaia-research",
+      "number": 338,
+      "url": "https://github.com/gaia-research/gaia-research/pull/338",
+      "title": "assets(skill-tree-redesign): A1\u2013A5 candidates",
+      "reconciliationTarget": "Skill Tree redesign candidate assets",
+      "createdAt": "2026-11-20T17:19:58Z",
+      "author": "mbtiongson1",
+      "liveState": "OPEN",
+      "isDraft": false,
+      "baseRefName": "main",
+      "headRefName": "assets/skill-tree-redesign-2482",
+      "initialHeadSha": "bbc1f0afabdb7d671f9527c35a854be4df099d26",
+      "finalHeadSha": "bbc1f0afabdb7d671f9527c35a854be4df099d26",
+      "mergeable": "MERGEABLE",
+      "mergeStateStatus": "CLEAN",
+      "reviewDecision": "",
+      "checksTotal": 2,
+      "failedChecks": [],
+      "filesCount": 16,
+      "initialDisposition": "PENDING_INVESTIGATION",
+      "finalDisposition": "FOUNDER_DECISION",
+      "assignedAgent": "Hydrogen",
+      "skillsInvoked": [
+        "t3dotgg/tstack",
+        "mbtiongson1/gaia-audit"
+      ],
+      "modernizationSummary": null,
+      "testsExecuted": "2/2 hosted checks green (website-ci + Cloudflare Workers preview); Terra recheck PASS (#issuecomment-7047235393); zero PNGs in Git.",
+      "independentReviewReceipt": "PR #338 Terra recheck PASS (#issuecomment-7047235393)",
+      "mergeCommitSha": null,
+      "releaseOrDeploymentEvidence": "Cloudflare Workers preview active; ledger status candidate pending founder acceptance of dev preview.",
+      "supersessionEvidence": null,
+      "founderDecisionId": "FD-04",
+      "remainingBlockers": [
+        "Founder acceptance of dev preview promotes asset-ledger candidate rows to approved and authorizes merging stacked #343 -> #338 -> main."
+      ],
+      "followUpPrs": []
+    },
+    {
+      "queueIndex": 10,
+      "targetDateLabel": "2026-11-23",
+      "repo": "gaia-skill-tree",
+      "number": 2493,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2493",
+      "title": "infra(watcher): weekly-gated legacy fanout cutover (inert until UPSTREAM_BATCH_STAGING=weekly)",
+      "reconciliationTarget": "Interim weekly watcher",
+      "createdAt": "2026-11-23T07:29:16Z",
+      "author": "mbtiongson1",
+      "liveState": "CLOSED",
+      "isDraft": true,
+      "baseRefName": "main",
+      "headRefName": "ccr-210135a3-ylvaqi",
+      "initialHeadSha": "1cc8202e95a8e44bb5bedcbaa747b3413054d940",
+      "finalHeadSha": "1cc8202e95a8e44bb5bedcbaa747b3413054d940",
+      "mergeable": "MERGEABLE",
+      "mergeStateStatus": "BEHIND",
+      "reviewDecision": "",
+      "checksTotal": 15,
+      "failedChecks": [
+        "Ruff Multi-Tier Lint Gate"
+      ],
+      "filesCount": 10,
+      "initialDisposition": "PENDING_INVESTIGATION",
+      "finalDisposition": "SUPERSEDED",
+      "assignedAgent": "Hydrogen",
+      "skillsInvoked": [
+        "t3dotgg/tstack"
+      ],
+      "modernizationSummary": null,
+      "testsExecuted": [],
+      "independentReviewReceipt": null,
+      "mergeCommitSha": null,
+      "releaseOrDeploymentEvidence": null,
+      "supersessionEvidence": "Closed unmerged (#issuecomment-7463443511); superseded by gaia-skill-tree#2526 (merged 6efc4467e619345a39c99356252039d4495466c1) and Nov 23 founder rulings (U3=A, W1=B). Branch preserved.",
+      "founderDecisionId": null,
+      "remainingBlockers": [],
+      "followUpPrs": []
+    },
+    {
+      "queueIndex": 11,
+      "targetDateLabel": "2026-11-23",
+      "repo": "gaia-skill-tree",
+      "number": 2506,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2506",
+      "title": "docs(founder): PR reconciliation round 2026-11-23 \u2014 handoff and records",
+      "reconciliationTarget": "Founder decision packet containing 34 cards",
+      "createdAt": "2026-11-23T19:03:40Z",
+      "author": "mbtiongson1",
+      "liveState": "CLOSED",
+      "isDraft": true,
+      "baseRefName": "main",
+      "headRefName": "claude/gaia-skill-tree-reconcile-w6vakl",
+      "initialHeadSha": "56d5c83c4aea9ff4ebedcd1bc761e82008edf2e2",
+      "finalHeadSha": "56d5c83c4aea9ff4ebedcd1bc761e82008edf2e2",
+      "mergeable": "CONFLICTING",
+      "mergeStateStatus": "DIRTY",
+      "reviewDecision": "",
+      "checksTotal": 13,
+      "failedChecks": [],
+      "filesCount": 6,
+      "initialDisposition": "PENDING_INVESTIGATION",
+      "finalDisposition": "SUPERSEDED",
+      "assignedAgent": "Hydrogen",
+      "skillsInvoked": [
+        "t3dotgg/tstack",
+        "mbtiongson1/gaia-audit"
+      ],
+      "modernizationSummary": null,
+      "testsExecuted": [],
+      "independentReviewReceipt": null,
+      "mergeCommitSha": null,
+      "releaseOrDeploymentEvidence": null,
+      "supersessionEvidence": "Audited all 34 cards (scratch/pr2506-reconciliation-check.md): U2 in GOVERNANCE.md, 14 PRs/issues landed, #2493 closed, #2629/#2667 landed on main. Closed (#issuecomment-7463502924), branch preserved, R3 RELEASE_PAT operational reminder carried forward.",
+      "founderDecisionId": null,
+      "remainingBlockers": [],
+      "followUpPrs": []
+    },
+    {
+      "queueIndex": 12,
+      "targetDateLabel": "2026-11-25",
+      "repo": "gaia-skill-tree",
+      "number": 2525,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2525",
+      "title": "docs(en): routine 081 \u2014 star-change wording on contributing page",
+      "reconciliationTarget": "Outstanding documentation changes",
+      "createdAt": "2026-11-25T01:09:29Z",
+      "author": "mbtiongson1",
+      "liveState": "MERGED",
+      "isDraft": false,
+      "baseRefName": "main",
+      "headRefName": "docs/routines/072",
+      "initialHeadSha": "977d31c3cd6fd089972bdf3450ec9f814b8d93e0",
+      "finalHeadSha": "5db774de349a2be98415f5e15f6759329bf24201",
+      "mergeable": "MERGEABLE",
+      "mergeStateStatus": "CLEAN",
+      "reviewDecision": "",
+      "checksTotal": 11,
+      "failedChecks": [],
+      "filesCount": 5,
+      "initialDisposition": "PENDING_INVESTIGATION",
+      "finalDisposition": "SHIP",
+      "assignedAgent": "Hydrogen",
+      "skillsInvoked": [
+        "t3dotgg/tstack",
+        "t3dotgg/modernize",
+        "mbtiongson1/gaia-docs-sync"
+      ],
+      "modernizationSummary": "Applied routines 081-083 words-only prose fixes onto current origin/main (contributing.html, faq.html, share-bundles.html, DOCS.md, MEMORY.md) with zero CSS/JS/layout/?v= regressions.",
+      "testsExecuted": "check_rank_vocabulary.py PASS, check_hex_colors.py PASS, check_nav_mounts.py PASS, check_version_stamps.py PASS, 11/11 hosted CI checks green.",
+      "independentReviewReceipt": "scratch/reviews/gaia-skill-tree-pr2525-v2.json (pi-reviewer clean)",
+      "mergeCommitSha": "76c0123f91ff1c11f3e511932148090158d23f34",
+      "releaseOrDeploymentEvidence": "Merged to main via --merge (#issuecomment-7463562466)",
+      "supersessionEvidence": null,
+      "founderDecisionId": null,
+      "remainingBlockers": [],
+      "followUpPrs": []
+    },
+    {
+      "queueIndex": 13,
+      "targetDateLabel": "2026-11-25",
+      "repo": "gaia-research",
+      "number": 340,
+      "url": "https://github.com/gaia-research/gaia-research/pull/340",
+      "title": "fix(craft): permanently repair registry resync workflow, Craft tests, and snapshot",
+      "reconciliationTarget": "Craft registry synchronization repair",
+      "createdAt": "2026-11-25T01:23:07Z",
+      "author": "mbtiongson1",
+      "liveState": "MERGED",
+      "isDraft": false,
+      "baseRefName": "main",
+      "headRefName": "fix/craft-registry-resync-durability",
+      "initialHeadSha": "15cdaa3a382a05b640bc96efa311993e8d6ed91a",
+      "finalHeadSha": "rebased-onto-83b6d56b",
+      "mergeable": "MERGEABLE",
+      "mergeStateStatus": "CLEAN",
+      "reviewDecision": "",
+      "checksTotal": 4,
+      "failedChecks": [],
+      "filesCount": 18,
+      "initialDisposition": "PENDING_INVESTIGATION",
+      "finalDisposition": "SHIP",
+      "assignedAgent": "Hydrogen",
+      "skillsInvoked": [
+        "t3dotgg/tstack",
+        "t3dotgg/modernize"
+      ],
+      "modernizationSummary": "Rebased onto origin/main (83b6d56b), resolved single-author mbtiongson1 identity, regenerated data/craft/* (318 nodes, 468 named skills).",
+      "testsExecuted": "npm run lint PASS, 238/238 vitest PASS, check-lexicon 0 findings, 4/4 hosted CI checks green.",
+      "independentReviewReceipt": "scratch/reviews/gaia-research-pr340-v1.json (pi-reviewer clean)",
+      "mergeCommitSha": "f1aadf336ca5be190ba91c4d88f7f53e2aaa2000",
+      "releaseOrDeploymentEvidence": "Merged to main via --merge",
+      "supersessionEvidence": null,
+      "founderDecisionId": null,
+      "remainingBlockers": [],
+      "followUpPrs": []
+    },
+    {
+      "queueIndex": 14,
+      "targetDateLabel": "2026-11-25",
+      "repo": "marketing-tasks",
+      "number": 311,
+      "url": "https://github.com/gaia-research/marketing-tasks/pull/311",
+      "title": "fix(syndication): durable LaTeX-aware validation, TS parser hardening, and transactional queue sync",
+      "reconciliationTarget": "Syndication repair",
+      "createdAt": "2026-11-25T06:18:31Z",
+      "author": "mbtiongson1",
+      "liveState": "MERGED",
+      "isDraft": false,
+      "baseRefName": "main",
+      "headRefName": "fix/blog-syndication-ci-durability",
+      "initialHeadSha": "6951fae05f37ad679f0bef37f3da8e8895b7bd10",
+      "finalHeadSha": "rebased-onto-344539a",
+      "mergeable": "MERGEABLE",
+      "mergeStateStatus": "CLEAN",
+      "reviewDecision": "",
+      "checksTotal": 3,
+      "failedChecks": [],
+      "filesCount": 6,
+      "initialDisposition": "PENDING_INVESTIGATION",
+      "finalDisposition": "SHIP",
+      "assignedAgent": "Hydrogen",
+      "skillsInvoked": [
+        "t3dotgg/tstack",
+        "t3dotgg/modernize"
+      ],
+      "modernizationSummary": "Rebased onto origin/main (344539a) with single-author mbtiongson1 identity; verified transactional queue sync & LaTeX-aware validation.",
+      "testsExecuted": "119/119 validate-queue.py OK, 106/106 unittest (with/without PyYAML), 2x CLI repro idempotent (10->46->46), 3/3 hosted CI green.",
+      "independentReviewReceipt": "scratch/reviews/marketing-tasks-pr311-v8.json (pi-reviewer clean)",
+      "mergeCommitSha": "1a89110fbd06806bb0a954d79ef4da675971b426",
+      "releaseOrDeploymentEvidence": "Squash-merged to main",
+      "supersessionEvidence": null,
+      "founderDecisionId": null,
+      "remainingBlockers": [],
+      "followUpPrs": []
+    },
+    {
+      "queueIndex": 15,
+      "targetDateLabel": "2026-11-25",
+      "repo": "gaia-skill-tree",
+      "number": 2526,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2526",
+      "title": "fix(watcher): route scheduled runs to repo-envelope batch settlement (#2495 / #2512)",
+      "reconciliationTarget": "Watcher envelope settlement",
+      "createdAt": "2026-11-25T06:18:36Z",
+      "author": "mbtiongson1",
+      "liveState": "MERGED",
+      "isDraft": false,
+      "baseRefName": "main",
+      "headRefName": "fix/watcher-repo-envelope-2512",
+      "initialHeadSha": "fd957647638d9b7e9f4cbdab6be1dbec7ac4a6f4",
+      "finalHeadSha": "92199c99b9ca7be81d6b0018fa95402f0ee622b1",
+      "mergeable": "MERGEABLE",
+      "mergeStateStatus": "CLEAN",
+      "reviewDecision": "",
+      "checksTotal": 14,
+      "failedChecks": [],
+      "filesCount": 14,
+      "initialDisposition": "PENDING_INVESTIGATION",
+      "finalDisposition": "SHIP",
+      "assignedAgent": "Hydrogen",
+      "skillsInvoked": [
+        "t3dotgg/tstack",
+        "t3dotgg/modernize",
+        "ruvnet/github-workflow-automation"
+      ],
+      "modernizationSummary": "Atomically gated scheduled MODE=batch + --scheduled-repo-envelope and envelope-aware upstream-approve.yml consumer under STEWARD_ISSUE_HYGIENE_V2=true (repo var kept unset); fail-closed attribution reconciliation + Refs #N on envelope PRs; rebased cleanly onto 3f9fe0e9e.",
+      "testsExecuted": "248 + 25 + 21 + 169 pytest passed; AST 0 unused imports; 14/14 hosted CI checks green (incl. Python Package 33m24s, Ruff, CodeQL).",
+      "independentReviewReceipt": "scratch/reviews/gaia-skill-tree-pr2526-v4.json (pi-reviewer clean; 0-byte rebase diff delta verified)",
+      "mergeCommitSha": "6efc4467e619345a39c99356252039d4495466c1",
+      "releaseOrDeploymentEvidence": "Merged to main via --merge (#issuecomment-7463438958); STEWARD_ISSUE_HYGIENE_V2 remains unset",
+      "supersessionEvidence": null,
+      "founderDecisionId": null,
+      "remainingBlockers": [],
+      "followUpPrs": []
+    },
+    {
+      "queueIndex": 16,
+      "targetDateLabel": "2026-11-25",
+      "repo": "gaia-research",
+      "number": 341,
+      "url": "https://github.com/gaia-research/gaia-research/pull/341",
+      "title": "docs: add 2026-11-25 scheduled CI repair report",
+      "reconciliationTarget": "Consolidated CI repair campaign report",
+      "createdAt": "2026-11-25T21:55:29Z",
+      "author": "mbtiongson1",
+      "liveState": "MERGED",
+      "isDraft": false,
+      "baseRefName": "main",
+      "headRefName": "docs/scheduled-ci-repair-report-2026-11-25",
+      "initialHeadSha": "11a740b8c5e3689e74517fcb5c4a2256152b6112",
+      "finalHeadSha": "8dcc6c1b9514843549b5f87d57f296cf39e4c227",
+      "mergeable": "MERGEABLE",
+      "mergeStateStatus": "CLEAN",
+      "reviewDecision": "",
+      "checksTotal": 2,
+      "failedChecks": [],
+      "filesCount": 1,
+      "initialDisposition": "PENDING_INVESTIGATION",
+      "finalDisposition": "SHIP",
+      "assignedAgent": "Hydrogen",
+      "skillsInvoked": [
+        "t3dotgg/tstack",
+        "t3dotgg/modernize"
+      ],
+      "modernizationSummary": "Rebased onto origin/main (47875ae4) and reconciled stale Nov 25-26 report with verified Dec 6 merge SHAs & receipts for #340, #311, #2526, and #2493 closure.",
+      "testsExecuted": "check-lexicon.ts --strict 0 findings (84 terms, 61 files); 2/2 hosted CI checks green.",
+      "independentReviewReceipt": "scratch/reviews/gaia-research-pr341-v1.json (pi-reviewer clean)",
+      "mergeCommitSha": "c5e565758babf66d6bf56222c0e98164b7c77a2c",
+      "releaseOrDeploymentEvidence": "Merged to main via --merge (#issuecomment-7463515624)",
+      "supersessionEvidence": null,
+      "founderDecisionId": null,
+      "remainingBlockers": [],
+      "followUpPrs": []
+    },
+    {
+      "queueIndex": 17,
+      "targetDateLabel": "2026-11-25",
+      "repo": "skill-cost",
+      "number": 15,
+      "url": "https://github.com/gaia-research/skill-cost/pull/15",
+      "title": "fix(prices): first-party keys before substring fallback; agy xhigh/tiered; Gemini 4 Neon",
+      "reconciliationTarget": "Gemini and Pi cost accounting corrections",
+      "createdAt": "2026-11-25T23:29:57Z",
+      "author": "mbtiongson1",
+      "liveState": "MERGED",
+      "isDraft": false,
+      "baseRefName": "main",
+      "headRefName": "fix/first-party-gemini-pricing",
+      "initialHeadSha": "d3afda35ffbb70dc51d58d90899be811fde66aa0",
+      "finalHeadSha": "71971feb569e62656597ae6d02cf09cf92d64618",
+      "mergeable": "MERGEABLE",
+      "mergeStateStatus": "UNSTABLE",
+      "reviewDecision": "",
+      "checksTotal": 2,
+      "failedChecks": [
+        "test (3.8)"
+      ],
+      "filesCount": 6,
+      "initialDisposition": "PENDING_INVESTIGATION",
+      "finalDisposition": "SHIP",
+      "assignedAgent": "Hydrogen",
+      "skillsInvoked": [
+        "t3dotgg/tstack",
+        "t3dotgg/modernize",
+        "addy-osmani/code-review-and-quality"
+      ],
+      "modernizationSummary": "First-party pricing keys before substring fallback (stopping on null-input entries), bare-name exact lookup for --run-report, _valid_token_rates with OverflowError guard across overrides & refresh, -tiered scoped strictly to gemini-4-/gemini-3.8-, Gemini 4 Neon override provenanced, SKILL.md docs aligned.",
+      "testsExecuted": "171/171 python3 -m unittest discover -v, bash -n install.sh OK, Offline tests / test (3.14) SUCCESS (test 3.8 fails identically to main on Ubuntu 26.04)",
+      "independentReviewReceipt": "scratch/reviews/skill-cost-pr15-v11.json (pi-reviewer clean)",
+      "mergeCommitSha": "b17a656f223bb43263a43ae7c1a8d11081b36c9e",
+      "releaseOrDeploymentEvidence": "Squash-merged to main",
+      "supersessionEvidence": null,
+      "founderDecisionId": null,
+      "remainingBlockers": [],
+      "followUpPrs": []
+    },
+    {
+      "queueIndex": 18,
+      "targetDateLabel": "2026-11-26",
+      "repo": "gaia-research",
+      "number": 342,
+      "url": "https://github.com/gaia-research/gaia-research/pull/342",
+      "title": "Gaia Reach BM25F: research page, verified claim ledger and blog post",
+      "reconciliationTarget": "BM25F research publication",
+      "createdAt": "2026-11-26T01:23:06Z",
+      "author": "mbtiongson1",
+      "liveState": "OPEN",
+      "isDraft": true,
+      "baseRefName": "main",
+      "headRefName": "research/gaia-reach-bm25f-paper",
+      "initialHeadSha": "dd78aad1229fa524173e406a928ce037288e1dec",
+      "finalHeadSha": "dd78aad1229fa524173e406a928ce037288e1dec",
+      "mergeable": "CONFLICTING",
+      "mergeStateStatus": "DIRTY",
+      "reviewDecision": "",
+      "checksTotal": 3,
+      "failedChecks": [],
+      "filesCount": 16,
+      "initialDisposition": "PENDING_INVESTIGATION",
+      "finalDisposition": "DELIBERATE_HOLD",
+      "assignedAgent": "Hydrogen",
+      "skillsInvoked": [
+        "t3dotgg/tstack",
+        "mbtiongson1/gaia-audit"
+      ],
+      "modernizationSummary": null,
+      "testsExecuted": "Live checks (#issuecomment-7463564609): gaia-reach-bm25f-public now public (isPrivate=false), tracking issue #337 open, branch CONFLICTING against main.",
+      "independentReviewReceipt": null,
+      "mergeCommitSha": null,
+      "releaseOrDeploymentEvidence": "Cloudflare Workers preview URL active.",
+      "supersessionEvidence": null,
+      "founderDecisionId": null,
+      "remainingBlockers": [
+        "Explicit founder publication hold pending conference paper submission; rebase onto main, public-ID rebuild, editorial review, thumbnail, and /research status update deferred until hold lifts."
+      ],
+      "followUpPrs": []
+    },
+    {
+      "queueIndex": 19,
+      "targetDateLabel": "2026-11-26",
+      "repo": "gaia-research",
+      "number": 343,
+      "url": "https://github.com/gaia-research/gaia-research/pull/343",
+      "title": "assets(skill-tree-redesign): A3 Observatory floor candidate",
+      "reconciliationTarget": "Observatory floor candidate",
+      "createdAt": "2026-11-26T09:30:58Z",
+      "author": "mbtiongson1",
+      "liveState": "OPEN",
+      "isDraft": false,
+      "baseRefName": "assets/skill-tree-redesign-2482",
+      "headRefName": "assets/skill-tree-redesign-a3-2482",
+      "initialHeadSha": "d314eecca4103367d381e7d185cfaa87e8fc0608",
+      "finalHeadSha": "d314eecca4103367d381e7d185cfaa87e8fc0608",
+      "mergeable": "MERGEABLE",
+      "mergeStateStatus": "CLEAN",
+      "reviewDecision": "",
+      "checksTotal": 2,
+      "failedChecks": [],
+      "filesCount": 2,
+      "initialDisposition": "PENDING_INVESTIGATION",
+      "finalDisposition": "FOUNDER_DECISION",
+      "assignedAgent": "Hydrogen",
+      "skillsInvoked": [
+        "t3dotgg/tstack",
+        "mbtiongson1/gaia-audit"
+      ],
+      "modernizationSummary": null,
+      "testsExecuted": "2/2 hosted checks green (website-ci + Cloudflare Workers preview); A3 master SHA-256 Drive backup verified (1Ntv4B3f1LZPzMNq147K8XzpQFWL3k66e).",
+      "independentReviewReceipt": null,
+      "mergeCommitSha": null,
+      "releaseOrDeploymentEvidence": "Stacked onto #338; tracked with #338 under FD-04 (#issuecomment-7463565384).",
+      "supersessionEvidence": null,
+      "founderDecisionId": "FD-04",
+      "remainingBlockers": [
+        "Founder dev-preview stamp on #338 + #343."
+      ],
+      "followUpPrs": []
+    },
+    {
+      "queueIndex": 20,
+      "targetDateLabel": "2026-11-26",
+      "repo": "gaia-research",
+      "number": 344,
+      "url": "https://github.com/gaia-research/gaia-research/pull/344",
+      "title": "docs(skills): require WebP-only commits in gaia-image-production",
+      "reconciliationTarget": "WebP-only asset production policy",
+      "createdAt": "2026-11-26T17:12:03Z",
+      "author": "mbtiongson1",
+      "liveState": "MERGED",
+      "isDraft": false,
+      "baseRefName": "main",
+      "headRefName": "docs/image-production-webp-only-rule",
+      "initialHeadSha": "19e62d0b7dd2960d65ea9842d5e196022980d4ad",
+      "finalHeadSha": "eb3c7753a8946f51d99c4843da809bacd187d81f",
+      "mergeable": "MERGEABLE",
+      "mergeStateStatus": "CLEAN",
+      "reviewDecision": "",
+      "checksTotal": 1,
+      "failedChecks": [],
+      "filesCount": 3,
+      "initialDisposition": "PENDING_INVESTIGATION",
+      "finalDisposition": "SHIP",
+      "assignedAgent": "Hydrogen",
+      "skillsInvoked": [
+        "t3dotgg/tstack",
+        "t3dotgg/modernize",
+        "mbtiongson1/gaia-audit"
+      ],
+      "modernizationSummary": "Rebased onto origin/main (c5e56575) and aligned docs/assets/asset-production-workflows.md Step 3 (executable sharp PNG->WebP conversion + workbench/masters PNG retention) with the WebP-only SKILL.md rule.",
+      "testsExecuted": "check-lexicon.ts --strict 0 findings (84 terms, 61 files); node scripts/check-fs-usage.mjs PASS; Cloudflare Workers Builds check green.",
+      "independentReviewReceipt": "scratch/reviews/gaia-research-pr344-v4.json (pi-reviewer clean)",
+      "mergeCommitSha": "13be5b497703fd9925f402fc2f7b87999e9d4ead",
+      "releaseOrDeploymentEvidence": "Merged to main via --merge (#issuecomment-7463697249)",
+      "supersessionEvidence": null,
+      "founderDecisionId": null,
+      "remainingBlockers": [],
+      "followUpPrs": []
+    },
+    {
+      "queueIndex": 21,
+      "targetDateLabel": "2026-11-27",
+      "repo": "gaia-skill-heaven",
+      "number": 293,
+      "url": "https://github.com/gaia-research/gaia-skill-heaven/pull/293",
+      "title": "docs(evidence): theme-switching feasibility spike for #150 \u2014 NO-GO as scoped",
+      "reconciliationTarget": "Theme-switching feasibility NO-GO report",
+      "createdAt": "2026-11-27T01:45:30Z",
+      "author": "mbtiongson1",
+      "liveState": "MERGED",
+      "isDraft": false,
+      "baseRefName": "main",
+      "headRefName": "ccr-ca2c8b64-cqzgje",
+      "initialHeadSha": "9b96639d2204902e3c784d2de2501a52f3bc086b",
+      "finalHeadSha": "babc5176a8ce3a106a6a1ea4547690ef56ccae2e",
+      "mergeable": "MERGEABLE",
+      "mergeStateStatus": "CLEAN",
+      "reviewDecision": "",
+      "checksTotal": 16,
+      "failedChecks": [],
+      "filesCount": 1,
+      "initialDisposition": "PENDING_INVESTIGATION",
+      "finalDisposition": "SHIP",
+      "assignedAgent": "Hydrogen",
+      "skillsInvoked": [
+        "t3dotgg/tstack",
+        "t3dotgg/modernize",
+        "mattpocock/code-review"
+      ],
+      "modernizationSummary": "Rebased docs/evidence/theme-150/FEASIBILITY.md onto origin/main (03ae4ad) as single author mbtiongson1; resolved Route B med-launch and non-native restoration caveats.",
+      "testsExecuted": "16/16 hosted CI checks green.",
+      "independentReviewReceipt": "scratch/reviews/gaia-skill-heaven-pr293-v2.json (pi-reviewer clean)",
+      "mergeCommitSha": "5d13782860c3c471d32a5b0b7a9820c0f0b6dfae",
+      "releaseOrDeploymentEvidence": "Squash-merged to main (#issuecomment-7463689914)",
+      "supersessionEvidence": null,
+      "founderDecisionId": null,
+      "remainingBlockers": [],
+      "followUpPrs": []
+    },
+    {
+      "queueIndex": 22,
+      "targetDateLabel": "2026-11-29",
+      "repo": "gaia-skill-tree",
+      "number": 2566,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2566",
+      "title": "founder(arbor): dependency audit + decision log, and D1 verified relinks (#2563)",
+      "reconciliationTarget": "Arbor dependency intelligence audit",
+      "createdAt": "2026-11-29T07:57:03Z",
+      "author": "mbtiongson1",
+      "liveState": "OPEN",
+      "isDraft": true,
+      "baseRefName": "main",
+      "headRefName": "claude/arbor-dependency-heaven-integration-dp6s82",
+      "initialHeadSha": "6fd11f02f78d3d86d92b4183edb1cc468fd0c7b9",
+      "finalHeadSha": "6fd11f02f78d3d86d92b4183edb1cc468fd0c7b9",
+      "mergeable": "CONFLICTING",
+      "mergeStateStatus": "DIRTY",
+      "reviewDecision": "",
+      "checksTotal": 23,
+      "failedChecks": [],
+      "filesCount": 100,
+      "initialDisposition": "PENDING_INVESTIGATION",
+      "finalDisposition": "FOUNDER_DECISION",
+      "assignedAgent": "Hydrogen",
+      "skillsInvoked": [
+        "t3dotgg/tstack",
+        "mbtiongson1/gaia-audit"
+      ],
+      "modernizationSummary": null,
+      "testsExecuted": "Verified Part 2 D1 relinks vs v10.0.0 main: yonatangross/rag-retrieval already updated (ork-extras), mattpocock/setup-matt-pocock-skills removed/migrated in #2556; only mattpocock/prototype remains pointing to directory link. Status comment posted (#issuecomment-7463871623).",
+      "independentReviewReceipt": null,
+      "mergeCommitSha": null,
+      "releaseOrDeploymentEvidence": "Companion audit PR gaia-skill-heaven#302 merged at 2a28593b838e22db2d5ad13c6818e8e518f590a7.",
+      "supersessionEvidence": null,
+      "founderDecisionId": "FD-06",
+      "remainingBlockers": [
+        "Founder decisions Q1-Q9 on draft gaia.arbor-operational contract and rebase for remaining mattpocock/prototype D1 relink."
+      ],
+      "followUpPrs": []
+    },
+    {
+      "queueIndex": 23,
+      "targetDateLabel": "2026-11-29",
+      "repo": "gaia-skill-heaven",
+      "number": 302,
+      "url": "https://github.com/gaia-research/gaia-skill-heaven/pull/302",
+      "title": "docs(summon-301): environment-preparation audit and feasibility pilot",
+      "reconciliationTarget": "Environment preparation and consent UX",
+      "createdAt": "2026-11-29T07:57:12Z",
+      "author": "mbtiongson1",
+      "liveState": "MERGED",
+      "isDraft": false,
+      "baseRefName": "main",
+      "headRefName": "claude/arbor-dependency-heaven-integration-dp6s82",
+      "initialHeadSha": "297f6be25ef0b6ae9b133e73a74d6f8f3afd8930",
+      "finalHeadSha": "a4ecfe8f86d4ce649ffdd710a1fa38841a44891a",
+      "mergeable": "MERGEABLE",
+      "mergeStateStatus": "CLEAN",
+      "reviewDecision": "",
+      "checksTotal": 16,
+      "failedChecks": [],
+      "filesCount": 2,
+      "initialDisposition": "PENDING_INVESTIGATION",
+      "finalDisposition": "SHIP",
+      "assignedAgent": "Hydrogen",
+      "skillsInvoked": [
+        "t3dotgg/tstack",
+        "t3dotgg/modernize",
+        "garrytan/ship"
+      ],
+      "modernizationSummary": "Rebased docs-only #301 audit onto origin/main (5d13782) as single author mbtiongson1; clarified preview:true telemetry log write (appendSummonLog), materializable route/source-identity verification bounds, and H2 sandbox boundaries.",
+      "testsExecuted": "16/16 hosted CI checks green.",
+      "independentReviewReceipt": "scratch/reviews/gaia-skill-heaven-pr302-v3.json (pi-reviewer clean)",
+      "mergeCommitSha": "2a28593b838e22db2d5ad13c6818e8e518f590a7",
+      "releaseOrDeploymentEvidence": "Squash-merged to main (#issuecomment-7463991046)",
+      "supersessionEvidence": null,
+      "founderDecisionId": null,
+      "remainingBlockers": [],
+      "followUpPrs": []
+    },
+    {
+      "queueIndex": 24,
+      "targetDateLabel": "2026-12-01",
+      "repo": "gaia-skill-heaven",
+      "number": 305,
+      "url": "https://github.com/gaia-research/gaia-skill-heaven/pull/305",
+      "title": "build(deps): bump react-router and react-router-dom",
+      "reconciliationTarget": "React Router dependency update",
+      "createdAt": "2026-12-01T08:32:53Z",
+      "author": "app/dependabot",
+      "liveState": "MERGED",
+      "isDraft": false,
+      "baseRefName": "main",
+      "headRefName": "dependabot/npm_and_yarn/multi-edc94a0820",
+      "initialHeadSha": "cf348bbfe88da7dbbbc3d771be350a1ec5b5bb71",
+      "finalHeadSha": "cf348bb",
+      "mergeable": "UNKNOWN",
+      "mergeStateStatus": "UNKNOWN",
+      "reviewDecision": "",
+      "checksTotal": 13,
+      "failedChecks": [],
+      "filesCount": 2,
+      "initialDisposition": "PENDING_INVESTIGATION",
+      "finalDisposition": "SHIP",
+      "assignedAgent": "Hydrogen",
+      "skillsInvoked": [
+        "t3dotgg/babysit-pr",
+        "addy-osmani/security-and-hardening",
+        "vercel-labs/vercel-react-best-practices"
+      ],
+      "modernizationSummary": null,
+      "testsExecuted": "12/12 hosted CI checks green; post-merge main CI, Harness compat, Deploy site to GitHub Pages, CodeQL (47669817995) all SUCCESS",
+      "independentReviewReceipt": "scratch/reviews/gaia-skill-heaven-pr305-cf348bb.json (pi-reviewer clean)",
+      "mergeCommitSha": "aaada37baba08ef2a0580ddaeb1bb77f6c67f430",
+      "releaseOrDeploymentEvidence": "Squash-merged to main and deployed to GitHub Pages",
+      "supersessionEvidence": null,
+      "founderDecisionId": null,
+      "remainingBlockers": [],
+      "followUpPrs": []
+    },
+    {
+      "queueIndex": 25,
+      "targetDateLabel": "2026-12-02",
+      "repo": "gaia-skill-tree",
+      "number": 2660,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2660",
+      "title": "Arbor I research campaign (2026-12-03): ledger tooling, skills and founder packet",
+      "reconciliationTarget": "Arbor I foundational campaign",
+      "createdAt": "2026-12-02T17:44:42Z",
+      "author": "mbtiongson1",
+      "liveState": "OPEN",
+      "isDraft": true,
+      "baseRefName": "main",
+      "headRefName": "dev/arbor-i-research-20261203",
+      "initialHeadSha": "2228734416bbe4ad22b1dc682da985e7d6f8f2b4",
+      "finalHeadSha": "2228734416bbe4ad22b1dc682da985e7d6f8f2b4",
+      "mergeable": "MERGEABLE",
+      "mergeStateStatus": "BEHIND",
+      "reviewDecision": "",
+      "checksTotal": 19,
+      "failedChecks": [],
+      "filesCount": 76,
+      "initialDisposition": "PENDING_INVESTIGATION",
+      "finalDisposition": "FOUNDER_DECISION",
+      "assignedAgent": "Hydrogen",
+      "skillsInvoked": [
+        "t3dotgg/tstack",
+        "caioribeiroclw-pixel/evidence-attestation"
+      ],
+      "modernizationSummary": null,
+      "testsExecuted": "19/19 hosted checks green; MERGEABLE/BEHIND; READINESS.md & FOUNDER-REVIEW.md audited; status comment posted (#issuecomment-7463872066).",
+      "independentReviewReceipt": null,
+      "mergeCommitSha": null,
+      "releaseOrDeploymentEvidence": "Root of Arbor I coordinated stack (#2660 -> #307 -> #349).",
+      "supersessionEvidence": null,
+      "founderDecisionId": "FD-07",
+      "remainingBlockers": [
+        "Founder rulings on S1, L1-L4 (27 saturated / 4 inconclusive cells), E2, H2, P1, P2, B7 confirmation, and merge authorization."
+      ],
+      "followUpPrs": []
+    },
+    {
+      "queueIndex": 26,
+      "targetDateLabel": "2026-12-02",
+      "repo": "gaia-research",
+      "number": 349,
+      "url": "https://github.com/gaia-research/gaia-research/pull/349",
+      "title": "research(arbor): Arbor I campaign, lab harness, six targeted loops (smoke evidence)",
+      "reconciliationTarget": "Arbor research pipeline and experiments",
+      "createdAt": "2026-12-02T17:44:47Z",
+      "author": "mbtiongson1",
+      "liveState": "OPEN",
+      "isDraft": true,
+      "baseRefName": "main",
+      "headRefName": "research/arbor-i-campaign-20261203",
+      "initialHeadSha": "57531c97d9fc347ba3eb5357910347a12cc736b7",
+      "finalHeadSha": "57531c97d9fc347ba3eb5357910347a12cc736b7",
+      "mergeable": "CONFLICTING",
+      "mergeStateStatus": "DIRTY",
+      "reviewDecision": "",
+      "checksTotal": 1,
+      "failedChecks": [],
+      "filesCount": 100,
+      "initialDisposition": "PENDING_INVESTIGATION",
+      "finalDisposition": "FOUNDER_DECISION",
+      "assignedAgent": "Hydrogen",
+      "skillsInvoked": [
+        "t3dotgg/tstack",
+        "obra/verification-before-completion"
+      ],
+      "modernizationSummary": null,
+      "testsExecuted": "Cloudflare Workers preview active; status comment posted (#issuecomment-7463872426); ready to rebase once FD-07 sequence/publication rulings are made.",
+      "independentReviewReceipt": null,
+      "mergeCommitSha": null,
+      "releaseOrDeploymentEvidence": "Coordinated with gaia-skill-tree#2660 and gaia-skill-heaven#307 under FD-07.",
+      "supersessionEvidence": null,
+      "founderDecisionId": "FD-07",
+      "remainingBlockers": [
+        "Coordinated FD-07 approval (P1/P2/B7) + rebase over post-#336/#351 main conflicts."
+      ],
+      "followUpPrs": []
+    },
+    {
+      "queueIndex": 27,
+      "targetDateLabel": "2026-12-02",
+      "repo": "gaia-skill-tree",
+      "number": 2661,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2661",
+      "title": "feat(steward): inherit retired documentation team routines (#2658)",
+      "reconciliationTarget": "Steward inheritance of documentation routines",
+      "createdAt": "2026-12-02T18:28:19Z",
+      "author": "mbtiongson1",
+      "liveState": "OPEN",
+      "isDraft": false,
+      "baseRefName": "main",
+      "headRefName": "dev/steward-inherit-docs-routines-2658",
+      "initialHeadSha": "2e8861eff5997723dc67c4f5edc03fb0e9fb3005",
+      "finalHeadSha": "08f588ce500ee55d8d6e5ddc022d1971abdd5ed8",
+      "mergeable": "MERGEABLE",
+      "mergeStateStatus": "BEHIND",
+      "reviewDecision": "",
+      "checksTotal": 18,
+      "failedChecks": [],
+      "filesCount": 14,
+      "initialDisposition": "PENDING_INVESTIGATION",
+      "finalDisposition": "FOUNDER_DECISION",
+      "assignedAgent": "Hydrogen",
+      "skillsInvoked": [
+        "t3dotgg/tstack",
+        "t3dotgg/modernize",
+        "mbtiongson1/gaia-docs-sync"
+      ],
+      "modernizationSummary": "Rebased onto origin/main, removed Ruff F401, added tomli>=2.0.1 (<3.11) + real TOML parser chain, tightened fail-closed OSError->coverageUnknown across docs/en/DOCS.md/pyproject.toml, strict ?v= & .nav-version checks, isolated seeded-debt tests, and updated clean-repo fixtures (test_sensors.py, sensor_fixtures.py).",
+      "testsExecuted": "Local 4,235 non-host-quirk steward tests pass; all local hex/rank/nav/AST checks PASS; Hosted CI all checks green on 08f588ce5 incl. Ruff Guard (pull_request & push), CodeQL, and Python Package/Test, Build, and Smoke Test (run 47695044736).",
+      "independentReviewReceipt": "scratch/reviews/gaia-skill-tree-pr2661-v8.json & scratch/reviews/gaia-skill-tree-pr2661-v9.json (pi-reviewer clean)",
+      "mergeCommitSha": null,
+      "releaseOrDeploymentEvidence": "Ready for founder merge; held OPEN per issue #2658 (#issuecomment-7464558375).",
+      "supersessionEvidence": null,
+      "founderDecisionId": "FD-03",
+      "remainingBlockers": [
+        "Explicit founder merge authorization per issue #2658."
+      ],
+      "followUpPrs": []
+    },
+    {
+      "queueIndex": 28,
+      "targetDateLabel": "2026-12-02",
+      "repo": "gaia-skill-heaven",
+      "number": 307,
+      "url": "https://github.com/gaia-research/gaia-skill-heaven/pull/307",
+      "title": "Arbor in Skill Heaven: consume the Tree identity (H1), disclose H3, lane-steering tests",
+      "reconciliationTarget": "Arbor Tree identity integration",
+      "createdAt": "2026-12-02T18:53:37Z",
+      "author": "mbtiongson1",
+      "liveState": "OPEN",
+      "isDraft": true,
+      "baseRefName": "main",
+      "headRefName": "feat/arbor-i-consumer-lane-steering",
+      "initialHeadSha": "41b0497c11b90cb0f4d2a3efaa6d6461afc5f09f",
+      "finalHeadSha": "41b0497c11b90cb0f4d2a3efaa6d6461afc5f09f",
+      "mergeable": "MERGEABLE",
+      "mergeStateStatus": "CLEAN",
+      "reviewDecision": "",
+      "checksTotal": 16,
+      "failedChecks": [],
+      "filesCount": 46,
+      "initialDisposition": "PENDING_INVESTIGATION",
+      "finalDisposition": "FOUNDER_DECISION",
+      "assignedAgent": "Hydrogen",
+      "skillsInvoked": [
+        "t3dotgg/tstack",
+        "garrytan/ship"
+      ],
+      "modernizationSummary": null,
+      "testsExecuted": "16/16 hosted CI checks green; MERGEABLE/CLEAN; status comment posted (#issuecomment-7463872781).",
+      "independentReviewReceipt": null,
+      "mergeCommitSha": null,
+      "releaseOrDeploymentEvidence": "Sequenced after gaia-skill-tree#2660 merge so identity.json can be re-vendored cleanly.",
+      "supersessionEvidence": null,
+      "founderDecisionId": "FD-07",
+      "remainingBlockers": [
+        "Blocked on gaia-skill-tree#2660 merge + re-vendoring docs/graph/arbor/identity.json under FD-07."
+      ],
+      "followUpPrs": []
+    },
+    {
+      "queueIndex": 29,
+      "targetDateLabel": "2026-12-03",
+      "repo": "gaia-skill-heaven",
+      "number": 309,
+      "url": "https://github.com/gaia-research/gaia-skill-heaven/pull/309",
+      "title": "docs(ultra-126): D-091 founder stamps #126 PASS",
+      "reconciliationTarget": "Founder Skill Ultra PASS ledger",
+      "createdAt": "2026-12-03T05:37:17Z",
+      "author": "mbtiongson1",
+      "liveState": "MERGED",
+      "isDraft": false,
+      "baseRefName": "main",
+      "headRefName": "docs/ultra-126-d091-close",
+      "initialHeadSha": "f6264ad9b1b530305c084fde93d7aab2c2c8ef69",
+      "finalHeadSha": "368ebb24b81c9b799cb2e20415f1c9c3faf20ace",
+      "mergeable": "MERGEABLE",
+      "mergeStateStatus": "CLEAN",
+      "reviewDecision": "",
+      "checksTotal": 16,
+      "failedChecks": [],
+      "filesCount": 2,
+      "initialDisposition": "PENDING_INVESTIGATION",
+      "finalDisposition": "SHIP",
+      "assignedAgent": "Hydrogen",
+      "skillsInvoked": [
+        "t3dotgg/tstack",
+        "t3dotgg/modernize"
+      ],
+      "modernizationSummary": "Rebased onto origin/main, rendered zero-drift docs/ultra ledger, verified #304/#308/#126 state.",
+      "testsExecuted": "render.mjs 0 drift; 16/16 hosted CI checks green.",
+      "independentReviewReceipt": "scratch/reviews/gaia-skill-heaven-pr309-v2.json (pi-reviewer clean)",
+      "mergeCommitSha": "03ae4ad14feb637bc05d0537c88dd3fb3bf21bd0",
+      "releaseOrDeploymentEvidence": "Squash-merged to main (#issuecomment-7461218817)",
+      "supersessionEvidence": null,
+      "founderDecisionId": null,
+      "remainingBlockers": [],
+      "followUpPrs": []
+    },
+    {
+      "queueIndex": 30,
+      "targetDateLabel": "2026-12-03",
+      "repo": "gaia-skill-heaven",
+      "number": 311,
+      "url": "https://github.com/gaia-research/gaia-skill-heaven/pull/311",
+      "title": "feat(claude-zero-bench): canonical Claude Code research launcher (B7)",
+      "reconciliationTarget": "Claude Zero Bench research launcher",
+      "createdAt": "2026-12-03T14:36:02Z",
+      "author": "mbtiongson1",
+      "liveState": "OPEN",
+      "isDraft": true,
+      "baseRefName": "main",
+      "headRefName": "feat/claude-zero-bench",
+      "initialHeadSha": "8cead307ef4053215bffca62636d34c8bd6fc8ea",
+      "finalHeadSha": "8cead307ef4053215bffca62636d34c8bd6fc8ea",
+      "mergeable": "MERGEABLE",
+      "mergeStateStatus": "CLEAN",
+      "reviewDecision": "",
+      "checksTotal": 16,
+      "failedChecks": [],
+      "filesCount": 56,
+      "initialDisposition": "PENDING_INVESTIGATION",
+      "finalDisposition": "FOUNDER_DECISION",
+      "assignedAgent": "Hydrogen",
+      "skillsInvoked": [
+        "t3dotgg/tstack",
+        "garrytan/ship",
+        "obra/verification-before-completion"
+      ],
+      "modernizationSummary": null,
+      "testsExecuted": "16/16 hosted CI checks green; MERGEABLE/CLEAN; accepted at 956ab1a (smoke-capped); status comment posted (#issuecomment-7463873290).",
+      "independentReviewReceipt": null,
+      "mergeCommitSha": null,
+      "releaseOrDeploymentEvidence": "Research launcher package held in draft for explicit owner merge call + B5 backend ruling.",
+      "supersessionEvidence": null,
+      "founderDecisionId": "FD-08",
+      "remainingBlockers": [
+        "Owner merge authorization for claude-zero-bench (#311) plus B5 backend (user vs VM) and route-matched placebo comparator decisions."
+      ],
+      "followUpPrs": []
+    }
+  ],
+  "skillUltraPlan": {
+    "receiptLog": "<local-scratch>/skill-ultra-campaign-plan.jsonl",
+    "goal": "Plan the GAIA Pre-December 6 PR Reconciliation Campaign (20261206-gaia-pr-reconciliation) covering 30 open PRs across 8 gaia-research repos (skill-context-diet, skill-cost, gaia-operator, gaia-research, agent-playbook, gaia-skill-heaven, gaia-skill-tree, marketing-tasks), excluding the 7 December 6 five-rule governance PRs, organized into 7 dependency-aware phases with skill reconnaissance across 9 capability areas.",
+    "strategy": "Dependency-ordered seven-phase reconciliation loop across 30 pre-December-6 PRs (excluding the 7 Dec-6 five-rule governance PRs). For each PR unit: (1) PR archaeology \u2014 inspect base branch, merge-base against fresh origin/main, existing commits, and superseding changes; (2) branch modernization/rebase & dependency resolution; (3) targeted regression testing (Vitest/Pytest/Workers/Next.js) and security verification; (4) independent code review and cross-repo compatibility check; (5) ledger receipt capture an\u2026",
+    "phases": [
+      {
+        "name": "Phase A: Pricing, dependencies & compatibility",
+        "queries": [
+          "PR archaeology reconciliation git rebase branch modernization t3dotgg tstack",
+          "branch modernization rebase conflict resolution t3dotgg modernize",
+          "dependency resolution security updates lockfile compatibility audit",
+          "cross-repository compatibility testing vitest pytest regression",
+          "independent code review pull request triage"
+        ],
+        "rung": "med",
+        "skills": [
+          {
+            "id": "t3dotgg/tstack",
+            "when": "Start of every Phase A PR unit for PR archaeology, stack/base inspection, and reconciliation triage.",
+            "why": "Theo's primary PR reconciliation workflow; admitted top match for multi-PR triage and branch state assessment."
+          },
+          {
+            "id": "t3dotgg/modernize",
+            "when": "When rebasing stale Phase A PR branches onto fresh origin/main before dependency/test runs.",
+            "why": "Theo's dedicated branch modernization and rebase skill; prevents stale-main merge drift."
+          },
+          {
+            "id": "addy-osmani/security-and-hardening",
+            "when": "During dependency resolution, lockfile updates, and supply-chain verification on skill-cost, skill-context-diet, and gaia-skill-heaven.",
+            "why": "Provides structured security review for dependency upgrades and lockfile hygiene."
+          },
+          {
+            "id": "addy-osmani/code-review-and-quality",
+            "when": "Before marking any Phase A PR unit review-ready.",
+            "why": "Admitted independent code review framework; close alternatives are ruvnet/github-code-review and mattpocock/code-review."
+          },
+          {
+            "id": "ruvnet/github-multi-repo",
+            "when": "After rebasing pricing/compatibility changes across skill-context-diet, skill-cost, agent-playbook, and gaia-skill-heaven.",
+            "why": "Verifies cross-repository contract and schema compatibility across all four repos in Phase A."
+          }
+        ],
+        "units": [
+          "skill-context-diet#7",
+          "skill-cost#8",
+          "skill-cost#15",
+          "agent-playbook#3",
+          "gaia-skill-heaven#254",
+          "gaia-skill-heaven#305"
+        ],
+        "why": "Stabilize shared pricing tables, dependency lockfiles, security updates, and cross-repo compatibility contracts first so downstream CI, Workers, and Arbor PRs rebase onto a clean foundation."
+      },
+      {
+        "name": "Phase B: Cloudflare & Worker durability",
+        "queries": [
+          "Cloudflare Workers Next.js deployment durability wrangler",
+          "branch modernization rebase conflict resolution t3dotgg",
+          "regression testing Cloudflare Workers Next.js verification",
+          "release deployment verification edge runtime"
+        ],
+        "rung": "high",
+        "skills": [
+          {
+            "id": "t3dotgg/modernize",
+            "when": "First step on gaia-research#326, #329, and #330 to rebase Worker branches cleanly onto current main.",
+            "why": "Keeps Cloudflare/Next.js durability PRs aligned with Node 22/Wrangler 4 lockfile contracts on main."
+          },
+          {
+            "id": "t3dotgg/babysit-pr",
+            "when": "While monitoring CI builds, preview checks, and review threads on Worker durability PRs.",
+            "why": "Theo's PR monitoring workflow for catching intermittent CI/preview regressions without losing state."
+          },
+          {
+            "id": "vercel-labs/vercel-react-best-practices",
+            "when": "During review and regression testing of Next.js App Router and edge runtime durability changes.",
+            "why": "Guards against Next.js/React SSR, hydration, and edge-runtime anti-patterns alongside local Cloudflare skills."
+          },
+          {
+            "id": "addy-osmani/ci-cd-and-automation",
+            "when": "When validating build/deploy pipelines and wrangler/Next.js CI workflows.",
+            "why": "Admitted CI/CD verification skill; close alternative is intelligentcode-ai/devops-engineer."
+          },
+          {
+            "id": "garrytan/canary",
+            "when": "During deployment durability verification and rollback readiness checks for gaia-research edge routes.",
+            "why": "Admitted canary verification skill tailored to post-deploy health and regression checks; close alternative is garrytan/ship."
+          }
+        ],
+        "units": [
+          "gaia-research#326",
+          "gaia-research#329",
+          "gaia-research#330"
+        ],
+        "why": "Verify and harden Cloudflare Workers and Next.js runtime durability changes in gaia-research before downstream CI repair and content publication PRs land on top of them."
+      },
+      {
+        "name": "Phase C: Nov 25 CI repair campaign",
+        "queries": [
+          "CI repair workflow debugging GitHub Actions regression testing",
+          "Node Vitest Python Pytest test suite verification",
+          "PR reconciliation branch rebase merge check t3dotgg",
+          "cross-repository compatibility CI pipeline validation"
+        ],
+        "rung": "med",
+        "skills": [
+          {
+            "id": "t3dotgg/tstack",
+            "when": "During PR archaeology and reconciliation across the 5 Nov 25 CI repair PRs in 3 repos.",
+            "why": "Admitted Theo PR skill for checking whether older Nov 25 CI fixes are still needed or partially superseded on main."
+          },
+          {
+            "id": "t3dotgg/modernize",
+            "when": "When rebasing Nov 25 CI repair branches onto post-Phase-A/B main.",
+            "why": "Admitted Theo rebase skill to resolve workflow file conflicts cleanly."
+          },
+          {
+            "id": "ruvnet/github-workflow-automation",
+            "when": "When inspecting and repairing GitHub Actions workflow definitions across gaia-research, marketing-tasks, and gaia-skill-tree.",
+            "why": "Admitted specialist for GitHub Actions workflow reliability and CI gate alignment."
+          },
+          {
+            "id": "mattpocock/diagnosing-bugs",
+            "when": "When isolating root causes of flaky or broken CI jobs instead of patching symptoms.",
+            "why": "Admitted disciplined root-cause debugging loop for CI regressions."
+          },
+          {
+            "id": "0xdarkmatter/pytest-patterns",
+            "when": "When verifying Python/Pytest suites alongside Node/Vitest checks in CI repair PRs.",
+            "why": "Admitted Python/Pytest verification skill; complements Node/Vitest runs (close alternative: langgenius/frontend-testing)."
+          }
+        ],
+        "units": [
+          "gaia-research#340",
+          "marketing-tasks#311",
+          "gaia-skill-tree#2493",
+          "gaia-skill-tree#2526",
+          "gaia-research#341"
+        ],
+        "why": "Restore reliable green CI gates across gaia-research, marketing-tasks, and gaia-skill-tree so all subsequent steward, creative, operator, and release PRs have trustworthy automated verification."
+      },
+      {
+        "name": "Phase D: Steward & documentation inheritance + November closeout",
+        "queries": [
+          "evidence collection campaign ledger audit trail documentation",
+          "documentation inheritance governance steward review",
+          "PR archaeology reconciliation stale branch closeout"
+        ],
+        "rung": "low",
+        "skills": [
+          {
+            "id": "t3dotgg/tstack",
+            "when": "At intake of each steward/closeout PR to verify what landed on main vs. what remains open.",
+            "why": "Admitted Theo PR reconciliation skill for clean closeout decisions; close alternative is obra/finishing-a-development-branch."
+          },
+          {
+            "id": "t3dotgg/modernize",
+            "when": "When rebasing documentation and steward inheritance PRs before closeout verification.",
+            "why": "Admitted rebase skill to avoid clobbering post-Nov-25 docs or lexicon updates."
+          },
+          {
+            "id": "mbtiongson1/gaia-docs-sync",
+            "when": "When checking documentation inheritance consistency across gaia-skill-tree and gaia-skill-heaven.",
+            "why": "Gaia-native documentation sync skill matched to cross-repo doc inheritance; close alternative is addy-osmani/documentation-and-adrs."
+          },
+          {
+            "id": "caioribeiroclw-pixel/evidence-attestation",
+            "when": "When assembling November closeout receipts and campaign ledger entries.",
+            "why": "Provides structured evidence attestation so ledger claims tie directly to verified artifacts and commands."
+          },
+          {
+            "id": "mbtiongson1/gaia-audit",
+            "when": "Final closeout audit of steward records and repo-boundary compliance.",
+            "why": "Gaia-specific audit checklist; close alternative is mbtiongson1/gaia-meta-audit."
+          }
+        ],
+        "units": [
+          "gaia-skill-tree#2506",
+          "gaia-skill-tree#2525",
+          "gaia-skill-tree#2661",
+          "gaia-skill-heaven#309"
+        ],
+        "why": "Reconcile steward documentation inheritance and November closeout records cleanly once baseline CI and compatibility checks are green."
+      },
+      {
+        "name": "Phase E: Creative assets, policy & publication",
+        "queries": [
+          "independent code review blog post editorial policy verification",
+          "visual asset verification thumbnail policy audit",
+          "PR review merge readiness t3dotgg tstack"
+        ],
+        "rung": "high",
+        "skills": [
+          {
+            "id": "t3dotgg/tstack",
+            "when": "During PR archaeology and merge-readiness checks across the 5 creative/policy PRs.",
+            "why": "Admitted Theo PR skill to reconcile publication PRs against current main and asset ledgers."
+          },
+          {
+            "id": "mattpocock/code-review",
+            "when": "During independent editorial, skill-file, and policy review of blog and publication diffs.",
+            "why": "Focused independent code/content review discipline complementing repo CLAUDE.md blog review rules."
+          },
+          {
+            "id": "obra/receiving-code-review",
+            "when": "When addressing existing PR review comments and policy feedback without silent regressions.",
+            "why": "Ensures reviewer feedback is verified rigorously before modifying publication or skill assets."
+          },
+          {
+            "id": "mbtiongson1/gaia-audit",
+            "when": "When verifying asset ledger integrity, thumbnail policy, and lexicon/brand compliance on gaia-research#338/#342/#343/#344 and gaia-skill-heaven#293.",
+            "why": "Gaia-native audit pass aligned with repo-local visual-audit, gaia-blog-post, and gaia-image-production rules; close alternative is garrytan/context-audit."
+          }
+        ],
+        "units": [
+          "gaia-research#338",
+          "gaia-research#342",
+          "gaia-research#343",
+          "gaia-research#344",
+          "gaia-skill-heaven#293"
+        ],
+        "why": "Audit creative assets, editorial nuance, skill-file integrity, and publication policy across gaia-research and gaia-skill-heaven without regressing site builds or brand rules."
+      },
+      {
+        "name": "Phase F: Interactive publishing authorization",
+        "queries": [
+          "security verification authorization access control interactive publishing",
+          "security audit vulnerability review authentication",
+          "independent code review security threat model"
+        ],
+        "rung": "xhigh",
+        "skills": [
+          {
+            "id": "addy-osmani/security-and-hardening",
+            "when": "Primary security verification pass on gaia-operator#9 authorization flows, credential boundaries, and privilege checks.",
+            "why": "Admitted top security hardening skill for access control and safe-default verification."
+          },
+          {
+            "id": "intelligentcode-ai/security-engineer",
+            "when": "Deep threat-modeling and attack-surface analysis of interactive publishing authorization paths.",
+            "why": "Admitted security engineering specialist; close alternative is ruvnet/v3-security-overhaul."
+          },
+          {
+            "id": "langgenius/backend-code-review",
+            "when": "Line-by-line backend authorization logic and failure-mode review on gaia-operator#9.",
+            "why": "Admitted backend review skill focused on auth edge cases, error handling, and fail-closed semantics."
+          },
+          {
+            "id": "garrytan/review",
+            "when": "Final independent adversarial code review before human authorization sign-off.",
+            "why": "Admitted independent review pass; close alternative is mattpocock/code-review."
+          }
+        ],
+        "units": [
+          "gaia-operator#9"
+        ],
+        "why": "Isolate high-risk interactive publishing authorization in gaia-operator#9 for deep security verification, threat modeling, and explicit human authorization sign-off."
+      },
+      {
+        "name": "Phase G: Arbor coordinated release & Claude Zero Bench",
+        "queries": [
+          "coordinated release deployment verification cross-repository compatibility",
+          "benchmark verification evidence collection campaign ledger",
+          "final PR merge reconciliation release checklist t3dotgg",
+          "regression testing end-to-end release validation"
+        ],
+        "rung": "high",
+        "skills": [
+          {
+            "id": "t3dotgg/tstack",
+            "when": "Reconciling merge order and PR dependencies across the 6 coordinated Arbor and Claude Zero Bench PRs.",
+            "why": "Admitted Theo PR orchestration skill for multi-PR merge sequencing across gaia-skill-tree, gaia-research, and gaia-skill-heaven."
+          },
+          {
+            "id": "t3dotgg/modernize",
+            "when": "Final rebase of all 6 release/benchmark PRs onto post-Phase-F main immediately before release checks.",
+            "why": "Admitted Theo rebase skill ensuring clean fast-forward/merge bases across all three release repos."
+          },
+          {
+            "id": "garrytan/ship",
+            "when": "Running coordinated release readiness checklists across Arbor and Claude Zero Bench PRs.",
+            "why": "Admitted release shipping skill; pairs with garrytan/land-and-deploy and intelligentcode-ai/release as close alternatives."
+          },
+          {
+            "id": "garrytan/land-and-deploy",
+            "when": "Verifying post-merge deployment readiness and smoke-check gates for the coordinated release.",
+            "why": "Admitted deploy verification skill for end-to-end landing and post-deploy checks."
+          },
+          {
+            "id": "garrytan/testing",
+            "when": "Executing full cross-repo regression test passes before Arbor release cutover.",
+            "why": "Admitted end-to-end testing discipline; close alternatives are garrytan/qa-only and intelligentcode-ai/user-tester."
+          },
+          {
+            "id": "obra/verification-before-completion",
+            "when": "Before recording any Claude Zero Bench metric or marking a Phase G PR release-ready.",
+            "why": "Enforces fresh command receipts and evidence before claiming completion or benchmark results."
+          },
+          {
+            "id": "caioribeiroclw-pixel/evidence-attestation",
+            "when": "Compiling the final campaign ledger and Arbor release evidence packet.",
+            "why": "Produces verifiable provenance receipts across all 30 PRs and 8 repos; complements ruvnet/github-multi-repo."
+          }
+        ],
+        "units": [
+          "gaia-skill-tree#2566",
+          "gaia-skill-tree#2660",
+          "gaia-research#349",
+          "gaia-skill-heaven#302",
+          "gaia-skill-heaven#307",
+          "gaia-skill-heaven#311"
+        ],
+        "why": "Execute the coordinated Arbor release and Claude Zero Bench PRs last after every upstream dependency, Worker, CI, documentation, asset, and authorization prerequisite is reconciled and verified."
+      }
+    ]
+  },
+  "novemberCloseoutVerified": {
+    "def3_jev": {
+      "pr": "gaia-skill-tree#2665",
+      "merged": true,
+      "repoVariable_GAIA_JEV_ENABLED": "true",
+      "workflow": ".github/workflows/jev-advisory.yml",
+      "status": "ALREADY_LIVE (GAIA_JEV_ENABLED=true set in gaia-skill-tree variables and read directly by jev-advisory.yml)"
+    },
+    "v10_0_1_release": {
+      "githubRelease": "v10.0.1 (prerelease=True, published=2026-12-02T23:30:53Z, #2666)",
+      "pypiLatestStable": "10.0.0",
+      "founderDecisionId": "FD-02",
+      "status": "Prerelease only; PyPI stable promotion requires founder decision"
+    },
+    "operationalReminders": [
+      {
+        "id": "R3",
+        "sourcePr": "gaia-skill-tree#2506",
+        "repo": "gaia-skill-tree",
+        "action": "Rotate/replace RELEASE_PAT secret (owner admin action)",
+        "status": "CARRIED_FORWARD"
+      }
+    ],
+    "def2_dropped": "gaia-skill-tree#2586 deliberately closed unmerged \u2014 preserved",
+    "heldItems": "HOLD-039..084 preserved undisturbed"
+  },
+  "lastUpdatedUtc": "2026-12-06T20:42:00Z"
+}
