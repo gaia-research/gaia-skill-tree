@@ -614,13 +614,14 @@ def main(argv: list[str] | None = None) -> int:
         or not apply
         or args.child_mode != "batch"
         or stagingConfig.active
+        or args.skill is not None
         or args.reset_records is not None
         or args.escalate is not None
         or challenge_watch_enabled
         or args.scheduled_legacy_fanout
     ):
-        print("[watcher] --scheduled-repo-envelope requires the schedule event and unstaged "
-              "--child-mode batch --apply without --reset-records, --escalate, challenge watch, "
+        print("[watcher] --scheduled-repo-envelope requires the schedule event and unscoped, unstaged "
+              "--child-mode batch --apply without --skill, --reset-records, --escalate, challenge watch, "
               "or --scheduled-legacy-fanout; refusing before polling.", file=sys.stderr)
         return 1
 
@@ -792,6 +793,18 @@ def main(argv: list[str] | None = None) -> int:
         plan_only=not args.scheduled_repo_envelope,
     )
     report["unavailable"] = unavailable
+    if args.scheduled_repo_envelope:
+        # A repository with a legacy umbrella is held wholesale (exit 0, no
+        # write) until a separately approved migration. Surface every held
+        # repository so new upstream releases there are never silently dropped.
+        for row in report.get("repositories", []):
+            if row.get("outcome") != "held" or row.get("action") in {"noop", "suppressed-processed"}:
+                continue
+            legacy = sorted({h.get("issue") for h in row.get("knownLegacyHolds", []) if h.get("issue")})
+            refs = ", ".join(f"#{n}" for n in legacy) or "none recorded"
+            print(f"::warning title=upstream-watcher held repository::{row.get('repository')} has a pending "
+                  f"'{row.get('action')}' that was not written (legacy umbrella(s): {refs}); "
+                  "it needs a separately approved legacy migration.")
     # Bootstrap observations share the same verified-repository envelope and
     # exact per-named approval scope. Never run the old per-suite bootstrap writer.
     _write_report(report, args.report)
