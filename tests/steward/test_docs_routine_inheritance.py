@@ -172,12 +172,26 @@ def test_detects_local_asset_and_nav_version_drift(tmp_path: Path) -> None:
 def test_python310_pyproject_fallback_and_unavailable_inputs_fail_unknown(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from pip._vendor import tomli as py310_tomli
+    import importlib
+
+    try:
+        py310_tomli = importlib.import_module("tomli")
+    except ModuleNotFoundError:
+        py310_tomli = knowledge_contracts.tomllib
+    assert py310_tomli is not None
 
     root = _make_steward_docs_fixture(tmp_path, version="9.5.1")
-    # Simulate Python 3.10 environment using the real tomli parser fallback.
+    # Simulate Python 3.10 environment using the real tomli/TOML parser fallback.
     monkeypatch.setattr(knowledge_contracts, "tomllib", py310_tomli)
     assert check_english_docs(root) == []
+    try:
+        vendored_tomli = importlib.import_module("pip._vendor.tomli")
+    except ModuleNotFoundError:
+        vendored_tomli = None
+    if vendored_tomli is not None:
+        monkeypatch.setattr(knowledge_contracts, "tomllib", vendored_tomli)
+        assert check_english_docs(root) == []
+        monkeypatch.setattr(knowledge_contracts, "tomllib", py310_tomli)
 
     # Valid version followed by corrupt TOML must fail closed to unknown coverage, not parse partially.
     controller = StewardController(sensors=[KnowledgeContradictionSensor()], clock=lambda: FROZEN)
