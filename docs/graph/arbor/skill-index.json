@@ -1,9 +1,9 @@
 {
   "schema": "gaia.skill-index/v2",
-  "generatedAt": "2026-12-02T00:00:00.000Z",
+  "generatedAt": "2026-12-07T00:00:00.000Z",
   "source": "https://gaiaskilltree.com",
-  "sourceDigest": "sha256:83130a37b9196de17096877ba90246e9f407621a4c19652bbc7e7bfc89cefda2",
-  "sourceRevision": "sha256:83130a37b9196de17096877ba90246e9f407621a4c19652bbc7e7bfc89cefda2",
+  "sourceDigest": "sha256:8769f83fe4c7bdd213823c37d39fb60f6c0202f6ffefe7b154d235218302ee5f",
+  "sourceRevision": "sha256:8769f83fe4c7bdd213823c37d39fb60f6c0202f6ffefe7b154d235218302ee5f",
   "sourceWorkflow": "gaia-skill-tree/scripts/generateNamedIndex.py -> registry/named-skills.json",
   "builder": {
     "version": "skill-index-builder/0.2.0",
@@ -12,7 +12,7 @@
   "stats": {
     "docs": 468,
     "awaitingClassification": 44,
-    "unreachable": 94,
+    "unreachable": 93,
     "missingTags": 305,
     "expandedDocs": 385,
     "staleExpansions": 1,
@@ -28229,9 +28229,9 @@
       "description": "Build throwaway prototypes to answer specific design or logic questions before committing to production code.",
       "tags": [],
       "links": {
-        "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype"
+        "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
