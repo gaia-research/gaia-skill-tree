@@ -6313,15 +6313,15 @@
       "observationDigest": null,
       "observedAt": null,
       "currentSourceRoute": {
-        "url": "https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype",
+        "url": "https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md",
         "owner": "mattpocock",
         "repo": "skills",
         "ref": "main",
         "subpath": "skills/engineering/prototype",
-        "entrypoint": "skills/engineering/prototype",
+        "entrypoint": "skills/engineering/prototype/SKILL.md",
         "installSubpath": "skills/engineering/prototype"
       },
-      "currentSkillContentSha256": "58060b96863326192751b09933e23e816dfdd24d147c52fe92ea450410f305a3",
+      "currentSkillContentSha256": "200ad35de156f93e25c9375175aa1c1e096468ae821598881eb39d0a586ad1e3",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,

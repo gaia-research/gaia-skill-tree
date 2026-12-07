@@ -10,9 +10,9 @@ level: 2★
 description: Build throwaway prototypes to answer specific design or logic questions
   before committing to production code.
 createdAt: '2026-05-21'
-updatedAt: '2026-09-04'
+updatedAt: '2026-12-07'
 links:
-  github: https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype
+  github: https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md
 evidence:
 - class: B
   source: https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md
@@ -72,6 +72,10 @@ timeline:
   contributor: unknown
   details: 'TM 41.21 -> 41.21, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
     #1600)'
+- timestamp: '2026-12-07T00:18:39Z'
+  action: note
+  contributor: mbtiongson1
+  details: Updated GitHub link to https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md
 trustMagnitude: 41.21
 overallTrustGrade: C
 apexGateStatus:
@@ -86,7 +90,7 @@ apexGateStatus:
 verification:
   firstEvidenceAt: '2026-06-19T12:35:44Z'
 trustMagnitudeInputHash: 50ebb1457fdbe4f36d4f10b61aa5be0ea3ccc40453a3375efcbb24ac76af10cb
-suiteRef: "mattpocock/skills"
+suiteRef: mattpocock/skills
 ---
 
 ## Installation
