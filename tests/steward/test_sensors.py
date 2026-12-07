@@ -234,6 +234,16 @@ priority:
     _write(root / "docs/agents/curation-authority-map.md", "# Curation authority map\n")
     for surface in TRUST_SURFACES:
         _write(root / surface, "See [the curation authority map](curation-authority-map.md).\n")
+    _write(root / "pyproject.toml", '[project]\nname = "gaia-cli"\nversion = "9.5.1"\n')
+    _write(
+        root / "docs/en/DOCS.md",
+        "# DOCS\n\n| # | File | Title |\n|---|---|---|\n| 1 | `index.html` | Docs |\n",
+    )
+    _write(
+        root / "docs/en/index.html",
+        '<html lang="en"><head><link rel="stylesheet" href="../css/tokens.css?v=9.5.1"></head>'
+        '<body><span class="nav-version"><strong>v9.5.1</strong></span></body></html>\n',
+    )
     # Sensors take their inventory from the index, so the fixture must be tracked.
     track_all(root)
 
