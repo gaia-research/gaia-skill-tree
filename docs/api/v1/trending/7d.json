@@ -1,36 +1,8 @@
 {
   "window": "7d",
-  "generatedAt": "2026-12-02T22:55:47Z",
+  "generatedAt": "2026-12-07T14:37:30Z",
   "firstRun": false,
   "skills": [
-    {
-      "id": "open-gsd/get-shit-done",
-      "name": "Get Shit Done",
-      "level": "4★",
-      "contributor": "open-gsd",
-      "trustMagnitude": 169.31,
-      "overallTrustGrade": "A",
-      "trendingScore": 84.66,
-      "tmDelta": 169.31,
-      "new": true,
-      "_links": {
-        "self": "/api/v1/skills/open-gsd/get-shit-done.json"
-      }
-    },
-    {
-      "id": "trailhq/trail-code",
-      "name": "graft",
-      "level": "4★",
-      "contributor": "trailhq",
-      "trustMagnitude": 145.16,
-      "overallTrustGrade": "A",
-      "trendingScore": 72.58,
-      "tmDelta": 145.16,
-      "new": true,
-      "_links": {
-        "self": "/api/v1/skills/trailhq/trail-code.json"
-      }
-    },
     {
       "id": "k-dense-ai/pymc",
       "name": "PyMC Prompt Wrapper",
@@ -38,9 +10,9 @@
       "contributor": "k-dense-ai",
       "trustMagnitude": 120.0,
       "overallTrustGrade": "A",
-      "trendingScore": 60.0,
-      "tmDelta": 120.0,
-      "new": true,
+      "trendingScore": 50.0,
+      "tmDelta": 0.0,
+      "new": false,
       "_links": {
         "self": "/api/v1/skills/k-dense-ai/pymc.json"
       }
@@ -52,9 +24,9 @@
       "contributor": "k-dense-ai",
       "trustMagnitude": 111.0,
       "overallTrustGrade": "A",
-      "trendingScore": 55.5,
-      "tmDelta": 111.0,
-      "new": true,
+      "trendingScore": 50.0,
+      "tmDelta": 0.0,
+      "new": false,
       "_links": {
         "self": "/api/v1/skills/k-dense-ai/deepchem.json"
       }
@@ -66,25 +38,11 @@
       "contributor": "k-dense-ai",
       "trustMagnitude": 111.0,
       "overallTrustGrade": "A",
-      "trendingScore": 55.5,
-      "tmDelta": 111.0,
-      "new": true,
+      "trendingScore": 50.0,
+      "tmDelta": 0.0,
+      "new": false,
       "_links": {
         "self": "/api/v1/skills/k-dense-ai/torch-geometric.json"
-      }
-    },
-    {
-      "id": "open-gsd/gsd-verify-work",
-      "name": "GSD Verify Work",
-      "level": "3★",
-      "contributor": "open-gsd",
-      "trustMagnitude": 52.56,
-      "overallTrustGrade": "B",
-      "trendingScore": 26.28,
-      "tmDelta": 52.56,
-      "new": true,
-      "_links": {
-        "self": "/api/v1/skills/open-gsd/gsd-verify-work.json"
       }
     },
     {
@@ -94,9 +52,9 @@
       "contributor": "k-dense-ai",
       "trustMagnitude": 50.0,
       "overallTrustGrade": "B",
-      "trendingScore": 25.0,
-      "tmDelta": 50.0,
-      "new": true,
+      "trendingScore": 50.0,
+      "tmDelta": 0.0,
+      "new": false,
       "_links": {
         "self": "/api/v1/skills/k-dense-ai/scanpy.json"
       }
@@ -108,9 +66,9 @@
       "contributor": "k-dense-ai",
       "trustMagnitude": 50.0,
       "overallTrustGrade": "B",
-      "trendingScore": 25.0,
-      "tmDelta": 50.0,
-      "new": true,
+      "trendingScore": 50.0,
+      "tmDelta": 0.0,
+      "new": false,
       "_links": {
         "self": "/api/v1/skills/k-dense-ai/stable-baselines3.json"
       }
@@ -122,67 +80,11 @@
       "contributor": "k-dense-ai",
       "trustMagnitude": 50.0,
       "overallTrustGrade": "B",
-      "trendingScore": 25.0,
-      "tmDelta": 50.0,
-      "new": true,
+      "trendingScore": 50.0,
+      "tmDelta": 0.0,
+      "new": false,
       "_links": {
         "self": "/api/v1/skills/k-dense-ai/transformers.json"
-      }
-    },
-    {
-      "id": "open-gsd/gsd-discuss-phase",
-      "name": "GSD Discuss Phase",
-      "level": "2★",
-      "contributor": "open-gsd",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 24.95,
-      "tmDelta": 49.9,
-      "new": true,
-      "_links": {
-        "self": "/api/v1/skills/open-gsd/gsd-discuss-phase.json"
-      }
-    },
-    {
-      "id": "open-gsd/gsd-execute-phase",
-      "name": "GSD Execute Phase",
-      "level": "2★",
-      "contributor": "open-gsd",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 24.95,
-      "tmDelta": 49.9,
-      "new": true,
-      "_links": {
-        "self": "/api/v1/skills/open-gsd/gsd-execute-phase.json"
-      }
-    },
-    {
-      "id": "open-gsd/gsd-plan-phase",
-      "name": "GSD Plan Phase",
-      "level": "2★",
-      "contributor": "open-gsd",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 24.95,
-      "tmDelta": 49.9,
-      "new": true,
-      "_links": {
-        "self": "/api/v1/skills/open-gsd/gsd-plan-phase.json"
-      }
-    },
-    {
-      "id": "open-gsd/gsd-ship",
-      "name": "GSD Ship",
-      "level": "2★",
-      "contributor": "open-gsd",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 24.95,
-      "tmDelta": 49.9,
-      "new": true,
-      "_links": {
-        "self": "/api/v1/skills/open-gsd/gsd-ship.json"
       }
     },
     {
@@ -192,25 +94,11 @@
       "contributor": "k-dense-ai",
       "trustMagnitude": 48.96,
       "overallTrustGrade": "C",
-      "trendingScore": 24.48,
-      "tmDelta": 48.96,
-      "new": true,
+      "trendingScore": 50.0,
+      "tmDelta": 0.0,
+      "new": false,
       "_links": {
         "self": "/api/v1/skills/k-dense-ai/qiskit.json"
-      }
-    },
-    {
-      "id": "xquik-dev/hermes-tweet",
-      "name": "Hermes Tweet",
-      "level": "2★",
-      "contributor": "xquik-dev",
-      "trustMagnitude": 42.47,
-      "overallTrustGrade": "C",
-      "trendingScore": 21.23,
-      "tmDelta": 42.47,
-      "new": true,
-      "_links": {
-        "self": "/api/v1/skills/xquik-dev/hermes-tweet.json"
       }
     },
     {
@@ -220,57 +108,15 @@
       "contributor": "k-dense-ai",
       "trustMagnitude": 41.0,
       "overallTrustGrade": "C",
-      "trendingScore": 20.5,
-      "tmDelta": 41.0,
-      "new": true,
+      "trendingScore": 50.0,
+      "tmDelta": 0.0,
+      "new": false,
       "_links": {
         "self": "/api/v1/skills/k-dense-ai/pytorch-lightning.json"
       }
-    },
-    {
-      "id": "yylo-dev/plan-ledger-tasks-yylo",
-      "name": "plan-ledger-tasks-yylo",
-      "level": "2★",
-      "contributor": "yylo-dev",
-      "trustMagnitude": 40.45,
-      "overallTrustGrade": "C",
-      "trendingScore": 20.23,
-      "tmDelta": 40.45,
-      "new": true,
-      "_links": {
-        "self": "/api/v1/skills/yylo-dev/plan-ledger-tasks-yylo.json"
-      }
-    },
-    {
-      "id": "kishorkukreja/inventory-optimization",
-      "name": "inventory-optimization",
-      "level": "2★",
-      "contributor": "kishorkukreja",
-      "trustMagnitude": 35.3,
-      "overallTrustGrade": "C",
-      "trendingScore": 17.65,
-      "tmDelta": 35.3,
-      "new": true,
-      "_links": {
-        "self": "/api/v1/skills/kishorkukreja/inventory-optimization.json"
-      }
-    },
-    {
-      "id": "martin-stepanoski/nielsen-heuristics-audit",
-      "name": "Nielsen Heuristics Audit",
-      "level": "2★",
-      "contributor": "martin-stepanoski",
-      "trustMagnitude": 31.93,
-      "overallTrustGrade": "C",
-      "trendingScore": 15.96,
-      "tmDelta": 31.93,
-      "new": true,
-      "_links": {
-        "self": "/api/v1/skills/martin-stepanoski/nielsen-heuristics-audit.json"
-      }
     }
   ],
-  "totalTrending": 19,
+  "totalTrending": 8,
   "_links": {
     "self": "/api/v1/trending/7d.json"
   }

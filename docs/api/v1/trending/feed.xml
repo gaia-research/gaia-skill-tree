@@ -5,140 +5,63 @@
     <link>https://gaiaskilltree.com/trending/</link>
     <description>Skills gaining trust this week — ranked by evidence velocity, not hype.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 02 Dec 2026 22:55:47 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 14:37:30 +0000</lastBuildDate>
     <atom:link href="https://gaiaskilltree.com/api/v1/trending/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>Get Shit Done (+169.3 TM)</title>
-      <link>https://gaiaskilltree.com/named/#explorer/open-gsd/get-shit-done</link>
-      <description>Trust Magnitude: 169.3 · Grade A</description>
-      <pubDate>Wed, 02 Dec 2026 22:55:47 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-open-gsd/get-shit-done-2026-12-02</guid>
-    </item>
-    <item>
-      <title>graft (+145.2 TM)</title>
-      <link>https://gaiaskilltree.com/named/#explorer/trailhq/trail-code</link>
-      <description>Trust Magnitude: 145.2 · Grade A</description>
-      <pubDate>Wed, 02 Dec 2026 22:55:47 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-trailhq/trail-code-2026-12-02</guid>
-    </item>
-    <item>
-      <title>PyMC Prompt Wrapper (+120.0 TM)</title>
+      <title>PyMC Prompt Wrapper</title>
       <link>https://gaiaskilltree.com/named/#explorer/k-dense-ai/pymc</link>
       <description>Trust Magnitude: 120.0 · Grade A</description>
-      <pubDate>Wed, 02 Dec 2026 22:55:47 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-k-dense-ai/pymc-2026-12-02</guid>
+      <pubDate>Mon, 07 Dec 2026 14:37:30 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-k-dense-ai/pymc-2026-12-07</guid>
     </item>
     <item>
-      <title>DeepChem Prompt Wrapper (+111.0 TM)</title>
+      <title>DeepChem Prompt Wrapper</title>
       <link>https://gaiaskilltree.com/named/#explorer/k-dense-ai/deepchem</link>
       <description>Trust Magnitude: 111.0 · Grade A</description>
-      <pubDate>Wed, 02 Dec 2026 22:55:47 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-k-dense-ai/deepchem-2026-12-02</guid>
+      <pubDate>Mon, 07 Dec 2026 14:37:30 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-k-dense-ai/deepchem-2026-12-07</guid>
     </item>
     <item>
-      <title>Torch Geometric Prompt Wrapper (+111.0 TM)</title>
+      <title>Torch Geometric Prompt Wrapper</title>
       <link>https://gaiaskilltree.com/named/#explorer/k-dense-ai/torch-geometric</link>
       <description>Trust Magnitude: 111.0 · Grade A</description>
-      <pubDate>Wed, 02 Dec 2026 22:55:47 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-k-dense-ai/torch-geometric-2026-12-02</guid>
+      <pubDate>Mon, 07 Dec 2026 14:37:30 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-k-dense-ai/torch-geometric-2026-12-07</guid>
     </item>
     <item>
-      <title>GSD Verify Work (+52.6 TM)</title>
-      <link>https://gaiaskilltree.com/named/#explorer/open-gsd/gsd-verify-work</link>
-      <description>Trust Magnitude: 52.6 · Grade B</description>
-      <pubDate>Wed, 02 Dec 2026 22:55:47 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-open-gsd/gsd-verify-work-2026-12-02</guid>
-    </item>
-    <item>
-      <title>Scanpy Prompt Wrapper (+50.0 TM)</title>
+      <title>Scanpy Prompt Wrapper</title>
       <link>https://gaiaskilltree.com/named/#explorer/k-dense-ai/scanpy</link>
       <description>Trust Magnitude: 50.0 · Grade B</description>
-      <pubDate>Wed, 02 Dec 2026 22:55:47 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-k-dense-ai/scanpy-2026-12-02</guid>
+      <pubDate>Mon, 07 Dec 2026 14:37:30 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-k-dense-ai/scanpy-2026-12-07</guid>
     </item>
     <item>
-      <title>Stable Baselines3 Prompt Wrapper (+50.0 TM)</title>
+      <title>Stable Baselines3 Prompt Wrapper</title>
       <link>https://gaiaskilltree.com/named/#explorer/k-dense-ai/stable-baselines3</link>
       <description>Trust Magnitude: 50.0 · Grade B</description>
-      <pubDate>Wed, 02 Dec 2026 22:55:47 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-k-dense-ai/stable-baselines3-2026-12-02</guid>
+      <pubDate>Mon, 07 Dec 2026 14:37:30 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-k-dense-ai/stable-baselines3-2026-12-07</guid>
     </item>
     <item>
-      <title>Transformers Prompt Wrapper (+50.0 TM)</title>
+      <title>Transformers Prompt Wrapper</title>
       <link>https://gaiaskilltree.com/named/#explorer/k-dense-ai/transformers</link>
       <description>Trust Magnitude: 50.0 · Grade B</description>
-      <pubDate>Wed, 02 Dec 2026 22:55:47 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-k-dense-ai/transformers-2026-12-02</guid>
+      <pubDate>Mon, 07 Dec 2026 14:37:30 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-k-dense-ai/transformers-2026-12-07</guid>
     </item>
     <item>
-      <title>GSD Discuss Phase (+49.9 TM)</title>
-      <link>https://gaiaskilltree.com/named/#explorer/open-gsd/gsd-discuss-phase</link>
-      <description>Trust Magnitude: 49.9 · Grade C</description>
-      <pubDate>Wed, 02 Dec 2026 22:55:47 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-open-gsd/gsd-discuss-phase-2026-12-02</guid>
-    </item>
-    <item>
-      <title>GSD Execute Phase (+49.9 TM)</title>
-      <link>https://gaiaskilltree.com/named/#explorer/open-gsd/gsd-execute-phase</link>
-      <description>Trust Magnitude: 49.9 · Grade C</description>
-      <pubDate>Wed, 02 Dec 2026 22:55:47 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-open-gsd/gsd-execute-phase-2026-12-02</guid>
-    </item>
-    <item>
-      <title>GSD Plan Phase (+49.9 TM)</title>
-      <link>https://gaiaskilltree.com/named/#explorer/open-gsd/gsd-plan-phase</link>
-      <description>Trust Magnitude: 49.9 · Grade C</description>
-      <pubDate>Wed, 02 Dec 2026 22:55:47 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-open-gsd/gsd-plan-phase-2026-12-02</guid>
-    </item>
-    <item>
-      <title>GSD Ship (+49.9 TM)</title>
-      <link>https://gaiaskilltree.com/named/#explorer/open-gsd/gsd-ship</link>
-      <description>Trust Magnitude: 49.9 · Grade C</description>
-      <pubDate>Wed, 02 Dec 2026 22:55:47 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-open-gsd/gsd-ship-2026-12-02</guid>
-    </item>
-    <item>
-      <title>Qiskit Prompt Wrapper (+49.0 TM)</title>
+      <title>Qiskit Prompt Wrapper</title>
       <link>https://gaiaskilltree.com/named/#explorer/k-dense-ai/qiskit</link>
       <description>Trust Magnitude: 49.0 · Grade C</description>
-      <pubDate>Wed, 02 Dec 2026 22:55:47 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-k-dense-ai/qiskit-2026-12-02</guid>
+      <pubDate>Mon, 07 Dec 2026 14:37:30 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-k-dense-ai/qiskit-2026-12-07</guid>
     </item>
     <item>
-      <title>Hermes Tweet (+42.5 TM)</title>
-      <link>https://gaiaskilltree.com/named/#explorer/xquik-dev/hermes-tweet</link>
-      <description>Trust Magnitude: 42.5 · Grade C</description>
-      <pubDate>Wed, 02 Dec 2026 22:55:47 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-xquik-dev/hermes-tweet-2026-12-02</guid>
-    </item>
-    <item>
-      <title>PyTorch Lightning Prompt Wrapper (+41.0 TM)</title>
+      <title>PyTorch Lightning Prompt Wrapper</title>
       <link>https://gaiaskilltree.com/named/#explorer/k-dense-ai/pytorch-lightning</link>
       <description>Trust Magnitude: 41.0 · Grade C</description>
-      <pubDate>Wed, 02 Dec 2026 22:55:47 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-k-dense-ai/pytorch-lightning-2026-12-02</guid>
-    </item>
-    <item>
-      <title>plan-ledger-tasks-yylo (+40.5 TM)</title>
-      <link>https://gaiaskilltree.com/named/#explorer/yylo-dev/plan-ledger-tasks-yylo</link>
-      <description>Trust Magnitude: 40.5 · Grade C</description>
-      <pubDate>Wed, 02 Dec 2026 22:55:47 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-yylo-dev/plan-ledger-tasks-yylo-2026-12-02</guid>
-    </item>
-    <item>
-      <title>inventory-optimization (+35.3 TM)</title>
-      <link>https://gaiaskilltree.com/named/#explorer/kishorkukreja/inventory-optimization</link>
-      <description>Trust Magnitude: 35.3 · Grade C</description>
-      <pubDate>Wed, 02 Dec 2026 22:55:47 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-kishorkukreja/inventory-optimization-2026-12-02</guid>
-    </item>
-    <item>
-      <title>Nielsen Heuristics Audit (+31.9 TM)</title>
-      <link>https://gaiaskilltree.com/named/#explorer/martin-stepanoski/nielsen-heuristics-audit</link>
-      <description>Trust Magnitude: 31.9 · Grade C</description>
-      <pubDate>Wed, 02 Dec 2026 22:55:47 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-martin-stepanoski/nielsen-heuristics-audit-2026-12-02</guid>
+      <pubDate>Mon, 07 Dec 2026 14:37:30 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-k-dense-ai/pytorch-lightning-2026-12-07</guid>
     </item>
   </channel>
 </rss>
