@@ -1,0 +1,241 @@
+{
+  "schemaVersion": "1.0.0",
+  "reportId": "2026-50",
+  "isoYear": 2026,
+  "isoWeek": 50,
+  "generatedAt": "2026-12-07T21:18:44Z",
+  "generator": "gaia-content-engine",
+  "generatorVersion": "10.0.1",
+  "salvageLayer": "L3",
+  "sections": {
+    "trending": {
+      "title": "Trending this week",
+      "entries": [
+        {
+          "id": "k-dense-ai/pymc",
+          "name": "PyMC Prompt Wrapper",
+          "contributor": "k-dense-ai",
+          "level": "3★",
+          "trustMagnitude": 120.0,
+          "trustGrade": "A",
+          "trendingScore": 50.0,
+          "tmDelta": 0.0,
+          "isNew": false,
+          "url": "/named/#explorer/k-dense-ai/pymc"
+        },
+        {
+          "id": "k-dense-ai/deepchem",
+          "name": "DeepChem Prompt Wrapper",
+          "contributor": "k-dense-ai",
+          "level": "3★",
+          "trustMagnitude": 111.0,
+          "trustGrade": "A",
+          "trendingScore": 50.0,
+          "tmDelta": 0.0,
+          "isNew": false,
+          "url": "/named/#explorer/k-dense-ai/deepchem"
+        },
+        {
+          "id": "k-dense-ai/torch-geometric",
+          "name": "Torch Geometric Prompt Wrapper",
+          "contributor": "k-dense-ai",
+          "level": "3★",
+          "trustMagnitude": 111.0,
+          "trustGrade": "A",
+          "trendingScore": 50.0,
+          "tmDelta": 0.0,
+          "isNew": false,
+          "url": "/named/#explorer/k-dense-ai/torch-geometric"
+        },
+        {
+          "id": "k-dense-ai/scanpy",
+          "name": "Scanpy Prompt Wrapper",
+          "contributor": "k-dense-ai",
+          "level": "3★",
+          "trustMagnitude": 50.0,
+          "trustGrade": "B",
+          "trendingScore": 50.0,
+          "tmDelta": 0.0,
+          "isNew": false,
+          "url": "/named/#explorer/k-dense-ai/scanpy"
+        },
+        {
+          "id": "k-dense-ai/stable-baselines3",
+          "name": "Stable Baselines3 Prompt Wrapper",
+          "contributor": "k-dense-ai",
+          "level": "3★",
+          "trustMagnitude": 50.0,
+          "trustGrade": "B",
+          "trendingScore": 50.0,
+          "tmDelta": 0.0,
+          "isNew": false,
+          "url": "/named/#explorer/k-dense-ai/stable-baselines3"
+        }
+      ]
+    },
+    "ascended": {
+      "title": "Recently ascended",
+      "entries": [
+        {
+          "id": "k-dense-ai/torch-geometric",
+          "name": "Torch Geometric Prompt Wrapper",
+          "contributor": "k-dense-ai",
+          "level": "3★",
+          "previousLevel": "1★",
+          "trustMagnitude": 111.0,
+          "trustGrade": "A",
+          "ascendedAt": "2026-12-01T09:09:20Z",
+          "url": "/named/#explorer/k-dense-ai/torch-geometric"
+        },
+        {
+          "id": "k-dense-ai/pymc",
+          "name": "PyMC Prompt Wrapper",
+          "contributor": "k-dense-ai",
+          "level": "3★",
+          "previousLevel": "1★",
+          "trustMagnitude": 120.0,
+          "trustGrade": "A",
+          "ascendedAt": "2026-12-01T09:09:10Z",
+          "url": "/named/#explorer/k-dense-ai/pymc"
+        },
+        {
+          "id": "k-dense-ai/deepchem",
+          "name": "DeepChem Prompt Wrapper",
+          "contributor": "k-dense-ai",
+          "level": "3★",
+          "previousLevel": "1★",
+          "trustMagnitude": 111.0,
+          "trustGrade": "A",
+          "ascendedAt": "2026-12-01T09:09:01Z",
+          "url": "/named/#explorer/k-dense-ai/deepchem"
+        },
+        {
+          "id": "k-dense-ai/transformers",
+          "name": "Transformers Prompt Wrapper",
+          "contributor": "k-dense-ai",
+          "level": "3★",
+          "previousLevel": "1★",
+          "trustMagnitude": 50.0,
+          "trustGrade": "B",
+          "ascendedAt": "2026-12-01T07:45:15Z",
+          "url": "/named/#explorer/k-dense-ai/transformers"
+        },
+        {
+          "id": "k-dense-ai/stable-baselines3",
+          "name": "Stable Baselines3 Prompt Wrapper",
+          "contributor": "k-dense-ai",
+          "level": "3★",
+          "previousLevel": "1★",
+          "trustMagnitude": 50.0,
+          "trustGrade": "B",
+          "ascendedAt": "2026-12-01T07:45:07Z",
+          "url": "/named/#explorer/k-dense-ai/stable-baselines3"
+        }
+      ]
+    },
+    "contested": {
+      "title": "Most contested spaces",
+      "entries": [
+        {
+          "genericSkillRef": "knowledge-graph-build",
+          "implementations": 2,
+          "topTM": 318.14,
+          "skills": [
+            {
+              "id": "safishamsi/graphify",
+              "level": "5★",
+              "trustMagnitude": 318.14,
+              "trustGrade": "S",
+              "origin": true,
+              "url": "/named/#explorer/safishamsi/graphify"
+            },
+            {
+              "id": "garrytan/citation-graph-ingest",
+              "level": "2★",
+              "trustMagnitude": 49.9,
+              "trustGrade": "C",
+              "origin": false,
+              "url": "/named/#explorer/garrytan/citation-graph-ingest"
+            }
+          ]
+        },
+        {
+          "genericSkillRef": "ux-audit",
+          "implementations": 5,
+          "topTM": 227.51,
+          "skills": [
+            {
+              "id": "nextlevelbuilder/ui-ux-pro-max",
+              "level": "4★",
+              "trustMagnitude": 227.51,
+              "trustGrade": "A",
+              "origin": true,
+              "url": "/named/#explorer/nextlevelbuilder/ui-ux-pro-max"
+            },
+            {
+              "id": "garrytan/plan-design-review",
+              "level": "2★",
+              "trustMagnitude": 49.9,
+              "trustGrade": "C",
+              "origin": false,
+              "url": "/named/#explorer/garrytan/plan-design-review"
+            },
+            {
+              "id": "garrytan/plan-devex-review",
+              "level": "2★",
+              "trustMagnitude": 49.9,
+              "trustGrade": "C",
+              "origin": false,
+              "url": "/named/#explorer/garrytan/plan-devex-review"
+            },
+            {
+              "id": "garrytan/devex-review",
+              "level": "2★",
+              "trustMagnitude": 36.0,
+              "trustGrade": "C",
+              "origin": false,
+              "url": "/named/#explorer/garrytan/devex-review"
+            },
+            {
+              "id": "martin-stepanoski/nielsen-heuristics-audit",
+              "level": "2★",
+              "trustMagnitude": 31.93,
+              "trustGrade": "C",
+              "origin": false,
+              "url": "/named/#explorer/martin-stepanoski/nielsen-heuristics-audit"
+            }
+          ]
+        },
+        {
+          "genericSkillRef": "autonomous-web-research",
+          "implementations": 2,
+          "topTM": 205.75,
+          "skills": [
+            {
+              "id": "mvanhorn/last30days",
+              "level": "4★",
+              "trustMagnitude": 205.75,
+              "trustGrade": "A",
+              "origin": true,
+              "url": "/named/#explorer/mvanhorn/last30days"
+            },
+            {
+              "id": "balukosuri/autoresearch-universal",
+              "level": "2★",
+              "trustMagnitude": 36.0,
+              "trustGrade": "C",
+              "origin": false,
+              "url": "/named/#explorer/balukosuri/autoresearch-universal"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "urls": {
+    "canonical": "https://gaiaskilltree.com/reports/2026-50/",
+    "json": "/api/v1/reports/2026-50.json",
+    "previous": "",
+    "archive": "/reports/"
+  }
+}
