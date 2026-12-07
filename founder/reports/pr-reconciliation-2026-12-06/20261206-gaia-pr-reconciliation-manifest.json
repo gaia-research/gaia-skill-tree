@@ -813,35 +813,33 @@
       "reconciliationTarget": "Interactive marketing publishing authorization",
       "createdAt": "2026-11-06T23:10:54Z",
       "author": "mbtiongson1",
-      "liveState": "OPEN",
+      "liveState": "MERGED",
       "isDraft": false,
       "baseRefName": "main",
       "headRefName": "fix/interactive-publishing-boundary",
       "initialHeadSha": "261c28cf670ed6e9244ede6b123bd3333dd1fa13",
       "finalHeadSha": "261c28cf670ed6e9244ede6b123bd3333dd1fa13",
-      "mergeable": "MERGEABLE",
-      "mergeStateStatus": "CLEAN",
+      "mergeable": "UNKNOWN",
+      "mergeStateStatus": "UNKNOWN",
       "reviewDecision": "",
       "checksTotal": 1,
       "failedChecks": [],
       "filesCount": 7,
       "initialDisposition": "PENDING_INVESTIGATION",
-      "finalDisposition": "FOUNDER_DECISION",
+      "finalDisposition": "SHIP",
       "assignedAgent": "Hydrogen",
       "skillsInvoked": [
         "addy-osmani/security-and-hardening",
         "garrytan/review"
       ],
-      "modernizationSummary": null,
+      "modernizationSummary": "Authorized under FD-05 = A after verifying PolicyEngine keeps ENABLE_PUBLIC_WRITE disabled, queue-commands/publish.stub/marketing-tasks boundary enforcement, 81/81 Vitest + tsc --noEmit, and pi-reviewer v1 clean; verdict comment posted (#issuecomment-7466702351).",
       "testsExecuted": "Trial merge onto origin/main (4bad4588): 0 conflicts; 8/8 vitest files, 81/81 tests passing; tsc --noEmit exit 0; marketing-tasks/docs/autonomous-marketing.md verified present (21,124 B).",
-      "independentReviewReceipt": "scratch/reviews/gaia-operator-pr9-v1.json (pi-reviewer clean on trial merge)",
-      "mergeCommitSha": null,
-      "releaseOrDeploymentEvidence": null,
+      "independentReviewReceipt": "scratch/reviews/gaia-operator-pr9-v1.json (pi-reviewer clean)",
+      "mergeCommitSha": "2eb69e1b6ca8ca772e2ea7bb479db5cbe227bef5",
+      "releaseOrDeploymentEvidence": "Merged into gaia-operator main at 2026-12-06T23:05:40Z (fd05 boundary preserved).",
       "supersessionEvidence": null,
       "founderDecisionId": "FD-05",
-      "remainingBlockers": [
-        "Requires explicit founder/owner merge approval for safety-model interactive publishing boundary (external marketing-tasks contract controls to be verified before interactive use)"
-      ],
+      "remainingBlockers": [],
       "followUpPrs": []
     },
     {
@@ -854,36 +852,36 @@
       "reconciliationTarget": "Cloudflare workflow durability",
       "createdAt": "2026-11-08T00:02:34Z",
       "author": "mbtiongson1",
-      "liveState": "OPEN",
+      "liveState": "CLOSED",
       "isDraft": false,
       "baseRefName": "main",
       "headRefName": "fix/cloudflare-workflow-durability",
       "initialHeadSha": "62373215f577a8d42edb3a4c0dc36b6b1ce49747",
-      "finalHeadSha": "6237321",
-      "mergeable": "MERGEABLE",
-      "mergeStateStatus": "CLEAN",
+      "finalHeadSha": "62373215f577a8d42edb3a4c0dc36b6b1ce49747",
+      "mergeable": "UNKNOWN",
+      "mergeStateStatus": "UNKNOWN",
       "reviewDecision": "",
       "checksTotal": 4,
       "failedChecks": [],
       "filesCount": 8,
       "initialDisposition": "PENDING_INVESTIGATION",
-      "finalDisposition": "FOUNDER_DECISION",
+      "finalDisposition": "SUPERSEDED",
       "assignedAgent": "Neon/Hydrogen",
       "skillsInvoked": [
         "t3dotgg/modernize",
         "addy-osmani/ci-cd-and-automation"
       ],
-      "modernizationSummary": "Verified gh secret list lacks CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, cloudflare-workers-and-pages Git Integration remains active, and /api/version returns 404 on production; posted reconciliation status comment (#issuecomment-7460419464). (tsx devDep overlaps with #340).",
+      "modernizationSummary": "Under FD-01 = C, retained Cloudflare Workers & Pages Git integration as sole production deployer; extracted /api/version endpoint, next.config.mjs SHA wiring, Vitest + OpenNext CI verification into successor gaia-research#352 without redundant CF credentials; closed #326 with live /api/version verification.",
       "testsExecuted": [],
       "independentReviewReceipt": null,
       "mergeCommitSha": null,
       "releaseOrDeploymentEvidence": null,
-      "supersessionEvidence": null,
+      "supersessionEvidence": "Superseded by gaia-research#352 (merged 7ab8b00e9f910378e773decc4dbaea349b33b1c9); live https://research.gaiaskilltree.com/api/version verified HTTP/2 200 x-opennext: 1.",
       "founderDecisionId": "FD-01",
-      "remainingBlockers": [
-        "Founder authorization + Cloudflare secrets (CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID) and decision to switch deploy authority from Cloudflare Git Integration to GitHub Actions workflow"
-      ],
-      "followUpPrs": []
+      "remainingBlockers": [],
+      "followUpPrs": [
+        "gaia-research#352"
+      ]
     },
     {
       "queueIndex": 5,
@@ -1051,36 +1049,36 @@
       "reconciliationTarget": "Skill Tree redesign candidate assets",
       "createdAt": "2026-11-20T17:19:58Z",
       "author": "mbtiongson1",
-      "liveState": "OPEN",
+      "liveState": "CLOSED",
       "isDraft": false,
       "baseRefName": "main",
       "headRefName": "assets/skill-tree-redesign-2482",
       "initialHeadSha": "bbc1f0afabdb7d671f9527c35a854be4df099d26",
       "finalHeadSha": "bbc1f0afabdb7d671f9527c35a854be4df099d26",
-      "mergeable": "MERGEABLE",
-      "mergeStateStatus": "CLEAN",
+      "mergeable": "UNKNOWN",
+      "mergeStateStatus": "UNKNOWN",
       "reviewDecision": "",
       "checksTotal": 2,
       "failedChecks": [],
       "filesCount": 16,
       "initialDisposition": "PENDING_INVESTIGATION",
-      "finalDisposition": "FOUNDER_DECISION",
+      "finalDisposition": "SUPERSEDED",
       "assignedAgent": "Hydrogen",
       "skillsInvoked": [
         "t3dotgg/tstack",
         "mbtiongson1/gaia-audit"
       ],
-      "modernizationSummary": null,
+      "modernizationSummary": "Under FD-04 = A, amended, reconciled non-green redesign candidates (a1-hell, a2, a3, a5-ygg), excluded outdated green Arbor assets (a1-arbor-plate, a5-keystone-arbor), reconciled profile UI & triple-bar elements, and shipped via successor gaia-research#353.",
       "testsExecuted": "2/2 hosted checks green (website-ci + Cloudflare Workers preview); Terra recheck PASS (#issuecomment-7047235393); zero PNGs in Git.",
       "independentReviewReceipt": "PR #338 Terra recheck PASS (#issuecomment-7047235393)",
       "mergeCommitSha": null,
       "releaseOrDeploymentEvidence": "Cloudflare Workers preview active; ledger status candidate pending founder acceptance of dev preview.",
-      "supersessionEvidence": null,
+      "supersessionEvidence": "Superseded by gaia-research#353 (merged 676f20770533e29c8743a30dffa4b0f1b21c4b7a); closed at 2026-12-07T00:22:02Z.",
       "founderDecisionId": "FD-04",
-      "remainingBlockers": [
-        "Founder acceptance of dev preview promotes asset-ledger candidate rows to approved and authorizes merging stacked #343 -> #338 -> main."
-      ],
-      "followUpPrs": []
+      "remainingBlockers": [],
+      "followUpPrs": [
+        "gaia-research#353"
+      ]
     },
     {
       "queueIndex": 10,
@@ -1451,36 +1449,36 @@
       "reconciliationTarget": "Observatory floor candidate",
       "createdAt": "2026-11-26T09:30:58Z",
       "author": "mbtiongson1",
-      "liveState": "OPEN",
+      "liveState": "CLOSED",
       "isDraft": false,
       "baseRefName": "assets/skill-tree-redesign-2482",
       "headRefName": "assets/skill-tree-redesign-a3-2482",
       "initialHeadSha": "d314eecca4103367d381e7d185cfaa87e8fc0608",
       "finalHeadSha": "d314eecca4103367d381e7d185cfaa87e8fc0608",
-      "mergeable": "MERGEABLE",
-      "mergeStateStatus": "CLEAN",
+      "mergeable": "UNKNOWN",
+      "mergeStateStatus": "UNKNOWN",
       "reviewDecision": "",
       "checksTotal": 2,
       "failedChecks": [],
       "filesCount": 2,
       "initialDisposition": "PENDING_INVESTIGATION",
-      "finalDisposition": "FOUNDER_DECISION",
+      "finalDisposition": "SUPERSEDED",
       "assignedAgent": "Hydrogen",
       "skillsInvoked": [
         "t3dotgg/tstack",
         "mbtiongson1/gaia-audit"
       ],
-      "modernizationSummary": null,
+      "modernizationSummary": "Under FD-04 = A, amended, consolidated a3-observatory-floor with reconciled non-green asset ledger entries into successor gaia-research#353; closed #343 with reconciliation evidence.",
       "testsExecuted": "2/2 hosted checks green (website-ci + Cloudflare Workers preview); A3 master SHA-256 Drive backup verified (1Ntv4B3f1LZPzMNq147K8XzpQFWL3k66e).",
       "independentReviewReceipt": null,
       "mergeCommitSha": null,
       "releaseOrDeploymentEvidence": "Stacked onto #338; tracked with #338 under FD-04 (#issuecomment-7463565384).",
-      "supersessionEvidence": null,
+      "supersessionEvidence": "Superseded by gaia-research#353 (merged 676f20770533e29c8743a30dffa4b0f1b21c4b7a); closed at 2026-12-07T00:22:05Z.",
       "founderDecisionId": "FD-04",
-      "remainingBlockers": [
-        "Founder dev-preview stamp on #338 + #343."
-      ],
-      "followUpPrs": []
+      "remainingBlockers": [],
+      "followUpPrs": [
+        "gaia-research#353"
+      ]
     },
     {
       "queueIndex": 20,
@@ -1572,34 +1570,34 @@
       "reconciliationTarget": "Arbor dependency intelligence audit",
       "createdAt": "2026-11-29T07:57:03Z",
       "author": "mbtiongson1",
-      "liveState": "OPEN",
-      "isDraft": true,
+      "liveState": "MERGED",
+      "isDraft": false,
       "baseRefName": "main",
       "headRefName": "claude/arbor-dependency-heaven-integration-dp6s82",
       "initialHeadSha": "6fd11f02f78d3d86d92b4183edb1cc468fd0c7b9",
-      "finalHeadSha": "6fd11f02f78d3d86d92b4183edb1cc468fd0c7b9",
-      "mergeable": "CONFLICTING",
-      "mergeStateStatus": "DIRTY",
+      "finalHeadSha": "d5465b89499ae56b8e797161c105db93af9a84fa",
+      "mergeable": "UNKNOWN",
+      "mergeStateStatus": "UNKNOWN",
       "reviewDecision": "",
       "checksTotal": 23,
       "failedChecks": [],
       "filesCount": 100,
       "initialDisposition": "PENDING_INVESTIGATION",
-      "finalDisposition": "FOUNDER_DECISION",
+      "finalDisposition": "SHIP",
       "assignedAgent": "Hydrogen",
       "skillsInvoked": [
         "t3dotgg/tstack",
         "mbtiongson1/gaia-audit"
       ],
-      "modernizationSummary": null,
-      "testsExecuted": "Verified Part 2 D1 relinks vs v10.0.0 main: yonatangross/rag-retrieval already updated (ork-extras), mattpocock/setup-matt-pocock-skills removed/migrated in #2556; only mattpocock/prototype remains pointing to directory link. Status comment posted (#issuecomment-7463871623).",
-      "independentReviewReceipt": null,
-      "mergeCommitSha": null,
-      "releaseOrDeploymentEvidence": "Companion audit PR gaia-skill-heaven#302 merged at 2a28593b838e22db2d5ad13c6818e8e518f590a7.",
+      "modernizationSummary": "Under FD-06 = A + Section 3, modernized onto post-#2661 main (fae36119f), applied only remaining verified mattpocock/prototype relink via CLI, regenerated docs via gaia dev docs, recorded Q1-Q9 rulings (incl. Q4 consent/revocation/lifecycle design, Q7 Claude Code/Pi/Agy x Linux/macOS/Windows, amended Q9 retaining Class B calibration), aligned REPORT \u00a75/\u00a78.1, posted #issuecomment-7491816953, merged via --merge.",
+      "testsExecuted": "build_docs.py --check exit 0; sync_agent_skill_mirror.py --check OK; sync_bundled_schemas.py --check OK; 66 targeted pytest passed; privacy scan 0 matches; PR CI 16 SUCCESS + 2 SKIPPED.",
+      "independentReviewReceipt": "scratch/reviews/gaia-skill-tree-pr2566-v2.json (pi-reviewer clean)",
+      "mergeCommitSha": "aafcc7452f73ab03624fac8f1f91421b095eb7f1",
+      "releaseOrDeploymentEvidence": "Merged into gaia-skill-tree main at 2026-12-07T18:21:10Z; zero premature installer or Steward activation.",
       "supersessionEvidence": null,
       "founderDecisionId": "FD-06",
       "remainingBlockers": [
-        "Founder decisions Q1-Q9 on draft gaia.arbor-operational contract and rebase for remaining mattpocock/prototype D1 relink."
+        "Follow-up review gates remain outside merge: Q4 consent-schema ratification and amended Q9 Steward routing review before POLICY.yaml changes."
       ],
       "followUpPrs": []
     },
@@ -1698,9 +1696,9 @@
       "baseRefName": "main",
       "headRefName": "dev/arbor-i-research-20261203",
       "initialHeadSha": "2228734416bbe4ad22b1dc682da985e7d6f8f2b4",
-      "finalHeadSha": "2228734416bbe4ad22b1dc682da985e7d6f8f2b4",
+      "finalHeadSha": "2d446b28d1031e532557a1728622255a0b4c98c4",
       "mergeable": "MERGEABLE",
-      "mergeStateStatus": "BEHIND",
+      "mergeStateStatus": "CLEAN",
       "reviewDecision": "",
       "checksTotal": 19,
       "failedChecks": [],
@@ -1712,15 +1710,15 @@
         "t3dotgg/tstack",
         "caioribeiroclw-pixel/evidence-attestation"
       ],
-      "modernizationSummary": null,
-      "testsExecuted": "19/19 hosted checks green; MERGEABLE/BEHIND; READINESS.md & FOUNDER-REVIEW.md audited; status comment posted (#issuecomment-7463872066).",
-      "independentReviewReceipt": null,
+      "modernizationSummary": "Held OPEN & Draft under FD-07 = DEFER; merged post-#2566 origin/main (aafcc7452f) at 6a51827d8 with 0 conflicts and regenerated docs/graph/arbor/identity.json + docs/graph/gaia.json + docs/graph/ledger/data.json at 2d446b28d for mattpocock/prototype; zero unapproved ledger drafts admitted or stamps issued.",
+      "testsExecuted": "build_docs.py --check exit 0; sync_agent_skill_mirror.py --check OK; sync_bundled_schemas.py --check OK; 36/36 test_arbor_identity_artifact.py passed; PR CI 20 SUCCESS + 1 SKIPPED (incl. 42m6s Python Package run 47893199124).",
+      "independentReviewReceipt": "scratch/reviews/gaia-skill-tree-pr2660-v3.json (pi-reviewer clean)",
       "mergeCommitSha": null,
       "releaseOrDeploymentEvidence": "Root of Arbor I coordinated stack (#2660 -> #307 -> #349).",
       "supersessionEvidence": null,
       "founderDecisionId": "FD-07",
       "remainingBlockers": [
-        "Founder rulings on S1, L1-L4 (27 saturated / 4 inconclusive cells), E2, H2, P1, P2, B7 confirmation, and merge authorization."
+        "Held OPEN & Draft under FD-07 = DEFER ('This is almost finished but not yet') pending next-stage Arbor I release authorization."
       ],
       "followUpPrs": []
     },
@@ -1739,9 +1737,9 @@
       "baseRefName": "main",
       "headRefName": "research/arbor-i-campaign-20261203",
       "initialHeadSha": "57531c97d9fc347ba3eb5357910347a12cc736b7",
-      "finalHeadSha": "57531c97d9fc347ba3eb5357910347a12cc736b7",
-      "mergeable": "CONFLICTING",
-      "mergeStateStatus": "DIRTY",
+      "finalHeadSha": "8507faf5a11d29d4847c8099ac9ff486e0b536ce",
+      "mergeable": "MERGEABLE",
+      "mergeStateStatus": "CLEAN",
       "reviewDecision": "",
       "checksTotal": 1,
       "failedChecks": [],
@@ -1753,15 +1751,15 @@
         "t3dotgg/tstack",
         "obra/verification-before-completion"
       ],
-      "modernizationSummary": null,
-      "testsExecuted": "Cloudflare Workers preview active; status comment posted (#issuecomment-7463872426); ready to rebase once FD-07 sequence/publication rulings are made.",
-      "independentReviewReceipt": null,
+      "modernizationSummary": "Held OPEN & Draft under FD-07 = DEFER; merged origin/main (676f2077, resolved lexicon date + regenerated LEXICON.md 86 terms) at 2dc78d2e and added CONTINUATION-METHODOLOGY-NOTES.md + B5-NON-VM-SANDBOX-EVALUATION.md at 8507faf5.",
+      "testsExecuted": "check-lexicon.ts --strict 0 findings; check-fs-usage.mjs clean; tsc --noEmit exit 0; 33/33 non-external Vitest files (317/317 tests) pass; PR CI 2/2 SUCCESS (Website CI + Workers Builds).",
+      "independentReviewReceipt": "scratch/reviews/gaia-research-pr349-v2.json (pi-reviewer clean)",
       "mergeCommitSha": null,
       "releaseOrDeploymentEvidence": "Coordinated with gaia-skill-tree#2660 and gaia-skill-heaven#307 under FD-07.",
       "supersessionEvidence": null,
       "founderDecisionId": "FD-07",
       "remainingBlockers": [
-        "Coordinated FD-07 approval (P1/P2/B7) + rebase over post-#336/#351 main conflicts."
+        "Held OPEN & Draft under FD-07 = DEFER; held experimental report not published pending Arbor I release gate and non-VM B5 host qualification."
       ],
       "followUpPrs": []
     },
@@ -1775,36 +1773,34 @@
       "reconciliationTarget": "Steward inheritance of documentation routines",
       "createdAt": "2026-12-02T18:28:19Z",
       "author": "mbtiongson1",
-      "liveState": "OPEN",
+      "liveState": "MERGED",
       "isDraft": false,
       "baseRefName": "main",
       "headRefName": "dev/steward-inherit-docs-routines-2658",
       "initialHeadSha": "2e8861eff5997723dc67c4f5edc03fb0e9fb3005",
-      "finalHeadSha": "08f588ce500ee55d8d6e5ddc022d1971abdd5ed8",
-      "mergeable": "MERGEABLE",
-      "mergeStateStatus": "BEHIND",
+      "finalHeadSha": "decef3fc604715716785ed3508a2c036bc769a03",
+      "mergeable": "UNKNOWN",
+      "mergeStateStatus": "UNKNOWN",
       "reviewDecision": "",
       "checksTotal": 18,
       "failedChecks": [],
       "filesCount": 14,
       "initialDisposition": "PENDING_INVESTIGATION",
-      "finalDisposition": "FOUNDER_DECISION",
+      "finalDisposition": "SHIP",
       "assignedAgent": "Hydrogen",
       "skillsInvoked": [
         "t3dotgg/tstack",
         "t3dotgg/modernize",
         "mbtiongson1/gaia-docs-sync"
       ],
-      "modernizationSummary": "Rebased onto origin/main, removed Ruff F401, added tomli>=2.0.1 (<3.11) + real TOML parser chain, tightened fail-closed OSError->coverageUnknown across docs/en/DOCS.md/pyproject.toml, strict ?v= & .nav-version checks, isolated seeded-debt tests, and updated clean-repo fixtures (test_sensors.py, sensor_fixtures.py).",
-      "testsExecuted": "Local 4,235 non-host-quirk steward tests pass; all local hex/rank/nav/AST checks PASS; Hosted CI all checks green on 08f588ce5 incl. Ruff Guard (pull_request & push), CodeQL, and Python Package/Test, Build, and Smoke Test (run 47695044736).",
-      "independentReviewReceipt": "scratch/reviews/gaia-skill-tree-pr2661-v8.json & scratch/reviews/gaia-skill-tree-pr2661-v9.json (pi-reviewer clean)",
-      "mergeCommitSha": null,
-      "releaseOrDeploymentEvidence": "Ready for founder merge; held OPEN per issue #2658 (#issuecomment-7464558375).",
+      "modernizationSummary": "Authorized under FD-03 = A; merged origin/main (76c0123f9) cleanly -> decef3fc6, re-verified pi-reviewer v11 clean, reran midnight-UTC date flake in Test, Build, and Smoke Test (run 47717772649 green), merged via --merge.",
+      "testsExecuted": "All hosted CI checks green at decef3fc6 (run 47717772649 success); established documentation inheritance only.",
+      "independentReviewReceipt": "scratch/reviews/gaia-skill-tree-pr2661-v11.json (pi-reviewer clean)",
+      "mergeCommitSha": "fae36119fe32ddb84573b3a901f4d86fa5adcc21",
+      "releaseOrDeploymentEvidence": "Merged into gaia-skill-tree main at 2026-12-07T14:35:44Z.",
       "supersessionEvidence": null,
       "founderDecisionId": "FD-03",
-      "remainingBlockers": [
-        "Explicit founder merge authorization per issue #2658."
-      ],
+      "remainingBlockers": [],
       "followUpPrs": []
     },
     {
@@ -1822,7 +1818,7 @@
       "baseRefName": "main",
       "headRefName": "feat/arbor-i-consumer-lane-steering",
       "initialHeadSha": "41b0497c11b90cb0f4d2a3efaa6d6461afc5f09f",
-      "finalHeadSha": "41b0497c11b90cb0f4d2a3efaa6d6461afc5f09f",
+      "finalHeadSha": "07f4a7ae83e92e0a4208f5c63b764b7c1786dfd4",
       "mergeable": "MERGEABLE",
       "mergeStateStatus": "CLEAN",
       "reviewDecision": "",
@@ -1836,15 +1832,15 @@
         "t3dotgg/tstack",
         "garrytan/ship"
       ],
-      "modernizationSummary": null,
-      "testsExecuted": "16/16 hosted CI checks green; MERGEABLE/CLEAN; status comment posted (#issuecomment-7463872781).",
-      "independentReviewReceipt": null,
+      "modernizationSummary": "Held OPEN & Draft under FD-07 = DEFER; merged origin/main (post-#311) at f70a192, tightened assertArborIdentityContext schema constant/strict-field validation in packages/core/src/arbor/identity.ts + contract tests and rebuilt plugins/skill-heaven/mcp/skill-summon.mjs at 07f4a7ae83.",
+      "testsExecuted": "tsc --noEmit exit 0; vendor-arbor-identity.ts --check OK (468 pins); core identity tests 18/18 passed; PR CI 16/16 SUCCESS (incl. Ubuntu build + MCP bundle parity + Harness compat).",
+      "independentReviewReceipt": "scratch/reviews/gaia-skill-heaven-pr307-v3.json (pi-reviewer clean)",
       "mergeCommitSha": null,
       "releaseOrDeploymentEvidence": "Sequenced after gaia-skill-tree#2660 merge so identity.json can be re-vendored cleanly.",
       "supersessionEvidence": null,
       "founderDecisionId": "FD-07",
       "remainingBlockers": [
-        "Blocked on gaia-skill-tree#2660 merge + re-vendoring docs/graph/arbor/identity.json under FD-07."
+        "Held OPEN & Draft under FD-07 = DEFER; re-vendor final identity.json after gaia-skill-tree#2660 merges upon eventual Arbor I release."
       ],
       "followUpPrs": []
     },
@@ -1897,36 +1893,34 @@
       "reconciliationTarget": "Claude Zero Bench research launcher",
       "createdAt": "2026-12-03T14:36:02Z",
       "author": "mbtiongson1",
-      "liveState": "OPEN",
-      "isDraft": true,
+      "liveState": "MERGED",
+      "isDraft": false,
       "baseRefName": "main",
       "headRefName": "feat/claude-zero-bench",
       "initialHeadSha": "8cead307ef4053215bffca62636d34c8bd6fc8ea",
-      "finalHeadSha": "8cead307ef4053215bffca62636d34c8bd6fc8ea",
-      "mergeable": "MERGEABLE",
-      "mergeStateStatus": "CLEAN",
+      "finalHeadSha": "5522546f46811714d4132461196855b141c38829",
+      "mergeable": "UNKNOWN",
+      "mergeStateStatus": "UNKNOWN",
       "reviewDecision": "",
       "checksTotal": 16,
       "failedChecks": [],
       "filesCount": 56,
       "initialDisposition": "PENDING_INVESTIGATION",
-      "finalDisposition": "FOUNDER_DECISION",
+      "finalDisposition": "SHIP",
       "assignedAgent": "Hydrogen",
       "skillsInvoked": [
         "t3dotgg/tstack",
         "garrytan/ship",
         "obra/verification-before-completion"
       ],
-      "modernizationSummary": null,
-      "testsExecuted": "16/16 hosted CI checks green; MERGEABLE/CLEAN; accepted at 956ab1a (smoke-capped); status comment posted (#issuecomment-7463873290).",
-      "independentReviewReceipt": null,
-      "mergeCommitSha": null,
-      "releaseOrDeploymentEvidence": "Research launcher package held in draft for explicit owner merge call + B5 backend ruling.",
+      "modernizationSummary": "Authorized under FD-08 = A; hardened across 4 pi-reviewer rounds preserving smoke-only classification, b5.status: not-established, non-VM B5 direction, and unaffected customer-facing claude-zero; verdict comment posted (#issuecomment-7467644951).",
+      "testsExecuted": "16/16 PR checks green at 5522546f; post-merge main workflows (CI, Harness compat, Deploy site to GitHub Pages, Push on main) verified success.",
+      "independentReviewReceipt": "scratch/reviews/gaia-skill-heaven-pr311-v4.json (pi-reviewer v4 clean)",
+      "mergeCommitSha": "41b42679ea8ce4622cb6938bb41693cb57d6b7c7",
+      "releaseOrDeploymentEvidence": "Squash-merged into gaia-skill-heaven main at 2026-12-07T00:14:21Z.",
       "supersessionEvidence": null,
       "founderDecisionId": "FD-08",
-      "remainingBlockers": [
-        "Owner merge authorization for claude-zero-bench (#311) plus B5 backend (user vs VM) and route-matched placebo comparator decisions."
-      ],
+      "remainingBlockers": [],
       "followUpPrs": []
     }
   ],
@@ -2251,7 +2245,8 @@
       "merged": true,
       "repoVariable_GAIA_JEV_ENABLED": "true",
       "workflow": ".github/workflows/jev-advisory.yml",
-      "status": "ALREADY_LIVE (GAIA_JEV_ENABLED=true set in gaia-skill-tree variables and read directly by jev-advisory.yml)"
+      "status": "ALREADY_ACTIVE_RESOLVED",
+      "verdict": "FD-02 / RESOLVED"
     },
     "v10_0_1_release": {
       "githubRelease": "v10.0.1 (prerelease=True, published=2026-12-02T23:30:53Z, #2666)",
@@ -2269,7 +2264,173 @@
       }
     ],
     "def2_dropped": "gaia-skill-tree#2586 deliberately closed unmerged \u2014 preserved",
-    "heldItems": "HOLD-039..084 preserved undisturbed"
+    "heldItems": "HOLD-039..084 preserved undisturbed",
+    "fd02_pypi_v10_0_1": {
+      "verdict": "FD-02 = B",
+      "status": "RESOLVED_RECORDED",
+      "pypiLatestStable": "10.0.0",
+      "githubCanaryPrerelease": "v10.0.1",
+      "ruling": "Keep v10.0.1 as a GitHub canary prerelease; do not separately promote to stable PyPI at this time; consolidate eligible changes into next planned stable release."
+    },
+    "ops_r3_release_pat": {
+      "status": "AUDITED_OWNER_ACTION_PENDING",
+      "pypiPublishing": ".github/workflows/publish-pypi.yml already uses OIDC trusted publishing (id-token: write)",
+      "releasePatScope": ".github/workflows/sync-artifacts.yml uses secrets.RELEASE_PAT (falling back to GITHUB_TOKEN) solely to push chore/auto-release-v* branch/tag triggers",
+      "recommendation": "Owner/admin rotate RELEASE_PAT or migrate sync-artifacts.yml push credential to a fine-grained PAT / GitHub App token."
+    }
   },
-  "lastUpdatedUtc": "2026-12-06T20:42:00Z"
+  "lastUpdatedUtc": "2026-12-07T19:25:00Z",
+  "continuation": {
+    "campaignId": "20261206-gaia-pr-reconciliation",
+    "rulingPacketCommit": "1cef45000213c7a7dad90a7f779ae282d2ec48af",
+    "completedAtUtc": "2026-12-07T19:25:00Z",
+    "founderVerdicts": {
+      "FD-01": {
+        "choice": "C",
+        "status": "EXECUTED",
+        "originalPr": "gaia-research#326 (CLOSED)",
+        "successorPr": "gaia-research#352 (MERGED)",
+        "mergeCommitSha": "7ab8b00e9f910378e773decc4dbaea349b33b1c9",
+        "liveVerification": "https://research.gaiaskilltree.com/api/version HTTP/2 200 x-opennext: 1 commitSha=676f20770533e29c8743a30dffa4b0f1b21c4b7a status=ok",
+        "reviewReceipt": "scratch/reviews/gaia-research-fd01-v2.json (clean)"
+      },
+      "FD-02": {
+        "choice": "B",
+        "status": "RECORDED_RESOLVED",
+        "pypiStable": "10.0.0",
+        "githubCanary": "v10.0.1",
+        "jevStatus": "GAIA_JEV_ENABLED=true active in jev-advisory.yml (already resolved)"
+      },
+      "FD-03": {
+        "choice": "A",
+        "status": "EXECUTED",
+        "pr": "gaia-skill-tree#2661 (MERGED)",
+        "headSha": "decef3fc604715716785ed3508a2c036bc769a03",
+        "mergeCommitSha": "fae36119fe32ddb84573b3a901f4d86fa5adcc21",
+        "reviewReceipt": "scratch/reviews/gaia-skill-tree-pr2661-v11.json (clean)"
+      },
+      "FD-04": {
+        "choice": "A (amended: exclude green Arbor)",
+        "status": "EXECUTED",
+        "originalPrs": [
+          "gaia-research#338 (CLOSED)",
+          "gaia-research#343 (CLOSED)"
+        ],
+        "successorPr": "gaia-research#353 (MERGED)",
+        "mergeCommitSha": "676f20770533e29c8743a30dffa4b0f1b21c4b7a",
+        "approvedAssets": [
+          "a1-arbor-plate-hell",
+          "a2-hall-stage",
+          "a3-observatory-floor",
+          "a5-keystone-ygg"
+        ],
+        "excludedGreenAssets": [
+          "a1-arbor-plate",
+          "a5-keystone-arbor"
+        ],
+        "reconciledUiElements": "Profile treatment (/u/ atlas + a2-hall-stage) and triple-bar elements (.nav-menu-toggle, Home .threshold/.slit, Observatory 3-slit SVG dome)",
+        "ledgerCheck": "check-asset-ledger.ts --strict PASS",
+        "reviewReceipt": "scratch/reviews/gaia-research-fd04-v2.json (clean)"
+      },
+      "FD-05": {
+        "choice": "A",
+        "status": "EXECUTED",
+        "pr": "gaia-operator#9 (MERGED)",
+        "headSha": "261c28cf670ed6e9244ede6b123bd3333dd1fa13",
+        "mergeCommitSha": "2eb69e1b6ca8ca772e2ea7bb479db5cbe227bef5",
+        "boundaryPreserved": "ENABLE_PUBLIC_WRITE=false in PolicyEngine, queue-commands/publish.stub/marketing-tasks verified (81/81 Vitest)",
+        "reviewReceipt": "scratch/reviews/gaia-operator-pr9-v1.json (clean)"
+      },
+      "FD-06": {
+        "choice": "A (+ Section 3 Q1-Q9)",
+        "status": "EXECUTED",
+        "pr": "gaia-skill-tree#2566 (MERGED)",
+        "headSha": "d5465b89499ae56b8e797161c105db93af9a84fa",
+        "mergeCommitSha": "aafcc7452f73ab03624fac8f1f91421b095eb7f1",
+        "d1RelinkRecovered": "mattpocock/prototype -> SKILL.md (rag-retrieval & setup-matt-pocock-skills already landed/consolidated on main)",
+        "q1_to_q9_recorded": true,
+        "reviewReceipt": "scratch/reviews/gaia-skill-tree-pr2566-v2.json (clean)"
+      },
+      "FD-07": {
+        "choice": "DEFER (Release hold, not dev freeze)",
+        "status": "HELD_OPEN_DRAFT_AND_MODERNIZED",
+        "sequencePreference": "Tree -> Heaven -> Research (not merge authorization)",
+        "heldPrs": [
+          {
+            "pr": "gaia-skill-tree#2660",
+            "state": "OPEN",
+            "isDraft": true,
+            "headSha": "2d446b28d1031e532557a1728622255a0b4c98c4",
+            "ci": "20 SUCCESS / 1 SKIPPED",
+            "reviewReceipt": "scratch/reviews/gaia-skill-tree-pr2660-v3.json (clean)"
+          },
+          {
+            "pr": "gaia-skill-heaven#307",
+            "state": "OPEN",
+            "isDraft": true,
+            "headSha": "07f4a7ae83e92e0a4208f5c63b764b7c1786dfd4",
+            "ci": "16/16 SUCCESS",
+            "reviewReceipt": "scratch/reviews/gaia-skill-heaven-pr307-v3.json (clean)"
+          },
+          {
+            "pr": "gaia-research#349",
+            "state": "OPEN",
+            "isDraft": true,
+            "headSha": "8507faf5a11d29d4847c8099ac9ff486e0b536ce",
+            "ci": "2/2 SUCCESS",
+            "reviewReceipt": "scratch/reviews/gaia-research-pr349-v2.json (clean)"
+          }
+        ]
+      },
+      "FD-08": {
+        "choice": "A",
+        "status": "EXECUTED",
+        "pr": "gaia-skill-heaven#311 (MERGED)",
+        "headSha": "5522546f46811714d4132461196855b141c38829",
+        "mergeCommitSha": "41b42679ea8ce4622cb6938bb41693cb57d6b7c7",
+        "posturePreserved": "smoke-only, b5.status: not-established, customer-facing claude-zero unaffected",
+        "reviewReceipt": "scratch/reviews/gaia-skill-heaven-pr311-v4.json (clean)"
+      }
+    },
+    "unchangedHolds": {
+      "excludedDec6FiveRulePrs": "Untouched (gaia-security#3, gaia-skill-tree#2669, gaia-operator#12, gaia-research#351, agent-playbook#9, skill-cost#17, marketing-tasks#321)",
+      "bm25fHold": "gaia-research#342 preserved OPEN & Draft",
+      "stewardIssueHygieneV2": "Repo variable STEWARD_ISSUE_HYGIENE_V2 remains unset",
+      "def2": "Closed-unmerged DEF-2 (#2586) remains undisturbed"
+    },
+    "section5NonVmB5Evaluation": {
+      "reportPath": "gaia-research#349: experiments/arbor-i-campaign/B5-NON-VM-SANDBOX-EVALUATION.md",
+      "rejected": "tower-box agent-box container (CapEff=0, NoNewPrivs=1, Seccomp=2, unshare -Ur -> EPERM, shared creds/daemons)",
+      "excludedByNoVmRule": "macOS Docker Desktop / OrbStack / Virtualization.framework / Firecracker / QEMU",
+      "recommendedDesignTarget": "Unraid Tower native Linux Docker sibling containers (Docker 29.8.2 btrfs daemon observed read-only; unqualified Design target pending owner infrastructure authorization and Probes 1-7 qualification)",
+      "b5Status": "not-established"
+    },
+    "remainingFounderDecisions": [
+      {
+        "id": "FD-B5-INFRA",
+        "title": "Authorize Unraid Tower native Linux Docker sibling-container B5 qualification environment",
+        "reason": "Requires owner infrastructure provisioning (dedicated proxy + ephemeral sibling-container runner) before running Probes 1-7."
+      },
+      {
+        "id": "FD-Q9",
+        "title": "Ratify amended Q9 four-tier Steward integration model (preserving Class B calibration)",
+        "reason": "Staged in gaia-skill-tree#2566 DECISIONS.md for separate review before any POLICY.yaml change or S1 sensor implementation."
+      },
+      {
+        "id": "FD-Q4",
+        "title": "Review gaia.arbor-consent/v1 scoped consent, revocation, and session-cleanup lifecycle design",
+        "reason": "Staged in gaia-skill-tree#2566 DECISIONS.md before implementing T2-T3 / H2 executors."
+      },
+      {
+        "id": "FD-OPS-R3",
+        "title": "Rotate RELEASE_PAT or migrate sync-artifacts.yml push credential to GitHub App / fine-grained PAT",
+        "reason": "Repo secret admin action outside agent permissions; PyPI publish-pypi.yml already uses OIDC."
+      },
+      {
+        "id": "FD-ARBOR-I",
+        "title": "Authorize eventual Arbor I coordinated release (Tree #2660 -> Heaven #307 -> Research #349) once methodological & B5 prerequisites are met",
+        "reason": "All 3 held Draft PRs are modernized, CI-green, and pi-reviewer clean; held per FD-07."
+      }
+    ]
+  }
 }

@@ -298,30 +298,49 @@
 <body>
 <div class="container">
   <header>
-    <div class="eyebrow">Campaign 20261206-gaia-pr-reconciliation · Snapshot 2026-12-06 UTC</div>
-    <h1>GAIA Pre-December 6 PR Reconciliation — Founder Decision Packet</h1>
+    <div class="eyebrow">Campaign 20261206-gaia-pr-reconciliation · Updated 2026-12-07T19:25:00Z</div>
+    <h1>GAIA Pre-December 6 PR Reconciliation — Post-Ruling Packet</h1>
     <p class="subtitle">
-      Interactive offline packet for Marco (<code>mbtiongson1</code>). Choices save automatically in browser <code>localStorage</code> and nothing is pre-selected. Export via Copy or Download JSON once ready.
+      Updated offline packet for Marco (<code>mbtiongson1</code>) after executing founder verdicts <code>FD-01</code>–<code>FD-08</code> and Architecture <code>Q1</code>–<code>Q9</code>. All resolved PR cards have been executed below; interactive cards now track ONLY the 5 remaining open decisions.
     </p>
     <div class="stats-grid">
-      <div class="stat"><div class="stat-num" style="color:var(--green)">14</div><div class="stat-label">SHIP (Merged; +follow-up #19)</div></div>
-      <div class="stat"><div class="stat-num" style="color:var(--purple)">5</div><div class="stat-label">SUPERSEDED (Closed + Evidence)</div></div>
-      <div class="stat"><div class="stat-num" style="color:var(--accent)">10</div><div class="stat-label">FOUNDER DECISION PRs (8 Cards)</div></div>
-      <div class="stat"><div class="stat-num" style="color:var(--amber)">1</div><div class="stat-label">DELIBERATE HOLD (#342)</div></div>
+      <div class="stat"><div class="stat-num" style="color:var(--green)">18 + 3</div><div class="stat-label">Merged Pre-Dec6 (+Successors #19, #352, #353)</div></div>
+      <div class="stat"><div class="stat-num" style="color:var(--purple)">8</div><div class="stat-label">SUPERSEDED (Closed + Evidence)</div></div>
+      <div class="stat"><div class="stat-num" style="color:var(--amber)">3 + 1</div><div class="stat-label">HELD Drafts (Arbor I #2660/#307/#349 + #342)</div></div>
+      <div class="stat"><div class="stat-num" style="color:var(--accent)">5</div><div class="stat-label">Remaining Founder Cards Below</div></div>
       <div class="stat"><div class="stat-num" style="color:var(--blue)">30 / 30</div><div class="stat-label">Pre-Dec 6 PRs Accounted</div></div>
     </div>
   </header>
 
+  <h2 class="section-title">Executed Founder Verdicts (FD-01 – FD-08) Summary</h2>
+  <div style="overflow-x:auto;margin-bottom:20px;">
+    <table>
+      <thead>
+        <tr><th>Verdict</th><th>Ruling</th><th>Executed Outcome</th><th>Verified SHAs / Live Evidence</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>FD-01</code></td><td><strong>C</strong> (CF Git Integration)</td><td><span class="badge badge-ship">EXECUTED</span></td><td>Successor <code>gaia-research#352</code> merged <code>7ab8b00e</code>; <code>#326</code> closed; live <code>/api/version</code> HTTP 200 (<code>x-opennext: 1</code>)</td></tr>
+        <tr><td><code>FD-02</code></td><td><strong>B</strong> (Canary PR + Jev)</td><td><span class="badge badge-ship">RECORDED</span></td><td>PyPI stable stays <code>10.0.0</code>; <code>v10.0.1</code> stays GitHub canary prerelease; <code>GAIA_JEV_ENABLED=true</code> active/resolved</td></tr>
+        <tr><td><code>FD-03</code></td><td><strong>A</strong> (Steward Docs Inherit)</td><td><span class="badge badge-ship">EXECUTED</span></td><td><code>gaia-skill-tree#2661</code> merged <code>fae36119</code> (<code>decef3fc6</code>, <code>pi-reviewer</code> v11 clean, run <code>47717772649</code> pass)</td></tr>
+        <tr><td><code>FD-04</code></td><td><strong>A, amended</strong> (No Green Arbor)</td><td><span class="badge badge-ship">EXECUTED</span></td><td>Successor <code>gaia-research#353</code> merged <code>676f2077</code> (excluded green Arbor, shipped 4 reconciled assets + profile/triple-bar); <code>#338</code> &amp; <code>#343</code> closed</td></tr>
+        <tr><td><code>FD-05</code></td><td><strong>A</strong> (Operator Boundary)</td><td><span class="badge badge-ship">EXECUTED</span></td><td><code>gaia-operator#9</code> merged <code>2eb69e1b</code> (<code>ENABLE_PUBLIC_WRITE=false</code>, 81/81 Vitest, <code>pi-reviewer</code> clean)</td></tr>
+        <tr><td><code>FD-06 + Q1–Q9</code></td><td><strong>A</strong> (Arbor Audit + D1)</td><td><span class="badge badge-ship">EXECUTED</span></td><td><code>gaia-skill-tree#2566</code> merged <code>aafcc745</code> (<code>mattpocock/prototype</code> relink + <code>Q1</code>–<code>Q9</code> recorded incl. amended <code>Q9</code> Class B calibration)</td></tr>
+        <tr><td><code>FD-07</code></td><td><strong>DEFER</strong> (Hold Open/Draft)</td><td><span class="badge badge-hold">MODERNIZED HELD</span></td><td><code>#2660</code> (<code>2d446b28d</code>, 20/20 CI, v3 clean), <code>#307</code> (<code>07f4a7ae83</code>, 16/16 CI, v3 clean), <code>#349</code> (<code>8507faf5</code>, 2/2 CI, v2 clean) — all OPEN &amp; Draft</td></tr>
+        <tr><td><code>FD-08</code></td><td><strong>A</strong> (Claude Zero Bench)</td><td><span class="badge badge-ship">EXECUTED</span></td><td><code>gaia-skill-heaven#311</code> squash-merged <code>41b42679</code> (smoke-only, <code>b5.status: not-established</code>, customer <code>claude-zero</code> unaffected)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
   <div class="toolbar">
     <div class="toolbar-left">
-      <button class="pill active" data-filter="all">All Decisions (8)</button>
+      <button class="pill active" data-filter="all">Remaining Decisions (5)</button>
       <button class="pill" data-filter="unanswered">Unanswered</button>
       <button class="pill" data-filter="answered">Answered</button>
       <button class="pill" data-filter="high">High Priority</button>
-      <input id="searchBox" class="search-input" type="search" placeholder="Filter by PR, repo, card...">
+      <input id="searchBox" class="search-input" type="search" placeholder="Filter remaining cards...">
     </div>
     <div class="toolbar-right">
-      <span id="progressText" style="font-size:12px;font-family:var(--mono);color:var(--muted)">0 / 8 answered</span>
+      <span id="progressText" style="font-size:12px;font-family:var(--mono);color:var(--muted)">0 / 5 answered</span>
       <button class="btn btn-primary" id="copyBtn">Copy Decisions JSON</button>
       <button class="btn btn-blue" id="dlBtn">Download JSON</button>
       <button class="btn" id="resetBtn">Reset</button>
@@ -347,9 +366,9 @@
       <div><span class="card-id">OPS-R3</span> <span class="badge badge-hold">SECRET ROTATION REMINDER</span></div>
       <a href="https://github.com/gaia-research/gaia-skill-tree/pull/2506" target="_blank" rel="noopener">Carried from #2506</a>
     </div>
-    <h2>Rotate / Replace <code>RELEASE_PAT</code> on <code>gaia-research/gaia-skill-tree</code></h2>
+    <h2>Audit Complete: <code>RELEASE_PAT</code> (<code>sync-artifacts.yml</code>) vs PyPI OIDC</h2>
     <p class="summary">
-      Action item <code>R3</code> from the closed 34-card reconciliation packet (<code>#2506</code>): secrets rotation requires repository owner/admin credentials. Until rotated, automated release PRs require manual workflow approval when falling back.
+      <code>publish-pypi.yml</code> already uses OIDC trusted publishing (<code>id-token: write</code>). <code>sync-artifacts.yml</code> uses <code>secrets.RELEASE_PAT</code> (falling back to <code>GITHUB_TOKEN</code>) solely to push <code>chore/auto-release-v*</code> branches/tags — action item tracked in interactive card <code>FD-OPS-R3</code> below.
     </p>
   </div>
 
@@ -380,145 +399,84 @@
 <div class="toast" id="toast">Copied JSON to clipboard</div>
 
 <script>
-const STORAGE_KEY = "gaia-pr-reconcile-20261206";
+const STORAGE_KEY = "gaia-pr-reconcile-20261206-followup";
 
 const CARDS = [
   {
-    id: "FD-01",
+    id: "FD-B5-INFRA",
     priority: "high",
-    prs: [{ label: "gaia-research#326", url: "https://github.com/gaia-research/gaia-research/pull/326" }],
-    title: "Cloudflare Workflow Durability & Deployment Mode",
-    summary: "PR #326 adds OpenNext PR verification and isolated CI deployment, while Cloudflare Workers & Pages Git Integration currently deploys main directly. Live GitHub secrets lack CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, and research.gaiaskilltree.com/api/version returns 404.",
+    prs: [{ label: "gaia-research#349 (B5 Evaluation)", url: "https://github.com/gaia-research/gaia-research/pull/349" }],
+    title: "Authorize Unraid Tower Sibling-Container B5 Qualification Setup",
+    summary: "Section 5 read-only host evaluation rejected tower-box agent-box (CapEff=0, NoNewPrivs=1, Seccomp=2, unshare -Ur -> EPERM, shared agent credentials) and excluded macOS Docker per no-VM mandate. Unraid Tower Linux Docker (29.8.2 btrfs daemon) is the recommended unqualified design target; running Probes 1-7 requires owner infrastructure authorization for an isolated allowlisting proxy and sibling-container runner.",
     evidence: [
-      "MERGEABLE / CLEAN at 62373215 (all 4 checks green); status comment posted (#issuecomment-7460419464).",
-      "Secret check verified missing CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.",
-      "Sibling #329 (worker resource-limit) and #330 (review) were closed as SUPERSEDED."
+      "Detailed 10-criterion matrix committed at experiments/arbor-i-campaign/B5-NON-VM-SANDBOX-EVALUATION.md on #349 (8507faf5).",
+      "claude-zero-bench (#311) stays smoke-only with b5.status: not-established until all Probes 1-7 pass."
     ],
     options: [
-      { key: "A", label: "Provision CLOUDFLARE_API_TOKEN & CLOUDFLARE_ACCOUNT_ID secrets, rebase onto current main, re-review via pi-reviewer, and merge #326.", recommended: true },
-      { key: "B", label: "Keep Cloudflare Workers Git Integration as sole deployer and close #326 as unnecessary." },
-      { key: "C", label: "Split out /api/version + OpenNext CI build check without GitHub-triggered production deployment." }
+      { key: "A", label: "Authorize provisioning dedicated non-VM sibling-container + egress-proxy test rig on Unraid Tower for Probes 1-7.", recommended: true },
+      { key: "B", label: "Authorize an alternative dedicated remote Linux host instead of Tower." },
+      { key: "C", label: "Keep B5 suspended at smoke-only for now." }
     ]
   },
   {
-    id: "FD-02",
-    priority: "normal",
-    prs: [{ label: "gaia-skill-tree v10.0.1 (#2666)", url: "https://github.com/gaia-research/gaia-skill-tree/releases/tag/v10.0.1" }],
-    title: "Promote gaia-cli v10.0.1 Canaries to PyPI Stable",
-    summary: "November Closeout DEF-3 landed in #2665 and generated GitHub Release v10.0.1 (#2666, 2026-12-02T23:30:53Z) as a canary prerelease, while PyPI gaia-cli latest stable remains 10.0.0. Live repo variable GAIA_JEV_ENABLED=true is already active.",
-    evidence: [
-      "PyPI live latest verified at 10.0.0; v10.0.1 is GitHub prerelease=true.",
-      "DEF-3 Jev switch & GAIA_JEV_ENABLED=true verified running cleanly in jev-advisory.yml."
-    ],
-    options: [
-      { key: "A", label: "Promote v10.0.1 to PyPI stable via publish-pypi.yml manual dispatch from tag v10.0.1.", recommended: true },
-      { key: "B", label: "Keep v10.0.1 as GitHub canary prerelease until next release cycle (e.g. post-Arbor I)." }
-    ]
-  },
-  {
-    id: "FD-03",
+    id: "FD-Q9",
     priority: "high",
-    prs: [{ label: "gaia-skill-tree#2661", url: "https://github.com/gaia-research/gaia-skill-tree/pull/2661" }],
-    title: "Merge Steward Inheritance of Retired Documentation Routines (#2658)",
-    summary: "Steward now inherits english docs/en/ maintenance contracts (version stamps, DOCS.md coverage, HTML anchor/layout guards) with fail-closed OSError->coverageUnknown handling and isolated seeded-debt controller tests. Held open solely per issue #2658's founder merge gate.",
+    prs: [{ label: "gaia-skill-tree#2566 DECISIONS.md", url: "https://github.com/gaia-research/gaia-skill-tree/blob/main/founder/reports/arbor-dependency-2026-11-29/DECISIONS.md" }],
+    title: "Ratify Amended Q9 Four-Tier Steward Authority Model (Class B Calibration)",
+    summary: "Per founder ruling rejecting a blanket Class A-only restriction on new Steward sensors, #2566 preserved POLICY.yaml unchanged and staged an amended four-tier recommendation: Observation (read-only), Calibration (Class B metadata/probe calibration & reproducible technical challenge closure), Remediation (PR-bounded + independent review), and Governance (Class C).",
     evidence: [
-      "Includes real TOML parser chain (tomllib / tomli>=2.0.1 on Python <3.11) and updated clean-repo fixtures in test_sensors.py + sensor_fixtures.py.",
-      "HEAD 08f588ce5: pi-reviewer v8 & v9 clean, 4,235 local steward tests pass, all hosted CI checks green (incl. Ruff PR/push + Python Package/Test, Build, and Smoke Test run 47695044736)."
+      "Existing Class B calibration (trust_calibration_drift -> calibrationroute.py, GOVERNANCE.md:83) confirmed active and documented in DECISIONS.md.",
+      "No new Steward sensor or POLICY.yaml change is active yet."
     ],
     options: [
-      { key: "A", label: "Authorize immediate merge of gaia-skill-tree#2661 into main (--merge commit).", recommended: true },
-      { key: "B", label: "Hold open for further Steward / docs contract adjustments." }
+      { key: "A", label: "Approve four-tier model for implementation in follow-up Steward PR S1 with POLICY.yaml diff review.", recommended: true },
+      { key: "B", label: "Request narrower Class B boundaries for operational probe calibration before S1." }
     ]
   },
   {
-    id: "FD-04",
+    id: "FD-Q4",
     priority: "normal",
-    prs: [
-      { label: "gaia-research#338", url: "https://github.com/gaia-research/gaia-research/pull/338" },
-      { label: "gaia-research#343", url: "https://github.com/gaia-research/gaia-research/pull/343" }
-    ],
-    title: "Accept Skill Tree Redesign Candidates A1–A5 (#338) & A3 Floor (#343)",
-    summary: "Five redesign candidates (A1–A5, #338) plus stacked Observatory floor candidate A3 (#343) carry status='candidate' in content/assets/asset-ledger.json, where founder visual acceptance of the dev preview is the approval stamp.",
+    prs: [{ label: "gaia-skill-tree#2566 DECISIONS.md", url: "https://github.com/gaia-research/gaia-skill-tree/blob/main/founder/reports/arbor-dependency-2026-11-29/DECISIONS.md" }],
+    title: "Approve gaia.arbor-consent/v1 Scoped Consent, Revocation & Teardown Schema",
+    summary: "Per founder Q4 amendments, DECISIONS.md stages the exact consent schema ($XDG_CONFIG_HOME/gaia/arbor-consent.json and Windows %APPDATA%), strict (skillId, scope) + digest pinning, borrowed reuse-without-reprompting, deterministic CLI revocation, and session cleanup/retention handoff.",
     evidence: [
-      "Both PRs are MERGEABLE/CLEAN with green website-ci + Cloudflare Workers previews.",
-      "Independent Terra recheck PASS on #338 (#issuecomment-7047235393); A3 master SHA-256 Drive backup verified (1Ntv4B3f1LZPzMNq147K8XzpQFWL3k66e).",
-      "Zero PNGs committed in Git (matches WebP-only policy #344)."
+      "Respects Q6 non-bypassable elevation, credential, and cost-acknowledgement restrictions and Q7 Claude Code/Pi/Agy x Linux/macOS/Windows matrix."
     ],
     options: [
-      { key: "A", label: "Accept Cloudflare preview renders: promote ledger rows to 'approved' and merge #343 -> #338 -> main.", recommended: true },
-      { key: "B", label: "Keep both open in 'candidate' status while reviewing design direction." },
-      { key: "C", label: "Request visual revisions (specify which asset A1–A5 needs rework in notes)." }
+      { key: "A", label: "Approve gaia.arbor-consent/v1 contract design to unblock T2-T3 and H2 implementation.", recommended: true },
+      { key: "B", label: "Modify consent TTL, storage path, or revocation CLI ergonomics before T2-T3." }
     ]
   },
   {
-    id: "FD-05",
-    priority: "high",
-    prs: [{ label: "gaia-operator#9", url: "https://github.com/gaia-research/gaia-operator/pull/9" }],
-    title: "Approve Interactive Marketing Publishing Boundary Policy",
-    summary: "Distinguishes a separately operator-authorized interactive marketing-tasks /auto browser session from Gaia Operator L4 prohibitions and retires the legacy cua-driver X composition runbook. Explicitly keeps ENABLE_PUBLIC_WRITE disabled in Operator.",
-    evidence: [
-      "Trial merge onto post-#12 main (4bad4588) completed with 0 conflicts.",
-      "81/81 Vitest tests (including 49 security capability-boundary tests) + tsc --noEmit passed.",
-      "marketing-tasks/docs/autonomous-marketing.md verified present (21,124 B); pi-reviewer clean (Status: clean)."
-    ],
-    options: [
-      { key: "A", label: "Authorize merge of gaia-operator#9 into main onto current baseline (#12).", recommended: true },
-      { key: "B", label: "Hold open until marketing-tasks/docs/autonomous-marketing.md controls are re-audited alongside Operator." },
-      { key: "C", label: "Close without merging (disallow separate interactive /auto documentation in gaia-operator)." }
-    ]
-  },
-  {
-    id: "FD-06",
+    id: "FD-OPS-R3",
     priority: "normal",
-    prs: [{ label: "gaia-skill-tree#2566", url: "https://github.com/gaia-research/gaia-skill-tree/pull/2566" }],
-    title: "Arbor Operational Dependency Audit (Q1–Q9) & Final D1 Relink",
-    summary: "Contains the Nov 29 dependency intelligence audit (founder/reports/arbor-dependency-2026-11-29/, Q1–Q9, draft gaia.arbor-operational contract) plus Part-2 D1 relinks. Live check confirms 2 of the 3 D1 relinks already landed on v10.0.0 main; only mattpocock/prototype remains unlinked cleanly. Companion Skill Heaven docs audit (#302) shipped separately.",
+    prs: [{ label: "sync-artifacts.yml", url: "https://github.com/gaia-research/gaia-skill-tree/blob/main/.github/workflows/sync-artifacts.yml" }],
+    title: "Rotate RELEASE_PAT or Migrate sync-artifacts.yml to Fine-Grained PAT / GitHub App",
+    summary: "OPS-R3 audit confirmed publish-pypi.yml already uses OIDC trusted publishing (id-token: write), while sync-artifacts.yml still uses secrets.RELEASE_PAT (with GITHUB_TOKEN fallback) solely to push chore/auto-release-v* branches/tags.",
     evidence: [
-      "Main already has yonatangross/rag-retrieval -> ork-extras and migrated mattpocock/setup-matt-pocock-skills (#2556).",
-      "Only mattpocock/prototype still uses directory link skills/engineering/prototype.",
-      "Branch currently CONFLICTING against main; Q1–Q9 govern slices T1–T3, H1–H3."
+      "Requires repository owner/admin credentials outside agent scope."
     ],
     options: [
-      { key: "A", label: "Rebase audit report onto main with the remaining mattpocock/prototype D1 relink fix, keeping T1–T3 gated on Q1–Q9 answers.", recommended: true },
-      { key: "B", label: "Split out and merge mattpocock/prototype D1 fix cleanly, close/archive #2566 report once Q1–Q9 are recorded." },
-      { key: "C", label: "Hold #2566 as-is until full Q1–Q9 Architecture Review." }
+      { key: "A", label: "Migrate sync-artifacts.yml push credential to a scoped GitHub App token / fine-grained PAT.", recommended: true },
+      { key: "B", label: "Rotate classic RELEASE_PAT in repository secrets." }
     ]
   },
   {
-    id: "FD-07",
+    id: "FD-ARBOR-I",
     priority: "high",
     prs: [
       { label: "gaia-skill-tree#2660", url: "https://github.com/gaia-research/gaia-skill-tree/pull/2660" },
-      { label: "gaia-research#349", url: "https://github.com/gaia-research/gaia-research/pull/349" },
-      { label: "gaia-skill-heaven#307", url: "https://github.com/gaia-research/gaia-skill-heaven/pull/307" }
+      { label: "gaia-skill-heaven#307", url: "https://github.com/gaia-research/gaia-skill-heaven/pull/307" },
+      { label: "gaia-research#349", url: "https://github.com/gaia-research/gaia-research/pull/349" }
     ],
-    title: "Coordinated Arbor I Foundation & Research Campaign (Identity H1, H3 & L1–L4)",
-    summary: "Three-repo coordinated Arbor I release: Tree #2660 publishes canonical gaia.arbor-identity/v1 (/graph/arbor/identity.json), CLI arbor status/lint verbs, and 27 smoke drafts (open cards S1, L1–L4, E2, H2, P1, P2); Research #349 carries 20 experiments + 548 trials + B7 ratchet row (currently conflicting main); Heaven #307 consumes Tree identity (H1) & discloses H3 (must re-vendor identity.json after #2660 merges).",
+    title: "Authorize Eventual Arbor I Release Cutover (Tree -> Heaven -> Research)",
+    summary: "All three held Draft PRs under FD-07 = DEFER are modernized onto post-#2566/#2661/#311 main, CI-green (20/20 on #2660, 16/16 on #307, 2/2 on #349), and pi-reviewer clean, with zero unapproved drafts/stamps admitted. Release remains held pending completion of methodological calibration gates and B5 direction.",
     evidence: [
-      "READINESS.md classifies retrospective Arbor I cells as 27 saturated / 4 inconclusive (0 informative) -> directly informs L1 admission.",
-      "#2660 has 19/19 checks green (MERGEABLE/BEHIND); #307 has 16/16 checks green (MERGEABLE/CLEAN); #349 has CONFLICTING files on main.",
-      "Strict dependency sequence: Tree #2660 -> re-vendor in Heaven #307 -> Research #349 rebase."
+      "#2660 (2d446b28d) updated identity.json for #2566 mattpocock/prototype; #307 (07f4a7ae83) tightened gaia.arbor-identity/v1 validation; #349 (8507faf5) added PREREG-COMMON calibration notes & B5 evaluation."
     ],
     options: [
-      { key: "A", label: "Land infrastructure & smoke report cleanly without admitting L1–L4 drafts: approve #2660 -> re-vendor #307 -> rebase & merge #349 (confirming B7 as CURRENT/INVARIANT).", recommended: true },
-      { key: "B", label: "Approve full L1–L4 admission & curated receipts too alongside coordinated #2660 -> #307 -> #349 landing (specify L1–L4 rulings in notes)." },
-      { key: "C", label: "Hold entire 3-PR campaign open pending formal FOUNDER-REVIEW.md packet walkthrough." }
-    ]
-  },
-  {
-    id: "FD-08",
-    priority: "high",
-    prs: [{ label: "gaia-skill-heaven#311", url: "https://github.com/gaia-research/gaia-skill-heaven/pull/311" }],
-    title: "Claude Zero Bench Canonical Research Launcher (B7) & B5 Backend Choice",
-    summary: "Adds packages/claude-zero-bench/ (Seatbelt + loopback proxy + auth broker + sealed v2 receipts + 18 startup probes). Passed adversarial qualification & re-test at 956ab1a; currently capped at 'smoke' until a dedicated non-operator user or per-trial VM backend is approved for B5.",
-    evidence: [
-      "MERGEABLE / CLEAN at 8cead30 (all 16 CI checks green; 126 launcher + 226 claude-zero + 666 core tests reported passing).",
-      "Explicitly held as Draft ('Merge is the owner's call'); open comparator & B5 backend decisions listed in READINESS.md §5 & §10."
-    ],
-    options: [
-      { key: "A", label: "Merge #311 into gaia-skill-heaven main as canonical smoke launcher while keeping B5 open for dedicated user/VM design.", recommended: true },
-      { key: "B", label: "Merge #311 AND authorize building a dedicated macOS non-login user or VM B5 backend + route-matched placebo comparator." },
-      { key: "C", label: "Hold #311 until B5 backend design and B7 status confirmation are finalized." }
+      { key: "A", label: "Continue hold until calibrated Arbor I runs + B5 qualification complete (keep Draft).", recommended: true },
+      { key: "B", label: "Authorize sequence Tree #2660 -> re-vendor #307 -> Research #349 once remaining prerequisites sign off." }
     ]
   }
 ];
@@ -526,34 +484,34 @@ const CARDS = [
 const INVENTORY = [
   [1,"2026-09-14","skill-context-diet#7","https://github.com/gaia-research/skill-context-diet/pull/7","Context optimization","SHIP","Merged 530798d7"],
   [2,"2026-10-10","skill-cost#8","https://github.com/gaia-research/skill-cost/pull/8","Offline regression tests","SUPERSEDED","Closed; ported in #19 (c15c6b1c)"],
-  [3,"2026-11-06","gaia-operator#9","https://github.com/gaia-research/gaia-operator/pull/9","Publishing authorization","FOUNDER DECISION","Open — FD-05 (81/81 tests + clean)"],
-  [4,"2026-11-08","gaia-research#326","https://github.com/gaia-research/gaia-research/pull/326","CF workflow durability","FOUNDER DECISION","Open — FD-01 (missing CF secrets)"],
+  [3,"2026-11-06","gaia-operator#9","https://github.com/gaia-research/gaia-operator/pull/9","Publishing authorization","SHIP","Merged 2eb69e1b (FD-05 = A)"],
+  [4,"2026-11-08","gaia-research#326","https://github.com/gaia-research/gaia-research/pull/326","CF workflow durability","SUPERSEDED","Closed; successor #352 merged 7ab8b00e (FD-01 = C)"],
   [5,"2026-11-08","gaia-research#329","https://github.com/gaia-research/gaia-research/pull/329","Worker resource limit","SUPERSEDED","Closed; main force-static 200"],
   [6,"2026-11-08","gaia-research#330","https://github.com/gaia-research/gaia-research/pull/330","Review of #326/#329","SUPERSEDED","Closed historical SHA review"],
   [7,"2026-11-12","agent-playbook#3","https://github.com/gaia-research/agent-playbook/pull/3","Hydrogen guidance","SHIP","Merged bbe85f45"],
   [8,"2026-11-13","gaia-skill-heaven#254","https://github.com/gaia-research/gaia-skill-heaven/pull/254","Hono 4.13.18 bump","SHIP","Merged af4f889f"],
-  [9,"2026-11-20","gaia-research#338","https://github.com/gaia-research/gaia-research/pull/338","Redesign assets A1-A5","FOUNDER DECISION","Open — FD-04 (candidate stamp)"],
+  [9,"2026-11-20","gaia-research#338","https://github.com/gaia-research/gaia-research/pull/338","Redesign assets A1-A5","SUPERSEDED","Closed; non-green reconciled in #353 merged 676f2077 (FD-04 = A amended)"],
   [10,"2026-11-23","gaia-skill-tree#2493","https://github.com/gaia-research/gaia-skill-tree/pull/2493","Interim weekly watcher","SUPERSEDED","Closed; superseded by #2526"],
-  [11,"2026-11-23","gaia-skill-tree#2506","https://github.com/gaia-research/gaia-skill-tree/pull/2506","34-card decision packet","SUPERSEDED","Closed; R3 carried forward"],
+  [11,"2026-11-23","gaia-skill-tree#2506","https://github.com/gaia-research/gaia-skill-tree/pull/2506","34-card decision packet","SUPERSEDED","Closed; OPS-R3 audited"],
   [12,"2026-11-25","gaia-skill-tree#2525","https://github.com/gaia-research/gaia-skill-tree/pull/2525","Docs routines 081-083","SHIP","Merged 76c0123f"],
   [13,"2026-11-25","gaia-research#340","https://github.com/gaia-research/gaia-research/pull/340","Craft registry sync","SHIP","Merged f1aadf33"],
   [14,"2026-11-25","marketing-tasks#311","https://github.com/gaia-research/marketing-tasks/pull/311","Syndication repair","SHIP","Merged 1a89110f"],
   [15,"2026-11-25","gaia-skill-tree#2526","https://github.com/gaia-research/gaia-skill-tree/pull/2526","Watcher envelope V2","SHIP","Merged 6efc4467 (var unset)"],
   [16,"2026-11-25","gaia-research#341","https://github.com/gaia-research/gaia-research/pull/341","Nov 25 CI repair report","SHIP","Merged c5e56575"],
   [17,"2026-11-25","skill-cost#15","https://github.com/gaia-research/skill-cost/pull/15","Gemini/Pi cost fixes","SHIP","Merged b17a656f"],
-  [18,"2026-11-26","gaia-research#342","https://github.com/gaia-research/gaia-research/pull/342","BM25F publication","DELIBERATE HOLD","Open — HOLD-01 (paper hold)"],
-  [19,"2026-11-26","gaia-research#343","https://github.com/gaia-research/gaia-research/pull/343","A3 floor candidate","FOUNDER DECISION","Open — FD-04 (stacked on #338)"],
+  [18,"2026-11-26","gaia-research#342","https://github.com/gaia-research/gaia-research/pull/342","BM25F publication","DELIBERATE HOLD","Open Draft — HOLD-01 (paper hold)"],
+  [19,"2026-11-26","gaia-research#343","https://github.com/gaia-research/gaia-research/pull/343","A3 floor candidate","SUPERSEDED","Closed; reconciled in #353 merged 676f2077 (FD-04 = A amended)"],
   [20,"2026-11-26","gaia-research#344","https://github.com/gaia-research/gaia-research/pull/344","WebP-only asset policy","SHIP","Merged 13be5b49"],
   [21,"2026-11-27","gaia-skill-heaven#293","https://github.com/gaia-research/gaia-skill-heaven/pull/293","Theme spike #150 NO-GO","SHIP","Merged 5d137828"],
-  [22,"2026-11-29","gaia-skill-tree#2566","https://github.com/gaia-research/gaia-skill-tree/pull/2566","Arbor dependency audit","FOUNDER DECISION","Open — FD-06 (2/3 D1 on main)"],
+  [22,"2026-11-29","gaia-skill-tree#2566","https://github.com/gaia-research/gaia-skill-tree/pull/2566","Arbor dependency audit","SHIP","Merged aafcc745 (FD-06 = A + Q1-Q9)"],
   [23,"2026-11-29","gaia-skill-heaven#302","https://github.com/gaia-research/gaia-skill-heaven/pull/302","Env prep audit (#301)","SHIP","Merged 2a28593b"],
   [24,"2026-12-01","gaia-skill-heaven#305","https://github.com/gaia-research/gaia-skill-heaven/pull/305","React Router 7.18.7","SHIP","Merged aaada37b"],
-  [25,"2026-12-02","gaia-skill-tree#2660","https://github.com/gaia-research/gaia-skill-tree/pull/2660","Arbor I campaign","FOUNDER DECISION","Open — FD-07 (root of stack)"],
-  [26,"2026-12-02","gaia-research#349","https://github.com/gaia-research/gaia-research/pull/349","Arbor research pipeline","FOUNDER DECISION","Open — FD-07 (conflicts main)"],
-  [27,"2026-12-02","gaia-skill-tree#2661","https://github.com/gaia-research/gaia-skill-tree/pull/2661","Steward docs routines","FOUNDER DECISION","Open — FD-03 (#2658 merge gate)"],
-  [28,"2026-12-02","gaia-skill-heaven#307","https://github.com/gaia-research/gaia-skill-heaven/pull/307","Arbor identity H1/H3","FOUNDER DECISION","Open — FD-07 (after #2660)"],
+  [25,"2026-12-02","gaia-skill-tree#2660","https://github.com/gaia-research/gaia-skill-tree/pull/2660","Arbor I campaign","DELIBERATE HOLD","Open Draft at 2d446b28d — FD-07 DEFER (20/20 CI, v3 clean)"],
+  [26,"2026-12-02","gaia-research#349","https://github.com/gaia-research/gaia-research/pull/349","Arbor research pipeline","DELIBERATE HOLD","Open Draft at 8507faf5 — FD-07 DEFER (2/2 CI, v2 clean)"],
+  [27,"2026-12-02","gaia-skill-tree#2661","https://github.com/gaia-research/gaia-skill-tree/pull/2661","Steward docs routines","SHIP","Merged fae36119 (FD-03 = A)"],
+  [28,"2026-12-02","gaia-skill-heaven#307","https://github.com/gaia-research/gaia-skill-heaven/pull/307","Arbor identity H1/H3","DELIBERATE HOLD","Open Draft at 07f4a7ae83 — FD-07 DEFER (16/16 CI, v3 clean)"],
   [29,"2026-12-03","gaia-skill-heaven#309","https://github.com/gaia-research/gaia-skill-heaven/pull/309","Skill Ultra D-091 pass","SHIP","Merged 03ae4ad1"],
-  [30,"2026-12-03","gaia-skill-heaven#311","https://github.com/gaia-research/gaia-skill-heaven/pull/311","Claude Zero Bench (B7)","FOUNDER DECISION","Open — FD-08 (draft gate)"]
+  [30,"2026-12-03","gaia-skill-heaven#311","https://github.com/gaia-research/gaia-skill-heaven/pull/311","Claude Zero Bench (B7)","SHIP","Squash-merged 41b42679 (FD-08 = A)"]
 ];
 
 let state = loadState();

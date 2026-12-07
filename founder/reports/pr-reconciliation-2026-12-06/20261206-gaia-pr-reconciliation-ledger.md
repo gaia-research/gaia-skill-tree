@@ -184,3 +184,47 @@
 | 28 | `gaia-skill-heaven#307` | Arbor Tree identity consumer (`H1`) & Ultra disclosure (`H3`) | **FOUNDER DECISION (`FD-07`)** | **OPEN** (Draft) | `41b0497` | `MERGEABLE`/`CLEAN`, 16/16 CI green; sequenced strictly **after** `gaia-skill-tree#2660` merges to re-vendor `identity.json` (`#issuecomment-7463872781`) |
 | 29 | `gaia-skill-heaven#309` | Founder Skill Ultra PASS ledger (`D-091`) | **SHIP** | **MERGED** | `368ebb2` -> merged `03ae4ad14feb637bc05d0537c88dd3fb3bf21bd0` | `scratch/reviews/gaia-skill-heaven-pr309-v2.json` (`Status: clean`); `render.mjs` 0 drift; `#304`/`#308`/`#126` verified; 16/16 CI green; squash-merged |
 | 30 | `gaia-skill-heaven#311` | `claude-zero-bench` canonical research launcher (`B7`) | **FOUNDER DECISION (`FD-08`)** | **OPEN** (Draft) | `8cead30` | `MERGEABLE`/`CLEAN`, 16/16 CI green; accepted at `956ab1a` (`smoke`-capped); held for owner merge call + B5 backend & placebo comparator decisions (`#issuecomment-7463873290`) |
+
+## Continuation Execution Outcomes (2026-12-06 / 2026-12-07)
+
+Executed against founder rulings reviewing commit `1cef45000213c7a7dad90a7f779ae282d2ec48af`.
+
+| Verdict / Area | Ruling | Outcome & Status | Exact Head / Merge / Closed Evidence |
+|---|---|---|---|
+| **FD-01** | **C** (Retain CF Git integration; extract `/api/version` + OpenNext CI) | **EXECUTED** — Successor merged; live endpoint verified; `#326` closed | `gaia-research#352` merged `7ab8b00e9f910378e773decc4dbaea349b33b1c9`; `https://research.gaiaskilltree.com/api/version` -> `HTTP/2 200` (`x-opennext: 1`); `gaia-research#326` **CLOSED** (`pi-reviewer` v2 `clean`) |
+| **FD-02** | **B** (Keep `v10.0.1` canary prerelease; Jev resolved) | **RECORDED** — No separate PyPI promotion | PyPI `gaia-cli` remains `10.0.0`; GitHub release `v10.0.1` stays prerelease; `GAIA_JEV_ENABLED=true` already active in `jev-advisory.yml` |
+| **FD-03** | **A** (Merge Steward docs inheritance contract only) | **EXECUTED** — Revalidated & merged `--merge` | `gaia-skill-tree#2661` (`decef3fc604715716785ed3508a2c036bc769a03`) -> merged `fae36119fe32ddb84573b3a901f4d86fa5adcc21` (`2026-12-07T14:35:44Z`, run `47717772649` pass, `pi-reviewer` v11 `clean`) |
+| **FD-04** | **A, amended** (Accept non-green assets; exclude green Arbor; reconcile profile & triple-bar UI; WebP-only ledger) | **EXECUTED** — Successor merged; `#338` & `#343` closed | `gaia-research#353` merged `676f20770533e29c8743a30dffa4b0f1b21c4b7a` (`a1-arbor-plate` & `a5-keystone-arbor` excluded; `a1-arbor-plate-hell`, `a2-hall-stage`, `a3-observatory-floor`, `a5-keystone-ygg` shipped; `check-asset-ledger.ts --strict` pass; `pi-reviewer` v2 `clean`); `#338` & `#343` **CLOSED** |
+| **FD-05** | **A** (Verify control plane boundary & merge `gaia-operator#9`) | **EXECUTED** — Verified & merged | `gaia-operator#9` (`261c28cf`) -> merged `2eb69e1b6ca8ca772e2ea7bb479db5cbe227bef5` (`2026-12-06T23:05:40Z`; `ENABLE_PUBLIC_WRITE=false` verified; 81/81 Vitest; `pi-reviewer` v1 `clean`) |
+| **FD-06 + Q1–Q9** | **A** (Modernize `#2566`, recover `mattpocock/prototype` relink, record Q1–Q9, separate facts vs unratified contracts) | **EXECUTED** — Modernized & merged `--merge` | `gaia-skill-tree#2566` (`d5465b89499ae56b8e797161c105db93af9a84fa`) -> merged `aafcc7452f73ab03624fac8f1f91421b095eb7f1` (`2026-12-07T18:21:10Z`; `build_docs.py --check` + 66 pytest + 16 CI pass; `pi-reviewer` v2 `clean`) |
+| **FD-07** | **DEFER** (Release hold; modernize & continue research, do NOT merge/stamp/publish) | **HELD OPEN & DRAFT** — All 3 modernized, CI-green & reviewed | `gaia-skill-tree#2660` (`2d446b28d`, `OPEN`/`Draft`, 20/20 CI incl. `47893199124`, `pi-reviewer` v3 `clean`); `gaia-skill-heaven#307` (`07f4a7ae83`, `OPEN`/`Draft`, 16/16 CI, `pi-reviewer` v3 `clean`); `gaia-research#349` (`8507faf5`, `OPEN`/`Draft`, 2/2 CI, `pi-reviewer` v2 `clean`) |
+| **FD-08** | **A** (Merge `#311` as canonical smoke-only research infra; non-VM B5; customer `claude-zero` unaffected) | **EXECUTED** — Hardened & squash-merged | `gaia-skill-heaven#311` (`5522546f46`) -> merged `41b42679ea8ce4622cb6938bb41693cb57d6b7c7` (`2026-12-07T00:14:21Z`; 16/16 PR CI + 4 post-merge workflows green; `pi-reviewer` v4 `clean`) |
+
+### Section 3 Architecture Rulings (`Q1`–`Q9` Recorded in `gaia-skill-tree#2566`)
+
+- **Q1 (`approved with changes`, retained):** Arbor owns operational dependency intelligence; Yggdrasil keeps identity/structure/support skills; extend website per-skill dossier (`W1`).
+- **Q2 (`approved`):** Accept `upstream-declared` and `curator-asserted` with explicit provenance; only cited upstream evidence establishes `declaresNone`.
+- **Q3 (`approved with condition`, option B):** Tree owns persistent installs; Heaven may run a minimal user-authorized session executor under shared conformance tests.
+- **Q4 (`approved with amendments`):** Permit automatic preparation for skill-specific *"Do not ask again"* grants (`(skillId, scope)`-scoped, invalidated on requirement/permission/scope change, `Q6`-bounded); reuse probe-passing dependencies as `borrowed`; session cleanup default with optional retention handoff; consent/revocation design (`gaia.arbor-consent/v1`) staged in `DECISIONS.md` for contract review.
+- **Q5 (`approved`):** Maintain `owned` vs `borrowed` records; never upgrade, uninstall, or clean up `borrowed` dependencies.
+- **Q6 (`approved`):** Retain v1 boundaries (no unauthorized elevation, no unauthorized credential persistence, user-controlled credentials, explicit cost acknowledgement).
+- **Q7 (`approved with expanded coverage`):** Cover **Claude Code + Pi + Agy** across **Linux + macOS + Windows** with environment-specific adapters and honest partial-support disclosure.
+- **Q8 (`approved`):** `native` readiness requires passing probes in current execution env; otherwise disclose `essence-reduced` or `blocked`.
+- **Q9 (`revisit; retain current authority`):** Reject blanket Class A-only sensor restriction; preserve existing Class B calibration (`POLICY.yaml` `trust_calibration_drift`, objective technical challenge closure in `GOVERNANCE.md:83`); amended four-tier Observation / Calibration / Remediation / Governance model staged for separate review.
+
+### Section 5 Non-VM B5 Sandbox Evaluation (`gaia-research#349`) & Operational Audits
+
+- **B5 Host Evaluation (`B5-NON-VM-SANDBOX-EVALUATION.md`):**
+  - `tower-box` `agent-box` container **rejected** (`CapEff=0`, `NoNewPrivs=1`, `Seccomp=2`, `unshare -Ur -> EPERM`, shared `/tmp` & live agent credentials).
+  - macOS Docker Desktop / OrbStack / Virtualization.framework / Firecracker / QEMU **excluded** per no-VM mandate.
+  - **Recommended unqualified design target:** Unraid `Tower` native Linux Docker sibling containers (`Docker 29.8.2` `btrfs` daemon observed read-only), conditional on owner infrastructure authorization and passing `PROBES.md` Probes 1–7 (`b5.status` remains `not-established`).
+- **`OPS-R3` (`RELEASE_PAT` vs PyPI OIDC):** `publish-pypi.yml` already uses OIDC (`id-token: write`); `sync-artifacts.yml` uses `secrets.RELEASE_PAT` (with `GITHUB_TOKEN` fallback) solely to push `chore/auto-release-v*` branch/tag triggers — pending owner rotation or migration to fine-grained PAT / GitHub App.
+- **Unchanged Holds & Exclusions:** `gaia-research#342` preserved `OPEN`/Draft; `STEWARD_ISSUE_HYGIENE_V2` remains unset; `DEF-2` (`#2586`) undisturbed; all 7 Dec 6 five-rule governance PRs (`gaia-security#3`, `gaia-skill-tree#2669`, `gaia-operator#12`, `gaia-research#351`, `agent-playbook#9`, `skill-cost#17`, `marketing-tasks#321`) untouched.
+
+### Remaining Genuine Founder Decisions
+
+1. **`FD-B5-INFRA`:** Authorize Unraid `Tower` sibling-container B5 qualification setup (allowlisting proxy + runner) so Probes 1–7 can run.
+2. **`FD-Q9`:** Review and ratify the amended four-tier `Q9` Steward calibration/sensor model before any `POLICY.yaml` update or `S1` implementation.
+3. **`FD-Q4`:** Review the `gaia.arbor-consent/v1` scoped consent, revocation, and teardown contract design before `T2`–`T3` / `H2` implementation.
+4. **`FD-OPS-R3`:** Owner/admin action to rotate `RELEASE_PAT` or migrate `sync-artifacts.yml` push auth to a GitHub App / fine-grained PAT.
+5. **`FD-ARBOR-I`:** Eventual go/no-go authorization for the held Arbor I release (`Tree #2660` -> `Heaven #307` -> `Research #349`) once methodological calibration & non-VM B5 prerequisites are satisfied.
