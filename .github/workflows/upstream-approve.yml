@@ -16,6 +16,21 @@ on:
         required: false
         default: "false"
         type: string
+      named_skill_id:
+        description: "Optional: named skill ID to approve inside a repository envelope (e.g. contributor/slug)"
+        required: false
+        default: ""
+        type: string
+      finding_sha256:
+        description: "Optional: exact 64-hex finding digest to bind repository-envelope approval"
+        required: false
+        default: ""
+        type: string
+      approved_source_url:
+        description: "Optional: exact upstream source URL for the selected named finding"
+        required: false
+        default: ""
+        type: string
 
 concurrency:
   group: upstream-approve-${{ github.event.issue.number || inputs.issue_number }}
@@ -74,7 +89,7 @@ jobs:
           OWNED=$(gh issue view "$ISSUE_NUMBER" --json title,body,labels | python3 -c '
           import json, sys
           from scripts.upstream_watcher.approval import owned_upstream_issue
-          print("true" if owned_upstream_issue(json.load(sys.stdin)) else "false")
+          print("true" if owned_upstream_issue(json.load(sys.stdin), allow_envelope=True) else "false")
           ') || exit 1
           if [ "$OWNED" != true ]; then
             echo "Not a proven upstream umbrella/bootstrap; no label or comment writes."
@@ -212,7 +227,7 @@ jobs:
           OWNED=$(printf '%s' "$LIVE_ISSUE" | python3 -c '
           import json, sys
           from scripts.upstream_watcher.approval import owned_upstream_issue
-          print("true" if owned_upstream_issue(json.load(sys.stdin)) else "false")
+          print("true" if owned_upstream_issue(json.load(sys.stdin), allow_envelope=True) else "false")
           ') || {
             echo "::error::Could not parse ownership proof for issue #${ISSUE_NUMBER}. No approval-path writes were made."
             exit 1
@@ -333,27 +348,51 @@ jobs:
         id: payload
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
           ISSUE_NUMBER: ${{ steps.issue.outputs.number }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_REFIRE: ${{ inputs.refire }}
+          NAMED_SKILL_ID: ${{ inputs.named_skill_id }}
+          FINDING_SHA256: ${{ inputs.finding_sha256 }}
+          APPROVED_SOURCE_URL: ${{ inputs.approved_source_url }}
         run: |
           set -euo pipefail
-          BODY_FILE="$RUNNER_TEMP/umbrella-body.md"
-          if ! gh issue view "$ISSUE_NUMBER" --json body --jq '.body' > "$BODY_FILE"; then
+          VIEW_FILE="$RUNNER_TEMP/umbrella-view.json"
+          if ! gh issue view "$ISSUE_NUMBER" --json number,title,body,state,labels > "$VIEW_FILE"; then
             gh issue comment "$ISSUE_NUMBER" --body "⚠️ **Payload parse failure.** Could not read the umbrella body. Cannot proceed with sync." || true
             echo "::error::Could not read the umbrella body."
             exit 1
           fi
 
-          PARSED=$(python3 - "$BODY_FILE" <<'PY'
+          PARSED=$(python3 - "$VIEW_FILE" <<'PY'
           import json, os, sys
           sys.path.insert(0, os.getcwd())
-          from scripts.upstream_watcher.approval import PayloadError, extract_payload
-          body = open(sys.argv[1], encoding="utf-8").read()
+          from scripts.upstream_watcher import envelope
+          from scripts.upstream_watcher.approval import (
+              PayloadError, extract_payload, verify_repository_target, workflow_payload,
+          )
+          issue = json.load(open(sys.argv[1], encoding="utf-8"))
+          body = issue.get("body")
+          title = issue.get("title")
           try:
-              payload, digest = extract_payload(body)
+              raw, digest = extract_payload(body)
+              is_env = envelope.is_envelope(raw)
+              env_count = len(raw.get("findings", [])) if is_env and isinstance(raw.get("findings"), list) else 0
+              if is_env:
+                  payload, digest = workflow_payload(body, title=title)
+                  verify_repository_target(issue, require_selection=True, require_approved=True)
+              else:
+                  payload = raw
           except PayloadError as exc:
               print(json.dumps({"error": str(exc)}))
               sys.exit(0)
-          print(json.dumps({"error": "", "payload": payload, "digest": digest}))
+          print(json.dumps({
+              "error": "",
+              "is_envelope": is_env,
+              "envelope_findings": env_count,
+              "payload": payload,
+              "digest": digest,
+          }))
           PY
           )
           ERROR=$(echo "$PARSED" | jq -r '.error')
@@ -364,8 +403,12 @@ jobs:
             exit 1
           fi
 
+          IS_ENVELOPE=$(echo "$PARSED" | jq -r '.is_envelope')
+          ENVELOPE_FINDINGS=$(echo "$PARSED" | jq -r '.envelope_findings')
           PAYLOAD_JSON=$(echo "$PARSED" | jq -c '.payload')
           DIGEST=$(echo "$PARSED" | jq -r '.digest')
+          echo "is_envelope=$IS_ENVELOPE" >> $GITHUB_OUTPUT
+          echo "envelope_findings=$ENVELOPE_FINDINGS" >> $GITHUB_OUTPUT
           echo "payload=$PAYLOAD_JSON" >> $GITHUB_OUTPUT
           echo "payload_sha256=$DIGEST" >> $GITHUB_OUTPUT
 
@@ -373,7 +416,7 @@ jobs:
           NEW_VERSION=$(echo "$PAYLOAD_JSON" | jq -r '.newVersion')
           SOURCE_URL=$(echo "$PAYLOAD_JSON" | jq -r '.sourceUrl')
           RELEASED_AT=$(echo "$PAYLOAD_JSON" | jq -r '.releasedAt')
-          MODE=$(echo "$PAYLOAD_JSON" | jq -r '.mode')
+          MODE=$(echo "$PAYLOAD_JSON" | jq -r 'if .findingType == "bootstrap" then "bootstrap" else .mode end')
 
           echo "skill_id=$SKILL_ID" >> $GITHUB_OUTPUT
           echo "new_version=$NEW_VERSION" >> $GITHUB_OUTPUT
@@ -384,13 +427,17 @@ jobs:
       # ── D1b: the approval covers this payload ───────────────────────────────
       # On a labeled event the guard has just authorized this labeling, so the digest of the payload it sees is
       # recorded as the approval. On a dispatch (a re-fire or a manual re-run) the payload syncs only when the
-      # latest approval record names the same digest. The record is a bot-authored comment (I3).
+      # latest approval record names the same digest. For a repository envelope, an explicit authenticated
+      # non-refire workflow_dispatch with all three finding selectors records the binding approval digest
+      # for that selected finding. The record is a bot-authored comment (I3).
       - name: Check approval covers this payload
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
           ISSUE_NUMBER: ${{ steps.issue.outputs.number }}
           EVENT_NAME: ${{ github.event_name }}
+          INPUT_REFIRE: ${{ inputs.refire }}
+          IS_ENVELOPE: ${{ steps.payload.outputs.is_envelope }}
           PAYLOAD_SHA: ${{ steps.payload.outputs.payload_sha256 }}
           EVENT_BODY: ${{ github.event.issue.body }}
         run: |
@@ -433,13 +480,14 @@ jobs:
             echo "The approval record already covers payload ${PAYLOAD_SHA}."
             exit 0
           fi
-          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && { [ "${IS_ENVELOPE:-false}" != "true" ] || [ "${INPUT_REFIRE:-false}" = "true" ]; }; then
             gh issue comment "$ISSUE_NUMBER" \
               --body "⚠️ **Sync refused: the approval record does not cover this payload.** The umbrella payload (digest ${PAYLOAD_SHA}) is not the one a reviewer approved. Re-apply upstream:approved after review." || true
             echo "::error::No approval covers payload ${PAYLOAD_SHA}. Nothing was synced."
             exit 1
           fi
-          # A labeled event: the guard has authorized this labeling, so it is the approval of this payload.
+          # Either an authorized labeled event, or an explicit authenticated non-refire workflow_dispatch
+          # selecting a named finding in a repository envelope: record the bound payload digest.
           gh issue comment "$ISSUE_NUMBER" \
             --body "<!-- gaia-upstream-approval payload=${PAYLOAD_SHA} -->
 
@@ -452,6 +500,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ steps.issue.outputs.number }}
           REPO: ${{ github.repository }}
+          IS_ENVELOPE: ${{ steps.payload.outputs.is_envelope }}
+          PAYLOAD: ${{ steps.payload.outputs.payload }}
         run: |
           set -euo pipefail
 
@@ -583,6 +633,118 @@ jobs:
             fail_closed "The child list or a payload candidate lookup failed (see the job log)."
           fi
 
+          if [ "${IS_ENVELOPE:-false}" = "true" ]; then
+            ENV_RC=0
+            OPEN_JSON=$(OPEN_JSON="$OPEN_JSON" PAYLOAD="$PAYLOAD" REPO="$REPO" ISSUE_NUMBER="$ISSUE_NUMBER" python3 - <<'PY'
+          import json, os, re, subprocess, sys
+          sys.path.insert(0, os.getcwd())
+          from scripts.upstream_watcher import approval, envelope
+
+          repo = os.environ["REPO"]
+          issue_number = os.environ["ISSUE_NUMBER"]
+
+          def gh_api_issue(num):
+              res = subprocess.run(["gh", "api", f"repos/{repo}/issues/{num}"], capture_output=True, text=True, timeout=120)
+              if res.returncode != 0:
+                  if re.search(r"HTTP (301|404|410)\b", res.stderr or ""):
+                      return None
+                  raise RuntimeError(f"gh api repos/{repo}/issues/{num} exited {res.returncode}: {res.stderr.strip()}")
+              return json.loads(res.stdout)
+
+          view = subprocess.run(
+              ["gh", "issue", "view", str(issue_number), "--json", "title,body"],
+              capture_output=True, text=True, timeout=120,
+          )
+          if view.returncode != 0:
+              raise RuntimeError(f"gh issue view #{issue_number} exited {view.returncode}: {view.stderr.strip()}")
+          umbrella_issue = json.loads(view.stdout)
+          raw_env, _ = approval.extract_payload(umbrella_issue.get("body"))
+          envelope_doc = envelope.read(
+              umbrella_issue.get("body"),
+              approval.named_authority(),
+              title_text=umbrella_issue.get("title", ""),
+              comments=approval.envelope_comments(raw_env, issue_number),
+          )
+          selected_payload = json.loads(os.environ["PAYLOAD"])
+          selected_id = selected_payload.get("skillId")
+
+          def _refs(finding):
+              nums = {
+                  r.get("child")
+                  for r in finding.get("candidates", [])
+                  if isinstance(r.get("child"), int) and not isinstance(r.get("child"), bool)
+              }
+              contrib = (finding.get("skillId") or "").split("/", 1)[0]
+              ids = {
+                  str(r.get("suggestedId")).strip().lower()
+                  for r in finding.get("candidates", [])
+                  if r.get("suggestedId")
+              }
+              for slug in finding.get("componentAdds", []):
+                  if contrib and slug:
+                      ids.add(f"{contrib}/{slug}".strip().lower())
+              return nums, ids
+
+          sel_nums, sel_ids = _refs(selected_payload)
+          sib_nums, sib_ids = set(), set()
+          for finding in envelope_doc.get("findings", []):
+              if finding.get("skillId") != selected_id:
+                  f_nums, f_ids = _refs(finding)
+                  sib_nums.update(f_nums)
+                  sib_ids.update(f_ids)
+          sib_nums -= sel_nums
+          sib_ids -= sel_ids
+
+          children = {}
+          for row in selected_payload.get("candidates", []):
+              number = row.get("child")
+              if number is None:
+                  continue
+              if not isinstance(number, int) or isinstance(number, bool):
+                  raise RuntimeError(f"candidate {row.get('id')!r} has a non-numeric child link")
+              live = gh_api_issue(number)
+              if live and live.get("state") == "open" and not live.get("pull_request"):
+                  children[number] = live.get("title", "")
+
+          open_lookup_titles = {item["number"]: item.get("title", "") for item in json.loads(os.environ["OPEN_JSON"])}
+          candidate_numbers = sorted((set(open_lookup_titles) | sib_nums) - sel_nums)
+
+          def _all_attributions(live):
+              body_text = live.get("body") or ""
+              title_text = live.get("title") or ""
+              signals = {
+                  m.strip().lower()
+                  for m in re.findall(r"\*\*Suggested ID:\*\*\s*`([^`]+)`", body_text)
+                  if m.strip()
+              }
+              title_match = re.match(r"^\[intake\]\s+(.+?)\s*$", title_text)
+              if title_match and title_match.group(1).strip():
+                  signals.add(title_match.group(1).strip().lower())
+              return signals, title_text
+
+          for item in json.loads(os.environ["OPEN_JSON"]):
+              if item["number"] in sel_nums:
+                  children[item["number"]] = item.get("title", "")
+
+          for number in candidate_numbers:
+              live = gh_api_issue(number)
+              if not live or live.get("state") != "open" or live.get("pull_request"):
+                  continue
+              signals, title_text = _all_attributions(live)
+              if len(signals) == 1 and not (signals & sel_ids) and signals <= sib_ids:
+                  # Proven exclusively sibling-owned: single unambiguous sibling identity across title and all body fields.
+                  continue
+              # Fail closed: selected ID, multiple/conflicting signals, or unattributed open child blocks.
+              children[number] = title_text or open_lookup_titles.get(number, "")
+
+          print(json.dumps([{"number": n, "title": children[n]} for n in sorted(children)]))
+          PY
+          ) || ENV_RC=$?
+            if [ "$ENV_RC" -ne 0 ]; then
+              fail_closed "Selected finding candidate child lookup failed (see the job log)."
+            fi
+          fi
+
           OPEN_COUNT=$(echo "$OPEN_JSON" | jq 'length')
           if [ "$OPEN_COUNT" = "0" ]; then
             echo "All child intakes are resolved."
@@ -651,11 +813,17 @@ jobs:
           REPO: ${{ github.repository }}
           ISSUE_NUMBER: ${{ steps.issue.outputs.number }}
           PAYLOAD_SHA: ${{ steps.payload.outputs.payload_sha256 }}
+          IS_ENVELOPE: ${{ steps.payload.outputs.is_envelope }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_REFIRE: ${{ inputs.refire }}
+          NAMED_SKILL_ID: ${{ inputs.named_skill_id }}
+          FINDING_SHA256: ${{ inputs.finding_sha256 }}
+          APPROVED_SOURCE_URL: ${{ inputs.approved_source_url }}
         run: |
           set -euo pipefail
           VIEW_FILE="$RUNNER_TEMP/umbrella-view.json"
           COMMENTS_FILE="$RUNNER_TEMP/umbrella-recheck-comments.json"
-          if ! gh issue view "$ISSUE_NUMBER" --json state,labels,body > "$VIEW_FILE" \
+          if ! gh issue view "$ISSUE_NUMBER" --json number,state,labels,title,body > "$VIEW_FILE" \
              || ! gh api --paginate "repos/${REPO}/issues/${ISSUE_NUMBER}/comments" > "$COMMENTS_FILE"; then
             echo "::error::Could not re-read #${ISSUE_NUMBER} before the sync. Nothing was synced."
             exit 1
@@ -664,7 +832,10 @@ jobs:
           PROBLEMS=$(python3 - "$VIEW_FILE" "$COMMENTS_FILE" <<'PY'
           import json, os, sys
           sys.path.insert(0, os.getcwd())
-          from scripts.upstream_watcher.approval import PayloadError, decode_pages, extract_payload, latest_approval_sha
+          from scripts.upstream_watcher.approval import (
+              PayloadError, decode_pages, extract_payload, latest_approval_sha,
+              verify_repository_target, workflow_payload,
+          )
           view = json.load(open(sys.argv[1], encoding="utf-8"))
           problems = []
           if view.get("state") != "OPEN":
@@ -672,7 +843,11 @@ jobs:
           if "upstream:approved" not in [label["name"] for label in view.get("labels", [])]:
               problems.append("it no longer carries upstream:approved")
           try:
-              _payload, digest = extract_payload(view.get("body"))
+              if os.environ.get("IS_ENVELOPE") == "true":
+                  _selected, digest = workflow_payload(view.get("body"), title=view.get("title"))
+                  verify_repository_target(view, require_selection=True, require_approved=True)
+              else:
+                  _payload, digest = extract_payload(view.get("body"))
           except PayloadError as exc:
               problems.append(str(exc))
           else:
@@ -881,6 +1056,8 @@ jobs:
           ISSUE_NUMBER: ${{ steps.issue.outputs.number }}
           UNRESOLVED: ${{ steps.unresolved.outputs.count }}
           FROZEN: ${{ steps.freeze.outputs.frozen_count }}
+          IS_ENVELOPE: ${{ steps.payload.outputs.is_envelope }}
+          ENVELOPE_FINDINGS: ${{ steps.payload.outputs.envelope_findings }}
         run: |
           set -euo pipefail
           # L4: the PR body states what the freeze step actually did.
@@ -900,12 +1077,17 @@ jobs:
             PR_NUMBER=$(echo "$PR_URL" | grep -oE '[0-9]+$')
             echo "created=false" >> $GITHUB_OUTPUT
           else
-            # Fixes closes the umbrella on merge only when no candidate row is still owed a
-            # decision. Otherwise Refs keeps it open so those rows stay tracked (#2131).
+            # Fixes closes the umbrella on merge only when it is a non-envelope single-skill
+            # umbrella with zero unresolved candidate rows; repository envelopes can receive
+            # additional sibling findings while open, so envelope PRs always emit Refs.
             if [ "${UNRESOLVED:-0}" -gt 0 ]; then
               CLOSE_BLOCK="Refs #${ISSUE_NUMBER}
 
           Umbrella stays open: ${UNRESOLVED} unresolved candidate row(s). This PR references the umbrella and does not close it."
+            elif [ "${IS_ENVELOPE:-false}" = "true" ]; then
+              CLOSE_BLOCK="Refs #${ISSUE_NUMBER}
+
+          Umbrella stays open: repository envelopes track per-named findings independently and may accrue sibling findings before merge. This PR references the umbrella (${ENVELOPE_FINDINGS:-1} current finding(s)) and does not close it."
             else
               CLOSE_BLOCK="Fixes #${ISSUE_NUMBER}"
             fi
@@ -933,6 +1115,8 @@ jobs:
           PR_NUMBER: ${{ steps.pr.outputs.pr_number }}
           PR_URL: ${{ steps.pr.outputs.pr_url }}
           UNRESOLVED: ${{ steps.unresolved.outputs.count }}
+          IS_ENVELOPE: ${{ steps.payload.outputs.is_envelope }}
+          ENVELOPE_FINDINGS: ${{ steps.payload.outputs.envelope_findings }}
         run: |
           # Avoid duplicate comments if PR link was already posted on umbrella
           # Fail closed: a failed comment lookup must not read as "not yet commented" and post a duplicate.
@@ -947,6 +1131,8 @@ jobs:
           fi
           if [ "${UNRESOLVED:-0}" -gt 0 ]; then
             CLOSE_NOTE="Umbrella stays open: ${UNRESOLVED} unresolved candidate row(s). The PR references it (Refs) and does not close it."
+          elif [ "${IS_ENVELOPE:-false}" = "true" ]; then
+            CLOSE_NOTE="Umbrella stays open: repository envelopes isolate per-named findings (${ENVELOPE_FINDINGS:-1} current finding(s)). The PR references it (Refs) and does not close it."
           else
             CLOSE_NOTE="Auto-closes this umbrella on merge (Fixes #${ISSUE_NUMBER} is in the PR body)."
           fi

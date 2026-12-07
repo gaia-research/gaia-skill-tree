@@ -148,6 +148,22 @@ MINIMAL_GAIA_DOMAINS: dict[str, str] = {
         "<title>Fixture</title>\n</head>\n<body><p>ok</p></body>\n</html>\n"
     ),
     "docs/js/app.js": "document.title = 'fixture';\n",
+    "docs/en/DOCS.md": (
+        "# DOCS.md\n\n"
+        "## Page Map\n\n"
+        "| # | File | Title | Status | Routine |\n"
+        "|---|---|---|---|---|\n"
+        "| 1 | `index.html` | Docs Home | Current | 001 |\n"
+    ),
+    "docs/en/index.html": (
+        '<!doctype html>\n<html lang="en">\n<head>\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        '<link rel="stylesheet" href="../css/tokens.css?v=1.0.0">\n'
+        '<link rel="stylesheet" href="../css/styles.css?v=1.0.0">\n'
+        '<link rel="stylesheet" href="docs-en-shell.css?v=1.0.0">\n'
+        "<title>Docs</title>\n</head>\n"
+        '<body><span class="nav-version">v1.0.0</span><p>ok</p></body>\n</html>\n'
+    ),
     "registry/named/fixture/example.md": (
         "---\n"
         "id: fixture/example\n"

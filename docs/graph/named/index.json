@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02",
+  "generatedAt": "2026-12-07",
   "originStandings": {
     "adaptive-pattern-learning": [
       {
@@ -46411,7 +46411,7 @@
         "description": "Build throwaway prototypes to answer specific design or logic questions before committing to production code.",
         "title": "The Prototyping Engine",
         "links": {
-          "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype"
+          "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md"
         },
         "evidence": [
           {
@@ -46437,7 +46437,7 @@
           }
         ],
         "createdAt": "2026-05-21",
-        "updatedAt": "2026-09-04",
+        "updatedAt": "2026-12-07",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:32:43Z",
@@ -46493,6 +46493,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 41.21 -> 41.21, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-07T00:18:39Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Updated GitHub link to https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md"
           }
         ],
         "suiteRef": "mattpocock/skills",

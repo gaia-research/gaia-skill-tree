@@ -24,7 +24,7 @@ from gaia_cli.registryMaps import buildMergedSkillMap
 from gaia_cli.steward.models import Observation, SensorScan, Subject, stable_json
 from gaia_cli.steward.primitives.files import SensorUnavailable, SkipLog, tracked_files
 from gaia_cli.steward.primitives.redact import scrub
-from gaia_cli.steward.knowledge_contracts import check_trust_guidance
+from gaia_cli.steward.knowledge_contracts import check_english_docs, check_trust_guidance
 from gaia_cli.steward.repository_hygiene import RepositoryHygieneSensor
 from gaia_cli.trustMagnitude import (
     computeOverallTrustGradeFromSkill,
@@ -1195,6 +1195,7 @@ class KnowledgeContradictionSensor:
         violations.extend(self._check_governance_docs(repo_root))
         violations.extend(self._check_claude_workflow(repo_root))
         violations.extend(check_trust_guidance(repo_root))
+        violations.extend(check_english_docs(repo_root))
 
         violations.sort(key=lambda item: (item["source"], item["rule"], item["detail"]))
         drift = bool(violations)
@@ -1220,6 +1221,7 @@ class KnowledgeContradictionSensor:
                     "metaDocPath": "META.md",
                     "claudeDocPath": "CLAUDE.md",
                     "trustAuthorityMapPath": "docs/agents/curation-authority-map.md",
+                    "docsEnPath": "docs/en/DOCS.md",
                 },
             )
         ]

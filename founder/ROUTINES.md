@@ -10,12 +10,18 @@ The new `STEWARD.md` supersedes routines as of 08-09-2026. This document is main
 
 ## Existing routines
 
-Two self-contained routines already live in `docs/en/`:
+One static learning package remains under `docs/en/`:
 
-- **English documentation stewardship** — `docs/en/ROUTINE_PROMPT.md`, supported by `DOCS.md` and `MEMORY.md`.
-- **First-time skill submission learning routine** — the self-contained `MISSION.md`, `NOTES.md`, and `RESOURCES.md` package.
+- **First-time skill submission learning routine** — the self-contained `docs/en/MISSION.md`, `NOTES.md`, and `RESOURCES.md` contributor tutorial (never a recurring schedule).
 
-Do not duplicate either routine here. This file covers the rest of the repository.
+The standalone English documentation schedules (`docs/en/ROUTINE_PROMPT.md` daily routine and the Tuesday weekly editor/ship-gate pass) have been retired (#2658). Gaia Steward now owns their recurring checks and routing through existing routines without restoring independent schedules:
+
+- **Routine 17 (`knowledge-contradiction`)** — `docs/en/` Page Map parity (`docs/en/DOCS.md`), internal links and `#anchors`, local asset `?v=` / `.nav-version` parity with `pyproject.toml`, and retired trust/CLI/Yggdrasil I guidance (report/proposal-only under the existing `POLICY.yaml` envelope; words-only rule preserved).
+- **Routine 15 (`frontend-contract`, `browser-render`)** — hand-authored HTML baseline contract and headless browser render checks across `docs/en/*.html` (visual/layout changes remain founder-gated).
+- **Routine 19 (`pr-maintenance`, producer `scheduled-docs-routine`)** — PR ship-gate, scope verification, draft/approval holds, and required independent `docs-accuracy` verification for in-flight and Steward-routed `docs/routines/*` PRs.
+- **Release/version sync** — `gaia dev docs` (`gaia-docs-sync`, `scripts/build_docs.py` `build_html_cache_busting()`) updates all `docs/en/*.html` version stamps deterministically.
+
+This file covers the rest of the repository.
 
 ## How to choose
 
@@ -217,7 +223,7 @@ Every routine inherits the repository rules in `AGENTS.md`, `CLAUDE.md`, and the
 
 **Run when:** A contract or workflow changes, an agent follows stale guidance, terminology drifts, links break, project skills change, or the routine catalog itself stops routing work clearly.
 
-**Operating boundaries:** Establish source-of-truth precedence before editing. Consult `CONTEXT.md` rather than inventing successor terms. Keep `.agents/skills/` and `.claude/skills/` byte-aligned. Respect archives and generated files. Leave `docs/en` work to its own routine. Update this catalog only from observed runs or incidents, not imagined completeness.
+**Operating boundaries:** Establish source-of-truth precedence before editing. Consult `CONTEXT.md` rather than inventing successor terms. Keep `.agents/skills/` and `.claude/skills/` byte-aligned. Respect archives and generated files. Steward inherits recurring `docs/en/` accuracy, link, Page Map, version-stamp, and retired-guidance checks here (#2658): keep `docs/en/` fixes words-only inside existing blocks, never add new markup/classes/CSS/JS/pages without founder visual review, and stay within the `POLICY.yaml` envelope (`docs/en/**` findings are diagnosed/proposed, not autonomously mutated by the Class B builder). Update this catalog only from observed runs or incidents, not imagined completeness.
 
 **Proof:** Implementation-grounded contradiction/link/nomenclature findings, synchronized agent surfaces where touched, stale active guidance removed, and a clearer—not larger—routing surface.
 

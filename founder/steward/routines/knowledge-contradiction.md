@@ -6,7 +6,7 @@
 | **Sensor** | Existing `knowledge-contradiction` sensor — partial coverage, extended rather than duplicated |
 | **Debt kind** | `knowledge_contradiction` |
 | **Authority** | Class B — bounded autonomous repair |
-| **Cadence** | Monthly, and after any founder ruling |
+| **Cadence** | Weekly attention ceiling for inherited `docs/en/` checks; monthly and after any founder ruling for governance drift |
 | **Routine catalog** | #17 — Knowledge, Nomenclature, and Agent-Surface Editor |
 
 ---
@@ -25,14 +25,41 @@ behind its twin.
 It does **not** do editorial improvement. Rewriting for clarity is not a
 maintenance debt, and a routine that starts polishing prose will never stop.
 
-The current sensor checks selected policy/schema/document invariants and a
-finite shared set of retired trust-guidance claims from #2052. The shared helper
-`src/gaia_cli/steward/knowledge_contracts.py` lists the active inputs; its tests
-reuse the authority-map agreement contract rather than defining a new trust
-formula. Equal skill mirrors do not prove semantic consistency. Missing, empty,
-unreadable or oversized required semantic inputs fail to unknown coverage.
-Historical handovers, retrospectives and unlisted archives are not scanned.
-This is not a general natural-language contradiction detector.
+The current sensor checks selected policy/schema/document invariants, a
+finite shared set of retired trust-guidance claims from #2052, and deterministic
+`docs/en/` contracts inherited from the retired standalone documentation
+schedules (#2658): `docs/en/DOCS.md` Page Map parity with `docs/en/*.html`,
+internal `docs/en/*.html` links and `#anchors`, local asset `?v=` and
+`.nav-version` parity against `pyproject.toml`, and retired trust/CLI/Yggdrasil I
+guidance (`docs/en/evidence-classes.html`, `gaia promote`, `Hardened`/`Transcendent`).
+The shared helper `src/gaia_cli/steward/knowledge_contracts.py` lists the active
+inputs; its tests reuse the authority-map agreement contract rather than defining
+a new trust formula. Equal skill mirrors do not prove semantic consistency.
+Missing, empty, unreadable or oversized required semantic inputs fail to unknown
+coverage. Historical handovers, retrospectives, `docs/en/MEMORY.md` history, and
+unlisted archives are not scanned. This is not a general natural-language
+contradiction detector.
+
+## Inherited `docs/en/` boundaries (#2658)
+
+The standalone daily (`docs/en/ROUTINE_PROMPT.md`) and weekly Tuesday editor
+schedules are retired. Steward observes `docs/en/` on its existing scan cycle
+(never manufacturing work on a quiet week) and routes findings under existing
+authority without expanding mutation or merge permissions:
+
+- **`docs/en/**` stays outside `allowedPaths`.** When `knowledge-contradiction`
+  surfaces a `docs/en/` finding, the Class B dispatch diagnoses and proposes the
+  bounded correction (or points version-stamp drift to `gaia dev docs` /
+  `gaia-docs-sync`) and stops — it does not autonomously mutate public HTML.
+- **Words-only & visual review gate.** Any proposed `docs/en/*.html` fix is
+  strictly words and inline `<code>`/`<strong>` inside existing blocks. New
+  block elements, classes, components, CSS, JS, or pages remain founder-gated
+  frontend changes (Routine 15 / human review).
+- **PR ship-gate stays in Routine 19.** In-flight or Steward-routed
+  `docs/routines/<NNN>` PRs continue through `pr-maintenance`
+  (`scheduled-docs-routine`, `gaia-steward-pr-maintenance`), which preserves
+  draft/approval holds (Class C) and required independent `docs-accuracy`
+  verification.
 
 ## When it is worth looking
 
