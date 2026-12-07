@@ -1,8 +1,8 @@
 {
   "schema": "gaia.arbor-identity/v1",
-  "sourceRevision": "sha256:83130a37b9196de17096877ba90246e9f407621a4c19652bbc7e7bfc89cefda2",
-  "sourceDigest": "sha256:859f4fcda182948477b5683dd27f7099289a035b128c26bd201958777bacb66f",
-  "generatedAt": "2026-12-02T00:00:00.000Z",
+  "sourceRevision": "sha256:8769f83fe4c7bdd213823c37d39fb60f6c0202f6ffefe7b154d235218302ee5f",
+  "sourceDigest": "sha256:cbcf9f157e316727c2bd119de45a59e733bad325e7faf86bbca7b5b9d0439e57",
+  "generatedAt": "2026-12-07T00:00:00.000Z",
   "corpus": "https://gaiaskilltree.com",
   "derivation": "contentSha256 = sha256 of the bytes of registry/named/<id>.md at sourceRevision",
   "counts": {
@@ -1918,10 +1918,10 @@
       "sourceUrl": null
     },
     "mattpocock/prototype": {
-      "contentSha256": "58060b96863326192751b09933e23e816dfdd24d147c52fe92ea450410f305a3",
-      "behavioralSha256": "8735c505b458c99004b27a69ca2ea9297b2d82aebc85186840d15832cf3d60f8",
+      "contentSha256": "200ad35de156f93e25c9375175aa1c1e096468ae821598881eb39d0a586ad1e3",
+      "behavioralSha256": "47caebd681d32515b4dee667b300f56c33a47ae4af8885a5ba2d1a8aac7b25c1",
       "canonicalPath": "registry/named/mattpocock/prototype.md",
-      "sourceUrl": "https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype"
+      "sourceUrl": "https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md"
     },
     "mattpocock/research": {
       "contentSha256": "d3c0d0453cf6c3732fd5ff9855c34d3ad9ef460a3c42bc7dece7fb6adb9d94d5",
