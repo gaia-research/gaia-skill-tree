@@ -5,63 +5,8 @@
     <link>https://gaiaskilltree.com/trending/</link>
     <description>Skills gaining trust this week — ranked by evidence velocity, not hype.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 07 Dec 2026 14:38:15 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 14:39:09 +0000</lastBuildDate>
     <atom:link href="https://gaiaskilltree.com/api/v1/trending/feed.xml" rel="self" type="application/rss+xml"/>
-    <item>
-      <title>PyMC Prompt Wrapper</title>
-      <link>https://gaiaskilltree.com/named/#explorer/k-dense-ai/pymc</link>
-      <description>Trust Magnitude: 120.0 · Grade A</description>
-      <pubDate>Mon, 07 Dec 2026 14:38:15 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-k-dense-ai/pymc-2026-12-07</guid>
-    </item>
-    <item>
-      <title>DeepChem Prompt Wrapper</title>
-      <link>https://gaiaskilltree.com/named/#explorer/k-dense-ai/deepchem</link>
-      <description>Trust Magnitude: 111.0 · Grade A</description>
-      <pubDate>Mon, 07 Dec 2026 14:38:15 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-k-dense-ai/deepchem-2026-12-07</guid>
-    </item>
-    <item>
-      <title>Torch Geometric Prompt Wrapper</title>
-      <link>https://gaiaskilltree.com/named/#explorer/k-dense-ai/torch-geometric</link>
-      <description>Trust Magnitude: 111.0 · Grade A</description>
-      <pubDate>Mon, 07 Dec 2026 14:38:15 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-k-dense-ai/torch-geometric-2026-12-07</guid>
-    </item>
-    <item>
-      <title>Scanpy Prompt Wrapper</title>
-      <link>https://gaiaskilltree.com/named/#explorer/k-dense-ai/scanpy</link>
-      <description>Trust Magnitude: 50.0 · Grade B</description>
-      <pubDate>Mon, 07 Dec 2026 14:38:15 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-k-dense-ai/scanpy-2026-12-07</guid>
-    </item>
-    <item>
-      <title>Stable Baselines3 Prompt Wrapper</title>
-      <link>https://gaiaskilltree.com/named/#explorer/k-dense-ai/stable-baselines3</link>
-      <description>Trust Magnitude: 50.0 · Grade B</description>
-      <pubDate>Mon, 07 Dec 2026 14:38:15 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-k-dense-ai/stable-baselines3-2026-12-07</guid>
-    </item>
-    <item>
-      <title>Transformers Prompt Wrapper</title>
-      <link>https://gaiaskilltree.com/named/#explorer/k-dense-ai/transformers</link>
-      <description>Trust Magnitude: 50.0 · Grade B</description>
-      <pubDate>Mon, 07 Dec 2026 14:38:15 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-k-dense-ai/transformers-2026-12-07</guid>
-    </item>
-    <item>
-      <title>Qiskit Prompt Wrapper</title>
-      <link>https://gaiaskilltree.com/named/#explorer/k-dense-ai/qiskit</link>
-      <description>Trust Magnitude: 49.0 · Grade C</description>
-      <pubDate>Mon, 07 Dec 2026 14:38:15 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-k-dense-ai/qiskit-2026-12-07</guid>
-    </item>
-    <item>
-      <title>PyTorch Lightning Prompt Wrapper</title>
-      <link>https://gaiaskilltree.com/named/#explorer/k-dense-ai/pytorch-lightning</link>
-      <description>Trust Magnitude: 41.0 · Grade C</description>
-      <pubDate>Mon, 07 Dec 2026 14:38:15 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-k-dense-ai/pytorch-lightning-2026-12-07</guid>
-    </item>
+
   </channel>
 </rss>
