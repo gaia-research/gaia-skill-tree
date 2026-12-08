@@ -1,0 +1,1003 @@
+{
+  "awaitingCurator": [],
+  "declarations": {
+    "claims": 52,
+    "claimsByFacet": {
+      "human-led": 39,
+      "model-led": 13
+    },
+    "claimsBySupport": {
+      "expert-declared": 51,
+      "inconclusive": 1
+    },
+    "count": 45
+  },
+  "edges": {
+    "byRelation": {
+      "conflicts": 1,
+      "duplicates": 2,
+      "recovers": 1,
+      "unlocks": 1
+    },
+    "bySupport": {
+      "expert-declared": 4,
+      "inconclusive": 1
+    },
+    "claims": 5,
+    "declarations": 4,
+    "interpretations": 1,
+    "observations": 2,
+    "pairsEvaluated": 1
+  },
+  "interpretations": 1,
+  "receipts": 1,
+  "report": "gaia.arbor-status/v1",
+  "researchBacklog": {
+    "count": 55,
+    "items": [
+      {
+        "claimId": "documentation-grounded-implementation",
+        "declarationSource": "8d191126216031319b6ace5c8a895363fa7d1414e0dade9daf38c87dee4c6e3b",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "c05a190b4edd61039ebfba00cf6db26a977ff383e613da529a84778850262d7f",
+          "id": "addy-osmani/source-driven-development"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "surface-version-ambiguity-and-doc-conflicts",
+        "declarationSource": "8d191126216031319b6ace5c8a895363fa7d1414e0dade9daf38c87dee4c6e3b",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "c05a190b4edd61039ebfba00cf6db26a977ff383e613da529a84778850262d7f",
+          "id": "addy-osmani/source-driven-development"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "structured-attestation-of-a-reused-claim",
+        "declarationSource": "4114083c976d41889033481fc9cd8ea802ffd899a9fc2dd8d402aee7ef99deea",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "b59455cde72ec812eede78e2dd54ed5ddf152c3cbb67a1aab2efc68a263ad6f3",
+          "id": "caioribeiroclw-pixel/evidence-attestation"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "write-live-attendance-tallies",
+        "declarationSource": "d169f636f0930bf5bef505671ba92a0383472d5013c42006f3ae602e57697c65",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "c68b79ef7288091afb96de3dd86b6138e99bd03f677700ad7e04735393df05f9",
+          "id": "favorchurch/count-checkin-by-church"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "refresh-existing-attendee-sheet",
+        "declarationSource": "46b400f4f97564f94907e15905a93bcf906c177a7d35ae43bd9a60413009b1f2",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "0fb057b163c34af37bc9440254a929615158beedecb4e34a15cdd4e3c36a646f",
+          "id": "favorchurch/export-attendees"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "update-tracker-and-allocate-coupons",
+        "declarationSource": "93b2f55efc01daa0d4a8755f38a5f410f4c64e631b70b5f937cdec671e5d64e2",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "aa4649bc584cc711e6cabfba4506cd001a1ed1a7db4fc4207b5fbfe8df2a9c85",
+          "id": "favorchurch/financial-assistance"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "send-live-warm-up-batch",
+        "declarationSource": "15301b56820f5aeb2fc5d8a673aa4791db06cc2a8f406c1fc459ec2fdb028edd",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "5700a9797bee9ba43c2829027aeb70decccd99424820e85c721c2530176d9b37",
+          "id": "favorchurch/resend-conference-emails-carefully-with-smtp"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "resend-and-reply-in-approved-cases",
+        "declarationSource": "82417861d802eae1f238e693a97219ffc747e21272a0417b699aa8ecbac68cb3",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "f717038181deb01a20143c67a871892db5c0041208e896c7b6fb02fa09a2a484",
+          "id": "favorchurch/triage-conference"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "write-normalized-tally-to-shared-sheet",
+        "declarationSource": "f436744ecf50f06cae1e63c1a80c5aa83d14595a363d1e092b0f14938adc5760",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "28380514302eba504778508f575bc56516302a12c1159ab1cde716e7d14483d1",
+          "id": "favorchurch/update-unique-churches"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "provision-key-in-connected-project",
+        "declarationSource": "e6071169a5d64c1e7fc55203da484c450f5ddd81102425cb1a0d92c412831099",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "5885e7a769f2e58afa971e67bf87378bfb08e382fbf358bac44f6fd83e146577",
+          "id": "firecrawl/firecrawl-build-onboarding"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "post-evidence-backed-issue-triage",
+        "declarationSource": "672f0b4a94df606dc94bd8916d4d6f62c3036797f36993b1196c082b29457645",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "81f6312190d3e35fdb73acd6343eafc20b0bb328f0d80917d858d549faf682c9",
+          "id": "gaiabot/gaia-triage"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "confirmation-before-destructive-commands",
+        "declarationSource": "6d9e28c21cba9aa2abefd38f6ae32544bdd76409da5e80f4b6d8d4c42e4d226d",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "3f338042745eb5b652fb334e7fef2cded5add21a27ced959558461e139d4fe6b",
+          "id": "garrytan/careful"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "resume-with-verify-first-sorting",
+        "declarationSource": "81de8127c59518837d46af2d9846946a2fbadbb212e61b25ebea4b41d2cdf493",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "a835b396e4a87f861a3a3a1c6794655fca175203f8425077173463045c3e508f",
+          "id": "garrytan/context-restore"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "user-selects-among-ambiguous-checkpoints",
+        "declarationSource": "81de8127c59518837d46af2d9846946a2fbadbb212e61b25ebea4b41d2cdf493",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "a835b396e4a87f861a3a3a1c6794655fca175203f8425077173463045c3e508f",
+          "id": "garrytan/context-restore"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "state-capture-without-code-changes",
+        "declarationSource": "a1d64b5b17bd8c4fc04478f5fda50aaeaac612b50eed8e6fec8f852c7898960a",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "a20c8177280f40a843a32eeaa7bdbf7ca0d2ca0dacacbf6e34d2b63e689c9635",
+          "id": "garrytan/context-save"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "static-audit-through-trusted-launcher",
+        "declarationSource": "ffb531d369b9e9e0fdc124c32232b2e2c6559111d92b4ce01d8a1926ee74e616",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "322f0a0f31931a7b6313b173c6ab5b779ed9a5ddfde9378a7f1559e6f9e19cfc",
+          "id": "garrytan/cso"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "user-set-edit-boundary",
+        "declarationSource": "5eceafb88fa973e8812a11a72af50c3f8974782ae4a2dc4d5863bd3b7df1538d",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "1eb9392db8836494b5c42cb43e75eac861d05a7087aebd41556a722feb0324ca",
+          "id": "garrytan/freeze"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "drain-opted-in-artifact-queue",
+        "declarationSource": "e36cacd2518c90a8f62ac0a118688cf14fbb952fd97869ec646ba0821196243f",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "defd78bb88fda1f14e66274aab7a86361550bee540a57337d025bc1990a88694",
+          "id": "garrytan/gstack"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "rename-artifact-repository-with-standing-opt-in",
+        "declarationSource": "5de52b3bf5e7e0621ce74fa7400622c5dcb233422f023ee158d305b7dadb21bc",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "2d966a9b14f237b4a2e53c4cfd61e0f44b93a81d8460486fde0960894260aef6",
+          "id": "garrytan/gstack-upgrade"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "combined-command-and-edit-guard",
+        "declarationSource": "2bb39607ff801788ca5e9d9874d82c99f122e452ba1d5dbfbe4a318950956def",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "924f2484f03bf1c2d53f3dcc2ab8b3f8f82ab8b837ab47dbb65509edef45351c",
+          "id": "garrytan/guard"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "approval-gated-merge-and-deploy-verification",
+        "declarationSource": "b312d71ec6384a8efce725eb2dea71831889280ced2093d7c5995613e8f9c880",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "3e4638a7937f1bd8ffcb8985ee09988d0910ed2626402cdf24993d1b03652d16",
+          "id": "garrytan/land-and-deploy"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "bounded-fix-verify-commit-loop",
+        "declarationSource": "95ebc6b81933d1437af790d0cc793b30e1abf1786b69d7e5971df9c1b27bd4ac",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "6e15d39020bdc2abfa38e513203be05e8583c59f14f82cf4fe14d0422cc13396",
+          "id": "garrytan/qa"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "user-decision-at-dirty-tree-and-loop-stop",
+        "declarationSource": "95ebc6b81933d1437af790d0cc793b30e1abf1786b69d7e5971df9c1b27bd4ac",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "6e15d39020bdc2abfa38e513203be05e8583c59f14f82cf4fe14d0422cc13396",
+          "id": "garrytan/qa"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "report-only-probing",
+        "declarationSource": "8dc05a75f89f0e5098a11cf51f3bb0039c146f196c7d670f787e869ce30f6fe8",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "266f1bbb6ce9f0036e0af82e91b94b50ad6200d42d81d4b8ef078bc1ebf7f26f",
+          "id": "garrytan/qa-only"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "grant-scoped-access-to-existing-endpoint",
+        "declarationSource": "f1b7cc5918045028984e3c8e5affd59db67c9e72ddd2e0d5933923edcbd39183",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "a78b42e2e2e5a412514ddebd62540bdbdfa9de1f6714512b5058b026458b94c0",
+          "id": "garrytan/remote-mcp"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "push-and-open-draft-on-ci-carry",
+        "declarationSource": "c722196309297d820d60a44eef93177a5f9fa8f2b305d2c264128126604d02d5",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "834e21ede4a2f45205b23edb7f26080e599587f9710062250f62663d186ad765",
+          "id": "garrytan/ship"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "push-branch-and-open-pull-request",
+        "declarationSource": "5abc4065b586e42708d1d89e770e2c91e1486fabbb62d164de575668f53c5926",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "29c94c10d8bee5c32d9637fad9bb50b0a1ee874ce3d7a213b13990e6c7bf6be8",
+          "id": "gsd-build/gsd-ship"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "send-render-feedback",
+        "declarationSource": "b070e44cffcd28112bb72d46c80b705bc0c3d04bceb47f370c44728af9c82206",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "ace9912fd076e7ac8cf70c2364a9d8b51141fb21c67fcc83645790ed30f702c7",
+          "id": "heygen-com/hyperframes-cli"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "open-tracking-issue-at-intake",
+        "declarationSource": "4d3df5e1a9cf382c649f2be1d4f907dfaa22c9e51c3434bdf0dbcf0be0249734",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "5cfa2e0481aa319345709d480be2feaab1cde549baa1cb91cd758fba47764332",
+          "id": "hikari9/auto-office"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "push-verified-office-task",
+        "declarationSource": "bc54854fa25d1564159e9dc6047daf0bf16376f53dfb877111769512d5a1d3c3",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "8ddb562b79220533c32f95d5cbd668a144b21431dd76555bcf664203dc08cc58",
+          "id": "hikari9/office-submit"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "submit-hosted-training-and-enable-persistence",
+        "declarationSource": "6e356f4dff21ecf4f8c2eb61211070d69e2dd0ddf5ca4def284293b10dafd501",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "2049574b22c767a5f6e88cd7a669c6843cbcaf239deff3437b3a3b617d28ec7a",
+          "id": "huggingface/huggingface-llm-trainer"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "submit-hosted-vision-training",
+        "declarationSource": "b12bb3e828553982ea771bd486e1ce1058e8ef9342f88eeeaa06f6b86529ad31",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "b78e1f6c6752f00d116466d4d61671f2129a312d04b8c0915f0acc1d408348a8",
+          "id": "huggingface/huggingface-vision-trainer"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "feedback-loop-before-hypothesis",
+        "declarationSource": "a1f5fced21db677040c3257aa6a185c83457a8094a25ccd99bc8bd2650920905",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "df77b1351da3886ab547a226d8d0b33a00842bca1e541b805b4e0169e7453972",
+          "id": "mattpocock/diagnosing-bugs"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "stop-and-ask-when-no-loop-can-be-built",
+        "declarationSource": "a1f5fced21db677040c3257aa6a185c83457a8094a25ccd99bc8bd2650920905",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "df77b1351da3886ab547a226d8d0b33a00842bca1e541b805b4e0169e7453972",
+          "id": "mattpocock/diagnosing-bugs"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "interview-rounds-until-shared-understanding",
+        "declarationSource": "a790afdd03899b643f41f1773cddb61728187a27b7290bf2ff56bc3a772494b2",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "8d8a891fb9effd773c71484ef01699dd452bfab66c6b9fc24b918649c4339ee7",
+          "id": "mattpocock/grilling"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "user-triggered-handoff-document",
+        "declarationSource": "c06ee20e263b3641ca4f3342836d6de0c368661eb4b1c77bfded05e13373579f",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "fb23458098bb2eea695a906fe8b554be9bdbdda851fc1d87682ec23b80f1cff8",
+          "id": "mattpocock/handoff"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "publish-spec-to-hosted-issue-tracker",
+        "declarationSource": "952c4db2fbd1c7f556e7c3b151fe1592f1e1081c0611b119ba3b7a57195aa186",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "5d9458a91d7c92b1c053bc5df219c80045a098a877b2232b047305e14df64074",
+          "id": "mattpocock/to-spec"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "decision-ticket-map-across-sessions",
+        "declarationSource": "7c4ac7399ecdeddcaea6f099ebe767eb6e447467226ca4ec895868167cfab1e2",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "eb07fcf50aea873ffa809407798eedb586193f7636950d27a457bfc61b7fa7f8",
+          "id": "mattpocock/wayfinder"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "publish-curated-review-branch",
+        "declarationSource": "f115791a94e949125be79a6c2b8fea04c05bd303ca6bc55e42c59e98b27a45bf",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "744dae73b09293bb0a286897c392ceb1f86a2f6f2a1bb42ef6406a34f84f4e01",
+          "id": "mbtiongson1/gaia-bot-curate"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "publish-docs-branch-and-pr",
+        "declarationSource": "64a87f67c0e7411ccc920de4f5708573ff28230ae19c0e26b7edfc75ea4abbe5",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "9cd6ffc3d2c291b265797771a30488ec1005492642d2a497e836e798543e63ae",
+          "id": "mbtiongson1/gaia-docs-sync"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "dispatch-hosted-branch-preview",
+        "declarationSource": "9ad92514b28883702be4c1a7f1691c14df2fb5dcfafb9a804fa7df2a9321b370",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "12c4fcd98751f321a9993c721c7a5a511f19d03a4b85c520a17e0eec48bb66f6",
+          "id": "mbtiongson1/gaia-preview"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "post-evidence-backed-issue-triage",
+        "declarationSource": "3764e90c92562474f3de694ff07dd1bb56a93e928fcf5d669f2eac5df8b6fbd0",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "80d1d5722419c551b463bbcceff643579086d586948ac50b51c20cb3231f13db",
+          "id": "mbtiongson1/gaia-triage"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "design-approval-before-build",
+        "declarationSource": "ba150610c2e0ae98538503acc835c4165eb130c6577ac48630f9707c2cfa687f",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "4b88547826efb8a6e989119a49267a85107bdd349d0de77ed71aa679923932b9",
+          "id": "obra/brainstorming"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "continuous-inline-plan-execution-with-ledger",
+        "declarationSource": "973e324af76d23cbd7cf45e5e797f58def6b034798b414989915826640238012",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "17b6dbb5903798fd3cc06871b95e4c7ce16763dcc5182b8da5114845b9469b7a",
+          "id": "obra/executing-plans"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "four-stop-categories-and-main-branch-consent",
+        "declarationSource": "973e324af76d23cbd7cf45e5e797f58def6b034798b414989915826640238012",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "17b6dbb5903798fd3cc06871b95e4c7ce16763dcc5182b8da5114845b9469b7a",
+          "id": "obra/executing-plans"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "controller-dispatch-and-review-loop",
+        "declarationSource": "4fc07ca8abd8e91b0302f713acaef8e66b270d257bf42e654ff3f60f1f15902d",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "1de89db6429470eefe80ab16c65e7742ad96b1155ba4d3aef38715293baacf2e",
+          "id": "obra/subagent-driven-development"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "four-stop-categories-and-main-branch-consent",
+        "declarationSource": "4fc07ca8abd8e91b0302f713acaef8e66b270d257bf42e654ff3f60f1f15902d",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "1de89db6429470eefe80ab16c65e7742ad96b1155ba4d3aef38715293baacf2e",
+          "id": "obra/subagent-driven-development"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "architecture-discussion-after-three-failed-fixes",
+        "declarationSource": "0065fe60a1e1cee9a74b0a804788a186739a8c0e11cc21fce3bd4c064fd0d4c7",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "cab03ead911bc4726d2f8249d84ab377e0256015e84bcfa53e686999526a70d9",
+          "id": "obra/systematic-debugging"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "root-cause-investigation-before-fix",
+        "declarationSource": "0065fe60a1e1cee9a74b0a804788a186739a8c0e11cc21fce3bd4c064fd0d4c7",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "cab03ead911bc4726d2f8249d84ab377e0256015e84bcfa53e686999526a70d9",
+          "id": "obra/systematic-debugging"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "fresh-verification-before-completion-claim",
+        "declarationSource": "20fb1d55cb45cd37baac7f5d37ee33632a4613d730581fcd4b0457842052b9ff",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "c5a7509a90d254f630fde69d1a1dbf05e3c238bcd113b5257e642094a6d27326",
+          "id": "obra/verification-before-completion"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "push-branch-and-open-pull-request",
+        "declarationSource": "c9ff48c5fceb6489b92eec334d79d7c0f0960eafd65a3e92cf7a9b5d7e6cf0a7",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "7fc781f7e3a405fcd854293328050adfcbdbe3861936241b468879d0c474c9f4",
+          "id": "open-gsd/gsd-ship"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "redirect-carries-no-separate-behaviour",
+        "declarationSource": "84143e10c1aacff724885b3541187ba39f0c2ccda2008e4b0668698d1213fe71",
+        "edgeKey": "16b9586c7de948b37be37feabf5b048e54d2dbe4830bd29ef219d4ffe27232e9",
+        "interpretationSource": null,
+        "kind": "edge",
+        "observationSources": [],
+        "pair": {
+          "from": {
+            "contentSha256": "d87a7cb043cac2c8c47acddca394916f2a674e2f332e354ed4d36c4367c2c694",
+            "id": "mattpocock/grill-me"
+          },
+          "to": {
+            "contentSha256": "8d8a891fb9effd773c71484ef01699dd452bfab66c6b9fc24b918649c4339ee7",
+            "id": "mattpocock/grilling"
+          }
+        },
+        "relation": "duplicates",
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "sol-as-office-lane-reviewer-conflicts",
+        "declarationSource": "dc13f6b5220861fca6a440673159ddb39f62bdd17e00deee8160234cfc6959e9",
+        "edgeKey": "218cfffcd6cd41caf86c51e154bee55d511c78a692aa92a864fb5ec46b27479d",
+        "interpretationSource": null,
+        "kind": "edge",
+        "observationSources": [],
+        "pair": {
+          "from": {
+            "contentSha256": "5cfa2e0481aa319345709d480be2feaab1cde549baa1cb91cd758fba47764332",
+            "id": "hikari9/auto-office"
+          },
+          "to": {
+            "contentSha256": "292a2a4c944f1ee8ce1c7cb5c04912e8a067254725562544f087193a2b163fdb",
+            "id": "t3dotgg/sol-loop"
+          }
+        },
+        "relation": "conflicts",
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "restore-reads-what-save-wrote",
+        "declarationSource": "8be1933e971b0ce01aae7004d572109cdc58efbb0aa01a8e7df15a0fbcf82614",
+        "edgeKey": "e29e9d77b77ba167f2f034556c4760ed9cb98ed1e774f1c3996f320fd52756ec",
+        "interpretationSource": null,
+        "kind": "edge",
+        "observationSources": [],
+        "pair": {
+          "from": {
+            "contentSha256": "a20c8177280f40a843a32eeaa7bdbf7ca0d2ca0dacacbf6e34d2b63e689c9635",
+            "id": "garrytan/context-save"
+          },
+          "to": {
+            "contentSha256": "a835b396e4a87f861a3a3a1c6794655fca175203f8425077173463045c3e508f",
+            "id": "garrytan/context-restore"
+          }
+        },
+        "relation": "unlocks",
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "named-recovery-route-when-code-is-wrong",
+        "declarationSource": "fc54d204470d4db7c8d75dc3a754e9a4ac747f74a1a04efde02976ce554658ef",
+        "edgeKey": "e4783566b559c9da79007a2bd0607cb25b8803f631b4180dbb06e7b9c24da932",
+        "interpretationSource": null,
+        "kind": "edge",
+        "observationSources": [],
+        "pair": {
+          "from": {
+            "contentSha256": "cab03ead911bc4726d2f8249d84ab377e0256015e84bcfa53e686999526a70d9",
+            "id": "obra/systematic-debugging"
+          },
+          "to": {
+            "contentSha256": "17b6dbb5903798fd3cc06871b95e4c7ce16763dcc5182b8da5114845b9469b7a",
+            "id": "obra/executing-plans"
+          }
+        },
+        "relation": "recovers",
+        "support": "expert-declared"
+      }
+    ]
+  },
+  "scope": {
+    "subject": null
+  },
+  "staleOrInapplicable": {
+    "withObservations": [
+      {
+        "claimId": "review-application-provenance-scope",
+        "declarationSource": "e57cfbd30c2285c1fb8a6ca67ba77c7f4f18edd3d7a62b93f47642461f1f1d74",
+        "inapplicableSubjects": [
+          {
+            "contentSha256": "4c59202e1d414d1b1c274e6b350032e538c9b05807125a5bfd383b134fc8250a",
+            "id": "obra/receiving-code-review",
+            "reason": "mutable-ref-unobserved"
+          }
+        ],
+        "interpretationSource": "c8d6b2cb0a8c33b36e498eb22b5770851dc98e4f2297a7ef729908bf11f4c80e",
+        "kind": "claim",
+        "observationSources": [
+          "c0b1f8e4d8c79716c5ff25c62fb05217b0fa45108326851cdde773f04aed04ee"
+        ],
+        "subject": {
+          "contentSha256": "4c59202e1d414d1b1c274e6b350032e538c9b05807125a5bfd383b134fc8250a",
+          "id": "obra/receiving-code-review"
+        },
+        "support": "inconclusive"
+      }
+    ],
+    "withoutObservations": [
+      {
+        "claimId": "provision-key-in-connected-project",
+        "declarationSource": "e6071169a5d64c1e7fc55203da484c450f5ddd81102425cb1a0d92c412831099",
+        "inapplicableSubjects": [
+          {
+            "contentSha256": "5885e7a769f2e58afa971e67bf87378bfb08e382fbf358bac44f6fd83e146577",
+            "id": "firecrawl/firecrawl-build-onboarding",
+            "reason": "missing"
+          }
+        ],
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "5885e7a769f2e58afa971e67bf87378bfb08e382fbf358bac44f6fd83e146577",
+          "id": "firecrawl/firecrawl-build-onboarding"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "post-evidence-backed-issue-triage",
+        "declarationSource": "672f0b4a94df606dc94bd8916d4d6f62c3036797f36993b1196c082b29457645",
+        "inapplicableSubjects": [
+          {
+            "contentSha256": "81f6312190d3e35fdb73acd6343eafc20b0bb328f0d80917d858d549faf682c9",
+            "id": "gaiabot/gaia-triage",
+            "reason": "missing"
+          }
+        ],
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "81f6312190d3e35fdb73acd6343eafc20b0bb328f0d80917d858d549faf682c9",
+          "id": "gaiabot/gaia-triage"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "static-audit-through-trusted-launcher",
+        "declarationSource": "ffb531d369b9e9e0fdc124c32232b2e2c6559111d92b4ce01d8a1926ee74e616",
+        "inapplicableSubjects": [
+          {
+            "contentSha256": "322f0a0f31931a7b6313b173c6ab5b779ed9a5ddfde9378a7f1559e6f9e19cfc",
+            "id": "garrytan/cso",
+            "reason": "behavior-changed"
+          }
+        ],
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "322f0a0f31931a7b6313b173c6ab5b779ed9a5ddfde9378a7f1559e6f9e19cfc",
+          "id": "garrytan/cso"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "drain-opted-in-artifact-queue",
+        "declarationSource": "e36cacd2518c90a8f62ac0a118688cf14fbb952fd97869ec646ba0821196243f",
+        "inapplicableSubjects": [
+          {
+            "contentSha256": "defd78bb88fda1f14e66274aab7a86361550bee540a57337d025bc1990a88694",
+            "id": "garrytan/gstack",
+            "reason": "behavior-changed"
+          }
+        ],
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "defd78bb88fda1f14e66274aab7a86361550bee540a57337d025bc1990a88694",
+          "id": "garrytan/gstack"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "rename-artifact-repository-with-standing-opt-in",
+        "declarationSource": "5de52b3bf5e7e0621ce74fa7400622c5dcb233422f023ee158d305b7dadb21bc",
+        "inapplicableSubjects": [
+          {
+            "contentSha256": "2d966a9b14f237b4a2e53c4cfd61e0f44b93a81d8460486fde0960894260aef6",
+            "id": "garrytan/gstack-upgrade",
+            "reason": "missing"
+          }
+        ],
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "2d966a9b14f237b4a2e53c4cfd61e0f44b93a81d8460486fde0960894260aef6",
+          "id": "garrytan/gstack-upgrade"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "push-branch-and-open-pull-request",
+        "declarationSource": "5abc4065b586e42708d1d89e770e2c91e1486fabbb62d164de575668f53c5926",
+        "inapplicableSubjects": [
+          {
+            "contentSha256": "29c94c10d8bee5c32d9637fad9bb50b0a1ee874ce3d7a213b13990e6c7bf6be8",
+            "id": "gsd-build/gsd-ship",
+            "reason": "missing"
+          }
+        ],
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "29c94c10d8bee5c32d9637fad9bb50b0a1ee874ce3d7a213b13990e6c7bf6be8",
+          "id": "gsd-build/gsd-ship"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "submit-hosted-training-and-enable-persistence",
+        "declarationSource": "6e356f4dff21ecf4f8c2eb61211070d69e2dd0ddf5ca4def284293b10dafd501",
+        "inapplicableSubjects": [
+          {
+            "contentSha256": "2049574b22c767a5f6e88cd7a669c6843cbcaf239deff3437b3a3b617d28ec7a",
+            "id": "huggingface/huggingface-llm-trainer",
+            "reason": "behavior-changed"
+          }
+        ],
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "2049574b22c767a5f6e88cd7a669c6843cbcaf239deff3437b3a3b617d28ec7a",
+          "id": "huggingface/huggingface-llm-trainer"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "feedback-loop-before-hypothesis",
+        "declarationSource": "a1f5fced21db677040c3257aa6a185c83457a8094a25ccd99bc8bd2650920905",
+        "inapplicableSubjects": [
+          {
+            "contentSha256": "df77b1351da3886ab547a226d8d0b33a00842bca1e541b805b4e0169e7453972",
+            "id": "mattpocock/diagnosing-bugs",
+            "reason": "behavior-changed"
+          }
+        ],
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "df77b1351da3886ab547a226d8d0b33a00842bca1e541b805b4e0169e7453972",
+          "id": "mattpocock/diagnosing-bugs"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "stop-and-ask-when-no-loop-can-be-built",
+        "declarationSource": "a1f5fced21db677040c3257aa6a185c83457a8094a25ccd99bc8bd2650920905",
+        "inapplicableSubjects": [
+          {
+            "contentSha256": "df77b1351da3886ab547a226d8d0b33a00842bca1e541b805b4e0169e7453972",
+            "id": "mattpocock/diagnosing-bugs",
+            "reason": "behavior-changed"
+          }
+        ],
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "df77b1351da3886ab547a226d8d0b33a00842bca1e541b805b4e0169e7453972",
+          "id": "mattpocock/diagnosing-bugs"
+        },
+        "support": "expert-declared"
+      }
+    ]
+  },
+  "subjects": {
+    "applicable": 38,
+    "evaluated": 47,
+    "inapplicable": [
+      {
+        "canonical": "missing",
+        "contentSha256": "5885e7a769f2e58afa971e67bf87378bfb08e382fbf358bac44f6fd83e146577",
+        "id": "firecrawl/firecrawl-build-onboarding",
+        "instructionStatus": "baseline-observed",
+        "reason": "missing"
+      },
+      {
+        "canonical": "missing",
+        "contentSha256": "81f6312190d3e35fdb73acd6343eafc20b0bb328f0d80917d858d549faf682c9",
+        "id": "gaiabot/gaia-triage",
+        "instructionStatus": "baseline-observed",
+        "reason": "missing"
+      },
+      {
+        "canonical": "behavior-changed",
+        "contentSha256": "322f0a0f31931a7b6313b173c6ab5b779ed9a5ddfde9378a7f1559e6f9e19cfc",
+        "id": "garrytan/cso",
+        "instructionStatus": "baseline-observed",
+        "reason": "behavior-changed"
+      },
+      {
+        "canonical": "behavior-changed",
+        "contentSha256": "defd78bb88fda1f14e66274aab7a86361550bee540a57337d025bc1990a88694",
+        "id": "garrytan/gstack",
+        "instructionStatus": "baseline-observed",
+        "reason": "behavior-changed"
+      },
+      {
+        "canonical": "missing",
+        "contentSha256": "2d966a9b14f237b4a2e53c4cfd61e0f44b93a81d8460486fde0960894260aef6",
+        "id": "garrytan/gstack-upgrade",
+        "instructionStatus": "baseline-observed",
+        "reason": "missing"
+      },
+      {
+        "canonical": "missing",
+        "contentSha256": "29c94c10d8bee5c32d9637fad9bb50b0a1ee874ce3d7a213b13990e6c7bf6be8",
+        "id": "gsd-build/gsd-ship",
+        "instructionStatus": "baseline-observed",
+        "reason": "missing"
+      },
+      {
+        "canonical": "behavior-changed",
+        "contentSha256": "2049574b22c767a5f6e88cd7a669c6843cbcaf239deff3437b3a3b617d28ec7a",
+        "id": "huggingface/huggingface-llm-trainer",
+        "instructionStatus": "baseline-observed",
+        "reason": "behavior-changed"
+      },
+      {
+        "canonical": "behavior-changed",
+        "contentSha256": "df77b1351da3886ab547a226d8d0b33a00842bca1e541b805b4e0169e7453972",
+        "id": "mattpocock/diagnosing-bugs",
+        "instructionStatus": "baseline-observed",
+        "reason": "behavior-changed"
+      },
+      {
+        "canonical": "behavior-equivalent",
+        "contentSha256": "4c59202e1d414d1b1c274e6b350032e538c9b05807125a5bfd383b134fc8250a",
+        "id": "obra/receiving-code-review",
+        "instructionStatus": "mutable-ref-unobserved",
+        "reason": "mutable-ref-unobserved"
+      }
+    ],
+    "pinned": 47
+  }
+}

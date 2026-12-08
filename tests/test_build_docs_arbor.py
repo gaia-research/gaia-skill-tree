@@ -39,6 +39,10 @@ def arborRepo(tmp_path, monkeypatch):
         "awaitingClassification": [{"id": "tester/skill", "name": "Skill", "contributor": "tester",
                                     "description": "A fixture skill", "updatedAt": "2026-11-02"}],
     }), encoding="utf-8")
+    # The identity artifact hashes the canonical file of every indexed skill.
+    canonical = registry / "named" / "tester" / "skill.md"
+    canonical.parent.mkdir(parents=True)
+    canonical.write_bytes(b"---\nname: Skill\n---\nA fixture skill\n")
     return buildDocs
 
 
@@ -225,9 +229,12 @@ def test_index_write_is_atomic_and_leaves_no_staging_files(tmp_path, arborRepo, 
     monkeypatch.setattr(os, "replace", recordReplace)
     assert buildDocs.build_arbor_skill_index(check=False) is True
     destination = publishedIndex(tmp_path)
-    assert len(replaced) == 1 and replaced[0][1] == destination
-    assert replaced[0][0].startswith(buildDocs.ARBOR_INDEX_STAGING_PREFIX)  # a sibling, not a subdirectory
-    assert sorted(path.name for path in destination.parent.iterdir()) == ["skill-index.json"]
+    # One atomic rename per artifact: the index and the identity, each from a sibling staging file.
+    assert sorted(target.name for _, target in replaced) == ["identity.json", "skill-index.json"]
+    assert destination in [target for _, target in replaced]
+    assert all(target.parent == destination.parent for _, target in replaced)
+    assert all(name.startswith(buildDocs.ARBOR_INDEX_STAGING_PREFIX) for name, _ in replaced)  # siblings, not subdirectories
+    assert sorted(path.name for path in destination.parent.iterdir()) == ["identity.json", "skill-index.json"]
     assert destination.stat().st_mode & 0o777 == 0o644
 
 
@@ -248,7 +255,7 @@ def test_a_failed_index_write_removes_its_staging_file(tmp_path, arborRepo, monk
     with pytest.raises(OSError, match="simulated"):
         buildDocs.build_arbor_skill_index(check=False)
     assert destination.read_bytes() == before
-    assert sorted(path.name for path in destination.parent.iterdir()) == ["skill-index.json"]
+    assert sorted(path.name for path in destination.parent.iterdir()) == ["identity.json", "skill-index.json"]
 
 
 def test_a_leftover_staging_file_is_not_arbor_output(tmp_path, arborRepo):
@@ -286,7 +293,7 @@ def test_a_directory_at_the_index_path_is_reported_as_such(tmp_path, arborRepo, 
     publishedIndex(tmp_path).mkdir(parents=True)
     assert buildDocs.build_arbor_skill_index(check=True) is True
     out = capsys.readouterr().out
-    assert "not a regular file" in out and "(missing)" not in out
+    assert "skill-index.json (not a regular file)" in out and "skill-index.json (missing)" not in out
     with pytest.raises(RuntimeError, match="not a regular file"):
         buildDocs.build_arbor_skill_index(check=False)
     assert publishedIndex(tmp_path).is_dir()
@@ -343,3 +350,10 @@ def test_arbor_index_artifact_constant_matches_the_builder():
     from buildArborSkillIndex import ARTIFACT
 
     assert loadBuildDocs().ARBOR_INDEX_ARTIFACT == ARTIFACT
+
+
+def test_arbor_identity_artifact_constant_matches_the_builder():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from buildArborSkillIndex import IDENTITY_ARTIFACT
+
+    assert loadBuildDocs().ARBOR_IDENTITY_ARTIFACT == IDENTITY_ARTIFACT
