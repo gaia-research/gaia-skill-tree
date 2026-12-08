@@ -1,6 +1,6 @@
 # Arbor-owned dependency intelligence and Skill Heaven summon preparation
 
-**Date:** 2026-11-29 (reconciled 2026-12-06 under `FD-06 = A`) · **Status:** evidence report + D1 `mattpocock/prototype` relink + recorded `Q1`–`Q9` architecture rulings (`DECISIONS.md`). Contract schemas (`§3`), consent implementation (`T2`–`T3`, `H1`–`H2`), and amended `Q9` sensor routing remain **unratified/gated pending separate review**.
+**Date:** 2026-11-29 (reconciled 2026-12-06 under `FD-06 = A`; 2026-12-08 verdicts recorded) · **Status:** evidence report + D1 `mattpocock/prototype` relink + recorded `Q1`–`Q9` & `FD-Q4`/`FD-Q9`/`FD-B5-INFRA`/`FD-OPS-R3`/`FD-ARBOR-I` rulings (`DECISIONS.md`). Approved architectural direction (`Q1`–`Q9`, `FD-Q4` consent/ownership/cleanup design, `FD-Q9` four-tier Steward direction) stays separated from gated implementation slices (`T1` contract schema ratification; `T2`–`T3`, `H1`–`H2`, `S1`, `W1` PRs & conformance tests); `founder/steward/POLICY.yaml` remains unchanged.
 **Coordination:** Tree [#2563](https://github.com/gaia-research/gaia-skill-tree/issues/2563) (owner map) · Heaven [#301](https://github.com/gaia-research/gaia-skill-heaven/issues/301) (summon audit) · reuses Tree #2063, #1712, #2084 and Heaven #199, #210, #211.
 **Pinned state read:** `gaia-skill-tree@cdc9c32a` · `gaia-skill-heaven@4bcb144` (both equal to `origin/main` at read time).
 **Founder decisions:** recorded verbatim in [`DECISIONS.md`](DECISIONS.md). The review surface is the claude.ai Artifact "Arbor Dependency & Installation Decision Board" (https://claude.ai/artifact/1gQXmVbkSyGVuzTYpmLo13, private to the owner). The repo stays the record.
@@ -234,7 +234,7 @@ About 15 representative records were audited against fetched upstream bytes. Ups
 
 ## 6. Steward sensor matrix
 
-*(Historical baseline matrix from the initial 2026-11-29 proposal; the blanket Class A-only sensor restriction drafted below was **revisited / not accepted** under Q9 on 2026-12-06 — see §7 and [`DECISIONS.md`](DECISIONS.md#q9--2026-12-06-revisit--amended-recommendation-for-review-not-ratified).)*
+*(Historical baseline matrix from the initial 2026-11-29 proposal; the blanket Class A-only sensor restriction drafted below was revisited on 2026-12-06 and replaced by the amended four-tier Steward model approved under `FD-Q9` on 2026-12-08 — see §7 and [`DECISIONS.md`](DECISIONS.md#q9--2026-12-06-approved-2026-12-08-fd-q9), while `founder/steward/POLICY.yaml` remains unchanged pending `S1`.)*
 
 Governing rules (`founder/STEWARD-OPERATING-MODEL.md`):
 
@@ -261,33 +261,36 @@ Governing rules (`founder/STEWARD-OPERATING-MODEL.md`):
 
 ---
 
-## 7. Founder decisions & reconciliation boundaries (2026-12-06)
+## 7. Founder decisions & reconciliation boundaries (2026-12-06; updated 2026-12-08)
 
-Authoritative rulings are recorded in [`DECISIONS.md`](DECISIONS.md). Per founder verdict **FD-06 = A**, this section cleanly separates (a) verified registry corrections landed in this PR, (b) approved architectural direction (`Q1`–`Q8`), and (c) still-unresolved contract development & amended `Q9` review items. No new installer or Steward enforcement is activated by this report.
+Authoritative rulings are recorded in [`DECISIONS.md`](DECISIONS.md). Per founder verdicts **FD-06 = A** (2026-12-06) and the **2026-12-08 Continuation Verdicts** (`FD-Q4`, `FD-Q9`, `FD-B5-INFRA`, `FD-OPS-R3`, `FD-ARBOR-I`), this section cleanly separates (a) verified registry corrections landed in #2566, (b) approved architectural direction (`Q1`–`Q9`, `FD-Q4`, `FD-Q9`), (c) explicit non-VM/Unraid rejection and deferred ops (`FD-B5-INFRA`, `FD-OPS-R3`), and (d) held Arbor I release work (`FD-ARBOR-I`). No new installer or Steward enforcement is activated by this report, and `founder/steward/POLICY.yaml` remains unchanged pending dedicated `S1` implementation.
 
-### 7.1 Recorded Q1–Q9 dispositions
+### 7.1 Recorded Q1–Q9 & 2026-12-08 Verdicts
 
 1. **Q1 (`approved with changes`, retained):** Arbor owns operational dependency intelligence and dedicated projection (`registry/arbor/operational/`); Yggdrasil retains identity, structure, and support skills; extend existing website projection with per-skill dependencies UI (`W1`, frontend-gated).
 2. **Q2 (`approved`):** Accept both `upstream-declared` and `curator-asserted` requirement declarations with explicit provenance labels; only cited upstream evidence may establish `declaresNone`; never present curator inference as upstream declaration.
 3. **Q3 (`approved with condition`, option B):** Tree owns persistent dependency installations; Heaven may operate a minimal session-confined executor consuming Arbor-published plans **only when user-authorized**, with shared conformance tests and explicit scope boundaries.
-4. **Q4 (`approved with amendments`):** Permit automatic dependency preparation when the user selected a skill-specific *"Do not ask again"* grant; reuse existing probe-passing installs as `borrowed` without re-prompting; keep grants strictly scoped to `(skillId, scope)` and invalidate on material requirement/permission/scope changes; default session dependencies to cleanup on exit with optional one-time retention prompt (skipped if preference already supplied). Exact consent-record, revocation, and cross-runtime design is staged in [`DECISIONS.md`](DECISIONS.md#proposed-q4-consent-record-revocation--lifecycle-design-for-contract-review--not-yet-activated) for contract review.
+4. **Q4 (`approved`, `FD-Q4` 2026-12-08):** Permit automatic dependency preparation when the user selected a skill-specific *"Do not ask again"* grant; reuse existing probe-passing installs as `borrowed` without re-prompting; keep grants strictly scoped to `(skillId, scope)` and invalidate on material requirement/permission/scope changes; default session dependencies to cleanup on exit with optional one-time retention prompt (skipped if preference already supplied). The `gaia.arbor-consent/v1` consent-record, concurrency, ownership, revocation, and cleanup design in [`DECISIONS.md`](DECISIONS.md#q4-consent-record-revocation--lifecycle-design--approved-fd-q4-2026-12-08) is approved, with `T2`/`T3`/`H2` implementation gated on dedicated PRs and shared conformance tests.
 5. **Q5 (`approved`):** Maintain dependency ownership records; never automatically upgrade, uninstall, or clean up `borrowed` dependencies Gaia does not own.
 6. **Q6 (`approved`):** Retain restrictive v1 authorization boundaries (no unauthorized elevation, no unauthorized credential persistence, user-controlled credential supply, explicit acknowledgement for cost-bearing services); remembered consent (`Q4`) never bypasses these.
 7. **Q7 (`approved with expanded coverage`):** Target **Claude Code, Pi, and Agy** across **Linux, macOS, and Windows** using environment-specific adapters without excluding Windows from the initial plan. Support is claimed only to the extent verified; unverified combinations/limitations must be explicitly disclosed.
 8. **Q8 (`approved`):** `native` readiness requires passing dependency probes in the current execution environment; otherwise disclose `essence-reduced` or `blocked` honestly without silent substitution.
-9. **Q9 (`revisit; retain current authority`):** Original blanket proposal restricting new Steward sensors to advisory/Class A only is **withdrawn**. Existing Class B calibration capabilities (`POLICY.yaml` `trust_calibration_drift` → `calibrationroute.py` / `gaia dev calibrate`, bounded maintenance, objective technical challenge closure in `GOVERNANCE.md:83`) are preserved without expanding authority beyond the current model. See [`DECISIONS.md`](DECISIONS.md#q9--2026-12-06-revisit--amended-recommendation-for-review-not-ratified) for the four-tier Observation / Calibration / Remediation / Governance classification returned as an **amended recommendation** for separate review.
+9. **Q9 (`approved`, `FD-Q9` 2026-12-08):** Original blanket proposal restricting new Steward sensors to advisory/Class A only remains withdrawn. Existing Class B calibration capabilities (`POLICY.yaml` `trust_calibration_drift` → `calibrationroute.py` / `gaia dev calibrate`, bounded maintenance, objective technical challenge closure in `GOVERNANCE.md:83`) and the amended four-tier Observation / Calibration / Remediation / Governance model in [`DECISIONS.md`](DECISIONS.md#q9--2026-12-06-approved-2026-12-08-fd-q9) are approved (`POLICY.yaml` untouched until `S1`).
+10. **`FD-B5-INFRA` (`rejected`, 2026-12-08):** Unraid sandbox provisioning (`Tower`, `tower-box`, sibling containers) is explicitly rejected; B5 qualification pivots to portable non-VM candidate qualification in `gaia-research`.
+11. **`FD-OPS-R3` (`deferred`, 2026-12-08):** Release credential (`RELEASE_PAT`) migration is deferred.
+12. **`FD-ARBOR-I` (`hold retained`, 2026-12-08):** Coordinated release hold on `gaia-skill-tree#2660`, `gaia-skill-heaven#307`, and `gaia-research#349` remains active as Arbor transitions into a continuing R&D campaign.
 
 ## 8. Implementation slices (reconciled status; gated as noted)
 
 | Slice | Repo | Content | Gate / Status |
 |---|---|---|---|
-| D1 | Tree (this PR, see §8.1) | Relink only the remaining verified moved link (`mattpocock/prototype`) via canonical CLI, then `gaia dev docs`; reconcile `yonatangross/rag-retrieval` & `mattpocock/setup-matt-pocock-skills` as already landed on `v10.0.0` `main` | Normal curation review; **applied & modernized** |
+| D1 | Tree (`#2566`, see §8.1) | Relink only the remaining verified moved link (`mattpocock/prototype`) via canonical CLI, then `gaia dev docs`; reconcile `yonatangross/rag-retrieval` & `mattpocock/setup-matt-pocock-skills` as already landed on `v10.0.0` `main` | Normal curation review; **merged in `#2566`** |
 | T1 | Tree | Contracts §3.1 (`gaia.arbor-dependency/v1`, requirements, observations, operational projection, `--check`), Python reader, fixture | Approved Q1–Q2 direction; **unresolved** schema ratification required |
 | T2 | Tree | `gaia install --plan` (pure, read-only preflight + environment fingerprint across Linux/macOS/Windows) | Gated on `T1` + Q7 adapters |
-| T3 | Tree | `gaia install --apply <plan-digest>` for project/user scope; ownership ledger; receipts; rollback | Gated on `T1`–`T2` + Q3–Q6 contract review |
+| T3 | Tree | `gaia install --apply <plan-digest>` for project/user scope; ownership ledger; receipts; rollback | Gated on `T1`–`T2`, Q3–Q6 (`FD-Q4` approved) & conformance tests |
 | H1 | Heaven | Vendored `gaia.arbor-operational/v1` reader + parity fixture; card shows requirements, provenance & readiness | Gated on `T1` + Q2/Q8 |
-| H2 | Heaven | Scoped Q4 consent/revocation store + session-root-confined executor across Claude Code/Pi/Agy + Win/macOS/Linux adapters | Gated on `T1`, Q3–Q8 contract review & conformance tests |
-| S1 | Tree | Observation-only probe/installability sweep & Arbor operational calibration integration (`Q9` amended proposal) | Gated on **unresolved amended Q9 review** |
+| H2 | Heaven | Scoped Q4 consent/revocation store + session-root-confined executor across Claude Code/Pi/Agy + Win/macOS/Linux adapters | Gated on `T1`, Q3–Q8 (`FD-Q4` approved) & conformance tests |
+| S1 | Tree | Observation-only probe/installability sweep & Arbor operational calibration integration (`FD-Q9` approved four-tier model) | Approved via `FD-Q9`; dedicated `S1` implementation PR & CI review required before `POLICY.yaml` edit |
 | W1 | Tree | Small dependencies section on existing Arbor per-skill dossier (`docs/js/atlas-dossier.js`) | Rescoped by Q1; gated on `T1` + founder visual review |
 
 ### 8.1 Slice D1: modernized against `main`
