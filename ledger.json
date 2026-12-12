@@ -1,5 +1,5 @@
 {
- "generation": 2393,
+ "generation": 2394,
  "lane": {
   "entries": [
    {
@@ -7257,13 +7257,7 @@
   },
   "schemaVersion": "steward-lane-v1"
  },
- "leases": {
-  "run": {
-   "acquiredAt": "2026-12-12T16:39:19.558538Z",
-   "expiresAt": "2026-12-12T18:18:00.600361Z",
-   "holder": "run-20261212T163919Z-518417a5"
-  }
- },
+ "leases": {},
  "runs": {
   "run-20261021T162622Z-2b8067d3": {
    "abandonedAt": "2026-10-21T17:04:53.527758Z",
@@ -188631,7 +188625,7 @@
    "decisions": [],
    "deferred": [],
    "desk": {
-    "asOf": "2026-12-12T16:45:39.646002Z",
+    "asOf": "2026-12-12T17:48:06.220661Z",
     "decisions": [
      {
       "alternative": "If the match is a documented test fixture or placeholder, record that ruling so the finding is classified as intentional instead of rotated.",
@@ -188739,7 +188733,7 @@
        "src/gaia_cli/auth.py line 405 fingerprint be3a74739ccb",
        "src/gaia_cli/auth.py line 420 fingerprint 114fc3873c35",
        "src/gaia_cli/auth.py line 436 fingerprint caf47aa7ff21",
-       "src/gaia_cli/jev.py line 652 fingerprint b17e86ead565",
+       "src/gaia_cli/jev.py line 655 fingerprint b17e86ead565",
        "src/gaia_cli/securityScanner.py line 513 fingerprint fc84c742aab2",
        "src/gaia_cli/steward/prmaintenance/coordination.py line 211 fingerprint f0c1a8b899b7",
        "src/gaia_cli/steward/prmaintenance/coordination.py line 244 fingerprint 894d7e4f34bf",
@@ -188841,7 +188835,7 @@
        "src/gaia_cli/auth.py#L405",
        "src/gaia_cli/auth.py#L420",
        "src/gaia_cli/auth.py#L436",
-       "src/gaia_cli/jev.py#L652",
+       "src/gaia_cli/jev.py#L655",
        "src/gaia_cli/securityScanner.py#L513",
        "src/gaia_cli/steward/prmaintenance/coordination.py#L211",
        "src/gaia_cli/steward/prmaintenance/coordination.py#L244",
@@ -188963,7 +188957,12 @@
        "debt:workflow_hygiene:github-workflows-challenge-receipt-issuer-yml:9fb7fc06d4778db7",
        "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2",
        "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b",
-       "debt:workflow_hygiene:github-workflows-pr-guards-yml:faa60e755df62f9f"
+       "debt:workflow_hygiene:github-workflows-pr-guards-yml:faa60e755df62f9f",
+       "debt:workflow_hygiene:github-workflows-python-package-yml:a679ed0ef81e803c",
+       "debt:workflow_hygiene:github-workflows-sdk-tests-yml:978c15bb23bc6ef3",
+       "debt:workflow_hygiene:github-workflows-stale-bot-yml:530f8a30332df424",
+       "debt:workflow_hygiene:github-workflows-stargazer-heartbeat-yml:dd4c9efa2faf5ee1",
+       "debt:workflow_hygiene:github-workflows-upstream-watcher-yml:1c35d150efb14249"
       ],
       "decision": "Bounded repair exhausted its attempt ceiling on this routine. Decide whether the authority envelope is wrong, whether the finding is a Class C question in disguise, or whether the routine should be retired. Another attempt under the same envelope is not one of the options — that is what the ceiling already ruled out.",
       "decisionId": "decision-a55558e591031f88c1dc",
@@ -188975,7 +188974,12 @@
        "debt:workflow_hygiene:github-workflows-challenge-receipt-issuer-yml:9fb7fc06d4778db7 - attempts: 2; reason: verification escalated (independent verification by agy-hydrogen-verifier-7e42a9299170-a2 (gemi…",
        "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2 - attempts: 2; reason: verification escalated (independent verification by pi:reviewer-shared (pi, effort high))",
        "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b - attempts: 2; reason: verification escalated (building for more than 24h without a verified outcome)",
-       "debt:workflow_hygiene:github-workflows-pr-guards-yml:faa60e755df62f9f - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)"
+       "debt:workflow_hygiene:github-workflows-pr-guards-yml:faa60e755df62f9f - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:workflow_hygiene:github-workflows-python-package-yml:a679ed0ef81e803c - attempts: 2; reason: verification escalated (mechanical verification (steward-20261212T165722Z-8620ceea219fb86b))",
+       "debt:workflow_hygiene:github-workflows-sdk-tests-yml:978c15bb23bc6ef3 - attempts: 1; reason: verification escalated (mechanical verification (steward-20261212T170503Z-094714898bc2be82))",
+       "debt:workflow_hygiene:github-workflows-stale-bot-yml:530f8a30332df424 - attempts: 1; reason: verification escalated (mechanical verification (steward-20261212T171432Z-c3c8d4bcb683351f))",
+       "debt:workflow_hygiene:github-workflows-stargazer-heartbeat-yml:dd4c9efa2faf5ee1 - attempts: 1; reason: verification escalated (mechanical verification (steward-20261212T172356Z-12d2cb42e9dd293a))",
+       "debt:workflow_hygiene:github-workflows-upstream-watcher-yml:1c35d150efb14249 - attempts: 1; reason: verification escalated (mechanical verification (steward-20261212T173514Z-464909c6993336a9))"
       ],
       "links": [
        "founder/steward/POLICY.yaml"
@@ -188983,7 +188987,7 @@
       "priority": 10,
       "recommended": "Bounded repair under `workflow-timeout-repair` reached its attempt ceiling. The envelope is the likelier defect, not the attempt — the ceiling has already ruled out trying again under the same terms. The three answers worth weighing are: widen the envelope in `POLICY.yaml`, accept that this finding is a Class C question in disguise and rule on it directly, or retire the routine.",
       "source": "escalated-lane",
-      "unblocks": "8 open Class C debt item(s) under lane-escalation/workflow-timeout-repair.",
+      "unblocks": "13 open Class C debt item(s) under lane-escalation/workflow-timeout-repair.",
       "whyItMatters": "Bounded repair stopped: the attempt ceiling was reached or a verifier escalated. The envelope, not the attempt, is the likelier defect, and nothing retries until you rule."
      },
      {
@@ -189046,17 +189050,27 @@
     ],
     "operations": [
      {
-      "detail": "not evaluated: partially covered: 2 subject(s) not evaluated (not audited by pip-audit)",
-      "kind": "not_evaluated",
-      "subject": "dependency-advisory"
+      "detail": "Steward could not observe this surface, so it refuses Class A repair and dispatch until it can. Cause: SensorUnavailable: pull-request census is stale: fetchedAt-too-old:3991s",
+      "kind": "coverage_unknown",
+      "subject": "pr-maintenance"
      },
      {
-      "detail": "2 of 2 attempts used under workflow-timeout-repair while still dispatched; the next rejection escalates it to you.",
-      "kind": "exhausted_attempts",
-      "subject": "debt:workflow_hygiene:github-workflows-python-package-yml:a679ed0ef81e803c"
+      "detail": "independent verification by claude-subagent:a2a3627012c177884 (sonnet, effort high): rejected - The finding reproduces at HEAD 8ebf3c0c: yaml.safe_load of .github/workflows/upstream-approve.yml shows jobs skip-child-gate-guard, approve and legacy-approve h",
+      "kind": "failed_dispatch",
+      "subject": "debt:workflow_hygiene:github-workflows-upstream-approve-yml:98a1885bb302ca66"
      },
      {
-      "detail": "last scheduled run was 973h ago (limit 48h).",
+      "detail": "independent verification by claude-subagent:ac8f03ac601a00f3e (sonnet, effort high): rejected - The finding reproduces at HEAD 8ebf3c0c: yaml.safe_load of .github/workflows/upstream-close-children.yml shows jobs close-children and legacy-close-children hav",
+      "kind": "failed_dispatch",
+      "subject": "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5"
+     },
+     {
+      "detail": "independent verification by claude-subagent:af9b39c8d14b478b4 (sonnet, effort high): rejected - The finding reproduces at HEAD 8ebf3c0c: yaml.safe_load of .github/workflows/upstream-reject.yml shows jobs reject and legacy-reject have no timeout-minutes and",
+      "kind": "failed_dispatch",
+      "subject": "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac"
+     },
+     {
+      "detail": "last scheduled run was 975h ago (limit 48h).",
       "kind": "stale_schedule",
       "subject": "scheduled run"
      },
@@ -189069,7 +189083,7 @@
     "quiet": false,
     "schemaVersion": "steward-desk-v1"
    },
-   "finishedAt": null,
+   "finishedAt": "2026-12-12T17:48:06.220661Z",
    "floor": {
     "branch": "integration/steward-ultra-2026-12-13",
     "ok": true,
@@ -189077,6 +189091,14 @@
    },
    "integrationBranch": "integration/steward-ultra-2026-12-13",
    "integrationHead": "8ebf3c0c03533a80fca99ff69d21fb6100d486da",
+   "issueBacklog": {
+    "botOpen": 2,
+    "closedThisRun": 0,
+    "closedTotal": 0,
+    "openIssues": 287,
+    "readyWritesDisabled": 46,
+    "upstreamChildOpen": 71
+   },
    "leases": [
     {
      "acquiredAt": "2026-12-12T16:39:19.558538Z",
@@ -189089,7 +189111,7 @@
     "sonnet"
    ],
    "mutated": true,
-   "nextAction": "",
+   "nextAction": "sensor coverage is unknown (pr-maintenance); fix the failing sensor(s) and start a new run",
    "options": {
     "afk": true,
     "agents": true,
@@ -189101,7 +189123,7 @@
     "push": true,
     "routine": null
    },
-   "phase": "report",
+   "phase": "done",
    "phases": {
     "class_a": {
      "issueClosures": {
@@ -191563,7 +191585,7 @@
    "sequence": 71,
    "sourceHead": "8ebf3c0c03533a80fca99ff69d21fb6100d486da",
    "startedAt": "2026-12-12T16:39:19.558538Z",
-   "status": "active",
+   "status": "blocked",
    "steps": [
     {
      "at": "2026-12-12T16:39:19.558538Z",
@@ -191706,6 +191728,12 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:retro"
+    },
+    {
+     "at": "2026-12-12T17:48:06.220661Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:report"
     }
    ],
    "thinkingEfforts": [
@@ -191726,7 +191754,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T17:48:00.600596Z",
+ "updatedAt": "2026-12-12T17:48:07.241331Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
