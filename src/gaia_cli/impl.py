@@ -313,7 +313,7 @@ def _detect_github_username():
             m = re.search(r"github\.com[:/]([^/]+?)(?:\.git)?(?:/|$)", r.stdout.strip())
             if m:
                 return m.group(1)
-    except Exception:
+    except (OSError, subprocess.SubprocessError):
         pass
     # Fallback: noreply GitHub email (e.g. 12345+username@users.noreply.github.com)
     try:
@@ -326,7 +326,7 @@ def _detect_github_username():
             )
             if m:
                 return m.group(1)
-    except Exception:
+    except (OSError, subprocess.SubprocessError):
         pass
     # Fallback: git display name → slug
     try:
@@ -339,7 +339,7 @@ def _detect_github_username():
             )
             if slug:
                 return slug
-    except Exception:
+    except (OSError, subprocess.SubprocessError):
         pass
     return None
 
@@ -1023,7 +1023,9 @@ def scan_command(args):
                     # Merge customFusions if they exist
                     if "customFusions" in old_state:
                         full_custom_state["customFusions"] = old_state["customFusions"]
-            except:
+            except (OSError, ValueError, TypeError, AttributeError):
+                # Valid JSON that is not an object (null, 5, true) raises TypeError
+                # on the `in` test; treat any unusable prior state as absent.
                 pass
 
         with open(custom_state_path, "w", encoding="utf-8") as f:
@@ -1671,7 +1673,7 @@ def tree_command(args):
         print(
             "\nTip: link a public GitHub repo and approved skills will start at 2★ once named."
         )
-    except Exception:
+    except Exception:  # steward: best-effort: tip only; failure must not block the command
         pass
 
 
@@ -1689,7 +1691,7 @@ def fuse_command(args):
         try:
             with open(custom_state_path, "r", encoding="utf-8") as f:
                 custom_state = json.load(f)
-        except Exception:
+        except (OSError, ValueError):
             pass
 
     # Handle --delete
@@ -1814,7 +1816,7 @@ def fuse_command(args):
                                 _skill_meta_edit[_entry["id"]] = _entry
                                 if _entry.get("localId"):
                                     _skill_meta_edit["/" + _entry["localId"]] = _entry
-                    except Exception:
+                    except (OSError, ValueError, KeyError, TypeError, AttributeError):
                         pass
                 target = select_fusion_to_edit(
                     fusions,
@@ -1855,7 +1857,7 @@ def fuse_command(args):
                                 scan_map[entry["id"]] = entry
                                 if entry.get("localId"):
                                     scan_map["/" + entry["localId"]] = entry
-                    except Exception:
+                    except (OSError, ValueError, KeyError, TypeError, AttributeError):
                         pass
 
                 selector_choices = []
