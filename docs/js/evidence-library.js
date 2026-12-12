@@ -229,6 +229,22 @@
       renderListOnly();
     });
 
+    // Stat cards and grade-chart rows jump to the matching filter tab. The
+    // value is read back from a data-* attribute, never placed in inline script.
+    function clickFirstWith(attr, value) {
+      const target = Array.from(document.querySelectorAll('[' + attr + ']'))
+        .find(el => el.getAttribute(attr) === value);
+      if (target) target.click();
+    }
+    if (evStatsEl) evStatsEl.addEventListener('click', function (e) {
+      const card = e.target.closest('[data-jump-type]');
+      if (card) clickFirstWith('data-type', card.getAttribute('data-jump-type'));
+    });
+    if (evChartEl) evChartEl.addEventListener('click', function (e) {
+      const row = e.target.closest('[data-jump-grade]');
+      if (row) clickFirstWith('data-grade', row.getAttribute('data-jump-grade'));
+    });
+
     // Collapsible group click delegation
     evIndexEl.addEventListener('click', function (e) {
       const more = e.target.closest('[data-ev-more]');
@@ -296,9 +312,9 @@
         <div class="ev-stat-label">Total Evidence</div>
       </div>`,
       ...topTypes.map(([t, count]) => `
-        <div class="ev-stat-card" style="cursor:pointer;" onclick="document.querySelector('[data-type=\\'${t}\\']') && document.querySelector('[data-type=\\'${t}\\']').click()">
+        <div class="ev-stat-card" style="cursor:pointer;" data-jump-type="${esc(t)}">
           <div class="ev-stat-num">${count}</div>
-          <div class="ev-stat-label">${typeDisplayNames[t] || t}</div>
+          <div class="ev-stat-label">${esc(typeDisplayNames[t] || t)}</div>
         </div>`)
     ].join('');
 
@@ -622,11 +638,11 @@
 
     // Metrics chips — same as se-ev-card
     const chips = [];
-    if (ev.stars)     chips.push('<span class="se-ev-metric" title="GitHub stars" aria-label="' + formatK(ev.stars) + ' GitHub stars">★ ' + formatK(ev.stars) + '</span>');
-    if (ev.views)     chips.push('<span class="se-ev-metric">👁 ' + formatK(ev.views) + '</span>');
-    if (ev.citations) chips.push('<span class="se-ev-metric">📄 ' + ev.citations + ' cit.</span>');
-    if (ev.reviewers) chips.push('<span class="se-ev-metric">' + ev.reviewers + ' reviewers</span>');
-    if (ev.commits)   chips.push('<span class="se-ev-metric">' + ev.commits + ' commits</span>');
+    if (ev.stars)     chips.push('<span class="se-ev-metric" title="GitHub stars" aria-label="' + esc(formatK(ev.stars)) + ' GitHub stars">★ ' + esc(formatK(ev.stars)) + '</span>');
+    if (ev.views)     chips.push('<span class="se-ev-metric">👁 ' + esc(formatK(ev.views)) + '</span>');
+    if (ev.citations) chips.push('<span class="se-ev-metric">📄 ' + esc(ev.citations) + ' cit.</span>');
+    if (ev.reviewers) chips.push('<span class="se-ev-metric">' + esc(ev.reviewers) + ' reviewers</span>');
+    if (ev.commits)   chips.push('<span class="se-ev-metric">' + esc(ev.commits) + ' commits</span>');
     const metricsHtml2 = chips.length ? '<div class="se-ev-metrics">' + chips.join('') + '</div>' : '';
 
     // Notes
@@ -668,7 +684,7 @@
         metricsHtml2 +
         originsHtml +
       '</div>' +
-      '<div class="se-ev-mag-bar" data-trust-grade="' + barGrade + '">' +
+      '<div class="se-ev-mag-bar" data-trust-grade="' + esc(barGrade) + '">' +
         '<span class="se-ev-mag-label">MAG <span class="se-ev-mag-num">' + esc(magDisplay) + '</span></span>' +
         (weighted != null ? '<button class="se-ev-mag-info" type="button" title="' + esc(magTip) + '" aria-label="Score details">i</button>' : '') +
       '</div>' +
@@ -690,7 +706,7 @@
       const ofTotal = total > 0 ? Math.round((count / total) * 100) : 0;
       const gradeClass = grade === 'S' ? 'plat' : (grade === 'A' ? 'gold' : (grade === 'B' ? 'silver' : (grade === 'C' ? 'bronze' : 'ungraded')));
       return `
-        <div class="ev-hbar-row" style="cursor:pointer;" onclick="document.querySelector('[data-grade=\\'${grade}\\']') && document.querySelector('[data-grade=\\'${grade}\\']').click()">
+        <div class="ev-hbar-row" style="cursor:pointer;" data-jump-grade="${grade}">
           <div class="ev-hbar-label">${gradeNames[grade]}</div>
           <div class="ev-hbar-track">
             <div class="ev-hbar-fill grade-segment grade-${gradeClass}" style="width:${barPct}%;"></div>
