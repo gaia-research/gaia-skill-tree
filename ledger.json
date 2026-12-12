@@ -1,5 +1,5 @@
 {
- "generation": 2369,
+ "generation": 2370,
  "lane": {
   "entries": [
    {
@@ -6997,14 +6997,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-2e13f8f95ef36a1db38b",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-12-12T17:23:50.378926Z",
+      "from": "dispatched",
+      "reason": "verification escalated (mechanical verification (steward-20261212T171432Z-c3c8d4bcb683351f))",
+      "to": "escalated"
      }
     ],
-    "lastTransitionAt": "2026-12-12T16:44:12.875812Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-12-12T17:23:50.378926Z",
+    "lastVerdict": "escalate",
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "escalated"
    },
    {
     "attempts": 1,
@@ -7224,7 +7230,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-12T16:39:19.558538Z",
-   "expiresAt": "2026-12-12T17:44:26.599651Z",
+   "expiresAt": "2026-12-12T17:53:51.102117Z",
    "holder": "run-20261212T163919Z-518417a5"
   }
  },
@@ -190100,7 +190106,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T17:14:26.605105Z",
+ "updatedAt": "2026-12-12T17:23:51.107986Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -199088,6 +199094,12 @@
      "from": "queued",
      "reason": "dispatched as dispatch-2e13f8f95ef36a1db38b (attempt 1)",
      "to": "building"
+    },
+    {
+     "at": "2026-12-12T17:23:50.378926Z",
+     "from": "building",
+     "reason": "mechanical verification (steward-20261212T171432Z-c3c8d4bcb683351f): patch attribution failed; failing closed on safety gate",
+     "to": "escalated"
     }
    ],
    "kind": "workflow_hygiene",
@@ -199097,9 +199109,16 @@
    "routine": "ci-architecture-steward",
    "runId": "run-20261212T163919Z-518417a5",
    "source": "ci-workflow",
-   "state": "building",
-   "updatedAt": "2026-12-12T16:52:49.887904Z",
-   "verification": null
+   "state": "escalated",
+   "updatedAt": "2026-12-12T17:23:50.378926Z",
+   "verification": {
+    "reasons": [
+     "patch attribution failed; failing closed on safety gate"
+    ],
+    "recordedAt": "2026-12-12T17:23:50.378926Z",
+    "stage": "mechanical",
+    "verdict": "escalate"
+   }
   },
   "debt:workflow_hygiene:github-workflows-stargazer-heartbeat-yml:dd4c9efa2faf5ee1": {
    "assignments": [
