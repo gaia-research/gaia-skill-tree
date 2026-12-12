@@ -453,7 +453,7 @@ def meta_evidence_command(args):
         _run_dev_preflights([
             lambda: preflightNamedSkillMutable(registry_path, skill_id),
             lambda: _preflight_evidence_index_bounds(skill_id, meta.get("evidence") or [], index),
-            lambda: _preflight_duplicate_evidence_source(skill_id, meta.get("evidence") or [], args.source, evidence_type),
+            lambda: _preflight_duplicate_evidence_source(skill_id, meta.get("evidence") or [], args.source, evidence_type, excludeIndex=index),
             lambda: _preflight_proxy_containment(
                 meta,
                 meta.get("evidence") or [],
@@ -502,7 +502,7 @@ def meta_evidence_command(args):
             data = json.load(f)
         _run_dev_preflights([
             lambda: _preflight_evidence_index_bounds(skill_id, data.get("evidence") or [], index),
-            lambda: _preflight_duplicate_evidence_source(skill_id, data.get("evidence") or [], args.source, evidence_type),
+            lambda: _preflight_duplicate_evidence_source(skill_id, data.get("evidence") or [], args.source, evidence_type, excludeIndex=index),
             lambda: _preflight_proxy_containment(
                 data,
                 data.get("evidence") or [],
