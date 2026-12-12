@@ -330,22 +330,22 @@
     {
       "id": "FD-23",
       "group": "g-forge",
-      "badge": "Issue backlog · 18 fixed, 10 repaired here",
+      "badge": "Issue backlog · 21 fixed, 11 repaired here",
       "short": "Close 18 fixed issues",
-      "title": "Eighteen open issues are already fixed on main; ten more are repaired on the integration branch",
+      "title": "Twenty-one open issues are already fixed on main; eleven more are repaired on the integration branch",
       "whyFounder": "Closing an issue is a GitHub write. Routine 18 covers only intake closures (and its writes are disabled), so no Steward route may close these.",
-      "summary": "The campaign checked all 68 open issues labelled tech-debt or bug against the integration branch. For 18 the defect is already gone on main, each with a reproducible proof upheld by a second agent that tried to refute it. Ten more are fully repaired by verified units on the integration branch and can close when its pull request merges. Three are repaired in part and stay open.",
+      "summary": "The campaign checked 77 open issues (all 68 labelled tech-debt or bug, plus 9 unlabelled defect reports) against the integration branch. For 21 the defect is already gone on main, each with a reproducible proof upheld by a second agent that tried to refute it. Eleven more are fully repaired by verified units on the integration branch and can close when its pull request merges. Three are repaired in part and stay open.",
       "evidence": [
-        "Already fixed on main, with proof: #1202, #1231, #1642, #2050, #2052, #2055, #2088, #2138, #2152, #2262, #2431, #2480, #2485, #2503, #2520, #2550, #2591, #2592.",
-        "Repaired on the integration branch (close on merge): #1482, #2499, #2500 (CLAUDE.md wording aside), #2508, #2510, #2583 (CLAUDE.md wording aside), #2608, #2618, #2625, #2635.",
+        "Already fixed on main, with proof: #1202, #1231, #1642, #2042, #2050, #2052, #2055, #2088, #2138, #2152, #2201, #2262, #2301, #2431, #2480, #2485, #2503, #2520, #2550, #2591, #2592.",
+        "Repaired on the integration branch (close on merge): #1482, #2499, #2500 (CLAUDE.md wording aside), #2508, #2510, #2516 (duplicate of #2618), #2583 (CLAUDE.md wording aside), #2608, #2618, #2625, #2635.",
         "Repaired in part, stay open: #1230 (dead type reads remain in scripts/generateProjections.py), #2420 (ledger telemetry), #2594 (schema text).",
         "Already-fixed claims that were refuted and stay open: #2263, #2405, #2495, #2512.",
-        "Per-issue status, proof command and skeptic verdict: founder/reports/steward-ultra-2026-12-13/ISSUE-RECONCILIATION.md. Decision ledger SU-042, SU-047 and SU-050."
+        "Per-issue status, proof command and skeptic verdict: founder/reports/steward-ultra-2026-12-13/ISSUE-RECONCILIATION.md. Decision ledger SU-042, SU-047, SU-050 and SU-055."
       ],
       "options": [
         {
-          "id": "close-18-now-10-on-merge",
-          "label": "Authorize closing the 18 now and the 10 when the integration PR merges, each with a proof comment",
+          "id": "close-21-now-11-on-merge",
+          "label": "Authorize closing the 21 now and the 11 when the integration PR merges, each with a proof comment",
           "desc": "A later session posts the recorded proof and closes each issue as completed.",
           "recommended": true
         },
@@ -360,22 +360,23 @@
           "desc": "No GitHub write."
         }
       ],
-      "consequences": "The tech-debt and bug backlog drops from 68 to 40 open issues once both sets are closed. A closed issue can be reopened.",
+      "consequences": "32 issues leave the open backlog once both sets are closed. A closed issue can be reopened.",
       "deferralRisk": "The backlog overstates real debt by about a quarter.",
       "dependencies": "The second set depends on the integration pull request merging."
     },
     {
       "id": "FD-25",
       "group": "g-forge",
-      "badge": "Issue backlog · 8 issues",
+      "badge": "Issue backlog · 11 issues",
       "short": "Reserved open issues",
-      "title": "Eight open issues that still reproduce and are reserved to you",
+      "title": "Eleven open issues that still reproduce and are reserved to you",
       "whyFounder": "Each needs a workflow edit, a registry or schema mutation, a history rewrite, a secret rotation or a scoring decision. None is a Class B repair.",
       "summary": "These were confirmed still open during the issue pass and are not covered by another card. They are listed so the desk shows them once, with the reason each is yours.",
       "evidence": [
         "Workflow or release pipeline: #2338 (Steward workflows upload hidden .gaia paths that upload-artifact skips), #2496 (sync-artifacts RELEASE_PAT fails validation; secret rotation), #2497 (release bump classifier reads only main's HEAD commit), #2501 (release commits contradict the Class S rules).",
         "Registry, schema or scoring: #1445 (22 skills whose links.github is not a skill directory), #2593 (update-named --installable false deletes all links; needs a provenance field), #2636 (garrytan/gbrain carries a template stub body), #2549 (website TM_CONFIG lacks two evidence types; engine and site disagree).",
-        "Also reserved but destructive: #1060 (prune history; force-push to main)."
+        "Also reserved but destructive: #1060 (prune history; force-push to main).",
+        "Decision-gated by their own text: #2279 (Yggdrasil IV ratification status header), #2280 (frozen skill keeps a dead upstream evidence URL), #2515 (trustMagnitudeInputHash leaves out creator, so a creator edit changes TM but not the hash)."
       ],
       "options": [
         {
@@ -904,9 +905,9 @@
     {
       "id": "FD-24",
       "group": "g-ops",
-      "badge": "Issue backlog · 5 small corrections",
+      "badge": "Issue backlog · 6 small corrections",
       "short": "Reserved small corrections",
-      "title": "Five small corrections the issue pass found but may not make",
+      "title": "Six small corrections the issue pass found but may not make",
       "whyFounder": "Each touches text or behaviour you own: how human approval is described, which build steps may fail quietly, trust-policy schema text, and the root agent instructions.",
       "summary": "The campaign repaired the code side of these issues where it could. What is left is wording or a design choice, specified and ready to apply once you say so.",
       "evidence": [
@@ -914,24 +915,25 @@
         "#2498: `gaia dev docs` returns 0 when a build step raises. A blanket non-zero exit would break sync-artifacts.yml, which expects the badge step to fail on a stale snapshot; the choice is which steps are warn-only (proposed: badges, og-cards, okf-bundle, trending).",
         "#2594 (schema half): registry/schema/meta.json and its two mirrors name a `gaia refresh-stars` command that does not exist; the file is policy-identity pinned. The CLI half is repaired on the integration branch.",
         "Root CLAUDE.md: names `gaia dev relink`, which does not exist (#2583), and says only 'do NOT commit' for docs/api/v1/trending/, where the practical rule after merging main is 'keep main's copy' (#2500; the check script now enforces it).",
-        "founder/steward prose may still state the 8 MiB ledger default; the code default is now 64 MiB per your decision steward-ledger-capacity-64mib-2283 (#2420)."
+        "founder/steward prose may still state the 8 MiB ledger default; the code default is now 64 MiB per your decision steward-ledger-capacity-64mib-2283 (#2420).",
+        "#2272 (item 1): `gaia dev calibrate-trust-magnitude --refresh-apex` overwrites apexGateStatus wholesale and drops the apexPromotionPrSignedBy and apexPromotionPrSignedAt annotations (lost once already on obra/superpowers). The fix carries them forward; whether a revoked sign-off should keep them is yours to say, and restoring the lost values is a registry write."
       ],
       "options": [
         {
-          "id": "authorize-all-five",
-          "label": "Authorize all five as specified, in one reviewed PR",
-          "desc": "Wording changes for #2453, CLAUDE.md and the ledger prose; the narrow exit-status rule for #2498; the schema string for #2594 with its regenerated mirrors.",
+          "id": "authorize-all-six",
+          "label": "Authorize all six as specified, in one reviewed PR",
+          "desc": "Wording changes for #2453, CLAUDE.md and the ledger prose; the narrow exit-status rule for #2498; the schema string for #2594 with its regenerated mirrors; the carry-forward for #2272.",
           "recommended": true
         },
         {
           "id": "wording-only",
           "label": "Authorize the wording changes only",
-          "desc": "#2498 and the #2594 schema text stay open."
+          "desc": "#2498, the #2594 schema text and #2272 stay open."
         },
         {
           "id": "defer",
           "label": "Defer",
-          "desc": "All five stay as drafted in DEBT.md."
+          "desc": "All six stay as drafted in DEBT.md."
         }
       ],
       "consequences": "The #2594 schema change alters a pinned policy identity hash, so anything that cites it must be regenerated in the same change.",
@@ -943,7 +945,7 @@
     "title": "Steward Ultra founder decisions",
     "date": "2026-12-13",
     "search": "Founder review page for the Gaia Steward Ultra maintenance campaign of 2026-12-13. It lists only the Class C matters the campaign deferred, as decision cards with evidence, options and a labelled agent recommendation. The founder picks one option per card, adds notes, and copies the result as JSON. A governance review packet or decision desk.",
-    "lede": "The campaign repaired Class A and Class B debt on its own authority and recorded each decision in the ledger: open Steward debt went from 263 to 165 items, and 13 backlog issues were repaired. The 25 matters below are different: policy reserves them for you. None of them has been executed.",
+    "lede": "The campaign repaired Class A and Class B debt on its own authority and recorded each decision in the ledger: open Steward debt went from 263 to 165 items, and 14 backlog issues were repaired. The 25 matters below are different: policy reserves them for you. None of them has been executed.",
     "gate": "Class C in founder/steward/POLICY.yaml, plus actions no Steward route allows: GitHub writes, workflow edits beyond timeout insertion, registry and trust changes, detector scope, visible site changes.",
     "choiceEffect": "A choice approves only what its card states. The agent records it word for word in founder/reports/steward-ultra-2026-12-13/FOUNDER-CHOICES.md before a later session acts on it.",
     "noChoice": "Nothing happens. The matter stays recorded as deferred Class C debt and Steward keeps reporting it.",

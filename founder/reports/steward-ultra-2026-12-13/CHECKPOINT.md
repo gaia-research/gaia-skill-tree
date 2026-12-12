@@ -53,3 +53,15 @@
 - **Records in this directory:** `decision-ledger.jsonl` (to SU-050), `DEBT.md`, `ISSUE-RECONCILIATION.md`, `founder-decisions.html` and `.json` (25 Class C cards), `FOUNDER-CHOICES.md` (empty until the founder chooses).
 - **Next executable actions:** (1) open the consolidated draft PR; (2) publish the founder page as a private Artifact; (3) final observation on the closing head; (4) delete the remaining scheduled check-ins and stop by 2026-12-13T09:00Z.
 - **Scheduled check-ins still pending:** 2026-12-13T02:40Z, 2026-12-13T07:30Z.
+
+### 2026-12-12T23:35Z (checkpoint 4, closeout state)
+
+- **HEAD before this commit:** `58e1427f` (37 verified repair units and 5 lane items merged).
+- **Pull request:** gaia-research/gaia-skill-tree #2679 (draft, integration to main). CodeQL flagged one new alert in a test helper; repaired by a verified unit and green on `58e1427f`.
+- **Final observation** `run-20261212T225913Z-e0aff557`: 165 open debts (A 1, B 91, C 73), none created since the third observation, no unknown coverage.
+- **Validation:** third consolidated pass on `62174438`: no campaign-introduced regression; all guards pass; six failures and four errors exist on main itself (`DEBT.md` section 6).
+- **Issue backlog:** 77 issues reconciled; 21 already fixed on main; 11 repaired on this branch; cards FD-23 to FD-25.
+- **Founder page:** 25 Class C cards, published privately (see `FOUNDER-CHOICES.md`); no choice recorded, nothing executed.
+- **Lane:** no eligible work left; 32 items escalated on the shared lane await founder rulings.
+- **What a later session should do first:** read `FOUNDER-CHOICES.md` and the Artifact database for choices; record them verbatim before acting; do not reopen escalated lane items without a ruling.
+- **Scheduled check-ins:** deleted at closeout; the PR activity subscription is removed at closeout.

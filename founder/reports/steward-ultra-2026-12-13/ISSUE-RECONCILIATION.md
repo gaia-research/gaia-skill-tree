@@ -1,6 +1,6 @@
 # Issue reconciliation, Steward Ultra 2026-12-13
 
-Every open issue labelled `tech-debt` or `bug` (68, from the complete issue census fetched 2026-12-12T18:10Z) was checked against the integration branch by an investigator. Every "already fixed" and every "repair proposed" claim was then attacked by a second agent (the skeptic). Nothing was closed, labelled or commented on: GitHub writes are founder-reserved.
+Every open issue labelled `tech-debt` or `bug` (68, from the complete issue census fetched 2026-12-12T18:10Z) and nine unlabelled defect reports (77 in all) were checked against the integration branch by an investigator. Every "already fixed" and every "repair proposed" claim was then attacked by a second agent (the skeptic). Nothing was closed, labelled or commented on: GitHub writes are founder-reserved.
 
 Campaign outcome column: `merged` means an independently verified repair is on the integration branch; the issue itself is still open on GitHub.
 
@@ -20,19 +20,26 @@ Campaign outcome column: `merged` means an independently verified repair is on t
 | #1593 | Create maintenance playbooks to wire atomic gaia dev commands | partly-fixed | feature or design | - | - |
 | #1642 | Live star/evidence refreshes don't trigger Trust Magnitude recalibration (silent drift) | already-fixed | already fixed | upheld | close candidate (founder card FD-23) |
 | #1922 | Steward Upgrade - Curation | reproduces | feature or design | - | - |
+| #2042 | docs(en): extend build_html_cache_busting() to cover all docs/en/*.html pages | already-fixed | already fixed | upheld | close candidate (founder card FD-23) |
 | #2050 | Allow issue-backed recovery for gaia push intakes without the original local batch | already-fixed | already fixed | upheld | close candidate (founder card FD-23) |
 | #2052 | Curation pollution controls: canonical context, metric provenance and appraisal scope | already-fixed | already fixed | upheld | close candidate (founder card FD-23) |
 | #2053 | Jev evidence advisory: bounded pre-calibration semantic anomaly coverage | reproduces | feature or design | - | - |
 | #2055 | fix(cli): add rejects case-preserved contributor IDs accepted by ratify (blocks #2044) | already-fixed | already fixed | upheld | close candidate (founder card FD-23) |
 | #2088 | CLI: support canonical multi-packet named intake and human-approved MAP overrides | already-fixed | already fixed | upheld | close candidate (founder card FD-23) |
+| #2120 | Steward: operational sensor activation and coverage evidence for all 30 detectors | partly-fixed | feature or design | - | - |
 | #2138 | Founder-scoped Steward ruling: evaluate 1* exception for addy-osmani/api-and-interface-des | already-fixed | already fixed | upheld | close candidate (founder card FD-23) |
 | #2152 | [P2][CLI] Match GitHub repositories case-insensitively in sync-upstream preflight | already-fixed | already fixed | upheld | close candidate (founder card FD-23) |
+| #2201 | Steward: discover qualifying evidence before treating zero-row trust calibration as demoti | partly-fixed | already fixed | upheld | close candidate (founder card FD-23) |
 | #2262 | November: deferred evidence corrections (ADJ-152, ADJ-179, ADJ-090) | already-fixed | already fixed | upheld | close candidate (founder card FD-23) |
 | #2263 | Audit: suite-component repository TM cap (50 per component, META §2.1a) | already-fixed | already fixed | overturned: C-founder (founder-recorded deferral; leave open) | - |
 | #2265 | Meta report template overflows horizontally at 390px (add_post.py) | partly-fixed | founder-reserved | - | - |
+| #2272 | CLI tech debt surfaced during October 2026 calibration (#2251 C9) | partly-fixed | repair proposed | upheld | - |
 | #2276 | Audit: prune garrytan suite breadth to keep the tree curated (future pass) | cannot-determine | backlog, left | - | - |
 | #2277 | [CLI] No gaia dev verb can correct a frozen record (no restore or thaw) | reproduces | feature or design | - | - |
 | #2278 | [CI] Upstream Watcher fails every scheduled run: open-issue listing 215 vs repository 218  | partly-fixed | backlog, left | - | - |
+| #2279 | [Governance][Yggdrasil IV] Reconcile ratification implementation-status header after v9.0. | reproduces | founder-reserved | - | - |
+| #2280 | [Evidence integrity] Frozen output-skill retains a dead upstream evidence URL: establish h | reproduces | founder-reserved | - | - |
+| #2301 | fix(cli): gaia dev list --generic --json must work without generated registry/gaia.json | already-fixed | already fixed | upheld | close candidate (founder card FD-23) |
 | #2318 | tech-debt(steward): #1981 closed by an agent under a personal token; Upstream Watcher neit | partly-fixed | feature or design | - | - |
 | #2338 | Steward workflows upload hidden .gaia paths that upload-artifact@v4 skips | reproduces | founder-reserved | - | - |
 | #2404 | Steward route: swallowed_exception repair route (allowlist proof + read-only opens) | reproduces | feature or design | - | - |
@@ -60,6 +67,8 @@ Campaign outcome column: `merged` means an independently verified repair is on t
 | #2510 | Flaky: test_trusted_certificate_sends_one_bearer_request_and_ignores_proxy_environment fai | reproduces | repair proposed | upheld | merged (`h2-flaky-tls-2510` 720ae879) |
 | #2512 | [watcher] Implement the repo_envelope writer: one umbrella per upstream repo for sibling s | already-fixed | already fixed | overturned: C-founder / needs-unavailable-access (live acceptance verification and V2 rollout) | - |
 | #2513 | CLI gap: no verb normalizes a URL-valued `origin` in named-skill frontmatter to the requir | reproduces | feature or design | - | - |
+| #2515 | trustMagnitudeInputHash leaves out creator, so a creator edit changes TM but not the hash | reproduces | founder-reserved | - | - |
+| #2516 | [CLI] gaia trust explain crashes: ImportError for load_registry from gaia_cli.registry | already-fixed | already fixed | upheld | merged (`h2-trust-explain-2618`, duplicate of #2618) |
 | #2517 | Arbor retrieval index: expand the 83 missing skill documents (backlog) | reproduces | backlog, left | - | - |
 | #2520 | [badges] Committed docs/badges tree is stale since 2026-10-11; a full regeneration rewrite | already-fixed | already fixed | upheld | close candidate (founder card FD-23) |
 | #2549 | Website TM_CONFIG lacks the npm-downloads and engagement evidence types the engine scores | reproduces | founder-reserved | - | - |
@@ -144,6 +153,12 @@ Campaign outcome column: `merged` means an independently verified repair is on t
 - Status: reproduces. grep for the proposed finding ids (curation_disposition_disagreement, curation_novelty_low) and for evidence-closure gating across src/, scripts/, docs/agents, founder/steward returns nothing; the four assurance sensors and the evidence-closure contract do not exist.
 - Disposition: feature or design. Multi-sensor RFC-scale design (shadow curation, novelty retrieval, outcome feedback, stratified audit, closure gate) with authority/policy implications.
 
+### #2042 docs(en): extend build_html_cache_busting() to cover all docs/en/*.html pages
+- Status: already-fixed. scripts/build_docs.py build_html_cache_busting() now globs docs/en/*.html (en_pages, ~L727) and also discovers any stamped page; comment cites #2042. Landed in merge b103fc64 (2026-12-01, PR #2572). Regression tests tests/steward/test_coverage_regressions.py::test_issue_2042_* and tests/test_build_docs_cache_bust_only.py pass (13 passed).
+- Disposition: already fixed. Fix exactly as the issue proposed (glob instead of hardcoded list) is on the integration branch with passing tests. Closing is a founder GitHub write.
+- Proof: git log -S'never registered and drifted' -- scripts/build_docs.py -> b103fc64; pytest tests/test_build_docs_cache_bust_only.py: pass
+- Skeptic (upheld): build_docs.py globs docs/en/*.html plus stamped-page discovery and stamps the nav-version chip; the issue's whole requested fix is present. Regression tests pass.
+
 ### #2050 Allow issue-backed recovery for gaia push intakes without the original local batch
 - Status: already-fixed. Landed as PR #2095 (closed, merged=true, base dev/issue-resolver-fleet-2026-10-15) and is on the integration line: scripts/intake_recovery.py exists (touched in 6c540705 / #2346), .github/workflows/intake-approval.yml has workflow_dispatch inputs `recovery` and `recovery_rationale` (L25-31), and `pytest tests/test_intake_recovery_2050.py` gives 187 passed on this branch. The issue is still open on GitHub (2 comments: kill criteria KC-1..KC-7 and the implementation report).
 - Disposition: already fixed. Acceptance criteria (explicit maintainer-reviewed recovery route, no mandatory batch upload, receipt that distinguishes reconstruction, gates preserved, regression tests for absent-batch/incomplete/unauthorized/malformed/replay/normal) are implemented and tested. Closing is a founder GitHub write. Caveat: confirm #2095's content reached main; it is present on this integration branch, which descends from main f4526cfb.
@@ -172,6 +187,11 @@ Campaign outcome column: `merged` means an independently verified repair is on t
 - Proof: PYTHONPATH=src python -m pytest tests/test_intake_multi_packet_2088.py -q -> 66 passed; git log -S validateIntakeIdentities -> 6c540705
 - Skeptic (upheld): Verified on the branch: tests/test_intake_multi_packet_2088.py gives 66 passed. pushFromFile has the discovery-packet-manifest loader (packetPaths, manifestDigest). validateIntakeIdentities is called from both validate_intake.py and pushFromFile. ratify.py sets humanOverride=True for a MAP target outside mappingOptions without minting a score. All six KC items from the issue comments map to merged code (commit 6c540705 is an ancestor of the integration branch). Re-prefilling the stale Emil packets is operational work, not a code gap.
 
+### #2120 Steward: operational sensor activation and coverage evidence for all 30 detectors
+- Status: partly-fixed. founder/steward/routine-coverage.json now lists 33 detectors across 19 routines (issue says 30/17/46). Driver inputs exist locally under .gaia/steward/inputs (ci-runs.json, advisories.json, github-*.json, browser-render*.json); src/gaia_cli/steward has fullrun.py, coverageUnknown/notEvaluated/partial_coverage handling, retro. No single machine-readable activation/detection/repair-readiness matrix with real run receipts and freshness validation was found. The issue is an umbrella/operational campaign, not a bounded defect.
+- Disposition: feature or design. Multi-part new reporting surface plus live scheduled-run receipts and ci/advisory input provenance (needs GitHub/infra data); not a deterministic bounded defect. Counts in the issue are also stale.
+- Proof: routine-coverage.json: 33 detectors, 19 routines; no activation-coverage matrix code found
+
 ### #2138 Founder-scoped Steward ruling: evaluate 1* exception for addy-osmani/api-and-interface-design
 - Status: already-fixed. Issue premise (TM 0.00, zero evidence rows) no longer holds. registry/named/addy-osmani/api-and-interface-design.md now has 2 evidence rows added 2026-10-29 (github-stars-own, repo-own; founder ruling FD-7) and timeline TM 177.68 -> 50.0 -> 49.9 (grade C). Level remains 2*, as the no-evidence premise was cured by evidence rather than by a floor exception. No comments on the issue.
 - Disposition: already fixed. The founder-authorized exception was conditional on the skill having no evidence; evidence was added through the CLI, so no 1* exception is needed. Closing is a founder GitHub write; record only.
@@ -183,6 +203,12 @@ Campaign outcome column: `merged` means an independently verified repair is on t
 - Disposition: already fixed. Fix is present with offline regression tests; the issue was left open only pending the main-merge/release gate, which the integration branch now contains. Closing is a founder GitHub write.
 - Proof: Direct call of _pf_source_url_matches_skill with the issue's URLs accepted the case-only difference and rejected a different repo.
 - Skeptic (upheld): _pf_source_url_matches_skill compares via _normalize_repo_for_comparison (lowercase, rejects malformed/dot segments) for --repo, upstream.repo and links.github-derived paths; non-matching repos still call _fail_dev_preflight before writes. The 16 matching case/mismatch/malformed tests in tests/test_dev_upstream_verbs.py pass. All acceptance bullets are met.
+
+### #2201 Steward: discover qualifying evidence before treating zero-row trust calibration as demotion
+- Status: partly-fixed. Requested behavior is implemented: sensors.py emits trust_evidence_gap (not drift/demotion) for zero-row pools (~L1664, L2014); src/gaia_cli/steward/evidencediscovery.py is a bounded read-only discovery workflow (search-log validation, negative-search records, admittedEvidence always empty, ratingChange null). tests/steward/test_trust_evidence_gap.py and test_trust_calibration_regression.py: 71 passed. Remaining per-skill receipt for addy-osmani/browser-testing-with-devtools needs live web searching by a driver, not code.
+- Disposition: already fixed. The code/behavior half (no auto demotion on empty pool, reusable discovery workflow, regression coverage) is on the branch. Any per-skill live discovery receipt is an operational/agent task needing web access, not a code defect.
+- Proof: git log: 6d026a94, c68ba7ee touch evidencediscovery.py; 71 tests pass
+- Skeptic (upheld): Sensor emits trust_evidence_gap with no target level; evidencediscovery.py is a bounded read-only receipt workflow (never admits, ratingChange null); 37 tests pass. The observed skill now carries evidence rows (TM 49.9, grade C, FD-7 ruling), so the per-skill zero-row receipt is moot. Caveat: LEDGER rows 9 and 11 still read 'discovery not built' / 'open', which is stale decision-record text worth noting at close.
 
 ### #2262 November: deferred evidence corrections (ADJ-152, ADJ-179, ADJ-090)
 - Status: already-fixed. ADJ-152: registry/named/ruvnet/ruflo.md evidence now lists repo, github-stars-own, arxiv, social-signal; the vendor-claim benchmark-result row is gone (only the old timeline line remains). ADJ-179: scanned every evidence row in registry/nodes/*/*.json and registry/named/*/*.md, 0 rows lack a type. ADJ-090: registry/nodes/fusion/knowledge-graph-build.json CodexGraph row is type arxiv, class A, and its note now describes CodexGraph (arXiv:2408.03910) correctly.
@@ -200,6 +226,12 @@ Campaign outcome column: `merged` means an independently verified repair is on t
 - Disposition: founder-reserved. The remaining work is regenerating or hand-patching about 19 published docs/meta/reports/*.html pages (a visible public-page change, founder-gated under 'Frontend changes are HUMAN-GATED') and adding a browser-based 390px check that needs Playwright or Chrome in CI (touches .github/ or a new dependency). A founder should decide whether to backfill old reports, patch them by script with the CSS wrapper, or accept legacy pages as frozen.
 - Proof: Chrome headless iframe probe at 390px over docs/meta/reports/*.html: new-template pages OK, 19 legacy pages overflow; grep -L report-table-scroll docs/meta/reports/*.html (26 files)
 
+### #2272 CLI tech debt surfaced during October 2026 calibration (#2251 C9)
+- Status: partly-fixed. Item 2 FIXED: treeManager.save_tree preserves raw unicode (ensure_ascii only if file already has \u escapes; commit 6c540705) and timeline.py routes through save_tree. Item 1 REPRODUCES: src/gaia_cli/commands/dev/calibrate.py ~L461-505 sets skill_data['apexGateStatus']=new_apex wholesale where new_apex comes from passesSuiteApexGate (no By/At keys); apexPromotionPrSignedBy/At live inside apexGateStatus, and registry/named/obra/superpowers.md timeline records the lost annotations. Item 3 REPRODUCES: preflightAddCommand (commands/dev/helpers.py ~L1581) defaults level to '2★' with no evidence; changing that default is a policy choice.
+- Disposition: repair proposed. Item 1 is a bounded code defect in src/ with deterministic repro and a test-only fix (no registry data edit; restoring the lost obra/superpowers By/At values is a separate data matter). Item 2 already fixed; item 3 needs a founder/design choice (default 1★ vs require evidence) and should be carved out and left open.
+- Proof: calibrate.py L461-505 read; obra/superpowers.md timeline L193-209 shows annotations dropped
+- Skeptic (upheld): Reproduces: calibrate.py writes skill_data['apexGateStatus']=new_apex wholesale and passesSuiteApexGate emits no By/At keys; obra/superpowers timeline records the loss; schema allows both keys. Fix is confined to src/ and tests/ with no registry, workflow, policy or frontend change. Existing refresh-apex test fixture has no By/At so stays green. Caveats: restoring the already-lost obra/superpowers values is registry data and outside the repair; carry-forward should not misrepresent a revoked sign-off. Item 3 (default 2 star level) is a policy choice and must stay open.
+
 ### #2276 Audit: prune garrytan suite breadth to keep the tree curated (future pass)
 - Status: cannot-determine. Issue is an explicit future audit, 'nothing changes now'. On the integration tip registry/named/garrytan has 111 files (issue cites 117 on dev/yggdrasil-iv); counts differ by branch so the premise was not re-measured end to end.
 - Disposition: backlog, left. Merge/retire/fold decisions over named skills are curation and ontology changes (gaia dev merge/split, TM/trust governance) needing founder approval; issue itself says not for this pass.
@@ -211,6 +243,22 @@ Campaign outcome column: `merged` means an independently verified repair is on t
 ### #2278 [CI] Upstream Watcher fails every scheduled run: open-issue listing 215 vs repository 218 (refusing)
 - Status: partly-fixed. The named count-mismatch guard is fixed: scripts/upstream_watcher/live.py::_verified_open (L232-270) now confirms a count disagreement with independent typed connection counts bracketing a second identical REST walk, instead of refusing on any difference (code comment cites #2278; landed via 6c540705/#2346); tests/upstream_watcher/test_count_2278.py gives 17 passed. BUT the scheduled workflow is still red: gh api shows the last 8 schedule runs (2026-12-04..12-11, head f4526cfb) all `failure`, and the 2026-12-11 log reads 'Polled suites: 24 total, 14 finding(s) ... Unknown evidence, legacy fanout stopped: same-run umbrella identity conflicts for garrytan/gstack (garrytan/garrytan vs garrytan/gstack); no writes made'. That is a different failure (scripts/upstream_watcher/issuer.py ~L690-705): two skill ids resolve to the same upstream source repo key. Root cause not diagnosed (registry/named/garrytan/*.md; could be data or issuer logic).
 - Disposition: backlog, left. The issue's stated defect (215 vs 218) no longer reproduces, but the watcher stays red for a distinct cause whose fix may be registry data (C-founder) or issuer identity logic; not diagnosed enough to promise a bounded deterministic repair. Recommend the founder close #2278 as fixed-in-part and file a new issue for the garrytan/gstack umbrella identity conflict, which still blocks all upstream:release issue writes.
+
+### #2279 [Governance][Yggdrasil IV] Reconcile ratification implementation-status header after v9.0.0 release
+- Status: reproduces. founder/YGGDRASIL_IV_RATIFICATION_2026-10-25.md line 4 still reads 'Status: Product doctrine ratified; implementation not yet complete.' The issue is explicitly decision-gated (founder chooses header and append-only addendum treatment; P3-P5 gate approvals must not be inferred).
+- Disposition: founder-reserved. Edits a founder ratification/decision record and requires a founder ruling and phase-by-phase approval audit; explicit non-goal to edit without approval. Outside authority floors.
+- Proof: sed -n 4p of the ratification file
+
+### #2280 [Evidence integrity] Frozen output-skill retains a dead upstream evidence URL: establish historical-link handling
+- Status: reproduces. registry/named/leonxlnx/output-skill.md still carries evidence source https://github.com/leonxlnx/taste-skill/blob/main/skills/output-skill/SKILL.md (restored 2026-11-03 under founder waiver) while its own timeline says upstream deleted skills/output-skill in v2.1.1. No known-historical-unavailable state was found in link-health handling. Issue states Decision-gated: do not implement before founder ruling.
+- Disposition: founder-reserved. Needs a founder ruling on frozen/historical evidence policy and a link-health state boundary; any fix touches frozen registry data or new policy behaviour. Issue itself forbids implementing before ruling.
+- Proof: output-skill.md evidence row L82; upstream_deprecated timeline entry L58-65
+
+### #2301 fix(cli): gaia dev list --generic --json must work without generated registry/gaia.json
+- Status: already-fixed. src/gaia_cli/commands/dev/list.py now reads generic skills from registry/nodes/**/*.json first (checkout or bundled nodes dir) and only falls back to gaia.json (merge b103fc64, 2026-12-01). tests/test_dev_list_fresh_checkout.py (3 tests) passes; gaia dev list --generic --json prints populated JSON. Embeddings/Termux items were explicitly separate blockers.
+- Disposition: already fixed. Acceptance criteria met: populated JSON without gaia.json, read-only, regression test exists. Closing is a founder GitHub write.
+- Proof: git log -S'checkout_nodes' -- list.py -> b103fc64; pytest tests/test_dev_list_fresh_checkout.py: 3 passed
+- Skeptic (upheld): Reproduced in a fresh detached worktree with no registry/gaia.json: the command prints 318 populated generic entries as valid JSON and the worktree stays clean. tests/test_dev_list_fresh_checkout.py passes. Embeddings/Termux items were explicitly separate.
 
 ### #2318 tech-debt(steward): #1981 closed by an agent under a personal token; Upstream Watcher neither detects nor self-corrects an out-of-band child closure
 - Status: partly-fixed. Remediation 1 (attributable closures) is in: src/gaia_cli/steward/issuehygiene/closure.py resolveAttribution/attributionProblem and fullrun.py:2602-2626 refuse closure without an attributable receipt. Remediation 2 (read-only audit flagging a gaia-steward-closure marker comment on a closed issue with no matching receipt, as a Class C note) and 3 (watcher dry-run visibility of closed upstream:child without disposition even when registry-present) are absent: grep finds no out-of-band or unreceipted detection; scripts/upstream_watcher/batch.py row_is_unresolved still treats registry-present closed children as resolved (batch.py:255-266), with NOTE_CLOSED_WITHOUT_DISPOSITION only for registry-absent.
@@ -345,6 +393,17 @@ Campaign outcome column: `merged` means an independently verified repair is on t
 - Status: reproduces. src/gaia_cli/commands/dev/named.py::_preflight_no_manual_origin (L27-43) still refuses any --origin, and update-named has no migrate-origin option or string-origin handling (grep finds nothing). docs/en/named-skills.html L847 still says 'no CLI verb does that yet (tracked in issue #2513)'. Not a live data defect: no URL-valued origin exists in registry/named (only false/true values).
 - Disposition: feature or design. The issue itself offers two designs (a new --migrate-origin-url flag versus making --github-link rewrite origin when it is a string). A new mutating verb that rewrites the Origin-attribution key, with timeline logging and a META 4.1 consistency decision, is a design choice and new CLI behaviour. No live instance exists today, so waiting is cheap.
 - Proof: sed -n 27,43p src/gaia_cli/commands/dev/named.py; grep -n 'no CLI verb' docs/en/named-skills.html; grep -rhE '^origin: ' registry/named \| sort \| uniq -c
+
+### #2515 trustMagnitudeInputHash leaves out creator, so a creator edit changes TM but not the hash
+- Status: reproduces. Run now: computeTrustMagnitudeInputHash of a social-signal row with and without creator='X' returns equal hashes (True). trustMagnitude.py L1060-1108 builds row material without creator; creator (L906-911, also creatorId) groups social-signal rows and creatorMultiplier (L644, L1896) scales scores, neither hashed.
+- Disposition: founder-reserved. The code change (src/gaia_cli/trustMagnitude.py, S) is bounded, but it makes stored hashes stale for the ~9 named files carrying creator, so landing green requires a registry data restamp (hash-only churn via calibrate-trust-magnitude), and frozen skills have locked stamps; registry edits and a stamp-contract change are outside the B authority floors. Needs founder approval for the one-time restamp.
+- Proof: python repro: h(a)==h(b) True with creator added
+
+### #2516 [CLI] gaia trust explain crashes: ImportError for load_registry from gaia_cli.registry
+- Status: already-fixed. trust_explain_command (impl.py ~L4461) now uses buildMergedSkillMap(registryPath); no load_registry reference remains in impl.py. Fixed by commit 2a25b24e (issue:#2618). tests/test_trust_explain_cli.py passes.
+- Disposition: already fixed. Import crash gone, smoke test exists and passes. Closing is a founder GitHub write.
+- Proof: git log -S'load_registry' -- src/gaia_cli/impl.py -> 2a25b24e; pytest tests/test_trust_explain_cli.py passed
+- Skeptic (upheld): Ran the issue's exact repro (gaia trust explain leonxlnx/cook) in a fresh worktree: it prints TM 142.65 grade A and the effective pool with no ImportError. tests/test_trust_explain_cli.py passes.
 
 ### #2517 Arbor retrieval index: expand the 83 missing skill documents (backlog)
 - Status: reproduces. docs/graph/arbor/skill-index.json stats: docs 468, expandedDocs 385 (83 without expansions), staleExpansions 1; registry/arbor/retrieval/expansions.json has 386 keys vs 468 named skills. buildArborSkillIndex.py plan could not run in the read-only main checkout (registry/gaia.json is Class P and absent).

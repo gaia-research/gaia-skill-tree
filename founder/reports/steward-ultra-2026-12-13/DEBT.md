@@ -106,7 +106,7 @@ Filing is a GitHub write; the drafts are here and on card FD-21. Each has a repr
 
 ## 5. Issue backlog items the campaign confirmed but did not repair
 
-See `ISSUE-RECONCILIATION.md` for all 68. Not repaired and not otherwise on a card:
+See `ISSUE-RECONCILIATION.md` for all 77. Not repaired and not otherwise on a card:
 
 - **#2453** (CONTRIBUTING and curation skills describe an unwired L4 authorization route): the
   rewrite restates how human approval works; reserved to the founder (FD-24).
@@ -114,6 +114,9 @@ See `ISSUE-RECONCILIATION.md` for all 68. Not repaired and not otherwise on a ca
   design choice; a blanket non-zero exit would break `sync-artifacts.yml` (FD-24).
 - **#2594, schema-text half** (`gaia refresh-stars` named in `meta.json`): policy-identity pinned
   (FD-24). The CLI half is repaired.
+- **#2272, item 1** (`--refresh-apex` drops the apex sign-off annotations): a carry-forward fix is
+  specified, but what a revoked sign-off should keep is a governance call (FD-24). Item 3 (default
+  level of `gaia dev add`) is a policy choice and stays open.
 - Root `CLAUDE.md` wording for **#2583** (names a `gaia dev relink` verb that does not exist) and
   **#2500** (trending rule): founder-owned file (FD-24).
 - **#1230, remainder**: dead type-enum reads remain in `scripts/generateProjections.py`
