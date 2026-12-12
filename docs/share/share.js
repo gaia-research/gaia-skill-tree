@@ -51,12 +51,14 @@
 
   /* ── Helpers ────────────────────────────────────────────── */
 
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+  // Builds one element. className and text are optional; text is always set
+  // through textContent and attributes through setAttribute, so no bundle
+  // value is ever parsed as markup.
+  function makeEl(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
   }
 
   // Parse a stars string like "3★" or "3" into an integer 0-6, or null.
@@ -160,8 +162,9 @@
   /* ── Tree preview renderer ──────────────────────────────── */
 
   // Produce a coloured ASCII tree from skillMeta.
-  // Returns an array of HTML spans (one per line) with colour applied inline
-  // via data-level attributes (CSS handles the colour via --rank-N tokens).
+  // Returns one plain descriptor per line ({ connector, label, seen, level });
+  // renderTree turns each into spans, with colour applied via data-level
+  // attributes (CSS handles the colour via --rank-N tokens).
   function renderTreeLines(skillMeta) {
     var ids = Object.keys(skillMeta);
     if (!ids.length) return [];
@@ -188,19 +191,12 @@
       var connector = isLast ? '└── ' : '├── ';
 
       if (seen[sid]) {
-        lines.push(
-          '<span class="tree-connector">' + escapeHtml(prefix + connector) + '</span>' +
-          '<span class="tree-see-above">' + escapeHtml(label) + ' (see above)</span>'
-        );
+        lines.push({ connector: prefix + connector, label: label + ' (see above)', seen: true, level: null });
         return;
       }
       seen[sid] = true;
 
-      var levelAttr = (starNum !== null) ? ' data-level="' + starNum + '"' : '';
-      lines.push(
-        '<span class="tree-connector">' + escapeHtml(prefix + connector) + '</span>' +
-        '<span class="tree-skill"' + levelAttr + '>' + escapeHtml(label) + '</span>'
-      );
+      lines.push({ connector: prefix + connector, label: label, seen: false, level: starNum });
 
       var children = (m.prereqs || []).filter(function (p) { return skillMeta[p]; }).sort();
       var childPrefix = prefix + (isLast ? '    ' : '│   ');
@@ -239,7 +235,17 @@
     if (heading) heading.textContent = 'Skill Tree — ' + sharer;
 
     var pre = block.querySelector('.share-tree-block__pre');
-    if (pre) pre.innerHTML = treeLines.join('\n');
+    if (pre) {
+      var nodes = [];
+      treeLines.forEach(function (line, i) {
+        if (i) nodes.push(document.createTextNode('\n'));
+        nodes.push(makeEl('span', 'tree-connector', line.connector));
+        var skill = makeEl('span', line.seen ? 'tree-see-above' : 'tree-skill', line.label);
+        if (line.level !== null) skill.setAttribute('data-level', String(line.level));
+        nodes.push(skill);
+      });
+      pre.replaceChildren.apply(pre, nodes);
+    }
 
     block.removeAttribute('hidden');
   }
@@ -254,24 +260,26 @@
     if (!manifest || !manifest.length) {
       // Empty bundle — show illustration block, hide actions.
       if (actionsEl) actionsEl.setAttribute('hidden', '');
-      container.innerHTML = renderStateBlock(
+      container.replaceChildren(renderStateBlock(
         '◇',
         'Nothing to share yet.',
         'This Skill Tree has no installable skills. Once skills are named and pushed to a repository, they appear here.'
-      );
+      ));
       return;
     }
 
     if (countEl) countEl.textContent = manifest.length + ' skill' + (manifest.length !== 1 ? 's' : '');
     if (actionsEl) actionsEl.removeAttribute('hidden');
 
-    var items = manifest.map(function (entry) {
+    var ul = makeEl('ul', 'share-skill-list');
+    ul.setAttribute('aria-label', 'Installable skills');
+
+    manifest.forEach(function (entry) {
       var type = entry.type || 'basic';
       var glyph = TIER_SYMBOL[type] || '○';
       var name = entry.name || entry.id || '(unknown)';
       var levelStr = entry.level || '?';
       var starNum = parseStars(levelStr);
-      var levelAttr = (starNum !== null) ? ' data-level="' + starNum + '"' : '';
       var starsDisplay = (starNum !== null && starNum > 0) ? levelStr : '—';
 
       // Contributor handle: extract from id if it contains "/"
@@ -280,36 +288,41 @@
         contributor = entry.id.split('/')[0];
       }
 
-      var cmd = installCommand(entry);
-      var copyBtn = cmd
-        ? '<button class="btn-copy-install" type="button" ' +
-            'data-cmd="' + escapeHtml(cmd) + '" ' +
-            'aria-label="Copy install command for ' + escapeHtml(name) + '">' +
-            'Copy install' +
-          '</button>'
-        : '';
+      var li = makeEl('li', 'share-skill-row');
 
-      return '<li class="share-skill-row">' +
-        '<span class="share-skill-row__glyph" data-tier="' + escapeHtml(type) + '" aria-hidden="true">' +
-          escapeHtml(glyph) +
-        '</span>' +
-        '<span class="share-skill-row__info">' +
-          '<span class="share-skill-row__name"' + levelAttr + '>' + escapeHtml(name) + '</span>' +
-          (contributor
-            ? '<span class="share-skill-row__contributor" aria-label="Origin Contributor">' + escapeHtml(contributor) + '</span>'
-            : '') +
-        '</span>' +
-        '<span class="share-skill-row__stars" aria-label="Stars">' + escapeHtml(starsDisplay) + '</span>' +
-        copyBtn +
-      '</li>';
+      var glyphEl = makeEl('span', 'share-skill-row__glyph', glyph);
+      glyphEl.setAttribute('data-tier', type);
+      glyphEl.setAttribute('aria-hidden', 'true');
+      li.appendChild(glyphEl);
+
+      var info = makeEl('span', 'share-skill-row__info');
+      var nameEl = makeEl('span', 'share-skill-row__name', name);
+      if (starNum !== null) nameEl.setAttribute('data-level', String(starNum));
+      info.appendChild(nameEl);
+      if (contributor) {
+        var contribEl = makeEl('span', 'share-skill-row__contributor', contributor);
+        contribEl.setAttribute('aria-label', 'Origin Contributor');
+        info.appendChild(contribEl);
+      }
+      li.appendChild(info);
+
+      var starsEl = makeEl('span', 'share-skill-row__stars', starsDisplay);
+      starsEl.setAttribute('aria-label', 'Stars');
+      li.appendChild(starsEl);
+
+      var cmd = installCommand(entry);
+      if (cmd) {
+        var copyBtn = makeEl('button', 'btn-copy-install', 'Copy install');
+        copyBtn.setAttribute('type', 'button');
+        copyBtn.setAttribute('data-cmd', cmd);
+        copyBtn.setAttribute('aria-label', 'Copy install command for ' + name);
+        li.appendChild(copyBtn);
+      }
+
+      ul.appendChild(li);
     });
 
-    var ul = document.createElement('ul');
-    ul.className = 'share-skill-list';
-    ul.setAttribute('aria-label', 'Installable skills');
-    ul.innerHTML = items.join('');
-    container.innerHTML = '';
-    container.appendChild(ul);
+    container.replaceChildren(ul);
 
     // Wire per-row copy buttons.
     ul.querySelectorAll('.btn-copy-install').forEach(function (btn) {
@@ -335,13 +348,16 @@
 
   /* ── State blocks (empty / error / no-param) ─────────────── */
 
+  // Returns the block element; extra is an optional element appended last.
   function renderStateBlock(glyph, title, body, extra) {
-    return '<div class="share-state-block">' +
-      '<div class="share-state-block__glyph" aria-hidden="true">' + escapeHtml(glyph) + '</div>' +
-      '<p class="share-state-block__title">' + escapeHtml(title) + '</p>' +
-      '<p class="share-state-block__body">' + escapeHtml(body) + '</p>' +
-      (extra || '') +
-    '</div>';
+    var block = makeEl('div', 'share-state-block');
+    var glyphEl = makeEl('div', 'share-state-block__glyph', glyph);
+    glyphEl.setAttribute('aria-hidden', 'true');
+    block.appendChild(glyphEl);
+    block.appendChild(makeEl('p', 'share-state-block__title', title));
+    block.appendChild(makeEl('p', 'share-state-block__body', body));
+    if (extra) block.appendChild(extra);
+    return block;
   }
 
   function showError(title, body, urlStr) {
@@ -356,10 +372,8 @@
     if (heroSub) heroSub.setAttribute('hidden', '');
 
     if (container) {
-      var urlBlock = urlStr
-        ? '<p class="share-state-block__url">' + escapeHtml(urlStr) + '</p>'
-        : '';
-      container.innerHTML = renderStateBlock('◇', title, body, urlBlock);
+      var urlBlock = urlStr ? makeEl('p', 'share-state-block__url', urlStr) : null;
+      container.replaceChildren(renderStateBlock('◇', title, body, urlBlock));
     }
   }
 
