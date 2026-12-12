@@ -1,5 +1,5 @@
 {
- "generation": 2435,
+ "generation": 2436,
  "lane": {
   "entries": [
    {
@@ -192059,6 +192059,13 @@
      "debtId": "debt:issue_suite_review:obra-superpowers:dc92428120a70e04",
      "emittedAt": "2026-12-12T18:29:21.896145Z",
      "idempotencyKey": "verify:dispatch-42b13186a8ba1fb856b2:1",
+     "outcome": {
+      "agentId": "claude-subagent:abc82c3322915c338",
+      "effort": "high",
+      "model": "sonnet",
+      "rationale": "Proposal only recommends; diff is one new file under docs/agents/issue-hygiene. Reproduced from census and registry: #2020 open with matching body hash and four legacy componentAdds; children #2021-#2024 closed per REST; capstone obra/superpowers lists 11 suiteComponents without the four adds while 13 named records carry suiteRef obra/superpowers; obra/test-driven-development and obra/writing-skills exist as exact named records (accept-candidate); diagnosing-superpowers is absent and was recorded omitted in docs/agents/upstream-integration-2026-09-23.md (reject-candidate); using-superpowers is recorded as mapped to obra/superpowers (alias, disclosed as the weakest row); the batch-level founder question on suiteRef membership is grounded in reconcile.py L581-596.",
+      "verdict": "accept"
+     },
      "params": {
       "allowedModels": [
        "sonnet",
@@ -192074,7 +192081,8 @@
       ],
       "verifierPromptPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/verify-f67d13b7e721.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-12T18:51:25.133192Z",
+     "status": "done",
      "stepId": "verify:f67d13b7e721:1",
      "type": "agent.verify"
     },
@@ -192137,6 +192145,21 @@
      },
      "status": "pending",
      "stepId": "integrate:9c068ee3fbab:1",
+     "type": "lead.integrate"
+    },
+    {
+     "debtId": "debt:issue_suite_review:obra-superpowers:dc92428120a70e04",
+     "emittedAt": "2026-12-12T18:51:25.133287Z",
+     "idempotencyKey": "integrate:dispatch-42b13186a8ba1fb856b2:1",
+     "params": {
+      "attempt": 1,
+      "base": "integration/steward-ultra-2026-12-13",
+      "branch": "steward/b/issue-suite-review-f67d13b7e721",
+      "debtId": "debt:issue_suite_review:obra-superpowers:dc92428120a70e04",
+      "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T175159Z-a41d87e7/build-f67d13b7e721.diff"
+     },
+     "status": "pending",
+     "stepId": "integrate:f67d13b7e721:1",
      "type": "lead.integrate"
     }
    ],
@@ -192223,6 +192246,18 @@
      "model": "sonnet",
      "role": "verifier",
      "stepId": "verify:9c068ee3fbab:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "claude-subagent:abc82c3322915c338",
+     "at": "2026-12-12T18:51:25.133287Z",
+     "costUsd": null,
+     "debtId": "debt:issue_suite_review:obra-superpowers:dc92428120a70e04",
+     "effort": "high",
+     "model": "sonnet",
+     "role": "verifier",
+     "stepId": "verify:f67d13b7e721:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -193658,11 +193693,11 @@
      "stepId": "verify:9c068ee3fbab:1"
     },
     {
-     "at": "2026-12-12T18:29:21.896145Z",
+     "at": "2026-12-12T18:51:25.133192Z",
      "debtId": "debt:issue_suite_review:obra-superpowers:dc92428120a70e04",
      "idempotencyKey": "verify:dispatch-42b13186a8ba1fb856b2:1",
      "kind": "agent.verify",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "verify:f67d13b7e721:1"
     },
     {
@@ -193688,6 +193723,14 @@
      "kind": "lead.integrate",
      "status": "awaiting",
      "stepId": "integrate:9c068ee3fbab:1"
+    },
+    {
+     "at": "2026-12-12T18:51:25.133287Z",
+     "debtId": "debt:issue_suite_review:obra-superpowers:dc92428120a70e04",
+     "idempotencyKey": "integrate:dispatch-42b13186a8ba1fb856b2:1",
+     "kind": "lead.integrate",
+     "status": "awaiting",
+     "stepId": "integrate:f67d13b7e721:1"
     }
    ],
    "thinkingEfforts": [
@@ -193698,11 +193741,11 @@
    "tokensOut": 0,
    "trigger": "manual",
    "unresolvedWork": [],
-   "updatedAt": "2026-12-12T18:51:18.553028Z"
+   "updatedAt": "2026-12-12T18:51:25.133192Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T18:51:18.560982Z",
+ "updatedAt": "2026-12-12T18:51:25.142171Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
@@ -193803,6 +193846,17 @@
      "stepId": "build:f67d13b7e721:1",
      "tokensIn": null,
      "tokensOut": null
+    },
+    {
+     "agentId": "claude-subagent:abc82c3322915c338",
+     "at": "2026-12-12T18:51:25.133287Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "sonnet",
+     "role": "verifier",
+     "stepId": "verify:f67d13b7e721:1",
+     "tokensIn": null,
+     "tokensOut": null
     }
    ],
    "attempt": 1,
@@ -193834,22 +193888,37 @@
      "from": "queued",
      "reason": "dispatched as dispatch-42b13186a8ba1fb856b2 (attempt 1)",
      "to": "building"
+    },
+    {
+     "at": "2026-12-12T18:51:25.133287Z",
+     "from": "building",
+     "reason": "independent verification by claude-subagent:abc82c3322915c338 (sonnet, effort high)",
+     "to": "verified"
     }
    ],
    "kind": "issue_suite_review",
    "notes": [],
+   "priorVerifications": [
+    {
+     "receipt": "steward-20261212T182152Z-5241a6b64548634b",
+     "stage": "awaiting-verifier",
+     "verdict": "pending",
+     "verifierPromptPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/verify-f67d13b7e721.prompt.md"
+    }
+   ],
    "promptPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/build-f67d13b7e721.prompt.md",
    "pullRequest": null,
    "routine": "issue-hygiene",
    "runId": "run-20261212T175159Z-a41d87e7",
    "source": "issue-hygiene",
-   "state": "building",
-   "updatedAt": "2026-12-12T18:06:41.503734Z",
+   "state": "verified",
+   "updatedAt": "2026-12-12T18:51:25.133287Z",
    "verification": {
-    "receipt": "steward-20261212T182152Z-5241a6b64548634b",
-    "stage": "awaiting-verifier",
-    "verdict": "pending",
-    "verifierPromptPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/verify-f67d13b7e721.prompt.md"
+    "agentId": "claude-subagent:abc82c3322915c338",
+    "rationale": "Proposal only recommends; diff is one new file under docs/agents/issue-hygiene. Reproduced from census and registry: #2020 open with matching body hash and four legacy componentAdds; children #2021-#2024 closed per REST; capstone obra/superpowers lists 11 suiteComponents without the four adds while 13 named records carry suiteRef obra/superpowers; obra/test-driven-development and obra/writing-skills exist as exact named records (accept-candidate); diagnosing-superpowers is absent and was recorded omitted in docs/agents/upstream-integration-2026-09-23.md (reject-candidate); using-superpowers is recorded as mapped to obra/superpowers (alias, disclosed as the weakest row); the batch-level founder question on suiteRef membership is grounded in reconcile.py L581-596.",
+    "recordedAt": "2026-12-12T18:51:25.133287Z",
+    "stage": "judged",
+    "verdict": "accept"
    }
   },
   "debt:issue_suite_review:unbatched:0c31d5e5639bba08": {
