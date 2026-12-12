@@ -1,5 +1,5 @@
 {
- "generation": 2377,
+ "generation": 2378,
  "lane": {
   "entries": [
    {
@@ -7159,14 +7159,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-865d3339911fadec2c43",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-12-12T17:42:30.340054Z",
+      "from": "dispatched",
+      "reason": "verification escalated (mechanical verification (steward-20261212T173514Z-464909c6993336a9))",
+      "to": "escalated"
      }
     ],
-    "lastTransitionAt": "2026-12-12T16:44:12.875812Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-12-12T17:42:30.340054Z",
+    "lastVerdict": "escalate",
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "escalated"
    },
    {
     "attempts": 0,
@@ -7236,7 +7242,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-12T16:39:19.558538Z",
-   "expiresAt": "2026-12-12T18:05:09.112490Z",
+   "expiresAt": "2026-12-12T18:12:30.876876Z",
    "holder": "run-20261212T163919Z-518417a5"
   }
  },
@@ -190205,7 +190211,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T17:35:09.113788Z",
+ "updatedAt": "2026-12-12T17:42:30.886315Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -199514,6 +199520,12 @@
      "from": "queued",
      "reason": "dispatched as dispatch-865d3339911fadec2c43 (attempt 1)",
      "to": "building"
+    },
+    {
+     "at": "2026-12-12T17:42:30.340054Z",
+     "from": "building",
+     "reason": "mechanical verification (steward-20261212T173514Z-464909c6993336a9): patch attribution failed; failing closed on safety gate",
+     "to": "escalated"
     }
    ],
    "kind": "workflow_hygiene",
@@ -199523,9 +199535,16 @@
    "routine": "ci-architecture-steward",
    "runId": "run-20261212T163919Z-518417a5",
    "source": "ci-workflow",
-   "state": "building",
-   "updatedAt": "2026-12-12T16:53:01.305791Z",
-   "verification": null
+   "state": "escalated",
+   "updatedAt": "2026-12-12T17:42:30.340054Z",
+   "verification": {
+    "reasons": [
+     "patch attribution failed; failing closed on safety gate"
+    ],
+    "recordedAt": "2026-12-12T17:42:30.340054Z",
+    "stage": "mechanical",
+    "verdict": "escalate"
+   }
   }
  }
 }
