@@ -1,5 +1,5 @@
 {
- "generation": 2425,
+ "generation": 2426,
  "lane": {
   "entries": [
    {
@@ -7296,7 +7296,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-12T17:51:59.679751Z",
-   "expiresAt": "2026-12-12T18:43:33.837881Z",
+   "expiresAt": "2026-12-12T18:43:38.928307Z",
    "holder": "run-20261212T175159Z-a41d87e7"
   }
  },
@@ -192590,7 +192590,7 @@
     "push": true,
     "routine": null
    },
-   "phase": "class_b",
+   "phase": "verify",
    "phases": {
     "class_a": {
      "issueClosures": {
@@ -192603,43 +192603,9 @@
      "status": "ok"
     },
     "class_b": {
-     "dispatchId": "dispatch-9d778f518ca4e6187782",
-     "dispatched": "debt:workflow_hygiene:github-workflows-validate-yml:8c6baaebf1b3043e",
-     "dispatchedAll": [
-      {
-       "dispatchId": "dispatch-9d778f518ca4e6187782",
-       "dispatched": "debt:workflow_hygiene:github-workflows-validate-yml:8c6baaebf1b3043e",
-       "stepId": "build:946fc8621afc:1"
-      },
-      {
-       "dispatchId": "dispatch-f99405f72853534bd80e",
-       "dispatched": "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a",
-       "stepId": "build:83168b2e8db1:1"
-      },
-      {
-       "dispatchId": "dispatch-9a839b56e70b244f559c",
-       "dispatched": "debt:workflow_hygiene:github-workflows-weekly-content-engine-yml:a90df8685cd99a62",
-       "stepId": "build:e33bbb38fbc4:1"
-      },
-      {
-       "dispatchId": "dispatch-27ae63bc2b2d45f7dd3a",
-       "dispatched": "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52",
-       "stepId": "build:9c068ee3fbab:1"
-      },
-      {
-       "dispatchId": "dispatch-42b13186a8ba1fb856b2",
-       "dispatched": "debt:issue_suite_review:obra-superpowers:dc92428120a70e04",
-       "stepId": "build:f67d13b7e721:1"
-      },
-      {
-       "dispatchId": "dispatch-4d38e276e757a0fb13c4",
-       "dispatched": "debt:issue_suite_review:unbatched:0c31d5e5639bba08",
-       "stepId": "build:091e77259b68:1"
-      }
-     ],
-     "status": "awaiting-build",
-     "stepId": "build:946fc8621afc:1",
-     "stopReason": "3 queued debt(s) are still inside the 3600s cooldown after a rejected attempt"
+     "dispatched": null,
+     "reason": "this run already dispatched 6 (maxDispatchesPerRun 8)",
+     "status": "ok"
     },
     "observe": {
      "authorityCounts": {
@@ -193481,6 +193447,12 @@
      "kind": "agent.build",
      "status": "done",
      "stepId": "build:091e77259b68:1"
+    },
+    {
+     "at": "2026-12-12T18:13:38.366362Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:class_b"
     }
    ],
    "thinkingEfforts": [
@@ -193495,7 +193467,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T18:13:33.839650Z",
+ "updatedAt": "2026-12-12T18:13:38.928547Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
