@@ -1,0 +1,94 @@
+{
+  "action": "verify",
+  "artifact": {
+    "attributionFailed": true,
+    "authorityStillValid": true,
+    "changeSet": {
+      "deletedGuardFiles": [],
+      "diffHash": "e4dba946a4b95b9b0ed8d9e6c150322c7c01f144f82ced9a6ed4afa78611fc1d",
+      "fileCount": 1,
+      "files": [
+        {
+          "added": 1,
+          "deletedFile": false,
+          "path": ".github/workflows/python-package.yml",
+          "removed": 0
+        }
+      ],
+      "guardSignalAdded": 0,
+      "guardSignalRemoved": 0
+    },
+    "debtId": "debt:workflow_hygiene:github-workflows-python-package-yml:a679ed0ef81e803c",
+    "decidedBy": "machine",
+    "dispatchId": "dispatch-e2ddc348dd265b90330b",
+    "findingConfirmed": true,
+    "globalNewDebt": [],
+    "guardsWeakened": false,
+    "newDebt": [],
+    "proof": {
+      "entries": [
+        {
+          "command": "statement",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m gaia_cli.steward.workflowproof fetch --workflow .github/workflows/python-package.yml --job package --out /tmp/gaia-steward-history/dispatch-e2ddc348dd265b90330b/build/package.json",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m gaia_cli.steward.workflowproof history --history /tmp/gaia-steward-history/dispatch-e2ddc348dd265b90330b/build/package.json",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "statement",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "git diff integration/steward-ultra-2026-12-13...HEAD",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "python -c \"import sys, yaml; yaml.safe_load(open(sys.argv[1]))\" .github/workflows/python-package.yml",
+          "contractIndex": 4,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m pytest tests/steward/test_sensors_ci.py",
+          "contractIndex": 5,
+          "exitCode": 0
+        },
+        {
+          "command": "python scripts/check_steward_coverage.py --check",
+          "contractIndex": 5,
+          "exitCode": 0
+        }
+      ],
+      "transcriptHash": "9c101a9d69f7521283f6393e6d279cee3ff615b48b52a44eb8bc875bc1205642"
+    },
+    "proofValid": true,
+    "reasons": [
+      "patch attribution failed; failing closed on safety gate"
+    ],
+    "recompute": [
+      "python -m gaia_cli.steward.workflowproof fetch --workflow .github/workflows/python-package.yml --job package --run-ids 46950174939:1,46951963857:1,46958071329:1,46958112449:1,46966171137:1,46966698991:1,46967411886:1,46975271611:1,46983356787:1,46984547844:1,46985596488:1,46987237108:1,46988759435:1,46989595762:1,46990128336:1,46990215377:1,46994180494:1,46997309978:1,46997477200:1,47109790932:1,47111038421:1,47115377195:1,47120028583:1,47135259349:1,47154451394:1,47162919037:1,47258424336:1,47258449425:1,47259396115:1,47639570900:1,47668550545:1,47670174794:1,47674728101:1,47678275271:1,47678553255:1,47679310336:1,47679532237:1,47691746860:1,47691797921:1,47692190798:1,47692967811:1,47695044736:2,47717772649:2,47843783807:1,47844647543:1,47846485028:1,47889608042:1,47890318812:1,47893199124:1,48084388368:1 --expect-sha256 01c84042f43478290574f60a3a62b6272555449954ff6a6855a7abb6e7a48a5d --out ${TMPDIR:-/tmp}/gaia-steward-history/dispatch-e2ddc348dd265b90330b/verify/package.json",
+      "python -m gaia_cli.steward.workflowproof history --history ${TMPDIR:-/tmp}/gaia-steward-history/dispatch-e2ddc348dd265b90330b/verify/package.json"
+    ],
+    "schemaVersion": "steward-verification-verdict-v1",
+    "scopeValid": true,
+    "unrelatedNewDebt": [],
+    "verdict": "escalate"
+  },
+  "models": [],
+  "repairs": [],
+  "result": {
+    "status": "verdict:escalate"
+  },
+  "runId": "steward-20261212T165722Z-8620ceea219fb86b",
+  "scanReceiptId": "steward-20261212T165722Z-378f6bc9f9162392",
+  "schemaVersion": "steward-routing-receipt-v1"
+}
