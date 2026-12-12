@@ -4456,18 +4456,19 @@ def trust_explain_command(args):
     """Implement `gaia trust explain <skillId>`."""
     from gaia_cli.trustMagnitude import explainTrustMagnitude
     from gaia_cli.fusionScore import explainFusionScore
-    from gaia_cli.registry import load_registry
+    from gaia_cli.registryMaps import buildMergedSkillMap
 
     skillId = args.skillId
-    registry = load_registry()
-    skills = registry.get("skills") or registry.get("nodes") or []
+    # main() already resolves args.registry; resolving again keeps direct
+    # callers (and the bundled-snapshot fallback) on the same path.
+    registryPath = resolve_registry_path(getattr(args, "registry", None))
 
-    # Build maps
-    genericSkillMap = {s["id"]: s for s in skills if s.get("id") and not s.get("genericSkillRef")}
-    namedSkillMap = {s["id"]: s for s in skills if s.get("id") and s.get("genericSkillRef")}
-    # Pre-merge namedSkillMap so suite-component origin IDs resolve in
-    # _gradedOriginCount (named skill IDs miss a generic-only map).
-    mergedMap = {**genericSkillMap, **namedSkillMap}
+    # Merged generic + named map keyed by full id. Pass it whole so
+    # suite-component origin IDs resolve in _gradedOriginCount (named skill
+    # IDs miss a generic-only map).
+    mergedMap = buildMergedSkillMap(registryPath)
+    genericSkillMap = mergedMap
+    namedSkillMap = {k: v for k, v in mergedMap.items() if v.get("genericSkillRef")}
 
     # Try named first, then generic
     skill = namedSkillMap.get(skillId) or genericSkillMap.get(skillId)
