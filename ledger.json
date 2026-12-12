@@ -1,5 +1,5 @@
 {
- "generation": 2465,
+ "generation": 2466,
  "lane": {
   "entries": [
    {
@@ -192,14 +192,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-4d38e276e757a0fb13c4",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-12-12T19:13:02.644175Z",
+      "from": "dispatched",
+      "reason": "accepted by independent verification (integration integrate by steward-ultra orchestrator (lead), campaign steward-ultra-2026-12-13; verified by claude-subagent:a72a36c70350d3c7a)",
+      "to": "closed"
      }
     ],
-    "lastTransitionAt": "2026-12-12T17:56:26.142749Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-12-12T19:13:02.644175Z",
+    "lastVerdict": "accept",
     "priority": 0.324,
     "rule": "issue-suite-review",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "closed"
    },
    {
     "attempts": 0,
@@ -192301,6 +192307,12 @@
      "debtId": "debt:issue_suite_review:unbatched:0c31d5e5639bba08",
      "emittedAt": "2026-12-12T19:04:48.247994Z",
      "idempotencyKey": "integrate:dispatch-4d38e276e757a0fb13c4:1",
+     "outcome": {
+      "base": "integration/steward-ultra-2026-12-13",
+      "by": "steward-ultra orchestrator (lead), campaign steward-ultra-2026-12-13",
+      "decision": "integrate",
+      "mergeCommit": "c183f69d9df92a12983d69ed3c0c22e088f65c5e"
+     },
      "params": {
       "attempt": 1,
       "base": "integration/steward-ultra-2026-12-13",
@@ -192308,7 +192320,8 @@
       "debtId": "debt:issue_suite_review:unbatched:0c31d5e5639bba08",
       "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T175159Z-a41d87e7/build-091e77259b68.diff"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-12T19:13:02.644143Z",
+     "status": "done",
      "stepId": "integrate:091e77259b68:1",
      "type": "lead.integrate"
     }
@@ -192477,6 +192490,13 @@
      "at": "2026-12-12T19:12:56.009177Z",
      "by": "steward-ultra orchestrator (lead), campaign steward-ultra-2026-12-13",
      "debtId": "debt:workflow_hygiene:github-workflows-weekly-content-engine-yml:a90df8685cd99a62",
+     "decision": "integrate",
+     "type": "integrate"
+    },
+    {
+     "at": "2026-12-12T19:13:02.644175Z",
+     "by": "steward-ultra orchestrator (lead), campaign steward-ultra-2026-12-13",
+     "debtId": "debt:issue_suite_review:unbatched:0c31d5e5639bba08",
      "decision": "integrate",
      "type": "integrate"
     }
@@ -195251,11 +195271,11 @@
      "stepId": "verify:091e77259b68:1"
     },
     {
-     "at": "2026-12-12T19:04:48.247994Z",
+     "at": "2026-12-12T19:13:02.644143Z",
      "debtId": "debt:issue_suite_review:unbatched:0c31d5e5639bba08",
      "idempotencyKey": "integrate:dispatch-4d38e276e757a0fb13c4:1",
      "kind": "lead.integrate",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "integrate:091e77259b68:1"
     },
     {
@@ -195291,11 +195311,11 @@
    "tokensOut": 0,
    "trigger": "manual",
    "unresolvedWork": [],
-   "updatedAt": "2026-12-12T19:12:56.009151Z"
+   "updatedAt": "2026-12-12T19:13:02.644143Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T19:12:56.014286Z",
+ "updatedAt": "2026-12-12T19:13:02.648956Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
@@ -195543,6 +195563,12 @@
      "from": "building",
      "reason": "independent verification by claude-subagent:a72a36c70350d3c7a (sonnet, effort high)",
      "to": "verified"
+    },
+    {
+     "at": "2026-12-12T19:13:02.644175Z",
+     "from": "verified",
+     "reason": "integrated by steward-ultra orchestrator (lead), campaign steward-ultra-2026-12-13",
+     "to": "landed"
     }
    ],
    "kind": "issue_suite_review",
@@ -195560,8 +195586,8 @@
    "routine": "issue-hygiene",
    "runId": "run-20261212T175159Z-a41d87e7",
    "source": "issue-hygiene",
-   "state": "verified",
-   "updatedAt": "2026-12-12T19:04:48.247994Z",
+   "state": "landed",
+   "updatedAt": "2026-12-12T19:13:02.644175Z",
    "verification": {
     "agentId": "claude-subagent:a72a36c70350d3c7a",
     "rationale": "The candidate adds exactly one file, docs/agents/issue-hygiene/unbatched-heygen-com-hyperframes-2026-12-12.md, on base 5f6f54ac, inside the allowed path; it proposes one row, #1996, as needs-founder and closes, comments on and accepts nothing. Reproduced from the census and live REST GETs: #1996 open with matching body hash, names closed umbrella #1823, unpinned evidence URL, all checklist boxes unchecked; #1823 closed completed with componentAdds exactly [hyperframes]. Reproduced from the registry: no hyperframes-studio record anywhere under registry or docs/graph; the heygen-com suite lists 17 standalones, none a studio. Founder records HOLD-083 and the 2026-11-24 handoff match the quotes. tests/steward/issuehygiene 1054 passed; check_steward_coverage ok. Minor imprecision, not a rejection ground: check 8 says no merged PR names these issues, but #2556, #2614, #2623 and #2626 mention them without preserving or dispositioning the studio payload. Not checked: upstream fetch (rename question stays open, as the proposal says), the full #1823 comment history.",
