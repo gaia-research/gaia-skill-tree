@@ -1,0 +1,106 @@
+{
+  "action": "verify",
+  "artifact": {
+    "attributionFailed": true,
+    "authorityStillValid": true,
+    "changeSet": {
+      "deletedGuardFiles": [],
+      "diffHash": "cfbfe7d2e1a40e9a1b2ec00855573eb6f0847987c8a6355119892c5afacbf034",
+      "fileCount": 1,
+      "files": [
+        {
+          "added": 2,
+          "deletedFile": false,
+          "path": ".github/workflows/sdk-tests.yml",
+          "removed": 0
+        }
+      ],
+      "guardSignalAdded": 0,
+      "guardSignalRemoved": 0
+    },
+    "debtId": "debt:workflow_hygiene:github-workflows-sdk-tests-yml:978c15bb23bc6ef3",
+    "decidedBy": "machine",
+    "dispatchId": "dispatch-3192370a5a6afddafd5b",
+    "findingConfirmed": true,
+    "globalNewDebt": [],
+    "guardsWeakened": false,
+    "newDebt": [],
+    "proof": {
+      "entries": [
+        {
+          "command": "git show integration/steward-ultra-2026-12-13:.github/workflows/sdk-tests.yml | python -c \"import sys,yaml; j=yaml.safe_load(sys.stdin)['jobs']; assert all('timeout-minutes' not in j[k] for k in ('python','typescript')); print('reproduced: python and typescript have no timeout-minutes')\"",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m gaia_cli.steward.workflowproof fetch --workflow .github/workflows/sdk-tests.yml --job python --out /tmp/gaia-steward-history/dispatch-3192370a5a6afddafd5b/build/python.json",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m gaia_cli.steward.workflowproof fetch --workflow .github/workflows/sdk-tests.yml --job typescript --out /tmp/gaia-steward-history/dispatch-3192370a5a6afddafd5b/build/typescript.json",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m gaia_cli.steward.workflowproof history --history /tmp/gaia-steward-history/dispatch-3192370a5a6afddafd5b/build/python.json",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m gaia_cli.steward.workflowproof history --history /tmp/gaia-steward-history/dispatch-3192370a5a6afddafd5b/build/typescript.json",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "statement",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "git diff integration/steward-ultra-2026-12-13...HEAD",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "python -c \"import sys, yaml; yaml.safe_load(open(sys.argv[1]))\" .github/workflows/sdk-tests.yml",
+          "contractIndex": 4,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m pytest tests/steward/test_sensors_ci.py",
+          "contractIndex": 5,
+          "exitCode": 0
+        },
+        {
+          "command": "python scripts/check_steward_coverage.py --check",
+          "contractIndex": 5,
+          "exitCode": 0
+        }
+      ],
+      "transcriptHash": "bd28dabe55a21457fe5c1d0c57b2706fc04afb5a3ceb362581ad15a8999b475c"
+    },
+    "proofValid": true,
+    "reasons": [
+      "patch attribution failed; failing closed on safety gate"
+    ],
+    "recompute": [
+      "python -m gaia_cli.steward.workflowproof fetch --workflow .github/workflows/sdk-tests.yml --job python --run-ids 28576730685:1,28577047615:1,28577050470:1,28577556870:1,28577736046:1,28759649026:1,28760239109:1,28760240282:1,28760248246:1,28771035128:1,28771374555:1,28771430658:1,28794849820:1,29053505533:1,29240727958:1,29240732176:1,29271885525:1,29273632299:1,29353162324:1,29354309191:1,29359482412:1,29423467698:1,29573040566:1,30255579649:1,30371909548:1,30371996920:1,30391021230:1,30393330966:1,30420941948:1,30421012026:1,30421863007:1,30422782048:1,30428337599:1,30428431857:1,30428434172:1,30428457627:1,30484722535:1,30631194816:1,31101072574:1,31299782092:1,31689658301:1,32341328141:1,32696181571:1,32696186150:1,32696190134:1,33250772618:1,33991051254:1,38864278940:1,42913395645:1,43578237497:1 --expect-sha256 5ebff2228c56d81b6f457e997b6e2d551f1df369ceb899ee5964678a64491322 --out ${TMPDIR:-/tmp}/gaia-steward-history/dispatch-3192370a5a6afddafd5b/verify/python.json",
+      "python -m gaia_cli.steward.workflowproof history --history ${TMPDIR:-/tmp}/gaia-steward-history/dispatch-3192370a5a6afddafd5b/verify/python.json",
+      "python -m gaia_cli.steward.workflowproof fetch --workflow .github/workflows/sdk-tests.yml --job typescript --run-ids 28576730685:1,28577047615:1,28577050470:1,28577556870:1,28577736046:1,28759649026:1,28760239109:1,28760240282:1,28760248246:1,28771035128:1,28771374555:1,28771430658:1,28794849820:1,29053505533:1,29240727958:1,29240732176:1,29271885525:1,29273632299:1,29353162324:1,29354309191:1,29359482412:1,29423467698:1,29573040566:1,30255579649:1,30371909548:1,30371996920:1,30391021230:1,30393330966:1,30420941948:1,30421012026:1,30421863007:1,30422782048:1,30428337599:1,30428431857:1,30428434172:1,30428457627:1,30484722535:1,30631194816:1,31101072574:1,31299782092:1,31689658301:1,32341328141:1,32696181571:1,32696186150:1,32696190134:1,33250772618:1,33991051254:1,38864278940:1,42913395645:1,43578237497:1 --expect-sha256 32eb2e2ae12070b3ed751a6d758c6aeebf6ea19e9b4ce3bc925e188d49504539 --out ${TMPDIR:-/tmp}/gaia-steward-history/dispatch-3192370a5a6afddafd5b/verify/typescript.json",
+      "python -m gaia_cli.steward.workflowproof history --history ${TMPDIR:-/tmp}/gaia-steward-history/dispatch-3192370a5a6afddafd5b/verify/typescript.json"
+    ],
+    "schemaVersion": "steward-verification-verdict-v1",
+    "scopeValid": true,
+    "unrelatedNewDebt": [],
+    "verdict": "escalate"
+  },
+  "models": [],
+  "repairs": [],
+  "result": {
+    "status": "verdict:escalate"
+  },
+  "runId": "steward-20261212T170503Z-094714898bc2be82",
+  "scanReceiptId": "steward-20261212T170503Z-d74f38918c915243",
+  "schemaVersion": "steward-routing-receipt-v1"
+}
