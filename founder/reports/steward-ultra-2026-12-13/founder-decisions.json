@@ -957,8 +957,16 @@
         "integration/steward-ultra-2026-12-13"
       ],
       [
+        "pull request",
+        "gaia-research/gaia-skill-tree #2679 (draft)"
+      ],
+      [
         "ledger",
         "founder/reports/steward-ultra-2026-12-13/decision-ledger.jsonl"
+      ],
+      [
+        "debt record",
+        "founder/reports/steward-ultra-2026-12-13/DEBT.md"
       ]
     ],
     "footer": "The repository is the record; this page is the review surface. The recommendation on each card is the agent's and is labelled as such. Sources for every card are in the campaign decision ledger and DEBT.md on the integration branch."
