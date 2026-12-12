@@ -1,5 +1,5 @@
 {
- "generation": 2480,
+ "generation": 2481,
  "lane": {
   "entries": [
    {
@@ -7332,7 +7332,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-12T21:44:09.973504Z",
-   "expiresAt": "2026-12-12T22:20:48.723303Z",
+   "expiresAt": "2026-12-12T22:20:54.967958Z",
    "holder": "run-20261212T214409Z-cffd756d"
   }
  },
@@ -195351,8 +195351,18 @@
     "push": true,
     "routine": null
    },
-   "phase": "class_a",
+   "phase": "class_b",
    "phases": {
+    "class_a": {
+     "issueClosures": {
+      "deferred": [],
+      "emitted": 0,
+      "reason": "issueHygiene.writesEnabled is false; no closure is emitted",
+      "skipped": []
+     },
+     "landings": [],
+     "status": "ok"
+    },
     "observe": {
      "authorityCounts": {
       "A": 1,
@@ -196081,6 +196091,12 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:triage"
+    },
+    {
+     "at": "2026-12-12T21:50:54.097600Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:class_a"
     }
    ],
    "thinkingEfforts": [],
@@ -196091,7 +196107,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T21:50:48.723621Z",
+ "updatedAt": "2026-12-12T21:50:54.968330Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
