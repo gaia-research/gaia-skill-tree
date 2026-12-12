@@ -572,7 +572,7 @@ class JevClient:
                 "reservedUsd": 0.0,
                 "fallback": None,
             }
-        except (OSError, ValueError, KeyError, TypeError, RecursionError):
+        except (OSError, ValueError, KeyError, TypeError, ArithmeticError, RecursionError):
             return None
 
     def _write_cache(self, cache_key: str, entry: dict) -> None:
@@ -859,7 +859,7 @@ class JevClient:
                         entry["spent_usd"] = round(float(entry["spent_usd"]) + estimated_cost, 6)
                         entry["successes"] = int(entry["successes"]) + 1
                         _atomic_write_json(budget_file, budget_data)
-        except (OSError, ValueError, KeyError, TypeError, RuntimeError, RecursionError) as exc:
+        except (OSError, ValueError, KeyError, TypeError, ArithmeticError, RuntimeError, RecursionError) as exc:
             # The paid call already succeeded; keep the result but make the
             # unrecorded spend observable instead of dropping it silently.
             logger.warning("jev budget ledger update failed after a successful call: %s: %s", type(exc).__name__, exc)

@@ -636,6 +636,36 @@ def test_corrupt_cache_fails_safely_as_miss(tmp_path: Path, sample_question: dic
     assert result["reason"] == "cache_miss"
 
 
+def oversizedCacheEntry(tmp_path: Path, mutate) -> None:
+    cache_file = tmp_path / "cache.json"
+    data = json.loads(cache_file.read_text(encoding="utf-8"))
+    for entry in data.values():
+        mutate(entry)
+    cache_file.write_text(json.dumps(data), encoding="utf-8")
+
+
+@pytest.mark.parametrize("field", ["confidence", "estimatedCostUsd"])
+def test_oversized_integer_cache_entry_is_a_miss(
+    tmp_path: Path, sample_question: dict, sample_response_payload: dict, monkeypatch, field: str
+):
+    """A JSON integer too large for float() must stay a cache miss, not raise OverflowError."""
+    populateCache(tmp_path, "state-overflow", sample_question, sample_response_payload, monkeypatch)
+
+    def mutate(entry: dict) -> None:
+        if field == "confidence":
+            entry["answers"]["routing"]["confidence"] = 10**400
+        else:
+            entry[field] = 10**400
+
+    oversizedCacheEntry(tmp_path, mutate)
+    client = JevClient(tmp_path, cacheOnly=True)
+    cache_key = _compute_cache_key("state-overflow", sample_question)
+    assert client._read_cache(cache_key, sample_question) is None
+    result = client.evaluate("state-overflow", sample_question)
+    assert result["status"] == "fallback"
+    assert result["reason"] == "cache_miss"
+
+
 def populateCache(tmp_path: Path, state, question: dict, payload: dict, monkeypatch) -> dict:
     """Run one live call through a fake transport so the cache holds a real Jev answer."""
     monkeypatch.setenv("TYPESAFE_API_KEY", "test-key-mock")

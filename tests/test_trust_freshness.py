@@ -785,3 +785,11 @@ def test_trust_ledger_null_timeline_is_not_blocking(tmp_path: Path):
     comm, fresh = _review_event_fixture(tmp_path, b"---\nid: example/taste-skill\ntimeline:\n---\n")
     _, blocking, _ = evaluateTrustLedgerFreshness(comm, fresh, repo_root=tmp_path)
     assert not any("explicit review events" in b for b in blocking)
+
+
+def test_trust_ledger_malformed_frontmatter_fails_closed(tmp_path: Path):
+    """Unparseable YAML frontmatter must yield the blocking reason, not an uncaught YAMLError."""
+    comm, fresh = _review_event_fixture(tmp_path, b"---\nid: [unclosed\ntimeline: {bad\n---\nbody\n")
+    is_material, blocking, _ = evaluateTrustLedgerFreshness(comm, fresh, repo_root=tmp_path)
+    assert is_material
+    assert any("could not evaluate explicit review events" in b for b in blocking)

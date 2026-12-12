@@ -49,6 +49,8 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 from gaia_cli.frontmatter import load_yaml_simple, split_frontmatter
 
 # Materiality threshold: routine drift below this threshold is warn-only;
@@ -386,7 +388,7 @@ def evaluateTrustLedgerFreshness(
                                 f"recorded at {ev_ts} (after {generated_at}) requires fresh projection"
                             )
                             break
-                except (OSError, ValueError, AttributeError, TypeError) as exc:
+                except (OSError, ValueError, AttributeError, TypeError, yaml.YAMLError) as exc:
                     # An unreadable or malformed skill file means the review-event
                     # check could not run; fail closed instead of passing silently.
                     blocking.append(
