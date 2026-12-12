@@ -699,6 +699,8 @@ Mutates a named skill:
 
 ### `gaia dev relink <skill-id> --new-url <url>`
 
+**Status: not implemented.** The verb does not exist in the current CLI. For non-frozen records use `gaia dev update-named <id> --github-link <blob-url> --notes "<why>"`; frozen records are refused and have no relink path yet.
+
 Mutates `links.github`, appends a timeline event. Used when link liveness detects an upstream file was renamed/moved and the maintainer wants to point at the new location without opening a full-scale review.
 
 **Not V1 core**, but the watcher will surface cases that need it. Implement alongside the watcher if trivial; defer to V1.1 if not.
