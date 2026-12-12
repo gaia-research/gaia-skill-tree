@@ -1,0 +1,37 @@
+{
+  "bundleId": "eb882792b6ba70e6fd40e7545f6a38824634786e10e9a66bc4f0ed55a73c9bc8",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "cb45ce5d1e7e3cc3e7821f8a93c7ff17533c0b54d1a19b3bd8a48c03cb521268",
+        "size": 397
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "e6cd63cac3b0874415e1d28ca28382baaf55dbfeb6d771b3de28169d23d605a7",
+        "size": 6409
+      }
+    },
+    "debtId": "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a",
+    "dispatchId": "dispatch-f99405f72853534bd80e",
+    "dispatchReceiptId": "steward-20261212T175301Z-2a42f6a3d08c214d",
+    "kind": "build",
+    "noChange": false,
+    "parent": "f616ce75303bdac73d963639a94f6a8e086b960e7f9d1b65a1a1740441835ce1",
+    "scanReceiptId": "steward-20261212T175301Z-386867920a72c166",
+    "sourceCommit": "5f6f54ac7936283441b4a3b0ce59922793d4fb2f",
+    "summary": "verify-evidence.yml: added timeout-minutes 30 to job verify (no successful run in 31 sampled; no-history default, class install-build-test, declared waits 0, longest executed run 149s).",
+    "writer": {
+      "agentId": "claude-subagent:a7cb1c306d37b9280",
+      "effort": "medium",
+      "model": "sonnet",
+      "role": "builder",
+      "runId": "run-20261212T175159Z-a41d87e7"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-12T18:03:18Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}

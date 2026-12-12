@@ -1,0 +1,12 @@
+diff --git a/.github/workflows/verify-evidence.yml b/.github/workflows/verify-evidence.yml
+index 843c97bd..711dcfe8 100644
+--- a/.github/workflows/verify-evidence.yml
++++ b/.github/workflows/verify-evidence.yml
+@@ -9,6 +9,7 @@ jobs:
+   verify:
+     name: Verify Evidence URLs
+     runs-on: ubuntu-latest
++    timeout-minutes: 30
+     permissions:
+       issues: write
+       contents: read

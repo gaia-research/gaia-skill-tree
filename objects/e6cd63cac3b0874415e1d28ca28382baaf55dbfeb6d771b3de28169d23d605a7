@@ -1,0 +1,53 @@
+{
+ "schemaVersion": "steward-proof-transcript-v1",
+ "entries": [
+  {
+   "contractIndex": 1,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "At the integration branch head (5f6f54ac) .github/workflows/verify-evidence.yml job 'verify' had no timeout-minutes (read the file directly; sensor finding missing-timeout, the only finding, not capped). Not a lock file, no gh-aw source, not a reusable-workflow call."
+  },
+  {
+   "contractIndex": 2,
+   "command": "python -m gaia_cli.steward.workflowproof fetch --workflow .github/workflows/verify-evidence.yml --job verify --out /tmp/gaia-steward-history/dispatch-f99405f72853534bd80e/build/verify.json",
+   "exitCode": 0,
+   "output": "workflow: .github/workflows/verify-evidence.yml\njob-key: verify\ndisplay-names: [\"Verify Evidence URLs\"]\nruns: 31 (latest 50 completed); rows: 31; runs without this job: 0\nout: /tmp/gaia-steward-history/dispatch-f99405f72853534bd80e/build/verify.json\nsha256: 5676872038290b092007cf1848b4c9fadf50cc63db1681246ae4978b311f2fcd\nrun-ids: 25308717298:4,25662040269:1,26026193085:1,26394601215:1,26751784518:1,27131441571:1,27544344505:1,27950110674:1,28366452943:1,28783764477:1,29237250160:1,29729065397:1,30254824060:1,30801796792:1,31365392448:1,32002586871:1,32698448964:1,33391695656:1,34116075834:1,34838524179:1,35595641300:1,36423224162:1,37315956697:1,38260873762:1,39247568313:1,40319831353:1,41462660735:1,42639326417:1,43886548579:1,45223967890:1,47886280931:1\n"
+  },
+  {
+   "contractIndex": 2,
+   "command": "python -m gaia_cli.steward.workflowproof no-history --class install-build-test --declared-wait-seconds 0 --history /tmp/gaia-steward-history/dispatch-f99405f72853534bd80e/build/verify.json",
+   "exitCode": 0,
+   "output": "selection: {\"executed\": [{\"conclusion\": \"failure\", \"row\": 0, \"seconds\": 5.0}, {\"conclusion\": \"failure\", \"row\": 1, \"seconds\": 74.0}, {\"conclusion\": \"failure\", \"row\": 2, \"seconds\": 86.0}, {\"conclusion\": \"failure\", \"row\": 3, \"seconds\": 146.0}, {\"conclusion\": \"failure\", \"row\": 4, \"seconds\": 142.0}, {\"conclusion\": \"failure\", \"row\": 5, \"seconds\": 64.0}, {\"conclusion\": \"failure\", \"row\": 6, \"seconds\": 65.0}, {\"conclusion\": \"failure\", \"row\": 7, \"seconds\": 8.0}, {\"conclusion\": \"failure\", \"row\": 8, \"seconds\": 13.0}, {\"conclusion\": \"failure\", \"row\": 9, \"seconds\": 5.0}, {\"conclusion\": \"failure\", \"row\": 10, \"seconds\": 9.0}, {\"conclusion\": \"failure\", \"row\": 11, \"seconds\": 6.0}, {\"conclusion\": \"failure\", \"row\": 12, \"seconds\": 7.0}, {\"conclusion\": \"failure\", \"row\": 13, \"seconds\": 96.0}, {\"conclusion\": \"failure\", \"row\": 14, \"seconds\": 149.0}, {\"conclusion\": \"failure\", \"row\": 15, \"seconds\": 117.0}, {\"conclusion\": \"failure\", \"row\": 16, \"seconds\": 90.0}, {\"conclusion\": \"failure\", \"row\": 17, \"seconds\": 132.0}, {\"conclusion\": \"failure\", \"row\": 18, \"seconds\": 68.0}, {\"conclusion\": \"failure\", \"row\": 19, \"seconds\": 58.0}, {\"conclusion\": \"failure\", \"row\": 20, \"seconds\": 77.0}, {\"conclusion\": \"failure\", \"row\": 21, \"seconds\": 66.0}, {\"conclusion\": \"failure\", \"row\": 22, \"seconds\": 66.0}, {\"conclusion\": \"failure\", \"row\": 23, \"seconds\": 67.0}, {\"conclusion\": \"failure\", \"row\": 24, \"seconds\": 58.0}, {\"conclusion\": \"failure\", \"row\": 25, \"seconds\": 60.0}, {\"conclusion\": \"failure\", \"row\": 26, \"seconds\": 61.0}, {\"conclusion\": \"failure\", \"row\": 27, \"seconds\": 80.0}, {\"conclusion\": \"failure\", \"row\": 28, \"seconds\": 101.0}, {\"conclusion\": \"failure\", \"row\": 29, \"seconds\": 70.0}, {\"conclusion\": \"failure\", \"row\": 30, \"seconds\": 70.0}], \"skipped\": 0, \"successful\": [], \"unusable\": []}\n30\n"
+  },
+  {
+   "contractIndex": 2,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "Job verify: checkout, setup-python, pip install -e .[dev], assemble registry, run scripts/verify_evidence.py (--timeout 20 is a per-request network timeout, not a declared poll/wait), upload artifact, gh issue create. First-party actions only, no human/approval/deploy wait, no gh run watch. History: 31 completed runs, all conclusion failure (5-149 s, max 149 s), zero successful, so the history rule does not apply (history command exited 3: 'no successful run'; not recorded as an entry because it exits non-zero) and the no-history default applies: class install-build-test (base 30), declared waits 0 s, value = ceil5(max(30+0, 1.5x149s=3.7min)) = 30 minutes, within the 60 cap. Sample size 31 executed rows, max 149 s; p95 not computed by the no-history rule."
+  },
+  {
+   "contractIndex": 3,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "Diff confined to .github/workflows/verify-evidence.yml, adds one line '    timeout-minutes: 30' (CRLF, matching the file) directly under runs-on of job verify:\ndiff --git a/.github/workflows/verify-evidence.yml b/.github/workflows/verify-evidence.yml\nindex 843c97bd..711dcfe8 100644\n--- a/.github/workflows/verify-evidence.yml\n+++ b/.github/workflows/verify-evidence.yml\n@@ -9,6 +9,7 @@ jobs:\n   verify:\n     name: Verify Evidence URLs\n     runs-on: ubuntu-latest\n+    timeout-minutes: 30\n     permissions:\n       issues: write\n       contents: read\n"
+  },
+  {
+   "contractIndex": 4,
+   "command": "python -c \"import sys, yaml; yaml.safe_load(open(sys.argv[1]))\" .github/workflows/verify-evidence.yml",
+   "exitCode": 0,
+   "output": "(no output; parsed OK)"
+  },
+  {
+   "contractIndex": 5,
+   "command": "python scripts/check_steward_coverage.py --check",
+   "exitCode": 0,
+   "output": "Steward coverage check: ok\n"
+  },
+  {
+   "contractIndex": 5,
+   "command": "python -m pytest tests/steward/test_sensors_ci.py",
+   "exitCode": 0,
+   "output": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0\nrootdir: /home/user/wt/83168b2e8db1\nconfigfile: pyproject.toml\nplugins: anyio-4.15.1, platformdirs-4.14.10, xdist-3.9.0, timeout-2.4.0\ntimeout: 60.0s\ntimeout method: thread\ntimeout func_only: False\ncollected 46 items\n\ntests/steward/test_sensors_ci.py ....................................... [ 84%]\n.......                                                                  [100%]\n\n============================== 46 passed in 7.66s ==============================\n"
+  }
+ ]
+}
