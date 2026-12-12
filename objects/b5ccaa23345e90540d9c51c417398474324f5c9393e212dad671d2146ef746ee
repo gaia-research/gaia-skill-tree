@@ -1,0 +1,141 @@
+{
+  "action": "verify",
+  "artifact": {
+    "attributionFailed": false,
+    "authorityStillValid": true,
+    "changeSet": {
+      "deletedGuardFiles": [],
+      "diffHash": "b14b5d978904859bfe428770799034d8345d1777fdbcd512bca5eca55d84f3dd",
+      "fileCount": 1,
+      "files": [
+        {
+          "added": 156,
+          "createdFile": true,
+          "deletedFile": false,
+          "path": "docs/agents/issue-hygiene/unbatched-heygen-com-hyperframes-2026-12-12.md",
+          "removed": 0
+        }
+      ],
+      "guardSignalAdded": 0,
+      "guardSignalRemoved": 0
+    },
+    "debtId": "debt:issue_suite_review:unbatched:0c31d5e5639bba08",
+    "decidedBy": "pending-independent-judgment",
+    "dispatchId": "dispatch-4d38e276e757a0fb13c4",
+    "findingConfirmed": true,
+    "globalNewDebt": [],
+    "guardsWeakened": false,
+    "newDebt": [],
+    "proof": {
+      "entries": [
+        {
+          "command": "find registry -iname '*hyperframes-studio*' | wc -l",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "gh api repos/gaia-research/gaia-skill-tree/issues/1996 --jq '{number,title,state,labels:[.labels[].name],updated_at,comments}'",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "grep -c studio registry/support/components.json",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "grep -rl hyperframes-studio registry docs/graph | wc -l",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "grep -rn skills/hyperframes-studio registry --include=*.md --include=*.json | wc -l",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "ls registry/named/heygen-com/hyperframes-studio.md registry/named/*/hyperframes-studio.md 2>&1; true",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "python3 -c componentAdds of #1823 payload",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "python3 -c merged-PR scan of github-prs.json for heygen/hyperframes/1996/1823",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "read census closed umbrella #1823 row (python one-liner)",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "read census row for #1996 from .gaia/steward/inputs/github-issues.json (python one-liner)",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "statement",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "statement",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "git diff --name-only integration/steward-ultra-2026-12-13...HEAD",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "git diff --stat integration/steward-ultra-2026-12-13...HEAD",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "PYTHONPATH=$PWD/src python -m pytest tests/steward/issuehygiene -q -p no:cacheprovider",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "PYTHONPATH=$PWD/src python scripts/check_steward_coverage.py --check",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "statement",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "statement",
+          "contractIndex": 3,
+          "exitCode": 0
+        }
+      ],
+      "transcriptHash": "b142bfcf8e623dbab7df2a564952c2097187a008e7eed43a354e5a1cb2c1f5a6"
+    },
+    "proofValid": true,
+    "reasons": [
+      "no disqualifying fact found mechanically; whether the patch resolves the finding and whether the proof is genuine require independent judgment"
+    ],
+    "schemaVersion": "steward-verification-verdict-v1",
+    "scopeValid": true,
+    "unrelatedNewDebt": [],
+    "verdict": "pending"
+  },
+  "models": [],
+  "repairs": [],
+  "result": {
+    "status": "verdict:pending"
+  },
+  "runId": "steward-20261212T185234Z-36a4caad9f3a7549",
+  "scanReceiptId": "steward-20261212T185234Z-55014c571d4b5baf",
+  "schemaVersion": "steward-routing-receipt-v1"
+}
