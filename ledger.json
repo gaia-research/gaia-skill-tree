@@ -1,5 +1,5 @@
 {
- "generation": 2410,
+ "generation": 2411,
  "lane": {
   "entries": [
    {
@@ -53,7 +53,7 @@
     "state": "closed"
    },
    {
-    "attempts": 0,
+    "attempts": 1,
     "debtId": "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52",
     "firstQueuedAt": "2026-10-30T02:50:15.169447Z",
     "history": [
@@ -62,14 +62,20 @@
       "from": "none",
       "reason": "observed by a sensor",
       "to": "queued"
+     },
+     {
+      "at": "2026-12-12T17:56:26.142749Z",
+      "from": "queued",
+      "reason": "handed out as dispatch-27ae63bc2b2d45f7dd3a",
+      "to": "dispatched"
      }
     ],
-    "lastTransitionAt": "2026-10-30T02:50:15.169447Z",
+    "lastTransitionAt": "2026-12-12T17:56:26.142749Z",
     "lastVerdict": null,
     "priority": 0.324,
     "rule": "issue-suite-review",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "queued"
+    "state": "dispatched"
    },
    {
     "attempts": 0,
@@ -7278,7 +7284,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-12T17:51:59.679751Z",
-   "expiresAt": "2026-12-12T18:26:52.507944Z",
+   "expiresAt": "2026-12-12T18:27:02.550788Z",
    "holder": "run-20261212T175159Z-a41d87e7"
   }
  },
@@ -191861,6 +191867,34 @@
      "status": "pending",
      "stepId": "build:e33bbb38fbc4:1",
      "type": "agent.build"
+    },
+    {
+     "debtId": "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52",
+     "emittedAt": "2026-12-12T17:56:26.142749Z",
+     "idempotencyKey": "dispatch-27ae63bc2b2d45f7dd3a:1",
+     "params": {
+      "allowedModels": [
+       "haiku",
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "base": "integration/steward-ultra-2026-12-13",
+      "branch": "steward/b/issue-suite-review-9c068ee3fbab",
+      "debtId": "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52",
+      "dispatchId": "dispatch-27ae63bc2b2d45f7dd3a",
+      "effortRequired": true,
+      "outputs": {
+       "diffPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/build-9c068ee3fbab.diff",
+       "proofPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/build-9c068ee3fbab.proof.json"
+      },
+      "promptPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/build-9c068ee3fbab.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "build:9c068ee3fbab:1",
+     "type": "agent.build"
     }
    ],
    "actor": "cli",
@@ -192690,6 +192724,14 @@
      "kind": "agent.build",
      "status": "awaiting",
      "stepId": "build:e33bbb38fbc4:1"
+    },
+    {
+     "at": "2026-12-12T17:56:26.142749Z",
+     "debtId": "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52",
+     "idempotencyKey": "dispatch-27ae63bc2b2d45f7dd3a:1",
+     "kind": "agent.build",
+     "status": "awaiting",
+     "stepId": "build:9c068ee3fbab:1"
     }
    ],
    "thinkingEfforts": [],
@@ -192700,8 +192742,42 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T17:56:52.513797Z",
+ "updatedAt": "2026-12-12T17:57:02.556842Z",
  "work": {
+  "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
+   "assignments": [],
+   "attempt": 1,
+   "authority": "B",
+   "baseBranch": "integration/steward-ultra-2026-12-13",
+   "branch": "steward/b/issue-suite-review-9c068ee3fbab",
+   "build": null,
+   "createdAt": "2026-12-12T17:56:26.142749Z",
+   "debtId": "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52",
+   "dispatchId": "dispatch-27ae63bc2b2d45f7dd3a",
+   "dispatchedAt": "2026-12-12T17:56:26.142749Z",
+   "evidence": {
+    "dispatchBundle": "0a1376e5c1a44f486eccc7ffc45ae99f6df84855785f68674ad27e7cf49e67d1",
+    "evidenceCommit": "1e3be6fc56cb47bc8a4c507563c34922eb2b94f5"
+   },
+   "history": [
+    {
+     "at": "2026-12-12T17:56:26.142749Z",
+     "from": "queued",
+     "reason": "dispatched as dispatch-27ae63bc2b2d45f7dd3a (attempt 1)",
+     "to": "building"
+    }
+   ],
+   "kind": "issue_suite_review",
+   "notes": [],
+   "promptPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/build-9c068ee3fbab.prompt.md",
+   "pullRequest": null,
+   "routine": "issue-hygiene",
+   "runId": "run-20261212T175159Z-a41d87e7",
+   "source": "issue-hygiene",
+   "state": "building",
+   "updatedAt": "2026-12-12T17:56:26.142749Z",
+   "verification": null
+  },
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
    "assignments": [],
