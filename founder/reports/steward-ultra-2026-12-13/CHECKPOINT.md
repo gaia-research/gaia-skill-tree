@@ -25,10 +25,20 @@
 ### 2026-12-12T17:55Z (checkpoint 1)
 
 - **HEAD before this commit:** `e85dd017` (16 verified Class B repair units merged).
-- **Steward run 1** `run-20261212T163919Z-518417a5`: terminal (`blocked` at re-observation, stale PR census). Lane batch 1: 8 dispatched, 0 integrated, 5 escalated by the machine (lead-side input causes, SU-024 and SU-034), 3 no-change claims rejected by independent verifiers (cooldown until about 18:45Z).
+- **Steward run 1** `run-20261212T163919Z-518417a5`: terminal (`blocked` at re-observation, stale PR census). Lane batch 1: 8 dispatched, 0 integrated, 5 escalated by the machine (lead-side input causes, SU-024 and SU-033), 3 no-change claims rejected by independent verifiers (cooldown until about 18:45Z).
 - **Open debt:** 263 at first observation (A 1, B 189, C 73); Class B 105 at re-observation after the merges.
 - **Active work:** code-duplication units (workflow `steward-ultra-heaven`, 4 units); full test suite on the merged head in `/home/user/wt/validate`.
 - **Next executable actions:** (1) cycle 2 `gaia steward full run` with fresh censuses (lane: validate, verify-evidence, weekly-content-engine timeouts; three issue-suite reviews); (2) sink rework units per the Opus adjudication (SU-031); (3) open the consolidated draft PR after the lane verify window; (4) founder decision artifact.
 - **Deferred Class C so far:** see decision ledger entries with disposition `deferred-class-c` or `escalated-class-c`.
 - **Agent ownership:** lead = orchestrator session; builders and verifiers are per-unit subagents listed in the ledger.
 
+
+### 2026-12-12T21:45Z (checkpoint 2)
+
+- **HEAD before this commit:** `0bdad397` (29 verified Class B repairs merged: 24 units and 5 lane items).
+- **Steward run 2** `run-20261212T175159Z-a41d87e7`: completed. Lane batch 2: 6 dispatched, 5 integrated (validate.yml and weekly-content-engine.yml timeouts; three issue-suite review proposals), 1 mechanically rejected (verify-evidence.yml: CRLF file, byte gate refuses the inserted line; back in the lane with one attempt left).
+- **Lead procedure fixes:** dependency advisories only from a clean virtualenv (SU-024); refresh censuses once immediately before a resume and never during one, because a census fetched after a scan began is rejected as future-dated (SU-044).
+- **Execution limit:** the session was paused by the account usage limit from about 19:15Z to 21:20Z (SU-046).
+- **Active work:** consolidated validation of the merged head; second discovery pass over 68 open tech-debt and bug issues finished (SU-042), repair units being dispatched; cycle 3 lane run pending (three no-change retries and verify-evidence.yml, all expected to escalate).
+- **Next executable actions:** (1) open the consolidated draft PR; (2) publish the founder decision page (22 cards drafted); (3) repair units from the issue reconciliation; (4) cycle 3; (5) closeout by 2026-12-13T09:00Z.
+- **Scheduled check-ins still pending:** 2026-12-13T02:40Z, 2026-12-13T07:30Z.
