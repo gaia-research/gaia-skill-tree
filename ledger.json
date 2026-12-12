@@ -1,5 +1,5 @@
 {
- "generation": 2490,
+ "generation": 2491,
  "lane": {
   "entries": [
    {
@@ -195397,6 +195397,13 @@
      "debtId": "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5",
      "emittedAt": "2026-12-12T21:51:17.875896Z",
      "idempotencyKey": "dispatch-a451d3ac4bc6eaa66187:2",
+     "outcome": {
+      "agentId": "claude-subagent:a50d02fcc11a70120",
+      "effort": "high",
+      "model": "haiku",
+      "noChange": true,
+      "summary": "upstream-close-children.yml (attempt 2): no change; builder verdict escalate. Stop condition 4: `workflowproof fetch` refused both jobs (exit 2): job 'close-children' shares display name 'Handle upstream child/umbrella close events' with job 'legacy-close-children'; rows cannot be attributed. The finding reproduces (neither job has timeout-minutes). No history was hand-assembled and no job was renamed (outside the envelope)."
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -195417,7 +195424,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20261212T214409Z-cffd756d/build-be518b3d2792.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-12T22:06:59.650858Z",
+     "status": "done",
      "stepId": "build:be518b3d2792:2",
      "type": "agent.build"
     },
@@ -195489,6 +195497,18 @@
      "model": "haiku",
      "role": "builder",
      "stepId": "build:769ff74e94a0:2",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "claude-subagent:a50d02fcc11a70120",
+     "at": "2026-12-12T22:06:59.650887Z",
+     "costUsd": null,
+     "debtId": "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5",
+     "effort": "high",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:be518b3d2792:2",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -196773,11 +196793,11 @@
      "stepId": "build:769ff74e94a0:2"
     },
     {
-     "at": "2026-12-12T21:51:17.875896Z",
+     "at": "2026-12-12T22:06:59.650858Z",
      "debtId": "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5",
      "idempotencyKey": "dispatch-a451d3ac4bc6eaa66187:2",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:be518b3d2792:2"
     },
     {
@@ -196804,11 +196824,11 @@
    "tokensOut": 0,
    "trigger": "manual",
    "unresolvedWork": [],
-   "updatedAt": "2026-12-12T22:06:46.213238Z"
+   "updatedAt": "2026-12-12T22:06:59.650858Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T22:06:46.216158Z",
+ "updatedAt": "2026-12-12T22:06:59.653211Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
@@ -206324,20 +206344,41 @@
      "stepId": "verify:be518b3d2792:1",
      "tokensIn": null,
      "tokensOut": null
+    },
+    {
+     "agentId": "claude-subagent:a50d02fcc11a70120",
+     "at": "2026-12-12T22:06:59.650887Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:be518b3d2792:2",
+     "tokensIn": null,
+     "tokensOut": null
     }
    ],
    "attempt": 2,
    "authority": "B",
    "baseBranch": "integration/steward-ultra-2026-12-13",
    "branch": "steward/b/workflow-hygiene-be518b3d2792",
-   "build": null,
+   "build": {
+    "agentId": "claude-subagent:a50d02fcc11a70120",
+    "attempt": 2,
+    "diffPath": null,
+    "dispatchId": "dispatch-a451d3ac4bc6eaa66187",
+    "noChange": true,
+    "proofPath": null,
+    "recordedAt": "2026-12-12T22:06:59.650887Z",
+    "summary": "upstream-close-children.yml (attempt 2): no change; builder verdict escalate. Stop condition 4: `workflowproof fetch` refused both jobs (exit 2): job 'close-children' shares display name 'Handle upstream child/umbrella close events' with job 'legacy-close-children'; rows cannot be attributed. The finding reproduces (neither job has timeout-minutes). No history was hand-assembled and no job was renamed (outside the envelope)."
+   },
    "createdAt": "2026-12-12T16:44:12.875812Z",
    "debtId": "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5",
    "dispatchId": "dispatch-a451d3ac4bc6eaa66187",
    "dispatchedAt": "2026-12-12T21:51:17.875896Z",
    "evidence": {
+    "buildBundle": "a669a76263fc8a9dd821d9043606a07359170be03fda62f87b435f0fb8368f87",
     "dispatchBundle": "7b10fa45bb562f14d1d607e7fb9bf8c543c7e0e3f6527869c11eb006a1b5d726",
-    "evidenceCommit": "f82afbec3a45e3e81451c66ed52a45e60b990ac2"
+    "evidenceCommit": "d0abae851259c1d6006c10f234ee93d50b6dfa2f"
    },
    "history": [
     {
@@ -206375,7 +206416,7 @@
    "runId": "run-20261212T214409Z-cffd756d",
    "source": "ci-workflow",
    "state": "building",
-   "updatedAt": "2026-12-12T21:51:17.875896Z",
+   "updatedAt": "2026-12-12T22:06:59.650887Z",
    "verification": null
   },
   "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac": {
