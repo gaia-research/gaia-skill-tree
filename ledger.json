@@ -1,5 +1,5 @@
 {
- "generation": 2487,
+ "generation": 2488,
  "lane": {
   "entries": [
    {
@@ -7374,7 +7374,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-12T21:44:09.973504Z",
-   "expiresAt": "2026-12-12T22:30:50.012088Z",
+   "expiresAt": "2026-12-12T22:30:56.660042Z",
    "holder": "run-20261212T214409Z-cffd756d"
   }
  },
@@ -195518,6 +195518,35 @@
      "landings": [],
      "status": "ok"
     },
+    "class_b": {
+     "dispatchId": "dispatch-aa413202fe2902f67131",
+     "dispatched": "debt:workflow_hygiene:github-workflows-upstream-approve-yml:98a1885bb302ca66",
+     "dispatchedAll": [
+      {
+       "dispatchId": "dispatch-aa413202fe2902f67131",
+       "dispatched": "debt:workflow_hygiene:github-workflows-upstream-approve-yml:98a1885bb302ca66",
+       "stepId": "build:769ff74e94a0:2"
+      },
+      {
+       "dispatchId": "dispatch-a451d3ac4bc6eaa66187",
+       "dispatched": "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5",
+       "stepId": "build:be518b3d2792:2"
+      },
+      {
+       "dispatchId": "dispatch-a964bb5a33a2dcfe25da",
+       "dispatched": "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac",
+       "stepId": "build:f5a66b5041fb:2"
+      },
+      {
+       "dispatchId": "dispatch-f99405f72853534bd80e",
+       "dispatched": "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a",
+       "stepId": "build:83168b2e8db1:2"
+      }
+     ],
+     "status": "awaiting-build",
+     "stepId": "build:769ff74e94a0:2",
+     "stopReason": "no queued Class B debt"
+    },
     "observe": {
      "authorityCounts": {
       "A": 1,
@@ -196294,7 +196323,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T22:00:50.024599Z",
+ "updatedAt": "2026-12-12T22:00:56.660453Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
