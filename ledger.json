@@ -1,5 +1,5 @@
 {
- "generation": 2397,
+ "generation": 2398,
  "lane": {
   "entries": [
    {
@@ -7260,7 +7260,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-12T17:51:59.679751Z",
-   "expiresAt": "2026-12-12T18:22:13.229787Z",
+   "expiresAt": "2026-12-12T18:22:18.354701Z",
    "holder": "run-20261212T175159Z-a41d87e7"
   }
  },
@@ -191830,7 +191830,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T17:52:13.229943Z",
+ "updatedAt": "2026-12-12T17:52:18.354868Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
