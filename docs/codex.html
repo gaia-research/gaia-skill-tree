@@ -475,7 +475,7 @@
     </p>
     <div class="process-actions">
       <a class="btn btn-primary" href="index.html#paths">Push a skill</a>
-      <a class="btn btn-ghost" href="https://github.com/gaia-research/gaia-skill-tree/issues" target="_blank">Open Issues</a>
+      <a class="btn btn-ghost" href="https://github.com/gaia-research/gaia-skill-tree/issues" target="_blank" rel="noopener noreferrer">Open Issues</a>
     </div>
   </section>
 
@@ -768,7 +768,7 @@
 
       card.style.opacity = 0;
       setTimeout(() => {
-        card.innerHTML = `
+        card.replaceChildren(parseFragment(card, `
           <div class="details-header">
             <div class="details-title-group">
               <h3 style="color: ${step.color}">${step.num}: ${step.title}</h3>
@@ -803,9 +803,16 @@
               </div>
             </div>
           </div>
-        `;
+        `));
         card.style.opacity = 1;
       }, 150);
+    }
+
+    // Parse the authored step markup (constants from the steps array above) into a fragment.
+    function parseFragment(context, markup) {
+      const range = document.createRange();
+      range.selectNodeContents(context);
+      return range.createContextualFragment(markup);
     }
 
     function escapeHtml(text) {
@@ -1103,7 +1110,7 @@
     <p class="branch-bypass-note">
       To bypass CI scope enforcement in an emergency, add label <code>skip-scope-check</code> to the PR.
     </p>
-    <a class="btn btn-ghost branch-contributing-btn" href="https://github.com/gaia-research/gaia-skill-tree/blob/main/CONTRIBUTING.md" target="_blank">Read Contributing</a>
+    <a class="btn btn-ghost branch-contributing-btn" href="https://github.com/gaia-research/gaia-skill-tree/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Read Contributing</a>
   </section>
 </main>
 
