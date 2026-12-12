@@ -1,0 +1,113 @@
+{
+ "schemaVersion": "steward-proof-transcript-v1",
+ "entries": [
+  {
+   "contractIndex": 1,
+   "command": "python3 - <<'PY'\nimport json, hashlib\nd = json.load(open('/home/user/gaia-skill-tree/.gaia/steward/inputs/github-issues.json'))\nrow = next(i for i in d['issues'] if i['number'] == 2020)\nprint(row['title'], row['state'], row['labels'], row['updatedAt'])\nprint(row['bodySha256'], hashlib.sha256(row['body'].encode()).hexdigest())\nprint([i['number'] for i in d['issues'] if i['number'] in (2021,2022,2023,2024)], [i['number'] for i in d['recentlyClosed'] if i['number'] in (2021,2022,2023,2024)])\nPY",
+   "exitCode": 0,
+   "output": "[upstream] obra/superpowers \u2192 v7.0.1 open ['needs-triage', 'upstream:release'] 2026-10-22T10:48:36Z\n2a722ac6c484eafdd797b78415bd27362d34ee44c30db91ec522003ed8212ace 2a722ac6c484eafdd797b78415bd27362d34ee44c30db91ec522003ed8212ace\n[] []\n"
+  },
+  {
+   "contractIndex": 1,
+   "command": "gh api repos/gaia-research/gaia-skill-tree/issues/2020/comments --jq '.[].body'",
+   "exitCode": 0,
+   "output": "Child intakes: #2021, #2022, #2023, #2024\nUpdated umbrella for new upstream release: **`v7.0.0`** (previously `v6.4.2`). Payload, component diff, and link-liveness refreshed.\nChild intakes: #2021, #2022, #2023, #2024\nUpdated umbrella for new upstream release: **`v7.0.1`** (previously `v7.0.0`). Payload, component diff, and link-liveness refreshed.\nChild intakes: #2021, #2022, #2023, #2024\n"
+  },
+  {
+   "contractIndex": 1,
+   "command": "gh api repos/gaia-research/gaia-skill-tree/issues/2021 --jq '{number,title,state,state_reason,labels:[.labels[].name],closed_at}'",
+   "exitCode": 0,
+   "output": "{\"closed_at\":\"2026-11-02T22:16:55Z\",\"labels\":[\"needs-triage\",\"intake\",\"upstream:child\"],\"number\":2021,\"state\":\"closed\",\"state_reason\":\"completed\",\"title\":\"[intake] obra/diagnosing-superpowers\"}\n"
+  },
+  {
+   "contractIndex": 1,
+   "command": "gh api repos/gaia-research/gaia-skill-tree/issues/2022 --jq '{number,title,state,state_reason,labels:[.labels[].name],closed_at}'",
+   "exitCode": 0,
+   "output": "{\"closed_at\":\"2026-10-27T21:47:34Z\",\"labels\":[\"needs-triage\",\"intake\",\"upstream:child\"],\"number\":2022,\"state\":\"closed\",\"state_reason\":\"completed\",\"title\":\"[intake] obra/test-driven-development\"}\n"
+  },
+  {
+   "contractIndex": 1,
+   "command": "gh api repos/gaia-research/gaia-skill-tree/issues/2023 --jq '{number,title,state,state_reason,labels:[.labels[].name],closed_at}'",
+   "exitCode": 0,
+   "output": "{\"closed_at\":\"2026-11-02T22:16:58Z\",\"labels\":[\"needs-triage\",\"intake\",\"upstream:child\"],\"number\":2023,\"state\":\"closed\",\"state_reason\":\"completed\",\"title\":\"[intake] obra/using-superpowers\"}\n"
+  },
+  {
+   "contractIndex": 1,
+   "command": "gh api repos/gaia-research/gaia-skill-tree/issues/2024 --jq '{number,title,state,state_reason,labels:[.labels[].name],closed_at}'",
+   "exitCode": 0,
+   "output": "{\"closed_at\":\"2026-10-27T21:47:30Z\",\"labels\":[\"needs-triage\",\"intake\",\"upstream:child\"],\"number\":2024,\"state\":\"closed\",\"state_reason\":\"completed\",\"title\":\"[intake] obra/writing-skills\"}\n"
+  },
+  {
+   "contractIndex": 1,
+   "command": "ls registry/named/obra/ | grep -E 'diagnosing-superpowers|using-superpowers|test-driven-development|writing-skills'",
+   "exitCode": 0,
+   "output": "test-driven-development.md\nwriting-skills.md\n"
+  },
+  {
+   "contractIndex": 1,
+   "command": "! grep -rIl -e diagnosing-superpowers registry/named registry/nodes registry/support; echo 'diagnosing-superpowers: no match in named/nodes/support'",
+   "exitCode": 0,
+   "output": "diagnosing-superpowers: no match in named/nodes/support\n"
+  },
+  {
+   "contractIndex": 1,
+   "command": "grep -rIl -e using-superpowers registry/named registry/nodes registry/support",
+   "exitCode": 0,
+   "output": "registry/named/obra/superpowers.md\n"
+  },
+  {
+   "contractIndex": 1,
+   "command": "sed -n '/^suiteComponents:/,/^evidence:/p' registry/named/obra/superpowers.md; grep -n -A7 '^upstream:' registry/named/obra/superpowers.md",
+   "exitCode": 0,
+   "output": "suiteComponents:\n- obra/brainstorming\n- obra/dispatching-parallel-agents\n- obra/executing-plans\n- obra/finishing-a-development-branch\n- obra/receiving-code-review\n- obra/requesting-code-review\n- obra/subagent-driven-development\n- obra/systematic-debugging\n- obra/using-git-worktrees\n- obra/verification-before-completion\n- obra/writing-plans\nevidence:\n224:upstream:\n225-  mode: components\n226-  releasedAt: '2026-10-21T21:05:11Z'\n227-  repo: obra/superpowers\n228-  sourceUrl: https://github.com/obra/superpowers/releases/tag/v7.0.1\n229-  syncedAt: '2026-10-27T21:38:54Z'\n230-  version: v7.0.1\n231----\n"
+  },
+  {
+   "contractIndex": 1,
+   "command": "grep -ln 'suiteRef: obra/superpowers' registry/named/obra/*.md | wc -l; grep -n '^id:\\|^status:\\|^level:\\|^genericSkillRef:\\|^suiteRef:\\|^  github:' registry/named/obra/test-driven-development.md registry/named/obra/writing-skills.md",
+   "exitCode": 0,
+   "output": "13\nregistry/named/obra/test-driven-development.md:2:id: obra/test-driven-development\nregistry/named/obra/test-driven-development.md:6:genericSkillRef: test-driven-development\nregistry/named/obra/test-driven-development.md:7:status: named\nregistry/named/obra/test-driven-development.md:8:level: 3\u2605\nregistry/named/obra/test-driven-development.md:15:  github: https://github.com/obra/superpowers/blob/v6.4.1/skills/test-driven-development/SKILL.md\nregistry/named/obra/test-driven-development.md:87:suiteRef: obra/superpowers\nregistry/named/obra/writing-skills.md:2:id: obra/writing-skills\nregistry/named/obra/writing-skills.md:6:genericSkillRef: skill-authoring\nregistry/named/obra/writing-skills.md:7:status: named\nregistry/named/obra/writing-skills.md:8:level: 2\u2605\nregistry/named/obra/writing-skills.md:15:  github: https://github.com/obra/superpowers/blob/v6.4.1/skills/writing-skills/SKILL.md\nregistry/named/obra/writing-skills.md:83:suiteRef: obra/superpowers\n"
+  },
+  {
+   "contractIndex": 1,
+   "command": "sha256sum registry/named/obra/superpowers.md registry/named/obra/test-driven-development.md registry/named/obra/writing-skills.md; ls registry/nodes/basic/test-driven-development.json registry/nodes/fusion/skill-authoring.json",
+   "exitCode": 0,
+   "output": "ecdb1a02335fb3c179e56a50fe19a29b970660f7aa660210efa99a86141344d4  registry/named/obra/superpowers.md\n11387aa5ebc27abceeb52895a705142f55f754ccf45b2af1eb0fdd8d002ba3d9  registry/named/obra/test-driven-development.md\nfa0d589e4d35f91a9379f909a575798de45f3e861d0281c814bf9016af690e0b  registry/named/obra/writing-skills.md\nregistry/nodes/basic/test-driven-development.json\nregistry/nodes/fusion/skill-authoring.json\n"
+  },
+  {
+   "contractIndex": 1,
+   "command": "grep -n '#1571\\|#1572\\|#1573\\|#1910' docs/agents/upstream-integration-2026-09-23.md | cut -c1-700",
+   "exitCode": 0,
+   "output": "160:- [ ] #1571 `obra/test-driven-development`\n161:- [ ] #1572 `obra/using-superpowers`\n162:- [ ] #1573 `obra/writing-skills`\n163:- [ ] #1910 `obra/diagnosing-superpowers`\n405:| [#1571](https://github.com/gaia-research/gaia-skill-tree/issues/1571) | [`obra/test-driven-development`](https://github.com/obra/superpowers/blob/v6.4.1/skills/test-driven-development/SKILL.md) | accepted | test-driven-development | 2 | no | Obra red-green-refactor implementation with explicit failure-first checks; existing generic and Addy/Matt variants. |\n406:| [#1572](https://github.com/gaia-research/gaia-skill-tree/issues/1572) | [`obra/using-superpowers`](https://github.com/obra/superpowers/blob/v6.4.1/skills/using-superpowers/SKILL.md) | mapped | obra/superpowers; superpowers | \u2014 | no | Bootstrap skill router belongs to existing Superpowers suite, not a new named capability. |\n407:| [#1573](https://github.com/gaia-research/gaia-skill-tree/issues/1573) | [`obra/writing-skills`](https://github.com/obra/superpowers/blob/v6.4.1/skills/writing-skills/SKILL.md) | accepted | skill-authoring | 2 | no | TDD-based skill writing and verification method; distinct from generic authoring variants. |\n408:| [#1910](https://github.com/gaia-research/gaia-skill-tree/issues/1910) | [`obra/diagnosing-superpowers`](https://github.com/obra/superpowers/blob/v6.4.1/skills/diagnosing-superpowers/SKILL.md) | omitted | \u2014 | \u2014 | no | Lane 02B changed accepted \u2192 omitted: this gathers path:line session evidence for Superpowers maintainers, explicitly refuses to diagnose/fix, and depends on its proprietary transcript templates; not a standalone general debugger or benchmark implementation. |\n494:**Against Lane 02's original proposals**, 8 of the 31 escalated dispositions changed: #1910, #1846, #1848, #1852, #1871, #1892, #1896, #1904. Lane 02B had provisionally changed 12 before maintainer rulings reversed seven of those; this table and the 8-row count are the final decision record. **No non-escalated row changed.** For the 38 accepted: 12 default to `addy-osmani/agent-skills`, 2 to `obra/superpowers`, 1 to `heygen-com/hyperframes`, 22 to `garrytan/gbrain`, and 1 (`garrytan/skill-autobench`) is standalone. These are placement decisions; no manifest or fusion edge was changed by this matrix update.\n"
+  },
+  {
+   "contractIndex": 1,
+   "command": "sed -n 590,598p src/gaia_cli/steward/issuehygiene/reconcile.py; grep -n 'notProven\\[:3\\]' src/gaia_cli/steward/issuehygiene/sensor.py",
+   "exitCode": 0,
+   "output": "                    slug = rawSlug.strip()\n                    if \"/\" in slug:\n                        ok = slug in suiteIds\n                    else:\n                        ok = bool(contributor) and f\"{contributor}/{slug}\" in suiteIds\n                    if not ok:\n                        failures.append(f\"legacy-component-add-unresolved:{slug}\")\n\n    if not failures:\n233:        \"notProven\": [_text(reason, 120) for reason in notProven[:3] if isinstance(reason, str)],\n"
+  },
+  {
+   "contractIndex": 1,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "`gh issue view <number> --json ...` is refused in this environment (HTTP 403, GraphQL not available), so the equivalent read-only REST call `gh api repos/gaia-research/gaia-skill-tree/issues/<number>` was used for #2021-#2024 and the umbrella comments (child intakes are closed and absent from the census file). No issue was closed, commented on, labelled or edited; only GET requests were made."
+  },
+  {
+   "contractIndex": 2,
+   "command": "git diff --stat integration/steward-ultra-2026-12-13...HEAD; git diff --name-only integration/steward-ultra-2026-12-13...HEAD",
+   "exitCode": 0,
+   "output": " .../obra-superpowers-umbrella-2020.md              | 172 +++++++++++++++++++++\n 1 file changed, 172 insertions(+)\ndocs/agents/issue-hygiene/obra-superpowers-umbrella-2020.md\n"
+  },
+  {
+   "contractIndex": 3,
+   "command": "PYTHONPATH=$PWD/src python -m pytest tests/steward/issuehygiene",
+   "exitCode": 0,
+   "output": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0\nrootdir: /home/user/wt/f67d13b7e721\nconfigfile: pyproject.toml\nplugins: anyio-4.15.1, platformdirs-4.14.10, xdist-3.9.0, timeout-2.4.0\ntimeout: 60.0s\ntimeout method: thread\ntimeout func_only: False\ncollected 1054 items\n\ntests/steward/issuehygiene/test_b5_census_false_empty.py ............... [  1%]\n.....                                                                    [  1%]\ntests/steward/issuehygiene/test_b5_census_pagination.py ................ [  3%]\n.                                                                        [  3%]\ntests/steward/issuehygiene/test_b5_census_repos_path.py ......           [  4%]\ntests/steward/issuehygiene/test_b5_closure_guard.py .................... [  5%]\n.........................                                                [  8%]\ntests/steward/issuehygiene/test_b5_identity.py ......                    [  8%]\ntests/steward/issuehygiene/test_b5_pilot.py ....                         [  9%]\ntests/steward/issuehygiene/test_b5_policy_docs.py .................      [ 10%]\ntests/steward/issuehygiene/test_b5_reconcile_proofs.py ................. [ 12%]\n...................                                                      [ 14%]\ntests/steward/issuehygiene/test_b6_census_live.py ...................... [ 16%]\n....                                                                     [ 16%]\ntests/steward/issuehygiene/test_b7_executor.py ......................... [ 19%]\n                                                                         [ 19%]\ntests/steward/issuehygiene/test_b7_identity_reconcile.py ............... [ 20%]\n.....                                                                    [ 21%]\ntests/steward/issuehygiene/test_b7_lock.py ...                           [ 21%]\ntests/steward/issuehygiene/test_b7_runner.py ........                    [ 22%]\ntests/steward/issuehygiene/test_b7_scrub.py ....................         [ 24%]\ntests/steward/issuehygiene/test_b8_budget.py ....                        [ 24%]\ntests/steward/issuehygiene/test_b8_census.py ..........                  [ 25%]\ntests/steward/issuehygiene/test_b8_clock.py .....                        [ 25%]\ntests/steward/issuehygiene/test_b8_gate.py ....                          [ 26%]\ntests/steward/issuehygiene/test_b8_refusal.py ....                       [ 26%]\ntests/steward/issuehygiene/test_b8_reopen.py ...                         [ 26%]\ntests/steward/issuehygiene/test_b_closure.py .........................   [ 29%]\ntests/steward/issuehygiene/test_b_reconcile.py ......................... [ 31%]\n..........................................................               [ 37%]\ntests/steward/issuehygiene/test_b_registryindex.py ..................... [ 39%]\n..............                                                           [ 40%]\ntests/steward/issuehygiene/test_b_script.py ...............              [ 41%]\ntests/steward/issuehygiene/test_census_identity.py ..................... [ 43%]\n.                                                                        [ 43%]\ntests/steward/issuehygiene/test_closed_baseline.py ..................... [ 45%]\n......................................................                   [ 51%]\ntests/steward/issuehygiene/test_closed_umbrella_census.py ......         [ 51%]\ntests/steward/issuehygiene/test_closed_umbrella_disposition.py ......... [ 52%]\n.............................................                            [ 56%]\ntests/steward/issuehygiene/test_closure_proof.py ..................      [ 58%]\ntests/steward/issuehygiene/test_closure_receipt_attribution.py ......... [ 59%]\n...............................................                          [ 63%]\ntests/steward/issuehygiene/test_d1_policy.py .................           [ 65%]\ntests/steward/issuehygiene/test_d1_runner.py ........................... [ 67%]\n.                                                                        [ 68%]\ntests/steward/issuehygiene/test_d1_sensor.py .................           [ 69%]\ntests/steward/issuehygiene/test_d2_close_script.py ................      [ 71%]\ntests/steward/issuehygiene/test_e_census_fail_closed.py ................ [ 72%]\n..........                                                               [ 73%]\ntests/steward/issuehygiene/test_e_class_a_proof.py ..................... [ 75%]\n..........................                                               [ 78%]\ntests/steward/issuehygiene/test_e_closure_resume.py ................     [ 79%]\ntests/steward/issuehygiene/test_e_runner_durable.py .........            [ 80%]\ntests/steward/issuehygiene/test_e_steward_full_e2e.py .....              [ 80%]\ntests/steward/issuehygiene/test_founder_locks_2026_11.py .........       [ 81%]\ntests/steward/issuehygiene/test_founder_locks_2283.py .................. [ 83%]\n.....                                                                    [ 83%]\ntests/steward/issuehygiene/test_h_closure_adversarial.py ............... [ 85%]\n....                                                                     [ 85%]\ntests/steward/issuehygiene/test_mission_safety.py ...................... [ 87%]\n.........                                                                [ 88%]\ntests/steward/issuehygiene/test_pilot_actions.py .......                 [ 89%]\ntests/steward/issuehygiene/test_pilot_gate_exact.py .................... [ 91%]\n................                                                         [ 92%]\ntests/steward/issuehygiene/test_pilot_replay_hardening.py .............. [ 94%]\n..................................................                       [ 98%]\ntests/steward/issuehygiene/test_pilot_state_events.py ............       [100%]\n\n======================= 1054 passed in 227.10s (0:03:47) =======================\nexit=0\n"
+  },
+  {
+   "contractIndex": 3,
+   "command": "PYTHONPATH=$PWD/src python scripts/check_steward_coverage.py --check",
+   "exitCode": 0,
+   "output": "Steward coverage check: ok\nexit=0\n"
+  }
+ ]
+}

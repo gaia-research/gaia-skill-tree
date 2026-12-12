@@ -1,0 +1,37 @@
+{
+  "bundleId": "a2e49b88f988d2ff1c68e574e8e12b513f81e1047c931f027ae4da823953bde4",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "720809b26f8f1990a3bd2bccc5528c9145d10f4486fe41ce203502172ead32a9",
+        "size": 12811
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "07873b838a8f136c1d134a9368fe07b3782ea986b58adffcbe26757111f3923b",
+        "size": 17185
+      }
+    },
+    "debtId": "debt:issue_suite_review:obra-superpowers:dc92428120a70e04",
+    "dispatchId": "dispatch-42b13186a8ba1fb856b2",
+    "dispatchReceiptId": "steward-20261212T175301Z-2915a2ac30212f67",
+    "kind": "build",
+    "noChange": false,
+    "parent": "8c30a6815898981327a762efcface7d2680f08055eb6e88aa13a130a1c0e9656",
+    "scanReceiptId": "steward-20261212T175301Z-386867920a72c166",
+    "sourceCommit": "5f6f54ac7936283441b4a3b0ce59922793d4fb2f",
+    "summary": "Issue suite review, obra/superpowers umbrella #2020 (v7.0.1): proposal file docs/agents/issue-hygiene/obra-superpowers-umbrella-2020.md. #2022 and #2024 accept-candidate (exact named records with suiteRef), #2023 alias-of-existing obra/superpowers, #2021 reject-candidate (previously omitted by maintainer ruling), plus one batch-level founder question on whether suiteRef counts as suite membership.",
+    "writer": {
+      "agentId": "claude-subagent:ad134cfb0a4a9905b",
+      "effort": "high",
+      "model": "sonnet",
+      "role": "builder",
+      "runId": "run-20261212T175159Z-a41d87e7"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-12T18:06:36Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
