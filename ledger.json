@@ -1,5 +1,5 @@
 {
- "generation": 2411,
+ "generation": 2412,
  "lane": {
   "entries": [
    {
@@ -103,7 +103,7 @@
     "state": "closed"
    },
    {
-    "attempts": 0,
+    "attempts": 1,
     "debtId": "debt:issue_suite_review:obra-superpowers:dc92428120a70e04",
     "firstQueuedAt": "2026-10-30T02:50:15.169447Z",
     "history": [
@@ -124,14 +124,20 @@
       "from": "closed",
       "reason": "condition observed again after closing",
       "to": "queued"
+     },
+     {
+      "at": "2026-12-12T17:56:26.142749Z",
+      "from": "queued",
+      "reason": "handed out as dispatch-42b13186a8ba1fb856b2",
+      "to": "dispatched"
      }
     ],
-    "lastTransitionAt": "2026-11-23T02:17:51.470970Z",
+    "lastTransitionAt": "2026-12-12T17:56:26.142749Z",
     "lastVerdict": null,
     "priority": 0.324,
     "rule": "issue-suite-review",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "queued"
+    "state": "dispatched"
    },
    {
     "attempts": 0,
@@ -7284,7 +7290,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-12T17:51:59.679751Z",
-   "expiresAt": "2026-12-12T18:27:02.550788Z",
+   "expiresAt": "2026-12-12T18:27:13.027041Z",
    "holder": "run-20261212T175159Z-a41d87e7"
   }
  },
@@ -191895,6 +191901,34 @@
      "status": "pending",
      "stepId": "build:9c068ee3fbab:1",
      "type": "agent.build"
+    },
+    {
+     "debtId": "debt:issue_suite_review:obra-superpowers:dc92428120a70e04",
+     "emittedAt": "2026-12-12T17:56:26.142749Z",
+     "idempotencyKey": "dispatch-42b13186a8ba1fb856b2:1",
+     "params": {
+      "allowedModels": [
+       "haiku",
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "base": "integration/steward-ultra-2026-12-13",
+      "branch": "steward/b/issue-suite-review-f67d13b7e721",
+      "debtId": "debt:issue_suite_review:obra-superpowers:dc92428120a70e04",
+      "dispatchId": "dispatch-42b13186a8ba1fb856b2",
+      "effortRequired": true,
+      "outputs": {
+       "diffPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/build-f67d13b7e721.diff",
+       "proofPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/build-f67d13b7e721.proof.json"
+      },
+      "promptPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/build-f67d13b7e721.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "build:f67d13b7e721:1",
+     "type": "agent.build"
     }
    ],
    "actor": "cli",
@@ -192732,6 +192766,14 @@
      "kind": "agent.build",
      "status": "awaiting",
      "stepId": "build:9c068ee3fbab:1"
+    },
+    {
+     "at": "2026-12-12T17:56:26.142749Z",
+     "debtId": "debt:issue_suite_review:obra-superpowers:dc92428120a70e04",
+     "idempotencyKey": "dispatch-42b13186a8ba1fb856b2:1",
+     "kind": "agent.build",
+     "status": "awaiting",
+     "stepId": "build:f67d13b7e721:1"
     }
    ],
    "thinkingEfforts": [],
@@ -192742,7 +192784,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T17:57:02.556842Z",
+ "updatedAt": "2026-12-12T17:57:13.032470Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [],
@@ -192770,6 +192812,40 @@
    "kind": "issue_suite_review",
    "notes": [],
    "promptPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/build-9c068ee3fbab.prompt.md",
+   "pullRequest": null,
+   "routine": "issue-hygiene",
+   "runId": "run-20261212T175159Z-a41d87e7",
+   "source": "issue-hygiene",
+   "state": "building",
+   "updatedAt": "2026-12-12T17:56:26.142749Z",
+   "verification": null
+  },
+  "debt:issue_suite_review:obra-superpowers:dc92428120a70e04": {
+   "assignments": [],
+   "attempt": 1,
+   "authority": "B",
+   "baseBranch": "integration/steward-ultra-2026-12-13",
+   "branch": "steward/b/issue-suite-review-f67d13b7e721",
+   "build": null,
+   "createdAt": "2026-12-12T17:56:26.142749Z",
+   "debtId": "debt:issue_suite_review:obra-superpowers:dc92428120a70e04",
+   "dispatchId": "dispatch-42b13186a8ba1fb856b2",
+   "dispatchedAt": "2026-12-12T17:56:26.142749Z",
+   "evidence": {
+    "dispatchBundle": "8c30a6815898981327a762efcface7d2680f08055eb6e88aa13a130a1c0e9656",
+    "evidenceCommit": "481b2791b852180bea4544b297d8e74a07a8bb42"
+   },
+   "history": [
+    {
+     "at": "2026-12-12T17:56:26.142749Z",
+     "from": "queued",
+     "reason": "dispatched as dispatch-42b13186a8ba1fb856b2 (attempt 1)",
+     "to": "building"
+    }
+   ],
+   "kind": "issue_suite_review",
+   "notes": [],
+   "promptPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/build-f67d13b7e721.prompt.md",
    "pullRequest": null,
    "routine": "issue-hygiene",
    "runId": "run-20261212T175159Z-a41d87e7",
