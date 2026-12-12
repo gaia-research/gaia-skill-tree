@@ -1,5 +1,5 @@
 {
- "generation": 2529,
+ "generation": 2530,
  "lane": {
   "entries": [
    {
@@ -7398,7 +7398,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-12T23:49:50.445080Z",
-   "expiresAt": "2026-12-13T00:19:56.535332Z",
+   "expiresAt": "2026-12-13T00:20:03.634989Z",
    "holder": "run-20261212T234950Z-a8abe260"
   }
  },
@@ -199436,7 +199436,7 @@
    "decisions": [],
    "finishedAt": null,
    "integrationBranch": "integration/steward-ultra-2026-12-13",
-   "integrationHead": null,
+   "integrationHead": "20925e2e49974ae022428351c6d0a8d613a73b4c",
    "leases": [
     {
      "acquiredAt": "2026-12-12T23:49:50.445080Z",
@@ -199459,14 +199459,21 @@
     "push": false,
     "routine": null
    },
-   "phase": "reconcile",
-   "phases": {},
+   "phase": "observe",
+   "phases": {
+    "reconcile": {
+     "integrationBranch": "integration/steward-ultra-2026-12-13",
+     "integrationHead": "20925e2e49974ae022428351c6d0a8d613a73b4c",
+     "sourceHead": "20925e2e49974ae022428351c6d0a8d613a73b4c",
+     "unresolvedWork": 0
+    }
+   },
    "proofArtifacts": [],
    "pullRequests": [],
    "receipts": [],
    "runId": "run-20261212T234950Z-a8abe260",
    "sequence": 75,
-   "sourceHead": null,
+   "sourceHead": "20925e2e49974ae022428351c6d0a8d613a73b4c",
    "startedAt": "2026-12-12T23:49:50.445080Z",
    "status": "active",
    "steps": [
@@ -199475,6 +199482,12 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:recover"
+    },
+    {
+     "at": "2026-12-12T23:50:03.107123Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:reconcile"
     }
    ],
    "thinkingEfforts": [],
@@ -199485,7 +199498,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T23:49:56.535568Z",
+ "updatedAt": "2026-12-12T23:50:03.635148Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
