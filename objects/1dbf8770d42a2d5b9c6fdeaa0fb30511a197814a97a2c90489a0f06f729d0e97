@@ -1,0 +1,12 @@
+diff --git a/.github/workflows/stale-bot.yml b/.github/workflows/stale-bot.yml
+index afedcf6a..9f467754 100644
+--- a/.github/workflows/stale-bot.yml
++++ b/.github/workflows/stale-bot.yml
+@@ -12,6 +12,7 @@ permissions:
+ jobs:
+   stale:
+     runs-on: ubuntu-latest
++    timeout-minutes: 5
+     steps:
+       - uses: actions/stale@v9
+         with:

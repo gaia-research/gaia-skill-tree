@@ -1,0 +1,53 @@
+{
+ "schemaVersion": "steward-proof-transcript-v1",
+ "entries": [
+  {
+   "contractIndex": 1,
+   "command": "! git show integration/steward-ultra-2026-12-13:.github/workflows/stale-bot.yml | grep -q timeout-minutes",
+   "exitCode": 0,
+   "output": ""
+  },
+  {
+   "contractIndex": 2,
+   "command": "python -m gaia_cli.steward.workflowproof fetch --workflow .github/workflows/stale-bot.yml --job stale --out /tmp/gaia-steward-history/dispatch-2e13f8f95ef36a1db38b/build/stale.json",
+   "exitCode": 0,
+   "output": "workflow: .github/workflows/stale-bot.yml\njob-key: stale\ndisplay-names: [\"stale\"]\nruns: 31 (latest 50 completed); rows: 31; runs without this job: 0\nout: /tmp/gaia-steward-history/dispatch-2e13f8f95ef36a1db38b/build/stale.json\nsha256: 6cae8c37ff829e5a63ed941091ace1e384ddc3a0ce508e460694f0af07c46236\nrun-ids: 25266981023:1,25616925793:1,25978467810:1,26349147654:1,26700731638:1,27080096755:1,27485970934:1,27891026433:1,28308503832:1,28726164860:1,29175245126:1,29668526065:1,30182963880:1,30727111419:1,31286906042:1,31917514424:1,32608240666:1,33287179705:1,34004451028:1,34731392266:1,35483006693:1,36287935180:1,37173334874:1,38105706824:1,39088053333:1,40152994574:1,41267144750:1,42440904853:1,43672855977:1,44982397593:1,47614530353:1"
+  },
+  {
+   "contractIndex": 2,
+   "command": "python -m gaia_cli.steward.workflowproof history --history /tmp/gaia-steward-history/dispatch-2e13f8f95ef36a1db38b/build/stale.json",
+   "exitCode": 0,
+   "output": "selection: {\"executed\": [{\"conclusion\": \"success\", \"row\": 0, \"seconds\": 4.0}, {\"conclusion\": \"success\", \"row\": 1, \"seconds\": 3.0}, {\"conclusion\": \"success\", \"row\": 2, \"seconds\": 3.0}, {\"conclusion\": \"success\", \"row\": 3, \"seconds\": 4.0}, {\"conclusion\": \"success\", \"row\": 4, \"seconds\": 3.0}, {\"conclusion\": \"success\", \"row\": 5, \"seconds\": 5.0}, {\"conclusion\": \"success\", \"row\": 6, \"seconds\": 6.0}, {\"conclusion\": \"success\", \"row\": 7, \"seconds\": 5.0}, {\"conclusion\": \"success\", \"row\": 8, \"seconds\": 4.0}, {\"conclusion\": \"success\", \"row\": 9, \"seconds\": 6.0}, {\"conclusion\": \"success\", \"row\": 10, \"seconds\": 6.0}, {\"conclusion\": \"success\", \"row\": 11, \"seconds\": 5.0}, {\"conclusion\": \"success\", \"row\": 12, \"seconds\": 4.0}, {\"conclusion\": \"success\", \"row\": 13, \"seconds\": 5.0}, {\"conclusion\": \"success\", \"row\": 14, \"seconds\": 6.0}, {\"conclusion\": \"success\", \"row\": 15, \"seconds\": 6.0}, {\"conclusion\": \"success\", \"row\": 16, \"seconds\": 8.0}, {\"conclusion\": \"success\", \"row\": 17, \"seconds\": 5.0}, {\"conclusion\": \"success\", \"row\": 18, \"seconds\": 4.0}, {\"conclusion\": \"success\", \"row\": 19, \"seconds\": 7.0}, {\"conclusion\": \"success\", \"row\": 20, \"seconds\": 7.0}, {\"conclusion\": \"success\", \"row\": 21, \"seconds\": 5.0}, {\"conclusion\": \"success\", \"row\": 22, \"seconds\": 7.0}, {\"conclusion\": \"success\", \"row\": 23, \"seconds\": 7.0}, {\"conclusion\": \"success\", \"row\": 24, \"seconds\": 6.0}, {\"conclusion\": \"success\", \"row\": 25, \"seconds\": 7.0}, {\"conclusion\": \"success\", \"row\": 26, \"seconds\": 5.0}, {\"conclusion\": \"success\", \"row\": 27, \"seconds\": 9.0}, {\"conclusion\": \"success\", \"row\": 28, \"seconds\": 7.0}, {\"conclusion\": \"success\", \"row\": 29, \"seconds\": 11.0}, {\"conclusion\": \"success\", \"row\": 30, \"seconds\": 6.0}], \"skipped\": 0, \"successful\": [4.0, 3.0, 3.0, 4.0, 3.0, 5.0, 6.0, 5.0, 4.0, 6.0, 6.0, 5.0, 4.0, 5.0, 6.0, 6.0, 8.0, 5.0, 4.0, 7.0, 7.0, 5.0, 7.0, 7.0, 6.0, 7.0, 5.0, 9.0, 7.0, 11.0, 6.0], \"unusable\": []}\n5"
+  },
+  {
+   "contractIndex": 2,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "Job stale: single actions/stale@v9 step (GitHub API only, no checkout/install), weekly cron + dispatch, no human/deploy waits. 31 completed runs sampled, all success; durations 3-11 s, p95 about 9-11 s (sorted 31 values: p95 ~9.0-11.0), max 11 s. Rule ceil5(max(2*p95, 1.5*max)) = 5 (floor 5); tool output 5. Chosen timeout-minutes: 5."
+  },
+  {
+   "contractIndex": 3,
+   "command": "git diff integration/steward-ultra-2026-12-13...HEAD",
+   "exitCode": 0,
+   "output": "diff --git a/.github/workflows/stale-bot.yml b/.github/workflows/stale-bot.yml\nindex afedcf6a..9f467754 100644\n--- a/.github/workflows/stale-bot.yml\n+++ b/.github/workflows/stale-bot.yml\n@@ -12,6 +12,7 @@ permissions:\n jobs:\n   stale:\n     runs-on: ubuntu-latest\n+    timeout-minutes: 5\n     steps:\n       - uses: actions/stale@v9\n         with:"
+  },
+  {
+   "contractIndex": 4,
+   "command": "python -c \"import sys, yaml; yaml.safe_load(open(sys.argv[1]))\" .github/workflows/stale-bot.yml",
+   "exitCode": 0,
+   "output": ""
+  },
+  {
+   "contractIndex": 5,
+   "command": "python scripts/check_steward_coverage.py --check",
+   "exitCode": 0,
+   "output": "Steward coverage check: ok"
+  },
+  {
+   "contractIndex": 5,
+   "command": "python -m pytest tests/steward/test_sensors_ci.py",
+   "exitCode": 0,
+   "output": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0\nrootdir: /home/user/wt/fe2137c3b953\nconfigfile: pyproject.toml\nplugins: anyio-4.15.1, platformdirs-4.14.10, xdist-3.9.0, timeout-2.4.0\ntimeout: 60.0s\ntimeout method: thread\ntimeout func_only: False\ncollected 46 items\n\ntests/steward/test_sensors_ci.py ....................................... [ 84%]\n.......                                                                  [100%]\n\n============================== 46 passed in 1.38s =============================="
+  }
+ ]
+}
