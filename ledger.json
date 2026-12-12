@@ -1,5 +1,5 @@
 {
- "generation": 2419,
+ "generation": 2420,
  "lane": {
   "entries": [
    {
@@ -191942,6 +191942,15 @@
      "debtId": "debt:issue_suite_review:obra-superpowers:dc92428120a70e04",
      "emittedAt": "2026-12-12T17:56:26.142749Z",
      "idempotencyKey": "dispatch-42b13186a8ba1fb856b2:1",
+     "outcome": {
+      "agentId": "claude-subagent:ad134cfb0a4a9905b",
+      "diffPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/build-f67d13b7e721.diff",
+      "effort": "high",
+      "model": "sonnet",
+      "noChange": false,
+      "proofPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/build-f67d13b7e721.proof.json",
+      "summary": "Issue suite review, obra/superpowers umbrella #2020 (v7.0.1): proposal file docs/agents/issue-hygiene/obra-superpowers-umbrella-2020.md. #2022 and #2024 accept-candidate (exact named records with suiteRef), #2023 alias-of-existing obra/superpowers, #2021 reject-candidate (previously omitted by maintainer ruling), plus one batch-level founder question on whether suiteRef counts as suite membership."
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -191962,7 +191971,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/build-f67d13b7e721.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-12T18:06:41.502979Z",
+     "status": "done",
      "stepId": "build:f67d13b7e721:1",
      "type": "agent.build"
     },
@@ -192052,6 +192062,18 @@
      "model": "sonnet",
      "role": "builder",
      "stepId": "build:091e77259b68:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "claude-subagent:ad134cfb0a4a9905b",
+     "at": "2026-12-12T18:06:41.503734Z",
+     "costUsd": null,
+     "debtId": "debt:issue_suite_review:obra-superpowers:dc92428120a70e04",
+     "effort": "high",
+     "model": "sonnet",
+     "role": "builder",
+     "stepId": "build:f67d13b7e721:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -193333,6 +193355,12 @@
      "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T175159Z-a41d87e7/build-091e77259b68.diff",
      "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T175159Z-a41d87e7/build-091e77259b68.proof.json",
      "stepId": "build:091e77259b68:1"
+    },
+    {
+     "debtId": "debt:issue_suite_review:obra-superpowers:dc92428120a70e04",
+     "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T175159Z-a41d87e7/build-f67d13b7e721.diff",
+     "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T175159Z-a41d87e7/build-f67d13b7e721.proof.json",
+     "stepId": "build:f67d13b7e721:1"
     }
    ],
    "pullRequests": [],
@@ -193411,11 +193439,11 @@
      "stepId": "build:9c068ee3fbab:1"
     },
     {
-     "at": "2026-12-12T17:56:26.142749Z",
+     "at": "2026-12-12T18:06:41.502979Z",
      "debtId": "debt:issue_suite_review:obra-superpowers:dc92428120a70e04",
      "idempotencyKey": "dispatch-42b13186a8ba1fb856b2:1",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:f67d13b7e721:1"
     },
     {
@@ -193435,11 +193463,11 @@
    "tokensOut": 0,
    "trigger": "manual",
    "unresolvedWork": [],
-   "updatedAt": "2026-12-12T18:05:17.000660Z"
+   "updatedAt": "2026-12-12T18:06:41.502979Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T18:05:17.002407Z",
+ "updatedAt": "2026-12-12T18:06:41.506709Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [],
@@ -193476,19 +193504,41 @@
    "verification": null
   },
   "debt:issue_suite_review:obra-superpowers:dc92428120a70e04": {
-   "assignments": [],
+   "assignments": [
+    {
+     "agentId": "claude-subagent:ad134cfb0a4a9905b",
+     "at": "2026-12-12T18:06:41.503734Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "sonnet",
+     "role": "builder",
+     "stepId": "build:f67d13b7e721:1",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "integration/steward-ultra-2026-12-13",
    "branch": "steward/b/issue-suite-review-f67d13b7e721",
-   "build": null,
+   "build": {
+    "agentId": "claude-subagent:ad134cfb0a4a9905b",
+    "attempt": 1,
+    "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T175159Z-a41d87e7/build-f67d13b7e721.diff",
+    "dispatchId": "dispatch-42b13186a8ba1fb856b2",
+    "noChange": false,
+    "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T175159Z-a41d87e7/build-f67d13b7e721.proof.json",
+    "recordedAt": "2026-12-12T18:06:41.503734Z",
+    "summary": "Issue suite review, obra/superpowers umbrella #2020 (v7.0.1): proposal file docs/agents/issue-hygiene/obra-superpowers-umbrella-2020.md. #2022 and #2024 accept-candidate (exact named records with suiteRef), #2023 alias-of-existing obra/superpowers, #2021 reject-candidate (previously omitted by maintainer ruling), plus one batch-level founder question on whether suiteRef counts as suite membership."
+   },
    "createdAt": "2026-12-12T17:56:26.142749Z",
    "debtId": "debt:issue_suite_review:obra-superpowers:dc92428120a70e04",
    "dispatchId": "dispatch-42b13186a8ba1fb856b2",
    "dispatchedAt": "2026-12-12T17:56:26.142749Z",
    "evidence": {
+    "buildBundle": "a2e49b88f988d2ff1c68e574e8e12b513f81e1047c931f027ae4da823953bde4",
     "dispatchBundle": "8c30a6815898981327a762efcface7d2680f08055eb6e88aa13a130a1c0e9656",
-    "evidenceCommit": "481b2791b852180bea4544b297d8e74a07a8bb42"
+    "evidenceCommit": "63739c0d75f4bebe1ce58c0ba8e6a828e4119b0d"
    },
    "history": [
     {
@@ -193506,7 +193556,7 @@
    "runId": "run-20261212T175159Z-a41d87e7",
    "source": "issue-hygiene",
    "state": "building",
-   "updatedAt": "2026-12-12T17:56:26.142749Z",
+   "updatedAt": "2026-12-12T18:06:41.503734Z",
    "verification": null
   },
   "debt:issue_suite_review:unbatched:0c31d5e5639bba08": {
