@@ -1,0 +1,136 @@
+{
+  "action": "dispatch",
+  "artifact": {
+    "allowedCommands": [
+      "python scripts/check_steward_coverage.py --check",
+      "python -m pytest tests/steward/test_sensors_ci.py",
+      "python -c \"import sys, yaml; yaml.safe_load(open(sys.argv[1]))\" <workflow-file>",
+      "gh run list --workflow <workflow-file> --status completed --limit 50 --json databaseId,conclusion,createdAt,startedAt,updatedAt",
+      "gh api repos/gaia-research/gaia-skill-tree/actions/runs/<run-id>/jobs --jq '.jobs[] | {name, conclusion, started_at, completed_at}'",
+      "python -m gaia_cli.steward.workflowproof fetch --workflow <workflow-file> --job <job-key> --out <history-dir>/<job-key>.json",
+      "python -m gaia_cli.steward.workflowproof history --history <history-dir>/<job-key>.json",
+      "python -m gaia_cli.steward.workflowproof no-history --class <class> --declared-wait-seconds <seconds> --history <history-dir>/<job-key>.json"
+    ],
+    "allowedPaths": [
+      ".github/workflows/*.yml"
+    ],
+    "authority": "B",
+    "budget": {
+      "maxMinutes": 0,
+      "maxTokens": 0,
+      "modelCalls": 0
+    },
+    "capability": "Read a GitHub Actions job to understand what it does and where it can legitimately wait, weigh that against observed historical run durations, and choose a per-job timeout that kills a hung job without killing a healthy slow one. Express the repair as the addition of timeout-minutes lines and nothing else, in a security-relevant file.",
+    "debt": {
+      "authority": {
+        "class": "B"
+      },
+      "confidence": 1.0,
+      "currentState": {
+        "findingCount": 0
+      },
+      "firstObservedAt": "2026-12-12T16:40:44Z",
+      "id": "debt:workflow_hygiene:github-workflows-python-package-yml:a679ed0ef81e803c",
+      "kind": "workflow_hygiene",
+      "lastObservedAt": "2026-12-12T16:40:44Z",
+      "observationCount": 1,
+      "observedState": {
+        "findingCount": 1,
+        "findings": [
+          {
+            "detail": "job package has no timeout-minutes",
+            "rule": "missing-timeout"
+          }
+        ],
+        "findingsCapped": false
+      },
+      "priority": {
+        "decisionImpact": 0.6,
+        "expectedCost": 0.2,
+        "exposure": 0.7,
+        "freshnessNeed": 0.6,
+        "importance": 0.6,
+        "score": 0.756
+      },
+      "schemaVersion": "steward-debt-v1",
+      "source": "ci-workflow",
+      "status": "open",
+      "subject": {
+        "id": ".github/workflows/python-package.yml",
+        "type": "workflow"
+      }
+    },
+    "dispatchId": "dispatch-e2ddc348dd265b90330b",
+    "evidence": {
+      "confidence": 1.0,
+      "currentState": {
+        "findingCount": 0
+      },
+      "debtId": "debt:workflow_hygiene:github-workflows-python-package-yml:a679ed0ef81e803c",
+      "lastObservedAt": "2026-12-12T16:40:44Z",
+      "observedState": {
+        "findingCount": 1,
+        "findings": [
+          {
+            "detail": "job package has no timeout-minutes",
+            "rule": "missing-timeout"
+          }
+        ],
+        "findingsCapped": false
+      },
+      "source": "ci-workflow",
+      "subject": {
+        "id": ".github/workflows/python-package.yml",
+        "type": "workflow"
+      }
+    },
+    "forbiddenPaths": [
+      ".agents/skills/**",
+      ".claude/skills/**",
+      ".gaia/steward/**",
+      ".github/actions/**",
+      ".github/workflows/*.lock.yml",
+      ".github/workflows/_disabled/**",
+      ".github/workflows/shared/**",
+      "docs/**",
+      "founder/**",
+      "registry/**",
+      "skill-trees/**",
+      "src/**",
+      "tests/**"
+    ],
+    "headCommit": "8ebf3c0c03533a80fca99ff69d21fb6100d486da",
+    "objective": "For one workflow file with missing-timeout findings, add a job-level timeout-minutes to each flagged job, with the value chosen from the job's semantics and its historical durations, and return the smallest diff with the reasoning for every value. Founder ruling #14 (decision steward-workflow-timeout-route, #2283) grants exactly this and no other workflow write. A missing timeout is a configuration finding, not evidence that the job ever timed out.",
+    "proof": [
+      "reproduce every missing-timeout finding for the subject workflow on the current head",
+      "for each job, state its semantics, the sampled completed-run durations, and the timeout chosen with the rule applied; under this item record the job's python -m gaia_cli.steward.workflowproof fetch command with its exact output (job-key, sha256 and run-ids lines), which writes the raw history rows file to <history-dir>/<job-key>.json, where <history-dir> is ${TMPDIR:-/tmp}/gaia-steward-history/<dispatch-id>/build, outside the repository checkout (fetch refuses a path inside it, and the rows file is never committed or hand-assembled); then the matching python -m gaia_cli.steward.workflowproof history or no-history --history <history-dir>/<job-key>.json command and its exact output (selection and value; no-history jobs also state class and resolved declared waits). The verifier refetches the same pinned runs, requires a byte-identical rows file and recomputes the value",
+      "show a diff confined to the one workflow file that only adds integer 1..360 timeout-minutes keys directly under existing jobs that lacked them",
+      "parse the edited workflow as YAML and report exact results",
+      "run python scripts/check_steward_coverage.py --check and the focused CI sensor tests and report exact results",
+      "obtain independent review before integration"
+    ],
+    "routine": "ci-architecture-steward",
+    "rule": "workflow-timeout-repair",
+    "schemaVersion": "steward-dispatch-packet-v1",
+    "stopConditions": [
+      "the finding does not reproduce on the current head",
+      "the subject is a gh-aw generated lock file or has a gh-aw source beside it; fix the source and recompile is a founder-gated step",
+      "any change other than adding a job-level timeout-minutes line would be needed, or the debt carries any finding other than missing-timeout",
+      "completed-run duration history cannot be read for a flagged job; or it was read, shows no successful run, and the no-history default (decision steward-workflow-timeout-no-history-2283) does not apply",
+      "the no-history default would exceed 60 minutes, the job has an unbounded wait, or its steps fit none of the three classes",
+      "the job legitimately waits on a human, an environment approval or an external deploy and no bound is justifiable",
+      "a wait runs gh run watch or gh workflow run, is unbounded, depends on a value not written in this job's YAML (env and matrix bounds resolve to their worst case or stop), or sits in a composite or third-party action whose waits cannot be read and bounded",
+      "a flagged job is a reusable-workflow call, which cannot declare timeout-minutes",
+      "the workflow file does not parse as YAML after the edit",
+      "validation, coverage, or independent proof is incomplete"
+    ]
+  },
+  "models": [],
+  "repairs": [],
+  "result": {
+    "status": "reported"
+  },
+  "runId": "steward-20261212T164044Z-34ee9bddaa81a836",
+  "scanReceiptId": "steward-20261212T164044Z-ec8a421497c15cbd",
+  "schemaVersion": "steward-routing-receipt-v1"
+}
