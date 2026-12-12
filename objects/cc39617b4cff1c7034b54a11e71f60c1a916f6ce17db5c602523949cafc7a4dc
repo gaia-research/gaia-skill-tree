@@ -1,0 +1,106 @@
+{
+  "action": "verify",
+  "artifact": {
+    "attributionFailed": false,
+    "authorityStillValid": true,
+    "changeSet": {
+      "deletedGuardFiles": [],
+      "diffHash": "3d583037f5914153172a0b473bc126b7e46d6419f0ab4356d8daba17121810b4",
+      "fileCount": 1,
+      "files": [
+        {
+          "added": 2,
+          "deletedFile": false,
+          "path": ".github/workflows/validate.yml",
+          "removed": 0
+        }
+      ],
+      "guardSignalAdded": 0,
+      "guardSignalRemoved": 0
+    },
+    "debtId": "debt:workflow_hygiene:github-workflows-validate-yml:8c6baaebf1b3043e",
+    "decidedBy": "pending-independent-judgment",
+    "dispatchId": "dispatch-9d778f518ca4e6187782",
+    "findingConfirmed": true,
+    "globalNewDebt": [],
+    "guardsWeakened": false,
+    "newDebt": [],
+    "proof": {
+      "entries": [
+        {
+          "command": "statement",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m gaia_cli.steward.workflowproof fetch --workflow .github/workflows/validate.yml --job skill-quality --out /tmp/gaia-steward-history/dispatch-9d778f518ca4e6187782/build/skill-quality.json",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m gaia_cli.steward.workflowproof fetch --workflow .github/workflows/validate.yml --job validate --out /tmp/gaia-steward-history/dispatch-9d778f518ca4e6187782/build/validate.json",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m gaia_cli.steward.workflowproof history --history /tmp/gaia-steward-history/dispatch-9d778f518ca4e6187782/build/skill-quality.json",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m gaia_cli.steward.workflowproof history --history /tmp/gaia-steward-history/dispatch-9d778f518ca4e6187782/build/validate.json",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "statement",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "statement",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "python -c \"import sys, yaml; yaml.safe_load(open(sys.argv[1]))\" .github/workflows/validate.yml",
+          "contractIndex": 4,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m pytest tests/steward/test_sensors_ci.py",
+          "contractIndex": 5,
+          "exitCode": 0
+        },
+        {
+          "command": "python scripts/check_steward_coverage.py --check",
+          "contractIndex": 5,
+          "exitCode": 0
+        }
+      ],
+      "transcriptHash": "331b1cf06ce40f204d639bf9fbb517869afed8e66e3ecb8ef36d513ce11f95a6"
+    },
+    "proofValid": true,
+    "reasons": [
+      "no disqualifying fact found mechanically; whether the patch resolves the finding and whether the proof is genuine require independent judgment"
+    ],
+    "recompute": [
+      "python -m gaia_cli.steward.workflowproof fetch --workflow .github/workflows/validate.yml --job skill-quality --run-ids 46966698789:1,46967412218:1,46975271320:1,46983356563:1,46984547785:1,46985596666:1,46987237091:1,46988759598:1,46989595994:1,46990128213:1,46990215272:1,46994180163:1,46996180045:1,46997309818:1,46997477339:1,47109791200:1,47111038410:1,47115377203:1,47120028738:1,47135259757:1,47154451208:1,47162918781:1,47258424479:1,47258449346:1,47259396220:1,47639570921:1,47668550523:1,47670174817:1,47674728161:1,47678275275:1,47678553112:1,47679309956:1,47679532151:1,47691746856:1,47691797739:1,47692190827:1,47692229183:1,47692967905:1,47695044635:1,47717772507:1,47843783845:1,47844647477:1,47846485192:1,47889607907:1,47890318815:1,47893198936:1,47921468424:1,48083107571:1,48169038505:1,48992578853:1 --expect-sha256 10b3b2cf9c8b1e6e85546977407c1abb7eae3fec7357e294c7d42b57fa5f7366 --out ${TMPDIR:-/tmp}/gaia-steward-history/dispatch-9d778f518ca4e6187782/verify/skill-quality.json",
+      "python -m gaia_cli.steward.workflowproof history --history ${TMPDIR:-/tmp}/gaia-steward-history/dispatch-9d778f518ca4e6187782/verify/skill-quality.json",
+      "python -m gaia_cli.steward.workflowproof fetch --workflow .github/workflows/validate.yml --job validate --run-ids 46966698789:1,46967412218:1,46975271320:1,46983356563:1,46984547785:1,46985596666:1,46987237091:1,46988759598:1,46989595994:1,46990128213:1,46990215272:1,46994180163:1,46996180045:1,46997309818:1,46997477339:1,47109791200:1,47111038410:1,47115377203:1,47120028738:1,47135259757:1,47154451208:1,47162918781:1,47258424479:1,47258449346:1,47259396220:1,47639570921:1,47668550523:1,47670174817:1,47674728161:1,47678275275:1,47678553112:1,47679309956:1,47679532151:1,47691746856:1,47691797739:1,47692190827:1,47692229183:1,47692967905:1,47695044635:1,47717772507:1,47843783845:1,47844647477:1,47846485192:1,47889607907:1,47890318815:1,47893198936:1,47921468424:1,48083107571:1,48169038505:1,48992578853:1 --expect-sha256 a9846d4f0c13d18d4567596eb9364ba91a695be16858e7fc099e7fc91add01a3 --out ${TMPDIR:-/tmp}/gaia-steward-history/dispatch-9d778f518ca4e6187782/verify/validate.json",
+      "python -m gaia_cli.steward.workflowproof history --history ${TMPDIR:-/tmp}/gaia-steward-history/dispatch-9d778f518ca4e6187782/verify/validate.json"
+    ],
+    "schemaVersion": "steward-verification-verdict-v1",
+    "scopeValid": true,
+    "unrelatedNewDebt": [],
+    "verdict": "pending"
+  },
+  "models": [],
+  "repairs": [],
+  "result": {
+    "status": "verdict:pending"
+  },
+  "runId": "steward-20261212T183157Z-fa01f85896c22605",
+  "scanReceiptId": "steward-20261212T183157Z-9bf6dfca56ae3a25",
+  "schemaVersion": "steward-routing-receipt-v1"
+}
