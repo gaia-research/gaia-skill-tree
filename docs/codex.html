@@ -756,72 +756,86 @@
       const card = document.getElementById("stepDetailsCard");
       if (!card) return;
 
-      let inputsHtml = "";
-      step.inputs.forEach(inp => {
-        inputsHtml += `<li>${inp}</li>`;
-      });
-
-      let outputsHtml = "";
-      step.outputs.forEach(out => {
-        outputsHtml += `<li>${out}</li>`;
-      });
-
       card.style.opacity = 0;
       setTimeout(() => {
-        card.replaceChildren(parseFragment(card, `
-          <div class="details-header">
-            <div class="details-title-group">
-              <h3 style="color: ${step.color}">${step.num}: ${step.title}</h3>
-              <span class="details-role-badge" style="--step-color: ${step.color}">${step.role}</span>
-            </div>
-          </div>
-          <div class="details-grid">
-            <div class="details-left">
-              <div class="details-section">
-                <div class="details-section-title">Description</div>
-                <p>${step.desc}</p>
-              </div>
-              <div class="details-section">
-                <div class="details-section-title">Inputs</div>
-                <ul class="details-io-list" style="--step-color: ${step.color}">${inputsHtml}</ul>
-              </div>
-              <div class="details-section">
-                <div class="details-section-title">Outputs</div>
-                <ul class="details-io-list" style="--step-color: ${step.color}">${outputsHtml}</ul>
-              </div>
-            </div>
-            <div class="details-right">
-              <div class="details-gate-box">
-                <div class="details-section-title">${step.gateNum} — ${step.gateType}</div>
-                <div class="gate-rule-desc">${step.gateDesc}</div>
-                <div class="gate-code-block">
-                  <pre><code>${escapeHtml(step.gateCode)}</code></pre>
-                </div>
-                <div class="gate-fail-routing">
-                  <span>On Failure: <strong>${step.gateFailure}</strong></span>
-                </div>
-              </div>
-            </div>
-          </div>
-        `));
+        card.replaceChildren(buildStepDetails(step));
         card.style.opacity = 1;
       }, 150);
     }
 
-    // Parse the authored step markup (constants from the steps array above) into a fragment.
-    function parseFragment(context, markup) {
-      const range = document.createRange();
-      range.selectNodeContents(context);
-      return range.createContextualFragment(markup);
+    // DOM-construction helpers for the step card: every value goes in through textContent
+    // or setAttribute, so no markup string is ever parsed.
+    function makeEl(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
     }
 
-    function escapeHtml(text) {
-      return text
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
+    // Step inputs/outputs mark identifiers with <code>…</code>; rebuild those as real <code> nodes.
+    function makeListItem(text) {
+      const item = document.createElement("li");
+      text.split(/<code>(.*?)<\/code>/).forEach((part, i) => {
+        if (i % 2) item.appendChild(makeEl("code", "", part));
+        else if (part) item.appendChild(document.createTextNode(part));
+      });
+      return item;
+    }
+
+    function makeSection(title, body) {
+      const section = makeEl("div", "details-section");
+      section.append(makeEl("div", "details-section-title", title), body);
+      return section;
+    }
+
+    function makeIoList(step, items) {
+      const list = makeEl("ul", "details-io-list");
+      list.setAttribute("style", "--step-color: " + step.color);
+      items.forEach(item => list.appendChild(makeListItem(item)));
+      return list;
+    }
+
+    function buildStepDetails(step) {
+      const fragment = document.createDocumentFragment();
+
+      const header = makeEl("div", "details-header");
+      const titleGroup = makeEl("div", "details-title-group");
+      const heading = makeEl("h3", "", step.num + ": " + step.title);
+      heading.setAttribute("style", "color: " + step.color);
+      const roleBadge = makeEl("span", "details-role-badge", step.role);
+      roleBadge.setAttribute("style", "--step-color: " + step.color);
+      titleGroup.append(heading, roleBadge);
+      header.appendChild(titleGroup);
+
+      const grid = makeEl("div", "details-grid");
+      const left = makeEl("div", "details-left");
+      left.append(
+        makeSection("Description", makeEl("p", "", step.desc)),
+        makeSection("Inputs", makeIoList(step, step.inputs)),
+        makeSection("Outputs", makeIoList(step, step.outputs))
+      );
+
+      const right = makeEl("div", "details-right");
+      const gateBox = makeEl("div", "details-gate-box");
+      const codeBlock = makeEl("div", "gate-code-block");
+      const pre = document.createElement("pre");
+      pre.appendChild(makeEl("code", "", step.gateCode));
+      codeBlock.appendChild(pre);
+      const failure = makeEl("div", "gate-fail-routing");
+      const failureLabel = document.createElement("span");
+      failureLabel.append("On Failure: ", makeEl("strong", "", step.gateFailure));
+      failure.appendChild(failureLabel);
+      gateBox.append(
+        makeEl("div", "details-section-title", step.gateNum + " \u2014 " + step.gateType),
+        makeEl("div", "gate-rule-desc", step.gateDesc),
+        codeBlock,
+        failure
+      );
+      right.appendChild(gateBox);
+
+      grid.append(left, right);
+      fragment.append(header, grid);
+      return fragment;
     }
 
     // Setup click handlers
