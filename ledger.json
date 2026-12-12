@@ -1,5 +1,5 @@
 {
- "generation": 2507,
+ "generation": 2508,
  "lane": {
   "entries": [
    {
@@ -7193,14 +7193,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-a451d3ac4bc6eaa66187",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-12-12T22:18:01.992465Z",
+      "from": "dispatched",
+      "reason": "rejected on attempt 2 of a 2-attempt ceiling; the envelope is the likelier defect (independent verification by claude-subagent:a189c4ccc87bb676d (sonnet, effort high))",
+      "to": "escalated"
      }
     ],
-    "lastTransitionAt": "2026-12-12T21:51:17.875896Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-12-12T22:18:01.992465Z",
+    "lastVerdict": "reject",
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "escalated"
    },
    {
     "attempts": 2,
@@ -195551,6 +195557,13 @@
      "debtId": "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5",
      "emittedAt": "2026-12-12T22:13:06.820795Z",
      "idempotencyKey": "verify:dispatch-a451d3ac4bc6eaa66187:2",
+     "outcome": {
+      "agentId": "claude-subagent:a189c4ccc87bb676d",
+      "effort": "high",
+      "model": "sonnet",
+      "rationale": "The finding reproduces on HEAD db4e51bd, so the no-change claim is wrong. .github/workflows/upstream-close-children.yml defines close-children and legacy-close-children; neither has timeout-minutes (grep returns no matches in the working tree and in HEAD). The sensor detector _workflow_findings run read-only reports missing-timeout for both jobs, the same two findings the debt records. The tree is clean and the file was last changed by 6c540705, which added no timeouts. Not checked: the builder reasoning (withheld by design) and gaia steward verify (would touch the run lock).",
+      "verdict": "reject"
+     },
      "params": {
       "allowedModels": [
        "sonnet",
@@ -195567,7 +195580,8 @@
       ],
       "verifierPromptPath": ".gaia/steward/full/run-20261212T214409Z-cffd756d/verify-be518b3d2792.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-12T22:18:01.992398Z",
+     "status": "done",
      "stepId": "verify:be518b3d2792:2",
      "type": "agent.verify"
     },
@@ -195655,6 +195669,18 @@
      "model": "sonnet",
      "role": "verifier",
      "stepId": "verify:769ff74e94a0:2",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "claude-subagent:a189c4ccc87bb676d",
+     "at": "2026-12-12T22:18:01.992465Z",
+     "costUsd": null,
+     "debtId": "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5",
+     "effort": "high",
+     "model": "sonnet",
+     "role": "verifier",
+     "stepId": "verify:be518b3d2792:2",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -196992,11 +197018,11 @@
      "stepId": "verify:769ff74e94a0:2"
     },
     {
-     "at": "2026-12-12T22:13:06.820795Z",
+     "at": "2026-12-12T22:18:01.992398Z",
      "debtId": "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5",
      "idempotencyKey": "verify:dispatch-a451d3ac4bc6eaa66187:2",
      "kind": "agent.verify",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "verify:be518b3d2792:2"
     },
     {
@@ -197015,11 +197041,11 @@
    "tokensOut": 0,
    "trigger": "manual",
    "unresolvedWork": [],
-   "updatedAt": "2026-12-12T22:17:54.098835Z"
+   "updatedAt": "2026-12-12T22:18:01.992398Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T22:17:54.104864Z",
+ "updatedAt": "2026-12-12T22:18:01.998223Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
@@ -206575,6 +206601,17 @@
      "stepId": "build:be518b3d2792:2",
      "tokensIn": null,
      "tokensOut": null
+    },
+    {
+     "agentId": "claude-subagent:a189c4ccc87bb676d",
+     "at": "2026-12-12T22:18:01.992465Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "sonnet",
+     "role": "verifier",
+     "stepId": "verify:be518b3d2792:2",
+     "tokensIn": null,
+     "tokensOut": null
     }
    ],
    "attempt": 2,
@@ -206618,6 +206655,12 @@
      "from": "blocked",
      "reason": "dispatched as dispatch-a451d3ac4bc6eaa66187 (attempt 2)",
      "to": "building"
+    },
+    {
+     "at": "2026-12-12T22:18:01.992465Z",
+     "from": "building",
+     "reason": "independent verification by claude-subagent:a189c4ccc87bb676d (sonnet, effort high): reject",
+     "to": "escalated"
     }
    ],
    "kind": "workflow_hygiene",
@@ -206628,6 +206671,12 @@
      "stage": "awaiting-verifier",
      "verdict": "pending",
      "verifierPromptPath": ".gaia/steward/full/run-20261212T163919Z-518417a5/verify-be518b3d2792.prompt.md"
+    },
+    {
+     "mode": "no-change",
+     "stage": "awaiting-verifier",
+     "verdict": "pending",
+     "verifierPromptPath": ".gaia/steward/full/run-20261212T214409Z-cffd756d/verify-be518b3d2792.prompt.md"
     }
    ],
    "promptPath": ".gaia/steward/full/run-20261212T214409Z-cffd756d/build-be518b3d2792.prompt.md",
@@ -206635,13 +206684,14 @@
    "routine": "ci-architecture-steward",
    "runId": "run-20261212T214409Z-cffd756d",
    "source": "ci-workflow",
-   "state": "building",
-   "updatedAt": "2026-12-12T22:06:59.650887Z",
+   "state": "escalated",
+   "updatedAt": "2026-12-12T22:18:01.992465Z",
    "verification": {
-    "mode": "no-change",
-    "stage": "awaiting-verifier",
-    "verdict": "pending",
-    "verifierPromptPath": ".gaia/steward/full/run-20261212T214409Z-cffd756d/verify-be518b3d2792.prompt.md"
+    "agentId": "claude-subagent:a189c4ccc87bb676d",
+    "rationale": "The finding reproduces on HEAD db4e51bd, so the no-change claim is wrong. .github/workflows/upstream-close-children.yml defines close-children and legacy-close-children; neither has timeout-minutes (grep returns no matches in the working tree and in HEAD). The sensor detector _workflow_findings run read-only reports missing-timeout for both jobs, the same two findings the debt records. The tree is clean and the file was last changed by 6c540705, which added no timeouts. Not checked: the builder reasoning (withheld by design) and gaia steward verify (would touch the run lock).",
+    "recordedAt": "2026-12-12T22:18:01.992465Z",
+    "stage": "judged",
+    "verdict": "reject"
    }
   },
   "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac": {
