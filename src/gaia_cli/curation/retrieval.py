@@ -194,7 +194,9 @@ def getSentenceTransformer(
     except ImportError as exc:
         raise ImportError(
             "sentence-transformers is not installed. "
-            "Install with: pip install sentence-transformers"
+            "Install with: pip install sentence-transformers. "
+            "On Termux (aarch64): pkg install python-torch, then see "
+            "docs/agents/curation-environment.md"
         ) from exc
 
     cache_folder = str(getModelCacheDir())

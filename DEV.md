@@ -78,6 +78,8 @@ Or the slim alternative for docs/validation only:
 pip install -e ".[docs]"
 ```
 
+On Termux (aarch64), `pip install torch` is not available. For the Termux route (system `python-torch` reused through a `--system-site-packages` venv), see [docs/agents/curation-environment.md](docs/agents/curation-environment.md).
+
 ---
 
 ## 2. Common Gaia Commands
