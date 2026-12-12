@@ -1,0 +1,94 @@
+{
+  "action": "verify",
+  "artifact": {
+    "attributionFailed": true,
+    "authorityStillValid": true,
+    "changeSet": {
+      "deletedGuardFiles": [],
+      "diffHash": "b52dbb46e1a5a8ae409797bc5ce17d3dd65b762b1fec2bca04537bcd12793c78",
+      "fileCount": 1,
+      "files": [
+        {
+          "added": 1,
+          "deletedFile": false,
+          "path": ".github/workflows/stargazer-heartbeat.yml",
+          "removed": 0
+        }
+      ],
+      "guardSignalAdded": 0,
+      "guardSignalRemoved": 0
+    },
+    "debtId": "debt:workflow_hygiene:github-workflows-stargazer-heartbeat-yml:dd4c9efa2faf5ee1",
+    "decidedBy": "machine",
+    "dispatchId": "dispatch-8e68000498d527f59c99",
+    "findingConfirmed": true,
+    "globalNewDebt": [],
+    "guardsWeakened": false,
+    "newDebt": [],
+    "proof": {
+      "entries": [
+        {
+          "command": "statement",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m gaia_cli.steward.workflowproof fetch --workflow .github/workflows/stargazer-heartbeat.yml --job heartbeat --out /tmp/gaia-steward-history/dispatch-8e68000498d527f59c99/build/heartbeat.json",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m gaia_cli.steward.workflowproof history --history /tmp/gaia-steward-history/dispatch-8e68000498d527f59c99/build/heartbeat.json",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "statement",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "git diff integration/steward-ultra-2026-12-13...HEAD",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "python -c \"import sys, yaml; yaml.safe_load(open(sys.argv[1]))\" .github/workflows/stargazer-heartbeat.yml",
+          "contractIndex": 4,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m pytest tests/steward/test_sensors_ci.py",
+          "contractIndex": 5,
+          "exitCode": 0
+        },
+        {
+          "command": "python scripts/check_steward_coverage.py --check",
+          "contractIndex": 5,
+          "exitCode": 0
+        }
+      ],
+      "transcriptHash": "62ab9937d071f0e37e11403e0988a27e67da99f079677b4ed6094025b0a6e2d7"
+    },
+    "proofValid": true,
+    "reasons": [
+      "patch attribution failed; failing closed on safety gate"
+    ],
+    "recompute": [
+      "python -m gaia_cli.steward.workflowproof fetch --workflow .github/workflows/stargazer-heartbeat.yml --job heartbeat --run-ids 28507856913:1,30691086714:1,33499521600:1,36859745150:1,41306291134:1 --expect-sha256 2ca762d80dced077d3cae1eb28bbcd74420d2e345329d0bc95d23ee046093308 --out ${TMPDIR:-/tmp}/gaia-steward-history/dispatch-8e68000498d527f59c99/verify/heartbeat.json",
+      "python -m gaia_cli.steward.workflowproof history --history ${TMPDIR:-/tmp}/gaia-steward-history/dispatch-8e68000498d527f59c99/verify/heartbeat.json"
+    ],
+    "schemaVersion": "steward-verification-verdict-v1",
+    "scopeValid": true,
+    "unrelatedNewDebt": [],
+    "verdict": "escalate"
+  },
+  "models": [],
+  "repairs": [],
+  "result": {
+    "status": "verdict:escalate"
+  },
+  "runId": "steward-20261212T172356Z-12d2cb42e9dd293a",
+  "scanReceiptId": "steward-20261212T172356Z-f4a4328abe5eeb38",
+  "schemaVersion": "steward-routing-receipt-v1"
+}

@@ -1,0 +1,35 @@
+{
+  "bundleId": "2e84fdb48509c8036e49fe3ba29d3e7b8358534fb7145b42ded7ff5bb5549a0e",
+  "identity": {
+    "artifacts": {
+      "verification-receipt": {
+        "name": "steward-20261212T172356Z-12d2cb42e9dd293a.json",
+        "sha256": "1a992cab33005f119f6c07074b8a24f49e4d2075c835e5609f1c55324baabdc9",
+        "size": 3409
+      }
+    },
+    "binds": {
+      "candidateDiff": "091bedfb74613e70bde84274ffb6814383927564ba03e59c851f958d29b13623",
+      "diffHash": "b52dbb46e1a5a8ae409797bc5ce17d3dd65b762b1fec2bca04537bcd12793c78",
+      "proofTranscript": "3e69a00da2919050a422ea00b74011d0093adeb10b35d28f9e051226b4103d23",
+      "transcriptHash": "62ab9937d071f0e37e11403e0988a27e67da99f079677b4ed6094025b0a6e2d7"
+    },
+    "debtId": "debt:workflow_hygiene:github-workflows-stargazer-heartbeat-yml:dd4c9efa2faf5ee1",
+    "dispatchId": "dispatch-8e68000498d527f59c99",
+    "dispatchReceiptId": "steward-20261212T164044Z-b75645662e8d6c39",
+    "kind": "verdict",
+    "parent": "a568bfdb6bda54e00d9991a1b592958ed6bfd43bcdc603a75cc7b130896be29c",
+    "scanReceiptId": "steward-20261212T164044Z-ec8a421497c15cbd",
+    "sourceCommit": "8ebf3c0c03533a80fca99ff69d21fb6100d486da",
+    "verdict": "escalate",
+    "writer": {
+      "agentId": "cli",
+      "role": "mechanical",
+      "runId": "run-20261212T163919Z-518417a5"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-12T17:31:18Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
