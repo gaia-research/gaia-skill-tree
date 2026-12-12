@@ -1,5 +1,5 @@
 {
- "generation": 2381,
+ "generation": 2382,
  "lane": {
   "entries": [
    {
@@ -7115,14 +7115,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-a451d3ac4bc6eaa66187",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-12-12T17:43:24.775380Z",
+      "from": "dispatched",
+      "reason": "rejected on attempt 1; returned to the queue (independent verification by claude-subagent:ac8f03ac601a00f3e (sonnet, effort high))",
+      "to": "queued"
      }
     ],
-    "lastTransitionAt": "2026-12-12T16:44:12.875812Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-12-12T17:43:24.775380Z",
+    "lastVerdict": "reject",
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "queued"
    },
    {
     "attempts": 1,
@@ -188419,6 +188425,13 @@
      "debtId": "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5",
      "emittedAt": "2026-12-12T17:31:32.957784Z",
      "idempotencyKey": "verify:dispatch-a451d3ac4bc6eaa66187:1",
+     "outcome": {
+      "agentId": "claude-subagent:ac8f03ac601a00f3e",
+      "effort": "high",
+      "model": "sonnet",
+      "rationale": "The finding reproduces at HEAD 8ebf3c0c: yaml.safe_load of .github/workflows/upstream-close-children.yml shows jobs close-children and legacy-close-children have no timeout-minutes and no uses key; grep finds no timeout-minutes in the file. The no-change claim is not supported by repository state.",
+      "verdict": "reject"
+     },
      "params": {
       "allowedModels": [
        "sonnet",
@@ -188434,7 +188447,8 @@
       ],
       "verifierPromptPath": ".gaia/steward/full/run-20261212T163919Z-518417a5/verify-be518b3d2792.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-12T17:43:24.775329Z",
+     "status": "done",
      "stepId": "verify:be518b3d2792:1",
      "type": "agent.verify"
     },
@@ -188569,6 +188583,18 @@
      "model": "sonnet",
      "role": "verifier",
      "stepId": "verify:769ff74e94a0:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "claude-subagent:ac8f03ac601a00f3e",
+     "at": "2026-12-12T17:43:24.775380Z",
+     "costUsd": null,
+     "debtId": "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5",
+     "effort": "high",
+     "model": "sonnet",
+     "role": "verifier",
+     "stepId": "verify:be518b3d2792:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -190219,11 +190245,11 @@
      "stepId": "verify:769ff74e94a0:1"
     },
     {
-     "at": "2026-12-12T17:31:32.957784Z",
+     "at": "2026-12-12T17:43:24.775329Z",
      "debtId": "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5",
      "idempotencyKey": "verify:dispatch-a451d3ac4bc6eaa66187:1",
      "kind": "agent.verify",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "verify:be518b3d2792:1"
     },
     {
@@ -190249,11 +190275,11 @@
      "state": "building"
     }
    ],
-   "updatedAt": "2026-12-12T17:43:18.025702Z"
+   "updatedAt": "2026-12-12T17:43:24.775329Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T17:43:18.036617Z",
+ "updatedAt": "2026-12-12T17:43:24.784367Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -199427,22 +199453,25 @@
      "stepId": "build:be518b3d2792:1",
      "tokensIn": null,
      "tokensOut": null
+    },
+    {
+     "agentId": "claude-subagent:ac8f03ac601a00f3e",
+     "at": "2026-12-12T17:43:24.775380Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "sonnet",
+     "role": "verifier",
+     "stepId": "verify:be518b3d2792:1",
+     "tokensIn": null,
+     "tokensOut": null
     }
    ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "integration/steward-ultra-2026-12-13",
+   "blockedReason": "independent verification by claude-subagent:ac8f03ac601a00f3e (sonnet, effort high): rejected - The finding reproduces at HEAD 8ebf3c0c: yaml.safe_load of .github/workflows/upstream-close-children.yml shows jobs close-children and legacy-close-children hav",
    "branch": "steward/b/workflow-hygiene-be518b3d2792",
-   "build": {
-    "agentId": "claude-subagent:ae5c182b29bd84fcb",
-    "attempt": 1,
-    "diffPath": null,
-    "dispatchId": "dispatch-a451d3ac4bc6eaa66187",
-    "noChange": true,
-    "proofPath": null,
-    "recordedAt": "2026-12-12T16:53:23.475513Z",
-    "summary": "upstream-close-children.yml: no change. Stop condition 4: workflowproof fetch refuses jobs close-children and legacy-close-children because both declare the display name \"Handle upstream child/umbrella close events\"; history cannot be attributed and a rename is outside the envelope."
-   },
+   "build": null,
    "createdAt": "2026-12-12T16:44:12.875812Z",
    "debtId": "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5",
    "dispatchId": "dispatch-a451d3ac4bc6eaa66187",
@@ -199458,22 +199487,37 @@
      "from": "queued",
      "reason": "dispatched as dispatch-a451d3ac4bc6eaa66187 (attempt 1)",
      "to": "building"
+    },
+    {
+     "at": "2026-12-12T17:43:24.775380Z",
+     "from": "building",
+     "reason": "independent verification by claude-subagent:ac8f03ac601a00f3e (sonnet, effort high): rejected - The finding reproduces at HEAD 8ebf3c0c: yaml.safe_load of .github/workflows/upstream-close-children.yml shows jobs close-children and legacy-close-children hav",
+     "to": "blocked"
     }
    ],
    "kind": "workflow_hygiene",
    "notes": [],
+   "priorVerifications": [
+    {
+     "mode": "no-change",
+     "stage": "awaiting-verifier",
+     "verdict": "pending",
+     "verifierPromptPath": ".gaia/steward/full/run-20261212T163919Z-518417a5/verify-be518b3d2792.prompt.md"
+    }
+   ],
    "promptPath": ".gaia/steward/full/run-20261212T163919Z-518417a5/build-be518b3d2792.prompt.md",
    "pullRequest": null,
    "routine": "ci-architecture-steward",
    "runId": "run-20261212T163919Z-518417a5",
    "source": "ci-workflow",
-   "state": "building",
-   "updatedAt": "2026-12-12T16:53:23.475513Z",
+   "state": "blocked",
+   "updatedAt": "2026-12-12T17:43:24.775380Z",
    "verification": {
-    "mode": "no-change",
-    "stage": "awaiting-verifier",
-    "verdict": "pending",
-    "verifierPromptPath": ".gaia/steward/full/run-20261212T163919Z-518417a5/verify-be518b3d2792.prompt.md"
+    "agentId": "claude-subagent:ac8f03ac601a00f3e",
+    "rationale": "The finding reproduces at HEAD 8ebf3c0c: yaml.safe_load of .github/workflows/upstream-close-children.yml shows jobs close-children and legacy-close-children have no timeout-minutes and no uses key; grep finds no timeout-minutes in the file. The no-change claim is not supported by repository state.",
+    "recordedAt": "2026-12-12T17:43:24.775380Z",
+    "stage": "judged",
+    "verdict": "reject"
    }
   },
   "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac": {
