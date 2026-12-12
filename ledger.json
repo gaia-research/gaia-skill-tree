@@ -1,5 +1,5 @@
 {
- "generation": 2519,
+ "generation": 2520,
  "lane": {
   "entries": [
    {
@@ -7395,13 +7395,7 @@
   },
   "schemaVersion": "steward-lane-v1"
  },
- "leases": {
-  "run": {
-   "acquiredAt": "2026-12-12T21:44:09.973504Z",
-   "expiresAt": "2026-12-12T22:53:00.260773Z",
-   "holder": "run-20261212T214409Z-cffd756d"
-  }
- },
+ "leases": {},
  "runs": {
   "run-20261021T162622Z-2b8067d3": {
    "abandonedAt": "2026-10-21T17:04:53.527758Z",
@@ -195717,7 +195711,7 @@
    "decisions": [],
    "deferred": [],
    "desk": {
-    "asOf": "2026-12-12T22:16:53.890898Z",
+    "asOf": "2026-12-12T22:23:06.490207Z",
     "decisions": [
      {
       "alternative": "If the match is a documented test fixture or placeholder, record that ruling so the finding is classified as intentional instead of rotated.",
@@ -196054,6 +196048,9 @@
        "debt:workflow_hygiene:github-workflows-sdk-tests-yml:978c15bb23bc6ef3",
        "debt:workflow_hygiene:github-workflows-stale-bot-yml:530f8a30332df424",
        "debt:workflow_hygiene:github-workflows-stargazer-heartbeat-yml:dd4c9efa2faf5ee1",
+       "debt:workflow_hygiene:github-workflows-upstream-approve-yml:98a1885bb302ca66",
+       "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5",
+       "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac",
        "debt:workflow_hygiene:github-workflows-upstream-watcher-yml:1c35d150efb14249",
        "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a"
       ],
@@ -196072,6 +196069,9 @@
        "debt:workflow_hygiene:github-workflows-sdk-tests-yml:978c15bb23bc6ef3 - attempts: 1; reason: verification escalated (mechanical verification (steward-20261212T170503Z-094714898bc2be82))",
        "debt:workflow_hygiene:github-workflows-stale-bot-yml:530f8a30332df424 - attempts: 1; reason: verification escalated (mechanical verification (steward-20261212T171432Z-c3c8d4bcb683351f))",
        "debt:workflow_hygiene:github-workflows-stargazer-heartbeat-yml:dd4c9efa2faf5ee1 - attempts: 1; reason: verification escalated (mechanical verification (steward-20261212T172356Z-12d2cb42e9dd293a))",
+       "debt:workflow_hygiene:github-workflows-upstream-approve-yml:98a1885bb302ca66 - attempts: 2; reason: rejected on attempt 2 of a 2-attempt ceiling; the envelope is the likelier defect (independent …",
+       "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5 - attempts: 2; reason: rejected on attempt 2 of a 2-attempt ceiling; the envelope is the likelier defect (independent …",
+       "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac - attempts: 2; reason: rejected on attempt 2 of a 2-attempt ceiling; the envelope is the likelier defect (independent …",
        "debt:workflow_hygiene:github-workflows-upstream-watcher-yml:1c35d150efb14249 - attempts: 1; reason: verification escalated (mechanical verification (steward-20261212T173514Z-464909c6993336a9))",
        "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a - attempts: 2; reason: rejected on attempt 2 of a 2-attempt ceiling; the envelope is the likelier defect (mechanical v…"
       ],
@@ -196081,7 +196081,7 @@
       "priority": 10,
       "recommended": "Bounded repair under `workflow-timeout-repair` reached its attempt ceiling. The envelope is the likelier defect, not the attempt — the ceiling has already ruled out trying again under the same terms. The three answers worth weighing are: widen the envelope in `POLICY.yaml`, accept that this finding is a Class C question in disguise and rule on it directly, or retire the routine.",
       "source": "escalated-lane",
-      "unblocks": "14 open Class C debt item(s) under lane-escalation/workflow-timeout-repair.",
+      "unblocks": "17 open Class C debt item(s) under lane-escalation/workflow-timeout-repair.",
       "whyItMatters": "Bounded repair stopped: the attempt ceiling was reached or a verifier escalated. The envelope, not the attempt, is the likelier defect, and nothing retries until you rule."
      },
      {
@@ -196144,21 +196144,6 @@
     ],
     "operations": [
      {
-      "detail": "2 of 2 attempts used under workflow-timeout-repair while still dispatched; the next rejection escalates it to you.",
-      "kind": "exhausted_attempts",
-      "subject": "debt:workflow_hygiene:github-workflows-upstream-approve-yml:98a1885bb302ca66"
-     },
-     {
-      "detail": "2 of 2 attempts used under workflow-timeout-repair while still dispatched; the next rejection escalates it to you.",
-      "kind": "exhausted_attempts",
-      "subject": "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5"
-     },
-     {
-      "detail": "2 of 2 attempts used under workflow-timeout-repair while still dispatched; the next rejection escalates it to you.",
-      "kind": "exhausted_attempts",
-      "subject": "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac"
-     },
-     {
       "detail": "last scheduled run was 979h ago (limit 48h).",
       "kind": "stale_schedule",
       "subject": "scheduled run"
@@ -196172,7 +196157,7 @@
     "quiet": false,
     "schemaVersion": "steward-desk-v1"
    },
-   "finishedAt": null,
+   "finishedAt": "2026-12-12T22:23:06.490207Z",
    "floor": {
     "branch": "integration/steward-ultra-2026-12-13",
     "ok": true,
@@ -196180,6 +196165,14 @@
    },
    "integrationBranch": "integration/steward-ultra-2026-12-13",
    "integrationHead": "db4e51bdbc5c8120622536c24e230c437c2eb1e2",
+   "issueBacklog": {
+    "botOpen": 2,
+    "closedThisRun": 0,
+    "closedTotal": 0,
+    "openIssues": 287,
+    "readyWritesDisabled": 46,
+    "upstreamChildOpen": 71
+   },
    "leases": [
     {
      "acquiredAt": "2026-12-12T21:44:09.973504Z",
@@ -196193,7 +196186,7 @@
     "sonnet"
    ],
    "mutated": true,
-   "nextAction": "",
+   "nextAction": "nothing further for this run",
    "options": {
     "afk": true,
     "agents": true,
@@ -196205,7 +196198,7 @@
     "push": true,
     "routine": null
    },
-   "phase": "report",
+   "phase": "done",
    "phases": {
     "class_a": {
      "issueClosures": {
@@ -198259,7 +198252,7 @@
    "sequence": 73,
    "sourceHead": "db4e51bdbc5c8120622536c24e230c437c2eb1e2",
    "startedAt": "2026-12-12T21:44:09.973504Z",
-   "status": "active",
+   "status": "completed",
    "steps": [
     {
      "at": "2026-12-12T21:44:09.973504Z",
@@ -198370,6 +198363,12 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:retro"
+    },
+    {
+     "at": "2026-12-12T22:23:06.490207Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:report"
     }
    ],
    "thinkingEfforts": [
@@ -198383,7 +198382,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T22:23:00.261176Z",
+ "updatedAt": "2026-12-12T22:23:07.810808Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
