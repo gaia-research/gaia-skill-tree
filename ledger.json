@@ -1,5 +1,5 @@
 {
- "generation": 2457,
+ "generation": 2458,
  "lane": {
   "entries": [
    {
@@ -7302,7 +7302,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-12T17:51:59.679751Z",
-   "expiresAt": "2026-12-12T19:41:19.446806Z",
+   "expiresAt": "2026-12-12T19:41:25.900728Z",
    "holder": "run-20261212T175159Z-a41d87e7"
   }
  },
@@ -192402,7 +192402,7 @@
    "decisions": [],
    "deferred": [],
    "desk": {
-    "asOf": "2026-12-12T18:50:06.965086Z",
+    "asOf": "2026-12-12T19:11:24.906060Z",
     "decisions": [
      {
       "alternative": "If the match is a documented test fixture or placeholder, record that ruling so the finding is classified as intentional instead of rotated.",
@@ -192827,11 +192827,6 @@
     ],
     "operations": [
      {
-      "detail": "verification deferred: BLOCKED: provenance unavailable: verification against restored evidence was refused: sensor coverage is unknown; refusing routing: pr-maintenance",
-      "kind": "failed_dispatch",
-      "subject": "debt:issue_suite_review:unbatched:0c31d5e5639bba08"
-     },
-     {
       "detail": "independent verification by claude-subagent:a2a3627012c177884 (sonnet, effort high): rejected - The finding reproduces at HEAD 8ebf3c0c: yaml.safe_load of .github/workflows/upstream-approve.yml shows jobs skip-child-gate-guard, approve and legacy-approve h",
       "kind": "failed_dispatch",
       "subject": "debt:workflow_hygiene:github-workflows-upstream-approve-yml:98a1885bb302ca66"
@@ -192847,7 +192842,7 @@
       "subject": "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac"
      },
      {
-      "detail": "verification deferred: BLOCKED: provenance unavailable: verification against restored evidence was refused: sensor coverage is unknown; refusing routing: pr-maintenance",
+      "detail": "mechanical verification (steward-20261212T190543Z-09ff6345f5faa313): rejected - a workflow edit must be proven to add only job-level timeout-minutes: .github/workflows/verify-evidence.yml: inserted line 'timeout-minutes: 30' is not exactly an unquoted, uncommented 'timeout-minute",
       "kind": "failed_dispatch",
       "subject": "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a"
      },
@@ -192865,7 +192860,7 @@
     "quiet": false,
     "schemaVersion": "steward-desk-v1"
    },
-   "finishedAt": null,
+   "finishedAt": "2026-12-12T19:11:24.906060Z",
    "floor": {
     "branch": "integration/steward-ultra-2026-12-13",
     "ok": true,
@@ -192873,6 +192868,14 @@
    },
    "integrationBranch": "integration/steward-ultra-2026-12-13",
    "integrationHead": "5f6f54ac7936283441b4a3b0ce59922793d4fb2f",
+   "issueBacklog": {
+    "botOpen": 2,
+    "closedThisRun": 0,
+    "closedTotal": 0,
+    "openIssues": 287,
+    "readyWritesDisabled": 46,
+    "upstreamChildOpen": 71
+   },
    "leases": [
     {
      "acquiredAt": "2026-12-12T17:51:59.679751Z",
@@ -192885,7 +192888,7 @@
     "sonnet"
    ],
    "mutated": true,
-   "nextAction": "",
+   "nextAction": "perform 5 pending action(s) (lead.integrate), record each with `gaia steward full record run-20261212T175159Z-a41d87e7 <stepId> --input FILE`, then `gaia steward full run --resume run-20261212T175159Z-a41d87e7`",
    "options": {
     "afk": true,
     "agents": true,
@@ -192897,7 +192900,7 @@
     "push": true,
     "routine": null
    },
-   "phase": "report",
+   "phase": "done",
    "phases": {
     "class_a": {
      "issueClosures": {
@@ -195008,7 +195011,7 @@
    "sequence": 72,
    "sourceHead": "5f6f54ac7936283441b4a3b0ce59922793d4fb2f",
    "startedAt": "2026-12-12T17:51:59.679751Z",
-   "status": "active",
+   "status": "awaiting-action",
    "steps": [
     {
      "at": "2026-12-12T17:51:59.679751Z",
@@ -195191,6 +195194,12 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:retro"
+    },
+    {
+     "at": "2026-12-12T19:11:24.906060Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:report"
     }
    ],
    "thinkingEfforts": [
@@ -195205,7 +195214,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T19:11:19.447032Z",
+ "updatedAt": "2026-12-12T19:11:25.900946Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
