@@ -159,3 +159,69 @@ def test_refresh_refuses_a_dirty_worktree_a_missing_tip_and_a_bad_label(tmp_path
     with pytest.raises(reconcile.ReconcileError, match="ISO week"):
         reconcile.refreshReplacement(fx.root, "../x", tmp_path / "wt", tip, number=2157, originalHead=original)
     assert made.commit
+
+
+# --- the archive page is prerendered by the atlas, so the index-rebuild proof must reproduce that step ---------------
+
+def states(fx, head, label, base=None):
+    return {proof.name: proof for proof in proofs.contentEngineProofs(fx.root, base or fx.base, head, label)}
+
+
+def test_a_head_whose_archive_page_was_prerendered_equals_the_rebuild_when_the_base_prerenders(tmp_path):
+    fx = h.makeRepo(tmp_path / "w", atlas=True)
+    head = fx.head("2026-44")
+    assert "weekly reports" in proofs.blob(fx.root, head, "docs/reports/index.html").decode()  # the atlas view, not the plain list
+    result = states(fx, head, "2026-44")
+    assert result["index-rebuild"].state == "pass", result["index-rebuild"]
+    assert result["rendered-html"].state == "pass", result["rendered-html"]
+
+
+def test_a_plain_archive_page_still_fails_when_the_base_prerenders(tmp_path, monkeypatch):
+    fx = h.makeRepo(tmp_path / "w", atlas=True)
+    monkeypatch.setattr(h.gen, "_prerenderArchive", lambda docsRoot: None)  # a producer that skipped the prerender
+    head = fx.head("2026-44")
+    monkeypatch.undo()
+    assert "weekly reports" not in proofs.blob(fx.root, head, "docs/reports/index.html").decode()
+    result = states(fx, head, "2026-44")["index-rebuild"]
+    assert result.state == "fail" and "index.html differs from the rebuild" in result.detail
+
+
+def test_a_prerendered_page_that_differs_from_the_rebuild_still_fails(tmp_path):
+    fx = h.makeRepo(tmp_path / "w", atlas=True)
+    head = fx.head("2026-44")
+    fx.detach(head)
+    page = fx.root / "docs/reports/index.html"
+    page.write_text(page.read_text(encoding="utf-8").replace("weekly reports", "weekly reports <!-- injected -->"), encoding="utf-8")
+    tampered = fx.commit("tampered archive page")
+    assert states(fx, tampered, "2026-44")["index-rebuild"].state == "fail"
+
+
+def test_the_proof_is_unknown_never_pass_when_the_base_prerenders_but_node_is_missing(tmp_path, monkeypatch):
+    fx = h.makeRepo(tmp_path / "w", atlas=True)
+    head = fx.head("2026-44")
+    monkeypatch.setattr(proofs.shutil, "which", lambda name, *args, **kwargs: None)
+    result = states(fx, head, "2026-44")
+    assert result["index-rebuild"].state == "unknown" and "Node.js" in result["index-rebuild"].detail
+    assert result["rendered-html"].state == "pass"  # the report page itself does not need the atlas
+
+
+def test_the_proof_is_unknown_when_the_prerender_reports_failure_or_an_atlas_input_is_missing(tmp_path):
+    fx = h.makeRepo(tmp_path / "w", atlas=True)
+    head = fx.head("2026-44")
+    h.run(fx.root, "checkout", "-q", "main")
+    (fx.root / "scripts/atlas/prerender.mjs").write_text("console.error('boom'); process.exit(2);\n", encoding="utf-8")
+    broken = fx.commit("a prerender that fails")
+    failed = states(fx, head, "2026-44", broken)["index-rebuild"]
+    assert failed.state == "unknown" and "did not complete" in failed.detail
+    (fx.root / "scripts/atlas/prerender.mjs").write_text((h.SOURCE / "scripts/atlas/prerender.mjs").read_text(encoding="utf-8"), encoding="utf-8")
+    (fx.root / "docs/meta/posts.json").unlink()
+    gone = fx.commit("posts data removed")
+    missing = states(fx, head, "2026-44", gone)["index-rebuild"]
+    assert missing.state == "unknown" and "could not be exported" in missing.detail
+
+
+def test_a_base_without_the_atlas_keeps_the_plain_path(tmp_path):
+    fx = h.makeRepo(tmp_path / "w")
+    assert proofs.blob(fx.root, fx.base, "scripts/atlas/prerender.mjs") is None
+    result = states(fx, fx.head("2026-44"), "2026-44")
+    assert result["index-rebuild"].state == "pass" and result["rendered-html"].state == "pass"
