@@ -1,5 +1,5 @@
 {
- "generation": 2415,
+ "generation": 2416,
  "lane": {
   "entries": [
    {
@@ -191800,6 +191800,15 @@
      "debtId": "debt:workflow_hygiene:github-workflows-validate-yml:8c6baaebf1b3043e",
      "emittedAt": "2026-12-12T17:56:26.142749Z",
      "idempotencyKey": "dispatch-9d778f518ca4e6187782:1",
+     "outcome": {
+      "agentId": "claude-subagent:a62e90288b2ae3163",
+      "diffPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/build-946fc8621afc.diff",
+      "effort": "medium",
+      "model": "sonnet",
+      "noChange": false,
+      "proofPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/build-946fc8621afc.proof.json",
+      "summary": "validate.yml: added timeout-minutes 10 to job validate (history rule, 39 successful, p95 289s, max 292s) and 5 to job skill-quality (37 successful, max 38s)."
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -191820,7 +191829,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/build-946fc8621afc.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-12T18:03:08.857630Z",
+     "status": "done",
      "stepId": "build:946fc8621afc:1",
      "type": "agent.build"
     },
@@ -191966,7 +191976,20 @@
     }
    ],
    "actor": "cli",
-   "agentAssignments": [],
+   "agentAssignments": [
+    {
+     "agentId": "claude-subagent:a62e90288b2ae3163",
+     "at": "2026-12-12T18:03:08.857657Z",
+     "costUsd": null,
+     "debtId": "debt:workflow_hygiene:github-workflows-validate-yml:8c6baaebf1b3043e",
+     "effort": "medium",
+     "model": "sonnet",
+     "role": "builder",
+     "stepId": "build:946fc8621afc:1",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "branches": [],
    "ciResults": [],
    "costUsd": 0.0,
@@ -192441,8 +192464,10 @@
     }
    ],
    "mode": "full",
-   "modelIds": [],
-   "mutated": false,
+   "modelIds": [
+    "sonnet"
+   ],
+   "mutated": true,
    "nextAction": "perform 6 pending action(s) (agent.build), record each with `gaia steward full record run-20261212T175159Z-a41d87e7 <stepId> --input FILE`, then `gaia steward full run --resume run-20261212T175159Z-a41d87e7`",
    "options": {
     "afk": true,
@@ -193218,7 +193243,14 @@
      "skippedActive": []
     }
    },
-   "proofArtifacts": [],
+   "proofArtifacts": [
+    {
+     "debtId": "debt:workflow_hygiene:github-workflows-validate-yml:8c6baaebf1b3043e",
+     "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T175159Z-a41d87e7/build-946fc8621afc.diff",
+     "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T175159Z-a41d87e7/build-946fc8621afc.proof.json",
+     "stepId": "build:946fc8621afc:1"
+    }
+   ],
    "pullRequests": [],
    "receipts": [
     {
@@ -193263,11 +193295,11 @@
      "stepId": "phase:class_a"
     },
     {
-     "at": "2026-12-12T17:56:26.142749Z",
+     "at": "2026-12-12T18:03:08.857630Z",
      "debtId": "debt:workflow_hygiene:github-workflows-validate-yml:8c6baaebf1b3043e",
      "idempotencyKey": "dispatch-9d778f518ca4e6187782:1",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:946fc8621afc:1"
     },
     {
@@ -193311,15 +193343,18 @@
      "stepId": "build:091e77259b68:1"
     }
    ],
-   "thinkingEfforts": [],
+   "thinkingEfforts": [
+    "medium"
+   ],
    "tokensIn": 0,
    "tokensOut": 0,
    "trigger": "manual",
-   "unresolvedWork": []
+   "unresolvedWork": [],
+   "updatedAt": "2026-12-12T18:03:08.857630Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T17:57:35.389221Z",
+ "updatedAt": "2026-12-12T18:03:08.859261Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [],
@@ -202828,19 +202863,41 @@
    }
   },
   "debt:workflow_hygiene:github-workflows-validate-yml:8c6baaebf1b3043e": {
-   "assignments": [],
+   "assignments": [
+    {
+     "agentId": "claude-subagent:a62e90288b2ae3163",
+     "at": "2026-12-12T18:03:08.857657Z",
+     "costUsd": null,
+     "effort": "medium",
+     "model": "sonnet",
+     "role": "builder",
+     "stepId": "build:946fc8621afc:1",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "integration/steward-ultra-2026-12-13",
    "branch": "steward/b/workflow-hygiene-946fc8621afc",
-   "build": null,
+   "build": {
+    "agentId": "claude-subagent:a62e90288b2ae3163",
+    "attempt": 1,
+    "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T175159Z-a41d87e7/build-946fc8621afc.diff",
+    "dispatchId": "dispatch-9d778f518ca4e6187782",
+    "noChange": false,
+    "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T175159Z-a41d87e7/build-946fc8621afc.proof.json",
+    "recordedAt": "2026-12-12T18:03:08.857657Z",
+    "summary": "validate.yml: added timeout-minutes 10 to job validate (history rule, 39 successful, p95 289s, max 292s) and 5 to job skill-quality (37 successful, max 38s)."
+   },
    "createdAt": "2026-12-12T17:56:26.142749Z",
    "debtId": "debt:workflow_hygiene:github-workflows-validate-yml:8c6baaebf1b3043e",
    "dispatchId": "dispatch-9d778f518ca4e6187782",
    "dispatchedAt": "2026-12-12T17:56:26.142749Z",
    "evidence": {
+    "buildBundle": "78504a0de48c611a3fd1a8a8f3ed2cfba130588b3e0068a302acdcfe78ffdfd1",
     "dispatchBundle": "a48b68dbeef8d59712a5258d2fcb2e7a8ffbbed7da7c3da6db058e49b2646766",
-    "evidenceCommit": "71773081f6b82ab38b0b1150126839a73ce742ca"
+    "evidenceCommit": "e5e03ffe341498ed8f6dfec4cfccf158cc2b6c80"
    },
    "history": [
     {
@@ -202858,7 +202915,7 @@
    "runId": "run-20261212T175159Z-a41d87e7",
    "source": "ci-workflow",
    "state": "building",
-   "updatedAt": "2026-12-12T17:56:26.142749Z",
+   "updatedAt": "2026-12-12T18:03:08.857657Z",
    "verification": null
   },
   "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a": {
