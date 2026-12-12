@@ -1,5 +1,5 @@
 {
- "generation": 2372,
+ "generation": 2373,
  "lane": {
   "entries": [
    {
@@ -7236,7 +7236,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-12T16:39:19.558538Z",
-   "expiresAt": "2026-12-12T18:01:28.633374Z",
+   "expiresAt": "2026-12-12T18:01:33.498177Z",
    "holder": "run-20261212T163919Z-518417a5"
   }
  },
@@ -188394,6 +188394,29 @@
      "status": "pending",
      "stepId": "verify:769ff74e94a0:1",
      "type": "agent.verify"
+    },
+    {
+     "debtId": "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5",
+     "emittedAt": "2026-12-12T17:31:32.957784Z",
+     "idempotencyKey": "verify:dispatch-a451d3ac4bc6eaa66187:1",
+     "params": {
+      "allowedModels": [
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "debtId": "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5",
+      "effortRequired": true,
+      "forbiddenAgentIds": [
+       "claude-subagent:ae5c182b29bd84fcb"
+      ],
+      "verifierPromptPath": ".gaia/steward/full/run-20261212T163919Z-518417a5/verify-be518b3d2792.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "verify:be518b3d2792:1",
+     "type": "agent.verify"
     }
    ],
    "actor": "cli",
@@ -190124,6 +190147,14 @@
      "kind": "agent.verify",
      "status": "awaiting",
      "stepId": "verify:769ff74e94a0:1"
+    },
+    {
+     "at": "2026-12-12T17:31:32.957784Z",
+     "debtId": "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5",
+     "idempotencyKey": "verify:dispatch-a451d3ac4bc6eaa66187:1",
+     "kind": "agent.verify",
+     "status": "awaiting",
+     "stepId": "verify:be518b3d2792:1"
     }
    ],
    "thinkingEfforts": [
@@ -190143,7 +190174,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T17:31:28.633654Z",
+ "updatedAt": "2026-12-12T17:31:33.498449Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -199341,7 +199372,12 @@
    "source": "ci-workflow",
    "state": "building",
    "updatedAt": "2026-12-12T16:53:23.475513Z",
-   "verification": null
+   "verification": {
+    "mode": "no-change",
+    "stage": "awaiting-verifier",
+    "verdict": "pending",
+    "verifierPromptPath": ".gaia/steward/full/run-20261212T163919Z-518417a5/verify-be518b3d2792.prompt.md"
+   }
   },
   "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac": {
    "assignments": [
