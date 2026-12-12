@@ -234,7 +234,7 @@ def _load_registry_maps(repo_root: Path = REPO_ROOT) -> tuple[dict[str, Any], di
                 data = json.loads(p.read_text(encoding="utf-8"))
                 if isinstance(data, dict) and data.get("id"):
                     generic_map[data["id"]] = data
-            except (OSError, ValueError, yaml.YAMLError):
+            except (OSError, ValueError, yaml.YAMLError, TypeError):
                 skipped.append(str(p))
 
     named_map: dict[str, Any] = {}
@@ -248,7 +248,7 @@ def _load_registry_maps(repo_root: Path = REPO_ROOT) -> tuple[dict[str, Any], di
                     fm = yaml.safe_load(m.group(1)) or {}
                     if isinstance(fm, dict) and fm.get("id"):
                         named_map[fm["id"]] = fm
-            except (OSError, ValueError, yaml.YAMLError):
+            except (OSError, ValueError, yaml.YAMLError, TypeError):
                 skipped.append(str(p))
 
     if skipped:
