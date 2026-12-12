@@ -394,7 +394,7 @@ def _input_file_timestamp_and_window(path: Path, policy: StewardPolicy) -> tuple
                 except SensorUnavailable:
                     return None
         return (datetime.fromtimestamp(st.st_mtime, tz=timezone.utc), 7 * 86400, _FUTURE_TOLERANCE_SECONDS)
-    except Exception:
+    except Exception:  # steward: best-effort: unreadable or unparseable input yields None, which callers treat as unknown (fail closed)
         return None
 
 
@@ -1241,7 +1241,7 @@ def compute_patch_attribution(
             sorted(set(patched_debts) - set(base_debts) - {target_debt_id})
         )
         return introduced_debts
-    except Exception:
+    except Exception:  # steward: best-effort: any scan or patch failure yields None (unknown), never an empty tuple
         return None
     finally:
         for wt in worktrees_to_cleanup:
