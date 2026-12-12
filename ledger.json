@@ -1,5 +1,5 @@
 {
- "generation": 2461,
+ "generation": 2462,
  "lane": {
   "entries": [
    {
@@ -68,14 +68,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-27ae63bc2b2d45f7dd3a",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-12-12T19:12:36.422304Z",
+      "from": "dispatched",
+      "reason": "accepted by independent verification (integration integrate by steward-ultra orchestrator (lead), campaign steward-ultra-2026-12-13; verified by claude-subagent:a92406fcf18ba3572)",
+      "to": "closed"
      }
     ],
-    "lastTransitionAt": "2026-12-12T17:56:26.142749Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-12-12T19:12:36.422304Z",
+    "lastVerdict": "accept",
     "priority": 0.324,
     "rule": "issue-suite-review",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "closed"
    },
    {
     "attempts": 0,
@@ -192158,6 +192164,12 @@
      "debtId": "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52",
      "emittedAt": "2026-12-12T18:51:18.553095Z",
      "idempotencyKey": "integrate:dispatch-27ae63bc2b2d45f7dd3a:1",
+     "outcome": {
+      "base": "integration/steward-ultra-2026-12-13",
+      "by": "steward-ultra orchestrator (lead), campaign steward-ultra-2026-12-13",
+      "decision": "integrate",
+      "mergeCommit": "bbada9ecd4d05f17171df007f97dbaaabd6c77c5"
+     },
      "params": {
       "attempt": 1,
       "base": "integration/steward-ultra-2026-12-13",
@@ -192165,7 +192177,8 @@
       "debtId": "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52",
       "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T175159Z-a41d87e7/build-9c068ee3fbab.diff"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-12T19:12:36.422274Z",
+     "status": "done",
      "stepId": "integrate:9c068ee3fbab:1",
      "type": "lead.integrate"
     },
@@ -192399,7 +192412,15 @@
    "branches": [],
    "ciResults": [],
    "costUsd": 0.0,
-   "decisions": [],
+   "decisions": [
+    {
+     "at": "2026-12-12T19:12:36.422304Z",
+     "by": "steward-ultra orchestrator (lead), campaign steward-ultra-2026-12-13",
+     "debtId": "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52",
+     "decision": "integrate",
+     "type": "integrate"
+    }
+   ],
    "deferred": [],
    "desk": {
     "asOf": "2026-12-12T19:11:24.906060Z",
@@ -195130,11 +195151,11 @@
      "stepId": "verify:e33bbb38fbc4:1"
     },
     {
-     "at": "2026-12-12T18:51:18.553095Z",
+     "at": "2026-12-12T19:12:36.422274Z",
      "debtId": "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52",
      "idempotencyKey": "integrate:dispatch-27ae63bc2b2d45f7dd3a:1",
      "kind": "lead.integrate",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "integrate:9c068ee3fbab:1"
     },
     {
@@ -195210,11 +195231,11 @@
    "tokensOut": 0,
    "trigger": "manual",
    "unresolvedWork": [],
-   "updatedAt": "2026-12-12T19:04:48.247932Z"
+   "updatedAt": "2026-12-12T19:12:36.422274Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T19:11:43.048675Z",
+ "updatedAt": "2026-12-12T19:12:36.427088Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
@@ -195276,6 +195297,12 @@
      "from": "building",
      "reason": "independent verification by claude-subagent:a92406fcf18ba3572 (sonnet, effort high)",
      "to": "verified"
+    },
+    {
+     "at": "2026-12-12T19:12:36.422304Z",
+     "from": "verified",
+     "reason": "integrated by steward-ultra orchestrator (lead), campaign steward-ultra-2026-12-13",
+     "to": "landed"
     }
    ],
    "kind": "issue_suite_review",
@@ -195293,8 +195320,8 @@
    "routine": "issue-hygiene",
    "runId": "run-20261212T175159Z-a41d87e7",
    "source": "issue-hygiene",
-   "state": "verified",
-   "updatedAt": "2026-12-12T18:51:18.553095Z",
+   "state": "landed",
+   "updatedAt": "2026-12-12T19:12:36.422304Z",
    "verification": {
     "agentId": "claude-subagent:a92406fcf18ba3572",
     "rationale": "Proposal only recommends (closes nothing, comments on nothing, accepts no candidate); diff is one new file under docs/agents/issue-hygiene. Each row reproduced from the census and registry: #2227 open with v0.8.216 while registry/named/heygen-com/hyperframes.md is at v0.8.225 with no v0.8.216 sync step and no sync PR in the census (needs-founder is correct); the hyperframes capstone record exists (named, 4 stars, grade A); all 12 removed components carry upstream_deprecated events citing founder ruling FD-8 and are frozen; record hashes match the proposal; no open issue references #2227.",
