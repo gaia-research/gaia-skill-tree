@@ -1,0 +1,37 @@
+{
+  "bundleId": "8bb13e2ce5995a587ceb07947c2c722ae5a1bfb41a03f14e786aa41e0e329f18",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "cb45ce5d1e7e3cc3e7821f8a93c7ff17533c0b54d1a19b3bd8a48c03cb521268",
+        "size": 397
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "daefdbab924688c475b575bb46620827e4e551a7b890462b1828f356a6bd0f2b",
+        "size": 6925
+      }
+    },
+    "debtId": "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a",
+    "dispatchId": "dispatch-f99405f72853534bd80e",
+    "dispatchReceiptId": "steward-20261212T215631Z-11e133ce1f0c5169",
+    "kind": "build",
+    "noChange": false,
+    "parent": "5527b1735d8802928a5ac00484b14a2f8aa0681c54c534189036f04679cd055e",
+    "scanReceiptId": "steward-20261212T215631Z-c7c899dbfdf2231b",
+    "sourceCommit": "db4e51bdbc5c8120622536c24e230c437c2eb1e2",
+    "summary": "verify-evidence.yml (attempt 2): added timeout-minutes: 30 under job verify (commit 3935cef0 on steward/b/workflow-hygiene-83168b2e8db1). 31 completed runs, all failure (5 to 149 s), so the history rule does not apply; no-history default for install-build-test with 0 s declared waits gives 30. The file uses CRLF line endings and the inserted line matches them.",
+    "writer": {
+      "agentId": "claude-subagent:a875817d82ad809df",
+      "effort": "high",
+      "model": "sonnet",
+      "role": "builder",
+      "runId": "run-20261212T214409Z-cffd756d"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-12T22:07:21Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
