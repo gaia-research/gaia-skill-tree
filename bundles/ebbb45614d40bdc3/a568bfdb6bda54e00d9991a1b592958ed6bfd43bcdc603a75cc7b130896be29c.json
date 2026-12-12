@@ -1,0 +1,37 @@
+{
+  "bundleId": "a568bfdb6bda54e00d9991a1b592958ed6bfd43bcdc603a75cc7b130896be29c",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "091bedfb74613e70bde84274ffb6814383927564ba03e59c851f958d29b13623",
+        "size": 458
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "3e69a00da2919050a422ea00b74011d0093adeb10b35d28f9e051226b4103d23",
+        "size": 2692
+      }
+    },
+    "debtId": "debt:workflow_hygiene:github-workflows-stargazer-heartbeat-yml:dd4c9efa2faf5ee1",
+    "dispatchId": "dispatch-8e68000498d527f59c99",
+    "dispatchReceiptId": "steward-20261212T164044Z-b75645662e8d6c39",
+    "kind": "build",
+    "noChange": false,
+    "parent": "1817ec42222ffa051c33446846f9221f91290c5404407fedf3f340d15e35e059",
+    "scanReceiptId": "steward-20261212T164044Z-ec8a421497c15cbd",
+    "sourceCommit": "8ebf3c0c03533a80fca99ff69d21fb6100d486da",
+    "summary": "stargazer-heartbeat.yml: added timeout-minutes 5 to job heartbeat (history rule, 5 successful runs, max 41s).",
+    "writer": {
+      "agentId": "claude-subagent:a7e1b54225c611454",
+      "effort": "medium",
+      "model": "sonnet",
+      "role": "builder",
+      "runId": "run-20261212T163919Z-518417a5"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-12T16:53:50Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}

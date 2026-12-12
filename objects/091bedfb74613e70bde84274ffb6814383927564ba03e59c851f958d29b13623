@@ -1,0 +1,12 @@
+diff --git a/.github/workflows/stargazer-heartbeat.yml b/.github/workflows/stargazer-heartbeat.yml
+index acb1b09b..7b93ee09 100644
+--- a/.github/workflows/stargazer-heartbeat.yml
++++ b/.github/workflows/stargazer-heartbeat.yml
+@@ -12,6 +12,7 @@ jobs:
+   heartbeat:
+     runs-on: ubuntu-latest
+     if: github.ref_name == 'main' || github.event_name == 'workflow_dispatch'
++    timeout-minutes: 5
+     steps:
+       - uses: actions/checkout@v4
+         with:

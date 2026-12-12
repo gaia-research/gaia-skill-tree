@@ -1,0 +1,53 @@
+{
+ "schemaVersion": "steward-proof-transcript-v1",
+ "entries": [
+  {
+   "contractIndex": 1,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "Finding reproduces on current head: job heartbeat has no timeout-minutes (viewed .github/workflows/stargazer-heartbeat.yml at HEAD 8ebf3c0c; sole job, rule missing-timeout)."
+  },
+  {
+   "contractIndex": 2,
+   "command": "python -m gaia_cli.steward.workflowproof fetch --workflow .github/workflows/stargazer-heartbeat.yml --job heartbeat --out /tmp/gaia-steward-history/dispatch-8e68000498d527f59c99/build/heartbeat.json",
+   "exitCode": 0,
+   "output": "workflow: .github/workflows/stargazer-heartbeat.yml\njob-key: heartbeat\ndisplay-names: [\"heartbeat\"]\nruns: 5 (latest 50 completed); rows: 5; runs without this job: 0\nout: /tmp/gaia-steward-history/dispatch-8e68000498d527f59c99/build/heartbeat.json\nsha256: 2ca762d80dced077d3cae1eb28bbcd74420d2e345329d0bc95d23ee046093308\nrun-ids: 28507856913:1,30691086714:1,33499521600:1,36859745150:1,41306291134:1"
+  },
+  {
+   "contractIndex": 2,
+   "command": "python -m gaia_cli.steward.workflowproof history --history /tmp/gaia-steward-history/dispatch-8e68000498d527f59c99/build/heartbeat.json",
+   "exitCode": 0,
+   "output": "selection: {\"executed\": [{\"conclusion\": \"success\", \"row\": 0, \"seconds\": 35.0}, {\"conclusion\": \"success\", \"row\": 1, \"seconds\": 41.0}, {\"conclusion\": \"success\", \"row\": 2, \"seconds\": 40.0}, {\"conclusion\": \"success\", \"row\": 3, \"seconds\": 39.0}, {\"conclusion\": \"success\", \"row\": 4, \"seconds\": 40.0}], \"skipped\": 0, \"successful\": [35.0, 41.0, 40.0, 39.0, 40.0], \"unusable\": []}\n5"
+  },
+  {
+   "contractIndex": 2,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "Job heartbeat: monthly checkout, pip install, stargazer pull script, git commit/push; no human or deploy waits. Sample 5 successful runs, p95 ~41s, max 41s; ceil5(max(2*p95,1.5*max)) = 5 (floor 5). Chosen timeout-minutes: 5."
+  },
+  {
+   "contractIndex": 3,
+   "command": "git diff integration/steward-ultra-2026-12-13...HEAD",
+   "exitCode": 0,
+   "output": "+    timeout-minutes: 5 added under heartbeat job in  only"
+  },
+  {
+   "contractIndex": 4,
+   "command": "python -c \"import sys, yaml; yaml.safe_load(open(sys.argv[1]))\" .github/workflows/stargazer-heartbeat.yml",
+   "exitCode": 0,
+   "output": "(no output) exit 0"
+  },
+  {
+   "contractIndex": 5,
+   "command": "python scripts/check_steward_coverage.py --check",
+   "exitCode": 0,
+   "output": "Steward coverage check: ok"
+  },
+  {
+   "contractIndex": 5,
+   "command": "python -m pytest tests/steward/test_sensors_ci.py",
+   "exitCode": 0,
+   "output": "46 passed in 1.20s"
+  }
+ ]
+}
