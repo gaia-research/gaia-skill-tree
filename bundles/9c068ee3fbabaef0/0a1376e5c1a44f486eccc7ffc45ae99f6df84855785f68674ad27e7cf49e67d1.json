@@ -1,0 +1,38 @@
+{
+  "bundleId": "0a1376e5c1a44f486eccc7ffc45ae99f6df84855785f68674ad27e7cf49e67d1",
+  "identity": {
+    "artifacts": {
+      "builder-prompt": {
+        "name": "builder-prompt.md",
+        "sha256": "82f6dc7f1fbc401858eaaf7e70e22e90bf11aa7b7b8c6f14063f8dc279b2c06a",
+        "size": 5813
+      },
+      "dispatch-receipt": {
+        "name": "steward-20261212T175301Z-44e1ac0d23abd2a9.json",
+        "sha256": "ebb70caa776edfd34585b93a70e86ce79690d4dde273062f0f1ebbed26c8faca",
+        "size": 4904
+      },
+      "scan-receipt": {
+        "name": "steward-20261212T175301Z-386867920a72c166.json",
+        "sha256": "266c4fd0c8d3af8382ab8fd5bd9c9f0f15d1af98481c02690a139c34dc023d00",
+        "size": 30367
+      }
+    },
+    "debtId": "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52",
+    "dispatchId": "dispatch-27ae63bc2b2d45f7dd3a",
+    "dispatchReceiptId": "steward-20261212T175301Z-44e1ac0d23abd2a9",
+    "kind": "dispatch",
+    "parent": null,
+    "scanReceiptId": "steward-20261212T175301Z-386867920a72c166",
+    "sourceCommit": "5f6f54ac7936283441b4a3b0ce59922793d4fb2f",
+    "writer": {
+      "agentId": "cli",
+      "role": "lead",
+      "runId": "run-20261212T175159Z-a41d87e7"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-12T17:56:57Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
