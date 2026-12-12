@@ -1,5 +1,5 @@
 {
- "generation": 2505,
+ "generation": 2506,
  "lane": {
   "entries": [
    {
@@ -7380,7 +7380,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-12T21:44:09.973504Z",
-   "expiresAt": "2026-12-12T22:46:48.362913Z",
+   "expiresAt": "2026-12-12T22:46:54.495849Z",
    "holder": "run-20261212T214409Z-cffd756d"
   }
  },
@@ -195639,7 +195639,7 @@
    "decisions": [],
    "deferred": [],
    "desk": {
-    "asOf": "2026-12-12T22:01:02.928550Z",
+    "asOf": "2026-12-12T22:16:53.890898Z",
     "decisions": [
      {
       "alternative": "If the match is a documented test fixture or placeholder, record that ruling so the finding is classified as intentional instead of rotated.",
@@ -195976,7 +195976,8 @@
        "debt:workflow_hygiene:github-workflows-sdk-tests-yml:978c15bb23bc6ef3",
        "debt:workflow_hygiene:github-workflows-stale-bot-yml:530f8a30332df424",
        "debt:workflow_hygiene:github-workflows-stargazer-heartbeat-yml:dd4c9efa2faf5ee1",
-       "debt:workflow_hygiene:github-workflows-upstream-watcher-yml:1c35d150efb14249"
+       "debt:workflow_hygiene:github-workflows-upstream-watcher-yml:1c35d150efb14249",
+       "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a"
       ],
       "decision": "Bounded repair exhausted its attempt ceiling on this routine. Decide whether the authority envelope is wrong, whether the finding is a Class C question in disguise, or whether the routine should be retired. Another attempt under the same envelope is not one of the options — that is what the ceiling already ruled out.",
       "decisionId": "decision-a55558e591031f88c1dc",
@@ -195993,7 +195994,8 @@
        "debt:workflow_hygiene:github-workflows-sdk-tests-yml:978c15bb23bc6ef3 - attempts: 1; reason: verification escalated (mechanical verification (steward-20261212T170503Z-094714898bc2be82))",
        "debt:workflow_hygiene:github-workflows-stale-bot-yml:530f8a30332df424 - attempts: 1; reason: verification escalated (mechanical verification (steward-20261212T171432Z-c3c8d4bcb683351f))",
        "debt:workflow_hygiene:github-workflows-stargazer-heartbeat-yml:dd4c9efa2faf5ee1 - attempts: 1; reason: verification escalated (mechanical verification (steward-20261212T172356Z-12d2cb42e9dd293a))",
-       "debt:workflow_hygiene:github-workflows-upstream-watcher-yml:1c35d150efb14249 - attempts: 1; reason: verification escalated (mechanical verification (steward-20261212T173514Z-464909c6993336a9))"
+       "debt:workflow_hygiene:github-workflows-upstream-watcher-yml:1c35d150efb14249 - attempts: 1; reason: verification escalated (mechanical verification (steward-20261212T173514Z-464909c6993336a9))",
+       "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a - attempts: 2; reason: rejected on attempt 2 of a 2-attempt ceiling; the envelope is the likelier defect (mechanical v…"
       ],
       "links": [
        "founder/steward/POLICY.yaml"
@@ -196001,7 +196003,7 @@
       "priority": 10,
       "recommended": "Bounded repair under `workflow-timeout-repair` reached its attempt ceiling. The envelope is the likelier defect, not the attempt — the ceiling has already ruled out trying again under the same terms. The three answers worth weighing are: widen the envelope in `POLICY.yaml`, accept that this finding is a Class C question in disguise and rule on it directly, or retire the routine.",
       "source": "escalated-lane",
-      "unblocks": "13 open Class C debt item(s) under lane-escalation/workflow-timeout-repair.",
+      "unblocks": "14 open Class C debt item(s) under lane-escalation/workflow-timeout-repair.",
       "whyItMatters": "Bounded repair stopped: the attempt ceiling was reached or a verifier escalated. The envelope, not the attempt, is the likelier defect, and nothing retries until you rule."
      },
      {
@@ -196079,11 +196081,6 @@
       "subject": "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac"
      },
      {
-      "detail": "2 of 2 attempts used under workflow-timeout-repair while still dispatched; the next rejection escalates it to you.",
-      "kind": "exhausted_attempts",
-      "subject": "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a"
-     },
-     {
       "detail": "last scheduled run was 979h ago (limit 48h).",
       "kind": "stale_schedule",
       "subject": "scheduled run"
@@ -196118,7 +196115,7 @@
     "sonnet"
    ],
    "mutated": true,
-   "nextAction": "",
+   "nextAction": "perform 3 pending action(s) (agent.verify), record each with `gaia steward full record run-20261212T214409Z-cffd756d <stepId> --input FILE`, then `gaia steward full run --resume run-20261212T214409Z-cffd756d`",
    "options": {
     "afk": true,
     "agents": true,
@@ -196890,7 +196887,7 @@
    "sequence": 73,
    "sourceHead": "db4e51bdbc5c8120622536c24e230c437c2eb1e2",
    "startedAt": "2026-12-12T21:44:09.973504Z",
-   "status": "active",
+   "status": "awaiting-action",
    "steps": [
     {
      "at": "2026-12-12T21:44:09.973504Z",
@@ -196996,7 +196993,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T22:16:48.363241Z",
+ "updatedAt": "2026-12-12T22:16:54.496218Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
