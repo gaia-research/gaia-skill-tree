@@ -1,5 +1,5 @@
 {
- "generation": 2350,
+ "generation": 2351,
  "lane": {
   "entries": [
    {
@@ -7212,7 +7212,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-12T16:39:19.558538Z",
-   "expiresAt": "2026-12-12T17:15:29.267613Z",
+   "expiresAt": "2026-12-12T17:15:34.374846Z",
    "holder": "run-20261212T163919Z-518417a5"
   }
  },
@@ -188323,6 +188323,54 @@
      "landings": [],
      "status": "ok"
     },
+    "class_b": {
+     "dispatchId": "dispatch-e2ddc348dd265b90330b",
+     "dispatched": "debt:workflow_hygiene:github-workflows-python-package-yml:a679ed0ef81e803c",
+     "dispatchedAll": [
+      {
+       "dispatchId": "dispatch-e2ddc348dd265b90330b",
+       "dispatched": "debt:workflow_hygiene:github-workflows-python-package-yml:a679ed0ef81e803c",
+       "stepId": "build:6105ab1d2b2d:2"
+      },
+      {
+       "dispatchId": "dispatch-3192370a5a6afddafd5b",
+       "dispatched": "debt:workflow_hygiene:github-workflows-sdk-tests-yml:978c15bb23bc6ef3",
+       "stepId": "build:11e895e27715:1"
+      },
+      {
+       "dispatchId": "dispatch-2e13f8f95ef36a1db38b",
+       "dispatched": "debt:workflow_hygiene:github-workflows-stale-bot-yml:530f8a30332df424",
+       "stepId": "build:fe2137c3b953:1"
+      },
+      {
+       "dispatchId": "dispatch-8e68000498d527f59c99",
+       "dispatched": "debt:workflow_hygiene:github-workflows-stargazer-heartbeat-yml:dd4c9efa2faf5ee1",
+       "stepId": "build:ebbb45614d40:1"
+      },
+      {
+       "dispatchId": "dispatch-aa413202fe2902f67131",
+       "dispatched": "debt:workflow_hygiene:github-workflows-upstream-approve-yml:98a1885bb302ca66",
+       "stepId": "build:769ff74e94a0:1"
+      },
+      {
+       "dispatchId": "dispatch-a451d3ac4bc6eaa66187",
+       "dispatched": "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5",
+       "stepId": "build:be518b3d2792:1"
+      },
+      {
+       "dispatchId": "dispatch-a964bb5a33a2dcfe25da",
+       "dispatched": "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac",
+       "stepId": "build:f5a66b5041fb:1"
+      },
+      {
+       "dispatchId": "dispatch-865d3339911fadec2c43",
+       "dispatched": "debt:workflow_hygiene:github-workflows-upstream-watcher-yml:1c35d150efb14249",
+       "stepId": "build:1ea30fc57947:1"
+      }
+     ],
+     "status": "awaiting-build",
+     "stepId": "build:6105ab1d2b2d:2"
+    },
     "observe": {
      "authorityCounts": {
       "A": 1,
@@ -189431,7 +189479,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T16:45:29.274420Z",
+ "updatedAt": "2026-12-12T16:45:34.375097Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
