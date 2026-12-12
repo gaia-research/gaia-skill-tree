@@ -1,5 +1,5 @@
 {
- "generation": 2504,
+ "generation": 2505,
  "lane": {
   "entries": [
    {
@@ -7380,7 +7380,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-12T21:44:09.973504Z",
-   "expiresAt": "2026-12-12T22:46:42.513366Z",
+   "expiresAt": "2026-12-12T22:46:48.362913Z",
    "holder": "run-20261212T214409Z-cffd756d"
   }
  },
@@ -195637,6 +195637,7 @@
    "ciResults": [],
    "costUsd": 0.0,
    "decisions": [],
+   "deferred": [],
    "desk": {
     "asOf": "2026-12-12T22:01:02.928550Z",
     "decisions": [
@@ -196835,6 +196836,39 @@
       "debt:code_duplication:dup-e245ce730793f073:7fee7ed425bfc841"
      ],
      "skippedActive": []
+    },
+    "verify": {
+     "deferred": [],
+     "expired": [],
+     "results": [
+      {
+       "debtId": "debt:workflow_hygiene:github-workflows-upstream-approve-yml:98a1885bb302ca66",
+       "mode": "no-change",
+       "result": "awaiting-verifier",
+       "verdict": "pending"
+      },
+      {
+       "debtId": "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5",
+       "mode": "no-change",
+       "result": "awaiting-verifier",
+       "verdict": "pending"
+      },
+      {
+       "debtId": "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac",
+       "mode": "no-change",
+       "result": "awaiting-verifier",
+       "verdict": "pending"
+      },
+      {
+       "debtId": "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a",
+       "reasons": [
+        "a workflow edit must be proven to add only job-level timeout-minutes: .github/workflows/verify-evidence.yml: inserted line 'timeout-minutes: 30' is not exactly an unquoted, uncommented 'timeout-minutes: 1..360' entry",
+        "patch attribution not run: the change set is out of scope"
+       ],
+       "result": "mechanical-reject"
+      }
+     ],
+     "status": "awaiting-verifier"
     }
    },
    "proofArtifacts": [
@@ -196962,7 +196996,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T22:16:42.520005Z",
+ "updatedAt": "2026-12-12T22:16:48.363241Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
