@@ -1,5 +1,5 @@
 {
- "generation": 2353,
+ "generation": 2354,
  "lane": {
   "entries": [
    {
@@ -188092,6 +188092,15 @@
      "debtId": "debt:workflow_hygiene:github-workflows-sdk-tests-yml:978c15bb23bc6ef3",
      "emittedAt": "2026-12-12T16:44:12.875812Z",
      "idempotencyKey": "dispatch-3192370a5a6afddafd5b:1",
+     "outcome": {
+      "agentId": "claude-subagent:a9f025593154ecefe",
+      "diffPath": ".gaia/steward/full/run-20261212T163919Z-518417a5/build-11e895e27715.diff",
+      "effort": "medium",
+      "model": "sonnet",
+      "noChange": false,
+      "proofPath": ".gaia/steward/full/run-20261212T163919Z-518417a5/build-11e895e27715.proof.json",
+      "summary": "sdk-tests.yml: added timeout-minutes 5 to jobs typescript and python (history rule, n=150/147 successful)."
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -188112,7 +188121,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20261212T163919Z-518417a5/build-11e895e27715.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-12T16:52:38.100512Z",
+     "status": "done",
      "stepId": "build:11e895e27715:1",
      "type": "agent.build"
     },
@@ -188296,6 +188306,18 @@
      "model": "sonnet",
      "role": "builder",
      "stepId": "build:6105ab1d2b2d:2",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "claude-subagent:a9f025593154ecefe",
+     "at": "2026-12-12T16:52:38.100545Z",
+     "costUsd": null,
+     "debtId": "debt:workflow_hygiene:github-workflows-sdk-tests-yml:978c15bb23bc6ef3",
+     "effort": "medium",
+     "model": "sonnet",
+     "role": "builder",
+     "stepId": "build:11e895e27715:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -189826,6 +189848,12 @@
      "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T163919Z-518417a5/build-6105ab1d2b2d.diff",
      "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T163919Z-518417a5/build-6105ab1d2b2d.proof.json",
      "stepId": "build:6105ab1d2b2d:2"
+    },
+    {
+     "debtId": "debt:workflow_hygiene:github-workflows-sdk-tests-yml:978c15bb23bc6ef3",
+     "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T163919Z-518417a5/build-11e895e27715.diff",
+     "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T163919Z-518417a5/build-11e895e27715.proof.json",
+     "stepId": "build:11e895e27715:1"
     }
    ],
    "pullRequests": [],
@@ -189880,11 +189908,11 @@
      "stepId": "build:6105ab1d2b2d:2"
     },
     {
-     "at": "2026-12-12T16:44:12.875812Z",
+     "at": "2026-12-12T16:52:38.100512Z",
      "debtId": "debt:workflow_hygiene:github-workflows-sdk-tests-yml:978c15bb23bc6ef3",
      "idempotencyKey": "dispatch-3192370a5a6afddafd5b:1",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:11e895e27715:1"
     },
     {
@@ -189949,11 +189977,11 @@
      "state": "building"
     }
    ],
-   "updatedAt": "2026-12-12T16:52:26.299755Z"
+   "updatedAt": "2026-12-12T16:52:38.100512Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T16:52:26.301472Z",
+ "updatedAt": "2026-12-12T16:52:38.102249Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -198817,19 +198845,41 @@
    }
   },
   "debt:workflow_hygiene:github-workflows-sdk-tests-yml:978c15bb23bc6ef3": {
-   "assignments": [],
+   "assignments": [
+    {
+     "agentId": "claude-subagent:a9f025593154ecefe",
+     "at": "2026-12-12T16:52:38.100545Z",
+     "costUsd": null,
+     "effort": "medium",
+     "model": "sonnet",
+     "role": "builder",
+     "stepId": "build:11e895e27715:1",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "integration/steward-ultra-2026-12-13",
    "branch": "steward/b/workflow-hygiene-11e895e27715",
-   "build": null,
+   "build": {
+    "agentId": "claude-subagent:a9f025593154ecefe",
+    "attempt": 1,
+    "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T163919Z-518417a5/build-11e895e27715.diff",
+    "dispatchId": "dispatch-3192370a5a6afddafd5b",
+    "noChange": false,
+    "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T163919Z-518417a5/build-11e895e27715.proof.json",
+    "recordedAt": "2026-12-12T16:52:38.100545Z",
+    "summary": "sdk-tests.yml: added timeout-minutes 5 to jobs typescript and python (history rule, n=150/147 successful)."
+   },
    "createdAt": "2026-12-12T16:44:12.875812Z",
    "debtId": "debt:workflow_hygiene:github-workflows-sdk-tests-yml:978c15bb23bc6ef3",
    "dispatchId": "dispatch-3192370a5a6afddafd5b",
    "dispatchedAt": "2026-12-12T16:44:12.875812Z",
    "evidence": {
+    "buildBundle": "92c091fb527c11644c616764e1f78083526820c9d7adc7e0ff351432e073957e",
     "dispatchBundle": "d6d8ba364726e80e45b4b0f753766de23091052e067e32564a1aa402d9d3c9fd",
-    "evidenceCommit": "628f7cdc927ee65d53adaef7b88c83ea17dbf8dc"
+    "evidenceCommit": "33e8a5d4b6d4fdc76dd93bfb9aadfe0df0a86d5c"
    },
    "history": [
     {
@@ -198847,7 +198897,7 @@
    "runId": "run-20261212T163919Z-518417a5",
    "source": "ci-workflow",
    "state": "building",
-   "updatedAt": "2026-12-12T16:44:12.875812Z",
+   "updatedAt": "2026-12-12T16:52:38.100545Z",
    "verification": null
   },
   "debt:workflow_hygiene:github-workflows-stale-bot-yml:530f8a30332df424": {
