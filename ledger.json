@@ -1,5 +1,5 @@
 {
- "generation": 2442,
+ "generation": 2443,
  "lane": {
   "entries": [
    {
@@ -7296,7 +7296,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-12T17:51:59.679751Z",
-   "expiresAt": "2026-12-12T19:22:28.939103Z",
+   "expiresAt": "2026-12-12T19:30:59.053887Z",
    "holder": "run-20261212T175159Z-a41d87e7"
   }
  },
@@ -192207,6 +192207,29 @@
      "status": "pending",
      "stepId": "integrate:e33bbb38fbc4:1",
      "type": "lead.integrate"
+    },
+    {
+     "debtId": "debt:issue_suite_review:unbatched:0c31d5e5639bba08",
+     "emittedAt": "2026-12-12T19:00:58.426169Z",
+     "idempotencyKey": "verify:dispatch-4d38e276e757a0fb13c4:1",
+     "params": {
+      "allowedModels": [
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "debtId": "debt:issue_suite_review:unbatched:0c31d5e5639bba08",
+      "effortRequired": true,
+      "forbiddenAgentIds": [
+       "claude-subagent:a9a61a31325f4b9a0"
+      ],
+      "verifierPromptPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/verify-091e77259b68.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "verify:091e77259b68:1",
+     "type": "agent.verify"
     }
    ],
    "actor": "cli",
@@ -193817,6 +193840,14 @@
      "kind": "lead.integrate",
      "status": "awaiting",
      "stepId": "integrate:e33bbb38fbc4:1"
+    },
+    {
+     "at": "2026-12-12T19:00:58.426169Z",
+     "debtId": "debt:issue_suite_review:unbatched:0c31d5e5639bba08",
+     "idempotencyKey": "verify:dispatch-4d38e276e757a0fb13c4:1",
+     "kind": "agent.verify",
+     "status": "awaiting",
+     "stepId": "verify:091e77259b68:1"
     }
    ],
    "thinkingEfforts": [
@@ -193831,7 +193862,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T18:52:28.940475Z",
+ "updatedAt": "2026-12-12T19:00:59.054144Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
@@ -194061,7 +194092,12 @@
    "source": "issue-hygiene",
    "state": "building",
    "updatedAt": "2026-12-12T18:05:17.000685Z",
-   "verification": null
+   "verification": {
+    "receipt": "steward-20261212T185234Z-36a4caad9f3a7549",
+    "stage": "awaiting-verifier",
+    "verdict": "pending",
+    "verifierPromptPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/verify-091e77259b68.prompt.md"
+   }
   },
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
