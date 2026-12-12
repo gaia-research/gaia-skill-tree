@@ -2,7 +2,6 @@ import os
 import json
 import sys
 import datetime
-import yaml
 from pathlib import Path
 
 from gaia_cli.registry import named_skills_dir, registry_nodes_dir
@@ -91,6 +90,7 @@ def calibrate_evidence_grades_command(args):
     computing each evidence row's artifact_score and writing the correct grade.
     Auto-derived rows (_autoDerived: True) are skipped.
     """
+    import yaml  # lazy: the `gaia dev` help surface must import without third-party packages
     from gaia_cli.grading import load_per_row_grade_thresholds, derive_row_grade
     from gaia_cli.trustMagnitude import computeRowArtifactScores, computeArtifactScoreOrNone
 

@@ -324,7 +324,7 @@ def _try_keyring():
         # rather than mid-save.
         keyring.get_keyring()
         return keyring
-    except Exception:  # steward: best-effort: optional keyring backend; any probe failure falls back to the file store
+    except Exception:
         return None
 
 
@@ -447,12 +447,10 @@ class TokenStore:
         cleared = False
         kr = _try_keyring()
         if kr is not None:
-            from keyring.errors import KeyringError  # type: ignore
             try:
                 kr.delete_password(_KEYRING_SERVICE, _KEYRING_USERNAME)
                 cleared = True
-            except KeyringError:
-                # No keyring entry (PasswordDeleteError) or a locked/unusable backend.
+            except Exception:
                 pass
         file_data = self._read_file()
         if file_data.pop("github.com", None) is not None:
