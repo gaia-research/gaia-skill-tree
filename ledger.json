@@ -1,5 +1,5 @@
 {
- "generation": 2503,
+ "generation": 2504,
  "lane": {
   "entries": [
    {
@@ -7323,14 +7323,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-f99405f72853534bd80e",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-12-12T22:16:41.873526Z",
+      "from": "dispatched",
+      "reason": "rejected on attempt 2 of a 2-attempt ceiling; the envelope is the likelier defect (mechanical verification (steward-20261212T221319Z-dd593b096dc22052))",
+      "to": "escalated"
      }
     ],
-    "lastTransitionAt": "2026-12-12T21:51:17.875896Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-12-12T22:16:41.873526Z",
+    "lastVerdict": "reject",
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "escalated"
    },
    {
     "attempts": 1,
@@ -7374,7 +7380,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-12T21:44:09.973504Z",
-   "expiresAt": "2026-12-12T22:43:13.144719Z",
+   "expiresAt": "2026-12-12T22:46:42.513366Z",
    "holder": "run-20261212T214409Z-cffd756d"
   }
  },
@@ -196956,7 +196962,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T22:13:13.145115Z",
+ "updatedAt": "2026-12-12T22:16:42.520005Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
@@ -206888,6 +206894,12 @@
      "from": "blocked",
      "reason": "dispatched as dispatch-f99405f72853534bd80e (attempt 2)",
      "to": "building"
+    },
+    {
+     "at": "2026-12-12T22:16:41.873526Z",
+     "from": "building",
+     "reason": "mechanical verification (steward-20261212T221319Z-dd593b096dc22052): a workflow edit must be proven to add only job-level timeout-minutes: .github/workflows/verify-evidence.yml: inserted line 'timeout-minutes: 30' is not exactly an unquoted, uncommented 'timeout-minute",
+     "to": "escalated"
     }
    ],
    "kind": "workflow_hygiene",
@@ -206897,9 +206909,17 @@
    "routine": "ci-architecture-steward",
    "runId": "run-20261212T214409Z-cffd756d",
    "source": "ci-workflow",
-   "state": "building",
-   "updatedAt": "2026-12-12T22:07:26.746757Z",
-   "verification": null
+   "state": "escalated",
+   "updatedAt": "2026-12-12T22:16:41.873526Z",
+   "verification": {
+    "reasons": [
+     "a workflow edit must be proven to add only job-level timeout-minutes: .github/workflows/verify-evidence.yml: inserted line 'timeout-minutes: 30' is not exactly an unquoted, uncommented 'timeout-minutes: 1..360' entry",
+     "patch attribution not run: the change set is out of scope"
+    ],
+    "recordedAt": "2026-12-12T22:16:41.873526Z",
+    "stage": "mechanical",
+    "verdict": "reject"
+   }
   },
   "debt:workflow_hygiene:github-workflows-weekly-content-engine-yml:a90df8685cd99a62": {
    "assignments": [
