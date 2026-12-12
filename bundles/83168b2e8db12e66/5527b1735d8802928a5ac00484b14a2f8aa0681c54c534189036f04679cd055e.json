@@ -1,0 +1,38 @@
+{
+  "bundleId": "5527b1735d8802928a5ac00484b14a2f8aa0681c54c534189036f04679cd055e",
+  "identity": {
+    "artifacts": {
+      "builder-prompt": {
+        "name": "builder-prompt.md",
+        "sha256": "3454175389573c62e63e90a35944a6915f14b714344e007665ef0af2c46bfe78",
+        "size": 8501
+      },
+      "dispatch-receipt": {
+        "name": "steward-20261212T215631Z-11e133ce1f0c5169.json",
+        "sha256": "80879d5b8e69c5128b23f96a5e2e507c6c120e9aa93f5e16a246e467231d061f",
+        "size": 7220
+      },
+      "scan-receipt": {
+        "name": "steward-20261212T215631Z-c7c899dbfdf2231b.json",
+        "sha256": "2dd6f141fa3c012b1c671da2d1047dba886461789e64ddf1caf543cdddbace00",
+        "size": 28656
+      }
+    },
+    "debtId": "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a",
+    "dispatchId": "dispatch-f99405f72853534bd80e",
+    "dispatchReceiptId": "steward-20261212T215631Z-11e133ce1f0c5169",
+    "kind": "dispatch",
+    "parent": null,
+    "scanReceiptId": "steward-20261212T215631Z-c7c899dbfdf2231b",
+    "sourceCommit": "db4e51bdbc5c8120622536c24e230c437c2eb1e2",
+    "writer": {
+      "agentId": "cli",
+      "role": "lead",
+      "runId": "run-20261212T214409Z-cffd756d"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-12T22:00:43Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
