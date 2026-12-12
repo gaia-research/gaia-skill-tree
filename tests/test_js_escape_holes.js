@@ -97,17 +97,83 @@ const flush = () => new Promise(resolve => setImmediate(resolve));
 
 // Every tag and attribute name in a markup string. Attribute values are double-quoted (or bare)
 // and an escaped value carries no raw quote, so a tag ends at the first '>' outside a value.
+// The tag is matched by a linear scanner, not one nested-quantifier regular expression: a
+// quoted value and a bare value can both match the same text, which backtracks exponentially.
 function markupNames(html) {
   const tags = [];
   const attrs = [];
-  const tagRe = /<([a-zA-Z][\w-]*)((?:\s+[^\s=>"'\/]+(?:="[^"]*"|='[^']*'|=[^\s>]+)?)*)\s*\/?>/g;
-  let m;
-  while ((m = tagRe.exec(html))) {
-    tags.push(m[1].toLowerCase());
+  const space = ch => ch !== undefined && /\s/.test(ch);
+  const nameChar = ch => ch !== undefined && !space(ch) && !'=>"\'/'.includes(ch);
+  const run = (from, test) => {
+    let i = from;
+    while (i < html.length && test(html[i])) i++;
+    return i;
+  };
+  // Furthest position known to hold no further quote of a kind, so an unclosed quote is scanned once.
+  const noQuoteFrom = { '"': Infinity, "'": Infinity };
+  const closeQuote = (quote, from) => {
+    if (from >= noQuoteFrom[quote]) return -1;
+    const at = html.indexOf(quote, from);
+    if (at < 0) noQuoteFrom[quote] = from;
+    return at;
+  };
+  // Ends (in priority order) of one ` name[=value]` attribute starting at p; empty when there is none.
+  const attrEnds = p => {
+    const afterSpace = run(p, space);
+    if (afterSpace === p) return [];
+    const nameEnd = run(afterSpace, nameChar);
+    if (nameEnd === afterSpace) return [];
+    if (html[nameEnd] !== '=') return [nameEnd];
+    const ends = [];
+    const quote = html[nameEnd + 1];
+    if (quote === '"' || quote === "'") {
+      const close = closeQuote(quote, nameEnd + 2);
+      if (close >= 0) ends.push(close + 1);
+    }
+    const bareEnd = run(nameEnd + 1, ch => !space(ch) && ch !== '>');
+    if (bareEnd > nameEnd + 1) ends.push(bareEnd);
+    return ends;
+  };
+  // End of the closing `\s*\/?>` at p, or -1.
+  const closeAt = p => {
+    let i = run(p, space);
+    if (html[i] === '/') i++;
+    return html[i] === '>' ? i + 1 : -1;
+  };
+  // Depth-first over attribute end positions, preferring another attribute over closing the tag.
+  const matchTag = nameEnd => {
+    const seen = new Set();
+    const stack = [{ close: false, at: nameEnd }];
+    while (stack.length) {
+      const { close, at } = stack.pop();
+      if (close) {
+        const tagEnd = closeAt(at);
+        if (tagEnd >= 0) return { attrEnd: at, tagEnd };
+        continue;
+      }
+      if (seen.has(at)) continue;
+      seen.add(at);
+      stack.push({ close: true, at });
+      const ends = attrEnds(at);
+      for (let i = ends.length - 1; i >= 0; i--) stack.push({ close: false, at: ends[i] });
+    }
+    return null;
+  };
+  let from = 0;
+  while (from < html.length) {
+    const open = html.indexOf('<', from);
+    if (open < 0) break;
+    from = open + 1;
+    if (!/[a-zA-Z]/.test(html[from] || '')) continue;
+    const nameEnd = run(from, ch => /[\w-]/.test(ch));
+    const found = matchTag(nameEnd);
+    if (!found) continue;
+    tags.push(html.slice(from, nameEnd).toLowerCase());
     const attrRe = /\s+([^\s=>"'\/]+)/g;
-    const bare = m[2].replace(/="[^"]*"|='[^']*'|=[^\s>]+/g, '');
+    const bare = html.slice(nameEnd, found.attrEnd).replace(/="[^"]*"|='[^']*'|=[^\s>]+/g, '');
     let a;
     while ((a = attrRe.exec(bare))) attrs.push(a[1].toLowerCase());
+    from = found.tagEnd;
   }
   return { tags, attrs };
 }
