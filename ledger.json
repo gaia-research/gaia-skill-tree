@@ -1,5 +1,5 @@
 {
- "generation": 2355,
+ "generation": 2356,
  "lane": {
   "entries": [
    {
@@ -188280,6 +188280,15 @@
      "debtId": "debt:workflow_hygiene:github-workflows-upstream-watcher-yml:1c35d150efb14249",
      "emittedAt": "2026-12-12T16:44:12.875812Z",
      "idempotencyKey": "dispatch-865d3339911fadec2c43:1",
+     "outcome": {
+      "agentId": "claude-subagent:ad153a79c9bfc2ec4",
+      "diffPath": ".gaia/steward/full/run-20261212T163919Z-518417a5/build-1ea30fc57947.diff",
+      "effort": "medium",
+      "model": "sonnet",
+      "noChange": false,
+      "proofPath": ".gaia/steward/full/run-20261212T163919Z-518417a5/build-1ea30fc57947.proof.json",
+      "summary": "upstream-watcher.yml: added timeout-minutes 10 to watcher (history rule, 3 successful) and 30 to challenge-watch (no-history default, install-build-test, no declared waits)."
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -188300,7 +188309,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20261212T163919Z-518417a5/build-1ea30fc57947.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-12T16:53:01.305757Z",
+     "status": "done",
      "stepId": "build:1ea30fc57947:1",
      "type": "agent.build"
     }
@@ -188340,6 +188350,18 @@
      "model": "sonnet",
      "role": "builder",
      "stepId": "build:fe2137c3b953:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "claude-subagent:ad153a79c9bfc2ec4",
+     "at": "2026-12-12T16:53:01.305791Z",
+     "costUsd": null,
+     "debtId": "debt:workflow_hygiene:github-workflows-upstream-watcher-yml:1c35d150efb14249",
+     "effort": "medium",
+     "model": "sonnet",
+     "role": "builder",
+     "stepId": "build:1ea30fc57947:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -189882,6 +189904,12 @@
      "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T163919Z-518417a5/build-fe2137c3b953.diff",
      "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T163919Z-518417a5/build-fe2137c3b953.proof.json",
      "stepId": "build:fe2137c3b953:1"
+    },
+    {
+     "debtId": "debt:workflow_hygiene:github-workflows-upstream-watcher-yml:1c35d150efb14249",
+     "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T163919Z-518417a5/build-1ea30fc57947.diff",
+     "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T163919Z-518417a5/build-1ea30fc57947.proof.json",
+     "stepId": "build:1ea30fc57947:1"
     }
    ],
    "pullRequests": [],
@@ -189984,11 +190012,11 @@
      "stepId": "build:f5a66b5041fb:1"
     },
     {
-     "at": "2026-12-12T16:44:12.875812Z",
+     "at": "2026-12-12T16:53:01.305757Z",
      "debtId": "debt:workflow_hygiene:github-workflows-upstream-watcher-yml:1c35d150efb14249",
      "idempotencyKey": "dispatch-865d3339911fadec2c43:1",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:1ea30fc57947:1"
     }
    ],
@@ -190005,11 +190033,11 @@
      "state": "building"
     }
    ],
-   "updatedAt": "2026-12-12T16:52:49.887869Z"
+   "updatedAt": "2026-12-12T16:53:01.305757Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T16:52:49.889671Z",
+ "updatedAt": "2026-12-12T16:53:01.307421Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -199121,19 +199149,41 @@
    "verification": null
   },
   "debt:workflow_hygiene:github-workflows-upstream-watcher-yml:1c35d150efb14249": {
-   "assignments": [],
+   "assignments": [
+    {
+     "agentId": "claude-subagent:ad153a79c9bfc2ec4",
+     "at": "2026-12-12T16:53:01.305791Z",
+     "costUsd": null,
+     "effort": "medium",
+     "model": "sonnet",
+     "role": "builder",
+     "stepId": "build:1ea30fc57947:1",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "integration/steward-ultra-2026-12-13",
    "branch": "steward/b/workflow-hygiene-1ea30fc57947",
-   "build": null,
+   "build": {
+    "agentId": "claude-subagent:ad153a79c9bfc2ec4",
+    "attempt": 1,
+    "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T163919Z-518417a5/build-1ea30fc57947.diff",
+    "dispatchId": "dispatch-865d3339911fadec2c43",
+    "noChange": false,
+    "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T163919Z-518417a5/build-1ea30fc57947.proof.json",
+    "recordedAt": "2026-12-12T16:53:01.305791Z",
+    "summary": "upstream-watcher.yml: added timeout-minutes 10 to watcher (history rule, 3 successful) and 30 to challenge-watch (no-history default, install-build-test, no declared waits)."
+   },
    "createdAt": "2026-12-12T16:44:12.875812Z",
    "debtId": "debt:workflow_hygiene:github-workflows-upstream-watcher-yml:1c35d150efb14249",
    "dispatchId": "dispatch-865d3339911fadec2c43",
    "dispatchedAt": "2026-12-12T16:44:12.875812Z",
    "evidence": {
+    "buildBundle": "a71867827c50689d1ef6602d91159209447f771945d4eb176fa8fb3b34d39b49",
     "dispatchBundle": "71daaa1259c4c406c6dd78b275af9f4058043f0b140e75e74d76591144111b31",
-    "evidenceCommit": "5952d2e3206c95a36f17952e2ccd11938804f598"
+    "evidenceCommit": "b73726b15e38e24da3286d5cf411b8fa819bf707"
    },
    "history": [
     {
@@ -199151,7 +199201,7 @@
    "runId": "run-20261212T163919Z-518417a5",
    "source": "ci-workflow",
    "state": "building",
-   "updatedAt": "2026-12-12T16:44:12.875812Z",
+   "updatedAt": "2026-12-12T16:53:01.305791Z",
    "verification": null
   }
  }
