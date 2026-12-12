@@ -1,5 +1,5 @@
 {
- "generation": 2328,
+ "generation": 2329,
  "lane": {
   "entries": [
    {
@@ -7157,9 +7157,9 @@
  },
  "leases": {
   "run": {
-   "acquiredAt": "2026-11-25T07:50:38.024887Z",
-   "expiresAt": "2026-11-25T08:21:59.535650Z",
-   "holder": "run-20261125T010822Z-0f335ab2"
+   "acquiredAt": "2026-12-12T16:39:19.558538Z",
+   "expiresAt": "2026-12-12T17:09:19.558538Z",
+   "holder": "run-20261212T163919Z-518417a5"
   }
  },
  "runs": {
@@ -186576,6 +186576,8 @@
    "updatedAt": "2026-11-25T00:52:09.613806Z"
   },
   "run-20261125T010822Z-0f335ab2": {
+   "abandonedAt": "2026-12-12T16:39:19.558538Z",
+   "abandonedBy": "run-20261212T163919Z-518417a5",
    "actions": [
     {
      "debtId": "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b",
@@ -186637,8 +186639,10 @@
       ],
       "verifierPromptPath": ".gaia/steward/full/run-20261125T010822Z-0f335ab2/verify-cec3dbdfa8d9.prompt.md"
      },
-     "status": "pending",
+     "status": "superseded",
      "stepId": "verify:cec3dbdfa8d9:2",
+     "supersededAt": "2026-12-12T16:39:19.558538Z",
+     "supersededBy": "run-20261212T163919Z-518417a5",
      "type": "agent.verify"
     }
    ],
@@ -187151,7 +187155,7 @@
     "gemini-4-hydrogen"
    ],
    "mutated": true,
-   "nextAction": "perform 1 pending action(s) (agent.verify), record each with `gaia steward full record run-20261125T010822Z-0f335ab2 <stepId> --input FILE`, then `gaia steward full run --resume run-20261125T010822Z-0f335ab2`",
+   "nextAction": "abandoned: lease expired; its unfinished work was adopted",
    "options": {
     "afk": false,
     "agents": true,
@@ -187926,7 +187930,7 @@
    "sequence": 70,
    "sourceHead": "f3fdba074fe548e17d17ae7df3ce98be5afa6d1a",
    "startedAt": "2026-11-25T01:08:22.726810Z",
-   "status": "awaiting-action",
+   "status": "abandoned",
    "steps": [
     {
      "at": "2026-11-25T01:08:22.726810Z",
@@ -187989,10 +187993,73 @@
    "trigger": "manual",
    "unresolvedWork": [],
    "updatedAt": "2026-11-25T06:56:12.645946Z"
+  },
+  "run-20261212T163919Z-518417a5": {
+   "actions": [],
+   "actor": "cli",
+   "agentAssignments": [],
+   "branches": [],
+   "ciResults": [],
+   "costUsd": 0.0,
+   "decisions": [],
+   "finishedAt": null,
+   "integrationBranch": "integration/steward-ultra-2026-12-13",
+   "integrationHead": null,
+   "leases": [
+    {
+     "acquiredAt": "2026-12-12T16:39:19.558538Z",
+     "holder": "run-20261212T163919Z-518417a5",
+     "key": "run"
+    }
+   ],
+   "mode": "full",
+   "modelIds": [],
+   "mutated": false,
+   "nextAction": "",
+   "options": {
+    "afk": true,
+    "agents": true,
+    "browser": {
+     "headless": true,
+     "interactive": false
+    },
+    "debt": null,
+    "push": true,
+    "routine": null
+   },
+   "phase": "reconcile",
+   "phases": {},
+   "proofArtifacts": [],
+   "pullRequests": [],
+   "receipts": [],
+   "runId": "run-20261212T163919Z-518417a5",
+   "sequence": 71,
+   "sourceHead": null,
+   "startedAt": "2026-12-12T16:39:19.558538Z",
+   "status": "active",
+   "steps": [
+    {
+     "at": "2026-12-12T16:39:19.558538Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:recover"
+    }
+   ],
+   "thinkingEfforts": [],
+   "tokensIn": 0,
+   "tokensOut": 0,
+   "trigger": "manual",
+   "unresolvedWork": [
+    {
+     "debtId": "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b",
+     "previousRun": "run-20261125T010822Z-0f335ab2",
+     "state": "building"
+    }
+   ]
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-25T07:51:59.536124Z",
+ "updatedAt": "2026-12-12T16:39:20.324252Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -196276,7 +196343,7 @@
    }
   },
   "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b": {
-   "adoptedBy": "run-20261124T094436Z-9fd920f0",
+   "adoptedBy": "run-20261212T163919Z-518417a5",
    "assignments": [
     {
      "agentId": "hydrogen-builder-cec3dbdfa8d9",
