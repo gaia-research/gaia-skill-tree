@@ -43,6 +43,7 @@ from gaia_cli.steward.primitives.redact import scrub
 from gaia_cli.steward.primitives.pyast import (
     ImportRef,
     comment_map,
+    dotted_name,
     function_fingerprint,
     module_imports,
     module_name_for,
@@ -307,17 +308,6 @@ _DISCOVERY_CALLS = {
 }
 
 
-def _dotted_call_name(node: ast.expr) -> str:
-    parts: list[str] = []
-    while isinstance(node, ast.Attribute):
-        parts.append(node.attr)
-        node = node.value
-    if isinstance(node, ast.Name):
-        parts.append(node.id)
-        return ".".join(reversed(parts))
-    return ""
-
-
 def _constant_prefix(node: ast.expr) -> str:
     """Longest literal prefix of a string-building expression, else ``""``."""
 
@@ -364,7 +354,7 @@ def _scan_dynamic(file: SourceFile, result: _Dynamic, in_package_root: bool) -> 
     for node in file.nodes:
         if not isinstance(node, ast.Call):
             continue
-        name = _dotted_call_name(node.func)
+        name = dotted_name(node.func)
         if name in _IMPORT_CALLS and node.args:
             argument = node.args[0]
             if isinstance(argument, ast.Constant) and isinstance(argument.value, str):
