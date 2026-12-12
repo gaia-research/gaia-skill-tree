@@ -1,0 +1,141 @@
+{
+  "action": "verify",
+  "artifact": {
+    "attributionFailed": false,
+    "authorityStillValid": true,
+    "changeSet": {
+      "deletedGuardFiles": [],
+      "diffHash": "026098c5ae0bb51be5852d15136ca970f203d9b65ddbd4c66a1c6e46fecc00ed",
+      "fileCount": 1,
+      "files": [
+        {
+          "added": 172,
+          "createdFile": true,
+          "deletedFile": false,
+          "path": "docs/agents/issue-hygiene/obra-superpowers-umbrella-2020.md",
+          "removed": 0
+        }
+      ],
+      "guardSignalAdded": 0,
+      "guardSignalRemoved": 0
+    },
+    "debtId": "debt:issue_suite_review:obra-superpowers:dc92428120a70e04",
+    "decidedBy": "pending-independent-judgment",
+    "dispatchId": "dispatch-42b13186a8ba1fb856b2",
+    "findingConfirmed": true,
+    "globalNewDebt": [],
+    "guardsWeakened": false,
+    "newDebt": [],
+    "proof": {
+      "entries": [
+        {
+          "command": "! grep -rIl -e diagnosing-superpowers registry/named registry/nodes registry/support; echo 'diagnosing-superpowers: no match in named/nodes/support'",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "gh api repos/gaia-research/gaia-skill-tree/issues/2020/comments --jq '.[].body'",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "gh api repos/gaia-research/gaia-skill-tree/issues/2021 --jq '{number,title,state,state_reason,labels:[.labels[].name],closed_at}'",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "gh api repos/gaia-research/gaia-skill-tree/issues/2022 --jq '{number,title,state,state_reason,labels:[.labels[].name],closed_at}'",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "gh api repos/gaia-research/gaia-skill-tree/issues/2023 --jq '{number,title,state,state_reason,labels:[.labels[].name],closed_at}'",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "gh api repos/gaia-research/gaia-skill-tree/issues/2024 --jq '{number,title,state,state_reason,labels:[.labels[].name],closed_at}'",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "grep -ln 'suiteRef: obra/superpowers' registry/named/obra/*.md | wc -l; grep -n '^id:\\|^status:\\|^level:\\|^genericSkillRef:\\|^suiteRef:\\|^  github:' registry/named/obra/test-driven-development.md registry/named/obra/writing-skills.md",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "grep -n '#1571\\|#1572\\|#1573\\|#1910' docs/agents/upstream-integration-2026-09-23.md | cut -c1-700",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "grep -rIl -e using-superpowers registry/named registry/nodes registry/support",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "ls registry/named/obra/ | grep -E 'diagnosing-superpowers|using-superpowers|test-driven-development|writing-skills'",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "python3 - <<'PY'\nimport json, hashlib\nd = json.load(open('/home/user/gaia-skill-tree/.gaia/steward/inputs/github-issues.json'))\nrow = next(i for i in d['issues'] if i['number'] == 2020)\nprint(row['title'], row['state'], row['labels'], row['updatedAt'])\nprint(row['bodySha256'], hashlib.sha256(row['body'].encode()).hexdigest())\nprint([i['number'] for i in d['issues'] if i['number'] in (2021,2022,2023,2024)], [i['number'] for i in d['recentlyClosed'] if i['number'] in (2021,2022,2023,2024)])\nPY",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "sed -n '/^suiteComponents:/,/^evidence:/p' registry/named/obra/superpowers.md; grep -n -A7 '^upstream:' registry/named/obra/superpowers.md",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "sed -n 590,598p src/gaia_cli/steward/issuehygiene/reconcile.py; grep -n 'notProven\\[:3\\]' src/gaia_cli/steward/issuehygiene/sensor.py",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "sha256sum registry/named/obra/superpowers.md registry/named/obra/test-driven-development.md registry/named/obra/writing-skills.md; ls registry/nodes/basic/test-driven-development.json registry/nodes/fusion/skill-authoring.json",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "statement",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "git diff --stat integration/steward-ultra-2026-12-13...HEAD; git diff --name-only integration/steward-ultra-2026-12-13...HEAD",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "PYTHONPATH=$PWD/src python -m pytest tests/steward/issuehygiene",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "PYTHONPATH=$PWD/src python scripts/check_steward_coverage.py --check",
+          "contractIndex": 3,
+          "exitCode": 0
+        }
+      ],
+      "transcriptHash": "56c4300e3610fbd5e32610b1244ccb5430b12ef9796c26ae4e264a6f17786c3b"
+    },
+    "proofValid": true,
+    "reasons": [
+      "no disqualifying fact found mechanically; whether the patch resolves the finding and whether the proof is genuine require independent judgment"
+    ],
+    "schemaVersion": "steward-verification-verdict-v1",
+    "scopeValid": true,
+    "unrelatedNewDebt": [],
+    "verdict": "pending"
+  },
+  "models": [],
+  "repairs": [],
+  "result": {
+    "status": "verdict:pending"
+  },
+  "runId": "steward-20261212T182152Z-5241a6b64548634b",
+  "scanReceiptId": "steward-20261212T182152Z-1088feec6b50e1a2",
+  "schemaVersion": "steward-routing-receipt-v1"
+}
