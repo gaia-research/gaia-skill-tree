@@ -1,0 +1,26 @@
+{
+  "bundleId": "5a90a74066cfd185b7bf919027dfa6be118d7c80dcdc709bdf70ae7818252d8f",
+  "identity": {
+    "artifacts": {},
+    "debtId": "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac",
+    "dispatchId": "dispatch-a964bb5a33a2dcfe25da",
+    "dispatchReceiptId": "steward-20261212T215119Z-0ae3310b5975d7f5",
+    "kind": "build",
+    "noChange": true,
+    "parent": "b77baddfd99224b6617bada2ba7a40c83f0ac4e12cf0de8625306073cdccd3ba",
+    "scanReceiptId": "steward-20261212T215119Z-cfb69fb5a5355cf9",
+    "sourceCommit": "db4e51bdbc5c8120622536c24e230c437c2eb1e2",
+    "summary": "upstream-reject.yml (attempt 2): no change; builder verdict escalate. Stop condition 4: `workflowproof fetch` refused both jobs (exit 2): job 'reject' shares display name 'Process upstream:rejected label' with job 'legacy-reject'; rows cannot be attributed. The finding reproduces by reading the file (neither job has timeout-minutes). No workaround was used; a partial proof file with items 1 and 2 only was written and is not offered as a proof of repair.",
+    "writer": {
+      "agentId": "claude-subagent:ae18cfcfc32006e62",
+      "effort": "high",
+      "model": "haiku",
+      "role": "builder",
+      "runId": "run-20261212T214409Z-cffd756d"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-12T22:07:08Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
