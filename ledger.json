@@ -1,5 +1,5 @@
 {
- "generation": 2486,
+ "generation": 2487,
  "lane": {
   "entries": [
    {
@@ -7296,7 +7296,7 @@
     "state": "closed"
    },
    {
-    "attempts": 1,
+    "attempts": 2,
     "debtId": "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a",
     "firstQueuedAt": "2026-11-07T09:28:17.139193Z",
     "history": [
@@ -7317,14 +7317,20 @@
       "from": "dispatched",
       "reason": "rejected on attempt 1; returned to the queue (mechanical verification (steward-20261212T190543Z-09ff6345f5faa313))",
       "to": "queued"
+     },
+     {
+      "at": "2026-12-12T21:51:17.875896Z",
+      "from": "queued",
+      "reason": "handed out as dispatch-f99405f72853534bd80e",
+      "to": "dispatched"
      }
     ],
-    "lastTransitionAt": "2026-12-12T19:08:14.709059Z",
-    "lastVerdict": "reject",
+    "lastTransitionAt": "2026-12-12T21:51:17.875896Z",
+    "lastVerdict": null,
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "queued"
+    "state": "dispatched"
    },
    {
     "attempts": 1,
@@ -7368,7 +7374,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-12T21:44:09.973504Z",
-   "expiresAt": "2026-12-12T22:26:24.078531Z",
+   "expiresAt": "2026-12-12T22:30:50.012088Z",
    "holder": "run-20261212T214409Z-cffd756d"
   }
  },
@@ -195434,6 +195440,34 @@
      "status": "pending",
      "stepId": "build:f5a66b5041fb:2",
      "type": "agent.build"
+    },
+    {
+     "debtId": "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a",
+     "emittedAt": "2026-12-12T21:51:17.875896Z",
+     "idempotencyKey": "dispatch-f99405f72853534bd80e:2",
+     "params": {
+      "allowedModels": [
+       "haiku",
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 2,
+      "base": "integration/steward-ultra-2026-12-13",
+      "branch": "steward/b/workflow-hygiene-83168b2e8db1",
+      "debtId": "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a",
+      "dispatchId": "dispatch-f99405f72853534bd80e",
+      "effortRequired": true,
+      "outputs": {
+       "diffPath": ".gaia/steward/full/run-20261212T214409Z-cffd756d/build-83168b2e8db1.diff",
+       "proofPath": ".gaia/steward/full/run-20261212T214409Z-cffd756d/build-83168b2e8db1.proof.json"
+      },
+      "promptPath": ".gaia/steward/full/run-20261212T214409Z-cffd756d/build-83168b2e8db1.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "build:83168b2e8db1:2",
+     "type": "agent.build"
     }
    ],
    "actor": "cli",
@@ -196242,6 +196276,14 @@
      "kind": "agent.build",
      "status": "awaiting",
      "stepId": "build:f5a66b5041fb:2"
+    },
+    {
+     "at": "2026-12-12T21:51:17.875896Z",
+     "debtId": "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a",
+     "idempotencyKey": "dispatch-f99405f72853534bd80e:2",
+     "kind": "agent.build",
+     "status": "awaiting",
+     "stepId": "build:83168b2e8db1:2"
     }
    ],
    "thinkingEfforts": [],
@@ -196252,7 +196294,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T21:56:24.090785Z",
+ "updatedAt": "2026-12-12T22:00:50.024599Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
@@ -206054,20 +206096,18 @@
      "tokensOut": null
     }
    ],
-   "attempt": 1,
+   "attempt": 2,
    "authority": "B",
    "baseBranch": "integration/steward-ultra-2026-12-13",
-   "blockedReason": "mechanical verification (steward-20261212T190543Z-09ff6345f5faa313): rejected - a workflow edit must be proven to add only job-level timeout-minutes: .github/workflows/verify-evidence.yml: inserted line 'timeout-minutes: 30' is not exactly an unquoted, uncommented 'timeout-minute",
    "branch": "steward/b/workflow-hygiene-83168b2e8db1",
    "build": null,
    "createdAt": "2026-12-12T17:56:26.142749Z",
    "debtId": "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a",
    "dispatchId": "dispatch-f99405f72853534bd80e",
-   "dispatchedAt": "2026-12-12T17:56:26.142749Z",
+   "dispatchedAt": "2026-12-12T21:51:17.875896Z",
    "evidence": {
-    "buildBundle": "eb882792b6ba70e6fd40e7545f6a38824634786e10e9a66bc4f0ed55a73c9bc8",
-    "dispatchBundle": "f616ce75303bdac73d963639a94f6a8e086b960e7f9d1b65a1a1740441835ce1",
-    "evidenceCommit": "cc0150d5a83ea3f77373d4dd3a92a0899a0a1006"
+    "dispatchBundle": "5527b1735d8802928a5ac00484b14a2f8aa0681c54c534189036f04679cd055e",
+    "evidenceCommit": "4d92510b7453799c54fe5c50f971cb6384ce2b1d"
    },
    "history": [
     {
@@ -206081,26 +206121,24 @@
      "from": "building",
      "reason": "mechanical verification (steward-20261212T190543Z-09ff6345f5faa313): rejected - a workflow edit must be proven to add only job-level timeout-minutes: .github/workflows/verify-evidence.yml: inserted line 'timeout-minutes: 30' is not exactly an unquoted, uncommented 'timeout-minute",
      "to": "blocked"
+    },
+    {
+     "at": "2026-12-12T21:51:17.875896Z",
+     "from": "blocked",
+     "reason": "dispatched as dispatch-f99405f72853534bd80e (attempt 2)",
+     "to": "building"
     }
    ],
    "kind": "workflow_hygiene",
    "notes": [],
-   "promptPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/build-83168b2e8db1.prompt.md",
+   "promptPath": ".gaia/steward/full/run-20261212T214409Z-cffd756d/build-83168b2e8db1.prompt.md",
    "pullRequest": null,
    "routine": "ci-architecture-steward",
-   "runId": "run-20261212T175159Z-a41d87e7",
+   "runId": "run-20261212T214409Z-cffd756d",
    "source": "ci-workflow",
-   "state": "blocked",
-   "updatedAt": "2026-12-12T19:08:14.709059Z",
-   "verification": {
-    "reasons": [
-     "a workflow edit must be proven to add only job-level timeout-minutes: .github/workflows/verify-evidence.yml: inserted line 'timeout-minutes: 30' is not exactly an unquoted, uncommented 'timeout-minutes: 1..360' entry",
-     "patch attribution not run: the change set is out of scope"
-    ],
-    "recordedAt": "2026-12-12T19:08:14.709059Z",
-    "stage": "mechanical",
-    "verdict": "reject"
-   }
+   "state": "building",
+   "updatedAt": "2026-12-12T21:51:17.875896Z",
+   "verification": null
   },
   "debt:workflow_hygiene:github-workflows-weekly-content-engine-yml:a90df8685cd99a62": {
    "assignments": [
