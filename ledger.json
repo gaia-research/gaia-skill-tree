@@ -1,5 +1,5 @@
 {
- "generation": 2469,
+ "generation": 2470,
  "lane": {
   "entries": [
    {
@@ -7329,13 +7329,7 @@
   },
   "schemaVersion": "steward-lane-v1"
  },
- "leases": {
-  "run": {
-   "acquiredAt": "2026-12-12T17:51:59.679751Z",
-   "expiresAt": "2026-12-12T19:44:18.674054Z",
-   "holder": "run-20261212T175159Z-a41d87e7"
-  }
- },
+ "leases": {},
  "runs": {
   "run-20261021T162622Z-2b8067d3": {
    "abandonedAt": "2026-10-21T17:04:53.527758Z",
@@ -192503,7 +192497,7 @@
    ],
    "deferred": [],
    "desk": {
-    "asOf": "2026-12-12T19:11:24.906060Z",
+    "asOf": "2026-12-12T19:14:18.095152Z",
     "decisions": [
      {
       "alternative": "If the match is a documented test fixture or placeholder, record that ruling so the finding is classified as intentional instead of rotated.",
@@ -192611,7 +192605,7 @@
        "src/gaia_cli/auth.py line 405 fingerprint be3a74739ccb",
        "src/gaia_cli/auth.py line 420 fingerprint 114fc3873c35",
        "src/gaia_cli/auth.py line 436 fingerprint caf47aa7ff21",
-       "src/gaia_cli/jev.py line 655 fingerprint b17e86ead565",
+       "src/gaia_cli/jev.py line 652 fingerprint b17e86ead565",
        "src/gaia_cli/securityScanner.py line 513 fingerprint fc84c742aab2",
        "src/gaia_cli/steward/prmaintenance/coordination.py line 211 fingerprint f0c1a8b899b7",
        "src/gaia_cli/steward/prmaintenance/coordination.py line 244 fingerprint 894d7e4f34bf",
@@ -192713,7 +192707,7 @@
        "src/gaia_cli/auth.py#L405",
        "src/gaia_cli/auth.py#L420",
        "src/gaia_cli/auth.py#L436",
-       "src/gaia_cli/jev.py#L655",
+       "src/gaia_cli/jev.py#L652",
        "src/gaia_cli/securityScanner.py#L513",
        "src/gaia_cli/steward/prmaintenance/coordination.py#L211",
        "src/gaia_cli/steward/prmaintenance/coordination.py#L244",
@@ -192961,7 +192955,7 @@
     "quiet": false,
     "schemaVersion": "steward-desk-v1"
    },
-   "finishedAt": "2026-12-12T19:11:24.906060Z",
+   "finishedAt": "2026-12-12T19:14:18.095152Z",
    "floor": {
     "branch": "integration/steward-ultra-2026-12-13",
     "ok": true,
@@ -192989,7 +192983,7 @@
     "sonnet"
    ],
    "mutated": true,
-   "nextAction": "perform 5 pending action(s) (lead.integrate), record each with `gaia steward full record run-20261212T175159Z-a41d87e7 <stepId> --input FILE`, then `gaia steward full run --resume run-20261212T175159Z-a41d87e7`",
+   "nextAction": "nothing further for this run",
    "options": {
     "afk": true,
     "agents": true,
@@ -195112,7 +195106,7 @@
    "sequence": 72,
    "sourceHead": "5f6f54ac7936283441b4a3b0ce59922793d4fb2f",
    "startedAt": "2026-12-12T17:51:59.679751Z",
-   "status": "awaiting-action",
+   "status": "completed",
    "steps": [
     {
      "at": "2026-12-12T17:51:59.679751Z",
@@ -195315,7 +195309,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T19:14:18.674234Z",
+ "updatedAt": "2026-12-12T19:16:46.626160Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
