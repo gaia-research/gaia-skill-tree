@@ -2,6 +2,7 @@ import os
 import json
 import sys
 import datetime
+import yaml
 from pathlib import Path
 
 from gaia_cli.registry import named_skills_dir, registry_nodes_dir
@@ -111,7 +112,7 @@ def calibrate_evidence_grades_command(args):
             try:
                 with open(node_file, "r", encoding="utf-8") as f:
                     skill = json.load(f)
-            except Exception:
+            except (OSError, ValueError):
                 continue
             if skill.get("id") == target_skill:
                 return
@@ -120,7 +121,7 @@ def calibrate_evidence_grades_command(args):
             for md_file in named_dir_check.rglob("*.md"):
                 try:
                     meta_fm, _ = _parse_md(md_file)
-                except Exception:
+                except (OSError, ValueError, yaml.YAMLError):
                     continue
                 if meta_fm.get("id") == target_skill or meta_fm.get("genericSkillRef") == target_skill:
                     return
@@ -159,7 +160,7 @@ def calibrate_evidence_grades_command(args):
                 sid = skill.get("id")
                 if sid:
                     generic_skill_map[sid] = skill
-            except Exception:
+            except (OSError, ValueError, AttributeError):
                 pass
 
     frozen_named_ids: set[str] = set()
@@ -171,7 +172,7 @@ def calibrate_evidence_grades_command(args):
         for md_file in named_dir.rglob("*.md"):
             try:
                 meta_fm, _body = _parse_md(md_file)
-            except Exception:
+            except (OSError, ValueError, yaml.YAMLError):
                 continue
             if isinstance(meta_fm, dict) and meta_fm.get("id"):
                 named_metas.append(meta_fm)
