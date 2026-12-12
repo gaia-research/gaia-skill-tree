@@ -1,5 +1,5 @@
 {
- "generation": 2382,
+ "generation": 2383,
  "lane": {
   "entries": [
    {
@@ -7146,14 +7146,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-a964bb5a33a2dcfe25da",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-12-12T17:43:31.072069Z",
+      "from": "dispatched",
+      "reason": "rejected on attempt 1; returned to the queue (independent verification by claude-subagent:af9b39c8d14b478b4 (sonnet, effort high))",
+      "to": "queued"
      }
     ],
-    "lastTransitionAt": "2026-12-12T16:44:12.875812Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-12-12T17:43:31.072069Z",
+    "lastVerdict": "reject",
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "queued"
    },
    {
     "attempts": 1,
@@ -188456,6 +188462,13 @@
      "debtId": "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac",
      "emittedAt": "2026-12-12T17:31:37.794103Z",
      "idempotencyKey": "verify:dispatch-a964bb5a33a2dcfe25da:1",
+     "outcome": {
+      "agentId": "claude-subagent:af9b39c8d14b478b4",
+      "effort": "high",
+      "model": "sonnet",
+      "rationale": "The finding reproduces at HEAD 8ebf3c0c: yaml.safe_load of .github/workflows/upstream-reject.yml shows jobs reject and legacy-reject have no timeout-minutes and no uses key; grep finds no timeout in the file. The no-change claim is not supported by repository state.",
+      "verdict": "reject"
+     },
      "params": {
       "allowedModels": [
        "sonnet",
@@ -188471,7 +188484,8 @@
       ],
       "verifierPromptPath": ".gaia/steward/full/run-20261212T163919Z-518417a5/verify-f5a66b5041fb.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-12T17:43:31.072009Z",
+     "status": "done",
      "stepId": "verify:f5a66b5041fb:1",
      "type": "agent.verify"
     }
@@ -188595,6 +188609,18 @@
      "model": "sonnet",
      "role": "verifier",
      "stepId": "verify:be518b3d2792:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "claude-subagent:af9b39c8d14b478b4",
+     "at": "2026-12-12T17:43:31.072069Z",
+     "costUsd": null,
+     "debtId": "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac",
+     "effort": "high",
+     "model": "sonnet",
+     "role": "verifier",
+     "stepId": "verify:f5a66b5041fb:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -190253,11 +190279,11 @@
      "stepId": "verify:be518b3d2792:1"
     },
     {
-     "at": "2026-12-12T17:31:37.794103Z",
+     "at": "2026-12-12T17:43:31.072009Z",
      "debtId": "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac",
      "idempotencyKey": "verify:dispatch-a964bb5a33a2dcfe25da:1",
      "kind": "agent.verify",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "verify:f5a66b5041fb:1"
     }
    ],
@@ -190275,11 +190301,11 @@
      "state": "building"
     }
    ],
-   "updatedAt": "2026-12-12T17:43:24.775329Z"
+   "updatedAt": "2026-12-12T17:43:31.072009Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T17:43:24.784367Z",
+ "updatedAt": "2026-12-12T17:43:31.083415Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -199532,22 +199558,25 @@
      "stepId": "build:f5a66b5041fb:1",
      "tokensIn": null,
      "tokensOut": null
+    },
+    {
+     "agentId": "claude-subagent:af9b39c8d14b478b4",
+     "at": "2026-12-12T17:43:31.072069Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "sonnet",
+     "role": "verifier",
+     "stepId": "verify:f5a66b5041fb:1",
+     "tokensIn": null,
+     "tokensOut": null
     }
    ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "integration/steward-ultra-2026-12-13",
+   "blockedReason": "independent verification by claude-subagent:af9b39c8d14b478b4 (sonnet, effort high): rejected - The finding reproduces at HEAD 8ebf3c0c: yaml.safe_load of .github/workflows/upstream-reject.yml shows jobs reject and legacy-reject have no timeout-minutes and",
    "branch": "steward/b/workflow-hygiene-f5a66b5041fb",
-   "build": {
-    "agentId": "claude-subagent:a53adb3c1e4f637a9",
-    "attempt": 1,
-    "diffPath": null,
-    "dispatchId": "dispatch-a964bb5a33a2dcfe25da",
-    "noChange": true,
-    "proofPath": null,
-    "recordedAt": "2026-12-12T16:53:35.680328Z",
-    "summary": "upstream-reject.yml: no change. Stop condition 4: workflowproof fetch refuses jobs reject and legacy-reject because both declare the display name \"Process upstream:rejected label\"; history cannot be attributed and a rename is outside the envelope."
-   },
+   "build": null,
    "createdAt": "2026-12-12T16:44:12.875812Z",
    "debtId": "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac",
    "dispatchId": "dispatch-a964bb5a33a2dcfe25da",
@@ -199563,22 +199592,37 @@
      "from": "queued",
      "reason": "dispatched as dispatch-a964bb5a33a2dcfe25da (attempt 1)",
      "to": "building"
+    },
+    {
+     "at": "2026-12-12T17:43:31.072069Z",
+     "from": "building",
+     "reason": "independent verification by claude-subagent:af9b39c8d14b478b4 (sonnet, effort high): rejected - The finding reproduces at HEAD 8ebf3c0c: yaml.safe_load of .github/workflows/upstream-reject.yml shows jobs reject and legacy-reject have no timeout-minutes and",
+     "to": "blocked"
     }
    ],
    "kind": "workflow_hygiene",
    "notes": [],
+   "priorVerifications": [
+    {
+     "mode": "no-change",
+     "stage": "awaiting-verifier",
+     "verdict": "pending",
+     "verifierPromptPath": ".gaia/steward/full/run-20261212T163919Z-518417a5/verify-f5a66b5041fb.prompt.md"
+    }
+   ],
    "promptPath": ".gaia/steward/full/run-20261212T163919Z-518417a5/build-f5a66b5041fb.prompt.md",
    "pullRequest": null,
    "routine": "ci-architecture-steward",
    "runId": "run-20261212T163919Z-518417a5",
    "source": "ci-workflow",
-   "state": "building",
-   "updatedAt": "2026-12-12T16:53:35.680328Z",
+   "state": "blocked",
+   "updatedAt": "2026-12-12T17:43:31.072069Z",
    "verification": {
-    "mode": "no-change",
-    "stage": "awaiting-verifier",
-    "verdict": "pending",
-    "verifierPromptPath": ".gaia/steward/full/run-20261212T163919Z-518417a5/verify-f5a66b5041fb.prompt.md"
+    "agentId": "claude-subagent:af9b39c8d14b478b4",
+    "rationale": "The finding reproduces at HEAD 8ebf3c0c: yaml.safe_load of .github/workflows/upstream-reject.yml shows jobs reject and legacy-reject have no timeout-minutes and no uses key; grep finds no timeout in the file. The no-change claim is not supported by repository state.",
+    "recordedAt": "2026-12-12T17:43:31.072069Z",
+    "stage": "judged",
+    "verdict": "reject"
    }
   },
   "debt:workflow_hygiene:github-workflows-upstream-watcher-yml:1c35d150efb14249": {
