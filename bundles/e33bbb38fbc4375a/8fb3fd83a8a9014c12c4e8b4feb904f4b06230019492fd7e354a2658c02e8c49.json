@@ -1,0 +1,37 @@
+{
+  "bundleId": "8fb3fd83a8a9014c12c4e8b4feb904f4b06230019492fd7e354a2658c02e8c49",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "fa50f0095db296ab112bdb4c28b17aca339282b90246375b39ceb7f3ddc6dee4",
+        "size": 462
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "80354a65339ced501a2d9c63d16717876963c9db161227f10dbc60bffb84bed2",
+        "size": 5699
+      }
+    },
+    "debtId": "debt:workflow_hygiene:github-workflows-weekly-content-engine-yml:a90df8685cd99a62",
+    "dispatchId": "dispatch-9a839b56e70b244f559c",
+    "dispatchReceiptId": "steward-20261212T175301Z-a873864c9320d4bc",
+    "kind": "build",
+    "noChange": false,
+    "parent": "215ac69e1d4f05fc2d551eacf6f81ca776cae995f026c004d234626e4dd2b5ef",
+    "scanReceiptId": "steward-20261212T175301Z-386867920a72c166",
+    "sourceCommit": "5f6f54ac7936283441b4a3b0ce59922793d4fb2f",
+    "summary": "weekly-content-engine.yml: added timeout-minutes 5 to job generate (history rule, 21 successful of 23 executed, max 74s).",
+    "writer": {
+      "agentId": "claude-subagent:a95bc6d56b7b2d6af",
+      "effort": "medium",
+      "model": "sonnet",
+      "role": "builder",
+      "runId": "run-20261212T175159Z-a41d87e7"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-12T18:03:32Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}

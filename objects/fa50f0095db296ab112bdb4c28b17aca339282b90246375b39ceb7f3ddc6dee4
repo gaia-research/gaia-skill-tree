@@ -1,0 +1,12 @@
+diff --git a/.github/workflows/weekly-content-engine.yml b/.github/workflows/weekly-content-engine.yml
+index d63553cf..84481e9f 100644
+--- a/.github/workflows/weekly-content-engine.yml
++++ b/.github/workflows/weekly-content-engine.yml
+@@ -23,6 +23,7 @@ concurrency:
+ jobs:
+   generate:
+     runs-on: ubuntu-latest
++    timeout-minutes: 5
+     environment: content-engine-live
+     env:
+       # Precedence: workflow_dispatch input > repo variable > default '0'.
