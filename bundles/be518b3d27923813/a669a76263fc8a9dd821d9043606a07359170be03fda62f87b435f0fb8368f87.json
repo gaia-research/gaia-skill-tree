@@ -1,0 +1,26 @@
+{
+  "bundleId": "a669a76263fc8a9dd821d9043606a07359170be03fda62f87b435f0fb8368f87",
+  "identity": {
+    "artifacts": {},
+    "debtId": "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5",
+    "dispatchId": "dispatch-a451d3ac4bc6eaa66187",
+    "dispatchReceiptId": "steward-20261212T215119Z-57566026969aea14",
+    "kind": "build",
+    "noChange": true,
+    "parent": "7b10fa45bb562f14d1d607e7fb9bf8c543c7e0e3f6527869c11eb006a1b5d726",
+    "scanReceiptId": "steward-20261212T215119Z-cfb69fb5a5355cf9",
+    "sourceCommit": "db4e51bdbc5c8120622536c24e230c437c2eb1e2",
+    "summary": "upstream-close-children.yml (attempt 2): no change; builder verdict escalate. Stop condition 4: `workflowproof fetch` refused both jobs (exit 2): job 'close-children' shares display name 'Handle upstream child/umbrella close events' with job 'legacy-close-children'; rows cannot be attributed. The finding reproduces (neither job has timeout-minutes). No history was hand-assembled and no job was renamed (outside the envelope).",
+    "writer": {
+      "agentId": "claude-subagent:a50d02fcc11a70120",
+      "effort": "high",
+      "model": "haiku",
+      "role": "builder",
+      "runId": "run-20261212T214409Z-cffd756d"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-12T22:06:54Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
