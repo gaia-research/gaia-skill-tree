@@ -1,0 +1,65 @@
+{
+ "schemaVersion": "steward-proof-transcript-v1",
+ "entries": [
+  {
+   "contractIndex": 1,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "On the baseline head (integration/steward-ultra-2026-12-13 @ 5f6f54ac) .github/workflows/validate.yml jobs `validate` (line 97) and `skill-quality` (line 208) had no timeout-minutes key (only the `changes` job had one, 5); both findings reproduce."
+  },
+  {
+   "contractIndex": 2,
+   "command": "python -m gaia_cli.steward.workflowproof fetch --workflow .github/workflows/validate.yml --job validate --out /tmp/gaia-steward-history/dispatch-9d778f518ca4e6187782/build/validate.json",
+   "exitCode": 0,
+   "output": "workflow: .github/workflows/validate.yml\njob-key: validate\ndisplay-names: [\"Schema + DAG + Integrity Checks\"]\nruns: 50 (latest 50 completed); rows: 42; runs without this job: 8\nout: /tmp/gaia-steward-history/dispatch-9d778f518ca4e6187782/build/validate.json\nsha256: a9846d4f0c13d18d4567596eb9364ba91a695be16858e7fc099e7fc91add01a3\nrun-ids: 46966698789:1,46967412218:1,46975271320:1,46983356563:1,46984547785:1,46985596666:1,46987237091:1,46988759598:1,46989595994:1,46990128213:1,46990215272:1,46994180163:1,46996180045:1,46997309818:1,46997477339:1,47109791200:1,47111038410:1,47115377203:1,47120028738:1,47135259757:1,47154451208:1,47162918781:1,47258424479:1,47258449346:1,47259396220:1,47639570921:1,47668550523:1,47670174817:1,47674728161:1,47678275275:1,47678553112:1,47679309956:1,47679532151:1,47691746856:1,47691797739:1,47692190827:1,47692229183:1,47692967905:1,47695044635:1,47717772507:1,47843783845:1,47844647477:1,47846485192:1,47889607907:1,47890318815:1,47893198936:1,47921468424:1,48083107571:1,48169038505:1,48992578853:1"
+  },
+  {
+   "contractIndex": 2,
+   "command": "python -m gaia_cli.steward.workflowproof history --history /tmp/gaia-steward-history/dispatch-9d778f518ca4e6187782/build/validate.json",
+   "exitCode": 0,
+   "output": "selection: {\"executed\": [{\"conclusion\": \"success\", \"row\": 0, \"seconds\": 223.0}, {\"conclusion\": \"success\", \"row\": 1, \"seconds\": 227.0}, {\"conclusion\": \"success\", \"row\": 2, \"seconds\": 276.0}, {\"conclusion\": \"success\", \"row\": 3, \"seconds\": 256.0}, {\"conclusion\": \"success\", \"row\": 4, \"seconds\": 264.0}, {\"conclusion\": \"success\", \"row\": 5, \"seconds\": 222.0}, {\"conclusion\": \"success\", \"row\": 6, \"seconds\": 273.0}, {\"conclusion\": \"success\", \"row\": 7, \"seconds\": 169.0}, {\"conclusion\": \"success\", \"row\": 8, \"seconds\": 210.0}, {\"conclusion\": \"success\", \"row\": 9, \"seconds\": 166.0}, {\"conclusion\": \"success\", \"row\": 10, \"seconds\": 3.0}, {\"conclusion\": \"cancelled\", \"row\": 11, \"seconds\": 68.0}, {\"conclusion\": \"success\", \"row\": 12, \"seconds\": 226.0}, {\"conclusion\": \"success\", \"row\": 13, \"seconds\": 239.0}, {\"conclusion\": \"success\", \"row\": 14, \"seconds\": 266.0}, {\"conclusion\": \"success\", \"row\": 15, \"seconds\": 280.0}, {\"conclusion\": \"success\", \"row\": 16, \"seconds\": 208.0}, {\"conclusion\": \"success\", \"row\": 17, \"seconds\": 289.0}, {\"conclusion\": \"success\", \"row\": 18, \"seconds\": 282.0}, {\"conclusion\": \"success\", \"row\": 19, \"seconds\": 222.0}, {\"conclusion\": \"cancelled\", \"row\": 20, \"seconds\": 4.0}, {\"conclusion\": \"success\", \"row\": 21, \"seconds\": 226.0}, {\"conclusion\": \"success\", \"row\": 22, \"seconds\": 216.0}, {\"conclusion\": \"success\", \"row\": 23, \"seconds\": 191.0}, {\"conclusion\": \"success\", \"row\": 24, \"seconds\": 234.0}, {\"conclusion\": \"success\", \"row\": 25, \"seconds\": 203.0}, {\"conclusion\": \"success\", \"row\": 26, \"seconds\": 167.0}, {\"conclusion\": \"success\", \"row\": 27, \"seconds\": 276.0}, {\"conclusion\": \"cancelled\", \"row\": 28, \"seconds\": 141.0}, {\"conclusion\": \"success\", \"row\": 29, \"seconds\": 218.0}, {\"conclusion\": \"success\", \"row\": 30, \"seconds\": 273.0}, {\"conclusion\": \"success\", \"row\": 31, \"seconds\": 162.0}, {\"conclusion\": \"success\", \"row\": 32, \"seconds\": 4.0}, {\"conclusion\": \"success\", \"row\": 33, \"seconds\": 254.0}, {\"conclusion\": \"success\", \"row\": 34, \"seconds\": 223.0}, {\"conclusion\": \"success\", \"row\": 35, \"seconds\": 281.0}, {\"conclusion\": \"success\", \"row\": 36, \"seconds\": 285.0}, {\"conclusion\": \"success\", \"row\": 37, \"seconds\": 222.0}, {\"conclusion\": \"success\", \"row\": 38, \"seconds\": 292.0}, {\"conclusion\": \"success\", \"row\": 39, \"seconds\": 4.0}, {\"conclusion\": \"success\", \"row\": 40, \"seconds\": 165.0}, {\"conclusion\": \"success\", \"row\": 41, \"seconds\": 3.0}], \"skipped\": 0, \"successful\": [223.0, 227.0, 276.0, 256.0, 264.0, 222.0, 273.0, 169.0, 210.0, 166.0, 3.0, 226.0, 239.0, 266.0, 280.0, 208.0, 289.0, 282.0, 222.0, 226.0, 216.0, 191.0, 234.0, 203.0, 167.0, 276.0, 218.0, 273.0, 162.0, 4.0, 254.0, 223.0, 281.0, 285.0, 222.0, 292.0, 4.0, 165.0, 3.0], \"unusable\": []}\n10"
+  },
+  {
+   "contractIndex": 2,
+   "command": "python -m gaia_cli.steward.workflowproof fetch --workflow .github/workflows/validate.yml --job skill-quality --out /tmp/gaia-steward-history/dispatch-9d778f518ca4e6187782/build/skill-quality.json",
+   "exitCode": 0,
+   "output": "workflow: .github/workflows/validate.yml\njob-key: skill-quality\ndisplay-names: [\"Agent Skill Quality Gates\"]\nruns: 50 (latest 50 completed); rows: 42; runs without this job: 8\nout: /tmp/gaia-steward-history/dispatch-9d778f518ca4e6187782/build/skill-quality.json\nsha256: 10b3b2cf9c8b1e6e85546977407c1abb7eae3fec7357e294c7d42b57fa5f7366\nrun-ids: 46966698789:1,46967412218:1,46975271320:1,46983356563:1,46984547785:1,46985596666:1,46987237091:1,46988759598:1,46989595994:1,46990128213:1,46990215272:1,46994180163:1,46996180045:1,46997309818:1,46997477339:1,47109791200:1,47111038410:1,47115377203:1,47120028738:1,47135259757:1,47154451208:1,47162918781:1,47258424479:1,47258449346:1,47259396220:1,47639570921:1,47668550523:1,47670174817:1,47674728161:1,47678275275:1,47678553112:1,47679309956:1,47679532151:1,47691746856:1,47691797739:1,47692190827:1,47692229183:1,47692967905:1,47695044635:1,47717772507:1,47843783845:1,47844647477:1,47846485192:1,47889607907:1,47890318815:1,47893198936:1,47921468424:1,48083107571:1,48169038505:1,48992578853:1"
+  },
+  {
+   "contractIndex": 2,
+   "command": "python -m gaia_cli.steward.workflowproof history --history /tmp/gaia-steward-history/dispatch-9d778f518ca4e6187782/build/skill-quality.json",
+   "exitCode": 0,
+   "output": "selection: {\"executed\": [{\"conclusion\": \"success\", \"row\": 0, \"seconds\": 21.0}, {\"conclusion\": \"success\", \"row\": 1, \"seconds\": 19.0}, {\"conclusion\": \"success\", \"row\": 2, \"seconds\": 27.0}, {\"conclusion\": \"success\", \"row\": 3, \"seconds\": 17.0}, {\"conclusion\": \"success\", \"row\": 4, \"seconds\": 16.0}, {\"conclusion\": \"success\", \"row\": 5, \"seconds\": 16.0}, {\"conclusion\": \"success\", \"row\": 6, \"seconds\": 18.0}, {\"conclusion\": \"success\", \"row\": 7, \"seconds\": 15.0}, {\"conclusion\": \"success\", \"row\": 8, \"seconds\": 15.0}, {\"conclusion\": \"success\", \"row\": 9, \"seconds\": 17.0}, {\"conclusion\": \"success\", \"row\": 11, \"seconds\": 16.0}, {\"conclusion\": \"success\", \"row\": 12, \"seconds\": 17.0}, {\"conclusion\": \"success\", \"row\": 13, \"seconds\": 21.0}, {\"conclusion\": \"success\", \"row\": 14, \"seconds\": 16.0}, {\"conclusion\": \"success\", \"row\": 15, \"seconds\": 18.0}, {\"conclusion\": \"success\", \"row\": 16, \"seconds\": 18.0}, {\"conclusion\": \"success\", \"row\": 17, \"seconds\": 19.0}, {\"conclusion\": \"success\", \"row\": 18, \"seconds\": 17.0}, {\"conclusion\": \"success\", \"row\": 19, \"seconds\": 19.0}, {\"conclusion\": \"cancelled\", \"row\": 20, \"seconds\": 5.0}, {\"conclusion\": \"success\", \"row\": 21, \"seconds\": 15.0}, {\"conclusion\": \"success\", \"row\": 22, \"seconds\": 16.0}, {\"conclusion\": \"success\", \"row\": 23, \"seconds\": 14.0}, {\"conclusion\": \"success\", \"row\": 24, \"seconds\": 13.0}, {\"conclusion\": \"success\", \"row\": 25, \"seconds\": 13.0}, {\"conclusion\": \"success\", \"row\": 26, \"seconds\": 19.0}, {\"conclusion\": \"success\", \"row\": 27, \"seconds\": 15.0}, {\"conclusion\": \"success\", \"row\": 28, \"seconds\": 17.0}, {\"conclusion\": \"success\", \"row\": 29, \"seconds\": 19.0}, {\"conclusion\": \"success\", \"row\": 30, \"seconds\": 23.0}, {\"conclusion\": \"success\", \"row\": 31, \"seconds\": 17.0}, {\"conclusion\": \"success\", \"row\": 33, \"seconds\": 16.0}, {\"conclusion\": \"success\", \"row\": 34, \"seconds\": 17.0}, {\"conclusion\": \"success\", \"row\": 35, \"seconds\": 11.0}, {\"conclusion\": \"success\", \"row\": 36, \"seconds\": 18.0}, {\"conclusion\": \"success\", \"row\": 37, \"seconds\": 38.0}, {\"conclusion\": \"success\", \"row\": 38, \"seconds\": 16.0}, {\"conclusion\": \"success\", \"row\": 40, \"seconds\": 20.0}], \"skipped\": 4, \"successful\": [21.0, 19.0, 27.0, 17.0, 16.0, 16.0, 18.0, 15.0, 15.0, 17.0, 16.0, 17.0, 21.0, 16.0, 18.0, 18.0, 19.0, 17.0, 19.0, 15.0, 16.0, 14.0, 13.0, 13.0, 19.0, 15.0, 17.0, 19.0, 23.0, 17.0, 16.0, 17.0, 11.0, 18.0, 38.0, 16.0, 20.0], \"unusable\": []}\n5"
+  },
+  {
+   "contractIndex": 2,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "validate: CI job running install, build, validation, arbor and docs checks; no external waits; 39 successful samples, p95 289s, max 292s; max(2*289=578s, 1.5*292=438s)=578s -> ceil to 5 min = 10 (tool output 10). skill-quality: checkout, install, three repo scripts; no waits; 37 successful samples, p95 27s, max 38s; max(54s,57s) -> floor 5 (tool output 5)."
+  },
+  {
+   "contractIndex": 3,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "git diff integration/steward-ultra-2026-12-13...HEAD (commit bceb21a3):\ndiff --git a/.github/workflows/validate.yml b/.github/workflows/validate.yml\nindex 5a4a63bb..b0305803 100644\n--- a/.github/workflows/validate.yml\n+++ b/.github/workflows/validate.yml\n@@ -101,6 +101,7 @@ jobs:\n     # cancellation (e.g. superseded PR push) stops it, as before.\n     if: ${{ !cancelled() }}\n     runs-on: ubuntu-latest\n+    timeout-minutes: 10\n     steps:\n       # Always-reporting required check. Heavy steps are skipped ONLY when\n       # `changes` succeeded with an explicit relevant=false.\n@@ -211,6 +212,7 @@ jobs:\n     # Fail closed: skipped only on an explicit, successful relevant=false.\n     if: ${{ !cancelled() && !(needs.changes.result == 'success' && needs.changes.outputs.relevant == 'false') }}\n     runs-on: ubuntu-latest\n+    timeout-minutes: 5\n     steps:\n       - name: Checkout\n         uses: actions/checkout@v4\n"
+  },
+  {
+   "contractIndex": 4,
+   "command": "python -c \"import sys, yaml; yaml.safe_load(open(sys.argv[1]))\" .github/workflows/validate.yml",
+   "exitCode": 0,
+   "output": ""
+  },
+  {
+   "contractIndex": 5,
+   "command": "python scripts/check_steward_coverage.py --check",
+   "exitCode": 0,
+   "output": "Steward coverage check: ok"
+  },
+  {
+   "contractIndex": 5,
+   "command": "python -m pytest tests/steward/test_sensors_ci.py",
+   "exitCode": 0,
+   "output": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0\nrootdir: /home/user/wt/946fc8621afc\nconfigfile: pyproject.toml\nplugins: anyio-4.15.1, platformdirs-4.14.10, xdist-3.9.0, timeout-2.4.0\ntimeout: 60.0s\ntimeout method: thread\ntimeout func_only: False\ncollected 46 items\n\ntests/steward/test_sensors_ci.py ....................................... [ 84%]\n.......                                                                  [100%]\n\n======================== 46 passed in 74.60s (0:01:14) ========================="
+  }
+ ]
+}

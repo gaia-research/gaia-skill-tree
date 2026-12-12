@@ -1,0 +1,37 @@
+{
+  "bundleId": "78504a0de48c611a3fd1a8a8f3ed2cfba130588b3e0068a302acdcfe78ffdfd1",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "9e24f78bf347047e010be8acf0f73fc23ab41c66b6906c31210772506cc1d9bb",
+        "size": 847
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "40d6630a4e2e6469812e560592655f01b668284619013ea79ea57305222bb4ec",
+        "size": 11774
+      }
+    },
+    "debtId": "debt:workflow_hygiene:github-workflows-validate-yml:8c6baaebf1b3043e",
+    "dispatchId": "dispatch-9d778f518ca4e6187782",
+    "dispatchReceiptId": "steward-20261212T175301Z-5ea5df0b56bde1f9",
+    "kind": "build",
+    "noChange": false,
+    "parent": "a48b68dbeef8d59712a5258d2fcb2e7a8ffbbed7da7c3da6db058e49b2646766",
+    "scanReceiptId": "steward-20261212T175301Z-386867920a72c166",
+    "sourceCommit": "5f6f54ac7936283441b4a3b0ce59922793d4fb2f",
+    "summary": "validate.yml: added timeout-minutes 10 to job validate (history rule, 39 successful, p95 289s, max 292s) and 5 to job skill-quality (37 successful, max 38s).",
+    "writer": {
+      "agentId": "claude-subagent:a62e90288b2ae3163",
+      "effort": "medium",
+      "model": "sonnet",
+      "role": "builder",
+      "runId": "run-20261212T175159Z-a41d87e7"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-12T18:03:03Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
