@@ -1,5 +1,5 @@
 {
- "generation": 2338,
+ "generation": 2339,
  "lane": {
   "entries": [
    {
@@ -7158,7 +7158,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-12T16:39:19.558538Z",
-   "expiresAt": "2026-12-12T17:13:42.272408Z",
+   "expiresAt": "2026-12-12T17:13:49.948202Z",
    "holder": "run-20261212T163919Z-518417a5"
   }
  },
@@ -188003,6 +188003,11 @@
    "costUsd": 0.0,
    "decisions": [],
    "finishedAt": null,
+   "floor": {
+    "branch": "integration/steward-ultra-2026-12-13",
+    "ok": true,
+    "reason": null
+   },
    "integrationBranch": "integration/steward-ultra-2026-12-13",
    "integrationHead": "8ebf3c0c03533a80fca99ff69d21fb6100d486da",
    "leases": [
@@ -189067,7 +189072,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T16:43:42.272783Z",
+ "updatedAt": "2026-12-12T16:43:49.948526Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
