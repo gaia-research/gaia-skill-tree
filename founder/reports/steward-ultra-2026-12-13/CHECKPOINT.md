@@ -42,3 +42,14 @@
 - **Active work:** consolidated validation of the merged head; second discovery pass over 68 open tech-debt and bug issues finished (SU-042), repair units being dispatched; cycle 3 lane run pending (three no-change retries and verify-evidence.yml, all expected to escalate).
 - **Next executable actions:** (1) open the consolidated draft PR; (2) publish the founder decision page (22 cards drafted); (3) repair units from the issue reconciliation; (4) cycle 3; (5) closeout by 2026-12-13T09:00Z.
 - **Scheduled check-ins still pending:** 2026-12-13T02:40Z, 2026-12-13T07:30Z.
+
+### 2026-12-12T23:05Z (checkpoint 3)
+
+- **HEAD before this commit:** `62174438` (36 verified repair units and 5 lane items merged).
+- **Steward run 3** `run-20261212T214409Z-cffd756d`: completed. Lane batch 3 (second and last attempts): 3 no-change stops rejected by independent verifiers, 1 mechanical reject; all four escalated to the desk. The lane has no eligible work left.
+- **Open debt at the third observation:** 165 (A 1, B 91, C 73); 263 at the first.
+- **Issue backlog:** 68 open tech-debt and bug issues reconciled; 11 repair units merged (13 issues, 10 in full); 18 found already fixed (`ISSUE-RECONCILIATION.md`).
+- **Validation:** second consolidated pass on `0bdad397` found one campaign regression (stale workflow-timeout baseline), repaired and merged; a third pass on `62174438` is running.
+- **Records in this directory:** `decision-ledger.jsonl` (to SU-050), `DEBT.md`, `ISSUE-RECONCILIATION.md`, `founder-decisions.html` and `.json` (25 Class C cards), `FOUNDER-CHOICES.md` (empty until the founder chooses).
+- **Next executable actions:** (1) open the consolidated draft PR; (2) publish the founder page as a private Artifact; (3) final observation on the closing head; (4) delete the remaining scheduled check-ins and stop by 2026-12-13T09:00Z.
+- **Scheduled check-ins still pending:** 2026-12-13T02:40Z, 2026-12-13T07:30Z.

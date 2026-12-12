@@ -1,0 +1,966 @@
+{
+  "schemaVersion": "steward-ultra-founder-decisions-v1",
+  "campaign": "steward-ultra-2026-12-13",
+  "groups": [
+    {
+      "id": "g-trust",
+      "title": "Security and trust",
+      "sub": "Canonical Class C debt: credential findings, stale trust stamps, calibration proposals"
+    },
+    {
+      "id": "g-forge",
+      "title": "Issues and pull requests",
+      "sub": "Routine 18 closures, closed-umbrella discrepancies, release and report pull requests"
+    },
+    {
+      "id": "g-ci",
+      "title": "CI and workflow files",
+      "sub": "Failing scheduled workflows and workflow edits outside the timeout-insertion route"
+    },
+    {
+      "id": "g-lane",
+      "title": "Escalated lane work",
+      "sub": "Class B items the machine escalated; nothing returns them to the lane without your ruling"
+    },
+    {
+      "id": "g-detector",
+      "title": "Detector scope and site safety",
+      "sub": "Questions that would change what a detector covers or how the site handles markup"
+    },
+    {
+      "id": "g-ops",
+      "title": "Steward operations and housekeeping",
+      "sub": "Scheduled writer, coordination ref, stale branches, drafted issues"
+    }
+  ],
+  "cards": [
+    {
+      "id": "FD-01",
+      "group": "g-trust",
+      "badge": "Class C · 52 debts",
+      "title": "Credential-shaped findings: extend the #2283 reconciliation to all 52",
+      "whyFounder": "credential_leak is Class C in POLICY.yaml. Classifying a match as a fixture, mirror or harmless identifier (rather than rotating it) is a security ruling only you can make.",
+      "summary": "52 credential_leak debts remain open. 39 are already covered by your three #2283 rulings (mirrors, test fixtures, source triage) but have no v3 disposition records; 13 newer findings were read by a scout and by this campaign's sensors with no plausibly live secret found.",
+      "evidence": [
+        "39 covered by #2283: 16 mirror debts (steward-security-mirrors-2283), 14 test-fixture debts (steward-security-fixtures-2283), 9 source/workflow/docs debts (steward-security-source-triage-2283).",
+        "13 uncovered: 2 skill-prose mirrors (gaia-steward-pr-maintenance SKILL.md, both trees), 2 source identifiers (prmaintenance/coordination.py, executor.py), 9 test fixtures or assertions under tests/.",
+        "founder/steward/security-dispositions/ holds no v3 disposition files; the route exists (scripts/steward_credential_disposition.py, routine credential-review.md) but only for debt classified credential_review.",
+        "Sensor state in this campaign: secret-scan 52 drift, unchanged across both observations."
+      ],
+      "options": [
+        {
+          "id": "extend-2283-all-52",
+          "label": "Extend the #2283 reconciliation to all 52 findings",
+          "desc": "A later Steward run drafts one v3 disposition per finding and an independent verifier signs each; anything that could be live is escalated back to you instead.",
+          "recommended": true
+        },
+        {
+          "id": "reconcile-39-only",
+          "label": "Reconcile only the 39 already ruled",
+          "desc": "The 13 newer findings stay on your desk for individual sign-off."
+        },
+        {
+          "id": "hold-all-52",
+          "label": "Hold all 52",
+          "desc": "No disposition files are written."
+        }
+      ],
+      "consequences": "Extending clears 71% of the Class C desk through a route you already approved; it writes only under founder/steward/security-dispositions/.",
+      "deferralRisk": "Low security risk (no live secret was found); the desk stays dominated by findings you have mostly already ruled on.",
+      "dependencies": "None.",
+      "short": "Credential-shaped findings"
+    },
+    {
+      "id": "FD-02",
+      "group": "g-trust",
+      "badge": "Class C · 20 debts",
+      "title": "Refresh 20 stale Trust Magnitude stamps",
+      "whyFounder": "trust_stamp_stale is Class C. Fifteen of the stamps carry a computed grade that disagrees with the stored one, so refreshing them is a trust judgement, and all of them are registry writes.",
+      "summary": "5 stamps are recomputation-only (already covered by your Option 8A policy). 15 are held: 14 suite components whose stored 50.0 B recomputes to 49.9 C, and 1 ungraded hash-only record.",
+      "evidence": [
+        "Recomputation-only (5): langgenius/component-refactoring, mattpocock/diagnose, mattpocock/edit-article, mattpocock/obsidian-vault, mattpocock/ubiquitous-language.",
+        "Held (14): garrytan/investigate, leonxlnx/output-skill and 12 heygen-com/* components, 3★, stored 50.0 B against computed 49.9 C.",
+        "Held (1): heygen-com/general-video, 2★ preserved under steward-evidence-before-demotion-2201.",
+        "Precedent: steward-trust-stamp-refresh-1642 (PR #2147) and steward-trust-stamp-refresh-policy-1642."
+      ],
+      "options": [
+        {
+          "id": "refresh-all-20-preserve-levels",
+          "label": "Refresh all 20 cached stamps in one Verifier PR, star levels untouched",
+          "desc": "Updates cached TM, grade and input hash only, then regenerates docs.",
+          "recommended": true
+        },
+        {
+          "id": "refresh-5-recomp-only",
+          "label": "Refresh only the 5 recomputation-only stamps",
+          "desc": "Runs gaia dev calibrate-trust-magnitude --all --recomputation-only; the 15 held stamps stay open."
+        },
+        {
+          "id": "hold-all-20",
+          "label": "Hold all 20",
+          "desc": "No stamp is written."
+        }
+      ],
+      "consequences": "Option 1 leaves 14 skills displaying 3★ with a stored grade of C until their levels are separately reconciled.",
+      "deferralRisk": "Stored stamps keep drifting from computed values; no public rank changes either way.",
+      "dependencies": "Needs a Verifier-authorized review/meta branch and a docs regeneration.",
+      "short": "Stale trust stamps"
+    },
+    {
+      "id": "FD-03",
+      "group": "g-trust",
+      "badge": "Class B, lane-ineligible · 4 debts",
+      "title": "Four calibration proposals the lane refuses",
+      "whyFounder": "The calibration route covers below-ceiling promotions only. Each of these is refused by a governed gate (Origin, a recorded demotion, a missing blob link, or a demotion), so moving any of them is a rank decision.",
+      "summary": "emilkowalski/apple-design and emilkowalski/emil-design-eng compute to grade A but are not Origin of their bucket; pexp13/sentiment-analysis fails the star bar; jpoutrin/create-plugin would be a demotion.",
+      "evidence": [
+        "emilkowalski/apple-design, emilkowalski/emil-design-eng: 2★, TM about 129.7 (A); 4★ refused because pbakaus/impeccable holds Origin of design-generation. 3★ would pass the star bar.",
+        "pexp13/sentiment-analysis: 1★; refused (no links.github blob URL, status not named, prior demotion event).",
+        "jpoutrin/create-plugin: 2★ against a computed 1★; demotions stay governed (steward-rank-governance-2026-11-23)."
+      ],
+      "options": [
+        {
+          "id": "promote-emil-3star-hold-others",
+          "label": "Calibrate the two emilkowalski skills to 3★; hold the other two",
+          "desc": "Runs through a Verifier review/meta PR and gaia dev docs.",
+          "recommended": true
+        },
+        {
+          "id": "hold-all-4",
+          "label": "Hold all four at their current levels",
+          "desc": "No calibration write."
+        },
+        {
+          "id": "commission-dossiers",
+          "label": "Commission evidence dossiers for jpoutrin and pexp13 first",
+          "desc": "All four wait for the dossiers."
+        }
+      ],
+      "consequences": "Two public ranks rise from 2★ to 3★ if you choose option 1.",
+      "deferralRisk": "The four items stay at the top of Class B priority on every scan.",
+      "dependencies": "None.",
+      "short": "Refused calibrations"
+    },
+    {
+      "id": "FD-22",
+      "group": "g-trust",
+      "badge": "Security dispositions · 2 files",
+      "short": "Pinned auth.py and jev.py",
+      "title": "Re-review auth.py and jev.py so their exception handling can be narrowed",
+      "whyFounder": "Both files are byte-pinned by your #2283 security dispositions (docs/agents/security/2283-dispositions.json). Any edit requires your re-review of the classification; the campaign may not update the pinned hashes.",
+      "summary": "The campaign narrowed broad `except Exception` handlers across the CLI. Two of those repairs touched src/gaia_cli/auth.py and src/gaia_cli/jev.py (and their tests), which broke the reviewed-source-byte check. The campaign restored all four files byte-for-byte, so the two swallowed-exception findings are open again.",
+      "evidence": [
+        "scripts/check_security_dispositions.py failed with 'changed ...; classification requires re-review' on the merged head; it passes again after the restore (39 rows).",
+        "The narrowed versions exist in the campaign history (units swallow-src-c3 and swallow-src-c4) and were independently verified before the pin conflict was found: _try_keyring and TokenStore.clear in auth.py; cache read/write and budget-ledger paths in jev.py, where a failed budget-ledger update after a successful call would log a warning.",
+        "Decision ledger SU-038 and SU-039."
+      ],
+      "options": [
+        {
+          "id": "re-review-and-reland",
+          "label": "Re-review the two narrowed files and authorize re-landing them with updated pins",
+          "desc": "A later run re-applies the verified hunks and updates the four reviewedSourceSha256 values in one change for your review.",
+          "recommended": true
+        },
+        {
+          "id": "keep-pinned",
+          "label": "Keep the reviewed bytes as they are",
+          "desc": "The two swallowed-exception findings stay open as accepted debt."
+        },
+        {
+          "id": "exempt-pinned-files",
+          "label": "Record that pinned files are out of scope for the swallowed-exception detector",
+          "desc": "A detector-scope decision; the findings stop appearing."
+        }
+      ],
+      "consequences": "Re-landing changes credential-store and paid-call code paths that you reviewed for #2283, which is why it is yours to approve.",
+      "deferralRisk": "Low. Behaviour is exactly what you reviewed; two hygiene findings remain.",
+      "dependencies": "None."
+    },
+    {
+      "id": "FD-04",
+      "group": "g-forge",
+      "badge": "Class A, writes disabled · 46 issues",
+      "title": "Routine 18 issue closures: run pilot-b, then decide the rollout",
+      "whyFounder": "Issue-closure authority is ratified but not rolled out: issueHygiene.writesEnabled is false, and the skill states a pilot runs only after your separate operational authorization. This campaign closed nothing.",
+      "summary": "46 open child intake issues are proven curated under rule A1 (42 garrytan/gbrain, 4 addyosmani/agent-skills). Three of them (#1926, #1929, #1930) are already approved as pilot-b and have never been executed.",
+      "evidence": [
+        "Both observations report: ready (writes disabled): 46 proven closures; 0 closures emitted.",
+        "Pilot record: founder/steward/decisions/steward-issue-hygiene-pilot-b-2026-11-23.json, decided and approved; its text says executing the pilot is a separate Steward run.",
+        "Skill gaia-steward-issue-hygiene, Pilot procedure: 'NOT current authorization'."
+      ],
+      "options": [
+        {
+          "id": "pilot-b-then-n10",
+          "label": "Run pilot-b (3 issues), then authorize an exact-ID pilot of 10",
+          "desc": "Staged burn-down through the canonical executor with exact-ID pinning.",
+          "recommended": true
+        },
+        {
+          "id": "pilot-b-only",
+          "label": "Run pilot-b only",
+          "desc": "Tests the live closure path on the three approved issues; the other 43 wait."
+        },
+        {
+          "id": "enable-writes-global-cap10",
+          "label": "Set writesEnabled true (10 closures per run)",
+          "desc": "Rolling closure of all proven A1 issues."
+        },
+        {
+          "id": "keep-writes-disabled",
+          "label": "Keep writes disabled",
+          "desc": "All 46 stay open."
+        }
+      ],
+      "consequences": "Each closure posts a marked comment and closes one public issue; a reopened issue is never closed again.",
+      "deferralRisk": "The issue backlog keeps 46 already-curated intakes open.",
+      "dependencies": "A fresh census at run time; GH_TOKEN; the pilot record must be byte-identical on main.",
+      "short": "Issue closures (routine 18)"
+    },
+    {
+      "id": "FD-05",
+      "group": "g-forge",
+      "badge": "Class C · 1 debt, 3 proposals",
+      "title": "Closed-umbrella discrepancies and the three issue-suite proposals",
+      "whyFounder": "A closed umbrella is a completed epic that Steward never reopens. Reconciling its leftovers, accepting or rejecting a candidate, and closing an umbrella as superseded are curation rulings.",
+      "summary": "Two closed umbrellas contradict the registry (#1796 ruvnet/agentdb, #1823 heygen-com/hyperframes with open child #1996). This campaign's lane produced three written disposition proposals; each ends in a question for you.",
+      "evidence": [
+        "#1796: umbrella closed at v3.41.2; registry/named/ruvnet/agentdb.md still records v3.10.0.",
+        "#1996 (hyperframes-studio): proposal marks it needs-founder: no registry record, orphan child of closed #1823, unpinned evidence URL; likely renamed or removed upstream.",
+        "#2227 (heygen-com/hyperframes v0.8.216): add and 12 removals are already reflected in the registry; the registry is at v0.8.225, so the open question is whether to close #2227 as superseded.",
+        "#2020 (obra/superpowers v7.0.1): #2022 and #2024 accept-candidate, #2023 alias of obra/superpowers, #2021 reject-candidate (previously omitted by maintainer ruling); batch question: does a component's suiteRef count as suite membership, or must the capstone's suiteComponents list gain them?",
+        "Proposal files (if integrated): docs/agents/issue-hygiene/unbatched-heygen-com-hyperframes-2026-12-12.md, heygen-com-hyperframes-2227.md, obra-superpowers-umbrella-2020.md."
+      ],
+      "options": [
+        {
+          "id": "reconcile-missed-work",
+          "label": "Reconcile: sync ruvnet/agentdb, triage #1996, and rule on the proposals as written",
+          "desc": "Preserves both umbrella closures; follow-up curation happens on a review/meta branch.",
+          "recommended": true
+        },
+        {
+          "id": "record-intentional-disposition",
+          "label": "Record the leftovers as intentional",
+          "desc": "A decision record marks v3.41.2 and hyperframes-studio out of scope so Steward stops flagging them."
+        },
+        {
+          "id": "defer",
+          "label": "Defer",
+          "desc": "The discrepancy and the three proposals stay open."
+        }
+      ],
+      "consequences": "Option 1 commits curation effort; option 2 writes one decision record.",
+      "deferralRisk": "The discrepancy debt and the suite-review debts re-appear on every observation.",
+      "dependencies": "Related to FD-04 only through the shared census.",
+      "short": "Umbrella discrepancies"
+    },
+    {
+      "id": "FD-06",
+      "group": "g-forge",
+      "badge": "Routine 19 · 2 pull requests",
+      "title": "Release pull requests #2672 (v10.0.2) and #2673 (v10.1.0)",
+      "whyFounder": "No registered producer owns release pull requests, and which version ships is a release decision. Steward has no opinion on the substantive choice.",
+      "summary": "Both were opened by the sync-artifacts workflow. #2672 is current with main; #2673 is on an older base and conflicting.",
+      "evidence": [
+        "Sensor: routine_pr_provenance_unknown for both (an automation account opened the PR but no registered producer owns it).",
+        "founder/steward/pr-producers.json registers only weekly-content-engine, content-engine-replacement and scheduled-docs-routine."
+      ],
+      "options": [
+        {
+          "id": "retain-hold",
+          "label": "Retain the hold (procedural default)",
+          "desc": "Steward takes no action on either PR.",
+          "recommended": true
+        },
+        {
+          "id": "close-2673-ship-2672-manual",
+          "label": "Close #2673 and ship #2672 yourself",
+          "desc": "Keeps release PRs human-governed."
+        },
+        {
+          "id": "close-2672-regen-10-1-0",
+          "label": "Close #2672 and regenerate v10.1.0 on current main",
+          "desc": "Preserves the minor-version intent."
+        },
+        {
+          "id": "register-sync-artifacts-producer",
+          "label": "Register a release producer in pr-producers.json",
+          "desc": "Brings future release PRs under routine 19 with a required human approval; needs a new validator."
+        }
+      ],
+      "consequences": "The procedural recommendation is separate from the substantive one: Steward recommends only that it keeps its hands off.",
+      "deferralRisk": "Two provenance-unknown debts stay at high priority; the version manifests stay at 10.0.1.",
+      "dependencies": "None.",
+      "short": "Release PRs #2672, #2673"
+    },
+    {
+      "id": "FD-07",
+      "group": "g-forge",
+      "badge": "Routine 19 · 1 pull request, 1 ref",
+      "title": "Weekly report PR #2674 and the routine-19 coordination ref",
+      "whyFounder": "A replacement PR is a new public pull request against main, and merge or close execution needs a coordination ref that only you may provision. Neither was done.",
+      "summary": "#2674 failed two gates. One was a defect in Steward's own proof harness, repaired in this campaign (unit prm-proof-atlas). The other, base currency, is by design fixed only by a tracked replacement PR. Merge and close execution refuse because refs/heads/steward/pr-write-coordination-v1 does not exist.",
+      "evidence": [
+        "Investigator reproduced the index-rebuild failure on both bases and showed that with the fix `steward_pr.py reconcile --number 2674` builds branch docs/steward-pr-2674-2026-50 with all four content proofs passing.",
+        "git ls-remote: no steward/pr-write-coordination-v1; POLICY.yaml prMaintenance has no writeCoordination binding; gate-merge, gate-close and execute refuse.",
+        "The next scheduled content-engine run will open the following week's report PR regardless."
+      ],
+      "options": [
+        {
+          "id": "let-next-weekly-supersede",
+          "label": "Do nothing for #2674; let next week's report supersede it",
+          "desc": "No new PR; you close #2674 by hand when the next one lands.",
+          "recommended": true
+        },
+        {
+          "id": "authorize-replacement-pr",
+          "label": "Authorize Steward to open the replacement PR for #2674",
+          "desc": "Runs reconcile after the proof fix reaches main; you still merge the replacement and close #2674."
+        },
+        {
+          "id": "provision-coordination-ref",
+          "label": "Provision the coordination ref so routine 19 can merge and close",
+          "desc": "Activates the ratified merge route for registered producers; a production automation step."
+        }
+      ],
+      "consequences": "Provisioning the ref is what turns routine 19 from observe-only into an actor on main.",
+      "deferralRisk": "Low: the weekly report for 2026-50 stays unmerged.",
+      "dependencies": "Option 2 depends on the integration PR merging first (it carries the proof fix).",
+      "short": "Report PR #2674"
+    },
+    {
+      "id": "FD-23",
+      "group": "g-forge",
+      "badge": "Issue backlog · 18 fixed, 10 repaired here",
+      "short": "Close 18 fixed issues",
+      "title": "Eighteen open issues are already fixed on main; ten more are repaired on the integration branch",
+      "whyFounder": "Closing an issue is a GitHub write. Routine 18 covers only intake closures (and its writes are disabled), so no Steward route may close these.",
+      "summary": "The campaign checked all 68 open issues labelled tech-debt or bug against the integration branch. For 18 the defect is already gone on main, each with a reproducible proof upheld by a second agent that tried to refute it. Ten more are fully repaired by verified units on the integration branch and can close when its pull request merges. Three are repaired in part and stay open.",
+      "evidence": [
+        "Already fixed on main, with proof: #1202, #1231, #1642, #2050, #2052, #2055, #2088, #2138, #2152, #2262, #2431, #2480, #2485, #2503, #2520, #2550, #2591, #2592.",
+        "Repaired on the integration branch (close on merge): #1482, #2499, #2500 (CLAUDE.md wording aside), #2508, #2510, #2583 (CLAUDE.md wording aside), #2608, #2618, #2625, #2635.",
+        "Repaired in part, stay open: #1230 (dead type reads remain in scripts/generateProjections.py), #2420 (ledger telemetry), #2594 (schema text).",
+        "Already-fixed claims that were refuted and stay open: #2263, #2405, #2495, #2512.",
+        "Per-issue status, proof command and skeptic verdict: founder/reports/steward-ultra-2026-12-13/ISSUE-RECONCILIATION.md. Decision ledger SU-042, SU-047 and SU-050."
+      ],
+      "options": [
+        {
+          "id": "close-18-now-10-on-merge",
+          "label": "Authorize closing the 18 now and the 10 when the integration PR merges, each with a proof comment",
+          "desc": "A later session posts the recorded proof and closes each issue as completed.",
+          "recommended": true
+        },
+        {
+          "id": "review-list-first",
+          "label": "Review the list first",
+          "desc": "You strike any you want kept open; the rest are closed."
+        },
+        {
+          "id": "leave-open",
+          "label": "Leave them open",
+          "desc": "No GitHub write."
+        }
+      ],
+      "consequences": "The tech-debt and bug backlog drops from 68 to 40 open issues once both sets are closed. A closed issue can be reopened.",
+      "deferralRisk": "The backlog overstates real debt by about a quarter.",
+      "dependencies": "The second set depends on the integration pull request merging."
+    },
+    {
+      "id": "FD-25",
+      "group": "g-forge",
+      "badge": "Issue backlog · 8 issues",
+      "short": "Reserved open issues",
+      "title": "Eight open issues that still reproduce and are reserved to you",
+      "whyFounder": "Each needs a workflow edit, a registry or schema mutation, a history rewrite, a secret rotation or a scoring decision. None is a Class B repair.",
+      "summary": "These were confirmed still open during the issue pass and are not covered by another card. They are listed so the desk shows them once, with the reason each is yours.",
+      "evidence": [
+        "Workflow or release pipeline: #2338 (Steward workflows upload hidden .gaia paths that upload-artifact skips), #2496 (sync-artifacts RELEASE_PAT fails validation; secret rotation), #2497 (release bump classifier reads only main's HEAD commit), #2501 (release commits contradict the Class S rules).",
+        "Registry, schema or scoring: #1445 (22 skills whose links.github is not a skill directory), #2593 (update-named --installable false deletes all links; needs a provenance field), #2636 (garrytan/gbrain carries a template stub body), #2549 (website TM_CONFIG lacks two evidence types; engine and site disagree).",
+        "Also reserved but destructive: #1060 (prune history; force-push to main)."
+      ],
+      "options": [
+        {
+          "id": "authorize-workflow-set",
+          "label": "Authorize one follow-up campaign for the four workflow and release issues, with explicit workflow-edit authority",
+          "desc": "#2338, #2496 (loud fallback only), #2497 and #2501 as one reviewed PR; the registry and scoring issues stay with normal curation.",
+          "recommended": true
+        },
+        {
+          "id": "handle-individually",
+          "label": "Handle each yourself as it comes up",
+          "desc": "No delegation."
+        },
+        {
+          "id": "defer",
+          "label": "Defer",
+          "desc": "They stay open as they are."
+        }
+      ],
+      "consequences": "A follow-up campaign would edit release and Steward workflows under your stated envelope.",
+      "deferralRisk": "Medium for #2338 and #2496: Steward run artifacts are silently missing from CI uploads, and the release fallback fails quietly.",
+      "dependencies": "#2504 and #2505 are FD-09 and FD-10; #2265 is FD-18."
+    },
+    {
+      "id": "FD-08",
+      "group": "g-ci",
+      "badge": "ci_failure · failing daily",
+      "title": "Upstream Watcher: enable the repository-envelope path",
+      "whyFounder": "The fix is a repository variable write that switches a scheduled workflow into a mode that creates and updates issues. That is activating production automation.",
+      "summary": "The daily Upstream Watcher has failed since 2026-11-24 with exit 3. It is not a code defect: with STEWARD_ISSUE_HYGIENE_V2 unset the schedule uses the legacy per-suite fanout, which deliberately stops when two named suites share one upstream repository (garrytan/garrytan and garrytan/gstack; ruvnet/ruflo would be next).",
+      "evidence": [
+        "Run 48895039293 log: 'Unknown evidence, legacy fanout stopped: same-run umbrella identity conflicts for garrytan/gstack (garrytan/garrytan vs garrytan/gstack); no writes made'; every V2 variable empty.",
+        "The guard is intentional and pinned by tests (test_scheduled_repo_envelope_2512.py); with V2 on, the schedule groups suites per repository and holds garrytan/gstack and ruvnet/ruflo behind their legacy umbrellas with a warning and exit 0.",
+        "Your ruling steward-upstream-batch-activation-2283 (2026-11-08) approved enabling the variable 'in the documented safe sequence'; it was never set."
+      ],
+      "options": [
+        {
+          "id": "set-v2-true",
+          "label": "Set STEWARD_ISSUE_HYGIENE_V2=true (staging variable left off)",
+          "desc": "Verify with a manual dry-run dispatch first; the next 06:00 UTC run should exit 0 and annotate held repositories.",
+          "recommended": true
+        },
+        {
+          "id": "keep-red",
+          "label": "Leave it red",
+          "desc": "No upstream issues are written by the schedule while it fails."
+        },
+        {
+          "id": "watch-off-siblings",
+          "label": "Turn watchUpstream off for shared-source siblings instead",
+          "desc": "A registry mutation that still leaves ruvnet/ruflo conflicting; not recommended."
+        }
+      ],
+      "consequences": "With V2 on, the daily run begins writing one umbrella per upstream repository for healthy repositories.",
+      "deferralRisk": "Upstream version tracking stays dark; the workflow accounts for most failing runs on main.",
+      "dependencies": "None.",
+      "short": "Upstream Watcher"
+    },
+    {
+      "id": "FD-09",
+      "group": "g-ci",
+      "badge": "ci_failure · failing weekly",
+      "title": "Evidence Health Check: the missing 'automated' label",
+      "whyFounder": "Either remedy is outside Class B: a workflow edit that is not a timeout insertion, or a GitHub label write.",
+      "summary": "The check itself succeeds; its last step fails because it files an issue with a label that does not exist. Tracked in open issue #2504 (30 of 30 retained runs failed).",
+      "evidence": [
+        "Run 47886280931: gh issue create --label \"evidence,automated\" exits 1: could not add label: 'automated' not found.",
+        "This campaign's lane added timeout-minutes: 30 to the same workflow (pending integration); that does not touch this failure."
+      ],
+      "options": [
+        {
+          "id": "edit-workflow-label",
+          "label": "Edit the workflow to use the existing 'evidence' label only",
+          "desc": "Smaller and more durable; optionally coalesce into one tracking issue as #2504 suggests.",
+          "recommended": true
+        },
+        {
+          "id": "create-label",
+          "label": "Create the 'automated' label",
+          "desc": "Zero code change; the workflow then files a new dated issue each week."
+        },
+        {
+          "id": "defer",
+          "label": "Defer",
+          "desc": "The workflow keeps failing weekly."
+        }
+      ],
+      "consequences": "Either option makes the weekly run green and lets it report dead evidence links again.",
+      "deferralRisk": "Evidence-link rot goes unreported.",
+      "dependencies": "None.",
+      "short": "Evidence Health Check"
+    },
+    {
+      "id": "FD-10",
+      "group": "g-ci",
+      "badge": "ci_failure · failing weekly",
+      "title": "Arbor Upstream Drift Check: record the drift or relink",
+      "whyFounder": "Recording drift makes the affected baseline knowledge permanently inapplicable until re-declared. That is a product and trust judgement, and a registry/arbor mutation.",
+      "summary": "The job is a read-only report that fails on any drift. Upstream instruction bytes behind mutable links really changed: 23 of 42 pinned subjects drifted when re-run today (18 in the failing run), and 2 are unavailable (HTTP 404: garrytan/cso, huggingface/huggingface-llm-trainer).",
+      "evidence": [
+        "Run 47850525356 and an investigator re-run of gaia dev arbor upstream-check on 2026-12-12.",
+        "Remedy path: gaia dev arbor upstream-check --record on a review/meta branch, then gaia dev docs, committing registry/arbor and docs/graph/arbor."
+      ],
+      "options": [
+        {
+          "id": "record-on-review-branch",
+          "label": "Record the current drift on a review/meta branch",
+          "desc": "The 2 unavailable subjects get a separate relink or freeze decision.",
+          "recommended": true
+        },
+        {
+          "id": "relink-or-freeze-selectively",
+          "label": "Relink or freeze selected sets first (for example obra and garrytan)",
+          "desc": "More curation work; keeps more knowledge applicable."
+        },
+        {
+          "id": "defer",
+          "label": "Defer",
+          "desc": "The weekly check keeps failing."
+        }
+      ],
+      "consequences": "Recorded subjects lose their applicable baseline until re-declared.",
+      "deferralRisk": "Drift keeps growing (18 to 23 in under four weeks).",
+      "dependencies": "None.",
+      "short": "Arbor drift check"
+    },
+    {
+      "id": "FD-11",
+      "group": "g-ci",
+      "badge": "workflow_hygiene · 8 debts",
+      "title": "Timeouts for the eight gh-aw compiled lock workflows",
+      "whyFounder": "Lock files are compiled output; the repair is the .md source plus a founder-gated recompile (FOUNDER_LOCK_2283 C4). The sensor marks them lane-ineligible.",
+      "summary": "steward-{build,verify}-{claude,codex,copilot,pi}.lock.yml have jobs without timeout-minutes.",
+      "evidence": [
+        "Sensor ci-workflow: 8 lock-file debts, laneEligible false, on both observations.",
+        "Routine workflow-timeout.md forbids writing *.lock.yml."
+      ],
+      "options": [
+        {
+          "id": "recompile-with-timeouts",
+          "label": "Authorize timeouts in the eight .md sources and one gated recompile PR",
+          "desc": "Clears all eight.",
+          "recommended": true
+        },
+        {
+          "id": "exclude-locks-from-sensor",
+          "label": "Exclude *.lock.yml from the sensor instead",
+          "desc": "A detector-scope change; the jobs stay unbounded."
+        },
+        {
+          "id": "defer",
+          "label": "Defer",
+          "desc": "Eight permanent findings remain."
+        }
+      ],
+      "consequences": "A recompile touches generated workflow files that run agents.",
+      "deferralRisk": "Low; these workflows are currently paused or rarely run.",
+      "dependencies": "None.",
+      "short": "Lock workflow timeouts"
+    },
+    {
+      "id": "FD-12",
+      "group": "g-ci",
+      "badge": "workflow_hygiene · 4 debts, attempts exhausted",
+      "title": "Four workflows the timeout route cannot repair",
+      "whyFounder": "The timeout route may only insert lines. Making job names distinct or normalising a file's line endings edits existing workflow lines, which no Class B route allows, and all four items have now used both of their attempts.",
+      "summary": "upstream-approve.yml, upstream-reject.yml and upstream-close-children.yml each have a job and its legacy twin with the same name:, so run history cannot be attributed and no timeout value can be derived. verify-evidence.yml is the only workflow stored with CRLF line endings; a correct timeout-minutes: 30 insertion was built twice and rejected twice because the byte gate accepts only an LF-terminated line.",
+      "evidence": [
+        "workflowproof fetch: refused: job 'approve' shares display name(s) ['Process upstream:approved label'] with job 'legacy-approve'; rows cannot be attributed (same shape for reject and close-children). Builders stopped without a change on both attempts; six independent verifiers rejected the no-change claims because the missing timeouts are real.",
+        "verify-evidence.yml: git ls-files --eol shows i/crlf (48 other workflows are i/lf). Mechanical reject, both attempts: inserted line 'timeout-minutes: 30' is not exactly an unquoted, uncommented entry. The derived value is 30 (31 completed runs, all failed, longest 149 s; no-history default).",
+        "Decision ledger SU-026, SU-045, SU-048."
+      ],
+      "options": [
+        {
+          "id": "allow-rename-and-lf",
+          "label": "Authorize distinct display names for the three legacy jobs and converting verify-evidence.yml to LF, then release all four to the lane",
+          "desc": "One-line edits per file plus a line-ending normalisation; the timeout route can then run normally.",
+          "recommended": true
+        },
+        {
+          "id": "choose-values-yourself",
+          "label": "Set the timeouts yourself",
+          "desc": "You add the values directly (verify-evidence: 30; you pick the other six)."
+        },
+        {
+          "id": "fix-the-tools",
+          "label": "Change the tools instead",
+          "desc": "Teach workflowproof to attribute rows by job key and the byte gate to accept the file's own line ending; a Steward gate change that needs your review."
+        },
+        {
+          "id": "defer",
+          "label": "Defer",
+          "desc": "Four workflows stay without job timeouts."
+        }
+      ],
+      "consequences": "Renaming changes how these jobs appear in the Actions UI and in required-check names, if any reference them. Converting line endings rewrites every line of verify-evidence.yml in one commit.",
+      "deferralRisk": "Low; a hung job in these workflows would run to the platform default limit.",
+      "dependencies": "FD-09 concerns the same verify-evidence.yml file.",
+      "short": "Workflows the route cannot fix"
+    },
+    {
+      "id": "FD-13",
+      "group": "g-lane",
+      "badge": "Escalated today · 5 builds",
+      "title": "Five timeout builds escalated today by a lead-side input error",
+      "whyFounder": "The machine escalated them, and nothing returns escalated work to the lane. gaia steward reverify needs a ruling that names the targets.",
+      "summary": "python-package, sdk-tests, stale-bot, stargazer-heartbeat and upstream-watcher each got a valid one-file timeout build. Mechanical verification found proof, scope and finding all valid and no new debt, but patch attribution failed closed: for four because the lead's dependency-advisory input came from the wrong Python environment (partial coverage), for the fifth because the PR census passed its one-hour limit during a slow verify.",
+      "evidence": [
+        "Verification receipts: attributionFailed true, proofValid true, scopeValid true, findingConfirmed true, newDebt [].",
+        "Lead diagnostic replica of the attribution scans: introduced debt [] for the upstream-watcher build.",
+        "Builds, proofs and receipts are on steward/evidence; values: python-package 85, sdk-tests 5 and 5, stale-bot 5, stargazer-heartbeat 5, upstream-watcher 10 and 30.",
+        "Decision ledger SU-024, SU-033 and SU-044."
+      ],
+      "options": [
+        {
+          "id": "release-for-fresh-dispatch",
+          "label": "Release all five for a fresh dispatch",
+          "desc": "The pinned run samples are already going stale, so fresh builds are more reliable than reverifying these.",
+          "recommended": true
+        },
+        {
+          "id": "authorize-reverify",
+          "label": "Authorize gaia steward reverify for these five",
+          "desc": "Works only while each workflow's latest-50 runs are unchanged."
+        },
+        {
+          "id": "keep-escalated",
+          "label": "Keep them escalated",
+          "desc": "Five workflows stay without timeouts."
+        }
+      ],
+      "consequences": "A fresh dispatch resets nothing else; the original attempts and receipts are preserved.",
+      "deferralRisk": "Low; these are configuration findings.",
+      "dependencies": "None.",
+      "short": "Escalated today"
+    },
+    {
+      "id": "FD-14",
+      "group": "g-lane",
+      "badge": "Escalated in November · 18 items",
+      "title": "November escalations: unused imports and workflow timeouts",
+      "whyFounder": "Your two reverify rulings cannot be carried out from a cloud checkout, and the lane never re-queues escalated work by itself.",
+      "summary": "11 unused_import and 7 workflow_hygiene items have been escalated since November. Rulings steward-verification-reverify-2283 and steward-wave2a-reverify-2026-11-24 authorized reverification, but the original build diffs, proofs and dispatch receipts lived on local machines and are gone, and the pinned workflow run samples are stale.",
+      "evidence": [
+        "Investigator read of the ledger: every authorized unused_import target still escalated, never reverified; build.diffPath points at a local scratch path that no longer exists; origin has no steward/b/unused-import-* branches.",
+        "og-png-regen no longer reproduces (fixed on main); its ledger item is stale.",
+        "Affected: unused_import in scripts/archive/add_hermes_batch.py, check_rank_vocabulary.py, jev_advisory.py, quick_validate_skill.py, merge_gate_check.py, run_meta_sweep.py, lib/tests/test_lib.py, lib/tests/test_heartbeat_regression.py, upstream_watcher/batch.py, src/gaia_cli/embeddings.py, semantic_search.py; workflows auto-merge-small-prs, auto-triage, backfill-releases, cf-pr-preview, challenge-receipt-issuer, meta-guard, pr-guards, pr-first-time-contributor."
+      ],
+      "options": [
+        {
+          "id": "release-all-for-fresh-dispatch",
+          "label": "Release all for fresh dispatch; treat the old rulings as spent",
+          "desc": "Carry the batch.py compatibility condition (keep `re` if any consumer reads batch.re) into the new verifier prompt.",
+          "recommended": true
+        },
+        {
+          "id": "release-imports-only",
+          "label": "Release only the unused-import items",
+          "desc": "The workflow items wait."
+        },
+        {
+          "id": "keep-escalated",
+          "label": "Keep them escalated",
+          "desc": "They stay on your desk as two grouped questions."
+        }
+      ],
+      "consequences": "Fresh dispatches consume lane capacity in later runs (8 per run).",
+      "deferralRisk": "Low; all are hygiene findings.",
+      "dependencies": "None.",
+      "short": "November escalations"
+    },
+    {
+      "id": "FD-15",
+      "group": "g-detector",
+      "badge": "browser_sink_risk · 9 debts",
+      "title": "How the site's shared scripts should insert markup",
+      "whyFounder": "Adopting a site-wide sanitising approach (hand-rolled, a vendored library, or the native Sanitizer API) is a design and dependency decision, and changing what the detectors treat as a sink is detector policy.",
+      "summary": "Nine shared scripts under docs/js build markup as strings and assign it to innerHTML at 72 sites. An Opus review of this campaign's first sink repairs rejected a pattern that merely moved the assignment to an API the detector cannot see. The campaign then fixed the real unescaped interpolations in three of the scripts as hardening (hostile registry values no longer execute), but all nine findings stay open until you choose the approach.",
+      "evidence": [
+        "Rejected pattern: Range.createContextualFragment in the live document (same injection sink; executes script elements where innerHTML does not). Decision ledger SU-031.",
+        "Hardening landed (unit js-escape-holes, SU-041): in hostile-value browser runs the base executed injected handlers on the evidence library (9), the explorer modal (1) and graph collection cards (3); the candidate executed none. Lexical sink counts are unchanged, so no finding closed.",
+        "Still open and out of the unit's scope: docs/js/plaque.js renderDetail uses links.github unchecked for the avatar link and carries inline handlers.",
+        "Detector gap: neither the browser-sink sensor nor scripts/check_html_sinks.py treats createContextualFragment, DOMParser.parseFromString or setHTMLUnsafe as sinks.",
+        "Files: atlas-core.js, challenge-surfaces.js, evidence-library.js, page-ia.js, skill-explorer.js (36 sites), skill-graph.js (13), tm-calculator.js, trust-lifecycle.js, ui.js."
+      ],
+      "options": [
+        {
+          "id": "inert-parse-helper",
+          "label": "One canonical inert-parse sanitising helper, pinned by a hostile-input test, and teach the detectors about it",
+          "desc": "DOMParser in an inert document, allowlist sanitise, import nodes; the detectors flag the three unseen APIs unless routed through the helper.",
+          "recommended": true
+        },
+        {
+          "id": "vendor-dompurify",
+          "label": "Vendor a maintained sanitiser library",
+          "desc": "Less bespoke code; adds a third-party script to the site."
+        },
+        {
+          "id": "dom-construction-only",
+          "label": "Convert to DOM construction file by file",
+          "desc": "Strongest guarantee; the largest change to fragile core scripts."
+        },
+        {
+          "id": "accept-as-is",
+          "label": "Accept escape-at-build and leave the findings open",
+          "desc": "No change; nine findings remain."
+        }
+      ],
+      "consequences": "Any option touches scripts that render the graph and explorer and therefore needs your frontend review.",
+      "deferralRisk": "Medium-low: values are escaped today, but nothing prevents a future unescaped interpolation.",
+      "dependencies": "None.",
+      "short": "Markup insertion approach"
+    },
+    {
+      "id": "FD-16",
+      "group": "g-detector",
+      "badge": "browser_sink_risk · 5 debts, 2 more candidates",
+      "title": "Five orphaned scripts that no page loads",
+      "whyFounder": "Deleting files or narrowing detector scope are not Class B actions. Repairing dead code only to close findings would create a false record of safety work.",
+      "summary": "docs/heroes/heroes.js, docs/trending/trending.js and docs/trust/{leaderboard,ledger,challenges} scripts are superseded by atlas-* scripts; no live page loads them. The campaign rejected a repair unit for the three trust scripts for this reason. A later builder found that docs/js/evidence-library.js and docs/js/skill-graph.js are not loaded by any page either.",
+      "evidence": [
+        "heroes/index.html loads atlas-heroes.js; trending/index.html loads atlas-reports.js; the trust pages load atlas-leaderboard.js and atlas-evidence.js.",
+        "References to clean up if deleted: tests/test_mobile_responsive_2104.py, scripts/pr_guards.py, knowledge_contracts.py, comments in hero-share.js and plaque.js.",
+        "docs/js/evidence-library.js and docs/js/skill-graph.js: no HTML page loads them (js-escape-holes builder, confirmed by its verifier's scope read); CLAUDE.md still documents skill-graph.js as live, so confirm before deleting."
+      ],
+      "options": [
+        {
+          "id": "delete-dead-files",
+          "label": "Delete the five files and clean up their references",
+          "desc": "Removes five findings and dead code.",
+          "recommended": true
+        },
+        {
+          "id": "exclude-from-detector",
+          "label": "Exclude them from detector scope",
+          "desc": "Keeps the files; a detector-policy change."
+        },
+        {
+          "id": "keep-and-repair",
+          "label": "Keep them and repair them",
+          "desc": "Only after FD-15 is decided."
+        }
+      ],
+      "consequences": "Deletion changes no rendered page if the load analysis is right; a preview check should confirm.",
+      "deferralRisk": "Low.",
+      "dependencies": "Option 3 depends on FD-15.",
+      "short": "Orphaned scripts"
+    },
+    {
+      "id": "FD-17",
+      "group": "g-detector",
+      "badge": "browser_sink_risk · 8 debts",
+      "title": "Sample pages under docs/samples",
+      "whyFounder": "Excluding a directory changes detector scope; rewriting or retiring prototype pages is a product call.",
+      "summary": "Eight unlinked, robots-disallowed prototype pages carry innerHTML sinks. docs/experiments is already excluded from the same sensor.",
+      "evidence": [
+        "Pages: explorer, flowchart, foundation, plaques, profile-enhancements, ranks, registry-3d-fonts, trust-grade-notch.",
+        "This campaign fixed three dead resource references in sample pages without changing scope."
+      ],
+      "options": [
+        {
+          "id": "exclude-samples",
+          "label": "Exclude docs/samples/** from the browser-sink sensor, as docs/experiments is",
+          "desc": "Eight findings close by scope.",
+          "recommended": true
+        },
+        {
+          "id": "rewrite-samples",
+          "label": "Rewrite the samples to clear the sensor",
+          "desc": "Also shrink scripts/html_sinks_baseline.json in the same change."
+        },
+        {
+          "id": "retire-samples",
+          "label": "Retire the sample pages",
+          "desc": "Removes surfaces; founder-gated."
+        }
+      ],
+      "consequences": "Exclusion means future sinks in samples go unreported.",
+      "deferralRisk": "Low.",
+      "dependencies": "None.",
+      "short": "Sample pages"
+    },
+    {
+      "id": "FD-18",
+      "group": "g-detector",
+      "badge": "frontend_contract_drift · 16 debts",
+      "title": "Phone-width overflow on report pages and the TUI preview",
+      "whyFounder": "The fix is a visible mobile layout change. Frontend changes that alter what a visitor sees are human-gated.",
+      "summary": "14 report pages and the TUI preview scroll sideways at 390px. An investigator found one shared mobile rule-set in docs/css/paper-shell.css fixes all 14 report pages (tables scroll inside their container, long URLs wrap, a 4-column stats grid becomes 2), verified in Chromium at 390px with desktop untouched.",
+      "evidence": [
+        "Rendered facts from the headless collector: scrollWidth 398 to 1038 against clientWidth 390.",
+        "tui-preview.html is generated by scripts/render_tui_preview.py: missing viewport meta plus two overflowing blocks."
+      ],
+      "options": [
+        {
+          "id": "approve-shared-mobile-css",
+          "label": "Approve the shared mobile CSS and the TUI preview fix, with before/after renders for your review",
+          "desc": "One CSS block inside max-width: 768px plus a generator change.",
+          "recommended": true
+        },
+        {
+          "id": "reports-only",
+          "label": "Approve the report-page CSS only",
+          "desc": "The TUI preview stays as is."
+        },
+        {
+          "id": "defer",
+          "label": "Defer",
+          "desc": "16 rendered findings remain."
+        }
+      ],
+      "consequences": "28 report pages change appearance on phones.",
+      "deferralRisk": "Low; affects mobile readers of older reports.",
+      "dependencies": "None.",
+      "short": "Phone-width overflow"
+    },
+    {
+      "id": "FD-19",
+      "group": "g-ops",
+      "badge": "Steward operations",
+      "title": "No scheduled run has written the shared ledger since early November",
+      "whyFounder": "Every remedy edits a workflow or records a policy decision.",
+      "summary": "The daily Gaia Steward workflow passes --ledger local, so it never reads or writes the shared ledger; the workflow that did (steward-full.yml) is paused by you. The desk therefore reports the schedule as stale. No workflow sets GAIA_STEWARD_LEDGER_MAX_BYTES, so any CI reader of the shared ledger would fail closed at the 8 MiB default (the ledger is about 12 MB).",
+      "evidence": [
+        "steward.yml L316 and L322: --ledger local; steward-full.yml: workflow_dispatch only, jobs gated by if: false.",
+        "Desk operation: last scheduled run was more than 970 hours ago (limit 48h).",
+        "Founder ruling steward-ledger-capacity-64mib-2283 approved 64 MiB for every authorized reader and writer."
+      ],
+      "options": [
+        {
+          "id": "record-pause-as-intentional",
+          "label": "Keep the pause and record it, so the desk says 'paused by founder'",
+          "desc": "A decision record; no automation change.",
+          "recommended": true
+        },
+        {
+          "id": "reauthorize-scheduled-writer",
+          "label": "Re-enable a scheduled shared-ledger writer with the 64 MiB bound set",
+          "desc": "Re-adds a cron to steward-full.yml; production automation."
+        },
+        {
+          "id": "defer",
+          "label": "Defer",
+          "desc": "The stale-schedule notice stays on every desk."
+        }
+      ],
+      "consequences": "Option 2 restarts unattended Class A landings and lane dispatch from CI.",
+      "deferralRisk": "Low; manual campaigns still work.",
+      "dependencies": "None.",
+      "short": "Scheduled ledger writer"
+    },
+    {
+      "id": "FD-20",
+      "group": "g-ops",
+      "badge": "Housekeeping",
+      "title": "Stale remote branches and the superseded planning PR",
+      "whyFounder": "Deleting remote branches and closing a pull request are GitHub writes outside Steward's routes.",
+      "summary": "About 46 dev/steward-* and steward/* branches remain on origin (32 already merged into main; steward/ledger and steward/evidence must be kept). Draft PR #2678 (dev/steward-integration-2026-12-12) holds only the planning commit, which this campaign's branch contains.",
+      "evidence": [
+        "Scout inventory in founder/handovers/2026-12-12-steward-full-orchestrator-handoff.md section 4.",
+        "integration/steward-ultra-2026-12-13 was created from the head of dev/steward-integration-2026-12-12."
+      ],
+      "options": [
+        {
+          "id": "close-2678-prune-merged",
+          "label": "Close #2678 as superseded and prune the 32 merged branches",
+          "desc": "Keeps unmerged branches and the two Steward refs.",
+          "recommended": true
+        },
+        {
+          "id": "close-2678-only",
+          "label": "Close #2678 only",
+          "desc": "Branches stay."
+        },
+        {
+          "id": "defer",
+          "label": "Defer",
+          "desc": "No change."
+        }
+      ],
+      "consequences": "None for the registry or the site.",
+      "deferralRisk": "None.",
+      "dependencies": "None.",
+      "short": "Stale branches, PR #2678"
+    },
+    {
+      "id": "FD-21",
+      "group": "g-ops",
+      "badge": "Drafted issues",
+      "title": "File the Steward defect reports this campaign drafted",
+      "whyFounder": "Issue creation is a GitHub write; the campaign recorded the drafts instead of filing them.",
+      "summary": "Ten defects in Steward's own tooling, each found by running it and each with a reproduction, are written up in DEBT.md section 3. None was filed.",
+      "evidence": [
+        "Attribution escalates a valid build on any unknown or partial input coverage (five builds in cycle 1); it should defer.",
+        "A census refreshed during a scan is rejected as future-dated, and a verify phase of more than about five items cannot finish inside the one-hour census limit (three deferrals in cycle 2).",
+        "The no-change verifier prompt hides a builder's legitimate stop reason, so every such stop is rejected and costs an attempt (six rejections).",
+        "workflowproof cannot attribute runs when two jobs share a display name; its byte gate rejects a correct insertion in a CRLF file (FD-12).",
+        "The workflow-timeout route leaves the ratchet baseline stale, so check_workflow_hygiene.py fails after every integrated timeout repair (found by this campaign's validation and pruned).",
+        "Routine 18: a legacy componentAdds entry naming the suite capstone can never resolve; notProven is truncated to three entries.",
+        "Detectors do not treat createContextualFragment, DOMParser.parseFromString or setHTMLUnsafe as sinks (FD-15).",
+        "Ledger growth telemetry (second half of #2420) is still missing."
+      ],
+      "options": [
+        {
+          "id": "file-all",
+          "label": "File all drafted issues with the CLI and tech-debt labels",
+          "desc": "One issue per defect.",
+          "recommended": true
+        },
+        {
+          "id": "review-first",
+          "label": "Review the drafts first",
+          "desc": "You pick which to file."
+        },
+        {
+          "id": "do-not-file",
+          "label": "Do not file",
+          "desc": "They remain in the campaign report only."
+        }
+      ],
+      "consequences": "Adds up to ten issues to the backlog; two overlap with existing issues (#2418, #2420) and would be added there as comments instead.",
+      "deferralRisk": "The next Steward campaign meets the same faults; four of them cost this one real throughput.",
+      "dependencies": "None.",
+      "short": "Drafted issues"
+    },
+    {
+      "id": "FD-24",
+      "group": "g-ops",
+      "badge": "Issue backlog · 5 small corrections",
+      "short": "Reserved small corrections",
+      "title": "Five small corrections the issue pass found but may not make",
+      "whyFounder": "Each touches text or behaviour you own: how human approval is described, which build steps may fail quietly, trust-policy schema text, and the root agent instructions.",
+      "summary": "The campaign repaired the code side of these issues where it could. What is left is wording or a design choice, specified and ready to apply once you say so.",
+      "evidence": [
+        "#2453: CONTRIBUTING.md and the gaia-curate, gaia-curate-chain and gaia-full-pipeline skills still describe an 'independently verified authorization' envelope that your Ruling 4 (2026-11-14) recorded as stale; _verifyTrustedEnvelope stays a fail-closed stub. The rewrite restates the L4 route as a recorded human topology decision.",
+        "#2498: `gaia dev docs` returns 0 when a build step raises. A blanket non-zero exit would break sync-artifacts.yml, which expects the badge step to fail on a stale snapshot; the choice is which steps are warn-only (proposed: badges, og-cards, okf-bundle, trending).",
+        "#2594 (schema half): registry/schema/meta.json and its two mirrors name a `gaia refresh-stars` command that does not exist; the file is policy-identity pinned. The CLI half is repaired on the integration branch.",
+        "Root CLAUDE.md: names `gaia dev relink`, which does not exist (#2583), and says only 'do NOT commit' for docs/api/v1/trending/, where the practical rule after merging main is 'keep main's copy' (#2500; the check script now enforces it).",
+        "founder/steward prose may still state the 8 MiB ledger default; the code default is now 64 MiB per your decision steward-ledger-capacity-64mib-2283 (#2420)."
+      ],
+      "options": [
+        {
+          "id": "authorize-all-five",
+          "label": "Authorize all five as specified, in one reviewed PR",
+          "desc": "Wording changes for #2453, CLAUDE.md and the ledger prose; the narrow exit-status rule for #2498; the schema string for #2594 with its regenerated mirrors.",
+          "recommended": true
+        },
+        {
+          "id": "wording-only",
+          "label": "Authorize the wording changes only",
+          "desc": "#2498 and the #2594 schema text stay open."
+        },
+        {
+          "id": "defer",
+          "label": "Defer",
+          "desc": "All five stay as drafted in DEBT.md."
+        }
+      ],
+      "consequences": "The #2594 schema change alters a pinned policy identity hash, so anything that cites it must be regenerated in the same change.",
+      "deferralRisk": "Low; agents keep reading instructions that name a route and a verb that do not exist.",
+      "dependencies": "None."
+    }
+  ],
+  "meta": {
+    "title": "Steward Ultra founder decisions",
+    "date": "2026-12-13",
+    "search": "Founder review page for the Gaia Steward Ultra maintenance campaign of 2026-12-13. It lists only the Class C matters the campaign deferred, as decision cards with evidence, options and a labelled agent recommendation. The founder picks one option per card, adds notes, and copies the result as JSON. A governance review packet or decision desk.",
+    "lede": "The campaign repaired Class A and Class B debt on its own authority and recorded each decision in the ledger: open Steward debt went from 263 to 165 items, and 13 backlog issues were repaired. The 25 matters below are different: policy reserves them for you. None of them has been executed.",
+    "gate": "Class C in founder/steward/POLICY.yaml, plus actions no Steward route allows: GitHub writes, workflow edits beyond timeout insertion, registry and trust changes, detector scope, visible site changes.",
+    "choiceEffect": "A choice approves only what its card states. The agent records it word for word in founder/reports/steward-ultra-2026-12-13/FOUNDER-CHOICES.md before a later session acts on it.",
+    "noChoice": "Nothing happens. The matter stays recorded as deferred Class C debt and Steward keeps reporting it.",
+    "facts": [
+      [
+        "campaign",
+        "steward-ultra-2026-12-13"
+      ],
+      [
+        "branch",
+        "integration/steward-ultra-2026-12-13"
+      ],
+      [
+        "ledger",
+        "founder/reports/steward-ultra-2026-12-13/decision-ledger.jsonl"
+      ]
+    ],
+    "footer": "The repository is the record; this page is the review surface. The recommendation on each card is the agent's and is labelled as such. Sources for every card are in the campaign decision ledger and DEBT.md on the integration branch."
+  }
+}

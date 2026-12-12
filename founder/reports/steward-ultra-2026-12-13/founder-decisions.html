@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Steward Ultra founder decisions</title>
+<meta name="claude:search" content="Founder review page for the Gaia Steward Ultra maintenance campaign of 2026-12-13. It lists only the Class C matters the campaign deferred, as decision cards with evidence, options and a labelled agent recommendation. The founder picks one option per card, adds notes, and copies the result as JSON. A governance review packet or decision desk.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<style>
+:root{
+  /* layout: sticky index rail on the left, one decision card per row on the right */
+  --bg:#f2f5f3; --surface:#ffffff; --ink:#16201c; --muted:#56645e; --line:#d3dbd7;
+  --accent:#0f5f4a; --accent-soft:#e0eee8; --flag:#7c5200; --flag-soft:#faf0d6;
+  --done:#0f5f4a; --open:#9aa6a1;
+  --font-body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-display:"Avenir Next","Segoe UI Variable Display","Helvetica Neue",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0f1412; --surface:#161d1a; --ink:#e4ebe7; --muted:#98a7a0; --line:#28332e;
+    --accent:#6fcdaa; --accent-soft:#16302a; --flag:#e2b55c; --flag-soft:#2c2513;
+    --done:#6fcdaa; --open:#55625c;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0f1412; --surface:#161d1a; --ink:#e4ebe7; --muted:#98a7a0; --line:#28332e;
+  --accent:#6fcdaa; --accent-soft:#16302a; --flag:#e2b55c; --flag-soft:#2c2513;
+  --done:#6fcdaa; --open:#55625c;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:1240px;margin:0 auto;padding:32px 20px 80px}
+header.top{display:grid;gap:14px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--font-display);font-weight:700;font-size:clamp(28px,4.2vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.lede{max-width:68ch;margin:0;font-size:17px}
+.gate{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:4px 0 0;padding:0;list-style:none}
+.gate li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14.5px}
+.gate b{display:block;font-size:12.5px;font-family:var(--font-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:2px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--font-mono);font-size:12.5px;color:var(--muted);margin:0;padding:0;list-style:none}
+.facts span{color:var(--ink);overflow-wrap:anywhere}
+.shell{display:grid;gap:28px;margin-top:26px}
+@media (min-width:1020px){.shell{grid-template-columns:270px minmax(0,1fr);align-items:start}}
+nav.rail{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+@media (min-width:1020px){nav.rail{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}}
+.progress{display:grid;gap:8px;margin-bottom:12px}
+.progress .count{font-family:var(--font-display);font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.progress .count small{font-size:13px;font-weight:500;color:var(--muted);font-family:var(--font-body)}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--done);transition:width .2s}
+.status{font-size:12.5px;color:var(--muted);min-height:2.6em}
+.rail h2{font-size:12px;font-family:var(--font-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px;font-weight:600}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;gap:1px}
+.rail a{display:grid;grid-template-columns:10px 44px minmax(0,1fr);gap:8px;align-items:baseline;padding:4px 6px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:13px;line-height:1.3}
+.rail a:hover{background:var(--accent-soft)}
+.rail a .dot{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--open);align-self:center}
+.rail a.decided .dot{background:var(--done);border-color:var(--done)}
+.rail a .id{font-family:var(--font-mono);font-size:11.5px;color:var(--muted)}
+@media (max-width:1019px){.rail ol{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}}
+main{display:grid;gap:36px;min-width:0}
+section.group{display:grid;gap:16px}
+.ghead{display:grid;gap:2px}
+.ghead h2{font-family:var(--font-display);font-size:22px;letter-spacing:-.01em;margin:0}
+.ghead p{margin:0;color:var(--muted);font-size:14.5px;max-width:70ch}
+article.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:16px;scroll-margin-top:16px}
+article.card.decided{border-color:var(--done)}
+.chead{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.cid{font-family:var(--font-mono);font-size:13px;font-weight:600;color:var(--accent)}
+.badge{font-family:var(--font-mono);font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.state{margin-left:auto;font-size:12px;font-family:var(--font-mono);color:var(--muted)}
+article.card.decided .state{color:var(--done);font-weight:600}
+.card h3{font-family:var(--font-display);font-size:20px;line-height:1.25;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.cbody{display:grid;gap:18px}
+@media (min-width:1280px){.cbody{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.read{display:grid;gap:12px;align-content:start;min-width:0}
+.read p{margin:0;max-width:66ch}
+.k{display:block;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.why{border-left:3px solid var(--accent);padding-left:12px}
+ul.ev{margin:0;padding-left:18px;display:grid;gap:5px;font-size:14.5px;color:var(--ink)}
+ul.ev li{overflow-wrap:anywhere}
+dl.trade{display:grid;gap:8px;margin:0;font-size:14.5px}
+dl.trade dt{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+dl.trade dd{margin:0}
+fieldset.opts{border:0;margin:0;padding:0;display:grid;gap:8px;align-content:start;min-width:0}
+fieldset.opts legend{padding:0;margin-bottom:6px;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+label.opt{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:var(--bg)}
+label.opt:hover{border-color:var(--accent)}
+label.opt input{margin:4px 0 0;width:16px;height:16px;accent-color:var(--accent)}
+label.opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+label.opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.olabel{font-weight:600;font-size:15px;display:block}
+.odesc{font-size:14px;color:var(--muted);display:block;margin-top:2px}
+.rec{display:inline-block;margin-top:6px;font-family:var(--font-mono);font-size:11px;letter-spacing:.03em;padding:1px 7px;border-radius:4px;background:var(--flag-soft);color:var(--flag);border:1px solid var(--flag)}
+.note{display:grid;gap:4px;margin-top:4px}
+.note label{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+textarea{font:inherit;font-size:14.5px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-height:58px;resize:vertical}
+textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-size:14px;font-weight:600;border-radius:8px;padding:7px 14px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+button.quiet{font-weight:500;color:var(--muted);padding:4px 10px;font-size:13px}
+section.export{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:12px}
+section.export h2{font-family:var(--font-display);font-size:22px;margin:0}
+section.export p{margin:0;max-width:70ch;color:var(--muted);font-size:14.5px}
+#export-json{font-family:var(--font-mono);font-size:12.5px;min-height:220px;white-space:pre;overflow:auto}
+.copied{font-size:13px;color:var(--done);min-height:1.2em}
+footer{margin-top:28px;color:var(--muted);font-size:13px;max-width:80ch}
+@media (prefers-reduced-motion: reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Gaia Steward · Class C review · 2026-12-13</div>
+  <h1>Steward Ultra founder decisions</h1>
+  <p class="lede">The campaign repaired Class A and Class B debt on its own authority and recorded each decision in the ledger: open Steward debt went from 263 to 165 items, and 13 backlog issues were repaired. The 25 matters below are different: policy reserves them for you. None of them has been executed.</p>
+  <ul class="gate">
+    <li><b>Which gate this is</b>Class C in founder/steward/POLICY.yaml, plus actions no Steward route allows: GitHub writes, workflow edits beyond timeout insertion, registry and trust changes, detector scope, visible site changes.</li>
+    <li><b>What a choice does</b>A choice approves only what its card states. The agent records it word for word in founder/reports/steward-ultra-2026-12-13/FOUNDER-CHOICES.md before a later session acts on it.</li>
+    <li><b>What happens with no choice</b>Nothing happens. The matter stays recorded as deferred Class C debt and Steward keeps reporting it.</li>
+  </ul>
+  <ul class="facts"><li>campaign <span>steward-ultra-2026-12-13</span></li><li>branch <span>integration/steward-ultra-2026-12-13</span></li><li>ledger <span>founder/reports/steward-ultra-2026-12-13/decision-ledger.jsonl</span></li></ul>
+</header>
+<div class="shell">
+<nav class="rail" aria-label="Decisions">
+  <div class="progress">
+    <div class="count"><span id="count-done">0</span> <small>of 25 decided</small></div>
+    <div class="bar"><i id="bar-fill"></i></div>
+    <div class="status" id="save-status" role="status"></div>
+  </div>
+  <h2>Security and trust</h2><ol><li><a href="#FD-01" id="nav-FD-01"><span class="dot"></span><span class="id">FD-01</span><span>Credential-shaped findings</span></a></li><li><a href="#FD-02" id="nav-FD-02"><span class="dot"></span><span class="id">FD-02</span><span>Stale trust stamps</span></a></li><li><a href="#FD-03" id="nav-FD-03"><span class="dot"></span><span class="id">FD-03</span><span>Refused calibrations</span></a></li><li><a href="#FD-22" id="nav-FD-22"><span class="dot"></span><span class="id">FD-22</span><span>Pinned auth.py and jev.py</span></a></li></ol><h2>Issues and pull requests</h2><ol><li><a href="#FD-04" id="nav-FD-04"><span class="dot"></span><span class="id">FD-04</span><span>Issue closures (routine 18)</span></a></li><li><a href="#FD-05" id="nav-FD-05"><span class="dot"></span><span class="id">FD-05</span><span>Umbrella discrepancies</span></a></li><li><a href="#FD-06" id="nav-FD-06"><span class="dot"></span><span class="id">FD-06</span><span>Release PRs #2672, #2673</span></a></li><li><a href="#FD-07" id="nav-FD-07"><span class="dot"></span><span class="id">FD-07</span><span>Report PR #2674</span></a></li><li><a href="#FD-23" id="nav-FD-23"><span class="dot"></span><span class="id">FD-23</span><span>Close 18 fixed issues</span></a></li><li><a href="#FD-25" id="nav-FD-25"><span class="dot"></span><span class="id">FD-25</span><span>Reserved open issues</span></a></li></ol><h2>CI and workflow files</h2><ol><li><a href="#FD-08" id="nav-FD-08"><span class="dot"></span><span class="id">FD-08</span><span>Upstream Watcher</span></a></li><li><a href="#FD-09" id="nav-FD-09"><span class="dot"></span><span class="id">FD-09</span><span>Evidence Health Check</span></a></li><li><a href="#FD-10" id="nav-FD-10"><span class="dot"></span><span class="id">FD-10</span><span>Arbor drift check</span></a></li><li><a href="#FD-11" id="nav-FD-11"><span class="dot"></span><span class="id">FD-11</span><span>Lock workflow timeouts</span></a></li><li><a href="#FD-12" id="nav-FD-12"><span class="dot"></span><span class="id">FD-12</span><span>Workflows the route cannot fix</span></a></li></ol><h2>Escalated lane work</h2><ol><li><a href="#FD-13" id="nav-FD-13"><span class="dot"></span><span class="id">FD-13</span><span>Escalated today</span></a></li><li><a href="#FD-14" id="nav-FD-14"><span class="dot"></span><span class="id">FD-14</span><span>November escalations</span></a></li></ol><h2>Detector scope and site safety</h2><ol><li><a href="#FD-15" id="nav-FD-15"><span class="dot"></span><span class="id">FD-15</span><span>Markup insertion approach</span></a></li><li><a href="#FD-16" id="nav-FD-16"><span class="dot"></span><span class="id">FD-16</span><span>Orphaned scripts</span></a></li><li><a href="#FD-17" id="nav-FD-17"><span class="dot"></span><span class="id">FD-17</span><span>Sample pages</span></a></li><li><a href="#FD-18" id="nav-FD-18"><span class="dot"></span><span class="id">FD-18</span><span>Phone-width overflow</span></a></li></ol><h2>Steward operations and housekeeping</h2><ol><li><a href="#FD-19" id="nav-FD-19"><span class="dot"></span><span class="id">FD-19</span><span>Scheduled ledger writer</span></a></li><li><a href="#FD-20" id="nav-FD-20"><span class="dot"></span><span class="id">FD-20</span><span>Stale branches, PR #2678</span></a></li><li><a href="#FD-21" id="nav-FD-21"><span class="dot"></span><span class="id">FD-21</span><span>Drafted issues</span></a></li><li><a href="#FD-24" id="nav-FD-24"><span class="dot"></span><span class="id">FD-24</span><span>Reserved small corrections</span></a></li></ol>
+  <h2>Hand-off</h2><ol><li><a href="#export"><span class="dot"></span><span class="id">JSON</span><span>Decision summary</span></a></li></ol>
+</nav>
+<main>
+<section class="group" id="g-trust"><div class="ghead"><h2>Security and trust</h2><p>Canonical Class C debt: credential findings, stale trust stamps, calibration proposals</p></div>
+<article class="card" id="FD-01">
+  <div class="chead"><span class="cid">FD-01</span><span class="badge">Class C · 52 debts</span><span class="state" id="state-FD-01">No choice yet</span></div>
+  <h3>Credential-shaped findings: extend the #2283 reconciliation to all 52</h3>
+  <div class="cbody">
+    <div class="read">
+      <p>52 credential_leak debts remain open. 39 are already covered by your three #2283 rulings (mirrors, test fixtures, source triage) but have no v3 disposition records; 13 newer findings were read by a scout and by this campaign&#x27;s sensors with no plausibly live secret found.</p>
+      <p class="why"><span class="k">Why this needs you</span>credential_leak is Class C in POLICY.yaml. Classifying a match as a fixture, mirror or harmless identifier (rather than rotating it) is a security ruling only you can make.</p>
+      <div><span class="k">Evidence</span><ul class="ev"><li>39 covered by #2283: 16 mirror debts (steward-security-mirrors-2283), 14 test-fixture debts (steward-security-fixtures-2283), 9 source/workflow/docs debts (steward-security-source-triage-2283).</li><li>13 uncovered: 2 skill-prose mirrors (gaia-steward-pr-maintenance SKILL.md, both trees), 2 source identifiers (prmaintenance/coordination.py, executor.py), 9 test fixtures or assertions under tests/.</li><li>founder/steward/security-dispositions/ holds no v3 disposition files; the route exists (scripts/steward_credential_disposition.py, routine credential-review.md) but only for debt classified credential_review.</li><li>Sensor state in this campaign: secret-scan 52 drift, unchanged across both observations.</li></ul></div>
+      <dl class="trade">
+        <div><dt>Consequences and trade-offs</dt><dd>Extending clears 71% of the Class C desk through a route you already approved; it writes only under founder/steward/security-dispositions/.</dd></div>
+        <div><dt>Risk of deferring</dt><dd>Low security risk (no live secret was found); the desk stays dominated by findings you have mostly already ruled on.</dd></div>
+        <div><dt>Dependencies</dt><dd>None.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <fieldset class="opts"><legend>Your choice (nothing is pre-selected)</legend><label class="opt" for="FD-01-o0"><input type="radio" name="FD-01" id="FD-01-o0" value="extend-2283-all-52"><span><span class="olabel">Extend the #2283 reconciliation to all 52 findings</span><span class="odesc">A later Steward run drafts one v3 disposition per finding and an independent verifier signs each; anything that could be live is escalated back to you instead.</span><span class="rec">Agent recommendation</span></span></label><label class="opt" for="FD-01-o1"><input type="radio" name="FD-01" id="FD-01-o1" value="reconcile-39-only"><span><span class="olabel">Reconcile only the 39 already ruled</span><span class="odesc">The 13 newer findings stay on your desk for individual sign-off.</span></span></label><label class="opt" for="FD-01-o2"><input type="radio" name="FD-01" id="FD-01-o2" value="hold-all-52"><span><span class="olabel">Hold all 52</span><span class="odesc">No disposition files are written.</span></span></label></fieldset>
+      <div class="note"><label for="note-FD-01">Note or condition (optional)</label><textarea id="note-FD-01" name="note-FD-01"></textarea></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="quiet" id="clear-FD-01">Clear choice</button></div>
+    </div>
+  </div>
+</article>
+<article class="card" id="FD-02">
+  <div class="chead"><span class="cid">FD-02</span><span class="badge">Class C · 20 debts</span><span class="state" id="state-FD-02">No choice yet</span></div>
+  <h3>Refresh 20 stale Trust Magnitude stamps</h3>
+  <div class="cbody">
+    <div class="read">
+      <p>5 stamps are recomputation-only (already covered by your Option 8A policy). 15 are held: 14 suite components whose stored 50.0 B recomputes to 49.9 C, and 1 ungraded hash-only record.</p>
+      <p class="why"><span class="k">Why this needs you</span>trust_stamp_stale is Class C. Fifteen of the stamps carry a computed grade that disagrees with the stored one, so refreshing them is a trust judgement, and all of them are registry writes.</p>
+      <div><span class="k">Evidence</span><ul class="ev"><li>Recomputation-only (5): langgenius/component-refactoring, mattpocock/diagnose, mattpocock/edit-article, mattpocock/obsidian-vault, mattpocock/ubiquitous-language.</li><li>Held (14): garrytan/investigate, leonxlnx/output-skill and 12 heygen-com/* components, 3★, stored 50.0 B against computed 49.9 C.</li><li>Held (1): heygen-com/general-video, 2★ preserved under steward-evidence-before-demotion-2201.</li><li>Precedent: steward-trust-stamp-refresh-1642 (PR #2147) and steward-trust-stamp-refresh-policy-1642.</li></ul></div>
+      <dl class="trade">
+        <div><dt>Consequences and trade-offs</dt><dd>Option 1 leaves 14 skills displaying 3★ with a stored grade of C until their levels are separately reconciled.</dd></div>
+        <div><dt>Risk of deferring</dt><dd>Stored stamps keep drifting from computed values; no public rank changes either way.</dd></div>
+        <div><dt>Dependencies</dt><dd>Needs a Verifier-authorized review/meta branch and a docs regeneration.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <fieldset class="opts"><legend>Your choice (nothing is pre-selected)</legend><label class="opt" for="FD-02-o0"><input type="radio" name="FD-02" id="FD-02-o0" value="refresh-all-20-preserve-levels"><span><span class="olabel">Refresh all 20 cached stamps in one Verifier PR, star levels untouched</span><span class="odesc">Updates cached TM, grade and input hash only, then regenerates docs.</span><span class="rec">Agent recommendation</span></span></label><label class="opt" for="FD-02-o1"><input type="radio" name="FD-02" id="FD-02-o1" value="refresh-5-recomp-only"><span><span class="olabel">Refresh only the 5 recomputation-only stamps</span><span class="odesc">Runs gaia dev calibrate-trust-magnitude --all --recomputation-only; the 15 held stamps stay open.</span></span></label><label class="opt" for="FD-02-o2"><input type="radio" name="FD-02" id="FD-02-o2" value="hold-all-20"><span><span class="olabel">Hold all 20</span><span class="odesc">No stamp is written.</span></span></label></fieldset>
+      <div class="note"><label for="note-FD-02">Note or condition (optional)</label><textarea id="note-FD-02" name="note-FD-02"></textarea></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="quiet" id="clear-FD-02">Clear choice</button></div>
+    </div>
+  </div>
+</article>
+<article class="card" id="FD-03">
+  <div class="chead"><span class="cid">FD-03</span><span class="badge">Class B, lane-ineligible · 4 debts</span><span class="state" id="state-FD-03">No choice yet</span></div>
+  <h3>Four calibration proposals the lane refuses</h3>
+  <div class="cbody">
+    <div class="read">
+      <p>emilkowalski/apple-design and emilkowalski/emil-design-eng compute to grade A but are not Origin of their bucket; pexp13/sentiment-analysis fails the star bar; jpoutrin/create-plugin would be a demotion.</p>
+      <p class="why"><span class="k">Why this needs you</span>The calibration route covers below-ceiling promotions only. Each of these is refused by a governed gate (Origin, a recorded demotion, a missing blob link, or a demotion), so moving any of them is a rank decision.</p>
+      <div><span class="k">Evidence</span><ul class="ev"><li>emilkowalski/apple-design, emilkowalski/emil-design-eng: 2★, TM about 129.7 (A); 4★ refused because pbakaus/impeccable holds Origin of design-generation. 3★ would pass the star bar.</li><li>pexp13/sentiment-analysis: 1★; refused (no links.github blob URL, status not named, prior demotion event).</li><li>jpoutrin/create-plugin: 2★ against a computed 1★; demotions stay governed (steward-rank-governance-2026-11-23).</li></ul></div>
+      <dl class="trade">
+        <div><dt>Consequences and trade-offs</dt><dd>Two public ranks rise from 2★ to 3★ if you choose option 1.</dd></div>
+        <div><dt>Risk of deferring</dt><dd>The four items stay at the top of Class B priority on every scan.</dd></div>
+        <div><dt>Dependencies</dt><dd>None.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <fieldset class="opts"><legend>Your choice (nothing is pre-selected)</legend><label class="opt" for="FD-03-o0"><input type="radio" name="FD-03" id="FD-03-o0" value="promote-emil-3star-hold-others"><span><span class="olabel">Calibrate the two emilkowalski skills to 3★; hold the other two</span><span class="odesc">Runs through a Verifier review/meta PR and gaia dev docs.</span><span class="rec">Agent recommendation</span></span></label><label class="opt" for="FD-03-o1"><input type="radio" name="FD-03" id="FD-03-o1" value="hold-all-4"><span><span class="olabel">Hold all four at their current levels</span><span class="odesc">No calibration write.</span></span></label><label class="opt" for="FD-03-o2"><input type="radio" name="FD-03" id="FD-03-o2" value="commission-dossiers"><span><span class="olabel">Commission evidence dossiers for jpoutrin and pexp13 first</span><span class="odesc">All four wait for the dossiers.</span></span></label></fieldset>
+      <div class="note"><label for="note-FD-03">Note or condition (optional)</label><textarea id="note-FD-03" name="note-FD-03"></textarea></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="quiet" id="clear-FD-03">Clear choice</button></div>
+    </div>
+  </div>
+</article>
+<article class="card" id="FD-22">
+  <div class="chead"><span class="cid">FD-22</span><span class="badge">Security dispositions · 2 files</span><span class="state" id="state-FD-22">No choice yet</span></div>
+  <h3>Re-review auth.py and jev.py so their exception handling can be narrowed</h3>
+  <div class="cbody">
+    <div class="read">
+      <p>The campaign narrowed broad `except Exception` handlers across the CLI. Two of those repairs touched src/gaia_cli/auth.py and src/gaia_cli/jev.py (and their tests), which broke the reviewed-source-byte check. The campaign restored all four files byte-for-byte, so the two swallowed-exception findings are open again.</p>
+      <p class="why"><span class="k">Why this needs you</span>Both files are byte-pinned by your #2283 security dispositions (docs/agents/security/2283-dispositions.json). Any edit requires your re-review of the classification; the campaign may not update the pinned hashes.</p>
+      <div><span class="k">Evidence</span><ul class="ev"><li>scripts/check_security_dispositions.py failed with &#x27;changed ...; classification requires re-review&#x27; on the merged head; it passes again after the restore (39 rows).</li><li>The narrowed versions exist in the campaign history (units swallow-src-c3 and swallow-src-c4) and were independently verified before the pin conflict was found: _try_keyring and TokenStore.clear in auth.py; cache read/write and budget-ledger paths in jev.py, where a failed budget-ledger update after a successful call would log a warning.</li><li>Decision ledger SU-038 and SU-039.</li></ul></div>
+      <dl class="trade">
+        <div><dt>Consequences and trade-offs</dt><dd>Re-landing changes credential-store and paid-call code paths that you reviewed for #2283, which is why it is yours to approve.</dd></div>
+        <div><dt>Risk of deferring</dt><dd>Low. Behaviour is exactly what you reviewed; two hygiene findings remain.</dd></div>
+        <div><dt>Dependencies</dt><dd>None.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <fieldset class="opts"><legend>Your choice (nothing is pre-selected)</legend><label class="opt" for="FD-22-o0"><input type="radio" name="FD-22" id="FD-22-o0" value="re-review-and-reland"><span><span class="olabel">Re-review the two narrowed files and authorize re-landing them with updated pins</span><span class="odesc">A later run re-applies the verified hunks and updates the four reviewedSourceSha256 values in one change for your review.</span><span class="rec">Agent recommendation</span></span></label><label class="opt" for="FD-22-o1"><input type="radio" name="FD-22" id="FD-22-o1" value="keep-pinned"><span><span class="olabel">Keep the reviewed bytes as they are</span><span class="odesc">The two swallowed-exception findings stay open as accepted debt.</span></span></label><label class="opt" for="FD-22-o2"><input type="radio" name="FD-22" id="FD-22-o2" value="exempt-pinned-files"><span><span class="olabel">Record that pinned files are out of scope for the swallowed-exception detector</span><span class="odesc">A detector-scope decision; the findings stop appearing.</span></span></label></fieldset>
+      <div class="note"><label for="note-FD-22">Note or condition (optional)</label><textarea id="note-FD-22" name="note-FD-22"></textarea></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="quiet" id="clear-FD-22">Clear choice</button></div>
+    </div>
+  </div>
+</article></section><section class="group" id="g-forge"><div class="ghead"><h2>Issues and pull requests</h2><p>Routine 18 closures, closed-umbrella discrepancies, release and report pull requests</p></div>
+<article class="card" id="FD-04">
+  <div class="chead"><span class="cid">FD-04</span><span class="badge">Class A, writes disabled · 46 issues</span><span class="state" id="state-FD-04">No choice yet</span></div>
+  <h3>Routine 18 issue closures: run pilot-b, then decide the rollout</h3>
+  <div class="cbody">
+    <div class="read">
+      <p>46 open child intake issues are proven curated under rule A1 (42 garrytan/gbrain, 4 addyosmani/agent-skills). Three of them (#1926, #1929, #1930) are already approved as pilot-b and have never been executed.</p>
+      <p class="why"><span class="k">Why this needs you</span>Issue-closure authority is ratified but not rolled out: issueHygiene.writesEnabled is false, and the skill states a pilot runs only after your separate operational authorization. This campaign closed nothing.</p>
+      <div><span class="k">Evidence</span><ul class="ev"><li>Both observations report: ready (writes disabled): 46 proven closures; 0 closures emitted.</li><li>Pilot record: founder/steward/decisions/steward-issue-hygiene-pilot-b-2026-11-23.json, decided and approved; its text says executing the pilot is a separate Steward run.</li><li>Skill gaia-steward-issue-hygiene, Pilot procedure: &#x27;NOT current authorization&#x27;.</li></ul></div>
+      <dl class="trade">
+        <div><dt>Consequences and trade-offs</dt><dd>Each closure posts a marked comment and closes one public issue; a reopened issue is never closed again.</dd></div>
+        <div><dt>Risk of deferring</dt><dd>The issue backlog keeps 46 already-curated intakes open.</dd></div>
+        <div><dt>Dependencies</dt><dd>A fresh census at run time; GH_TOKEN; the pilot record must be byte-identical on main.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <fieldset class="opts"><legend>Your choice (nothing is pre-selected)</legend><label class="opt" for="FD-04-o0"><input type="radio" name="FD-04" id="FD-04-o0" value="pilot-b-then-n10"><span><span class="olabel">Run pilot-b (3 issues), then authorize an exact-ID pilot of 10</span><span class="odesc">Staged burn-down through the canonical executor with exact-ID pinning.</span><span class="rec">Agent recommendation</span></span></label><label class="opt" for="FD-04-o1"><input type="radio" name="FD-04" id="FD-04-o1" value="pilot-b-only"><span><span class="olabel">Run pilot-b only</span><span class="odesc">Tests the live closure path on the three approved issues; the other 43 wait.</span></span></label><label class="opt" for="FD-04-o2"><input type="radio" name="FD-04" id="FD-04-o2" value="enable-writes-global-cap10"><span><span class="olabel">Set writesEnabled true (10 closures per run)</span><span class="odesc">Rolling closure of all proven A1 issues.</span></span></label><label class="opt" for="FD-04-o3"><input type="radio" name="FD-04" id="FD-04-o3" value="keep-writes-disabled"><span><span class="olabel">Keep writes disabled</span><span class="odesc">All 46 stay open.</span></span></label></fieldset>
+      <div class="note"><label for="note-FD-04">Note or condition (optional)</label><textarea id="note-FD-04" name="note-FD-04"></textarea></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="quiet" id="clear-FD-04">Clear choice</button></div>
+    </div>
+  </div>
+</article>
+<article class="card" id="FD-05">
+  <div class="chead"><span class="cid">FD-05</span><span class="badge">Class C · 1 debt, 3 proposals</span><span class="state" id="state-FD-05">No choice yet</span></div>
+  <h3>Closed-umbrella discrepancies and the three issue-suite proposals</h3>
+  <div class="cbody">
+    <div class="read">
+      <p>Two closed umbrellas contradict the registry (#1796 ruvnet/agentdb, #1823 heygen-com/hyperframes with open child #1996). This campaign&#x27;s lane produced three written disposition proposals; each ends in a question for you.</p>
+      <p class="why"><span class="k">Why this needs you</span>A closed umbrella is a completed epic that Steward never reopens. Reconciling its leftovers, accepting or rejecting a candidate, and closing an umbrella as superseded are curation rulings.</p>
+      <div><span class="k">Evidence</span><ul class="ev"><li>#1796: umbrella closed at v3.41.2; registry/named/ruvnet/agentdb.md still records v3.10.0.</li><li>#1996 (hyperframes-studio): proposal marks it needs-founder: no registry record, orphan child of closed #1823, unpinned evidence URL; likely renamed or removed upstream.</li><li>#2227 (heygen-com/hyperframes v0.8.216): add and 12 removals are already reflected in the registry; the registry is at v0.8.225, so the open question is whether to close #2227 as superseded.</li><li>#2020 (obra/superpowers v7.0.1): #2022 and #2024 accept-candidate, #2023 alias of obra/superpowers, #2021 reject-candidate (previously omitted by maintainer ruling); batch question: does a component&#x27;s suiteRef count as suite membership, or must the capstone&#x27;s suiteComponents list gain them?</li><li>Proposal files (if integrated): docs/agents/issue-hygiene/unbatched-heygen-com-hyperframes-2026-12-12.md, heygen-com-hyperframes-2227.md, obra-superpowers-umbrella-2020.md.</li></ul></div>
+      <dl class="trade">
+        <div><dt>Consequences and trade-offs</dt><dd>Option 1 commits curation effort; option 2 writes one decision record.</dd></div>
+        <div><dt>Risk of deferring</dt><dd>The discrepancy debt and the suite-review debts re-appear on every observation.</dd></div>
+        <div><dt>Dependencies</dt><dd>Related to FD-04 only through the shared census.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <fieldset class="opts"><legend>Your choice (nothing is pre-selected)</legend><label class="opt" for="FD-05-o0"><input type="radio" name="FD-05" id="FD-05-o0" value="reconcile-missed-work"><span><span class="olabel">Reconcile: sync ruvnet/agentdb, triage #1996, and rule on the proposals as written</span><span class="odesc">Preserves both umbrella closures; follow-up curation happens on a review/meta branch.</span><span class="rec">Agent recommendation</span></span></label><label class="opt" for="FD-05-o1"><input type="radio" name="FD-05" id="FD-05-o1" value="record-intentional-disposition"><span><span class="olabel">Record the leftovers as intentional</span><span class="odesc">A decision record marks v3.41.2 and hyperframes-studio out of scope so Steward stops flagging them.</span></span></label><label class="opt" for="FD-05-o2"><input type="radio" name="FD-05" id="FD-05-o2" value="defer"><span><span class="olabel">Defer</span><span class="odesc">The discrepancy and the three proposals stay open.</span></span></label></fieldset>
+      <div class="note"><label for="note-FD-05">Note or condition (optional)</label><textarea id="note-FD-05" name="note-FD-05"></textarea></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="quiet" id="clear-FD-05">Clear choice</button></div>
+    </div>
+  </div>
+</article>
+<article class="card" id="FD-06">
+  <div class="chead"><span class="cid">FD-06</span><span class="badge">Routine 19 · 2 pull requests</span><span class="state" id="state-FD-06">No choice yet</span></div>
+  <h3>Release pull requests #2672 (v10.0.2) and #2673 (v10.1.0)</h3>
+  <div class="cbody">
+    <div class="read">
+      <p>Both were opened by the sync-artifacts workflow. #2672 is current with main; #2673 is on an older base and conflicting.</p>
+      <p class="why"><span class="k">Why this needs you</span>No registered producer owns release pull requests, and which version ships is a release decision. Steward has no opinion on the substantive choice.</p>
+      <div><span class="k">Evidence</span><ul class="ev"><li>Sensor: routine_pr_provenance_unknown for both (an automation account opened the PR but no registered producer owns it).</li><li>founder/steward/pr-producers.json registers only weekly-content-engine, content-engine-replacement and scheduled-docs-routine.</li></ul></div>
+      <dl class="trade">
+        <div><dt>Consequences and trade-offs</dt><dd>The procedural recommendation is separate from the substantive one: Steward recommends only that it keeps its hands off.</dd></div>
+        <div><dt>Risk of deferring</dt><dd>Two provenance-unknown debts stay at high priority; the version manifests stay at 10.0.1.</dd></div>
+        <div><dt>Dependencies</dt><dd>None.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <fieldset class="opts"><legend>Your choice (nothing is pre-selected)</legend><label class="opt" for="FD-06-o0"><input type="radio" name="FD-06" id="FD-06-o0" value="retain-hold"><span><span class="olabel">Retain the hold (procedural default)</span><span class="odesc">Steward takes no action on either PR.</span><span class="rec">Agent recommendation</span></span></label><label class="opt" for="FD-06-o1"><input type="radio" name="FD-06" id="FD-06-o1" value="close-2673-ship-2672-manual"><span><span class="olabel">Close #2673 and ship #2672 yourself</span><span class="odesc">Keeps release PRs human-governed.</span></span></label><label class="opt" for="FD-06-o2"><input type="radio" name="FD-06" id="FD-06-o2" value="close-2672-regen-10-1-0"><span><span class="olabel">Close #2672 and regenerate v10.1.0 on current main</span><span class="odesc">Preserves the minor-version intent.</span></span></label><label class="opt" for="FD-06-o3"><input type="radio" name="FD-06" id="FD-06-o3" value="register-sync-artifacts-producer"><span><span class="olabel">Register a release producer in pr-producers.json</span><span class="odesc">Brings future release PRs under routine 19 with a required human approval; needs a new validator.</span></span></label></fieldset>
+      <div class="note"><label for="note-FD-06">Note or condition (optional)</label><textarea id="note-FD-06" name="note-FD-06"></textarea></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="quiet" id="clear-FD-06">Clear choice</button></div>
+    </div>
+  </div>
+</article>
+<article class="card" id="FD-07">
+  <div class="chead"><span class="cid">FD-07</span><span class="badge">Routine 19 · 1 pull request, 1 ref</span><span class="state" id="state-FD-07">No choice yet</span></div>
+  <h3>Weekly report PR #2674 and the routine-19 coordination ref</h3>
+  <div class="cbody">
+    <div class="read">
+      <p>#2674 failed two gates. One was a defect in Steward&#x27;s own proof harness, repaired in this campaign (unit prm-proof-atlas). The other, base currency, is by design fixed only by a tracked replacement PR. Merge and close execution refuse because refs/heads/steward/pr-write-coordination-v1 does not exist.</p>
+      <p class="why"><span class="k">Why this needs you</span>A replacement PR is a new public pull request against main, and merge or close execution needs a coordination ref that only you may provision. Neither was done.</p>
+      <div><span class="k">Evidence</span><ul class="ev"><li>Investigator reproduced the index-rebuild failure on both bases and showed that with the fix `steward_pr.py reconcile --number 2674` builds branch docs/steward-pr-2674-2026-50 with all four content proofs passing.</li><li>git ls-remote: no steward/pr-write-coordination-v1; POLICY.yaml prMaintenance has no writeCoordination binding; gate-merge, gate-close and execute refuse.</li><li>The next scheduled content-engine run will open the following week&#x27;s report PR regardless.</li></ul></div>
+      <dl class="trade">
+        <div><dt>Consequences and trade-offs</dt><dd>Provisioning the ref is what turns routine 19 from observe-only into an actor on main.</dd></div>
+        <div><dt>Risk of deferring</dt><dd>Low: the weekly report for 2026-50 stays unmerged.</dd></div>
+        <div><dt>Dependencies</dt><dd>Option 2 depends on the integration PR merging first (it carries the proof fix).</dd></div>
+      </dl>
+    </div>
+    <div>
+      <fieldset class="opts"><legend>Your choice (nothing is pre-selected)</legend><label class="opt" for="FD-07-o0"><input type="radio" name="FD-07" id="FD-07-o0" value="let-next-weekly-supersede"><span><span class="olabel">Do nothing for #2674; let next week&#x27;s report supersede it</span><span class="odesc">No new PR; you close #2674 by hand when the next one lands.</span><span class="rec">Agent recommendation</span></span></label><label class="opt" for="FD-07-o1"><input type="radio" name="FD-07" id="FD-07-o1" value="authorize-replacement-pr"><span><span class="olabel">Authorize Steward to open the replacement PR for #2674</span><span class="odesc">Runs reconcile after the proof fix reaches main; you still merge the replacement and close #2674.</span></span></label><label class="opt" for="FD-07-o2"><input type="radio" name="FD-07" id="FD-07-o2" value="provision-coordination-ref"><span><span class="olabel">Provision the coordination ref so routine 19 can merge and close</span><span class="odesc">Activates the ratified merge route for registered producers; a production automation step.</span></span></label></fieldset>
+      <div class="note"><label for="note-FD-07">Note or condition (optional)</label><textarea id="note-FD-07" name="note-FD-07"></textarea></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="quiet" id="clear-FD-07">Clear choice</button></div>
+    </div>
+  </div>
+</article>
+<article class="card" id="FD-23">
+  <div class="chead"><span class="cid">FD-23</span><span class="badge">Issue backlog · 18 fixed, 10 repaired here</span><span class="state" id="state-FD-23">No choice yet</span></div>
+  <h3>Eighteen open issues are already fixed on main; ten more are repaired on the integration branch</h3>
+  <div class="cbody">
+    <div class="read">
+      <p>The campaign checked all 68 open issues labelled tech-debt or bug against the integration branch. For 18 the defect is already gone on main, each with a reproducible proof upheld by a second agent that tried to refute it. Ten more are fully repaired by verified units on the integration branch and can close when its pull request merges. Three are repaired in part and stay open.</p>
+      <p class="why"><span class="k">Why this needs you</span>Closing an issue is a GitHub write. Routine 18 covers only intake closures (and its writes are disabled), so no Steward route may close these.</p>
+      <div><span class="k">Evidence</span><ul class="ev"><li>Already fixed on main, with proof: #1202, #1231, #1642, #2050, #2052, #2055, #2088, #2138, #2152, #2262, #2431, #2480, #2485, #2503, #2520, #2550, #2591, #2592.</li><li>Repaired on the integration branch (close on merge): #1482, #2499, #2500 (CLAUDE.md wording aside), #2508, #2510, #2583 (CLAUDE.md wording aside), #2608, #2618, #2625, #2635.</li><li>Repaired in part, stay open: #1230 (dead type reads remain in scripts/generateProjections.py), #2420 (ledger telemetry), #2594 (schema text).</li><li>Already-fixed claims that were refuted and stay open: #2263, #2405, #2495, #2512.</li><li>Per-issue status, proof command and skeptic verdict: founder/reports/steward-ultra-2026-12-13/ISSUE-RECONCILIATION.md. Decision ledger SU-042, SU-047 and SU-050.</li></ul></div>
+      <dl class="trade">
+        <div><dt>Consequences and trade-offs</dt><dd>The tech-debt and bug backlog drops from 68 to 40 open issues once both sets are closed. A closed issue can be reopened.</dd></div>
+        <div><dt>Risk of deferring</dt><dd>The backlog overstates real debt by about a quarter.</dd></div>
+        <div><dt>Dependencies</dt><dd>The second set depends on the integration pull request merging.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <fieldset class="opts"><legend>Your choice (nothing is pre-selected)</legend><label class="opt" for="FD-23-o0"><input type="radio" name="FD-23" id="FD-23-o0" value="close-18-now-10-on-merge"><span><span class="olabel">Authorize closing the 18 now and the 10 when the integration PR merges, each with a proof comment</span><span class="odesc">A later session posts the recorded proof and closes each issue as completed.</span><span class="rec">Agent recommendation</span></span></label><label class="opt" for="FD-23-o1"><input type="radio" name="FD-23" id="FD-23-o1" value="review-list-first"><span><span class="olabel">Review the list first</span><span class="odesc">You strike any you want kept open; the rest are closed.</span></span></label><label class="opt" for="FD-23-o2"><input type="radio" name="FD-23" id="FD-23-o2" value="leave-open"><span><span class="olabel">Leave them open</span><span class="odesc">No GitHub write.</span></span></label></fieldset>
+      <div class="note"><label for="note-FD-23">Note or condition (optional)</label><textarea id="note-FD-23" name="note-FD-23"></textarea></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="quiet" id="clear-FD-23">Clear choice</button></div>
+    </div>
+  </div>
+</article>
+<article class="card" id="FD-25">
+  <div class="chead"><span class="cid">FD-25</span><span class="badge">Issue backlog · 8 issues</span><span class="state" id="state-FD-25">No choice yet</span></div>
+  <h3>Eight open issues that still reproduce and are reserved to you</h3>
+  <div class="cbody">
+    <div class="read">
+      <p>These were confirmed still open during the issue pass and are not covered by another card. They are listed so the desk shows them once, with the reason each is yours.</p>
+      <p class="why"><span class="k">Why this needs you</span>Each needs a workflow edit, a registry or schema mutation, a history rewrite, a secret rotation or a scoring decision. None is a Class B repair.</p>
+      <div><span class="k">Evidence</span><ul class="ev"><li>Workflow or release pipeline: #2338 (Steward workflows upload hidden .gaia paths that upload-artifact skips), #2496 (sync-artifacts RELEASE_PAT fails validation; secret rotation), #2497 (release bump classifier reads only main&#x27;s HEAD commit), #2501 (release commits contradict the Class S rules).</li><li>Registry, schema or scoring: #1445 (22 skills whose links.github is not a skill directory), #2593 (update-named --installable false deletes all links; needs a provenance field), #2636 (garrytan/gbrain carries a template stub body), #2549 (website TM_CONFIG lacks two evidence types; engine and site disagree).</li><li>Also reserved but destructive: #1060 (prune history; force-push to main).</li></ul></div>
+      <dl class="trade">
+        <div><dt>Consequences and trade-offs</dt><dd>A follow-up campaign would edit release and Steward workflows under your stated envelope.</dd></div>
+        <div><dt>Risk of deferring</dt><dd>Medium for #2338 and #2496: Steward run artifacts are silently missing from CI uploads, and the release fallback fails quietly.</dd></div>
+        <div><dt>Dependencies</dt><dd>#2504 and #2505 are FD-09 and FD-10; #2265 is FD-18.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <fieldset class="opts"><legend>Your choice (nothing is pre-selected)</legend><label class="opt" for="FD-25-o0"><input type="radio" name="FD-25" id="FD-25-o0" value="authorize-workflow-set"><span><span class="olabel">Authorize one follow-up campaign for the four workflow and release issues, with explicit workflow-edit authority</span><span class="odesc">#2338, #2496 (loud fallback only), #2497 and #2501 as one reviewed PR; the registry and scoring issues stay with normal curation.</span><span class="rec">Agent recommendation</span></span></label><label class="opt" for="FD-25-o1"><input type="radio" name="FD-25" id="FD-25-o1" value="handle-individually"><span><span class="olabel">Handle each yourself as it comes up</span><span class="odesc">No delegation.</span></span></label><label class="opt" for="FD-25-o2"><input type="radio" name="FD-25" id="FD-25-o2" value="defer"><span><span class="olabel">Defer</span><span class="odesc">They stay open as they are.</span></span></label></fieldset>
+      <div class="note"><label for="note-FD-25">Note or condition (optional)</label><textarea id="note-FD-25" name="note-FD-25"></textarea></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="quiet" id="clear-FD-25">Clear choice</button></div>
+    </div>
+  </div>
+</article></section><section class="group" id="g-ci"><div class="ghead"><h2>CI and workflow files</h2><p>Failing scheduled workflows and workflow edits outside the timeout-insertion route</p></div>
+<article class="card" id="FD-08">
+  <div class="chead"><span class="cid">FD-08</span><span class="badge">ci_failure · failing daily</span><span class="state" id="state-FD-08">No choice yet</span></div>
+  <h3>Upstream Watcher: enable the repository-envelope path</h3>
+  <div class="cbody">
+    <div class="read">
+      <p>The daily Upstream Watcher has failed since 2026-11-24 with exit 3. It is not a code defect: with STEWARD_ISSUE_HYGIENE_V2 unset the schedule uses the legacy per-suite fanout, which deliberately stops when two named suites share one upstream repository (garrytan/garrytan and garrytan/gstack; ruvnet/ruflo would be next).</p>
+      <p class="why"><span class="k">Why this needs you</span>The fix is a repository variable write that switches a scheduled workflow into a mode that creates and updates issues. That is activating production automation.</p>
+      <div><span class="k">Evidence</span><ul class="ev"><li>Run 48895039293 log: &#x27;Unknown evidence, legacy fanout stopped: same-run umbrella identity conflicts for garrytan/gstack (garrytan/garrytan vs garrytan/gstack); no writes made&#x27;; every V2 variable empty.</li><li>The guard is intentional and pinned by tests (test_scheduled_repo_envelope_2512.py); with V2 on, the schedule groups suites per repository and holds garrytan/gstack and ruvnet/ruflo behind their legacy umbrellas with a warning and exit 0.</li><li>Your ruling steward-upstream-batch-activation-2283 (2026-11-08) approved enabling the variable &#x27;in the documented safe sequence&#x27;; it was never set.</li></ul></div>
+      <dl class="trade">
+        <div><dt>Consequences and trade-offs</dt><dd>With V2 on, the daily run begins writing one umbrella per upstream repository for healthy repositories.</dd></div>
+        <div><dt>Risk of deferring</dt><dd>Upstream version tracking stays dark; the workflow accounts for most failing runs on main.</dd></div>
+        <div><dt>Dependencies</dt><dd>None.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <fieldset class="opts"><legend>Your choice (nothing is pre-selected)</legend><label class="opt" for="FD-08-o0"><input type="radio" name="FD-08" id="FD-08-o0" value="set-v2-true"><span><span class="olabel">Set STEWARD_ISSUE_HYGIENE_V2=true (staging variable left off)</span><span class="odesc">Verify with a manual dry-run dispatch first; the next 06:00 UTC run should exit 0 and annotate held repositories.</span><span class="rec">Agent recommendation</span></span></label><label class="opt" for="FD-08-o1"><input type="radio" name="FD-08" id="FD-08-o1" value="keep-red"><span><span class="olabel">Leave it red</span><span class="odesc">No upstream issues are written by the schedule while it fails.</span></span></label><label class="opt" for="FD-08-o2"><input type="radio" name="FD-08" id="FD-08-o2" value="watch-off-siblings"><span><span class="olabel">Turn watchUpstream off for shared-source siblings instead</span><span class="odesc">A registry mutation that still leaves ruvnet/ruflo conflicting; not recommended.</span></span></label></fieldset>
+      <div class="note"><label for="note-FD-08">Note or condition (optional)</label><textarea id="note-FD-08" name="note-FD-08"></textarea></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="quiet" id="clear-FD-08">Clear choice</button></div>
+    </div>
+  </div>
+</article>
+<article class="card" id="FD-09">
+  <div class="chead"><span class="cid">FD-09</span><span class="badge">ci_failure · failing weekly</span><span class="state" id="state-FD-09">No choice yet</span></div>
+  <h3>Evidence Health Check: the missing &#x27;automated&#x27; label</h3>
+  <div class="cbody">
+    <div class="read">
+      <p>The check itself succeeds; its last step fails because it files an issue with a label that does not exist. Tracked in open issue #2504 (30 of 30 retained runs failed).</p>
+      <p class="why"><span class="k">Why this needs you</span>Either remedy is outside Class B: a workflow edit that is not a timeout insertion, or a GitHub label write.</p>
+      <div><span class="k">Evidence</span><ul class="ev"><li>Run 47886280931: gh issue create --label &quot;evidence,automated&quot; exits 1: could not add label: &#x27;automated&#x27; not found.</li><li>This campaign&#x27;s lane added timeout-minutes: 30 to the same workflow (pending integration); that does not touch this failure.</li></ul></div>
+      <dl class="trade">
+        <div><dt>Consequences and trade-offs</dt><dd>Either option makes the weekly run green and lets it report dead evidence links again.</dd></div>
+        <div><dt>Risk of deferring</dt><dd>Evidence-link rot goes unreported.</dd></div>
+        <div><dt>Dependencies</dt><dd>None.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <fieldset class="opts"><legend>Your choice (nothing is pre-selected)</legend><label class="opt" for="FD-09-o0"><input type="radio" name="FD-09" id="FD-09-o0" value="edit-workflow-label"><span><span class="olabel">Edit the workflow to use the existing &#x27;evidence&#x27; label only</span><span class="odesc">Smaller and more durable; optionally coalesce into one tracking issue as #2504 suggests.</span><span class="rec">Agent recommendation</span></span></label><label class="opt" for="FD-09-o1"><input type="radio" name="FD-09" id="FD-09-o1" value="create-label"><span><span class="olabel">Create the &#x27;automated&#x27; label</span><span class="odesc">Zero code change; the workflow then files a new dated issue each week.</span></span></label><label class="opt" for="FD-09-o2"><input type="radio" name="FD-09" id="FD-09-o2" value="defer"><span><span class="olabel">Defer</span><span class="odesc">The workflow keeps failing weekly.</span></span></label></fieldset>
+      <div class="note"><label for="note-FD-09">Note or condition (optional)</label><textarea id="note-FD-09" name="note-FD-09"></textarea></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="quiet" id="clear-FD-09">Clear choice</button></div>
+    </div>
+  </div>
+</article>
+<article class="card" id="FD-10">
+  <div class="chead"><span class="cid">FD-10</span><span class="badge">ci_failure · failing weekly</span><span class="state" id="state-FD-10">No choice yet</span></div>
+  <h3>Arbor Upstream Drift Check: record the drift or relink</h3>
+  <div class="cbody">
+    <div class="read">
+      <p>The job is a read-only report that fails on any drift. Upstream instruction bytes behind mutable links really changed: 23 of 42 pinned subjects drifted when re-run today (18 in the failing run), and 2 are unavailable (HTTP 404: garrytan/cso, huggingface/huggingface-llm-trainer).</p>
+      <p class="why"><span class="k">Why this needs you</span>Recording drift makes the affected baseline knowledge permanently inapplicable until re-declared. That is a product and trust judgement, and a registry/arbor mutation.</p>
+      <div><span class="k">Evidence</span><ul class="ev"><li>Run 47850525356 and an investigator re-run of gaia dev arbor upstream-check on 2026-12-12.</li><li>Remedy path: gaia dev arbor upstream-check --record on a review/meta branch, then gaia dev docs, committing registry/arbor and docs/graph/arbor.</li></ul></div>
+      <dl class="trade">
+        <div><dt>Consequences and trade-offs</dt><dd>Recorded subjects lose their applicable baseline until re-declared.</dd></div>
+        <div><dt>Risk of deferring</dt><dd>Drift keeps growing (18 to 23 in under four weeks).</dd></div>
+        <div><dt>Dependencies</dt><dd>None.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <fieldset class="opts"><legend>Your choice (nothing is pre-selected)</legend><label class="opt" for="FD-10-o0"><input type="radio" name="FD-10" id="FD-10-o0" value="record-on-review-branch"><span><span class="olabel">Record the current drift on a review/meta branch</span><span class="odesc">The 2 unavailable subjects get a separate relink or freeze decision.</span><span class="rec">Agent recommendation</span></span></label><label class="opt" for="FD-10-o1"><input type="radio" name="FD-10" id="FD-10-o1" value="relink-or-freeze-selectively"><span><span class="olabel">Relink or freeze selected sets first (for example obra and garrytan)</span><span class="odesc">More curation work; keeps more knowledge applicable.</span></span></label><label class="opt" for="FD-10-o2"><input type="radio" name="FD-10" id="FD-10-o2" value="defer"><span><span class="olabel">Defer</span><span class="odesc">The weekly check keeps failing.</span></span></label></fieldset>
+      <div class="note"><label for="note-FD-10">Note or condition (optional)</label><textarea id="note-FD-10" name="note-FD-10"></textarea></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="quiet" id="clear-FD-10">Clear choice</button></div>
+    </div>
+  </div>
+</article>
+<article class="card" id="FD-11">
+  <div class="chead"><span class="cid">FD-11</span><span class="badge">workflow_hygiene · 8 debts</span><span class="state" id="state-FD-11">No choice yet</span></div>
+  <h3>Timeouts for the eight gh-aw compiled lock workflows</h3>
+  <div class="cbody">
+    <div class="read">
+      <p>steward-{build,verify}-{claude,codex,copilot,pi}.lock.yml have jobs without timeout-minutes.</p>
+      <p class="why"><span class="k">Why this needs you</span>Lock files are compiled output; the repair is the .md source plus a founder-gated recompile (FOUNDER_LOCK_2283 C4). The sensor marks them lane-ineligible.</p>
+      <div><span class="k">Evidence</span><ul class="ev"><li>Sensor ci-workflow: 8 lock-file debts, laneEligible false, on both observations.</li><li>Routine workflow-timeout.md forbids writing *.lock.yml.</li></ul></div>
+      <dl class="trade">
+        <div><dt>Consequences and trade-offs</dt><dd>A recompile touches generated workflow files that run agents.</dd></div>
+        <div><dt>Risk of deferring</dt><dd>Low; these workflows are currently paused or rarely run.</dd></div>
+        <div><dt>Dependencies</dt><dd>None.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <fieldset class="opts"><legend>Your choice (nothing is pre-selected)</legend><label class="opt" for="FD-11-o0"><input type="radio" name="FD-11" id="FD-11-o0" value="recompile-with-timeouts"><span><span class="olabel">Authorize timeouts in the eight .md sources and one gated recompile PR</span><span class="odesc">Clears all eight.</span><span class="rec">Agent recommendation</span></span></label><label class="opt" for="FD-11-o1"><input type="radio" name="FD-11" id="FD-11-o1" value="exclude-locks-from-sensor"><span><span class="olabel">Exclude *.lock.yml from the sensor instead</span><span class="odesc">A detector-scope change; the jobs stay unbounded.</span></span></label><label class="opt" for="FD-11-o2"><input type="radio" name="FD-11" id="FD-11-o2" value="defer"><span><span class="olabel">Defer</span><span class="odesc">Eight permanent findings remain.</span></span></label></fieldset>
+      <div class="note"><label for="note-FD-11">Note or condition (optional)</label><textarea id="note-FD-11" name="note-FD-11"></textarea></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="quiet" id="clear-FD-11">Clear choice</button></div>
+    </div>
+  </div>
+</article>
+<article class="card" id="FD-12">
+  <div class="chead"><span class="cid">FD-12</span><span class="badge">workflow_hygiene · 4 debts, attempts exhausted</span><span class="state" id="state-FD-12">No choice yet</span></div>
+  <h3>Four workflows the timeout route cannot repair</h3>
+  <div class="cbody">
+    <div class="read">
+      <p>upstream-approve.yml, upstream-reject.yml and upstream-close-children.yml each have a job and its legacy twin with the same name:, so run history cannot be attributed and no timeout value can be derived. verify-evidence.yml is the only workflow stored with CRLF line endings; a correct timeout-minutes: 30 insertion was built twice and rejected twice because the byte gate accepts only an LF-terminated line.</p>
+      <p class="why"><span class="k">Why this needs you</span>The timeout route may only insert lines. Making job names distinct or normalising a file&#x27;s line endings edits existing workflow lines, which no Class B route allows, and all four items have now used both of their attempts.</p>
+      <div><span class="k">Evidence</span><ul class="ev"><li>workflowproof fetch: refused: job &#x27;approve&#x27; shares display name(s) [&#x27;Process upstream:approved label&#x27;] with job &#x27;legacy-approve&#x27;; rows cannot be attributed (same shape for reject and close-children). Builders stopped without a change on both attempts; six independent verifiers rejected the no-change claims because the missing timeouts are real.</li><li>verify-evidence.yml: git ls-files --eol shows i/crlf (48 other workflows are i/lf). Mechanical reject, both attempts: inserted line &#x27;timeout-minutes: 30&#x27; is not exactly an unquoted, uncommented entry. The derived value is 30 (31 completed runs, all failed, longest 149 s; no-history default).</li><li>Decision ledger SU-026, SU-045, SU-048.</li></ul></div>
+      <dl class="trade">
+        <div><dt>Consequences and trade-offs</dt><dd>Renaming changes how these jobs appear in the Actions UI and in required-check names, if any reference them. Converting line endings rewrites every line of verify-evidence.yml in one commit.</dd></div>
+        <div><dt>Risk of deferring</dt><dd>Low; a hung job in these workflows would run to the platform default limit.</dd></div>
+        <div><dt>Dependencies</dt><dd>FD-09 concerns the same verify-evidence.yml file.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <fieldset class="opts"><legend>Your choice (nothing is pre-selected)</legend><label class="opt" for="FD-12-o0"><input type="radio" name="FD-12" id="FD-12-o0" value="allow-rename-and-lf"><span><span class="olabel">Authorize distinct display names for the three legacy jobs and converting verify-evidence.yml to LF, then release all four to the lane</span><span class="odesc">One-line edits per file plus a line-ending normalisation; the timeout route can then run normally.</span><span class="rec">Agent recommendation</span></span></label><label class="opt" for="FD-12-o1"><input type="radio" name="FD-12" id="FD-12-o1" value="choose-values-yourself"><span><span class="olabel">Set the timeouts yourself</span><span class="odesc">You add the values directly (verify-evidence: 30; you pick the other six).</span></span></label><label class="opt" for="FD-12-o2"><input type="radio" name="FD-12" id="FD-12-o2" value="fix-the-tools"><span><span class="olabel">Change the tools instead</span><span class="odesc">Teach workflowproof to attribute rows by job key and the byte gate to accept the file&#x27;s own line ending; a Steward gate change that needs your review.</span></span></label><label class="opt" for="FD-12-o3"><input type="radio" name="FD-12" id="FD-12-o3" value="defer"><span><span class="olabel">Defer</span><span class="odesc">Four workflows stay without job timeouts.</span></span></label></fieldset>
+      <div class="note"><label for="note-FD-12">Note or condition (optional)</label><textarea id="note-FD-12" name="note-FD-12"></textarea></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="quiet" id="clear-FD-12">Clear choice</button></div>
+    </div>
+  </div>
+</article></section><section class="group" id="g-lane"><div class="ghead"><h2>Escalated lane work</h2><p>Class B items the machine escalated; nothing returns them to the lane without your ruling</p></div>
+<article class="card" id="FD-13">
+  <div class="chead"><span class="cid">FD-13</span><span class="badge">Escalated today · 5 builds</span><span class="state" id="state-FD-13">No choice yet</span></div>
+  <h3>Five timeout builds escalated today by a lead-side input error</h3>
+  <div class="cbody">
+    <div class="read">
+      <p>python-package, sdk-tests, stale-bot, stargazer-heartbeat and upstream-watcher each got a valid one-file timeout build. Mechanical verification found proof, scope and finding all valid and no new debt, but patch attribution failed closed: for four because the lead&#x27;s dependency-advisory input came from the wrong Python environment (partial coverage), for the fifth because the PR census passed its one-hour limit during a slow verify.</p>
+      <p class="why"><span class="k">Why this needs you</span>The machine escalated them, and nothing returns escalated work to the lane. gaia steward reverify needs a ruling that names the targets.</p>
+      <div><span class="k">Evidence</span><ul class="ev"><li>Verification receipts: attributionFailed true, proofValid true, scopeValid true, findingConfirmed true, newDebt [].</li><li>Lead diagnostic replica of the attribution scans: introduced debt [] for the upstream-watcher build.</li><li>Builds, proofs and receipts are on steward/evidence; values: python-package 85, sdk-tests 5 and 5, stale-bot 5, stargazer-heartbeat 5, upstream-watcher 10 and 30.</li><li>Decision ledger SU-024, SU-033 and SU-044.</li></ul></div>
+      <dl class="trade">
+        <div><dt>Consequences and trade-offs</dt><dd>A fresh dispatch resets nothing else; the original attempts and receipts are preserved.</dd></div>
+        <div><dt>Risk of deferring</dt><dd>Low; these are configuration findings.</dd></div>
+        <div><dt>Dependencies</dt><dd>None.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <fieldset class="opts"><legend>Your choice (nothing is pre-selected)</legend><label class="opt" for="FD-13-o0"><input type="radio" name="FD-13" id="FD-13-o0" value="release-for-fresh-dispatch"><span><span class="olabel">Release all five for a fresh dispatch</span><span class="odesc">The pinned run samples are already going stale, so fresh builds are more reliable than reverifying these.</span><span class="rec">Agent recommendation</span></span></label><label class="opt" for="FD-13-o1"><input type="radio" name="FD-13" id="FD-13-o1" value="authorize-reverify"><span><span class="olabel">Authorize gaia steward reverify for these five</span><span class="odesc">Works only while each workflow&#x27;s latest-50 runs are unchanged.</span></span></label><label class="opt" for="FD-13-o2"><input type="radio" name="FD-13" id="FD-13-o2" value="keep-escalated"><span><span class="olabel">Keep them escalated</span><span class="odesc">Five workflows stay without timeouts.</span></span></label></fieldset>
+      <div class="note"><label for="note-FD-13">Note or condition (optional)</label><textarea id="note-FD-13" name="note-FD-13"></textarea></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="quiet" id="clear-FD-13">Clear choice</button></div>
+    </div>
+  </div>
+</article>
+<article class="card" id="FD-14">
+  <div class="chead"><span class="cid">FD-14</span><span class="badge">Escalated in November · 18 items</span><span class="state" id="state-FD-14">No choice yet</span></div>
+  <h3>November escalations: unused imports and workflow timeouts</h3>
+  <div class="cbody">
+    <div class="read">
+      <p>11 unused_import and 7 workflow_hygiene items have been escalated since November. Rulings steward-verification-reverify-2283 and steward-wave2a-reverify-2026-11-24 authorized reverification, but the original build diffs, proofs and dispatch receipts lived on local machines and are gone, and the pinned workflow run samples are stale.</p>
+      <p class="why"><span class="k">Why this needs you</span>Your two reverify rulings cannot be carried out from a cloud checkout, and the lane never re-queues escalated work by itself.</p>
+      <div><span class="k">Evidence</span><ul class="ev"><li>Investigator read of the ledger: every authorized unused_import target still escalated, never reverified; build.diffPath points at a local scratch path that no longer exists; origin has no steward/b/unused-import-* branches.</li><li>og-png-regen no longer reproduces (fixed on main); its ledger item is stale.</li><li>Affected: unused_import in scripts/archive/add_hermes_batch.py, check_rank_vocabulary.py, jev_advisory.py, quick_validate_skill.py, merge_gate_check.py, run_meta_sweep.py, lib/tests/test_lib.py, lib/tests/test_heartbeat_regression.py, upstream_watcher/batch.py, src/gaia_cli/embeddings.py, semantic_search.py; workflows auto-merge-small-prs, auto-triage, backfill-releases, cf-pr-preview, challenge-receipt-issuer, meta-guard, pr-guards, pr-first-time-contributor.</li></ul></div>
+      <dl class="trade">
+        <div><dt>Consequences and trade-offs</dt><dd>Fresh dispatches consume lane capacity in later runs (8 per run).</dd></div>
+        <div><dt>Risk of deferring</dt><dd>Low; all are hygiene findings.</dd></div>
+        <div><dt>Dependencies</dt><dd>None.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <fieldset class="opts"><legend>Your choice (nothing is pre-selected)</legend><label class="opt" for="FD-14-o0"><input type="radio" name="FD-14" id="FD-14-o0" value="release-all-for-fresh-dispatch"><span><span class="olabel">Release all for fresh dispatch; treat the old rulings as spent</span><span class="odesc">Carry the batch.py compatibility condition (keep `re` if any consumer reads batch.re) into the new verifier prompt.</span><span class="rec">Agent recommendation</span></span></label><label class="opt" for="FD-14-o1"><input type="radio" name="FD-14" id="FD-14-o1" value="release-imports-only"><span><span class="olabel">Release only the unused-import items</span><span class="odesc">The workflow items wait.</span></span></label><label class="opt" for="FD-14-o2"><input type="radio" name="FD-14" id="FD-14-o2" value="keep-escalated"><span><span class="olabel">Keep them escalated</span><span class="odesc">They stay on your desk as two grouped questions.</span></span></label></fieldset>
+      <div class="note"><label for="note-FD-14">Note or condition (optional)</label><textarea id="note-FD-14" name="note-FD-14"></textarea></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="quiet" id="clear-FD-14">Clear choice</button></div>
+    </div>
+  </div>
+</article></section><section class="group" id="g-detector"><div class="ghead"><h2>Detector scope and site safety</h2><p>Questions that would change what a detector covers or how the site handles markup</p></div>
+<article class="card" id="FD-15">
+  <div class="chead"><span class="cid">FD-15</span><span class="badge">browser_sink_risk · 9 debts</span><span class="state" id="state-FD-15">No choice yet</span></div>
+  <h3>How the site&#x27;s shared scripts should insert markup</h3>
+  <div class="cbody">
+    <div class="read">
+      <p>Nine shared scripts under docs/js build markup as strings and assign it to innerHTML at 72 sites. An Opus review of this campaign&#x27;s first sink repairs rejected a pattern that merely moved the assignment to an API the detector cannot see. The campaign then fixed the real unescaped interpolations in three of the scripts as hardening (hostile registry values no longer execute), but all nine findings stay open until you choose the approach.</p>
+      <p class="why"><span class="k">Why this needs you</span>Adopting a site-wide sanitising approach (hand-rolled, a vendored library, or the native Sanitizer API) is a design and dependency decision, and changing what the detectors treat as a sink is detector policy.</p>
+      <div><span class="k">Evidence</span><ul class="ev"><li>Rejected pattern: Range.createContextualFragment in the live document (same injection sink; executes script elements where innerHTML does not). Decision ledger SU-031.</li><li>Hardening landed (unit js-escape-holes, SU-041): in hostile-value browser runs the base executed injected handlers on the evidence library (9), the explorer modal (1) and graph collection cards (3); the candidate executed none. Lexical sink counts are unchanged, so no finding closed.</li><li>Still open and out of the unit&#x27;s scope: docs/js/plaque.js renderDetail uses links.github unchecked for the avatar link and carries inline handlers.</li><li>Detector gap: neither the browser-sink sensor nor scripts/check_html_sinks.py treats createContextualFragment, DOMParser.parseFromString or setHTMLUnsafe as sinks.</li><li>Files: atlas-core.js, challenge-surfaces.js, evidence-library.js, page-ia.js, skill-explorer.js (36 sites), skill-graph.js (13), tm-calculator.js, trust-lifecycle.js, ui.js.</li></ul></div>
+      <dl class="trade">
+        <div><dt>Consequences and trade-offs</dt><dd>Any option touches scripts that render the graph and explorer and therefore needs your frontend review.</dd></div>
+        <div><dt>Risk of deferring</dt><dd>Medium-low: values are escaped today, but nothing prevents a future unescaped interpolation.</dd></div>
+        <div><dt>Dependencies</dt><dd>None.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <fieldset class="opts"><legend>Your choice (nothing is pre-selected)</legend><label class="opt" for="FD-15-o0"><input type="radio" name="FD-15" id="FD-15-o0" value="inert-parse-helper"><span><span class="olabel">One canonical inert-parse sanitising helper, pinned by a hostile-input test, and teach the detectors about it</span><span class="odesc">DOMParser in an inert document, allowlist sanitise, import nodes; the detectors flag the three unseen APIs unless routed through the helper.</span><span class="rec">Agent recommendation</span></span></label><label class="opt" for="FD-15-o1"><input type="radio" name="FD-15" id="FD-15-o1" value="vendor-dompurify"><span><span class="olabel">Vendor a maintained sanitiser library</span><span class="odesc">Less bespoke code; adds a third-party script to the site.</span></span></label><label class="opt" for="FD-15-o2"><input type="radio" name="FD-15" id="FD-15-o2" value="dom-construction-only"><span><span class="olabel">Convert to DOM construction file by file</span><span class="odesc">Strongest guarantee; the largest change to fragile core scripts.</span></span></label><label class="opt" for="FD-15-o3"><input type="radio" name="FD-15" id="FD-15-o3" value="accept-as-is"><span><span class="olabel">Accept escape-at-build and leave the findings open</span><span class="odesc">No change; nine findings remain.</span></span></label></fieldset>
+      <div class="note"><label for="note-FD-15">Note or condition (optional)</label><textarea id="note-FD-15" name="note-FD-15"></textarea></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="quiet" id="clear-FD-15">Clear choice</button></div>
+    </div>
+  </div>
+</article>
+<article class="card" id="FD-16">
+  <div class="chead"><span class="cid">FD-16</span><span class="badge">browser_sink_risk · 5 debts, 2 more candidates</span><span class="state" id="state-FD-16">No choice yet</span></div>
+  <h3>Five orphaned scripts that no page loads</h3>
+  <div class="cbody">
+    <div class="read">
+      <p>docs/heroes/heroes.js, docs/trending/trending.js and docs/trust/{leaderboard,ledger,challenges} scripts are superseded by atlas-* scripts; no live page loads them. The campaign rejected a repair unit for the three trust scripts for this reason. A later builder found that docs/js/evidence-library.js and docs/js/skill-graph.js are not loaded by any page either.</p>
+      <p class="why"><span class="k">Why this needs you</span>Deleting files or narrowing detector scope are not Class B actions. Repairing dead code only to close findings would create a false record of safety work.</p>
+      <div><span class="k">Evidence</span><ul class="ev"><li>heroes/index.html loads atlas-heroes.js; trending/index.html loads atlas-reports.js; the trust pages load atlas-leaderboard.js and atlas-evidence.js.</li><li>References to clean up if deleted: tests/test_mobile_responsive_2104.py, scripts/pr_guards.py, knowledge_contracts.py, comments in hero-share.js and plaque.js.</li><li>docs/js/evidence-library.js and docs/js/skill-graph.js: no HTML page loads them (js-escape-holes builder, confirmed by its verifier&#x27;s scope read); CLAUDE.md still documents skill-graph.js as live, so confirm before deleting.</li></ul></div>
+      <dl class="trade">
+        <div><dt>Consequences and trade-offs</dt><dd>Deletion changes no rendered page if the load analysis is right; a preview check should confirm.</dd></div>
+        <div><dt>Risk of deferring</dt><dd>Low.</dd></div>
+        <div><dt>Dependencies</dt><dd>Option 3 depends on FD-15.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <fieldset class="opts"><legend>Your choice (nothing is pre-selected)</legend><label class="opt" for="FD-16-o0"><input type="radio" name="FD-16" id="FD-16-o0" value="delete-dead-files"><span><span class="olabel">Delete the five files and clean up their references</span><span class="odesc">Removes five findings and dead code.</span><span class="rec">Agent recommendation</span></span></label><label class="opt" for="FD-16-o1"><input type="radio" name="FD-16" id="FD-16-o1" value="exclude-from-detector"><span><span class="olabel">Exclude them from detector scope</span><span class="odesc">Keeps the files; a detector-policy change.</span></span></label><label class="opt" for="FD-16-o2"><input type="radio" name="FD-16" id="FD-16-o2" value="keep-and-repair"><span><span class="olabel">Keep them and repair them</span><span class="odesc">Only after FD-15 is decided.</span></span></label></fieldset>
+      <div class="note"><label for="note-FD-16">Note or condition (optional)</label><textarea id="note-FD-16" name="note-FD-16"></textarea></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="quiet" id="clear-FD-16">Clear choice</button></div>
+    </div>
+  </div>
+</article>
+<article class="card" id="FD-17">
+  <div class="chead"><span class="cid">FD-17</span><span class="badge">browser_sink_risk · 8 debts</span><span class="state" id="state-FD-17">No choice yet</span></div>
+  <h3>Sample pages under docs/samples</h3>
+  <div class="cbody">
+    <div class="read">
+      <p>Eight unlinked, robots-disallowed prototype pages carry innerHTML sinks. docs/experiments is already excluded from the same sensor.</p>
+      <p class="why"><span class="k">Why this needs you</span>Excluding a directory changes detector scope; rewriting or retiring prototype pages is a product call.</p>
+      <div><span class="k">Evidence</span><ul class="ev"><li>Pages: explorer, flowchart, foundation, plaques, profile-enhancements, ranks, registry-3d-fonts, trust-grade-notch.</li><li>This campaign fixed three dead resource references in sample pages without changing scope.</li></ul></div>
+      <dl class="trade">
+        <div><dt>Consequences and trade-offs</dt><dd>Exclusion means future sinks in samples go unreported.</dd></div>
+        <div><dt>Risk of deferring</dt><dd>Low.</dd></div>
+        <div><dt>Dependencies</dt><dd>None.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <fieldset class="opts"><legend>Your choice (nothing is pre-selected)</legend><label class="opt" for="FD-17-o0"><input type="radio" name="FD-17" id="FD-17-o0" value="exclude-samples"><span><span class="olabel">Exclude docs/samples/** from the browser-sink sensor, as docs/experiments is</span><span class="odesc">Eight findings close by scope.</span><span class="rec">Agent recommendation</span></span></label><label class="opt" for="FD-17-o1"><input type="radio" name="FD-17" id="FD-17-o1" value="rewrite-samples"><span><span class="olabel">Rewrite the samples to clear the sensor</span><span class="odesc">Also shrink scripts/html_sinks_baseline.json in the same change.</span></span></label><label class="opt" for="FD-17-o2"><input type="radio" name="FD-17" id="FD-17-o2" value="retire-samples"><span><span class="olabel">Retire the sample pages</span><span class="odesc">Removes surfaces; founder-gated.</span></span></label></fieldset>
+      <div class="note"><label for="note-FD-17">Note or condition (optional)</label><textarea id="note-FD-17" name="note-FD-17"></textarea></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="quiet" id="clear-FD-17">Clear choice</button></div>
+    </div>
+  </div>
+</article>
+<article class="card" id="FD-18">
+  <div class="chead"><span class="cid">FD-18</span><span class="badge">frontend_contract_drift · 16 debts</span><span class="state" id="state-FD-18">No choice yet</span></div>
+  <h3>Phone-width overflow on report pages and the TUI preview</h3>
+  <div class="cbody">
+    <div class="read">
+      <p>14 report pages and the TUI preview scroll sideways at 390px. An investigator found one shared mobile rule-set in docs/css/paper-shell.css fixes all 14 report pages (tables scroll inside their container, long URLs wrap, a 4-column stats grid becomes 2), verified in Chromium at 390px with desktop untouched.</p>
+      <p class="why"><span class="k">Why this needs you</span>The fix is a visible mobile layout change. Frontend changes that alter what a visitor sees are human-gated.</p>
+      <div><span class="k">Evidence</span><ul class="ev"><li>Rendered facts from the headless collector: scrollWidth 398 to 1038 against clientWidth 390.</li><li>tui-preview.html is generated by scripts/render_tui_preview.py: missing viewport meta plus two overflowing blocks.</li></ul></div>
+      <dl class="trade">
+        <div><dt>Consequences and trade-offs</dt><dd>28 report pages change appearance on phones.</dd></div>
+        <div><dt>Risk of deferring</dt><dd>Low; affects mobile readers of older reports.</dd></div>
+        <div><dt>Dependencies</dt><dd>None.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <fieldset class="opts"><legend>Your choice (nothing is pre-selected)</legend><label class="opt" for="FD-18-o0"><input type="radio" name="FD-18" id="FD-18-o0" value="approve-shared-mobile-css"><span><span class="olabel">Approve the shared mobile CSS and the TUI preview fix, with before/after renders for your review</span><span class="odesc">One CSS block inside max-width: 768px plus a generator change.</span><span class="rec">Agent recommendation</span></span></label><label class="opt" for="FD-18-o1"><input type="radio" name="FD-18" id="FD-18-o1" value="reports-only"><span><span class="olabel">Approve the report-page CSS only</span><span class="odesc">The TUI preview stays as is.</span></span></label><label class="opt" for="FD-18-o2"><input type="radio" name="FD-18" id="FD-18-o2" value="defer"><span><span class="olabel">Defer</span><span class="odesc">16 rendered findings remain.</span></span></label></fieldset>
+      <div class="note"><label for="note-FD-18">Note or condition (optional)</label><textarea id="note-FD-18" name="note-FD-18"></textarea></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="quiet" id="clear-FD-18">Clear choice</button></div>
+    </div>
+  </div>
+</article></section><section class="group" id="g-ops"><div class="ghead"><h2>Steward operations and housekeeping</h2><p>Scheduled writer, coordination ref, stale branches, drafted issues</p></div>
+<article class="card" id="FD-19">
+  <div class="chead"><span class="cid">FD-19</span><span class="badge">Steward operations</span><span class="state" id="state-FD-19">No choice yet</span></div>
+  <h3>No scheduled run has written the shared ledger since early November</h3>
+  <div class="cbody">
+    <div class="read">
+      <p>The daily Gaia Steward workflow passes --ledger local, so it never reads or writes the shared ledger; the workflow that did (steward-full.yml) is paused by you. The desk therefore reports the schedule as stale. No workflow sets GAIA_STEWARD_LEDGER_MAX_BYTES, so any CI reader of the shared ledger would fail closed at the 8 MiB default (the ledger is about 12 MB).</p>
+      <p class="why"><span class="k">Why this needs you</span>Every remedy edits a workflow or records a policy decision.</p>
+      <div><span class="k">Evidence</span><ul class="ev"><li>steward.yml L316 and L322: --ledger local; steward-full.yml: workflow_dispatch only, jobs gated by if: false.</li><li>Desk operation: last scheduled run was more than 970 hours ago (limit 48h).</li><li>Founder ruling steward-ledger-capacity-64mib-2283 approved 64 MiB for every authorized reader and writer.</li></ul></div>
+      <dl class="trade">
+        <div><dt>Consequences and trade-offs</dt><dd>Option 2 restarts unattended Class A landings and lane dispatch from CI.</dd></div>
+        <div><dt>Risk of deferring</dt><dd>Low; manual campaigns still work.</dd></div>
+        <div><dt>Dependencies</dt><dd>None.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <fieldset class="opts"><legend>Your choice (nothing is pre-selected)</legend><label class="opt" for="FD-19-o0"><input type="radio" name="FD-19" id="FD-19-o0" value="record-pause-as-intentional"><span><span class="olabel">Keep the pause and record it, so the desk says &#x27;paused by founder&#x27;</span><span class="odesc">A decision record; no automation change.</span><span class="rec">Agent recommendation</span></span></label><label class="opt" for="FD-19-o1"><input type="radio" name="FD-19" id="FD-19-o1" value="reauthorize-scheduled-writer"><span><span class="olabel">Re-enable a scheduled shared-ledger writer with the 64 MiB bound set</span><span class="odesc">Re-adds a cron to steward-full.yml; production automation.</span></span></label><label class="opt" for="FD-19-o2"><input type="radio" name="FD-19" id="FD-19-o2" value="defer"><span><span class="olabel">Defer</span><span class="odesc">The stale-schedule notice stays on every desk.</span></span></label></fieldset>
+      <div class="note"><label for="note-FD-19">Note or condition (optional)</label><textarea id="note-FD-19" name="note-FD-19"></textarea></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="quiet" id="clear-FD-19">Clear choice</button></div>
+    </div>
+  </div>
+</article>
+<article class="card" id="FD-20">
+  <div class="chead"><span class="cid">FD-20</span><span class="badge">Housekeeping</span><span class="state" id="state-FD-20">No choice yet</span></div>
+  <h3>Stale remote branches and the superseded planning PR</h3>
+  <div class="cbody">
+    <div class="read">
+      <p>About 46 dev/steward-* and steward/* branches remain on origin (32 already merged into main; steward/ledger and steward/evidence must be kept). Draft PR #2678 (dev/steward-integration-2026-12-12) holds only the planning commit, which this campaign&#x27;s branch contains.</p>
+      <p class="why"><span class="k">Why this needs you</span>Deleting remote branches and closing a pull request are GitHub writes outside Steward&#x27;s routes.</p>
+      <div><span class="k">Evidence</span><ul class="ev"><li>Scout inventory in founder/handovers/2026-12-12-steward-full-orchestrator-handoff.md section 4.</li><li>integration/steward-ultra-2026-12-13 was created from the head of dev/steward-integration-2026-12-12.</li></ul></div>
+      <dl class="trade">
+        <div><dt>Consequences and trade-offs</dt><dd>None for the registry or the site.</dd></div>
+        <div><dt>Risk of deferring</dt><dd>None.</dd></div>
+        <div><dt>Dependencies</dt><dd>None.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <fieldset class="opts"><legend>Your choice (nothing is pre-selected)</legend><label class="opt" for="FD-20-o0"><input type="radio" name="FD-20" id="FD-20-o0" value="close-2678-prune-merged"><span><span class="olabel">Close #2678 as superseded and prune the 32 merged branches</span><span class="odesc">Keeps unmerged branches and the two Steward refs.</span><span class="rec">Agent recommendation</span></span></label><label class="opt" for="FD-20-o1"><input type="radio" name="FD-20" id="FD-20-o1" value="close-2678-only"><span><span class="olabel">Close #2678 only</span><span class="odesc">Branches stay.</span></span></label><label class="opt" for="FD-20-o2"><input type="radio" name="FD-20" id="FD-20-o2" value="defer"><span><span class="olabel">Defer</span><span class="odesc">No change.</span></span></label></fieldset>
+      <div class="note"><label for="note-FD-20">Note or condition (optional)</label><textarea id="note-FD-20" name="note-FD-20"></textarea></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="quiet" id="clear-FD-20">Clear choice</button></div>
+    </div>
+  </div>
+</article>
+<article class="card" id="FD-21">
+  <div class="chead"><span class="cid">FD-21</span><span class="badge">Drafted issues</span><span class="state" id="state-FD-21">No choice yet</span></div>
+  <h3>File the Steward defect reports this campaign drafted</h3>
+  <div class="cbody">
+    <div class="read">
+      <p>Ten defects in Steward&#x27;s own tooling, each found by running it and each with a reproduction, are written up in DEBT.md section 3. None was filed.</p>
+      <p class="why"><span class="k">Why this needs you</span>Issue creation is a GitHub write; the campaign recorded the drafts instead of filing them.</p>
+      <div><span class="k">Evidence</span><ul class="ev"><li>Attribution escalates a valid build on any unknown or partial input coverage (five builds in cycle 1); it should defer.</li><li>A census refreshed during a scan is rejected as future-dated, and a verify phase of more than about five items cannot finish inside the one-hour census limit (three deferrals in cycle 2).</li><li>The no-change verifier prompt hides a builder&#x27;s legitimate stop reason, so every such stop is rejected and costs an attempt (six rejections).</li><li>workflowproof cannot attribute runs when two jobs share a display name; its byte gate rejects a correct insertion in a CRLF file (FD-12).</li><li>The workflow-timeout route leaves the ratchet baseline stale, so check_workflow_hygiene.py fails after every integrated timeout repair (found by this campaign&#x27;s validation and pruned).</li><li>Routine 18: a legacy componentAdds entry naming the suite capstone can never resolve; notProven is truncated to three entries.</li><li>Detectors do not treat createContextualFragment, DOMParser.parseFromString or setHTMLUnsafe as sinks (FD-15).</li><li>Ledger growth telemetry (second half of #2420) is still missing.</li></ul></div>
+      <dl class="trade">
+        <div><dt>Consequences and trade-offs</dt><dd>Adds up to ten issues to the backlog; two overlap with existing issues (#2418, #2420) and would be added there as comments instead.</dd></div>
+        <div><dt>Risk of deferring</dt><dd>The next Steward campaign meets the same faults; four of them cost this one real throughput.</dd></div>
+        <div><dt>Dependencies</dt><dd>None.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <fieldset class="opts"><legend>Your choice (nothing is pre-selected)</legend><label class="opt" for="FD-21-o0"><input type="radio" name="FD-21" id="FD-21-o0" value="file-all"><span><span class="olabel">File all drafted issues with the CLI and tech-debt labels</span><span class="odesc">One issue per defect.</span><span class="rec">Agent recommendation</span></span></label><label class="opt" for="FD-21-o1"><input type="radio" name="FD-21" id="FD-21-o1" value="review-first"><span><span class="olabel">Review the drafts first</span><span class="odesc">You pick which to file.</span></span></label><label class="opt" for="FD-21-o2"><input type="radio" name="FD-21" id="FD-21-o2" value="do-not-file"><span><span class="olabel">Do not file</span><span class="odesc">They remain in the campaign report only.</span></span></label></fieldset>
+      <div class="note"><label for="note-FD-21">Note or condition (optional)</label><textarea id="note-FD-21" name="note-FD-21"></textarea></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="quiet" id="clear-FD-21">Clear choice</button></div>
+    </div>
+  </div>
+</article>
+<article class="card" id="FD-24">
+  <div class="chead"><span class="cid">FD-24</span><span class="badge">Issue backlog · 5 small corrections</span><span class="state" id="state-FD-24">No choice yet</span></div>
+  <h3>Five small corrections the issue pass found but may not make</h3>
+  <div class="cbody">
+    <div class="read">
+      <p>The campaign repaired the code side of these issues where it could. What is left is wording or a design choice, specified and ready to apply once you say so.</p>
+      <p class="why"><span class="k">Why this needs you</span>Each touches text or behaviour you own: how human approval is described, which build steps may fail quietly, trust-policy schema text, and the root agent instructions.</p>
+      <div><span class="k">Evidence</span><ul class="ev"><li>#2453: CONTRIBUTING.md and the gaia-curate, gaia-curate-chain and gaia-full-pipeline skills still describe an &#x27;independently verified authorization&#x27; envelope that your Ruling 4 (2026-11-14) recorded as stale; _verifyTrustedEnvelope stays a fail-closed stub. The rewrite restates the L4 route as a recorded human topology decision.</li><li>#2498: `gaia dev docs` returns 0 when a build step raises. A blanket non-zero exit would break sync-artifacts.yml, which expects the badge step to fail on a stale snapshot; the choice is which steps are warn-only (proposed: badges, og-cards, okf-bundle, trending).</li><li>#2594 (schema half): registry/schema/meta.json and its two mirrors name a `gaia refresh-stars` command that does not exist; the file is policy-identity pinned. The CLI half is repaired on the integration branch.</li><li>Root CLAUDE.md: names `gaia dev relink`, which does not exist (#2583), and says only &#x27;do NOT commit&#x27; for docs/api/v1/trending/, where the practical rule after merging main is &#x27;keep main&#x27;s copy&#x27; (#2500; the check script now enforces it).</li><li>founder/steward prose may still state the 8 MiB ledger default; the code default is now 64 MiB per your decision steward-ledger-capacity-64mib-2283 (#2420).</li></ul></div>
+      <dl class="trade">
+        <div><dt>Consequences and trade-offs</dt><dd>The #2594 schema change alters a pinned policy identity hash, so anything that cites it must be regenerated in the same change.</dd></div>
+        <div><dt>Risk of deferring</dt><dd>Low; agents keep reading instructions that name a route and a verb that do not exist.</dd></div>
+        <div><dt>Dependencies</dt><dd>None.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <fieldset class="opts"><legend>Your choice (nothing is pre-selected)</legend><label class="opt" for="FD-24-o0"><input type="radio" name="FD-24" id="FD-24-o0" value="authorize-all-five"><span><span class="olabel">Authorize all five as specified, in one reviewed PR</span><span class="odesc">Wording changes for #2453, CLAUDE.md and the ledger prose; the narrow exit-status rule for #2498; the schema string for #2594 with its regenerated mirrors.</span><span class="rec">Agent recommendation</span></span></label><label class="opt" for="FD-24-o1"><input type="radio" name="FD-24" id="FD-24-o1" value="wording-only"><span><span class="olabel">Authorize the wording changes only</span><span class="odesc">#2498 and the #2594 schema text stay open.</span></span></label><label class="opt" for="FD-24-o2"><input type="radio" name="FD-24" id="FD-24-o2" value="defer"><span><span class="olabel">Defer</span><span class="odesc">All five stay as drafted in DEBT.md.</span></span></label></fieldset>
+      <div class="note"><label for="note-FD-24">Note or condition (optional)</label><textarea id="note-FD-24" name="note-FD-24"></textarea></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="quiet" id="clear-FD-24">Clear choice</button></div>
+    </div>
+  </div>
+</article></section>
+<section class="export" id="export">
+  <h2>Decision summary</h2>
+  <p>This box always holds your current choices. The agent reads saved choices from the artifact; if saving is unavailable, copy this and paste it into the session.</p>
+  <div class="row"><button type="button" class="primary" id="copy-json">Copy as JSON</button><button type="button" id="copy-text">Copy as plain text</button><span class="copied" id="copy-done" role="status"></span></div>
+  <textarea id="export-json" readonly aria-label="Decision summary as JSON"></textarea>
+</section>
+</main>
+</div>
+<footer>The repository is the record; this page is the review surface. The recommendation on each card is the agent&#x27;s and is labelled as such. Sources for every card are in the campaign decision ledger and DEBT.md on the integration branch.</footer>
+</div>
+<script type="application/json" id="fd-data">{"campaign": "steward-ultra-2026-12-13", "cards": [{"id": "FD-01", "title": "Credential-shaped findings: extend the #2283 reconciliation to all 52", "options": [{"id": "extend-2283-all-52", "label": "Extend the #2283 reconciliation to all 52 findings"}, {"id": "reconcile-39-only", "label": "Reconcile only the 39 already ruled"}, {"id": "hold-all-52", "label": "Hold all 52"}]}, {"id": "FD-02", "title": "Refresh 20 stale Trust Magnitude stamps", "options": [{"id": "refresh-all-20-preserve-levels", "label": "Refresh all 20 cached stamps in one Verifier PR, star levels untouched"}, {"id": "refresh-5-recomp-only", "label": "Refresh only the 5 recomputation-only stamps"}, {"id": "hold-all-20", "label": "Hold all 20"}]}, {"id": "FD-03", "title": "Four calibration proposals the lane refuses", "options": [{"id": "promote-emil-3star-hold-others", "label": "Calibrate the two emilkowalski skills to 3★; hold the other two"}, {"id": "hold-all-4", "label": "Hold all four at their current levels"}, {"id": "commission-dossiers", "label": "Commission evidence dossiers for jpoutrin and pexp13 first"}]}, {"id": "FD-22", "title": "Re-review auth.py and jev.py so their exception handling can be narrowed", "options": [{"id": "re-review-and-reland", "label": "Re-review the two narrowed files and authorize re-landing them with updated pins"}, {"id": "keep-pinned", "label": "Keep the reviewed bytes as they are"}, {"id": "exempt-pinned-files", "label": "Record that pinned files are out of scope for the swallowed-exception detector"}]}, {"id": "FD-04", "title": "Routine 18 issue closures: run pilot-b, then decide the rollout", "options": [{"id": "pilot-b-then-n10", "label": "Run pilot-b (3 issues), then authorize an exact-ID pilot of 10"}, {"id": "pilot-b-only", "label": "Run pilot-b only"}, {"id": "enable-writes-global-cap10", "label": "Set writesEnabled true (10 closures per run)"}, {"id": "keep-writes-disabled", "label": "Keep writes disabled"}]}, {"id": "FD-05", "title": "Closed-umbrella discrepancies and the three issue-suite proposals", "options": [{"id": "reconcile-missed-work", "label": "Reconcile: sync ruvnet/agentdb, triage #1996, and rule on the proposals as written"}, {"id": "record-intentional-disposition", "label": "Record the leftovers as intentional"}, {"id": "defer", "label": "Defer"}]}, {"id": "FD-06", "title": "Release pull requests #2672 (v10.0.2) and #2673 (v10.1.0)", "options": [{"id": "retain-hold", "label": "Retain the hold (procedural default)"}, {"id": "close-2673-ship-2672-manual", "label": "Close #2673 and ship #2672 yourself"}, {"id": "close-2672-regen-10-1-0", "label": "Close #2672 and regenerate v10.1.0 on current main"}, {"id": "register-sync-artifacts-producer", "label": "Register a release producer in pr-producers.json"}]}, {"id": "FD-07", "title": "Weekly report PR #2674 and the routine-19 coordination ref", "options": [{"id": "let-next-weekly-supersede", "label": "Do nothing for #2674; let next week's report supersede it"}, {"id": "authorize-replacement-pr", "label": "Authorize Steward to open the replacement PR for #2674"}, {"id": "provision-coordination-ref", "label": "Provision the coordination ref so routine 19 can merge and close"}]}, {"id": "FD-23", "title": "Eighteen open issues are already fixed on main; ten more are repaired on the integration branch", "options": [{"id": "close-18-now-10-on-merge", "label": "Authorize closing the 18 now and the 10 when the integration PR merges, each with a proof comment"}, {"id": "review-list-first", "label": "Review the list first"}, {"id": "leave-open", "label": "Leave them open"}]}, {"id": "FD-25", "title": "Eight open issues that still reproduce and are reserved to you", "options": [{"id": "authorize-workflow-set", "label": "Authorize one follow-up campaign for the four workflow and release issues, with explicit workflow-edit authority"}, {"id": "handle-individually", "label": "Handle each yourself as it comes up"}, {"id": "defer", "label": "Defer"}]}, {"id": "FD-08", "title": "Upstream Watcher: enable the repository-envelope path", "options": [{"id": "set-v2-true", "label": "Set STEWARD_ISSUE_HYGIENE_V2=true (staging variable left off)"}, {"id": "keep-red", "label": "Leave it red"}, {"id": "watch-off-siblings", "label": "Turn watchUpstream off for shared-source siblings instead"}]}, {"id": "FD-09", "title": "Evidence Health Check: the missing 'automated' label", "options": [{"id": "edit-workflow-label", "label": "Edit the workflow to use the existing 'evidence' label only"}, {"id": "create-label", "label": "Create the 'automated' label"}, {"id": "defer", "label": "Defer"}]}, {"id": "FD-10", "title": "Arbor Upstream Drift Check: record the drift or relink", "options": [{"id": "record-on-review-branch", "label": "Record the current drift on a review/meta branch"}, {"id": "relink-or-freeze-selectively", "label": "Relink or freeze selected sets first (for example obra and garrytan)"}, {"id": "defer", "label": "Defer"}]}, {"id": "FD-11", "title": "Timeouts for the eight gh-aw compiled lock workflows", "options": [{"id": "recompile-with-timeouts", "label": "Authorize timeouts in the eight .md sources and one gated recompile PR"}, {"id": "exclude-locks-from-sensor", "label": "Exclude *.lock.yml from the sensor instead"}, {"id": "defer", "label": "Defer"}]}, {"id": "FD-12", "title": "Four workflows the timeout route cannot repair", "options": [{"id": "allow-rename-and-lf", "label": "Authorize distinct display names for the three legacy jobs and converting verify-evidence.yml to LF, then release all four to the lane"}, {"id": "choose-values-yourself", "label": "Set the timeouts yourself"}, {"id": "fix-the-tools", "label": "Change the tools instead"}, {"id": "defer", "label": "Defer"}]}, {"id": "FD-13", "title": "Five timeout builds escalated today by a lead-side input error", "options": [{"id": "release-for-fresh-dispatch", "label": "Release all five for a fresh dispatch"}, {"id": "authorize-reverify", "label": "Authorize gaia steward reverify for these five"}, {"id": "keep-escalated", "label": "Keep them escalated"}]}, {"id": "FD-14", "title": "November escalations: unused imports and workflow timeouts", "options": [{"id": "release-all-for-fresh-dispatch", "label": "Release all for fresh dispatch; treat the old rulings as spent"}, {"id": "release-imports-only", "label": "Release only the unused-import items"}, {"id": "keep-escalated", "label": "Keep them escalated"}]}, {"id": "FD-15", "title": "How the site's shared scripts should insert markup", "options": [{"id": "inert-parse-helper", "label": "One canonical inert-parse sanitising helper, pinned by a hostile-input test, and teach the detectors about it"}, {"id": "vendor-dompurify", "label": "Vendor a maintained sanitiser library"}, {"id": "dom-construction-only", "label": "Convert to DOM construction file by file"}, {"id": "accept-as-is", "label": "Accept escape-at-build and leave the findings open"}]}, {"id": "FD-16", "title": "Five orphaned scripts that no page loads", "options": [{"id": "delete-dead-files", "label": "Delete the five files and clean up their references"}, {"id": "exclude-from-detector", "label": "Exclude them from detector scope"}, {"id": "keep-and-repair", "label": "Keep them and repair them"}]}, {"id": "FD-17", "title": "Sample pages under docs/samples", "options": [{"id": "exclude-samples", "label": "Exclude docs/samples/** from the browser-sink sensor, as docs/experiments is"}, {"id": "rewrite-samples", "label": "Rewrite the samples to clear the sensor"}, {"id": "retire-samples", "label": "Retire the sample pages"}]}, {"id": "FD-18", "title": "Phone-width overflow on report pages and the TUI preview", "options": [{"id": "approve-shared-mobile-css", "label": "Approve the shared mobile CSS and the TUI preview fix, with before/after renders for your review"}, {"id": "reports-only", "label": "Approve the report-page CSS only"}, {"id": "defer", "label": "Defer"}]}, {"id": "FD-19", "title": "No scheduled run has written the shared ledger since early November", "options": [{"id": "record-pause-as-intentional", "label": "Keep the pause and record it, so the desk says 'paused by founder'"}, {"id": "reauthorize-scheduled-writer", "label": "Re-enable a scheduled shared-ledger writer with the 64 MiB bound set"}, {"id": "defer", "label": "Defer"}]}, {"id": "FD-20", "title": "Stale remote branches and the superseded planning PR", "options": [{"id": "close-2678-prune-merged", "label": "Close #2678 as superseded and prune the 32 merged branches"}, {"id": "close-2678-only", "label": "Close #2678 only"}, {"id": "defer", "label": "Defer"}]}, {"id": "FD-21", "title": "File the Steward defect reports this campaign drafted", "options": [{"id": "file-all", "label": "File all drafted issues with the CLI and tech-debt labels"}, {"id": "review-first", "label": "Review the drafts first"}, {"id": "do-not-file", "label": "Do not file"}]}, {"id": "FD-24", "title": "Five small corrections the issue pass found but may not make", "options": [{"id": "authorize-all-five", "label": "Authorize all five as specified, in one reviewed PR"}, {"id": "wording-only", "label": "Authorize the wording changes only"}, {"id": "defer", "label": "Defer"}]}]}</script>
+<script>
+(function () {
+  'use strict';
+  var dataEl = document.getElementById('fd-data');
+  var DATA = JSON.parse(dataEl.textContent);
+  var KEY = 'fd-choices-' + DATA.campaign;
+  var COLLECTION = 'decisions';
+  var state = {};          // cardId -> {choice, label, note, decidedAt}
+  var db = null;
+  var chains = {};         // cardId -> promise chain, one write at a time per document
+  var noteTimers = {};
+  var statusEl = document.getElementById('save-status');
+  var loadTimer = null;
+
+  function byId(id) { return document.getElementById(id); }
+  function setStatus(text) { if (statusEl) { statusEl.textContent = text; } }
+
+  function readLocal() {
+    try { var raw = window.localStorage.getItem(KEY); return raw ? JSON.parse(raw) : {}; }
+    catch (e) { return {}; }
+  }
+  function writeLocal() {
+    try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage may be unavailable */ }
+  }
+
+  function optionLabel(card, choice) {
+    for (var i = 0; i < card.options.length; i += 1) {
+      if (card.options[i].id === choice) { return card.options[i].label; }
+    }
+    return '';
+  }
+
+  function paintCard(card) {
+    var rec = state[card.id] || {};
+    var el = byId(card.id);
+    var radios = el.querySelectorAll('input[type="radio"]');
+    for (var i = 0; i < radios.length; i += 1) { radios[i].checked = (radios[i].value === rec.choice); }
+    var note = byId('note-' + card.id);
+    if (document.activeElement !== note) { note.value = rec.note || ''; }
+    var decided = Boolean(rec.choice);
+    el.classList.toggle('decided', decided);
+    byId('state-' + card.id).textContent = decided ? 'Chosen' : 'No choice yet';
+    var link = byId('nav-' + card.id);
+    if (link) { link.classList.toggle('decided', decided); }
+  }
+
+  function paintSummary() {
+    var total = DATA.cards.length;
+    var done = 0;
+    var out = { campaign: DATA.campaign, exportedAt: new Date().toISOString(), decisions: [] };
+    DATA.cards.forEach(function (card) {
+      var rec = state[card.id] || {};
+      if (rec.choice) { done += 1; }
+      out.decisions.push({
+        id: card.id,
+        title: card.title,
+        choice: rec.choice || null,
+        choiceLabel: rec.choice ? optionLabel(card, rec.choice) : null,
+        note: rec.note || '',
+        decidedAt: rec.decidedAt || null
+      });
+    });
+    byId('count-done').textContent = String(done);
+    byId('bar-fill').style.width = (total ? Math.round(100 * done / total) : 0) + '%';
+    byId('export-json').value = JSON.stringify(out, null, 2);
+  }
+
+  function paintAll() { DATA.cards.forEach(paintCard); paintSummary(); }
+
+  function persist(card) {
+    writeLocal();
+    if (!db) { return; }
+    var rec = state[card.id];
+    var ref = db.doc(COLLECTION + '/' + card.id);
+    var job = function () {
+      var p = (rec && (rec.choice || rec.note))
+        ? ref.set({ choice: rec.choice || null, label: rec.label || null, note: rec.note || '', decidedAt: rec.decidedAt || null })
+        : ref.delete();
+      return p.then(function () { setStatus('Saved to this artifact. Only the owner can change choices.'); },
+        function (err) {
+          var code = err && err.code;
+          setStatus(code === 'invalid_argument'
+            ? 'This view cannot save choices (only the owner can). Use Copy as JSON instead.'
+            : 'Could not save to the artifact just now. Your choices are kept in this browser; use Copy as JSON to hand them over.');
+        });
+    };
+    chains[card.id] = (chains[card.id] || Promise.resolve()).then(job, job);
+  }
+
+  function wire(card) {
+    var el = byId(card.id);
+    el.addEventListener('change', function (ev) {
+      var t = ev.target;
+      if (t && t.type === 'radio' && t.checked) {
+        var prev = state[card.id] || {};
+        state[card.id] = { choice: t.value, label: optionLabel(card, t.value), note: prev.note || '', decidedAt: new Date().toISOString() };
+        paintCard(card); paintSummary(); persist(card);
+      }
+    });
+    byId('clear-' + card.id).addEventListener('click', function () {
+      var prev = state[card.id] || {};
+      if (prev.note) { state[card.id] = { choice: null, label: null, note: prev.note, decidedAt: null }; }
+      else { delete state[card.id]; }
+      paintCard(card); paintSummary(); persist(card);
+    });
+    var note = byId('note-' + card.id);
+    function saveNote() {
+      var prev = state[card.id] || {};
+      var value = note.value.trim();
+      if ((prev.note || '') === value) { return; }
+      if (!value && !prev.choice) { delete state[card.id]; }
+      else { state[card.id] = { choice: prev.choice || null, label: prev.label || null, note: value, decidedAt: prev.decidedAt || null }; }
+      paintSummary(); persist(card);
+    }
+    note.addEventListener('input', function () {
+      window.clearTimeout(noteTimers[card.id]);
+      noteTimers[card.id] = window.setTimeout(saveNote, 900);
+    });
+    note.addEventListener('blur', function () { window.clearTimeout(noteTimers[card.id]); saveNote(); });
+  }
+
+  function copyText(text, doneEl) {
+    function ok() { doneEl.textContent = 'Copied.'; }
+    function fallback() {
+      var area = byId('export-json');
+      area.focus(); area.select();
+      doneEl.textContent = 'Select-all is active in the box below. Press Ctrl or Cmd + C to copy.';
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(ok, fallback); }
+      else { fallback(); }
+    } catch (e) { fallback(); }
+  }
+
+  byId('copy-json').addEventListener('click', function () {
+    copyText(byId('export-json').value, byId('copy-done'));
+  });
+  byId('copy-text').addEventListener('click', function () {
+    var lines = ['Founder decisions, ' + DATA.campaign, ''];
+    DATA.cards.forEach(function (card) {
+      var rec = state[card.id] || {};
+      lines.push(card.id + ' ' + card.title);
+      lines.push('  choice: ' + (rec.choice ? rec.choice + ' (' + optionLabel(card, rec.choice) + ')' : 'none yet'));
+      if (rec.note) { lines.push('  note: ' + rec.note); }
+    });
+    copyText(lines.join('\n'), byId('copy-done'));
+  });
+
+  state = readLocal();
+  DATA.cards.forEach(wire);
+  paintAll();
+  setStatus('Choices are kept in this browser until the artifact store answers.');
+
+  function applyRemote(snap) {
+    var next = {};
+    snap.docs.forEach(function (d) {
+      var body = d.data() || {};
+      next[d.id] = { choice: body.choice || null, label: body.label || null, note: body.note || '', decidedAt: body.decidedAt || null };
+    });
+    state = next;
+    writeLocal();
+    paintAll();
+  }
+
+  if (window.claude && typeof window.claude.use === 'function') {
+    window.claude.use('db').then(function (ns) {
+      if (!ns) { setStatus('Choices are kept in this browser only. Use Copy as JSON to hand them over.'); return; }
+      db = ns;
+      loadTimer = window.setTimeout(function () {
+        setStatus('The artifact store has not answered yet. What you see may be out of date.');
+      }, 10000);
+      db.collection(COLLECTION).onSnapshot(function (snap) {
+        if (!snap.metadata.fromCache) {
+          window.clearTimeout(loadTimer);
+          setStatus('Choices save to this artifact. Only the owner can change them.');
+        }
+        if (snap.metadata.fromCache && snap.empty) { return; }
+        applyRemote(snap);
+      }, function () {
+        window.clearTimeout(loadTimer);
+        db = null;
+        setStatus('The artifact store is unavailable. Choices are kept in this browser; use Copy as JSON to hand them over.');
+      });
+    }, function () {
+      setStatus('Choices are kept in this browser only. Use Copy as JSON to hand them over.');
+    });
+  } else {
+    setStatus('Choices are kept in this browser only. Use Copy as JSON to hand them over.');
+  }
+}());
+</script>
+</body>
+</html>
