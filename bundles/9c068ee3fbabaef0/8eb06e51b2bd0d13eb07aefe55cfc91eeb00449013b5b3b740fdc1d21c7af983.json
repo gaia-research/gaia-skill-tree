@@ -1,0 +1,37 @@
+{
+  "bundleId": "8eb06e51b2bd0d13eb07aefe55cfc91eeb00449013b5b3b740fdc1d21c7af983",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "f8a864a951d61d0356e1b4e11ed6493b5a8c5a1e25aed32361c24ea8363260f3",
+        "size": 10692
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "4843cafee0edf4ad8efe5428401368a432fc43cdfba9e158013425e262afe051",
+        "size": 6752
+      }
+    },
+    "debtId": "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52",
+    "dispatchId": "dispatch-27ae63bc2b2d45f7dd3a",
+    "dispatchReceiptId": "steward-20261212T175301Z-44e1ac0d23abd2a9",
+    "kind": "build",
+    "noChange": false,
+    "parent": "0a1376e5c1a44f486eccc7ffc45ae99f6df84855785f68674ad27e7cf49e67d1",
+    "scanReceiptId": "steward-20261212T175301Z-386867920a72c166",
+    "sourceCommit": "5f6f54ac7936283441b4a3b0ce59922793d4fb2f",
+    "summary": "Issue suite review, heygen-com/hyperframes umbrella #2227 (v0.8.216): proposal file docs/agents/issue-hygiene/heygen-com-hyperframes-2227.md. Component add hyperframes: accept-candidate (exact named record present); the 12 component removals: accept-candidate (each already frozen via the CLI freeze path); version target v0.8.216 against registry v0.8.225: needs-founder (whether to close #2227 as superseded is a closure decision).",
+    "writer": {
+      "agentId": "claude-subagent:ad8328965da087690",
+      "effort": "high",
+      "model": "sonnet",
+      "role": "builder",
+      "runId": "run-20261212T175159Z-a41d87e7"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-12T18:09:14Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}

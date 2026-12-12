@@ -1,0 +1,83 @@
+{
+ "schemaVersion": "steward-proof-transcript-v1",
+ "entries": [
+  {
+   "contractIndex": 1,
+   "command": "census row read: python3 json load of .gaia/steward/inputs/github-issues.json, issue 2227",
+   "exitCode": 0,
+   "output": "{'number': 2227, 'title': '[upstream] heygen-com/hyperframes \u2192 v0.8.216', 'state': 'open', 'labels': ['needs-triage', 'upstream:release'], 'updatedAt': '2026-10-29T11:56:10Z', 'comments': 3, 'bodySha256': 'bb9b9e47fa6d622681b60b950acb59ab8676759592ebf1b87e017f966459651d'}\n"
+  },
+  {
+   "contractIndex": 1,
+   "command": "gh api repos/gaia-research/gaia-skill-tree/issues/2227 --jq '{number,title,state,labels:[.labels[].name],updated_at,comments,body_len:(.body|length)}'  # REST equivalent of `gh issue view 2227 --json number,title,state,labels,body`, which the proxy refused (GraphQL 403)",
+   "exitCode": 0,
+   "output": "{\"body_len\":3135,\"comments\":3,\"labels\":[\"needs-triage\",\"upstream:release\"],\"number\":2227,\"state\":\"open\",\"title\":\"[upstream] heygen-com/hyperframes \u2192 v0.8.216\",\"updated_at\":\"2026-10-29T11:56:10Z\"}\n"
+  },
+  {
+   "contractIndex": 1,
+   "command": "gh api repos/gaia-research/gaia-skill-tree/issues/2227 --jq .body | python3 -c \"import sys,hashlib; b=sys.stdin.read()[:-1]; print(len(b), hashlib.sha256(b.encode()).hexdigest())\"",
+   "exitCode": 0,
+   "output": "3135 bb9b9e47fa6d622681b60b950acb59ab8676759592ebf1b87e017f966459651d\n"
+  },
+  {
+   "contractIndex": 1,
+   "command": "registry check: registry/named/heygen-com/hyperframes.md (add, version, capstone)",
+   "exitCode": 0,
+   "output": "heygen-com/hyperframes named 4\u2605 171.92 A None\nupstream {'mode': 'components', 'releasedAt': '2026-10-31T21:24:31Z', 'repo': 'heygen-com/hyperframes', 'sourceUrl': 'https://github.com/heygen-com/hyperframes/releases/tag/v0.8.225', 'syncedAt': '2026-11-02T22:17:09Z', 'version': 'v0.8.225'}\nlinks.github https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/hyperframes/SKILL.md\nself in suiteComponents: False 17\n[('2026-09-11T13:31:17Z', 'v0.8.34'), ('2026-09-22T19:48:03Z', 'v0.8.60'), ('2026-10-27T21:38:52Z', 'v0.8.209'), ('2026-11-02T22:17:09Z', 'v0.8.225')]\n"
+  },
+  {
+   "contractIndex": 1,
+   "command": "sha256sum registry/named/heygen-com/hyperframes.md registry/suites/heygen-com/hyperframes.json",
+   "exitCode": 0,
+   "output": "1c6fe3b212502e9440a1823cb770caf7f42f95266111d71d50576c678bc09632  registry/named/heygen-com/hyperframes.md\na99989d4cc8e34e71b2b0f66f0f92159080d2e6a9afaecc69d475edd4ae1d026  registry/suites/heygen-com/hyperframes.json\n"
+  },
+  {
+   "contractIndex": 1,
+   "command": "registry check: frozen state of the 12 componentRemoves via gaia_cli.frozen.frozenIds",
+   "exitCode": 0,
+   "output": "embedded-captions frozen 3\u2605 False 2026-10-29T16:33:17Z founder ruling 2026-10-30 FD-8 (Freeze): removed from heygen\nfaceless-explainer frozen 3\u2605 False 2026-10-29T16:33:18Z founder ruling 2026-10-30 FD-8 (Freeze): removed from heygen\nhyperframes-animation frozen 3\u2605 False 2026-10-29T16:33:18Z founder ruling 2026-10-30 FD-8 (Freeze): removed from heygen\nhyperframes-audio frozen 3\u2605 False 2026-10-29T16:33:19Z founder ruling 2026-10-30 FD-8 (Freeze): removed from heygen\nhyperframes-core frozen 3\u2605 False 2026-10-29T16:33:20Z founder ruling 2026-10-30 FD-8 (Freeze): removed from heygen\nhyperframes-creative frozen 3\u2605 False 2026-10-29T16:33:21Z founder ruling 2026-10-30 FD-8 (Freeze): removed from heygen\nhyperframes-keyframes frozen 3\u2605 False 2026-10-29T16:33:22Z founder ruling 2026-10-30 FD-8 (Freeze): removed from heygen\nmotion-graphics frozen 3\u2605 False 2026-10-29T16:33:22Z founder ruling 2026-10-30 FD-8 (Freeze): removed from heygen\nmusic-to-video frozen 3\u2605 False 2026-10-29T16:33:23Z founder ruling 2026-10-30 FD-8 (Freeze): removed from heygen\npr-to-video frozen 3\u2605 False 2026-10-29T16:33:24Z founder ruling 2026-10-30 FD-8 (Freeze): removed from heygen\nproduct-launch-video frozen 3\u2605 False 2026-10-29T16:33:25Z founder ruling 2026-10-30 FD-8 (Freeze): removed from heygen\ntalking-head-recut frozen 3\u2605 False 2026-10-29T16:33:26Z founder ruling 2026-10-30 FD-8 (Freeze): removed from heygen\n"
+  },
+  {
+   "contractIndex": 1,
+   "command": "census check: merged sync PR for v0.8.216 and children of 2227",
+   "exitCode": 0,
+   "output": "PRs naming v0.8.216: []\nopen children of 2227: []\n"
+  },
+  {
+   "contractIndex": 1,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "Every disposition in docs/agents/issue-hygiene/heygen-com-hyperframes-2227.md (add hyperframes: accept-candidate; 12 removals: accept-candidate; version v0.8.216: needs-founder) is reproduced by the commands above from the census file and the registry at integration/steward-ultra-2026-12-13 5f6f54ac. The 3 comments on #2227 were not read (census holds only a count and no allowed command reads comments); the proposal says so."
+  },
+  {
+   "contractIndex": 2,
+   "command": "git diff --stat integration/steward-ultra-2026-12-13...HEAD",
+   "exitCode": 0,
+   "output": " .../issue-hygiene/heygen-com-hyperframes-2227.md   | 153 +++++++++++++++++++++\n 1 file changed, 153 insertions(+)\n"
+  },
+  {
+   "contractIndex": 2,
+   "command": "git diff --name-only integration/steward-ultra-2026-12-13...HEAD | grep -v -E '^(docs/agents/issue-hygiene/|tests/steward/)' | wc -l   # files outside the allowed paths (expect 0)",
+   "exitCode": 0,
+   "output": "0\n"
+  },
+  {
+   "contractIndex": 3,
+   "command": "python -m pytest tests/steward/issuehygiene",
+   "exitCode": 0,
+   "output": "........................................................................ [ 81%]\n........................................................................ [ 88%]\n........................................................................ [ 95%]\n..............................................                           [100%]\n1054 passed in 196.71s (0:03:16)\n"
+  },
+  {
+   "contractIndex": 3,
+   "command": "python scripts/check_steward_coverage.py --check",
+   "exitCode": 0,
+   "output": "Steward coverage check: ok\n"
+  },
+  {
+   "contractIndex": 3,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "Not changed, noticed: (a) reconcile.py evaluateUmbrella legacy componentAdds branch tests a add only against suiteComponents, so an add naming the suite capstone itself (heygen-com/hyperframes) can never resolve: false positive legacy-component-add-unresolved. src/** is forbidden to this dispatch; reported as new debt. (b) #1996 (parent #1823 closed) is a separate debt, not in this batch. (c) general-video is also frozen, not in this payload. No issue was closed, commented on or edited; no registry file was touched."
+  }
+ ]
+}
