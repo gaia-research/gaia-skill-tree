@@ -1,5 +1,5 @@
 {
- "generation": 2464,
+ "generation": 2465,
  "lane": {
   "entries": [
    {
@@ -7300,14 +7300,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-9a839b56e70b244f559c",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-12-12T19:12:56.009177Z",
+      "from": "dispatched",
+      "reason": "accepted by independent verification (integration integrate by steward-ultra orchestrator (lead), campaign steward-ultra-2026-12-13; verified by claude-subagent:a29e6ce6c29b0d685)",
+      "to": "closed"
      }
     ],
-    "lastTransitionAt": "2026-12-12T17:56:26.142749Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-12-12T19:12:56.009177Z",
+    "lastVerdict": "accept",
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "closed"
    }
   ],
   "policy": {
@@ -192242,6 +192248,12 @@
      "debtId": "debt:workflow_hygiene:github-workflows-weekly-content-engine-yml:a90df8685cd99a62",
      "emittedAt": "2026-12-12T18:51:38.101461Z",
      "idempotencyKey": "integrate:dispatch-9a839b56e70b244f559c:1",
+     "outcome": {
+      "base": "integration/steward-ultra-2026-12-13",
+      "by": "steward-ultra orchestrator (lead), campaign steward-ultra-2026-12-13",
+      "decision": "integrate",
+      "mergeCommit": "87c5e66474a7fb5b69f3adc171b2d137ed04c638"
+     },
      "params": {
       "attempt": 1,
       "base": "integration/steward-ultra-2026-12-13",
@@ -192249,7 +192261,8 @@
       "debtId": "debt:workflow_hygiene:github-workflows-weekly-content-engine-yml:a90df8685cd99a62",
       "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T175159Z-a41d87e7/build-e33bbb38fbc4.diff"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-12T19:12:56.009151Z",
+     "status": "done",
      "stepId": "integrate:e33bbb38fbc4:1",
      "type": "lead.integrate"
     },
@@ -192457,6 +192470,13 @@
      "at": "2026-12-12T19:12:49.455308Z",
      "by": "steward-ultra orchestrator (lead), campaign steward-ultra-2026-12-13",
      "debtId": "debt:workflow_hygiene:github-workflows-validate-yml:8c6baaebf1b3043e",
+     "decision": "integrate",
+     "type": "integrate"
+    },
+    {
+     "at": "2026-12-12T19:12:56.009177Z",
+     "by": "steward-ultra orchestrator (lead), campaign steward-ultra-2026-12-13",
+     "debtId": "debt:workflow_hygiene:github-workflows-weekly-content-engine-yml:a90df8685cd99a62",
      "decision": "integrate",
      "type": "integrate"
     }
@@ -195215,11 +195235,11 @@
      "stepId": "integrate:946fc8621afc:1"
     },
     {
-     "at": "2026-12-12T18:51:38.101461Z",
+     "at": "2026-12-12T19:12:56.009151Z",
      "debtId": "debt:workflow_hygiene:github-workflows-weekly-content-engine-yml:a90df8685cd99a62",
      "idempotencyKey": "integrate:dispatch-9a839b56e70b244f559c:1",
      "kind": "lead.integrate",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "integrate:e33bbb38fbc4:1"
     },
     {
@@ -195271,11 +195291,11 @@
    "tokensOut": 0,
    "trigger": "manual",
    "unresolvedWork": [],
-   "updatedAt": "2026-12-12T19:12:49.455284Z"
+   "updatedAt": "2026-12-12T19:12:56.009151Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T19:12:49.460139Z",
+ "updatedAt": "2026-12-12T19:12:56.014286Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
@@ -205185,6 +205205,12 @@
      "from": "building",
      "reason": "independent verification by claude-subagent:a29e6ce6c29b0d685 (sonnet, effort high)",
      "to": "verified"
+    },
+    {
+     "at": "2026-12-12T19:12:56.009177Z",
+     "from": "verified",
+     "reason": "integrated by steward-ultra orchestrator (lead), campaign steward-ultra-2026-12-13",
+     "to": "landed"
     }
    ],
    "kind": "workflow_hygiene",
@@ -205202,8 +205228,8 @@
    "routine": "ci-architecture-steward",
    "runId": "run-20261212T175159Z-a41d87e7",
    "source": "ci-workflow",
-   "state": "verified",
-   "updatedAt": "2026-12-12T18:51:38.101461Z",
+   "state": "landed",
+   "updatedAt": "2026-12-12T19:12:56.009177Z",
    "verification": {
     "agentId": "claude-subagent:a29e6ce6c29b0d685",
     "rationale": "Refetched the 24 pinned runs for job generate first: workflowproof fetch exited 0 with recompute byte-identical (23 rows, 1 run without the job, sha256 matches). workflowproof history reproduced the selection: 23 executed rows, 21 successful, durations 30 to 74 s, value 5. The diff against 5f6f54ac is one commit, one file, one insertion: timeout-minutes: 5 directly under jobs.generate in .github/workflows/weekly-content-engine.yml; the workflow has one job; YAML parses. No sleeps or poll loops; the environment approval wait precedes job start. Baseline had no timeout. No tests or validators changed. Not rerun: check_steward_coverage.py, sensor tests, and the CI sensor on the candidate.",
