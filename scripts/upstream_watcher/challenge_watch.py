@@ -1221,7 +1221,11 @@ def run_challenge_watch(
                     data = json.loads(cand.read_text(encoding="utf-8"))
                     raw_list = data if isinstance(data, list) else data.get("challenges", [])
                     break
-                except Exception:
+                except (OSError, ValueError, AttributeError) as exc:
+                    print(
+                        f"warning: skipping unreadable challenge file {cand}: {exc}",
+                        file=sys.stderr,
+                    )
                     continue
     elif isinstance(challenges, (str, Path)):
         c_path = Path(challenges)
