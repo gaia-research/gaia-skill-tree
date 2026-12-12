@@ -1,5 +1,5 @@
 {
- "generation": 2418,
+ "generation": 2419,
  "lane": {
   "entries": [
    {
@@ -191970,6 +191970,15 @@
      "debtId": "debt:issue_suite_review:unbatched:0c31d5e5639bba08",
      "emittedAt": "2026-12-12T17:56:26.142749Z",
      "idempotencyKey": "dispatch-4d38e276e757a0fb13c4:1",
+     "outcome": {
+      "agentId": "claude-subagent:a9a61a31325f4b9a0",
+      "diffPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/build-091e77259b68.diff",
+      "effort": "high",
+      "model": "sonnet",
+      "noChange": false,
+      "proofPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/build-091e77259b68.proof.json",
+      "summary": "Issue suite review, unbatched batch (#1996 heygen-com/hyperframes-studio): proposal file docs/agents/issue-hygiene/unbatched-heygen-com-hyperframes-2026-12-12.md marks the single row needs-founder (no exact registry record, orphan child of closed umbrella #1823, unpinned evidence URL)."
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -191990,7 +191999,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/build-091e77259b68.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-12T18:05:17.000660Z",
+     "status": "done",
      "stepId": "build:091e77259b68:1",
      "type": "agent.build"
     }
@@ -192030,6 +192040,18 @@
      "model": "sonnet",
      "role": "builder",
      "stepId": "build:e33bbb38fbc4:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "claude-subagent:a9a61a31325f4b9a0",
+     "at": "2026-12-12T18:05:17.000685Z",
+     "costUsd": null,
+     "debtId": "debt:issue_suite_review:unbatched:0c31d5e5639bba08",
+     "effort": "high",
+     "model": "sonnet",
+     "role": "builder",
+     "stepId": "build:091e77259b68:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -193305,6 +193327,12 @@
      "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T175159Z-a41d87e7/build-e33bbb38fbc4.diff",
      "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T175159Z-a41d87e7/build-e33bbb38fbc4.proof.json",
      "stepId": "build:e33bbb38fbc4:1"
+    },
+    {
+     "debtId": "debt:issue_suite_review:unbatched:0c31d5e5639bba08",
+     "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T175159Z-a41d87e7/build-091e77259b68.diff",
+     "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T175159Z-a41d87e7/build-091e77259b68.proof.json",
+     "stepId": "build:091e77259b68:1"
     }
    ],
    "pullRequests": [],
@@ -193391,26 +193419,27 @@
      "stepId": "build:f67d13b7e721:1"
     },
     {
-     "at": "2026-12-12T17:56:26.142749Z",
+     "at": "2026-12-12T18:05:17.000660Z",
      "debtId": "debt:issue_suite_review:unbatched:0c31d5e5639bba08",
      "idempotencyKey": "dispatch-4d38e276e757a0fb13c4:1",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:091e77259b68:1"
     }
    ],
    "thinkingEfforts": [
+    "high",
     "medium"
    ],
    "tokensIn": 0,
    "tokensOut": 0,
    "trigger": "manual",
    "unresolvedWork": [],
-   "updatedAt": "2026-12-12T18:03:37.842048Z"
+   "updatedAt": "2026-12-12T18:05:17.000660Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T18:03:37.843912Z",
+ "updatedAt": "2026-12-12T18:05:17.002407Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [],
@@ -193481,19 +193510,41 @@
    "verification": null
   },
   "debt:issue_suite_review:unbatched:0c31d5e5639bba08": {
-   "assignments": [],
+   "assignments": [
+    {
+     "agentId": "claude-subagent:a9a61a31325f4b9a0",
+     "at": "2026-12-12T18:05:17.000685Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "sonnet",
+     "role": "builder",
+     "stepId": "build:091e77259b68:1",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "integration/steward-ultra-2026-12-13",
    "branch": "steward/b/issue-suite-review-091e77259b68",
-   "build": null,
+   "build": {
+    "agentId": "claude-subagent:a9a61a31325f4b9a0",
+    "attempt": 1,
+    "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T175159Z-a41d87e7/build-091e77259b68.diff",
+    "dispatchId": "dispatch-4d38e276e757a0fb13c4",
+    "noChange": false,
+    "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T175159Z-a41d87e7/build-091e77259b68.proof.json",
+    "recordedAt": "2026-12-12T18:05:17.000685Z",
+    "summary": "Issue suite review, unbatched batch (#1996 heygen-com/hyperframes-studio): proposal file docs/agents/issue-hygiene/unbatched-heygen-com-hyperframes-2026-12-12.md marks the single row needs-founder (no exact registry record, orphan child of closed umbrella #1823, unpinned evidence URL)."
+   },
    "createdAt": "2026-12-12T17:56:26.142749Z",
    "debtId": "debt:issue_suite_review:unbatched:0c31d5e5639bba08",
    "dispatchId": "dispatch-4d38e276e757a0fb13c4",
    "dispatchedAt": "2026-12-12T17:56:26.142749Z",
    "evidence": {
+    "buildBundle": "f9a9f11b6d554dce324ed544cd9311c2e3b11a68eaea19c29334a6dfef66f694",
     "dispatchBundle": "8f4f95fa16d06ca646106633cec1a80acb6ef1f438ea07f3e5160cc71491e0be",
-    "evidenceCommit": "a18cd1546d42585b5c12665413db143fd7002569"
+    "evidenceCommit": "d6e92c57952b8eca030e6a2cd7acad9c489c7b7b"
    },
    "history": [
     {
@@ -193511,7 +193562,7 @@
    "runId": "run-20261212T175159Z-a41d87e7",
    "source": "issue-hygiene",
    "state": "building",
-   "updatedAt": "2026-12-12T17:56:26.142749Z",
+   "updatedAt": "2026-12-12T18:05:17.000685Z",
    "verification": null
   },
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
