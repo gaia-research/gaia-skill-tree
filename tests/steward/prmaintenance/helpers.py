@@ -134,12 +134,29 @@ class Fixture:
         return self.commit(f"feat(content-engine): weekly report {label}")
 
 
-def makeRepo(tmp: Path, labels: tuple[str, ...] = ("2026-42", "2026-43"), version: str = VERSION) -> Fixture:
+def addAtlas(root: Path) -> None:
+    """Give a fixture the atlas prerender the real generator runs on the archive page: its script, the views it runs and the data
+    those views read. The registry and post files are minimal; the archive view only needs them to exist."""
+
+    shutil.copytree(SOURCE / "scripts/atlas", root / "scripts/atlas")
+    (root / "docs/js").mkdir(parents=True, exist_ok=True)
+    for source in (SOURCE / "docs/js").iterdir():
+        if source.name.startswith("atlas-") or source.name in ("evidence-provenance.js", "tm-config.js"):
+            shutil.copy(source, root / "docs/js" / source.name)
+    for relative, data in (("docs/graph/gaia.json", {"skills": []}), ("docs/graph/named/index.json", {"buckets": {}}),
+                           ("docs/meta/posts.json", {"posts": []})):
+        (root / relative).parent.mkdir(parents=True, exist_ok=True)
+        (root / relative).write_text(json.dumps(data) + "\n", encoding="utf-8")
+
+
+def makeRepo(tmp: Path, labels: tuple[str, ...] = ("2026-42", "2026-43"), version: str = VERSION, atlas: bool = False) -> Fixture:
     root = tmp / "repo"
     root.mkdir(parents=True)
     run(root, "init", "-q", "-b", "main")
     shutil.copytree(SOURCE / "scripts/contentEngine", root / "scripts/contentEngine", ignore=shutil.ignore_patterns("__pycache__"))
     shutil.copy(SOURCE / "scripts/publication_context.py", root / "scripts/publication_context.py")
+    if atlas:
+        addAtlas(root)
     (root / ".gitignore").write_text(".gaia/\n", encoding="utf-8")
     (root / "pyproject.toml").write_text(f'[project]\nname = "x"\nversion = "{version}"\n', encoding="utf-8")
     for relative in ("founder/steward/POLICY.yaml", "founder/steward/pr-producers.json",
