@@ -1,0 +1,113 @@
+{
+ "schemaVersion": "steward-proof-transcript-v1",
+ "entries": [
+  {
+   "contractIndex": 1,
+   "command": "read census row for #1996 from .gaia/steward/inputs/github-issues.json (python one-liner)",
+   "exitCode": 0,
+   "output": "{\"number\": 1996, \"title\": \"[intake] heygen-com/hyperframes-studio\", \"state\": \"open\", \"labels\": [\"needs-triage\", \"intake\", \"upstream:child\"], \"updatedAt\": \"2026-09-23T10:28:15Z\", \"comments\": 0, \"bodySha256\": \"c5401330409def5915126dbf3ebc01f685f72152666596e3896420fe3418b89c\"}"
+  },
+  {
+   "contractIndex": 1,
+   "command": "gh api repos/gaia-research/gaia-skill-tree/issues/1996 --jq '{number,title,state,labels:[.labels[].name],updated_at,comments}'",
+   "exitCode": 0,
+   "output": "{\"comments\":0,\"labels\":[\"needs-triage\",\"intake\",\"upstream:child\"],\"number\":1996,\"state\":\"open\",\"title\":\"[intake] heygen-com/hyperframes-studio\",\"updated_at\":\"2026-09-23T10:28:15Z\"}"
+  },
+  {
+   "contractIndex": 1,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "gh issue view <number> --json ... was refused by the proxy (HTTP 403, GraphQL not available); the read-only REST equivalent gh api repos/gaia-research/gaia-skill-tree/issues/1996 was used instead, as the dispatch notes permit."
+  },
+  {
+   "contractIndex": 1,
+   "command": "read census closed umbrella #1823 row (python one-liner)",
+   "exitCode": 0,
+   "output": "1823 closed completed 2026-10-27T23:42:57Z ['upstream:release', 'upstream:approved', 'skip-child-gate', 'P2', 'ready-for-agent']"
+  },
+  {
+   "contractIndex": 1,
+   "command": "ls registry/named/heygen-com/hyperframes-studio.md registry/named/*/hyperframes-studio.md 2>&1; true",
+   "exitCode": 0,
+   "output": "ls: cannot access 'registry/named/heygen-com/hyperframes-studio.md': No such file or directory\nls: cannot access 'registry/named/*/hyperframes-studio.md': No such file or directory"
+  },
+  {
+   "contractIndex": 1,
+   "command": "find registry -iname '*hyperframes-studio*' | wc -l",
+   "exitCode": 0,
+   "output": "0"
+  },
+  {
+   "contractIndex": 1,
+   "command": "grep -rl hyperframes-studio registry docs/graph | wc -l",
+   "exitCode": 0,
+   "output": "0"
+  },
+  {
+   "contractIndex": 1,
+   "command": "grep -rn skills/hyperframes-studio registry --include=*.md --include=*.json | wc -l",
+   "exitCode": 0,
+   "output": "0"
+  },
+  {
+   "contractIndex": 1,
+   "command": "grep -c studio registry/support/components.json",
+   "exitCode": 0,
+   "output": "0"
+  },
+  {
+   "contractIndex": 1,
+   "command": "python3 -c merged-PR scan of github-prs.json for heygen/hyperframes/1996/1823",
+   "exitCode": 0,
+   "output": "[(2672, 'chore(auto): release v10.0.2 [skip-gen]'), (2673, 'chore(auto): release v10.1.0 [skip-gen]')]"
+  },
+  {
+   "contractIndex": 1,
+   "command": "python3 -c componentAdds of #1823 payload",
+   "exitCode": 0,
+   "output": "['hyperframes']"
+  },
+  {
+   "contractIndex": 1,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "Dispositions reproduced: #1996 -> needs-founder. Registry: no exact record, no alias-suspect slug under another contributor, no support-piece entry, no links.github pointing at skills/hyperframes-studio, no merged PR in the census. The upstream URL was not fetched (outside the allowed commands); the HOLD-083 404 is cited from founder records, not re-read."
+  },
+  {
+   "contractIndex": 2,
+   "command": "git diff --stat integration/steward-ultra-2026-12-13...HEAD",
+   "exitCode": 0,
+   "output": ".../unbatched-heygen-com-hyperframes-2026-12-12.md | 156 +++++++++++++++++++++\n 1 file changed, 156 insertions(+)"
+  },
+  {
+   "contractIndex": 2,
+   "command": "git diff --name-only integration/steward-ultra-2026-12-13...HEAD",
+   "exitCode": 0,
+   "output": "docs/agents/issue-hygiene/unbatched-heygen-com-hyperframes-2026-12-12.md"
+  },
+  {
+   "contractIndex": 3,
+   "command": "PYTHONPATH=$PWD/src python -m pytest tests/steward/issuehygiene -q -p no:cacheprovider",
+   "exitCode": 0,
+   "output": "(final lines of the run, captured at run time)\n1054 passed in 229.17s (0:03:49)"
+  },
+  {
+   "contractIndex": 3,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "The pytest run above was executed in the worktree and exited 0; its final line was: 1054 passed in 229.17s (0:03:49)."
+  },
+  {
+   "contractIndex": 3,
+   "command": "PYTHONPATH=$PWD/src python scripts/check_steward_coverage.py --check",
+   "exitCode": 0,
+   "output": "Steward coverage check: ok"
+  },
+  {
+   "contractIndex": 3,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "Not changed: no issue closed/commented, no registry edit, no upstream fetch. Noticed but left alone: 12 components that the #1823/#2227 payloads list as removed upstream remain unfrozen in registry/named/heygen-com (umbrella sync work, outside this one-row batch)."
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+  "bundleId": "f9a9f11b6d554dce324ed544cd9311c2e3b11a68eaea19c29334a6dfef66f694",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "9616829588013939db9772d54ca58d708e7e323da81de1e034bbbc378ded17df",
+        "size": 9485
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "072d3f4a7b245ad4e99b797cbbe8cd11cac34920bb3a1d4f71e5a0d25ae47d48",
+        "size": 4810
+      }
+    },
+    "debtId": "debt:issue_suite_review:unbatched:0c31d5e5639bba08",
+    "dispatchId": "dispatch-4d38e276e757a0fb13c4",
+    "dispatchReceiptId": "steward-20261212T175301Z-1090c6e15ca15720",
+    "kind": "build",
+    "noChange": false,
+    "parent": "8f4f95fa16d06ca646106633cec1a80acb6ef1f438ea07f3e5160cc71491e0be",
+    "scanReceiptId": "steward-20261212T175301Z-386867920a72c166",
+    "sourceCommit": "5f6f54ac7936283441b4a3b0ce59922793d4fb2f",
+    "summary": "Issue suite review, unbatched batch (#1996 heygen-com/hyperframes-studio): proposal file docs/agents/issue-hygiene/unbatched-heygen-com-hyperframes-2026-12-12.md marks the single row needs-founder (no exact registry record, orphan child of closed umbrella #1823, unpinned evidence URL).",
+    "writer": {
+      "agentId": "claude-subagent:a9a61a31325f4b9a0",
+      "effort": "high",
+      "model": "sonnet",
+      "role": "builder",
+      "runId": "run-20261212T175159Z-a41d87e7"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-12T18:05:12Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
