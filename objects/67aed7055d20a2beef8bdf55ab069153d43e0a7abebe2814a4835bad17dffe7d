@@ -1,0 +1,20 @@
+diff --git a/.github/workflows/sdk-tests.yml b/.github/workflows/sdk-tests.yml
+index 2b160526..61bdc992 100644
+--- a/.github/workflows/sdk-tests.yml
++++ b/.github/workflows/sdk-tests.yml
+@@ -22,6 +22,7 @@ jobs:
+   typescript:
+     name: TypeScript SDK (Node ${{ matrix.node-version }})
+     runs-on: ubuntu-latest
++    timeout-minutes: 5
+     strategy:
+       fail-fast: false
+       matrix:
+@@ -54,6 +55,7 @@ jobs:
+   python:
+     name: Python SDK (Python ${{ matrix.python-version }})
+     runs-on: ubuntu-latest
++    timeout-minutes: 5
+     strategy:
+       fail-fast: false
+       matrix:

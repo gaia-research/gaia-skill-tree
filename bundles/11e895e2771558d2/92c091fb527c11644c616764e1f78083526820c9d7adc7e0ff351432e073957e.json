@@ -1,0 +1,37 @@
+{
+  "bundleId": "92c091fb527c11644c616764e1f78083526820c9d7adc7e0ff351432e073957e",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "67aed7055d20a2beef8bdf55ab069153d43e0a7abebe2814a4835bad17dffe7d",
+        "size": 593
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "5b3b5b030dd1042bad0a67396338b40e4f0f1b1a4185009b847963442093565e",
+        "size": 26901
+      }
+    },
+    "debtId": "debt:workflow_hygiene:github-workflows-sdk-tests-yml:978c15bb23bc6ef3",
+    "dispatchId": "dispatch-3192370a5a6afddafd5b",
+    "dispatchReceiptId": "steward-20261212T164044Z-d070aee73c166893",
+    "kind": "build",
+    "noChange": false,
+    "parent": "d6d8ba364726e80e45b4b0f753766de23091052e067e32564a1aa402d9d3c9fd",
+    "scanReceiptId": "steward-20261212T164044Z-ec8a421497c15cbd",
+    "sourceCommit": "8ebf3c0c03533a80fca99ff69d21fb6100d486da",
+    "summary": "sdk-tests.yml: added timeout-minutes 5 to jobs typescript and python (history rule, n=150/147 successful).",
+    "writer": {
+      "agentId": "claude-subagent:a9f025593154ecefe",
+      "effort": "medium",
+      "model": "sonnet",
+      "role": "builder",
+      "runId": "run-20261212T163919Z-518417a5"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-12T16:52:33Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
