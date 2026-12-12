@@ -1,0 +1,35 @@
+{
+  "bundleId": "33d8aed0910ac6856ed396b5b9188ac51e899a77057150ec9790fd622e5b1029",
+  "identity": {
+    "artifacts": {
+      "verification-receipt": {
+        "name": "steward-20261212T173514Z-464909c6993336a9.json",
+        "sha256": "1927b25d8b8e1bec9909abe1c6af7012f15f7a94875700b8e9e03cc0cf5f9ff1",
+        "size": 5756
+      }
+    },
+    "binds": {
+      "candidateDiff": "7566d0459ebd0112b60f228bc86d61a21b712732bb4aed016c95ae3b1323a5ec",
+      "diffHash": "4e1ca99f26a93c7919e5babff7328999e28c07156849216e983c25320ca4c01a",
+      "proofTranscript": "09ba784fb24c0427f809a2ea9137cecc843848145911fcf116470418f36a84d6",
+      "transcriptHash": "9a038ecd48e93de88ba845e8d99d53e7e3134e1742389b3042c354410214027c"
+    },
+    "debtId": "debt:workflow_hygiene:github-workflows-upstream-watcher-yml:1c35d150efb14249",
+    "dispatchId": "dispatch-865d3339911fadec2c43",
+    "dispatchReceiptId": "steward-20261212T164044Z-8fa0f38669583485",
+    "kind": "verdict",
+    "parent": "a71867827c50689d1ef6602d91159209447f771945d4eb176fa8fb3b34d39b49",
+    "scanReceiptId": "steward-20261212T164044Z-ec8a421497c15cbd",
+    "sourceCommit": "8ebf3c0c03533a80fca99ff69d21fb6100d486da",
+    "verdict": "escalate",
+    "writer": {
+      "agentId": "cli",
+      "role": "mechanical",
+      "runId": "run-20261212T163919Z-518417a5"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-12T17:42:26Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
