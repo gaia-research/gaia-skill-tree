@@ -1,5 +1,5 @@
 {
- "generation": 2443,
+ "generation": 2444,
  "lane": {
   "entries": [
    {
@@ -7296,7 +7296,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-12T17:51:59.679751Z",
-   "expiresAt": "2026-12-12T19:30:59.053887Z",
+   "expiresAt": "2026-12-12T19:33:30.797512Z",
    "holder": "run-20261212T175159Z-a41d87e7"
   }
  },
@@ -192361,10 +192361,6 @@
    "decisions": [],
    "deferred": [
     {
-     "debtId": "debt:issue_suite_review:unbatched:0c31d5e5639bba08",
-     "reason": "BLOCKED: provenance unavailable: verification against restored evidence was refused: sensor coverage is unknown; refusing routing: pr-maintenance"
-    },
-    {
      "debtId": "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a",
      "reason": "BLOCKED: provenance unavailable: verification against restored evidence was refused: sensor coverage is unknown; refusing routing: pr-maintenance"
     }
@@ -193596,10 +193592,6 @@
     "verify": {
      "deferred": [
       {
-       "debtId": "debt:issue_suite_review:unbatched:0c31d5e5639bba08",
-       "reason": "BLOCKED: provenance unavailable: verification against restored evidence was refused: sensor coverage is unknown; refusing routing: pr-maintenance"
-      },
-      {
        "debtId": "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a",
        "reason": "BLOCKED: provenance unavailable: verification against restored evidence was refused: sensor coverage is unknown; refusing routing: pr-maintenance"
       }
@@ -193607,36 +193599,14 @@
      "expired": [],
      "results": [
       {
-       "debtId": "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52",
-       "receipt": "steward-20261212T181400Z-4209ad3a0912a3d8",
-       "result": "awaiting-verifier",
-       "verdict": "pending"
-      },
-      {
-       "debtId": "debt:issue_suite_review:obra-superpowers:dc92428120a70e04",
-       "receipt": "steward-20261212T182152Z-5241a6b64548634b",
-       "result": "awaiting-verifier",
-       "verdict": "pending"
-      },
-      {
        "debtId": "debt:issue_suite_review:unbatched:0c31d5e5639bba08",
-       "result": "deferred"
-      },
-      {
-       "debtId": "debt:workflow_hygiene:github-workflows-validate-yml:8c6baaebf1b3043e",
-       "receipt": "steward-20261212T183157Z-fa01f85896c22605",
+       "receipt": "steward-20261212T185234Z-36a4caad9f3a7549",
        "result": "awaiting-verifier",
        "verdict": "pending"
       },
       {
        "debtId": "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a",
        "result": "deferred"
-      },
-      {
-       "debtId": "debt:workflow_hygiene:github-workflows-weekly-content-engine-yml:a90df8685cd99a62",
-       "receipt": "steward-20261212T184210Z-9052c4d631da70bc",
-       "result": "awaiting-verifier",
-       "verdict": "pending"
       }
      ],
      "status": "awaiting-verifier"
@@ -193862,7 +193832,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T19:00:59.054144Z",
+ "updatedAt": "2026-12-12T19:03:30.797748Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
