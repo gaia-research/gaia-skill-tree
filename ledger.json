@@ -1,5 +1,5 @@
 {
- "generation": 2485,
+ "generation": 2486,
  "lane": {
   "entries": [
    {
@@ -7197,7 +7197,7 @@
     "state": "dispatched"
    },
    {
-    "attempts": 1,
+    "attempts": 2,
     "debtId": "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac",
     "firstQueuedAt": "2026-11-07T09:28:17.139193Z",
     "history": [
@@ -7218,14 +7218,20 @@
       "from": "dispatched",
       "reason": "rejected on attempt 1; returned to the queue (independent verification by claude-subagent:af9b39c8d14b478b4 (sonnet, effort high))",
       "to": "queued"
+     },
+     {
+      "at": "2026-12-12T21:51:17.875896Z",
+      "from": "queued",
+      "reason": "handed out as dispatch-a964bb5a33a2dcfe25da",
+      "to": "dispatched"
      }
     ],
-    "lastTransitionAt": "2026-12-12T17:43:31.072069Z",
-    "lastVerdict": "reject",
+    "lastTransitionAt": "2026-12-12T21:51:17.875896Z",
+    "lastVerdict": null,
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "queued"
+    "state": "dispatched"
    },
    {
     "attempts": 1,
@@ -7362,7 +7368,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-12T21:44:09.973504Z",
-   "expiresAt": "2026-12-12T22:26:10.581017Z",
+   "expiresAt": "2026-12-12T22:26:24.078531Z",
    "holder": "run-20261212T214409Z-cffd756d"
   }
  },
@@ -195400,6 +195406,34 @@
      "status": "pending",
      "stepId": "build:be518b3d2792:2",
      "type": "agent.build"
+    },
+    {
+     "debtId": "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac",
+     "emittedAt": "2026-12-12T21:51:17.875896Z",
+     "idempotencyKey": "dispatch-a964bb5a33a2dcfe25da:2",
+     "params": {
+      "allowedModels": [
+       "haiku",
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 2,
+      "base": "integration/steward-ultra-2026-12-13",
+      "branch": "steward/b/workflow-hygiene-f5a66b5041fb",
+      "debtId": "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac",
+      "dispatchId": "dispatch-a964bb5a33a2dcfe25da",
+      "effortRequired": true,
+      "outputs": {
+       "diffPath": ".gaia/steward/full/run-20261212T214409Z-cffd756d/build-f5a66b5041fb.diff",
+       "proofPath": ".gaia/steward/full/run-20261212T214409Z-cffd756d/build-f5a66b5041fb.proof.json"
+      },
+      "promptPath": ".gaia/steward/full/run-20261212T214409Z-cffd756d/build-f5a66b5041fb.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "build:f5a66b5041fb:2",
+     "type": "agent.build"
     }
    ],
    "actor": "cli",
@@ -196200,6 +196234,14 @@
      "kind": "agent.build",
      "status": "awaiting",
      "stepId": "build:be518b3d2792:2"
+    },
+    {
+     "at": "2026-12-12T21:51:17.875896Z",
+     "debtId": "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac",
+     "idempotencyKey": "dispatch-a964bb5a33a2dcfe25da:2",
+     "kind": "agent.build",
+     "status": "awaiting",
+     "stepId": "build:f5a66b5041fb:2"
     }
    ],
    "thinkingEfforts": [],
@@ -196210,7 +196252,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T21:56:10.592072Z",
+ "updatedAt": "2026-12-12T21:56:24.090785Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
@@ -205784,20 +205826,18 @@
      "tokensOut": null
     }
    ],
-   "attempt": 1,
+   "attempt": 2,
    "authority": "B",
    "baseBranch": "integration/steward-ultra-2026-12-13",
-   "blockedReason": "independent verification by claude-subagent:af9b39c8d14b478b4 (sonnet, effort high): rejected - The finding reproduces at HEAD 8ebf3c0c: yaml.safe_load of .github/workflows/upstream-reject.yml shows jobs reject and legacy-reject have no timeout-minutes and",
    "branch": "steward/b/workflow-hygiene-f5a66b5041fb",
    "build": null,
    "createdAt": "2026-12-12T16:44:12.875812Z",
    "debtId": "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac",
    "dispatchId": "dispatch-a964bb5a33a2dcfe25da",
-   "dispatchedAt": "2026-12-12T16:44:12.875812Z",
+   "dispatchedAt": "2026-12-12T21:51:17.875896Z",
    "evidence": {
-    "buildBundle": "a7e64237a55d74fa6dac6ec953cb8e477fbab5fb66823596badac2ad4783480f",
-    "dispatchBundle": "7b3573812debe04b032c66d747c86ac603c160a1b542a87656a5d64746a1a804",
-    "evidenceCommit": "f8fab3fdf31bfc3bf9ddf8413f5138f25c819c6e"
+    "dispatchBundle": "b77baddfd99224b6617bada2ba7a40c83f0ac4e12cf0de8625306073cdccd3ba",
+    "evidenceCommit": "688bb7a8a0c3b088edfe639bcf6a97a5d6ccad78"
    },
    "history": [
     {
@@ -205811,6 +205851,12 @@
      "from": "building",
      "reason": "independent verification by claude-subagent:af9b39c8d14b478b4 (sonnet, effort high): rejected - The finding reproduces at HEAD 8ebf3c0c: yaml.safe_load of .github/workflows/upstream-reject.yml shows jobs reject and legacy-reject have no timeout-minutes and",
      "to": "blocked"
+    },
+    {
+     "at": "2026-12-12T21:51:17.875896Z",
+     "from": "blocked",
+     "reason": "dispatched as dispatch-a964bb5a33a2dcfe25da (attempt 2)",
+     "to": "building"
     }
    ],
    "kind": "workflow_hygiene",
@@ -205823,20 +205869,14 @@
      "verifierPromptPath": ".gaia/steward/full/run-20261212T163919Z-518417a5/verify-f5a66b5041fb.prompt.md"
     }
    ],
-   "promptPath": ".gaia/steward/full/run-20261212T163919Z-518417a5/build-f5a66b5041fb.prompt.md",
+   "promptPath": ".gaia/steward/full/run-20261212T214409Z-cffd756d/build-f5a66b5041fb.prompt.md",
    "pullRequest": null,
    "routine": "ci-architecture-steward",
-   "runId": "run-20261212T163919Z-518417a5",
+   "runId": "run-20261212T214409Z-cffd756d",
    "source": "ci-workflow",
-   "state": "blocked",
-   "updatedAt": "2026-12-12T17:43:31.072069Z",
-   "verification": {
-    "agentId": "claude-subagent:af9b39c8d14b478b4",
-    "rationale": "The finding reproduces at HEAD 8ebf3c0c: yaml.safe_load of .github/workflows/upstream-reject.yml shows jobs reject and legacy-reject have no timeout-minutes and no uses key; grep finds no timeout in the file. The no-change claim is not supported by repository state.",
-    "recordedAt": "2026-12-12T17:43:31.072069Z",
-    "stage": "judged",
-    "verdict": "reject"
-   }
+   "state": "building",
+   "updatedAt": "2026-12-12T21:51:17.875896Z",
+   "verification": null
   },
   "debt:workflow_hygiene:github-workflows-upstream-watcher-yml:1c35d150efb14249": {
    "assignments": [
