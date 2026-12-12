@@ -1,0 +1,95 @@
+{
+  "action": "verify",
+  "artifact": {
+    "attributionFailed": false,
+    "authorityStillValid": true,
+    "changeSet": {
+      "deletedGuardFiles": [],
+      "diffHash": "63feb2ae988c4b20114b19a3c18545d294c089cf458dc240583f2af40865d184",
+      "fileCount": 1,
+      "files": [
+        {
+          "added": 1,
+          "deletedFile": false,
+          "path": ".github/workflows/verify-evidence.yml",
+          "removed": 0
+        }
+      ],
+      "guardSignalAdded": 0,
+      "guardSignalRemoved": 0
+    },
+    "debtId": "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a",
+    "decidedBy": "machine",
+    "dispatchId": "dispatch-f99405f72853534bd80e",
+    "findingConfirmed": true,
+    "globalNewDebt": [],
+    "guardsWeakened": false,
+    "newDebt": [],
+    "proof": {
+      "entries": [
+        {
+          "command": "statement",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m gaia_cli.steward.workflowproof fetch --workflow .github/workflows/verify-evidence.yml --job verify --out /tmp/gaia-steward-history/dispatch-f99405f72853534bd80e/build/verify.json",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m gaia_cli.steward.workflowproof no-history --class install-build-test --declared-wait-seconds 0 --history /tmp/gaia-steward-history/dispatch-f99405f72853534bd80e/build/verify.json",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "statement",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "statement",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "python -c \"import sys, yaml; yaml.safe_load(open(sys.argv[1]))\" .github/workflows/verify-evidence.yml",
+          "contractIndex": 4,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m pytest tests/steward/test_sensors_ci.py",
+          "contractIndex": 5,
+          "exitCode": 0
+        },
+        {
+          "command": "python scripts/check_steward_coverage.py --check",
+          "contractIndex": 5,
+          "exitCode": 0
+        }
+      ],
+      "transcriptHash": "31701bc51373dfca32664df41cc1a6baecee38ce5666d4cc42eb79b2e0015988"
+    },
+    "proofValid": true,
+    "reasons": [
+      "a workflow edit must be proven to add only job-level timeout-minutes: .github/workflows/verify-evidence.yml: inserted line 'timeout-minutes: 30' is not exactly an unquoted, uncommented 'timeout-minutes: 1..360' entry",
+      "patch attribution not run: the change set is out of scope"
+    ],
+    "recompute": [
+      "python -m gaia_cli.steward.workflowproof fetch --workflow .github/workflows/verify-evidence.yml --job verify --run-ids 25308717298:4,25662040269:1,26026193085:1,26394601215:1,26751784518:1,27131441571:1,27544344505:1,27950110674:1,28366452943:1,28783764477:1,29237250160:1,29729065397:1,30254824060:1,30801796792:1,31365392448:1,32002586871:1,32698448964:1,33391695656:1,34116075834:1,34838524179:1,35595641300:1,36423224162:1,37315956697:1,38260873762:1,39247568313:1,40319831353:1,41462660735:1,42639326417:1,43886548579:1,45223967890:1,47886280931:1 --expect-sha256 5676872038290b092007cf1848b4c9fadf50cc63db1681246ae4978b311f2fcd --out ${TMPDIR:-/tmp}/gaia-steward-history/dispatch-f99405f72853534bd80e/verify/verify.json",
+      "python -m gaia_cli.steward.workflowproof history --history ${TMPDIR:-/tmp}/gaia-steward-history/dispatch-f99405f72853534bd80e/verify/verify.json"
+    ],
+    "schemaVersion": "steward-verification-verdict-v1",
+    "scopeValid": false,
+    "unrelatedNewDebt": [],
+    "verdict": "reject"
+  },
+  "models": [],
+  "repairs": [],
+  "result": {
+    "status": "verdict:reject"
+  },
+  "runId": "steward-20261212T221319Z-dd593b096dc22052",
+  "scanReceiptId": "steward-20261212T221319Z-fdac994fc6ba0c3b",
+  "schemaVersion": "steward-routing-receipt-v1"
+}
