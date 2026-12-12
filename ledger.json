@@ -1,5 +1,5 @@
 {
- "generation": 2378,
+ "generation": 2379,
  "lane": {
   "entries": [
    {
@@ -7242,7 +7242,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-12T16:39:19.558538Z",
-   "expiresAt": "2026-12-12T18:12:30.876876Z",
+   "expiresAt": "2026-12-12T18:12:36.020517Z",
    "holder": "run-20261212T163919Z-518417a5"
   }
  },
@@ -188551,6 +188551,7 @@
    "ciResults": [],
    "costUsd": 0.0,
    "decisions": [],
+   "deferred": [],
    "desk": {
     "asOf": "2026-12-12T16:45:39.646002Z",
     "decisions": [
@@ -190022,6 +190023,20 @@
      "skippedActive": [
       "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b"
      ]
+    },
+    "verify": {
+     "deferred": [],
+     "expired": [],
+     "results": [
+      {
+       "debtId": "debt:workflow_hygiene:github-workflows-upstream-watcher-yml:1c35d150efb14249",
+       "reasons": [
+        "patch attribution failed; failing closed on safety gate"
+       ],
+       "result": "mechanical-escalate"
+      }
+     ],
+     "status": "awaiting-verifier"
     }
    },
    "proofArtifacts": [
@@ -190211,7 +190226,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T17:42:30.886315Z",
+ "updatedAt": "2026-12-12T17:42:36.020742Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
