@@ -66,7 +66,7 @@
 - **What a later session should do first:** read `FOUNDER-CHOICES.md` and the Artifact database for choices; record them verbatim before acting; do not reopen escalated lane items without a ruling.
 - **Scheduled check-ins:** deleted at closeout; the PR activity subscription is removed at closeout.
 
-### 2026-12-13T00:10Z (checkpoint 5, corrections after independent record review)
+### 2026-12-12T23:48Z (checkpoint 5, corrections after independent record review)
 
 Three independent reviewers fact-checked the closeout records (ledger SU-057). Corrections to
 statements in earlier checkpoints of this file, which are left as written above:
@@ -83,3 +83,12 @@ statements in earlier checkpoints of this file, which are left as written above:
 - "25 Class C cards" should read: 25 founder-decision cards (Class C debt plus Class A and B items
   that no route may act on).
 - All 20 stale Trust Magnitude stamps are on frozen skills (card FD-02 was rewritten).
+
+### 2026-12-12T23:58Z (closing entry)
+
+- **Closing observation** `run-20261212T234950Z-a8abe260` on `20925e2e`: 165 open debts (A 1, B 91, C 73), none created, no unknown coverage; `test-history` not evaluated (no input). The only later commit is this one (records only).
+- **Merged:** 37 verified repair units and 5 lane items; 14 lane items dispatched in all (5 integrated, 9 escalated).
+- **Pull request:** gaia-research/gaia-skill-tree #2679, draft, integration to main, no merge conflict.
+- **Founder page:** 25 cards, corrected after review; no choice recorded; nothing executed.
+- **Continuations:** all campaign scheduled check-ins deleted; PR activity subscription removed; no worker running. The campaign is closed; nothing resumes on its own.
+- **For a later session:** start from `FOUNDER-CHOICES.md`. Record any founder choice verbatim before acting. Escalated lane items return to the lane only by a founder ruling.
