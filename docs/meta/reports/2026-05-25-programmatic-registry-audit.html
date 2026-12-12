@@ -643,6 +643,7 @@
     loadChangelog();
 
     async function initChart() {
+      if (typeof Chart === 'undefined') return;
       const response = await fetch('may-2026-timeline.json');
       const data = await response.json();
 
