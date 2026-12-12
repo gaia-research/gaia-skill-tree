@@ -1142,7 +1142,7 @@ def build_docs_named_index(check: bool) -> bool:
                         file=sys.stderr,
                     )
                     return False
-            except Exception:
+            except Exception:  # steward: best-effort: a failure while classifying drift as routine falls through to the strict hard-fail diff below (fail-closed)
                 pass
         print("diff docs/graph/named/index.json")
         return True
@@ -1191,7 +1191,7 @@ def build_trust_ledger(check: bool) -> bool:
                 if json.dumps(a, sort_keys=True, ensure_ascii=False) == json.dumps(b, sort_keys=True, ensure_ascii=False):
                     globals()["_TRUST_LEDGER_ROUTINE"] = True
                     return False
-            except Exception:
+            except Exception:  # steward: best-effort: a failure in the normalized-equality check falls through to the materiality check and then the strict hard-fail diff (fail-closed)
                 pass
 
             # Materiality check: distinguish routine adoption drift from material trust changes
@@ -1273,7 +1273,7 @@ def build_installability_projection(check: bool) -> bool:
                         file=sys.stderr,
                     )
                     return False
-            except Exception:
+            except Exception:  # steward: best-effort: a failure while classifying drift as routine falls through to the strict hard-fail diff below (fail-closed)
                 pass
             print("diff docs/graph/installability/index.json")
             return True
@@ -1373,7 +1373,7 @@ def build_api_projection(check: bool) -> bool:
                         file=sys.stderr,
                     )
                     return False
-            except Exception:
+            except Exception:  # steward: best-effort: a failure while classifying drift as routine falls through to the strict hard-fail diff below (fail-closed)
                 pass
             for d in drifts:
                 print(f"diff docs/api/v1/{d}")
