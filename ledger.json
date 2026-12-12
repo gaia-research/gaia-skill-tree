@@ -1,5 +1,5 @@
 {
- "generation": 2515,
+ "generation": 2516,
  "lane": {
   "entries": [
    {
@@ -7398,7 +7398,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-12T21:44:09.973504Z",
-   "expiresAt": "2026-12-12T22:49:21.761136Z",
+   "expiresAt": "2026-12-12T22:52:39.568632Z",
    "holder": "run-20261212T214409Z-cffd756d"
   }
  },
@@ -196205,7 +196205,7 @@
     "push": true,
     "routine": null
    },
-   "phase": "reobserve",
+   "phase": "retro",
    "phases": {
     "class_a": {
      "issueClosures": {
@@ -196726,6 +196726,534 @@
      "sourceHead": "db4e51bdbc5c8120622536c24e230c437c2eb1e2",
      "unresolvedWork": 0
     },
+    "reobserve": {
+     "authorityCounts": {
+      "A": 1,
+      "B": 91,
+      "C": 73
+     },
+     "coverageUnknown": [],
+     "coverageUnknownReasons": {},
+     "created": 0,
+     "debtStatus": {
+      "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": "open",
+      "debt:issue_suite_review:obra-superpowers:dc92428120a70e04": "open",
+      "debt:issue_suite_review:unbatched:0c31d5e5639bba08": "open",
+      "debt:unused_import:scripts-archive-add-hermes-batch-py:d44c8312efe0535a": "open",
+      "debt:unused_import:scripts-check-rank-vocabulary-py:4919ab54251419b9": "open",
+      "debt:unused_import:scripts-jev-advisory-py:2e2799e7eedfcd5a": "open",
+      "debt:unused_import:scripts-lib-tests-test-heartbeat-regression-py:119965096d096663": "open",
+      "debt:unused_import:scripts-lib-tests-test-lib-py:937bb006737be2e0": "open",
+      "debt:unused_import:scripts-merge-gate-check-py:1cff37f84d221787": "open",
+      "debt:unused_import:scripts-quick-validate-skill-py:e5ff1aea8c1acbe0": "open",
+      "debt:unused_import:scripts-run-meta-sweep-py:3e8242f71d3c1aa0": "open",
+      "debt:unused_import:scripts-upstream-watcher-batch-py:429ce6b217f478fe": "open",
+      "debt:unused_import:src-gaia-cli-embeddings-py:d86386eea761c182": "open",
+      "debt:unused_import:src-gaia-cli-semantic-search-py:86a6c96d2bae641f": "open",
+      "debt:workflow_hygiene:github-workflows-auto-merge-small-prs-yml:b901a0390bd1f3a0": "open",
+      "debt:workflow_hygiene:github-workflows-auto-triage-yml:036f036cc637d53f": "open",
+      "debt:workflow_hygiene:github-workflows-backfill-releases-yml:97f55a7daa70a92d": "open",
+      "debt:workflow_hygiene:github-workflows-cf-pr-preview-yml:f7a1a1098f7b0977": "open",
+      "debt:workflow_hygiene:github-workflows-challenge-receipt-issuer-yml:9fb7fc06d4778db7": "open",
+      "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2": "open",
+      "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b": "open",
+      "debt:workflow_hygiene:github-workflows-pr-guards-yml:faa60e755df62f9f": "open",
+      "debt:workflow_hygiene:github-workflows-python-package-yml:a679ed0ef81e803c": "open",
+      "debt:workflow_hygiene:github-workflows-sdk-tests-yml:978c15bb23bc6ef3": "open",
+      "debt:workflow_hygiene:github-workflows-stale-bot-yml:530f8a30332df424": "open",
+      "debt:workflow_hygiene:github-workflows-stargazer-heartbeat-yml:dd4c9efa2faf5ee1": "open",
+      "debt:workflow_hygiene:github-workflows-upstream-approve-yml:98a1885bb302ca66": "open",
+      "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5": "open",
+      "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac": "open",
+      "debt:workflow_hygiene:github-workflows-upstream-watcher-yml:1c35d150efb14249": "open",
+      "debt:workflow_hygiene:github-workflows-validate-yml:8c6baaebf1b3043e": "resolved",
+      "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a": "open",
+      "debt:workflow_hygiene:github-workflows-weekly-content-engine-yml:a90df8685cd99a62": "resolved"
+     },
+     "freshOpenDebt": [
+      "debt:browser_sink_risk:docs-heroes-heroes-js:983c3173da1fd630",
+      "debt:browser_sink_risk:docs-js-atlas-core-js:e644769cbc3ca2ec",
+      "debt:browser_sink_risk:docs-js-challenge-surfaces-js:7aab70bcee6b9526",
+      "debt:browser_sink_risk:docs-js-evidence-library-js:aa3dfd5d1edd36e3",
+      "debt:browser_sink_risk:docs-js-page-ia-js:b324a97fc83095a8",
+      "debt:browser_sink_risk:docs-js-skill-explorer-js:f6d843f105a61a2d",
+      "debt:browser_sink_risk:docs-js-skill-graph-js:c28bc01afb05def7",
+      "debt:browser_sink_risk:docs-js-tm-calculator-js:85e3d6da7ce6e372",
+      "debt:browser_sink_risk:docs-js-trust-lifecycle-js:5ea2305317df2420",
+      "debt:browser_sink_risk:docs-js-ui-js:7db5f15d52413144",
+      "debt:browser_sink_risk:docs-samples-explorer-html:7984c0b7bc88ca14",
+      "debt:browser_sink_risk:docs-samples-flowchart-html:9933ec6b5bfe9ff0",
+      "debt:browser_sink_risk:docs-samples-foundation-html:0b7e350e97dc59d8",
+      "debt:browser_sink_risk:docs-samples-plaques-html:2faab1b081175818",
+      "debt:browser_sink_risk:docs-samples-profile-enhancements-html:43adfdd83872c8f9",
+      "debt:browser_sink_risk:docs-samples-ranks-html:2abfd14a20073012",
+      "debt:browser_sink_risk:docs-samples-registry-3d-fonts-html:b5ef10830bfeebb4",
+      "debt:browser_sink_risk:docs-samples-trust-grade-notch-html:5dccef12b9c52e9d",
+      "debt:browser_sink_risk:docs-trending-trending-js:158b77f2fe48f16a",
+      "debt:browser_sink_risk:docs-trust-challenges-challenges-js:56d5f366ca9d32a7",
+      "debt:browser_sink_risk:docs-trust-leaderboard-leaderboard-js:d4dc97b6adefa357",
+      "debt:browser_sink_risk:docs-trust-ledger-ledger-js:151b8d61748d93ce",
+      "debt:ci_failure:id-267671726:b42c1889c97ae380",
+      "debt:ci_failure:id-309507960:d6763248b8df2304",
+      "debt:ci_failure:id-418100988:33293cf84e08ef31",
+      "debt:code_duplication:dup-93f6908527c819d8:f5161866f3436992",
+      "debt:code_duplication:dup-e245ce730793f073:7fee7ed425bfc841",
+      "debt:credential_leak:agents-skills-firecrawl-skill-md:dd0fc386f410185b",
+      "debt:credential_leak:agents-skills-gaia-steward-pr-maintenance-skill-:754ea49b1c498e02",
+      "debt:credential_leak:agents-skills-impeccable-scripts-detector-engine:7c8824c086679135",
+      "debt:credential_leak:agents-skills-impeccable-scripts-live-browser-js:5f45d00d7f30b9c6",
+      "debt:credential_leak:agents-skills-impeccable-scripts-live-complete-m:0b64558129c498be",
+      "debt:credential_leak:agents-skills-impeccable-scripts-live-manual-edi:a972d25ee1973c95",
+      "debt:credential_leak:agents-skills-impeccable-scripts-live-poll-mjs:bd8dca1fcdf7945b",
+      "debt:credential_leak:agents-skills-impeccable-scripts-live-server-mjs:a671be5f79c2a3ff",
+      "debt:credential_leak:agents-skills-impeccable-scripts-live-status-mjs:f32377b5380cfa3e",
+      "debt:credential_leak:claude-skills-firecrawl-skill-md:54ae5604e12e2a9b",
+      "debt:credential_leak:claude-skills-gaia-steward-pr-maintenance-skill-:471044354a9a98fd",
+      "debt:credential_leak:claude-skills-impeccable-scripts-detector-engine:1deecfb89c8de90c",
+      "debt:credential_leak:claude-skills-impeccable-scripts-live-browser-js:4560dad03a613faa",
+      "debt:credential_leak:claude-skills-impeccable-scripts-live-complete-m:d8222ce8d9bd957f",
+      "debt:credential_leak:claude-skills-impeccable-scripts-live-manual-edi:0801364f7f0e77a3",
+      "debt:credential_leak:claude-skills-impeccable-scripts-live-poll-mjs:f8f331ec1404ea92",
+      "debt:credential_leak:claude-skills-impeccable-scripts-live-server-mjs:4df9c2b6ff80b3e6",
+      "debt:credential_leak:claude-skills-impeccable-scripts-live-status-mjs:04765e48ffb67e0b",
+      "debt:credential_leak:docs-samples-registry-3d-fonts-html:412fc74a40db779e",
+      "debt:credential_leak:founder-handovers-2026-10-21-steward-issue-hygie:e8be47c2eebc4b65",
+      "debt:credential_leak:founder-issues-json:b132c45b86c3ebcb",
+      "debt:credential_leak:github-workflows-sync-artifacts-yml:b526f075e4ecd1e6",
+      "debt:credential_leak:scripts-jev-ci-budget-py:86888e095876410e",
+      "debt:credential_leak:scripts-upstream-watcher-live-py:2393fe51171e5834",
+      "debt:credential_leak:src-gaia-cli-auth-py:2ed435a394e19f87",
+      "debt:credential_leak:src-gaia-cli-jev-py:74fbb7100ac456ad",
+      "debt:credential_leak:src-gaia-cli-securityscanner-py:ba7fcb08fe3ef5c9",
+      "debt:credential_leak:src-gaia-cli-steward-prmaintenance-coordination-:f398b721dde8a3e9",
+      "debt:credential_leak:src-gaia-cli-steward-prmaintenance-executor-py:bfd5e4eab3ccead8",
+      "debt:credential_leak:tests-fixtures-poisoned-skill-md:7e4ebd39915be232",
+      "debt:credential_leak:tests-steward-issuehygiene-test-b-script-py:82d92c373e57e5b6",
+      "debt:credential_leak:tests-steward-issuehygiene-test-b5-identity-py:affc47d215e53abe",
+      "debt:credential_leak:tests-steward-issuehygiene-test-b6-census-live-p:ec37ccfcb574c2d1",
+      "debt:credential_leak:tests-steward-issuehygiene-test-b7-scrub-py:c82313badc903f74",
+      "debt:credential_leak:tests-steward-issuehygiene-test-b8-census-py:055f6db7f83bf7eb",
+      "debt:credential_leak:tests-steward-issuehygiene-test-b8-refusal-py:100e8e97ff9a51ef",
+      "debt:credential_leak:tests-steward-issuehygiene-test-e-steward-full-e:8dd6930a15057584",
+      "debt:credential_leak:tests-steward-issuehygiene-test-pilot-replay-har:0c482a7dec2a45cf",
+      "debt:credential_leak:tests-steward-prmaintenance-test-coordination-pr:dc0369131ec2af02",
+      "debt:credential_leak:tests-steward-prmaintenance-test-coordination-py:ec72302cb701d71f",
+      "debt:credential_leak:tests-steward-prmaintenance-test-readiness-safeg:209d89010236b210",
+      "debt:credential_leak:tests-steward-test-desk-py:d1900b51970bdc61",
+      "debt:credential_leak:tests-steward-test-sensors-render-py:2951daf5cd4ff3de",
+      "debt:credential_leak:tests-test-auth-py:edc1563abdfa70e4",
+      "debt:credential_leak:tests-test-badge-reconcile-py:062a191c5b535bb7",
+      "debt:credential_leak:tests-test-curation-assessment-py:b8c7a3d24c6492cf",
+      "debt:credential_leak:tests-test-curation-environment-py:dab549a937d6dc31",
+      "debt:credential_leak:tests-test-curation-error-contract-py:30a58d0ac04e28de",
+      "debt:credential_leak:tests-test-installability-py:50a878d42ae01243",
+      "debt:credential_leak:tests-test-jev-py:29db1b7469907462",
+      "debt:credential_leak:tests-test-security-scanner-py:9726a4ed71ea7075",
+      "debt:credential_leak:tests-upstream-watcher-test-metadata-probe-py:264e7f53c38d470d",
+      "debt:frontend_contract_drift:docs-samples-tui-preview-html:0a42626a454274b5",
+      "debt:frontend_contract_drift:rendered-docs-meta-reports-2026-06-02-june-week-:8bfb0c66fde9b4ae",
+      "debt:frontend_contract_drift:rendered-docs-meta-reports-2026-06-17-g7-trust-m:b6195e6441b7df6c",
+      "debt:frontend_contract_drift:rendered-docs-meta-reports-2026-06-20-gaia-trust:7e9140960380da24",
+      "debt:frontend_contract_drift:rendered-docs-meta-reports-2026-07-13-firecrawl-:acf4f366341abf20",
+      "debt:frontend_contract_drift:rendered-docs-meta-reports-2026-07-26-yggdrasil-:70980486a18bae99",
+      "debt:frontend_contract_drift:rendered-docs-meta-reports-2026-07-30-intake-bat:6bd9326b43d0e2f1",
+      "debt:frontend_contract_drift:rendered-docs-meta-reports-2026-08-01-registry-a:2e0c998a87020331",
+      "debt:frontend_contract_drift:rendered-docs-meta-reports-2026-08-04-skill-tree:2e43ac0abd011214",
+      "debt:frontend_contract_drift:rendered-docs-meta-reports-2026-08-06-a-registry:fb03b3638da877ad",
+      "debt:frontend_contract_drift:rendered-docs-meta-reports-2026-08-24-arbor-open:2b3d4463caa98829",
+      "debt:frontend_contract_drift:rendered-docs-meta-reports-2026-09-03-yggdrasil-:073aef9185f9b751",
+      "debt:frontend_contract_drift:rendered-docs-meta-reports-2026-09-04-registry-i:64aeff35e5d7dace",
+      "debt:frontend_contract_drift:rendered-docs-meta-reports-2026-09-07-september-:9aea0379bd1d9fde",
+      "debt:frontend_contract_drift:rendered-docs-meta-reports-2026-09-13-september-:52ece61ad5e84c26",
+      "debt:frontend_contract_drift:rendered-docs-samples-tui-preview-html:2c8640bf447ef03f",
+      "debt:issue_closure_ready:a1-child-curated:6eb8deb325f93897",
+      "debt:issue_founder_decision:closeout-discrepancy:39cec5678cb60da0",
+      "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52",
+      "debt:issue_suite_review:obra-superpowers:dc92428120a70e04",
+      "debt:issue_suite_review:unbatched:0c31d5e5639bba08",
+      "debt:routine_pr_provenance_unknown:gaia-research-gaia-skill-tree-2672:6df541019f243358",
+      "debt:routine_pr_provenance_unknown:gaia-research-gaia-skill-tree-2673:714741cf0b860af9",
+      "debt:routine_pr_verification_failed:gaia-research-gaia-skill-tree-2674:f1e7892d4be47b61",
+      "debt:swallowed_exception:src-gaia-cli-auth-py:b74350e19dc56fcc",
+      "debt:swallowed_exception:src-gaia-cli-jev-py:6f15782f2bede31e",
+      "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+      "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
+      "debt:trust_calibration_drift:jpoutrin-create-plugin:12d8d6a94186210f",
+      "debt:trust_calibration_drift:pexp13-sentiment-analysis:37c1a81c50abd2fa",
+      "debt:trust_stamp_stale:garrytan-investigate:288a31e9db27fb12",
+      "debt:trust_stamp_stale:heygen-com-embedded-captions:f111fc4855f53d70",
+      "debt:trust_stamp_stale:heygen-com-faceless-explainer:5cb8bb8264ff8c27",
+      "debt:trust_stamp_stale:heygen-com-general-video:f1320883990055f4",
+      "debt:trust_stamp_stale:heygen-com-hyperframes-animation:300171b825ee42e6",
+      "debt:trust_stamp_stale:heygen-com-hyperframes-audio:410548d25f6ee39e",
+      "debt:trust_stamp_stale:heygen-com-hyperframes-core:3d3628ecdd2fe5ad",
+      "debt:trust_stamp_stale:heygen-com-hyperframes-creative:e573b41313930312",
+      "debt:trust_stamp_stale:heygen-com-hyperframes-keyframes:b28c1cb092198a2c",
+      "debt:trust_stamp_stale:heygen-com-motion-graphics:6541920841713c60",
+      "debt:trust_stamp_stale:heygen-com-music-to-video:463b8fa288d8874b",
+      "debt:trust_stamp_stale:heygen-com-pr-to-video:70bc40c3eb8d8bc8",
+      "debt:trust_stamp_stale:heygen-com-product-launch-video:bf857f8c112de45e",
+      "debt:trust_stamp_stale:heygen-com-talking-head-recut:ad90ff76b433d4cb",
+      "debt:trust_stamp_stale:langgenius-component-refactoring:b4d5c30e5c3fdab8",
+      "debt:trust_stamp_stale:leonxlnx-output-skill:406e8caf5c1022f6",
+      "debt:trust_stamp_stale:mattpocock-diagnose:06ea4c2a844b8323",
+      "debt:trust_stamp_stale:mattpocock-edit-article:362700c741552541",
+      "debt:trust_stamp_stale:mattpocock-obsidian-vault:a18b7a08aae18ab3",
+      "debt:trust_stamp_stale:mattpocock-ubiquitous-language:cefcebf23886e94f",
+      "debt:unused_import:scripts-archive-add-hermes-batch-py:d44c8312efe0535a",
+      "debt:unused_import:scripts-check-rank-vocabulary-py:4919ab54251419b9",
+      "debt:unused_import:scripts-jev-advisory-py:2e2799e7eedfcd5a",
+      "debt:unused_import:scripts-lib-tests-test-heartbeat-regression-py:119965096d096663",
+      "debt:unused_import:scripts-lib-tests-test-lib-py:937bb006737be2e0",
+      "debt:unused_import:scripts-merge-gate-check-py:1cff37f84d221787",
+      "debt:unused_import:scripts-quick-validate-skill-py:e5ff1aea8c1acbe0",
+      "debt:unused_import:scripts-run-meta-sweep-py:3e8242f71d3c1aa0",
+      "debt:unused_import:scripts-upstream-watcher-batch-py:429ce6b217f478fe",
+      "debt:unused_import:src-gaia-cli-embeddings-py:d86386eea761c182",
+      "debt:unused_import:src-gaia-cli-semantic-search-py:86a6c96d2bae641f",
+      "debt:workflow_hygiene:github-workflows-auto-merge-small-prs-yml:b901a0390bd1f3a0",
+      "debt:workflow_hygiene:github-workflows-auto-triage-yml:036f036cc637d53f",
+      "debt:workflow_hygiene:github-workflows-backfill-releases-yml:97f55a7daa70a92d",
+      "debt:workflow_hygiene:github-workflows-cf-pr-preview-yml:f7a1a1098f7b0977",
+      "debt:workflow_hygiene:github-workflows-challenge-receipt-issuer-yml:9fb7fc06d4778db7",
+      "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2",
+      "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b",
+      "debt:workflow_hygiene:github-workflows-pr-guards-yml:faa60e755df62f9f",
+      "debt:workflow_hygiene:github-workflows-python-package-yml:a679ed0ef81e803c",
+      "debt:workflow_hygiene:github-workflows-sdk-tests-yml:978c15bb23bc6ef3",
+      "debt:workflow_hygiene:github-workflows-stale-bot-yml:530f8a30332df424",
+      "debt:workflow_hygiene:github-workflows-stargazer-heartbeat-yml:dd4c9efa2faf5ee1",
+      "debt:workflow_hygiene:github-workflows-steward-build-claude-lock-yml:6225fdacfee43e36",
+      "debt:workflow_hygiene:github-workflows-steward-build-codex-lock-yml:adb38247cbd3eb85",
+      "debt:workflow_hygiene:github-workflows-steward-build-copilot-lock-yml:0f5878893a1ca3b6",
+      "debt:workflow_hygiene:github-workflows-steward-build-pi-lock-yml:41877d082ac238ec",
+      "debt:workflow_hygiene:github-workflows-steward-verify-claude-lock-yml:f48ecb2694f1c767",
+      "debt:workflow_hygiene:github-workflows-steward-verify-codex-lock-yml:e386119903729fe9",
+      "debt:workflow_hygiene:github-workflows-steward-verify-copilot-lock-yml:296ea424e3c364a1",
+      "debt:workflow_hygiene:github-workflows-steward-verify-pi-lock-yml:df150566bc9135e7",
+      "debt:workflow_hygiene:github-workflows-upstream-approve-yml:98a1885bb302ca66",
+      "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5",
+      "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac",
+      "debt:workflow_hygiene:github-workflows-upstream-watcher-yml:1c35d150efb14249",
+      "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a"
+     ],
+     "notEvaluated": [
+      {
+       "inputAbsent": true,
+       "reason": "no test history supplied at .gaia/steward/inputs/test-history.json; flake detection was not evaluated",
+       "sensor": "test-history"
+      }
+     ],
+     "notes": [
+      {
+       "debtId": "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52",
+       "note": "landed on integration branch; this checkout does not contain it yet"
+      },
+      {
+       "debtId": "debt:issue_suite_review:obra-superpowers:dc92428120a70e04",
+       "note": "landed on integration branch; this checkout does not contain it yet"
+      },
+      {
+       "debtId": "debt:issue_suite_review:unbatched:0c31d5e5639bba08",
+       "note": "landed on integration branch; this checkout does not contain it yet"
+      },
+      {
+       "debtId": "debt:trust_calibration_drift:gaiabot-repo-docs-before-pr:8e51b0cf3b86a8c9",
+       "note": "debt is not open but was not observed resolved (work is escalated); not claiming resolved"
+      },
+      {
+       "debtId": "debt:trust_calibration_drift:k-dense-ai-deepchem:5f3b27ef65c90dc6",
+       "note": "debt is not open but was not observed resolved (work is no_change); not claiming resolved"
+      },
+      {
+       "debtId": "debt:trust_calibration_drift:theqtcompanyrnd-qt-qml-review:f0c0f2ad2e2c6ee5",
+       "note": "debt is not open but was not observed resolved (work is escalated); not claiming resolved"
+      },
+      {
+       "debtId": "debt:workflow_hygiene:github-workflows-og-png-regen-yml:6a4f58e5855fcb87",
+       "note": "debt is not open but was not observed resolved (work is escalated); not claiming resolved"
+      }
+     ],
+     "observations": 243,
+     "observationsBySensor": {
+      "agent-skill-mirror": {
+       "drift": 0,
+       "healthy": 1
+      },
+      "benchmark-freshness": {
+       "drift": 0,
+       "healthy": 1
+      },
+      "browser-render": {
+       "drift": 15,
+       "healthy": 0
+      },
+      "browser-sink": {
+       "drift": 22,
+       "healthy": 0
+      },
+      "bundled-schema-mirror": {
+       "drift": 0,
+       "healthy": 1
+      },
+      "ci-health": {
+       "drift": 3,
+       "healthy": 0
+      },
+      "ci-workflow": {
+       "drift": 25,
+       "healthy": 0
+      },
+      "cli-contract": {
+       "drift": 0,
+       "healthy": 1
+      },
+      "code-structure": {
+       "drift": 2,
+       "healthy": 0
+      },
+      "dead-code": {
+       "drift": 11,
+       "healthy": 0
+      },
+      "error-handling": {
+       "drift": 2,
+       "healthy": 0
+      },
+      "evidence-link-health": {
+       "drift": 0,
+       "healthy": 1
+      },
+      "frontend-contract": {
+       "drift": 1,
+       "healthy": 0
+      },
+      "frozen-skill-integrity": {
+       "drift": 0,
+       "healthy": 28
+      },
+      "generated-projections": {
+       "drift": 0,
+       "healthy": 1
+      },
+      "issue-hygiene": {
+       "drift": 5,
+       "healthy": 4
+      },
+      "knowledge-contradiction": {
+       "drift": 0,
+       "healthy": 1
+      },
+      "mutation-boundary": {
+       "drift": 0,
+       "healthy": 3
+      },
+      "pr-maintenance": {
+       "drift": 3,
+       "healthy": 0
+      },
+      "registry-integrity": {
+       "drift": 0,
+       "healthy": 1
+      },
+      "repository-hygiene": {
+       "drift": 0,
+       "healthy": 1
+      },
+      "secret-scan": {
+       "drift": 52,
+       "healthy": 0
+      },
+      "taxonomy-script-drift": {
+       "drift": 0,
+       "healthy": 1
+      },
+      "trust-calibration-drift": {
+       "drift": 24,
+       "healthy": 0
+      },
+      "upstream-watcher": {
+       "drift": 0,
+       "healthy": 1
+      }
+     },
+     "openDebt": 165,
+     "openDebtIds": [
+      "debt:browser_sink_risk:docs-heroes-heroes-js:983c3173da1fd630",
+      "debt:browser_sink_risk:docs-js-atlas-core-js:e644769cbc3ca2ec",
+      "debt:browser_sink_risk:docs-js-challenge-surfaces-js:7aab70bcee6b9526",
+      "debt:browser_sink_risk:docs-js-evidence-library-js:aa3dfd5d1edd36e3",
+      "debt:browser_sink_risk:docs-js-page-ia-js:b324a97fc83095a8",
+      "debt:browser_sink_risk:docs-js-skill-explorer-js:f6d843f105a61a2d",
+      "debt:browser_sink_risk:docs-js-skill-graph-js:c28bc01afb05def7",
+      "debt:browser_sink_risk:docs-js-tm-calculator-js:85e3d6da7ce6e372",
+      "debt:browser_sink_risk:docs-js-trust-lifecycle-js:5ea2305317df2420",
+      "debt:browser_sink_risk:docs-js-ui-js:7db5f15d52413144",
+      "debt:browser_sink_risk:docs-samples-explorer-html:7984c0b7bc88ca14",
+      "debt:browser_sink_risk:docs-samples-flowchart-html:9933ec6b5bfe9ff0",
+      "debt:browser_sink_risk:docs-samples-foundation-html:0b7e350e97dc59d8",
+      "debt:browser_sink_risk:docs-samples-plaques-html:2faab1b081175818",
+      "debt:browser_sink_risk:docs-samples-profile-enhancements-html:43adfdd83872c8f9",
+      "debt:browser_sink_risk:docs-samples-ranks-html:2abfd14a20073012",
+      "debt:browser_sink_risk:docs-samples-registry-3d-fonts-html:b5ef10830bfeebb4",
+      "debt:browser_sink_risk:docs-samples-trust-grade-notch-html:5dccef12b9c52e9d",
+      "debt:browser_sink_risk:docs-trending-trending-js:158b77f2fe48f16a",
+      "debt:browser_sink_risk:docs-trust-challenges-challenges-js:56d5f366ca9d32a7",
+      "debt:browser_sink_risk:docs-trust-leaderboard-leaderboard-js:d4dc97b6adefa357",
+      "debt:browser_sink_risk:docs-trust-ledger-ledger-js:151b8d61748d93ce",
+      "debt:ci_failure:id-267671726:b42c1889c97ae380",
+      "debt:ci_failure:id-309507960:d6763248b8df2304",
+      "debt:ci_failure:id-418100988:33293cf84e08ef31",
+      "debt:code_duplication:dup-93f6908527c819d8:f5161866f3436992",
+      "debt:code_duplication:dup-e245ce730793f073:7fee7ed425bfc841",
+      "debt:credential_leak:agents-skills-firecrawl-skill-md:dd0fc386f410185b",
+      "debt:credential_leak:agents-skills-gaia-steward-pr-maintenance-skill-:754ea49b1c498e02",
+      "debt:credential_leak:agents-skills-impeccable-scripts-detector-engine:7c8824c086679135",
+      "debt:credential_leak:agents-skills-impeccable-scripts-live-browser-js:5f45d00d7f30b9c6",
+      "debt:credential_leak:agents-skills-impeccable-scripts-live-complete-m:0b64558129c498be",
+      "debt:credential_leak:agents-skills-impeccable-scripts-live-manual-edi:a972d25ee1973c95",
+      "debt:credential_leak:agents-skills-impeccable-scripts-live-poll-mjs:bd8dca1fcdf7945b",
+      "debt:credential_leak:agents-skills-impeccable-scripts-live-server-mjs:a671be5f79c2a3ff",
+      "debt:credential_leak:agents-skills-impeccable-scripts-live-status-mjs:f32377b5380cfa3e",
+      "debt:credential_leak:claude-skills-firecrawl-skill-md:54ae5604e12e2a9b",
+      "debt:credential_leak:claude-skills-gaia-steward-pr-maintenance-skill-:471044354a9a98fd",
+      "debt:credential_leak:claude-skills-impeccable-scripts-detector-engine:1deecfb89c8de90c",
+      "debt:credential_leak:claude-skills-impeccable-scripts-live-browser-js:4560dad03a613faa",
+      "debt:credential_leak:claude-skills-impeccable-scripts-live-complete-m:d8222ce8d9bd957f",
+      "debt:credential_leak:claude-skills-impeccable-scripts-live-manual-edi:0801364f7f0e77a3",
+      "debt:credential_leak:claude-skills-impeccable-scripts-live-poll-mjs:f8f331ec1404ea92",
+      "debt:credential_leak:claude-skills-impeccable-scripts-live-server-mjs:4df9c2b6ff80b3e6",
+      "debt:credential_leak:claude-skills-impeccable-scripts-live-status-mjs:04765e48ffb67e0b",
+      "debt:credential_leak:docs-samples-registry-3d-fonts-html:412fc74a40db779e",
+      "debt:credential_leak:founder-handovers-2026-10-21-steward-issue-hygie:e8be47c2eebc4b65",
+      "debt:credential_leak:founder-issues-json:b132c45b86c3ebcb",
+      "debt:credential_leak:github-workflows-sync-artifacts-yml:b526f075e4ecd1e6",
+      "debt:credential_leak:scripts-jev-ci-budget-py:86888e095876410e",
+      "debt:credential_leak:scripts-upstream-watcher-live-py:2393fe51171e5834",
+      "debt:credential_leak:src-gaia-cli-auth-py:2ed435a394e19f87",
+      "debt:credential_leak:src-gaia-cli-jev-py:74fbb7100ac456ad",
+      "debt:credential_leak:src-gaia-cli-securityscanner-py:ba7fcb08fe3ef5c9",
+      "debt:credential_leak:src-gaia-cli-steward-prmaintenance-coordination-:f398b721dde8a3e9",
+      "debt:credential_leak:src-gaia-cli-steward-prmaintenance-executor-py:bfd5e4eab3ccead8",
+      "debt:credential_leak:tests-fixtures-poisoned-skill-md:7e4ebd39915be232",
+      "debt:credential_leak:tests-steward-issuehygiene-test-b-script-py:82d92c373e57e5b6",
+      "debt:credential_leak:tests-steward-issuehygiene-test-b5-identity-py:affc47d215e53abe",
+      "debt:credential_leak:tests-steward-issuehygiene-test-b6-census-live-p:ec37ccfcb574c2d1",
+      "debt:credential_leak:tests-steward-issuehygiene-test-b7-scrub-py:c82313badc903f74",
+      "debt:credential_leak:tests-steward-issuehygiene-test-b8-census-py:055f6db7f83bf7eb",
+      "debt:credential_leak:tests-steward-issuehygiene-test-b8-refusal-py:100e8e97ff9a51ef",
+      "debt:credential_leak:tests-steward-issuehygiene-test-e-steward-full-e:8dd6930a15057584",
+      "debt:credential_leak:tests-steward-issuehygiene-test-pilot-replay-har:0c482a7dec2a45cf",
+      "debt:credential_leak:tests-steward-prmaintenance-test-coordination-pr:dc0369131ec2af02",
+      "debt:credential_leak:tests-steward-prmaintenance-test-coordination-py:ec72302cb701d71f",
+      "debt:credential_leak:tests-steward-prmaintenance-test-readiness-safeg:209d89010236b210",
+      "debt:credential_leak:tests-steward-test-desk-py:d1900b51970bdc61",
+      "debt:credential_leak:tests-steward-test-sensors-render-py:2951daf5cd4ff3de",
+      "debt:credential_leak:tests-test-auth-py:edc1563abdfa70e4",
+      "debt:credential_leak:tests-test-badge-reconcile-py:062a191c5b535bb7",
+      "debt:credential_leak:tests-test-curation-assessment-py:b8c7a3d24c6492cf",
+      "debt:credential_leak:tests-test-curation-environment-py:dab549a937d6dc31",
+      "debt:credential_leak:tests-test-curation-error-contract-py:30a58d0ac04e28de",
+      "debt:credential_leak:tests-test-installability-py:50a878d42ae01243",
+      "debt:credential_leak:tests-test-jev-py:29db1b7469907462",
+      "debt:credential_leak:tests-test-security-scanner-py:9726a4ed71ea7075",
+      "debt:credential_leak:tests-upstream-watcher-test-metadata-probe-py:264e7f53c38d470d",
+      "debt:frontend_contract_drift:docs-samples-tui-preview-html:0a42626a454274b5",
+      "debt:frontend_contract_drift:rendered-docs-meta-reports-2026-06-02-june-week-:8bfb0c66fde9b4ae",
+      "debt:frontend_contract_drift:rendered-docs-meta-reports-2026-06-17-g7-trust-m:b6195e6441b7df6c",
+      "debt:frontend_contract_drift:rendered-docs-meta-reports-2026-06-20-gaia-trust:7e9140960380da24",
+      "debt:frontend_contract_drift:rendered-docs-meta-reports-2026-07-13-firecrawl-:acf4f366341abf20",
+      "debt:frontend_contract_drift:rendered-docs-meta-reports-2026-07-26-yggdrasil-:70980486a18bae99",
+      "debt:frontend_contract_drift:rendered-docs-meta-reports-2026-07-30-intake-bat:6bd9326b43d0e2f1",
+      "debt:frontend_contract_drift:rendered-docs-meta-reports-2026-08-01-registry-a:2e0c998a87020331",
+      "debt:frontend_contract_drift:rendered-docs-meta-reports-2026-08-04-skill-tree:2e43ac0abd011214",
+      "debt:frontend_contract_drift:rendered-docs-meta-reports-2026-08-06-a-registry:fb03b3638da877ad",
+      "debt:frontend_contract_drift:rendered-docs-meta-reports-2026-08-24-arbor-open:2b3d4463caa98829",
+      "debt:frontend_contract_drift:rendered-docs-meta-reports-2026-09-03-yggdrasil-:073aef9185f9b751",
+      "debt:frontend_contract_drift:rendered-docs-meta-reports-2026-09-04-registry-i:64aeff35e5d7dace",
+      "debt:frontend_contract_drift:rendered-docs-meta-reports-2026-09-07-september-:9aea0379bd1d9fde",
+      "debt:frontend_contract_drift:rendered-docs-meta-reports-2026-09-13-september-:52ece61ad5e84c26",
+      "debt:frontend_contract_drift:rendered-docs-samples-tui-preview-html:2c8640bf447ef03f",
+      "debt:issue_closure_ready:a1-child-curated:6eb8deb325f93897",
+      "debt:issue_founder_decision:closeout-discrepancy:39cec5678cb60da0",
+      "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52",
+      "debt:issue_suite_review:obra-superpowers:dc92428120a70e04",
+      "debt:issue_suite_review:unbatched:0c31d5e5639bba08",
+      "debt:routine_pr_provenance_unknown:gaia-research-gaia-skill-tree-2672:6df541019f243358",
+      "debt:routine_pr_provenance_unknown:gaia-research-gaia-skill-tree-2673:714741cf0b860af9",
+      "debt:routine_pr_verification_failed:gaia-research-gaia-skill-tree-2674:f1e7892d4be47b61",
+      "debt:swallowed_exception:src-gaia-cli-auth-py:b74350e19dc56fcc",
+      "debt:swallowed_exception:src-gaia-cli-jev-py:6f15782f2bede31e",
+      "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+      "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
+      "debt:trust_calibration_drift:jpoutrin-create-plugin:12d8d6a94186210f",
+      "debt:trust_calibration_drift:pexp13-sentiment-analysis:37c1a81c50abd2fa",
+      "debt:trust_stamp_stale:garrytan-investigate:288a31e9db27fb12",
+      "debt:trust_stamp_stale:heygen-com-embedded-captions:f111fc4855f53d70",
+      "debt:trust_stamp_stale:heygen-com-faceless-explainer:5cb8bb8264ff8c27",
+      "debt:trust_stamp_stale:heygen-com-general-video:f1320883990055f4",
+      "debt:trust_stamp_stale:heygen-com-hyperframes-animation:300171b825ee42e6",
+      "debt:trust_stamp_stale:heygen-com-hyperframes-audio:410548d25f6ee39e",
+      "debt:trust_stamp_stale:heygen-com-hyperframes-core:3d3628ecdd2fe5ad",
+      "debt:trust_stamp_stale:heygen-com-hyperframes-creative:e573b41313930312",
+      "debt:trust_stamp_stale:heygen-com-hyperframes-keyframes:b28c1cb092198a2c",
+      "debt:trust_stamp_stale:heygen-com-motion-graphics:6541920841713c60",
+      "debt:trust_stamp_stale:heygen-com-music-to-video:463b8fa288d8874b",
+      "debt:trust_stamp_stale:heygen-com-pr-to-video:70bc40c3eb8d8bc8",
+      "debt:trust_stamp_stale:heygen-com-product-launch-video:bf857f8c112de45e",
+      "debt:trust_stamp_stale:heygen-com-talking-head-recut:ad90ff76b433d4cb",
+      "debt:trust_stamp_stale:langgenius-component-refactoring:b4d5c30e5c3fdab8",
+      "debt:trust_stamp_stale:leonxlnx-output-skill:406e8caf5c1022f6",
+      "debt:trust_stamp_stale:mattpocock-diagnose:06ea4c2a844b8323",
+      "debt:trust_stamp_stale:mattpocock-edit-article:362700c741552541",
+      "debt:trust_stamp_stale:mattpocock-obsidian-vault:a18b7a08aae18ab3",
+      "debt:trust_stamp_stale:mattpocock-ubiquitous-language:cefcebf23886e94f",
+      "debt:unused_import:scripts-archive-add-hermes-batch-py:d44c8312efe0535a",
+      "debt:unused_import:scripts-check-rank-vocabulary-py:4919ab54251419b9",
+      "debt:unused_import:scripts-jev-advisory-py:2e2799e7eedfcd5a",
+      "debt:unused_import:scripts-lib-tests-test-heartbeat-regression-py:119965096d096663",
+      "debt:unused_import:scripts-lib-tests-test-lib-py:937bb006737be2e0",
+      "debt:unused_import:scripts-merge-gate-check-py:1cff37f84d221787",
+      "debt:unused_import:scripts-quick-validate-skill-py:e5ff1aea8c1acbe0",
+      "debt:unused_import:scripts-run-meta-sweep-py:3e8242f71d3c1aa0",
+      "debt:unused_import:scripts-upstream-watcher-batch-py:429ce6b217f478fe",
+      "debt:unused_import:src-gaia-cli-embeddings-py:d86386eea761c182",
+      "debt:unused_import:src-gaia-cli-semantic-search-py:86a6c96d2bae641f",
+      "debt:workflow_hygiene:github-workflows-auto-merge-small-prs-yml:b901a0390bd1f3a0",
+      "debt:workflow_hygiene:github-workflows-auto-triage-yml:036f036cc637d53f",
+      "debt:workflow_hygiene:github-workflows-backfill-releases-yml:97f55a7daa70a92d",
+      "debt:workflow_hygiene:github-workflows-cf-pr-preview-yml:f7a1a1098f7b0977",
+      "debt:workflow_hygiene:github-workflows-challenge-receipt-issuer-yml:9fb7fc06d4778db7",
+      "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2",
+      "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b",
+      "debt:workflow_hygiene:github-workflows-pr-guards-yml:faa60e755df62f9f",
+      "debt:workflow_hygiene:github-workflows-python-package-yml:a679ed0ef81e803c",
+      "debt:workflow_hygiene:github-workflows-sdk-tests-yml:978c15bb23bc6ef3",
+      "debt:workflow_hygiene:github-workflows-stale-bot-yml:530f8a30332df424",
+      "debt:workflow_hygiene:github-workflows-stargazer-heartbeat-yml:dd4c9efa2faf5ee1",
+      "debt:workflow_hygiene:github-workflows-steward-build-claude-lock-yml:6225fdacfee43e36",
+      "debt:workflow_hygiene:github-workflows-steward-build-codex-lock-yml:adb38247cbd3eb85",
+      "debt:workflow_hygiene:github-workflows-steward-build-copilot-lock-yml:0f5878893a1ca3b6",
+      "debt:workflow_hygiene:github-workflows-steward-build-pi-lock-yml:41877d082ac238ec",
+      "debt:workflow_hygiene:github-workflows-steward-verify-claude-lock-yml:f48ecb2694f1c767",
+      "debt:workflow_hygiene:github-workflows-steward-verify-codex-lock-yml:e386119903729fe9",
+      "debt:workflow_hygiene:github-workflows-steward-verify-copilot-lock-yml:296ea424e3c364a1",
+      "debt:workflow_hygiene:github-workflows-steward-verify-pi-lock-yml:df150566bc9135e7",
+      "debt:workflow_hygiene:github-workflows-upstream-approve-yml:98a1885bb302ca66",
+      "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5",
+      "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac",
+      "debt:workflow_hygiene:github-workflows-upstream-watcher-yml:1c35d150efb14249",
+      "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a"
+     ],
+     "partialCoverage": [],
+     "resolved": [],
+     "resolvedByRepair": [],
+     "resolvedWork": [
+      "debt:workflow_hygiene:github-workflows-validate-yml:8c6baaebf1b3043e",
+      "debt:workflow_hygiene:github-workflows-weekly-content-engine-yml:a90df8685cd99a62"
+     ],
+     "scanReceiptId": "steward-20261212T221928Z-80ab38bef4417e4a"
+    },
     "triage": {
      "carried": 0,
      "classA": [],
@@ -197037,6 +197565,12 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:verify"
+    },
+    {
+     "at": "2026-12-12T22:22:38.931540Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:reobserve"
     }
    ],
    "thinkingEfforts": [
@@ -197050,7 +197584,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T22:19:21.761425Z",
+ "updatedAt": "2026-12-12T22:22:39.575170Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
@@ -197121,7 +197655,12 @@
     }
    ],
    "kind": "issue_suite_review",
-   "notes": [],
+   "notes": [
+    {
+     "at": "2026-12-12T22:22:38.931540Z",
+     "note": "landed on integration branch; this checkout does not contain it yet"
+    }
+   ],
    "priorVerifications": [
     {
      "receipt": "steward-20261212T181400Z-4209ad3a0912a3d8",
@@ -197214,7 +197753,12 @@
     }
    ],
    "kind": "issue_suite_review",
-   "notes": [],
+   "notes": [
+    {
+     "at": "2026-12-12T22:22:38.931540Z",
+     "note": "landed on integration branch; this checkout does not contain it yet"
+    }
+   ],
    "priorVerifications": [
     {
      "receipt": "steward-20261212T182152Z-5241a6b64548634b",
@@ -197307,7 +197851,12 @@
     }
    ],
    "kind": "issue_suite_review",
-   "notes": [],
+   "notes": [
+    {
+     "at": "2026-12-12T22:22:38.931540Z",
+     "note": "landed on integration branch; this checkout does not contain it yet"
+    }
+   ],
    "priorVerifications": [
     {
      "receipt": "steward-20261212T185234Z-36a4caad9f3a7549",
@@ -206961,6 +207510,12 @@
      "from": "verified",
      "reason": "integrated by steward-ultra orchestrator (lead), campaign steward-ultra-2026-12-13",
      "to": "landed"
+    },
+    {
+     "at": "2026-12-12T22:22:38.931540Z",
+     "from": "landed",
+     "reason": "re-observation steward-20261212T221928Z-80ab38bef4417e4a: debt resolved by observation (work was landed)",
+     "to": "resolved"
     }
    ],
    "kind": "workflow_hygiene",
@@ -206975,11 +207530,16 @@
    ],
    "promptPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/build-946fc8621afc.prompt.md",
    "pullRequest": null,
+   "resolvedBy": {
+    "kind": "condition_not_reobserved",
+    "priorState": "landed",
+    "receipt": "steward-20261212T221928Z-80ab38bef4417e4a"
+   },
    "routine": "ci-architecture-steward",
    "runId": "run-20261212T175159Z-a41d87e7",
    "source": "ci-workflow",
-   "state": "landed",
-   "updatedAt": "2026-12-12T19:12:49.455308Z",
+   "state": "resolved",
+   "updatedAt": "2026-12-12T22:22:38.931540Z",
    "verification": {
     "agentId": "claude-subagent:a5970e480d2a66dcd",
     "rationale": "Refetched both jobs first with the pinned 50 run ids: workflowproof fetch printed recompute byte-identical for validate and skill-quality (42 rows each, 8 runs without the job; sha256 match the builder). workflowproof history reproduced the selection: validate 39 successful samples, max 292s, value 10; skill-quality 37 successful samples, max 38s, value 5. The diff (bceb21a3, merge-base 5f6f54ac) touches only .github/workflows/validate.yml and adds exactly two timeout-minutes lines under runs-on in jobs that had none. yaml.safe_load gives integers; only the two flagged jobs changed; no wait or poll steps. Finding confirmed, scope valid, no guard weakened, no new debt. Not rerun: check_steward_coverage.py and the sensor tests (established by Steward).",
@@ -207147,6 +207707,12 @@
      "from": "verified",
      "reason": "integrated by steward-ultra orchestrator (lead), campaign steward-ultra-2026-12-13",
      "to": "landed"
+    },
+    {
+     "at": "2026-12-12T22:22:38.931540Z",
+     "from": "landed",
+     "reason": "re-observation steward-20261212T221928Z-80ab38bef4417e4a: debt resolved by observation (work was landed)",
+     "to": "resolved"
     }
    ],
    "kind": "workflow_hygiene",
@@ -207161,11 +207727,16 @@
    ],
    "promptPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/build-e33bbb38fbc4.prompt.md",
    "pullRequest": null,
+   "resolvedBy": {
+    "kind": "condition_not_reobserved",
+    "priorState": "landed",
+    "receipt": "steward-20261212T221928Z-80ab38bef4417e4a"
+   },
    "routine": "ci-architecture-steward",
    "runId": "run-20261212T175159Z-a41d87e7",
    "source": "ci-workflow",
-   "state": "landed",
-   "updatedAt": "2026-12-12T19:12:56.009177Z",
+   "state": "resolved",
+   "updatedAt": "2026-12-12T22:22:38.931540Z",
    "verification": {
     "agentId": "claude-subagent:a29e6ce6c29b0d685",
     "rationale": "Refetched the 24 pinned runs for job generate first: workflowproof fetch exited 0 with recompute byte-identical (23 rows, 1 run without the job, sha256 matches). workflowproof history reproduced the selection: 23 executed rows, 21 successful, durations 30 to 74 s, value 5. The diff against 5f6f54ac is one commit, one file, one insertion: timeout-minutes: 5 directly under jobs.generate in .github/workflows/weekly-content-engine.yml; the workflow has one job; YAML parses. No sleeps or poll loops; the environment approval wait precedes job start. Baseline had no timeout. No tests or validators changed. Not rerun: check_steward_coverage.py, sensor tests, and the CI sensor on the candidate.",
