@@ -77,7 +77,8 @@ def buildMayStarsMap() -> dict[str, str]:
     for tree in sorted(SKILL_TREES_DIR.glob("*/skill-tree.json")):
         try:
             data = json.loads(tree.read_text(encoding="utf-8"))
-        except Exception:
+        except (OSError, ValueError) as exc:
+            print(f"warning: skipping unreadable skill tree {tree}: {exc}", file=sys.stderr)
             continue
         for s in data.get("unlockedSkills", []) or []:
             sid = s.get("skillId")

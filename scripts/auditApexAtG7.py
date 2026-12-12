@@ -31,6 +31,7 @@ from gaia_cli.trustMagnitude import (  # noqa: E402
     APEX_AGRADED_ORIGINS_MIN,
     APEX_TENURE_DAYS_MIN,
     GRADE_S_FLOOR,
+    _parseIso,
     computeTrustMagnitude,
     isSuiteApex,
     passesSuiteApexGate,
@@ -109,7 +110,8 @@ def buildRegistryState(repoRoot: Path) -> dict:
     for mdFile in namedDir.rglob("*.md"):
         try:
             meta = parseFrontmatter(mdFile)
-        except Exception:
+        except Exception as exc:
+            print(f"warning: skipping unparseable named skill {mdFile}: {exc}", file=sys.stderr)
             continue
         sid = meta.get("id")
         if sid:
@@ -154,7 +156,7 @@ def findPromotedApexSkillIds(prNumber: int, repoRoot: Path) -> list[str]:
             capture_output=True,
             cwd=str(repoRoot),
         )
-    except Exception:
+    except Exception:  # steward: best-effort: fetch is an optimisation; merge-base below handles stale/missing refs
         pass
 
     try:
@@ -262,27 +264,6 @@ def formatPredicateDetail(predicate: str, passed: Optional[bool], skill: dict, r
     return ""
 
 
-def _parseIsoDate(value: object) -> Optional[datetime.datetime]:
-    """Parse a sourceStartedAt value into UTC, returning None when absent/invalid."""
-    if not value:
-        return None
-    raw = str(value).strip()
-    if not raw:
-        return None
-    if raw.endswith("Z"):
-        raw = raw[:-1] + "+00:00"
-    try:
-        parsed = datetime.datetime.fromisoformat(raw)
-    except ValueError:
-        try:
-            parsed = datetime.datetime.strptime(raw[:10], "%Y-%m-%d")
-        except ValueError:
-            return None
-    if parsed.tzinfo is None:
-        parsed = parsed.replace(tzinfo=datetime.timezone.utc)
-    return parsed.astimezone(datetime.timezone.utc)
-
-
 def _evidenceGrade(row: dict) -> Optional[str]:
     grade = row.get("grade") or row.get("class")
     return grade if grade in {"S", "A", "B", "C"} else None
@@ -302,7 +283,7 @@ def _formatSourceTenureDetail(skill: dict, passed: Optional[bool]) -> str:
     invalidRows = 0
     for row in aOrSRows:
         rawStartedAt = row.get("sourceStartedAt")
-        parsed = _parseIsoDate(rawStartedAt)
+        parsed = _parseIso(rawStartedAt)
         if parsed is None:
             if rawStartedAt:
                 invalidRows += 1

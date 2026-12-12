@@ -226,6 +226,7 @@ def namedScope(named: dict[str, Any], mergedMap: dict[str, Any]) -> tuple[str, s
 def _load_registry_maps(repo_root: Path = REPO_ROOT) -> tuple[dict[str, Any], dict[str, Any]]:
     """Load generic and named skill maps from the registry."""
     generic_map: dict[str, Any] = {}
+    skipped: list[str] = []
     nodes_dir = repo_root / "registry" / "nodes"
     if nodes_dir.exists():
         for p in nodes_dir.rglob("*.json"):
@@ -233,8 +234,8 @@ def _load_registry_maps(repo_root: Path = REPO_ROOT) -> tuple[dict[str, Any], di
                 data = json.loads(p.read_text(encoding="utf-8"))
                 if isinstance(data, dict) and data.get("id"):
                     generic_map[data["id"]] = data
-            except Exception:
-                pass
+            except (OSError, ValueError, yaml.YAMLError):
+                skipped.append(str(p))
 
     named_map: dict[str, Any] = {}
     named_dir = repo_root / "registry" / "named"
@@ -247,9 +248,14 @@ def _load_registry_maps(repo_root: Path = REPO_ROOT) -> tuple[dict[str, Any], di
                     fm = yaml.safe_load(m.group(1)) or {}
                     if isinstance(fm, dict) and fm.get("id"):
                         named_map[fm["id"]] = fm
-            except Exception:
-                pass
+            except (OSError, ValueError, yaml.YAMLError):
+                skipped.append(str(p))
 
+    if skipped:
+        print(
+            f"warning: skipped {len(skipped)} unreadable registry file(s): " + ", ".join(skipped),
+            file=sys.stderr,
+        )
     return generic_map, named_map
 
 
