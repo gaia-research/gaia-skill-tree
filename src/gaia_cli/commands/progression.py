@@ -35,11 +35,11 @@ class FuseCommand(Command):
         )
 
     def execute(self, args: argparse.Namespace) -> int | None:
+        from gaia_cli.interactive import FuseCancelled
         from gaia_cli.main import fuse_command
         try:
             fuse_command(args)
-        except Exception:
-            # Matches the FuseCancelled check in main
+        except FuseCancelled:
             pass
         return 0
 
