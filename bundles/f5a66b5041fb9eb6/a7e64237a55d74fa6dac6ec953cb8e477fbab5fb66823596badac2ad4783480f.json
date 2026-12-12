@@ -1,0 +1,26 @@
+{
+  "bundleId": "a7e64237a55d74fa6dac6ec953cb8e477fbab5fb66823596badac2ad4783480f",
+  "identity": {
+    "artifacts": {},
+    "debtId": "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac",
+    "dispatchId": "dispatch-a964bb5a33a2dcfe25da",
+    "dispatchReceiptId": "steward-20261212T164044Z-08ca041add5c447b",
+    "kind": "build",
+    "noChange": true,
+    "parent": "7b3573812debe04b032c66d747c86ac603c160a1b542a87656a5d64746a1a804",
+    "scanReceiptId": "steward-20261212T164044Z-ec8a421497c15cbd",
+    "sourceCommit": "8ebf3c0c03533a80fca99ff69d21fb6100d486da",
+    "summary": "upstream-reject.yml: no change. Stop condition 4: workflowproof fetch refuses jobs reject and legacy-reject because both declare the display name \"Process upstream:rejected label\"; history cannot be attributed and a rename is outside the envelope.",
+    "writer": {
+      "agentId": "claude-subagent:a53adb3c1e4f637a9",
+      "effort": "medium",
+      "model": "sonnet",
+      "role": "builder",
+      "runId": "run-20261212T163919Z-518417a5"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-12T16:53:31Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
