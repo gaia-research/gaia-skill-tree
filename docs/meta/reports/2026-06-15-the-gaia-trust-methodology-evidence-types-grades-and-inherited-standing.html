@@ -1121,6 +1121,7 @@
 
     /* ── Figure 1: Doughnut distribution chart ── */
     (function() {
+      if (typeof Chart === 'undefined') return;
       const ctx = document.getElementById('distChart').getContext('2d');
       new Chart(ctx, {
         type: 'doughnut',
@@ -1163,6 +1164,7 @@
 
     /* ── Figure 8: Horizontal bar chart ── */
     (function() {
+      if (typeof Chart === 'undefined') return;
       const ctx = document.getElementById('gradeBarChart').getContext('2d');
       new Chart(ctx, {
         type: 'bar',
