@@ -1023,7 +1023,9 @@ def scan_command(args):
                     # Merge customFusions if they exist
                     if "customFusions" in old_state:
                         full_custom_state["customFusions"] = old_state["customFusions"]
-            except (OSError, ValueError):
+            except (OSError, ValueError, TypeError, AttributeError):
+                # Valid JSON that is not an object (null, 5, true) raises TypeError
+                # on the `in` test; treat any unusable prior state as absent.
                 pass
 
         with open(custom_state_path, "w", encoding="utf-8") as f:
