@@ -1,5 +1,5 @@
 {
- "generation": 2357,
+ "generation": 2358,
  "lane": {
   "entries": [
    {
@@ -188232,6 +188232,13 @@
      "debtId": "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5",
      "emittedAt": "2026-12-12T16:44:12.875812Z",
      "idempotencyKey": "dispatch-a451d3ac4bc6eaa66187:1",
+     "outcome": {
+      "agentId": "claude-subagent:ae5c182b29bd84fcb",
+      "effort": "medium",
+      "model": "sonnet",
+      "noChange": true,
+      "summary": "upstream-close-children.yml: no change. Stop condition 4: workflowproof fetch refuses jobs close-children and legacy-close-children because both declare the display name \"Handle upstream child/umbrella close events\"; history cannot be attributed and a rename is outside the envelope."
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -188252,7 +188259,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20261212T163919Z-518417a5/build-be518b3d2792.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-12T16:53:23.475479Z",
+     "status": "done",
      "stepId": "build:be518b3d2792:1",
      "type": "agent.build"
     },
@@ -188382,6 +188390,18 @@
      "model": "sonnet",
      "role": "builder",
      "stepId": "build:769ff74e94a0:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "claude-subagent:ae5c182b29bd84fcb",
+     "at": "2026-12-12T16:53:23.475513Z",
+     "costUsd": null,
+     "debtId": "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5",
+     "effort": "medium",
+     "model": "sonnet",
+     "role": "builder",
+     "stepId": "build:be518b3d2792:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -190016,11 +190036,11 @@
      "stepId": "build:769ff74e94a0:1"
     },
     {
-     "at": "2026-12-12T16:44:12.875812Z",
+     "at": "2026-12-12T16:53:23.475479Z",
      "debtId": "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5",
      "idempotencyKey": "dispatch-a451d3ac4bc6eaa66187:1",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:be518b3d2792:1"
     },
     {
@@ -190053,11 +190073,11 @@
      "state": "building"
     }
    ],
-   "updatedAt": "2026-12-12T16:53:12.535090Z"
+   "updatedAt": "2026-12-12T16:53:23.475479Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T16:53:12.536813Z",
+ "updatedAt": "2026-12-12T16:53:23.477231Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -199123,19 +199143,41 @@
    "verification": null
   },
   "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5": {
-   "assignments": [],
+   "assignments": [
+    {
+     "agentId": "claude-subagent:ae5c182b29bd84fcb",
+     "at": "2026-12-12T16:53:23.475513Z",
+     "costUsd": null,
+     "effort": "medium",
+     "model": "sonnet",
+     "role": "builder",
+     "stepId": "build:be518b3d2792:1",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "integration/steward-ultra-2026-12-13",
    "branch": "steward/b/workflow-hygiene-be518b3d2792",
-   "build": null,
+   "build": {
+    "agentId": "claude-subagent:ae5c182b29bd84fcb",
+    "attempt": 1,
+    "diffPath": null,
+    "dispatchId": "dispatch-a451d3ac4bc6eaa66187",
+    "noChange": true,
+    "proofPath": null,
+    "recordedAt": "2026-12-12T16:53:23.475513Z",
+    "summary": "upstream-close-children.yml: no change. Stop condition 4: workflowproof fetch refuses jobs close-children and legacy-close-children because both declare the display name \"Handle upstream child/umbrella close events\"; history cannot be attributed and a rename is outside the envelope."
+   },
    "createdAt": "2026-12-12T16:44:12.875812Z",
    "debtId": "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5",
    "dispatchId": "dispatch-a451d3ac4bc6eaa66187",
    "dispatchedAt": "2026-12-12T16:44:12.875812Z",
    "evidence": {
+    "buildBundle": "8a0d61c9bbb55a07c48adf719003ee3260914bfdb087f1bbcfa2cd7feaff1043",
     "dispatchBundle": "2a7f1c4b6be3da64ed7ffe2437fd23c21e72c589fa82894d8943a72074688010",
-    "evidenceCommit": "3c4f73142760486ab42a1aecd649c7090a713b9e"
+    "evidenceCommit": "c8a7884102d25ed3b92fcb1a245c8dcfc1a13b1d"
    },
    "history": [
     {
@@ -199153,7 +199195,7 @@
    "runId": "run-20261212T163919Z-518417a5",
    "source": "ci-workflow",
    "state": "building",
-   "updatedAt": "2026-12-12T16:44:12.875812Z",
+   "updatedAt": "2026-12-12T16:53:23.475513Z",
    "verification": null
   },
   "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac": {
