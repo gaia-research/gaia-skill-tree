@@ -1,6 +1,6 @@
 # Issue reconciliation, Steward Ultra 2026-12-13
 
-Every open issue labelled `tech-debt` or `bug` (68, from the complete issue census fetched 2026-12-12T18:10Z) and nine unlabelled defect reports (77 in all) were checked against the integration branch by an investigator. Every "already fixed" and every "repair proposed" claim was then attacked by a second agent (the skeptic). Nothing was closed, labelled or commented on: GitHub writes are founder-reserved.
+Every open issue labelled `tech-debt` or `bug` (67: 64 and 4, with #1482 carrying both; from the complete issue census fetched 2026-12-12T18:10Z) and ten other defect reports (nine unlabelled, and #2262, labelled `technical-debt`), 77 in all, were checked against the integration branch by an investigator. Every "already fixed" and every "repair proposed" claim was then attacked by a second agent (the skeptic). Nothing was closed, labelled or commented on: GitHub writes are founder-reserved.
 
 Campaign outcome column: `merged` means an independently verified repair is on the integration branch; the issue itself is still open on GitHub.
 
@@ -18,7 +18,7 @@ Campaign outcome column: `merged` means an independently verified repair is on t
 | #1445 | 22 skills have links.github pointing at something that is not a skill directory | partly-fixed | founder-reserved | - | - |
 | #1482 | Termux/aarch64: gaia dev prefill requires torch/sentence-transformers which are unavailabl | partly-fixed | already fixed | overturned: B-repair (small): add the Termux 'pkg install python-torch' hint to the three ImportError messages and a DEV.md pointer to docs/agents/curation-environment.md,  | merged (`h2-termux-hint-1482` d738fea7) |
 | #1593 | Create maintenance playbooks to wire atomic gaia dev commands | partly-fixed | feature or design | - | - |
-| #1642 | Live star/evidence refreshes don't trigger Trust Magnitude recalibration (silent drift) | already-fixed | already fixed | upheld | close candidate (founder card FD-23) |
+| #1642 | Live star/evidence refreshes don't trigger Trust Magnitude recalibration (silent drift) | already-fixed | already fixed | upheld | held out of the close list: kept open by decision steward-trust-stamp-refresh-policy-1642 (FD-02, FD-23) |
 | #1922 | Steward Upgrade - Curation | reproduces | feature or design | - | - |
 | #2042 | docs(en): extend build_html_cache_busting() to cover all docs/en/*.html pages | already-fixed | already fixed | upheld | close candidate (founder card FD-23) |
 | #2050 | Allow issue-backed recovery for gaia push intakes without the original local batch | already-fixed | already fixed | upheld | close candidate (founder card FD-23) |

@@ -1,23 +1,25 @@
 # Unresolved debt, Steward Ultra 2026-12-13
 
 This file records what the campaign did **not** resolve, so nothing is silently dropped or
-reported as fixed. Class C matters that need a founder decision are on the founder page
+reported as fixed. Matters that need a founder ruling are on the founder page
 (`founder-decisions.html`, cards FD-01 to FD-25); this file points at them and adds the
 technical debt that is neither resolved nor a founder decision.
 
-Counts are from the third and last observation (`run-20261212T214409Z-cffd756d`,
-2026-12-12T22:23Z, every sensor evaluated except `test-history`, which had no input).
+Counts are from the observation `run-20261212T225913Z-e0aff557` (2026-12-12T23:00Z, on `e58ec091`);
+it agrees with the third observation (`run-20261212T214409Z-cffd756d`, 22:23Z). Every sensor was
+evaluated except `test-history`, which had no input. Later commits changed one test helper and
+the campaign records only; the closing observation is recorded in `CHECKPOINT.md`.
 
 ## 1. Open Steward debt by kind
 
 | Kind | Open | Class | State | Where it goes |
 |---|---|---|---|---|
 | credential_leak | 52 | C | deferred | FD-01 |
-| trust_stamp_stale | 20 | C | deferred | FD-02 |
+| trust_stamp_stale | 20 | C | deferred; all 20 are frozen skills, which no calibration verb may restamp | FD-02 |
 | issue_founder_decision | 1 | C | deferred | FD-05 |
 | issue_closure_ready | 1 (46 closures) | A, writes disabled | deferred | FD-04 |
-| workflow_hygiene | 25 | B | 8 lock files lane-ineligible; 17 escalated (4 in this campaign after two attempts each, 5 in cycle 1, 8 in November) | FD-11, FD-12, FD-13, FD-14 |
-| browser_sink_risk | 22 | B | 9 shared scripts, 5 orphaned scripts, 8 sample pages | FD-15, FD-16, FD-17 |
+| workflow_hygiene | 25 | B | 8 lock files lane-ineligible; 17 escalated (4 in this campaign after two attempts each, 5 in cycle 1, 7 in November, 1 stale November build escalated at campaign start) | FD-11, FD-12, FD-13, FD-14 |
+| browser_sink_risk | 22 | B | 9 shared scripts (2 of them orphaned), 5 orphaned scripts, 8 sample pages | FD-15, FD-16, FD-17 |
 | frontend_contract_drift | 16 | B | visible mobile layout change needed | FD-18 |
 | unused_import | 11 | B | escalated in November | FD-14 |
 | trust_calibration_drift | 4 | B | lane-ineligible (governed gates) | FD-03 |
@@ -48,7 +50,8 @@ Total open: 165 (A 1, B 91, C 73). At the first observation: 263 (A 1, B 189, C 
 
 ## 3. Steward reliability defects found by running it (drafted issues, not filed)
 
-Filing is a GitHub write; the drafts are here and on card FD-21. Each has a reproduction.
+Creating issues was outside this campaign's terms; the drafts are here and on card FD-21. Eight
+have a reproduction from this campaign; items 7 and 10 are marked.
 
 1. **Attribution fails closed on any unknown or partial coverage, and escalates a valid build.**
    `routing.compute_patch_attribution` returns nothing when either scratch scan has
@@ -64,7 +67,7 @@ Filing is a GitHub write; the drafts are here and on card FD-21. Each has a repr
    items cannot finish inside one census, and refreshing mid-run defers items (three times in
    cycle 2). Suggested fix: validate against the wall clock at read time, or let the runner
    refresh the census itself between items.
-3. **The no-change verifier prompt hides the builder's stop reason.** A builder that stops at a
+3. *(design finding from use)* **The no-change verifier prompt hides the builder's stop reason.** A builder that stops at a
    legitimate stop condition (for example stop condition 4, history unreadable) is judged only on
    "does the finding reproduce", so every such stop is rejected and costs an attempt (six
    rejections across cycles 1 and 3). Suggested fix: a distinct `blocked` build outcome that
@@ -81,8 +84,8 @@ Filing is a GitHub write; the drafts are here and on card FD-21. Each has a repr
    capstone itself can never resolve, so `legacy-component-add-unresolved` fires on a correct
    registry (seen on #2020, obra/superpowers).
 7. **Routine 18, `issuehygiene/sensor.py`**: `notProven` is truncated to three entries, hiding
-   rows in larger batches.
-8. **Detectors do not treat `Range.createContextualFragment`, `DOMParser.parseFromString` or
+   rows in larger batches (from reading the code; not reproduced on a live batch).
+8. *(found by review, not by a run)* **Detectors do not treat `Range.createContextualFragment`, `DOMParser.parseFromString` or
    `setHTMLUnsafe` as sinks** (browser-sink sensor and `scripts/check_html_sinks.py`). A repair
    can "close" a finding by moving the assignment to one of them; the campaign rejected two such
    units by review (decision ledger SU-031). Part of FD-15.
@@ -92,7 +95,7 @@ Filing is a GitHub write; the drafts are here and on card FD-21. Each has a repr
    integrated timeout repair (three entries after cycle 2; pruned by unit
    `regress-fix-timeout-baseline`). Suggested fix: let the route's envelope include the
    `--prune-baseline` result, or prune at integration.
-10. **Shared ledger size.** The ledger ref is about 12 MB. The code default bound is now 64 MiB
+10. **Shared ledger size (a missing feature, not a defect).** The ledger ref is about 12 MB. The code default bound is now 64 MiB
    (issue #2420, founder decision `steward-ledger-capacity-64mib-2283`), but no workflow sets
    telemetry for growth; the telemetry half of #2420 stays open.
 
@@ -106,7 +109,10 @@ Filing is a GitHub write; the drafts are here and on card FD-21. Each has a repr
 
 ## 5. Issue backlog items the campaign confirmed but did not repair
 
-See `ISSUE-RECONCILIATION.md` for all 77. Not repaired and not otherwise on a card:
+See `ISSUE-RECONCILIATION.md` for all 77 (67 labelled `tech-debt` or `bug`, ten other defect reports).
+Of the 13 issues the campaign's units touched, 7 are repaired in full (#2499, #2508, #2510, #2608,
+#2618, #2625, #2635; #2516 is a duplicate of #2618) and 6 keep a recorded remainder (#1230, #1482,
+#2420, #2500, #2583, #2594). Not repaired and not otherwise on a card:
 
 - **#2453** (CONTRIBUTING and curation skills describe an unwired L4 authorization route): the
   rewrite restates how human approval works; reserved to the founder (FD-24).
@@ -135,5 +141,9 @@ From the consolidated validation, identical on the campaign base `8ebf3c0c`:
   `KeyError 'laravel/upgrade-laravel-v13'`; the adjudication packet is stale).
 - `tests/test_pr_writer.py::TestPrWriterBatchRender::test_issue_body_resolves_batch_branch_from_git_when_unset`:
   expects a branch name; fails on a detached HEAD.
-- `scripts/upstream_watcher/.../test_permission_ab_workflow.py`: 2 tests that depend on a paired
-  receipt head not reachable in a shallow checkout.
+- `tests/upstream_watcher/test_permission_ab_workflow.py`: 2 tests
+  (`test_ordinary_bodies_and_trigger_bytes_unchanged_except_authorized_read_scope`,
+  `test_authorized_ordinary_scope_is_only_workflow_delta_from_paired_receipt_head`) that need a
+  paired receipt head not reachable in a shallow clone.
+- `tests/test_packaging.py::test_wheel_install_smoke_tests_console_script` fails only when
+  `PYTHONPATH` is set (an environment artefact; 20 of 20 pass with it unset, on both trees).

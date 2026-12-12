@@ -65,3 +65,21 @@
 - **Lane:** no eligible work left; 32 items escalated on the shared lane await founder rulings.
 - **What a later session should do first:** read `FOUNDER-CHOICES.md` and the Artifact database for choices; record them verbatim before acting; do not reopen escalated lane items without a ruling.
 - **Scheduled check-ins:** deleted at closeout; the PR activity subscription is removed at closeout.
+
+### 2026-12-13T00:10Z (checkpoint 5, corrections after independent record review)
+
+Three independent reviewers fact-checked the closeout records (ledger SU-057). Corrections to
+statements in earlier checkpoints of this file, which are left as written above:
+
+- Checkpoint 3 said "11 repair units merged (13 issues, 10 in full)". Correct: 13 issues touched by
+  11 units; 7 repaired in full, 6 with a recorded remainder (`DEBT.md` section 5).
+- Checkpoints 2 and 3 said 68 labelled issues. Correct: 67 labelled `tech-debt` or `bug`, plus ten
+  other defect reports, 77 in all.
+- Checkpoint 4 said the PR was "green on `58e1427f`". Correct: CodeQL and every other completed
+  check were green there; the main test job was superseded by the next push and re-ran on the
+  later head.
+- Checkpoint 4 called the 23:00Z observation "final". It ran on `e58ec091`, before the last merge
+  (a test helper) and the record commits. The closing observation is recorded in the entry below.
+- "25 Class C cards" should read: 25 founder-decision cards (Class C debt plus Class A and B items
+  that no route may act on).
+- All 20 stale Trust Magnitude stamps are on frozen skills (card FD-02 was rewritten).
