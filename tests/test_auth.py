@@ -421,6 +421,18 @@ class TestKeyringBackend:
         assert store.delete() is True
         assert store.load() is None
 
+    def test_delete_tolerates_missing_keyring_entry(self, monkeypatch):
+        from keyring.errors import PasswordDeleteError
+
+        class _Missing(_FakeKeyring):
+            def delete_password(self, service, user):
+                raise PasswordDeleteError("not found")
+
+        monkeypatch.setattr(auth, "_try_keyring", lambda: _Missing())
+        store = TokenStore()
+        # Nothing in the keyring or the file: logout reports nothing cleared.
+        assert store.delete() is False
+
 
 # ===========================================================================
 # Command integration — login / logout / whoami
