@@ -1,0 +1,20 @@
+diff --git a/.github/workflows/upstream-watcher.yml b/.github/workflows/upstream-watcher.yml
+index 396f7292..eec58a1f 100644
+--- a/.github/workflows/upstream-watcher.yml
++++ b/.github/workflows/upstream-watcher.yml
+@@ -66,6 +66,7 @@ jobs:
+     if: ${{ inputs.metadata_probe != true && !inputs.permission_ab }}
+     name: Poll upstream repos for new releases
+     runs-on: ubuntu-latest
++    timeout-minutes: 10
+     permissions:
+       issues: write
+       contents: read
+@@ -334,6 +335,7 @@ jobs:
+       && inputs.escalate_candidate == ''
+       && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+     runs-on: ubuntu-latest
++    timeout-minutes: 30
+     permissions:
+       contents: write
+     steps:

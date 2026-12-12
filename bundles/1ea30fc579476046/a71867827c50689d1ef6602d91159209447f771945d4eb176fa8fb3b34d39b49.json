@@ -1,0 +1,37 @@
+{
+  "bundleId": "a71867827c50689d1ef6602d91159209447f771945d4eb176fa8fb3b34d39b49",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "7566d0459ebd0112b60f228bc86d61a21b712732bb4aed016c95ae3b1323a5ec",
+        "size": 738
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "09ba784fb24c0427f809a2ea9137cecc843848145911fcf116470418f36a84d6",
+        "size": 8847
+      }
+    },
+    "debtId": "debt:workflow_hygiene:github-workflows-upstream-watcher-yml:1c35d150efb14249",
+    "dispatchId": "dispatch-865d3339911fadec2c43",
+    "dispatchReceiptId": "steward-20261212T164044Z-8fa0f38669583485",
+    "kind": "build",
+    "noChange": false,
+    "parent": "71daaa1259c4c406c6dd78b275af9f4058043f0b140e75e74d76591144111b31",
+    "scanReceiptId": "steward-20261212T164044Z-ec8a421497c15cbd",
+    "sourceCommit": "8ebf3c0c03533a80fca99ff69d21fb6100d486da",
+    "summary": "upstream-watcher.yml: added timeout-minutes 10 to watcher (history rule, 3 successful) and 30 to challenge-watch (no-history default, install-build-test, no declared waits).",
+    "writer": {
+      "agentId": "claude-subagent:ad153a79c9bfc2ec4",
+      "effort": "medium",
+      "model": "sonnet",
+      "role": "builder",
+      "runId": "run-20261212T163919Z-518417a5"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-12T16:52:57Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}

@@ -1,0 +1,65 @@
+{
+ "schemaVersion": "steward-proof-transcript-v1",
+ "entries": [
+  {
+   "contractIndex": 1,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "Reproduced on current head (8ebf3c0c): upstream-watcher.yml jobs 'watcher' and 'challenge-watch' have no timeout-minutes (only metadata-probe and permission-ab-* had one). Only missing-timeout findings; no gh-aw .md/.lock.yml source beside the file; neither job is a reusable-workflow call."
+  },
+  {
+   "contractIndex": 2,
+   "command": "python -m gaia_cli.steward.workflowproof fetch --workflow .github/workflows/upstream-watcher.yml --job watcher --out /tmp/gaia-steward-history/dispatch-865d3339911fadec2c43/build/watcher.json",
+   "exitCode": 0,
+   "output": "workflow: .github/workflows/upstream-watcher.yml\njob-key: watcher\ndisplay-names: [\"Poll upstream repos for new releases\"]\nruns: 50 (latest 50 completed); rows: 49; runs without this job: 1\nout: /tmp/gaia-steward-history/dispatch-865d3339911fadec2c43/build/watcher.json\nsha256: 509a276ac50092d289de1f69afbc5bd6be12a1d804766fa0403a718135f7e178\nrun-ids: 40682479289:1,40868964691:1,41050635363:1,41196541773:1,41305371194:1,41458145851:1,41641921681:1,41837880796:1,42037638002:1,42225058577:1,42361014684:1,42361100080:1,42370615860:1,42479847334:1,42636125315:1,42828735791:1,43026146599:1,43234273699:1,43434647614:1,43595853564:1,43717119241:1,43883128680:1,43896669237:1,43927918189:1,43941667985:1,43950071316:1,43966535296:1,44109927792:1,44135214784:1,44327419672:1,44541682079:1,44548158721:1,44558188720:1,44754256407:1,44910821406:1,44914824283:1,45028957128:1,45219761675:1,45439555898:1,45653028970:1,45854014199:1,46027620521:1,47283256829:1,47536071647:1,47667017053:1,47895960110:1,48124266760:1,48396605007:1,48660342389:1,48895039293:1"
+  },
+  {
+   "contractIndex": 2,
+   "command": "python -m gaia_cli.steward.workflowproof history --history /tmp/gaia-steward-history/dispatch-865d3339911fadec2c43/build/watcher.json",
+   "exitCode": 0,
+   "output": "selection: {\"executed\": [{\"conclusion\": \"success\", \"row\": 0, \"seconds\": 162.0}, {\"conclusion\": \"success\", \"row\": 1, \"seconds\": 120.0}, {\"conclusion\": \"failure\", \"row\": 2, \"seconds\": 95.0}, {\"conclusion\": \"failure\", \"row\": 3, \"seconds\": 121.0}, {\"conclusion\": \"failure\", \"row\": 4, \"seconds\": 73.0}, {\"conclusion\": \"failure\", \"row\": 5, \"seconds\": 93.0}, {\"conclusion\": \"failure\", \"row\": 6, \"seconds\": 132.0}, {\"conclusion\": \"failure\", \"row\": 7, \"seconds\": 140.0}, {\"conclusion\": \"failure\", \"row\": 8, \"seconds\": 128.0}, {\"conclusion\": \"failure\", \"row\": 9, \"seconds\": 59.0}, {\"conclusion\": \"failure\", \"row\": 10, \"seconds\": 22.0}, {\"conclusion\": \"failure\", \"row\": 11, \"seconds\": 80.0}, {\"conclusion\": \"failure\", \"row\": 12, \"seconds\": 115.0}, {\"conclusion\": \"failure\", \"row\": 13, \"seconds\": 124.0}, {\"conclusion\": \"failure\", \"row\": 14, \"seconds\": 79.0}, {\"conclusion\": \"failure\", \"row\": 15, \"seconds\": 98.0}, {\"conclusion\": \"failure\", \"row\": 16, \"seconds\": 94.0}, {\"conclusion\": \"failure\", \"row\": 17, \"seconds\": 86.0}, {\"conclusion\": \"failure\", \"row\": 18, \"seconds\": 89.0}, {\"conclusion\": \"failure\", \"row\": 19, \"seconds\": 60.0}, {\"conclusion\": \"failure\", \"row\": 20, \"seconds\": 55.0}, {\"conclusion\": \"failure\", \"row\": 21, \"seconds\": 69.0}, {\"conclusion\": \"failure\", \"row\": 22, \"seconds\": 88.0}, {\"conclusion\": \"failure\", \"row\": 27, \"seconds\": 69.0}, {\"conclusion\": \"failure\", \"row\": 28, \"seconds\": 103.0}, {\"conclusion\": \"failure\", \"row\": 29, \"seconds\": 129.0}, {\"conclusion\": \"failure\", \"row\": 30, \"seconds\": 132.0}, {\"conclusion\": \"failure\", \"row\": 31, \"seconds\": 92.0}, {\"conclusion\": \"success\", \"row\": 32, \"seconds\": 124.0}, {\"conclusion\": \"failure\", \"row\": 33, \"seconds\": 94.0}, {\"conclusion\": \"failure\", \"row\": 34, \"seconds\": 86.0}, {\"conclusion\": \"failure\", \"row\": 35, \"seconds\": 85.0}, {\"conclusion\": \"failure\", \"row\": 36, \"seconds\": 93.0}, {\"conclusion\": \"failure\", \"row\": 37, \"seconds\": 105.0}, {\"conclusion\": \"failure\", \"row\": 38, \"seconds\": 75.0}, {\"conclusion\": \"failure\", \"row\": 39, \"seconds\": 73.0}, {\"conclusion\": \"failure\", \"row\": 40, \"seconds\": 57.0}, {\"conclusion\": \"failure\", \"row\": 41, \"seconds\": 53.0}, {\"conclusion\": \"failure\", \"row\": 42, \"seconds\": 76.0}, {\"conclusion\": \"failure\", \"row\": 43, \"seconds\": 55.0}, {\"conclusion\": \"failure\", \"row\": 44, \"seconds\": 85.0}, {\"conclusion\": \"failure\", \"row\": 45, \"seconds\": 72.0}, {\"conclusion\": \"failure\", \"row\": 46, \"seconds\": 115.0}, {\"conclusion\": \"failure\", \"row\": 47, \"seconds\": 68.0}, {\"conclusion\": \"failure\", \"row\": 48, \"seconds\": 66.0}], \"skipped\": 4, \"successful\": [162.0, 120.0, 124.0], \"unusable\": []}\n10"
+  },
+  {
+   "contractIndex": 2,
+   "command": "python -m gaia_cli.steward.workflowproof fetch --workflow .github/workflows/upstream-watcher.yml --job challenge-watch --out /tmp/gaia-steward-history/dispatch-865d3339911fadec2c43/build/challenge-watch.json",
+   "exitCode": 0,
+   "output": "workflow: .github/workflows/upstream-watcher.yml\njob-key: challenge-watch\ndisplay-names: [\"Challenge watch (opt-in, writes the steward/ledger ref)\"]\nruns: 50 (latest 50 completed); rows: 43; runs without this job: 7\nout: /tmp/gaia-steward-history/dispatch-865d3339911fadec2c43/build/challenge-watch.json\nsha256: 91b64a764eb92b1fe06d1a9102782de17794af3acaa5d6d743a92c85deeb7b41\nrun-ids: 40682479289:1,40868964691:1,41050635363:1,41196541773:1,41305371194:1,41458145851:1,41641921681:1,41837880796:1,42037638002:1,42225058577:1,42361014684:1,42361100080:1,42370615860:1,42479847334:1,42636125315:1,42828735791:1,43026146599:1,43234273699:1,43434647614:1,43595853564:1,43717119241:1,43883128680:1,43896669237:1,43927918189:1,43941667985:1,43950071316:1,43966535296:1,44109927792:1,44135214784:1,44327419672:1,44541682079:1,44548158721:1,44558188720:1,44754256407:1,44910821406:1,44914824283:1,45028957128:1,45219761675:1,45439555898:1,45653028970:1,45854014199:1,46027620521:1,47283256829:1,47536071647:1,47667017053:1,47895960110:1,48124266760:1,48396605007:1,48660342389:1,48895039293:1"
+  },
+  {
+   "contractIndex": 2,
+   "command": "python -m gaia_cli.steward.workflowproof no-history --class install-build-test --declared-wait-seconds 0 --history /tmp/gaia-steward-history/dispatch-865d3339911fadec2c43/build/challenge-watch.json",
+   "exitCode": 0,
+   "output": "selection: {\"executed\": [], \"skipped\": 43, \"successful\": [], \"unusable\": []}\n30"
+  },
+  {
+   "contractIndex": 2,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "watcher: checkout, setup-python, pip install -e .[dev], one watcher.py run; successful sample n=3 (162s,120s,124s; p95=162s, max=162s) of 49 rows (46 failures, 4 skipped excluded); rule ceil5(max(2*p95,1.5*max)) = ceil5(324s=5.4min)=10 -> timeout-minutes: 10 (tool output 10). challenge-watch: no successful run (43 rows all skipped; if: rarely holds) so no-history default: class install-build-test (checkout + pip install -e .[dev] + script), base 30, declared waits 0 (no loops/sleeps/gh run watch/third-party opaque waits; only checkout/setup-python/upload-artifact) -> 30 (<=60) -> timeout-minutes: 30."
+  },
+  {
+   "contractIndex": 3,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "Diff confined to .github/workflows/upstream-watcher.yml, two inserted lines only:\ndiff --git a/.github/workflows/upstream-watcher.yml b/.github/workflows/upstream-watcher.yml\nindex 396f7292..eec58a1f 100644\n--- a/.github/workflows/upstream-watcher.yml\n+++ b/.github/workflows/upstream-watcher.yml\n@@ -66,6 +66,7 @@ jobs:\n     if: ${{ inputs.metadata_probe != true && !inputs.permission_ab }}\n     name: Poll upstream repos for new releases\n     runs-on: ubuntu-latest\n+    timeout-minutes: 10\n     permissions:\n       issues: write\n       contents: read\n@@ -334,6 +335,7 @@ jobs:\n       && inputs.escalate_candidate == ''\n       && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}\n     runs-on: ubuntu-latest\n+    timeout-minutes: 30\n     permissions:\n       contents: write\n     steps:\n"
+  },
+  {
+   "contractIndex": 4,
+   "command": "python -c \"import sys, yaml; yaml.safe_load(open(sys.argv[1]))\" .github/workflows/upstream-watcher.yml",
+   "exitCode": 0,
+   "output": "(no output; exit 0)"
+  },
+  {
+   "contractIndex": 5,
+   "command": "python scripts/check_steward_coverage.py --check",
+   "exitCode": 0,
+   "output": "Steward coverage check: ok"
+  },
+  {
+   "contractIndex": 5,
+   "command": "python -m pytest tests/steward/test_sensors_ci.py",
+   "exitCode": 0,
+   "output": "46 passed in 1.34s"
+  }
+ ]
+}
