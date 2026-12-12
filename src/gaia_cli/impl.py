@@ -2525,11 +2525,17 @@ def _load_skill_record_for_info(skill_id: str, registry_path: str) -> dict | Non
         _find_named_file,
         _parse_md,
     )
+    from gaia_cli.commands.dev.helpers import DevPreflightError
     from gaia_cli.registry import named_skills_dir, registry_nodes_dir
 
     if "/" in skill_id:
         named_dir = Path(named_skills_dir(registry_path))
-        target = _find_named_file(named_dir, skill_id)
+        try:
+            target = _find_named_file(named_dir, skill_id)
+        except DevPreflightError:
+            # An unreadable named record makes the lookup ambiguous; this display
+            # path stays silent rather than aborting `gaia skills info`.
+            return None
         if not target:
             return None
         meta, _ = _parse_md(target)

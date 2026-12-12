@@ -1355,6 +1355,18 @@ class DevCommand(Command):
         return self._dispatch(args)
 
     def _dispatch(self, args):
+        # A pre-flight refusal raised below a verb's own handler (for example
+        # `_find_named_file` meeting an unreadable named record) must render as the
+        # usual `Error:`/`Fix:` lines, not a raw traceback.
+        from gaia_cli.commands.dev.helpers import DevPreflightError, _format_dev_preflight_error
+
+        try:
+            return self._dispatchVerb(args)
+        except DevPreflightError as error:
+            print(_format_dev_preflight_error(error), file=sys.stderr)
+            return 1
+
+    def _dispatchVerb(self, args):
         dev_cmd = getattr(args, "dev_command", None)
         if dev_cmd == "canonical":
             from gaia_cli.commands.dev.canonicalCmd import canonicalCommand
