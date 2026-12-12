@@ -74,6 +74,17 @@
       .replace(/\\/g,'\\\\').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
 
+  // Link targets that come from data (registry links, upstream README markdown)
+  // keep http(s), mailto, relative and fragment forms; any other scheme
+  // (javascript:, data:, vbscript:) returns '' so the caller drops the link.
+  // Same scheme rule as A.url in docs/js/atlas-core.js.
+  function safeHref(href) {
+    var text = String(href == null ? '' : href);
+    var probe = text.replace(/[\u0000-\u0020\u007f]+/g, '');
+    if (/^[a-z][a-z0-9+.-]*:/i.test(probe) && !/^(https?|mailto):/i.test(probe)) return '';
+    return text;
+  }
+
   // Format a number as k (e.g. 60300 → "60.3k")
   function _fmtK(n) {
     var num = parseFloat(n);
@@ -827,8 +838,10 @@
         // Absolute URLs (https://), root-relative (/), and anchors (#) are left as-is.
         var resolvedHref = href;
         if (repoRoot && !/^https?:\/\//.test(href) && href.charAt(0) !== '/' && href.charAt(0) !== '#') {
-          resolvedHref = repoRoot + '/blob/main/' + href;
+          resolvedHref = esc(repoRoot) + '/blob/main/' + href;
         }
+        resolvedHref = safeHref(resolvedHref);
+        if (!resolvedHref) return text;
         return '<a href="' + resolvedHref + '" target="_blank" rel="noopener">' + text + '</a>';
       });
       return s;
@@ -1548,8 +1561,9 @@
       '</div></div>';
     }
 
+    var repoHref = safeHref(repoUrl);
     var linksHtml = '<div class="se-docs-block"><h4>Links</h4>' +
-      (repoUrl ? '<p style="margin-bottom:.5rem; display:flex; align-items:center; gap:.25rem;"><a style="color:var(--basic); display:flex; align-items:center; gap:.35rem;" href="'+esc(repoUrl)+'" target="_blank" rel="noopener">' + _se_icon('github') + ' Repo ↗</a></p>' : '') +
+      (repoHref ? '<p style="margin-bottom:.5rem; display:flex; align-items:center; gap:.25rem;"><a style="color:var(--basic); display:flex; align-items:center; gap:.35rem;" href="'+esc(repoHref)+'" target="_blank" rel="noopener">' + _se_icon('github') + ' Repo ↗</a></p>' : '') +
       (issuesUrl ? '<p><a style="color:var(--basic)" href="'+esc(issuesUrl)+'" target="_blank" rel="noopener">Issues ↗</a></p>' : '') +
     '</div>';
 
@@ -1855,13 +1869,9 @@
           );
         }
 
-        // Label-click navigation: named → open skill explorer, ghost → propose dialog.
-        var navAttr;
-        if (hasNamed) {
-          navAttr = ' onclick="event.stopPropagation();openSkillExplorer(\'' + nb.id.replace(/\\/g,'\\\\').replace(/'/g,"\\'") + '\');"';
-        } else {
-          navAttr = ' onclick="event.stopPropagation();(function(id){var sm=window._gaiaSkillMap||{};var g=sm[id];if(g&&typeof window.openUnnamedPopup===\'function\')window.openUnnamedPopup(g);})(\'' + id.replace(/\\/g,'\\\\').replace(/'/g,"\\'") + '\');"';
-        }
+        // Label-click navigation (named → open skill explorer, ghost → propose
+        // dialog) rides on createNodeLabel's data-nav-type / data-nav-target and
+        // the delegated click listener below; no inline handler is emitted.
 
         return '<div class="git-node' + extraMainClass + '"' +
             ' data-id="' + esc(id) + '"' +
@@ -2786,15 +2796,12 @@
         return { '<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;' }[c];
       });
       var cmd = 'gaia install ' + safeId;
-      var copyClick = "event.stopPropagation();" +
-        "if(typeof window.nsInstCopy==='function'){window.nsInstCopy(this);}" +
-        "else{navigator.clipboard.writeText(this.dataset.cmd);}";
       preview =
         '<div class="se-loading-install plaque__install-row ns-install-row" aria-label="Install command">' +
           '<span class="plaque__install-prompt ns-install-prompt">$</span>' +
           '<span class="plaque__install-cmd ns-install-cmd-txt">' + cmd + '</span>' +
           '<button class="plaque__install-copy ns-install-copy" type="button" aria-label="Copy install command" ' +
-            'data-cmd="' + cmd + '" onclick="' + copyClick + '">' +
+            'data-cmd="' + cmd + '">' +
             (typeof window.gaiaIcon === 'function' ? window.gaiaIcon('copy', { size: 13 }) : '') +
           '</button>' +
         '</div>';
@@ -2805,6 +2812,14 @@
         '<p>Loading skill…</p>' +
         preview +
       '</div>';
+    var loadingCopy = bodyEl.querySelector('.se-loading-install .ns-install-copy');
+    if (loadingCopy) {
+      loadingCopy.addEventListener('click', function(e) {
+        e.stopPropagation();
+        if (typeof window.nsInstCopy === 'function') { window.nsInstCopy(loadingCopy); }
+        else { navigator.clipboard.writeText(loadingCopy.dataset.cmd); }
+      });
+    }
   }
   function _showSeError(explorerEl, id) {
     _ensureSeLoadingStyles();
@@ -2981,7 +2996,7 @@
           slugStyle += ' text-shadow: 0 0 12px rgba(' + _uRgb + ',0.6), 0 0 4px rgba(' + _uRgb + ',0.3);';
         }
       }
-      bHtml += '<span class="plaque__slug" style="' + slugStyle + '">' + esc(skillName) + '</span>';
+      bHtml += '<span class="plaque__slug" style="' + esc(slugStyle) + '">' + esc(skillName) + '</span>';
       document.getElementById('skillExplorer').classList.add('open');
       document.getElementById('seBreadcrumb').innerHTML = bHtml;
       document.getElementById('skillExplorer').scrollTop = 0;
