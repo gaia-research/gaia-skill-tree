@@ -1333,3 +1333,51 @@ def test_cache_hit_reports_zero_incurred_cost(tmp_path: Path, sample_question: d
     assert res2["estimatedCostUsd"] == 0.0
     assert res2["cachedOriginal"] is not None
     assert res2["cachedOriginal"]["estimatedCostUsd"] == res1["estimatedCostUsd"]
+
+
+def test_evaluate_success_logs_lost_ledger_update(
+    tmp_path: Path,
+    sample_question: dict,
+    sample_response_payload: dict,
+    monkeypatch,
+    caplog,
+):
+    """A ledger write that fails after a paid call keeps the result but is logged, not dropped silently."""
+    import logging
+
+    import gaia_cli.jev as jev_mod
+
+    monkeypatch.setenv("TYPESAFE_API_KEY", "secret-test-key")
+
+    def mock_transport(url, headers, body, timeout):
+        return 200, json.dumps(sample_response_payload).encode("utf-8")
+
+    client = JevClient(tmp_path, live=True, transport=mock_transport)
+    client.initializeBudget()
+
+    real_write = jev_mod._atomic_write_json
+    budget_writes = 0
+
+    def flaky_write(path, data):
+        nonlocal budget_writes
+        if Path(path).name == "budget.json":
+            budget_writes += 1
+            # First budget write is the reservation; the post-call update fails.
+            if budget_writes >= 2:
+                raise PermissionError("Disk is read-only")
+        return real_write(path, data)
+
+    monkeypatch.setattr(jev_mod, "_atomic_write_json", flaky_write)
+
+    with caplog.at_level(logging.WARNING, logger="gaia_cli.jev"):
+        result = client.evaluate("My test tool state", sample_question)
+
+    assert budget_writes == 2
+    assert result["status"] == "advisory"
+    assert result["reason"] == "ok"
+    assert any("budget ledger update failed" in record.getMessage() for record in caplog.records)
+    persisted = json.loads((tmp_path / "budget.json").read_text(encoding="utf-8"))
+    month = persisted[_current_utc_month()]
+    # The reservation stays recorded, so the budget guard errs on the side of caution.
+    assert month["attempts"] == 1
+    assert month["successes"] == 0

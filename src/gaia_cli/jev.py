@@ -16,6 +16,7 @@ from datetime import timezone
 import hashlib
 import http.client
 import json
+import logging
 import math
 import os
 from pathlib import Path
@@ -34,6 +35,8 @@ try:
     import msvcrt
 except ImportError:  # pragma: no cover
     msvcrt = None
+
+logger = logging.getLogger(__name__)
 
 
 # Contract constants
@@ -569,7 +572,7 @@ class JevClient:
                 "reservedUsd": 0.0,
                 "fallback": None,
             }
-        except Exception:
+        except (OSError, ValueError, KeyError, TypeError, RecursionError):
             return None
 
     def _write_cache(self, cache_key: str, entry: dict) -> None:
@@ -592,7 +595,7 @@ class JevClient:
                     for k in keys[:-1000]:
                         del data[k]
                 _atomic_write_json(cache_file, data)
-        except Exception:
+        except Exception:  # steward: best-effort: cache persistence is optional and a failed write only costs a later cache miss
             pass
 
     def _execute_transport(
@@ -856,8 +859,10 @@ class JevClient:
                         entry["spent_usd"] = round(float(entry["spent_usd"]) + estimated_cost, 6)
                         entry["successes"] = int(entry["successes"]) + 1
                         _atomic_write_json(budget_file, budget_data)
-        except Exception:
-            pass
+        except (OSError, ValueError, KeyError, TypeError, RuntimeError, RecursionError) as exc:
+            # The paid call already succeeded; keep the result but make the
+            # unrecorded spend observable instead of dropping it silently.
+            logger.warning("jev budget ledger update failed after a successful call: %s: %s", type(exc).__name__, exc)
 
         # Write to cache
         cache_entry = {

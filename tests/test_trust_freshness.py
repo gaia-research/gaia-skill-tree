@@ -761,3 +761,27 @@ def test_api_health_count_change_blocks_but_stamp_is_routine(tmp_path: Path):
     is_material, blocking, _ = _api_eval(tmp_path / "bad", {"health.json": base}, {"health.json": count})
     assert is_material
     assert any("namedSkillsCount" in b for b in blocking)
+
+
+def _review_event_fixture(tmp_path: Path, body: bytes) -> tuple[dict[str, Any], dict[str, Any]]:
+    skill_file = tmp_path / "registry" / "named" / "example" / "taste-skill.md"
+    skill_file.parent.mkdir(parents=True)
+    skill_file.write_bytes(body)
+    comm = {"generatedAt": "2026-10-01T00:00:00Z", "rows": [_base_row("example/taste-skill", tm=172.43)]}
+    fresh = {"generatedAt": "2026-10-02T12:00:00Z", "rows": [_base_row("example/taste-skill", tm=172.43)]}
+    return comm, fresh
+
+
+def test_trust_ledger_unreadable_skill_file_fails_closed(tmp_path: Path):
+    """An existing skill file the review-event check cannot read must block, not pass silently."""
+    comm, fresh = _review_event_fixture(tmp_path, b"---\nid: example/taste-skill\n---\n\xff\xfe invalid utf-8\n")
+    is_material, blocking, _ = evaluateTrustLedgerFreshness(comm, fresh, repo_root=tmp_path)
+    assert is_material
+    assert any("could not evaluate explicit review events" in b for b in blocking)
+
+
+def test_trust_ledger_null_timeline_is_not_blocking(tmp_path: Path):
+    """A readable skill file with an empty timeline is not an evaluation failure."""
+    comm, fresh = _review_event_fixture(tmp_path, b"---\nid: example/taste-skill\ntimeline:\n---\n")
+    _, blocking, _ = evaluateTrustLedgerFreshness(comm, fresh, repo_root=tmp_path)
+    assert not any("explicit review events" in b for b in blocking)
