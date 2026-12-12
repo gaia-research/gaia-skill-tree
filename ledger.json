@@ -1,5 +1,5 @@
 {
- "generation": 2436,
+ "generation": 2437,
  "lane": {
   "entries": [
    {
@@ -192090,6 +192090,13 @@
      "debtId": "debt:workflow_hygiene:github-workflows-validate-yml:8c6baaebf1b3043e",
      "emittedAt": "2026-12-12T18:39:36.902678Z",
      "idempotencyKey": "verify:dispatch-9d778f518ca4e6187782:1",
+     "outcome": {
+      "agentId": "claude-subagent:a5970e480d2a66dcd",
+      "effort": "high",
+      "model": "sonnet",
+      "rationale": "Refetched both jobs first with the pinned 50 run ids: workflowproof fetch printed recompute byte-identical for validate and skill-quality (42 rows each, 8 runs without the job; sha256 match the builder). workflowproof history reproduced the selection: validate 39 successful samples, max 292s, value 10; skill-quality 37 successful samples, max 38s, value 5. The diff (bceb21a3, merge-base 5f6f54ac) touches only .github/workflows/validate.yml and adds exactly two timeout-minutes lines under runs-on in jobs that had none. yaml.safe_load gives integers; only the two flagged jobs changed; no wait or poll steps. Finding confirmed, scope valid, no guard weakened, no new debt. Not rerun: check_steward_coverage.py and the sensor tests (established by Steward).",
+      "verdict": "accept"
+     },
      "params": {
       "allowedModels": [
        "sonnet",
@@ -192105,7 +192112,8 @@
       ],
       "verifierPromptPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/verify-946fc8621afc.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-12T18:51:31.627556Z",
+     "status": "done",
      "stepId": "verify:946fc8621afc:1",
      "type": "agent.verify"
     },
@@ -192160,6 +192168,21 @@
      },
      "status": "pending",
      "stepId": "integrate:f67d13b7e721:1",
+     "type": "lead.integrate"
+    },
+    {
+     "debtId": "debt:workflow_hygiene:github-workflows-validate-yml:8c6baaebf1b3043e",
+     "emittedAt": "2026-12-12T18:51:31.627617Z",
+     "idempotencyKey": "integrate:dispatch-9d778f518ca4e6187782:1",
+     "params": {
+      "attempt": 1,
+      "base": "integration/steward-ultra-2026-12-13",
+      "branch": "steward/b/workflow-hygiene-946fc8621afc",
+      "debtId": "debt:workflow_hygiene:github-workflows-validate-yml:8c6baaebf1b3043e",
+      "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T175159Z-a41d87e7/build-946fc8621afc.diff"
+     },
+     "status": "pending",
+     "stepId": "integrate:946fc8621afc:1",
      "type": "lead.integrate"
     }
    ],
@@ -192258,6 +192281,18 @@
      "model": "sonnet",
      "role": "verifier",
      "stepId": "verify:f67d13b7e721:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "claude-subagent:a5970e480d2a66dcd",
+     "at": "2026-12-12T18:51:31.627617Z",
+     "costUsd": null,
+     "debtId": "debt:workflow_hygiene:github-workflows-validate-yml:8c6baaebf1b3043e",
+     "effort": "high",
+     "model": "sonnet",
+     "role": "verifier",
+     "stepId": "verify:946fc8621afc:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -193701,11 +193736,11 @@
      "stepId": "verify:f67d13b7e721:1"
     },
     {
-     "at": "2026-12-12T18:39:36.902678Z",
+     "at": "2026-12-12T18:51:31.627556Z",
      "debtId": "debt:workflow_hygiene:github-workflows-validate-yml:8c6baaebf1b3043e",
      "idempotencyKey": "verify:dispatch-9d778f518ca4e6187782:1",
      "kind": "agent.verify",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "verify:946fc8621afc:1"
     },
     {
@@ -193731,6 +193766,14 @@
      "kind": "lead.integrate",
      "status": "awaiting",
      "stepId": "integrate:f67d13b7e721:1"
+    },
+    {
+     "at": "2026-12-12T18:51:31.627617Z",
+     "debtId": "debt:workflow_hygiene:github-workflows-validate-yml:8c6baaebf1b3043e",
+     "idempotencyKey": "integrate:dispatch-9d778f518ca4e6187782:1",
+     "kind": "lead.integrate",
+     "status": "awaiting",
+     "stepId": "integrate:946fc8621afc:1"
     }
    ],
    "thinkingEfforts": [
@@ -193741,11 +193784,11 @@
    "tokensOut": 0,
    "trigger": "manual",
    "unresolvedWork": [],
-   "updatedAt": "2026-12-12T18:51:25.133192Z"
+   "updatedAt": "2026-12-12T18:51:31.627556Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T18:51:25.142171Z",
+ "updatedAt": "2026-12-12T18:51:31.635238Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
@@ -203393,6 +203436,17 @@
      "stepId": "build:946fc8621afc:1",
      "tokensIn": null,
      "tokensOut": null
+    },
+    {
+     "agentId": "claude-subagent:a5970e480d2a66dcd",
+     "at": "2026-12-12T18:51:31.627617Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "sonnet",
+     "role": "verifier",
+     "stepId": "verify:946fc8621afc:1",
+     "tokensIn": null,
+     "tokensOut": null
     }
    ],
    "attempt": 1,
@@ -203424,22 +203478,37 @@
      "from": "queued",
      "reason": "dispatched as dispatch-9d778f518ca4e6187782 (attempt 1)",
      "to": "building"
+    },
+    {
+     "at": "2026-12-12T18:51:31.627617Z",
+     "from": "building",
+     "reason": "independent verification by claude-subagent:a5970e480d2a66dcd (sonnet, effort high)",
+     "to": "verified"
     }
    ],
    "kind": "workflow_hygiene",
    "notes": [],
+   "priorVerifications": [
+    {
+     "receipt": "steward-20261212T183157Z-fa01f85896c22605",
+     "stage": "awaiting-verifier",
+     "verdict": "pending",
+     "verifierPromptPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/verify-946fc8621afc.prompt.md"
+    }
+   ],
    "promptPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/build-946fc8621afc.prompt.md",
    "pullRequest": null,
    "routine": "ci-architecture-steward",
    "runId": "run-20261212T175159Z-a41d87e7",
    "source": "ci-workflow",
-   "state": "building",
-   "updatedAt": "2026-12-12T18:03:08.857657Z",
+   "state": "verified",
+   "updatedAt": "2026-12-12T18:51:31.627617Z",
    "verification": {
-    "receipt": "steward-20261212T183157Z-fa01f85896c22605",
-    "stage": "awaiting-verifier",
-    "verdict": "pending",
-    "verifierPromptPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/verify-946fc8621afc.prompt.md"
+    "agentId": "claude-subagent:a5970e480d2a66dcd",
+    "rationale": "Refetched both jobs first with the pinned 50 run ids: workflowproof fetch printed recompute byte-identical for validate and skill-quality (42 rows each, 8 runs without the job; sha256 match the builder). workflowproof history reproduced the selection: validate 39 successful samples, max 292s, value 10; skill-quality 37 successful samples, max 38s, value 5. The diff (bceb21a3, merge-base 5f6f54ac) touches only .github/workflows/validate.yml and adds exactly two timeout-minutes lines under runs-on in jobs that had none. yaml.safe_load gives integers; only the two flagged jobs changed; no wait or poll steps. Finding confirmed, scope valid, no guard weakened, no new debt. Not rerun: check_steward_coverage.py and the sensor tests (established by Steward).",
+    "recordedAt": "2026-12-12T18:51:31.627617Z",
+    "stage": "judged",
+    "verdict": "accept"
    }
   },
   "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a": {
