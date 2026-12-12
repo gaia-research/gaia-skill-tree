@@ -1,5 +1,5 @@
 {
- "generation": 2451,
+ "generation": 2452,
  "lane": {
   "entries": [
    {
@@ -7302,7 +7302,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-12T17:51:59.679751Z",
-   "expiresAt": "2026-12-12T19:38:15.276070Z",
+   "expiresAt": "2026-12-12T19:38:20.651046Z",
    "holder": "run-20261212T175159Z-a41d87e7"
   }
  },
@@ -192400,12 +192400,7 @@
    "ciResults": [],
    "costUsd": 0.0,
    "decisions": [],
-   "deferred": [
-    {
-     "debtId": "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a",
-     "reason": "BLOCKED: provenance unavailable: verification against restored evidence was refused: sensor coverage is unknown; refusing routing: pr-maintenance"
-    }
-   ],
+   "deferred": [],
    "desk": {
     "asOf": "2026-12-12T18:50:06.965086Z",
     "decisions": [
@@ -192902,7 +192897,7 @@
     "push": true,
     "routine": null
    },
-   "phase": "verify",
+   "phase": "reobserve",
    "phases": {
     "class_a": {
      "issueClosures": {
@@ -193631,26 +193626,19 @@
      "skippedActive": []
     },
     "verify": {
-     "deferred": [
-      {
-       "debtId": "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a",
-       "reason": "BLOCKED: provenance unavailable: verification against restored evidence was refused: sensor coverage is unknown; refusing routing: pr-maintenance"
-      }
-     ],
+     "deferred": [],
      "expired": [],
      "results": [
       {
-       "debtId": "debt:issue_suite_review:unbatched:0c31d5e5639bba08",
-       "receipt": "steward-20261212T185234Z-36a4caad9f3a7549",
-       "result": "awaiting-verifier",
-       "verdict": "pending"
-      },
-      {
        "debtId": "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a",
-       "result": "deferred"
+       "reasons": [
+        "a workflow edit must be proven to add only job-level timeout-minutes: .github/workflows/verify-evidence.yml: inserted line 'timeout-minutes: 30' is not exactly an unquoted, uncommented 'timeout-minutes: 1..360' entry",
+        "patch attribution not run: the change set is out of scope"
+       ],
+       "result": "mechanical-reject"
       }
      ],
-     "status": "awaiting-verifier"
+     "status": "ok"
     }
    },
    "proofArtifacts": [
@@ -193867,6 +193855,12 @@
      "kind": "lead.integrate",
      "status": "awaiting",
      "stepId": "integrate:091e77259b68:1"
+    },
+    {
+     "at": "2026-12-12T19:08:20.138733Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:verify"
     }
    ],
    "thinkingEfforts": [
@@ -193881,7 +193875,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T19:08:15.281357Z",
+ "updatedAt": "2026-12-12T19:08:20.651323Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
