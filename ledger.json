@@ -1,5 +1,5 @@
 {
- "generation": 2508,
+ "generation": 2509,
  "lane": {
   "entries": [
    {
@@ -7236,14 +7236,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-a964bb5a33a2dcfe25da",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-12-12T22:18:09.239314Z",
+      "from": "dispatched",
+      "reason": "rejected on attempt 2 of a 2-attempt ceiling; the envelope is the likelier defect (independent verification by claude-subagent:ad22fad259a5c1ef9 (sonnet, effort high))",
+      "to": "escalated"
      }
     ],
-    "lastTransitionAt": "2026-12-12T21:51:17.875896Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-12-12T22:18:09.239314Z",
+    "lastVerdict": "reject",
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "escalated"
    },
    {
     "attempts": 1,
@@ -195589,6 +195595,13 @@
      "debtId": "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac",
      "emittedAt": "2026-12-12T22:13:12.468125Z",
      "idempotencyKey": "verify:dispatch-a964bb5a33a2dcfe25da:2",
+     "outcome": {
+      "agentId": "claude-subagent:ad22fad259a5c1ef9",
+      "effort": "high",
+      "model": "sonnet",
+      "rationale": "The no-change claim is wrong: the finding reproduces on HEAD db4e51bd with a clean tree. .github/workflows/upstream-reject.yml has two jobs, reject (line 11) and legacy-reject (line 130); neither declares timeout-minutes and neither is a reusable-workflow call. grep for timeout-minutes returns nothing. The Steward workflow detector run read-only reports missing-timeout for both jobs, matching the debt observed state; the file is not a generated lock file. Its only commit is 6c540705. The baseline scripts/lint/workflow-timeout-baseline.json lists the workflow but only grandfathers the CI gate. Not checked: the builder reasoning (withheld by design), GitHub or CI state.",
+      "verdict": "reject"
+     },
      "params": {
       "allowedModels": [
        "sonnet",
@@ -195605,7 +195618,8 @@
       ],
       "verifierPromptPath": ".gaia/steward/full/run-20261212T214409Z-cffd756d/verify-f5a66b5041fb.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-12T22:18:09.239245Z",
+     "status": "done",
      "stepId": "verify:f5a66b5041fb:2",
      "type": "agent.verify"
     }
@@ -195681,6 +195695,18 @@
      "model": "sonnet",
      "role": "verifier",
      "stepId": "verify:be518b3d2792:2",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "claude-subagent:ad22fad259a5c1ef9",
+     "at": "2026-12-12T22:18:09.239314Z",
+     "costUsd": null,
+     "debtId": "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac",
+     "effort": "high",
+     "model": "sonnet",
+     "role": "verifier",
+     "stepId": "verify:f5a66b5041fb:2",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -197026,11 +197052,11 @@
      "stepId": "verify:be518b3d2792:2"
     },
     {
-     "at": "2026-12-12T22:13:12.468125Z",
+     "at": "2026-12-12T22:18:09.239245Z",
      "debtId": "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac",
      "idempotencyKey": "verify:dispatch-a964bb5a33a2dcfe25da:2",
      "kind": "agent.verify",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "verify:f5a66b5041fb:2"
     }
    ],
@@ -197041,11 +197067,11 @@
    "tokensOut": 0,
    "trigger": "manual",
    "unresolvedWork": [],
-   "updatedAt": "2026-12-12T22:18:01.992398Z"
+   "updatedAt": "2026-12-12T22:18:09.239245Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T22:18:01.998223Z",
+ "updatedAt": "2026-12-12T22:18:09.247792Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
@@ -206728,6 +206754,17 @@
      "stepId": "build:f5a66b5041fb:2",
      "tokensIn": null,
      "tokensOut": null
+    },
+    {
+     "agentId": "claude-subagent:ad22fad259a5c1ef9",
+     "at": "2026-12-12T22:18:09.239314Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "sonnet",
+     "role": "verifier",
+     "stepId": "verify:f5a66b5041fb:2",
+     "tokensIn": null,
+     "tokensOut": null
     }
    ],
    "attempt": 2,
@@ -206771,6 +206808,12 @@
      "from": "blocked",
      "reason": "dispatched as dispatch-a964bb5a33a2dcfe25da (attempt 2)",
      "to": "building"
+    },
+    {
+     "at": "2026-12-12T22:18:09.239314Z",
+     "from": "building",
+     "reason": "independent verification by claude-subagent:ad22fad259a5c1ef9 (sonnet, effort high): reject",
+     "to": "escalated"
     }
    ],
    "kind": "workflow_hygiene",
@@ -206781,6 +206824,12 @@
      "stage": "awaiting-verifier",
      "verdict": "pending",
      "verifierPromptPath": ".gaia/steward/full/run-20261212T163919Z-518417a5/verify-f5a66b5041fb.prompt.md"
+    },
+    {
+     "mode": "no-change",
+     "stage": "awaiting-verifier",
+     "verdict": "pending",
+     "verifierPromptPath": ".gaia/steward/full/run-20261212T214409Z-cffd756d/verify-f5a66b5041fb.prompt.md"
     }
    ],
    "promptPath": ".gaia/steward/full/run-20261212T214409Z-cffd756d/build-f5a66b5041fb.prompt.md",
@@ -206788,13 +206837,14 @@
    "routine": "ci-architecture-steward",
    "runId": "run-20261212T214409Z-cffd756d",
    "source": "ci-workflow",
-   "state": "building",
-   "updatedAt": "2026-12-12T22:07:13.281926Z",
+   "state": "escalated",
+   "updatedAt": "2026-12-12T22:18:09.239314Z",
    "verification": {
-    "mode": "no-change",
-    "stage": "awaiting-verifier",
-    "verdict": "pending",
-    "verifierPromptPath": ".gaia/steward/full/run-20261212T214409Z-cffd756d/verify-f5a66b5041fb.prompt.md"
+    "agentId": "claude-subagent:ad22fad259a5c1ef9",
+    "rationale": "The no-change claim is wrong: the finding reproduces on HEAD db4e51bd with a clean tree. .github/workflows/upstream-reject.yml has two jobs, reject (line 11) and legacy-reject (line 130); neither declares timeout-minutes and neither is a reusable-workflow call. grep for timeout-minutes returns nothing. The Steward workflow detector run read-only reports missing-timeout for both jobs, matching the debt observed state; the file is not a generated lock file. Its only commit is 6c540705. The baseline scripts/lint/workflow-timeout-baseline.json lists the workflow but only grandfathers the CI gate. Not checked: the builder reasoning (withheld by design), GitHub or CI state.",
+    "recordedAt": "2026-12-12T22:18:09.239314Z",
+    "stage": "judged",
+    "verdict": "reject"
    }
   },
   "debt:workflow_hygiene:github-workflows-upstream-watcher-yml:1c35d150efb14249": {
