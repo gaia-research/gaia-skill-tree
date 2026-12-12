@@ -1,5 +1,5 @@
 {
- "generation": 2492,
+ "generation": 2493,
  "lane": {
   "entries": [
    {
@@ -195469,6 +195469,15 @@
      "debtId": "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a",
      "emittedAt": "2026-12-12T21:51:17.875896Z",
      "idempotencyKey": "dispatch-f99405f72853534bd80e:2",
+     "outcome": {
+      "agentId": "claude-subagent:a875817d82ad809df",
+      "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T214409Z-cffd756d/build-83168b2e8db1.diff",
+      "effort": "high",
+      "model": "sonnet",
+      "noChange": false,
+      "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T214409Z-cffd756d/build-83168b2e8db1.proof.json",
+      "summary": "verify-evidence.yml (attempt 2): added timeout-minutes: 30 under job verify (commit 3935cef0 on steward/b/workflow-hygiene-83168b2e8db1). 31 completed runs, all failure (5 to 149 s), so the history rule does not apply; no-history default for install-build-test with 0 s declared waits gives 30. The file uses CRLF line endings and the inserted line matches them."
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -195489,7 +195498,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20261212T214409Z-cffd756d/build-83168b2e8db1.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-12T22:07:26.746729Z",
+     "status": "done",
      "stepId": "build:83168b2e8db1:2",
      "type": "agent.build"
     }
@@ -195529,6 +195539,18 @@
      "model": "haiku",
      "role": "builder",
      "stepId": "build:f5a66b5041fb:2",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "claude-subagent:a875817d82ad809df",
+     "at": "2026-12-12T22:07:26.746757Z",
+     "costUsd": null,
+     "debtId": "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a",
+     "effort": "high",
+     "model": "sonnet",
+     "role": "builder",
+     "stepId": "build:83168b2e8db1:2",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -196013,7 +196035,8 @@
    ],
    "mode": "full",
    "modelIds": [
-    "haiku"
+    "haiku",
+    "sonnet"
    ],
    "mutated": true,
    "nextAction": "perform 4 pending action(s) (agent.build), record each with `gaia steward full record run-20261212T214409Z-cffd756d <stepId> --input FILE`, then `gaia steward full run --resume run-20261212T214409Z-cffd756d`",
@@ -196760,7 +196783,14 @@
      "skippedActive": []
     }
    },
-   "proofArtifacts": [],
+   "proofArtifacts": [
+    {
+     "debtId": "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a",
+     "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T214409Z-cffd756d/build-83168b2e8db1.diff",
+     "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T214409Z-cffd756d/build-83168b2e8db1.proof.json",
+     "stepId": "build:83168b2e8db1:2"
+    }
+   ],
    "pullRequests": [],
    "receipts": [
     {
@@ -196829,11 +196859,11 @@
      "stepId": "build:f5a66b5041fb:2"
     },
     {
-     "at": "2026-12-12T21:51:17.875896Z",
+     "at": "2026-12-12T22:07:26.746729Z",
      "debtId": "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a",
      "idempotencyKey": "dispatch-f99405f72853534bd80e:2",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:83168b2e8db1:2"
     }
    ],
@@ -196844,11 +196874,11 @@
    "tokensOut": 0,
    "trigger": "manual",
    "unresolvedWork": [],
-   "updatedAt": "2026-12-12T22:07:13.281724Z"
+   "updatedAt": "2026-12-12T22:07:26.746729Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T22:07:13.284317Z",
+ "updatedAt": "2026-12-12T22:07:26.753382Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
@@ -206711,20 +206741,41 @@
      "stepId": "build:83168b2e8db1:1",
      "tokensIn": null,
      "tokensOut": null
+    },
+    {
+     "agentId": "claude-subagent:a875817d82ad809df",
+     "at": "2026-12-12T22:07:26.746757Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "sonnet",
+     "role": "builder",
+     "stepId": "build:83168b2e8db1:2",
+     "tokensIn": null,
+     "tokensOut": null
     }
    ],
    "attempt": 2,
    "authority": "B",
    "baseBranch": "integration/steward-ultra-2026-12-13",
    "branch": "steward/b/workflow-hygiene-83168b2e8db1",
-   "build": null,
+   "build": {
+    "agentId": "claude-subagent:a875817d82ad809df",
+    "attempt": 2,
+    "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T214409Z-cffd756d/build-83168b2e8db1.diff",
+    "dispatchId": "dispatch-f99405f72853534bd80e",
+    "noChange": false,
+    "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261212T214409Z-cffd756d/build-83168b2e8db1.proof.json",
+    "recordedAt": "2026-12-12T22:07:26.746757Z",
+    "summary": "verify-evidence.yml (attempt 2): added timeout-minutes: 30 under job verify (commit 3935cef0 on steward/b/workflow-hygiene-83168b2e8db1). 31 completed runs, all failure (5 to 149 s), so the history rule does not apply; no-history default for install-build-test with 0 s declared waits gives 30. The file uses CRLF line endings and the inserted line matches them."
+   },
    "createdAt": "2026-12-12T17:56:26.142749Z",
    "debtId": "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a",
    "dispatchId": "dispatch-f99405f72853534bd80e",
    "dispatchedAt": "2026-12-12T21:51:17.875896Z",
    "evidence": {
+    "buildBundle": "8bb13e2ce5995a587ceb07947c2c722ae5a1bfb41a03f14e786aa41e0e329f18",
     "dispatchBundle": "5527b1735d8802928a5ac00484b14a2f8aa0681c54c534189036f04679cd055e",
-    "evidenceCommit": "4d92510b7453799c54fe5c50f971cb6384ce2b1d"
+    "evidenceCommit": "5f18e046de284f11554cce3d3565ae8ce3d74634"
    },
    "history": [
     {
@@ -206754,7 +206805,7 @@
    "runId": "run-20261212T214409Z-cffd756d",
    "source": "ci-workflow",
    "state": "building",
-   "updatedAt": "2026-12-12T21:51:17.875896Z",
+   "updatedAt": "2026-12-12T22:07:26.746757Z",
    "verification": null
   },
   "debt:workflow_hygiene:github-workflows-weekly-content-engine-yml:a90df8685cd99a62": {
