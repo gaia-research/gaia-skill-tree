@@ -53,7 +53,7 @@ from pathlib import Path
 try:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
-except Exception:
+except Exception:  # steward: best-effort: console encoding tweak only; streams may lack reconfigure
     pass
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
