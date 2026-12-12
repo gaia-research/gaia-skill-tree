@@ -1,5 +1,5 @@
 {
- "generation": 2407,
+ "generation": 2408,
  "lane": {
   "entries": [
    {
@@ -7193,7 +7193,7 @@
     "state": "escalated"
    },
    {
-    "attempts": 0,
+    "attempts": 1,
     "debtId": "debt:workflow_hygiene:github-workflows-validate-yml:8c6baaebf1b3043e",
     "firstQueuedAt": "2026-11-07T09:28:17.139193Z",
     "history": [
@@ -7202,14 +7202,20 @@
       "from": "none",
       "reason": "observed by a sensor",
       "to": "queued"
+     },
+     {
+      "at": "2026-12-12T17:56:26.142749Z",
+      "from": "queued",
+      "reason": "handed out as dispatch-9d778f518ca4e6187782",
+      "to": "dispatched"
      }
     ],
-    "lastTransitionAt": "2026-11-07T09:28:17.139193Z",
+    "lastTransitionAt": "2026-12-12T17:56:26.142749Z",
     "lastVerdict": null,
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "queued"
+    "state": "dispatched"
    },
    {
     "attempts": 0,
@@ -7260,7 +7266,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-12T17:51:59.679751Z",
-   "expiresAt": "2026-12-12T18:26:21.206021Z",
+   "expiresAt": "2026-12-12T18:26:31.837333Z",
    "holder": "run-20261212T175159Z-a41d87e7"
   }
  },
@@ -191759,7 +191765,36 @@
    "updatedAt": "2026-12-12T17:43:31.072009Z"
   },
   "run-20261212T175159Z-a41d87e7": {
-   "actions": [],
+   "actions": [
+    {
+     "debtId": "debt:workflow_hygiene:github-workflows-validate-yml:8c6baaebf1b3043e",
+     "emittedAt": "2026-12-12T17:56:26.142749Z",
+     "idempotencyKey": "dispatch-9d778f518ca4e6187782:1",
+     "params": {
+      "allowedModels": [
+       "haiku",
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "base": "integration/steward-ultra-2026-12-13",
+      "branch": "steward/b/workflow-hygiene-946fc8621afc",
+      "debtId": "debt:workflow_hygiene:github-workflows-validate-yml:8c6baaebf1b3043e",
+      "dispatchId": "dispatch-9d778f518ca4e6187782",
+      "effortRequired": true,
+      "outputs": {
+       "diffPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/build-946fc8621afc.diff",
+       "proofPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/build-946fc8621afc.proof.json"
+      },
+      "promptPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/build-946fc8621afc.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "build:946fc8621afc:1",
+     "type": "agent.build"
+    }
+   ],
    "actor": "cli",
    "agentAssignments": [],
    "branches": [],
@@ -192563,6 +192598,14 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:class_a"
+    },
+    {
+     "at": "2026-12-12T17:56:26.142749Z",
+     "debtId": "debt:workflow_hygiene:github-workflows-validate-yml:8c6baaebf1b3043e",
+     "idempotencyKey": "dispatch-9d778f518ca4e6187782:1",
+     "kind": "agent.build",
+     "status": "awaiting",
+     "stepId": "build:946fc8621afc:1"
     }
    ],
    "thinkingEfforts": [],
@@ -192573,7 +192616,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T17:56:21.207616Z",
+ "updatedAt": "2026-12-12T17:56:31.844359Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -201978,6 +202021,40 @@
     "stage": "mechanical",
     "verdict": "escalate"
    }
+  },
+  "debt:workflow_hygiene:github-workflows-validate-yml:8c6baaebf1b3043e": {
+   "assignments": [],
+   "attempt": 1,
+   "authority": "B",
+   "baseBranch": "integration/steward-ultra-2026-12-13",
+   "branch": "steward/b/workflow-hygiene-946fc8621afc",
+   "build": null,
+   "createdAt": "2026-12-12T17:56:26.142749Z",
+   "debtId": "debt:workflow_hygiene:github-workflows-validate-yml:8c6baaebf1b3043e",
+   "dispatchId": "dispatch-9d778f518ca4e6187782",
+   "dispatchedAt": "2026-12-12T17:56:26.142749Z",
+   "evidence": {
+    "dispatchBundle": "a48b68dbeef8d59712a5258d2fcb2e7a8ffbbed7da7c3da6db058e49b2646766",
+    "evidenceCommit": "71773081f6b82ab38b0b1150126839a73ce742ca"
+   },
+   "history": [
+    {
+     "at": "2026-12-12T17:56:26.142749Z",
+     "from": "queued",
+     "reason": "dispatched as dispatch-9d778f518ca4e6187782 (attempt 1)",
+     "to": "building"
+    }
+   ],
+   "kind": "workflow_hygiene",
+   "notes": [],
+   "promptPath": ".gaia/steward/full/run-20261212T175159Z-a41d87e7/build-946fc8621afc.prompt.md",
+   "pullRequest": null,
+   "routine": "ci-architecture-steward",
+   "runId": "run-20261212T175159Z-a41d87e7",
+   "source": "ci-workflow",
+   "state": "building",
+   "updatedAt": "2026-12-12T17:56:26.142749Z",
+   "verification": null
   }
  }
 }
