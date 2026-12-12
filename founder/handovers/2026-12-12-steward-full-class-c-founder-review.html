@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Gaia Steward Full — Class C Founder Review (2026-12-12)</title>
+<meta name="description" content="Founder adjudication packet for Gaia Steward Full planning pass on 2026-12-12 (base main @ f4526cfb5, integration branch dev/steward-integration-2026-12-12)." />
+<style>
+  :root {
+    --bg: #0a0c10;
+    --bg-card: #11141b;
+    --bg-card-2: #161a23;
+    --bg-hover: #1b202c;
+    --ink: #e8eaf0;
+    --ink-2: #aab0bf;
+    --ink-3: #6b7280;
+    --rule: #232734;
+    --accent: #8a7cf7;
+    --accent-2: #5ec5ff;
+    --gold: #f5c651;
+    --green: #6ad28a;
+    --amber: #f0b66c;
+    --red: #e87664;
+    --purple: #c074e8;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+  }
+  a { color: var(--accent-2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    background: rgba(255,255,255,0.06);
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #d7e4ff;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 36px 20px 120px; }
+
+  /* Sticky summary bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(10, 12, 16, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+    padding: 12px 20px;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .progress-wrap { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--ink-2); }
+  .progress-bar {
+    width: 140px;
+    height: 7px;
+    background: var(--bg-card-2);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    transition: width 0.2s ease;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  button.btn {
+    appearance: none;
+    border: 1px solid var(--rule);
+    background: var(--bg-card-2);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  button.btn:hover { background: var(--bg-hover); border-color: var(--accent); }
+  button.btn-primary {
+    background: linear-gradient(135deg, #6d5ce8, #4f8ef7);
+    border-color: transparent;
+    color: #fff;
+  }
+  button.btn-primary:hover { filter: brightness(1.08); }
+  .toast {
+    font-size: 12px;
+    color: var(--green);
+    min-width: 90px;
+  }
+
+  /* Hero */
+  header.hero {
+    padding: 20px 0 36px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 36px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  header.hero h1 {
+    font-size: clamp(28px, 4.5vw, 44px);
+    margin: 0 0 12px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  header.hero .lede {
+    font-size: 16px;
+    color: var(--ink-2);
+    max-width: 820px;
+    margin: 0 0 18px;
+  }
+  .meta-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    background: var(--bg-card);
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .pill b { color: var(--ink); font-weight: 600; }
+
+  /* Gate notice */
+  .gate-box {
+    background: rgba(245, 198, 81, 0.06);
+    border: 1px solid rgba(245, 198, 81, 0.28);
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .gate-box strong { color: var(--gold); }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin: 28px 0 36px;
+  }
+  .kpi {
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .kpi .label { font-size: 12px; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.08em; }
+  .kpi .val { font-size: 28px; font-weight: 700; margin: 4px 0 2px; }
+  .kpi .sub { font-size: 12px; color: var(--ink-2); }
+
+  /* Filter tabs */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .filter-btn {
+    border: 1px solid var(--rule);
+    background: var(--bg-card);
+    color: var(--ink-2);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* Tier heading */
+  .tier-head {
+    margin: 40px 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .tier-head h2 { margin: 0; font-size: 20px; font-weight: 700; }
+  .tier-head .tier-sub { font-size: 13px; color: var(--ink-3); }
+
+  /* Decision card */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    transition: border-color 0.15s ease;
+  }
+  .card.decided { border-color: rgba(106, 210, 138, 0.55); }
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .card-id {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent-2);
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .b-c { background: rgba(232, 118, 100, 0.16); color: var(--red); border: 1px solid rgba(232, 118, 100, 0.35); }
+  .b-gate { background: rgba(245, 198, 81, 0.15); color: var(--gold); border: 1px solid rgba(245, 198, 81, 0.35); }
+  .b-b { background: rgba(138, 124, 247, 0.16); color: var(--accent); border: 1px solid rgba(138, 124, 247, 0.35); }
+  .b-a { background: rgba(106, 210, 138, 0.16); color: var(--green); border: 1px solid rgba(106, 210, 138, 0.35); }
+  .status-pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    color: var(--ink-3);
+  }
+  .card.decided .status-pill {
+    color: var(--green);
+    border-color: rgba(106, 210, 138, 0.45);
+    background: rgba(106, 210, 138, 0.08);
+  }
+  .card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 700; }
+  .card-summary { color: var(--ink-2); font-size: 14px; margin: 0 0 14px; }
+
+  .kv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .kv {
+    background: var(--bg-card-2);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+  .kv .k {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+    margin-bottom: 4px;
+    font-weight: 700;
+  }
+  .kv .v { color: var(--ink-2); }
+  .kv.rec { border-color: rgba(94, 197, 255, 0.3); }
+  .kv.rec .k { color: var(--accent-2); }
+
+  details.evidence {
+    background: #0d1017;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    font-size: 13px;
+  }
+  details.evidence summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--ink-2);
+    user-select: none;
+  }
+  details.evidence ul { margin: 10px 0 4px; padding-left: 18px; color: var(--ink-2); }
+  details.evidence li { margin-bottom: 4px; }
+
+  /* Options */
+  .options-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+    margin: 0 0 10px;
+    font-weight: 700;
+  }
+  .options { display: grid; gap: 8px; }
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    background: var(--bg-card-2);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .opt:hover { background: var(--bg-hover); border-color: #3a4259; }
+  .opt.selected {
+    border-color: var(--green);
+    background: rgba(106, 210, 138, 0.08);
+  }
+  .opt input[type="radio"] {
+    margin-top: 3px;
+    accent-color: var(--green);
+    transform: scale(1.1);
+    cursor: pointer;
+  }
+  .opt-body { flex: 1; }
+  .opt-title { font-size: 14px; font-weight: 650; color: var(--ink); }
+  .opt-rec {
+    display: inline-block;
+    margin-left: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent-2);
+    background: rgba(94, 197, 255, 0.12);
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+  .opt-desc { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+
+  .note-box { margin-top: 12px; }
+  .note-box textarea {
+    width: 100%;
+    min-height: 46px;
+    background: #0d1017;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13px;
+    padding: 8px 10px;
+    resize: vertical;
+  }
+  .note-box textarea:focus { outline: none; border-color: var(--accent); }
+
+  /* Tables */
+  table.compact {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    margin-top: 8px;
+  }
+  table.compact th, table.compact td {
+    text-align: left;
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  table.compact th { color: var(--ink-3); font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.06em; }
+
+  /* Operational failures panel */
+  .ops-panel {
+    margin-top: 48px;
+    background: var(--bg-card);
+    border: 1px solid rgba(240, 182, 108, 0.35);
+    border-radius: 14px;
+    padding: 22px 24px;
+  }
+  .ops-panel h2 { margin: 0 0 8px; font-size: 18px; color: var(--amber); }
+  .ops-panel p { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-2); }
+
+  /* Export preview */
+  .export-panel {
+    margin-top: 32px;
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    padding: 20px 24px;
+  }
+  .export-panel h2 { margin: 0 0 8px; font-size: 17px; }
+  pre.json-out {
+    background: #07090d;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 14px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: #cfe0ff;
+    max-height: 360px;
+    margin: 12px 0 0;
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="progress-wrap">
+      <strong style="color:var(--ink);">Class C Founder Desk</strong>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <span id="progressText">0 / 10 decided</span>
+    </div>
+    <div class="btn-row">
+      <span class="toast" id="toast"></span>
+      <button class="btn" id="btnReset" type="button">Clear Selections</button>
+      <button class="btn" id="btnDownload" type="button">Download JSON</button>
+      <button class="btn btn-primary" id="btnCopy" type="button">Copy Decisions JSON</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Gaia Steward Full · Class C Adjudication Packet</div>
+    <h1>Founder Decisions for Steward Full Campaign</h1>
+    <p class="lede">
+      Read-only reconnaissance pass against <code>main @ f4526cfb5</code> covering all <strong>236 open debts</strong>
+      (<code>A=1</code>, <code>B=162</code>, <code>C=73</code>; 30/30 active sensors reporting, 0 unknown coverage).
+      Zero Steward mutations were executed. Every Class C debt family and execution gate below requires your ruling
+      before <code>/gaia-orchestrator</code> executes blocked waves on <code>dev/steward-integration-2026-12-12</code>.
+    </p>
+    <div class="meta-pills">
+      <span class="pill">Date: <b>2026-12-12</b></span>
+      <span class="pill">Base: <b>main @ f4526cfb5</b></span>
+      <span class="pill">Integration Branch: <b>dev/steward-integration-2026-12-12</b></span>
+      <span class="pill">Class C Debts Covered: <b>73 / 73 (100%)</b></span>
+      <span class="pill">Orchestrator Companion: <b>2026-12-12-steward-full-orchestrator-handoff.md</b></span>
+    </div>
+    <div class="gate-box">
+      <strong>Gate Contract (CLAUDE.md § Founder review packets):</strong>
+      No option is pre-selected. Selecting an option approves <em>only</em> what that card states.
+      Operational failures and not-evaluated sensors are reported separately at the bottom of this page.
+      Credential findings display <strong>only path, line, and short fingerprint</strong> — never raw values.
+      When finished, click <strong>Copy Decisions JSON</strong> or <strong>Download JSON</strong> and hand it to
+      <code>/gaia-orchestrator</code> to record verbatim in <code>founder/reports/</code> before executing gated waves.
+    </div>
+  </header>
+
+  <section class="kpi-grid" aria-label="Scan summary">
+    <div class="kpi">
+      <div class="label">Total Open Debt</div>
+      <div class="val">236</div>
+      <div class="sub">30 active sensors · 0 unknown</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Class C (Founder)</div>
+      <div class="val" style="color:var(--red);">73</div>
+      <div class="sub">52 credential · 20 stamp · 1 closeout</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Class B (Bounded)</div>
+      <div class="val" style="color:var(--accent);">162</div>
+      <div class="sub">32 lane-ready · 12 ineligible · 3 R19 · 114 unrouted</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Class A (Deterministic)</div>
+      <div class="val" style="color:var(--green);">1</div>
+      <div class="sub">A1-child-curated (46 issues; writesEnabled=false)</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Decision Cards</div>
+      <div class="val" style="color:var(--gold);">10</div>
+      <div class="sub">Grouped by family · zero overlap</div>
+    </div>
+  </section>
+
+  <div class="filters" role="tablist" aria-label="Filter decisions">
+    <button class="filter-btn active" data-filter="all" type="button">All (10)</button>
+    <button class="filter-btn" data-filter="tier-0" type="button">Tier 0: Readiness Gates (2)</button>
+    <button class="filter-btn" data-filter="tier-1" type="button">Tier 1: Security &amp; Trust Class C (3)</button>
+    <button class="filter-btn" data-filter="tier-2" type="button">Tier 2: Forge Routines 18 &amp; 19 (3)</button>
+    <button class="filter-btn" data-filter="tier-3" type="button">Tier 3: CI &amp; Unrouted Policy (2)</button>
+    <button class="filter-btn" data-filter="undecided" type="button">Undecided Only</button>
+  </div>
+
+  <main id="cardsRoot"></main>
+
+  <section class="ops-panel" aria-label="Operational failures and sensor status">
+    <h2>Operational Notices &amp; Not-Evaluated Sensors (Separate from Class C Decisions)</h2>
+    <p>
+      Per <code>gaia-steward-desk</code>, operational issues and not-evaluated sensors are reported separately from founder decisions.
+      All 30 local/census sensors reported cleanly (<code>coverageUnknown: []</code>, so Class A is not blocked by unknown coverage).
+    </p>
+    <table class="compact">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Subject</th>
+          <th>Observed State</th>
+          <th>Required Remediation (for Orchestrator)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>ledger</code></td>
+          <td><code>origin/steward/ledger</code> (gen 2328)</td>
+          <td><code>run-20261125T010822Z-0f335ab2</code> is <code>awaiting-action</code> with expired <code>leases.run</code> (2026-11-25) and 1 stuck <code>building</code> item (<code>pr-first-time-contributor.yml</code>, &gt;24h <code>STUCKBUILDINGSECONDS</code>).</td>
+          <td>Reclaim expired lease and resolve/escalate the stuck run before dispatching new Wave 1 packets.</td>
+        </tr>
+        <tr>
+          <td><code>not-evaluated</code></td>
+          <td><code>test-history</code></td>
+          <td>Stale input (<code>.gaia/steward/inputs/test-history.json</code> older than 7 days, last updated Nov 5).</td>
+          <td>Run <code>python3 -m pytest tests/steward -q -p no:cacheprovider --junitxml=junit.xml</code> then <code>steward_collect_test_history.py</code>.</td>
+        </tr>
+        <tr>
+          <td><code>not-evaluated</code></td>
+          <td><code>dependency-advisory</code></td>
+          <td><code>advisories.json</code> absent; <code>pip-audit</code> is not installed on Termux host.</td>
+          <td>Run in CI (<code>steward.yml</code>) or install <code>pip-audit</code> before generating <code>advisories.json</code>.</td>
+        </tr>
+        <tr>
+          <td><code>not-evaluated</code></td>
+          <td><code>browser-render</code></td>
+          <td><code>browser-render.json</code> absent; <code>scripts/steward-browser/node_modules</code> not installed on Termux.</td>
+          <td>Run browser-collect job in CI or install <code>scripts/steward-browser</code> dependencies.</td>
+        </tr>
+        <tr>
+          <td><code>routine-19</code></td>
+          <td><code>steward/pr-write-coordination-v1</code></td>
+          <td>Canonical coordination ref absent on <code>origin</code> (<code>git ls-remote</code> empty).</td>
+          <td>Local <code>reconcile</code> works for PR #2674; any automated <code>execute</code> merge/close will fail closed until provisioned.</td>
+        </tr>
+        <tr>
+          <td><code>branch-hygiene</code></td>
+          <td>Origin <code>dev/steward-*</code> / <code>steward/*</code></td>
+          <td>47 branches total: 32 already merged into <code>main</code> (safe to prune), 14 unmerged non-ledger branches, 1 orphan <code>steward/ledger</code> (keep).</td>
+          <td>Handled in Orchestrator Phase 0 hygiene / post-campaign cleanup.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="export-panel" aria-label="Decisions JSON export">
+    <h2>Recorded Decisions Payload (JSON)</h2>
+    <p style="font-size:13px;color:var(--ink-2);margin:0;">
+      Live preview of your selections. Copy or download this JSON and deliver it to <code>/gaia-orchestrator</code>
+      (to be logged verbatim in <code>founder/reports/</code> before acting on gated waves).
+    </p>
+    <pre class="json-out" id="jsonOut"></pre>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "gaia-steward-class-c-review-2026-12-12-v1";
+
+  const TIERS = [
+    { id: "tier-0", title: "Tier 0 — Campaign Readiness Gates", sub: "Unblock gaia steward full run execution on dev/steward-integration-2026-12-12" },
+    { id: "tier-1", title: "Tier 1 — High-Impact Security & Trust Class C", sub: "Covers 72 of 73 Class C debts (52 credential_leak + 20 trust_stamp_stale) plus 4 non-lane calibration proposals" },
+    { id: "tier-2", title: "Tier 2 — Forge Governance (Routines 18 & 19)", sub: "Issue closure rollout (46 A1 issues), 1 closeout-discrepancy Class C debt, and release PRs #2672 / #2673" },
+    { id: "tier-3", title: "Tier 3 — CI Failures, Lock-File Timeouts & Unrouted Class B Policy", sub: "Permanent CI blockers, 8 gh-aw *.lock.yml files, and routing scope for 114 unrouted Class B debts" }
+  ];
+
+  const CARDS = [
+    {
+      id: "D-01",
+      tier: "tier-0",
+      badgeText: "Governance Gate",
+      badgeClass: "b-gate",
+      title: "Campaign Roster & Class B Throughput Cap",
+      summary: "All November 2026 campaign-scoped opt-ins (Hydrogen roster and cap-10) expired on Nov 25–26 and are hardcoded in src/gaia_cli/steward/fullrun.py:141-169.",
+      why: "Without a renewed decision record AND matching fullrun.py entry, --roster-decision and --dispatch-cap-decision raise CampaignAuthorizationError. Global defaults (BUILDERMODELS: haiku/sonnet/copilot/codex/pi; VERIFIERMODELS: sonnet/copilot/codex/pi; cap 8) work immediately with zero code changes.",
+      recommended: "Run with global BUILDERMODELS/VERIFIERMODELS at cap 8 for immediate launch on dev/steward-integration-2026-12-12; only author a Dec 2026 Hydrogen/cap-10 amendment if you explicitly want Hydrogen builders.",
+      alternative: "Approve a new campaign-scoped decision JSON + small PR updating CAMPAIGN_ROSTER_MODELS / CAMPAIGN_DISPATCH_CAPS in fullrun.py.",
+      unblocks: "All Class B gaia steward full run dispatches and authentic outcome recording in origin/steward/ledger.",
+      evidence: [
+        "Expired records: founder/steward/decisions/steward-agy-hydrogen-roster-2026-11-22.json (exp Nov 25), steward-agy-hydrogen-roster-2026-11-23.json (exp Nov 26), steward-class-b-cap-10-campaign-2026-11-23.json (exp Nov 26).",
+        "Code enforcement: src/gaia_cli/steward/fullrun.py:136-169 (BUILDERMODELS, VERIFIERMODELS, CAMPAIGN_ROSTER_MODELS, CAMPAIGN_DISPATCH_CAPS) and lines 682-717 (_allowedModels, _effectiveDispatchCaps).",
+        "Global policy cap: founder/steward/POLICY.yaml:421,430 (maxInFlight=8, maxDispatchesPerRun=8, maxAttempts=2, cooldown=3600s)."
+      ],
+      options: [
+        { id: "default-roster-cap-8", label: "Use global default roster (Sonnet/Haiku/Codex/Copilot/Pi) at cap 8", recommended: true, desc: "Zero code change; /gaia-orchestrator can launch Wave 1 immediately on dev/steward-integration-2026-12-12." },
+        { id: "renew-hydrogen-cap-8", label: "Authorize Dec 2026 Hydrogen builder roster at cap 8", recommended: false, desc: "Author new decision JSON + fullrun.py campaign window (2026-12-12 to 2026-12-19) keeping independent verifier model." },
+        { id: "renew-hydrogen-cap-10", label: "Authorize Dec 2026 Hydrogen roster + raise campaign cap to 10", recommended: false, desc: "Author both campaign-scoped decision JSONs and update CAMPAIGN_ROSTER_MODELS & CAMPAIGN_DISPATCH_CAPS in fullrun.py." },
+        { id: "defer", label: "Defer campaign roster decision", recommended: false, desc: "Hold gaia steward full run until roster terms are specified." }
+      ]
+    },
+    {
+      id: "D-02",
+      tier: "tier-0",
+      badgeText: "Governance Gate",
+      badgeClass: "b-gate",
+      title: "Integration Branch Target & Scheduled Landing Variables",
+      summary: "Neither dev/steward-integration nor dev/steward-continuation-2026-11-23 existed on origin (deleted on prior merge), and GitHub repo variables STEWARD_INTEGRATION_BRANCH / STEWARD_LANDING_ENABLED are unset.",
+      why: "gaia steward full refuses main/master/default branch for Class A landing and requires an existing dev/* branch on origin. This planning PR created dev/steward-integration-2026-12-12 from main @ f4526cfb5.",
+      recommended: "Use dev/steward-integration-2026-12-12 via --integration-branch / GAIA_STEWARD_INTEGRATION_BRANCH for this manual campaign, leaving scheduled CI landing paused (steward-full.yml if: false).",
+      alternative: "Set repository variables STEWARD_INTEGRATION_BRANCH and STEWARD_LANDING_ENABLED=true, or recreate a permanent dev/steward-integration branch.",
+      unblocks: "Landing all Steward campaign PRs onto one shared integration branch before final integration -> main review.",
+      evidence: [
+        "gh variable list currently contains only GAIA_JEV_ENABLED=true and GAIA_STEWARD_LEDGER_MAX_BYTES=67108864.",
+        "Decision precedent: founder/steward/decisions/steward-landing-target.json (status: decided).",
+        "Workflow default: .github/workflows/steward-full.yml:165 defaults INTEGRATION_BRANCH to dev/steward-integration and is currently paused (line 158: if: false)."
+      ],
+      options: [
+        { id: "manual-dated-branch", label: "Use dev/steward-integration-2026-12-12 for this manual campaign (scheduled landing stays paused)", recommended: true, desc: "Pass --integration-branch dev/steward-integration-2026-12-12 on all manual runs; zero repo-variable changes required." },
+        { id: "set-repo-vars", label: "Set repo vars STEWARD_INTEGRATION_BRANCH=dev/steward-integration-2026-12-12 & STEWARD_LANDING_ENABLED=true", recommended: false, desc: "Configures repository variables per steward-landing-target.json (scheduled workflow still respects its own if: false gate)." },
+        { id: "recreate-permanent-branch", label: "Recreate dev/steward-integration from main and retarget campaign there", recommended: false, desc: "Matches steward-full.yml fallback branch name directly." }
+      ]
+    },
+    {
+      id: "D-03",
+      tier: "tier-1",
+      badgeText: "Class C · 52 Debts",
+      badgeClass: "b-c",
+      title: "Credential Findings (52/73 Class C): Extend #2283 D1–D3 Reconciliation to 13 New Findings",
+      summary: "All 52 credential_leak debts (priority 3.000) remain open because founder/steward/security-dispositions/ has 0 v3 disposition files. 39/52 are already covered by locked #2283 decisions; 13 newer findings were verified read-only with 0 plausibly live secrets.",
+      why: "Clearing these 52 findings retires 71% of the entire Class C founder desk. Without extending #2283 to the 13 uncovered findings, those 13 stay permanently on the Class C desk.",
+      recommended: "Extend steward-credential-reconciliation-2283 (per-finding v3 disposition drafted via steward_credential_disposition.py + independent agent.verify receipt) to cover all 52 findings (39 existing D1–D3 + 13 uncovered).",
+      alternative: "Reconcile only the 39 already-decided #2283 findings now and retain the 13 new findings on the founder desk for individual manual sign-off.",
+      unblocks: "5 batched credential-review waves (8 files/wave) drafting & independently verifying all 52 records under founder/steward/security-dispositions/.",
+      evidence: [
+        "39 already covered by #2283: D1 mirrors (steward-security-mirrors-2283, 16 debts: firecrawl SKILL.md pair + 7 impeccable script mirror pairs); D2 test fixtures (steward-security-fixtures-2283, 14 debts); D3 source/workflow/docs triage (steward-security-source-triage-2283, 9 debts).",
+        "13 uncovered — Mirrors/prose (2): .agents/skills/gaia-steward-pr-maintenance/SKILL.md:57 (fp 17595318d7c7), .claude/skills/gaia-steward-pr-maintenance/SKILL.md:57 (fp 17595318d7c7).",
+        "13 uncovered — Source identifiers (2): src/gaia_cli/steward/prmaintenance/coordination.py:211,244,325 (fps f0c1a8b899b7, 894d7e4f34bf, 5c4fca300f13); src/gaia_cli/steward/prmaintenance/executor.py:209 (fp 5c4fca300f13).",
+        "13 uncovered — Test fixtures/assertions (9): tests/fixtures/poisoned_skill.md:26 (68aa04401c48); tests/steward/issuehygiene/test_pilot_replay_hardening.py:76 (64b97d51f67f); tests/steward/prmaintenance/test_coordination_pr.py:46 (5408c9b40249); tests/steward/prmaintenance/test_coordination.py:189 (5408c9b40249); tests/steward/prmaintenance/test_readiness_safeguards.py:235 (4d54e332b887); tests/steward/test_sensors_render.py:311 (3f176084bb78); tests/test_curation_environment.py:771,793 (df403a966e7a, 994c49929095); tests/test_security_scanner.py:101,207,281 (d888a70eb437, 68aa04401c48, 457643f44d19); tests/upstream_watcher/test_metadata_probe.py:15,216 (68854f3f0aac, 743f6dca184c).",
+        "Schema & routine: founder/steward/credential-disposition.schema.json, scripts/steward_credential_disposition.py, founder/steward/routines/credential-review.md."
+      ],
+      options: [
+        { id: "extend-2283-all-52", label: "Extend #2283 D1–D3 v3 reconciliation to all 52 findings (39 decided + 13 new)", recommended: true, desc: "Drafts per-finding v3 dispositions for all 52 and requires independent agent.verify receipt on every record." },
+        { id: "reconcile-39-only", label: "Reconcile only the 39 already-decided #2283 findings now", recommended: false, desc: "Clears 39 Class C debts; keeps the 13 uncovered findings held on the founder desk." },
+        { id: "hold-all-52", label: "Hold all 52 credential findings for manual founder inspection", recommended: false, desc: "Zero disposition files written this campaign." }
+      ]
+    },
+    {
+      id: "D-04",
+      tier: "tier-1",
+      badgeText: "Class C · 20 Debts",
+      badgeClass: "b-c",
+      title: "Bulk Refresh of 20 Stale Trust Magnitude Stamps (trust_stamp_stale)",
+      summary: "20 Class C stale-stamp debts (priority 0.784) split into 5 recomputationOnly: true skills (already covered by Option 8A) and 15 recomputationOnly: false held skills (14 F2-capped suite components at 50.0 B -> 49.9 C + 1 hash-only ungraded skill).",
+      why: "Retires all remaining 20/73 trust Class C debts in a single reviewed Verifier PR + gaia dev docs pass without silently demoting any star level.",
+      recommended: "Run Option 8A (--recomputation-only) for the 5 unheld skills AND authorize refreshing cached stamp fields (trustMagnitude, overallTrustGrade, trustMagnitudeInputHash) on the 15 held skills in one reviewed Verifier PR while preserving every skill's current star level (matching PR #2147 precedent).",
+      alternative: "Refresh only the 5 recomputationOnly: true skills now under Option 8A and leave the 15 held skills open until their 3★/2★ levels are individually reconciled.",
+      unblocks: "Clears 5 (or all 20) trust_stamp_stale Class C debts.",
+      evidence: [
+        "Sub-group B1 (5 recomputationOnly: true, holdReasons: []): langgenius/component-refactoring (1★, hash-only), mattpocock/diagnose, mattpocock/edit-article, mattpocock/obsidian-vault, mattpocock/ubiquitous-language (3★, 94.92 B -> 94.82 B). Already covered by steward-trust-stamp-refresh-policy-1642 (Option 8A).",
+        "Sub-group B2a (14 F2-capped suite components, 3★, stored 50.0 B vs computed 49.9 C): garrytan/investigate, leonxlnx/output-skill, and 12 heygen-com/* skills (embedded-captions, faceless-explainer, hyperframes-animation, hyperframes-audio, hyperframes-core, hyperframes-creative, hyperframes-keyframes, motion-graphics, music-to-video, pr-to-video, product-launch-video, talking-head-recut).",
+        "Sub-group B2b (1 hash-only ungraded): heygen-com/general-video (2★ preserved per steward-evidence-before-demotion-2201, 0.0 ungraded).",
+        "Precedent & policy: founder/steward/decisions/steward-trust-stamp-refresh-1642.json (PR #2147), steward-trust-stamp-refresh-policy-1642.json, founder/steward/routines/trust-calibration-drift.md:138-190."
+      ],
+      options: [
+        { id: "refresh-all-20-preserve-levels", label: "Refresh all 20 cached stamps in one Verifier PR, preserving all star levels", recommended: true, desc: "Updates cached TM/grade/hash fields only + regenerates docs; no star-level promotions or demotions." },
+        { id: "refresh-5-recomp-only", label: "Refresh only the 5 recomputationOnly: true stamps under Option 8A", recommended: false, desc: "Runs gaia dev calibrate-trust-magnitude --all --recomputation-only; leaves the 15 F2-capped/held stamps open." },
+        { id: "hold-all-20", label: "Hold all 20 trust_stamp_stale debts", recommended: false, desc: "No trust-stamp mutations this campaign." }
+      ]
+    },
+    {
+      id: "D-05",
+      tier: "tier-1",
+      badgeText: "Non-Lane Class B · 4 Debts",
+      badgeClass: "b-b",
+      title: "Disposition of 4 Non-Lane trust_calibration_drift Proposals (Priority 2.916)",
+      summary: "All 4 trust_calibration_drift items sit at the highest Class B priority (2.916) but are laneEligible: false because calibrationroute.py refuses every one of them.",
+      why: "Zero trust calibrations can run through gaia-steward-lane right now. Without a curator/founder ruling, these 4 high-priority items stay permanently open on every scan.",
+      recommended: "Authorize Verifier calibration of emilkowalski/apple-design and emilkowalski/emil-design-eng to 3★ (highest non-Origin level); keep pexp13/sentiment-analysis at 1★; keep jpoutrin/create-plugin held under steward-rank-governance-2026-11-23.",
+      alternative: "Hold all 4 at their current star levels, or commission WHY dossiers for jpoutrin/create-plugin and pexp13/sentiment-analysis first.",
+      unblocks: "Closes 2 emilkowalski/* drift items cleanly and documents explicit disposition on the remaining 2.",
+      evidence: [
+        "emilkowalski/apple-design & emilkowalski/emil-design-eng (2★ -> 4★, TM 129.67 Grade A): refused by star-gate (not Origin of design-generation; pbakaus/impeccable holds Origin at 4★, TM 171.27). Both have valid /blob/ links and status: named, so 3★ passes Star Bar.",
+        "pexp13/sentiment-analysis (1★ -> 3★, TM 126.07 Grade A from 4 inherited arxiv rows): refused by F3 (demote event 2026-08-01), status: awakened, installable: false, missing links.github /blob/ URL, 0 own evidence.",
+        "jpoutrin/create-plugin (2★ -> 1★, TM 7.14 ungraded): already ruled by steward-rank-governance-2026-11-23 (refuses automatic demotion pending WHY dossier + lost-link check).",
+        "Decisions: founder/steward/decisions/steward-class-b-route-trust-calibration-2283.json, steward-rank-governance-2026-11-23.json."
+      ],
+      options: [
+        { id: "promote-emil-3star-hold-others", label: "Calibrate emilkowalski/apple-design & emil-design-eng to 3★; hold pexp13 (1★) & jpoutrin (2★)", recommended: true, desc: "Executes via Verifier review/meta PR + gaia dev docs; respects Star Bar, F3, and steward-rank-governance-2026-11-23." },
+        { id: "hold-all-4", label: "Hold all 4 skills at current star levels", recommended: false, desc: "Zero calibration writes this campaign." },
+        { id: "commission-dossiers", label: "Commission WHY dossiers for jpoutrin & pexp13 before any calibration", recommended: false, desc: "Defers all 4 calibrations until dossiers are reviewed." }
+      ]
+    },
+    {
+      id: "D-06",
+      tier: "tier-2",
+      badgeText: "Class A Rollout · 46 Issues",
+      badgeClass: "b-a",
+      title: "Routine 18 A1-child-curated Live Issue Closures (46 Proven Issues)",
+      summary: "46 open child issues are proven curated under rule A1-child-curated (42 garrytan/gbrain, 4 addyosmani/agent-skills). Authority is ratified (ruling #10), but POLICY.yaml:901 keeps issueHygiene.writesEnabled: false.",
+      why: "Three issues (#1926, #1929, #1930) are already approved under steward-issue-hygiene-pilot-b-2026-11-23 (unexecuted), while the other 43 sit idle behind writesEnabled: false.",
+      recommended: "Execute already-approved pilot-b (#1926, #1929, #1930) first, then authorize a bounded N=10 exact-ID A1 pilot in PILOT_SPECS (4 addyosmani/agent-skills #2008,#2013,#2014,#2015 + 6 garrytan/gbrain) with refuseOpenApprovedUmbrella: true before flipping writesEnabled globally.",
+      alternative: "Flip issueHygiene.writesEnabled: true in POLICY.yaml:901 (capped at maxClosuresPerRun: 10) after independent verification of executor.py, or execute pilot-b only.",
+      unblocks: "Retiring up to 46 proven-curated intake child issues under Routine 18.",
+      evidence: [
+        "Debt: debt:issue_closure_ready:a1-child-curated:6eb8deb325f93897 (count=46, writesEnabled=false, manifestDigest 747876fd...).",
+        "Breakdown verified via reconcileCensus against fresh 292-issue census: 42 garrytan/gbrain (#1926, #1929, #1930, #1931...) + 4 addyosmani/agent-skills (#2008, #2013, #2014, #2015).",
+        "Already approved & unexecuted: founder/steward/decisions/steward-issue-hygiene-pilot-b-2026-11-23.json pinned in src/gaia_cli/steward/issuehygiene/executor.py:66-79 (no pilot-b evidence ref on origin).",
+        "Policy: founder/steward/POLICY.yaml:889-910, founder/steward/decisions/steward-issue-closure-authority.json."
+      ],
+      options: [
+        { id: "pilot-b-then-n10", label: "Execute pilot-b (#1926,#1929,#1930), then authorize a bounded N=10 exact-ID A1 pilot", recommended: true, desc: "Safest staged burn-down using exact-ID PILOT_SPECS pinning and refuseOpenApprovedUmbrella: true." },
+        { id: "enable-writes-global-cap10", label: "Flip issueHygiene.writesEnabled: true in POLICY.yaml (cap 10/run) after verifier check", recommended: false, desc: "Unlocks rolling A1 burn-down at 10 closures per run." },
+        { id: "pilot-b-only", label: "Execute already-approved pilot-b (#1926,#1929,#1930) only; hold the remaining 43", recommended: false, desc: "Zero new policy/code change; tests live closure path on 3 pre-approved issues." },
+        { id: "keep-writes-disabled", label: "Keep writesEnabled: false and execute zero closures this pass", recommended: false, desc: "Leaves all 46 A1 issues open." }
+      ]
+    },
+    {
+      id: "D-07",
+      tier: "tier-2",
+      badgeText: "Class C · 1 Debt",
+      badgeClass: "b-c",
+      title: "Routine 18 Closeout Discrepancy on Closed Umbrellas #1796 & #1823",
+      summary: "Two closed upstream umbrellas contradict current registry/issue state: #1796 (ruvnet/agentdb v3.41.2 vs registry v3.10.0) and #1823 (heygen-com/hyperframes v0.8.207 with open child #1996 hyperframes-studio).",
+      why: "A closed umbrella is a completed epic; leaving contradictions unaddressed keeps debt:issue_founder_decision:closeout-discrepancy open and blocks final disposition of issue_suite_review:unbatched (#1996).",
+      recommended: "Choose reconcile-missed-work: verify/sync ruvnet/agentdb against v3.41.2 (checking issue-question-q-08ecd62d.json) and triage #1996 (hyperframes-studio) under heygen-com/hyperframes.",
+      alternative: "Choose record-intentional-disposition to mark v3.41.2 / hyperframes-studio explicitly out-of-scope so Steward clears the discrepancy.",
+      unblocks: "Retires the sole Routine 18 Class C debt (closeout-discrepancy) and unblocks #1996 suite review.",
+      evidence: [
+        "Debt: debt:issue_founder_decision:closeout-discrepancy:39cec5678cb60da0 (affected: #1796, #1823, #1996).",
+        "#1796: ruvnet/agentdb umbrella closed at v3.41.2; registry/named/ruvnet/agentdb.md:169 still records v3.10.0.",
+        "#1823: heygen-com/hyperframes umbrella closed at v0.8.207; child #1996 ([intake] heygen-com/hyperframes-studio) remains open with no registry file under registry/named/heygen-com/."
+      ],
+      options: [
+        { id: "reconcile-missed-work", label: "reconcile-missed-work (sync ruvnet/agentdb v3.41.2 & triage #1996 hyperframes-studio)", recommended: true, desc: "Preserves umbrella closures and opens explicit reconciliation follow-up for both gaps." },
+        { id: "record-intentional-disposition", label: "record-intentional-disposition (mark both gaps intentionally out-of-scope)", recommended: false, desc: "Records explicit founder disposition so Steward stops flagging #1796 and #1823/#1996." },
+        { id: "defer", label: "defer (keep discrepancy open on the desk)", recommended: false, desc: "No reconciliation or disposition recorded this pass." }
+      ]
+    },
+    {
+      id: "D-08",
+      tier: "tier-2",
+      badgeText: "Routine 19 · 2 PRs",
+      badgeClass: "b-b",
+      title: "Auto-Release PRs #2672 (v10.0.2) vs #2673 (v10.1.0) & sync-artifacts.yml Producer Policy",
+      summary: "Two open auto-release PRs sit at priority 2.187 as routine_pr_provenance_unknown because sync-artifacts.yml is not registered in founder/steward/pr-producers.json. #2672 (v10.0.2) is current on main and MERGEABLE; #2673 (v10.1.0) is on an older base and CONFLICTING.",
+      why: "Steward cannot merge or close unregistered release PRs, and choosing between patch 10.0.2 and minor 10.1.0 is a substantive release-version decision.",
+      recommended: "Procedural recommendation: Steward retains the hold and takes no automated merge or closure action while sync-artifacts.yml is unregistered. Substantive decision: whether v10.0.2 or v10.1.0 should land is exclusively yours (Steward expresses no opinion on release version intent).",
+      alternative: "Close conflicting #2673 and ship #2672 via /gaia-release; OR close #2672 and regenerate v10.1.0 on current main; optionally register sync-artifacts.yml in pr-producers.json with requiredApprovals: 1.",
+      unblocks: "Clears both priority-2.187 routine_pr_provenance_unknown debts on the Routine 19 queue.",
+      evidence: [
+        "PR #2672 (chore/auto-release-v10.0.2): headSha 8e8c22a2, baseSha f4526cfb5 (= current main HEAD), updated 2026-12-08, MERGEABLE.",
+        "PR #2673 (chore/auto-release-v10.1.0): headSha aa0de309, baseSha fae36119f (behind main), updated 2026-12-07, CONFLICTING.",
+        "Producer gap: both opened by github-actions[bot] (id 41898282) via .github/workflows/sync-artifacts.yml:155-188; founder/steward/pr-producers.json currently registers only weekly-content-engine, content-engine-replacement, and scheduled-docs-routine."
+      ],
+      options: [
+        { id: "close-2673-ship-2672-manual", label: "Close conflicting #2673 (v10.1.0), handle #2672 (v10.0.2) manually via /gaia-release, keep sync-artifacts unregistered", recommended: false, desc: "Resolves both PR debts immediately while keeping release PRs strictly human-governed." },
+        { id: "close-2672-regen-10-1-0", label: "Close #2672 (v10.0.2) and regenerate/rebase v10.1.0 on current main via /gaia-release", recommended: false, desc: "Preserves minor version intent (10.1.0) on a clean current base." },
+        { id: "register-sync-artifacts-producer", label: "Register sync-artifacts.yml in pr-producers.json (requiredApprovals: 1) + adjudicate #2672/#2673", recommended: false, desc: "Brings future auto-release PRs under Routine 19 provenance tracking while requiring human approval." },
+        { id: "retain-hold", label: "Retain hold on both PRs for now (procedural default)", recommended: true, desc: "Steward takes zero action on #2672 and #2673 this campaign." }
+      ]
+    },
+    {
+      id: "D-09",
+      tier: "tier-3",
+      badgeText: "CI & Lock Files · 10 Debts",
+      badgeClass: "b-b",
+      title: "Recurring CI Failures (Evidence Health, Arbor Drift) & 8 gh-aw *.lock.yml Timeouts",
+      summary: "Evidence Health Check fails weekly because the 'automated' label does not exist; Arbor Upstream Drift Check reports 18/42 drifted subjects weekly; and 8 gh-aw compiled *.lock.yml workflows are permanently laneEligible: false for missing-timeout.",
+      why: "None of these 10 debts can be repaired by gaia-steward-lane (ci_failure is unrouted; *.lock.yml files require .md edits + founder-gated recompile). Note: Upstream Watcher (8/8 failing on garrytan/gstack umbrella conflict) is scoped in the orchestrator A/B handoff.",
+      recommended: "Create the missing 'automated' GitHub label (zero code change), authorize an Arbor drift review branch (gaia dev arbor upstream-check --record + gaia dev docs), and authorize adding timeout-minutes to the 8 gh-aw .md sources + one gated recompile PR.",
+      alternative: "Create 'automated' label and run Arbor drift review, but exclude *.lock.yml in the ci-workflow sensor instead of recompiling; or fix only the label now.",
+      unblocks: "Clears 2 of 3 ci_failure debts (priority 1.707) and 8 permanent workflow_hygiene debts (priority 0.756).",
+      evidence: [
+        "Evidence Health Check (run 47886280931): scripts/verify_evidence.py succeeded (1112 URLs checked, 394 flagged), then .github/workflows/verify-evidence.yml:62-65 failed with \"could not add label: 'automated' not found\".",
+        "Arbor Upstream Drift Check (run 47850525356): gaia dev arbor upstream-check reported 42 observed subject(s), 18 drifted (failing weekly since Nov 16).",
+        "8 gh-aw lock files (laneEligible: false): steward-{build,verify}-{claude,codex,copilot,pi}.lock.yml (founder/steward/routines/workflow-timeout.md:57-63, FOUNDER_LOCK_2283.md C4)."
+      ],
+      options: [
+        { id: "approve-all-three", label: "Approve all 3: create 'automated' label + Arbor --record review branch + 8 gh-aw .md timeout recompile", recommended: true, desc: "Clears all 10 non-lane CI/lock-file debts cleanly." },
+        { id: "label-arbor-waive-locks", label: "Create 'automated' label + Arbor review branch, and exclude *.lock.yml from ci-workflow sensor", recommended: false, desc: "Avoids recompiling gh-aw lock files while still clearing the 8 permanent debts." },
+        { id: "label-only", label: "Create the 'automated' GitHub label only; defer Arbor drift and gh-aw lock files", recommended: false, desc: "Immediately unblocks weekly Evidence Health Check issue reporting with zero code diff." },
+        { id: "defer-ci", label: "Defer all three items", recommended: false, desc: "Leaves all 10 items open." }
+      ]
+    },
+    {
+      id: "D-10",
+      tier: "tier-3",
+      badgeText: "Policy Scope · 114 Debts",
+      badgeClass: "b-gate",
+      title: "Execution Scope for 114 Unrouted Class B Debts (7 Unrouted Kinds)",
+      summary: "POLICY.yaml dispatchRules currently routes only 9 kinds (32 actionable lane-eligible debts right now). 114 open Class B debts across 7 kinds have NO dispatchRules entry, and two high-volume kinds have ~64–80% false-positive/intentional rates.",
+      why: "Dispatching high-FP unrouted kinds blindly would waste lane quota and produce noisy diffs, while 4 small high-impact unrouted items (Upstream Watcher CI fix, dev-challenge canonical gating set, humaneval shell=True, tui-preview viewport) are fast wins.",
+      recommended: "Authorize /gaia-orchestrator to land targeted high-impact manual PRs on dev/steward-integration-2026-12-12 for Upstream Watcher (ci_failure), dev-challenge (ungated_mutation), unsafe_execution (humaneval shell=True + 4 safe-wrapper checks), and tui-preview.html (frontend_contract_drift), while deferring bulk browser_sink_risk (53), swallowed_exception (42), and code_duplication (9) until dedicated POLICY.yaml rules & FP tuning land.",
+      alternative: "Author new POLICY.yaml dispatchRules + routine guides for all 7 kinds first, OR restrict /gaia-orchestrator strictly to the 32 currently lane-routed debts + Routine 19 PR #2674 + pilot-b.",
+      unblocks: "Defines the exact authority boundary for /gaia-orchestrator Wave 3 (unrouted high-impact fixes) vs deferred low-priority hygiene.",
+      evidence: [
+        "Verified POLICY.yaml dispatchRules: only registry-integrity-review, trust-calibration-drift, cli-contract-drift, repository-hygiene, unused-import-cleanup, credential-review-disposition, knowledge-contradiction, issue-suite-review, workflow-timeout-repair.",
+        "High-impact unrouted (10 debts): ci_failure (3, max p=1.707 — Upstream Watcher fails 8/8 runs on garrytan/gstack conflict), unsafe_execution (5, p=1.229 — 1 real shell=True in humaneval/run.py:113 + 4 safe-wrapper FPs), ungated_mutation (1, p=0.907 — dev-challenge already calls require_operator, missing from canonical set in commands/dev/__init__.py), frontend_contract_drift (1, p=0.438 — docs/samples/tui-preview.html:3 missing viewport).",
+        "High-volume / low-priority unrouted (104 debts): browser_sink_risk (53, p=0.529, ~65–80% static/escaper FP rate, 26 in docs/meta/), swallowed_exception (42, p=0.240, ~64% intentional probes in sample), code_duplication (9, p=0.028)."
+      ],
+      options: [
+        { id: "orchestrator-high-impact-defer-bulk", label: "Authorize high-impact unrouted PRs on integration branch; defer bulk browser/exception/duplication kinds", recommended: true, desc: "Highest ROI: fixes 8/8 Upstream Watcher failure + real security wiring/shell=True without burning quota on ~70% FP bulk noise." },
+        { id: "author-dispatch-rules-first", label: "Author new POLICY.yaml dispatchRules + routine guides for unrouted Class B kinds before fixing", recommended: false, desc: "Keeps every Class B repair strictly inside the formal Steward lane machinery." },
+        { id: "strict-routed-only", label: "Restrict /gaia-orchestrator strictly to currently routed lane work (32 debts + PR #2674 + pilot-b)", recommended: false, desc: "Zero unrouted Class B edits this campaign." }
+      ]
+    }
+  ];
+
+  let state = { choices: {}, notes: {} };
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        state.choices = parsed.choices || {};
+        state.notes = parsed.notes || {};
+      }
+    }
+  } catch (_) {}
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+  }
+
+  function el(tag, attrs, text) {
+    const node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        if (k === "className") node.className = attrs[k];
+        else if (k.startsWith("data-")) node.setAttribute(k, attrs[k]);
+        else node[k] = attrs[k];
+      });
+    }
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function buildPayload() {
+    const decidedCount = CARDS.filter(function (c) { return Boolean(state.choices[c.id]); }).length;
+    return {
+      schemaVersion: "steward-founder-review-response-v1",
+      reviewDate: "2026-12-12",
+      baseCommit: "f4526cfb5",
+      integrationBranch: "dev/steward-integration-2026-12-12",
+      decidedCount: decidedCount,
+      totalCards: CARDS.length,
+      decisions: CARDS.map(function (c) {
+        const chosenId = state.choices[c.id] || null;
+        const chosenOpt = c.options.find(function (o) { return o.id === chosenId; }) || null;
+        return {
+          id: c.id,
+          tier: c.tier,
+          title: c.title,
+          selectedOptionId: chosenId,
+          selectedOptionLabel: chosenOpt ? chosenOpt.label : null,
+          founderNote: (state.notes[c.id] || "").trim() || null
+        };
+      })
+    };
+  }
+
+  function updateSummary() {
+    const decided = CARDS.filter(function (c) { return Boolean(state.choices[c.id]); }).length;
+    const pct = Math.round((decided / CARDS.length) * 100);
+    document.getElementById("progressFill").style.width = pct + "%";
+    document.getElementById("progressText").textContent = decided + " / " + CARDS.length + " decided";
+    document.getElementById("jsonOut").textContent = JSON.stringify(buildPayload(), null, 2);
+
+    CARDS.forEach(function (c) {
+      const cardEl = document.getElementById("card-" + c.id);
+      if (!cardEl) return;
+      const isDecided = Boolean(state.choices[c.id]);
+      cardEl.classList.toggle("decided", isDecided);
+      const pill = cardEl.querySelector(".status-pill");
+      if (pill) pill.textContent = isDecided ? "Selected: " + state.choices[c.id] : "Pending decision";
+      cardEl.querySelectorAll(".opt").forEach(function (optEl) {
+        const oid = optEl.getAttribute("data-opt");
+        optEl.classList.toggle("selected", oid === state.choices[c.id]);
+        const radio = optEl.querySelector("input[type='radio']");
+        if (radio) radio.checked = (oid === state.choices[c.id]);
+      });
+    });
+  }
+
+  function renderCards() {
+    const root = document.getElementById("cardsRoot");
+    root.textContent = "";
+
+    TIERS.forEach(function (tier) {
+      const tierSection = el("section", { className: "tier-section", "data-tier": tier.id });
+      const head = el("div", { className: "tier-head" });
+      head.appendChild(el("h2", null, tier.title));
+      head.appendChild(el("span", { className: "tier-sub" }, tier.sub));
+      tierSection.appendChild(head);
+
+      CARDS.filter(function (c) { return c.tier === tier.id; }).forEach(function (c) {
+        const card = el("article", { className: "card", id: "card-" + c.id, "data-tier": c.tier });
+
+        const top = el("div", { className: "card-top" });
+        const idWrap = el("div", { className: "card-id" });
+        idWrap.appendChild(el("span", null, c.id));
+        idWrap.appendChild(el("span", { className: "badge " + c.badgeClass }, c.badgeText));
+        top.appendChild(idWrap);
+        top.appendChild(el("span", { className: "status-pill" }, "Pending decision"));
+        card.appendChild(top);
+
+        card.appendChild(el("h3", null, c.title));
+        card.appendChild(el("p", { className: "card-summary" }, c.summary));
+
+        const kvGrid = el("div", { className: "kv-grid" });
+        const kvWhy = el("div", { className: "kv" });
+        kvWhy.appendChild(el("div", { className: "k" }, "Why It Matters"));
+        kvWhy.appendChild(el("div", { className: "v" }, c.why));
+        kvGrid.appendChild(kvWhy);
+
+        const kvRec = el("div", { className: "kv rec" });
+        kvRec.appendChild(el("div", { className: "k" }, "Agent Recommendation"));
+        kvRec.appendChild(el("div", { className: "v" }, c.recommended));
+        kvGrid.appendChild(kvRec);
+
+        const kvAlt = el("div", { className: "kv" });
+        kvAlt.appendChild(el("div", { className: "k" }, "Alternative"));
+        kvAlt.appendChild(el("div", { className: "v" }, c.alternative));
+        kvGrid.appendChild(kvAlt);
+
+        const kvUnb = el("div", { className: "kv" });
+        kvUnb.appendChild(el("div", { className: "k" }, "What It Unblocks"));
+        kvUnb.appendChild(el("div", { className: "v" }, c.unblocks));
+        kvGrid.appendChild(kvUnb);
+
+        card.appendChild(kvGrid);
+
+        const det = el("details", { className: "evidence" });
+        det.appendChild(el("summary", null, "Verified Evidence (" + c.evidence.length + " items)"));
+        const ul = el("ul");
+        c.evidence.forEach(function (ev) {
+          ul.appendChild(el("li", null, ev));
+        });
+        det.appendChild(ul);
+        card.appendChild(det);
+
+        card.appendChild(el("div", { className: "options-label" }, "Choose One Option (none pre-selected)"));
+        const optsWrap = el("div", { className: "options" });
+        c.options.forEach(function (o) {
+          const lbl = el("label", { className: "opt", "data-opt": o.id });
+          const radio = el("input", { type: "radio", name: "decision-" + c.id, value: o.id });
+          radio.addEventListener("change", function () {
+            state.choices[c.id] = o.id;
+            saveState();
+            updateSummary();
+          });
+          lbl.appendChild(radio);
+
+          const body = el("div", { className: "opt-body" });
+          const titleLine = el("div", { className: "opt-title" }, o.label);
+          if (o.recommended) {
+            titleLine.appendChild(el("span", { className: "opt-rec" }, "Recommended"));
+          }
+          body.appendChild(titleLine);
+          body.appendChild(el("div", { className: "opt-desc" }, o.desc));
+          lbl.appendChild(body);
+          optsWrap.appendChild(lbl);
+        });
+        card.appendChild(optsWrap);
+
+        const noteWrap = el("div", { className: "note-box" });
+        const ta = el("textarea", { placeholder: "Optional founder note / condition for " + c.id + "..." });
+        ta.value = state.notes[c.id] || "";
+        ta.addEventListener("input", function () {
+          state.notes[c.id] = ta.value;
+          saveState();
+          updateSummary();
+        });
+        noteWrap.appendChild(ta);
+        card.appendChild(noteWrap);
+
+        tierSection.appendChild(card);
+      });
+
+      root.appendChild(tierSection);
+    });
+  }
+
+  let activeFilter = "all";
+  function applyFilter() {
+    document.querySelectorAll(".tier-section").forEach(function (sec) {
+      const tid = sec.getAttribute("data-tier");
+      let visibleInTier = 0;
+      sec.querySelectorAll(".card").forEach(function (card) {
+        const cid = card.id.replace("card-", "");
+        let show = true;
+        if (activeFilter === "undecided") {
+          show = !Boolean(state.choices[cid]);
+        } else if (activeFilter !== "all") {
+          show = (tid === activeFilter);
+        }
+        card.classList.toggle("hidden", !show);
+        if (show) visibleInTier += 1;
+      });
+      sec.classList.toggle("hidden", visibleInTier === 0);
+    });
+  }
+
+  document.querySelectorAll(".filter-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      activeFilter = btn.getAttribute("data-filter");
+      applyFilter();
+    });
+  });
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    setTimeout(function () { if (t.textContent === msg) t.textContent = ""; }, 2500);
+  }
+
+  document.getElementById("btnCopy").addEventListener("click", function () {
+    const txt = JSON.stringify(buildPayload(), null, 2);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { showToast("Copied JSON!"); }, function () { showToast("Copy failed"); });
+    } else {
+      showToast("Copy from JSON box below");
+    }
+  });
+
+  document.getElementById("btnDownload").addEventListener("click", function () {
+    const txt = JSON.stringify(buildPayload(), null, 2);
+    const blob = new Blob([txt], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "steward-founder-decisions-2026-12-12.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast("Downloaded JSON!");
+  });
+
+  document.getElementById("btnReset").addEventListener("click", function () {
+    state = { choices: {}, notes: {} };
+    saveState();
+    document.querySelectorAll("textarea").forEach(function (ta) { ta.value = ""; });
+    updateSummary();
+    applyFilter();
+    showToast("Cleared");
+  });
+
+  renderCards();
+  updateSummary();
+  applyFilter();
+})();
+</script>
+</body>
+</html>
