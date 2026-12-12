@@ -1,0 +1,53 @@
+{
+ "schemaVersion": "steward-proof-transcript-v1",
+ "entries": [
+  {
+   "contractIndex": 1,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "Reproduced: .github/workflows/python-package.yml job 'package' has no timeout-minutes at integration head 8ebf3c0c (only job in file; the debt's single missing-timeout finding). Confirmed by reading the file before the edit."
+  },
+  {
+   "contractIndex": 2,
+   "command": "python -m gaia_cli.steward.workflowproof fetch --workflow .github/workflows/python-package.yml --job package --out /tmp/gaia-steward-history/dispatch-e2ddc348dd265b90330b/build/package.json",
+   "exitCode": 0,
+   "output": "workflow: .github/workflows/python-package.yml\njob-key: package\ndisplay-names: [\"Test, Build, and Smoke Test\"]\nruns: 50 (latest 50 completed); rows: 42; runs without this job: 8\nout: /tmp/gaia-steward-history/dispatch-e2ddc348dd265b90330b/build/package.json\nsha256: 01c84042f43478290574f60a3a62b6272555449954ff6a6855a7abb6e7a48a5d\nrun-ids: 46950174939:1,46951963857:1,46958071329:1,46958112449:1,46966171137:1,46966698991:1,46967411886:1,46975271611:1,46983356787:1,46984547844:1,46985596488:1,46987237108:1,46988759435:1,46989595762:1,46990128336:1,46990215377:1,46994180494:1,46997309978:1,46997477200:1,47109790932:1,47111038421:1,47115377195:1,47120028583:1,47135259349:1,47154451394:1,47162919037:1,47258424336:1,47258449425:1,47259396115:1,47639570900:1,47668550545:1,47670174794:1,47674728101:1,47678275271:1,47678553255:1,47679310336:1,47679532237:1,47691746860:1,47691797921:1,47692190798:1,47692967811:1,47695044736:2,47717772649:2,47843783807:1,47844647543:1,47846485028:1,47889608042:1,47890318812:1,47893199124:1,48084388368:1\n"
+  },
+  {
+   "contractIndex": 2,
+   "command": "python -m gaia_cli.steward.workflowproof history --history /tmp/gaia-steward-history/dispatch-e2ddc348dd265b90330b/build/package.json",
+   "exitCode": 0,
+   "output": "selection: {\"executed\": [{\"conclusion\": \"cancelled\", \"row\": 0, \"seconds\": 483.0}, {\"conclusion\": \"failure\", \"row\": 1, \"seconds\": 2421.0}, {\"conclusion\": \"success\", \"row\": 2, \"seconds\": 1610.0}, {\"conclusion\": \"success\", \"row\": 3, \"seconds\": 2491.0}, {\"conclusion\": \"success\", \"row\": 4, \"seconds\": 1918.0}, {\"conclusion\": \"success\", \"row\": 5, \"seconds\": 2530.0}, {\"conclusion\": \"success\", \"row\": 6, \"seconds\": 1492.0}, {\"conclusion\": \"cancelled\", \"row\": 7, \"seconds\": 799.0}, {\"conclusion\": \"success\", \"row\": 8, \"seconds\": 1773.0}, {\"conclusion\": \"cancelled\", \"row\": 9, \"seconds\": 586.0}, {\"conclusion\": \"cancelled\", \"row\": 10, \"seconds\": 554.0}, {\"conclusion\": \"success\", \"row\": 11, \"seconds\": 1579.0}, {\"conclusion\": \"success\", \"row\": 12, \"seconds\": 2509.0}, {\"conclusion\": \"success\", \"row\": 13, \"seconds\": 1465.0}, {\"conclusion\": \"success\", \"row\": 14, \"seconds\": 1586.0}, {\"conclusion\": \"cancelled\", \"row\": 15, \"seconds\": 82.0}, {\"conclusion\": \"failure\", \"row\": 16, \"seconds\": 1496.0}, {\"conclusion\": \"cancelled\", \"row\": 17, \"seconds\": 466.0}, {\"conclusion\": \"cancelled\", \"row\": 18, \"seconds\": 1510.0}, {\"conclusion\": \"success\", \"row\": 19, \"seconds\": 1492.0}, {\"conclusion\": \"success\", \"row\": 20, \"seconds\": 1936.0}, {\"conclusion\": \"success\", \"row\": 21, \"seconds\": 1612.0}, {\"conclusion\": \"success\", \"row\": 22, \"seconds\": 1441.0}, {\"conclusion\": \"success\", \"row\": 23, \"seconds\": 2506.0}, {\"conclusion\": \"cancelled\", \"row\": 24, \"seconds\": 13.0}, {\"conclusion\": \"cancelled\", \"row\": 25, \"seconds\": 445.0}, {\"conclusion\": \"success\", \"row\": 26, \"seconds\": 2071.0}, {\"conclusion\": \"success\", \"row\": 27, \"seconds\": 2083.0}, {\"conclusion\": \"success\", \"row\": 28, \"seconds\": 2534.0}, {\"conclusion\": \"success\", \"row\": 29, \"seconds\": 2491.0}, {\"conclusion\": \"success\", \"row\": 30, \"seconds\": 2081.0}, {\"conclusion\": \"success\", \"row\": 31, \"seconds\": 1572.0}, {\"conclusion\": \"cancelled\", \"row\": 32, \"seconds\": 147.0}, {\"conclusion\": \"success\", \"row\": 33, \"seconds\": 2004.0}, {\"conclusion\": \"success\", \"row\": 34, \"seconds\": 2366.0}, {\"conclusion\": \"failure\", \"row\": 35, \"seconds\": 569.0}, {\"conclusion\": \"success\", \"row\": 36, \"seconds\": 1588.0}, {\"conclusion\": \"success\", \"row\": 37, \"seconds\": 2501.0}, {\"conclusion\": \"success\", \"row\": 38, \"seconds\": 1645.0}, {\"conclusion\": \"success\", \"row\": 39, \"seconds\": 2607.0}, {\"conclusion\": \"success\", \"row\": 40, \"seconds\": 2187.0}, {\"conclusion\": \"success\", \"row\": 41, \"seconds\": 2526.0}], \"skipped\": 0, \"successful\": [1610.0, 2491.0, 1918.0, 2530.0, 1492.0, 1773.0, 1579.0, 2509.0, 1465.0, 1586.0, 1492.0, 1936.0, 1612.0, 1441.0, 2506.0, 2071.0, 2083.0, 2534.0, 2491.0, 2081.0, 1572.0, 2004.0, 2366.0, 1588.0, 2501.0, 1645.0, 2607.0, 2187.0, 2526.0], \"unusable\": []}\n85\n"
+  },
+  {
+   "contractIndex": 2,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "Job package ('Test, Build, and Smoke Test'): ubuntu-latest, installs deps, builds registry, runs fast + full test suites, builds sdist/wheel, installs wheel; no human/deploy/external waits. Sample: 42 executed rows, 29 successful, successful max 2607s (43.45 min), p95 ~2534s (42.2 min). Rule max(2xp95, 1.5xmax)=max(84.5, 65.2) -> ceil to 5 min = 85 (tool output 85). Chosen timeout-minutes: 85."
+  },
+  {
+   "contractIndex": 3,
+   "command": "git diff integration/steward-ultra-2026-12-13...HEAD",
+   "exitCode": 0,
+   "output": "diff --git a/.github/workflows/python-package.yml b/.github/workflows/python-package.yml\nindex e470e43c..fff52052 100644\n--- a/.github/workflows/python-package.yml\n+++ b/.github/workflows/python-package.yml\n@@ -39,6 +39,7 @@ jobs:\n   package:\n     name: Test, Build, and Smoke Test\n     runs-on: ubuntu-latest\n+    timeout-minutes: 85\n     if: >-\n       !startsWith(github.head_ref || '', 'docs/') &&\n       !startsWith(github.head_ref || '', 'design/')\n"
+  },
+  {
+   "contractIndex": 4,
+   "command": "python -c \"import sys, yaml; yaml.safe_load(open(sys.argv[1]))\" .github/workflows/python-package.yml",
+   "exitCode": 0,
+   "output": ""
+  },
+  {
+   "contractIndex": 5,
+   "command": "python scripts/check_steward_coverage.py --check",
+   "exitCode": 0,
+   "output": "Steward coverage check: ok\n"
+  },
+  {
+   "contractIndex": 5,
+   "command": "python -m pytest tests/steward/test_sensors_ci.py",
+   "exitCode": 0,
+   "output": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0\nrootdir: /home/user/wt/6105ab1d2b2d\nconfigfile: pyproject.toml\nplugins: anyio-4.15.1, platformdirs-4.14.10, xdist-3.9.0, timeout-2.4.0\ntimeout: 60.0s\ntimeout method: thread\ntimeout func_only: False\ncollected 46 items\n\ntests/steward/test_sensors_ci.py ....................................... [ 84%]\n.......                                                                  [100%]\n\n============================== 46 passed in 1.31s ==============================\n"
+  }
+ ]
+}

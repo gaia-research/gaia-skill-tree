@@ -1,0 +1,12 @@
+diff --git a/.github/workflows/python-package.yml b/.github/workflows/python-package.yml
+index e470e43c..fff52052 100644
+--- a/.github/workflows/python-package.yml
++++ b/.github/workflows/python-package.yml
+@@ -39,6 +39,7 @@ jobs:
+   package:
+     name: Test, Build, and Smoke Test
+     runs-on: ubuntu-latest
++    timeout-minutes: 85
+     if: >-
+       !startsWith(github.head_ref || '', 'docs/') &&
+       !startsWith(github.head_ref || '', 'design/')
