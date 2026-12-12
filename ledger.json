@@ -1,5 +1,5 @@
 {
- "generation": 2491,
+ "generation": 2492,
  "lane": {
   "entries": [
    {
@@ -195433,6 +195433,13 @@
      "debtId": "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac",
      "emittedAt": "2026-12-12T21:51:17.875896Z",
      "idempotencyKey": "dispatch-a964bb5a33a2dcfe25da:2",
+     "outcome": {
+      "agentId": "claude-subagent:ae18cfcfc32006e62",
+      "effort": "high",
+      "model": "haiku",
+      "noChange": true,
+      "summary": "upstream-reject.yml (attempt 2): no change; builder verdict escalate. Stop condition 4: `workflowproof fetch` refused both jobs (exit 2): job 'reject' shares display name 'Process upstream:rejected label' with job 'legacy-reject'; rows cannot be attributed. The finding reproduces by reading the file (neither job has timeout-minutes). No workaround was used; a partial proof file with items 1 and 2 only was written and is not offered as a proof of repair."
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -195453,7 +195460,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20261212T214409Z-cffd756d/build-f5a66b5041fb.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-12T22:07:13.281724Z",
+     "status": "done",
      "stepId": "build:f5a66b5041fb:2",
      "type": "agent.build"
     },
@@ -195509,6 +195517,18 @@
      "model": "haiku",
      "role": "builder",
      "stepId": "build:be518b3d2792:2",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "claude-subagent:ae18cfcfc32006e62",
+     "at": "2026-12-12T22:07:13.281926Z",
+     "costUsd": null,
+     "debtId": "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac",
+     "effort": "high",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:f5a66b5041fb:2",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -196801,11 +196821,11 @@
      "stepId": "build:be518b3d2792:2"
     },
     {
-     "at": "2026-12-12T21:51:17.875896Z",
+     "at": "2026-12-12T22:07:13.281724Z",
      "debtId": "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac",
      "idempotencyKey": "dispatch-a964bb5a33a2dcfe25da:2",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:f5a66b5041fb:2"
     },
     {
@@ -196824,11 +196844,11 @@
    "tokensOut": 0,
    "trigger": "manual",
    "unresolvedWork": [],
-   "updatedAt": "2026-12-12T22:06:59.650858Z"
+   "updatedAt": "2026-12-12T22:07:13.281724Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T22:06:59.653211Z",
+ "updatedAt": "2026-12-12T22:07:13.284317Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
@@ -206442,20 +206462,41 @@
      "stepId": "verify:f5a66b5041fb:1",
      "tokensIn": null,
      "tokensOut": null
+    },
+    {
+     "agentId": "claude-subagent:ae18cfcfc32006e62",
+     "at": "2026-12-12T22:07:13.281926Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:f5a66b5041fb:2",
+     "tokensIn": null,
+     "tokensOut": null
     }
    ],
    "attempt": 2,
    "authority": "B",
    "baseBranch": "integration/steward-ultra-2026-12-13",
    "branch": "steward/b/workflow-hygiene-f5a66b5041fb",
-   "build": null,
+   "build": {
+    "agentId": "claude-subagent:ae18cfcfc32006e62",
+    "attempt": 2,
+    "diffPath": null,
+    "dispatchId": "dispatch-a964bb5a33a2dcfe25da",
+    "noChange": true,
+    "proofPath": null,
+    "recordedAt": "2026-12-12T22:07:13.281926Z",
+    "summary": "upstream-reject.yml (attempt 2): no change; builder verdict escalate. Stop condition 4: `workflowproof fetch` refused both jobs (exit 2): job 'reject' shares display name 'Process upstream:rejected label' with job 'legacy-reject'; rows cannot be attributed. The finding reproduces by reading the file (neither job has timeout-minutes). No workaround was used; a partial proof file with items 1 and 2 only was written and is not offered as a proof of repair."
+   },
    "createdAt": "2026-12-12T16:44:12.875812Z",
    "debtId": "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac",
    "dispatchId": "dispatch-a964bb5a33a2dcfe25da",
    "dispatchedAt": "2026-12-12T21:51:17.875896Z",
    "evidence": {
+    "buildBundle": "5a90a74066cfd185b7bf919027dfa6be118d7c80dcdc709bdf70ae7818252d8f",
     "dispatchBundle": "b77baddfd99224b6617bada2ba7a40c83f0ac4e12cf0de8625306073cdccd3ba",
-    "evidenceCommit": "688bb7a8a0c3b088edfe639bcf6a97a5d6ccad78"
+    "evidenceCommit": "2b508dc8dfbf1d26318c0506909aa69655a1c248"
    },
    "history": [
     {
@@ -206493,7 +206534,7 @@
    "runId": "run-20261212T214409Z-cffd756d",
    "source": "ci-workflow",
    "state": "building",
-   "updatedAt": "2026-12-12T21:51:17.875896Z",
+   "updatedAt": "2026-12-12T22:07:13.281926Z",
    "verification": null
   },
   "debt:workflow_hygiene:github-workflows-upstream-watcher-yml:1c35d150efb14249": {
