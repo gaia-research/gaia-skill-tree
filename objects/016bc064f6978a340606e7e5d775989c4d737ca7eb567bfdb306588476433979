@@ -1,0 +1,94 @@
+{
+  "action": "verify",
+  "artifact": {
+    "attributionFailed": true,
+    "authorityStillValid": true,
+    "changeSet": {
+      "deletedGuardFiles": [],
+      "diffHash": "f894536bccaff2924de1b9ac9a8317540b6b998c66acfb29cfce952f13a9957b",
+      "fileCount": 1,
+      "files": [
+        {
+          "added": 1,
+          "deletedFile": false,
+          "path": ".github/workflows/stale-bot.yml",
+          "removed": 0
+        }
+      ],
+      "guardSignalAdded": 0,
+      "guardSignalRemoved": 0
+    },
+    "debtId": "debt:workflow_hygiene:github-workflows-stale-bot-yml:530f8a30332df424",
+    "decidedBy": "machine",
+    "dispatchId": "dispatch-2e13f8f95ef36a1db38b",
+    "findingConfirmed": true,
+    "globalNewDebt": [],
+    "guardsWeakened": false,
+    "newDebt": [],
+    "proof": {
+      "entries": [
+        {
+          "command": "! git show integration/steward-ultra-2026-12-13:.github/workflows/stale-bot.yml | grep -q timeout-minutes",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m gaia_cli.steward.workflowproof fetch --workflow .github/workflows/stale-bot.yml --job stale --out /tmp/gaia-steward-history/dispatch-2e13f8f95ef36a1db38b/build/stale.json",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m gaia_cli.steward.workflowproof history --history /tmp/gaia-steward-history/dispatch-2e13f8f95ef36a1db38b/build/stale.json",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "statement",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "git diff integration/steward-ultra-2026-12-13...HEAD",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "python -c \"import sys, yaml; yaml.safe_load(open(sys.argv[1]))\" .github/workflows/stale-bot.yml",
+          "contractIndex": 4,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m pytest tests/steward/test_sensors_ci.py",
+          "contractIndex": 5,
+          "exitCode": 0
+        },
+        {
+          "command": "python scripts/check_steward_coverage.py --check",
+          "contractIndex": 5,
+          "exitCode": 0
+        }
+      ],
+      "transcriptHash": "582fda9074c440f4654b83530039b8a9ea65e5b85c2c950b30dc7d99cdd6c15e"
+    },
+    "proofValid": true,
+    "reasons": [
+      "patch attribution failed; failing closed on safety gate"
+    ],
+    "recompute": [
+      "python -m gaia_cli.steward.workflowproof fetch --workflow .github/workflows/stale-bot.yml --job stale --run-ids 25266981023:1,25616925793:1,25978467810:1,26349147654:1,26700731638:1,27080096755:1,27485970934:1,27891026433:1,28308503832:1,28726164860:1,29175245126:1,29668526065:1,30182963880:1,30727111419:1,31286906042:1,31917514424:1,32608240666:1,33287179705:1,34004451028:1,34731392266:1,35483006693:1,36287935180:1,37173334874:1,38105706824:1,39088053333:1,40152994574:1,41267144750:1,42440904853:1,43672855977:1,44982397593:1,47614530353:1 --expect-sha256 6cae8c37ff829e5a63ed941091ace1e384ddc3a0ce508e460694f0af07c46236 --out ${TMPDIR:-/tmp}/gaia-steward-history/dispatch-2e13f8f95ef36a1db38b/verify/stale.json",
+      "python -m gaia_cli.steward.workflowproof history --history ${TMPDIR:-/tmp}/gaia-steward-history/dispatch-2e13f8f95ef36a1db38b/verify/stale.json"
+    ],
+    "schemaVersion": "steward-verification-verdict-v1",
+    "scopeValid": true,
+    "unrelatedNewDebt": [],
+    "verdict": "escalate"
+  },
+  "models": [],
+  "repairs": [],
+  "result": {
+    "status": "verdict:escalate"
+  },
+  "runId": "steward-20261212T171432Z-c3c8d4bcb683351f",
+  "scanReceiptId": "steward-20261212T171432Z-af65dd9919e66f2c",
+  "schemaVersion": "steward-routing-receipt-v1"
+}
