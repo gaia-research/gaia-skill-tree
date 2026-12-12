@@ -1,5 +1,5 @@
 {
- "generation": 2380,
+ "generation": 2381,
  "lane": {
   "entries": [
    {
@@ -7084,14 +7084,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-aa413202fe2902f67131",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-12-12T17:43:18.025761Z",
+      "from": "dispatched",
+      "reason": "rejected on attempt 1; returned to the queue (independent verification by claude-subagent:a2a3627012c177884 (sonnet, effort high))",
+      "to": "queued"
      }
     ],
-    "lastTransitionAt": "2026-12-12T16:44:12.875812Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-12-12T17:43:18.025761Z",
+    "lastVerdict": "reject",
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "queued"
    },
    {
     "attempts": 1,
@@ -188382,6 +188388,13 @@
      "debtId": "debt:workflow_hygiene:github-workflows-upstream-approve-yml:98a1885bb302ca66",
      "emittedAt": "2026-12-12T17:31:28.061717Z",
      "idempotencyKey": "verify:dispatch-aa413202fe2902f67131:1",
+     "outcome": {
+      "agentId": "claude-subagent:a2a3627012c177884",
+      "effort": "high",
+      "model": "sonnet",
+      "rationale": "The finding reproduces at HEAD 8ebf3c0c: yaml.safe_load of .github/workflows/upstream-approve.yml shows jobs skip-child-gate-guard, approve and legacy-approve have no timeout-minutes and no uses key, which is exactly the sensor condition in sensors_ci.py. The no-change claim (finding does not reproduce) is therefore not supported; the jobs are still unbounded.",
+      "verdict": "reject"
+     },
      "params": {
       "allowedModels": [
        "sonnet",
@@ -188397,7 +188410,8 @@
       ],
       "verifierPromptPath": ".gaia/steward/full/run-20261212T163919Z-518417a5/verify-769ff74e94a0.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-12T17:43:18.025702Z",
+     "status": "done",
      "stepId": "verify:769ff74e94a0:1",
      "type": "agent.verify"
     },
@@ -188543,6 +188557,18 @@
      "model": "sonnet",
      "role": "builder",
      "stepId": "build:ebbb45614d40:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "claude-subagent:a2a3627012c177884",
+     "at": "2026-12-12T17:43:18.025761Z",
+     "costUsd": null,
+     "debtId": "debt:workflow_hygiene:github-workflows-upstream-approve-yml:98a1885bb302ca66",
+     "effort": "high",
+     "model": "sonnet",
+     "role": "verifier",
+     "stepId": "verify:769ff74e94a0:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -190185,11 +190211,11 @@
      "stepId": "phase:class_b"
     },
     {
-     "at": "2026-12-12T17:31:28.061717Z",
+     "at": "2026-12-12T17:43:18.025702Z",
      "debtId": "debt:workflow_hygiene:github-workflows-upstream-approve-yml:98a1885bb302ca66",
      "idempotencyKey": "verify:dispatch-aa413202fe2902f67131:1",
      "kind": "agent.verify",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "verify:769ff74e94a0:1"
     },
     {
@@ -190210,6 +190236,7 @@
     }
    ],
    "thinkingEfforts": [
+    "high",
     "medium"
    ],
    "tokensIn": 0,
@@ -190222,11 +190249,11 @@
      "state": "building"
     }
    ],
-   "updatedAt": "2026-12-12T16:53:54.428955Z"
+   "updatedAt": "2026-12-12T17:43:18.025702Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-12T17:42:41.149079Z",
+ "updatedAt": "2026-12-12T17:43:18.036617Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -199321,22 +199348,25 @@
      "stepId": "build:769ff74e94a0:1",
      "tokensIn": null,
      "tokensOut": null
+    },
+    {
+     "agentId": "claude-subagent:a2a3627012c177884",
+     "at": "2026-12-12T17:43:18.025761Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "sonnet",
+     "role": "verifier",
+     "stepId": "verify:769ff74e94a0:1",
+     "tokensIn": null,
+     "tokensOut": null
     }
    ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "integration/steward-ultra-2026-12-13",
+   "blockedReason": "independent verification by claude-subagent:a2a3627012c177884 (sonnet, effort high): rejected - The finding reproduces at HEAD 8ebf3c0c: yaml.safe_load of .github/workflows/upstream-approve.yml shows jobs skip-child-gate-guard, approve and legacy-approve h",
    "branch": "steward/b/workflow-hygiene-769ff74e94a0",
-   "build": {
-    "agentId": "claude-subagent:aa0b5579009b909c4",
-    "attempt": 1,
-    "diffPath": null,
-    "dispatchId": "dispatch-aa413202fe2902f67131",
-    "noChange": true,
-    "proofPath": null,
-    "recordedAt": "2026-12-12T16:53:12.535134Z",
-    "summary": "upstream-approve.yml: no change. Stop condition 4: workflowproof fetch refuses jobs approve and legacy-approve because both declare the display name \"Process upstream:approved label\", so run history cannot be attributed; making the names distinct is a non-timeout edit outside the envelope."
-   },
+   "build": null,
    "createdAt": "2026-12-12T16:44:12.875812Z",
    "debtId": "debt:workflow_hygiene:github-workflows-upstream-approve-yml:98a1885bb302ca66",
    "dispatchId": "dispatch-aa413202fe2902f67131",
@@ -199352,22 +199382,37 @@
      "from": "queued",
      "reason": "dispatched as dispatch-aa413202fe2902f67131 (attempt 1)",
      "to": "building"
+    },
+    {
+     "at": "2026-12-12T17:43:18.025761Z",
+     "from": "building",
+     "reason": "independent verification by claude-subagent:a2a3627012c177884 (sonnet, effort high): rejected - The finding reproduces at HEAD 8ebf3c0c: yaml.safe_load of .github/workflows/upstream-approve.yml shows jobs skip-child-gate-guard, approve and legacy-approve h",
+     "to": "blocked"
     }
    ],
    "kind": "workflow_hygiene",
    "notes": [],
+   "priorVerifications": [
+    {
+     "mode": "no-change",
+     "stage": "awaiting-verifier",
+     "verdict": "pending",
+     "verifierPromptPath": ".gaia/steward/full/run-20261212T163919Z-518417a5/verify-769ff74e94a0.prompt.md"
+    }
+   ],
    "promptPath": ".gaia/steward/full/run-20261212T163919Z-518417a5/build-769ff74e94a0.prompt.md",
    "pullRequest": null,
    "routine": "ci-architecture-steward",
    "runId": "run-20261212T163919Z-518417a5",
    "source": "ci-workflow",
-   "state": "building",
-   "updatedAt": "2026-12-12T16:53:12.535134Z",
+   "state": "blocked",
+   "updatedAt": "2026-12-12T17:43:18.025761Z",
    "verification": {
-    "mode": "no-change",
-    "stage": "awaiting-verifier",
-    "verdict": "pending",
-    "verifierPromptPath": ".gaia/steward/full/run-20261212T163919Z-518417a5/verify-769ff74e94a0.prompt.md"
+    "agentId": "claude-subagent:a2a3627012c177884",
+    "rationale": "The finding reproduces at HEAD 8ebf3c0c: yaml.safe_load of .github/workflows/upstream-approve.yml shows jobs skip-child-gate-guard, approve and legacy-approve have no timeout-minutes and no uses key, which is exactly the sensor condition in sensors_ci.py. The no-change claim (finding does not reproduce) is therefore not supported; the jobs are still unbounded.",
+    "recordedAt": "2026-12-12T17:43:18.025761Z",
+    "stage": "judged",
+    "verdict": "reject"
    }
   },
   "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5": {
