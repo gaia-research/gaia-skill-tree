@@ -92,3 +92,8 @@ statements in earlier checkpoints of this file, which are left as written above:
 - **Founder page:** 25 cards, corrected after review; no choice recorded; nothing executed.
 - **Continuations:** all campaign scheduled check-ins deleted; PR activity subscription removed; no worker running. The campaign is closed; nothing resumes on its own.
 - **For a later session:** start from `FOUNDER-CHOICES.md`. Record any founder choice verbatim before acting. Escalated lane items return to the lane only by a founder ruling.
+
+### 2026-12-13T00:20Z (addendum after the closing entry)
+
+- CI on `ce4ca28f`: 15 of 16 checks passed; the test job failed on one pre-existing date-boundary test that raced midnight UTC (`tests/test_dev_lineage.py`, unchanged by the campaign). Repaired by verified unit `ci-lineage-midnight-flake` and merged (ledger SU-060). Merged units: 38, plus 5 lane items.
+- Nothing else changed after the closing observation: this merge touches one test file, and this commit touches the campaign records.
