@@ -4,6 +4,8 @@
 
 Observation base `69585f7c2`. The 52 file debts contain **101 matches**, not 52 tokens. 39 files had 71 occurrences inventoried under #2283 and now have 81. The other 13 files contain 20. All 71 historical pattern/fingerprint/occurrence identities persist. Of 30 additional occurrences, 18 reproduce on historical bytes with the current scanner; absence from the inventory does not date their introduction. The 39-file shape and byte check is not evidence that each match is safe.
 
+Independent Terra Shared replay confirmed the counts and all debt identities: 7,770 files at the observation base with zero skips; 89 matches at d694986b8, 81 at 3f4c46fe1 and 101 at both e58ec0919 and 69585f7c2 with the current detector. Seven historical rows differed when matched by line number; line numbers are not identity keys. The 39-row security check and credential disposition tests passed. Scanner-proof provenance and issuer status were not established. No issuer probes were made.
+
 Each row is held for exact verification, **not** closed. D1/D2/D3 identify historical evidence only. Changed context requires renewed review; extra occurrences have no inherited ruling. No credential material, raw evidence, source lines or reusable token excerpts are included. The existing disposition route accepts `credential_review`, not the observed Class C `credential_leak`. No broad downgrade, signature or mock receipt is authorized by this inventory. A verified record must bind exact identity, occurrence, current context, policy, author, separate verifier and content digest, followed by re-observation.
 
 | Debt ID | Source | Prior ruling | Old | Current | Context changes | Outside prior inventory |
@@ -75,3 +77,9 @@ The independent review rejected the original patch as a unit: an exception messa
 ## FD-03 — four live candidates
 
 Both emilkowalski records target 4★ under the grade rule; the canonical preflight refuses that target for lack of Origin. A standalone 3★ preflight is not a valid grade-target packet. No lower-target retry after refusal. jpoutrin/create-plugin would be a demotion; pexp13/sentiment-analysis has a prior governed demotion and failed preconditions. None qualifies under the current route. No restamp or calibration performed.
+
+## FD-06 — obsolete release proposals, no publication
+
+Closed [#2673](https://github.com/gaia-research/gaia-skill-tree/pull/2673#issuecomment-7695875961) at aa0de309c and [#2672](https://github.com/gaia-research/gaia-skill-tree/pull/2672#issuecomment-7695878341) at 8e8c22a2a without merging. Verified both remote branches retained. Their respective parents fae36119f and f4526cfb5 are ancestors of 8f73e9c83. Parent-relative changes are version stamps, manifests and projections only; a two-tip comparison misleadingly appeared to remove later Arbor changes. The earlier feature maps to minor/beta; the later docs-only patch proposal did not account for it. Preserve the minor intent when reviewing a fresh proposal, not a second redundant release. Latest published prerelease v10.0.1; GitHub Latest stable v10.0.0.
+
+Main and #2673 have the same Dec 7 trending data apart from timestamps. #2672 has a distinct Dec 8 sample. All three snapshots give SHA-256 `7520feeec958fd2997912fc6dee1af3f67365bde860c053d2faec05d4574896e` for `jq -Sc '.skills|map_values(del(.updatedAt))'`. Both commits preserved in a verified incremental bundle (SHA-256 `77b17f30016ffe5d152fe6a5028589b3e024d155126564b28dbd7dd47128b02e`, prerequisites the two parents). No tag, merge, version change or publication.
