@@ -1,6 +1,6 @@
 """Read-only GitHub collection for PR maintenance: the census and the executor's live snapshot.
 
-Reads only (``GET``). Pagination is explicit ``page=N`` offset paging that ends on a short page and is
+Read-only REST GETs and GraphQL queries. REST pagination is explicit ``page=N`` offset paging that ends on a short page and is
 cross-checked against an independent total (the ``rel="last"`` page of a one-item listing), because a
 ``--paginate`` walk follows server-built next links that some proxies rewrite to unreachable paths.
 A failed request, a short walk or a count that disagrees with the independent total leaves the census
@@ -34,11 +34,11 @@ Api = Callable[[str, Mapping[str, Any] | None], tuple[Any, str]]
 
 
 def ghApi(path: str, params: Mapping[str, Any] | None = None) -> tuple[Any, str]:
-    """GET one REST path through the gh CLI. Returns (decoded JSON, raw header block)."""
+    """Read REST or issue a read-only GraphQL query; return JSON and headers."""
 
-    command = ["gh", "api", "-i", "-X", "GET", path]
+    command = ["gh", "api", "-i", "-X", "POST" if path == "graphql" else "GET", path]
     for key, value in (params or {}).items():
-        command += ["-f", f"{key}={value}"]
+        command += ["-F" if path == "graphql" and key == "number" else "-f", f"{key}={value}"]
     try:
         run = subprocess.run(command, capture_output=True, text=True, timeout=120, check=False)
     except (OSError, subprocess.TimeoutExpired) as exc:
@@ -96,16 +96,62 @@ def commitRow(item: Mapping[str, Any]) -> dict:
     }
 
 
-def threadsUnresolved(api: Api, repo: str, number: int) -> int | None:
-    """Unresolved review threads, or None when the route cannot say (unknown, never zero)."""
+THREAD_QUERY = """query($owner: String!, $name: String!, $number: Int!, $cursor: String) {
+  repository(owner: $owner, name: $name) {
+    pullRequest(number: $number) {
+      reviewThreads(first: 100, after: $cursor) {
+        totalCount nodes { id isResolved } pageInfo { hasNextPage endCursor }
+      }
+    }
+  }
+}"""
 
+
+def threadsUnresolved(api: Api, repo: str, number: int) -> int | None:
+    """Count only a complete, internally consistent GraphQL thread connection."""
+
+    parts = repo.split("/")
+    if len(parts) != 2 or not all(parts):
+        return None
+    params: dict[str, Any] = {"query": THREAD_QUERY, "owner": parts[0], "name": parts[1], "number": number}
+    seenIds: set[str] = set()
+    seenCursors: set[str] = set()
+    expected = None
+    unresolved = 0
     try:
-        body, _ = api(f"repos/{repo}/pulls/{number}/ccr/review_threads", None)
-    except CollectError:
+        for _ in range(MAX_PAGES):
+            body, _ = api("graphql", params)
+            if not isinstance(body, dict) or ("errors" in body and body["errors"] != []):
+                return None
+            connection = body["data"]["repository"]["pullRequest"]["reviewThreads"]
+            total, nodes, info = connection["totalCount"], connection["nodes"], connection["pageInfo"]
+            if type(total) is not int or total < 0 or not isinstance(nodes, list) or len(nodes) > PAGE:
+                return None
+            if expected is not None and total != expected:
+                return None
+            expected = total
+            if not isinstance(info, dict) or type(info.get("hasNextPage")) is not bool or "endCursor" not in info:
+                return None
+            for node in nodes:
+                if not isinstance(node, dict) or not isinstance(node.get("id"), str) or not node["id"] \
+                        or node["id"] in seenIds or type(node.get("isResolved")) is not bool:
+                    return None
+                seenIds.add(node["id"])
+                unresolved += node["isResolved"] is False
+            if len(seenIds) > total:
+                return None
+            cursor = info["endCursor"]
+            if not info["hasNextPage"]:
+                if cursor is not None and (not isinstance(cursor, str) or not cursor):
+                    return None
+                return unresolved if len(seenIds) == total else None
+            if not nodes or not isinstance(cursor, str) or not cursor or cursor in seenCursors or len(seenIds) >= total:
+                return None
+            seenCursors.add(cursor)
+            params = {**params, "cursor": cursor}
+    except (CollectError, KeyError, TypeError, AttributeError):
         return None
-    if not isinstance(body, list):
-        return None
-    return sum(1 for thread in body if isinstance(thread, dict) and thread.get("isResolved") is False)
+    return None
 
 
 def pullRow(api: Api, repo: str, number: int) -> dict:
