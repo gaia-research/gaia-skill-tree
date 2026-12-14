@@ -1,0 +1,128 @@
+{
+  "decision": "steward-issue-hygiene-pilot-b-2026-11-23",
+  "issue": 1930,
+  "key": "upstream-candidate:garrytan/gbrain:brain-link-discipline",
+  "receipt": {
+    "after": {
+      "state": "closed",
+      "stateReason": "completed",
+      "updatedAt": "2026-12-14T07:56:20Z",
+      "verified": true
+    },
+    "authority": {
+      "decision": "steward-issue-closure-authority",
+      "recordSha256": "59f9fd1982e6559de740735f7586bbe3d5844ff2f8ecd7bb52f0b7a814032dc0",
+      "resolution": "approved"
+    },
+    "before": {
+      "snapshot": {
+        "bodySha256": "6a412deb7bf8bf3a8694b19a40b1f5c24fa4b17b8f355d382ac61f24bdc7b90c",
+        "labels": [
+          "intake",
+          "needs-triage",
+          "upstream:child"
+        ],
+        "state": "open",
+        "title": "[intake] garrytan/brain-link-discipline",
+        "titleSha256": "17df1a10f8c9128ccf07d0a4b95283af4da9c46e2b6a13ed9622b2b9c5f70b66",
+        "updatedAt": "2026-09-23T10:26:07Z"
+      }
+    },
+    "canonical": null,
+    "closedAt": "2026-12-14T07:56:21Z",
+    "closer": "mbtiongson1",
+    "closureProof": {
+      "closureSha8": "3fee4c8d",
+      "commentId": 7691598671,
+      "commentUrl": "https://github.com/gaia-research/gaia-skill-tree/issues/1930#issuecomment-7691598671",
+      "evidenceRefs": [
+        [
+          "founder-decision",
+          "founder/steward/decisions/issue-question-q-bfd37238.json",
+          null
+        ],
+        [
+          "issue",
+          "#1930",
+          null
+        ],
+        [
+          "registry",
+          "https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/brain-link-discipline/SKILL.md",
+          null
+        ],
+        [
+          "registry",
+          "registry/named/garrytan/brain-link-discipline.md",
+          "67cc9bffbbba9ebea8acdb395d50fa8213e43c8c4f6bc00f6820561a7273fcfd"
+        ]
+      ],
+      "itemSha256": "a38ba9bb4956ed4585006d82a825b82fad84745f14c38c5dca74ff35d2459316",
+      "markerVerified": true,
+      "preservedSha256": "87f41a0f735f6aefd4dc2c360b6e574f34c3ea464e29215fedaa2ae5e1247079",
+      "ruleId": "A1-child-curated"
+    },
+    "commentId": 7691598671,
+    "commentUrl": "https://github.com/gaia-research/gaia-skill-tree/issues/1930#issuecomment-7691598671",
+    "duplicateOf": null,
+    "evidence": [
+      {
+        "detail": "Q-bfd37238: records-and-version-sync-only; founder authority linked in record",
+        "ref": "founder/steward/decisions/issue-question-q-bfd37238.json",
+        "sha256": null,
+        "type": "founder-decision"
+      },
+      {
+        "detail": "evidence https://github.com/garrytan/gbrain/blob/main/skills/brain-link-discipline/SKILL.md",
+        "ref": "#1930",
+        "sha256": null,
+        "type": "issue"
+      },
+      {
+        "detail": "links.github of registry/named/garrytan/brain-link-discipline.md",
+        "ref": "https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/brain-link-discipline/SKILL.md",
+        "sha256": null,
+        "type": "registry"
+      },
+      {
+        "detail": "ref-differs: registry=v0.60.474.0 intake=main",
+        "ref": "registry/named/garrytan/brain-link-discipline.md",
+        "sha256": "67cc9bffbbba9ebea8acdb395d50fa8213e43c8c4f6bc00f6820561a7273fcfd",
+        "type": "registry"
+      }
+    ],
+    "failure": null,
+    "issue": 1930,
+    "key": "upstream-candidate:garrytan/gbrain:brain-link-discipline",
+    "markerVerified": true,
+    "originalPayload": {
+      "bodySha256": "6a412deb7bf8bf3a8694b19a40b1f5c24fa4b17b8f355d382ac61f24bdc7b90c",
+      "candidate": {
+        "body": "> Auto-populated by upstream watcher. Umbrella: #1835.\n\n---\n\n## New skill intake proposal\n\n**Suggested ID:** `garrytan/brain-link-discipline`\n**Name:** _brain-link-discipline_ (update with canonical title from SKILL.md)\n**Contributor:** `garrytan`\n\n### Attribution\n\n- **type:** `attributed`\n- **upstream_author:** `garrytan`\n\n### Evidence\n\n- **type:** `repo`\n- **url:** https://github.com/garrytan/gbrain/blob/main/skills/brain-link-discipline/SKILL.md\n\n---\n\n### Description\n\n_Auto-detected from upstream release. Review SKILL.md for the canonical description._\n\n---\n\n### Checklist\n\n- [ ] Confirm skill ID matches upstream directory name\n- [ ] Copy description from upstream SKILL.md\n- [ ] Verify `links.github` blob URL resolves\n- [ ] Assign `genericSkillRef` from the registry\n- [ ] Set star level per META.md \u00a72\n\n---\n\n> This issue was auto-created by the Gaia upstream watcher.\n> Umbrella: #1835\n",
+        "evidenceUrl": "https://github.com/garrytan/gbrain/blob/main/skills/brain-link-discipline/SKILL.md",
+        "suggestedId": "garrytan/brain-link-discipline",
+        "umbrella": 1835
+      },
+      "labels": [
+        "intake",
+        "needs-triage",
+        "upstream:child"
+      ],
+      "title": "[intake] garrytan/brain-link-discipline"
+    },
+    "outcome": "closed",
+    "parent": 1835,
+    "pilotDecision": "steward-issue-hygiene-pilot-b-2026-11-23",
+    "preservedParts": 1,
+    "preservedSha256": "87f41a0f735f6aefd4dc2c360b6e574f34c3ea464e29215fedaa2ae5e1247079",
+    "reason": "The exact suggested-id registry record links to the same repo and file as the evidence URL (git ref may differ), so the candidate is already curated.",
+    "recordedAt": "2026-12-14T07:56:21Z",
+    "ruleId": "A1-child-curated",
+    "runId": "pilot-b-2026-11-23",
+    "schemaVersion": "steward-issue-closure-receipt-v1",
+    "stateReason": "completed",
+    "stewardOwner": "mbtiongson1",
+    "worker": "openai/gpt-6.3-astra:high"
+  },
+  "schemaVersion": "steward-pilot-closed-v1"
+}
