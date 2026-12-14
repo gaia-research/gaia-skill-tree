@@ -1,7 +1,16 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-23T19:54:03Z",
+  "generatedAt": "2026-11-30T07:57:12Z",
   "reports": [
+    {
+      "reportId": "2026-49",
+      "url": "/reports/2026-49/",
+      "json": "/api/v1/reports/2026-49.json",
+      "generatedAt": "2026-11-30T07:57:12Z",
+      "salvageLayer": "L3",
+      "isoYear": 2026,
+      "isoWeek": 49
+    },
     {
       "reportId": "2026-48",
       "url": "/reports/2026-48/",
@@ -19,6 +28,15 @@
       "salvageLayer": "L3",
       "isoYear": 2026,
       "isoWeek": 47
+    },
+    {
+      "reportId": "2026-46",
+      "url": "/reports/2026-46/",
+      "json": "/api/v1/reports/2026-46.json",
+      "generatedAt": "2026-11-09T07:55:45Z",
+      "salvageLayer": "L3",
+      "isoYear": 2026,
+      "isoWeek": 46
     },
     {
       "reportId": "2026-45",
