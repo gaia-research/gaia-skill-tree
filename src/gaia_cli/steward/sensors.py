@@ -1928,7 +1928,7 @@ class TrustCalibrationDriftSensor:
             stored_grade = skill.get("overallTrustGrade")
             stored_hash = skill.get("trustMagnitudeInputHash")
             stale_fields: list[str] = []
-            if not frozen and (
+            if (
                 isinstance(stored_tm, (int, float))
                 and not isinstance(stored_tm, bool)
                 and abs(float(stored_tm) - tm) > self._STAMP_TOLERANCE
@@ -1938,7 +1938,7 @@ class TrustCalibrationDriftSensor:
                 stale_fields.append("overallTrustGrade")
             if stored_hash is not None and stored_hash != computeTrustMagnitudeInputHash(skill):
                 stale_fields.append("trustMagnitudeInputHash")
-            if stale_fields:
+            if stale_fields and not frozen:
                 has_tm = isinstance(stored_tm, (int, float)) and not isinstance(stored_tm, bool)
                 hold_reasons = holdReasons(skill.get("level"), grade, stored_grade)
                 current_stamp: dict[str, Any] = {}
