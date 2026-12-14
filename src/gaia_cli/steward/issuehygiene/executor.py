@@ -77,6 +77,25 @@ PILOT_SPECS: dict[str, dict[str, Any]] = {
         # is open and approved. That secondary write is not part of this pilot's authority: such a closure is refused.
         "refuseOpenApprovedUmbrella": True,
     },
+    "steward-issue-hygiene-pilot-c-2026-12-14": {
+        "rules": ("A1-child-curated",),
+        "repo": "gaia-research/gaia-skill-tree",
+        "pairs": (
+            ("upstream-candidate:garrytan/gbrain:brain-pdf", 1931),
+            ("upstream-candidate:garrytan/gbrain:brain-taxonomist", 1932),
+            ("upstream-candidate:garrytan/gbrain:briefing", 1933),
+            ("upstream-candidate:garrytan/gbrain:chat-connectors", 1935),
+            ("upstream-candidate:garrytan/gbrain:citation-fixer", 1936),
+            ("upstream-candidate:garrytan/gbrain:cold-start", 1938),
+            ("upstream-candidate:garrytan/gbrain:company-brainify", 1939),
+            ("upstream-candidate:garrytan/gbrain:correction-pipeline", 1942),
+            ("upstream-candidate:garrytan/gbrain:cron-scheduler", 1943),
+            ("upstream-candidate:garrytan/gbrain:cross-modal-review", 1944),
+        ),
+        "maxClosures": 10,
+        "receiptPath": ".gaia/steward/issue-hygiene/receipts/pilot-c-2026-12-14.jsonl",
+        "refuseOpenApprovedUmbrella": True,
+    },
 }
 REQUIRED = (
     "key", "issue", "ruleId", "authority", "state", "stateReason", "duplicateOf", "parent", "canonical",

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "steward-decision-v1",
+  "id": "steward-issue-hygiene-pilot-c-2026-12-14",
+  "status": "decided",
+  "resolution": "approved",
+  "decision": "FD-04 (pilot-b-then-n10), 2026-12-14: after verified pilot-b, the founder authorizes only the ten exact A1 child closures listed below, through the canonical executor with a fresh census and no global write switch.",
+  "whyItMatters": "Pilot-b was verified complete. Pilot-c binds the follow-up to founder-approved issue/key pairs rather than consuming the first ten slots in a new census. This approval takes effect only on main; implementation is not execution.",
+  "evidence": [
+    "Founder choice FD-04, pilot-b-then-n10, recorded at 7c9c13ff1:founder/reports/steward-ultra-2026-12-13/FOUNDER-CHOICES.md; the founder's follow-on instruction explicitly names the ten issues below and authorizes preparing the exact pilot without executing it.",
+    "Pilot-b's first pass stopped without mutation; a new emission closed #1926, #1929 and #1930, each read back as completed with exactly one proof marker, umbrella #1835 unchanged and all three downstream runs successful. See 8fbd170d0:founder/reports/steward-ultra-2026-12-13/EXECUTION.md.",
+    "Selection evidence: the post-pilot-b reconciliation (after-pilot-b.json, census fetched 2026-12-14T09:42:06Z) showed each of these ten exact rows as an open child of #1835 with a resolved Class A A1-child-curated proof and proposed close/completed. This identifies the pairs; it is not the fresh census required at execution.",
+    "pilot-spec-sha256: 25b44f68eb043c43a5149c63b82e87d84eab3326d93c68e8761280ccaf412483",
+    "#1931 upstream-candidate:garrytan/gbrain:brain-pdf",
+    "#1932 upstream-candidate:garrytan/gbrain:brain-taxonomist",
+    "#1933 upstream-candidate:garrytan/gbrain:briefing",
+    "#1935 upstream-candidate:garrytan/gbrain:chat-connectors",
+    "#1936 upstream-candidate:garrytan/gbrain:citation-fixer",
+    "#1938 upstream-candidate:garrytan/gbrain:cold-start",
+    "#1939 upstream-candidate:garrytan/gbrain:company-brainify",
+    "#1942 upstream-candidate:garrytan/gbrain:correction-pipeline",
+    "#1943 upstream-candidate:garrytan/gbrain:cron-scheduler",
+    "#1944 upstream-candidate:garrytan/gbrain:cross-modal-review",
+    "Scope: gaia-research/gaia-skill-tree, A1-child-curated only, shared lifetime cap 10, receipts .gaia/steward/issue-hygiene/receipts/pilot-c-2026-12-14.jsonl, ledger steward/evidence-pilot-steward-issue-hygiene-pilot-c-2026-12-14. Leave the earlier pilot receipts and ledgers untouched. No substitutions, umbrella closure, A2-A5 closure or policy changes."
+  ],
+  "recommended": "Independently review the exact scope and digest before landing. For a separate authorized run, wait for both decision records to match main, collect a fresh complete authenticated census (including closed-umbrella history), and emit only the ten named issues through the canonical pilot emitter. Verify BATCH.json and each action's proof, confirm the children remain open and unchanged under #1835, verify the live umbrella and sibling labels and effective STEWARD_ISSUE_HYGIENE_V2, and confirm the shared ledger is writable. Execute one action at a time with named owner and worker; stop on the first refusal, non-fresh-closed outcome, proof mismatch or unexpected downstream effect. Verify each issue's completed state, unique proof marker, receipt and ledger entry, and verify the umbrella and upstream approval workflow remain untouched before continuing.",
+  "alternative": "If any proof or gate fails, stop and report; do not replace an issue, resend within the pass, or enable general writes.",
+  "unblocks": "Only a separate canonical Steward pilot-c run for these ten A1 closures after review, landing and fresh proof; issueHygiene.writesEnabled remains false.",
+  "links": [
+    "founder/reports/steward-ultra-2026-12-13/FOUNDER-CHOICES.md#fd-04--pilot-b-then-n10--run-pilot-b-3-issues-then-authorize-an-exact-id-pilot-of-10",
+    "founder/reports/steward-ultra-2026-12-13/EXECUTION.md#fd-04-pilot-b--new-emission-completed",
+    "founder/steward/decisions/steward-issue-closure-authority.json",
+    "founder/steward/decisions/issue-question-q-bfd37238.json",
+    "src/gaia_cli/steward/issuehygiene/executor.py",
+    ".agents/skills/gaia-steward-issue-hygiene/SKILL.md"
+  ]
+}
