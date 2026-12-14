@@ -1,0 +1,128 @@
+{
+  "decision": "steward-issue-hygiene-pilot-b-2026-11-23",
+  "issue": 1929,
+  "key": "upstream-candidate:garrytan/gbrain:brain-ingest-gate",
+  "receipt": {
+    "after": {
+      "state": "closed",
+      "stateReason": "completed",
+      "updatedAt": "2026-12-14T07:54:03Z",
+      "verified": true
+    },
+    "authority": {
+      "decision": "steward-issue-closure-authority",
+      "recordSha256": "59f9fd1982e6559de740735f7586bbe3d5844ff2f8ecd7bb52f0b7a814032dc0",
+      "resolution": "approved"
+    },
+    "before": {
+      "snapshot": {
+        "bodySha256": "fd2d8a8cf80f4365edd93d65b93d2aa46f764be6124bed344b0fd394b323bb15",
+        "labels": [
+          "intake",
+          "needs-triage",
+          "upstream:child"
+        ],
+        "state": "open",
+        "title": "[intake] garrytan/brain-ingest-gate",
+        "titleSha256": "590f896fbef8c1444826bc719e6c15190ec3af7a703700dfdb5789b819a56f30",
+        "updatedAt": "2026-09-23T10:26:05Z"
+      }
+    },
+    "canonical": null,
+    "closedAt": "2026-12-14T07:54:04Z",
+    "closer": "mbtiongson1",
+    "closureProof": {
+      "closureSha8": "38ff0e0a",
+      "commentId": 7691549613,
+      "commentUrl": "https://github.com/gaia-research/gaia-skill-tree/issues/1929#issuecomment-7691549613",
+      "evidenceRefs": [
+        [
+          "founder-decision",
+          "founder/steward/decisions/issue-question-q-bfd37238.json",
+          null
+        ],
+        [
+          "issue",
+          "#1929",
+          null
+        ],
+        [
+          "registry",
+          "https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/brain-ingest-gate/SKILL.md",
+          null
+        ],
+        [
+          "registry",
+          "registry/named/garrytan/brain-ingest-gate.md",
+          "7eb520c813caf48044a139c15134a2aedbdbbe05621435bcbd263342d67eb912"
+        ]
+      ],
+      "itemSha256": "f8a08e21de73e40a7c7a6162e8073fa057f70f6e0af44c1bc6adbb0e89961a37",
+      "markerVerified": true,
+      "preservedSha256": "124f4d32c67c25b9210ba92eed58804cfd4fb5ba4d9aa1f6ab523830ab2005fd",
+      "ruleId": "A1-child-curated"
+    },
+    "commentId": 7691549613,
+    "commentUrl": "https://github.com/gaia-research/gaia-skill-tree/issues/1929#issuecomment-7691549613",
+    "duplicateOf": null,
+    "evidence": [
+      {
+        "detail": "Q-bfd37238: records-and-version-sync-only; founder authority linked in record",
+        "ref": "founder/steward/decisions/issue-question-q-bfd37238.json",
+        "sha256": null,
+        "type": "founder-decision"
+      },
+      {
+        "detail": "evidence https://github.com/garrytan/gbrain/blob/main/skills/brain-ingest-gate/SKILL.md",
+        "ref": "#1929",
+        "sha256": null,
+        "type": "issue"
+      },
+      {
+        "detail": "links.github of registry/named/garrytan/brain-ingest-gate.md",
+        "ref": "https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/brain-ingest-gate/SKILL.md",
+        "sha256": null,
+        "type": "registry"
+      },
+      {
+        "detail": "ref-differs: registry=v0.60.474.0 intake=main",
+        "ref": "registry/named/garrytan/brain-ingest-gate.md",
+        "sha256": "7eb520c813caf48044a139c15134a2aedbdbbe05621435bcbd263342d67eb912",
+        "type": "registry"
+      }
+    ],
+    "failure": null,
+    "issue": 1929,
+    "key": "upstream-candidate:garrytan/gbrain:brain-ingest-gate",
+    "markerVerified": true,
+    "originalPayload": {
+      "bodySha256": "fd2d8a8cf80f4365edd93d65b93d2aa46f764be6124bed344b0fd394b323bb15",
+      "candidate": {
+        "body": "> Auto-populated by upstream watcher. Umbrella: #1835.\n\n---\n\n## New skill intake proposal\n\n**Suggested ID:** `garrytan/brain-ingest-gate`\n**Name:** _brain-ingest-gate_ (update with canonical title from SKILL.md)\n**Contributor:** `garrytan`\n\n### Attribution\n\n- **type:** `attributed`\n- **upstream_author:** `garrytan`\n\n### Evidence\n\n- **type:** `repo`\n- **url:** https://github.com/garrytan/gbrain/blob/main/skills/brain-ingest-gate/SKILL.md\n\n---\n\n### Description\n\n_Auto-detected from upstream release. Review SKILL.md for the canonical description._\n\n---\n\n### Checklist\n\n- [ ] Confirm skill ID matches upstream directory name\n- [ ] Copy description from upstream SKILL.md\n- [ ] Verify `links.github` blob URL resolves\n- [ ] Assign `genericSkillRef` from the registry\n- [ ] Set star level per META.md \u00a72\n\n---\n\n> This issue was auto-created by the Gaia upstream watcher.\n> Umbrella: #1835\n",
+        "evidenceUrl": "https://github.com/garrytan/gbrain/blob/main/skills/brain-ingest-gate/SKILL.md",
+        "suggestedId": "garrytan/brain-ingest-gate",
+        "umbrella": 1835
+      },
+      "labels": [
+        "intake",
+        "needs-triage",
+        "upstream:child"
+      ],
+      "title": "[intake] garrytan/brain-ingest-gate"
+    },
+    "outcome": "closed",
+    "parent": 1835,
+    "pilotDecision": "steward-issue-hygiene-pilot-b-2026-11-23",
+    "preservedParts": 1,
+    "preservedSha256": "124f4d32c67c25b9210ba92eed58804cfd4fb5ba4d9aa1f6ab523830ab2005fd",
+    "reason": "The exact suggested-id registry record links to the same repo and file as the evidence URL (git ref may differ), so the candidate is already curated.",
+    "recordedAt": "2026-12-14T07:54:04Z",
+    "ruleId": "A1-child-curated",
+    "runId": "pilot-b-2026-11-23",
+    "schemaVersion": "steward-issue-closure-receipt-v1",
+    "stateReason": "completed",
+    "stewardOwner": "mbtiongson1",
+    "worker": "openai/gpt-6.3-astra:high"
+  },
+  "schemaVersion": "steward-pilot-closed-v1"
+}
