@@ -1,0 +1,233 @@
+{
+  "schemaVersion": "1.0.0",
+  "reportId": "2026-46",
+  "isoYear": 2026,
+  "isoWeek": 46,
+  "generatedAt": "2026-11-09T07:55:45Z",
+  "generator": "gaia-content-engine",
+  "generatorVersion": "9.3.0",
+  "salvageLayer": "L3",
+  "sections": {
+    "trending": {
+      "title": "Trending this week",
+      "entries": [
+        {
+          "id": "panniantong/agent-reach",
+          "name": "Agent Reach",
+          "contributor": "panniantong",
+          "level": "3★",
+          "trustMagnitude": 260.83,
+          "trustGrade": "A",
+          "trendingScore": 313.82,
+          "tmDelta": 206.97,
+          "isNew": false,
+          "url": "/named/#explorer/panniantong/agent-reach"
+        },
+        {
+          "id": "browser-use/browser-harness",
+          "name": "Browser Harness",
+          "contributor": "browser-use",
+          "level": "3★",
+          "trustMagnitude": 118.59,
+          "trustGrade": "A",
+          "trendingScore": 77.23,
+          "tmDelta": 45.0,
+          "isNew": false,
+          "url": "/named/#explorer/browser-use/browser-harness"
+        },
+        {
+          "id": "cathrynlavery/diagram-design",
+          "name": "diagram-design",
+          "contributor": "cathrynlavery",
+          "level": "2★",
+          "trustMagnitude": 132.67,
+          "trustGrade": "A",
+          "trendingScore": 66.33,
+          "tmDelta": 132.67,
+          "isNew": true,
+          "url": "/named/#explorer/cathrynlavery/diagram-design"
+        },
+        {
+          "id": "emilkowalski/animate",
+          "name": "animate",
+          "contributor": "emilkowalski",
+          "level": "2★",
+          "trustMagnitude": 129.67,
+          "trustGrade": "A",
+          "trendingScore": 64.83,
+          "tmDelta": 129.67,
+          "isNew": true,
+          "url": "/named/#explorer/emilkowalski/animate"
+        },
+        {
+          "id": "emilkowalski/animate-expo",
+          "name": "animate-expo",
+          "contributor": "emilkowalski",
+          "level": "2★",
+          "trustMagnitude": 129.67,
+          "trustGrade": "A",
+          "trendingScore": 64.83,
+          "tmDelta": 129.67,
+          "isNew": true,
+          "url": "/named/#explorer/emilkowalski/animate-expo"
+        }
+      ]
+    },
+    "ascended": {
+      "title": "Recently ascended",
+      "entries": [
+        {
+          "id": "latent-spaces/brag",
+          "name": "brag",
+          "contributor": "latent-spaces",
+          "level": "4★",
+          "previousLevel": "3★",
+          "trustMagnitude": 144.54,
+          "trustGrade": "A",
+          "ascendedAt": "2026-10-29T16:39:48Z",
+          "url": "/named/#explorer/latent-spaces/brag"
+        },
+        {
+          "id": "dietrichgebert/ponytail",
+          "name": "Ponytail",
+          "contributor": "dietrichgebert",
+          "level": "4★",
+          "previousLevel": null,
+          "trustMagnitude": 225.42,
+          "trustGrade": "A",
+          "ascendedAt": "2026-10-29T16:34:54Z",
+          "url": "/named/#explorer/dietrichgebert/ponytail"
+        },
+        {
+          "id": "ayghri/i-have-adhd",
+          "name": "I Have ADHD",
+          "contributor": "ayghri",
+          "level": "4★",
+          "previousLevel": null,
+          "trustMagnitude": 130.23,
+          "trustGrade": "A",
+          "ascendedAt": "2026-10-29T16:34:52Z",
+          "url": "/named/#explorer/ayghri/i-have-adhd"
+        },
+        {
+          "id": "addy-osmani/code-simplification",
+          "name": "Code Simplification",
+          "contributor": "addy-osmani",
+          "level": "4★",
+          "previousLevel": null,
+          "trustMagnitude": 190.0,
+          "trustGrade": "A",
+          "ascendedAt": "2026-10-29T16:34:49Z",
+          "url": "/named/#explorer/addy-osmani/code-simplification"
+        },
+        {
+          "id": "vercel-labs/vercel-react-best-practices",
+          "name": "Vercel React Best Practices",
+          "contributor": "vercel-labs",
+          "level": "4★",
+          "previousLevel": null,
+          "trustMagnitude": 163.19,
+          "trustGrade": "A",
+          "ascendedAt": "2026-10-29T16:34:47Z",
+          "url": "/named/#explorer/vercel-labs/vercel-react-best-practices"
+        }
+      ]
+    },
+    "contested": {
+      "title": "Most contested spaces",
+      "entries": [
+        {
+          "genericSkillRef": "knowledge-graph-build",
+          "implementations": 2,
+          "topTM": 318.14,
+          "skills": [
+            {
+              "id": "safishamsi/graphify",
+              "level": "5★",
+              "trustMagnitude": 318.14,
+              "trustGrade": "S",
+              "origin": true,
+              "url": "/named/#explorer/safishamsi/graphify"
+            },
+            {
+              "id": "garrytan/citation-graph-ingest",
+              "level": "2★",
+              "trustMagnitude": 50.0,
+              "trustGrade": "B",
+              "origin": false,
+              "url": "/named/#explorer/garrytan/citation-graph-ingest"
+            }
+          ]
+        },
+        {
+          "genericSkillRef": "ux-audit",
+          "implementations": 4,
+          "topTM": 227.51,
+          "skills": [
+            {
+              "id": "nextlevelbuilder/ui-ux-pro-max",
+              "level": "4★",
+              "trustMagnitude": 227.51,
+              "trustGrade": "A",
+              "origin": true,
+              "url": "/named/#explorer/nextlevelbuilder/ui-ux-pro-max"
+            },
+            {
+              "id": "garrytan/plan-design-review",
+              "level": "3★",
+              "trustMagnitude": 50.0,
+              "trustGrade": "B",
+              "origin": false,
+              "url": "/named/#explorer/garrytan/plan-design-review"
+            },
+            {
+              "id": "garrytan/plan-devex-review",
+              "level": "3★",
+              "trustMagnitude": 50.0,
+              "trustGrade": "B",
+              "origin": false,
+              "url": "/named/#explorer/garrytan/plan-devex-review"
+            },
+            {
+              "id": "garrytan/devex-review",
+              "level": "2★",
+              "trustMagnitude": 36.0,
+              "trustGrade": "C",
+              "origin": false,
+              "url": "/named/#explorer/garrytan/devex-review"
+            }
+          ]
+        },
+        {
+          "genericSkillRef": "autonomous-web-research",
+          "implementations": 2,
+          "topTM": 205.75,
+          "skills": [
+            {
+              "id": "mvanhorn/last30days",
+              "level": "4★",
+              "trustMagnitude": 205.75,
+              "trustGrade": "A",
+              "origin": true,
+              "url": "/named/#explorer/mvanhorn/last30days"
+            },
+            {
+              "id": "balukosuri/autoresearch-universal",
+              "level": "2★",
+              "trustMagnitude": 36.0,
+              "trustGrade": "C",
+              "origin": false,
+              "url": "/named/#explorer/balukosuri/autoresearch-universal"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "urls": {
+    "canonical": "https://gaiaskilltree.com/reports/2026-46/",
+    "json": "/api/v1/reports/2026-46.json",
+    "previous": "/reports/2026-45/",
+    "archive": "/reports/"
+  }
+}
