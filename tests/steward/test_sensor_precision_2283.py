@@ -552,12 +552,18 @@ class TestS8TrustAnnotations:
         }
 
     def test_frozen_by_canonical_definition_is_annotated_not_filtered(self, tmp_path: Path) -> None:
-        # frozen: true is frozen per gaia_cli.frozen; the drift skip rule (only
-        # upstream_deprecated) is unchanged, so the finding is still reported.
-        root = _trust_repo(tmp_path, **{"owner/child": {"level": "5★", "links": BLOB, "frozen": True}})
-        (obs,) = TrustCalibrationDriftSensor().scan(root, NOW)
-        assert obs.observed_state["frozen"] is True
-        assert obs.observed_state["gatesUnmet"][0]["gate"] == "named-skill-frozen"
+        # Frozen records keep their calibration finding and canonical preflight
+        # annotations; FD-02 excludes only stale-stamp emission.
+        root = _trust_repo(
+            tmp_path,
+            **{"owner/child": {"level": "5★", "links": BLOB, "frozen": True, "trustMagnitude": 0.0}},
+        )
+        observations = TrustCalibrationDriftSensor().scan(root, NOW)
+        assert [obs.kind for obs in observations] == ["trust_calibration_drift"]
+        state = observations[0].observed_state
+        assert state["frozen"] is True
+        assert state["gatesUnmet"][0]["gate"] == "named-skill-frozen"
+        assert state["commandWouldBeRefused"] is True
 
     def test_star_gate_is_the_canonical_predicate_reusing_the_scan_context(
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch

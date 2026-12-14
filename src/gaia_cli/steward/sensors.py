@@ -1898,10 +1898,9 @@ class TrustCalibrationDriftSensor:
                 skips.add("named-skill-record", relative, "frontmatter declares no skill id")
                 continue
             # FD-02: frozen records retain intentionally locked trust stamps.
-            # Skip only stale-stamp detection; the independent frozen-integrity
-            # sensor continues to inspect these records.
-            if gates.frozen(skill_id):
-                continue
+            # Exclude only the stale-stamp finding; keep evaluating calibration
+            # drift so its frozen/preflight annotations remain visible.
+            frozen = gates.frozen(skill_id)
             parent = skill.get("genericSkillRef")
             if parent and parent not in context:
                 # Inherited evidence would silently be dropped: an own-only
@@ -1929,7 +1928,7 @@ class TrustCalibrationDriftSensor:
             stored_grade = skill.get("overallTrustGrade")
             stored_hash = skill.get("trustMagnitudeInputHash")
             stale_fields: list[str] = []
-            if (
+            if not frozen and (
                 isinstance(stored_tm, (int, float))
                 and not isinstance(stored_tm, bool)
                 and abs(float(stored_tm) - tm) > self._STAMP_TOLERANCE

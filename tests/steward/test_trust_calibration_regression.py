@@ -275,7 +275,7 @@ def test_stamp_finding_does_not_alter_calibration_findings(tmp_path: Path) -> No
     assert calibration.to_dict() == plain[0].to_dict()
 
 
-def test_frozen_skill_keeps_its_rank_and_stale_stamp_is_excluded(tmp_path: Path) -> None:
+def test_upstream_deprecated_skill_keeps_its_rank_and_stale_stamp_is_excluded(tmp_path: Path) -> None:
     repo = _fixture(
         tmp_path,
         level="5★",
