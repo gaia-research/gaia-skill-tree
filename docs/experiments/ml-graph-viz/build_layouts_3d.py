@@ -161,7 +161,6 @@ def main():
             if p in id_to_idx: edges.append({"source": p, "target": s["id"]})
 
     payload = {
-        "version": registry_data.get("version"),
         "layoutOrder": ["deterministic", "spectral", "semantic"],
         "clusterNames": cluster_names,
         "centroids": centroids_4d, # 4D Hyperplane anchors
