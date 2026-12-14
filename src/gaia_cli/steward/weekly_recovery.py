@@ -191,8 +191,8 @@ def recovery_violations(root: Path, packet: DispatchPacket, changes: ChangeSet, 
             else:
                 patched[path] = apply_patch(before[path], hunks)
         report = read_report(patched[pair[0]], week)
-        if not report_html_valid(patched[pair[1]], week):
-            raise RecoveryRefused("candidate permanent HTML does not match the week and JSON URL")
+        if not report_html_valid(patched[pair[1]], week, report):
+            raise RecoveryRefused("candidate permanent HTML is incomplete or does not match the canonical JSON")
         old_index, index = read_index(before[JSON_INDEX]), read_index(patched[JSON_INDEX])
         old_rows = [row for row in old_index["reports"] if row["reportId"] != week]
         new_rows = [row for row in index["reports"] if row["reportId"] != week]

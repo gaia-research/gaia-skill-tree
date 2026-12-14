@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import re
 import subprocess
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -62,12 +63,27 @@ def page(canonical, alternate, body):
 def report(root, week):
     data = row(week)
     url, api = data.pop("url"), data.pop("json")
+    sections = {key: {"title": key, "entries": []} for key in ("trending", "ascended", "contested")}
+    skill = {"id": "test/skill", "url": "/named/#explorer/test/skill", "name": "Test skill", "contributor": "test",
+             "level": "2★", "trustMagnitude": 10, "trustGrade": None, "isNew": False, "trendingScore": 0, "tmDelta": 0}
+    sections["trending"]["entries"] = [skill]
     data.update({"schemaVersion": "1.0.0", "generator": "gaia-content-engine", "generatorVersion": "1.2.3",
-                 "sections": {key: {"title": key, "entries": []} for key in ("trending", "ascended", "contested")},
+                 "sections": sections,
                  "urls": {"canonical": ORIGIN + url, "json": api, "archive": "/reports/", "previous": ""}})
     jpath, hpath = week_paths(week)
     write(root, jpath, json_text(data))
-    write(root, hpath, page(url, api, f"<h1>Week {week[5:]}</h1>"))
+    body = (f'<main class="report-shell"><h1>What moved, <em>week {int(week[5:])}</em>.</h1>'
+            f'<p class="report-eyebrow">Weekly Report · ISO {week[:4]}-W{week[5:]}</p>'
+            f'<span class="rm-item"><strong>Generated</strong> {STAMP[:10]}</span>'
+            '<span class="rm-item">Salvage layer <code>L3</code></span>'
+            '<span class="rm-item">Generator gaia-content-engine v1.2.3</span>'
+            f'<nav class="report-navlinks"><a href="/reports/">Archive</a><a href="{api}">JSON</a></nav>')
+    for key in sections:
+        content = (f'<a class="rt-skill" href="{skill["url"]}">{skill["name"]}</a>' if key == "trending"
+                   else '<p class="report-empty">No entries this week.</p>')
+        body += (f'<section class="report-section" aria-labelledby="{key}Heading">'
+                 f'<h2 id="{key}Heading">{key}</h2>{content}</section>')
+    write(root, hpath, page(url, api, body + "</main>"))
 
 
 def indexes(root, weeks, *, rows=None, html_extra="", shell=""):
@@ -96,6 +112,88 @@ def sensor(root, now=NOW):
 
 def controller(now=NOW):
     return StewardController(sensors=(WeeklyReportSensor(),), clock=lambda: datetime.fromisoformat(now))
+
+
+def publishedPair(week):
+    jpath, hpath = week_paths(week)
+    return (json.loads((ROOT / jpath).read_text(encoding="utf-8")), (ROOT / hpath).read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("replacement", ["", "<!-- report -->", '<script>const report = "Week 48";</script>'])
+def test_week48_canonical_head_cannot_mask_empty_body(replacement):
+    week = "2026-48"
+    data, html = publishedPair(week)
+    assert weekly_reports.report_html_valid(html, week, data)
+    empty = re.sub(r"(?s)<body>.*?</body>", f"<body>{replacement}</body>", html)
+    assert empty != html
+    assert not weekly_reports.report_html_valid(empty, week)
+
+
+@pytest.mark.parametrize("old, new", [
+    ("week 48</em>", "week 47</em>"),
+    ("ISO 2026-W48</p>", "ISO 2025-W48</p>"),
+    ("<main class=\"report-shell\">", '<main class="report-shell" hidden>'),
+    ("</main>", ""),
+    ('<h2 id="trendingHeading">Trending this week</h2>', ""),
+    ('href="/named/#explorer/garrytan/gstack">Founder Mode', 'href="/named/#explorer/test/skill">Founder Mode'),
+    ('<span class="report-space-ref">ux-audit</span>', '<span class="report-space-ref">other-bucket</span>'),
+    ("</strong> 2026-11-23</span>", "</strong> 2026-11-24</span>"),
+    ('href="/reports/2026-47/">← Previous week', 'href="/reports/2026-46/">← Previous week'),
+    ('"headline": "Gaia Weekly Report — 2026-48"', '"headline": "Gaia Weekly Report — 2026-47"'),
+])
+def test_week48_detects_canonical_body_and_metadata_mismatch(old, new):
+    data, html = publishedPair("2026-48")
+    assert old in html
+    assert not weekly_reports.report_html_valid(html.replace(old, new), "2026-48", data)
+
+
+@pytest.mark.parametrize("section", ["trending", "ascended", "contested"])
+def test_week48_rejects_placeholder_report_entries(section):
+    data, _ = publishedPair("2026-48")
+    data["sections"][section]["entries"] = [{}]
+    with pytest.raises(ValueError, match=section):
+        weekly_reports.read_report(json_text(data), "2026-48")
+
+
+@pytest.mark.parametrize("section, field, value", [
+    ("trending", "url", "/named/#explorer/test/wrong"),
+    ("trending", "trendingScore", True),
+    ("trending", "isNew", 0),
+    ("ascended", "name", "  "),
+    ("ascended", "ascendedAt", "not-a-date"),
+    ("contested", "skills", [{}]),
+    ("contested", "implementations", 1),
+])
+def test_week48_rejects_incomplete_or_mismatched_entry_fields(section, field, value):
+    data, _ = publishedPair("2026-48")
+    data["sections"][section]["entries"][0][field] = value
+    with pytest.raises(ValueError):
+        weekly_reports.read_report(json_text(data), "2026-48")
+
+
+def test_week48_rejects_pruned_sections_or_rows():
+    data, html = publishedPair("2026-48")
+    for section in data["sections"].values():
+        section["entries"] = []
+    with pytest.raises(ValueError, match="no populated sections"):
+        weekly_reports.read_report(json_text(data), "2026-48")
+    data, html = publishedPair("2026-48")
+    html = re.sub(r"(?s)<tbody>\s*<tr>.*?</tr>", "<tbody>", html, count=1)
+    assert not weekly_reports.report_html_valid(html, "2026-48", data)
+
+
+def test_accepts_legacy_metadata_and_empty_individual_sections():
+    data, html = publishedPair("2026-43")  # legitimate empty trending section
+    assert not data["sections"]["trending"]["entries"]
+    script = re.search(r'(?s)(<script type="application/ld\+json"[^>]*>)(.*?)(</script>)', html)
+    records = json.loads(script[2])
+    assert len(records) == 2
+    legacy = html[:script.start(2)] + json.dumps(records[0]) + html[script.end(2):]
+    assert weekly_reports.read_report(json_text(data), "2026-43") == data
+    assert weekly_reports.report_html_valid(legacy, "2026-43", data)
+    assert not weekly_reports.report_html_valid(legacy.replace("No trending skills this week.", ""), "2026-43", data)
+    data, html = publishedPair("2026-29")  # generated on a different ISO week
+    assert weekly_reports.report_html_valid(html, "2026-29", weekly_reports.read_report(json_text(data), "2026-29"))
 
 
 def test_exhaustive_join_detects_pruned_artifacts_and_ignores_draft_worktree(repo):
@@ -180,7 +278,7 @@ def test_policy_cannot_expand_weekly_proposal(repo):
         StewardPolicy.load(repo)
 
 
-def build_exact(repo, *, alter_json=False, prune=False, alter_html_shell=False):
+def build_exact(repo, *, alter_json=False, prune=False, alter_html_shell=False, mismatch_source=False):
     commit(repo, publish=True)
     ctl = controller()
     debt = next(d for d in ctl.scan(repo).open_debts if d.subject.id == "2026-29")
@@ -190,6 +288,9 @@ def build_exact(repo, *, alter_json=False, prune=False, alter_html_shell=False):
     assert "#2674" in prompt and "never write here" in prompt.lower()
     git(repo, "checkout", "-qb", "exact-source")
     report(repo, "2026-29")
+    if mismatch_source:
+        path = week_paths("2026-29")[1]
+        write(repo, path, (repo / path).read_text().replace(">Test skill</a>", ">Different skill</a>"))
     source = commit(repo)
     git(repo, "checkout", "--detach", packet.head_commit)
     for path in week_paths("2026-29"):
@@ -197,7 +298,9 @@ def build_exact(repo, *, alter_json=False, prune=False, alter_html_shell=False):
     indexes(repo, ["2026-29"] if prune else ["2026-29", "2026-28"], shell="changed" if alter_html_shell else "")
     pair = week_paths("2026-29")
     if alter_json:
-        write(repo, pair[0], (repo / pair[0]).read_text().replace('"1.2.3"', '"1.2.4"'))
+        data = json.loads((repo / pair[0]).read_text())
+        data["sections"]["trending"]["entries"][0]["trendingScore"] = 1
+        write(repo, pair[0], json_text(data))
     git(repo, "add", "docs")
     diff = git(repo, "diff", "--cached", "--full-index")
     proof = {
@@ -228,6 +331,7 @@ def test_exact_recovery_routes_through_mechanical_and_independent_review(repo, t
 
 @pytest.mark.parametrize("mutation, reason", [
     ("alter_json", "original Git blobs"), ("prune", "preserve all existing rows"), ("alter_html_shell", "archive HTML must preserve"),
+    ("mismatch_source", "does not match the canonical JSON"),
 ])
 def test_recovery_refuses_fabricated_bytes_and_collateral_edits(repo, mutation, reason):
     _, _, packet, diff, transcript = build_exact(repo, **{mutation: True})
@@ -238,14 +342,26 @@ def test_recovery_refuses_fabricated_bytes_and_collateral_edits(repo, mutation, 
     assert reason in violations[0]
 
 
-def test_lane_scopes_index_only_and_refuses_existing_corrupt_report(repo):
+@pytest.mark.parametrize("surface", ["json", "html", "pair"])
+def test_lane_scopes_index_only_and_refuses_existing_corrupt_report(repo, surface):
     report(repo, "2026-29")
     commit(repo, publish=True)
     ctl = controller()
     result, _ = render_lane_next(repo, controller=ctl)
     assert result.artifact.allowed_paths == (JSON_INDEX, HTML_INDEX)
-    write(repo, week_paths("2026-29")[0], "{}")
+    jpath, hpath = week_paths("2026-29")
+    if surface == "json":
+        data = json.loads((repo / jpath).read_text())
+        data["sections"]["trending"]["entries"] = [{}]
+        write(repo, jpath, json_text(data))
+    elif surface == "html":
+        write(repo, hpath, re.sub(r"<body>.*</body>", "<body></body>", (repo / hpath).read_text()))
+    else:
+        write(repo, hpath, (repo / hpath).read_text().replace(">Test skill</a>", ">Wrong skill</a>"))
     commit(repo, publish=True)
+    observation = sensor(repo)["2026-29"]
+    assert f"invalid-or-mismatched-report-{'json' if surface == 'json' else 'html'}" in observation.observed_state["findings"]
+    assert observation.observed_state["laneEligible"] is False
     with pytest.raises(RoutingError, match="not eligible"):
         render_dispatch_prompt(repo, result.artifact.debt["id"], controller=ctl)
 

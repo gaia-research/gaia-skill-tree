@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import subprocess
 from collections import Counter, defaultdict
+from dataclasses import dataclass, field
 from datetime import date, datetime, time, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
+from typing import Iterator
 from urllib.parse import urljoin, urlsplit
 
 from gaia_cli.steward.models import Observation, Subject
@@ -32,6 +35,9 @@ INTENTIONAL_SKIPS: dict[str, str] = {}
 WEEK = r"[0-9]{4}-[0-9]{2}"
 OID = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})\Z")
 MAX_BLOB = 2 * 1024 * 1024
+SECTIONS = ("trending", "ascended", "contested")
+SKILL_URL = "/named/#explorer/"
+SKILL_ID = re.compile(r"[^\s/?#]+/[^\s/?#]+")
 
 
 def git(root: Path, *args: str) -> subprocess.CompletedProcess[bytes]:
@@ -76,7 +82,10 @@ def instant(value: object) -> datetime:
     parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
     if parsed.tzinfo is None:
         raise ValueError("missing report timestamp offset")
-    return parsed.astimezone(timezone.utc)
+    try:
+        return parsed.astimezone(timezone.utc)
+    except OverflowError as exc:
+        raise ValueError("invalid report timestamp") from exc
 
 
 def _unique(pairs: list[tuple]) -> dict:
@@ -92,8 +101,15 @@ def _invalid_constant(_value: str) -> None:
     raise ValueError("invalid JSON constant")
 
 
+def decodeJson(text: str) -> object:
+    try:
+        return json.loads(text, object_pairs_hook=_unique, parse_constant=_invalid_constant)
+    except RecursionError as exc:
+        raise ValueError("JSON exceeds nesting limit") from exc
+
+
 def json_object(text: str) -> dict:
-    value = json.loads(text, object_pairs_hook=_unique, parse_constant=_invalid_constant)
+    value = decodeJson(text)
     if not isinstance(value, dict):
         raise ValueError("expected JSON object")
     return value
@@ -105,29 +121,87 @@ def _metadata(row: dict, week: str) -> bool:
             and row["isoWeek"] == int(week[5:]) and row.get("salvageLayer") in ("L1", "L2", "L3"))
 
 
+def nonblank(value: object) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def finiteNumber(value: object) -> bool:
+    return type(value) is int or (type(value) is float and math.isfinite(value))
+
+
+def localUrl(url: str) -> str:
+    # Normalize only the two published spellings, not similar domains/targets.
+    return url.removeprefix(ORIGIN) if url.startswith(ORIGIN + "/") else url
+
+
+def validSkill(entry: object, section: str) -> bool:
+    if not isinstance(entry, dict):
+        return False
+    skill = entry.get("id")
+    url = entry.get("url")
+    if (not isinstance(skill, str) or not SKILL_ID.fullmatch(skill)
+            or not isinstance(url, str) or localUrl(url) != SKILL_URL + skill
+            or not nonblank(entry.get("level")) or not finiteNumber(entry.get("trustMagnitude"))
+            or "trustGrade" not in entry or not (entry["trustGrade"] is None or nonblank(entry["trustGrade"]))):
+        return False
+    if section == "contested":
+        return type(entry.get("origin")) is bool
+    if not nonblank(entry.get("name")) or entry.get("contributor") != skill.split("/", 1)[0]:
+        return False
+    if section == "trending":
+        return (type(entry.get("isNew")) is bool and finiteNumber(entry.get("trendingScore"))
+                and finiteNumber(entry.get("tmDelta")))
+    instant(entry.get("ascendedAt"))
+    return "previousLevel" in entry and (entry["previousLevel"] is None or nonblank(entry["previousLevel"]))
+
+
+def uniqueEntries(entries: list, key: str) -> bool:
+    # Called after validating the relevant identity fields.
+    return len({entry[key] for entry in entries}) == len(entries)
+
+
+def validBucket(bucket: object) -> bool:
+    if not isinstance(bucket, dict):
+        return False
+    skills = bucket.get("skills")
+    count = bucket.get("implementations")
+    return (nonblank(bucket.get("genericSkillRef")) and finiteNumber(bucket.get("topTM"))
+            and isinstance(skills, list) and type(count) is int and count == len(skills) >= 2
+            and all(validSkill(skill, "contested") for skill in skills) and uniqueEntries(skills, "id"))
+
+
 def read_report(text: str, week: str) -> dict:
     report = json_object(text)
     instant(report.get("generatedAt"))
     urls, sections = report.get("urls"), report.get("sections")
-    previous = week_label(week_date(week) - timedelta(weeks=1))
+    monday = week_date(week)
+    if monday is None or monday <= date.min + timedelta(days=6):
+        raise ValueError("invalid report week")
+    previous = week_label(monday - timedelta(weeks=1))
     if (set(report) != {"schemaVersion", "reportId", "isoYear", "isoWeek", "generatedAt", "generator",
                         "generatorVersion", "salvageLayer", "sections", "urls"}
             or not _metadata(report, week) or report.get("schemaVersion") != "1.0.0"
             or report.get("generator") != "gaia-content-engine"
-            or not isinstance(report.get("generatorVersion"), str) or not report["generatorVersion"]
+            or not nonblank(report.get("generatorVersion"))
             or not isinstance(urls, dict) or urls.get("canonical") != f"{ORIGIN}/reports/{week}/"
             or urls.get("json") not in (f"/api/v1/reports/{week}.json", f"{ORIGIN}/api/v1/reports/{week}.json")
             or urls.get("archive") not in ("/reports/", f"{ORIGIN}/reports/")
             or set(urls) != {"canonical", "json", "previous", "archive"}
             or urls.get("previous") not in ("", f"/reports/{previous}/", f"{ORIGIN}/reports/{previous}/")
-            or not isinstance(sections, dict) or set(sections) != {"trending", "ascended", "contested"}):
+            or not isinstance(sections, dict) or set(sections) != set(SECTIONS)):
         raise ValueError("canonical report contract mismatch")
-    for key in ("trending", "ascended", "contested"):
-        section = sections.get(key)
-        if (not isinstance(section, dict) or not isinstance(section.get("title"), str)
-                or not isinstance(section.get("entries"), list)
-                or any(not isinstance(entry, dict) for entry in section["entries"])):
-            raise ValueError("canonical report section invalid")
+    for key, section in sections.items():
+        if (not isinstance(section, dict) or not nonblank(section.get("title"))
+                or not isinstance(entries := section.get("entries"), list)):
+            raise ValueError(f"canonical {key} report section invalid")
+        if key == "contested":
+            valid = all(validBucket(entry) for entry in entries) and uniqueEntries(entries, "genericSkillRef")
+        else:
+            valid = all(validSkill(entry, key) for entry in entries) and uniqueEntries(entries, "id")
+        if not valid:
+            raise ValueError(f"canonical {key} report entries invalid")
+    if not any(section["entries"] for section in sections.values()):
+        raise ValueError("canonical report has no populated sections")
     return report
 
 
@@ -200,17 +274,182 @@ class ReportHTML(HTMLParser):
         if self._ignored and tag == self._ignored[-1]:
             self._ignored.pop()
             if self._ld is not None and not self._ignored:
-                try:
-                    self.structured.append(json_object("".join(self._ld)))
-                except ValueError:
-                    self.structured.append({})
+                self.readStructured("".join(self._ld))
                 self._ld = None
 
+    def readStructured(self, text: str) -> None:
+        try:
+            self.structured.append(json_object(text))
+        except ValueError:
+            self.structured.append({})
 
-def report_html_valid(text: str, week: str) -> bool:
-    page = ReportHTML(text)
-    return (not page.has_base and page.canonical == [f"{ORIGIN}/reports/{week}/"] and len(page.alternates) == 1
-            and page.alternates[0] in (f"/api/v1/reports/{week}.json", f"{ORIGIN}/api/v1/reports/{week}.json"))
+
+VOID_TAGS = frozenset("area base br col embed hr img input link meta param source track wbr".split())
+
+
+def normalizeText(text: str) -> str:
+    return " ".join(text.split())
+
+
+@dataclass
+class BodyElement:
+    tag: str
+    attrs: dict[str, str | None]
+    hidden: bool = False
+    children: list[BodyElement | str] = field(default_factory=list)
+
+    def find(self, tag: str, css: str = "", **attrs: str) -> Iterator[BodyElement]:
+        for child in self.children:
+            if isinstance(child, BodyElement) and not child.hidden:
+                if (child.tag == tag and (not css or css in (child.attrs.get("class") or "").split())
+                        and all(child.attrs.get(key) == value for key, value in attrs.items())):
+                    yield child
+                yield from child.find(tag, css, **attrs)
+
+    def textParts(self) -> Iterator[str]:
+        for child in self.children:
+            if isinstance(child, str):
+                yield child
+            elif not child.hidden:
+                yield from child.textParts()
+
+    def label(self) -> str:
+        return normalizeText("".join(self.textParts()))
+
+
+class PermanentReportHTML(ReportHTML):
+    """Read the publisher's static report body without executing JS or CSS."""
+
+    def __init__(self, text: str):
+        self.body: BodyElement | None = None
+        self._stack: list[BodyElement] = []
+        self.broken_body = False
+        super().__init__(text)
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        super().handle_starttag(tag, attrs)
+        if self._ignored or (tag != "body" and not self._stack):
+            return
+        if len(self._stack) >= 100:
+            raise ValueError("report HTML exceeds body nesting limit")
+        attr = dict(attrs)
+        element = BodyElement(tag, attr, "hidden" in attr or attr.get("aria-hidden") == "true")
+        if tag == "body":
+            if self.body is not None:
+                self.broken_body = True
+                return
+            self.body = element
+        else:
+            self._stack[-1].children.append(element)
+        if tag not in VOID_TAGS:
+            self._stack.append(element)
+
+    def handle_data(self, data: str) -> None:
+        super().handle_data(data)
+        if self._stack and not self._ignored:
+            self._stack[-1].children.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if self._stack and not self._ignored and tag not in VOID_TAGS:
+            if self._stack[-1].tag == tag:
+                self._stack.pop()
+            else:
+                self.broken_body = True
+        super().handle_endtag(tag)
+
+    def readStructured(self, text: str) -> None:
+        # The weekly page shipped a single Article before switching to an array
+        # with Article + NewsArticle. Do not change the archive parser's contract.
+        try:
+            value = decodeJson(text)
+            records = value if isinstance(value, list) else [value]
+            if not records or any(not isinstance(record, dict) or not record for record in records):
+                raise ValueError("invalid report JSON-LD")
+            self.structured.extend(records)
+        except ValueError:
+            self.structured.append({})
+
+    def main(self) -> BodyElement | None:
+        if self.body is None or self.body.hidden or self.broken_body or self._stack:
+            return None
+        mains = list(self.body.find("main", "report-shell"))
+        return mains[0] if len(mains) == 1 else None
+
+
+def reportLinks(section: BodyElement) -> list[tuple[str, str]]:
+    return [(localUrl(anchor.attrs.get("href") or ""), anchor.label()) for anchor in section.find("a", "rt-skill")]
+
+
+def validSection(section: BodyElement, key: str, data: dict | None) -> tuple[bool, bool]:
+    headings = [el.label() for el in section.find("h2", id=f"{key}Heading")]
+    links = reportLinks(section)
+    empty = [el.label() for el in section.find("p", "report-empty")]
+    if len(headings) != 1 or not headings[0]:
+        return False, False
+    if links:
+        if empty or any(not label or not url.startswith(SKILL_URL) or not SKILL_ID.fullmatch(url[len(SKILL_URL):])
+                        for url, label in links):
+            return False, False
+    elif len(empty) != 1 or not empty[0]:
+        return False, False
+    if data is not None and headings != [normalizeText(data["title"])]:
+        return False, False
+    if key == "contested":
+        groups = list(section.find("div", "report-space"))
+        actual = []
+        for group in groups:
+            refs = [el.label() for el in group.find("span", "report-space-ref")]
+            group_links = reportLinks(group)
+            if len(refs) != 1 or not refs[0] or not group_links:
+                return False, False
+            actual.append((refs[0], group_links))
+        if links != [link for _, group_links in actual for link in group_links]:
+            return False, False
+        if data is not None:
+            expected = [(normalizeText(bucket["genericSkillRef"]),
+                         [(localUrl(s["url"]), s["id"]) for s in bucket["skills"]]) for bucket in data["entries"]]
+            return actual == expected, bool(links)
+    elif data is not None:
+        return links == [(localUrl(e["url"]), normalizeText(e["name"])) for e in data["entries"]], bool(links)
+    return True, bool(links)
+
+
+def report_html_valid(text: str, week: str, report: dict | None = None) -> bool:
+    page = PermanentReportHTML(text)
+    monday = week_date(week)
+    main = page.main()
+    if (monday is None or main is None or page.has_base or page.canonical != [f"{ORIGIN}/reports/{week}/"]
+            or [localUrl(url) for url in page.alternates] != [f"/api/v1/reports/{week}.json"]
+            or [el.label() for el in main.find("h1")] != [f"What moved, week {int(week[5:])}."]
+            or [el.label() for el in main.find("p", "report-eyebrow")] != [f"Weekly Report · ISO {week[:4]}-W{week[5:]}"]):
+        return False
+    for item in page.structured:
+        if not item or (item.get("@type") in ("Article", "NewsArticle")
+                        and (item.get("url") != page.canonical[0] or item.get("headline") != f"Gaia Weekly Report — {week}")):
+            return False
+    meta = [el.label() for el in main.find("span", "rm-item")]
+    if (len(meta) != 3 or not re.fullmatch(r"Generated [0-9]{4}-[0-9]{2}-[0-9]{2}", meta[0])
+            or meta[1] not in ("Salvage layer L1", "Salvage layer L2", "Salvage layer L3")
+            or not re.fullmatch(r"Generator gaia-content-engine v\S+", meta[2])):
+        return False
+    nav = [localUrl(a.attrs.get("href") or "") for element in main.find("nav", "report-navlinks") for a in element.find("a")]
+    if nav[-2:] != ["/reports/", f"/api/v1/reports/{week}.json"]:
+        return False
+    if report is not None:
+        expected_meta = [f"Generated {report['generatedAt'][:10]}", f"Salvage layer {report['salvageLayer']}",
+                         f"Generator gaia-content-engine v{report['generatorVersion']}"]
+        expected_nav = [localUrl(report["urls"][key]) for key in ("previous", "archive", "json") if report["urls"][key]]
+        if meta != expected_meta or nav != expected_nav:
+            return False
+    elif len(nav) > 2:
+        if monday <= date.min + timedelta(days=6) or nav[:-2] != [f"/reports/{week_label(monday - timedelta(weeks=1))}/"]:
+            return False
+    sections = list(main.find("section", "report-section"))
+    if [s.attrs.get("aria-labelledby") for s in sections] != [f"{key}Heading" for key in SECTIONS]:
+        return False
+    results = [validSection(section, key, report["sections"][key] if report is not None else None)
+               for key, section in zip(SECTIONS, sections)]
+    return all(valid for valid, _ in results) and any(populated for _, populated in results)
 
 
 def archive_links(page: ReportHTML) -> tuple[Counter, Counter]:
@@ -363,7 +602,7 @@ class WeeklyReportSensor:
                 text = tree.read(page_path)
                 if text is None:
                     findings.append("missing-report-html")
-                elif not report_html_valid(text, label):
+                elif not report_html_valid(text, label, report):
                     findings.append("invalid-or-mismatched-report-html")
             except ValueError:
                 findings.append("invalid-or-mismatched-report-html")
