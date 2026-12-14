@@ -275,7 +275,7 @@ def test_stamp_finding_does_not_alter_calibration_findings(tmp_path: Path) -> No
     assert calibration.to_dict() == plain[0].to_dict()
 
 
-def test_frozen_skill_keeps_its_rank_but_its_stale_stamp_is_still_measured(tmp_path: Path) -> None:
+def test_upstream_deprecated_skill_keeps_its_rank_and_stale_stamp_is_excluded(tmp_path: Path) -> None:
     repo = _fixture(
         tmp_path,
         level="5★",
@@ -283,7 +283,47 @@ def test_frozen_skill_keeps_its_rank_but_its_stale_stamp_is_still_measured(tmp_p
         timeline=[{"action": "upstream_deprecated", "timestamp": "2026-01-01T00:00:00Z"}],
     )
 
-    assert [item.kind for item in TrustCalibrationDriftSensor().scan(repo, NOW)] == ["trust_stamp_stale"]
+    assert [item.kind for item in TrustCalibrationDriftSensor().scan(repo, NOW)] == []
+
+
+@pytest.mark.parametrize(
+    ("stamp", "fields"),
+    [
+        ({"overallTrustGrade": "A"}, ["overallTrustGrade"]),
+        ({"trustMagnitudeInputHash": "stale"}, ["trustMagnitudeInputHash"]),
+        ({"trustMagnitude": 10.0}, ["trustMagnitude"]),
+        ({"trustMagnitude": 10.0, "overallTrustGrade": "A", "trustMagnitudeInputHash": "stale"},
+         ["trustMagnitude", "overallTrustGrade", "trustMagnitudeInputHash"]),
+    ],
+    ids=["grade", "hash", "tm", "mixed"],
+)
+@pytest.mark.parametrize("frozen", [False, True], ids=["nonfrozen", "frozen"])
+def test_frozen_excludes_only_stale_stamp_emission(
+    tmp_path: Path, stamp: dict, fields: list[str], frozen: bool
+) -> None:
+    repo = _fixture(tmp_path, level="3★", frozen=frozen, **stamp)
+    before = tree_digest(repo)
+    observations = TrustCalibrationDriftSensor().scan(repo, NOW)
+    stamps = [item for item in observations if item.kind == "trust_stamp_stale"]
+    if frozen:
+        assert stamps == []
+    else:
+        assert len(stamps) == 1
+        assert stamps[0].observed_state["staleFields"] == fields
+    assert tree_digest(repo) == before
+
+
+def test_frozen_stale_record_still_reports_calibration_and_validates_parent(tmp_path: Path) -> None:
+    repo = _fixture(tmp_path, level="5★", frozen=True, trustMagnitude=10.0, overallTrustGrade="A")
+    (observation,) = TrustCalibrationDriftSensor().scan(repo, NOW)
+    assert observation.kind == "trust_calibration_drift"
+    assert observation.observed_state["frozen"] is True
+    assert observation.observed_state["commandWouldBeRefused"] is True
+    assert observation.observed_state["laneEligible"] is False
+
+    (repo / "registry/nodes/fusion/parent-platform.json").unlink()
+    with pytest.raises(SensorUnavailable, match="genericSkillRef"):
+        TrustCalibrationDriftSensor().scan(repo, NOW)
 
 
 def test_stamp_findings_resolve_through_the_controller_when_restamped(tmp_path: Path) -> None:
