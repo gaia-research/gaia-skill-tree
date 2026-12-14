@@ -1,0 +1,128 @@
+{
+  "decision": "steward-issue-hygiene-pilot-b-2026-11-23",
+  "issue": 1926,
+  "key": "upstream-candidate:garrytan/gbrain:ask-user",
+  "receipt": {
+    "after": {
+      "state": "closed",
+      "stateReason": "completed",
+      "updatedAt": "2026-12-14T07:52:31Z",
+      "verified": true
+    },
+    "authority": {
+      "decision": "steward-issue-closure-authority",
+      "recordSha256": "59f9fd1982e6559de740735f7586bbe3d5844ff2f8ecd7bb52f0b7a814032dc0",
+      "resolution": "approved"
+    },
+    "before": {
+      "snapshot": {
+        "bodySha256": "87684834d5afa45355bed2d893bd1447751e06b272ba42a3c80060a02b302f90",
+        "labels": [
+          "intake",
+          "needs-triage",
+          "upstream:child"
+        ],
+        "state": "open",
+        "title": "[intake] garrytan/ask-user",
+        "titleSha256": "9962d0a466b9e7d29032e3454a59b8bf2ea030178958567fef65f7ea8183550b",
+        "updatedAt": "2026-09-23T10:25:59Z"
+      }
+    },
+    "canonical": null,
+    "closedAt": "2026-12-14T07:52:32Z",
+    "closer": "mbtiongson1",
+    "closureProof": {
+      "closureSha8": "368ab342",
+      "commentId": 7691517751,
+      "commentUrl": "https://github.com/gaia-research/gaia-skill-tree/issues/1926#issuecomment-7691517751",
+      "evidenceRefs": [
+        [
+          "founder-decision",
+          "founder/steward/decisions/issue-question-q-bfd37238.json",
+          null
+        ],
+        [
+          "issue",
+          "#1926",
+          null
+        ],
+        [
+          "registry",
+          "https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/ask-user/SKILL.md",
+          null
+        ],
+        [
+          "registry",
+          "registry/named/garrytan/ask-user.md",
+          "57f655c4fe076ce7074be339df935880a12007901da6f847aa82328451a9a2f6"
+        ]
+      ],
+      "itemSha256": "c868e9071e6a855c9a443c709d8d4c409e393cdb7bd14844a8e33c27e020cdce",
+      "markerVerified": true,
+      "preservedSha256": "14c7e506d87f6920191bef943d2c2486696bc21daf40fb0fa8f5d964477ecda9",
+      "ruleId": "A1-child-curated"
+    },
+    "commentId": 7691517751,
+    "commentUrl": "https://github.com/gaia-research/gaia-skill-tree/issues/1926#issuecomment-7691517751",
+    "duplicateOf": null,
+    "evidence": [
+      {
+        "detail": "Q-bfd37238: records-and-version-sync-only; founder authority linked in record",
+        "ref": "founder/steward/decisions/issue-question-q-bfd37238.json",
+        "sha256": null,
+        "type": "founder-decision"
+      },
+      {
+        "detail": "evidence https://github.com/garrytan/gbrain/blob/main/skills/ask-user/SKILL.md",
+        "ref": "#1926",
+        "sha256": null,
+        "type": "issue"
+      },
+      {
+        "detail": "links.github of registry/named/garrytan/ask-user.md",
+        "ref": "https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/ask-user/SKILL.md",
+        "sha256": null,
+        "type": "registry"
+      },
+      {
+        "detail": "ref-differs: registry=v0.60.474.0 intake=main",
+        "ref": "registry/named/garrytan/ask-user.md",
+        "sha256": "57f655c4fe076ce7074be339df935880a12007901da6f847aa82328451a9a2f6",
+        "type": "registry"
+      }
+    ],
+    "failure": null,
+    "issue": 1926,
+    "key": "upstream-candidate:garrytan/gbrain:ask-user",
+    "markerVerified": true,
+    "originalPayload": {
+      "bodySha256": "87684834d5afa45355bed2d893bd1447751e06b272ba42a3c80060a02b302f90",
+      "candidate": {
+        "body": "> Auto-populated by upstream watcher. Umbrella: #1835.\n\n---\n\n## New skill intake proposal\n\n**Suggested ID:** `garrytan/ask-user`\n**Name:** _ask-user_ (update with canonical title from SKILL.md)\n**Contributor:** `garrytan`\n\n### Attribution\n\n- **type:** `attributed`\n- **upstream_author:** `garrytan`\n\n### Evidence\n\n- **type:** `repo`\n- **url:** https://github.com/garrytan/gbrain/blob/main/skills/ask-user/SKILL.md\n\n---\n\n### Description\n\n_Auto-detected from upstream release. Review SKILL.md for the canonical description._\n\n---\n\n### Checklist\n\n- [ ] Confirm skill ID matches upstream directory name\n- [ ] Copy description from upstream SKILL.md\n- [ ] Verify `links.github` blob URL resolves\n- [ ] Assign `genericSkillRef` from the registry\n- [ ] Set star level per META.md \u00a72\n\n---\n\n> This issue was auto-created by the Gaia upstream watcher.\n> Umbrella: #1835\n",
+        "evidenceUrl": "https://github.com/garrytan/gbrain/blob/main/skills/ask-user/SKILL.md",
+        "suggestedId": "garrytan/ask-user",
+        "umbrella": 1835
+      },
+      "labels": [
+        "intake",
+        "needs-triage",
+        "upstream:child"
+      ],
+      "title": "[intake] garrytan/ask-user"
+    },
+    "outcome": "closed",
+    "parent": 1835,
+    "pilotDecision": "steward-issue-hygiene-pilot-b-2026-11-23",
+    "preservedParts": 1,
+    "preservedSha256": "14c7e506d87f6920191bef943d2c2486696bc21daf40fb0fa8f5d964477ecda9",
+    "reason": "The exact suggested-id registry record links to the same repo and file as the evidence URL (git ref may differ), so the candidate is already curated.",
+    "recordedAt": "2026-12-14T07:52:32Z",
+    "ruleId": "A1-child-curated",
+    "runId": "pilot-b-2026-11-23",
+    "schemaVersion": "steward-issue-closure-receipt-v1",
+    "stateReason": "completed",
+    "stewardOwner": "mbtiongson1",
+    "worker": "openai/gpt-6.3-astra:high"
+  },
+  "schemaVersion": "steward-pilot-closed-v1"
+}
