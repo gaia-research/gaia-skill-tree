@@ -1,5 +1,5 @@
 {
- "generation": 2541,
+ "generation": 2542,
  "lane": {
   "entries": [
    {
@@ -7395,7 +7395,13 @@
   },
   "schemaVersion": "steward-lane-v1"
  },
- "leases": {},
+ "leases": {
+  "run": {
+   "acquiredAt": "2026-12-14T07:43:01.478213Z",
+   "expiresAt": "2026-12-14T08:13:01.478213Z",
+   "holder": "run-20261214T074301Z-35fda845"
+  }
+ },
  "runs": {
   "run-20261021T162622Z-2b8067d3": {
    "abandonedAt": "2026-10-21T17:04:53.527758Z",
@@ -201473,10 +201479,67 @@
    "tokensOut": 0,
    "trigger": "manual",
    "unresolvedWork": []
+  },
+  "run-20261214T074301Z-35fda845": {
+   "actions": [],
+   "actor": "cli",
+   "agentAssignments": [],
+   "branches": [],
+   "ciResults": [],
+   "costUsd": 0.0,
+   "decisions": [],
+   "finishedAt": null,
+   "integrationBranch": null,
+   "integrationHead": null,
+   "leases": [
+    {
+     "acquiredAt": "2026-12-14T07:43:01.478213Z",
+     "holder": "run-20261214T074301Z-35fda845",
+     "key": "run"
+    }
+   ],
+   "mode": "observe",
+   "modelIds": [],
+   "mutated": false,
+   "nextAction": "",
+   "options": {
+    "afk": false,
+    "agents": true,
+    "browser": {
+     "headless": true,
+     "interactive": false
+    },
+    "debt": null,
+    "push": false,
+    "routine": null
+   },
+   "phase": "reconcile",
+   "phases": {},
+   "proofArtifacts": [],
+   "pullRequests": [],
+   "receipts": [],
+   "runId": "run-20261214T074301Z-35fda845",
+   "sequence": 77,
+   "sourceHead": null,
+   "startedAt": "2026-12-14T07:43:01.478213Z",
+   "status": "active",
+   "steps": [
+    {
+     "at": "2026-12-14T07:43:01.478213Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:recover"
+    }
+   ],
+   "thinkingEfforts": [],
+   "tokensIn": 0,
+   "tokensOut": 0,
+   "trigger": "manual",
+   "unresolvedWork": []
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-14T07:37:00.438499Z",
+ "updatedAt": "2026-12-14T07:43:02.808598Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
