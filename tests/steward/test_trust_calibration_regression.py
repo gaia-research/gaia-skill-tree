@@ -275,7 +275,7 @@ def test_stamp_finding_does_not_alter_calibration_findings(tmp_path: Path) -> No
     assert calibration.to_dict() == plain[0].to_dict()
 
 
-def test_frozen_skill_keeps_its_rank_but_its_stale_stamp_is_still_measured(tmp_path: Path) -> None:
+def test_frozen_skill_keeps_its_rank_and_stale_stamp_is_excluded(tmp_path: Path) -> None:
     repo = _fixture(
         tmp_path,
         level="5★",
@@ -283,7 +283,7 @@ def test_frozen_skill_keeps_its_rank_but_its_stale_stamp_is_still_measured(tmp_p
         timeline=[{"action": "upstream_deprecated", "timestamp": "2026-01-01T00:00:00Z"}],
     )
 
-    assert [item.kind for item in TrustCalibrationDriftSensor().scan(repo, NOW)] == ["trust_stamp_stale"]
+    assert [item.kind for item in TrustCalibrationDriftSensor().scan(repo, NOW)] == []
 
 
 def test_stamp_findings_resolve_through_the_controller_when_restamped(tmp_path: Path) -> None:
