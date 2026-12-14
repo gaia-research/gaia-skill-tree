@@ -1,0 +1,17 @@
+{
+  "attempt": 1,
+  "closureSha8": "38ff0e0a",
+  "decision": "steward-issue-hygiene-pilot-b-2026-11-23",
+  "host": "localhost",
+  "issue": 1929,
+  "key": "upstream-candidate:garrytan/gbrain:brain-ingest-gate",
+  "recordSha256": "a382c09e6ecfd2f366e98651da75399dd6d0d34166f973926cd1d4d7d9b560fc",
+  "reservedAt": "2026-12-14T07:53:39Z",
+  "runId": "pilot-b-2026-11-23",
+  "schemaVersion": "steward-pilot-reservation-v1",
+  "stateEventsBaseline": {
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "stateReason": "completed"
+}
