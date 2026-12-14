@@ -19,6 +19,7 @@ from gaia_cli.steward.prmaintenance.policy import PrMaintenancePolicy, PrPolicyE
 from gaia_cli.steward.lane import LanePolicy
 from gaia_cli.steward.mirrors import spec_by_id
 from gaia_cli.steward.models import AuthorityClass, Priority, RoutingBudget
+from gaia_cli.steward.weekly_recovery import KIND as WEEKLY_DEBT_KIND, POLICY_PATHS as WEEKLY_POLICY_PATHS, RULE as WEEKLY_RULE
 
 
 POLICY_RELATIVE_PATH = Path("founder/steward/POLICY.yaml")
@@ -678,6 +679,12 @@ class StewardPolicy:
                     f"routing.dispatchRules.{rule_id}.allowedPaths may not reach registry/named/**; "
                     f"canonical records are written only by the {_CALIBRATION_ROUTE_RULE_ID} route"
                 )
+            if (debt_kind == WEEKLY_DEBT_KIND) != (rule_id == WEEKLY_RULE):
+                raise PolicyError("weekly report debt must use its pinned recovery rule")
+            if rule_id == WEEKLY_RULE and (
+                allowed_paths != WEEKLY_POLICY_PATHS or not any(_glob_covers(path, "registry/**") for path in forbidden_paths)
+            ):
+                raise PolicyError("weekly report recovery must be confined to report surfaces and forbid registry writes")
             if set(allowed_paths) & set(forbidden_paths):
                 raise PolicyError(f"routing dispatch rule {rule_id} path scopes overlap")
             dispatch_rules[rule_id] = DispatchRulePolicy(

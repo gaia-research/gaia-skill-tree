@@ -39,6 +39,7 @@ from gaia_cli.steward.models import (
     stable_json,
 )
 from gaia_cli.steward.policy import DISPATCH_EXEMPT_SUBTREES, WORKFLOW_ROUTE_RULE_ID
+from gaia_cli.steward.weekly_recovery import RULE as WEEKLY_RULE
 
 
 VERDICT_SCHEMA = "steward-verification-verdict-v1"
@@ -127,6 +128,7 @@ class ChangeSet:
     # (``registry/named/**``), or None when it cannot be reconstructed. Only the
     # trust-calibration route may write there; its structural proof reads these.
     named_post_images: tuple[tuple[str, str | None], ...] = ()
+    report_patches: tuple[tuple[str, tuple[Hunk, ...]], ...] = ()
 
     @property
     def paths(self) -> tuple[str, ...]:
@@ -453,6 +455,7 @@ def parse_unified_diff(text: str, *, base: BaseReader | None = None) -> ChangeSe
     workflow_violations: list[str] = []
     workflow_patches: list[tuple[str, tuple[Hunk, ...]]] = []
     named_posts: list[tuple[str, str | None]] = []
+    report_patches: list[tuple[str, tuple[Hunk, ...]]] = []
 
     current: str | None = None
     added = removed = 0
@@ -498,6 +501,10 @@ def parse_unified_diff(text: str, *, base: BaseReader | None = None) -> ChangeSe
                         ),
                     )
                 )
+        if current.startswith(("docs/api/v1/reports/", "docs/reports/")):
+            report_patches.append((current, tuple(
+                (int(h[0]), int(h[1]), tuple((m, t, bool(n)) for m, t, n in h[2])) for h in open_hunks
+            )))
         if deleted_file and _is_guard(current):
             deleted_guards.append(current)
         current, added, removed, deleted_file, created_file = None, 0, 0, False, False
@@ -533,7 +540,8 @@ def parse_unified_diff(text: str, *, base: BaseReader | None = None) -> ChangeSe
                 if open_hunks and open_hunks[-1][2]:
                     open_hunks[-1][2][-1][2] = True
                 continue
-            if open_hunks and _in_scope(current, _WORKFLOW_FILE):
+            if open_hunks and (_in_scope(current, _WORKFLOW_FILE)
+                               or current.startswith(("docs/api/v1/reports/", "docs/reports/"))):
                 open_hunks[-1][2].append([line[:1] if line[:1] in ("+", "-", " ") else " ", line[1:], False])
             if line.startswith("+"):
                 new_remaining -= 1
@@ -647,6 +655,7 @@ def parse_unified_diff(text: str, *, base: BaseReader | None = None) -> ChangeSe
         workflow_edit_violations=tuple(workflow_violations),
         workflow_patches=tuple(sorted(workflow_patches)),
         named_post_images=tuple(sorted(named_posts, key=lambda item: item[0])),
+        report_patches=tuple(report_patches),
     )
 
 
@@ -859,6 +868,7 @@ def evaluate(
     attribution_failed: bool = False,
     calibration_violations: Sequence[str] | None = None,
     history_check: tuple[Sequence[str], Sequence[str]] | None = None,
+    weekly_recovery_violations: Sequence[str] | None = None,
 ) -> VerificationVerdict:
     """Answer every verification question machinery can answer, then stop.
 
@@ -904,8 +914,14 @@ def evaluate(
             if calibration_violations is not None
             else ["no calibration proof was computed, so the edit cannot be accepted"]
         )
+    weekly = ()
+    if packet.rule == WEEKLY_RULE:
+        weekly = (tuple(weekly_recovery_violations) if weekly_recovery_violations is not None
+                  else ("no weekly recovery proof was computed",))
+    reasons.extend(weekly)
     scope_valid = (
-        not outside
+        not weekly
+        and not outside
         and not forbidden
         and not stamped
         and not change_set.workflow_edit_violations
