@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T14:38:15Z",
+  "generatedAt": "2026-12-15T23:34:51Z",
   "skills": [
     {
       "id": "k-dense-ai/torch-geometric",
@@ -284,110 +284,6 @@
       "ascendedAt": "2026-11-17T17:12:48Z",
       "_links": {
         "self": "/api/v1/skills/t3dotgg/tstack.json"
-      },
-      "previousLevel": "2★"
-    },
-    {
-      "id": "leonxlnx/cook",
-      "name": "cook",
-      "level": "4★",
-      "contributor": "leonxlnx",
-      "trustMagnitude": 142.65,
-      "overallTrustGrade": "A",
-      "ascendedAt": "2026-11-14T02:31:45Z",
-      "_links": {
-        "self": "/api/v1/skills/leonxlnx/cook.json"
-      },
-      "previousLevel": "2★"
-    },
-    {
-      "id": "theqtcompanyrnd/qt-qml-review",
-      "name": "qt-qml-review",
-      "level": "3★",
-      "contributor": "theqtcompanyrnd",
-      "trustMagnitude": 59.74,
-      "overallTrustGrade": "B",
-      "ascendedAt": "2026-11-11T02:55:58Z",
-      "_links": {
-        "self": "/api/v1/skills/theqtcompanyrnd/qt-qml-review.json"
-      },
-      "previousLevel": "2★"
-    },
-    {
-      "id": "obra/test-driven-development",
-      "name": "test-driven-development",
-      "level": "3★",
-      "contributor": "obra",
-      "trustMagnitude": 58.9,
-      "overallTrustGrade": "B",
-      "ascendedAt": "2026-11-08T08:26:54Z",
-      "_links": {
-        "self": "/api/v1/skills/obra/test-driven-development.json"
-      },
-      "previousLevel": "2★"
-    },
-    {
-      "id": "garrytan/postgres-adopt",
-      "name": "postgres-adopt",
-      "level": "3★",
-      "contributor": "garrytan",
-      "trustMagnitude": 54.9,
-      "overallTrustGrade": "B",
-      "ascendedAt": "2026-11-08T08:26:48Z",
-      "_links": {
-        "self": "/api/v1/skills/garrytan/postgres-adopt.json"
-      },
-      "previousLevel": "2★"
-    },
-    {
-      "id": "garrytan/db-repair",
-      "name": "db-repair",
-      "level": "3★",
-      "contributor": "garrytan",
-      "trustMagnitude": 54.9,
-      "overallTrustGrade": "B",
-      "ascendedAt": "2026-11-08T08:26:24Z",
-      "_links": {
-        "self": "/api/v1/skills/garrytan/db-repair.json"
-      },
-      "previousLevel": "2★"
-    },
-    {
-      "id": "emilkowalski/write-swift",
-      "name": "write-swift",
-      "level": "4★",
-      "contributor": "emilkowalski",
-      "trustMagnitude": 129.67,
-      "overallTrustGrade": "A",
-      "ascendedAt": "2026-11-08T08:22:32Z",
-      "_links": {
-        "self": "/api/v1/skills/emilkowalski/write-swift.json"
-      },
-      "previousLevel": "2★"
-    },
-    {
-      "id": "emilkowalski/review-animations",
-      "name": "review-animations",
-      "level": "4★",
-      "contributor": "emilkowalski",
-      "trustMagnitude": 129.67,
-      "overallTrustGrade": "A",
-      "ascendedAt": "2026-11-08T08:20:54Z",
-      "_links": {
-        "self": "/api/v1/skills/emilkowalski/review-animations.json"
-      },
-      "previousLevel": "2★"
-    },
-    {
-      "id": "emilkowalski/prototype",
-      "name": "prototype",
-      "level": "4★",
-      "contributor": "emilkowalski",
-      "trustMagnitude": 129.67,
-      "overallTrustGrade": "A",
-      "ascendedAt": "2026-11-08T08:20:30Z",
-      "_links": {
-        "self": "/api/v1/skills/emilkowalski/prototype.json"
       },
       "previousLevel": "2★"
     }
