@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gaia cloud routines</title>
+<meta name="claude:search" content="A copy-paste catalog of scheduled Claude routines for the six Gaia repositories. Each routine card shows its schedule, repositories, model and full prompt with a Copy button, plus the shared ship doctrine and the cloud environment variables, keys, hosts and setup script. A reference page with a left index and stacked cards; also called scheduled tasks, cron prompts or a routine library.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  /* layout: fixed index rail on the left, one reading column of routine cards on the right */
+  --paper:#f3f5f0; --card:#fbfcf9; --ink:#17231d; --muted:#5a6a61; --line:#d5dcd3;
+  --accent:#1c6b4b; --accent-ink:#ffffff; --hold:#9a5310; --hold-bg:#f6ead9; --ship-bg:#e2f0e7; --code:#eef1ea;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111815; --card:#18211d; --ink:#e6ede8; --muted:#9aaba1; --line:#2c3a33;
+  --accent:#63c79a; --accent-ink:#0c1410; --hold:#e5a868; --hold-bg:#2e2416; --ship-bg:#18301f; --code:#0e1512; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111815; --card:#18211d; --ink:#e6ede8; --muted:#9aaba1; --line:#2c3a33;
+  --accent:#63c79a; --accent-ink:#0c1410; --hold:#e5a868; --hold-bg:#2e2416; --ship-bg:#18301f; --code:#0e1512; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--body)}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:1.45rem;font-weight:650;margin-top:8px}
+h3{font-size:1.2rem;font-weight:650}
+p{margin:0;max-width:68ch}
+code,pre,.mono{font-family:var(--mono);font-size:.84rem}
+code{background:var(--code);padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere}
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;max-width:1220px;margin:0 auto;padding:32px 20px 80px}
+nav{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;font-size:.88rem;display:flex;flex-direction:column;gap:14px}
+nav .grp{display:flex;flex-direction:column;gap:2px}
+nav .lbl{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+nav a{color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:5px;border-left:2px solid transparent}
+nav a:hover,nav a:focus-visible{background:var(--code);border-left-color:var(--accent)}
+main{display:flex;flex-direction:column;gap:44px;min-width:0}
+section{display:flex;flex-direction:column;gap:16px;min-width:0}
+.lede{font-size:1.08rem;color:var(--muted)}
+ol.steps{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:6px;max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:600 .86rem var(--body);cursor:pointer;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px}
+button:hover{border-color:var(--accent)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button.done{border-color:var(--accent);color:var(--accent)}
+button.primary.done{color:var(--accent-ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0;scroll-margin-top:16px}
+.card header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline;justify-content:space-between}
+.num{font-family:var(--mono);color:var(--muted);font-size:.8rem;margin-right:8px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 20px;font-size:.9rem}
+.meta div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.meta .k{font-family:var(--mono);font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.copyline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.copyline button{padding:3px 8px;font-size:.76rem}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-family:var(--mono);font-size:.74rem;border:1px solid var(--line);border-radius:999px;padding:1px 8px;background:var(--paper)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.note{border-radius:8px;padding:10px 12px;font-size:.9rem}
+.note b{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;margin-bottom:2px}
+.ship{background:var(--ship-bg)} .ship b{color:var(--accent)}
+.hold{background:var(--hold-bg)} .hold b{color:var(--hold)}
+.origin{font-size:.88rem;color:var(--muted)}
+pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:340px;overflow:auto;line-height:1.5}
+pre.tall{max-height:none}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.t{white-space:nowrap;font-variant-numeric:tabular-nums}
+.hidden{display:none}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:8px;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .15s}
+#toast.on{opacity:1}
+@media (max-width:860px){.shell{grid-template-columns:minmax(0,1fr);gap:24px;padding:20px 16px 60px}nav{position:static;max-height:none;flex-direction:row;flex-wrap:wrap;gap:6px 18px}nav .routines{display:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav aria-label="On this page"><div class="grp"><span class="lbl">Start</span><a href="#add">Add a routine</a><a href="#doctrine">Ship doctrine</a><a href="#week">The week</a><a href="#environment">Environment</a></div>
+<div class="grp routines"><span class="lbl">Daily</span>
+<a href="#steward-daily">Gaia Steward Daily</a>
+<a href="#pr-shepherd">PR Shepherd</a>
+<a href="#issue-resolver">Issue Resolver</a>
+</div>
+<div class="grp routines"><span class="lbl">Weekly</span>
+<a href="#automation-pickup">Upstream and Evidence Pickup</a>
+<a href="#harness-drift">Harness Drift Re-probe</a>
+<a href="#model-watch">Model and Harness Watch</a>
+<a href="#frontier-scout">Gaia Frontier Scout</a>
+<a href="#eng-health">Engineering Health Rotation</a>
+<a href="#curation-scout">Trending Curation Scout</a>
+<a href="#heaven-push">Skill Heaven Product Push</a>
+<a href="#research-keeper">Research Site Keeper</a>
+<a href="#self-learning">Self-Learning Documentation</a>
+<a href="#release-train">Release Train</a>
+<a href="#security-sweep">Security and Supply Chain Sweep</a>
+<a href="#founder-brief">Founder Weekly Brief</a>
+</div>
+<div class="grp routines"><span class="lbl">Monthly</span>
+<a href="#monthly-closeout">Monthly Closeout</a>
+<a href="#meta-sweep">Meta Sweep and Calibration</a>
+<a href="#ship-audit">Right-to-Ship Audit</a>
+<a href="#lore-continuity">Lore Continuity Check</a>
+</div>
+</nav>
+<main>
+<section><h1>Gaia cloud routines</h1><p class="lede">19 scheduled prompts that maintain the six Gaia repositories and keep them at the frontier while you are busy. Copy each one into the Claude account you choose.</p><p>Rebuilt on 15 December 2026 from the repositories themselves. The old account had one live task, Gaia Steward Daily, and its prompt text was never saved to a repo, so that one is reconstructed from the Steward contract. The rest are new schedules around skills and routines the repos already define.</p></section>
+<section id="add"><h2>Add a routine</h2><ol class="steps"><li>Set up the <a href="#environment">environment</a> once: one environment, all six repositories.</li><li>Choose how far routines may go under <a href="#doctrine">Ship doctrine</a>. Your choice is added to every prompt you copy.</li><li>In Claude Code on the web, open Scheduled tasks and create a new one. Paste the name, the cron line and the prompt.</li><li>Choose a new session for each run, attach the repositories listed on the card, pick the model, and turn on push notifications.</li><li>Start with the three daily routines and the Founder Weekly Brief. Add the rest once those have run clean for a few days.</li></ol><div class="bar"><button class="primary" id="copy-json">Copy all routines as JSON</button><span class="origin">Hand this to a Claude session in the new account and ask it to create the scheduled tasks.</span></div></section>
+<section id="doctrine"><h2>Ship doctrine</h2><p>Every prompt ends with this. It tells the agent that reversible work ships without asking, and names the short list that still waits for you.</p><div class="bar"><div class="seg" role="group" aria-label="Merge authority"><button data-mode="bold" aria-pressed="true">Bold</button><button data-mode="standard" aria-pressed="false">Standard</button></div><span id="mode-say" class="origin"></span></div><pre id="doc-common" class="tall">SHIP DOCTRINE (applies to this whole run)
+
+Nobody is watching this session. Do not ask questions and do not wait for a reply: decide, act, record why.
+
+1. Orient first. In each repo you touch: git fetch origin, start from the fresh default branch, and read CLAUDE.md and AGENTS.md. Their rules outrank this prompt wherever they are stricter about HOW to do something (CLI-only registry mutations, branch names, merge verb, commit trailers, mirrored skills, generated artifacts).
+2. Reversible means ship it. A branch, a commit, a pull request, a comment, a label, an issue, a docs fix, a test, a refactor with tests: all of these can be undone with a revert. Do them without hedging. Never end a run with &quot;I recommend&quot; when you could have opened the PR.
+3. Finish the job. Push the branch, open the PR with a real description, get CI green (read the failure, fix the cause, push again), run an independent reviewer subagent that did not write the change, fix what it finds, and mark the PR ready. A draft with red checks is not a result.
+4. No manufactured work. If the evidence says nothing needs doing, say &quot;no change needed&quot; in two lines and stop. A quiet run is a good run.
+5. No follow-up debt. Work that is a direct consequence of your change belongs in the same PR. File a new issue only for something independent that you found along the way.
+6. Never weaken a test, a guard, a permission or a validator to get green. Never force-push or rewrite history on a branch you did not create in this run. Never put a secret, a token or a model id in a commit, PR or issue.
+
+THE SHORT LIST THAT STILL WAITS FOR THE FOUNDER
+Do all the work up to the gate, leave the PR ready with the evidence in it, then stop at:
+- published trust numbers, star levels, Origin, and L4 topology approval for new skills
+- schema changes and canonical data migrations
+- tags, releases, PyPI or npm publishes, plugin marketplace version bumps
+- anything a visitor sees differently on a public page (layout, styling, new surfaces, positioning copy)
+- repository settings, secrets, branch protection, workflow permissions
+- deleting history, evidence, audit trails or other people&#x27;s branches
+- rulings: RATIFICATION entries, lexicon states, governance and policy files under founder/
+For each one, write ONE decision line: what you need decided, your recommendation, what it unblocks, and the PR link. Put those lines at the top of your final report.</pre><div id="doc-bold-wrap"><pre id="doc-bold" class="tall">MERGE GRANT (from the founder, standing, for scheduled runs)
+You may merge your own pull request into the default branch when ALL of these hold:
+- nothing in it is on the short list above
+- every required check is green at the exact head commit you merge
+- an independent reviewer subagent that did not write it has passed it, and its verdict is in the PR
+- you use the repo&#x27;s own merge verb (merge commit in gaia-skill-tree, gaia-research, gaia-security, gaia-lore and agent-playbook; squash in gaia-skill-heaven) and delete the branch
+- the PR body says &quot;Merged unattended under the scheduled-routine merge grant&quot; and names the revert command
+If a repo ruleset refuses the merge, do not work around it: leave the PR ready and report it. If you merge something that turns main red, revert it in the same run before doing anything else.</pre></div><div id="doc-standard-wrap" class="hidden"><pre id="doc-standard" class="tall">MERGE RULE
+Merge into dev/* integration branches yourself. Merge into a default branch only where the repo&#x27;s own machine policy already allows it (for example gaia-skill-tree&#x27;s .github/merge-authorization.json and the Steward PR-maintenance route). Everything else: leave the PR ready, green and reviewed, and list it under &quot;Ready for your merge&quot; in the report.</pre></div><pre id="doc-report" class="tall">FINAL REPORT (keep it under 25 lines)
+1. Decisions waiting on the founder (one line each, or &quot;none&quot;)
+2. Shipped: merged PRs, with links
+3. Ready for merge: green, reviewed PRs, with links
+4. Blocked: what, why, and the exact thing that would unblock it
+5. No-change verdicts
+State plainly what you verified and how. Do not claim a check you did not run.</pre><div class="bar"><button id="copy-doctrine">Copy the doctrine alone</button></div><p class="origin">Bold contradicts two standing repo rules: gaia-skill-tree says merges to main are founder-gated, and gaia-research says agents do not merge their own policy PRs. Agents read those files too and may still hold back. To make Bold stick, the lever is in the repos: widen <code>unattendedPaths</code> in gaia-skill-tree's <code>.github/merge-authorization.json</code> (today it allows tests only) and add one line to each CLAUDE.md. The Right-to-Ship Audit routine prepares that change for you each month.</p></section>
+<section id="week"><h2>The week</h2><p>All times are Manila. They avoid the top of the hour and sit after the GitHub Actions jobs they pick up from.</p><div class="tablewrap"><table><thead><tr><th>When</th><th>Routine</th><th>Repositories</th><th>Model</th></tr></thead><tbody>
+<tr><td class="t">Every day, 10:45 Manila</td><td><a href="#steward-daily">Gaia Steward Daily</a></td><td>skill-tree</td><td class="mono">sonnet-5-5</td></tr>
+<tr><td class="t">Every day, 17:20 Manila</td><td><a href="#pr-shepherd">PR Shepherd</a></td><td>all six</td><td class="mono">sonnet-5-5</td></tr>
+<tr><td class="t">Weekdays, 13:35 Manila</td><td><a href="#issue-resolver">Issue Resolver</a></td><td>skill-tree, skill-heaven, research</td><td class="mono">fable-5-2</td></tr>
+<tr><td class="t">Mondays, 17:50 Manila</td><td><a href="#automation-pickup">Upstream and Evidence Pickup</a></td><td>skill-tree</td><td class="mono">sonnet-5-5</td></tr>
+<tr><td class="t">Mondays, 16:40 Manila</td><td><a href="#harness-drift">Harness Drift Re-probe</a></td><td>skill-heaven, research, skill-tree</td><td class="mono">fable-5-2</td></tr>
+<tr><td class="t">Tuesdays, 11:25 Manila</td><td><a href="#model-watch">Model and Harness Watch</a></td><td>agent-playbook, research, skill-heaven</td><td class="mono">fable-5-2</td></tr>
+<tr><td class="t">Wednesdays, 11:15 Manila</td><td><a href="#frontier-scout">Gaia Frontier Scout</a></td><td>skill-tree</td><td class="mono">fable-5-2</td></tr>
+<tr><td class="t">Wednesdays, 15:45 Manila</td><td><a href="#eng-health">Engineering Health Rotation</a></td><td>skill-tree, skill-heaven, research</td><td class="mono">fable-5-2</td></tr>
+<tr><td class="t">Thursdays, 11:10 Manila</td><td><a href="#curation-scout">Trending Curation Scout</a></td><td>skill-tree</td><td class="mono">sonnet-5-5</td></tr>
+<tr><td class="t">Thursdays, 15:35 Manila</td><td><a href="#heaven-push">Skill Heaven Product Push</a></td><td>skill-heaven, research</td><td class="mono">fable-5-2</td></tr>
+<tr><td class="t">Tuesdays, 15:40 Manila</td><td><a href="#research-keeper">Research Site Keeper</a></td><td>research, skill-tree</td><td class="mono">sonnet-5-5</td></tr>
+<tr><td class="t">Fridays, 14:30 Manila</td><td><a href="#self-learning">Self-Learning Documentation</a></td><td>all six</td><td class="mono">fable-5-2</td></tr>
+<tr><td class="t">Fridays, 15:20 Manila</td><td><a href="#release-train">Release Train</a></td><td>skill-tree, skill-heaven</td><td class="mono">sonnet-5-5</td></tr>
+<tr><td class="t">Saturdays, 10:20 Manila</td><td><a href="#security-sweep">Security and Supply Chain Sweep</a></td><td>security, skill-tree, skill-heaven, research</td><td class="mono">sonnet-5-5</td></tr>
+<tr><td class="t">Sundays, 18:30 Manila</td><td><a href="#founder-brief">Founder Weekly Brief</a></td><td>all six</td><td class="mono">fable-5-2</td></tr>
+<tr><td class="t">2nd of each month, 11:15 Manila</td><td><a href="#monthly-closeout">Monthly Closeout</a></td><td>skill-tree</td><td class="mono">fable-5-2</td></tr>
+<tr><td class="t">16th of each month, 11:15 Manila</td><td><a href="#meta-sweep">Meta Sweep and Calibration</a></td><td>skill-tree</td><td class="mono">fable-5-2</td></tr>
+<tr><td class="t">9th of each month, 11:25 Manila</td><td><a href="#ship-audit">Right-to-Ship Audit</a></td><td>all six</td><td class="mono">fable-5-2</td></tr>
+<tr><td class="t">1st and 15th of each month, 14:10 Manila</td><td><a href="#lore-continuity">Lore Continuity Check</a></td><td>lore, research</td><td class="mono">fable-5-2</td></tr>
+</tbody></table></div></section>
+<section id="routines"><h2>Routines</h2><div class="bar"><div class="seg" role="group" aria-label="Show cadence"><button data-filter="all" aria-pressed="true">All</button><button data-filter="daily" aria-pressed="false">Daily</button><button data-filter="weekly" aria-pressed="false">Weekly</button><button data-filter="monthly" aria-pressed="false">Monthly</button></div></div>
+<article class="card routine" id="steward-daily" data-cadence="daily"><header><h3><span class="num">01</span>Gaia Steward Daily</h3><button class="primary" data-prompt="steward-daily">Copy prompt</button></header><div class="meta"><div><span class="k">Name</span><span class="copyline">Gaia Steward Daily <button data-copy="Gaia Steward Daily">Copy</button></span></div><div><span class="k">Schedule</span><span>Every day, 10:45 Manila</span><span class="copyline"><code>CRON_TZ=Asia/Manila 45 10 * * *</code> <button data-copy="CRON_TZ=Asia/Manila 45 10 * * *">Copy</button></span></div><div><span class="k">Model</span><span class="copyline"><code>claude-sonnet-5-5</code> <button data-copy="claude-sonnet-5-5">Copy</button></span></div><div><span class="k">Repositories</span><span class="chips"><span class="chip">gaia-skill-tree</span></span></div></div><div class="two"><div class="note ship"><b>Ships on its own</b>Class A repairs and verified Class B builds, landed on the Steward integration branch.</div><div class="note hold"><b>Waits for you</b>Class C decisions go to the founder desk.</div></div><p class="origin">Recreates the lost task of the same name (same schedule and model). Its prompt text was never in the repo, so this one is rebuilt from founder/STEWARD.md and the gaia-steward-full skill.</p><pre id="p-steward-daily" tabindex="0">You are running the daily Gaia Steward pass on gaia-research/gaia-skill-tree. Steward maintains the tree: it observes with its registered sensors, repairs what policy lets it repair, and queues the rest.
+
+Read first: founder/STEWARD.md, founder/steward/README.md, founder/steward/POLICY.yaml, founder/steward/CLOUD_DAILY_BRIEF.md, and the gaia-steward-full skill. Do not hardcode sensor or routine counts; report what the scan says today.
+
+Setup:
+  pip install -e &quot;.[dev]&quot;
+  export GAIA_OPERATOR_OVERRIDE=1
+  gaia dev docs        (regenerates the gitignored index that authorization reads)
+  gaia whoami          (must not say denied)
+
+Run /gaia-steward-full for a scheduled run:
+1. Observe: gaia steward full run --trigger scheduled --json (add the ledger and browser flags the skill specifies for a cloud run). If any sensor reports coverage unknown, say which and stop repairing: Steward is blind, not idle.
+2. Class A: land every authorized repair on the integration branch named by GAIA_STEWARD_INTEGRATION_BRANCH (default dev/steward-integration; recreate it from main if a merge deleted it).
+3. Class B: take dispatches with gaia steward lane next --prompt, up to the lane bounds. Give each to a builder subagent. Verify each with a DIFFERENT subagent using gaia steward verify, and record the verdict with gaia steward lane record. A builder never verifies its own work. &quot;The finding was not real&quot; is a successful dispatch.
+4. Routine 19: run the gaia-steward-pr-maintenance skill for registered producer PRs.
+5. Class C: run gaia steward founder and copy its queue into your report. Do not retry escalated debt with a bigger model.
+
+Evidence custody: follow the status line at the top of founder/steward/CLOUD_DAILY_BRIEF.md. If it still says NOT INSTALLED, use the local ledger and say in the report that custody was local-only. If the repo now says it is installed, export GAIA_STEWARD_EVIDENCE=git and follow that brief exactly, including &quot;BLOCKED: provenance unavailable&quot; as a final outcome.
+
+When the integration branch has verified work that main lacks, open or update one PR from it to main and get it green.</pre></article>
+<article class="card routine" id="pr-shepherd" data-cadence="daily"><header><h3><span class="num">02</span>PR Shepherd</h3><button class="primary" data-prompt="pr-shepherd">Copy prompt</button></header><div class="meta"><div><span class="k">Name</span><span class="copyline">PR Shepherd <button data-copy="PR Shepherd">Copy</button></span></div><div><span class="k">Schedule</span><span>Every day, 17:20 Manila (after the GitHub Actions crons finish)</span><span class="copyline"><code>CRON_TZ=Asia/Manila 20 17 * * *</code> <button data-copy="CRON_TZ=Asia/Manila 20 17 * * *">Copy</button></span></div><div><span class="k">Model</span><span class="copyline"><code>claude-sonnet-5-5</code> <button data-copy="claude-sonnet-5-5">Copy</button></span></div><div><span class="k">Repositories</span><span class="chips"><span class="chip">gaia-skill-tree</span><span class="chip">gaia-research</span><span class="chip">gaia-skill-heaven</span><span class="chip">gaia-security</span><span class="chip">gaia-lore</span><span class="chip">agent-playbook</span></span></div></div><div class="two"><div class="note ship"><b>Ships on its own</b>Red PRs made green, conflicts resolved, stale automation PRs landed or closed with proof.</div><div class="note hold"><b>Waits for you</b>Frontend PRs and anything on the short list stay ready, never merged.</div></div><p class="origin">New. Nothing in the old setup owned open PRs across all six repos; the weekly report went missing twice (W46, W49) because a producer PR sat unattended.</p><pre id="p-pr-shepherd" tabindex="0">You are the PR shepherd for all six Gaia repos: gaia-skill-tree, gaia-research, gaia-skill-heaven, gaia-security, gaia-lore, agent-playbook. Goal: no pull request sits unattended, and every one moves one real step closer to merged or closed today.
+
+For each repo, list open PRs (gh api repos/OWNER/REPO/pulls?state=open&amp;per_page=100) and sort each into one bucket:
+
+A. Red CI: read the failing job log, fix the cause on the PR branch, push. If the failure is a flaky or rolling-window false positive, fix the check, not the PR. Up to three fix rounds per PR, then report it as blocked with the log excerpt.
+B. Behind or conflicted: merge the base branch into it (never rebase or force-push someone else&#x27;s branch) and resolve conflicts hunk by hunk.
+C. Green and unreviewed: run an independent review subagent on the full diff against the repo&#x27;s CLAUDE.md. Post the findings as one PR comment. Fix blockers yourself if the branch is an agent branch.
+D. Green, reviewed, mergeable: merge it if the merge rule below allows; otherwise mark it ready and list it.
+E. Dead: superseded by a merged PR or an already-fixed issue. Comment the proof (the merged PR or commit), then close. Age alone is never a reason.
+
+Automation PRs to recognise:
+- gaia-research chore/registry-resync (daily craft resync): check the data diff for sane counts and no mass deletions, comment what changed, then treat as bucket D.
+- gaia-skill-tree docs/content-engine-YYYY-WW (weekly report) and Steward PRs: use the gaia-steward-pr-maintenance skill; it has its own merge authority and caps.
+- gaia-skill-heaven: draft PRs stay draft unless you authored them in a scheduled run.
+
+Also check: did this week&#x27;s weekly report PR exist by Tuesday? If not, say so first in the report.
+
+Check the merge verb per repo before merging: gh api repos/OWNER/REPO --jq &#x27;{squash:.allow_squash_merge,merge:.allow_merge_commit}&#x27;. gaia-skill-heaven squashes; the others use merge commits. A ruleset can be stricter than that output.</pre></article>
+<article class="card routine" id="issue-resolver" data-cadence="daily"><header><h3><span class="num">03</span>Issue Resolver</h3><button class="primary" data-prompt="issue-resolver">Copy prompt</button></header><div class="meta"><div><span class="k">Name</span><span class="copyline">Issue Resolver <button data-copy="Issue Resolver">Copy</button></span></div><div><span class="k">Schedule</span><span>Weekdays, 13:35 Manila</span><span class="copyline"><code>CRON_TZ=Asia/Manila 35 13 * * 1-5</code> <button data-copy="CRON_TZ=Asia/Manila 35 13 * * 1-5">Copy</button></span></div><div><span class="k">Model</span><span class="copyline"><code>claude-fable-5-2</code> <button data-copy="claude-fable-5-2">Copy</button></span></div><div><span class="k">Repositories</span><span class="chips"><span class="chip">gaia-skill-tree</span><span class="chip">gaia-skill-heaven</span><span class="chip">gaia-research</span></span></div></div><div class="two"><div class="note ship"><b>Ships on its own</b>One issue per repo per run, taken to a green, reviewed PR.</div><div class="note hold"><b>Waits for you</b>Issues that need a ruling are labelled and listed, not guessed at.</div></div><p class="origin">New schedule around the existing gaia-issue-resolver and gaia-triage skills, which until now only ran when invoked by hand.</p><pre id="p-issue-resolver" tabindex="0">You close issues. Each run, take ONE issue to a finished pull request in each of: gaia-research/gaia-skill-tree, gaia-research/gaia-skill-heaven, gaia-research/gaia-research.
+
+Per repo:
+1. If the backlog has untriaged issues, run the gaia-triage skill first (prioritise, size, dedupe). Use only labels that already exist.
+2. Pick the highest-value issue that is small enough to finish today and does not need a founder ruling. Prefer in this order: bugs with a repro, CLI gaps and misleading errors, tech-debt filed by earlier agents, failing or missing tests, docs that contradict the code. Skip anything already linked to an open PR.
+3. Run the gaia-issue-resolver skill on it end to end: plan, implement, adversarial review, CI green. Put kill criteria on the issue before you start and tick them in the PR.
+4. The PR closes the issue (&quot;Closes #N&quot;) and leaves no follow-up issue for its own remainder.
+
+Rules that matter here:
+- gaia-skill-tree: registry changes go through gaia dev verbs only, on a review/meta/ branch, with gaia dev docs run and the deterministic Class S artifact set committed. Run python scripts/build_docs.py --check before pushing. Set GAIA_OPERATOR_OVERRIDE=1 and run gaia dev docs once so authorization can read its index.
+- gaia-research: commits carry no AI co-author or session trailer.
+- gaia-skill-heaven: branch feat/&lt;workstream&gt;-&lt;slug&gt;; no runtime dependencies; squash merge.
+- A frontend-visible fix is built and screenshotted (desktop and phone width) but never merged by you.
+
+If an issue turns out to need a decision, write the decision line, label it with the repo&#x27;s existing founder-decision label if one exists, and pick the next issue instead of stopping.</pre></article>
+<article class="card routine" id="automation-pickup" data-cadence="weekly"><header><h3><span class="num">04</span>Upstream and Evidence Pickup</h3><button class="primary" data-prompt="automation-pickup">Copy prompt</button></header><div class="meta"><div><span class="k">Name</span><span class="copyline">Upstream and Evidence Pickup <button data-copy="Upstream and Evidence Pickup">Copy</button></span></div><div><span class="k">Schedule</span><span>Mondays, 17:50 Manila (after the Monday workflows)</span><span class="copyline"><code>CRON_TZ=Asia/Manila 50 17 * * 1</code> <button data-copy="CRON_TZ=Asia/Manila 50 17 * * 1">Copy</button></span></div><div><span class="k">Model</span><span class="copyline"><code>claude-sonnet-5-5</code> <button data-copy="claude-sonnet-5-5">Copy</button></span></div><div><span class="k">Repositories</span><span class="chips"><span class="chip">gaia-skill-tree</span></span></div></div><div class="two"><div class="note ship"><b>Ships on its own</b>Approved upstream syncs, Arbor baseline refreshes and dead-link repairs as review/meta PRs.</div><div class="note hold"><b>Waits for you</b>Unapproved upstream candidates get a recommendation, not a sync.</div></div><p class="origin">New. Six scheduled GitHub workflows open issues or fail on drift and then wait for a person. This is the person.</p><pre id="p-automation-pickup" tabindex="0">Several GitHub workflows in gaia-research/gaia-skill-tree run on a timer and then leave work for a human. You are that pickup. Read docs/agents/upstream-watcher.md and docs/agents/curation-guidelines.md first. Set GAIA_OPERATOR_OVERRIDE=1 and run gaia dev docs once.
+
+1. upstream-watcher (daily 06:00 UTC). List open issues labelled upstream:release, upstream:child, upstream:bootstrap, upstream:needs-info.
+   - Labelled upstream:approved: do the sync with gaia dev sync-upstream (or gaia dev freeze if the issue says so) on a review/meta/upstream-&lt;date&gt; branch, run gaia dev docs, commit the deterministic artifact set, open the PR, link the issues.
+   - Not yet approved: read the upstream diff, then comment one recommendation per issue (approve, reject or needs-info) with the evidence. Batch related children. Do not apply the approved label yourself.
+   - upstream:needs-info: find the missing fact (moved path, renamed repo, new blob URL) and post it.
+2. verify-evidence (Mondays 06:00 UTC). If it opened an issue labelled evidence, re-check each dead link once. Where the source moved, fix the link with gaia dev evidence / rm-evidence. Where it is truly gone, propose the removal with the Trust Magnitude effect from gaia appraise &lt;skill&gt; or the gaia-tm-inspect skill. Never invent a replacement source.
+3. arbor-upstream-check (Mondays 04:17 UTC). If the last run failed on drift, run gaia dev arbor upstream-check --record then gaia dev docs on a review/meta/ branch and open the PR.
+4. weekly-content-engine (Mondays 08:00 UTC). Confirm this week&#x27;s report exists as a PR or a published page. If it is missing, find out why from the run log and fix the cause.
+5. jev-advisory and source-curation-dry-run: read the latest summary; act only on a concrete finding.
+6. stale-bot: check that nothing labelled needs-review was closed.
+
+Never touch frozen skills. Never set Origin by hand: it is derived. Star level changes are proposals in the PR body, not edits.</pre></article>
+<article class="card routine" id="harness-drift" data-cadence="weekly"><header><h3><span class="num">05</span>Harness Drift Re-probe</h3><button class="primary" data-prompt="harness-drift">Copy prompt</button></header><div class="meta"><div><span class="k">Name</span><span class="copyline">Harness Drift Re-probe <button data-copy="Harness Drift Re-probe">Copy</button></span></div><div><span class="k">Schedule</span><span>Mondays, 16:40 Manila (after harness-compat and retrieval-freshness)</span><span class="copyline"><code>CRON_TZ=Asia/Manila 40 16 * * 1</code> <button data-copy="CRON_TZ=Asia/Manila 40 16 * * 1">Copy</button></span></div><div><span class="k">Model</span><span class="copyline"><code>claude-fable-5-2</code> <button data-copy="claude-fable-5-2">Copy</button></span></div><div><span class="k">Repositories</span><span class="chips"><span class="chip">gaia-skill-heaven</span><span class="chip">gaia-research</span><span class="chip">gaia-skill-tree</span></span></div></div><div class="two"><div class="note ship"><b>Ships on its own</b>Pin bumps with a fresh receipt, a rebuilt skill index, updated capability-matrix rows.</div><div class="note hold"><b>Waits for you</b>A negative probe result is recorded as a finding and ships as such; it is never papered over.</div></div><p class="origin">New. The repo says &quot;re-verify on every Claude Code upgrade&quot; and &quot;moving the pin is a re-probe, not an edit&quot;, but nothing scheduled did it.</p><pre id="p-harness-drift" tabindex="0">Skill Heaven rides on harness behaviour that changes without notice. Keep the pins honest. Work in gaia-research/gaia-skill-heaven; record measured facts in gaia-research/gaia-research.
+
+Read first: gaia-skill-heaven CLAUDE.md (M0 discipline, D6, P3), docs/COMPAT-MATRIX.md, packages/core/skills/harness-door-pattern/SKILL.md, docs/evidence/hooks-123/PROBE.md, and gaia-research docs/labs/harness-capability-matrix.md.
+
+1. Read the latest run of .github/workflows/harness-compat.yml. For each harness (Claude Code, pi, codex, grok, agy) compare the pinned job with the &quot;latest&quot; job.
+2. For every harness whose latest version is newer than the pin:
+   - Install that exact version in a temp dir. Never touch a real config home.
+   - Re-run the probe with hard signals, not self-report: node scripts/release-acceptance.mjs, the #123 hooks probe, and for Claude Code the check that CLAUDE_CODE_DISABLE_BUNDLED_SKILLS still suppresses bundled skills.
+   - Pass: bump the workflow pin and RECEIPT in packages/site/src/release.ts together (test/compat-matrix.test.ts enforces they match), add the dated row to docs/COMPAT-MATRIX.md, open the PR.
+   - Fail or changed behaviour: that is a first-class finding. Write it up under docs/evidence/, open an issue with the exact repro, and keep the old pin.
+   - A probe that needs a live authenticated model call you cannot make: do every part that does not, and say exactly which cell is unprobed.
+3. Read the retrieval-freshness tracking issue. If the bundled skill index is stale against the latest gaia-skill-tree release, rebuild plugins/skill-heaven/data/skill-index.json with the repo&#x27;s own script, run npm test and npm run check:mcp, open the PR.
+4. In gaia-research, add or update the version-pinned, dated row in docs/labs/harness-capability-matrix.md for anything you measured. That file records measurements only; it never decides. Commits there carry no AI trailer.
+
+Vendor release notes are a lead, not proof. Only a probe you ran changes a pin.</pre></article>
+<article class="card routine" id="model-watch" data-cadence="weekly"><header><h3><span class="num">06</span>Model and Harness Watch</h3><button class="primary" data-prompt="model-watch">Copy prompt</button></header><div class="meta"><div><span class="k">Name</span><span class="copyline">Model and Harness Watch <button data-copy="Model and Harness Watch">Copy</button></span></div><div><span class="k">Schedule</span><span>Tuesdays, 11:25 Manila</span><span class="copyline"><code>CRON_TZ=Asia/Manila 25 11 * * 2</code> <button data-copy="CRON_TZ=Asia/Manila 25 11 * * 2">Copy</button></span></div><div><span class="k">Model</span><span class="copyline"><code>claude-fable-5-2</code> <button data-copy="claude-fable-5-2">Copy</button></span></div><div><span class="k">Repositories</span><span class="chips"><span class="chip">agent-playbook</span><span class="chip">gaia-research</span><span class="chip">gaia-skill-heaven</span></span></div></div><div class="two"><div class="note ship"><b>Ships on its own</b>A prompting-and-API reference PR for each new model or harness release that matters.</div><div class="note hold"><b>Waits for you</b>Routing changes (who leads, who reviews) are proposed in the handoff, never applied.</div></div><p class="origin">New, self-learning. Schedules the by-hand procedure behind the Fable 5.2, GPT-6.2, Gemini 4 Carbon and Hydrogen references in agent-playbook.</p><pre id="p-model-watch" tabindex="0">Keep Gaia&#x27;s knowledge of models and coding harnesses current. This is a self-learning documentation routine: each week the playbook should know something true that it did not know last week, or say that nothing changed.
+
+Search the web for the last 10 days of releases from: Anthropic (Claude models, Claude Code, Agent SDK, skills and plugin format), OpenAI (models, Codex CLI), Google (Gemini, Antigravity/agy), xAI (Grok CLI), pi, Hermes, plus the Agent Skills / SKILL.md spec, MCP spec changes, and plugin marketplace rules. Read the official docs and changelogs themselves, not summaries.
+
+For each change that affects how Gaia agents are prompted, routed or packaged:
+1. gaia-research/agent-playbook. Follow the existing pattern exactly (see profiles/marco/gemini-4-carbon.md and docs/handoffs/2026-11-24-gemini-4-carbon.md):
+   - add or update profiles/marco/&lt;model&gt;.md: status, route and effort, prompting pattern, API differences, &quot;References checked &lt;date&gt;&quot; with official URLs
+   - add the entry to profiles/marco/models.yaml with runtime_verified: false
+   - write docs/handoffs/&lt;date&gt;-&lt;topic&gt;.md: what changed, what you verified, risks
+   - update the README link list
+   Docs only. Do not change provider config, do not claim live availability, do not edit roster.yaml roles: put a proposed routing change in the handoff as a decision line.
+2. gaia-research/gaia-skill-heaven. If a harness changed how it loads, lists or suppresses skills, open an issue with the source link so the Harness Drift Re-probe routine picks it up. If the plugin or marketplace format changed, open the fix PR.
+3. gaia-research/gaia-research. If a new harness or major version has no row in docs/labs/harness-capability-matrix.md, add it as &quot;unprobed&quot; with the date and source. Never write a measurement you did not make. No AI trailer on commits in this repo.
+
+Label every claim as vendor-documented or runtime-verified. If nothing relevant shipped, report &quot;no change&quot; with the list of sources you checked and stop.</pre></article>
+<article class="card routine" id="frontier-scout" data-cadence="weekly"><header><h3><span class="num">07</span>Gaia Frontier Scout</h3><button class="primary" data-prompt="frontier-scout">Copy prompt</button></header><div class="meta"><div><span class="k">Name</span><span class="copyline">Gaia Frontier Scout <button data-copy="Gaia Frontier Scout">Copy</button></span></div><div><span class="k">Schedule</span><span>Wednesdays, 11:15 Manila</span><span class="copyline"><code>CRON_TZ=Asia/Manila 15 11 * * 3</code> <button data-copy="CRON_TZ=Asia/Manila 15 11 * * 3">Copy</button></span></div><div><span class="k">Model</span><span class="copyline"><code>claude-fable-5-2</code> <button data-copy="claude-fable-5-2">Copy</button></span></div><div><span class="k">Repositories</span><span class="chips"><span class="chip">gaia-skill-tree</span></span></div></div><div class="two"><div class="note ship"><b>Ships on its own</b>Validated challenger-lead packets and discovery candidates, committed with receipts.</div><div class="note hold"><b>Waits for you</b>No lead becomes a public challenge or changes a score without independent verification and a founder gate.</div></div><p class="origin">Schedules the /gaia-frontier skill built under the Frontier ruling of 2026-10-26: Frontier discovers, Meta evaluates, Steward maintains, Governance decides.</p><pre id="p-frontier-scout" tabindex="0">This scheduled prompt is the founder&#x27;s explicit invocation of /gaia-frontier on gaia-research/gaia-skill-tree. Run one bounded outward-looking pass so Gaia sees what the agent ecosystem shipped this week before a competitor does.
+
+Read first: founder/GAIA_FRONTIER_RULING_2026-10-26.md and the gaia-frontier skill. Stay inside the skill&#x27;s run budget (source hosts, pages, leads). Rotate the focus each week; choose the one with the most movement and say which you chose:
+- new skill collections and marketplaces worth curating
+- native platform or CLI capabilities that may beat an existing Gaia named skill
+- skills in the tree whose upstream was overtaken by a better implementation
+- new evidence sources (benchmarks, leaderboards) for skills Gaia already ranks
+
+Do:
+1. Discovery mode: produce source-backed candidates for intake through the existing discovery packet path. A candidate needs an actually fetched SKILL.md; never fabricate one.
+2. Challenger reconnaissance mode: for capabilities with no SKILL.md, write a challenger-lead packet (identity, exact source, observed time, version or SHA, the specific claim, the Gaia skill it may affect, limits, a proposed independent test). Validate each packet with the repo&#x27;s validator and dedupe against existing leads.
+3. Hand the two strongest leads to /gaia-meta-audit for triage and record the disposition.
+4. Commit packets and receipts where the skill says they live, on a dev/frontier-&lt;date&gt; branch, and open the PR.
+
+Similarity, star counts, vendor marketing and your own confidence are leads, not proof. Frontier never edits scores, stars, Origin or the public challenge ledger. End with the three things the founder should know about the ecosystem this week, in plain words.</pre></article>
+<article class="card routine" id="eng-health" data-cadence="weekly"><header><h3><span class="num">08</span>Engineering Health Rotation</h3><button class="primary" data-prompt="eng-health">Copy prompt</button></header><div class="meta"><div><span class="k">Name</span><span class="copyline">Engineering Health Rotation <button data-copy="Engineering Health Rotation">Copy</button></span></div><div><span class="k">Schedule</span><span>Wednesdays, 15:45 Manila</span><span class="copyline"><code>CRON_TZ=Asia/Manila 45 15 * * 3</code> <button data-copy="CRON_TZ=Asia/Manila 45 15 * * 3">Copy</button></span></div><div><span class="k">Model</span><span class="copyline"><code>claude-fable-5-2</code> <button data-copy="claude-fable-5-2">Copy</button></span></div><div><span class="k">Repositories</span><span class="chips"><span class="chip">gaia-skill-tree</span><span class="chip">gaia-skill-heaven</span><span class="chip">gaia-research</span></span></div></div><div class="two"><div class="note ship"><b>Ships on its own</b>One bounded, proven improvement per repo: dead code removed, a flake fixed, a slow or duplicate test replaced, CI churn cut.</div><div class="note hold"><b>Waits for you</b>Nothing, unless the fix would change a public CLI contract or a schema.</div></div><p class="origin">Schedules routines 1 to 8 and 13 of founder/ROUTINES.md, the ones Steward has no sensor for yet.</p><pre id="p-eng-health" tabindex="0">Run one engineering-health routine per repo in gaia-research/gaia-skill-tree, gaia-research/gaia-skill-heaven and gaia-research/gaia-research. The catalog is gaia-skill-tree founder/ROUTINES.md, routines 1 to 8 and 13:
+
+1 Dead-Code Gardener · 2 Architecture and Abstraction Doctor · 3 Error, Diagnostics and Incident Learner · 4 Test Portfolio Gardener · 5 Flake and Isolation Hunter · 6 CLI and Runtime Contract Steward · 7 Mutation, Authorization and Abuse-Boundary Examiner · 8 Schema Evolution Steward (diagnose only) · 13 CI Architecture and Efficiency Steward
+
+How to choose, per repo:
+1. Gather evidence from the last 14 days: failed and re-run CI jobs, PRs that needed several fix-the-CI pushes (use the ci-churn skill), reverts, issues labelled tech-debt or CLI, the slowest tests, modules that changed together in many PRs.
+2. Pick the ONE routine whose trigger the evidence actually fires. If none fires, write &quot;no routine selected&quot; for that repo and move on.
+3. Do the smallest coherent fix, with proof the routine asks for: usage evidence before deleting, repetition evidence for a flake, a measurement for a speed claim, a regression test for an error path.
+
+In gaia-skill-tree prefer graft (graft ask, graft callers, graft map) over grepping to prove a symbol has no caller; run graft build first if graft/ is missing. Run tests surgically; CI runs the full suite.
+
+Prefer deleting over deprecating. Do not build an abstraction for a future that has not arrived. Do not remove a test because it fails: first decide whether the product, the test or the spec is wrong. One PR per repo, each with the standard routine report from ROUTINES.md in its body.</pre></article>
+<article class="card routine" id="curation-scout" data-cadence="weekly"><header><h3><span class="num">09</span>Trending Curation Scout</h3><button class="primary" data-prompt="curation-scout">Copy prompt</button></header><div class="meta"><div><span class="k">Name</span><span class="copyline">Trending Curation Scout <button data-copy="Trending Curation Scout">Copy</button></span></div><div><span class="k">Schedule</span><span>Thursdays, 11:10 Manila</span><span class="copyline"><code>CRON_TZ=Asia/Manila 10 11 * * 4</code> <button data-copy="CRON_TZ=Asia/Manila 10 11 * * 4">Copy</button></span></div><div><span class="k">Model</span><span class="copyline"><code>claude-sonnet-5-5</code> <button data-copy="claude-sonnet-5-5">Copy</button></span></div><div><span class="k">Repositories</span><span class="chips"><span class="chip">gaia-skill-tree</span></span></div></div><div class="two"><div class="note ship"><b>Ships on its own</b>Bot branches curated into the real-skill catalog; a ranked L4 review packet with evidence already scouted.</div><div class="note hold"><b>Waits for you</b>L4 topology approval. The packet is one decision per card, nothing pre-selected.</div></div><p class="origin">Schedules gaia-curate-trending and gaia-bot-curate so the tree keeps growing while the founder is busy.</p><pre id="p-curation-scout" tabindex="0">Grow the Gaia Skill Tree&#x27;s intake without waiting for the founder to go looking. Work in gaia-research/gaia-skill-tree. Read docs/agents/curation-principles.md, docs/agents/curation-guidelines.md and docs/agents/curation-authority-map.md first. Run python scripts/environment/doctor.py; if it reports stale dependencies run bash scripts/environment/maintenance.sh.
+
+1. Bot branches: run the gaia-bot-curate skill on any bot/* crawler branches. Catalog entries land on a review/meta/&lt;slug&gt; branch; processed bot branches are cleaned up the way the skill says. Never merge a bot branch itself.
+2. Trending discovery: run the gaia-curate-trending skill against the configured source manifest. It is discovery-only. Defer anything ambiguous.
+3. For the top five candidates by fit and momentum, run /ev-scout so each arrives with evidence already found: real blob URLs (blob/branch/subpath, never tree/ or a bare repo root), stars checked live, any benchmark or peer-review source. Run gaia dev prefill so each has a principles receipt.
+4. Build the L4 review packet as a claude.ai Artifact page if the Artifact tool is available (otherwise as HTML under founder/reports/&lt;date&gt;-curation-scout/ and say so): one card per proposed generic, showing type, prerequisites, existing named implementations, the current Origin holder, your labelled recommendation and the explicit options. State at the top which gate this is. Never pre-select a choice.
+5. Pending intake in registry-for-review/: classify with gaia-draft-curate and add those to the same packet.
+
+Stop at L4. gaia dev ratify needs a real human approval reference; operator override is not approval. Everything before that line is yours to finish.</pre></article>
+<article class="card routine" id="heaven-push" data-cadence="weekly"><header><h3><span class="num">10</span>Skill Heaven Product Push</h3><button class="primary" data-prompt="heaven-push">Copy prompt</button></header><div class="meta"><div><span class="k">Name</span><span class="copyline">Skill Heaven Product Push <button data-copy="Skill Heaven Product Push">Copy</button></span></div><div><span class="k">Schedule</span><span>Thursdays, 15:35 Manila</span><span class="copyline"><code>CRON_TZ=Asia/Manila 35 15 * * 4</code> <button data-copy="CRON_TZ=Asia/Manila 35 15 * * 4">Copy</button></span></div><div><span class="k">Model</span><span class="copyline"><code>claude-fable-5-2</code> <button data-copy="claude-fable-5-2">Copy</button></span></div><div><span class="k">Repositories</span><span class="chips"><span class="chip">gaia-skill-heaven</span><span class="chip">gaia-research</span></span></div></div><div class="two"><div class="note ship"><b>Ships on its own</b>The next unblocked item of the current campaign, as a tested PR, plus dogfood friction filed as issues.</div><div class="note hold"><b>Waits for you</b>Anything that needs a RATIFICATION entry, a benchmark arm, or a public-site message change.</div></div><p class="origin">New. Keeps the active product line moving between founder sessions, steered by the repo&#x27;s own plan of record.</p><pre id="p-heaven-push" tabindex="0">Move the Skill Heaven product forward by one real step. Work in gaia-research/gaia-skill-heaven. Decisions live in gaia-research/gaia-research founder/RATIFICATION.md: read it, obey it, never edit it.
+
+Read first: CLAUDE.md, docs/STEERING.md, docs/LADDER-FLOW.md, the newest file in docs/plans/, and the open issues and PRs. Work out what the current campaign is and which item is next and unblocked.
+
+1. Build that item on feat/&lt;workstream&gt;-&lt;slug&gt;. Hold the non-negotiables: no runtime dependencies; never mutate shared state outside a disposable temp dir; never import gaia-research code (vendored helpers stay byte-identical, parity test green); two-number doses; no surface claims stamp-gated routing is running; no link to skill-heaven.dev.
+2. npm test and npm run typecheck green. If you changed the MCP: npm run build:mcp and npm run check:mcp.
+3. Dogfood: use the plugin for real while you work (/summon a relevant skill when you actually need one, no quota). Note any friction as you hit it. At the end, dedupe against open issues and file at most one sanitized issue per distinct problem in gaia-research/gaia-skill-heaven: expected versus observed, harness and version, a synthetic repro. No transcripts, tokens, private paths.
+4. Open the PR. Draft PRs you did not author stay draft.
+5. In gaia-research, read RATIFICATION&#x27;s OPEN items. If your work produced evidence that bears on one, write the evidence into the right dated record and put the OPEN item in your decision lines with a recommendation.
+
+Benchmark arms are out of scope for an unattended run: a result nobody could watch is not evidence. Cost figures come only from gaia-research/skill-cost, never from a UI or your own estimate.</pre></article>
+<article class="card routine" id="research-keeper" data-cadence="weekly"><header><h3><span class="num">11</span>Research Site Keeper</h3><button class="primary" data-prompt="research-keeper">Copy prompt</button></header><div class="meta"><div><span class="k">Name</span><span class="copyline">Research Site Keeper <button data-copy="Research Site Keeper">Copy</button></span></div><div><span class="k">Schedule</span><span>Tuesdays, 15:40 Manila</span><span class="copyline"><code>CRON_TZ=Asia/Manila 40 15 * * 2</code> <button data-copy="CRON_TZ=Asia/Manila 40 15 * * 2">Copy</button></span></div><div><span class="k">Model</span><span class="copyline"><code>claude-sonnet-5-5</code> <button data-copy="claude-sonnet-5-5">Copy</button></span></div><div><span class="k">Repositories</span><span class="chips"><span class="chip">gaia-research</span><span class="chip">gaia-skill-tree</span></span></div></div><div class="two"><div class="note ship"><b>Ships on its own</b>Broken pages, dead links, failing gates and stale generated data fixed. On the first Tuesday of the month, a blog post draft.</div><div class="note hold"><b>Waits for you</b>Visual changes and the blog post&#x27;s publication.</div></div><p class="origin">New. gaia-research has CI but no scheduled owner; its capability matrix and craft data go stale quietly.</p><pre id="p-research-keeper" tabindex="0">Keep research.gaiaskilltree.com and its data honest. Work in gaia-research/gaia-research. Hard rule for this repo: commits are authored as the repo-local identity with NO Co-Authored-By or session trailer.
+
+Orient the way CLAUDE.md says: git fetch origin main, fast-forward, and never trust a local main.
+
+1. Gates: npm ci (Node 22), npm test, npx tsx scripts/lexicon/check-lexicon.ts, and the hh-benchmark checks (scripts/hell-heaven-bench/ledger.ts validate, check-claims.ts). Fix what fails. If the lexicon gate flags a word used in another sense, fix it with an except pattern in lexicon.json, not an allow marker. Do not tidy the lexicon.
+2. Site: start the dev server and run the visual audit across the key routes (BASE_URL=... PAGES=/,/blog,... LABEL=weekly node scripts/visual-audit.mjs). Fix cut-off, console errors and HTTP errors that are plain bugs. Anything that changes how a page looks goes in a PR with before and after screenshots and waits.
+3. Craft data: if the chore/registry-resync PR is open, review its diff and say whether it is sane. Never hand-edit data/craft/*.json.
+4. Capability matrix: list rows in docs/labs/harness-capability-matrix.md older than 45 days or behind the pins in gaia-skill-heaven docs/COMPAT-MATRIX.md. Open one issue naming them for the Harness Drift Re-probe routine.
+5. Content: check every claim on the homepage and the newest three blog posts against founder/RATIFICATION.md and the ledger. Fix factual errors and dead links inside existing blocks; flag unratified claims.
+6. First Tuesday of the month only: write one blog post with the gaia-blog-post skill from the strongest thing that shipped across the six repos that month. Real numbers come from artifacts with their measurement stated; nothing illustrative is presented as data. Open it as a draft PR with a thumbnail brief, not generated art.
+
+Changes flow research to marketing-tasks to skill-tree; never commit into gaia-skill-tree from here.</pre></article>
+<article class="card routine" id="self-learning" data-cadence="weekly"><header><h3><span class="num">12</span>Self-Learning Documentation</h3><button class="primary" data-prompt="self-learning">Copy prompt</button></header><div class="meta"><div><span class="k">Name</span><span class="copyline">Self-Learning Documentation <button data-copy="Self-Learning Documentation">Copy</button></span></div><div><span class="k">Schedule</span><span>Fridays, 14:30 Manila</span><span class="copyline"><code>CRON_TZ=Asia/Manila 30 14 * * 5</code> <button data-copy="CRON_TZ=Asia/Manila 30 14 * * 5">Copy</button></span></div><div><span class="k">Model</span><span class="copyline"><code>claude-fable-5-2</code> <button data-copy="claude-fable-5-2">Copy</button></span></div><div><span class="k">Repositories</span><span class="chips"><span class="chip">gaia-skill-tree</span><span class="chip">gaia-research</span><span class="chip">gaia-skill-heaven</span><span class="chip">gaia-security</span><span class="chip">gaia-lore</span><span class="chip">agent-playbook</span></span></div></div><div class="two"><div class="note ship"><b>Ships on its own</b>Agent guidance, skills and docs corrected from what actually happened this week; a memory snapshot.</div><div class="note hold"><b>Waits for you</b>New docs/en markup or pages; policy files; lexicon and ratification.</div></div><p class="origin">Replaces the retired docs/en daily routine and Tuesday editor pass (#2658) with a wider one: the repos learn from their own week.</p><pre id="p-self-learning" tabindex="0">Make every Gaia repo teach its next agent what this week taught the last one. Evidence first, edits second: change a document only because something real happened.
+
+Step 1, collect the week (all six repos). Merged and closed PRs, review comments, reverted commits, CI jobs that failed more than once, issues opened by agents, and handovers added under founder/ or docs/handoffs. Write down each lesson as: what went wrong or was slow, the root cause, and which document should have prevented it.
+
+Step 2, fix the guidance.
+- Agent docs: gaia-skill-tree docs/agents/**, DEV.md, CONTRIBUTING.md; each repo&#x27;s AGENTS.md and README. Correct anything the code no longer does. Remove stale instructions rather than adding caveats on top.
+- Skills: where a skill&#x27;s steps led an agent wrong, fix the skill. In gaia-skill-tree edit .agents/skills/ and mirror to .claude/skills/, then run python scripts/quick_validate_skill.py &lt;path&gt;, python scripts/check_playbook_contract.py, python scripts/validate_skills.py and python scripts/sync_agent_skill_mirror.py --check.
+- CLAUDE.md files: these steer every agent. Propose changes as their own small PR per repo with the incident that justifies each line. Shorter is better; never add a rule without the evidence.
+- gaia-skill-tree docs/en/: check Page Map parity with docs/en/DOCS.md, internal links and anchors, version stamps against pyproject.toml, and retired guidance. Fix words inside existing blocks only. No new blocks, classes, CSS, JS or pages.
+- Vocabulary: consult CONTEXT.md and the lexicon to pick the right word. Do not audit or tidy either.
+
+Step 3, remember. In gaia-skill-tree run the memory-snapshot skill with a one-line headline for the week. Update founder/ISSUE_BACKLOG_NEXT.md if it no longer matches the open issues.
+
+Step 4, contradictions. If two source-of-truth documents disagree, do not pick a winner silently: fix it when the code settles it, otherwise write a decision line.
+
+One PR per repo that needs one. A repo with no lesson this week gets no PR.</pre></article>
+<article class="card routine" id="release-train" data-cadence="weekly"><header><h3><span class="num">13</span>Release Train</h3><button class="primary" data-prompt="release-train">Copy prompt</button></header><div class="meta"><div><span class="k">Name</span><span class="copyline">Release Train <button data-copy="Release Train">Copy</button></span></div><div><span class="k">Schedule</span><span>Fridays, 15:20 Manila</span><span class="copyline"><code>CRON_TZ=Asia/Manila 20 15 * * 5</code> <button data-copy="CRON_TZ=Asia/Manila 20 15 * * 5">Copy</button></span></div><div><span class="k">Model</span><span class="copyline"><code>claude-sonnet-5-5</code> <button data-copy="claude-sonnet-5-5">Copy</button></span></div><div><span class="k">Repositories</span><span class="chips"><span class="chip">gaia-skill-tree</span><span class="chip">gaia-skill-heaven</span></span></div></div><div class="two"><div class="note ship"><b>Ships on its own</b>Changelog, version lockstep, a verified canary and a release PR ready to tag.</div><div class="note hold"><b>Waits for you</b>The tag, the PyPI or npm publish, the canary-to-latest promotion, a marketplace version bump.</div></div><p class="origin">Schedules the gaia-release skill. v10.0.1 was left as a canary that never reached PyPI; this stops releases from stalling half-done.</p><pre id="p-release-train" tabindex="0">Get the week&#x27;s merged work to the point where releasing it is one click for the founder. Work in gaia-research/gaia-skill-tree and gaia-research/gaia-skill-heaven.
+
+gaia-skill-tree (use the gaia-release skill):
+1. What merged to main since the last tag? If nothing user-visible, report &quot;nothing to release&quot; and stop for this repo.
+2. python scripts/verify_lockstep.py. If the three manifests disagree, align them with gaia dev release &lt;type&gt; --sync on a branch.
+3. Compile the changelog between tags into CHANGELOG.md, grouped by what a user would notice.
+4. Decide the bump (patch, minor or major) from the changes and say why. Remember the bundled registry snapshot only refreshes on X.Y.0.
+5. Build the wheel in a clean temp dir, install it outside the repo, and run gaia version, gaia whoami, gaia tree and gaia skills search against it. Check for an existing canary or pre-release that was never promoted and say what state it is in.
+6. Open the release PR with the changelog, the bump, the install proof and the exact commands the founder runs to tag and publish.
+
+gaia-skill-heaven:
+1. Same question: what merged since the last plugin version?
+2. npm test, npm run typecheck, npm run check:mcp, node scripts/release-acceptance.mjs.
+3. Check that the marketplace manifest, the plugin manifest and the site&#x27;s RECEIPT agree. Prepare the version bump as a PR.
+
+After any release the founder made since the last run: verify the published package installs from the public index and that the docs and site show the right version. If it does not, that is the first line of your report.
+
+Never tag, publish or promote. Never bake a version stamp into a decorative docs artifact.</pre></article>
+<article class="card routine" id="security-sweep" data-cadence="weekly"><header><h3><span class="num">14</span>Security and Supply Chain Sweep</h3><button class="primary" data-prompt="security-sweep">Copy prompt</button></header><div class="meta"><div><span class="k">Name</span><span class="copyline">Security and Supply Chain Sweep <button data-copy="Security and Supply Chain Sweep">Copy</button></span></div><div><span class="k">Schedule</span><span>Saturdays, 10:20 Manila</span><span class="copyline"><code>CRON_TZ=Asia/Manila 20 10 * * 6</code> <button data-copy="CRON_TZ=Asia/Manila 20 10 * * 6">Copy</button></span></div><div><span class="k">Model</span><span class="copyline"><code>claude-sonnet-5-5</code> <button data-copy="claude-sonnet-5-5">Copy</button></span></div><div><span class="k">Repositories</span><span class="chips"><span class="chip">gaia-security</span><span class="chip">gaia-skill-tree</span><span class="chip">gaia-skill-heaven</span><span class="chip">gaia-research</span></span></div></div><div class="two"><div class="note ship"><b>Ships on its own</b>Dependency and action-pin fixes as PRs in each product repo; scanner pin updates in gaia-security.</div><div class="note hold"><b>Waits for you</b>GitHub security settings, dispositions (human-only), and any finding that looks like a live secret.</div></div><p class="origin">New. gaia-security has no cron of its own: its comprehensive scan is manual-dispatch only.</p><pre id="p-security-sweep" tabindex="0">Run Gaia&#x27;s weekly security pass. gaia-research/gaia-security governs; fixes execute in each product repo. Read gaia-security README.md, SECURITY.md and governance/ first.
+
+Setup: export GAIA_SECURITY_ROOT to the gaia-security checkout path and PYTHONPATH to its src directory. python scripts/install-scanners.py installs the pinned, checksum-verified scanners.
+
+1. Self-check: python3 -m gaia_security selftest, validate-configs, and python3 -m unittest discover -s tests.
+2. Stage A, detect: run the scan for each repo in registry/repositories.json (and the other attached repos as a dry discovery) with JSON output into a 0700 directory. Never upload raw findings anywhere public.
+3. Stage B, validate: for each finding decide real, false positive or already handled. Dedupe against open issues and Dependabot alerts. Check reachability before calling a dependency advisory urgent.
+4. Stage C, repair what is yours to repair, as PRs in the affected repo:
+   - dependency bumps for real advisories: minor and patch freely; a major bump only with the changelog read and tests green (gaia-skill-heaven has no runtime dependencies: keep it so; gaia-research keeps Node 22 and the explicit esbuild pin)
+   - GitHub Actions pinned to a full commit SHA where they float; action versions more than two majors behind
+   - workflow permissions wider than the job needs
+5. Scanner pins: compare gitleaks, osv-scanner, trivy and semgrep pins in scripts/install-scanners.py with their latest releases. Bump with the new SHA-256, run scanner-smoke locally, and on any semgrep change re-verify the internal flag the README names.
+6. Posture: python3 -m gaia_security inspect-posture --github-api. Report drift from governance/GITHUB_SETTINGS_APPROVAL_QUEUE.md as decision lines. Do not change settings.
+
+If something looks like a live credential in history or a public file: do not quote it anywhere. Report only the file path and the kind of secret as the very first line, and say it must be revoked. registry/dispositions.json is human-only; never write an approval into it.</pre></article>
+<article class="card routine" id="founder-brief" data-cadence="weekly"><header><h3><span class="num">15</span>Founder Weekly Brief</h3><button class="primary" data-prompt="founder-brief">Copy prompt</button></header><div class="meta"><div><span class="k">Name</span><span class="copyline">Founder Weekly Brief <button data-copy="Founder Weekly Brief">Copy</button></span></div><div><span class="k">Schedule</span><span>Sundays, 18:30 Manila</span><span class="copyline"><code>CRON_TZ=Asia/Manila 30 18 * * 0</code> <button data-copy="CRON_TZ=Asia/Manila 30 18 * * 0">Copy</button></span></div><div><span class="k">Model</span><span class="copyline"><code>claude-fable-5-2</code> <button data-copy="claude-fable-5-2">Copy</button></span></div><div><span class="k">Repositories</span><span class="chips"><span class="chip">gaia-skill-tree</span><span class="chip">gaia-research</span><span class="chip">gaia-skill-heaven</span><span class="chip">gaia-security</span><span class="chip">gaia-lore</span><span class="chip">agent-playbook</span></span></div></div><div class="two"><div class="note ship"><b>Ships on its own</b>One page: what shipped, what is waiting on you, what is red. Decisions are cards you can answer in a minute each.</div><div class="note hold"><b>Waits for you</b>Nothing. It reads; it does not change the repos beyond recording the brief.</div></div><p class="origin">New, built on the Steward heartbeat prompt and the founder-review-packet ruling of 2026-10-30. The one routine that exists so you can ignore the others.</p><pre id="p-founder-brief" tabindex="0">Write the founder&#x27;s weekly brief for Gaia. The founder is busy and reads this instead of the repos. Aim: ten minutes to read, every decision answerable on the spot.
+
+Collect, across gaia-skill-tree, gaia-research, gaia-skill-heaven, gaia-security, gaia-lore and agent-playbook, for the last 7 days:
+- merged PRs (group by repo, one line each, plain words about what changed for a user or an agent)
+- open PRs that are green and reviewed and only need a merge
+- open PRs that are stuck, and why
+- default-branch CI status and any scheduled workflow whose last run failed
+- in gaia-skill-tree: gaia steward scan, gaia steward lane status, gaia steward founder (setup: pip install -e &quot;.[dev]&quot;, GAIA_OPERATOR_OVERRIDE=1, gaia dev docs)
+- decision lines left by the other scheduled routines in their PRs and issues this week
+- the last published weekly report and release versus what main holds now
+
+Heartbeat rule: report coverage-unknown sensors, escalated debt, and any dispatch in flight for more than two days. If none, say the lane is quiet in one line.
+
+Build the brief as a claude.ai Artifact page if the Artifact tool is available; otherwise write founder/reports/weekly-brief/&lt;date&gt;.html in gaia-skill-tree and say so. Layout:
+1. Top: three sentences on the state of Gaia this week.
+2. Decisions: one card each, deduplicated across routines. Context in two lines, your labelled recommendation, the explicit options, what each choice unblocks, the link. Never pre-select. If the page can save choices, make writes owner-only and keep a &quot;copy as JSON&quot; button.
+3. Ready for your merge: links only.
+4. Shipped.
+5. Red or stuck.
+6. One paragraph: where Gaia stands against the frontier, from this week&#x27;s Frontier Scout and Model Watch output.
+
+Also commit a short text record of the brief to gaia-skill-tree founder/reports/weekly-brief/&lt;date&gt;.md on a dev/ branch with a PR, so the repo stays the record. When the founder has answered earlier cards, record those choices verbatim in that file before anyone acts on them.</pre></article>
+<article class="card routine" id="monthly-closeout" data-cadence="monthly"><header><h3><span class="num">16</span>Monthly Closeout</h3><button class="primary" data-prompt="monthly-closeout">Copy prompt</button></header><div class="meta"><div><span class="k">Name</span><span class="copyline">Monthly Closeout <button data-copy="Monthly Closeout">Copy</button></span></div><div><span class="k">Schedule</span><span>2nd of each month, 11:15 Manila</span><span class="copyline"><code>CRON_TZ=Asia/Manila 15 11 2 * *</code> <button data-copy="CRON_TZ=Asia/Manila 15 11 2 * *">Copy</button></span></div><div><span class="k">Model</span><span class="copyline"><code>claude-fable-5-2</code> <button data-copy="claude-fable-5-2">Copy</button></span></div><div><span class="k">Repositories</span><span class="chips"><span class="chip">gaia-skill-tree</span></span></div></div><div class="two"><div class="note ship"><b>Ships on its own</b>The closeout ledger, checkpoint and journal report for the month just ended, with preview.</div><div class="note hold"><b>Waits for you</b>Publication of the report and any Trust Magnitude or rank change the sweep proposes.</div></div><p class="origin">Schedules the gaia-monthly-closeout skill that produced the November 2026 closeout (EPIC #2527).</p><pre id="p-monthly-closeout" tabindex="0">Close out the calendar month that just ended for gaia-research/gaia-skill-tree. Run the gaia-monthly-closeout skill with that month (YYYY-MM) and mode=publish-draft. Use founder/handovers/2026-11-november-closeout/ as the worked example.
+
+Setup: pip install -e &quot;.[dev,docs]&quot;, GAIA_OPERATOR_OVERRIDE=1, gaia dev docs, python scripts/environment/doctor.py.
+
+The skill owns the procedure. What matters:
+1. Reconcile the whole month into the fail-closed closeout ledger: merged PRs, registry changes, evidence added and removed, star and Trust Magnitude movement, releases, issues opened and closed. A gap in the ledger stops the closeout; it is never papered over.
+2. Run the 13-dimension meta sweep the skill requires and get an independent verification pass from a subagent that did not build the ledger.
+3. Write the resume checkpoint as you go so a crashed run can continue rather than restart.
+4. Produce the journal-formatted report and render it at desktop and phone width. Attach the screenshots to the PR.
+5. Everything lands under founder/reports/&lt;month&gt;-closeout-&lt;YYYY-MM&gt;/ on a dev/closeout-&lt;YYYY-MM&gt; integration branch with one PR to main.
+
+Never hand-edit Trust Magnitude. Never finalize a month that has not ended. If the sweep proposes rank or trust changes, they go in the report as proposals with the evidence, and as decision lines.
+
+If last month&#x27;s closeout is still unfinished, finish that first and say so.</pre></article>
+<article class="card routine" id="meta-sweep" data-cadence="monthly"><header><h3><span class="num">17</span>Meta Sweep and Calibration</h3><button class="primary" data-prompt="meta-sweep">Copy prompt</button></header><div class="meta"><div><span class="k">Name</span><span class="copyline">Meta Sweep and Calibration <button data-copy="Meta Sweep and Calibration">Copy</button></span></div><div><span class="k">Schedule</span><span>16th of each month, 11:15 Manila</span><span class="copyline"><code>CRON_TZ=Asia/Manila 15 11 16 * *</code> <button data-copy="CRON_TZ=Asia/Manila 15 11 16 * *">Copy</button></span></div><div><span class="k">Model</span><span class="copyline"><code>claude-fable-5-2</code> <button data-copy="claude-fable-5-2">Copy</button></span></div><div><span class="k">Repositories</span><span class="chips"><span class="chip">gaia-skill-tree</span></span></div></div><div class="two"><div class="note ship"><b>Ships on its own</b>Evidence refreshed through the pipeline; safe CLI repairs; a calibration packet ready for one-pass approval.</div><div class="note hold"><b>Waits for you</b>Every published number: Trust Magnitude, grades, stars, Origin.</div></div><p class="origin">Schedules gaia-meta-sweep and gaia-meta-audit mid-month, so the closeout on the 2nd is not the first time anyone looks.</p><pre id="p-meta-sweep" tabindex="0">Appraise the whole Gaia tree mid-month and leave the founder a calibration packet they can approve in one sitting. Work in gaia-research/gaia-skill-tree. Read META.md, GOVERNANCE.md, founder/YGGDRASIL_IV_RATIFICATION_2026-10-25.md and docs/agents/curation-authority-map.md first: verify numbers against the Yggdrasil III engine and governance against Yggdrasil IV, and distrust older scripts and comments.
+
+Setup: pip install -e &quot;.[dev]&quot;, GAIA_OPERATOR_OVERRIDE=1, gaia dev docs.
+
+1. /gaia-meta-audit: build the prioritized review queue.
+2. /gaia-meta-sweep in read-only mode: all 13 audit dimensions, recomputed evidence, Trust Magnitude and rank eligibility.
+3. /ev-pipeline for the skills the sweep flags: collection, star verification, benchmark verification, adversarial audit, link validation. Generated lake outputs stay uncommitted.
+4. For the top items, run /gaia-audit as a focused independent check by a subagent that did not run the sweep.
+5. Repairs that are yours: links that moved (gaia dev evidence, gaia dev link), tree/ URLs that should be blob/branch/subpath, installable flags that contradict the evidence, timeline gaps (use the gaia-trace-timeline skill; never hand-edit a timeline array). Each on a review/meta/ branch with gaia dev docs run and the deterministic artifact set committed; python scripts/build_docs.py --check must exit 0.
+6. The calibration packet, as a claude.ai Artifact page if available (else HTML under founder/reports/&lt;date&gt;-meta-sweep/): one card per proposed change, grouped by generic, showing stored level, computed grade, the evidence rows that drive it, the Origin effect, your recommendation and the options. Nothing pre-selected. The exact dev-calibrate command for each approved card goes on the card.
+
+Log every case where tooling carried a pre-Yggdrasil-III assumption or a misleading error as an issue with a repro. Never touch frozen skills. Never set Origin. Propose; do not calibrate.</pre></article>
+<article class="card routine" id="ship-audit" data-cadence="monthly"><header><h3><span class="num">18</span>Right-to-Ship Audit</h3><button class="primary" data-prompt="ship-audit">Copy prompt</button></header><div class="meta"><div><span class="k">Name</span><span class="copyline">Right-to-Ship Audit <button data-copy="Right-to-Ship Audit">Copy</button></span></div><div><span class="k">Schedule</span><span>9th of each month, 11:25 Manila</span><span class="copyline"><code>CRON_TZ=Asia/Manila 25 11 9 * *</code> <button data-copy="CRON_TZ=Asia/Manila 25 11 9 * *">Copy</button></span></div><div><span class="k">Model</span><span class="copyline"><code>claude-fable-5-2</code> <button data-copy="claude-fable-5-2">Copy</button></span></div><div><span class="k">Repositories</span><span class="chips"><span class="chip">gaia-skill-tree</span><span class="chip">gaia-research</span><span class="chip">gaia-skill-heaven</span><span class="chip">gaia-security</span><span class="chip">gaia-lore</span><span class="chip">agent-playbook</span></span></div></div><div class="two"><div class="note ship"><b>Ships on its own</b>Review rules tightened to five; stale approval gates and duplicate checks removed or downgraded, each with its reason.</div><div class="note hold"><b>Waits for you</b>Loosening any non-waivable rail or the merge-authorization policy: proposed with impact and rollback.</div></div><p class="origin">Re-runs the five-rule audit campaign of 2026-12-06 (gaia-skill-tree #2668). This is the routine that keeps the other routines brave: it removes gates that stopped earning their keep.</p><pre id="p-ship-audit" tabindex="0">Audit whether Gaia&#x27;s agents still have the right to ship. Gates accumulate; each one was reasonable once. Your job is to find where agents are stopping for things that could simply be reverted, and fix that, without touching the rails that protect something irreversible.
+
+The five rules (gaia-research content/blog/the-right-to-ship/post.md, and the 2026-12-06 handoffs in each repo):
+1. Name the non-waivable rail first.
+2. Every finding carries severity and evidence.
+3. Fix blockers in bounded rounds (cap of 3) with covering tests.
+4. Waive non-critical findings explicitly in the ledger.
+5. Escalate at the cap and never auto-approve.
+
+For each of the six repos:
+A. Read the last 30 days of scheduled-routine and agent PRs. Find every place an agent stopped, asked, left a draft, or filed a follow-up. For each, decide: was the thing reversible? If yes, which sentence in which file made the agent stop?
+B. Fix the reversible ones: edit the skill, playbook or docs/agents file so the next agent ships. Keep the fix to the sentence that caused the stop.
+C. CLAUDE.md, AGENTS.md, founder/steward/POLICY.yaml, .github/merge-authorization.json and rulesets are the rails themselves. Do not edit them to widen authority. Instead write a proposal: the exact diff, the incidents that justify it, what could go wrong, and the one-command rollback. Strongest single lever to assess every month: which path globs in gaia-skill-tree&#x27;s .github/merge-authorization.json unattendedPaths could safely grow beyond tests, given the last month&#x27;s merge history.
+D. Check the review loop obeys rule 3 and rule 5: no PR with more than three fix rounds that was not escalated, no approval without an independent reviewer.
+E. Check each repo&#x27;s non-waivable rail is written down in one place and matches what CI enforces.
+
+Report the count of unnecessary stops you found and the count you removed. That number should fall every month.</pre></article>
+<article class="card routine" id="lore-continuity" data-cadence="monthly"><header><h3><span class="num">19</span>Lore Continuity Check</h3><button class="primary" data-prompt="lore-continuity">Copy prompt</button></header><div class="meta"><div><span class="k">Name</span><span class="copyline">Lore Continuity Check <button data-copy="Lore Continuity Check">Copy</button></span></div><div><span class="k">Schedule</span><span>1st and 15th of each month, 14:10 Manila</span><span class="copyline"><code>CRON_TZ=Asia/Manila 10 14 1,15 * *</code> <button data-copy="CRON_TZ=Asia/Manila 10 14 1,15 * *">Copy</button></span></div><div><span class="k">Model</span><span class="copyline"><code>claude-fable-5-2</code> <button data-copy="claude-fable-5-2">Copy</button></span></div><div><span class="k">Repositories</span><span class="chips"><span class="chip">gaia-lore</span><span class="chip">gaia-research</span></span></div></div><div class="two"><div class="note ship"><b>Ships on its own</b>A contradictions report and one workshop piece, all marked working.</div><div class="note hold"><b>Waits for you</b>Ratification of any canon, and every release outside the repo.</div></div><p class="origin">New. gaia-lore has no automation at all; its last commit was 2026-11-26.</p><pre id="p-lore-continuity" tabindex="0">Tend the Gaia writers&#x27; room in gaia-research/gaia-lore. It is private fiction for Lucy and Milim. Read README.md, WRITERS-ROOM.md, AGENTS.md, continuity/LEDGER.md and provenance/AUTHORITY-MAP.md before writing a word.
+
+1. Continuity: read everything added or changed since the last run against continuity/LEDGER.md. List each contradiction with both passages quoted and the ledger status of each side (Locked, Working, In-world claim, Open mystery, Rejected, External authority). Fix only what is plainly a slip against a Locked entry; everything else goes in the report for the writers.
+2. Product drift: check how Lucy and Milim are described in gaia-research (PRODUCT.md, DESIGN.md, recent blog posts) and in the Skill Heaven site copy. Note anything public that contradicts the ledger. Do not change the product repos from here.
+3. Workshop: pick one open thread from the saga, mysteries or theories folders that has had no attention longest. Write one piece for it following the lifecycle in WRITERS-ROOM.md: pitch, contradictions check, at least two interpretations. Mark it working. New ideas are always working, never locked.
+4. Spoilers: classify what you wrote by the levels in publication/RELEASE-GATES.md.
+
+One focused issue and one PR, as the repo&#x27;s default says. Nothing is published, posted or syndicated from this repo, and you ratify nothing: ratification is the founder&#x27;s.</pre></article>
+</section>
+<section id="environment"><h2>Environment</h2><p>Create one cloud environment and attach all six repositories: <code>gaia-research/gaia-skill-tree</code>, <code>gaia-research/gaia-research</code>, <code>gaia-research/gaia-skill-heaven</code>, <code>gaia-research/gaia-security</code>, <code>gaia-research/gaia-lore</code>, <code>gaia-research/agent-playbook</code>.</p>
+<h3>Variables</h3><p>Plain settings. None of these is a secret.</p><div class="tablewrap"><table><thead><tr><th>Name</th><th>Value</th><th>Why</th></tr></thead><tbody>
+<tr><td><code>GAIA_OPERATOR_OVERRIDE</code></td><td><code>1</code></td><td>Lets an automation run mutating gaia dev verbs. Without it a fresh checkout is denied. Not a secret.</td></tr>
+<tr><td><code>GAIA_STEWARD_INTEGRATION_BRANCH</code></td><td><code>dev/steward-integration</code></td><td>Where Steward lands Class A and verified Class B work. Must be a dev/* branch, never main.</td></tr>
+<tr><td><code>GAIA_STEWARD_OWNER</code></td><td><code>&lt;your GitHub login&gt;</code></td><td>Named on every Steward closure receipt. Receipts are not written without it.</td></tr>
+<tr><td><code>GAIA_STEWARD_WORKER</code></td><td><code>claude-routine</code></td><td>The worker named on Steward receipts, beside the owner.</td></tr>
+<tr><td><code>GAIA_HQ</code></td><td><code>gaia-research/gaia-skill-tree</code></td><td>Where the wayfinder and triage skills file cross-repo decision tickets.</td></tr>
+<tr><td><code>TYPESAFE_LIVE</code></td><td><code>true</code></td><td>Optional. Turns on live Jev advice; it also needs the key below. Leave unset to keep Jev off.</td></tr>
+<tr><td><code>TYPESAFE_API_KEY</code></td><td><code>set-by-proxy</code></td><td>Placeholder only, so tools that check the key is present will start. The real key is saved as a network secret (below), never here.</td></tr>
+</tbody></table></div><div class="bar"><button id="copy-env">Copy as NAME=value lines</button></div>
+<h3>Keys</h3><p>Save these as network secrets on the environment, so the value is attached to requests for that host and never appears in a prompt, a variable or a log. Every routine runs without them; they only switch on optional help.</p><div class="tablewrap"><table><thead><tr><th>Host</th><th>Key</th><th>Header</th><th>Why</th></tr></thead><tbody>
+<tr><td><code>api.typesafe.ai</code></td><td><code>TYPESAFE_API_KEY</code></td><td><code>Authorization: Bearer</code></td><td>Jev semantic advice in curation, meta sweep and Skill Heaven. Optional: every routine works with Jev off.</td></tr>
+<tr><td><code>api.firecrawl.dev</code></td><td><code>FIRECRAWL_API_KEY</code></td><td><code>Authorization: Bearer</code></td><td>Web fetch fallback for evidence scouting and frontier discovery. Optional.</td></tr>
+<tr><td><code>api.elevenlabs.io</code></td><td><code>ELEVENLABS_API_KEY</code></td><td><code>xi-api-key</code></td><td>Milim voice narration. No routine here needs it; add only if you produce audio in the cloud.</td></tr>
+<tr><td><code>api.replicate.com</code></td><td><code>REPLICATE_API_TOKEN</code></td><td><code>Authorization: Bearer</code></td><td>Image upscale hook in gaia-research. No routine here needs it.</td></tr>
+</tbody></table></div>
+<h3>Network</h3><p>Full access is simplest, because Frontier Scout and Model Watch read the open web. For a restricted network, allow at least these hosts.</p><pre id="hosts">github.com
+api.github.com
+raw.githubusercontent.com
+objects.githubusercontent.com
+pypi.org
+files.pythonhosted.org
+registry.npmjs.org
+huggingface.co
+api.typesafe.ai
+api.firecrawl.dev
+storage.googleapis.com
+osv.dev
+api.osv.dev
+gaiaskilltree.com
+research.gaiaskilltree.com
+gaia-research.github.io</pre><div class="bar"><button data-copyfrom="hosts">Copy hosts</button></div>
+<h3>Setup script</h3><p>Installs the Gaia CLI when a container is built. The install line was run on 15 December 2026 and works; the Node repositories install inside each routine because their runs differ.</p><pre id="setup">#!/bin/bash
+# Runs once when a fresh container is built, from the folder that holds the checkouts.
+if [ -d gaia-skill-tree ]; then
+  (cd gaia-skill-tree &amp;&amp; python3 -m pip install -q -e &quot;.[dev]&quot;)
+fi
+</pre><div class="bar"><button data-copyfrom="setup">Copy script</button></div>
+<h3>Already on GitHub</h3><p>These live in repository settings, so the account move did not touch them. Check them; do not recreate them.</p><div class="tablewrap"><table><thead><tr><th>Repository</th><th>Kind</th><th>Name</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>gaia-skill-tree</td><td>variable</td><td><code>STEWARD_ISSUE_HYGIENE_V2</code></td><td>true turns on the upstream issue-write paths. Unset means off.</td></tr>
+<tr><td>gaia-skill-tree</td><td>variable</td><td><code>STEWARD_INTEGRATION_BRANCH</code></td><td>Defaults to dev/steward-integration.</td></tr>
+<tr><td>gaia-skill-tree</td><td>variable</td><td><code>GAIA_JEV_ENABLED</code></td><td>true enables the weekly Jev advisory. Recorded as a pending founder action.</td></tr>
+<tr><td>gaia-skill-tree</td><td>variable</td><td><code>GAIA_CONTENT_ENGINE_PUBLISH</code></td><td>1 makes the weekly report open a PR instead of only a draft artifact. Default 0.</td></tr>
+<tr><td>gaia-skill-tree</td><td>variable</td><td><code>UPSTREAM_BATCH_STAGING</code></td><td>weekly turns on staged upstream batches.</td></tr>
+<tr><td>gaia-skill-tree</td><td>variable</td><td><code>GAIA_CHALLENGE_WATCH_ENABLED</code></td><td>Off by default.</td></tr>
+<tr><td>gaia-skill-tree</td><td>secret</td><td><code>TYPESAFE_API_KEY</code></td><td>For the jev-advisory workflow.</td></tr>
+<tr><td>gaia-skill-tree</td><td>secret</td><td><code>RELEASE_PAT</code></td><td>Tag pushes in sync-artifacts; falls back to the default token.</td></tr>
+<tr><td>gaia-research</td><td>secret</td><td><code>CRAFT_RESYNC_PR_TOKEN</code></td><td>Optional PAT so CI fires on the daily resync PR.</td></tr>
+</tbody></table></div></section>
+</main></div><div id="toast" role="status" aria-live="polite"></div>
+<script>window.ROUTINES=[{"id": "steward-daily", "name": "Gaia Steward Daily", "cron": "CRON_TZ=Asia/Manila 45 10 * * *", "repos": ["gaia-research/gaia-skill-tree"], "model": "claude-sonnet-5-5"}, {"id": "pr-shepherd", "name": "PR Shepherd", "cron": "CRON_TZ=Asia/Manila 20 17 * * *", "repos": ["gaia-research/gaia-skill-tree", "gaia-research/gaia-research", "gaia-research/gaia-skill-heaven", "gaia-research/gaia-security", "gaia-research/gaia-lore", "gaia-research/agent-playbook"], "model": "claude-sonnet-5-5"}, {"id": "issue-resolver", "name": "Issue Resolver", "cron": "CRON_TZ=Asia/Manila 35 13 * * 1-5", "repos": ["gaia-research/gaia-skill-tree", "gaia-research/gaia-skill-heaven", "gaia-research/gaia-research"], "model": "claude-fable-5-2"}, {"id": "automation-pickup", "name": "Upstream and Evidence Pickup", "cron": "CRON_TZ=Asia/Manila 50 17 * * 1", "repos": ["gaia-research/gaia-skill-tree"], "model": "claude-sonnet-5-5"}, {"id": "harness-drift", "name": "Harness Drift Re-probe", "cron": "CRON_TZ=Asia/Manila 40 16 * * 1", "repos": ["gaia-research/gaia-skill-heaven", "gaia-research/gaia-research", "gaia-research/gaia-skill-tree"], "model": "claude-fable-5-2"}, {"id": "model-watch", "name": "Model and Harness Watch", "cron": "CRON_TZ=Asia/Manila 25 11 * * 2", "repos": ["gaia-research/agent-playbook", "gaia-research/gaia-research", "gaia-research/gaia-skill-heaven"], "model": "claude-fable-5-2"}, {"id": "frontier-scout", "name": "Gaia Frontier Scout", "cron": "CRON_TZ=Asia/Manila 15 11 * * 3", "repos": ["gaia-research/gaia-skill-tree"], "model": "claude-fable-5-2"}, {"id": "eng-health", "name": "Engineering Health Rotation", "cron": "CRON_TZ=Asia/Manila 45 15 * * 3", "repos": ["gaia-research/gaia-skill-tree", "gaia-research/gaia-skill-heaven", "gaia-research/gaia-research"], "model": "claude-fable-5-2"}, {"id": "curation-scout", "name": "Trending Curation Scout", "cron": "CRON_TZ=Asia/Manila 10 11 * * 4", "repos": ["gaia-research/gaia-skill-tree"], "model": "claude-sonnet-5-5"}, {"id": "heaven-push", "name": "Skill Heaven Product Push", "cron": "CRON_TZ=Asia/Manila 35 15 * * 4", "repos": ["gaia-research/gaia-skill-heaven", "gaia-research/gaia-research"], "model": "claude-fable-5-2"}, {"id": "research-keeper", "name": "Research Site Keeper", "cron": "CRON_TZ=Asia/Manila 40 15 * * 2", "repos": ["gaia-research/gaia-research", "gaia-research/gaia-skill-tree"], "model": "claude-sonnet-5-5"}, {"id": "self-learning", "name": "Self-Learning Documentation", "cron": "CRON_TZ=Asia/Manila 30 14 * * 5", "repos": ["gaia-research/gaia-skill-tree", "gaia-research/gaia-research", "gaia-research/gaia-skill-heaven", "gaia-research/gaia-security", "gaia-research/gaia-lore", "gaia-research/agent-playbook"], "model": "claude-fable-5-2"}, {"id": "release-train", "name": "Release Train", "cron": "CRON_TZ=Asia/Manila 20 15 * * 5", "repos": ["gaia-research/gaia-skill-tree", "gaia-research/gaia-skill-heaven"], "model": "claude-sonnet-5-5"}, {"id": "security-sweep", "name": "Security and Supply Chain Sweep", "cron": "CRON_TZ=Asia/Manila 20 10 * * 6", "repos": ["gaia-research/gaia-security", "gaia-research/gaia-skill-tree", "gaia-research/gaia-skill-heaven", "gaia-research/gaia-research"], "model": "claude-sonnet-5-5"}, {"id": "founder-brief", "name": "Founder Weekly Brief", "cron": "CRON_TZ=Asia/Manila 30 18 * * 0", "repos": ["gaia-research/gaia-skill-tree", "gaia-research/gaia-research", "gaia-research/gaia-skill-heaven", "gaia-research/gaia-security", "gaia-research/gaia-lore", "gaia-research/agent-playbook"], "model": "claude-fable-5-2"}, {"id": "monthly-closeout", "name": "Monthly Closeout", "cron": "CRON_TZ=Asia/Manila 15 11 2 * *", "repos": ["gaia-research/gaia-skill-tree"], "model": "claude-fable-5-2"}, {"id": "meta-sweep", "name": "Meta Sweep and Calibration", "cron": "CRON_TZ=Asia/Manila 15 11 16 * *", "repos": ["gaia-research/gaia-skill-tree"], "model": "claude-fable-5-2"}, {"id": "ship-audit", "name": "Right-to-Ship Audit", "cron": "CRON_TZ=Asia/Manila 25 11 9 * *", "repos": ["gaia-research/gaia-skill-tree", "gaia-research/gaia-research", "gaia-research/gaia-skill-heaven", "gaia-research/gaia-security", "gaia-research/gaia-lore", "gaia-research/agent-playbook"], "model": "claude-fable-5-2"}, {"id": "lore-continuity", "name": "Lore Continuity Check", "cron": "CRON_TZ=Asia/Manila 10 14 1,15 * *", "repos": ["gaia-research/gaia-lore", "gaia-research/gaia-research"], "model": "claude-fable-5-2"}];window.ENVVARS=[["GAIA_OPERATOR_OVERRIDE", "1"], ["GAIA_STEWARD_INTEGRATION_BRANCH", "dev/steward-integration"], ["GAIA_STEWARD_OWNER", "<your GitHub login>"], ["GAIA_STEWARD_WORKER", "claude-routine"], ["GAIA_HQ", "gaia-research/gaia-skill-tree"], ["TYPESAFE_LIVE", "true"], ["TYPESAFE_API_KEY", "set-by-proxy"]];
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+let mode='bold';
+try{mode=localStorage.getItem('gaia-routines-mode')||'bold'}catch(e){}
+const text=id=>document.getElementById(id).textContent;
+function doctrine(){return [text('doc-common'),text(mode==='bold'?'doc-bold':'doc-standard'),text('doc-report')].join('\n\n')}
+function full(id){return text('p-'+id)+'\n\n'+doctrine()}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1600)}
+async function copy(str,btn,label){
+  try{await navigator.clipboard.writeText(str)}catch(e){
+    const ta=document.createElement('textarea');ta.value=str;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy')}catch(_){toast('Copy was blocked. Select the text and copy it by hand.');ta.remove();return}
+    ta.remove()}
+  if(btn){const o=btn.textContent;btn.textContent='Copied';btn.classList.add('done');setTimeout(()=>{btn.textContent=o;btn.classList.remove('done')},1400)}
+  toast(label||'Copied')}
+function setMode(m){mode=m;try{localStorage.setItem('gaia-routines-mode',m)}catch(e){}
+  $$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
+  $('#doc-bold-wrap').classList.toggle('hidden',m!=='bold');$('#doc-standard-wrap').classList.toggle('hidden',m!=='standard');
+  $('#mode-say').textContent=m==='bold'?'Bold: routines may merge their own reversible, green, independently reviewed PRs.':'Standard: routines merge into dev/ branches and leave PRs to main ready for you.'}
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.mode)return setMode(b.dataset.mode);
+  if(b.dataset.prompt)return copy(full(b.dataset.prompt),b,'Prompt copied with the ship doctrine');
+  if(b.dataset.copy)return copy(b.dataset.copy,b);
+  if(b.dataset.copyfrom)return copy(text(b.dataset.copyfrom),b);
+  if(b.dataset.filter){$$('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    $$('.routine').forEach(c=>c.classList.toggle('hidden',b.dataset.filter!=='all'&&c.dataset.cadence!==b.dataset.filter));return}
+  if(b.id==='copy-doctrine')return copy(doctrine(),b);
+  if(b.id==='copy-json'){const all=window.ROUTINES.map(r=>({name:r.name,cron_expression:r.cron,repositories:r.repos,model:r.model,new_session_each_run:true,prompt:full(r.id)}));
+    return copy(JSON.stringify(all,null,2),b,'All routines copied as JSON')}
+  if(b.id==='copy-env')return copy(window.ENVVARS.map(v=>v[0]+'='+v[1]).join('\n'),b);
+});
+setMode(mode);
+</script>
+</body>
+</html>
