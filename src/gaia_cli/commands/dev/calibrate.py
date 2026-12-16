@@ -90,6 +90,7 @@ def calibrate_evidence_grades_command(args):
     computing each evidence row's artifact_score and writing the correct grade.
     Auto-derived rows (_autoDerived: True) are skipped.
     """
+    import yaml  # lazy: the `gaia dev` help surface must import without third-party packages
     from gaia_cli.grading import load_per_row_grade_thresholds, derive_row_grade
     from gaia_cli.trustMagnitude import computeRowArtifactScores, computeArtifactScoreOrNone
 
@@ -111,7 +112,7 @@ def calibrate_evidence_grades_command(args):
             try:
                 with open(node_file, "r", encoding="utf-8") as f:
                     skill = json.load(f)
-            except Exception:
+            except (OSError, ValueError):
                 continue
             if skill.get("id") == target_skill:
                 return
@@ -120,7 +121,7 @@ def calibrate_evidence_grades_command(args):
             for md_file in named_dir_check.rglob("*.md"):
                 try:
                     meta_fm, _ = _parse_md(md_file)
-                except Exception:
+                except (OSError, ValueError, yaml.YAMLError):
                     continue
                 if meta_fm.get("id") == target_skill or meta_fm.get("genericSkillRef") == target_skill:
                     return
@@ -159,7 +160,7 @@ def calibrate_evidence_grades_command(args):
                 sid = skill.get("id")
                 if sid:
                     generic_skill_map[sid] = skill
-            except Exception:
+            except (OSError, ValueError, AttributeError):
                 pass
 
     frozen_named_ids: set[str] = set()
@@ -171,7 +172,7 @@ def calibrate_evidence_grades_command(args):
         for md_file in named_dir.rglob("*.md"):
             try:
                 meta_fm, _body = _parse_md(md_file)
-            except Exception:
+            except (OSError, ValueError, yaml.YAMLError):
                 continue
             if isinstance(meta_fm, dict) and meta_fm.get("id"):
                 named_metas.append(meta_fm)

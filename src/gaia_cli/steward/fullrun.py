@@ -175,11 +175,9 @@ CAMPAIGN_DISPATCH_CAPS: dict[str, dict[str, Any]] = {
 STUCKBUILDINGSECONDS = 24 * 3600
 
 RUNLEASE = "run"
-RETAINEDRUNS = 25
-# Of the retained terminal runs, only the newest keep their full phase payloads
-# and desk; the rest keep scalar headlines and list sizes (a real-repo run's
-# phases are ~100 KB, and the ledger is rewritten on every compare-and-swap).
-DETAILEDRUNS = 5
+# No run-retention constants live here: terminal runs are retained in full (founder
+# ruling 2026-11-08; see _compact). The real ledger bound is the byte guard in ledger.py
+# (decision steward-ledger-capacity-64mib-2283); archival is parked in #2287.
 CONTENDEDRETRIES = 80
 STATEDIRECTORY = Path(".gaia/steward/full")
 

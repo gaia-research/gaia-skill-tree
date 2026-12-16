@@ -251,7 +251,7 @@ def detectRepository() -> str:
                 path = url.split("github.com/", 1)[-1]
             path = path.removesuffix(".git")
             return path
-    except Exception:
+    except Exception:  # steward: best-effort: no git remote available, fall back to the canonical repo slug
         pass
     return "gaia-research/gaia-skill-tree"
 

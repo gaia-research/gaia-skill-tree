@@ -15,11 +15,14 @@ from gaia_cli.steward.issuehygiene.closure import ActionRefused, closureAction, 
 from gaia_cli.steward.issuehygiene.executor import (
     PILOT_SPECS,
     authorizePilotAction,
+    enforcePilotReceiptPath,
     gateClosure,
+    loadEffectiveHygienePolicy,
     pilotEvidenceProblems,
     pilotLedger,
     pilotSpecDigest,
     recoverPilotPair,
+    validateDecisionRecordFile,
 )
 from gaia_cli.steward.issuehygiene.reconcile import reconcile
 from gaia_cli.steward.issuehygiene.registryindex import buildRegistryIndex
@@ -38,6 +41,8 @@ RECEIPT = ".gaia/steward/issue-hygiene/receipts/pilot-exact.jsonl"
 SECOND = "https://github.com/obra/superpowers/blob/main/skills/second-skill/SKILL.md"
 THIRD = "https://github.com/obra/superpowers/blob/main/skills/third-skill/SKILL.md"
 OWNER = ["--steward-owner", "Owner Name", "--worker", "Worker Name"]
+PILOT_C = "steward-issue-hygiene-pilot-c-2026-12-14"
+PILOT_C_RECEIPT = ".gaia/steward/issue-hygiene/receipts/pilot-c-2026-12-14.jsonl"
 
 
 def withEvidence(document: dict) -> dict:
@@ -583,3 +588,41 @@ def test_the_committed_record_is_approved_and_names_the_committed_spec():
     spec = PILOT_SPECS[real]
     assert spec["maxClosures"] == 3 and [issue for _key, issue in spec["pairs"]] == [1926, 1929, 1930]
     assert spec["rules"] == ("A1-child-curated",)
+
+
+def test_pilot_c_committed_scope_matches_the_exact_fd04_approval():
+    pairs = tuple((f"upstream-candidate:garrytan/gbrain:{slug}", issue) for slug, issue in (
+        ("brain-pdf", 1931), ("brain-taxonomist", 1932), ("briefing", 1933), ("chat-connectors", 1935),
+        ("citation-fixer", 1936), ("cold-start", 1938), ("company-brainify", 1939), ("correction-pipeline", 1942),
+        ("cron-scheduler", 1943), ("cross-modal-review", 1944),
+    ))
+    assert PILOT_SPECS[PILOT_C] == {
+        "rules": ("A1-child-curated",), "repo": REPO, "pairs": pairs, "maxClosures": 10,
+        "receiptPath": PILOT_C_RECEIPT, "refuseOpenApprovedUmbrella": True,
+    }
+    record = validateDecisionRecordFile(REPO_ROOT, PILOT_C)
+    assert f"pilot-spec-sha256: {pilotSpecDigest(PILOT_C)}" in record["evidence"]
+    assert [entry for entry in record["evidence"] if entry.startswith("#")] == [
+        f"#{issue} {key}" for key, issue in pairs
+    ]
+    assert loadEffectiveHygienePolicy(REPO_ROOT).writesEnabled is False
+    enforcePilotReceiptPath(REPO_ROOT, PILOT_C_RECEIPT, PILOT_C)
+    for key, issue in pairs:
+        authorizePilotAction({"key": key, "issue": issue, "ruleId": "A1-child-curated", "repo": REPO}, PILOT_C)
+
+
+def test_pilot_c_refuses_substitutions_and_pilot_b_receipts():
+    action = {"key": "upstream-candidate:garrytan/gbrain:brain-pdf", "issue": 1931,
+              "ruleId": "A1-child-curated", "repo": REPO}
+    for substitution in (
+        {"issue": 1932},  # approved issue paired with a different approved key
+        {"issue": 1945},  # next issue is not authorized
+        {"issue": 1926, "key": "upstream-candidate:garrytan/gbrain:ask-user"},  # pilot-b authority is separate
+        {"ruleId": "A2-umbrella-synced"},
+        {"repo": "someone/else"},
+    ):
+        with pytest.raises(ActionRefused) as raised:
+            authorizePilotAction({**action, **substitution}, PILOT_C)
+        assert raised.value.code == "pilot-unauthorized"
+    with pytest.raises(ActionRefused, match="requires receiptPath"):
+        enforcePilotReceiptPath(REPO_ROOT, ".gaia/steward/issue-hygiene/receipts/pilot-b-2026-11-23.jsonl", PILOT_C)

@@ -48,6 +48,23 @@ def schemaViolation(error: Any) -> str:
     pointer = scrub("/" + "/".join(parts))[:160] if parts else "/"
     return f"schema {pointer}: {keyword} violation"
 
+def readNamedMarkdown(path: Path, repo_root: Path, max_bytes: int) -> dict[str, object]:
+    """Read a named skill's frontmatter object, bounded by ``max_bytes``."""
+    content = path.read_bytes()
+    if len(content) > max_bytes:
+        raise ValueError(f"named skill exceeds safety limit: {path.relative_to(repo_root)}")
+    try:
+        text = content.decode("utf-8")
+        from gaia_cli.frontmatter import load_yaml_simple, split_frontmatter
+        _fence, frontmatter, _body = split_frontmatter(text)
+        raw = load_yaml_simple(frontmatter)
+    except Exception as exc:
+        raise ValueError(f"invalid named skill: {path.relative_to(repo_root)}") from exc
+    if not isinstance(raw, dict):
+        raise ValueError(f"named skill frontmatter must be an object: {path.relative_to(repo_root)}")
+    return raw
+
+
 class Sensor(Protocol):
     id: str
 
@@ -314,19 +331,7 @@ class DiscoveryGenericMappingSensor:
         mapped.add(candidate["candidateId"])
 
     def _read_named_markdown(self, path: Path, repo_root: Path) -> dict[str, object]:
-        content = path.read_bytes()
-        if len(content) > self._MAX_PACKET_BYTES:
-            raise ValueError(f"named skill exceeds safety limit: {path.relative_to(repo_root)}")
-        try:
-            text = content.decode("utf-8")
-            from gaia_cli.frontmatter import load_yaml_simple, split_frontmatter
-            _fence, frontmatter, _body = split_frontmatter(text)
-            raw = load_yaml_simple(frontmatter)
-        except Exception as exc:
-            raise ValueError(f"invalid named skill: {path.relative_to(repo_root)}") from exc
-        if not isinstance(raw, dict):
-            raise ValueError(f"named skill frontmatter must be an object: {path.relative_to(repo_root)}")
-        return raw
+        return readNamedMarkdown(path, repo_root, self._MAX_PACKET_BYTES)
 
     def _read_object(self, path: Path, repo_root: Path, label: str) -> tuple[dict[str, object], bytes]:
         content = path.read_bytes()
@@ -1153,19 +1158,7 @@ class UpstreamWatcherSensor:
         return (owner, repo)
 
     def _read_named_markdown(self, path: Path, repo_root: Path) -> dict[str, object]:
-        content = path.read_bytes()
-        if len(content) > self._MAX_PACKET_BYTES:
-            raise ValueError(f"named skill exceeds safety limit: {path.relative_to(repo_root)}")
-        try:
-            text = content.decode("utf-8")
-            from gaia_cli.frontmatter import load_yaml_simple, split_frontmatter
-            _fence, frontmatter, _body = split_frontmatter(text)
-            raw = load_yaml_simple(frontmatter)
-        except Exception as exc:
-            raise ValueError(f"invalid named skill: {path.relative_to(repo_root)}") from exc
-        if not isinstance(raw, dict):
-            raise ValueError(f"named skill frontmatter must be an object: {path.relative_to(repo_root)}")
-        return raw
+        return readNamedMarkdown(path, repo_root, self._MAX_PACKET_BYTES)
 
     def _read_object(self, path: Path, repo_root: Path, label: str) -> tuple[dict[str, object] | list[object], bytes]:
         content = path.read_bytes()
@@ -2657,19 +2650,7 @@ class GeneratedProjectionsSensor:
         return indexed
 
     def _read_named_markdown(self, path: Path, repo_root: Path) -> dict[str, object]:
-        content = path.read_bytes()
-        if len(content) > self._MAX_FILE_BYTES:
-            raise ValueError(f"named skill exceeds safety limit: {path.relative_to(repo_root)}")
-        try:
-            text = content.decode("utf-8")
-            from gaia_cli.frontmatter import load_yaml_simple, split_frontmatter
-            _fence, frontmatter, _body = split_frontmatter(text)
-            raw = load_yaml_simple(frontmatter)
-        except Exception as exc:
-            raise ValueError(f"invalid named skill: {path.relative_to(repo_root)}") from exc
-        if not isinstance(raw, dict):
-            raise ValueError(f"named skill frontmatter must be an object: {path.relative_to(repo_root)}")
-        return raw
+        return readNamedMarkdown(path, repo_root, self._MAX_FILE_BYTES)
 
 
 class BenchmarkFreshnessSensor:
@@ -2950,19 +2931,7 @@ class BenchmarkFreshnessSensor:
         return count
 
     def _read_named_markdown(self, path: Path, repo_root: Path) -> dict[str, object]:
-        content = path.read_bytes()
-        if len(content) > self._MAX_FILE_BYTES:
-            raise ValueError(f"named skill exceeds safety limit: {path.relative_to(repo_root)}")
-        try:
-            text = content.decode("utf-8")
-            from gaia_cli.frontmatter import load_yaml_simple, split_frontmatter
-            _fence, frontmatter, _body = split_frontmatter(text)
-            raw = load_yaml_simple(frontmatter)
-        except Exception as exc:
-            raise ValueError(f"invalid named skill: {path.relative_to(repo_root)}") from exc
-        if not isinstance(raw, dict):
-            raise ValueError(f"named skill frontmatter must be an object: {path.relative_to(repo_root)}")
-        return raw
+        return readNamedMarkdown(path, repo_root, self._MAX_FILE_BYTES)
 
     def _read_object(self, path: Path, repo_root: Path, label: str) -> tuple[dict[str, object] | list[object], bytes]:
         content = path.read_bytes()

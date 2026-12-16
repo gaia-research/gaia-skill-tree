@@ -14,6 +14,7 @@ import json
 import os
 import re
 import selectors
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -320,8 +321,17 @@ docs = work / "docs"
 (docs / "api" / "v1" / "reports").mkdir(parents=True, exist_ok=True)
 (docs / "api" / "v1" / "reports" / (report["reportId"] + ".json")).write_text((work / "report.json").read_text(encoding="utf-8"), encoding="utf-8")
 head = json.loads((work / "index.json").read_text(encoding="utf-8"))
-gen._rebuildArchive(docs, templates, work / "rebuilt-index.json", work / "rebuilt-index.html", head.get("generatedAt"), "0.0.0")
+# The archive is rebuilt in place, as the producer does: the generator's atlas prerender step only applies to
+# docs/reports/index.html and reads docs/api/v1/reports/index.json beside it.
+gen._rebuildArchive(docs, templates, docs / "api" / "v1" / "reports" / "index.json", docs / "reports" / "index.html", head.get("generatedAt"), "0.0.0")
 """
+
+# The base files the generator's atlas prerender needs: the prerender script and the page views it runs, and the
+# registry and post data the page reads. Present only on bases whose generator prerenders the archive.
+ATLASPROBE = "scripts/atlas/prerender.mjs"
+ATLASCODE = ["scripts/atlas", "docs/js"]
+ATLASDATA = ["docs/graph/gaia.json", "docs/graph/named/index.json", "docs/meta/posts.json"]
+ATLASMARKERS = ("atlas prerender skipped", "atlas prerender failed")
 
 
 def contentEngineProofs(root: Path, baseSha: str, headSha: str, label: str) -> list[Proof]:
@@ -338,6 +348,7 @@ def contentEngineProofs(root: Path, baseSha: str, headSha: str, label: str) -> l
     if any(value is None for value in needed.values()) or not hasCommit(root, baseSha):
         return [Proof("rendered-html", UNKNOWN, "head or base objects are not available locally"),
                 Proof("index-rebuild", UNKNOWN, "head or base objects are not available locally")]
+    atlas = blob(root, baseSha, ATLASPROBE) is not None
     with tempfile.TemporaryDirectory(prefix="steward-ce-") as tmp:
         # Resolve the private directory once: exportBase refuses any target whose resolved path differs from its
         # literal path, and macOS temp roots (/var -> /private/var) are symlinked. The check itself is unchanged.
@@ -348,6 +359,18 @@ def contentEngineProofs(root: Path, baseSha: str, headSha: str, label: str) -> l
             return [Proof("rendered-html", UNKNOWN, "base export failed"), Proof("index-rebuild", UNKNOWN, "base export failed")]
         # The base's own reports are the history the rebuilt indexes must preserve.
         (work / "docs").mkdir()
+        atlasProblem = ""
+        if atlas:
+            # The base renders its archive page through the atlas prerender, so the proof must too, or an honest page never
+            # matches. If any input is missing the rebuild cannot be reproduced: that is unknown, never pass and never fail.
+            if shutil.which("node") is None:
+                atlasProblem = "the base prerenders the archive page but Node.js is not available"
+            elif not exportBase(root, baseSha, ATLASCODE, work / "base") \
+                    or not exportBase(root, baseSha, ATLASDATA, work / "data-base"):
+                atlasProblem = "the base prerenders the archive page but its atlas inputs could not be exported"
+            else:
+                for sub in ("graph", "meta"):
+                    shutil.copytree(work / "data-base" / "docs" / sub, work / "docs" / sub)
         for sub in ("reports", "api/v1/reports"):
             source = work / "docs-base" / "docs" / sub
             if source.is_dir():
@@ -370,6 +393,8 @@ def contentEngineProofs(root: Path, baseSha: str, headSha: str, label: str) -> l
             tail = (run.stderr.strip().splitlines() or ["no output"])[-1][:160]
             return [Proof("rendered-html", UNKNOWN, f"renderer failed: {tail}"), Proof("index-rebuild", UNKNOWN, "renderer failed")]
         proofs = []
+        if not atlasProblem and atlas and any(marker in run.stderr for marker in ATLASMARKERS):
+            atlasProblem = "the atlas prerender of the archive page did not complete: " + (run.stderr.strip().splitlines() or ["no output"])[0][:120]
         rendered = normalizeStamps((work / "rendered.html").read_text(encoding="utf-8"))
         committed = normalizeStamps(needed["html"].decode("utf-8", "replace"))
         surface = surfaceProblems(committed)
@@ -379,10 +404,13 @@ def contentEngineProofs(root: Path, baseSha: str, headSha: str, label: str) -> l
                              if same and not surface else
                              "HTML differs from the base-template render of its canonical JSON" if not same
                              else "rendered page breaks the attribute or host allow-list: " + "; ".join(surface))))
-        rebuiltJson = json.loads((work / "rebuilt-index.json").read_text(encoding="utf-8"))
+        if atlasProblem:
+            proofs.append(Proof("index-rebuild", UNKNOWN, atlasProblem))
+            return proofs
+        rebuiltJson = json.loads((work / "docs/api/v1/reports/index.json").read_text(encoding="utf-8"))
         committedJson = json.loads(needed["indexJson"].decode("utf-8"))
         sameRows = rebuiltJson.get("reports") == committedJson.get("reports")
-        rebuiltHtml = normalizeStamps((work / "rebuilt-index.html").read_text(encoding="utf-8"))
+        rebuiltHtml = normalizeStamps((work / "docs/reports/index.html").read_text(encoding="utf-8"))
         committedHtml = normalizeStamps(needed["indexHtml"].decode("utf-8", "replace"))
         ids = [row.get("reportId") for row in committedJson.get("reports", [])]
         ordered = ids == sorted(ids, reverse=True) and len(set(ids)) == len(ids)

@@ -68,7 +68,7 @@ def buildGenericSkillMap(nodesDir: Path) -> dict[str, dict]:
     for p in nodesDir.rglob("*.json"):
         try:
             d = json.loads(p.read_text(encoding="utf-8"))
-        except Exception:
+        except Exception:  # steward: best-effort: archived one-shot migration; unparseable registry files are skipped
             continue
         sid = d.get("id")
         if sid:
@@ -88,7 +88,7 @@ def buildNamedSkillMap(namedDir: Path) -> dict[str, dict]:
     for p in namedDir.rglob("*.md"):
         try:
             fm, _ = loadNamedSkill(p)
-        except Exception:
+        except Exception:  # steward: best-effort: archived one-shot migration; unparseable registry files are skipped
             continue
         if fm is None:
             continue

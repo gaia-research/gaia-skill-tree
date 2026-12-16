@@ -686,11 +686,13 @@ def parse_frontmatter(text: str) -> tuple[dict, str]:
         raise ValueError("PyYAML is required to parse report frontmatter") from exc
 
     class ReportLoader(yaml.SafeLoader):
-        pass
+        # Preserve the input spelling: the report date validator checks both
+        # ISO format and calendar validity (including impossible dates).
+        def construct_object(self, node, deep=False):
+            if node.tag == "tag:yaml.org,2002:timestamp":
+                return self.construct_scalar(node)
+            return super().construct_object(node, deep=deep)
 
-    # Preserve the input spelling: the report date validator checks both
-    # ISO format and calendar validity (including impossible dates).
-    ReportLoader.add_constructor("tag:yaml.org,2002:timestamp", ReportLoader.construct_scalar)
     try:
         meta = yaml.load(remaining[:closing.start()], Loader=ReportLoader)
     except (yaml.YAMLError, ValueError) as exc:

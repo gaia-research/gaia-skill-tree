@@ -654,9 +654,17 @@ def _preflight_evidence_index_bounds(skill_id: str, ev_list: list, index: int | 
 
 
 def _preflight_duplicate_evidence_source(
-    skill_id: str, ev_list: list, source: str | None, evidence_type: str | None = None
+    skill_id: str,
+    ev_list: list,
+    source: str | None,
+    evidence_type: str | None = None,
+    excludeIndex: int | None = None,
 ) -> None:
     """Warn when the new entry's (type, url) key already exists.
+
+    ``excludeIndex`` is the zero-based row an in-place ``--index`` update rewrites:
+    that row is the entry being replaced, so it never counts as its own duplicate.
+    A different row at the same (type, url) still warns.
 
     Same-source dedup (trustMagnitude.py::_dedupeSameSource) is (type, url)-keyed —
     cross-type rows at the same URL never collapse into each other, only two rows
@@ -666,7 +674,11 @@ def _preflight_duplicate_evidence_source(
     """
     if not source:
         return
-    sameUrl = [entry for entry in (ev_list or []) if entry.get("source") == source]
+    rows = [
+        entry for position, entry in enumerate(ev_list or [])
+        if excludeIndex is None or position != excludeIndex
+    ]
+    sameUrl = [entry for entry in rows if entry.get("source") == source]
     if evidence_type is not None:
         duplicates = [entry for entry in sameUrl if entry.get("type") == evidence_type]
     else:
@@ -782,7 +794,7 @@ def _get_contributor():
             )
             if match:
                 return match.group(1)
-    except Exception:
+    except (OSError, subprocess.SubprocessError):
         pass
     return "unknown"
 
@@ -801,7 +813,7 @@ def _is_verifier(username, registry_path=".") -> bool:
                     level = e.get("level", "2★")
                     if level and level[0].isdigit() and int(level[0]) >= 4:
                         return True
-    except Exception:
+    except (OSError, ValueError, TypeError, AttributeError):
         pass
     return False
 
@@ -843,10 +855,32 @@ def _write_md(path, meta, body) -> None:
 
 
 def _find_named_file(named_dir, skill_id):
-    for p in named_dir.glob("**/*.md"):
-        meta, _ = _parse_md(p)
-        if meta.get("id") == skill_id:
+    """Return the named record whose frontmatter ``id`` is ``skill_id``, else None.
+
+    An unreadable record (malformed YAML frontmatter, undecodable bytes) never
+    stops the lookup of another id: it is skipped. Only when nothing matched and
+    some record could not be read is the miss ambiguous, so that case is refused
+    with a pre-flight error naming the unreadable file(s) instead of returning None.
+    """
+    import yaml
+
+    unreadable = []
+    for p in sorted(named_dir.glob("**/*.md")):
+        try:
+            meta, _ = _parse_md(p)
+        except (yaml.YAMLError, ValueError, OSError):
+            unreadable.append(p)
+            continue
+        if isinstance(meta, dict) and meta.get("id") == skill_id:
             return p
+    if unreadable:
+        listed = ", ".join(path.relative_to(named_dir).as_posix() for path in unreadable[:5])
+        extra = f" (+{len(unreadable) - 5} more)" if len(unreadable) > 5 else ""
+        _fail_dev_preflight(
+            f"Named skill '{skill_id}' was not found and {len(unreadable)} named record(s) "
+            f"could not be read, so it may be among them: {listed}{extra}.",
+            fix="Repair or restore the frontmatter of the listed record(s), then re-run.",
+        )
     return None
 
 
@@ -858,12 +892,14 @@ def namedFrozenIds(registry_path, *, prospective: dict | None = None) -> frozens
     """
     from gaia_cli.frozen import registryFrozenIds
 
+    import yaml
+
     named_dir = Path(named_skills_dir(registry_path))
     metas = []
     for path in named_dir.rglob("*.md"):
         try:
             meta, _body = _parse_md(path)
-        except (OSError, ValueError):
+        except (OSError, ValueError, yaml.YAMLError):
             continue
         if isinstance(meta, dict) and meta.get("id"):
             metas.append(meta)
@@ -1668,7 +1704,7 @@ def preflightLinkCommand(args) -> None:
                     try:
                         data = json.load(f)
                         targetPrereqs = data.get("prerequisites", [])
-                    except Exception:
+                    except (OSError, ValueError, AttributeError):
                         pass
                 break
         existingDups = [p for p in prereqsList if p in targetPrereqs]
