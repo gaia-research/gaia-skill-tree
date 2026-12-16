@@ -9,7 +9,7 @@ No star level is proposed to move. Four non-frozen named skills have a stored le
 
 | Skill | Stored | TM / grade | Why no card |
 |---|---|---|---|
-| `emilkowalski/apple-design` | 2★ | 129.67 A | HOLD-007, 2026-12-01: "No change; both stay 2★ standalone". 4★ is refused anyway (Unique needs bucket Origin; `leonxlnx/taste-skill` 4★ holds it). |
+| `emilkowalski/apple-design` | 2★ | 129.67 A | HOLD-007: the founder's 2026-12-01 clarification, read by the Lead as no change, both stay 2★ standalone (CAMPAIGN.md). 4★ is refused anyway (Unique needs bucket Origin; `leonxlnx/taste-skill` 4★ holds it). |
 | `emilkowalski/emil-design-eng` | 2★ | 129.67 A | HOLD-008, same ruling |
 | `jpoutrin/create-plugin` | 2★ (published 1★) | 7.14 ungraded | HOLD-003, 2026-11-30: retain stored 2★ |
 | `pexp13/sentiment-analysis` | 1★ awakened | 126.07 A (inherited only) | Raise refused: no blob link, awakened status |
