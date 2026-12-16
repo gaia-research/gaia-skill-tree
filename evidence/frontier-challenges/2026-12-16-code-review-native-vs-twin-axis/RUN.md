@@ -6,3 +6,7 @@
 - Result: lead `claude-code-review-twin-axis-001` validated (`gaia dev frontier lead-validate`), disposition `candidate`, narrowed to the Standards axis; the Spec axis has no documented native counterpart.
 - Match: advisory lexical, top hit is the declared target (driven by the lead's own wording). Dedupe: not a duplicate of the 5 leads scanned.
 - Not done: no experiment, no upstream SKILL.md fetch, no verification request. Events were logged in one batch after the artifacts existed (the skill asks for logging as it happens; this run logged late).
+
+## Triage (separate session, declared-unauthenticated independence)
+- `meta-verification.json`: `deferred_at_triage` (action `hold`). Reason: the named skill's Standards axis rests on its registry description, not upstream bytes, and a planted-violations fixture with standards in CLAUDE.md favours the native command. Reopen only after upstream SKILL.md is pinned and the fixture is axis-neutral.
+- Erratum found by the reviewer: the lead's counterevidence that nits are hidden by default is slightly overstated, since nits that are REVIEW.md violations still surface by default. The lead bytes are unchanged because their digest is bound in the triage record.

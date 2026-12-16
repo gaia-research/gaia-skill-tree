@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "frontier-meta-verification-v1.1",
+  "stage": "triage",
+  "verificationId": "meta-2026-12-16-code-review-native-vs-twin-axis-triage-2026-12-16",
+  "campaignId": "frontier-scout-2026-12-16",
+  "leadDigest": "sha256:9dad3914e4b3f4bb3b9331d16b05a0ee020aa4ee6b94c12a4cd50c1805c5e5d6",
+  "matchDigest": "sha256:07e1a28d128a28e38d66af74dc2288700716eb608f5185b65399f7f76b62ef75",
+  "dedupeDigest": "sha256:7d758aac7aa168b9555e6a87c53dc366d05b5fda831f71cca9a45cd3e02a730b",
+  "verifierRunId": "meta-run-4a24094f719623df17881b9c4795498e",
+  "outcome": "deferred_at_triage",
+  "recommend": {
+    "action": "hold",
+    "rationale": "Verdict: deferred at triage; recommendAdmission: false. Source quotes are accurate: the captured page says the review follows CLAUDE.md and REVIEW.md and defines a nit as code that breaks a CLAUDE.md rule, and describes no spec or issue axis. The claim is narrow and testable, so it is worth an independent experiment, but not yet: the comparator's Standards axis is taken from the registry description only and upstream SKILL.md was not fetched. A planted-violations fixture whose standards live in CLAUDE.md also favours the native command, so the protocol must also use standards documented the way the named skill reads them. Recommend proceeding to /gaia-audit verification only after upstream SKILL.md bytes are captured at a pinned revision and the fixture is made axis-neutral. A triage record cannot assert verification. Match rank 1 (0.216) is the declared target and is driven by the lead's own wording."
+  },
+  "counterevidence": {
+    "searched": "Grepped the captured page for CLAUDE.md, REVIEW.md, nit, spec, issue and standard. Checked the nit definition and the hidden-by-default nit text. Checked the named skill's registry file for its axes and level (2 stars, TM 20.77, grade C). Checked the match output for non-lexical overlap signals. Checked that target and source digests match.",
+    "items": [
+      {
+        "summary": "The page frames the command as correctness-bug review; standards findings are secondary nits and are hidden by default on Opus 5.5 and Fable below max effort (the lead says this).",
+        "source": "evidence/frontier-challenges/2026-12-16-code-review-native-vs-twin-axis/sources/claude-code-code-review-local-2026-12-16.md"
+      },
+      {
+        "summary": "Lead nuance omitted: a nit still surfaces if it is a REVIEW.md violation, so the hidden-nit counterevidence is slightly overstated for REVIEW.md rules.",
+        "source": "evidence/frontier-challenges/2026-12-16-code-review-native-vs-twin-axis/sources/claude-code-code-review-local-2026-12-16.md"
+      },
+      {
+        "summary": "The page documents no spec or issue conformance axis, so the lead's scope limit to the Standards axis is honest.",
+        "source": "evidence/frontier-challenges/2026-12-16-code-review-native-vs-twin-axis/sources/claude-code-code-review-local-2026-12-16.md"
+      },
+      {
+        "summary": "The page notes /code-review is a bundled skill with no SKILL.md on disk, so native behaviour cannot be byte-checked, only run.",
+        "source": "evidence/frontier-challenges/2026-12-16-code-review-native-vs-twin-axis/sources/claude-code-code-review-local-2026-12-16.md"
+      },
+      {
+        "summary": "The lead's independent test is reviewed-code-only, but its fixture design (rules stated in CLAUDE.md) is biased toward the native command.",
+        "source": "evidence/frontier-challenges/2026-12-16-code-review-native-vs-twin-axis/sources/claude-code-code-review-local-2026-12-16.md"
+      }
+    ]
+  },
+  "independence": "declared-unauthenticated",
+  "declaredSession": {
+    "harness": "Claude Code agent session",
+    "model": "claude-sonnet-5-5",
+    "note": "Separate subagent session dispatched by the orchestrator on the same host as the runner. Declared, not authenticated."
+  },
+  "limitations": [
+    "Independence is declared and unauthenticated; same orchestrator and host as the runner.",
+    "This record is an untrusted Meta assessment, not an approval, an admission or a TM, star, grade or Origin input.",
+    "The captured source is a documentation page; no live fetch or run was made, and upstream SKILL.md bytes for the named skill were not read.",
+    "Defect check: lead digests verified; no wrong quote; one omission (REVIEW.md nits still surface)."
+  ],
+  "recordedAtUTC": "2026-12-16T03:19:43Z"
+}
