@@ -60,3 +60,23 @@ def test_check_mode_still_fails_on_a_step_error(monkeypatch):
     bd = _load()
     _stubAllSteps(bd, monkeypatch, {"build_tree_md": RuntimeError("boom")})
     assert bd.main(["--check"]) == 1
+
+
+def test_dev_verb_rebuild_reports_a_failed_build_without_a_traceback(monkeypatch, capsys):
+    """`--build` verbs run `gaia dev docs` after writing; a failed build must exit non-zero cleanly."""
+    import subprocess
+
+    import pytest
+
+    from gaia_cli.commands.dev import helpers
+
+    def failedBuild(cmd, check):
+        raise subprocess.CalledProcessError(1, cmd)
+
+    monkeypatch.setattr(helpers.subprocess, "run", failedBuild)
+    with pytest.raises(SystemExit) as raised:
+        helpers._run_docs_build(None)
+    assert raised.value.code == 1
+    err = capsys.readouterr().err
+    assert "registry change was written" in err
+    assert "gaia dev docs" in err

@@ -710,7 +710,18 @@ def _run_docs_build(registry_path) -> None:
     if registry_path:
         cmd += ["--registry", str(registry_path)]
     cmd += ["dev", "docs"]
-    subprocess.run(cmd, check=True)
+    try:
+        subprocess.run(cmd, check=True)
+    except subprocess.CalledProcessError as exc:
+        # The mutation that asked for this rebuild is already on disk. Say so
+        # and keep the non-zero status instead of surfacing a traceback; the
+        # failing steps were printed by the build above (#2498).
+        print(
+            "Error: the registry change was written, but regenerating the docs failed "
+            "(failing steps are listed above). Fix the cause, then run `gaia dev docs`.",
+            file=sys.stderr,
+        )
+        raise SystemExit(exc.returncode or 1) from exc
 
 
 def _add_restamp_flag(parser) -> None:
