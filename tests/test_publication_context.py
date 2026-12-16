@@ -275,7 +275,7 @@ def test_production_warning_compatibility_and_strict_worker_refusal(tmp_path, fa
         raise RuntimeError("intentional generator failure")
     monkeypatch.setattr(builder, "build_assembly", failing)
     builder.ROOT.mkdir()
-    assert builder.main([]) == 0  # Existing ordinary write-mode warn-only API.
+    assert builder.main([]) == 1  # Ordinary write mode fails on a step error, like --check (#2498).
     context = _context(tmp_path)
     (builder.ROOT / "input.json").write_text('{"fixed":true}')
     context_path = builder.ROOT / "publication-context.json"
