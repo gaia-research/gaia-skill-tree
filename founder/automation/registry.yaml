@@ -595,7 +595,7 @@ routines:
     observed: "enabled"
     observedCron: "10 14 1,15 * *"
     verifiedOn: "2026-12-16"
-    level: "V2"
+    level: "V1"
     evidence: "CAPABILITIES.md#engineering"
     authority: "Private working material only"
     dependencies: "Private continuity records and public product references"
