@@ -4433,7 +4433,7 @@ def main():
         path_command(args)
     elif args.command == "trust":
         if getattr(args, "trust_command", None) == "explain":
-            trust_explain_command(args)
+            sys.exit(trust_explain_command(args))
         else:
             _, subparsers = get_parser()
             subparsers.choices["trust"].print_help()
@@ -4451,27 +4451,45 @@ def main():
 
 
 def trust_explain_command(args):
-    """Implement `gaia trust explain <skillId>`."""
-    from gaia_cli.trustMagnitude import explainTrustMagnitude
+    """Implement `gaia trust explain <skillId>`.
+
+    Reads the same merged generic + named map `scripts/trust_appraise.py`
+    builds (`gaia_cli.registryMaps.buildMergedSkillMap`), from the registry
+    the CLI resolved, so the explanation and the appraisal cannot drift.
+    Returns the process exit code: 0 on success, 1 when the id is unknown.
+    """
+    from gaia_cli.frozen import frozenLock, registryFrozenIds
     from gaia_cli.fusionScore import explainFusionScore
-    from gaia_cli.registry import load_registry
+    from gaia_cli.registryMaps import buildMergedSkillMap
+    from gaia_cli.trustMagnitude import explainTrustMagnitude
 
     skillId = args.skillId
-    registry = load_registry()
-    skills = registry.get("skills") or registry.get("nodes") or []
+    registryPath = getattr(args, "registry", None) or "."
+    mergedMap = buildMergedSkillMap(registryPath)
+    # Named skills carry a genericSkillRef; everything else is a generic node.
+    # The merged map already resolves suite-component origins by named id
+    # (_gradedOriginCount), which is why it is passed as the generic map.
+    namedSkillMap = {k: v for k, v in mergedMap.items() if v.get("genericSkillRef")}
 
-    # Build maps
-    genericSkillMap = {s["id"]: s for s in skills if s.get("id") and not s.get("genericSkillRef")}
-    namedSkillMap = {s["id"]: s for s in skills if s.get("id") and s.get("genericSkillRef")}
-    # Pre-merge namedSkillMap so suite-component origin IDs resolve in
-    # _gradedOriginCount (named skill IDs miss a generic-only map).
-    mergedMap = {**genericSkillMap, **namedSkillMap}
-
-    # Try named first, then generic
-    skill = namedSkillMap.get(skillId) or genericSkillMap.get(skillId)
+    skill = mergedMap.get(skillId)
     if skill is None:
-        print(f"Skill '{skillId}' not found in registry.")
+        print(f"Skill '{skillId}' not found in registry.", file=sys.stderr)
         return 1
+
+    if skillId in registryFrozenIds(namedSkillMap.values(), registryPath):
+        lock = frozenLock(skill)
+        if lock is None:
+            print(
+                f"Frozen skill '{skillId}' lacks a valid trustMagnitude/overallTrustGrade lock.",
+                file=sys.stderr,
+            )
+            return 1
+        lockedTm, lockedGrade = lock
+        print(
+            f"Frozen: the published standing is the locked Trust Magnitude {lockedTm:g} "
+            f"(grade {lockedGrade}). The breakdown below is a fresh recomputation, not its standing."
+        )
+        print()
 
     output = explainTrustMagnitude(skill, genericSkillMap=mergedMap, namedSkillMap=namedSkillMap)
     print(output)
