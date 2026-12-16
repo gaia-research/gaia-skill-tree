@@ -4450,6 +4450,21 @@ def main():
         parser.print_help()
 
 
+def readNamedRecord(registryPath, skillId):
+    """Return the frontmatter of ``registry/named/<contributor>/<slug>.md``, or None."""
+    from gaia_cli.frontmatter import load_yaml_simple, split_frontmatter
+    from gaia_cli.registry import named_skills_dir
+
+    contributor, slug = skillId.split("/", 1)
+    path = Path(named_skills_dir(registryPath)) / contributor / f"{slug}.md"
+    try:
+        _, fmText, _ = split_frontmatter(path.read_text(encoding="utf-8"))
+    except OSError:
+        return None
+    fm = load_yaml_simple(fmText)
+    return fm if isinstance(fm, dict) and fm.get("id") == skillId else None
+
+
 def trust_explain_command(args):
     """Implement `gaia trust explain <skillId>`.
 
@@ -4472,11 +4487,22 @@ def trust_explain_command(args):
     namedSkillMap = {k: v for k, v in mergedMap.items() if v.get("genericSkillRef")}
 
     skill = mergedMap.get(skillId)
+    if skill is None and "/" in skillId:
+        # The merged map keeps only `status: named` records (the bucket
+        # filter). An awakened or redacted record is still a named skill
+        # with evidence; read it directly, as trust_appraise does.
+        skill = readNamedRecord(registryPath, skillId)
     if skill is None:
         print(f"Skill '{skillId}' not found in registry.", file=sys.stderr)
+        if not mergedMap:
+            print(
+                f"The registry at {registryPath} has no skills. Run `gaia pull`, "
+                "or pass --registry <checkout>.",
+                file=sys.stderr,
+            )
         return 1
 
-    if skillId in registryFrozenIds(namedSkillMap.values(), registryPath):
+    if skillId in registryFrozenIds([*namedSkillMap.values(), skill], registryPath):
         lock = frozenLock(skill)
         if lock is None:
             print(

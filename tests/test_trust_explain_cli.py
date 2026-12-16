@@ -119,3 +119,33 @@ def test_explainFrozenSkillWithoutLockFailsClosed(tmp_path):
 
     assert result.returncode == 1
     assert "lacks a valid" in result.stderr
+
+
+def test_explainAwakenedNamedSkillIsNotReportedMissing(tmp_path):
+    # The merged map keeps only `status: named` records; an awakened record
+    # still has evidence and trust_appraise scores it, so explain must too.
+    root = _fixture(tmp_path)
+    _writeNamed(
+        root,
+        "dana/awakened-skill",
+        status="awakened",
+        evidence=[
+            {
+                "type": "self-attestation",
+                "source": "https://github.com/dana/awakened-skill",
+                "date": "2026-11-01",
+            }
+        ],
+    )
+
+    result = _explain(root, "dana/awakened-skill")
+
+    assert result.returncode == 0, result.stderr
+    assert "self-attestation" in result.stdout
+
+
+def test_explainAgainstEmptyRegistryPointsAtPull(tmp_path):
+    result = _explain(tmp_path, "alice/research-deep")
+
+    assert result.returncode == 1
+    assert "gaia pull" in result.stderr
