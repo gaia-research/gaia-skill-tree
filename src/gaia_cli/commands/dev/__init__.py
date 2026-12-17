@@ -104,6 +104,8 @@ Read-only (no Verifier required):
   gaia dev diff [ref]
   gaia dev validate [--intake] [--meta-sync] [--allow-missing-index]
   gaia dev arbor check [record.json]
+  gaia dev arbor status [--json] [--subject <skill id>]
+  gaia dev arbor lint <record.json> [--json] [--strict]
   gaia dev arbor upstream-check          # report-only; network
   gaia dev support list [--target <named_id>] [--json]
   gaia dev frontier match --lead <lead.json> [--top N] [--repo-root <dir>]
@@ -535,6 +537,23 @@ class DevCommand(Command):
             "--record",
             action="store_true",
             help="Record drift as immutable observations (makes the subject inapplicable)",
+        )
+        arbor_status = arbor_sub.add_parser(
+            "status",
+            help="Read-only summary of what the Arbor ledger knows (not operator-gated)",
+        )
+        arbor_status.add_argument("--json", action="store_true", help="Print one JSON object")
+        arbor_status.add_argument(
+            "--subject", help="Limit the sections to one skill id and list everything known about it"
+        )
+        arbor_lint = arbor_sub.add_parser(
+            "lint",
+            help="Read-only contract check plus advisory warnings for one record (never writes)",
+        )
+        arbor_lint.add_argument("input", help="Path to a record JSON file")
+        arbor_lint.add_argument("--json", action="store_true", help="Print one JSON object")
+        arbor_lint.add_argument(
+            "--strict", action="store_true", help="Exit 1 when there are warnings, not only errors"
         )
 
         dev_merge = dev_sub.add_parser(

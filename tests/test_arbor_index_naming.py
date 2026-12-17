@@ -10,10 +10,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FILES = (
     "src/gaia_cli/arborSkillIndex.py",
+    "src/gaia_cli/arborIdentity.py",
     "scripts/buildArborSkillIndex.py",
     "scripts/proveArborSkillIndexParity.py",
     "tests/test_arbor_skill_index.py",
     "tests/test_build_arbor_skill_index.py",
+    "tests/test_arbor_identity_artifact.py",
     "tests/test_docs_cohesion_rarity_guard.py",
 )
 PYTEST_PROVIDED = {"tmp_path", "monkeypatch"}

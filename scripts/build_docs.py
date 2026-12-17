@@ -1425,6 +1425,9 @@ def build_benchmark_projection(check: bool) -> bool:
 # (asserted equal to buildArborSkillIndex.ARTIFACT by a test) so the Arbor step
 # never imports the index builder: its import-time failure must not block Arbor.
 ARBOR_INDEX_ARTIFACT = "skill-index.json"
+# The Tree-owned identity artifact (gaia.arbor-identity/v1), published by the same
+# step as the index (equal to buildArborSkillIndex.IDENTITY_ARTIFACT, asserted by a test).
+ARBOR_IDENTITY_ARTIFACT = "identity.json"
 # Sibling staging files the index step writes before its rename (equal to
 # buildArborSkillIndex.STAGING_PREFIX, asserted by a test). A leftover from an
 # interrupted write is the index step's, never stale Arbor output.
@@ -1433,7 +1436,10 @@ ARBOR_INDEX_STAGING_PREFIX = ".skill-index-"
 
 def ownedByArborIndex(relative: Path) -> bool:
     """Whether a path under docs/graph/arbor/ belongs to the index step, not the projection."""
-    return str(relative) == ARBOR_INDEX_ARTIFACT or relative.parts[0].startswith(ARBOR_INDEX_STAGING_PREFIX)
+    return (
+        str(relative) in (ARBOR_INDEX_ARTIFACT, ARBOR_IDENTITY_ARTIFACT)
+        or relative.parts[0].startswith(ARBOR_INDEX_STAGING_PREFIX)
+    )
 
 
 def build_arbor_projection(check: bool) -> bool:
@@ -1505,7 +1511,11 @@ def build_arbor_projection(check: bool) -> bool:
     if committed.exists():
         for path in sorted(committed.rglob("*"), key=lambda item: len(item.parts), reverse=True):
             relative = path.relative_to(committed)
-            if relative == Path(ARBOR_INDEX_ARTIFACT) and path.is_file() and not path.is_symlink():
+            if (
+                str(relative) in (ARBOR_INDEX_ARTIFACT, ARBOR_IDENTITY_ARTIFACT)
+                and path.is_file()
+                and not path.is_symlink()
+            ):
                 continue
             if relative.parts[0].startswith(ARBOR_INDEX_STAGING_PREFIX) and not path.is_symlink():
                 continue
@@ -1521,12 +1531,8 @@ def build_arbor_projection(check: bool) -> bool:
     return True
 
 
-def build_arbor_skill_index(check: bool) -> bool:
-    """Publish docs/graph/arbor/skill-index.json from the run's fresh Class P input.
-
-    Its own step: a failure here is reported under its own name and never stops
-    Arbor replay, edges or runtime publication.
-    """
+def publishArborIndex(check: bool) -> bool:
+    """Publish docs/graph/arbor/skill-index.json from the run's fresh Class P input."""
     from buildArborSkillIndex import (
         ARTIFACT, CLASS_P, expectedSkillIndexBytes, futureDatedSkills, publishIndexBytes,
         renamedExpansionKeys,
@@ -1602,6 +1608,89 @@ def build_arbor_skill_index(check: bool) -> bool:
     # Sibling staging file, then rename: a reader never sees a partial index.
     publishIndexBytes(destination, expected)
     return True
+
+
+def publishArborIdentity(check: bool) -> bool:
+    """Publish docs/graph/arbor/identity.json (gaia.arbor-identity/v1) beside the index.
+
+    Same input as the index (the run's fresh named candidate), so it carries the
+    index's sourceRevision and generatedAt. --check hard-fails when it is missing,
+    not valid JSON, or differs materially (a skill added or removed, a changed
+    content hash, path or source route); only generatedAt/sourceDigest/sourceRevision
+    moving with identical pins is warn-only, like the index's routine drift.
+    """
+    from buildArborSkillIndex import CLASS_P, IDENTITY_ARTIFACT, expectedIdentityBytes, publishIndexBytes
+    from gaia_cli.arbor import assertManagedTree, managedChild, managedPath
+    from gaia_cli.arborIdentity import evaluateIdentityFreshness
+
+    source = namedCandidate if namedCandidate is not None else managedPath(ROOT, *Path(CLASS_P).parts)
+    if not source.is_file():
+        raise RuntimeError(
+            "arbor identity input missing: the named-index step produced no candidate "
+            "(see the named-index error)"
+            if namedCandidate is not None
+            else f"arbor identity input missing: {CLASS_P} (run `gaia dev docs`)"
+        )
+    expected = expectedIdentityBytes(ROOT, source)
+    directory = managedPath(ROOT, "docs", "graph", "arbor")
+    assertManagedTree(directory)
+    destination = managedChild(directory, IDENTITY_ARTIFACT)
+    if destination.is_symlink():
+        raise RuntimeError(f"arbor identity destination cannot be a symlink: docs/graph/arbor/{IDENTITY_ARTIFACT}")
+    if destination.exists() and not destination.is_file():
+        if check:
+            print(f"diff docs/graph/arbor/{IDENTITY_ARTIFACT} (not a regular file)")
+            return True
+        raise RuntimeError(
+            f"arbor identity destination is not a regular file: docs/graph/arbor/{IDENTITY_ARTIFACT}"
+        )
+    actual = destination.read_bytes() if destination.is_file() else None
+    if actual == expected:
+        return False
+    if check:
+        if actual is None:
+            print(f"diff docs/graph/arbor/{IDENTITY_ARTIFACT} (missing)")
+            return True
+        try:
+            committed = json.loads(actual)
+            if not isinstance(committed, dict):
+                raise ValueError("not an object")
+            material, blocking, routine = evaluateIdentityFreshness(committed, json.loads(expected))
+        except ValueError:
+            material, blocking, routine = True, ["committed arbor identity is not valid JSON"], []
+        if material:
+            print(f"diff docs/graph/arbor/{IDENTITY_ARTIFACT}")
+            for reason in blocking:
+                print(f"  {reason}")
+            return True
+        print(
+            f"::warning::docs/graph/arbor/{IDENTITY_ARTIFACT} has routine envelope drift "
+            f"(warn-only: {len(routine)} change(s), every content pin is unchanged).",
+            file=sys.stderr,
+        )
+        return False
+    directory.mkdir(parents=True, exist_ok=True)
+    publishIndexBytes(destination, expected)
+    return True
+
+
+def build_arbor_skill_index(check: bool) -> bool:
+    """Publish the retrieval index and the identity artifact from one fresh input.
+
+    Its own step: a failure here is reported under its own name and never stops
+    Arbor replay, edges or runtime publication. Both artifacts are attempted so a
+    failure in one never hides drift in the other; the first failure is raised.
+    """
+    failure: Exception | None = None
+    changed = False
+    for publish in (publishArborIndex, publishArborIdentity):
+        try:
+            changed = publish(check) or changed
+        except Exception as exc:
+            failure = failure or exc
+    if failure is not None:
+        raise failure
+    return changed
 
 
 def build_trending_projection(check: bool) -> bool:
