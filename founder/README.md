@@ -20,4 +20,5 @@
 | `founder/handovers/archive/yggdrasil-iv/` | Yggdrasil IV pause/resume/recovery checkpoints and the current roster-agnostic resume brief |
 | `founder/handovers/2026-11-november-closeout/` | November 2026 closeout campaign record (EPIC #2527), kept in place because registry records and `META.md` cite its path; close-out record `founder/handovers/archive/EPIC2527_CLOSEOUT_2026-12-02.md` |
 | `founder/reports/` | Investigation and verification reports with their local evidence |
+| `founder/CLOUD_ROUTINES.md` + `founder/teach/cloud-routines.html` | Scheduled Claude routine prompts, schedules and cloud environment for all six Gaia repos (the tasks themselves live in a Claude account; this is the durable copy) |
 | `founder/steward/` | Steward policy, playbooks, decisions ledger and rehearsals |
