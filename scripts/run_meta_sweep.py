@@ -283,7 +283,7 @@ def filterFrozenMutationFindings(findings, protected):
     }
 
 
-DEFAULT_OUT_DIR = os.path.join("docs", "meta", "reports")
+DEFAULT_OUT_DIR = os.path.join(REPO_ROOT, "docs", "meta", "reports")
 
 # What this deterministic runner covers, per phase of the /gaia-meta-sweep skill.
 PHASE_COVERAGE = {
@@ -319,7 +319,8 @@ def parseArgs(argv=None):
     parser.add_argument(
         "--out-dir",
         default=DEFAULT_OUT_DIR,
-        help=f"directory for the .findings.json and .html (default: {DEFAULT_OUT_DIR})",
+        help="directory for the .findings.json and .html; a relative path is resolved "
+             "against the current directory (default: <repo>/docs/meta/reports)",
     )
     parser.add_argument(
         "--no-write",
@@ -335,7 +336,7 @@ def parseArgs(argv=None):
 
 
 def reportPaths(outDir, slug):
-    base = outDir if os.path.isabs(outDir) else os.path.join(REPO_ROOT, outDir)
+    base = os.path.abspath(outDir)
     return (
         os.path.join(base, f"{slug}.findings.json"),
         os.path.join(base, f"{slug}.html"),
@@ -360,7 +361,7 @@ def run_meta_sweep(argv=None):
         if existing:
             print(
                 "error: refusing to overwrite an existing report: "
-                + ", ".join(os.path.relpath(path, REPO_ROOT) for path in existing)
+                + ", ".join(existing)
                 + ". Pass --report-slug explicitly to overwrite it, or choose another slug.",
                 file=sys.stderr,
             )
@@ -374,6 +375,10 @@ def run_meta_sweep(argv=None):
     _FROZEN_IDS = registryFrozenIds((item["meta"] for item in named.values()), REPO_ROOT)
 
     findings = collections.defaultdict(list)
+
+    # Each dimension is marked covered only after its block actually ran, so a
+    # dimension that dies or is gated can never be reported as covered (#2701).
+    dimensionsRan = set()
 
     # 1. Star Bar
     print("Dimension 1: Star Bar...")
@@ -403,6 +408,7 @@ def run_meta_sweep(argv=None):
                     "sources": [item["path"]],
                 })
 
+    dimensionsRan.add("star-bar")
     # 2. Liveness
     print("Dimension 2: Evidence & Source Liveness...")
     url_items = set()
@@ -434,6 +440,7 @@ def run_meta_sweep(argv=None):
                 "sources": [url],
             })
 
+    dimensionsRan.add("liveness")
     # 3. Origin Attribution (META §4.1)
     print("Dimension 3: Origin Attribution...")
     # Compare the public projection with the rule. Legacy source flags are
@@ -455,6 +462,7 @@ def run_meta_sweep(argv=None):
     else:
         findings["origin-attribution"].extend(originProjectionFindings(projection, holders))
 
+    dimensionsRan.add("origin-attribution")
     # 4. Unbacked Star (Level > TM Grade)
     print("Dimension 4: Unbacked Star...")
     for skill_id, item in named.items():
@@ -472,6 +480,7 @@ def run_meta_sweep(argv=None):
                 "sources": [item["path"]],
             })
 
+    dimensionsRan.add("unbacked-star")
     # 5. Brand-Coupled Generics (META §1, §2.4)
     print("Dimension 5: Brand Coupling...")
     brand_keywords = [
@@ -493,6 +502,7 @@ def run_meta_sweep(argv=None):
                 })
                 break
 
+    dimensionsRan.add("brand-coupled")
     # 6. Heavy Dependencies / Niche Integrations
     print("Dimension 6: Heavy Dependencies...")
     for skill_id, item in named.items():
@@ -508,6 +518,7 @@ def run_meta_sweep(argv=None):
                 "sources": [item["path"]],
             })
 
+    dimensionsRan.add("heavy-deps")
     # 7. Installability (META §2.4)
     print("Dimension 7: Installability...")
     for skill_id, item in named.items():
@@ -526,6 +537,7 @@ def run_meta_sweep(argv=None):
                     "sources": [item["path"]],
                 })
 
+    dimensionsRan.add("installability")
     # 8. Placeholder Bodies
     print("Dimension 8: Placeholder Bodies...")
     for skill_id, item in named.items():
@@ -539,6 +551,7 @@ def run_meta_sweep(argv=None):
                 "sources": [item["path"]],
             })
 
+    dimensionsRan.add("placeholder-bodies")
     # 9. Testuser Timelines
     print("Dimension 9: Testuser Fixtures...")
     for skill_id, item in named.items():
@@ -553,11 +566,13 @@ def run_meta_sweep(argv=None):
                 "sources": [item["path"]],
             })
 
+    dimensionsRan.add("testuser-timelines")
     # 10. Origin Clusters (META §6.1)
     print("Dimension 10: Origin Clusters...")
     for finding in originClusterFindings(named):
         findings["origin-cluster"].append(finding)
 
+    dimensionsRan.add("origin-cluster")
     # 11. Unique Isolation (META §1.2)
     print("Dimension 11: Unique Isolation...")
     for skill_id, item in named.items():
@@ -583,6 +598,7 @@ def run_meta_sweep(argv=None):
                     "sources": [item["path"]],
                 })
 
+    dimensionsRan.add("unique-isolation")
     # 12. Grade Mismatch. This used to import a `deriveTrustGrade` the engine
     # no longer exports, so the dimension silently never ran while the report
     # claimed it had (#2701). It is reported as not run instead.
@@ -604,6 +620,7 @@ def run_meta_sweep(argv=None):
                 "sources": [item["path"]],
             })
 
+    dimensionsRan.add("product-attribution")
     # The skill's Fuse and Propose phases are agent work. This runner used to
     # ship hardcoded example literals here and present them as findings (#2701);
     # it now reports them as not covered instead.
@@ -639,7 +656,7 @@ def run_meta_sweep(argv=None):
     )
 
     dimensions = {
-        dim: "covered" for dim in (
+        dim: ("covered" if dim in dimensionsRan else "not run") for dim in (
             "star-bar", "liveness", "origin-attribution", "unbacked-star", "brand-coupled",
             "heavy-deps", "installability", "placeholder-bodies", "testuser-timelines",
             "origin-cluster", "unique-isolation", "grade-mismatch", "product-attribution",
@@ -696,7 +713,7 @@ def run_meta_sweep(argv=None):
     os.makedirs(os.path.dirname(jsonPath), exist_ok=True)
     with open(jsonPath, "w", encoding="utf-8") as f:
         json.dump(report_data, f, indent=2, ensure_ascii=False)
-    print(f"Wrote findings index to {os.path.relpath(jsonPath, REPO_ROOT)}")
+    print(f"Wrote findings index to {jsonPath}")
 
     generate_html_report(report_data, htmlPath)
     return 0
@@ -983,7 +1000,7 @@ def generate_html_report(report_data, html_path):
 """
     with open(html_path, "w", encoding="utf-8") as f:
         f.write(html_content)
-    print(f"Wrote audit report to {os.path.relpath(html_path, REPO_ROOT)}")
+    print(f"Wrote audit report to {html_path}")
 
 if __name__ == "__main__":
     sys.exit(run_meta_sweep())

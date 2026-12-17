@@ -71,6 +71,19 @@ def test_refuses_to_overwrite_existing_default_report(tmp_path, monkeypatch, cap
     assert "refusing to overwrite" in capsys.readouterr().err
 
 
+def test_relative_out_dir_resolves_against_the_current_directory(tmp_path, monkeypatch):
+    monkeypatch.setattr(sweep, "utcNow", lambda: FIXED)
+    monkeypatch.setattr(sweep, "load_registry", lambda: pytest.fail("sweep must not start"))
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "out").mkdir()
+    existing = tmp_path / "out" / "2031-02-03-meta-audit.findings.json"
+    existing.write_text("keep me", encoding="utf-8")
+    # The refusal proves the relative path was resolved under the cwd, not the repo.
+    assert sweep.run_meta_sweep(["--out-dir", "out", "--skip-liveness"]) == 2
+    assert existing.read_text(encoding="utf-8") == "keep me"
+    assert not os.path.exists(os.path.join(REPO_ROOT, "out"))
+
+
 @pytest.mark.parametrize("slug", ["../escape", "nested/slug", ".hidden", ""])
 def test_rejects_slug_that_is_not_a_plain_stem(tmp_path, monkeypatch, slug):
     monkeypatch.setattr(sweep, "load_registry", lambda: pytest.fail("sweep must not start"))
@@ -146,6 +159,9 @@ def test_hardcoded_proposals_are_gone_and_coverage_is_partial(writtenReport):
     dims = findings["coverage"]["dimensions"]
     assert dims["liveness"].startswith("skipped")
     assert dims["grade-mismatch"].startswith("not run")
+    others = {dim: text for dim, text in dims.items() if dim not in ("liveness", "grade-mismatch")}
+    assert len(others) == 11
+    assert set(others.values()) == {"covered"}
     assert phases["survey"].startswith("partial")
     assert "grade-mismatch" not in findings["findings"]
     # Former hardcoded proposal ids (react-performance-optimization is a real
