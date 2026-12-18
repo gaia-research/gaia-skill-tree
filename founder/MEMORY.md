@@ -15,6 +15,37 @@ Maintained by the Orchestrator agent. Newest entries first within each section.
 > [Frontier ruling](GAIA_FRONTIER_RULING_2026-10-26.md), and the orchestrator rules.
 > **New pause/resume/recovery documents go in `founder/handovers/<initiative>/`.**
 
+## State Snapshot (2026-12-18, G12 weekly documentation run — guidance caught up with the week of 12-11 to 12-18)
+
+### TLDR
+- The week was Steward Ultra (#2679 and its lanes), weekly-report recovery (#2680), the cloud routine directory (#2698) and a batch of issue-resolver fixes (#2703, #2704, #2706, #2708). Most red CI was on `dev/*` branches, which is expected.
+- Three agent-guidance gaps were real and are fixed in this run's PR: a time-derived API projection failed an unrelated PR (#2682), a reviewed-source hash gate fails any edit to a pinned file (#2686), and `CLAUDE.md` named a `gaia dev relink` verb that does not exist (#2583).
+- `founder/ISSUE_BACKLOG_NEXT.md` was the August queue for #1395 and no longer matched anything; it is rewritten against 270 open issues.
+
+### What changed this session
+| Layer | State |
+|---|---|
+| `DEV.md` § 4 | ✅ date-rollover symptom added to A; new H for the reviewed-source hash gate; dead `file:///Users/...` links fixed (GEMINI.md does not exist) |
+| `CONTRIBUTING.md` | ✅ two `../` links that broke from the repo root fixed |
+| `docs/agents/upstream-watcher.md` | ✅ `relink` section now says it is not implemented |
+| `CLAUDE.md` | ✅ one line (Upstream Watcher): names the verb that exists, separate commit |
+| `founder/ISSUE_BACKLOG_NEXT.md` | ✅ rewritten, 2026-12-18 counts |
+| Other five repos | no tree-side lesson; no PR |
+
+### Issues + PRs touched
+Read, not changed: #2682, #2686, #2583, #2278, #2504, #2680, #2701, #2516/#2618. Open PRs that close issues: #2703, #2704, #2706, #2708, #2698, #2691.
+
+### Lessons / hazards preserved
+- A date-derived projection (`sourceTenureDaysGte180AorS`) fails any PR on the day it flips; regenerate, do not debug.
+- Do not refresh `reviewedSourceSha256` in `docs/agents/security/2283-dispositions.json` to get green; hold the PR for human security re-review.
+- Upstream Watcher scheduled runs failed 7 days in a row (exit 3, `garrytan/gstack` umbrella identity conflict) with no alert; green since 12-14. #2278 still carries the older symptom.
+- When `gh api .../issues` is used to count open issues, page it: the first page of 100 includes pull requests and hid 190 issues in this run's first pass.
+
+### Open questions for next orchestrator
+- #2504: Evidence Health Check "Open issue on failures" step still fails (12-15).
+- Close or retitle #2278.
+- gaia-research CLAUDE.md image-model rule predates the 2026-12-09 two-model ruling in draft PR #363 (Tree mirror #2677).
+
 ## State Snapshot (2026-12-02 UTC, November 2026 Closeout — CLOSEOUT COMPLETE, v10.0.0 released)
 
 Supersedes the "TLDR" of the snapshot below: #2556 is merged and 10.0.0 is released.
