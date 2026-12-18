@@ -310,10 +310,11 @@ pytest -m "not packaging and not tui"
 
 ## 4. Common CI Failures & Troubleshooting Reference
 
-Refer to [CLAUDE.md](file:///Users/marcotiongson/Documents/gaia-skill-tree/CLAUDE.md) and [GEMINI.md](file:///Users/marcotiongson/Documents/gaia-skill-tree/GEMINI.md) for full context.
+Refer to [CLAUDE.md](CLAUDE.md) and [AGENTS.md](AGENTS.md) for full context.
 
 ### A. Stale Documentation Crash (`gaia dev docs --check` fails)
 * **Symptom:** Modifying `registry/named/` or `registry/nodes/` triggers a CI failure on the docs check.
+* **Symptom on a PR that touched no registry data:** a generated file under `docs/api/v1/skills/` differs by one value. Some projected fields are derived from today's date, not from the registry (example: `sourceTenureDaysGte180AorS` in `docs/api/v1/skills/latent-spaces/brag.json` flipped on 2026-12-13, 180 days after its `sourceStartedAt`, and failed an unrelated PR, #2682). The change is not yours. Run `gaia dev docs`, commit only the regenerated file, and say in the PR body that it is a date rollover.
 * **Heads-up — `--check` is not read-only:** despite the name, it *regenerates* the Class P (gitignored `registry/gaia.json`) and Class S (tracked `docs/graph/*`) artifacts, then fails if the committed Class S output drifts. So running it locally will leave modified files in your working tree — that is expected. Commit the Class S changes; leave Class P (gitignored) alone. See CLAUDE.md § "Class P vs Class S".
 * **Fix (Local):** Run the documentation build locally and commit the regenerated assets with a `[skip-gen]` commit tag so the auto-sync workflow does not double-regenerate:
   ```bash
@@ -428,6 +429,9 @@ python3 scripts/check_workflow_hygiene.py --prune-baseline  # drop entries whose
   base ref). It fails closed.
 * The same job runs **zizmor** (`--min-severity high --min-confidence high`) as advisory output
   only. Its measured precision and the proposed ratchet criteria are in `scripts/lint/zizmor-triage.md`.
+
+### H. Unit gate fails in `tests/steward/test_security_reconciliation.py` (`changed sourcePath: ...; classification requires re-review`)
+The 39 reviewed credential-scan dispositions in `docs/agents/security/2283-dispositions.json` pin the exact SHA-256 of each source file they cover, including `.github/workflows/sync-artifacts.yml` (`scripts/check_security_dispositions.py`). Any edit to one of those files fails the Fast tests (unit gate), even a comment. Do **not** refresh `reviewedSourceSha256` to get green: the hash records that a human re-reviewed the bytes. Split the edit out of your PR, or leave the PR for human security re-review and say so in its body (done for #2686 on 2026-12-14). See `docs/agents/security/2283-reconciliation.md`.
 
 ## 5. Safe Merging & Conflict Resolution
 
