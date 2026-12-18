@@ -4,7 +4,7 @@ All notable changes to GAIA are documented in this file. Versions follow semver 
 
 ## [10.0.2] - unreleased (version proposed by the release bot in #2696)
 
-A patch release. It is the first release after 10.0.0 that reaches PyPI: 10.0.1 was tagged on GitHub as a pre-release (2026-12-02) and never promoted or published, so this entry covers both. **No registry content, Trust Magnitude weight, star level, Origin holder, schema or published URL changes in this release.** Registry data that reached `main` since 10.0.0 (contributor pages, API projections) is served by the website from `main`, not by this package, and the wheel's bundled registry snapshot is not refreshed on a patch (`CLAUDE.md` § Bundled registry snapshot).
+A patch release. It is the first release after 10.0.0 that reaches PyPI: 10.0.1 was tagged on GitHub as a pre-release (2026-12-02) and never promoted or published, so this entry covers both. **No Trust Magnitude weight, star level, Origin holder or schema changes in this release, and nothing in the wheel's registry data changes.** Registry data that reached `main` since 10.0.0 (contributor pages, API projections, the `mattpocock/prototype` relink) is served by the website from `main`, not by this package. A patch wheel does not refresh the bundled registry snapshot and currently ships none (#2710); run `gaia pull` for the registry.
 
 ### What a CLI user will notice
 
@@ -13,7 +13,7 @@ A patch release. It is the first release after 10.0.0 that reaches PyPI: 10.0.1 
 
 ### Maintenance tooling (`gaia steward`, upstream watcher)
 
-- **Steward inherits the retired documentation team routines (081-083).** It reads the docs corpus and reports `unknown` coverage, instead of a false pass, when the docs input is empty, unreadable or a dangling `DOCS.md` symlink; stamp parsing is strict (#2658, #2661).
+- **Steward inherits the retired documentation team routines (081-083).** It reads the docs corpus and reports `unknown` coverage, instead of a false pass, when the docs input is empty, unreadable or a `DOCS.md` symlink; stamp parsing is strict (#2658, #2661).
 - **Upstream watcher.** The repository-envelope schedule is settled onto its writer and the V2 approval consumer is wired in; held repositories are surfaced and scheduled runs refuse scoped writes (#2526, #2495, #2512).
 - **Hermetic TLS tests.** The Steward and PR-maintenance TLS tests no longer inherit CA overrides from the environment (#2668, #2670).
 
