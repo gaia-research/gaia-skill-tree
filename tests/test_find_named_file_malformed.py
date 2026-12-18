@@ -52,7 +52,7 @@ def test_missing_id_with_unreadable_records_warns_and_returns_none(named: Path, 
     assert str(named / "acme" / "broken.md") in err
     assert str(named / "zeta" / "list.md") in err
     assert str(named / "zeta" / "one-fence.md") in err
-    assert "Fix: repair the YAML frontmatter" in err
+    assert "Fix: restore the listed file(s) from git" in err
     assert "Traceback" not in err
 
 
@@ -115,7 +115,7 @@ def test_cli_update_named_other_id_refuses_cleanly_while_custody_is_unprovable(t
     assert result.returncode == 1, combined
     assert "Error: Frozen custody cannot be checked" in combined, combined
     assert "broken.md" in combined, combined
-    assert "Fix: Repair the YAML frontmatter" in combined, combined
+    assert "Fix: Every mutating `gaia dev` verb refuses until this is fixed" in combined, combined
     assert (named / "acme" / "alpha.md").read_text(encoding="utf-8") == before
 
 

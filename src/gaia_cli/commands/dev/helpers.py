@@ -893,8 +893,8 @@ def _find_named_file(named_dir, skill_id):
         for path, reason in unreadable:
             print(f"  {path}: {reason}", file=sys.stderr)
         print(
-            "Fix: repair the YAML frontmatter of the listed file(s) (a mapping between "
-            "'---' fences), then rerun the command.",
+            "Fix: restore the listed file(s) from git (`git restore <path>`) or repair "
+            "the YAML frontmatter (a mapping between '---' fences), then rerun the command.",
             file=sys.stderr,
         )
     return None
@@ -931,8 +931,10 @@ def namedFrozenIds(registry_path, *, prospective: dict | None = None) -> frozens
             f"Frozen custody cannot be checked: {len(unreadable)} named record(s) "
             f"could not be parsed: {'; '.join(unreadable)}.",
             fix=(
-                "Repair the YAML frontmatter of the listed file(s) (a mapping between "
-                "'---' fences), then rerun the command."
+                "Every mutating `gaia dev` verb refuses until this is fixed. No verb can "
+                "parse these files, so restore them from git (`git restore <path>`) or "
+                "repair the YAML frontmatter (a mapping between '---' fences), then rerun "
+                "the command."
             ),
         )
     if prospective is not None:
