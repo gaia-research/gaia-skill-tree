@@ -33,7 +33,7 @@ Maintained by the Orchestrator agent. Newest entries first within each section.
 | Other five repos | no tree-side lesson; no PR |
 
 ### Issues + PRs touched
-Read, not changed: #2682, #2686, #2583, #2278, #2504, #2680, #2701, #2516/#2618. Open PRs that close issues: #2703, #2704, #2706, #2708, #2698, #2691.
+Read, not changed: #2682, #2686, #2583, #2278, #2504, #2680, #2701, #2516/#2618. Open PRs that close issues: #2703, #2704, #2706, #2708, #2698, and #2691 (draft).
 
 ### Lessons / hazards preserved
 - A date-derived projection (`sourceTenureDaysGte180AorS`) fails any PR on the day it flips; regenerate, do not debug.
