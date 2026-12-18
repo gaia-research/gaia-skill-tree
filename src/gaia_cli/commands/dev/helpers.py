@@ -847,7 +847,7 @@ def readNamedId(path):
     import yaml
 
     try:
-        meta, body = _parse_md(path)
+        meta, _ = _parse_md(path)
     except (OSError, UnicodeDecodeError, ValueError, yaml.YAMLError) as error:
         raise ValueError(f"{type(error).__name__}: {error}".splitlines()[0]) from error
     if not isinstance(meta, dict):
@@ -858,21 +858,26 @@ def readNamedId(path):
 def _find_named_file(named_dir, skill_id):
     """Locate the named record whose frontmatter ``id`` is ``skill_id``.
 
-    One malformed record must not stop lookups of other ids (#2608): the
-    conventional ``<owner>/<slug>.md`` path is tried first, unreadable records
-    are skipped during the scan, and only when the id is not found among the
-    readable records does the lookup stop with a pre-flight error that names
-    every unreadable file, since the target may be one of them.
+    One malformed record must not stop lookups of other ids (#2608). The
+    conventional ``<owner>/<slug>.md`` path is tried first, and unreadable
+    records are skipped during the scan. The lookup never exits: it returns
+    ``None`` when the id is not among the readable records, so existence probes
+    (rename to a new id, timeline, fuse) keep working. When records were
+    skipped, a stderr warning names each one, because the target may be among
+    them and the caller's own "not found" message would otherwise mislead.
     """
     named_dir = Path(named_dir)
-    unreadable = []
+    if not isinstance(skill_id, str) or not skill_id:
+        return None
+    root = named_dir.resolve()
     conventional = named_dir / f"{skill_id}.md"
-    if conventional.is_file():
+    if conventional.resolve().is_relative_to(root) and conventional.is_file():
         try:
             if readNamedId(conventional) == skill_id:
                 return conventional
         except ValueError:
-            pass  # reported below if the scan cannot find the id elsewhere
+            pass  # the scan below records it as unreadable
+    unreadable = []
     for p in sorted(named_dir.glob("**/*.md")):
         try:
             if readNamedId(p) == skill_id:
@@ -880,17 +885,18 @@ def _find_named_file(named_dir, skill_id):
         except ValueError as error:
             unreadable.append((p, str(error)))
     if unreadable:
-        listing = "; ".join(f"{path} ({reason})" for path, reason in unreadable)
-        _run_dev_preflights([
-            lambda: _fail_dev_preflight(
-                f"Named skill '{skill_id}' was not found among readable records, and "
-                f"{len(unreadable)} named record(s) could not be parsed: {listing}.",
-                fix=(
-                    "Repair the YAML frontmatter of the listed file(s) (it must be a "
-                    "mapping between '---' fences), then rerun the command."
-                ),
-            )
-        ])
+        print(
+            f"Warning: {len(unreadable)} named record(s) could not be parsed and were "
+            f"skipped while looking up '{skill_id}':",
+            file=sys.stderr,
+        )
+        for path, reason in unreadable:
+            print(f"  {path}: {reason}", file=sys.stderr)
+        print(
+            "Fix: repair the YAML frontmatter of the listed file(s) (a mapping between "
+            "'---' fences), then rerun the command.",
+            file=sys.stderr,
+        )
     return None
 
 
@@ -902,15 +908,33 @@ def namedFrozenIds(registry_path, *, prospective: dict | None = None) -> frozens
     """
     from gaia_cli.frozen import registryFrozenIds
 
+    import yaml
+
     named_dir = Path(named_skills_dir(registry_path))
     metas = []
-    for path in named_dir.rglob("*.md"):
+    unreadable = []
+    for path in sorted(named_dir.rglob("*.md")):
         try:
-            meta, body = _parse_md(path)
-        except (OSError, ValueError):
+            meta, _body = _parse_md(path)
+        except (OSError, UnicodeDecodeError, ValueError, yaml.YAMLError) as error:
+            unreadable.append(f"{path} ({type(error).__name__})")
             continue
-        if isinstance(meta, dict) and meta.get("id"):
+        if not isinstance(meta, dict):
+            unreadable.append(f"{path} (frontmatter is not a YAML mapping)")
+            continue
+        if meta.get("id"):
             metas.append(meta)
+    if unreadable:
+        # Fail closed (#2608): an unreadable record may be a frozen suite whose
+        # members must stay immutable, so custody cannot be proven without it.
+        _fail_dev_preflight(
+            f"Frozen custody cannot be checked: {len(unreadable)} named record(s) "
+            f"could not be parsed: {'; '.join(unreadable)}.",
+            fix=(
+                "Repair the YAML frontmatter of the listed file(s) (a mapping between "
+                "'---' fences), then rerun the command."
+            ),
+        )
     if prospective is not None:
         metas.append(prospective)
     return frozenset(registryFrozenIds(metas, registry_path))
