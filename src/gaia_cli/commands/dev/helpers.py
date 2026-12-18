@@ -842,45 +842,182 @@ def _write_md(path, meta, body) -> None:
         path.write_text(serializeMarkdown(meta, body), encoding="utf-8")
 
 
+def readNamedId(path):
+    """Return a named record's ``id``, or raise ``ValueError`` when unreadable."""
+    import yaml
+
+    try:
+        meta, _ = _parse_md(path)
+    except (OSError, UnicodeDecodeError, ValueError, yaml.YAMLError) as error:
+        raise ValueError(f"{type(error).__name__}: {error}".splitlines()[0]) from error
+    if not isinstance(meta, dict):
+        raise ValueError("frontmatter is not a YAML mapping")
+    return meta.get("id")
+
+
 def _find_named_file(named_dir, skill_id):
-    for p in named_dir.glob("**/*.md"):
-        meta, _ = _parse_md(p)
-        if meta.get("id") == skill_id:
-            return p
+    """Locate the named record whose frontmatter ``id`` is ``skill_id``.
+
+    One malformed record must not stop lookups of other ids (#2608). The
+    conventional ``<owner>/<slug>.md`` path is tried first, and unreadable
+    records are skipped during the scan. The lookup never exits: it returns
+    ``None`` when the id is not among the readable records, so existence probes
+    (rename to a new id, timeline, fuse) keep working. When records were
+    skipped, a stderr warning names each one, because the target may be among
+    them and the caller's own "not found" message would otherwise mislead.
+    """
+    named_dir = Path(named_dir)
+    if not isinstance(skill_id, str) or not skill_id:
+        return None
+    root = named_dir.resolve()
+    conventional = named_dir / f"{skill_id}.md"
+    if conventional.resolve().is_relative_to(root) and conventional.is_file():
+        try:
+            if readNamedId(conventional) == skill_id:
+                return conventional
+        except ValueError:
+            pass  # the scan below records it as unreadable
+    unreadable = []
+    for p in sorted(named_dir.glob("**/*.md")):
+        try:
+            if readNamedId(p) == skill_id:
+                return p
+        except ValueError as error:
+            unreadable.append((p, str(error)))
+    if unreadable:
+        print(
+            f"Warning: {len(unreadable)} named record(s) could not be parsed and were "
+            f"skipped while looking up '{skill_id}':",
+            file=sys.stderr,
+        )
+        for path, reason in unreadable:
+            print(f"  {path}: {reason}", file=sys.stderr)
+        print(
+            "Fix: restore the listed file(s) from git (`git restore <path>`) or repair "
+            "the YAML frontmatter (a mapping between '---' fences), then rerun the command.",
+            file=sys.stderr,
+        )
     return None
 
 
-def namedFrozenIds(registry_path, *, prospective: dict | None = None) -> frozenset[str]:
+def _namedCustodyWithBodyIsolation(path: Path) -> tuple[dict, bool]:
+    """Recover custody only when the canonical frontmatter is fully readable."""
+    import yaml
+
+    raw = path.read_bytes()
+    try:
+        decoded = raw.decode("utf-8")
+    except UnicodeDecodeError:
+        opening, frontmatter, body = raw.split(b"---", 2)
+        # A damaged header, ambiguous delimiter, or noncanonical fence can
+        # conceal a suite edge. The narrow exception is damage *after* it.
+        if (opening or not frontmatter.startswith((b"\n", b"\r\n")) or not frontmatter.endswith(b"\n")
+                or not body.startswith((b"\n", b"\r\n"))):
+            raise ValueError("cannot isolate damage to the Markdown body") from None
+        meta = yaml.safe_load(frontmatter.decode("utf-8"))
+        if not isinstance(meta, dict) or not isinstance(meta.get("id"), str) or not meta["id"]:
+            raise ValueError("unreadable body lacks an identified custody record")
+        components = meta.get("suiteComponents")
+        if components is not None and (
+            not isinstance(components, list) or not all(isinstance(item, str) for item in components)
+        ):
+            raise ValueError("unreadable body has unprovable suite components")
+        if meta.get("suiteRef") is not None and not isinstance(meta["suiteRef"], str):
+            raise ValueError("unreadable body has an unprovable suite reference")
+        if any(meta.get(key) is not None and not isinstance(meta[key], bool) for key in ("frozen", "installable")):
+            raise ValueError("unreadable body has an unprovable freeze or installable state")
+        timeline = meta.get("timeline")
+        if timeline is not None and (not isinstance(timeline, list) or not all(isinstance(e, dict) for e in timeline)):
+            raise ValueError("unreadable body has an unprovable custody timeline")
+        return meta, True
+    if not decoded.startswith("---"):
+        return {}, False
+    _, frontmatter, _ = decoded.split("---", 2)
+    return yaml.safe_load(frontmatter) or {}, False
+
+
+def namedFrozenIds(registry_path, *, prospective: dict | None = None,
+                   isolateBodyFor: str | None = None) -> frozenset[str]:
     """Every frozen named skill id, by the one suite-aware frozen definition.
 
-    Frozen custody includes the suite manifest edges (``registryFrozenIds``), so
-    a member frozen only through a manifest is refused here too (S1-F2).
+    Frozen custody includes suite manifest edges. Only a confirmed, single
+    record provenance-link edit may supply isolateBodyFor. It still includes
+    the intact custody metadata from a damaged body and never writes that
+    record, trusts a partial header, or supplies a scoping escape for the bulk
+    or calibration paths.
     """
     from gaia_cli.frozen import registryFrozenIds
 
+    import yaml
+
     named_dir = Path(named_skills_dir(registry_path))
     metas = []
-    for path in named_dir.rglob("*.md"):
+    unreadable = []
+    isolated = []
+    seenIds = set()
+    duplicateIds = set()
+    for path in sorted(named_dir.rglob("*.md")):
         try:
-            meta, _body = _parse_md(path)
-        except (OSError, ValueError):
+            if isolateBodyFor is None:
+                meta, _body = _parse_md(path)
+                damagedBody = False
+            else:
+                meta, damagedBody = _namedCustodyWithBodyIsolation(path)
+        except (OSError, UnicodeDecodeError, ValueError, yaml.YAMLError) as error:
+            unreadable.append(f"{path} ({type(error).__name__})")
             continue
-        if isinstance(meta, dict) and meta.get("id"):
+        if not isinstance(meta, dict):
+            unreadable.append(f"{path} (frontmatter is not a YAML mapping)")
+            continue
+        if meta.get("id"):
+            if isolateBodyFor is not None:
+                recordId = meta["id"]
+                if not isinstance(recordId, str):
+                    unreadable.append(f"{path} (frontmatter id is not a string)")
+                    continue
+                if recordId in seenIds:
+                    duplicateIds.add(recordId)
+                seenIds.add(recordId)
+                if damagedBody:
+                    isolated.append((recordId, path))
             metas.append(meta)
+    for recordId, path in isolated:
+        if recordId == isolateBodyFor or recordId in duplicateIds:
+            unreadable.append(f"{path} (unreadable body belongs to the target or an ambiguous id)")
+    if isolated and duplicateIds:
+        unreadable.append("ambiguous named ids: " + ", ".join(sorted(duplicateIds)))
+    if unreadable:
+        # An unreadable custody header can hide a cross-record suite edge.
+        _fail_dev_preflight(
+            f"Frozen custody cannot be checked: {len(unreadable)} named record(s) "
+            f"could not be parsed: {'; '.join(unreadable)}.",
+            fix=(
+                "Restore the listed files from git (git restore <path>) or repair "
+                "the YAML frontmatter / UTF-8 Markdown body, then retry. Bulk and "
+                "calibration checks still require every named record to be readable."
+            ),
+        )
     if prospective is not None:
         metas.append(prospective)
-    return frozenset(registryFrozenIds(metas, registry_path))
+    frozen = frozenset(registryFrozenIds(metas, registry_path))
+    if isolated:
+        for recordId, path in isolated:
+            print(f"Warning: skipped unreadable Markdown body for '{recordId}' ({path}); its custody was retained.",
+                  file=sys.stderr)
+    return frozen
 
 
-def preflightNamedSkillMutable(registry_path, skill_id: str, *, knownFrozen: frozenset[str] | None = None) -> None:
+def preflightNamedSkillMutable(registry_path, skill_id: str, *, knownFrozen: frozenset[str] | None = None,
+                               isolateUnrelatedBodies: bool = False) -> None:
     """Refuse a named-record mutation when the target is frozen.
 
-    The lookup uses the one suite-aware frozen definition. Command handlers run
-    this before writing either a record or its timeline so frozen canonical
-    bytes remain exact historical bytes. A read-only caller checking many skills
-    may pass ``knownFrozen`` (from :func:`namedFrozenIds`) to avoid rescanning.
+    Command handlers run this before writing a record or its timeline.
+    A read-only caller checking many skills may pass the canonical namedFrozenIds
+    snapshot to avoid rescanning. Body isolation is strictly opt-in.
     """
-    frozen = knownFrozen if knownFrozen is not None else namedFrozenIds(registry_path)
+    frozen = knownFrozen if knownFrozen is not None else namedFrozenIds(
+        registry_path, isolateBodyFor=skill_id if isolateUnrelatedBodies else None,
+    )
     if skill_id in frozen:
         _fail_dev_preflight(
             f"Named skill '{skill_id}' is frozen (directly or through a frozen suite). Nothing was written.",
