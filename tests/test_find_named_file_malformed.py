@@ -125,7 +125,8 @@ def test_cli_update_named_other_id_succeeds_once_registry_is_readable(tmp_path: 
     result = runCli(tmp_path, "update-named", "acme/alpha", "--docs-link", "https://example.com")
     combined = result.stdout + result.stderr
     assert result.returncode == 0, combined
-    assert "https://example.com" in (named / "acme" / "alpha.md").read_text(encoding="utf-8")
+    meta, _ = helpers._parse_md(named / "acme" / "alpha.md")
+    assert meta["links"]["docs"] == "https://example.com"
 
 
 def test_named_frozen_ids_fails_closed_on_unreadable_record(tmp_path: Path):
