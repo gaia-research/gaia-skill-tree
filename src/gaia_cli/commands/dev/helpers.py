@@ -842,11 +842,55 @@ def _write_md(path, meta, body) -> None:
         path.write_text(serializeMarkdown(meta, body), encoding="utf-8")
 
 
+def readNamedId(path):
+    """Return a named record's ``id``, or raise ``ValueError`` when unreadable."""
+    import yaml
+
+    try:
+        meta, body = _parse_md(path)
+    except (OSError, UnicodeDecodeError, ValueError, yaml.YAMLError) as error:
+        raise ValueError(f"{type(error).__name__}: {error}".splitlines()[0]) from error
+    if not isinstance(meta, dict):
+        raise ValueError("frontmatter is not a YAML mapping")
+    return meta.get("id")
+
+
 def _find_named_file(named_dir, skill_id):
-    for p in named_dir.glob("**/*.md"):
-        meta, _ = _parse_md(p)
-        if meta.get("id") == skill_id:
-            return p
+    """Locate the named record whose frontmatter ``id`` is ``skill_id``.
+
+    One malformed record must not stop lookups of other ids (#2608): the
+    conventional ``<owner>/<slug>.md`` path is tried first, unreadable records
+    are skipped during the scan, and only when the id is not found among the
+    readable records does the lookup stop with a pre-flight error that names
+    every unreadable file, since the target may be one of them.
+    """
+    named_dir = Path(named_dir)
+    unreadable = []
+    conventional = named_dir / f"{skill_id}.md"
+    if conventional.is_file():
+        try:
+            if readNamedId(conventional) == skill_id:
+                return conventional
+        except ValueError:
+            pass  # reported below if the scan cannot find the id elsewhere
+    for p in sorted(named_dir.glob("**/*.md")):
+        try:
+            if readNamedId(p) == skill_id:
+                return p
+        except ValueError as error:
+            unreadable.append((p, str(error)))
+    if unreadable:
+        listing = "; ".join(f"{path} ({reason})" for path, reason in unreadable)
+        _run_dev_preflights([
+            lambda: _fail_dev_preflight(
+                f"Named skill '{skill_id}' was not found among readable records, and "
+                f"{len(unreadable)} named record(s) could not be parsed: {listing}.",
+                fix=(
+                    "Repair the YAML frontmatter of the listed file(s) (it must be a "
+                    "mapping between '---' fences), then rerun the command."
+                ),
+            )
+        ])
     return None
 
 
@@ -862,7 +906,7 @@ def namedFrozenIds(registry_path, *, prospective: dict | None = None) -> frozens
     metas = []
     for path in named_dir.rglob("*.md"):
         try:
-            meta, _body = _parse_md(path)
+            meta, body = _parse_md(path)
         except (OSError, ValueError):
             continue
         if isinstance(meta, dict) and meta.get("id"):
