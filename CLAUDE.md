@@ -477,7 +477,7 @@ See [DEV.md](DEV.md) and [portable curation setup](docs/agents/curation-environm
 ### Upstream Watcher (V1 design, phased implementation)
 - Design at [`docs/agents/upstream-watcher.md`](docs/agents/upstream-watcher.md). Read before touching `scripts/upstream_watcher/`, `scripts/lib/`, `.github/workflows/upstream-*.yml`, or any `upstream:*` label.
 - The watcher opens **issues** for existing-skill version tracking; it does NOT create `bot/*` branches (that flow belongs to `scripts/crawlers/`, new-skill discovery).
-- Every registry mutation still goes through `gaia dev` verbs (`sync-upstream`, `freeze`, `relink`) on `review/meta/` branches. No hand-edits to `upstream:` frontmatter blocks; no direct workflow writes to `main`.
+- Every registry mutation still goes through `gaia dev` verbs (`sync-upstream`, `freeze`, `update-named --github-link`; the last refuses frozen records) on `review/meta/` branches. No hand-edits to `upstream:` frontmatter blocks; no direct workflow writes to `main`.
 
 ## Organization dogfooding and feedback
 
