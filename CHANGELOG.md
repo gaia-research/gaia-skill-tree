@@ -2,6 +2,27 @@
 
 All notable changes to GAIA are documented in this file. Versions follow semver (MAJOR.MINOR.PATCH); the three manifests (`pyproject.toml`, `packages/cli-npm/package.json`, `registry/gaia.json`) move in lockstep.
 
+## [10.0.2] - unreleased (version proposed by the release bot in #2696)
+
+A patch release. It is the first release after 10.0.0 that reaches PyPI: 10.0.1 was tagged on GitHub as a pre-release (2026-12-02) and never promoted or published, so this entry covers both. **No Trust Magnitude weight, star level, Origin holder or schema changes in this release, and nothing in the wheel's registry data changes.** Registry data that reached `main` since 10.0.0 (contributor pages, API projections, the `mattpocock/prototype` relink) is served by the website from `main`, not by this package. A patch wheel does not refresh the bundled registry snapshot and currently ships none (#2710); run `gaia pull` for the registry.
+
+### What a CLI user will notice
+
+- **Jev advice is off unless you ask for it.** `gaia dev assess --jev off` now returns the normal fallback every time. Before, an answer cached by an earlier live run could still come back while the switch was off, the API key was missing or the call ceiling had been reached. Cached replay is now its own explicit mode, `gaia dev assess --jev offline`: a cache miss falls back with reason `cache_miss`, and it makes no network call and writes nothing to the ledger (DEF-3, #2665, EPIC #2527). The call ceiling is also enforced inside the counter's critical section, so two concurrent evaluations can no longer both pass a `maxCalls=1` ceiling. The monthly dollar envelope is gone; Jev has one on/off switch with a fallback. Documented in `docs/agents/jev.md`.
+- **Python 3.10 installs get a TOML parser.** `pyproject.toml` adds `tomli>=2.0.1` for Python older than 3.11, which the new Steward documentation checks need (#2661).
+
+### Maintenance tooling (`gaia steward`, upstream watcher)
+
+- **Steward inherits the retired documentation team routines (081-083).** It reads the docs corpus and reports `unknown` coverage, instead of a false pass, when the docs input is empty, unreadable or a `DOCS.md` symlink; stamp parsing is strict (#2658, #2661).
+- **Upstream watcher.** The repository-envelope schedule is settled onto its writer and the V2 approval consumer is wired in; held repositories are surfaced and scheduled runs refuse scoped writes (#2526, #2495, #2512).
+- **Hermetic TLS tests.** The Steward and PR-maintenance TLS tests no longer inherit CA overrides from the environment (#2668, #2670).
+
+### Documentation and site content
+
+- **English docs prose fixes** in contributing, FAQ and share-bundles, wording only (#2525).
+- **Arbor.** The dependency audit is modernized and founder rulings Q1-Q9 and the 2026-12-08 verdicts are recorded; the `mattpocock/prototype` relink is recovered (#2566, #2675).
+- **Weekly reports.** Reports 2026-W46 and W49 are reconstructed (#2680, #2682), and the latent-spaces/brag API projection is regenerated after its tenure gate crossed 180 days.
+
 ## [10.0.0] - 2026-12-02
 
 ### November 2026 closeout — EPIC #2527 — support skills unranked, Origin needs 2★, renamed ids get aliases
