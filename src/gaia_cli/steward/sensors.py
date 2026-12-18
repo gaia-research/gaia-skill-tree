@@ -2125,13 +2125,16 @@ class _CalibrationGateProbe:
 
             try:
                 self._frozen = namedFrozenIds(str(self._root))
-            except DevPreflightError:
+            except DevPreflightError as error:
                 # Unreadable named records make custody unprovable (#2608):
                 # treat every skill as frozen so nothing is proposed for change.
                 self._frozenUnprovable = True
                 self._frozen = frozenset()
                 if self._skips is not None:
-                    self._skips.add("calibration-gate", "named-records", "frozen custody unprovable: unreadable named record")
+                    self._skips.add(
+                        "calibration-gate", "named-records",
+                        f"frozen custody unprovable: {scrub(str(error.message))[:220]}",
+                    )
         if self._frozenUnprovable:
             return True
         return skill_id in self._frozen
