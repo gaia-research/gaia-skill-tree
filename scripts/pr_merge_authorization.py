@@ -56,6 +56,7 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import hashlib
 import json
 import re
 import sys
@@ -168,7 +169,7 @@ ONESHOTFLOOREXCEPTIONS = ("docs/**/*.html", "docs/graph/gaia.svg")
 # (build_docs.py --check, profiles step). Every other docs page a profile lists
 # must be region-guarded or numbers-only guarded, so a hand-made design change
 # outside the build's generated regions can never ride a one-shot PR.
-WHOLEFILEGENERATED = ("docs/u/*/index.html", "docs/graph/gaia.svg")
+WHOLEFILEGENERATED = ("docs/u/*/index.html", "docs/graph/gaia.svg", "docs/sitemap.xml")
 
 
 @dataclass
@@ -1036,21 +1037,25 @@ def addOneShotData(snapshot: dict[str, Any], apiDir: Path) -> None:
             continue
         key = contentKey(path)
         baseDump, headDump = apiDir / f"content-{key}.base", apiDir / f"content-{key}.head"
-        if baseDump.exists() and headDump.exists():
+        sidecar = apiDir / f"content-{key}.path"
+        # The dumps must say which path they hold; otherwise they are ignored
+        # and the region guard refuses for missing contents.
+        try:
+            owner = sidecar.read_text(encoding="utf-8").strip()
+        except OSError:
+            owner = None
+        if owner == path and baseDump.exists() and headDump.exists():
             contents[path] = {"base": baseDump.read_text(encoding="utf-8"), "head": headDump.read_text(encoding="utf-8")}
     snapshot["fileContents"] = contents
     perms = readApiDump(apiDir / "permissions.json")
     snapshot["permissions"] = dict(perms) if isinstance(perms, Mapping) else None
 
 
-# Files whose base/head contents the region guard reads; the workflow fetches
-# them as content-<key>.base / content-<key>.head when the PR changes them.
-CONTENTPATHS = {"readme": "README.md"}
-
-
 def contentKey(path: str) -> str:
-    """Dump-file key for a path's base/head contents (content-<key>.base/.head)."""
-    return "readme" if path == "README.md" else re.sub(r"[^A-Za-z0-9]+", "_", path)
+    """Injective dump-file key for a path's base/head contents
+    (content-<key>.base/.head, with the path itself in content-<key>.path).
+    A digest, not a slug: "docs/a/b" and "docs/a-b" must never share dumps."""
+    return hashlib.sha256(path.encode("utf-8")).hexdigest()[:32]
 
 
 def contentPathsFor(apiDir: Path, policy: Any) -> list[str]:

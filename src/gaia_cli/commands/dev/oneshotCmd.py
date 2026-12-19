@@ -298,6 +298,7 @@ def mergeCheckCommand(args) -> int:
             dump(d / "check-runs.json", f"repos/{repo}/commits/{head}/check-runs?per_page=100", paginate=True)
             for path in gate.contentPathsFor(d, policy):
                 key = gate.contentKey(path)
+                (d / f"content-{key}.path").write_text(path, encoding="utf-8")
                 for side, sha in (("base", base.get("sha")), ("head", head)):
                     try:
                         (d / f"content-{key}.{side}").write_text(oneshot.ghRun(

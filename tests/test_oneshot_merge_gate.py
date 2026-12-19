@@ -558,7 +558,8 @@ def testContentPathsForListsRegionGuardedChanges(tmp_path):
         {"filename": "docs/trust/index.html"}, {"filename": "docs/u/x/index.html"},
         {"filename": "README.md"}, {"filename": "docs/graph/gaia.json"}]}))
     assert contentPathsFor(tmp_path, POLICY) == ["docs/trust/index.html", "README.md"]
-    assert contentKey("README.md") == "readme" and contentKey("docs/trust/index.html") == "docs_trust_index_html"
+    assert contentKey("docs/benchmarks/mmlu/index.html") != contentKey("docs/benchmarks-mmlu/index.html")
+    assert len(contentKey("README.md")) == 32
 
 
 
@@ -573,3 +574,45 @@ def testNamedRegionsAndDescriptionCountsAllowed():
     mismatched = base.replace("gaia:atlas-end:top", "gaia:atlas-end:bottom")
     refusedWith(decide(pageSnap("docs/u/index.html", mismatched.replace("height:9px", "height:1px"), base=mismatched)),
                 "outside its generated regions")
+
+
+
+def testCollidingPathsNeverShareDumps(tmp_path):
+    """Review blocker: a new page must not be judged against another page's dumps."""
+    from scripts.pr_merge_authorization import contentKey
+    writeDumps(tmp_path)
+    existing, new = "docs/benchmarks/mmlu/index.html", "docs/benchmarks-mmlu/index.html"
+    compare = json.loads((tmp_path / "compare.json").read_text())
+    compare["files"] += [{"filename": new, "status": "added"}, {"filename": existing, "status": "modified"}]
+    (tmp_path / "compare.json").write_text(json.dumps(compare))
+    pr = json.loads((tmp_path / "pr.json").read_text())
+    pr["changed_files"] = 4
+    for name in ("pr.json", "pr-after.json"):
+        (tmp_path / name).write_text(json.dumps(pr))
+    benign = "<html>\n<p>5 skills</p>\n</html>\n"
+    key = contentKey(existing)
+    (tmp_path / f"content-{key}.base").write_text(benign)
+    (tmp_path / f"content-{key}.head").write_text(benign.replace("5", "6"))
+    (tmp_path / f"content-{key}.path").write_text(existing)
+    # The new page has only a head dump (its base 404s).
+    newKey = contentKey(new)
+    (tmp_path / f"content-{newKey}.head").write_text("<script src=//x.example/a.js></script>")
+    (tmp_path / f"content-{newKey}.path").write_text(new)
+    snap = buildSnapshot(tmp_path)
+    assert new not in snap["fileContents"] and existing in snap["fileContents"]
+    decision = evaluate(snap, POLICY, now=NOW, final=True)
+    assert not decision.authorized
+    assert any(new in r and "unavailable" in r for r in decision.reasons), decision.reasons
+
+
+def testDumpWithWrongPathSidecarIgnored(tmp_path):
+    from scripts.pr_merge_authorization import contentKey
+    writeDumps(tmp_path)
+    compare = json.loads((tmp_path / "compare.json").read_text())
+    compare["files"].append({"filename": "README.md", "status": "modified"})
+    (tmp_path / "compare.json").write_text(json.dumps(compare))
+    key = contentKey("README.md")
+    (tmp_path / f"content-{key}.base").write_text("a")
+    (tmp_path / f"content-{key}.head").write_text("a")
+    (tmp_path / f"content-{key}.path").write_text("docs/other.html")
+    assert "README.md" not in buildSnapshot(tmp_path)["fileContents"]

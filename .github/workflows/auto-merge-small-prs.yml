@@ -123,7 +123,8 @@ jobs:
               python3 scripts/pr_merge_authorization.py --print-content-paths --api-dir "$dir" \
                   --policy "$dir/policy.json" > "$dir/content-paths.tsv" || : > "$dir/content-paths.tsv"
               while IFS=$'\t' read -r key path; do
-                [[ "$key" =~ ^[A-Za-z0-9_]+$ && "$path" =~ ^[A-Za-z0-9._/-]+$ ]] || continue
+                [[ "$key" =~ ^[0-9a-f]{32}$ && "$path" =~ ^[A-Za-z0-9._/-]+$ ]] || continue
+                printf '%s' "$path" > "$dir/content-$key.path"
                 gh api -H "Accept: application/vnd.github.raw+json" "repos/$REPO/contents/$path?ref=$baseSha" > "$dir/content-$key.base" || rm -f "$dir/content-$key.base"
                 gh api -H "Accept: application/vnd.github.raw+json" "repos/$REPO/contents/$path?ref=$head" > "$dir/content-$key.head" || rm -f "$dir/content-$key.head"
               done < "$dir/content-paths.tsv"
