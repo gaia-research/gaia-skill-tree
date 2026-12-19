@@ -5,7 +5,7 @@ contributor: fahniazz
 origin: false
 genericSkillRef: video-composition
 status: named
-level: 2★
+level: 3★
 description: Write ~30-60 s Minecraft short scripts (narration EN + ID, fact check,
   in-game test list, footage prep) with three proven formulas - "What happens if...?"
   rule-collision test, Formula C "How you built X" evolution ladder (ends "Congratulations,
@@ -36,6 +36,10 @@ timeline:
   contributor: mbtiongson1
   details: 'Added evidence from https://github.com/fahniazz/claude-shorts-skills (type:
     repo-own)'
+- timestamp: '2026-12-19T19:53:35Z'
+  action: rank_up
+  contributor: mbtiongson1
+  details: Calibrated level from 2★ to 3★
 evidence:
 - source: https://github.com/fahniazz/claude-shorts-skills
   evaluator: mbtiongson1

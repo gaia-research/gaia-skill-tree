@@ -5,7 +5,7 @@ contributor: scrolltide
 origin: false
 genericSkillRef: scroll-world
 status: named
-level: 2★
+level: 3★
 description: Build scroll-driven websites (pinned scroll films, layered parallax scenes,
   paths that draw themselves, sideways reels) starting from the complete source of
   real Scrolltide builds, styled by Scrolltide's measured house style, and checked
@@ -33,6 +33,10 @@ timeline:
   contributor: mbtiongson1
   details: 'Added evidence from https://github.com/scrolltide/ai-studio-skill (type:
     repo-own)'
+- timestamp: '2026-12-19T19:53:19Z'
+  action: rank_up
+  contributor: mbtiongson1
+  details: Calibrated level from 2★ to 3★
 evidence:
 - source: https://github.com/scrolltide/ai-studio-skill
   evaluator: mbtiongson1

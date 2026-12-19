@@ -5,7 +5,7 @@ contributor: fahniazz
 origin: false
 genericSkillRef: video-captions
 status: named
-level: 2★
+level: 4★
 description: Make word-synced captions for a short as a SEPARATE green-screen clip
   (plus optional ProRes 4444 alpha) for After Effects - white uppercase text, black
   outline, hard drop shadow, 2-3 words at a time, centred low on the frame, kept clear
@@ -32,6 +32,10 @@ timeline:
   contributor: mbtiongson1
   details: 'Added evidence from https://github.com/fahniazz/claude-shorts-skills (type:
     repo-own)'
+- timestamp: '2026-12-19T19:52:49Z'
+  action: rank_up
+  contributor: mbtiongson1
+  details: Calibrated level from 2★ to 4★
 evidence:
 - source: https://github.com/fahniazz/claude-shorts-skills
   evaluator: mbtiongson1

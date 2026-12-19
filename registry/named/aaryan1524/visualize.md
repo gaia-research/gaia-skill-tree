@@ -5,7 +5,7 @@ contributor: aaryan1524
 origin: false
 genericSkillRef: interactive-mechanism-illustration
 status: named
-level: 2★
+level: 3★
 description: Use Visualize when someone wants to see how something works, explore
   a what-if, compare changing inputs, or follow a process visually. Create an interactive
   offline model or a guided visual lesson for mechanisms, spatial relationships, algorithms,
@@ -30,6 +30,10 @@ timeline:
   action: evidence_added
   contributor: mbtiongson1
   details: 'Added evidence from https://github.com/Aaryan1524/Visualize (type: repo-own)'
+- timestamp: '2026-12-19T19:53:11Z'
+  action: rank_up
+  contributor: mbtiongson1
+  details: Calibrated level from 2★ to 3★
 evidence:
 - source: https://github.com/Aaryan1524/Visualize
   evaluator: mbtiongson1

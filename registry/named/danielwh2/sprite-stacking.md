@@ -5,7 +5,7 @@ contributor: danielwh2
 origin: false
 genericSkillRef: layered-sprite-construction
 status: named
-level: 2★
+level: 3★
 description: Makes fake-3D rotatable pixel art with sprite stacking. Turns four orthographic
   views (top, side, front, back) into a visual-hull carved slice strip, checks it,
   and renders a crisp turntable for web Canvas, Godot, Unity or Phaser. Use when someone
@@ -30,6 +30,10 @@ timeline:
   action: evidence_added
   contributor: mbtiongson1
   details: 'Added evidence from https://github.com/danielwh2/ply2d (type: repo-own)'
+- timestamp: '2026-12-19T19:53:15Z'
+  action: rank_up
+  contributor: mbtiongson1
+  details: Calibrated level from 2★ to 3★
 evidence:
 - source: https://github.com/danielwh2/ply2d
   evaluator: mbtiongson1

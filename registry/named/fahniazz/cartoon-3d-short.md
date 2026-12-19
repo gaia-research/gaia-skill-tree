@@ -5,7 +5,7 @@ contributor: fahniazz
 origin: false
 genericSkillRef: video-composition
 status: named
-level: 2★
+level: 3★
 description: Make a ~55-70 s vertical cartoon story short ("2D characters in a 3D
   world", rendered with three.js in Remotion). Looks - painted (rail, bridge, palace),
   PBR (court), diorama (our house style), Minecraft voxel. Use for any story short
@@ -31,6 +31,10 @@ timeline:
   contributor: mbtiongson1
   details: 'Added evidence from https://github.com/fahniazz/claude-shorts-skills (type:
     repo-own)'
+- timestamp: '2026-12-19T19:53:31Z'
+  action: rank_up
+  contributor: mbtiongson1
+  details: Calibrated level from 2★ to 3★
 evidence:
 - source: https://github.com/fahniazz/claude-shorts-skills
   evaluator: mbtiongson1

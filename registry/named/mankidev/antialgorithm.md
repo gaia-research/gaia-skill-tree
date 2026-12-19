@@ -5,7 +5,7 @@ contributor: mankidev
 origin: false
 genericSkillRef: creative-divergence
 status: named
-level: 2★
+level: 4★
 description: '''Stops the safe, average, comfortable pick that AI reaches for first.
   Use when a creative choice is left open to the agent: ideas, names, story, game
   mechanics, visual style, color, poster or page layout, app or web interface design,
@@ -32,6 +32,10 @@ timeline:
   action: evidence_added
   contributor: mbtiongson1
   details: 'Added evidence from https://github.com/mankidev/antialgorithm (type: repo-own)'
+- timestamp: '2026-12-19T19:52:41Z'
+  action: rank_up
+  contributor: mbtiongson1
+  details: Calibrated level from 2★ to 4★
 evidence:
 - source: https://github.com/mankidev/antialgorithm
   evaluator: mbtiongson1

@@ -5,7 +5,7 @@ contributor: fahniazz
 origin: false
 genericSkillRef: video-composition
 status: named
-level: 2★
+level: 3★
 description: Bikin video cerita Minecraft format "In this world / In this town" (fiktif,
   vertikal) yang dirender penuh di Remotion + three.js tanpa membuka game. Satu sutradara
   (sesi utama) memimpin - script dari user dikunci apa adanya (atau ditulis sekali
@@ -33,6 +33,10 @@ timeline:
   contributor: mbtiongson1
   details: 'Added evidence from https://github.com/fahniazz/claude-shorts-skills (type:
     repo-own)'
+- timestamp: '2026-12-19T19:53:40Z'
+  action: rank_up
+  contributor: mbtiongson1
+  details: Calibrated level from 2★ to 3★
 evidence:
 - source: https://github.com/fahniazz/claude-shorts-skills
   evaluator: mbtiongson1
