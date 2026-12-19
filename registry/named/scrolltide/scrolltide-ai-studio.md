@@ -37,6 +37,11 @@ timeline:
   action: rank_up
   contributor: mbtiongson1
   details: Calibrated level from 2★ to 3★
+- timestamp: '2026-12-19T20:54:33Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM (none) -> 78.75, grade (none) -> B (gaia dev calibrate-trust-magnitude;
+    Issue #1600)'
 evidence:
 - source: https://github.com/scrolltide/ai-studio-skill
   evaluator: mbtiongson1
@@ -60,6 +65,9 @@ evidence:
   sourceStartedAt: '2026-11-23'
 verification:
   firstEvidenceAt: '2026-12-19T19:50:48Z'
+trustMagnitude: 78.75
+overallTrustGrade: B
+trustMagnitudeInputHash: ed93088438f878585214fc5151d38ebac91ec4f65adea3b634e8cdf1acb89ca8
 ---
 
 ## Installation

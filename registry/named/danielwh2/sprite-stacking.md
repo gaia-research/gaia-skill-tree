@@ -34,6 +34,11 @@ timeline:
   action: rank_up
   contributor: mbtiongson1
   details: Calibrated level from 2★ to 3★
+- timestamp: '2026-12-19T20:54:38Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM (none) -> 87.45, grade (none) -> B (gaia dev calibrate-trust-magnitude;
+    Issue #1600)'
 evidence:
 - source: https://github.com/danielwh2/ply2d
   evaluator: mbtiongson1
@@ -57,6 +62,9 @@ evidence:
   sourceStartedAt: '2026-11-20'
 verification:
   firstEvidenceAt: '2026-12-19T19:48:24Z'
+trustMagnitude: 87.45
+overallTrustGrade: B
+trustMagnitudeInputHash: 73ebc777410370e3c48c80c8afcb8dc084f32bb7df7f8ad0ffb935a12b9afc4a
 ---
 
 ## Installation

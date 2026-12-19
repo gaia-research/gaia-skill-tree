@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-19T20:28:00Z",
+  "generatedAt": "2026-12-19T20:55:00Z",
   "distribution": {
-    "total": 359,
+    "total": 356,
     "S": 3,
-    "A": 59,
+    "A": 56,
     "B": 60,
     "C": 235,
     "ungraded": 2,
     "floor": 0,
-    "up": 8
+    "up": 5
   },
   "rows": [
     {
@@ -774,45 +774,6 @@
       },
       "origin": true,
       "branch": "unique"
-    },
-    {
-      "id": "fahniazz/cartoon-3d-short",
-      "trustMagnitude": 104.98,
-      "grade": "A",
-      "level": "3★",
-      "storedStars": "3★",
-      "typeBreakdown": {
-        "github-stars-own": 68.98,
-        "repo-own": 36.0
-      },
-      "origin": false,
-      "branch": "standard"
-    },
-    {
-      "id": "fahniazz/minecraft-shorts",
-      "trustMagnitude": 104.98,
-      "grade": "A",
-      "level": "3★",
-      "storedStars": "3★",
-      "typeBreakdown": {
-        "github-stars-own": 68.98,
-        "repo-own": 36.0
-      },
-      "origin": false,
-      "branch": "standard"
-    },
-    {
-      "id": "fahniazz/minecraft-story",
-      "trustMagnitude": 104.98,
-      "grade": "A",
-      "level": "3★",
-      "storedStars": "3★",
-      "typeBreakdown": {
-        "github-stars-own": 68.98,
-        "repo-own": 36.0
-      },
-      "origin": false,
-      "branch": "standard"
     },
     {
       "id": "mattpocock/engineering",

@@ -1,57 +1,6 @@
 {
   "skills": [
     {
-      "id": "aplaceforallmystuff/log-to-daily",
-      "name": "Log To Daily",
-      "level": "2★",
-      "trustMagnitude": 22.67,
-      "overallTrustGrade": "C",
-      "fusionScore": 0.0,
-      "contributor": "aplaceforallmystuff",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/aplaceforallmystuff/log-to-daily.json"
-      },
-      "genericSkillRef": "session-journaling"
-    },
-    {
-      "id": "mattpocock/code-review",
-      "name": "Code Review",
-      "level": "2★",
-      "trustMagnitude": 20.77,
-      "overallTrustGrade": "C",
-      "fusionScore": 140.0,
-      "contributor": "mattpocock",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/mattpocock/code-review.json"
-      },
-      "genericSkillRef": "requesting-code-review"
-    },
-    {
-      "id": "mattpocock/research",
-      "name": "Research",
-      "level": "2★",
-      "trustMagnitude": 20.77,
-      "overallTrustGrade": "C",
-      "fusionScore": 60.0,
-      "contributor": "mattpocock",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/mattpocock/research.json"
-      },
-      "genericSkillRef": "research"
-    },
-    {
       "id": "mattpocock/to-questionnaire",
       "name": "To Questionnaire",
       "level": "2★",
@@ -160,7 +109,7 @@
   ],
   "page": 8,
   "totalPages": 8,
-  "totalSkills": 359,
+  "totalSkills": 356,
   "_links": {
     "self": "/api/v1/skills/page-8.json",
     "prev": "/api/v1/skills/page-7.json"

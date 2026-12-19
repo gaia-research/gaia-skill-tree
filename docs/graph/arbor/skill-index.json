@@ -2,29 +2,29 @@
   "schema": "gaia.skill-index/v2",
   "generatedAt": "2026-12-19T00:00:00.000Z",
   "source": "https://gaiaskilltree.com",
-  "sourceDigest": "sha256:414f966c2b595ad4e760f7b5a9c0b40d57e2219c73eeed6dee000479c67299fd",
-  "sourceRevision": "sha256:414f966c2b595ad4e760f7b5a9c0b40d57e2219c73eeed6dee000479c67299fd",
+  "sourceDigest": "sha256:cce572425f318a058642ab0bfb6e85f520ac3eb36ebe15095dbe2927758d7af7",
+  "sourceRevision": "sha256:cce572425f318a058642ab0bfb6e85f520ac3eb36ebe15095dbe2927758d7af7",
   "sourceWorkflow": "gaia-skill-tree/scripts/generateNamedIndex.py -> registry/named-skills.json",
   "builder": {
     "version": "skill-index-builder/0.2.0",
     "expansion": "generated"
   },
   "stats": {
-    "docs": 476,
+    "docs": 473,
     "awaitingClassification": 44,
     "unreachable": 93,
-    "missingTags": 313,
+    "missingTags": 310,
     "expandedDocs": 385,
     "staleExpansions": 1,
     "avgFieldLen": {
-      "name": 2.2269,
-      "id": 3.4538,
-      "title": 2.6261,
-      "tags": 2.2542,
-      "genericSkillRef": 2.355,
-      "expansions": 63.0861,
-      "terms": 51.2899,
-      "description": 33.8046
+      "name": 2.2262,
+      "id": 3.4545,
+      "title": 2.6279,
+      "tags": 2.2685,
+      "genericSkillRef": 2.3573,
+      "expansions": 63.4863,
+      "terms": 51.6152,
+      "description": 33.4651
     }
   },
   "docs": [
@@ -5139,87 +5139,6 @@
       "level": "4★",
       "trust": {
         "level": "4★",
-        "grade": "A",
-        "trustNumber": 104.98
-      },
-      "retrieval": {
-        "expansions": [],
-        "terms": [],
-        "vector": null
-      }
-    },
-    {
-      "id": "fahniazz/cartoon-3d-short",
-      "name": "Cartoon 3D Short",
-      "title": "Cartoon 3D Short",
-      "contributor": "fahniazz",
-      "genericSkillRef": "video-composition",
-      "description": "Make a ~55-70 s vertical cartoon story short (\"2D characters in a 3D world\", rendered with three.js in Remotion). Looks - painted (rail, bridge, palace), PBR (court), diorama (our house style), Minecraft voxel. Use for any story short with cartoon characters in 3D, formula-B (mocked then proven right) or formula-C (how you invented X) stories, or \"use the cartoon short skill\".",
-      "tags": [],
-      "links": {
-        "github": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/cartoon-3d-short/SKILL.md"
-      },
-      "installable": true,
-      "suiteComponents": [],
-      "registryOnly": false,
-      "classified": true,
-      "level": "3★",
-      "trust": {
-        "level": "3★",
-        "grade": "A",
-        "trustNumber": 104.98
-      },
-      "retrieval": {
-        "expansions": [],
-        "terms": [],
-        "vector": null
-      }
-    },
-    {
-      "id": "fahniazz/minecraft-shorts",
-      "name": "Minecraft Shorts",
-      "title": "Minecraft Shorts",
-      "contributor": "fahniazz",
-      "genericSkillRef": "video-composition",
-      "description": "Write ~30-60 s Minecraft short scripts (narration EN + ID, fact check, in-game test list, footage prep) with three proven formulas - \"What happens if...?\" rule-collision test, Formula C \"How you built X\" evolution ladder (ends \"Congratulations, you have built a ___\"), and the \"How to stop X\" defense cascade. Script-only by default (the user records and voices); optional in-game mode where Claude records the footage itself (bot + ServerReplay + Flashback). Use when the user asks for a Minecraft short/idea/script, \"formula minecraft\", \"what happens if minecraft\", \"formula trident\", \"formula C minecraft\", \"how you invented minecraft\", \"minecraft ladder\", \"how to stop X minecraft\", or asks Claude to make the in-game footage (\"mode in-game\", \"render pakai flashback\").",
-      "tags": [],
-      "links": {
-        "github": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-shorts/SKILL.md"
-      },
-      "installable": true,
-      "suiteComponents": [],
-      "registryOnly": false,
-      "classified": true,
-      "level": "3★",
-      "trust": {
-        "level": "3★",
-        "grade": "A",
-        "trustNumber": 104.98
-      },
-      "retrieval": {
-        "expansions": [],
-        "terms": [],
-        "vector": null
-      }
-    },
-    {
-      "id": "fahniazz/minecraft-story",
-      "name": "Minecraft Story",
-      "title": "Minecraft Story",
-      "contributor": "fahniazz",
-      "genericSkillRef": "video-composition",
-      "description": "Bikin video cerita Minecraft format \"In this world / In this town\" (fiktif, vertikal) yang dirender penuh di Remotion + three.js tanpa membuka game. Satu sutradara (sesi utama) memimpin - script dari user dikunci apa adanya (atau ditulis sekali dari ide) → cast + VO terkunci → shotlist → dunia W0 → STORYBOARD bergambar (gate) → keying per section paralel + rencana suara → draft (gate) → final 2K 60 fps + stems + captions + paket publish. Durasi = durasi VO. Pakai saat user minta video cerita Minecraft \"in this world/town\".",
-      "tags": [],
-      "links": {
-        "github": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-story/SKILL.md"
-      },
-      "installable": true,
-      "suiteComponents": [],
-      "registryOnly": false,
-      "classified": true,
-      "level": "3★",
-      "trust": {
-        "level": "3★",
         "grade": "A",
         "trustNumber": 104.98
       },

@@ -36,6 +36,11 @@ timeline:
   action: rank_up
   contributor: mbtiongson1
   details: Calibrated level from 2★ to 4★
+- timestamp: '2026-12-19T20:54:32Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM (none) -> 115.68, grade (none) -> A (gaia dev calibrate-trust-magnitude;
+    Issue #1600)'
 evidence:
 - source: https://github.com/mankidev/antialgorithm
   evaluator: mbtiongson1
@@ -60,6 +65,9 @@ evidence:
   grade: B
 verification:
   firstEvidenceAt: '2026-12-19T19:50:25Z'
+trustMagnitude: 115.68
+overallTrustGrade: A
+trustMagnitudeInputHash: 57803953be95b4ecf7810d261810aefe5a01177693b65b6d9b110f3952bb823f
 ---
 
 ## Installation

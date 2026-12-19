@@ -144,19 +144,6 @@
       }
     },
     {
-      "handle": "fahniazz",
-      "namedSkills": 4,
-      "topSkill": {
-        "id": "fahniazz/captions",
-        "level": "4★",
-        "trustMagnitude": 104.98
-      },
-      "prestigeScore": 419.92,
-      "_links": {
-        "self": "/api/v1/contributors/fahniazz.json"
-      }
-    },
-    {
       "handle": "firecrawl",
       "namedSkills": 6,
       "topSkill": {
@@ -440,6 +427,19 @@
       "prestigeScore": 113.31,
       "_links": {
         "self": "/api/v1/contributors/hikari9.json"
+      }
+    },
+    {
+      "handle": "fahniazz",
+      "namedSkills": 1,
+      "topSkill": {
+        "id": "fahniazz/captions",
+        "level": "4★",
+        "trustMagnitude": 104.98
+      },
+      "prestigeScore": 104.98,
+      "_links": {
+        "self": "/api/v1/contributors/fahniazz.json"
       }
     },
     {

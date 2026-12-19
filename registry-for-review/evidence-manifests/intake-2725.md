@@ -15,3 +15,6 @@ Collected 2026-12-19; upstream HEADs pinned and re-verified at ingest. Host-repo
 | danielwh2/sprite-stacking | 2882 | 52 / 1 | d375859b6950fd9b33c91dbf69a991bbf1e4a784 |
 
 Licence note (scrolltide): SKILL.md, patterns, scripts MIT; library/*.md builds and downloaded assets all-rights-reserved. Only the MIT SKILL.md is linked.
+
+## Deferred from this landing
+`fahniazz/cartoon-3d-short`, `fahniazz/minecraft-shorts`, `fahniazz/minecraft-story` (locked → `video-composition`) were ingested and appraised (TM 104.98, grade A) but removed from the landing (`gaia dev rm`) because the required Calibration Drift Gate demands 4★ while the Unique-branch Origin gate (Origin: heygen-com/hyperframes) forbids it. Tracking: #2730. Mapping decision unchanged; they re-enter once the gate conflict is fixed.
