@@ -238,10 +238,25 @@ def reviewMarkerCommand(args) -> int:
     return 0
 
 
+def loadGateModule(path: Path):
+    """Import a gate file by path. The module is registered in sys.modules
+    before execution because its dataclasses resolve their own module."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("gaiaMainMergeGate", path)
+    gate = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = gate
+    try:
+        spec.loader.exec_module(gate)
+    except BaseException:
+        sys.modules.pop(spec.name, None)
+        raise
+    return gate
+
+
 def mergeCheckCommand(args) -> int:
     """Build the same snapshot the workflow builds and run the same gate."""
     import datetime
-    import importlib.util
 
     repo = oneshot.REPOSITORY
     # The gate CODE comes from the default branch, like the workflow's: a
@@ -251,9 +266,7 @@ def mergeCheckCommand(args) -> int:
     gatePath.write_text(oneshot.ghRun(["api", "-H", "Accept: application/vnd.github.raw+json",
                                        f"repos/{repo}/contents/scripts/pr_merge_authorization.py?ref=main"]),
                         encoding="utf-8")
-    spec = importlib.util.spec_from_file_location("mainMergeGate", gatePath)
-    gate = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(gate)
+    gate = loadGateModule(gatePath)
     buildSnapshot, evaluate, grantIssueOf = gate.buildSnapshot, gate.evaluate, gate.grantIssueOf
 
     def dump(target: Path, apiPath: str, paginate: bool = False) -> None:
