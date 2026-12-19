@@ -262,3 +262,12 @@ def testPostGrantIsIdempotent():
     assert result == {"commentId": 41, "issue": 9, "reused": True}
     assert not any(a[1].endswith("/comments") and "-f" in a for a in calls)  # no second record
     assert calls[-1][1].endswith("/labels")
+
+
+def testMergeCheckLoadsTheGateFileByPath():
+    """Post-merge readback regression: the downloaded gate must import by path."""
+    from gaia_cli.commands.dev import oneshotCmd
+
+    gate = oneshotCmd.loadGateModule(ROOT / "scripts" / "pr_merge_authorization.py")
+    decision = gate.evaluate({}, json.loads((ROOT / ".github" / "merge-authorization.json").read_text()))
+    assert decision.authorized is False and decision.reasons == ["pull request data is missing"]

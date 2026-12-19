@@ -90,14 +90,14 @@
           "docs/api/v1/**/*.json",
           "docs/u/*/index.html",
           "docs/tree.md",
-          "docs/index.html",
-          "docs/about.html",
-          "README.md"
+          "README.md",
+          "docs/*.html",
+          "docs/*/index.html",
+          "docs/*/*/index.html",
+          "docs/named/report.html",
+          "docs/sitemap.xml"
         ],
-        "numericOnlyPaths": [
-          "docs/index.html",
-          "docs/about.html"
-        ],
+        "numericOnlyPaths": [],
         "requiredChecks": [
           "Schema + DAG + Integrity Checks",
           "Verify branch scope matches changed files"
@@ -109,7 +109,11 @@
           "review/meta/oneshot-{grantIssue}-*"
         ],
         "regionOnlyPaths": [
-          "README.md"
+          "README.md",
+          "docs/*.html",
+          "docs/*/index.html",
+          "docs/*/*/index.html",
+          "docs/named/report.html"
         ]
       },
       "generated-artifact-sync": {
@@ -131,14 +135,15 @@
           "registry/arbor/runtime/**/*.json",
           "registry/arbor/edges.json",
           "skill-trees/*/skill-tree.md",
-          "docs/index.html",
-          "docs/about.html",
-          "README.md"
+          "README.md",
+          "docs/*.html",
+          "docs/*/index.html",
+          "docs/*/*/index.html",
+          "docs/named/report.html",
+          "docs/sitemap.xml",
+          "docs/u/*/index.html"
         ],
-        "numericOnlyPaths": [
-          "docs/index.html",
-          "docs/about.html"
-        ],
+        "numericOnlyPaths": [],
         "requiredChecks": [
           "Schema + DAG + Integrity Checks",
           "Verify branch scope matches changed files"
@@ -148,7 +153,11 @@
           "review/meta/oneshot-{grantIssue}-*"
         ],
         "regionOnlyPaths": [
-          "README.md"
+          "README.md",
+          "docs/*.html",
+          "docs/*/index.html",
+          "docs/*/*/index.html",
+          "docs/named/report.html"
         ]
       }
     }
