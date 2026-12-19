@@ -434,3 +434,23 @@ def testGeneratedPagesStillAllowed():
 def testIntegrationBranchOfTheRunIsAccepted():
     assert decide(snapshot(headRef="dev/oneshot-77")).authorized
     refusedWith(decide(snapshot(headRef="dev/oneshot-78")), "not a branch of grant issue #77")
+
+
+
+@pytest.mark.parametrize("old,new", [
+    ('<div style="opacity: 1">x</div>', '<div style="opacity: 0">x</div>'),
+    ('<img width=100 src=a.png>', '<img width=0 src=a.png>'),
+])
+def testNumericGuardIgnoresNumbersInsideTags(old, new):
+    refusedWith(decide(statSnap(f"@@ -1 +1 @@\n-{old}\n+{new}\n")), "more than numbers")
+
+
+def testNumericGuardRefusesMovedLines():
+    patch = "@@ -1,3 +1,2 @@\n-<script src=a.js></script>\n <p>x</p>\n@@ -9,1 +8,2 @@\n <p>y</p>\n+<script src=a.js></script>\n"
+    refusedWith(decide(statSnap(patch)), "more than numbers")
+
+
+def testNumericGuardAcceptsMultiLineInPlaceRestamp():
+    patch = ("@@ -1,3 +1,3 @@\n <div>\n-<b>318</b>capabilities\n-<span>Ledger 2 Dec 2026</span>\n"
+             "+<b>321</b>capabilities\n+<span>Ledger 7 Dec 2026</span>\n </div>\n")
+    assert decide(statSnap(patch)).authorized

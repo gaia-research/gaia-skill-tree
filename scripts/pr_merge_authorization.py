@@ -622,29 +622,57 @@ MONTHS = re.compile(
 FREENUMBER = re.compile(r"(?<![A-Za-z0-9_./\-])\d[\d,]*(?![A-Za-z0-9_/\-]|\.[A-Za-z0-9])")
 
 
-def normalizeNumeric(line: str) -> str:
-    return FREENUMBER.sub("#", MONTHS.sub("@", line))
+TAG = re.compile(r"(<[^>]*>)")
+
+
+def normalizeNumeric(line: str, html: bool = False) -> str:
+    if not html:
+        return FREENUMBER.sub("#", MONTHS.sub("@", line))
+    # In HTML only text between tags may change: numbers inside a tag
+    # (attributes, inline styles such as opacity:1) stay literal.
+    return "".join(part if TAG.fullmatch(part) else FREENUMBER.sub("#", MONTHS.sub("@", part))
+                   for part in TAG.split(line))
 
 
 def numericOnlyProblem(snapshot: Mapping[str, Any], path: str) -> str | None:
-    """None when the file's patch changes only free-standing numbers and month names."""
+    """None when the file's patch only rewrites lines in place, changing only
+    free-standing numbers and month names (in HTML: only in text, not tags)."""
     patches = snapshot.get("filePatches")
     patch = patches.get(path) if isinstance(patches, Mapping) else None
     if not isinstance(patch, str):
         return f"{path} may change only numbers and dates, but its patch is unavailable"
-    added, removed = [], []
+    html = path.lower().endswith((".html", ".htm"))
+    problem = f"{path} changes more than numbers and dates (design surface; founder gate)"
+    removed: list[str] = []
+    added: list[str] = []
+
+    def flush() -> bool:
+        # Each run of removed lines must be followed by exactly as many added
+        # lines, equal pairwise after normalization: an in-place restamp. A
+        # moved, inserted or deleted line breaks the pairing.
+        ok = len(removed) == len(added) and all(
+            normalizeNumeric(a, html) == normalizeNumeric(b, html) for a, b in zip(removed, added))
+        removed.clear()
+        added.clear()
+        return ok
+
     # Compare patches carry no file headers: every "+"/"-" line is content
-    # (B1: skipping "+++" lines let "++<script>" through). Only hunk headers
-    # and the no-newline marker are structure.
+    # (a "+++" line is an added line starting "++"). Only hunk headers and the
+    # no-newline marker are structure.
     for line in patch.splitlines():
-        if line.startswith("@@") or line.startswith("\\"):
+        if line.startswith("\\"):
             continue
-        if line.startswith("+"):
-            added.append(normalizeNumeric(line[1:]))
-        elif line.startswith("-"):
-            removed.append(normalizeNumeric(line[1:]))
-    if sorted(added) != sorted(removed):
-        return f"{path} changes more than numbers and dates (design surface; founder gate)"
+        if line.startswith("-"):
+            if added and not flush():
+                return problem
+            removed.append(line[1:])
+        elif line.startswith("+"):
+            added.append(line[1:])
+        else:  # context line or hunk header ends a change run
+            if (removed or added) and not flush():
+                return problem
+    if (removed or added) and not flush():
+        return problem
     return None
 
 

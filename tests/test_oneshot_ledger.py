@@ -249,7 +249,8 @@ def testPostGrantIsIdempotent():
     run = ledger()
     grant = oneshot.renderGrant(run, invocation="/gaia-full-pipeline --oneshot example/skill")
     calls = []
-    existing = [[{"id": 41, "body": oneshot.grantComment(grant)}]]
+    existing = [[{"id": 40, "body": oneshot.grantComment(grant), "author_association": "NONE"},
+                 {"id": 41, "body": oneshot.grantComment(grant), "author_association": "OWNER"}]]
 
     def fakeGh(args):
         calls.append(args)

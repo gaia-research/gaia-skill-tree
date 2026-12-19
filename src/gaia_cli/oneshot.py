@@ -223,7 +223,10 @@ def ghRun(args: list[str]) -> str:
 def searchIntakeIssues(ledger: dict[str, Any], gh: GhRunner = ghRun) -> dict[str, Any]:
     """Open or closed intake issues for this run (by marker) or its sources."""
     results: dict[str, Any] = {"byRun": [], "bySource": {}, "errors": []}
-    queries = [("byRun", f'repo:{REPOSITORY} is:issue "{RUNMARKER} runId={ledger["runId"]}" in:body,comments')]
+    # The marker counts in the issue BODY (a run-created issue) only; an adopted
+    # issue is pinned in the ledger, not rediscovered from comments that anyone
+    # could post on an unrelated issue.
+    queries = [("byRun", f'repo:{REPOSITORY} is:issue "{RUNMARKER} runId={ledger["runId"]}" in:body')]
     queries += [(source, f'repo:{REPOSITORY} is:issue "{source}" in:body,title') for source in ledger["sources"]]
     for key, query in queries:
         try:
@@ -527,6 +530,12 @@ def postGrant(issue: int, grant: dict[str, Any], gh: GhRunner = ghRun) -> dict[s
             try:
                 data = json.loads(match.group(1))
             except ValueError:
+                continue
+            # Only an admin-written, unexpired record for this run counts; a
+            # decoy from anyone else must not suppress the real grant.
+            if comment.get("author_association") not in ("OWNER", "MEMBER", "COLLABORATOR"):
+                continue
+            if str(data.get("expiresAt") or "") <= isoZ(utcNow()):
                 continue
             if data.get("runId") == grant["runId"]:
                 if existing is not None:
