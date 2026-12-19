@@ -47,8 +47,8 @@ Only these profiles may take their own scoped PR to merge on the one-shot route.
 
 | Profile | Conducting skill | Change class | Paths (summary) |
 |---|---|---|---|
-| `curation-full-pipeline@1` | `/gaia-full-pipeline --oneshot` | the run's landing PR: integration branch `dev/oneshot-<grant issue>` (batch, the merged `review/meta/intake-<N>` promotion PR, generated Class S artifacts), or a `review/meta/intake-<N>` / `review/meta/oneshot-<N>-*` head | extension-allowlisted: `registry/{nodes,support,suites,provenance,installability,arbor}/**/*.json`, `registry/named/**/*.md`, catalog files, `registry-for-review/**/*.{json,md}`, `evidence/**/*.{md,json,jsonl}`, `skill-trees/**/*.{json,md}`, `docs/graph/**/*.json` + `gaia.gexf` + `gaia.svg`, `docs/api/v1/**/*.json`, `docs/u/*/index.html` (whole-file regenerated and hard-checked), `docs/tree.md`; `docs/index.html`, `docs/about.html` only when their diff rewrites lines in place and changes only free-standing numbers and month names in text between two tags (plus the `data-snapshot` date); `README.md` only inside its build-generated `<!-- gaia:*-start/end -->` regions (base and head compared outside them) |
-| `generated-artifact-sync@1` | `/gaia-docs-sync`, `/regen` | Class S regeneration, no curated data; head branch `review/meta/oneshot-<grant issue>-*` | `docs/graph/**/*.json` + `gaia.gexf` + `gaia.svg`, `docs/api/v1/**/*.json`, `docs/tree.md`, `registry/registry.md`, Arbor projection JSON, skill-tree mirrors; stat pages numbers-and-dates only; README generated regions only |
+| `curation-full-pipeline@1` | `/gaia-full-pipeline --oneshot` | the run's landing PR: integration branch `dev/oneshot-<grant issue>` (batch, the merged `review/meta/intake-<N>` promotion PR, generated Class S artifacts), or a `review/meta/intake-<N>` / `review/meta/oneshot-<N>-*` head | extension-allowlisted: `registry/{nodes,support,suites,provenance,installability,arbor}/**/*.json`, `registry/named/**/*.md`, catalog files, `registry-for-review/**/*.{json,md}`, `evidence/**/*.{md,json,jsonl}`, `skill-trees/**/*.{json,md}`, `docs/graph/**/*.json` + `gaia.gexf` + `gaia.svg`, `docs/api/v1/**/*.json`, `docs/u/*/index.html` (whole-file regenerated and hard-checked), `docs/tree.md`; `docs/sitemap.xml` (whole-file generated and checked); prerendered pages (`docs/*.html`, `docs/*/index.html`, `docs/*/*/index.html`, `docs/named/report.html`) and `README.md` only inside their build-generated `<!-- gaia:NAME-start[:part] -->` regions. Outside the regions a page may only restamp, line for line, free-standing numbers and month names in text between two tags, the `data-snapshot` date and counts in its meta description; any other file must be identical. A new or deleted page fails closed |
+| `generated-artifact-sync@1` | `/gaia-docs-sync`, `/regen` | Class S regeneration, no curated data; head branch `review/meta/oneshot-<grant issue>-*` | `docs/graph/**/*.json` + `gaia.gexf` + `gaia.svg`, `docs/api/v1/**/*.json`, `docs/tree.md`, `registry/registry.md`, Arbor projection JSON, skill-tree mirrors; prerendered pages and README generated regions only |
 
 Both profiles require an independent review of the exact head and green `Schema + DAG + Integrity Checks` (which runs `gaia dev docs --check`, the generated-artifact guard) and `Verify branch scope matches changed files`, and no failed check on the head.
 
@@ -73,7 +73,7 @@ All of the unattended route's checks (same-repo, non-draft, file list bound to e
 
 1. the PR body carries `Gaia-OneShot-Profile`, `-Grant`, `-Run`, `-Executor` trailers (pointers only; duplicated trailers refuse) and its head branch belongs to the grant's intake issue (profile `headBranches`);
 2. a valid grant (§II) for that run, profile version and base;
-3. every touched path, including rename sources, inside the profile and outside the floor; numbers-and-dates-only diffs on the two stat pages (other restamped lines, such as numbers inside tags, fail closed to the founder); README changes only inside generated regions;
+3. every touched path, including rename sources, inside the profile and outside the floor; every page either whole-file generated and checked (`docs/u/*/index.html`, `docs/graph/gaia.svg`) or region-guarded as in §III (base and head contents fetched by SHA);
 4. the newest `gaia-oneshot-review v1` marker for the **exact head SHA**, by a write-capable account, approves, and its reviewer id differs from the executor id (case-insensitive). An edited marker for that head blocks; a non-admin PR author cannot review its own PR (admins are exempt only because of the §II identity limitation); a push after review makes the review stale;
 5. on the final pre-merge evaluation, every required check succeeded on that head **as reported by GitHub Actions** (app 15368, the app the ruleset names), and no check run from any app failed on it (a later same-named run cannot hide a failure);
 6. merge commit only (squash is disabled), `--match-head-commit` pinned to the evaluated head, no admin bypass, no direct push;
@@ -147,3 +147,19 @@ Independent review (fresh-context reviewer, 2026-12-19) found one blocker (a `++
 - `tests/test_oneshot_merge_gate.py`: eligible grant; pending vs final checks; bounded maintenance profile; unattended route unchanged; unauthorized profile; version mismatch; mixed diff; policy edit (self-escalation); design surface; schema; path outside profile; policy cannot widen onto the floor; rename source on floor; numbers-only page guard; expired, over-long, revoked (three ways) grant; kill switch; non-admin, edited, early-label, other-run, other-profile, duplicate grant; duplicate or missing trailers; stale review; head change; changes-requested; self-review; outsider review; edited review; failed CI; draft and fork; missing ruleset; floor coverage; end-to-end from raw API dumps; missing dumps fail closed.
 - `tests/test_oneshot_ledger.py`: content-addressed run ID; ordered checkpoints; tamper-evident receipt chain; decision validation and accounting; issue-first refusal; TM forecast via the canonical engine (verified vs provisional, Star Bar); deterministic topology retrieval; intake issue reuse/create/ambiguity; registry search; grant invocation and lifetime; **the CLI-rendered grant is accepted by the gate**; CLI plan/decide round trip.
 - Pilot: `founder/reports/oneshot-pilot-2026-12/` (five upstream repositories, preview mode).
+
+## XIII. Amendment after the first live run (2026-12-19)
+
+The first live one-shot batch (#2725, landing PR #2729) showed that a real curation regeneration also rewrites
+the prerendered atlas pages (`scripts/atlas/prerender.mjs` writes between `gaia:atlas` regions, which
+`build_docs.py --check` verifies), `docs/u/index.html` and `docs/sitemap.xml`. Version 1 of the curation profile
+could not cover them, so no curation PR could pass. The profiles now list those generated surfaces with the region
+guard of §III. That keeps their design (everything outside the regions) founder-gated, while the build-verified region
+content can change. The profile version stays 1, because this makes v1 do what §III ratified ("the canonical intake
+promotion PR and its generated Class S artifacts"); it adds no new change class.
+
+The same run found that every `pull_request_target` workflow in the repository (auto-merge, auto-triage,
+first-time-contributor) has ended in `startup_failure` since at least 2026-12-07. That is a repository or organization
+Actions setting, which agents cannot read or change. Until the founder restores it, the unattended workflow does not
+run, and the executor uses the equivalent route: `gaia dev oneshot merge-check <PR> --final` (gate code and policy from
+`main`), then a merge commit pinned to the evaluated head, only when it prints `"authorized": true`.

@@ -296,16 +296,16 @@ def mergeCheckCommand(args) -> int:
             dump(d / "grant-events.json", f"repos/{repo}/issues/{grant}/events?per_page=100", paginate=True)
             dump(d / "pr-comments.json", f"repos/{repo}/issues/{args.pr}/comments?per_page=100", paginate=True)
             dump(d / "check-runs.json", f"repos/{repo}/commits/{head}/check-runs?per_page=100", paginate=True)
-            changed = [f.get("filename") for f in json.loads((d / "compare.json").read_text() or "{}").get("files", [])]
-            for key, path in gate.CONTENTPATHS.items():
-                if path in changed:
-                    for side, sha in (("base", base.get("sha")), ("head", head)):
-                        try:
-                            (d / f"content-{key}.{side}").write_text(oneshot.ghRun(
-                                ["api", "-H", "Accept: application/vnd.github.raw+json",
-                                 f"repos/{repo}/contents/{path}?ref={sha}"]), encoding="utf-8")
-                        except subprocess.CalledProcessError:
-                            pass
+            for path in gate.contentPathsFor(d, policy):
+                key = gate.contentKey(path)
+                (d / f"content-{key}.path").write_text(path, encoding="utf-8")
+                for side, sha in (("base", base.get("sha")), ("head", head)):
+                    try:
+                        (d / f"content-{key}.{side}").write_text(oneshot.ghRun(
+                            ["api", "-H", "Accept: application/vnd.github.raw+json",
+                             f"repos/{repo}/contents/{path}?ref={sha}"]), encoding="utf-8")
+                    except subprocess.CalledProcessError:
+                        pass
             logins = set()
             for name in ("grant-comments.json", "grant-events.json", "pr-comments.json"):
                 text = (d / name).read_text() or "[]"

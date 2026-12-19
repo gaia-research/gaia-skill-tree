@@ -56,6 +56,7 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import hashlib
 import json
 import re
 import sys
@@ -163,9 +164,12 @@ ONESHOTFLOOR = (
 # Exceptions the floor allows ONLY when a profile also lists them: generated,
 # whole-file-checked pages (docs/u profile pages are regenerated and diffed by
 # the required check) and the graph SVG; stat pages are numbers-only guarded.
-ONESHOTFLOOREXCEPTIONS = (
-    "docs/u/*/index.html", "docs/index.html", "docs/about.html", "docs/graph/gaia.svg",
-)
+ONESHOTFLOOREXCEPTIONS = ("docs/**/*.html", "docs/graph/gaia.svg")
+# Pages regenerated as WHOLE files and diffed by the required check
+# (build_docs.py --check, profiles step). Every other docs page a profile lists
+# must be region-guarded or numbers-only guarded, so a hand-made design change
+# outside the build's generated regions can never ride a one-shot PR.
+WHOLEFILEGENERATED = ("docs/u/*/index.html", "docs/graph/gaia.svg", "docs/sitemap.xml")
 
 
 @dataclass
@@ -573,6 +577,13 @@ def evaluateOneShot(snapshot: Mapping[str, Any], policy: Mapping[str, Any], pr: 
     # Hand-maintained pages that the build only restamps (stat strips, dates):
     # their diff may change digits and dates and nothing else.
     for path in touched:
+        lowered = path.lower()
+        guarded = (pathMatches(path, profile["numericOnlyPaths"]) or pathMatches(path, profile["regionOnlyPaths"]))
+        wholeFile = pathMatches(path, list(WHOLEFILEGENERATED))
+        if lowered.endswith((".html", ".htm", ".svg")) and not guarded and not wholeFile:
+            reasons.append(f"{path} is a page that is neither whole-file generated nor region-guarded (founder gate)")
+        if wholeFile:
+            continue
         if pathMatches(path, profile["numericOnlyPaths"]):
             problem = numericOnlyProblem(snapshot, path)
             if problem:
@@ -642,6 +653,7 @@ def normalizeNumeric(line: str, html: bool = False) -> str:
     # literal, so a tag continuing onto another line, a script or style body
     # line, or an attribute (opacity:1, width=100) cannot change.
     line = SNAPSHOTATTR.sub('data-snapshot="@"', line)
+    line = DESCRIPTIONATTR.sub(lambda m: m.group(1) + FREENUMBER.sub("#", m.group(2)) + m.group(3), line)
     if line.count("<") != line.count(">"):
         return line
     parts = TAG.split(line)
@@ -654,21 +666,35 @@ def normalizeNumeric(line: str, html: bool = False) -> str:
 SNAPSHOTATTR = re.compile(r'data-snapshot="\d{4}-\d{2}-\d{2}"')
 
 
-REGION = re.compile(r"(<!-- gaia:([a-z0-9-]+)-start -->)(.*?)(<!-- gaia:\2-end -->)", re.DOTALL)
+# Generated regions, optionally named (prerender.mjs writes
+# "<!-- gaia:atlas-start:top -->" ... "<!-- gaia:atlas-end:top -->"). The name
+# group always participates (possibly empty) so the end backreference matches.
+REGION = re.compile(r"(<!-- gaia:([a-z0-9-]+)-start(:[a-z0-9-]+|) -->)(.*?)(<!-- gaia:\2-end\3 -->)", re.DOTALL)
+# Count restamps in page descriptions (SEO text inside a tag attribute).
+DESCRIPTIONATTR = re.compile(r'(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")([^"<>]*)(")')
 
 
 def regionOnlyProblem(snapshot: Mapping[str, Any], path: str) -> str | None:
     """None when ``path`` changed only inside build-generated
-    ``<!-- gaia:<name>-start -->`` ... ``-end -->`` regions (README.md)."""
+    ``<!-- gaia:<name>-start -->`` ... ``-end -->`` regions. Outside them an HTML
+    page may only restamp numbers and dates in text between tags, line for line
+    (the same rule as numericOnlyPaths); any other file must be identical."""
     contents = snapshot.get("fileContents")
     pair = contents.get(path) if isinstance(contents, Mapping) else None
     if not isinstance(pair, Mapping) or not isinstance(pair.get("base"), str) or not isinstance(pair.get("head"), str):
         return f"{path} may change only inside generated regions, but its base/head contents are unavailable"
 
     def outside(text: str) -> str:
-        return REGION.sub(lambda m: m.group(1) + m.group(4), text)
+        return REGION.sub(lambda m: m.group(1) + m.group(5), text)
 
-    if outside(pair["base"]) != outside(pair["head"]):
+    base, head = outside(pair["base"]), outside(pair["head"])
+    if path.lower().endswith((".html", ".htm")):
+        baseLines, headLines = base.split("\n"), head.split("\n")
+        same = len(baseLines) == len(headLines) and all(
+            normalizeNumeric(a, True) == normalizeNumeric(b, True) for a, b in zip(baseLines, headLines))
+    else:
+        same = base == head
+    if not same:
         return f"{path} changes text outside its generated regions (founder gate)"
     return None
 
@@ -1004,20 +1030,45 @@ def addOneShotData(snapshot: dict[str, Any], apiDir: Path) -> None:
         for c in checks if isinstance(c, Mapping)
     ] if isinstance(checks, list) else None
     contents: dict[str, Any] = {}
-    for dump in sorted(apiDir.glob("content-*.base")):
-        key = dump.name[len("content-"):-len(".base")]
-        headDump = apiDir / f"content-{key}.head"
-        path = CONTENTPATHS.get(key)
-        if path and headDump.exists():
-            contents[path] = {"base": dump.read_text(encoding="utf-8"), "head": headDump.read_text(encoding="utf-8")}
+    compare = readApiDump(apiDir / "compare.json")
+    changed = [f.get("filename") for f in (compare.get("files") or [])] if isinstance(compare, Mapping) else []
+    for path in changed:
+        if not isinstance(path, str):
+            continue
+        key = contentKey(path)
+        baseDump, headDump = apiDir / f"content-{key}.base", apiDir / f"content-{key}.head"
+        sidecar = apiDir / f"content-{key}.path"
+        # The dumps must say which path they hold; otherwise they are ignored
+        # and the region guard refuses for missing contents.
+        try:
+            owner = sidecar.read_text(encoding="utf-8").strip()
+        except OSError:
+            owner = None
+        if owner == path and baseDump.exists() and headDump.exists():
+            contents[path] = {"base": baseDump.read_text(encoding="utf-8"), "head": headDump.read_text(encoding="utf-8")}
     snapshot["fileContents"] = contents
     perms = readApiDump(apiDir / "permissions.json")
     snapshot["permissions"] = dict(perms) if isinstance(perms, Mapping) else None
 
 
-# Files whose base/head contents the region guard reads; the workflow fetches
-# them as content-<key>.base / content-<key>.head when the PR changes them.
-CONTENTPATHS = {"readme": "README.md"}
+def contentKey(path: str) -> str:
+    """Injective dump-file key for a path's base/head contents
+    (content-<key>.base/.head, with the path itself in content-<key>.path).
+    A digest, not a slug: "docs/a/b" and "docs/a-b" must never share dumps."""
+    return hashlib.sha256(path.encode("utf-8")).hexdigest()[:32]
+
+
+def contentPathsFor(apiDir: Path, policy: Any) -> list[str]:
+    """Changed paths whose contents a one-shot region guard needs."""
+    compare = readApiDump(apiDir / "compare.json")
+    files = [f.get("filename") for f in (compare.get("files") or [])] if isinstance(compare, Mapping) else []
+    patterns: set[str] = set()
+    profiles = ((policy or {}).get("oneShot") or {}).get("profiles") or {}
+    for prof in profiles.values():
+        if isinstance(prof, Mapping):
+            patterns.update(p for p in prof.get("regionOnlyPaths") or [] if isinstance(p, str))
+    return [f for f in files if isinstance(f, str) and pathMatches(f, sorted(patterns))
+            and not pathMatches(f, list(WHOLEFILEGENERATED))]
 
 
 def grantIssueOf(apiDir: Path) -> str:
@@ -1039,9 +1090,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--now", help="evaluation time (ISO 8601 UTC); required for the one-shot route")
     parser.add_argument("--final", action="store_true",
                         help="final pre-merge evaluation: one-shot required checks must be green")
+    parser.add_argument("--print-content-paths", dest="printContentPaths", action="store_true",
+                        help="print 'key<TAB>path' for changed files the region guard needs, then exit")
     parser.add_argument("--print-grant-issue", dest="printGrantIssue", action="store_true",
                         help="print the grant issue number declared by pr.json in --api-dir and exit")
     args = parser.parse_args(argv)
+    if args.printContentPaths:
+        try:
+            policy = json.loads(args.policy.read_text(encoding="utf-8")) if args.policy else None
+        except (OSError, ValueError):
+            policy = None
+        for path in contentPathsFor(args.apiDir, policy) if args.apiDir else []:
+            print(f"{contentKey(path)}\t{path}")
+        return 0
     if args.printGrantIssue:
         print(grantIssueOf(args.apiDir) if args.apiDir else "")
         return 0
