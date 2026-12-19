@@ -1,0 +1,357 @@
+"""RFC #2723 shadow proofs for the one-shot merge route.
+
+Founder ratification 2026-12-20 (founder/ONESHOT_RATIFICATION_2026-12-20.md).
+Every scenario the RFC lists is exercised against fixtures; nothing here
+touches GitHub, permissions, branch protection or the registry. All logins,
+SHAs and times are synthetic.
+"""
+from __future__ import annotations
+
+import copy
+import json
+from pathlib import Path
+
+import pytest
+
+from scripts.pr_merge_authorization import ONESHOTFLOOR, buildSnapshot, evaluate, grantIssueOf, main
+
+ROOT = Path(__file__).resolve().parents[1]
+HEAD = "a" * 40
+OLDHEAD = "b" * 40
+BASE = "c" * 40
+NOW = "2026-12-21T00:00:00Z"
+POLICY = json.loads((ROOT / ".github" / "merge-authorization.json").read_text(encoding="utf-8"))
+RUN = "oneshot-0123456789ab"
+GRANT = {
+    "contract": "gaia-oneshot-grant-v1",
+    "repository": "gaia-research/gaia-skill-tree",
+    "runId": RUN,
+    "profile": "curation-full-pipeline",
+    "profileVersion": 1,
+    "sources": ["example/skill"],
+    "baseBranches": ["main"],
+    "grantedAt": "2026-12-20T00:00:00Z",
+    "expiresAt": "2026-12-27T00:00:00Z",
+    "origin": "founder-invocation",
+}
+TRAILERS = (f"Gaia-OneShot-Profile: curation-full-pipeline@1\nGaia-OneShot-Grant: #77\n"
+            f"Gaia-OneShot-Run: {RUN}\nGaia-OneShot-Executor: executor-1\n")
+FILES = ["registry/named/example/skill.md", "docs/graph/gaia.json", "docs/api/v1/skills/example/skill.json",
+         "registry-for-review/skill-batches/example.json"]
+
+
+def grantBody(grant=None) -> str:
+    return "### One-shot run grant\n\n```gaia-oneshot-grant\n" + json.dumps(grant or GRANT, indent=2) + "\n```\n"
+
+
+def review(head=HEAD, verdict="approve", reviewer="reviewer-1", author="founder", at="2026-12-20T02:00:00Z"):
+    return {"id": 9, "author": author, "createdAt": at, "updatedAt": at,
+            "body": f"Review.\n<!-- gaia-oneshot-review v1 head={head} verdict={verdict} reviewer={reviewer} -->"}
+
+
+def checks(conclusion="success", **overrides):
+    runs = [{"name": "Schema + DAG + Integrity Checks", "headSha": HEAD, "conclusion": conclusion, "startedAt": "1"},
+            {"name": "Verify branch scope matches changed files", "headSha": HEAD, "conclusion": "success", "startedAt": "1"},
+            {"name": "Auto-merge if eligible", "headSha": HEAD, "conclusion": None, "startedAt": "1"}]
+    for name, value in overrides.items():
+        runs.append({"name": name, "headSha": HEAD, "conclusion": value, "startedAt": "2"})
+    return runs
+
+
+def snapshot(files=None, body=TRAILERS, **overrides) -> dict:
+    files = list(FILES if files is None else files)
+    snap = {
+        "pullRequest": {"state": "open", "isDraft": False, "headSha": HEAD, "baseSha": BASE,
+                        "headRepo": "gaia-research/gaia-skill-tree", "baseRepo": "gaia-research/gaia-skill-tree",
+                        "baseRef": "main", "changedFiles": len(files), "body": "Promotion PR.\n\n" + body},
+        "files": files, "previousFiles": [], "filePatches": {},
+        "diffRange": {"baseSha": BASE, "headSha": HEAD},
+        "recheck": {"headSha": HEAD, "baseSha": BASE, "baseRef": "main"},
+        "baseRules": [{"type": "required_status_checks"}],
+        "grantIssue": {
+            "number": 77, "state": "open", "labels": ["intake", "oneshot:authorized"],
+            "comments": [{"id": 1, "author": "founder", "body": grantBody(),
+                          "createdAt": "2026-12-20T00:01:00Z", "updatedAt": "2026-12-20T00:01:00Z"}],
+            "labelEvents": [{"event": "labeled", "label": "oneshot:authorized", "actor": "founder",
+                             "createdAt": "2026-12-20T00:02:00Z"}],
+        },
+        "prComments": [review()],
+        "checkRuns": checks(),
+        "permissions": {"founder": "admin", "outsider": "read", "writer": "write"},
+    }
+    for key, value in overrides.items():
+        snap[key] = value
+    return snap
+
+
+def decide(snap, policy=None, final=True, **kw):
+    return evaluate(snap, POLICY if policy is None else policy, now=kw.pop("now", NOW), final=final, **kw)
+
+
+def refusedWith(decision, fragment):
+    assert not decision.authorized, decision.toJson()
+    assert any(fragment in reason for reason in decision.reasons), decision.reasons
+
+
+# --- authorized routes ------------------------------------------------------------
+
+def testEligibleOneShotGrantAuthorizesWithReceipt():
+    decision = decide(snapshot())
+    assert decision.authorized, decision.reasons
+    assert decision.route == "one-shot"
+    receipt = decision.receipt
+    assert receipt["profile"] == "curation-full-pipeline" and receipt["runId"] == RUN
+    assert receipt["reviewer"] == "reviewer-1" and receipt["executor"] == "executor-1"
+    assert receipt["headSha"] == HEAD and receipt["grantIssue"] == 77 and receipt["final"] is True
+
+
+def testInitialEvaluationToleratesPendingChecksButFinalDoesNot():
+    pending = snapshot(checkRuns=[r for r in checks() if r["name"] != "Schema + DAG + Integrity Checks"])
+    assert decide(pending, final=False).authorized
+    refusedWith(decide(pending, final=True), "required checks are not green")
+
+
+def testBoundedMaintenanceProfileAuthorizes():
+    grant = {**GRANT, "profile": "generated-artifact-sync"}
+    body = TRAILERS.replace("curation-full-pipeline@1", "generated-artifact-sync@1")
+    snap = snapshot(files=["docs/graph/gaia.json", "docs/api/v1/leaderboard.json", "registry/registry.md"], body=body)
+    snap["grantIssue"]["comments"][0]["body"] = grantBody(grant)
+    assert decide(snap).authorized
+
+
+def testStandardUnattendedRouteIsUnchanged():
+    snap = snapshot(files=["tests/test_example.py"], body="no trailers")
+    decision = decide(snap)
+    assert decision.authorized and decision.route == "unattended"
+
+
+# --- scope and allowlist ----------------------------------------------------------
+
+def testUnauthorizedSkillProfileRefused():
+    refusedWith(decide(snapshot(body=TRAILERS.replace("curation-full-pipeline@1", "gaia-steward-full@1"))),
+                "not on the one-shot allowlist")
+
+
+def testProfileVersionMismatchRefused():
+    refusedWith(decide(snapshot(body=TRAILERS.replace("@1", "@2"))), "allows version 1")
+
+
+def testMixedDiffTakesStrictestGate():
+    refusedWith(decide(snapshot(files=FILES + ["src/gaia_cli/promotion.py"])), "one-shot floor")
+
+
+def testPolicyEditSelfEscalationRefused():
+    refusedWith(decide(snapshot(files=FILES + [".github/merge-authorization.json"])), "one-shot floor")
+
+
+def testDesignSurfaceRefused():
+    refusedWith(decide(snapshot(files=FILES + ["docs/css/atlas.css"])), "one-shot floor")
+
+
+def testPathOutsideProfileRefused():
+    refusedWith(decide(snapshot(files=FILES + ["registry/schema/namedSkill.schema.json"])), "one-shot floor")
+    refusedWith(decide(snapshot(files=FILES + ["notes/new-folder.md"])), "outside profile")
+
+
+def testPolicyCannotWidenProfileOntoFloor():
+    policy = copy.deepcopy(POLICY)
+    policy["oneShot"]["profiles"]["curation-full-pipeline"]["paths"].append(".github/**")
+    policy["oneShot"]["floorPaths"] = []
+    refusedWith(decide(snapshot(files=FILES + [".github/workflows/x.yml"]), policy=policy), "one-shot floor")
+
+
+def testRenameSourceOnFloorRefused():
+    snap = snapshot()
+    snap["previousFiles"] = ["scripts/old.py"]
+    refusedWith(decide(snap), "one-shot floor")
+
+
+def testNumericOnlyPageAllowsStatRestampOnly():
+    stat = ("@@ -1 +1 @@\n-<span><b>318</b>capabilities</span><span>Ledger 2 Dec 2026</span>\n"
+            "+<span><b>321</b>capabilities</span><span>Ledger 7 Dec 2026</span>\n")
+    snap = snapshot(files=FILES + ["docs/index.html"])
+    snap["filePatches"] = {"docs/index.html": stat}
+    assert decide(snap).authorized
+    snap["filePatches"] = {"docs/index.html": stat + "+<section class=\"new-hero\">Hello</section>\n"}
+    refusedWith(decide(snap), "changes more than numbers and dates")
+    snap["filePatches"] = {}
+    refusedWith(decide(snap), "patch is unavailable")
+
+
+# --- grant validity -----------------------------------------------------------------
+
+def testExpiredGrantRefused():
+    refusedWith(decide(snapshot(), now="2026-12-28T00:00:00Z"), "grant has expired")
+
+
+def testMissingEvaluationTimeRefused():
+    refusedWith(evaluate(snapshot(), POLICY, final=True), "evaluation time is missing")
+
+
+def testGrantLifetimeBeyondPolicyRefused():
+    snap = snapshot()
+    snap["grantIssue"]["comments"][0]["body"] = grantBody({**GRANT, "expiresAt": "2027-02-01T00:00:00Z"})
+    refusedWith(decide(snap), "grant lifetime exceeds")
+
+
+@pytest.mark.parametrize("mutate,fragment", [
+    (lambda s: s["grantIssue"]["labels"].append("oneshot:revoked"), "revoke label"),
+    (lambda s: s["grantIssue"]["labelEvents"].append(
+        {"event": "unlabeled", "label": "oneshot:authorized", "actor": "founder", "createdAt": "2026-12-20T03:00:00Z"}),
+     "no standing 'labeled' event"),
+    (lambda s: s["grantIssue"]["comments"].append(
+        {"id": 2, "author": "founder", "body": "gaia-oneshot-revoke", "createdAt": "x", "updatedAt": "x"}),
+     "admin revoke marker"),
+])
+def testRevokedGrantRefused(mutate, fragment):
+    snap = snapshot()
+    mutate(snap)
+    refusedWith(decide(snap), fragment)
+
+
+def testKillSwitchRefusesEveryRun():
+    policy = copy.deepcopy(POLICY)
+    policy["oneShot"]["enabled"] = False
+    refusedWith(decide(snapshot(), policy=policy), "switched off")
+
+
+def testGrantWrittenByNonAdminRefused():
+    snap = snapshot()
+    snap["grantIssue"]["comments"][0]["author"] = "writer"
+    refusedWith(decide(snap), "not written by an admin")
+
+
+def testEditedGrantRefused():
+    snap = snapshot()
+    snap["grantIssue"]["comments"][0]["updatedAt"] = "2026-12-20T05:00:00Z"
+    refusedWith(decide(snap), "edited after it was written")
+
+
+def testLabelBeforeGrantRefused():
+    snap = snapshot()
+    snap["grantIssue"]["labelEvents"][0]["createdAt"] = "2026-12-19T00:00:00Z"
+    refusedWith(decide(snap), "predates the grant record")
+
+
+def testGrantForOtherRunOrProfileRefused():
+    refusedWith(decide(snapshot(body=TRAILERS.replace(RUN, "oneshot-ffffffffffff"))), "no gaia-oneshot-grant record")
+    snap = snapshot()
+    snap["grantIssue"]["comments"][0]["body"] = grantBody({**GRANT, "profile": "generated-artifact-sync"})
+    refusedWith(decide(snap), "different profile")
+
+
+def testDuplicateGrantRecordsRefused():
+    snap = snapshot()
+    snap["grantIssue"]["comments"].append(dict(snap["grantIssue"]["comments"][0], id=3))
+    refusedWith(decide(snap), "ambiguous grants")
+
+
+def testDuplicateTrailerRefused():
+    refusedWith(decide(snapshot(body=TRAILERS + "Gaia-OneShot-Run: other\n")), "more than once")
+
+
+def testMissingTrailerRefused():
+    refusedWith(decide(snapshot(body="Gaia-OneShot-Profile: curation-full-pipeline@1\n")), "trailers missing")
+
+
+# --- review and checks --------------------------------------------------------------
+
+def testStaleReviewOfOldHeadRefused():
+    refusedWith(decide(snapshot(prComments=[review(head=OLDHEAD)])), "stale or missing review")
+
+
+def testHeadChangedSincePreviousEvaluationRefused():
+    refusedWith(evaluate(snapshot(), POLICY, expectHead=OLDHEAD, now=NOW, final=True), "head SHA changed")
+
+
+def testNewestReviewRequestingChangesRefused():
+    later = review(verdict="changes", at="2026-12-20T03:00:00Z")
+    refusedWith(decide(snapshot(prComments=[review(), later])), "requests changes")
+
+
+def testSelfReviewRefused():
+    refusedWith(decide(snapshot(prComments=[review(reviewer="executor-1")])), "self-review")
+
+
+def testOutsiderReviewIgnored():
+    refusedWith(decide(snapshot(prComments=[review(author="outsider")])), "stale or missing review")
+
+
+def testEditedReviewIgnored():
+    edited = review()
+    edited["updatedAt"] = "2026-12-20T09:00:00Z"
+    refusedWith(decide(snapshot(prComments=[edited])), "stale or missing review")
+
+
+def testFailedCiRefused():
+    refusedWith(decide(snapshot(checkRuns=checks(conclusion="failure"))), "checks failed")
+    refusedWith(decide(snapshot(checkRuns=checks(**{"Docs Cohesion": "failure"})), final=False), "checks failed")
+
+
+def testDraftAndForkRefusedOnOneShotRouteToo():
+    snap = snapshot()
+    snap["pullRequest"]["isDraft"] = True
+    refusedWith(decide(snap), "draft")
+    snap = snapshot()
+    snap["pullRequest"]["headRepo"] = "fork/gaia-skill-tree"
+    refusedWith(decide(snap), "fork")
+
+
+def testNoRulesetRefused():
+    refusedWith(decide(snapshot(baseRules=[])), "required-status-checks")
+
+
+def testFloorCoversCoreSurfaces():
+    from scripts.pr_merge_authorization import pathMatches
+    for path in (".github/merge-authorization.json", "founder/X.md", "src/gaia_cli/a.py", "registry/schema/x.json",
+                 "docs/js/site-nav.js", ".agents/skills/x/SKILL.md", "META.md", "GOVERNANCE.md", "CLAUDE.md"):
+        assert pathMatches(path, list(ONESHOTFLOOR)), path
+
+
+# --- end to end from raw API dumps ----------------------------------------------------
+
+def writeDumps(d: Path) -> None:
+    pr = {"state": "open", "draft": False, "changed_files": 2, "body": "x\n" + TRAILERS,
+          "head": {"sha": HEAD, "repo": {"full_name": "gaia-research/gaia-skill-tree"}},
+          "base": {"ref": "main", "sha": BASE, "repo": {"full_name": "gaia-research/gaia-skill-tree"}}}
+    (d / "pr.json").write_text(json.dumps(pr))
+    (d / "pr-after.json").write_text(json.dumps(pr))
+    (d / "compare.json").write_text(json.dumps({
+        "base_commit": {"sha": BASE}, "total_commits": 1, "commits": [{"sha": HEAD}],
+        "files": [{"filename": "registry/named/example/skill.md", "status": "modified"},
+                  {"filename": "docs/graph/gaia.json", "status": "modified"}]}))
+    (d / "rules.json").write_text(json.dumps([[{"type": "required_status_checks"}]]))
+    (d / "grant-issue.json").write_text(json.dumps({"number": 77, "state": "open",
+                                                    "labels": [{"name": "oneshot:authorized"}]}))
+    (d / "grant-comments.json").write_text(json.dumps([[{"id": 1, "user": {"login": "founder"}, "body": grantBody(),
+                                                         "created_at": "2026-12-20T00:01:00Z",
+                                                         "updated_at": "2026-12-20T00:01:00Z"}]]))
+    (d / "grant-events.json").write_text(json.dumps([[{"event": "labeled", "label": {"name": "oneshot:authorized"},
+                                                       "actor": {"login": "founder"},
+                                                       "created_at": "2026-12-20T00:02:00Z"}]]))
+    rv = review()
+    (d / "pr-comments.json").write_text(json.dumps([[{"id": 9, "user": {"login": "founder"}, "body": rv["body"],
+                                                      "created_at": rv["createdAt"], "updated_at": rv["updatedAt"]}]]))
+    (d / "check-runs.json").write_text(json.dumps([{"total_count": 2, "check_runs": [
+        {"name": "Schema + DAG + Integrity Checks", "head_sha": HEAD, "conclusion": "success", "started_at": "1"},
+        {"name": "Verify branch scope matches changed files", "head_sha": HEAD, "conclusion": "success",
+         "started_at": "1"}]}]))
+    (d / "permissions.json").write_text(json.dumps({"founder": "admin"}))
+    (d / "policy.json").write_text(json.dumps(POLICY))
+
+
+def testEndToEndFromApiDumps(tmp_path, capsys):
+    writeDumps(tmp_path)
+    assert grantIssueOf(tmp_path) == "77"
+    decision = evaluate(buildSnapshot(tmp_path), POLICY, now=NOW, final=True)
+    assert decision.authorized, decision.reasons
+    code = main(["--api-dir", str(tmp_path), "--policy", str(tmp_path / "policy.json"), "--now", NOW, "--final"])
+    out = json.loads(capsys.readouterr().out)
+    assert code == 0 and out["route"] == "one-shot"
+
+
+def testEndToEndMissingGrantDumpsFailClosed(tmp_path):
+    writeDumps(tmp_path)
+    for name in ("grant-issue.json", "permissions.json"):
+        (tmp_path / name).unlink()
+    assert not evaluate(buildSnapshot(tmp_path), POLICY, now=NOW, final=True).authorized
