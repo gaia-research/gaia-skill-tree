@@ -53,7 +53,7 @@
     "floorPaths": [],
     "profiles": {
       "curation-full-pipeline": {
-        "$comment": "gaia-full-pipeline --oneshot: the canonical intake promotion PR (review/meta/intake-<N>) and its generated Class S artifacts.",
+        "$comment": "gaia-full-pipeline --oneshot: the run's integration branch dev/oneshot-<grant issue> (batch + the merged review/meta/intake-<N> promotion PR + generated Class S artifacts) landing on main; review/meta heads are accepted for a run that lands directly.",
         "version": 1,
         "skill": "gaia-full-pipeline",
         "allowedBaseBranches": [
@@ -61,26 +61,33 @@
         ],
         "maxChangedFiles": 299,
         "paths": [
-          "registry/nodes/**",
-          "registry/named/**",
-          "registry/support/**",
-          "registry/suites/**",
-          "registry/provenance/**",
-          "registry/installability/**",
-          "registry/arbor/**",
+          "registry/nodes/**/*.json",
+          "registry/named/**/*.md",
+          "registry/support/**/*.json",
+          "registry/suites/**/*.json",
+          "registry/suites/**/*.md",
+          "registry/provenance/**/*.json",
+          "registry/installability/**/*.json",
+          "registry/arbor/**/*.json",
+          "registry/arbor/**/*.md",
           "registry/real-skills.json",
           "registry/real-skills.md",
-          "registry/real-skills.html",
           "registry/registry.md",
           "registry/combinations.md",
           "registry/skill-sources.md",
           "registry/embeddings.json",
           "registry/similarity.json",
-          "registry-for-review/**",
-          "evidence/**",
-          "skill-trees/**",
-          "docs/graph/**",
-          "docs/api/v1/**",
+          "registry-for-review/**/*.json",
+          "registry-for-review/**/*.md",
+          "evidence/**/*.md",
+          "evidence/**/*.json",
+          "evidence/**/*.jsonl",
+          "skill-trees/**/*.json",
+          "skill-trees/**/*.md",
+          "docs/graph/**/*.json",
+          "docs/graph/gaia.gexf",
+          "docs/graph/gaia.svg",
+          "docs/api/v1/**/*.json",
           "docs/u/*/index.html",
           "docs/tree.md",
           "docs/index.html",
@@ -96,7 +103,12 @@
           "Schema + DAG + Integrity Checks",
           "Verify branch scope matches changed files"
         ],
-        "requireIndependentReview": true
+        "requireIndependentReview": true,
+        "headBranches": [
+          "dev/oneshot-{grantIssue}",
+          "review/meta/intake-{grantIssue}",
+          "review/meta/oneshot-{grantIssue}-*"
+        ]
       },
       "generated-artifact-sync": {
         "$comment": "gaia-docs-sync / regen: Class S regeneration only, no curated data.",
@@ -107,12 +119,14 @@
         ],
         "maxChangedFiles": 299,
         "paths": [
-          "docs/graph/**",
-          "docs/api/v1/**",
+          "docs/graph/**/*.json",
+          "docs/graph/gaia.gexf",
+          "docs/graph/gaia.svg",
+          "docs/api/v1/**/*.json",
           "docs/tree.md",
           "registry/registry.md",
-          "registry/arbor/profiles/**",
-          "registry/arbor/runtime/**",
+          "registry/arbor/profiles/**/*.json",
+          "registry/arbor/runtime/**/*.json",
           "registry/arbor/edges.json",
           "skill-trees/*/skill-tree.md",
           "docs/index.html",
@@ -128,7 +142,10 @@
           "Schema + DAG + Integrity Checks",
           "Verify branch scope matches changed files"
         ],
-        "requireIndependentReview": true
+        "requireIndependentReview": true,
+        "headBranches": [
+          "review/meta/oneshot-{grantIssue}-*"
+        ]
       }
     }
   }

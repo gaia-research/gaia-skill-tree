@@ -102,13 +102,16 @@ def testTopologyRetrievalIsDeterministic():
 
 def testIntakeIssueReuseCreateAndAmbiguity():
     run = ledger()
-    assert oneshot.ensureIntakeIssue(run, {"byRun": [{"number": 5, "state": "open"}]}, apply=False) == \
-        {"action": "reuse", "number": 5}
+    owned = {"number": 5, "state": "open", "labels": ["intake"], "authorAssociation": "OWNER"}
+    assert oneshot.ensureIntakeIssue(run, {"byRun": [owned]}, apply=False) == {"action": "reuse", "number": 5}
+    decoy = {"number": 6, "state": "open", "labels": ["intake"], "authorAssociation": "NONE"}
+    assert oneshot.ensureIntakeIssue(run, {"byRun": [decoy, dict(decoy, number=7)]}, apply=False)["action"] == "would-create"
+    with pytest.raises(ValueError, match="search failed"):
+        oneshot.ensureIntakeIssue(run, {"byRun": [], "errors": ["byRun: CalledProcessError"]}, apply=True)
     planned = oneshot.ensureIntakeIssue(run, {"byRun": [{"number": 4, "state": "closed"}]}, apply=False)
     assert planned["action"] == "would-create" and f"runId={run['runId']}" in planned["body"]
     with pytest.raises(ValueError):
-        oneshot.ensureIntakeIssue(run, {"byRun": [{"number": 1, "state": "open"}, {"number": 2, "state": "open"}]},
-                                  apply=False)
+        oneshot.ensureIntakeIssue(run, {"byRun": [dict(owned, number=1), dict(owned, number=2)]}, apply=False)
     calls = []
 
     def fakeGh(args):
@@ -137,7 +140,7 @@ def testGrantRequiresInvocationAndBoundedLifetime():
 
 def testRenderedGrantIsAcceptedByTheMergeGate():
     run = ledger()
-    run["intakeIssue"] = {"number": 77}
+    run["intakeIssue"] = {"action": "adopt", "number": 77}
     granted = datetime.datetime(2026, 12, 20, tzinfo=datetime.timezone.utc)
     grant = oneshot.renderGrant(run, invocation="/gaia-full-pipeline --oneshot example/skill other/repo",
                                 now=granted)
@@ -146,7 +149,7 @@ def testRenderedGrantIsAcceptedByTheMergeGate():
     snap = {
         "pullRequest": {"state": "open", "isDraft": False, "headSha": head, "baseSha": "c" * 40,
                         "headRepo": oneshot.REPOSITORY, "baseRepo": oneshot.REPOSITORY, "baseRef": "main",
-                        "changedFiles": 1, "body": body},
+                        "changedFiles": 1, "body": body, "headRef": "review/meta/intake-77", "author": "founder"},
         "files": ["registry/named/example/skill.md"], "previousFiles": [], "filePatches": {},
         "diffRange": {"baseSha": "c" * 40, "headSha": head},
         "recheck": {"headSha": head, "baseSha": "c" * 40, "baseRef": "main"},
@@ -159,8 +162,9 @@ def testRenderedGrantIsAcceptedByTheMergeGate():
         "prComments": [{"id": 2, "author": "founder", "createdAt": "2026-12-20T01:00:00Z",
                         "updatedAt": "2026-12-20T01:00:00Z",
                         "body": oneshot.reviewMarker(head, "approve", "reviewer-1")}],
-        "checkRuns": [{"name": "Schema + DAG + Integrity Checks", "headSha": head, "conclusion": "success"},
-                      {"name": "Verify branch scope matches changed files", "headSha": head, "conclusion": "success"}],
+        "checkRuns": [{"name": "Schema + DAG + Integrity Checks", "headSha": head, "conclusion": "success", "appId": 15368},
+                      {"name": "Verify branch scope matches changed files", "headSha": head, "conclusion": "success",
+                       "appId": 15368}],
         "permissions": {"founder": "admin"},
     }
     policy = json.loads((ROOT / ".github" / "merge-authorization.json").read_text())
@@ -185,7 +189,7 @@ def testCliPlanDecideStatusRoundTrip(tmp_path, capsys):
 
     args = A()
     args.oneshot_command, args.sources, args.candidates = "plan", ["danielwh2/ply2d"], cands
-    args.apply, args.offline, args.root = False, True, str(tmp_path)
+    args.apply, args.offline, args.root, args.issue = False, True, str(tmp_path), None
     assert oneshotCmd.oneshotCommand(args) == 0
     out = json.loads(capsys.readouterr().out)
     run = out["runId"]
@@ -209,3 +213,51 @@ def testDecisionRefusedWithoutAnyIntakeIssue():
     run["candidates"] = [{"candidateId": "x"}]
     with pytest.raises(ValueError, match="issue-first"):
         oneshot.decide(run, "x", "REJECT", "not a skill: marketing page only, no SKILL.md")
+
+
+def testAdoptIntakeIssueValidatesAndMarks():
+    run = ledger()
+    calls = []
+
+    def fakeGh(args):
+        calls.append(args)
+        if args[1].endswith("/issues/2725"):
+            return json.dumps({"number": 2725, "state": "open", "title": "[intake] pilot",
+                               "labels": [{"name": "intake"}]})
+        return json.dumps({"id": 1})
+
+    preview = oneshot.adoptIntakeIssue(run, 2725, apply=False, gh=fakeGh)
+    assert preview["action"] == "would-adopt" and not oneshot.issueSettled(preview)
+    applied = oneshot.adoptIntakeIssue(run, 2725, apply=True, gh=fakeGh)
+    assert applied["action"] == "adopt" and oneshot.issueSettled(applied)
+    assert f"runId={run['runId']}" in calls[-1][-1]
+
+    def closedGh(args):
+        return json.dumps({"number": 5, "state": "closed", "labels": [{"name": "intake"}]})
+
+    with pytest.raises(ValueError, match="not open"):
+        oneshot.adoptIntakeIssue(run, 5, apply=False, gh=closedGh)
+
+    def unlabeledGh(args):
+        return json.dumps({"number": 6, "state": "open", "labels": []})
+
+    with pytest.raises(ValueError, match="intake"):
+        oneshot.adoptIntakeIssue(run, 6, apply=False, gh=unlabeledGh)
+
+
+def testPostGrantIsIdempotent():
+    run = ledger()
+    grant = oneshot.renderGrant(run, invocation="/gaia-full-pipeline --oneshot example/skill")
+    calls = []
+    existing = [[{"id": 41, "body": oneshot.grantComment(grant)}]]
+
+    def fakeGh(args):
+        calls.append(args)
+        if "--paginate" in args:
+            return json.dumps(existing)
+        return json.dumps({"id": 42})
+
+    result = oneshot.postGrant(9, grant, gh=fakeGh)
+    assert result == {"commentId": 41, "issue": 9, "reused": True}
+    assert not any(a[1].endswith("/comments") and "-f" in a for a in calls)  # no second record
+    assert calls[-1][1].endswith("/labels")

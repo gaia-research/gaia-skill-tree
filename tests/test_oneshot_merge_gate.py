@@ -50,20 +50,21 @@ def review(head=HEAD, verdict="approve", reviewer="reviewer-1", author="founder"
 
 
 def checks(conclusion="success", **overrides):
-    runs = [{"name": "Schema + DAG + Integrity Checks", "headSha": HEAD, "conclusion": conclusion, "startedAt": "1"},
-            {"name": "Verify branch scope matches changed files", "headSha": HEAD, "conclusion": "success", "startedAt": "1"},
-            {"name": "Auto-merge if eligible", "headSha": HEAD, "conclusion": None, "startedAt": "1"}]
+    runs = [{"name": "Schema + DAG + Integrity Checks", "headSha": HEAD, "conclusion": conclusion, "startedAt": "1", "appId": 15368},
+            {"name": "Verify branch scope matches changed files", "headSha": HEAD, "conclusion": "success", "startedAt": "1", "appId": 15368},
+            {"name": "Auto-merge if eligible", "headSha": HEAD, "conclusion": None, "startedAt": "1", "appId": 15368}]
     for name, value in overrides.items():
-        runs.append({"name": name, "headSha": HEAD, "conclusion": value, "startedAt": "2"})
+        runs.append({"name": name, "headSha": HEAD, "conclusion": value, "startedAt": "2", "appId": 15368})
     return runs
 
 
-def snapshot(files=None, body=TRAILERS, **overrides) -> dict:
+def snapshot(files=None, body=TRAILERS, headRef="review/meta/intake-77", **overrides) -> dict:
     files = list(FILES if files is None else files)
     snap = {
         "pullRequest": {"state": "open", "isDraft": False, "headSha": HEAD, "baseSha": BASE,
                         "headRepo": "gaia-research/gaia-skill-tree", "baseRepo": "gaia-research/gaia-skill-tree",
-                        "baseRef": "main", "changedFiles": len(files), "body": "Promotion PR.\n\n" + body},
+                        "baseRef": "main", "changedFiles": len(files), "body": "Promotion PR.\n\n" + body,
+                        "headRef": headRef, "author": "founder"},
         "files": files, "previousFiles": [], "filePatches": {},
         "diffRange": {"baseSha": BASE, "headSha": HEAD},
         "recheck": {"headSha": HEAD, "baseSha": BASE, "baseRef": "main"},
@@ -114,7 +115,8 @@ def testInitialEvaluationToleratesPendingChecksButFinalDoesNot():
 def testBoundedMaintenanceProfileAuthorizes():
     grant = {**GRANT, "profile": "generated-artifact-sync"}
     body = TRAILERS.replace("curation-full-pipeline@1", "generated-artifact-sync@1")
-    snap = snapshot(files=["docs/graph/gaia.json", "docs/api/v1/leaderboard.json", "registry/registry.md"], body=body)
+    snap = snapshot(files=["docs/graph/gaia.json", "docs/api/v1/leaderboard.json", "registry/registry.md"], body=body,
+                    headRef="review/meta/oneshot-77-sync")
     snap["grantIssue"]["comments"][0]["body"] = grantBody(grant)
     assert decide(snap).authorized
 
@@ -277,10 +279,14 @@ def testOutsiderReviewIgnored():
     refusedWith(decide(snapshot(prComments=[review(author="outsider")])), "stale or missing review")
 
 
-def testEditedReviewIgnored():
+def testEditedReviewBlocks():
     edited = review()
     edited["updatedAt"] = "2026-12-20T09:00:00Z"
-    refusedWith(decide(snapshot(prComments=[edited])), "stale or missing review")
+    refusedWith(decide(snapshot(prComments=[edited])), "was edited")
+    # S4: an edited changes-request cannot be dodged by an older approval.
+    later = review(verdict="changes", at="2026-12-20T03:00:00Z")
+    later["updatedAt"] = "2026-12-20T04:00:00Z"
+    refusedWith(decide(snapshot(prComments=[review(), later])), "was edited")
 
 
 def testFailedCiRefused():
@@ -311,8 +317,8 @@ def testFloorCoversCoreSurfaces():
 # --- end to end from raw API dumps ----------------------------------------------------
 
 def writeDumps(d: Path) -> None:
-    pr = {"state": "open", "draft": False, "changed_files": 2, "body": "x\n" + TRAILERS,
-          "head": {"sha": HEAD, "repo": {"full_name": "gaia-research/gaia-skill-tree"}},
+    pr = {"state": "open", "draft": False, "changed_files": 2, "body": "x\n" + TRAILERS, "user": {"login": "founder"},
+          "head": {"sha": HEAD, "ref": "review/meta/intake-77", "repo": {"full_name": "gaia-research/gaia-skill-tree"}},
           "base": {"ref": "main", "sha": BASE, "repo": {"full_name": "gaia-research/gaia-skill-tree"}}}
     (d / "pr.json").write_text(json.dumps(pr))
     (d / "pr-after.json").write_text(json.dumps(pr))
@@ -333,9 +339,10 @@ def writeDumps(d: Path) -> None:
     (d / "pr-comments.json").write_text(json.dumps([[{"id": 9, "user": {"login": "founder"}, "body": rv["body"],
                                                       "created_at": rv["createdAt"], "updated_at": rv["updatedAt"]}]]))
     (d / "check-runs.json").write_text(json.dumps([{"total_count": 2, "check_runs": [
-        {"name": "Schema + DAG + Integrity Checks", "head_sha": HEAD, "conclusion": "success", "started_at": "1"},
+        {"name": "Schema + DAG + Integrity Checks", "head_sha": HEAD, "conclusion": "success", "started_at": "1",
+         "app": {"id": 15368}},
         {"name": "Verify branch scope matches changed files", "head_sha": HEAD, "conclusion": "success",
-         "started_at": "1"}]}]))
+         "started_at": "1", "app": {"id": 15368}}]}]))
     (d / "permissions.json").write_text(json.dumps({"founder": "admin"}))
     (d / "policy.json").write_text(json.dumps(POLICY))
 
@@ -355,3 +362,75 @@ def testEndToEndMissingGrantDumpsFailClosed(tmp_path):
     for name in ("grant-issue.json", "permissions.json"):
         (tmp_path / name).unlink()
     assert not evaluate(buildSnapshot(tmp_path), POLICY, now=NOW, final=True).authorized
+
+
+# --- independent review findings (regressions) ---------------------------------
+
+def statSnap(patch):
+    snap = snapshot(files=FILES + ["docs/index.html"])
+    snap["filePatches"] = {"docs/index.html": patch}
+    return snap
+
+
+def testNumericGuardCountsPlusPlusLines():  # B1
+    patch = "@@ -1 +1,2 @@\n-<b>9</b>\n+<b>10</b>\n+++<script src=//evil.example/x.js></script>\n"
+    refusedWith(decide(statSnap(patch)), "more than numbers")
+
+
+@pytest.mark.parametrize("old,new", [
+    ("<span>Marketplace</span>", "<span>Margarine</span>"),  # S1 month prefix
+    ('<script src="lib1.js"></script>', '<script src="lib2.js"></script>'),  # S1 asset version
+    ('<a href="/v1/x">1</a>', '<a href="/v2/x">1</a>'),
+])
+def testNumericGuardRejectsNonStatEdits(old, new):
+    refusedWith(decide(statSnap(f"@@ -1 +1 @@\n-{old}\n+{new}\n")), "more than numbers")
+
+
+def testNumericGuardAcceptsFullMonthAndThousands():
+    patch = "@@ -1 +1 @@\n-<b>1,204</b> Updated 30 November 2026\n+<b>1,311</b> Updated 2 December 2026\n"
+    assert decide(statSnap(patch)).authorized
+
+
+def testPrMustBelongToTheGrantRun():  # S2
+    refusedWith(decide(snapshot(headRef="feature/anything")), "not a branch of grant issue #77")
+    refusedWith(decide(snapshot(headRef="review/meta/intake-78")), "not a branch of grant issue #77")
+    assert decide(snapshot(headRef="review/meta/oneshot-77-part2")).authorized
+
+
+def testNonAdminAuthorCannotReviewOwnPr():  # S3
+    snap = snapshot(prComments=[review(author="writer", reviewer="someone-else")])
+    snap["pullRequest"]["author"] = "writer"
+    refusedWith(decide(snap), "posted by the pull request's author")
+
+
+def testReviewerExecutorCompareCaseInsensitively():  # S3
+    refusedWith(decide(snapshot(prComments=[review(reviewer="EXECUTOR-1")])), "self-review")
+
+
+def testSpoofedLaterCheckCannotHideFailure():  # S5
+    runs = checks(conclusion="failure")
+    runs.append({"name": "Schema + DAG + Integrity Checks", "headSha": HEAD, "conclusion": "success",
+                 "startedAt": "9", "appId": 15368})
+    refusedWith(decide(snapshot(checkRuns=runs)), "checks failed")
+
+
+def testRequiredCheckFromOtherAppDoesNotCount():  # S5
+    runs = [dict(r, appId=999) if r["name"] == "Schema + DAG + Integrity Checks" else r for r in checks()]
+    refusedWith(decide(snapshot(checkRuns=runs)), "required checks are not green")
+
+
+@pytest.mark.parametrize("path", [  # S6
+    "docs/graph/evil.html", "docs/graph/x.svg", "docs/graph/evil.JS", "registry/named/x/.gitattributes",
+    "evidence/Makefile", "skill-trees/x/hook.sh", "docs/graph/../js/x.json", "registry/real-skills.html",
+])
+def testProfilePathsRefuseUnexpectedTypes(path):
+    assert not decide(snapshot(files=FILES + [path])).authorized
+
+
+def testGeneratedPagesStillAllowed():
+    assert decide(snapshot(files=FILES + ["docs/u/newperson/index.html", "docs/graph/gaia.svg"])).authorized
+
+
+def testIntegrationBranchOfTheRunIsAccepted():
+    assert decide(snapshot(headRef="dev/oneshot-77")).authorized
+    refusedWith(decide(snapshot(headRef="dev/oneshot-78")), "not a branch of grant issue #77")

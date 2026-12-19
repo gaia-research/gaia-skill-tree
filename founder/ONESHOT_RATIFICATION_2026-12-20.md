@@ -28,7 +28,7 @@ The founder direction recorded on #2723 (Decisions A and B) and #2722 is the RFC
 
 1. **One grant, at the start.** A one-shot run is authorized by one founder grant for that run. The grant delegates **approval authority** for the run's internal gates. It does **not** waive validation: evidence audits, link/star/benchmark checks, deterministic Trust Magnitude, independent review, required CI and the ruleset all still run, and a failed one still stops the run.
 2. **Policy delegation, not a forged review.** A grant is a policy-level delegation approved *before* discovery. It is never recorded, displayed or described as a human review of the final payload. Internal approvals are recorded at their phase as "one-shot policy delegation under grant #N", with the decision, rationale and executor, never attributed to a human who did not review them.
-3. **Scope is fixed by the grant.** Repository, run ID (content-addressed over the source set), profile and version, source list, base branches and expiry. Anything outside that scope (another source, another profile, a policy change) is not covered.
+3. **Scope is fixed by the grant.** Repository, run ID (content-addressed over the source set), profile and version, source list, base branches and expiry. The gate enforces the machine-checkable part: the PR's head branch must be a branch of the grant's intake issue (`dev/oneshot-<N>`, `review/meta/intake-<N>` or `review/meta/oneshot-<N>-*`), plus profile paths, base and expiry. The source list is recorded for audit and enforced by the executor and reviewer (a diff for another source is a scope expansion and an exception), not by the gate. Anything outside that scope (another source, another profile, a policy change) is not covered.
 4. **Manual mode stays.** Standard (human-gated) mode remains the default and is the teaching path for newer maintainers and exceptional recovery.
 
 ## II. Grant mechanics
@@ -47,8 +47,8 @@ Only these profiles may take their own scoped PR to merge on the one-shot route.
 
 | Profile | Conducting skill | Change class | Paths (summary) |
 |---|---|---|---|
-| `curation-full-pipeline@1` | `/gaia-full-pipeline --oneshot` | the canonical intake promotion PR and its generated Class S artifacts | `registry/{nodes,named,support,suites,provenance,installability,arbor}/**`, catalog files, `registry-for-review/**`, `evidence/**`, `skill-trees/**`, `docs/graph/**`, `docs/api/v1/**`, `docs/u/*/index.html`, `docs/tree.md`; `docs/index.html`, `docs/about.html`, `README.md` only when their diff changes numbers and dates |
-| `generated-artifact-sync@1` | `/gaia-docs-sync`, `/regen` | Class S regeneration, no curated data | `docs/graph/**`, `docs/api/v1/**`, `docs/tree.md`, `registry/registry.md`, Arbor projection, skill-tree mirrors; stat pages numbers-and-dates only |
+| `curation-full-pipeline@1` | `/gaia-full-pipeline --oneshot` | the run's landing PR: integration branch `dev/oneshot-<grant issue>` (batch, the merged `review/meta/intake-<N>` promotion PR, generated Class S artifacts), or a `review/meta/intake-<N>` / `review/meta/oneshot-<N>-*` head | extension-allowlisted: `registry/{nodes,support,suites,provenance,installability,arbor}/**/*.json`, `registry/named/**/*.md`, catalog files, `registry-for-review/**/*.{json,md}`, `evidence/**/*.{md,json,jsonl}`, `skill-trees/**/*.{json,md}`, `docs/graph/**/*.json` + `gaia.gexf` + `gaia.svg`, `docs/api/v1/**/*.json`, `docs/u/*/index.html` (whole-file regenerated and hard-checked), `docs/tree.md`; `docs/index.html`, `docs/about.html`, `README.md` only when their diff changes free-standing numbers and month names |
+| `generated-artifact-sync@1` | `/gaia-docs-sync`, `/regen` | Class S regeneration, no curated data; head branch `review/meta/oneshot-<grant issue>-*` | `docs/graph/**/*.json` + `gaia.gexf` + `gaia.svg`, `docs/api/v1/**/*.json`, `docs/tree.md`, `registry/registry.md`, Arbor projection JSON, skill-tree mirrors; stat pages numbers-and-dates only |
 
 Both profiles require an independent review of the exact head and green `Schema + DAG + Integrity Checks` (which runs `gaia dev docs --check`, the generated-artifact guard) and `Verify branch scope matches changed files`, and no failed check on the head.
 
@@ -65,21 +65,23 @@ Both profiles require an independent review of the exact head and green `Schema 
 
 ## IV. Floor (never one-shot)
 
-`ONESHOTFLOOR` in `scripts/pr_merge_authorization.py`, extendable but never reducible by policy (`oneShot.floorPaths`): `.github/**`, `.githooks/**`, `.claude/**`, `.agents/**`, `founder/**`, `src/**`, `scripts/**`, `packages/**`, `tests/**`, workers, `registry/schema/**`, `docs/schema/**`, `docs/{js,css,badges,og,assets}/**`, any `.js/.css/.py/.sh/.toml/.yml/.yaml`, package manifests, `CLAUDE.md`/`AGENTS.md`/`GEMINI.md`, `META.md`, `GOVERNANCE.md`, `CONTEXT.md`, `CONTRIBUTING.md`, `DEV.md`, `SECURITY.md`, test-runner config, `.gitattributes`, `.gitignore`. That is: policy, rubric, schema, permissions, code, skills, governance, founder records and visitor-facing design. **A mixed PR inherits its strictest gate**: one floor path or one path outside the profile sends the whole PR to the founder.
+`ONESHOTFLOOR` in `scripts/pr_merge_authorization.py`, extendable but never reducible by policy (`oneShot.floorPaths`): `.github/**`, `.githooks/**`, `.claude/**`, `.agents/**`, `founder/**`, `src/**`, `scripts/**`, `packages/**`, `tests/**`, workers, `registry/schema/**`, `docs/schema/**`, `docs/{js,css,badges,og,assets}/**`, any `.js/.mjs/.css/.py/.sh/.toml/.yml/.yaml/.html/.htm/.svg` (except the generated pages a profile lists explicitly: `docs/u/*/index.html`, the two stat pages, `docs/graph/gaia.svg`), nested `.gitattributes`/`.gitignore`/`.gitmodules`, package manifests, `CLAUDE.md`/`AGENTS.md`/`GEMINI.md`, `META.md`, `GOVERNANCE.md`, `CONTEXT.md`, `CONTRIBUTING.md`, `DEV.md`, `SECURITY.md`, test-runner config, `.gitattributes`, `.gitignore`. That is: policy, rubric, schema, permissions, code, skills, governance, founder records and visitor-facing design. Floor matching is case-insensitive, and `..`, absolute or backslash paths always hit the floor. **A mixed PR inherits its strictest gate**: one floor path or one path outside the profile sends the whole PR to the founder.
 
 ## V. Merge requirements on the one-shot route
 
 All of the unattended route's checks (same-repo, non-draft, file list bound to exact base/head SHAs, metadata re-read, ruleset with required checks) plus:
 
-1. the PR body carries `Gaia-OneShot-Profile`, `-Grant`, `-Run`, `-Executor` trailers (pointers only; duplicated trailers refuse);
+1. the PR body carries `Gaia-OneShot-Profile`, `-Grant`, `-Run`, `-Executor` trailers (pointers only; duplicated trailers refuse) and its head branch belongs to the grant's intake issue (profile `headBranches`);
 2. a valid grant (§II) for that run, profile version and base;
 3. every touched path, including rename sources, inside the profile and outside the floor; numbers-and-dates-only diffs on the restamped pages;
-4. the newest `gaia-oneshot-review v1` marker for the **exact head SHA**, unedited, by a write-capable account, approves, and its reviewer id differs from the executor id (a push after review makes the review stale);
-5. on the final pre-merge evaluation, every required check succeeded on that head and none failed;
+4. the newest `gaia-oneshot-review v1` marker for the **exact head SHA**, by a write-capable account, approves, and its reviewer id differs from the executor id (case-insensitive). An edited marker for that head blocks; a non-admin PR author cannot review its own PR (admins are exempt only because of the §II identity limitation); a push after review makes the review stale;
+5. on the final pre-merge evaluation, every required check succeeded on that head **as reported by GitHub Actions** (app 15368, the app the ruleset names), and no check run from any app failed on it (a later same-named run cannot hide a failure);
 6. merge commit only (squash is disabled), `--match-head-commit` pinned to the evaluated head, no admin bypass, no direct push;
 7. post-merge readback: the executor confirms the merge SHA on `main`, the generated outputs and the intake closeout, and records them in the run ledger and closing comment.
 
-The auto-merge workflow runs this route unattended. An executor may instead run `gaia dev oneshot merge-check <PR> --final` (same snapshot, same gate code) and merge itself only when it authorizes. The gate abstains (refuses) whenever any input is unknown.
+The auto-merge workflow runs this route unattended when the PR becomes ready for review (or is pushed/reopened), so the protocol is: open the PR as a draft, obtain the review of the exact head, then mark it ready. If the workflow's 15-minute check wait ends before the required checks exist, it refuses (fail closed); re-trigger by toggling draft/ready. An executor may instead run `gaia dev oneshot merge-check <PR> --final`, which downloads the gate code and policy from `main` (never the local checkout) and builds the same snapshot, and merge itself only when it authorizes. The gate abstains (refuses) whenever any input is unknown.
+
+Known limits: the compare API carries no file modes, so a symlink or submodule entry inside an allowed path is not detected by the gate (the reviewer must check); a merge made with the workflow's `GITHUB_TOKEN` does not trigger `push` workflows on `main`, so post-merge readback must run the checks it needs itself.
 
 ## VI. Who decides what (capability tiers, model-neutral)
 
@@ -138,6 +140,9 @@ Unchanged: Trust Magnitude, grades, star gates, Origin (`META.md`), the CLI pre-
 - Per merge: one-shot PRs are merge commits; `git revert -m 1 <merge-sha>` through a normal PR restores the prior state, then `gaia dev docs` regenerates Class S.
 
 ## XII. Verification record
+
+Independent review (fresh-context reviewer, 2026-12-19) found one blocker (a `++` content line bypassed the numbers-only guard) and should-fixes (month-prefix and asset-version edits passing that guard, grant not bound to the PR, write-account self-review, edited changes-request ignored, check-run spoofing by a later same-named run, directory-wide path globs, a local merge-check using local gate code, non-idempotent grant posting, decoy intake issues). All were fixed before merge, each with a regression test.
+
 
 - `tests/test_oneshot_merge_gate.py`: eligible grant; pending vs final checks; bounded maintenance profile; unattended route unchanged; unauthorized profile; version mismatch; mixed diff; policy edit (self-escalation); design surface; schema; path outside profile; policy cannot widen onto the floor; rename source on floor; numbers-only page guard; expired, over-long, revoked (three ways) grant; kill switch; non-admin, edited, early-label, other-run, other-profile, duplicate grant; duplicate or missing trailers; stale review; head change; changes-requested; self-review; outsider review; edited review; failed CI; draft and fork; missing ruleset; floor coverage; end-to-end from raw API dumps; missing dumps fail closed.
 - `tests/test_oneshot_ledger.py`: content-addressed run ID; ordered checkpoints; tamper-evident receipt chain; decision validation and accounting; issue-first refusal; TM forecast via the canonical engine (verified vs provisional, Star Bar); deterministic topology retrieval; intake issue reuse/create/ambiguity; registry search; grant invocation and lifetime; **the CLI-rendered grant is accepted by the gate**; CLI plan/decide round trip.

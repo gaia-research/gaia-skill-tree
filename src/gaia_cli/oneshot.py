@@ -223,14 +223,15 @@ def ghRun(args: list[str]) -> str:
 def searchIntakeIssues(ledger: dict[str, Any], gh: GhRunner = ghRun) -> dict[str, Any]:
     """Open or closed intake issues for this run (by marker) or its sources."""
     results: dict[str, Any] = {"byRun": [], "bySource": {}, "errors": []}
-    queries = [("byRun", f'repo:{REPOSITORY} is:issue "{RUNMARKER} runId={ledger["runId"]}" in:body')]
+    queries = [("byRun", f'repo:{REPOSITORY} is:issue "{RUNMARKER} runId={ledger["runId"]}" in:body,comments')]
     queries += [(source, f'repo:{REPOSITORY} is:issue "{source}" in:body,title') for source in ledger["sources"]]
     for key, query in queries:
         try:
             raw = json.loads(gh(["api", "-X", "GET", "search/issues", "-f", f"q={query}"]))
             hits = [{"number": i["number"], "state": i["state"], "title": i["title"],
-                     "labels": [label["name"] for label in i.get("labels", [])]}
-                    for i in raw.get("items", [])]
+                     "labels": [label["name"] for label in i.get("labels", [])],
+                     "authorAssociation": i.get("author_association")}
+                    for i in raw.get("items", []) if not i.get("pull_request")]
         except (subprocess.CalledProcessError, ValueError, KeyError, OSError) as exc:
             results["errors"].append(f"{key}: {type(exc).__name__}")
             continue
@@ -259,8 +260,16 @@ def intakeIssueBody(ledger: dict[str, Any]) -> str:
 
 def ensureIntakeIssue(ledger: dict[str, Any], search: dict[str, Any], *, apply: bool,
                       gh: GhRunner = ghRun) -> dict[str, Any]:
-    """Reuse the run's intake issue when one exists; create it only with apply."""
-    openHits = [hit for hit in search.get("byRun", []) if hit["state"] == "open"]
+    """Reuse the run's intake issue when one exists; create it only with apply.
+
+    Only an open, ``intake``-labelled issue opened by a maintainer account is
+    reused: the run ID is computable from public sources, so a decoy issue
+    carrying the marker must not become the anchor (or block the run)."""
+    if apply and search.get("errors"):
+        raise ValueError(f"intake issue search failed ({'; '.join(search['errors'])}); refusing to create a possible duplicate")
+    openHits = [hit for hit in search.get("byRun", []) if hit["state"] == "open"
+                and "intake" in hit.get("labels", [])
+                and hit.get("authorAssociation") in ("OWNER", "MEMBER", "COLLABORATOR")]
     if len(openHits) > 1:
         raise ValueError(f"run {ledger['runId']} has {len(openHits)} open intake issues; resolve before continuing")
     if openHits:
@@ -275,6 +284,30 @@ def ensureIntakeIssue(ledger: dict[str, Any], search: dict[str, Any], *, apply: 
               "-f", "labels[]=intake", "-f", "labels[]=needs-triage"])
     planned["number"] = json.loads(out)["number"]
     return planned
+
+
+def adoptIntakeIssue(ledger: dict[str, Any], number: int, *, apply: bool,
+                     gh: GhRunner = ghRun) -> dict[str, Any]:
+    """Adopt an existing canonical intake issue as the run's anchor.
+
+    The issue must be open and carry the ``intake`` label. With ``apply`` a run
+    marker comment is posted so later searches find the run on this issue."""
+    issue = json.loads(gh(["api", f"repos/{REPOSITORY}/issues/{number}"]))
+    labels = [label.get("name") for label in issue.get("labels", [])]
+    if issue.get("pull_request"):
+        raise ValueError(f"#{number} is a pull request, not an intake issue")
+    if issue.get("state") != "open":
+        raise ValueError(f"intake issue #{number} is not open")
+    if "intake" not in labels:
+        raise ValueError(f"#{number} has no 'intake' label; adopt only a canonical intake issue")
+    result = {"action": "adopt" if apply else "would-adopt", "number": number,
+              "title": issue.get("title"), "labels": labels}
+    if apply:
+        body = (f"<!-- {RUNMARKER} runId={ledger['runId']} -->\n"
+                f"One-shot run `{ledger['runId']}` adopts this issue as its intake anchor "
+                f"(sources: {', '.join(ledger['sources'])}).")
+        gh(["api", f"repos/{REPOSITORY}/issues/{number}/comments", "-f", f"body={body}"])
+    return result
 
 
 # --- step 4: topology retrieval (lexical, advisory) -------------------------------
@@ -377,6 +410,12 @@ def forecast(rows: list[dict[str, Any]], *, blobVerified: bool = False) -> dict[
 
 # --- step 6: early decisions -------------------------------------------------------
 
+def issueSettled(issue: dict[str, Any] | None) -> bool:
+    """True once the intake issue really exists (not a preview plan)."""
+    issue = issue or {}
+    return bool(issue.get("number")) and not str(issue.get("action") or "").startswith("would")
+
+
 def decide(ledger: dict[str, Any], candidateId: str, decision: str, rationale: str, *,
            genericId: str | None = None, proposal: dict[str, Any] | None = None,
            decidedBy: str = "lead") -> dict[str, Any]:
@@ -392,7 +431,7 @@ def decide(ledger: dict[str, Any], candidateId: str, decision: str, rationale: s
     if decision == "NEW_FUSION" and len((proposal or {}).get("prerequisites") or []) < 2:
         raise ValueError("NEW_FUSION needs at least two existing prerequisites")
     issue = ledger.get("intakeIssue") or {}
-    if not issue.get("number") and issue.get("action") != "would-create":
+    if not issueSettled(issue) and issue.get("action") not in ("would-create", "would-adopt"):
         # Issue-first: the intake issue (or, in preview, its planned body) is the
         # identity a decision is recorded against.
         raise ValueError("issue-first: plan the intake issue before recording decisions")
@@ -403,7 +442,7 @@ def decide(ledger: dict[str, Any], candidateId: str, decision: str, rationale: s
         "value": decision, "rationale": rationale.strip(), "genericId": genericId,
         "proposal": proposal, "decidedBy": decidedBy, "at": isoZ(utcNow()),
         "adversarialReviewRequired": decision in HIGHRISK,
-        "authority": ("preview only: no intake issue, not actionable" if not issue.get("number")
+        "authority": ("preview only: intake issue not anchored, not actionable" if not issueSettled(issue)
                       else "one-shot policy delegation" if ledger.get("grant") else "pending founder L4"),
     }
     addReceipt(ledger, "decision", {"candidateId": candidateId, **candidate["decision"]})
@@ -471,19 +510,41 @@ def grantComment(grant: dict[str, Any]) -> str:
 
 
 def postGrant(issue: int, grant: dict[str, Any], gh: GhRunner = ghRun) -> dict[str, Any]:
-    """Post the grant record, then apply the grant label (the gate requires the
-    label event to follow the unedited record)."""
-    out = json.loads(gh(["api", f"repos/{REPOSITORY}/issues/{issue}/comments", "-f", f"body={grantComment(grant)}"]))
+    """Post the grant record once, then apply the grant label.
+
+    Idempotent: if the issue already carries a grant record for this run, it is
+    not posted again (a second record makes the gate refuse as ambiguous); only
+    the label step is retried. The label is applied after the record, as the
+    gate requires."""
+    existing = None
+    reused = False
+    for page in json.loads(gh(["api", "--paginate", "--slurp", f"repos/{REPOSITORY}/issues/{issue}/comments?per_page=100"]) or "[]"):
+        for comment in page if isinstance(page, list) else [page]:
+            body = comment.get("body") or ""
+            match = re.search(r"```gaia-oneshot-grant\s*\n(.*?)\n```", body, re.DOTALL)
+            if not match:
+                continue
+            try:
+                data = json.loads(match.group(1))
+            except ValueError:
+                continue
+            if data.get("runId") == grant["runId"]:
+                if existing is not None:
+                    raise ValueError(f"issue #{issue} already has more than one grant record for this run; an admin must remove the extra one")
+                existing = comment
+                reused = True
+    if existing is None:
+        existing = json.loads(gh(["api", f"repos/{REPOSITORY}/issues/{issue}/comments", "-f", f"body={grantComment(grant)}"]))
     gh(["api", f"repos/{REPOSITORY}/issues/{issue}/labels", "-f", "labels[]=oneshot:authorized"])
-    return {"commentId": out.get("id"), "issue": issue}
+    return {"commentId": existing.get("id"), "issue": issue, "reused": reused}
 
 
 # --- PR trailers and review marker -------------------------------------------------
 
 def prTrailers(ledger: dict[str, Any], executor: str) -> str:
-    issue = (ledger.get("intakeIssue") or {}).get("number")
-    if not issue:
-        raise ValueError("the run has no intake issue yet")
+    if not issueSettled(ledger.get("intakeIssue")):
+        raise ValueError("the run has no anchored intake issue yet")
+    issue = ledger["intakeIssue"]["number"]
     profile = ledger["profile"]
     return (f"Gaia-OneShot-Profile: {profile['name']}@{profile['version']}\n"
             f"Gaia-OneShot-Grant: #{issue}\nGaia-OneShot-Run: {ledger['runId']}\n"

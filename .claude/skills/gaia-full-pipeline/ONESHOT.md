@@ -53,27 +53,36 @@ Every step checkpoints in `generated-output/oneshot/<run>/ledger.json` (chained 
    generalization, unattributable, duplicate). `NEW_GENERIC`/`NEW_FUSION`/`SUITE` get an
    independent reviewer pass before step 7; a refuted decision is re-decided or deferred.
    Post the decision table on the intake issue ("one-shot policy delegation under grant #N").
-7. **Packets + L4** (mechanical): build and validate packets for proceeding candidates
-   (`scripts/validate_discovery_packet.py --generic-snapshot ...`), `gaia push --from-file
-   <packet> --existing-intake <N> --existing-batch-id <id>` (never a second intake), then apply
-   `intake:topology-approved` and watch `intake-approval.yml`.
+7. **Packets + L4** (mechanical): create the run's integration branch `dev/oneshot-<N>` from `main`
+   (`<N>` = intake issue). Build and validate packets/the batch for proceeding candidates
+   (`scripts/validate_discovery_packet.py --generic-snapshot ...`) and commit the batch there
+   (`registry-for-review/` is out of `review/meta/*` branch scope; `dev/*` carries it). Never open
+   a second intake. Post the decision table, then apply `intake:topology-approved`, or dispatch
+   `intake-approval.yml` with `transition=topology`, `base_ref=dev/oneshot-<N>` and the issue-body
+   SHA-256 (no edit to the issue body is needed).
 8. **Execute** (mechanical, reviewer for audit): `/ev-pipeline` phases; apply
-   `intake:evidence-ready`, then `intake:evidence-approved` only after the adversarial audit and
-   link validation pass. On the workflow's `review/meta/intake-<N>` branch: `/gaia-ingest-batch`,
+   `intake:evidence-ready`, then `intake:evidence-approved` (or dispatch `transition=evidence` with the
+   same `base_ref`) only after the adversarial audit and link validation pass. The workflow opens the
+   single promotion PR `review/meta/intake-<N>` **into `dev/oneshot-<N>`**. On it: `/gaia-ingest-batch`,
    `gaia dev build`, appraisal, `dev-calibrate` to the computed grade ceiling (never above),
    suite/support detours, `gaia dev docs`, commit only the deterministic artifact set
-   (CLAUDE.md § Curation PR), `python scripts/build_docs.py --check`.
+   (CLAUDE.md § Curation PR), `python scripts/build_docs.py --check`. Merge it into the integration
+   branch with a merge commit (integration merges are not CI-gated, CLAUDE.md § Multi-PR work).
 9. **Verify + merge** (reviewer, then gate):
+   - Open the landing PR `dev/oneshot-<N>` → `main` as a **draft** (head branches the gate accepts:
+     `dev/oneshot-<N>`, `review/meta/intake-<N>`, `review/meta/oneshot-<N>-*`; `<N>` = grant issue).
    - Put `gaia dev oneshot trailers <run> --executor <id>` in the PR body.
    - The reviewer reviews the full diff of the exact head and posts
      `gaia dev oneshot review-marker <head-sha> --verdict approve|changes --reviewer <id>`
      (id differs from the executor). Any later push makes the review stale: review again.
    - Mark the PR ready. The auto-merge workflow evaluates the one-shot route and merges with a
-     merge commit pinned to the head once required checks are green. Or run
+     merge commit pinned to the head once required checks are green (if its check wait times out,
+     toggle draft/ready to re-evaluate). Or run
      `gaia dev oneshot merge-check <PR> --final` and merge with
      `gh api -X PUT repos/gaia-research/gaia-skill-tree/pulls/<PR>/merge -f merge_method=merge -f sha=<head>`
      only when it prints `"authorized": true`.
-   - Read back: merge SHA on `main`, `build_docs.py --check` on `main`, live API/graph entries.
+   - Read back: merge SHA on `main`, `build_docs.py --check` on `main`, live API/graph entries. A
+     workflow-token merge does not fire `push` workflows on `main`; run what you need yourself.
 10. **Close** (mechanical): `/gaia-intake-close` Path A for merged candidates, Path B for every
     rejected/deferred/duplicate one; the reconciliation comment lists every candidate exactly
     once with its decision, rationale, evidence, TM/grade, PR and merge SHA, plus the grant and

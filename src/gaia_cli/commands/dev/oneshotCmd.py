@@ -39,6 +39,7 @@ def configureOneshot(parser) -> None:
     plan.add_argument("--candidates", type=Path, help="JSON list of discovered SKILL.md candidates")
     plan.add_argument("--apply", action="store_true", help="create or reuse the intake issue on GitHub")
     plan.add_argument("--offline", action="store_true", help="skip the GitHub issue search")
+    plan.add_argument("--issue", type=int, help="adopt this existing open intake issue as the run anchor")
     plan.add_argument("--root", default=".", help="repository root (ledger and registry)")
 
     dec = sub.add_parser("decide", help="Record one candidate's early decision")
@@ -116,12 +117,18 @@ def planCommand(args) -> int:
     ledger["existing"] = {"registry": registryHits, "issues": issues}
     advance("search", "registry and intake issues searched")
 
-    if not (ledger.get("intakeIssue") or {}).get("number"):
-        if args.offline and args.apply:
+    current = ledger.get("intakeIssue") or {}
+    if args.issue and current.get("number") and current["number"] != args.issue:
+        raise ValueError(f"run is anchored on #{current['number']}; refusing to re-anchor on #{args.issue}")
+    if not oneshot.issueSettled(current):
+        if args.offline and args.apply and not args.issue:
             raise ValueError("--apply needs the issue search; drop --offline")
-        issue = oneshot.ensureIntakeIssue(ledger, issues, apply=args.apply)
+        if args.issue:
+            issue = oneshot.adoptIntakeIssue(ledger, args.issue, apply=args.apply)
+        else:
+            issue = oneshot.ensureIntakeIssue(ledger, issues, apply=args.apply)
         ledger["intakeIssue"] = {k: issue.get(k) for k in ("action", "number", "title", "labels")}
-        if issue.get("number"):
+        if issue.get("number") and not issue["action"].startswith("would"):
             advance("issue", f"intake issue #{issue['number']} ({issue['action']})")
 
     if args.candidates:
@@ -138,7 +145,17 @@ def planCommand(args) -> int:
                 candidate["forecast"] = oneshot.forecast(raw["evidence"], blobVerified=bool(raw.get("blobVerified")))
             known[cid] = candidate
         ledger["candidates"] = sorted(known.values(), key=lambda c: c["candidateId"])
-        if (ledger.get("intakeIssue") or {}).get("number"):
+        # Shared-repository context: candidates from one repository share its
+        # repository-level evidence. The engine has no repository-count divisor
+        # (authority map §1); this flag only stops the lead reading identical
+        # repository rows as independent, skill-specific validation.
+        perSource: dict = {}
+        for candidate in ledger["candidates"]:
+            perSource.setdefault(candidate.get("source"), []).append(candidate["candidateId"])
+        for candidate in ledger["candidates"]:
+            siblings = [c for c in perSource.get(candidate.get("source"), []) if c != candidate["candidateId"]]
+            candidate["sharedRepositoryWith"] = siblings
+        if oneshot.issueSettled(ledger.get("intakeIssue")):
             advance("retrieve", f"{len(ledger['candidates'])} candidates, lexical topology top-5")
             if any(c.get("forecast") for c in ledger["candidates"]):
                 advance("forecast", "advisory, scope named-own/proposal")
@@ -153,7 +170,7 @@ def planCommand(args) -> int:
 
 def nextCommand(ledger) -> str:
     acct = oneshot.accounting(ledger)
-    if not (ledger.get("intakeIssue") or {}).get("number"):
+    if not oneshot.issueSettled(ledger.get("intakeIssue")):
         return f"gaia dev oneshot plan {' '.join(ledger['sources'])} --apply"
     if not ledger["candidates"]:
         return f"gaia dev oneshot plan {' '.join(ledger['sources'])} --candidates <discovered.json>"
@@ -195,8 +212,10 @@ def grantCommand(args) -> int:
     grant = oneshot.renderGrant(ledger, invocation=args.invocation, days=args.days)
     issue = (ledger.get("intakeIssue") or {}).get("number")
     if args.apply:
-        if not issue:
+        if not oneshot.issueSettled(ledger.get("intakeIssue")):
             raise ValueError("create the intake issue first (plan --apply)")
+        if ledger.get("grant"):
+            raise ValueError(f"run already has a grant (comment {ledger['grant'].get('commentId')}); revoke it before granting again")
         posted = oneshot.postGrant(issue, grant)
         grant = {**grant, "commentId": posted["commentId"], "issue": issue}
         ledger["grant"] = grant
@@ -222,11 +241,20 @@ def reviewMarkerCommand(args) -> int:
 def mergeCheckCommand(args) -> int:
     """Build the same snapshot the workflow builds and run the same gate."""
     import datetime
-    root = Path(__file__).resolve().parents[4]
-    sys.path.insert(0, str(root))
-    from scripts.pr_merge_authorization import buildSnapshot, evaluate, grantIssueOf
+    import importlib.util
 
     repo = oneshot.REPOSITORY
+    # The gate CODE comes from the default branch, like the workflow's: a
+    # branch with a modified gate must not authorize its own merge.
+    gateDir = Path(tempfile.mkdtemp(prefix="gaia-gate-"))
+    gatePath = gateDir / "pr_merge_authorization.py"
+    gatePath.write_text(oneshot.ghRun(["api", "-H", "Accept: application/vnd.github.raw+json",
+                                       f"repos/{repo}/contents/scripts/pr_merge_authorization.py?ref=main"]),
+                        encoding="utf-8")
+    spec = importlib.util.spec_from_file_location("mainMergeGate", gatePath)
+    gate = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gate)
+    buildSnapshot, evaluate, grantIssueOf = gate.buildSnapshot, gate.evaluate, gate.grantIssueOf
 
     def dump(target: Path, apiPath: str, paginate: bool = False) -> None:
         cmd = ["api"] + (["--paginate", "--slurp"] if paginate else []) + [apiPath]

@@ -139,6 +139,9 @@ WRITEPERMISSIONS = ("admin", "maintain", "write")
 FAILEDCONCLUSIONS = ("failure", "timed_out", "action_required", "startup_failure", "stale")
 # This gate's own job never counts as a check of the PR.
 SELFCHECKNAMES = ("Auto-merge if eligible",)
+# Required checks count only when GitHub Actions created them (the app the
+# ruleset's required checks name, integration 15368); any app's failure blocks.
+ACTIONSAPPID = 15368
 
 # The one-shot floor: no profile can ever make these land without the founder.
 # Policy, permissions, schema, code, skills/governance, founder records and
@@ -154,7 +157,14 @@ ONESHOTFLOOR = (
     "**/*.yml", "**/*.yaml", "**/package.json", "**/package-lock.json", "uv.lock",
     "**/CLAUDE.md", "**/AGENTS.md", "**/GEMINI.md", "SECURITY.md", "META.md",
     "GOVERNANCE.md", "CONTEXT.md", "CONTRIBUTING.md", "DEV.md",
-    "**/pytest.ini", "**/tox.ini", "**/setup.cfg", ".gitattributes", ".gitignore",
+    "**/pytest.ini", "**/tox.ini", "**/setup.cfg", "**/.gitattributes", "**/.gitignore",
+    "**/.gitmodules", "**/*.html", "**/*.htm", "**/*.svg",
+)
+# Exceptions the floor allows ONLY when a profile also lists them: generated,
+# whole-file-checked pages (docs/u profile pages are regenerated and diffed by
+# the required check) and the graph SVG; stat pages are numbers-only guarded.
+ONESHOTFLOOREXCEPTIONS = (
+    "docs/u/*/index.html", "docs/index.html", "docs/about.html", "docs/graph/gaia.svg",
 )
 
 
@@ -217,6 +227,18 @@ def globRegex(pattern: str) -> re.Pattern[str]:
 
 def pathMatches(path: str, patterns: list[str]) -> bool:
     return any(globRegex(pattern).match(path) for pattern in patterns)
+
+
+def floorMatches(path: str, patterns: list[str]) -> bool:
+    """Floor matching is case-insensitive (S6: "evil.JS" must not dodge "**/*.js")
+    and refuses odd path segments outright."""
+    if path.startswith(("/", "./")) or "/../" in f"/{path}/" or "\\" in path:
+        return True
+    lowered = path.lower()
+    if any(globRegex(p).match(lowered) for p in ONESHOTFLOOREXCEPTIONS):
+        return any(globRegex(p.lower()).match(lowered) for p in patterns
+                   if p not in ("**/*.html", "**/*.htm", "**/*.svg"))
+    return any(globRegex(p.lower()).match(lowered) for p in patterns)
 
 
 def loadPolicy(raw: Any) -> tuple[dict[str, Any] | None, list[str]]:
@@ -314,6 +336,10 @@ def loadOneShot(raw: Any) -> tuple[dict[str, Any] | None, list[str]]:
         checks = prof.get("requiredChecks")
         if not isPatternList(checks) or not checks:
             problems.append(f"{where}.requiredChecks must name at least one check")
+        headPatterns = prof.get("headBranches")
+        if not isPatternList(headPatterns) or not headPatterns or not all("{grantIssue}" in h for h in headPatterns):
+            problems.append(f"{where}.headBranches must list branch patterns containing {{grantIssue}}")
+            headPatterns = []
         numericOnly = prof.get("numericOnlyPaths", [])
         if not isPatternList(numericOnly):
             problems.append(f"{where}.numericOnlyPaths must be a list of glob patterns")
@@ -329,6 +355,7 @@ def loadOneShot(raw: Any) -> tuple[dict[str, Any] | None, list[str]]:
             "paths": list(prof.get("paths") or []),
             "requiredChecks": list(checks or []),
             "numericOnlyPaths": list(numericOnly),
+            "headBranches": list(headPatterns or []),
         }
     if problems:
         return None, problems
@@ -520,12 +547,18 @@ def evaluateOneShot(snapshot: Mapping[str, Any], policy: Mapping[str, Any], pr: 
     runId = trailers["run"]
     executor = trailers["executor"]
 
+    # --- the PR belongs to this run: its head branch names the grant issue ---
+    headRef = pr.get("headRef")
+    allowedHeads = [h.replace("{grantIssue}", grantRef) for h in profile["headBranches"]]
+    if not isinstance(headRef, str) or not pathMatches(headRef, allowedHeads):
+        reasons.append(f"head branch {headRef!r} is not a branch of grant issue #{grantRef} for profile {name}")
+
     # --- paths: profile allowlist, never the floor ---------------------------
     if pr.get("baseRef") not in profile["allowedBaseBranches"]:
         reasons.append(f"base branch is not allowed for profile {name}")
     if fileCount > profile["maxChangedFiles"]:
         reasons.append(f"pull request changes {fileCount} files (profile limit {profile['maxChangedFiles']})")
-    floored = [f for f in touched if pathMatches(f, oneShot["floorPaths"])]
+    floored = [f for f in touched if floorMatches(f, oneShot["floorPaths"])]
     if floored:
         reasons.append(f"pull request touches the one-shot floor ({len(floored)} paths, e.g. {floored[0]}); a mixed diff takes the founder gate")
     outside = [f for f in touched if not pathMatches(f, profile["paths"])]
@@ -553,7 +586,7 @@ def evaluateOneShot(snapshot: Mapping[str, Any], policy: Mapping[str, Any], pr: 
         reasons.extend(grantReasons)
 
     # --- independent review of the exact head --------------------------------
-    reviewReasons, reviewer = verifyReview(snapshot, headSha, executor)
+    reviewReasons, reviewer = verifyReview(snapshot, headSha, executor, pr.get("author"))
     reasons.extend(reviewReasons)
 
     # --- checks ---------------------------------------------------------------
@@ -579,24 +612,36 @@ def evaluateOneShot(snapshot: Mapping[str, Any], policy: Mapping[str, Any], pr: 
     }
 
 
-MONTHS = re.compile(r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b")
+# Whole month words only (S1: a prefix match let "Marketplace" -> "Margarine"
+# pass), and only free-standing numbers: a digit run touching a letter, dot,
+# slash, hyphen or underscore (an asset version such as lib1.js, a URL path)
+# is left as is, so changing it changes the normalized line.
+MONTHS = re.compile(
+    r"\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|"
+    r"Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\b")
+FREENUMBER = re.compile(r"(?<![A-Za-z0-9_./\-])\d[\d,]*(?![A-Za-z0-9_/\-]|\.[A-Za-z0-9])")
 
 
 def normalizeNumeric(line: str) -> str:
-    return re.sub(r"\d+", "#", MONTHS.sub("@", line))
+    return FREENUMBER.sub("#", MONTHS.sub("@", line))
 
 
 def numericOnlyProblem(snapshot: Mapping[str, Any], path: str) -> str | None:
-    """None when the file's patch changes only digits and month names."""
+    """None when the file's patch changes only free-standing numbers and month names."""
     patches = snapshot.get("filePatches")
     patch = patches.get(path) if isinstance(patches, Mapping) else None
     if not isinstance(patch, str):
         return f"{path} may change only numbers and dates, but its patch is unavailable"
     added, removed = [], []
+    # Compare patches carry no file headers: every "+"/"-" line is content
+    # (B1: skipping "+++" lines let "++<script>" through). Only hunk headers
+    # and the no-newline marker are structure.
     for line in patch.splitlines():
-        if line.startswith("+") and not line.startswith("+++"):
+        if line.startswith("@@") or line.startswith("\\"):
+            continue
+        if line.startswith("+"):
             added.append(normalizeNumeric(line[1:]))
-        elif line.startswith("-") and not line.startswith("---"):
+        elif line.startswith("-"):
             removed.append(normalizeNumeric(line[1:]))
     if sorted(added) != sorted(removed):
         return f"{path} changes more than numbers and dates (design surface; founder gate)"
@@ -646,11 +691,13 @@ def verifyGrant(snapshot: Mapping[str, Any], issue: Mapping[str, Any], oneShot: 
         reasons.append("grant record was edited after it was written")
     if data.get("contract") != GRANTCONTRACT:
         reasons.append(f"grant record contract is not {GRANTCONTRACT}")
-    if data.get("profile") != name or data.get("profileVersion") != profile["version"]:
+    if (data.get("profile") != name or type(data.get("profileVersion")) is not int
+            or data.get("profileVersion") != profile["version"]):
         reasons.append("grant record names a different profile or version")
     if data.get("repository") != pr.get("baseRepo"):
         reasons.append("grant record is bound to a different repository")
-    if pr.get("baseRef") not in (data.get("baseBranches") or []):
+    baseBranches = data.get("baseBranches")
+    if not isinstance(baseBranches, list) or pr.get("baseRef") not in baseBranches:
         reasons.append("grant record does not cover this base branch")
     granted = parseIso(data.get("grantedAt"))
     expires = parseIso(data.get("expiresAt"))
@@ -690,8 +737,15 @@ def verifyGrant(snapshot: Mapping[str, Any], issue: Mapping[str, Any], oneShot: 
     return {"commentId": comment.get("id"), **dict(data)}, reasons
 
 
-def verifyReview(snapshot: Mapping[str, Any], headSha: str, executor: str) -> tuple[list[str], str | None]:
-    """The newest review marker for this exact head must approve."""
+def verifyReview(snapshot: Mapping[str, Any], headSha: str, executor: str,
+                 prAuthor: Any = None) -> tuple[list[str], str | None]:
+    """The newest review marker for this exact head must approve.
+
+    An edited marker for this head blocks (S4). A write-capable account other
+    than an admin cannot review a PR it authored (S3); admins are exempt only
+    because founder-launched agents share the founder's account (ratification
+    §II identity limitation). Reviewer and executor ids compare case-insensitively.
+    """
     comments = snapshot.get("prComments")
     if not isinstance(comments, list):
         return ["pull request comments could not be read"], None
@@ -702,10 +756,13 @@ def verifyReview(snapshot: Mapping[str, Any], headSha: str, executor: str) -> tu
         for head, verdict, reviewer in REVIEWMARKER.findall(comment["body"]):
             if head != headSha:
                 continue
-            if permissionOf(snapshot, comment.get("author")) not in WRITEPERMISSIONS:
+            permission = permissionOf(snapshot, comment.get("author"))
+            if permission not in WRITEPERMISSIONS:
                 continue  # outsiders cannot review on a public repository
             if not unedited(comment):
-                continue
+                return ["a review marker for the exact head was edited; review again"], None
+            if comment.get("author") == prAuthor and permission != "admin":
+                return ["a review marker was posted by the pull request's author"], None
             verdicts.append((comment.get("createdAt") or "", verdict, reviewer))
     if not verdicts:
         return ["no independent review marker for the exact head SHA (stale or missing review)"], None
@@ -713,7 +770,7 @@ def verifyReview(snapshot: Mapping[str, Any], headSha: str, executor: str) -> tu
     _, verdict, reviewer = verdicts[-1]
     if verdict != "approve":
         return ["the newest review of the exact head requests changes"], reviewer
-    if reviewer == executor:
+    if reviewer.lower() == executor.lower():
         return ["the reviewer is the executor; self-review never authorizes"], reviewer
     return [], reviewer
 
@@ -723,23 +780,29 @@ def verifyChecks(snapshot: Mapping[str, Any], required: list[str], headSha: str,
     runs = snapshot.get("checkRuns")
     if not isinstance(runs, list):
         return ["check runs could not be read"] if final else []
-    newest: dict[str, Mapping[str, Any]] = {}
+    reasons: list[str] = []
+    failed = set()
+    newestActions: dict[str, Mapping[str, Any]] = {}
     for run in runs:
         if not isinstance(run, Mapping) or run.get("headSha") != headSha:
             continue
         runName = run.get("name")
         if not isinstance(runName, str) or runName in SELFCHECKNAMES:
             continue
-        if runName not in newest or str(run.get("startedAt") or "") >= str(newest[runName].get("startedAt") or ""):
-            newest[runName] = run
-    reasons: list[str] = []
-    failed = sorted(n for n, r in newest.items() if r.get("conclusion") in FAILEDCONCLUSIONS)
+        # S5: a failure from ANY run blocks, so a later same-named run (from
+        # any app or branch) cannot hide it.
+        if run.get("conclusion") in FAILEDCONCLUSIONS:
+            failed.add(runName)
+        if run.get("appId") != ACTIONSAPPID:
+            continue
+        if runName not in newestActions or str(run.get("startedAt") or "") >= str(newestActions[runName].get("startedAt") or ""):
+            newestActions[runName] = run
     if failed:
-        reasons.append(f"checks failed on the head SHA: {', '.join(failed)}")
+        reasons.append(f"checks failed on the head SHA: {', '.join(sorted(failed))}")
     if final:
-        notGreen = [n for n in required if newest.get(n, {}).get("conclusion") != "success"]
+        notGreen = [n for n in required if newestActions.get(n, {}).get("conclusion") != "success"]
         if notGreen:
-            reasons.append(f"required checks are not green on the head SHA: {', '.join(notGreen)}")
+            reasons.append(f"required checks are not green (from GitHub Actions) on the head SHA: {', '.join(notGreen)}")
     return reasons
 
 
@@ -808,6 +871,8 @@ def buildSnapshot(apiDir: Path) -> dict[str, Any]:
             "baseRef": base.get("ref"),
             "changedFiles": pr.get("changed_files"),
             "body": pr.get("body"),
+            "headRef": head.get("ref"),
+            "author": (pr.get("user") or {}).get("login") if isinstance(pr.get("user"), Mapping) else None,
         }
     addOneShotData(snapshot, apiDir)
     if not isinstance(compare, Mapping):
@@ -867,7 +932,8 @@ def addOneShotData(snapshot: dict[str, Any], apiDir: Path) -> None:
         checks = checks.get("check_runs")
     snapshot["checkRuns"] = [
         {"name": c.get("name"), "headSha": c.get("head_sha"), "status": c.get("status"),
-         "conclusion": c.get("conclusion"), "startedAt": c.get("started_at")}
+         "conclusion": c.get("conclusion"), "startedAt": c.get("started_at"),
+         "appId": (c.get("app") or {}).get("id") if isinstance(c.get("app"), Mapping) else None}
         for c in checks if isinstance(c, Mapping)
     ] if isinstance(checks, list) else None
     perms = readApiDump(apiDir / "permissions.json")
