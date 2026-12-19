@@ -340,6 +340,10 @@ def loadOneShot(raw: Any) -> tuple[dict[str, Any] | None, list[str]]:
         if not isPatternList(headPatterns) or not headPatterns or not all("{grantIssue}" in h for h in headPatterns):
             problems.append(f"{where}.headBranches must list branch patterns containing {{grantIssue}}")
             headPatterns = []
+        regionOnly = prof.get("regionOnlyPaths", [])
+        if not isPatternList(regionOnly):
+            problems.append(f"{where}.regionOnlyPaths must be a list of glob patterns")
+            regionOnly = []
         numericOnly = prof.get("numericOnlyPaths", [])
         if not isPatternList(numericOnly):
             problems.append(f"{where}.numericOnlyPaths must be a list of glob patterns")
@@ -356,6 +360,7 @@ def loadOneShot(raw: Any) -> tuple[dict[str, Any] | None, list[str]]:
             "requiredChecks": list(checks or []),
             "numericOnlyPaths": list(numericOnly),
             "headBranches": list(headPatterns or []),
+            "regionOnlyPaths": list(regionOnly),
         }
     if problems:
         return None, problems
@@ -572,6 +577,10 @@ def evaluateOneShot(snapshot: Mapping[str, Any], policy: Mapping[str, Any], pr: 
             problem = numericOnlyProblem(snapshot, path)
             if problem:
                 reasons.append(problem)
+        if pathMatches(path, profile["regionOnlyPaths"]):
+            problem = regionOnlyProblem(snapshot, path)
+            if problem:
+                reasons.append(problem)
 
     # --- grant ---------------------------------------------------------------
     grantData = snapshot.get("grantIssue")
@@ -628,10 +637,40 @@ TAG = re.compile(r"(<[^>]*>)")
 def normalizeNumeric(line: str, html: bool = False) -> str:
     if not html:
         return FREENUMBER.sub("#", MONTHS.sub("@", line))
-    # In HTML only text between tags may change: numbers inside a tag
-    # (attributes, inline styles such as opacity:1) stay literal.
-    return "".join(part if TAG.fullmatch(part) else FREENUMBER.sub("#", MONTHS.sub("@", part))
-                   for part in TAG.split(line))
+    # In HTML only text strictly BETWEEN two tags on a line with balanced
+    # brackets may change. Text before the first or after the last tag is
+    # literal, so a tag continuing onto another line, a script or style body
+    # line, or an attribute (opacity:1, width=100) cannot change.
+    line = SNAPSHOTATTR.sub('data-snapshot="@"', line)
+    if line.count("<") != line.count(">"):
+        return line
+    parts = TAG.split(line)
+    return "".join(part if (TAG.fullmatch(part) or index in (0, len(parts) - 1))
+                   else FREENUMBER.sub("#", MONTHS.sub("@", part))
+                   for index, part in enumerate(parts))
+
+
+# The one attribute the build restamps on every regeneration of the stat pages.
+SNAPSHOTATTR = re.compile(r'data-snapshot="\d{4}-\d{2}-\d{2}"')
+
+
+REGION = re.compile(r"(<!-- gaia:([a-z0-9-]+)-start -->)(.*?)(<!-- gaia:\2-end -->)", re.DOTALL)
+
+
+def regionOnlyProblem(snapshot: Mapping[str, Any], path: str) -> str | None:
+    """None when ``path`` changed only inside build-generated
+    ``<!-- gaia:<name>-start -->`` ... ``-end -->`` regions (README.md)."""
+    contents = snapshot.get("fileContents")
+    pair = contents.get(path) if isinstance(contents, Mapping) else None
+    if not isinstance(pair, Mapping) or not isinstance(pair.get("base"), str) or not isinstance(pair.get("head"), str):
+        return f"{path} may change only inside generated regions, but its base/head contents are unavailable"
+
+    def outside(text: str) -> str:
+        return REGION.sub(lambda m: m.group(1) + m.group(4), text)
+
+    if outside(pair["base"]) != outside(pair["head"]):
+        return f"{path} changes text outside its generated regions (founder gate)"
+    return None
 
 
 def numericOnlyProblem(snapshot: Mapping[str, Any], path: str) -> str | None:
@@ -964,8 +1003,21 @@ def addOneShotData(snapshot: dict[str, Any], apiDir: Path) -> None:
          "appId": (c.get("app") or {}).get("id") if isinstance(c.get("app"), Mapping) else None}
         for c in checks if isinstance(c, Mapping)
     ] if isinstance(checks, list) else None
+    contents: dict[str, Any] = {}
+    for dump in sorted(apiDir.glob("content-*.base")):
+        key = dump.name[len("content-"):-len(".base")]
+        headDump = apiDir / f"content-{key}.head"
+        path = CONTENTPATHS.get(key)
+        if path and headDump.exists():
+            contents[path] = {"base": dump.read_text(encoding="utf-8"), "head": headDump.read_text(encoding="utf-8")}
+    snapshot["fileContents"] = contents
     perms = readApiDump(apiDir / "permissions.json")
     snapshot["permissions"] = dict(perms) if isinstance(perms, Mapping) else None
+
+
+# Files whose base/head contents the region guard reads; the workflow fetches
+# them as content-<key>.base / content-<key>.head when the PR changes them.
+CONTENTPATHS = {"readme": "README.md"}
 
 
 def grantIssueOf(apiDir: Path) -> str:

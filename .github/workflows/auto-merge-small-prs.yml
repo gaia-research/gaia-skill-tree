@@ -116,6 +116,12 @@ jobs:
               if [[ "$head" =~ ^[0-9a-f]{40}$ ]]; then
                 gh api --paginate --slurp "repos/$REPO/commits/$head/check-runs?per_page=100" > "$dir/check-runs.json" || : > "$dir/check-runs.json"
               fi
+              # Base/head contents for the region guard (README.md generated
+              # regions), only when the PR changes the file.
+              if jq -e '.files[]? | select(.filename == "README.md")' "$dir/compare.json" >/dev/null 2>&1; then
+                gh api -H "Accept: application/vnd.github.raw+json" "repos/$REPO/contents/README.md?ref=$baseSha" > "$dir/content-readme.base" || rm -f "$dir/content-readme.base"
+                gh api -H "Accept: application/vnd.github.raw+json" "repos/$REPO/contents/README.md?ref=$head" > "$dir/content-readme.head" || rm -f "$dir/content-readme.head"
+              fi
               # Permissions of every account whose comment or label event the
               # gate may rely on.
               echo '{}' > "$dir/permissions.json"

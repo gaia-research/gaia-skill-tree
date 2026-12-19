@@ -96,8 +96,7 @@
         ],
         "numericOnlyPaths": [
           "docs/index.html",
-          "docs/about.html",
-          "README.md"
+          "docs/about.html"
         ],
         "requiredChecks": [
           "Schema + DAG + Integrity Checks",
@@ -108,6 +107,9 @@
           "dev/oneshot-{grantIssue}",
           "review/meta/intake-{grantIssue}",
           "review/meta/oneshot-{grantIssue}-*"
+        ],
+        "regionOnlyPaths": [
+          "README.md"
         ]
       },
       "generated-artifact-sync": {
@@ -135,8 +137,7 @@
         ],
         "numericOnlyPaths": [
           "docs/index.html",
-          "docs/about.html",
-          "README.md"
+          "docs/about.html"
         ],
         "requiredChecks": [
           "Schema + DAG + Integrity Checks",
@@ -145,6 +146,9 @@
         "requireIndependentReview": true,
         "headBranches": [
           "review/meta/oneshot-{grantIssue}-*"
+        ],
+        "regionOnlyPaths": [
+          "README.md"
         ]
       }
     }

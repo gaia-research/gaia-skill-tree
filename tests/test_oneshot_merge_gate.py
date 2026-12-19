@@ -387,7 +387,7 @@ def testNumericGuardRejectsNonStatEdits(old, new):
 
 
 def testNumericGuardAcceptsFullMonthAndThousands():
-    patch = "@@ -1 +1 @@\n-<b>1,204</b> Updated 30 November 2026\n+<b>1,311</b> Updated 2 December 2026\n"
+    patch = "@@ -1 +1 @@\n-<p><b>1,204</b><span>Updated 30 November 2026</span></p>\n+<p><b>1,311</b><span>Updated 2 December 2026</span></p>\n"
     assert decide(statSnap(patch)).authorized
 
 
@@ -453,4 +453,49 @@ def testNumericGuardRefusesMovedLines():
 def testNumericGuardAcceptsMultiLineInPlaceRestamp():
     patch = ("@@ -1,3 +1,3 @@\n <div>\n-<b>318</b>capabilities\n-<span>Ledger 2 Dec 2026</span>\n"
              "+<b>321</b>capabilities\n+<span>Ledger 7 Dec 2026</span>\n </div>\n")
+    assert decide(statSnap(patch)).authorized
+
+
+
+@pytest.mark.parametrize("old,new", [  # cross-line tags and script bodies stay literal
+    ('<div style="opacity: 1"', '<div style="opacity: 0"'),
+    ("  var delay = 3000;", "  var delay = 0;"),
+    ('<b title=">" width=100>9</b>', '<b title=">" width=0>9</b>'),
+])
+def testNumericGuardTextBetweenTagsOnly(old, new):
+    refusedWith(decide(statSnap(f"@@ -1 +1 @@\n-{old}\n+{new}\n")), "more than numbers")
+
+
+README_BASE = "# Gaia\nIntro text.\n<!-- gaia:registry-start -->\nold tree 318\n<!-- gaia:registry-end -->\nOutro.\n"
+
+
+def readmeSnap(head):
+    snap = snapshot(files=FILES + ["README.md"])
+    snap["fileContents"] = {"README.md": {"base": README_BASE, "head": head}}
+    return snap
+
+
+def testReadmeChangesInsideGeneratedRegionsOnly():
+    inside = README_BASE.replace("old tree 318", "new tree 321\n- @fahniazz | 4 skills")
+    assert decide(readmeSnap(inside)).authorized
+    refusedWith(decide(readmeSnap(README_BASE.replace("Intro text.", "Intro <img width=0>"))), "outside its generated regions")
+    refusedWith(decide(readmeSnap(README_BASE.replace("gaia:registry-end", "gaia:other-end"))), "outside its generated regions")
+    snap = snapshot(files=FILES + ["README.md"])
+    refusedWith(decide(snap), "contents are unavailable")
+
+
+
+def testRealStatPageRestampFromHistoryPasses():
+    """The docs/index.html diff of commit d5465b89 (a real regeneration)."""
+    patch = (
+        "@@ -10,1 +10,1 @@\n"
+        '-  <main data-atlas-page="home" data-root="" data-snapshot="2026-12-02">\n'
+        '+  <main data-atlas-page="home" data-root="" data-snapshot="2026-12-07">\n'
+        "@@ -40,1 +40,1 @@\n"
+        '-          <div class="plate enter"><span class="pl-mark">Plate I</span><i class="pl-sep"></i><span>The World Tree</span><i class="pl-sep"></i><span>Updated 2 Dec 2026</span><i class="pl-rule"></i></div>\n'
+        '+          <div class="plate enter"><span class="pl-mark">Plate I</span><i class="pl-sep"></i><span>The World Tree</span><i class="pl-sep"></i><span>Updated 7 Dec 2026</span><i class="pl-rule"></i></div>\n'
+        "@@ -60,1 +60,1 @@\n"
+        '-      <div class="strip"><div class="wrap strip-in"><span><b>318</b>capabilities</span><span><b>424</b>named skills</span><span>Ledger 2 Dec 2026</span></div></div>\n'
+        '+      <div class="strip"><div class="wrap strip-in"><span><b>321</b>capabilities</span><span><b>432</b>named skills</span><span>Ledger 7 Dec 2026</span></div></div>\n'
+    )
     assert decide(statSnap(patch)).authorized
