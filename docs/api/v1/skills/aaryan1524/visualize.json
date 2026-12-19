@@ -1,0 +1,91 @@
+{
+  "id": "aaryan1524/visualize",
+  "name": "Visualize",
+  "contributor": "aaryan1524",
+  "level": "3★",
+  "type": "basic",
+  "status": "named",
+  "trustMagnitude": 84.85,
+  "overallTrustGrade": "B",
+  "branch": "standard",
+  "rankWord": "Evolved",
+  "medallion": "◇",
+  "_links": {
+    "self": "/api/v1/skills/aaryan1524/visualize.json",
+    "contributor": "/api/v1/contributors/aaryan1524.json",
+    "list": "/api/v1/skills/index.json"
+  },
+  "fusionScore": 0.0,
+  "fusionScoreVersion": "yggdrasil-iii-v1",
+  "fusionBreakdown": {
+    "directCount": 0,
+    "transitiveCount": 0,
+    "maxDepth": 0,
+    "nestedSuiteCount": 0
+  },
+  "title": "Visualize",
+  "genericSkillRef": "interactive-mechanism-illustration",
+  "origin": false,
+  "description": "Use Visualize when someone wants to see how something works, explore a what-if, compare changing inputs, or follow a process visually. Create an interactive offline model or a guided visual lesson for mechanisms, spatial relationships, algorithms, data flow and math. Examples include cutaways, simulations and step-by-step explanations. Respect requests for plain text, Mermaid, raw SVG or another specific format. Skip simple fact lookups, image generation and UI styling.",
+  "apexGateStatus": {
+    "aGradedOriginsGte5": false,
+    "sourceTenureDaysGte180AorS": false,
+    "directNestedSuiteGte1": false,
+    "depth2OnlyReachableGte1": false,
+    "overallGradeS": false,
+    "apexPromotionPrSigned": false,
+    "crossOrgVerifier": null,
+    "systemWideCap": null
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/Aaryan1524/Visualize",
+      "evaluator": "mbtiongson1",
+      "date": "2026-12-19",
+      "type": "github-stars-own",
+      "notes": "2332 stars verified 2026-12-19 via GitHub REST repos/{owner}/{repo} (Composio GitHub connector). Host repository created 2026-11-10.",
+      "stars": 2332,
+      "sourceStartedAt": "2026-11-10",
+      "grade": "A"
+    },
+    {
+      "source": "https://github.com/Aaryan1524/Visualize",
+      "evaluator": "mbtiongson1",
+      "date": "2026-12-19",
+      "type": "repo-own",
+      "notes": "Full git history at pinned commit b4811cfd3c1b7ebb3907979a22be6879c86052d2; commits=259; contributors=1 human accounts per GitHub contributors API 2026-12-19 (bots excluded). Host repository evidence is shared across skills in the repo and is not component-specific validation.",
+      "commits": 259,
+      "contributors": 1,
+      "sourceStartedAt": "2026-11-10"
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-12-19T19:47:22Z",
+      "action": "add",
+      "contributor": "mbtiongson1",
+      "details": "Added named skill aaryan1524/visualize"
+    },
+    {
+      "timestamp": "2026-12-19T19:48:01Z",
+      "action": "evidence_added",
+      "contributor": "mbtiongson1",
+      "details": "Added evidence from https://github.com/Aaryan1524/Visualize (type: github-stars-own)"
+    },
+    {
+      "timestamp": "2026-12-19T19:48:13Z",
+      "action": "evidence_added",
+      "contributor": "mbtiongson1",
+      "details": "Added evidence from https://github.com/Aaryan1524/Visualize (type: repo-own)"
+    },
+    {
+      "timestamp": "2026-12-19T19:53:11Z",
+      "action": "rank_up",
+      "contributor": "mbtiongson1",
+      "details": "Calibrated level from 2★ to 3★"
+    }
+  ],
+  "links": {
+    "github": "https://github.com/Aaryan1524/Visualize/blob/main/SKILL.md"
+  }
+}
