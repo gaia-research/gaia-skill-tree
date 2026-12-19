@@ -1,30 +1,30 @@
 {
   "schema": "gaia.skill-index/v2",
-  "generatedAt": "2026-12-07T00:00:00.000Z",
+  "generatedAt": "2026-12-19T00:00:00.000Z",
   "source": "https://gaiaskilltree.com",
-  "sourceDigest": "sha256:8769f83fe4c7bdd213823c37d39fb60f6c0202f6ffefe7b154d235218302ee5f",
-  "sourceRevision": "sha256:8769f83fe4c7bdd213823c37d39fb60f6c0202f6ffefe7b154d235218302ee5f",
+  "sourceDigest": "sha256:414f966c2b595ad4e760f7b5a9c0b40d57e2219c73eeed6dee000479c67299fd",
+  "sourceRevision": "sha256:414f966c2b595ad4e760f7b5a9c0b40d57e2219c73eeed6dee000479c67299fd",
   "sourceWorkflow": "gaia-skill-tree/scripts/generateNamedIndex.py -> registry/named-skills.json",
   "builder": {
     "version": "skill-index-builder/0.2.0",
     "expansion": "generated"
   },
   "stats": {
-    "docs": 468,
+    "docs": 476,
     "awaitingClassification": 44,
     "unreachable": 93,
-    "missingTags": 305,
+    "missingTags": 313,
     "expandedDocs": 385,
     "staleExpansions": 1,
     "avgFieldLen": {
-      "name": 2.2329,
-      "id": 3.4637,
-      "title": 2.6389,
-      "tags": 2.2927,
-      "genericSkillRef": 2.3568,
-      "expansions": 64.1645,
-      "terms": 52.1667,
-      "description": 32.9551
+      "name": 2.2269,
+      "id": 3.4538,
+      "title": 2.6261,
+      "tags": 2.2542,
+      "genericSkillRef": 2.355,
+      "expansions": 63.0861,
+      "terms": 51.2899,
+      "description": 33.8046
     }
   },
   "docs": [
@@ -265,6 +265,33 @@
         "vector": null,
         "expandedBy": "skill-index-builder/0.1.0",
         "expandedFrom": "sha256:041af9ad083a"
+      }
+    },
+    {
+      "id": "aaryan1524/visualize",
+      "name": "Visualize",
+      "title": "Visualize",
+      "contributor": "aaryan1524",
+      "genericSkillRef": "interactive-mechanism-illustration",
+      "description": "Use Visualize when someone wants to see how something works, explore a what-if, compare changing inputs, or follow a process visually. Create an interactive offline model or a guided visual lesson for mechanisms, spatial relationships, algorithms, data flow and math. Examples include cutaways, simulations and step-by-step explanations. Respect requests for plain text, Mermaid, raw SVG or another specific format. Skip simple fact lookups, image generation and UI styling.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/Aaryan1524/Visualize/blob/main/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "3★",
+      "trust": {
+        "level": "3★",
+        "grade": "B",
+        "trustNumber": 84.85
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
       }
     },
     {
@@ -4206,6 +4233,33 @@
       }
     },
     {
+      "id": "danielwh2/sprite-stacking",
+      "name": "Sprite Stacking",
+      "title": "Sprite Stacking",
+      "contributor": "danielwh2",
+      "genericSkillRef": "layered-sprite-construction",
+      "description": "Makes fake-3D rotatable pixel art with sprite stacking. Turns four orthographic views (top, side, front, back) into a visual-hull carved slice strip, checks it, and renders a crisp turntable for web Canvas, Godot, Unity or Phaser. Use when someone asks to \"make a rotatable pixel art car\", \"sprite stacking\", \"fake 3D pixel art\", \"pixel art turntable\", \"stacked slices\", \"voxel-style 2D sprite\", or wants a top-down vehicle, prop, tree or building that turns without drawing every angle.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/danielwh2/ply2d/blob/main/skills/sprite-stacking/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "3★",
+      "trust": {
+        "level": "3★",
+        "grade": "B",
+        "trustNumber": 87.45
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
       "id": "dietrichgebert/ponytail",
       "name": "Ponytail",
       "title": "Ponytail",
@@ -5060,6 +5114,114 @@
         "level": "4★",
         "grade": "A",
         "trustNumber": 129.67
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
+      "id": "fahniazz/captions",
+      "name": "Captions",
+      "title": "Captions",
+      "contributor": "fahniazz",
+      "genericSkillRef": "video-captions",
+      "description": "Make word-synced captions for a short as a SEPARATE green-screen clip (plus optional ProRes 4444 alpha) for After Effects - white uppercase text, black outline, hard drop shadow, 2-3 words at a time, centred low on the frame, kept clear of the YouTube Shorts UI, timed to the narration voice. Use when the user asks for captions, subtitles, \"caption greenscreen\", \"teks ikut suara\", or \"captions skill\" for any short.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/captions/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "4★",
+      "trust": {
+        "level": "4★",
+        "grade": "A",
+        "trustNumber": 104.98
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
+      "id": "fahniazz/cartoon-3d-short",
+      "name": "Cartoon 3D Short",
+      "title": "Cartoon 3D Short",
+      "contributor": "fahniazz",
+      "genericSkillRef": "video-composition",
+      "description": "Make a ~55-70 s vertical cartoon story short (\"2D characters in a 3D world\", rendered with three.js in Remotion). Looks - painted (rail, bridge, palace), PBR (court), diorama (our house style), Minecraft voxel. Use for any story short with cartoon characters in 3D, formula-B (mocked then proven right) or formula-C (how you invented X) stories, or \"use the cartoon short skill\".",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/cartoon-3d-short/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "3★",
+      "trust": {
+        "level": "3★",
+        "grade": "A",
+        "trustNumber": 104.98
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
+      "id": "fahniazz/minecraft-shorts",
+      "name": "Minecraft Shorts",
+      "title": "Minecraft Shorts",
+      "contributor": "fahniazz",
+      "genericSkillRef": "video-composition",
+      "description": "Write ~30-60 s Minecraft short scripts (narration EN + ID, fact check, in-game test list, footage prep) with three proven formulas - \"What happens if...?\" rule-collision test, Formula C \"How you built X\" evolution ladder (ends \"Congratulations, you have built a ___\"), and the \"How to stop X\" defense cascade. Script-only by default (the user records and voices); optional in-game mode where Claude records the footage itself (bot + ServerReplay + Flashback). Use when the user asks for a Minecraft short/idea/script, \"formula minecraft\", \"what happens if minecraft\", \"formula trident\", \"formula C minecraft\", \"how you invented minecraft\", \"minecraft ladder\", \"how to stop X minecraft\", or asks Claude to make the in-game footage (\"mode in-game\", \"render pakai flashback\").",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-shorts/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "3★",
+      "trust": {
+        "level": "3★",
+        "grade": "A",
+        "trustNumber": 104.98
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
+      "id": "fahniazz/minecraft-story",
+      "name": "Minecraft Story",
+      "title": "Minecraft Story",
+      "contributor": "fahniazz",
+      "genericSkillRef": "video-composition",
+      "description": "Bikin video cerita Minecraft format \"In this world / In this town\" (fiktif, vertikal) yang dirender penuh di Remotion + three.js tanpa membuka game. Satu sutradara (sesi utama) memimpin - script dari user dikunci apa adanya (atau ditulis sekali dari ide) → cast + VO terkunci → shotlist → dunia W0 → STORYBOARD bergambar (gate) → keying per section paralel + rencana suara → draft (gate) → final 2K 60 fps + stems + captions + paket publish. Durasi = durasi VO. Pakai saat user minta video cerita Minecraft \"in this world/town\".",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-story/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "3★",
+      "trust": {
+        "level": "3★",
+        "grade": "A",
+        "trustNumber": 104.98
       },
       "retrieval": {
         "expansions": [],
@@ -26055,6 +26217,33 @@
       }
     },
     {
+      "id": "mankidev/antialgorithm",
+      "name": "Antialgorithm",
+      "title": "Antialgorithm",
+      "contributor": "mankidev",
+      "genericSkillRef": "creative-divergence",
+      "description": "'Stops the safe, average, comfortable pick that AI reaches for first. Use when a creative choice is left open to the agent: ideas, names, story, game mechanics, visual style, color, poster or page layout, app or web interface design, composition, slogans, titles, taglines, creative copy. Not for code identifiers, bug fixes, choices the user already made, or texts whose form the user''s standing rules already set, such as a README, a store page, a commit message, release notes or license text. Also use when the user says \"too generic\", \"boring\", \"typical AI\", \"too safe\", \"cliche\", \"average\", \"seen it before\".'",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/mankidev/antialgorithm/blob/main/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "4★",
+      "trust": {
+        "level": "4★",
+        "grade": "A",
+        "trustNumber": 115.68
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
       "id": "martin-stepanoski/nielsen-heuristics-audit",
       "name": "Nielsen Heuristics Audit",
       "title": "The Ten Laws of Sight",
@@ -40789,6 +40978,33 @@
         "vector": null,
         "expandedBy": "skill-index-builder/0.1.0",
         "expandedFrom": "sha256:1661a4094187"
+      }
+    },
+    {
+      "id": "scrolltide/scrolltide-ai-studio",
+      "name": "Scrolltide AI Studio",
+      "title": "Scrolltide AI Studio",
+      "contributor": "scrolltide",
+      "genericSkillRef": "scroll-world",
+      "description": "Build scroll-driven websites (pinned scroll films, layered parallax scenes, paths that draw themselves, sideways reels) starting from the complete source of real Scrolltide builds, styled by Scrolltide's measured house style, and checked with screenshots at scroll checkpoints on desktop and phone. Also writes full-source prompts for Lovable, Bolt, v0 and Cursor. Use whenever the user asks for a website, landing page, hero section, portfolio, storefront, product page, scroll animation or scrollytelling, a redesign, or a prompt for an AI site builder.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/scrolltide/ai-studio-skill/blob/main/skills/scrolltide-ai-studio/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "3★",
+      "trust": {
+        "level": "3★",
+        "grade": "B",
+        "trustNumber": 78.75
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
       }
     },
     {

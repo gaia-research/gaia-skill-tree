@@ -25,7 +25,7 @@
   },
   "title": "The Typographic Director",
   "genericSkillRef": "video-captions",
-  "origin": true,
+  "origin": false,
   "description": "Subtitle and caption synchronization engine for code-defined video, generating word-level animated typography, styling, and transcript alignments.",
   "apexGateStatus": {
     "aGradedOriginsGte5": false,
