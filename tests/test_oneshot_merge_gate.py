@@ -86,7 +86,15 @@ def snapshot(files=None, body=TRAILERS, headRef="review/meta/intake-77", **overr
 
 
 def decide(snap, policy=None, final=True, **kw):
+    policy = snap.pop("_policy", None) or policy
     return evaluate(snap, POLICY if policy is None else policy, now=kw.pop("now", NOW), final=final, **kw)
+
+
+# The numbers-only guard is exercised on docs/index.html through a policy
+# variant; the live policy region-guards that page instead.
+NUMERICPOLICY = copy.deepcopy(POLICY)
+NUMERICPOLICY["oneShot"]["profiles"]["curation-full-pipeline"]["numericOnlyPaths"] = ["docs/index.html"]
+NUMERICPOLICY["oneShot"]["profiles"]["curation-full-pipeline"]["regionOnlyPaths"] = ["README.md"]
 
 
 def refusedWith(decision, fragment):
@@ -171,11 +179,10 @@ def testRenameSourceOnFloorRefused():
 def testNumericOnlyPageAllowsStatRestampOnly():
     stat = ("@@ -1 +1 @@\n-<span><b>318</b>capabilities</span><span>Ledger 2 Dec 2026</span>\n"
             "+<span><b>321</b>capabilities</span><span>Ledger 7 Dec 2026</span>\n")
-    snap = snapshot(files=FILES + ["docs/index.html"])
-    snap["filePatches"] = {"docs/index.html": stat}
-    assert decide(snap).authorized
-    snap["filePatches"] = {"docs/index.html": stat + "+<section class=\"new-hero\">Hello</section>\n"}
-    refusedWith(decide(snap), "changes more than numbers and dates")
+    assert decide(statSnap(stat)).authorized
+    refusedWith(decide(statSnap(stat + "+<section class=\"new-hero\">Hello</section>\n")),
+                "changes more than numbers and dates")
+    snap = statSnap(stat)
     snap["filePatches"] = {}
     refusedWith(decide(snap), "patch is unavailable")
 
@@ -369,6 +376,7 @@ def testEndToEndMissingGrantDumpsFailClosed(tmp_path):
 def statSnap(patch):
     snap = snapshot(files=FILES + ["docs/index.html"])
     snap["filePatches"] = {"docs/index.html": patch}
+    snap["_policy"] = NUMERICPOLICY
     return snap
 
 
@@ -499,3 +507,69 @@ def testRealStatPageRestampFromHistoryPasses():
         '+      <div class="strip"><div class="wrap strip-in"><span><b>321</b>capabilities</span><span><b>432</b>named skills</span><span>Ledger 7 Dec 2026</span></div></div>\n'
     )
     assert decide(statSnap(patch)).authorized
+
+
+
+PAGE = ('<html><body>\n<main data-snapshot="2026-12-02">\n<p class="plate"><span>Updated 2 Dec 2026</span></p>\n'
+        "<!-- gaia:atlas-start -->\n<ul><li>318 skills</li></ul>\n<!-- gaia:atlas-end -->\n</body></html>\n")
+
+
+def pageSnap(path, head, base=PAGE):
+    snap = snapshot(files=FILES + [path])
+    snap["fileContents"] = {path: {"base": base, "head": head}}
+    return snap
+
+
+def testAtlasPageRegionRegenerationAllowed():
+    head = (PAGE.replace("<li>318 skills</li>", "<li>321 skills</li><li class=bar style=height:9px>new</li>")
+            .replace("2026-12-02", "2026-12-19").replace("Updated 2 Dec", "Updated 19 Dec"))
+    for path in ("docs/index.html", "docs/trust/leaderboard/index.html", "docs/meta.html", "docs/named/report.html",
+                 "docs/u/index.html"):
+        assert decide(pageSnap(path, head)).authorized, path
+
+
+def testAtlasPageDesignChangeOutsideRegionRefused():
+    head = PAGE.replace('<p class="plate">', '<p class="plate hero-v2">')
+    refusedWith(decide(pageSnap("docs/trust/index.html", head)), "outside its generated regions")
+    head = PAGE.replace("</body>", "<script src=//x.example/a.js></script></body>")
+    refusedWith(decide(pageSnap("docs/index.html", head)), "outside its generated regions")
+
+
+def testNewOrDeletedPageRefused():
+    snap = snapshot(files=FILES + ["docs/newsection/index.html"])
+    refusedWith(decide(snap), "contents are unavailable")
+
+
+def testSitemapAndProfilePagesAllowed():
+    assert decide(snapshot(files=FILES + ["docs/sitemap.xml", "docs/u/newcontributor/index.html"])).authorized
+
+
+def testUnguardedPageRefusedEvenIfProfileListsIt():
+    policy = copy.deepcopy(POLICY)
+    prof = policy["oneShot"]["profiles"]["curation-full-pipeline"]
+    prof["paths"].append("docs/deep/a/b/page.html")
+    refusedWith(decide(snapshot(files=FILES + ["docs/deep/a/b/page.html"]), policy=policy),
+                "neither whole-file generated nor region-guarded")
+
+
+def testContentPathsForListsRegionGuardedChanges(tmp_path):
+    from scripts.pr_merge_authorization import contentKey, contentPathsFor
+    (tmp_path / "compare.json").write_text(json.dumps({"files": [
+        {"filename": "docs/trust/index.html"}, {"filename": "docs/u/x/index.html"},
+        {"filename": "README.md"}, {"filename": "docs/graph/gaia.json"}]}))
+    assert contentPathsFor(tmp_path, POLICY) == ["docs/trust/index.html", "README.md"]
+    assert contentKey("README.md") == "readme" and contentKey("docs/trust/index.html") == "docs_trust_index_html"
+
+
+
+def testNamedRegionsAndDescriptionCountsAllowed():
+    base = ('<meta name="description" content="The 57 contributors who hold a skill.">\n<main data-snapshot="2026-12-07">\n'
+            "<!-- gaia:atlas-start:top -->\n<a class=bar style=height:9px>x</a>\n<!-- gaia:atlas-end:top -->\n</main>\n")
+    head = (base.replace("57 contributors", "62 contributors").replace("2026-12-07", "2026-12-19")
+            .replace("<a class=bar style=height:9px>x</a>", "<a class=bar style=height:12px>y</a><a class=bar>z</a>"))
+    assert decide(pageSnap("docs/u/index.html", head, base=base)).authorized
+    refusedWith(decide(pageSnap("docs/u/index.html", base.replace("who hold", "who own"), base=base)),
+                "outside its generated regions")
+    mismatched = base.replace("gaia:atlas-end:top", "gaia:atlas-end:bottom")
+    refusedWith(decide(pageSnap("docs/u/index.html", mismatched.replace("height:9px", "height:1px"), base=mismatched)),
+                "outside its generated regions")

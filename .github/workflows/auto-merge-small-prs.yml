@@ -116,12 +116,17 @@ jobs:
               if [[ "$head" =~ ^[0-9a-f]{40}$ ]]; then
                 gh api --paginate --slurp "repos/$REPO/commits/$head/check-runs?per_page=100" > "$dir/check-runs.json" || : > "$dir/check-runs.json"
               fi
-              # Base/head contents for the region guard (README.md generated
-              # regions), only when the PR changes the file.
-              if jq -e '.files[]? | select(.filename == "README.md")' "$dir/compare.json" >/dev/null 2>&1; then
-                gh api -H "Accept: application/vnd.github.raw+json" "repos/$REPO/contents/README.md?ref=$baseSha" > "$dir/content-readme.base" || rm -f "$dir/content-readme.base"
-                gh api -H "Accept: application/vnd.github.raw+json" "repos/$REPO/contents/README.md?ref=$head" > "$dir/content-readme.head" || rm -f "$dir/content-readme.head"
-              fi
+              # Base/head contents for the region guard (README.md and atlas
+              # pages: generated regions), only for changed files the policy
+              # region-guards. Keys and paths come from the trusted gate, read
+              # line by line; the path only reaches gh as a URL component.
+              python3 scripts/pr_merge_authorization.py --print-content-paths --api-dir "$dir" \
+                  --policy "$dir/policy.json" > "$dir/content-paths.tsv" || : > "$dir/content-paths.tsv"
+              while IFS=$'\t' read -r key path; do
+                [[ "$key" =~ ^[A-Za-z0-9_]+$ && "$path" =~ ^[A-Za-z0-9._/-]+$ ]] || continue
+                gh api -H "Accept: application/vnd.github.raw+json" "repos/$REPO/contents/$path?ref=$baseSha" > "$dir/content-$key.base" || rm -f "$dir/content-$key.base"
+                gh api -H "Accept: application/vnd.github.raw+json" "repos/$REPO/contents/$path?ref=$head" > "$dir/content-$key.head" || rm -f "$dir/content-$key.head"
+              done < "$dir/content-paths.tsv"
               # Permissions of every account whose comment or label event the
               # gate may rely on.
               echo '{}' > "$dir/permissions.json"

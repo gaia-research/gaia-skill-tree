@@ -75,7 +75,8 @@ Every step checkpoints in `generated-output/oneshot/<run>/ledger.json` (chained 
    - The reviewer reviews the full diff of the exact head and posts
      `gaia dev oneshot review-marker <head-sha> --verdict approve|changes --reviewer <id>`
      (id differs from the executor). Any later push makes the review stale: review again.
-   - Mark the PR ready. The auto-merge workflow evaluates the one-shot route and merges with a
+   - Mark the PR ready. (While the repository's `pull_request_target` workflows fail to start, see the
+     ratification §XIII, skip to `merge-check`.) The auto-merge workflow evaluates the one-shot route and merges with a
      merge commit pinned to the head once required checks are green (if its check wait times out,
      toggle draft/ready to re-evaluate). Or run
      `gaia dev oneshot merge-check <PR> --final` and merge with
