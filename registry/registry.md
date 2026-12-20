@@ -58,6 +58,7 @@
 | · /conversational-agent | Fusion | — | `/conversational-agent` |
 | ○ [ruvnet](../docs/u/ruvnet/)/v3-core-implementation | Basic | 2★ | `/core-platform-implementation` |
 | ○ [heygen-com](../docs/u/heygen-com/)/hyperframes-creative | Basic | 3★ | `/creative-direction` |
+| ○ [mankidev](../docs/u/mankidev/)/antialgorithm | Basic | 4★ | `/creative-divergence` |
 | · ████████/huggingface-datasets | Fusion | — | `/data-analysis` |
 | ○ /data-visualize | Basic | — | `/data-visualize` |
 | ○ [mattpocock](../docs/u/mattpocock/)/wayfinder | Basic | 2★ | `/decision-ticket-planning` |
@@ -256,7 +257,7 @@
 | ○ [ruvnet](../docs/u/ruvnet/)/agentdb-vector-search | Basic | 2★ | `/vector-search` |
 | · [obra](../docs/u/obra/)/verification-before-completion | Fusion | 3★ | `/verification-before-completion` |
 | · [addy-osmani](../docs/u/addy-osmani/)/planning-and-task-breakdown | Fusion | 3★ | `/vertical-slice-planning` |
-| ○ [heygen-com](../docs/u/heygen-com/)/embedded-captions | Basic | 3★ | `/video-captions` |
+| ○ [fahniazz](../docs/u/fahniazz/)/captions | Basic | 4★ | `/video-captions` |
 | · [heygen-com](../docs/u/heygen-com/)/hyperframes | Fusion | 4★ | `/video-composition` |
 | · [bradautomates](../docs/u/bradautomates/)/watch | Fusion | 2★ | `/video-intelligence` |
 | ○ ████████/remotion-interactivity | Basic | — | `/video-interactivity` |
@@ -297,6 +298,7 @@
 | ◉ [emilkowalski](../docs/u/emilkowalski/)/write-swift | Unique Skill | 4★ | `/code-generation` |
 | ◉ [trailhq](../docs/u/trailhq/)/trail-code | Unique Skill | 4★ | `/codebase-graph-retrieval` |
 | ◉ [mksglu](../docs/u/mksglu/)/context-mode | Unique Skill | 4★ | `/context-safe-execution` |
+| ◉ [mankidev](../docs/u/mankidev/)/antialgorithm | Unique Skill | 4★ | `/creative-divergence` |
 | ◉ [emilkowalski](../docs/u/emilkowalski/)/prototype | Unique Skill | 4★ | `/design-review` |
 | ◉ [anthropics](../docs/u/anthropics/)/creating-financial-models | Unique Skill | 4★ | `/financial-modeling` |
 | ◉ [ayghri](../docs/u/ayghri/)/i-have-adhd | Unique Skill | 4★ | `/format-output` |
@@ -318,6 +320,7 @@
 | ◉ [emilkowalski](../docs/u/emilkowalski/)/break-ui | Unique Skill | 4★ | `/ui-red-teaming` |
 | ◉ [obra](../docs/u/obra/)/using-git-worktrees | Unique Skill | 4★ | `/using-git-worktrees` |
 | ◉ [nextlevelbuilder](../docs/u/nextlevelbuilder/)/ui-ux-pro-max | Unique Skill | 4★ | `/ux-audit` |
+| ◉ [fahniazz](../docs/u/fahniazz/)/captions | Unique Skill | 4★ | `/video-captions` |
 | ◉ [emilkowalski](../docs/u/emilkowalski/)/mobile-native | Unique Skill | 4★ | `/web-best-practices` |
 | ◉ [firecrawl](../docs/u/firecrawl/)/firecrawl-build-scrape | Unique Skill | 4★ | `/web-scrape` |
 | ◉ [obra](../docs/u/obra/)/writing-plans | Unique Skill | 4★ | `/writing-plans` |
@@ -348,6 +351,7 @@
 | ○ Image Generate | Intrinsic Skill | 2★ | `/image-generate` |
 | ○ Interactive Presentation Authoring | Intrinsic Skill | 2★ | `/interactive-presentation-authoring` |
 | ○ Knowledge Enrichment | Intrinsic Skill | 2★ | `/knowledge-enrichment` |
+| ○ Layered Sprite Construction | Intrinsic Skill | 3★ | `/layered-sprite-construction` |
 | ○ MCP Server Deployment | Intrinsic Skill | 2★ | `/mcp-server-deployment` |
 | ○ Media Asset Orchestration | Intrinsic Skill | 2★ | `/media-asset-orchestration` |
 | ○ Object Detection | Intrinsic Skill | — | `/object-detection` |
