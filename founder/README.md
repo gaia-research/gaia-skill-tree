@@ -16,6 +16,7 @@
 | `founder/YGGDRASIL_IV_RATIFICATION_2026-10-25.md` | Governing ratification / campaign authority |
 | `founder/YGGDRASIL_IV_EXECUTION.md` | Campaign charter and engineering execution receipt |
 | `founder/GAIA_FRONTIER_RULING_2026-10-26.md` | Founder ruling: Frontier discovers, Meta evaluates, Steward maintains, Governance decides |
+| `founder/ONESHOT_RATIFICATION_2026-12-20.md` | Founder ratification: one-shot execution, run grants and the policy-driven merge allowlist (RFC #2723) |
 | `founder/handovers/` | Temporary/dated handovers, grouped per initiative. Start with `founder/handovers/archive/yggdrasil-iv/README.md` for the Yggdrasil IV campaign — **root `founder/` keeps only durable, governing material.** |
 | `founder/handovers/archive/yggdrasil-iv/` | Yggdrasil IV pause/resume/recovery checkpoints and the current roster-agnostic resume brief |
 | `founder/handovers/2026-11-november-closeout/` | November 2026 closeout campaign record (EPIC #2527), kept in place because registry records and `META.md` cite its path; close-out record `founder/handovers/archive/EPIC2527_CLOSEOUT_2026-12-02.md` |
