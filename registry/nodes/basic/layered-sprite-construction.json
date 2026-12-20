@@ -1,0 +1,22 @@
+{
+  "id": "layered-sprite-construction",
+  "name": "Layered Sprite Construction",
+  "type": "basic",
+  "description": "Constructs and renders rotatable 2.5D visual assets by compositing spatially ordered two-dimensional slices, optionally reconstructing the slice volume from orthographic reference views.",
+  "prerequisites": [],
+  "derivatives": [],
+  "evidence": [],
+  "knownAgents": [],
+  "status": "provisional",
+  "createdAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "version": "0.1.0",
+  "timeline": [
+    {
+      "timestamp": "2026-12-19T19:46:57Z",
+      "action": "add",
+      "contributor": "mbtiongson1",
+      "details": "Added generic skill layered-sprite-construction"
+    }
+  ]
+}

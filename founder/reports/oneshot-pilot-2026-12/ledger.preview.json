@@ -1,0 +1,1266 @@
+{
+  "contract": "gaia-oneshot-ledger-v1",
+  "runId": "oneshot-009d5d56b4bc",
+  "profile": {
+    "name": "curation-full-pipeline",
+    "version": 1
+  },
+  "sources": [
+    "aaryan1524/visualize",
+    "danielwh2/ply2d",
+    "fahniazz/claude-shorts-skills",
+    "mankidev/antialgorithm",
+    "scrolltide/ai-studio-skill"
+  ],
+  "createdAt": "2026-12-19T19:34:24Z",
+  "mode": "preview",
+  "steps": [
+    {
+      "id": "declare",
+      "title": "Declare the upstream sources",
+      "state": "done",
+      "at": "2026-12-19T19:34:24Z",
+      "note": "5 sources"
+    },
+    {
+      "id": "search",
+      "title": "Search existing intake issues and registry entries",
+      "state": "done",
+      "at": "2026-12-19T19:34:25Z",
+      "note": "registry and intake issues searched"
+    },
+    {
+      "id": "issue",
+      "title": "Create or reuse the canonical intake issue",
+      "state": "pending"
+    },
+    {
+      "id": "retrieve",
+      "title": "Retrieve topology, provenance and evidence",
+      "state": "pending"
+    },
+    {
+      "id": "forecast",
+      "title": "Advisory Trust Magnitude forecasts",
+      "state": "pending"
+    },
+    {
+      "id": "decide",
+      "title": "Early curation decisions (lead tier)",
+      "state": "pending"
+    },
+    {
+      "id": "packet",
+      "title": "Generate packets and reference them from the intake issue",
+      "state": "pending"
+    },
+    {
+      "id": "execute",
+      "title": "Intake workflow, evidence verification, ingest, calibration",
+      "state": "pending"
+    },
+    {
+      "id": "verify",
+      "title": "Independent review, required checks, policy merge, readback",
+      "state": "pending"
+    },
+    {
+      "id": "close",
+      "title": "Close the intake with a reconciliation report",
+      "state": "pending"
+    }
+  ],
+  "intakeIssue": {
+    "action": "would-adopt",
+    "number": 2725,
+    "title": "[intake] Five-repository one-shot pilot — founder-locked L4 topology (8 named candidates)",
+    "labels": [
+      "needs-triage",
+      "intake"
+    ]
+  },
+  "existing": {
+    "registry": {
+      "aaryan1524/visualize": [],
+      "danielwh2/ply2d": [],
+      "fahniazz/claude-shorts-skills": [],
+      "mankidev/antialgorithm": [],
+      "scrolltide/ai-studio-skill": []
+    },
+    "issues": {
+      "byRun": [],
+      "bySource": {
+        "aaryan1524/visualize": [
+          {
+            "number": 2725,
+            "state": "open",
+            "title": "[intake] Five-repository one-shot pilot — founder-locked L4 topology (8 named candidates)",
+            "labels": [
+              "needs-triage",
+              "intake"
+            ]
+          },
+          {
+            "number": 2722,
+            "state": "open",
+            "title": "feat(curation): /gaia-full-pipeline one-shot mode — preauthorize all lifecycle gates",
+            "labels": []
+          }
+        ],
+        "danielwh2/ply2d": [
+          {
+            "number": 2722,
+            "state": "open",
+            "title": "feat(curation): /gaia-full-pipeline one-shot mode — preauthorize all lifecycle gates",
+            "labels": []
+          }
+        ],
+        "fahniazz/claude-shorts-skills": [
+          {
+            "number": 2722,
+            "state": "open",
+            "title": "feat(curation): /gaia-full-pipeline one-shot mode — preauthorize all lifecycle gates",
+            "labels": []
+          }
+        ],
+        "mankidev/antialgorithm": [
+          {
+            "number": 2725,
+            "state": "open",
+            "title": "[intake] Five-repository one-shot pilot — founder-locked L4 topology (8 named candidates)",
+            "labels": [
+              "needs-triage",
+              "intake"
+            ]
+          },
+          {
+            "number": 2722,
+            "state": "open",
+            "title": "feat(curation): /gaia-full-pipeline one-shot mode — preauthorize all lifecycle gates",
+            "labels": []
+          }
+        ],
+        "scrolltide/ai-studio-skill": [
+          {
+            "number": 2722,
+            "state": "open",
+            "title": "feat(curation): /gaia-full-pipeline one-shot mode — preauthorize all lifecycle gates",
+            "labels": []
+          }
+        ]
+      },
+      "errors": []
+    }
+  },
+  "candidates": [
+    {
+      "candidateId": "aaryan1524/visualize",
+      "source": "aaryan1524/visualize",
+      "path": "SKILL.md",
+      "blobUrl": "https://github.com/Aaryan1524/Visualize/blob/main/SKILL.md",
+      "name": "visualize",
+      "description": "Use Visualize when someone wants to see how something works, explore a what-if, compare changing inputs, or follow a process visually. Create an interactive offline model or a guided visual lesson for mechanisms, spatial relationships, algorithms, data flow and math. Examples include cutaways, simulations and step-by-step explanations. Respect requests for plain text, Mermaid, raw SVG or another specific format. Skip simple fact lookups, image generation and UI styling.",
+      "sha256": "a37126a80349b52ccf2163d09dc9639b3882f4dc27bd0e78f4df571f88033a07",
+      "revision": "b4811cfd3c1b7ebb3907979a22be6879c86052d2",
+      "category": null,
+      "topology": [
+        {
+          "genericId": "vision-qa",
+          "name": "Visual Question Answering",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.058,
+          "sharedTerms": [
+            "image",
+            "specific",
+            "ui",
+            "visual"
+          ]
+        },
+        {
+          "genericId": "image-caption",
+          "name": "Image Caption",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0469,
+          "sharedTerms": [
+            "image",
+            "relationships",
+            "spatial"
+          ]
+        },
+        {
+          "genericId": "data-visualize",
+          "name": "Data Visualize",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0462,
+          "sharedTerms": [
+            "data",
+            "visual",
+            "visualize"
+          ]
+        },
+        {
+          "genericId": "design-generation",
+          "name": "Design Generation",
+          "type": "fusion",
+          "prerequisites": [
+            "code-generation",
+            "ui-audit",
+            "vision-qa"
+          ],
+          "score": 0.0441,
+          "sharedTerms": [
+            "generation",
+            "ui",
+            "visual"
+          ]
+        },
+        {
+          "genericId": "structured-output",
+          "name": "Structured Output Generation",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0441,
+          "sharedTerms": [
+            "generation",
+            "guided",
+            "model"
+          ]
+        }
+      ],
+      "existingRegistry": [],
+      "forecast": {
+        "scope": "named-own/proposal",
+        "genericResolution": "not evaluated",
+        "canonical": false,
+        "verifiedOnly": {
+          "tm": 82.87,
+          "grade": "B",
+          "maxStars": 3,
+          "limits": []
+        },
+        "withProvisional": {
+          "tm": 84.847,
+          "grade": "B",
+          "maxStars": 3,
+          "limits": []
+        },
+        "unknownTypes": [],
+        "rowCount": {
+          "verified": 1,
+          "reported": 0,
+          "inferred": 1,
+          "unknown": 0
+        }
+      },
+      "sharedRepositoryWith": [],
+      "decision": {
+        "value": "MAP",
+        "rationale": "Founder-locked D3 (#2725): new named implementation in the existing interactive-mechanism-illustration bucket.",
+        "genericId": "interactive-mechanism-illustration",
+        "proposal": null,
+        "decidedBy": "lead",
+        "at": "2026-12-19T19:34:46Z",
+        "adversarialReviewRequired": false,
+        "authority": "preview only: intake issue not anchored, not actionable"
+      }
+    },
+    {
+      "candidateId": "danielwh2/sprite-stacking",
+      "source": "danielwh2/ply2d",
+      "path": "skills/sprite-stacking/SKILL.md",
+      "blobUrl": "https://github.com/danielwh2/ply2d/blob/main/skills/sprite-stacking/SKILL.md",
+      "name": "sprite-stacking",
+      "description": "Makes fake-3D rotatable pixel art with sprite stacking. Turns four orthographic views (top, side, front, back) into a visual-hull carved slice strip, checks it, and renders a crisp turntable for web Canvas, Godot, Unity or Phaser. Use when someone asks to \"make a rotatable pixel art car\", \"sprite stacking\", \"fake 3D pixel art\", \"pixel art turntable\", \"stacked slices\", \"voxel-style 2D sprite\", or wants a top-down vehicle, prop, tree or building that turns without drawing every angle.",
+      "sha256": "f48b9d6d49ae794f6d7a8b60b8f707e1aba8ac0f053febb5ccfe4b4da801fbb7",
+      "revision": "d375859b6950fd9b33c91dbf69a991bbf1e4a784",
+      "category": null,
+      "topology": [
+        {
+          "genericId": "design-source-import",
+          "name": "Design Source Import",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0345,
+          "sharedTerms": [
+            "visual",
+            "without"
+          ]
+        },
+        {
+          "genericId": "computer-use",
+          "name": "Computer Use",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0323,
+          "sharedTerms": [
+            "visual",
+            "web"
+          ]
+        },
+        {
+          "genericId": "browser-control",
+          "name": "Browser Control",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0309,
+          "sharedTerms": [
+            "visual",
+            "web",
+            "without"
+          ]
+        },
+        {
+          "genericId": "scroll-driven-web-design",
+          "name": "Scroll-Driven Web Design",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.029,
+          "sharedTerms": [
+            "visual",
+            "web"
+          ]
+        },
+        {
+          "genericId": "vertical-slice-planning",
+          "name": "Vertical Slice Planning",
+          "type": "fusion",
+          "prerequisites": [
+            "plan-decompose",
+            "route-intent"
+          ],
+          "score": 0.0282,
+          "sharedTerms": [
+            "slice",
+            "slices"
+          ]
+        }
+      ],
+      "existingRegistry": [],
+      "forecast": {
+        "scope": "named-own/proposal",
+        "genericResolution": "not evaluated",
+        "canonical": false,
+        "verifiedOnly": {
+          "tm": 86.089,
+          "grade": "B",
+          "maxStars": 3,
+          "limits": []
+        },
+        "withProvisional": {
+          "tm": 91.045,
+          "grade": "B",
+          "maxStars": 3,
+          "limits": []
+        },
+        "unknownTypes": [],
+        "rowCount": {
+          "verified": 1,
+          "reported": 0,
+          "inferred": 1,
+          "unknown": 0
+        }
+      },
+      "sharedRepositoryWith": [],
+      "decision": {
+        "value": "NEW_GENERIC",
+        "rationale": "Founder-locked D5 (#2725): new basic generic layered-sprite-construction; keep the upstream skill identity sprite-stacking, not the ply2d engine name.",
+        "genericId": null,
+        "proposal": {
+          "id": "layered-sprite-construction",
+          "name": "Layered Sprite Construction",
+          "type": "basic",
+          "prerequisites": []
+        },
+        "decidedBy": "lead",
+        "at": "2026-12-19T19:34:47Z",
+        "adversarialReviewRequired": true,
+        "authority": "preview only: intake issue not anchored, not actionable"
+      }
+    },
+    {
+      "candidateId": "fahniazz/captions",
+      "source": "fahniazz/claude-shorts-skills",
+      "path": "skills/captions/SKILL.md",
+      "blobUrl": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/captions/SKILL.md",
+      "name": "captions",
+      "description": "Make word-synced captions for a short as a SEPARATE green-screen clip (plus optional ProRes 4444 alpha) for After Effects - white uppercase text, black outline, hard drop shadow, 2-3 words at a time, centred low on the frame, kept clear of the YouTube Shorts UI, timed to the narration voice. Use when the user asks for captions, subtitles, \"caption greenscreen\", \"teks ikut suara\", or \"captions skill\" for any short.",
+      "sha256": "ff2111f7588b2c435a7b6357f3a3e21a9ae62b48826b338d3aafa82f96055314",
+      "revision": "e744eb1d06f87517d308531440c524c904ce0b24",
+      "category": null,
+      "topology": [
+        {
+          "genericId": "real-time-voice-assistant",
+          "name": "Real-Time Voice Assistant",
+          "type": "fusion",
+          "prerequisites": [
+            "voice-agent",
+            "memory-manage",
+            "plan-and-execute"
+          ],
+          "score": 0.0484,
+          "sharedTerms": [
+            "low",
+            "time",
+            "voice"
+          ]
+        },
+        {
+          "genericId": "video-captions",
+          "name": "video-captions",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0377,
+          "sharedTerms": [
+            "caption",
+            "captions"
+          ]
+        },
+        {
+          "genericId": "text-to-speech",
+          "name": "Text to Speech",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.037,
+          "sharedTerms": [
+            "text",
+            "voice"
+          ]
+        },
+        {
+          "genericId": "ui-red-teaming",
+          "name": "UI Red Teaming",
+          "type": "fusion",
+          "prerequisites": [
+            "adversarial-robustness-testing",
+            "ui-audit"
+          ],
+          "score": 0.0345,
+          "sharedTerms": [
+            "ui",
+            "user"
+          ]
+        },
+        {
+          "genericId": "ui-audit",
+          "name": "UI Audit",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0339,
+          "sharedTerms": [
+            "ui",
+            "user"
+          ]
+        }
+      ],
+      "existingRegistry": [],
+      "forecast": {
+        "scope": "named-own/proposal",
+        "genericResolution": "not evaluated",
+        "canonical": false,
+        "verifiedOnly": {
+          "tm": 68.978,
+          "grade": "B",
+          "maxStars": 3,
+          "limits": []
+        },
+        "withProvisional": {
+          "tm": 104.978,
+          "grade": "A",
+          "maxStars": 4,
+          "limits": []
+        },
+        "unknownTypes": [],
+        "rowCount": {
+          "verified": 1,
+          "reported": 0,
+          "inferred": 1,
+          "unknown": 0
+        }
+      },
+      "sharedRepositoryWith": [
+        "fahniazz/cartoon-3d-short",
+        "fahniazz/minecraft-shorts",
+        "fahniazz/minecraft-story"
+      ],
+      "decision": {
+        "value": "MAP",
+        "rationale": "Founder-locked D4 (#2725): independently useful named skill, not an unranked support component.",
+        "genericId": "video-captions",
+        "proposal": null,
+        "decidedBy": "lead",
+        "at": "2026-12-19T19:34:47Z",
+        "adversarialReviewRequired": false,
+        "authority": "preview only: intake issue not anchored, not actionable"
+      }
+    },
+    {
+      "candidateId": "fahniazz/cartoon-3d-short",
+      "source": "fahniazz/claude-shorts-skills",
+      "path": "skills/cartoon-3d-short/SKILL.md",
+      "blobUrl": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/cartoon-3d-short/SKILL.md",
+      "name": "cartoon-3d-short",
+      "description": "Make a ~55-70 s vertical cartoon story short (\"2D characters in a 3D world\", rendered with three.js in Remotion). Looks - painted (rail, bridge, palace), PBR (court), diorama (our house style), Minecraft voxel. Use for any story short with cartoon characters in 3D, formula-B (mocked then proven right) or formula-C (how you invented X) stories, or \"use the cartoon short skill\".",
+      "sha256": "bd92d04d8d935b9813afc76f5ab34535fc50efd1a952d0c72430ca58f3b5419d",
+      "revision": "e744eb1d06f87517d308531440c524c904ce0b24",
+      "category": null,
+      "topology": [
+        {
+          "genericId": "registry-entry-audit",
+          "name": "Gaia Audit",
+          "type": "fusion",
+          "prerequisites": [
+            "retrieve",
+            "cite-sources",
+            "evaluate-output"
+          ],
+          "score": 0.0303,
+          "sharedTerms": [
+            "skill",
+            "then"
+          ]
+        },
+        {
+          "genericId": "code-review-pipeline",
+          "name": "Code Review Pipeline",
+          "type": "fusion",
+          "prerequisites": [
+            "code-generation",
+            "diff-content",
+            "evaluate-output"
+          ],
+          "score": 0.0227,
+          "sharedTerms": [
+            "style"
+          ]
+        },
+        {
+          "genericId": "requirements-analysis",
+          "name": "Requirements Analysis",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0222,
+          "sharedTerms": [
+            "stories"
+          ]
+        },
+        {
+          "genericId": "scroll-world",
+          "name": "Scroll World",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0217,
+          "sharedTerms": [
+            "world"
+          ]
+        },
+        {
+          "genericId": "skill-discovery",
+          "name": "Skill Discovery",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0217,
+          "sharedTerms": [
+            "skill"
+          ]
+        }
+      ],
+      "existingRegistry": [],
+      "forecast": {
+        "scope": "named-own/proposal",
+        "genericResolution": "not evaluated",
+        "canonical": false,
+        "verifiedOnly": {
+          "tm": 68.978,
+          "grade": "B",
+          "maxStars": 3,
+          "limits": []
+        },
+        "withProvisional": {
+          "tm": 104.978,
+          "grade": "A",
+          "maxStars": 4,
+          "limits": []
+        },
+        "unknownTypes": [],
+        "rowCount": {
+          "verified": 1,
+          "reported": 0,
+          "inferred": 1,
+          "unknown": 0
+        }
+      },
+      "sharedRepositoryWith": [
+        "fahniazz/captions",
+        "fahniazz/minecraft-shorts",
+        "fahniazz/minecraft-story"
+      ],
+      "decision": {
+        "value": "MAP",
+        "rationale": "Founder-locked D4 (#2725): independently packaged skill; Minecraft is implementation specialization; no suite this pass.",
+        "genericId": "video-composition",
+        "proposal": null,
+        "decidedBy": "lead",
+        "at": "2026-12-19T19:34:46Z",
+        "adversarialReviewRequired": false,
+        "authority": "preview only: intake issue not anchored, not actionable"
+      }
+    },
+    {
+      "candidateId": "fahniazz/minecraft-shorts",
+      "source": "fahniazz/claude-shorts-skills",
+      "path": "skills/minecraft-shorts/SKILL.md",
+      "blobUrl": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-shorts/SKILL.md",
+      "name": "minecraft-shorts",
+      "description": "Write ~30-60 s Minecraft short scripts (narration EN + ID, fact check, in-game test list, footage prep) with three proven formulas - \"What happens if...?\" rule-collision test, Formula C \"How you built X\" evolution ladder (ends \"Congratulations, you have built a ___\"), and the \"How to stop X\" defense cascade. Script-only by default (the user records and voices); optional in-game mode where Claude records the footage itself (bot + ServerReplay + Flashback). Use when the user asks for a Minecraft short/idea/script, \"formula minecraft\", \"what happens if minecraft\", \"formula trident\", \"formula C minecraft\", \"how you invented minecraft\", \"minecraft ladder\", \"how to stop X minecraft\", or asks Claude to make the in-game footage (\"mode in-game\", \"render pakai flashback\").",
+      "sha256": "17b1b815dce927875bda69823d154a138608c42278c909f5f86ca5e22446f31b",
+      "revision": "e744eb1d06f87517d308531440c524c904ce0b24",
+      "category": null,
+      "topology": [
+        {
+          "genericId": "event-attendance-metrics",
+          "name": "Event Attendance Metrics",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.029,
+          "sharedTerms": [
+            "check",
+            "records"
+          ]
+        },
+        {
+          "genericId": "dual-mode",
+          "name": "Dual Mode",
+          "type": "fusion",
+          "prerequisites": [
+            "headless-worker-spawn",
+            "headless-worker-collect",
+            "hybrid-workflow-coordination"
+          ],
+          "score": 0.0274,
+          "sharedTerms": [
+            "claude",
+            "mode"
+          ]
+        },
+        {
+          "genericId": "x-twitter-automation",
+          "name": "X/Twitter Automation",
+          "type": "fusion",
+          "prerequisites": [
+            "browser-automation",
+            "web-scrape",
+            "workflow-automation"
+          ],
+          "score": 0.027,
+          "sharedTerms": [
+            "user",
+            "write"
+          ]
+        },
+        {
+          "genericId": "guided-setup-scripting",
+          "name": "Guided Setup Scripting",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0267,
+          "sharedTerms": [
+            "only",
+            "script"
+          ]
+        },
+        {
+          "genericId": "brainstorming",
+          "name": "Brainstorming",
+          "type": "fusion",
+          "prerequisites": [
+            "requirements-analysis",
+            "question-answer"
+          ],
+          "score": 0.0164,
+          "sharedTerms": [
+            "user"
+          ]
+        }
+      ],
+      "existingRegistry": [],
+      "forecast": {
+        "scope": "named-own/proposal",
+        "genericResolution": "not evaluated",
+        "canonical": false,
+        "verifiedOnly": {
+          "tm": 68.978,
+          "grade": "B",
+          "maxStars": 3,
+          "limits": []
+        },
+        "withProvisional": {
+          "tm": 104.978,
+          "grade": "A",
+          "maxStars": 4,
+          "limits": []
+        },
+        "unknownTypes": [],
+        "rowCount": {
+          "verified": 1,
+          "reported": 0,
+          "inferred": 1,
+          "unknown": 0
+        }
+      },
+      "sharedRepositoryWith": [
+        "fahniazz/captions",
+        "fahniazz/cartoon-3d-short",
+        "fahniazz/minecraft-story"
+      ],
+      "decision": {
+        "value": "MAP",
+        "rationale": "Founder-locked D4 (#2725): independently packaged skill; Minecraft is implementation specialization; no suite this pass.",
+        "genericId": "video-composition",
+        "proposal": null,
+        "decidedBy": "lead",
+        "at": "2026-12-19T19:34:46Z",
+        "adversarialReviewRequired": false,
+        "authority": "preview only: intake issue not anchored, not actionable"
+      }
+    },
+    {
+      "candidateId": "fahniazz/minecraft-story",
+      "source": "fahniazz/claude-shorts-skills",
+      "path": "skills/minecraft-story/SKILL.md",
+      "blobUrl": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-story/SKILL.md",
+      "name": "minecraft-story",
+      "description": "Bikin video cerita Minecraft format \"In this world / In this town\" (fiktif, vertikal) yang dirender penuh di Remotion + three.js tanpa membuka game. Satu sutradara (sesi utama) memimpin - script dari user dikunci apa adanya (atau ditulis sekali dari ide) → cast + VO terkunci → shotlist → dunia W0 → STORYBOARD bergambar (gate) → keying per section paralel + rencana suara → draft (gate) → final 2K 60 fps + stems + captions + paket publish. Durasi = durasi VO. Pakai saat user minta video cerita Minecraft \"in this world/town\".",
+      "sha256": "336645c47dcb109f8d35e7f8e7c304cfff420a8b252e45fbec21d13c1187cf4a",
+      "revision": "e744eb1d06f87517d308531440c524c904ce0b24",
+      "category": null,
+      "topology": [
+        {
+          "genericId": "video-captions",
+          "name": "video-captions",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.029,
+          "sharedTerms": [
+            "captions",
+            "video"
+          ]
+        },
+        {
+          "genericId": "auto-review",
+          "name": "Auto-Review",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0267,
+          "sharedTerms": [
+            "gate",
+            "script"
+          ]
+        },
+        {
+          "genericId": "prd-generation",
+          "name": "PRD Generation",
+          "type": "fusion",
+          "prerequisites": [
+            "write-report",
+            "plan-decompose"
+          ],
+          "score": 0.0157,
+          "sharedTerms": [
+            "format",
+            "user"
+          ]
+        },
+        {
+          "genericId": "brainstorming",
+          "name": "Brainstorming",
+          "type": "fusion",
+          "prerequisites": [
+            "requirements-analysis",
+            "question-answer"
+          ],
+          "score": 0.0149,
+          "sharedTerms": [
+            "user"
+          ]
+        },
+        {
+          "genericId": "format-output",
+          "name": "Format Output",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0145,
+          "sharedTerms": [
+            "format"
+          ]
+        }
+      ],
+      "existingRegistry": [],
+      "forecast": {
+        "scope": "named-own/proposal",
+        "genericResolution": "not evaluated",
+        "canonical": false,
+        "verifiedOnly": {
+          "tm": 68.978,
+          "grade": "B",
+          "maxStars": 3,
+          "limits": []
+        },
+        "withProvisional": {
+          "tm": 104.978,
+          "grade": "A",
+          "maxStars": 4,
+          "limits": []
+        },
+        "unknownTypes": [],
+        "rowCount": {
+          "verified": 1,
+          "reported": 0,
+          "inferred": 1,
+          "unknown": 0
+        }
+      },
+      "sharedRepositoryWith": [
+        "fahniazz/captions",
+        "fahniazz/cartoon-3d-short",
+        "fahniazz/minecraft-shorts"
+      ],
+      "decision": {
+        "value": "MAP",
+        "rationale": "Founder-locked D4 (#2725): independently packaged skill; Minecraft is implementation specialization; no suite this pass.",
+        "genericId": "video-composition",
+        "proposal": null,
+        "decidedBy": "lead",
+        "at": "2026-12-19T19:34:47Z",
+        "adversarialReviewRequired": false,
+        "authority": "preview only: intake issue not anchored, not actionable"
+      }
+    },
+    {
+      "candidateId": "mankidev/antialgorithm",
+      "source": "mankidev/antialgorithm",
+      "path": "SKILL.md",
+      "blobUrl": "https://github.com/mankidev/antialgorithm/blob/main/SKILL.md",
+      "name": "antialgorithm",
+      "description": "'Stops the safe, average, comfortable pick that AI reaches for first. Use when a creative choice is left open to the agent: ideas, names, story, game mechanics, visual style, color, poster or page layout, app or web interface design, composition, slogans, titles, taglines, creative copy. Not for code identifiers, bug fixes, choices the user already made, or texts whose form the user''s standing rules already set, such as a README, a store page, a commit message, release notes or license text. Also use when the user says \"too generic\", \"boring\", \"typical AI\", \"too safe\", \"cliche\", \"average\", \"seen it before\".'",
+      "sha256": "32551777372feaea199b6de484dbab9fc72755f8abb8aac33b372f148a2c35b1",
+      "revision": "c40b60225b07eae3b720c716f393820caae36bd6",
+      "category": null,
+      "topology": [
+        {
+          "genericId": "design-source-import",
+          "name": "Design Source Import",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0519,
+          "sharedTerms": [
+            "composition",
+            "design",
+            "layout",
+            "visual"
+          ]
+        },
+        {
+          "genericId": "ui-audit",
+          "name": "UI Audit",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0506,
+          "sharedTerms": [
+            "interface",
+            "layout",
+            "user",
+            "visual"
+          ]
+        },
+        {
+          "genericId": "cloud-platform-management",
+          "name": "Cloud Platform Management",
+          "type": "fusion",
+          "prerequisites": [
+            "api-call",
+            "tool-use"
+          ],
+          "score": 0.0476,
+          "sharedTerms": [
+            "ai",
+            "app",
+            "store",
+            "user"
+          ]
+        },
+        {
+          "genericId": "browser-control",
+          "name": "Browser Control",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0431,
+          "sharedTerms": [
+            "agent",
+            "page",
+            "user",
+            "visual",
+            "web"
+          ]
+        },
+        {
+          "genericId": "brainstorming",
+          "name": "Brainstorming",
+          "type": "fusion",
+          "prerequisites": [
+            "requirements-analysis",
+            "question-answer"
+          ],
+          "score": 0.0423,
+          "sharedTerms": [
+            "before",
+            "design",
+            "user"
+          ]
+        }
+      ],
+      "existingRegistry": [],
+      "forecast": {
+        "scope": "named-own/proposal",
+        "genericResolution": "not evaluated",
+        "canonical": false,
+        "verifiedOnly": {
+          "tm": 79.676,
+          "grade": "B",
+          "maxStars": 3,
+          "limits": []
+        },
+        "withProvisional": {
+          "tm": 115.676,
+          "grade": "A",
+          "maxStars": 4,
+          "limits": []
+        },
+        "unknownTypes": [],
+        "rowCount": {
+          "verified": 1,
+          "reported": 0,
+          "inferred": 1,
+          "unknown": 0
+        }
+      },
+      "sharedRepositoryWith": [],
+      "decision": {
+        "value": "NEW_GENERIC",
+        "rationale": "Founder-locked D1 (#2725): new basic generic creative-divergence; not UI-specific; also added as a prerequisite of the existing design-generation fusion.",
+        "genericId": null,
+        "proposal": {
+          "id": "creative-divergence",
+          "name": "Creative Divergence",
+          "type": "basic",
+          "prerequisites": [],
+          "alsoPrerequisiteOf": [
+            "design-generation"
+          ]
+        },
+        "decidedBy": "lead",
+        "at": "2026-12-19T19:34:46Z",
+        "adversarialReviewRequired": true,
+        "authority": "preview only: intake issue not anchored, not actionable"
+      }
+    },
+    {
+      "candidateId": "scrolltide/scrolltide-ai-studio",
+      "source": "scrolltide/ai-studio-skill",
+      "path": "skills/scrolltide-ai-studio/SKILL.md",
+      "blobUrl": "https://github.com/scrolltide/ai-studio-skill/blob/main/skills/scrolltide-ai-studio/SKILL.md",
+      "name": "scrolltide-ai-studio",
+      "description": "Build scroll-driven websites (pinned scroll films, layered parallax scenes, paths that draw themselves, sideways reels) starting from the complete source of real Scrolltide builds, styled by Scrolltide's measured house style, and checked with screenshots at scroll checkpoints on desktop and phone. Also writes full-source prompts for Lovable, Bolt, v0 and Cursor. Use whenever the user asks for a website, landing page, hero section, portfolio, storefront, product page, scroll animation or scrollytelling, a redesign, or a prompt for an AI site builder.",
+      "sha256": "21318d49bdde15d5f5ff601c7e6ca5c2d74e294865fcc62a4d4378edb6daad10",
+      "revision": "c8f31ea93ee21ffc1531f7acdcc9a76d9775f062",
+      "category": null,
+      "topology": [
+        {
+          "genericId": "scroll-driven-web-design",
+          "name": "Scroll-Driven Web Design",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0933,
+          "sharedTerms": [
+            "animation",
+            "builds",
+            "driven",
+            "layered",
+            "scroll",
+            "scrollytelling",
+            "websites"
+          ]
+        },
+        {
+          "genericId": "scroll-world",
+          "name": "Scroll World",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0758,
+          "sharedTerms": [
+            "builds",
+            "landing",
+            "paths",
+            "scenes",
+            "scroll"
+          ]
+        },
+        {
+          "genericId": "e2e-testing",
+          "name": "End-to-End Testing",
+          "type": "fusion",
+          "prerequisites": [
+            "browser-automation",
+            "automated-testing"
+          ],
+          "score": 0.0556,
+          "sharedTerms": [
+            "complete",
+            "full",
+            "real",
+            "user"
+          ]
+        },
+        {
+          "genericId": "prompt-optimization",
+          "name": "Prompt Optimization",
+          "type": "fusion",
+          "prerequisites": [
+            "evaluate-output",
+            "generate-text"
+          ],
+          "score": 0.0423,
+          "sharedTerms": [
+            "driven",
+            "prompt",
+            "prompts"
+          ]
+        },
+        {
+          "genericId": "computer-use",
+          "name": "Computer Use",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0417,
+          "sharedTerms": [
+            "complete",
+            "desktop",
+            "screenshots"
+          ]
+        }
+      ],
+      "existingRegistry": [],
+      "forecast": {
+        "scope": "named-own/proposal",
+        "genericResolution": "not evaluated",
+        "canonical": false,
+        "verifiedOnly": {
+          "tm": 77.538,
+          "grade": "B",
+          "maxStars": 3,
+          "limits": []
+        },
+        "withProvisional": {
+          "tm": 78.75,
+          "grade": "B",
+          "maxStars": 3,
+          "limits": []
+        },
+        "unknownTypes": [],
+        "rowCount": {
+          "verified": 1,
+          "reported": 0,
+          "inferred": 1,
+          "unknown": 0
+        }
+      },
+      "sharedRepositoryWith": [],
+      "decision": {
+        "value": "MAP",
+        "rationale": "Founder-locked D2 (#2725): scroll-world, not scroll-driven-web-design despite its higher retrieval score; licence NOASSERTION must be verified.",
+        "genericId": "scroll-world",
+        "proposal": null,
+        "decidedBy": "lead",
+        "at": "2026-12-19T19:34:46Z",
+        "adversarialReviewRequired": false,
+        "authority": "preview only: intake issue not anchored, not actionable"
+      }
+    }
+  ],
+  "grant": null,
+  "receipts": [
+    {
+      "kind": "step:declare",
+      "at": "2026-12-19T19:34:24Z",
+      "payload": {
+        "state": "done",
+        "note": "5 sources"
+      },
+      "previous": null,
+      "digest": "a5cbb341449745d1312115890bfcb8fa2f0a1b3cf01e7e508c0fcef858cab70e"
+    },
+    {
+      "kind": "step:search",
+      "at": "2026-12-19T19:34:25Z",
+      "payload": {
+        "state": "done",
+        "note": "registry and intake issues searched"
+      },
+      "previous": "a5cbb341449745d1312115890bfcb8fa2f0a1b3cf01e7e508c0fcef858cab70e",
+      "digest": "7880a725f7f66d87d38f894f7810be4f637a442cf6814ad40aac830068cf70dc"
+    },
+    {
+      "kind": "decision",
+      "at": "2026-12-19T19:34:46Z",
+      "payload": {
+        "candidateId": "mankidev/antialgorithm",
+        "value": "NEW_GENERIC",
+        "rationale": "Founder-locked D1 (#2725): new basic generic creative-divergence; not UI-specific; also added as a prerequisite of the existing design-generation fusion.",
+        "genericId": null,
+        "proposal": {
+          "id": "creative-divergence",
+          "name": "Creative Divergence",
+          "type": "basic",
+          "prerequisites": [],
+          "alsoPrerequisiteOf": [
+            "design-generation"
+          ]
+        },
+        "decidedBy": "lead",
+        "at": "2026-12-19T19:34:46Z",
+        "adversarialReviewRequired": true,
+        "authority": "preview only: intake issue not anchored, not actionable"
+      },
+      "previous": "7880a725f7f66d87d38f894f7810be4f637a442cf6814ad40aac830068cf70dc",
+      "digest": "7f1be91dba6d926ba4a59c70d540ae73fd2e51782f680b5ad3e04ba247309f6a"
+    },
+    {
+      "kind": "decision",
+      "at": "2026-12-19T19:34:46Z",
+      "payload": {
+        "candidateId": "scrolltide/scrolltide-ai-studio",
+        "value": "MAP",
+        "rationale": "Founder-locked D2 (#2725): scroll-world, not scroll-driven-web-design despite its higher retrieval score; licence NOASSERTION must be verified.",
+        "genericId": "scroll-world",
+        "proposal": null,
+        "decidedBy": "lead",
+        "at": "2026-12-19T19:34:46Z",
+        "adversarialReviewRequired": false,
+        "authority": "preview only: intake issue not anchored, not actionable"
+      },
+      "previous": "7f1be91dba6d926ba4a59c70d540ae73fd2e51782f680b5ad3e04ba247309f6a",
+      "digest": "9fe129f62c85bb75d11a90d820ecf8283139a7d8121850cbb14e4a9583e55871"
+    },
+    {
+      "kind": "decision",
+      "at": "2026-12-19T19:34:46Z",
+      "payload": {
+        "candidateId": "aaryan1524/visualize",
+        "value": "MAP",
+        "rationale": "Founder-locked D3 (#2725): new named implementation in the existing interactive-mechanism-illustration bucket.",
+        "genericId": "interactive-mechanism-illustration",
+        "proposal": null,
+        "decidedBy": "lead",
+        "at": "2026-12-19T19:34:46Z",
+        "adversarialReviewRequired": false,
+        "authority": "preview only: intake issue not anchored, not actionable"
+      },
+      "previous": "9fe129f62c85bb75d11a90d820ecf8283139a7d8121850cbb14e4a9583e55871",
+      "digest": "5fb3ca1b744384fd7927271a7fc4092a5db2733ad85316589cd8c91d12345c60"
+    },
+    {
+      "kind": "decision",
+      "at": "2026-12-19T19:34:46Z",
+      "payload": {
+        "candidateId": "fahniazz/cartoon-3d-short",
+        "value": "MAP",
+        "rationale": "Founder-locked D4 (#2725): independently packaged skill; Minecraft is implementation specialization; no suite this pass.",
+        "genericId": "video-composition",
+        "proposal": null,
+        "decidedBy": "lead",
+        "at": "2026-12-19T19:34:46Z",
+        "adversarialReviewRequired": false,
+        "authority": "preview only: intake issue not anchored, not actionable"
+      },
+      "previous": "5fb3ca1b744384fd7927271a7fc4092a5db2733ad85316589cd8c91d12345c60",
+      "digest": "6bfa824b5e632f033c38b4009cfae9b30cbdc7e2a6587d9605d036c40f0a75cb"
+    },
+    {
+      "kind": "decision",
+      "at": "2026-12-19T19:34:46Z",
+      "payload": {
+        "candidateId": "fahniazz/minecraft-shorts",
+        "value": "MAP",
+        "rationale": "Founder-locked D4 (#2725): independently packaged skill; Minecraft is implementation specialization; no suite this pass.",
+        "genericId": "video-composition",
+        "proposal": null,
+        "decidedBy": "lead",
+        "at": "2026-12-19T19:34:46Z",
+        "adversarialReviewRequired": false,
+        "authority": "preview only: intake issue not anchored, not actionable"
+      },
+      "previous": "6bfa824b5e632f033c38b4009cfae9b30cbdc7e2a6587d9605d036c40f0a75cb",
+      "digest": "939e7fe95e474ca93adb22df3f6def1fb71b3dd7e13d8df1d019b484dbe2f6ae"
+    },
+    {
+      "kind": "decision",
+      "at": "2026-12-19T19:34:47Z",
+      "payload": {
+        "candidateId": "fahniazz/minecraft-story",
+        "value": "MAP",
+        "rationale": "Founder-locked D4 (#2725): independently packaged skill; Minecraft is implementation specialization; no suite this pass.",
+        "genericId": "video-composition",
+        "proposal": null,
+        "decidedBy": "lead",
+        "at": "2026-12-19T19:34:47Z",
+        "adversarialReviewRequired": false,
+        "authority": "preview only: intake issue not anchored, not actionable"
+      },
+      "previous": "939e7fe95e474ca93adb22df3f6def1fb71b3dd7e13d8df1d019b484dbe2f6ae",
+      "digest": "4b2341dad411d62ae09ced9e9d781b4348ff98c755e5c9a8ff61c71a255520a1"
+    },
+    {
+      "kind": "decision",
+      "at": "2026-12-19T19:34:47Z",
+      "payload": {
+        "candidateId": "fahniazz/captions",
+        "value": "MAP",
+        "rationale": "Founder-locked D4 (#2725): independently useful named skill, not an unranked support component.",
+        "genericId": "video-captions",
+        "proposal": null,
+        "decidedBy": "lead",
+        "at": "2026-12-19T19:34:47Z",
+        "adversarialReviewRequired": false,
+        "authority": "preview only: intake issue not anchored, not actionable"
+      },
+      "previous": "4b2341dad411d62ae09ced9e9d781b4348ff98c755e5c9a8ff61c71a255520a1",
+      "digest": "849d2c42bf83216539e7affb48bf0055f051ff704c25613682780936f2cd26a0"
+    },
+    {
+      "kind": "decision",
+      "at": "2026-12-19T19:34:47Z",
+      "payload": {
+        "candidateId": "danielwh2/sprite-stacking",
+        "value": "NEW_GENERIC",
+        "rationale": "Founder-locked D5 (#2725): new basic generic layered-sprite-construction; keep the upstream skill identity sprite-stacking, not the ply2d engine name.",
+        "genericId": null,
+        "proposal": {
+          "id": "layered-sprite-construction",
+          "name": "Layered Sprite Construction",
+          "type": "basic",
+          "prerequisites": []
+        },
+        "decidedBy": "lead",
+        "at": "2026-12-19T19:34:47Z",
+        "adversarialReviewRequired": true,
+        "authority": "preview only: intake issue not anchored, not actionable"
+      },
+      "previous": "849d2c42bf83216539e7affb48bf0055f051ff704c25613682780936f2cd26a0",
+      "digest": "9eada9062f68a21b0e4a9cffb2a6c9922c45d2be7bfcd75b523fd5874dfb9d0e"
+    }
+  ],
+  "exceptions": [],
+  "nextCommand": "gaia dev oneshot plan aaryan1524/visualize danielwh2/ply2d fahniazz/claude-shorts-skills mankidev/antialgorithm scrolltide/ai-studio-skill --apply"
+}
