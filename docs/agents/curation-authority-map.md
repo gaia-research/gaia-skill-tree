@@ -12,7 +12,7 @@ back a claim this map has retired.
 | TM computation, weights, caps, dedup, plateau, inheritance | `src/gaia_cli/trustMagnitude.py` | `computeTrustMagnitude`, `_scoredEvidenceRows`, `_effectivePool`, `TYPE_WEIGHTS`, `TYPE_CAPS`, `EVIDENCE_TYPE_LAYER_CONTRACT` |
 | Benchmark lanes and catalog eligibility | `src/gaia_cli/benchmarkCatalog.py` | `isBenchmarkScoringEligible`, `benchmarkFinalMagnitude` |
 | Star levels and their TM gates | `META.md` §1.1, §2, §4 | Enforced in `src/gaia_cli/promotion.py` (`_UNIQUE_GATE_BY_LEVEL`) and the grade-ceiling clamp in `scripts/generateNamedIndex.py` (`GRADE_MAX_STARS`) |
-| Review process, L4 human approval | `GOVERNANCE.md` | |
+| Review process, L4 human approval | `GOVERNANCE.md` | Manual L4 = topology YAML + decision comment + maintainer `intake:topology-approved` label. One-shot L4 = policy delegation under a founder run grant ([`founder/ONESHOT_RATIFICATION_2026-12-20.md`](../../founder/ONESHOT_RATIFICATION_2026-12-20.md) §IX); it delegates approval, never TM or validation |
 | Mutation surface | `gaia dev` verbs and their playbooks (`.agents/skills/dev-calibrate/`) | No hand edits (CLAUDE.md § Programmatic-First Policy) |
 
 ## 1. Per-type scoring (engine constants)
