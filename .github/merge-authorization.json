@@ -1,5 +1,5 @@
 {
-  "$comment": "Unattended PR merge policy (issue #2175). There are no approvers and no grant commands (founder ruling 2026-11-27): this file IS the authority. Read from the DEFAULT branch through the API on every evaluation; a PR that edits it touches .github/** and is never auto-merged. A same-repo, non-draft PR lands unattended only if every changed path (incl. rename sources) matches unattendedPaths and none matches protectedPaths (the code's built-in list is always added), it changes at most maxChangedFiles files, its base is in allowedBaseBranches, and required checks are green. Everything else waits for the founder's manual merge. Widening unattendedPaths is a founder decision. See scripts/pr_merge_authorization.py. Requires a repository ruleset with required status checks on the base branch (classic branch protection is not detected and fails closed). maxChangedFiles 19 matches the previous '< 20' limit. Set unattendedPaths to [] to switch unattended landing off.",
+  "$comment": "Unattended PR merge policy (issue #2175). There are no approvers and no grant commands (founder ruling 2026-11-27): this file IS the authority. Read from the DEFAULT branch through the API on every evaluation; a PR that edits it touches .github/** and is never auto-merged. A same-repo, non-draft PR lands unattended only if every changed path (incl. rename sources) matches unattendedPaths and none matches protectedPaths (the code's built-in list is always added), it changes at most maxChangedFiles files, its base is in allowedBaseBranches, and required checks are green. Everything else waits for the founder's manual merge, except a PR that qualifies for the narrower oneShot route below (founder ratification 2026-12-20, RFC #2723). Widening unattendedPaths is a founder decision. See scripts/pr_merge_authorization.py. Requires a repository ruleset with required status checks on the base branch (classic branch protection is not detected and fails closed). maxChangedFiles 19 matches the previous '< 20' limit. Set unattendedPaths to [] to switch unattended landing off.",
   "allowedBaseBranches": [
     "main"
   ],
@@ -42,5 +42,124 @@
     "**/setup.cfg",
     "**/pyproject.toml",
     "**/__init__.py"
-  ]
+  ],
+  "oneShot": {
+    "$comment": "One-shot route (founder ratification 2026-12-20, RFC #2723; founder/ONESHOT_RATIFICATION_2026-12-20.md). A versioned POSITIVE allowlist: only the profiles below may take their own scoped PR to merge under a single founder run grant, and only with an independent review of the exact head, green required checks and the existing ruleset. Paths in the gate's ONESHOTFLOOR (policy, permissions, schema, code, skills, governance, founder records, design surfaces) never land this way; floorPaths can only add to it. Set enabled to false to switch the route off for every run at once (kill switch). Widening a profile or adding one edits .github/** and is therefore always a founder merge.",
+    "contract": "gaia-oneshot-v1",
+    "enabled": true,
+    "grantLabel": "oneshot:authorized",
+    "revokeLabel": "oneshot:revoked",
+    "grantMaxAgeDays": 14,
+    "floorPaths": [],
+    "profiles": {
+      "curation-full-pipeline": {
+        "$comment": "gaia-full-pipeline --oneshot: the run's integration branch dev/oneshot-<grant issue> (batch + the merged review/meta/intake-<N> promotion PR + generated Class S artifacts) landing on main; review/meta heads are accepted for a run that lands directly.",
+        "version": 1,
+        "skill": "gaia-full-pipeline",
+        "allowedBaseBranches": [
+          "main"
+        ],
+        "maxChangedFiles": 299,
+        "paths": [
+          "registry/nodes/**/*.json",
+          "registry/named/**/*.md",
+          "registry/support/**/*.json",
+          "registry/suites/**/*.json",
+          "registry/suites/**/*.md",
+          "registry/provenance/**/*.json",
+          "registry/installability/**/*.json",
+          "registry/arbor/**/*.json",
+          "registry/arbor/**/*.md",
+          "registry/real-skills.json",
+          "registry/real-skills.md",
+          "registry/registry.md",
+          "registry/combinations.md",
+          "registry/skill-sources.md",
+          "registry/embeddings.json",
+          "registry/similarity.json",
+          "registry-for-review/**/*.json",
+          "registry-for-review/**/*.md",
+          "evidence/**/*.md",
+          "evidence/**/*.json",
+          "evidence/**/*.jsonl",
+          "skill-trees/**/*.json",
+          "skill-trees/**/*.md",
+          "docs/graph/**/*.json",
+          "docs/graph/gaia.gexf",
+          "docs/graph/gaia.svg",
+          "docs/api/v1/**/*.json",
+          "docs/u/*/index.html",
+          "docs/tree.md",
+          "README.md",
+          "docs/*.html",
+          "docs/*/index.html",
+          "docs/*/*/index.html",
+          "docs/named/report.html",
+          "docs/sitemap.xml"
+        ],
+        "numericOnlyPaths": [],
+        "requiredChecks": [
+          "Schema + DAG + Integrity Checks",
+          "Verify branch scope matches changed files"
+        ],
+        "requireIndependentReview": true,
+        "headBranches": [
+          "dev/oneshot-{grantIssue}",
+          "review/meta/intake-{grantIssue}",
+          "review/meta/oneshot-{grantIssue}-*"
+        ],
+        "regionOnlyPaths": [
+          "README.md",
+          "docs/*.html",
+          "docs/*/index.html",
+          "docs/*/*/index.html",
+          "docs/named/report.html"
+        ]
+      },
+      "generated-artifact-sync": {
+        "$comment": "gaia-docs-sync / regen: Class S regeneration only, no curated data.",
+        "version": 1,
+        "skill": "gaia-docs-sync",
+        "allowedBaseBranches": [
+          "main"
+        ],
+        "maxChangedFiles": 299,
+        "paths": [
+          "docs/graph/**/*.json",
+          "docs/graph/gaia.gexf",
+          "docs/graph/gaia.svg",
+          "docs/api/v1/**/*.json",
+          "docs/tree.md",
+          "registry/registry.md",
+          "registry/arbor/profiles/**/*.json",
+          "registry/arbor/runtime/**/*.json",
+          "registry/arbor/edges.json",
+          "skill-trees/*/skill-tree.md",
+          "README.md",
+          "docs/*.html",
+          "docs/*/index.html",
+          "docs/*/*/index.html",
+          "docs/named/report.html",
+          "docs/sitemap.xml",
+          "docs/u/*/index.html"
+        ],
+        "numericOnlyPaths": [],
+        "requiredChecks": [
+          "Schema + DAG + Integrity Checks",
+          "Verify branch scope matches changed files"
+        ],
+        "requireIndependentReview": true,
+        "headBranches": [
+          "review/meta/oneshot-{grantIssue}-*"
+        ],
+        "regionOnlyPaths": [
+          "README.md",
+          "docs/*.html",
+          "docs/*/index.html",
+          "docs/*/*/index.html",
+          "docs/named/report.html"
+        ]
+      }
+    }
+  }
 }
