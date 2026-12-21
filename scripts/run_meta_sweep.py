@@ -347,6 +347,65 @@ def utcNow():
     return datetime.datetime.now(datetime.timezone.utc)
 
 
+def _githubLink(data):
+    links = data.get("links", {})
+    return links.get("github", "") if isinstance(links, dict) else ""
+
+
+def _componentsMissingBlob(components, named, seen):
+    """Components with no concrete blob/ link. A nested suite counts through its own components."""
+    missing = []
+    for componentId in components:
+        meta = (named.get(componentId) or {}).get("meta") or {}
+        nested = meta.get("suiteComponents") or []
+        if nested and componentId not in seen:
+            missing.extend(_componentsMissingBlob(nested, named, seen | {componentId}))
+        elif "blob/" not in _githubLink(meta):
+            missing.append(componentId)
+    return list(dict.fromkeys(missing))
+
+
+def starBarFinding(skill_id, item, named, stars):
+    """The star-bar finding for one 3★+ record, or None.
+
+    A suite root (non-empty ``suiteComponents``) needs no ``links.github`` of its
+    own: each component carries its own ``blob/`` link (CLAUDE.md, Curation
+    Guidelines). It passes when every component has one, and is flagged with
+    the components that lack it otherwise (#2635).
+    """
+    data = item["meta"]
+    gh = _githubLink(data)
+    components = data.get("suiteComponents") or []
+    if components:
+        missing = _componentsMissingBlob(components, named, {skill_id})
+        if not missing:
+            return None
+        return {
+            "target": skill_id,
+            "priority": "P1",
+            "reason": f"{stars}★ suite has components without a concrete blob/ links.github: {', '.join(missing)}",
+            "suggestedAction": "Add canonical SKILL.md blob URLs to those components or demote the suite",
+            "sources": [item["path"]],
+        }
+    if not gh:
+        return {
+            "target": skill_id,
+            "priority": "P1",
+            "reason": f"{stars}★ skill has no links.github",
+            "suggestedAction": "Add canonical SKILL.md blob URL or demote to 1★",
+            "sources": [item["path"]],
+        }
+    if "blob/" not in gh:
+        return {
+            "target": skill_id,
+            "priority": "P1",
+            "reason": f"{stars}★ non-suite component links.github does not point to a concrete blob/ path: {gh}",
+            "suggestedAction": "Update link to point to concrete SKILL.md blob URL",
+            "sources": [item["path"]],
+        }
+    return None
+
+
 def run_meta_sweep(argv=None):
     args = parseArgs(argv)
     auditMoment = utcNow().replace(microsecond=0)
@@ -388,25 +447,9 @@ def run_meta_sweep(argv=None):
             continue
         stars = parse_star(data.get("level", ""))
         if stars >= 3:
-            links = data.get("links", {})
-            gh = links.get("github", "") if isinstance(links, dict) else ""
-            is_suite_capstone = bool(data.get("suiteComponents"))
-            if not gh:
-                findings["star-bar"].append({
-                    "target": skill_id,
-                    "priority": "P1",
-                    "reason": f"{stars}★ skill has no links.github",
-                    "suggestedAction": "Add canonical SKILL.md blob URL or demote to 1★",
-                    "sources": [item["path"]],
-                })
-            elif not is_suite_capstone and "blob/" not in gh:
-                findings["star-bar"].append({
-                    "target": skill_id,
-                    "priority": "P1",
-                    "reason": f"{stars}★ non-suite component links.github does not point to a concrete blob/ path: {gh}",
-                    "suggestedAction": "Update link to point to concrete SKILL.md blob URL",
-                    "sources": [item["path"]],
-                })
+            finding = starBarFinding(skill_id, item, named, stars)
+            if finding:
+                findings["star-bar"].append(finding)
 
     dimensionsRan.add("star-bar")
     # 2. Liveness
