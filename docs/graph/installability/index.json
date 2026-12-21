@@ -6967,6 +6967,26 @@
       "resolvedRevision": null,
       "deliveredContentSha256": null
     },
+    "mizchi/explainer": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/mizchi/explainer/blob/main/skills/explainer/SKILL.md",
+        "owner": "mizchi",
+        "repo": "explainer",
+        "ref": "main",
+        "subpath": "skills/explainer",
+        "entrypoint": "skills/explainer/SKILL.md",
+        "installSubpath": "skills/explainer"
+      },
+      "currentSkillContentSha256": "ec4535d1508b875581b94c073bef69046eec004b2f74e69a346aaa388baeb395",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
     "mksglu/context-mode": {
       "state": "unknown",
       "reason": "not-observed",

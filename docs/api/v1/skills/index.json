@@ -1061,7 +1061,7 @@
   ],
   "page": 1,
   "totalPages": 8,
-  "totalSkills": 356,
+  "totalSkills": 357,
   "_links": {
     "self": "/api/v1/skills/index.json",
     "next": "/api/v1/skills/page-2.json"
@@ -3121,6 +3121,16 @@
         "redacted": false,
         "id": "obra/verification-before-completion",
         "contributor": "obra"
+      }
+    ],
+    "verified-adaptive-explanation": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "mizchi/explainer",
+        "contributor": "mizchi"
       }
     ],
     "vertical-slice-planning": [

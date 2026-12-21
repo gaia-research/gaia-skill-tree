@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-19T20:55:00Z",
+  "generatedAt": "2026-12-21T09:03:59Z",
   "distribution": {
-    "total": 356,
+    "total": 357,
     "S": 3,
     "A": 56,
-    "B": 60,
+    "B": 61,
     "C": 235,
     "ungraded": 2,
     "floor": 0,
@@ -1206,6 +1206,19 @@
       "typeBreakdown": {
         "repo-own": 36.0,
         "social-signal": 29.15
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
+      "id": "mizchi/explainer",
+      "trustMagnitude": 63.85,
+      "grade": "B",
+      "level": "3★",
+      "storedStars": "3★",
+      "typeBreakdown": {
+        "github-stars-own": 58.75,
+        "repo-own": 5.1
       },
       "origin": true,
       "branch": "standard"
@@ -6606,6 +6619,16 @@
         "redacted": false,
         "id": "obra/verification-before-completion",
         "contributor": "obra"
+      }
+    ],
+    "verified-adaptive-explanation": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "mizchi/explainer",
+        "contributor": "mizchi"
       }
     ],
     "vertical-slice-planning": [

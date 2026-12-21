@@ -1,6 +1,23 @@
 {
   "skills": [
     {
+      "id": "garrytan/scrape",
+      "name": "Scrape",
+      "level": "2★",
+      "trustMagnitude": 36.0,
+      "overallTrustGrade": "C",
+      "fusionScore": 60.0,
+      "contributor": "garrytan",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/scrape.json"
+      },
+      "genericSkillRef": "web-scrape"
+    },
+    {
       "id": "garrytan/unfreeze",
       "name": "Unfreeze",
       "level": "2★",
@@ -862,28 +879,11 @@
         "self": "/api/v1/skills/mattpocock/code-review.json"
       },
       "genericSkillRef": "requesting-code-review"
-    },
-    {
-      "id": "mattpocock/research",
-      "name": "Research",
-      "level": "2★",
-      "trustMagnitude": 20.77,
-      "overallTrustGrade": "C",
-      "fusionScore": 60.0,
-      "contributor": "mattpocock",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/mattpocock/research.json"
-      },
-      "genericSkillRef": "research"
     }
   ],
   "page": 7,
   "totalPages": 8,
-  "totalSkills": 356,
+  "totalSkills": 357,
   "_links": {
     "self": "/api/v1/skills/page-7.json",
     "prev": "/api/v1/skills/page-6.json",
