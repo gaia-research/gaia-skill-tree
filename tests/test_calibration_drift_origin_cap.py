@@ -193,3 +193,21 @@ def test_a_raising_origin_predicate_caps_nothing(tmp_path, gradeA, monkeypatch):
     assert state["targetLevel"] == "4★"
     assert "uniqueOriginCapped" not in state
     assert state["commandWouldBeRefused"] is None
+
+
+def test_grade_s_refused_at_5_but_origin_at_4_targets_4(tmp_path, monkeypatch):
+    """Reviewer nit (#2736): Origin is level-dependent, so a 5★ refusal falls back to 4★ first."""
+
+    import gaia_cli.origin as originModule
+    import gaia_cli.promotion as promotionModule
+    import gaia_cli.steward.sensors as sensorsModule
+
+    monkeypatch.setattr(sensorsModule, "computeTrustMagnitude", lambda *a, **kw: 300.0)
+    monkeypatch.setattr(sensorsModule, "computeOverallTrustGradeFromSkill", lambda *a, **kw: "S")
+    monkeypatch.setattr(originModule, "contenderPool", lambda *a, **kw: {})
+    monkeypatch.setattr(promotionModule, "checkUniqueBranchGate",
+                        lambda named, level, *a, **kw: {"originPresent": level == "4★", "passed": level == "4★"})
+    repo = _repo(tmp_path, {"a/rising": {"level": "2★", "evidence": [_stars("a", 50)]}})
+    state = _drift(repo)["a/rising"]
+    assert state["targetLevel"] == "4★"
+    assert state["uniqueOriginCapped"] is True

@@ -1719,8 +1719,9 @@ class TrustCalibrationDriftSensor:
         its own bucket's derived Origin, and ``gaia dev calibrate`` refuses a raise to
         either when it is not. Proposing that raise would demand a promotion the
         canonical command refuses, so the target becomes the highest level the gate
-        allows: the stored level when it is already 3★ or above, else 3★ (no
-        Origin requirement below 4★).
+        allows: 4★ when a refused 5★ target would still hold Origin at 4★, else the
+        stored level when it is already 3★ or above, else 3★ (no Origin requirement
+        below 4★).
 
         Promotions only. A target at or below the stored level is unchanged: lowering
         a level is always permitted and re-calibrating at the same level is not gated,
@@ -1730,11 +1731,15 @@ class TrustCalibrationDriftSensor:
         """
 
         order = cls._LEVEL_ORDER
-        if frozen or order[target] < 4 or order[target] <= order.get(current_level, 0):
+        current = order.get(current_level, 0)
+        if frozen or order[target] < 4 or order[target] <= current:
             return target, False
         if not gates.uniqueOriginRefuses(skill, target):
             return target, False
-        capped = current_level if order.get(current_level, 0) >= 3 else "3★"
+        # A 5★ target refused at 5★ may still hold Origin at 4★ (grade S clears A).
+        if target == "5★" and current < 4 and not gates.uniqueOriginRefuses(skill, "4★"):
+            return "4★", True
+        capped = current_level if current >= 3 else "3★"
         return capped, True
 
     @staticmethod
