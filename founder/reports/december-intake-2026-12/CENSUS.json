@@ -1,0 +1,4456 @@
+{
+ "generatedAt": "2026-12-21",
+ "run": "oneshot-1882b00e5acf",
+ "method": "5 Sonnet census shards + 1 adversarial Sonnet verifier per shard; lead spot-verified the 7 hand closures",
+ "records": [
+  {
+   "issue": 565,
+   "title": "[meta-parking] Name drafts for 7 Class B-backed starless skills (origin + star ranges)",
+   "kind": "parking",
+   "umbrella": null,
+   "sourceRepo": "anthropics/claude-cookbooks; kishorkukreja/awesome-supply-chain; omer-metin/skills-for-antigravity; K-Dense-AI/scientific-agent-skills; aj-geddes/useful-ai-prompts; dralgorhythm/claude-agentic-framework; majiayu000/claude-skill-registry-data",
+   "registryMatch": {
+    "status": "suite-component",
+    "namedIds": [
+     "anthropics/creating-financial-models",
+     "kishorkukreja/inventory-optimization",
+     "omer-metin/synthetic-data",
+     "k-dense-ai/pymc",
+     "aj-geddes/causal-inference",
+     "dralgorhythm/compliance"
+    ],
+    "genericIds": [
+     "financial-modeling",
+     "supply-chain-optimization",
+     "synthetic-data-generation",
+     "probabilistic-programming",
+     "causal-inference",
+     "regulatory-compliance-mapping",
+     "edge-optimization"
+    ],
+    "recordPaths": [
+     "registry/named/anthropics/creating-financial-models.md",
+     "registry/named/kishorkukreja/inventory-optimization.md",
+     "registry/named/omer-metin/synthetic-data.md",
+     "registry/named/k-dense-ai/pymc.md",
+     "registry/named/aj-geddes/causal-inference.md",
+     "registry/named/dralgorhythm/compliance.md",
+     "registry/nodes/fusion/edge-optimization.json"
+    ],
+    "landingCommitOrPR": "PR #2273 (curation(l4): execute 76 October L4 topology choices, merged 2026-11-02) for 5 of 6; k-dense-ai/pymc predates (timeline add 2026-07-31)"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "founder/reports/yggdrasil-iv-october-2026/l4-preparation/decision-inventory.json (all 7 rows sourceIssue #565: 6 approve/approved-source-preparation, pymc skip-existing)",
+     "founder/reports/yggdrasil-iv-october-2026/CAMPAIGN.md founder rulings 2026-10-30"
+    ]
+   },
+   "proposedDisposition": "close-superseded",
+   "closureRoute": "hand-close-free-record",
+   "closureProof": "Not an intake record; a parking list whose purpose (naming meta for 7 starless generics) was executed by founder L4 review. Registry named records exist for 6 of 7 with matching source blob paths (financial 4star TM127.83, inventory 2star, synthetic-data 2star, pymc 3star, causal-inference 2star, compliance 2star; all timeline add 2026-11-02 except pymc 2026-07-31). 7th row majiayu000/edge-model-compression: named record was removed (404 source; HOLD-086 dossier founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold086-skill-delta.md; POST-SEAL-ADDENDUM-2026-12-02.md notes target removed); generic registry/nodes/fusion/edge-optimization.json remains with no named implementation. Maintainer comment 2026-07-08 'needs new grading according to TM Q2' also satisfied by calibrate-trust-magnitude timeline events.",
+   "confidence": "medium",
+   "notes": "Do not force into intake closure; I propose close-superseded (executed by #2273 + L4) but the edge-model-compression row ended without a registry record, so lead may prefer founder-decision or a closing comment stating that row is dropped for dead source. Never-held, not GBrain/Addy, so hand-close eligible. Earlier reconciliation (RECONCILIATION.md L88, INTAKE-L4-PACKET.md L139) said 6 of 7 had no named file; that is now stale. Local git history is truncated (first visible add is merge 8ad344a4/2d937193), so landing PR derived from timeline timestamps + PR #2273 merge date.",
+   "evidenceStatus": "Class B evidence recorded on named records; TM recalibrated 2026-11-02 under Ygg III/IV engine.",
+   "holds": [],
+   "relatedPRs": [
+    "#2273"
+   ],
+   "shard": "singles-nonstandard",
+   "labelsAtCensus": [
+    "v2-unrelated",
+    "intake"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Close-superseded holds, but the proof is wrong in places. The 7th row (majiayu000/edge-model-compression) was not dropped merely for a dead source. Founder ruled HOLD-001 'retain' on 2026-11-28, then on 2026-12-01 ruled 'REMOVE the record'. This was executed by PR #2602 (merge 235d0cc8, 2026-12-01) via gaia dev rm, with the generic edge-optimization left untouched (founder-decisions-2026-11-30-dispositions.json HOLD-001). The registry file is confirmed absent and edge-optimization.json has no named implementation. The registryMatch.status 'suite-component' is an inaccurate label; it is really 6 exact-named rows plus 1 founder-removed row. All 6 named records exist with timeline add stamps (2026-11-02 for 5, 2026-07-31 for pymc). Landing PR #2273 is real (REST: merged 2026-11-02T23:05Z, title '...execute 76 October L4 topology choices and October cutoff upstream sync (#2189)'). Its merge sha 0aaddc21 is not in the local truncated history. The parent umbrella #564 is already closed.",
+    "correctedDisposition": "close-superseded via hand-close-free-record. The closing comment must cite #2273 for the 6 named rows and the founder 'REMOVE the record' ruling plus PR #2602 for the edge-model-compression row, not 'dead source'. Not a GBrain or Addy child."
+   },
+   "finalState": "closed 2026-12-21 (hand closure, founder ruling 5)"
+  },
+  {
+   "issue": 814,
+   "title": "reverse-skill (zhaoxuya520) curation request",
+   "kind": "single-intake",
+   "umbrella": null,
+   "sourceRepo": "zhaoxuya520/reverse-skill",
+   "sourcePath": "skills/SKILL.md",
+   "sourceRevision": "main (blob/main)",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "zhaoxuya520/reverse-skill"
+    ],
+    "genericIds": [
+     "security-audit"
+    ],
+    "recordPaths": [
+     "registry/named/zhaoxuya520/reverse-skill.md"
+    ],
+    "landingCommitOrPR": "PR #2273 (merged 2026-11-02; timeline add 2026-11-02T21:55:12Z)"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "founder/reports/yggdrasil-iv-october-2026/CAMPAIGN.md L194 (zhaoxuya520/reverse-skill | approve)",
+     "founder/reports/yggdrasil-iv-october-2026/l4-preparation/decision-inventory.json (approved-map -> security-audit, packet l4-preparation/packets/zhaoxuya520__reverse-skill.json)"
+    ]
+   },
+   "proposedDisposition": "founder-decision",
+   "closureRoute": "none",
+   "closureProof": "Registry record registry/named/zhaoxuya520/reverse-skill.md links.github=https://github.com/zhaoxuya520/reverse-skill/blob/main/skills/SKILL.md (router entry named in issue tree), genericSkillRef security-audit, status named, level 4star, TM 127.37 grade A (calibrated 2026-11-02). Founder approve recorded 2026-10-30 in CAMPAIGN.md. Admitted by PR #2273.",
+   "confidence": "medium",
+   "notes": "Source path matches issue repo/router, so the router is admitted. But the issue is a SUITE intake (about 15 sub-skills: apk-reverse, pwn-chain, edr-bypass-re ...) and none of the components are in registry/named, registry/suites or registry/support; maintainer comments (2026-06-24) say component evidence research ongoing, 'possibly 2-3 star suite'. Pre-founder-approval INTAKE-L4-PACKET.md flagged dual-use/offensive-security content policy and anomalous stars (4.6k -> 43.5k); the founder approved anyway, so closure of the router part is fine, but whether to close or keep open for component/suite intake is a lead/founder call. Also noteworthy: router sits at 4star/grade A on 43k stars with no component evidence; stale-evidence risk (star counts unverified). Not GBrain/Addy; never held, so hand-close eligible if lead rules router-only resolves the issue (then file component suite intake separately).",
+   "evidenceStatus": "repo-own + github-stars-own + social-signal (linux.do) from Jules comment; stars 4.6k then, 43,567 per L4 packet; component-level evidence absent.",
+   "holds": [
+    "suite components not admitted",
+    "dual-use content policy view noted in packet"
+   ],
+   "relatedPRs": [
+    "#2273"
+   ],
+   "shard": "singles-nonstandard",
+   "labelsAtCensus": [
+    "needs-review",
+    "intake"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "founder-decision with no closure is correct. The router entry is exact: links.github is blob/main/skills/SKILL.md and the record is genericSkillRef security-audit, 4★, TM 127.37 grade A. Corrections: (a) the 4★ came from calibration 2★→4★ in PR #2524 (2026-11-24, ab18be4d4), not on 2026-11-02 (the 11-02 timeline stamp is the add). (b) HOLD-058 notes a 51-char placeholder body and an upstream rename to 'reverse-skill-router'. (c) The ~15 sub-skill components are not in registry/named, suites or support, and the maintainer comments of 2026-06-24 say component research is ongoing. (d) Founder approve is in CAMPAIGN.md (reverse-skill | approve), but registration is not component admission, so the issue must not be hand-closed as resolved without a founder call on router-only versus suite.",
+    "correctedDisposition": "founder-decision (keep open, closureRoute none). Options for the founder: close as router-only resolved and file a new suite-component intake, or hold open for the suite."
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 845,
+   "title": "Write a named skill: contribute a SKILL.md for a tool you know well",
+   "kind": "other",
+   "umbrella": null,
+   "registryMatch": {
+    "status": "none"
+   },
+   "l4": {
+    "status": "none"
+   },
+   "proposedDisposition": "keep-open-other",
+   "closureRoute": "none",
+   "closureProof": "Not an intake record: standing contributor call-to-action labelled help wanted / good first issue. Maintainer comment 2026-07-09 (nova-gaia) states 'Issue stays open as a standing good first issue'; body corrected to drop nonexistent --no-named flag.",
+   "confidence": "high",
+   "notes": "Do not close. No skill, no source repo, no registry record. Only possible action is optional doc-drift check of body commands against current CLI.",
+   "evidenceStatus": "n/a",
+   "holds": [],
+   "relatedPRs": [],
+   "shard": "singles-nonstandard",
+   "labelsAtCensus": [
+    "help wanted",
+    "good first issue",
+    "intake"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Not an intake. It is a standing good first issue (maintainer comment 2026-07-09 says it stays open) with no source and no registry record. Keep open.",
+    "correctedDisposition": "keep-open-other"
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1499,
+   "title": "skills.sh curation marketplace",
+   "kind": "other",
+   "umbrella": null,
+   "registryMatch": {
+    "status": "none"
+   },
+   "l4": {
+    "status": "none"
+   },
+   "proposedDisposition": "keep-open-other",
+   "closureRoute": "none",
+   "closureProof": "Body is the single line 'automate skills.sh curation'; no source, no skill, no comments. It is a marketplace/automation idea, not an intake. No skills.sh crawler exists in scripts/ (only steward lock workflows mention the string); named skills reference skills.sh only incidentally (vercel/find-skills, addy-osmani/shipping-and-launch). Listed in upstream-backlog PLAN.md L104 as an older parked item outside the campaign.",
+   "confidence": "medium",
+   "notes": "Not eligible for intake closure. Options for lead: leave as parked tech-debt/feature idea, or founder-decision on whether skills.sh automation is in scope (gaia-curate-trending covers external trending sources). Unlabelled beyond needs-triage/intake.",
+   "evidenceStatus": "n/a",
+   "holds": [],
+   "relatedPRs": [],
+   "shard": "singles-nonstandard",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Not an intake: one-line body, no comments, no source, no registry record. Keep open or leave to a founder scope call on skills.sh automation. No problem with the proposed disposition.",
+    "correctedDisposition": "keep-open-other"
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1512,
+   "title": "[intake investigation] Lark/Larksuite skills.sh leaderboard cluster",
+   "kind": "investigation",
+   "umbrella": null,
+   "sourceRepo": "larksuite/cli (skills/*) and open.feishu.cn .well-known/skills (both unfetched; not needed)",
+   "sourcePath": "multiple lark-* slugs (27 representative rows; no single path)",
+   "sourceRevision": "n/a (larksuite/cli HEAD ed1250820a5838b150a94488a8ecde50a0bdf009 observed via ls-remote only)",
+   "registryMatch": {
+    "status": "none",
+    "namedIds": [],
+    "recordPaths": []
+   },
+   "l4": {
+    "status": "founder-ruling-hold",
+    "refs": [
+     "Issue #1512 body 'Human L4 instruction' (author mbtiongson1): all larksuite/cli rows rejected for now as CLI-first/skills-second until proven otherwise; open.feishu.cn rows investigation-only, do not intake blindly; no one generic per Lark slug without topology review; resolve canonical attribution before any packet-to-intake handoff",
+     "founder/reports/yggdrasil-iv-october-2026/reconciliation/ledger.json: 'held-for-governance', gate curator L4 topology decision on dual source identities",
+     "INTAKE-L4-PACKET.md L163: outside that lane"
+    ]
+   },
+   "proposedDisposition": "keep-open-held",
+   "closureRoute": "none",
+   "closureProof": "Not closure-eligible; the issue is a live investigation/hold, not a candidate-intake record. Nothing in registry/named, nodes, suites, support, founder decisions or discovery packets references lark/larksuite/feishu (only the three October reconciliation files). Discovery packets 'skills-sh-core-nonmicrosoft-*' named in the issue are not present in this checkout (generated-output paths are gitignored).",
+   "confidence": "high",
+   "evidenceStatus": "Existing instructions require: keep open; no promotion; larksuite/cli rows stay rejected-for-now (CLI-first/skills-second) until proven otherwise; open.feishu.cn investigation-only; canonical attribution and topology (suite vs vendor family vs reject) must be resolved by a curator before any handoff; map to existing generics rather than adding dozens of Lark generics. Investigation questions are unanswered; no record shows the investigation completed.",
+   "holds": [
+    "Human L4 hold/investigate (issue body)",
+    "Curator topology decision on dual source identities (RECONCILIATION.md L102)"
+   ],
+   "proposedSkillIds": [],
+   "relatedPRs": [
+    "#1517 (skills.sh top-100 curation report, closed)"
+   ],
+   "notes": "Record only. No action by the one-shot run. Labels: needs-triage, intake. Zero comments.",
+   "shard": "special-identity",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Holds. The issue is open with no upstream:child label, so it is an investigation. Existing founder instructions keep it held, and no registry record matches. keep-open-held is correct.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1541,
+   "title": "[intake] deferred trending candidate: create-plugin (jpoutrin/product-forge)",
+   "kind": "single-intake",
+   "umbrella": null,
+   "sourceRepo": "jpoutrin/product-forge",
+   "sourcePath": "plugins/claude-code-dev/skills/create-plugin/SKILL.md",
+   "sourceRevision": "main (content sha256 459eefd7... in issue)",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "jpoutrin/create-plugin"
+    ],
+    "genericIds": [
+     "skill-authoring"
+    ],
+    "recordPaths": [
+     "registry/named/jpoutrin/create-plugin.md"
+    ],
+    "landingCommitOrPR": "PR #2273 (merged 2026-11-02; timeline add 2026-11-02T21:55:07Z)"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "founder/reports/yggdrasil-iv-october-2026/CAMPAIGN.md (jpoutrin/create-plugin | approve)",
+     "founder/reports/yggdrasil-iv-october-2026/l4-preparation/decision-inventory.json (approved-map -> skill-authoring)",
+     "reconciliation/intake-receipts/jpoutrin__create-plugin.{prefill,assessment}.json"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "hand-close-free-record",
+   "closureProof": "registry/named/jpoutrin/create-plugin.md: links.github identical to issue skill_file_url, genericSkillRef skill-authoring, status named, 2star, TM 7.14 ungraded. Admitted via PR #2273 (2026-11-02, timeline add). Founder approve recorded 2026-10-30.",
+   "confidence": "high",
+   "notes": "Issue's 'defer until prefill available' condition satisfied by October reconciliation prefill/assessment receipts. Source path exact match. Never held; hand-close eligible.",
+   "evidenceStatus": "repo blob evidence recorded; 16 stars; TM 7.14 (2star floor).",
+   "holds": [],
+   "relatedPRs": [
+    "#2273"
+   ],
+   "shard": "singles-nonstandard",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Verified. The record's links.github equals the issue source path (jpoutrin/product-forge ... create-plugin/SKILL.md), genericSkillRef is skill-authoring, status named, 2★, TM 7.14. Founder choice 'approve' is in CAMPAIGN.md L189. HOLD-003 (2026-11-30) first questioned the name, then ruled 'ok fine lets revert to the create-plugin one', so the identifier is retained. Not GBrain or Addy and never held, so hand-close is allowed. The closing comment should state that the 'defer until prefill' condition was met by the October prefill and assessment receipts.",
+    "correctedDisposition": "close-resolved via hand-close-free-record"
+   },
+   "finalState": "closed 2026-12-21 (hand closure, founder ruling 5)"
+  },
+  {
+   "issue": 1832,
+   "title": "[intake] single: yylo plan-ledger-tasks-yylo (project-management named implementation)",
+   "kind": "single-intake",
+   "umbrella": null,
+   "sourceRepo": "yylo-dev/yylo-skills",
+   "sourcePath": "skills/plan-ledger-tasks-yylo/SKILL.md",
+   "sourceRevision": "main",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "yylo-dev/plan-ledger-tasks-yylo"
+    ],
+    "genericIds": [
+     "project-management"
+    ],
+    "recordPaths": [
+     "registry/named/yylo-dev/plan-ledger-tasks-yylo.md"
+    ],
+    "landingCommitOrPR": "PR #2273 (merged 2026-11-02; timeline add 2026-11-02T21:55:10Z)"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "founder/reports/yggdrasil-iv-october-2026/CAMPAIGN.md (yylo-dev/plan-ledger-tasks-yylo | approve)",
+     "l4-preparation/decision-inventory.json (approved-map -> project-management)",
+     "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold005-yylo-containment.md"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "hand-close-free-record",
+   "closureProof": "registry/named/yylo-dev/plan-ledger-tasks-yylo.md: links.github == issue skill_file_url, genericSkillRef project-management, named, 2star, TM 40.45. Admitted PR #2273. Sibling yylo-dev/ledger-tasks-yylo (#1793) already landed. Also PLAN.md L100 states #1832 approved in October and in registry but still open.",
+   "confidence": "high",
+   "notes": "Record carries an additional evidence source (sickn33/agentic-awesome-skills mirror) added by the HOLD-005 yylo containment dossier; source identity remains yylo-dev/yylo-skills. Intake-time TM expectation 36.6/C vs current 40.45; irrelevant to closure. Never held.",
+   "evidenceStatus": "repo SKILL.md blob + mirror; 1 star on skills repo; TM 40.45.",
+   "holds": [],
+   "relatedPRs": [
+    "#2273",
+    "#1793 (sibling intake, closed)"
+   ],
+   "shard": "singles-nonstandard",
+   "labelsAtCensus": [],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Verified. The record's links.github equals the issue path (yylo-dev/yylo-skills skills/plan-ledger-tasks-yylo/SKILL.md), genericSkillRef is project-management, 2★, TM 40.45 grade B (the record says 'grade' unspecified, the file says B and the dossier says C; a minor inconsistency). The 2026-11-02 record had TM 0.00 and was clamped to 1★ published. HOLD-005 containment evidence was merged by PR #2582 (review/meta/nov30-yylo-containment), which makes the 2★ published. Closure should cite #2273 plus #2582 and note that the second record is backed by an external proxy-containment row (sickn33/agentic-awesome-skills). #1793 is a closed sibling.",
+    "correctedDisposition": "close-resolved via hand-close-free-record, citing #2273 and #2582"
+   },
+   "finalState": "closed 2026-12-21 (hand closure, founder ruling 5)"
+  },
+  {
+   "issue": 1835,
+   "title": "[upstream] garrytan/gbrain → v0.60.489.0",
+   "kind": "umbrella",
+   "umbrella": null,
+   "sourceRepo": "garrytan/gbrain",
+   "sourceRevision": "v0.60.489.0 (umbrella payload); registry suite synced v0.60.531.0 (2026-11-02); PLAN.md lists latest v0.60.725.0",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/gbrain"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/gbrain.md",
+     "registry/suites/garrytan/gbrain.json"
+    ],
+    "suiteRef": "garrytan/gbrain",
+    "landingCommitOrPR": "gbrain capstone added 2026-09-06 (timeline, contributor unknown); upstream sync PR #1919 (closed/merged, 'Fixes #1835' did not close it); 73 component records admitted by 90c1610f / PR #2273"
+   },
+   "l4": {
+    "status": "founder-ruling-hold",
+    "refs": [
+     "founder/steward/decisions/issue-question-q-bfd37238.json",
+     "founder/reports/upstream-backlog-2026-11/CAMPAIGN.md Ruling 2 (2026-11-15)",
+     "#2283 comment 6640916880 (2026-11-05 deferral)",
+     "#2283 comment 6640982938 (hygiene receipt)"
+    ]
+   },
+   "proposedDisposition": "keep-open-held",
+   "closureRoute": "none",
+   "closureProof": "Not closable: umbrella stays open. Founder C3 (2026-11-05) deferred GBrain; Ruling 2 (2026-11-15) amended to 'Lift for records and version-only sync' only. Registry gbrain.md is 4★ suite capstone (suiteComponents brain-ops, capture, concept-synthesis; links.github cleared 2026-12-01; upstream.version v0.60.531.0). Version-only sync to the current upstream release still needs fresh human umbrella approval and a version-only workflow route (P0_HANDOFF notes upstream-approve.yml:469 honors skip-child-gate; skip-child-gate is forbidden for GBrain).",
+   "holds": [
+    "C3 / Q-bfd37238 hold on new candidates",
+    "#2276 breadth audit remains held (open)",
+    "skip-child-gate forbidden on GBrain",
+    "no trust/rank change",
+    "Steward issue-closure writes OFF (issueHygiene.writesEnabled=false)"
+   ],
+   "evidenceStatus": "n/a (umbrella); suite evidence github-stars-own Stage-1, TM 121.94 grade A",
+   "confidence": "high",
+   "notes": "Umbrella body (watcher payload) lists ~73 componentAdds; 24 hold-era children were opened 2026-10-28. Comment trail is 79 bot comments (version refresh and child lists) plus a single human comment 2026-11-04 (founder C3 DEFERRED, labels removed, upstream:needs-info). No later human amendment comment exists on the issue; the C3 amendment lives only in decision record q-bfd37238 (resolution records-and-version-sync-only, Ruling 2) and CAMPAIGN.md. Reconciliation is record reconciliation of baseline 67 garrytan/* children (PLAN.md) against registry, NOT new component admission. Registry representation: capstone garrytan/gbrain (named, 4★) is the suite root; 66 children carry suiteRef garrytan/gbrain (skillify carries garrytan/gstack) but are NOT in suiteComponents (only 3 standalones listed); gbrain-upgrade, setup-gbrain, sync-gbrain are unranked support pieces in registry/support/components.json (formerNamedId, notes dated 2026-12-02, HOLD-047 option A); five absent GBrain candidates were declined at L4 as support and their issues closed. #2276 (open) preserved separately. Pilot B (steward-issue-hygiene-pilot-b-2026-11-23.json) authorized closing only #1926/#1929/#1930 for this family; none of this shard's issues were in the pilot.",
+   "relatedPRs": [
+    "#1919",
+    "#2273",
+    "#2283",
+    "#2276",
+    "#2429"
+   ],
+   "sourcePath": "registry/named/garrytan/gbrain.md",
+   "shard": "gbrain-a",
+   "labelsAtCensus": [
+    "upstream:release",
+    "upstream:needs-info",
+    "P3"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Disposition keep-open-held holds. Confirmed open, labels upstream:release/needs-info/P3, 79 comments, last update 2026-11-04. Registry gbrain.md is named 4★ with suiteComponents. registry/suites/garrytan/gbrain.json carries version v0.60.531.0. VERIFIED_DISPOSITION.csv row says 'explicitly held ... recursive tree unproved', executorAuthority none. Minor factual slip: the record calls PR #1919 the 'upstream sync' for this umbrella. #1919 is titled '[upstream sync] garrytan/gbrain -> v0.51.6.0', which is the umbrella's previousVersion, not its v0.60.489.0 target. The registry v0.60.531.0 came from a later sync (the October cutoff sync in 90c1610f). Correct the landing text. The count of '73 component records admitted by 90c1610f' also disagrees with the 67-child baseline in PLAN.md; reconcile it or label it as a different count.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1931,
+   "title": "[intake] garrytan/brain-pdf",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/brain-pdf/SKILL.md",
+   "sourceRevision": "issue: blob/main; registry pin v0.60.474.0",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/brain-pdf"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/brain-pdf.md"
+    ],
+    "suiteRef": "garrytan/gbrain",
+    "landingCommitOrPR": "90c1610f / PR #2273 (Refs #2189)"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "founder/reports/yggdrasil-iv-october-2026/CAMPAIGN.md L4 row: approve (line 145)",
+     "founder/steward/decisions/issue-question-q-bfd37238.json"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/brain-pdf.md: links.github https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/brain-pdf/SKILL.md (same repo+path as issue evidence blob/main/skills/brain-pdf/SKILL.md); status named, 2★, genericSkillRef format-output, suiteRef garrytan/gbrain; admitted 90c1610f (PR #2273, 2026-11-02); VERIFIED_DISPOSITION.csv row 1931 'eligible for closure with proof' (A1 exact candidate and file); decision record q-bfd37238 Ruling 2.",
+   "holds": [
+    "C3 family hold: closure only through Steward closure once released; writesEnabled=false"
+   ],
+   "evidenceStatus": "Stage-1 github-stars-own on registry record; TM 49.9 grade C (suite sibling cap); no trust/rank change proposed",
+   "confidence": "high",
+   "notes": "Source identity matches (not slug-only). Issue body unchanged since 2026-09-23, 0 comments. Baseline 67 child. Historical L4 approve is a recorded founder decision executed via PR #2273; closure is record reconciliation, not new admission.",
+   "relatedPRs": [
+    "#2273",
+    "#2283"
+   ],
+   "shard": "gbrain-a",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Verified: registry/named/garrytan/brain-pdf.md is status named, 2★, links.github gbrain/blob/v0.60.474.0/skills/brain-pdf/SKILL.md, which has the same repo and path as the issue's blob/main/skills/brain-pdf/SKILL.md. It has suiteRef garrytan/gbrain and is absent from registry/support/components.json. Commit 90c1610f is not in the local checkout, which is shallow. It exists via the GitHub API and is an ancestor of main (compare status 'ahead'). PR #2273 is merged, but its base was dev/yggdrasil-iv and its title reads '(#2189)'. The L4 row is approve. Shared caveat for all GBrain children: the CSV reason still says 'full census, history/duplicate checks and executor authorization still required', executorAuthority is 'proof-only; writes-disabled', and the Pilot B record authorizes only #1926/#1929/#1930, so it covers none of these. closureRoute steward-closure-held is therefore right. State plainly that no closure is authorized now; closure-ready proof only. Do not hand-close, because GBrain is a held family under Ruling 5. #1926/#1929/#1930 are already closed, so they are not in this shard.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1932,
+   "title": "[intake] garrytan/brain-taxonomist",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/brain-taxonomist/SKILL.md",
+   "sourceRevision": "issue: blob/main; registry pin v0.60.474.0",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/brain-taxonomist"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/brain-taxonomist.md"
+    ],
+    "suiteRef": "garrytan/gbrain",
+    "landingCommitOrPR": "90c1610f / PR #2273 (Refs #2189)"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md (yggdrasil-iv-october-2026) L4 row approve (line 146, note 'prereq')",
+     "founder/steward/decisions/issue-question-q-bfd37238.json"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/brain-taxonomist.md: links.github .../garrytan/gbrain/blob/v0.60.474.0/skills/brain-taxonomist/SKILL.md matches issue source path skills/brain-taxonomist/SKILL.md; named 2★, genericSkillRef knowledge-management, suiteRef garrytan/gbrain; admitted 90c1610f / PR #2273; VERIFIED_DISPOSITION.csv 1932 eligible; q-bfd37238.",
+   "holds": [
+    "C3 family hold; Steward writes OFF"
+   ],
+   "evidenceStatus": "Stage-1 github-stars-own; TM capped by suite sibling rule",
+   "confidence": "high",
+   "notes": "Exact repo+path match. No comments. Record reconciliation only.",
+   "relatedPRs": [
+    "#2273"
+   ],
+   "shard": "gbrain-a",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Verified: named 2★ garrytan/brain-taxonomist, links.github v0.60.474.0/skills/brain-taxonomist/SKILL.md matches the issue path, suiteRef garrytan/gbrain, not in support. L4 row approve. Same shared caveat on executor authorization as #1931; the held route stands.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1933,
+   "title": "[intake] garrytan/briefing",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/briefing/SKILL.md",
+   "sourceRevision": "issue: blob/main; registry pin v0.60.474.0",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/briefing"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/briefing.md"
+    ],
+    "suiteRef": "garrytan/gbrain",
+    "landingCommitOrPR": "90c1610f / PR #2273 (Refs #2189)"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4 row approve (line 147)",
+     "q-bfd37238"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/briefing.md links.github .../blob/v0.60.474.0/skills/briefing/SKILL.md matches issue path; named 2★, genericSkillRef write-report, suiteRef garrytan/gbrain; admitted 90c1610f / PR #2273; VERIFIED_DISPOSITION.csv 1933 eligible; q-bfd37238 Ruling 2.",
+   "holds": [
+    "C3 family hold; Steward writes OFF"
+   ],
+   "evidenceStatus": "Stage-1 github-stars-own",
+   "confidence": "high",
+   "notes": "Exact repo+path match. No comments.",
+   "relatedPRs": [
+    "#2273"
+   ],
+   "shard": "gbrain-a",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Verified: named 2★ garrytan/briefing, source path skills/briefing/SKILL.md matches, genericSkillRef write-report, not in support. L4 row approve. Same shared caveat; the held route stands.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1935,
+   "title": "[intake] garrytan/chat-connectors",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/chat-connectors/SKILL.md",
+   "sourceRevision": "issue: blob/main; registry pin v0.60.474.0",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/chat-connectors"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/chat-connectors.md"
+    ],
+    "suiteRef": "garrytan/gbrain",
+    "landingCommitOrPR": "90c1610f / PR #2273 (Refs #2189)"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4 row 'other' (line 148): remapped to mcp-integration",
+     "q-bfd37238"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/chat-connectors.md links.github .../blob/v0.60.474.0/skills/chat-connectors/SKILL.md matches issue path; named 2★, genericSkillRef mcp-integration (founder 'other' remap), suiteRef garrytan/gbrain; admitted 90c1610f / PR #2273; VERIFIED_DISPOSITION.csv 1935 eligible.",
+   "holds": [
+    "C3 family hold; Steward writes OFF"
+   ],
+   "evidenceStatus": "Stage-1 github-stars-own",
+   "confidence": "high",
+   "notes": "Exact path match. L4 choice was 'other' (remap to closest existing generic), not plain approve, but executed in PR #2273.",
+   "relatedPRs": [
+    "#2273"
+   ],
+   "shard": "gbrain-a",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Verified: named 2★ garrytan/chat-connectors, path match, genericSkillRef mcp-integration. The L4 row is 'other' (remap to mcp/chat integration), not a plain approve. The record states this correctly, and the registry shows the remap was applied. Same shared caveat on executor authorization; the held route stands.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1936,
+   "title": "[intake] garrytan/citation-fixer",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/citation-fixer/SKILL.md",
+   "sourceRevision": "issue: blob/main; registry pin v0.60.474.0",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/citation-fixer"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/citation-fixer.md"
+    ],
+    "suiteRef": "garrytan/gbrain",
+    "landingCommitOrPR": "90c1610f / PR #2273 (Refs #2189)"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4 row approve (line 149)",
+     "q-bfd37238"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/citation-fixer.md links.github .../blob/v0.60.474.0/skills/citation-fixer/SKILL.md matches issue path; named 2★, genericSkillRef cite-sources, suiteRef garrytan/gbrain; admitted 90c1610f / PR #2273; VERIFIED_DISPOSITION.csv 1936 eligible.",
+   "holds": [
+    "C3 family hold; Steward writes OFF"
+   ],
+   "evidenceStatus": "Stage-1 github-stars-own",
+   "confidence": "high",
+   "notes": "Exact repo+path match. No comments.",
+   "relatedPRs": [
+    "#2273"
+   ],
+   "shard": "gbrain-a",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Verified: named 2★ garrytan/citation-fixer, path match, genericSkillRef cite-sources, not in support. L4 row approve. Same shared caveat; the held route stands.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1938,
+   "title": "[intake] garrytan/cold-start",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/cold-start/SKILL.md",
+   "sourceRevision": "issue: blob/main; registry pin v0.60.474.0",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/cold-start"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/cold-start.md"
+    ],
+    "suiteRef": "garrytan/gbrain",
+    "landingCommitOrPR": "90c1610f / PR #2273 (Refs #2189)"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4 row approve (line 150)",
+     "q-bfd37238"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/cold-start.md links.github .../blob/v0.60.474.0/skills/cold-start/SKILL.md matches issue path; named 2★, genericSkillRef knowledge-harvest, suiteRef garrytan/gbrain; admitted 90c1610f / PR #2273; VERIFIED_DISPOSITION.csv 1938 eligible.",
+   "holds": [
+    "C3 family hold; Steward writes OFF"
+   ],
+   "evidenceStatus": "Stage-1 github-stars-own",
+   "confidence": "high",
+   "notes": "Exact repo+path match. No comments.",
+   "relatedPRs": [
+    "#2273"
+   ],
+   "shard": "gbrain-a",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Verified: named 2★ garrytan/cold-start, path match, genericSkillRef knowledge-harvest, not in support. L4 row approve. Same shared caveat; the held route stands.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1939,
+   "title": "[intake] garrytan/company-brainify",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/company-brainify/SKILL.md",
+   "sourceRevision": "issue: blob/main; registry pin v0.60.474.0",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/company-brainify"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/company-brainify.md"
+    ],
+    "suiteRef": "garrytan/gbrain",
+    "landingCommitOrPR": "90c1610f / PR #2273 (Refs #2189)"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4 row 'new' (line 151): fusion of knowledge management and company knowledge",
+     "q-bfd37238"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/company-brainify.md links.github .../blob/v0.60.474.0/skills/company-brainify/SKILL.md matches issue path; named 2★, genericSkillRef company-knowledge-management (new fusion generic created in PR #2273); admitted 90c1610f / PR #2273; VERIFIED_DISPOSITION.csv 1939 eligible.",
+   "holds": [
+    "C3 family hold; Steward writes OFF"
+   ],
+   "evidenceStatus": "Stage-1 github-stars-own",
+   "confidence": "high",
+   "notes": "Exact path match; L4 'new' generic company-knowledge-management created by the same commit.",
+   "relatedPRs": [
+    "#2273"
+   ],
+   "shard": "gbrain-a",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Verified: named 2★ garrytan/company-brainify, path match, genericSkillRef company-knowledge-management. The L4 row is 'new' (a fusion of knowledge management and company knowledge). Registry shows the generic in place. Same shared caveat; the held route stands.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1942,
+   "title": "[intake] garrytan/correction-pipeline",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/correction-pipeline/SKILL.md",
+   "sourceRevision": "issue: blob/main; registry pin v0.60.474.0",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/correction-pipeline"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/correction-pipeline.md"
+    ],
+    "suiteRef": "garrytan/gbrain",
+    "landingCommitOrPR": "90c1610f / PR #2273 (Refs #2189)"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4 row approve (line 152)",
+     "q-bfd37238"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/correction-pipeline.md links.github .../blob/v0.60.474.0/skills/correction-pipeline/SKILL.md matches issue path; named 2★, genericSkillRef error-interpretation, suiteRef garrytan/gbrain; admitted 90c1610f / PR #2273; VERIFIED_DISPOSITION.csv 1942 eligible.",
+   "holds": [
+    "C3 family hold; Steward writes OFF"
+   ],
+   "evidenceStatus": "Stage-1 github-stars-own",
+   "confidence": "high",
+   "notes": "Exact repo+path match.",
+   "relatedPRs": [
+    "#2273"
+   ],
+   "shard": "gbrain-a",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Verified: named 2★ garrytan/correction-pipeline, path match, genericSkillRef error-interpretation, not in support. L4 row approve. Same shared caveat; the held route stands.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1943,
+   "title": "[intake] garrytan/cron-scheduler",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/cron-scheduler/SKILL.md",
+   "sourceRevision": "issue: blob/main; registry pin v0.60.474.0",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/cron-scheduler"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/cron-scheduler.md"
+    ],
+    "suiteRef": "garrytan/gbrain",
+    "landingCommitOrPR": "90c1610f / PR #2273 (Refs #2189)"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4 row approve (line 153)",
+     "q-bfd37238"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/cron-scheduler.md links.github .../blob/v0.60.474.0/skills/cron-scheduler/SKILL.md matches issue path; named 2★, genericSkillRef workflow-automation, suiteRef garrytan/gbrain; admitted 90c1610f / PR #2273; VERIFIED_DISPOSITION.csv 1943 eligible.",
+   "holds": [
+    "C3 family hold; Steward writes OFF"
+   ],
+   "evidenceStatus": "Stage-1 github-stars-own",
+   "confidence": "high",
+   "notes": "Exact repo+path match.",
+   "relatedPRs": [
+    "#2273"
+   ],
+   "shard": "gbrain-a",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Verified: named 2★ garrytan/cron-scheduler, path match, genericSkillRef workflow-automation, not in support. L4 row approve. Same shared caveat; the held route stands.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1944,
+   "title": "[intake] garrytan/cross-modal-review",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/cross-modal-review/SKILL.md",
+   "sourceRevision": "issue: blob/main; registry pin v0.60.474.0",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/cross-modal-review"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/cross-modal-review.md"
+    ],
+    "suiteRef": "garrytan/gbrain",
+    "landingCommitOrPR": "90c1610f / PR #2273 (Refs #2189)"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4 row approve (line 154)",
+     "q-bfd37238"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/cross-modal-review.md links.github .../blob/v0.60.474.0/skills/cross-modal-review/SKILL.md matches issue path; named 2★, genericSkillRef adversarial-review, suiteRef garrytan/gbrain; admitted 90c1610f / PR #2273; VERIFIED_DISPOSITION.csv 1944 eligible.",
+   "holds": [
+    "C3 family hold; Steward writes OFF"
+   ],
+   "evidenceStatus": "Stage-1 github-stars-own",
+   "confidence": "high",
+   "notes": "Exact repo+path match.",
+   "relatedPRs": [
+    "#2273"
+   ],
+   "shard": "gbrain-a",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Verified: named 2★ garrytan/cross-modal-review, path match, genericSkillRef adversarial-review, not in support. L4 row approve. Same shared caveat; the held route stands.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1945,
+   "title": "[intake] garrytan/daily-task-manager",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/daily-task-manager/SKILL.md",
+   "sourceRevision": "issue: blob/main; registry pin v0.60.474.0",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/daily-task-manager"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/daily-task-manager.md"
+    ],
+    "suiteRef": "garrytan/gbrain",
+    "landingCommitOrPR": "90c1610f / PR #2273 (Refs #2189)"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4 row approve (line 155)",
+     "q-bfd37238"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/daily-task-manager.md links.github .../blob/v0.60.474.0/skills/daily-task-manager/SKILL.md matches issue path; named 2★, genericSkillRef project-management, suiteRef garrytan/gbrain; admitted 90c1610f / PR #2273; VERIFIED_DISPOSITION.csv 1945 eligible.",
+   "holds": [
+    "C3 family hold; Steward writes OFF"
+   ],
+   "evidenceStatus": "Stage-1 github-stars-own",
+   "confidence": "high",
+   "notes": "Exact repo+path match.",
+   "relatedPRs": [
+    "#2273"
+   ],
+   "shard": "gbrain-a",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Verified: named 2★ garrytan/daily-task-manager, path match, genericSkillRef project-management, not in support. L4 row approve. Same shared caveat; the held route stands.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1946,
+   "title": "[intake] garrytan/daily-task-prep",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/daily-task-prep/SKILL.md",
+   "sourceRevision": "issue: blob/main; registry pin v0.60.474.0",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/daily-task-prep"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/daily-task-prep.md"
+    ],
+    "suiteRef": "garrytan/gbrain",
+    "landingCommitOrPR": "90c1610f / PR #2273 (Refs #2189)"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4 row approve (line 156)",
+     "q-bfd37238"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/daily-task-prep.md links.github .../blob/v0.60.474.0/skills/daily-task-prep/SKILL.md matches issue path; named 2★, genericSkillRef workspace-automation, suiteRef garrytan/gbrain; admitted 90c1610f / PR #2273; VERIFIED_DISPOSITION.csv 1946 eligible.",
+   "holds": [
+    "C3 family hold; Steward writes OFF"
+   ],
+   "evidenceStatus": "Stage-1 github-stars-own",
+   "confidence": "high",
+   "notes": "Exact repo+path match.",
+   "relatedPRs": [
+    "#2273"
+   ],
+   "shard": "gbrain-a",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Verified: named 2★ garrytan/daily-task-prep, path match, genericSkillRef workspace-automation, not in support. L4 row approve. Same shared caveat; the held route stands.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1947,
+   "title": "[intake] garrytan/data-loss-gate",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/data-loss-gate/SKILL.md",
+   "sourceRevision": "issue: blob/main; registry pin v0.60.474.0",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/data-loss-gate"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/data-loss-gate.md"
+    ],
+    "suiteRef": "garrytan/gbrain",
+    "landingCommitOrPR": "90c1610f / PR #2273 (Refs #2189)"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4 row approve (line 157)",
+     "q-bfd37238"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/data-loss-gate.md links.github .../blob/v0.60.474.0/skills/data-loss-gate/SKILL.md matches issue path; named 2★, genericSkillRef guardrails, suiteRef garrytan/gbrain; admitted 90c1610f / PR #2273; VERIFIED_DISPOSITION.csv 1947 eligible.",
+   "holds": [
+    "C3 family hold; Steward writes OFF"
+   ],
+   "evidenceStatus": "Stage-1 github-stars-own",
+   "confidence": "high",
+   "notes": "Exact repo+path match.",
+   "relatedPRs": [
+    "#2273"
+   ],
+   "shard": "gbrain-a",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Verified: named 2★ garrytan/data-loss-gate, path match, genericSkillRef guardrails, not in support. L4 row approve. Same shared caveat; the held route stands.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1949,
+   "title": "[intake] garrytan/db-repair",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/db-repair/SKILL.md",
+   "sourceRevision": "issue: blob/main; registry pin v0.60.474.0",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/db-repair"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/db-repair.md"
+    ],
+    "suiteRef": "garrytan/gbrain",
+    "landingCommitOrPR": "90c1610f / PR #2273 (Refs #2189); later calibrated to 3★ by 7722d89f / PR #2412, restamp 1dcc7981 / PR #2429"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4 row approve (line 158)",
+     "q-bfd37238"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/db-repair.md links.github .../blob/v0.60.474.0/skills/db-repair/SKILL.md matches issue path; named 3★ (PLAN.md: db-repair and postgres-adopt are the two 3★), genericSkillRef postgres-best-practices, suiteRef garrytan/gbrain; admitted 90c1610f / PR #2273; VERIFIED_DISPOSITION.csv 1949 eligible.",
+   "holds": [
+    "C3 family hold; Steward writes OFF"
+   ],
+   "evidenceStatus": "Stage-1 github-stars-own plus later calibration (PR #2412); no trust/rank change from this closure",
+   "confidence": "high",
+   "notes": "Exact repo+path match. Rank differs from siblings (3★) due to a post-admission steward calibration; closure does not alter it.",
+   "relatedPRs": [
+    "#2273",
+    "#2412",
+    "#2429"
+   ],
+   "shard": "gbrain-a",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Verified: named garrytan/db-repair, path match, genericSkillRef postgres-best-practices. The registry level is 3★. PR #2412 'fix(steward): calibrate trust level of db-repair.md' is merged, so the post-admission calibration is confirmed. Closure must not alter the level. The L4 row is approve. Same shared caveat; the held route stands.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1951,
+   "title": "[intake] garrytan/eiirp",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/eiirp/SKILL.md",
+   "sourceRevision": "issue: blob/main; registry pin v0.60.474.0",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/eiirp"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/eiirp.md"
+    ],
+    "suiteRef": "garrytan/gbrain",
+    "landingCommitOrPR": "90c1610f / PR #2273 (Refs #2189)"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4 row approve (line 159)",
+     "q-bfd37238"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/eiirp.md links.github .../blob/v0.60.474.0/skills/eiirp/SKILL.md matches issue path; named 2★, genericSkillRef knowledge-management, suiteRef garrytan/gbrain; admitted 90c1610f / PR #2273; VERIFIED_DISPOSITION.csv 1951 eligible.",
+   "holds": [
+    "C3 family hold; Steward writes OFF"
+   ],
+   "evidenceStatus": "Stage-1 github-stars-own",
+   "confidence": "high",
+   "notes": "Exact repo+path match.",
+   "relatedPRs": [
+    "#2273"
+   ],
+   "shard": "gbrain-a",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Verified: named 2★ garrytan/eiirp, path match, genericSkillRef knowledge-management, not in support. L4 row approve. Same shared caveat; the held route stands.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1952,
+   "title": "[intake] garrytan/enrich",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/enrich/SKILL.md",
+   "sourceRevision": "issue: blob/main; registry pin v0.60.474.0",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/enrich"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/enrich.md"
+    ],
+    "suiteRef": "garrytan/gbrain",
+    "landingCommitOrPR": "90c1610f / PR #2273 (Refs #2189)"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4 row 'new' (line 160): new basic generic knowledge-enrichment",
+     "q-bfd37238"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/enrich.md links.github .../blob/v0.60.474.0/skills/enrich/SKILL.md matches issue path; named 2★, genericSkillRef knowledge-enrichment (new basic generic created by PR #2273), suiteRef garrytan/gbrain; admitted 90c1610f / PR #2273; VERIFIED_DISPOSITION.csv 1952 eligible.",
+   "holds": [
+    "C3 family hold; Steward writes OFF"
+   ],
+   "evidenceStatus": "Stage-1 github-stars-own",
+   "confidence": "high",
+   "notes": "Exact repo+path match.",
+   "relatedPRs": [
+    "#2273"
+   ],
+   "shard": "gbrain-a",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Verified: named 2★ garrytan/enrich, path match, genericSkillRef knowledge-enrichment. The L4 row is 'new' (a new basic generic). Registry shows the generic in place. Same shared caveat; the held route stands.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1954,
+   "title": "[intake] garrytan/frontmatter-guard",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/frontmatter-guard/SKILL.md",
+   "sourceRevision": "issue: blob/main; registry pin v0.60.474.0",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/frontmatter-guard"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/frontmatter-guard.md"
+    ],
+    "suiteRef": "garrytan/gbrain",
+    "landingCommitOrPR": "90c1610f / PR #2273 (Refs #2189)"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4 row 'new' (line 161): fuse frontend with knowledge management",
+     "q-bfd37238"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/frontmatter-guard.md links.github .../blob/v0.60.474.0/skills/frontmatter-guard/SKILL.md matches issue path; named 2★, genericSkillRef knowledge-aware-frontend (new fusion generic created by PR #2273), suiteRef garrytan/gbrain; admitted 90c1610f / PR #2273; VERIFIED_DISPOSITION.csv 1954 eligible.",
+   "holds": [
+    "C3 family hold; Steward writes OFF"
+   ],
+   "evidenceStatus": "Stage-1 github-stars-own",
+   "confidence": "high",
+   "notes": "Exact repo+path match.",
+   "relatedPRs": [
+    "#2273"
+   ],
+   "shard": "gbrain-a",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Verified: named 2★ garrytan/frontmatter-guard, path match, genericSkillRef knowledge-aware-frontend. The L4 row is 'new' (fuse a frontend skill with knowledge management). The suiteRef line matched my grep. Same shared caveat; the held route stands.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1957,
+   "title": "[intake] garrytan/gbrain-upgrade",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/gbrain-upgrade/SKILL.md",
+   "sourceRevision": "issue names blob/main; registry pins v0.60.474.0 (named, 2026-11-02) and support component pins d458d8dc2cb7384476bacad5379bf48c3f44e0a1 (sha256 c68187b2...d34); gbrain HEAD bb91d56d still has skills/gbrain-upgrade",
+   "registryMatch": {
+    "status": "support-component",
+    "namedIds": [],
+    "genericIds": [
+     "framework-upgrade (former genericSkillRef; support pieces carry none)"
+    ],
+    "recordPaths": [
+     "registry/support/components.json (id gbrain-upgrade, supports garrytan/gbrain)",
+     "registry/support/migrations/garrytan/gbrain-upgrade.json (formerNamedId garrytan/gbrain-upgrade)",
+     "registry/named/garrytan/gbrain.md (support piece attached note, around L69)"
+    ],
+    "suiteRef": "garrytan/gbrain",
+    "landingCommitOrPR": "Named admission: PR #2273 (merge 0aaddc214cf1, 2026-11-02, base dev/yggdrasil-iv; adds registry/named/garrytan/gbrain-upgrade.md; 2★ TM 49.9 C). Support migration: commit da2704b8 (2026-12-02, 'curation(meta): migrate the remaining 6 support skills (HOLD-047, 9 of 9)'), PR #2614; also PRs #2609 (CLI support verbs), #2579, #2631."
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + 2026-12-02 support candidates: founder/handovers/2026-11-november-closeout/founder-choices-2026-12-02-support-candidates.json",
+     "founder/handovers/2026-11-november-closeout/CAMPAIGN.md L1058-1060 (Q 'Keep rule, review #1957': A1 unchanged, #1957 stays Class B, close through issue-hygiene playbook with a support-piece note)",
+     "founder/steward/decisions/issue-question-q-bfd37238.json (C3 amended)",
+     "October L4 triage: intake-triage.json 'ready-for-L4' -> proposedGeneric framework-upgrade, executed in #2273"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "Original A1 proof is STALE: founder/reports/upstream-backlog-2026-11/CLOSURE_PREPARATION.json (L303-312) cites registry/named/garrytan/gbrain-upgrade.md (sha 68c3af46...), which no longer exists (verified: no named file). Current proof is the unranked support piece: registry/support/components.json entry gbrain-upgrade (source repo garrytan/gbrain, path skills/gbrain-upgrade, commit d458d8dc, supports garrytan/gbrain, formerNamedId garrytan/gbrain-upgrade) and registry/support/migrations/garrytan/gbrain-upgrade.json (retiredAt 2026-12-02T03:19:52Z, retiredAtCommit b86da4b5, lastRank 2★, lastTM 49.9 C, reason 'Founder ruling 2026-12-01 HOLD-047 option A ... + 2026-12-02 support candidates'). Source path identical to the issue's evidence path. Never resurrect as ranked. Closing comment must say 'curated as an unranked support piece of garrytan/gbrain', not 'named skill added'.",
+   "confidence": "high",
+   "evidenceStatus": "Source path and support/migration records verified in the checkout; upstream skills/gbrain-upgrade/SKILL.md confirmed present at gbrain HEAD with unchanged description. Prior A1 receipt targets a deleted path (must be regenerated for the support-piece route).",
+   "holds": [
+    "issueHygiene.writesEnabled=false (POLICY.yaml L901); #1957 is Class B because A1 does not read registry/support",
+    "C3 GBrain family: no skip-child-gate, no rank/trust change",
+    "Pilot-b record (steward-issue-hygiene-pilot-b-2026-11-23) authorizes only #1926/#1929/#1930, not #1957"
+   ],
+   "proposedSkillIds": [],
+   "relatedPRs": [
+    "#2273",
+    "#2609",
+    "#2614",
+    "#2631",
+    "#2633 (Steward A1 answer and #1957 route)",
+    "#2634"
+   ],
+   "notes": "Per founder 2026-12-02 answer, rule A1 unchanged; closure is a Steward issue-hygiene playbook close or founder human-review close once writes are released. Do not hand-close from the one-shot census (GBrain family held; ruling 5). founder/MEMORY.md L26/L84/L112 records it as an open founder action. Registry-wise reconciled; no registry write needed. GBrain registry version v0.60.531.0 (October cutoff); gbrain upstream HEAD is later (version sync is umbrella #1835/#2276 scope, not this issue).",
+   "shard": "special-identity",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Holds. registry/named/garrytan/gbrain-upgrade.md no longer exists. The support component gbrain-upgrade (supports garrytan/gbrain, path skills/gbrain-upgrade, formerNamedId set) is present, and POLICY.yaml has issueHygiene.writesEnabled=false. The route must therefore be steward-closure-held, with a comment saying 'curated as an unranked support piece' and never 'named skill added'. The old A1 receipt targets a deleted path and must be regenerated. Not independently re-verified: the migration record fields (retiredAt, commit b86da4b5) and commit da2704b8. Commit 002a53c4 for PR #2614 is on main.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1958,
+   "title": "[intake] garrytan/google-loops",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/google-loops/SKILL.md",
+   "sourceRevision": "issue: blob/main; registry pin v0.60.474.0",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/google-loops"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/google-loops.md"
+    ],
+    "suiteRef": "garrytan/gbrain",
+    "landingCommitOrPR": "90c1610f / PR #2273 (Refs #2189)"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4 row 'new' (line 164): new basic generic google-workspace-automation",
+     "q-bfd37238"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/google-loops.md links.github .../blob/v0.60.474.0/skills/google-loops/SKILL.md matches issue path; named 2★, genericSkillRef google-workspace-automation (new basic generic created by PR #2273), suiteRef garrytan/gbrain; admitted 90c1610f / PR #2273; VERIFIED_DISPOSITION.csv 1958 eligible.",
+   "holds": [
+    "C3 family hold; Steward writes OFF"
+   ],
+   "evidenceStatus": "Stage-1 github-stars-own",
+   "confidence": "high",
+   "notes": "Exact repo+path match.",
+   "relatedPRs": [
+    "#2273"
+   ],
+   "shard": "gbrain-a",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Verified: named 2★ garrytan/google-loops, path match, genericSkillRef google-workspace-automation. The L4 row is 'new'. Same shared caveat; the held route stands.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1959,
+   "title": "[intake] garrytan/idea-ingest",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/idea-ingest/SKILL.md",
+   "sourceRevision": "issue: blob/main; registry pin v0.60.474.0",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/idea-ingest"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/idea-ingest.md"
+    ],
+    "suiteRef": "garrytan/gbrain",
+    "landingCommitOrPR": "90c1610f / PR #2273 (Refs #2189)"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4 row approve (line 165)",
+     "q-bfd37238"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/idea-ingest.md links.github .../blob/v0.60.474.0/skills/idea-ingest/SKILL.md matches issue path; named 2★, genericSkillRef knowledge-harvest, suiteRef garrytan/gbrain; admitted 90c1610f / PR #2273; VERIFIED_DISPOSITION.csv 1959 eligible.",
+   "holds": [
+    "C3 family hold; Steward writes OFF"
+   ],
+   "evidenceStatus": "Stage-1 github-stars-own",
+   "confidence": "high",
+   "notes": "Exact repo+path match.",
+   "relatedPRs": [
+    "#2273"
+   ],
+   "shard": "gbrain-a",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Verified: named 2★ garrytan/idea-ingest, path match, genericSkillRef knowledge-harvest, not in support. L4 row approve. Same shared caveat; the held route stands.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1961,
+   "title": "[intake] garrytan/ingest",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/ingest/SKILL.md",
+   "sourceRevision": "issue names main; registry links v0.60.474.0",
+   "proposedSkillIds": [
+    "garrytan/ingest"
+   ],
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/ingest"
+    ],
+    "genericIds": [
+     "route-intent"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/ingest.md"
+    ],
+    "landingCommitOrPR": "PR #2273 (merge 0aaddc21), L4 execution; file first visible in grafted b205814e",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "founder/reports/yggdrasil-iv-october-2026/CAMPAIGN.md L4 table: garrytan/ingest approve",
+     "INTAKE-L4-PACKET.md row #1961"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/ingest.md: links.github gbrain/blob/v0.60.474.0/skills/ingest/SKILL.md (same source path), 2★, TM 49.9/C, suiteRef garrytan/gbrain, not support/frozen. Admitted by PR #2273 (timeline add 2026-11-02T21:54:42Z by mbtiongson1). Authority: founder/steward/decisions/issue-question-q-bfd37238.json (Ruling 2 amendment, baseline child in PLAN.md row #1961); VERIFIED_DISPOSITION.csv: eligible with proof, proof-only.",
+   "evidenceStatus": "github-stars-own at v0.60.474.0 (31,276 stars); suite sibling TM cap; no trust change",
+   "holds": [
+    "GBrain C3 family hold (closure only via Steward; writesEnabled=false)",
+    "version sync pending (umbrella now v0.60.489.0)"
+   ],
+   "confidence": "high",
+   "notes": "Exact source-path match; no other record shares the path. Historical L4 was a recorded founder choice executed by PR #2273, not just a workflow receipt. Not a support piece. Closure not executable now.",
+   "shard": "gbrain-b",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Registry record, source path (skills/ingest/SKILL.md) and issue URL all match. PR #2273 is merged (merge 0aaddc21, now an ancestor of main per compare API). The local clone is grafted, so the SHA is not visible in git log. Closure route steward-closure-held is correct (writesEnabled=false).",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1964,
+   "title": "[intake] garrytan/media-ingest",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/media-ingest/SKILL.md",
+   "sourceRevision": "issue names main; registry links v0.60.474.0",
+   "proposedSkillIds": [
+    "garrytan/media-ingest"
+   ],
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/media-ingest"
+    ],
+    "genericIds": [
+     "knowledge-harvest"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/media-ingest.md"
+    ],
+    "landingCommitOrPR": "PR #2273 (merge 0aaddc21)",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4: garrytan/media-ingest approve (note: fusion of generative media)",
+     "INTAKE-L4-PACKET.md row #1964"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/media-ingest.md: source gbrain/blob/v0.60.474.0/skills/media-ingest/SKILL.md, 2★, TM 49.9/C, suiteRef garrytan/gbrain. Added PR #2273 (2026-11-02T21:54:44Z). Decision record q-bfd37238 Ruling 2; PLAN.md row #1964; VERIFIED_DISPOSITION.csv eligible/proof-only.",
+   "evidenceStatus": "github-stars-own at tag; capped",
+   "holds": [
+    "GBrain C3 family hold (Steward closure, writes off)",
+    "version sync pending"
+   ],
+   "confidence": "high",
+   "notes": "Founder note suggested fusion of generative media; landed as named under generic knowledge-harvest (registry outcome, not re-litigated). Exact path match.",
+   "shard": "gbrain-b",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Source path matches issue and registry. L4 table has 'approve' with a fusion note, but the record landed as a named skill. That is a registry outcome and does not block A1 closure.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1968,
+   "title": "[intake] garrytan/perplexity-research",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/perplexity-research/SKILL.md",
+   "sourceRevision": "issue main; registry v0.60.474.0",
+   "proposedSkillIds": [
+    "garrytan/perplexity-research"
+   ],
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/perplexity-research"
+    ],
+    "genericIds": [
+     "research"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/perplexity-research.md"
+    ],
+    "landingCommitOrPR": "PR #2273 (merge 0aaddc21)",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4: approve"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/perplexity-research.md, source path matches, 2★ TM 49.9/C, added PR #2273 (2026-11-02T21:54:46Z); q-bfd37238 Ruling 2; PLAN.md row #1968; VERIFIED_DISPOSITION.csv.",
+   "evidenceStatus": "github-stars-own at tag; capped",
+   "holds": [
+    "GBrain C3 family hold",
+    "version sync pending"
+   ],
+   "confidence": "high",
+   "notes": "Exact match.",
+   "shard": "gbrain-b",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "None. Source path matches and the add timestamp is in the 2026-11-02 PR #2273 batch.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1969,
+   "title": "[intake] garrytan/postgres-adopt",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/postgres-adopt/SKILL.md",
+   "sourceRevision": "issue main; registry v0.60.474.0",
+   "proposedSkillIds": [
+    "garrytan/postgres-adopt"
+   ],
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/postgres-adopt"
+    ],
+    "genericIds": [
+     "postgres-best-practices"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/postgres-adopt.md"
+    ],
+    "landingCommitOrPR": "PR #2273 (merge 0aaddc21)",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4: approve",
+     "INTAKE-L4-PACKET.md row #1969"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/postgres-adopt.md, source path matches, 3★ TM 54.9/B (only 3★ in shard), added PR #2273 (2026-11-02T21:54:47Z); q-bfd37238 Ruling 2; PLAN.md row #1969 (3★); VERIFIED_DISPOSITION.csv.",
+   "evidenceStatus": "github-stars-own at tag; no rank change proposed",
+   "holds": [
+    "GBrain C3 family hold",
+    "version sync pending",
+    "no trust/rank change"
+   ],
+   "confidence": "high",
+   "notes": "Exact match; 3★ is an existing registry outcome, untouched.",
+   "shard": "gbrain-b",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "None. The 3★ level is the existing registry state, with no rank change. Closure route is held.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1970,
+   "title": "[intake] garrytan/publish",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/publish/SKILL.md",
+   "sourceRevision": "issue main; registry v0.60.474.0",
+   "proposedSkillIds": [
+    "garrytan/publish"
+   ],
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/publish"
+    ],
+    "genericIds": [
+     "brain-publishing"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/publish.md"
+    ],
+    "landingCommitOrPR": "PR #2273 (merge 0aaddc21)",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4: garrytan/publish new (distinct from usual publish node)",
+     "PR #2273 created brain-publishing generic"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/publish.md, source path matches, 2★ TM 49.9/C, added PR #2273 (2026-11-02T21:54:49Z) under new generic brain-publishing per founder choice 'new'; q-bfd37238 Ruling 2; PLAN.md row #1970.",
+   "evidenceStatus": "github-stars-own at tag; capped",
+   "holds": [
+    "GBrain C3 family hold",
+    "version sync pending"
+   ],
+   "confidence": "high",
+   "notes": "Founder choice 'new' realized as new generic brain-publishing (prereq of gbrain).",
+   "shard": "gbrain-b",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "None. Source path matches, no source collision. The founder choice 'new' was realized via the brain-publishing generic.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1971,
+   "title": "[intake] garrytan/query",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/query/SKILL.md",
+   "sourceRevision": "issue main; registry v0.60.474.0",
+   "proposedSkillIds": [
+    "garrytan/query"
+   ],
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/query"
+    ],
+    "genericIds": [
+     "knowledge-query"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/query.md"
+    ],
+    "landingCommitOrPR": "PR #2273 (merge 0aaddc21)",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4: garrytan/query new (query/lookup prereq to brain)"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/query.md, source path matches, 2★ TM 49.9/C, added PR #2273 (2026-11-02T21:54:50Z) under new generic knowledge-query; q-bfd37238 Ruling 2; PLAN.md row #1971.",
+   "evidenceStatus": "github-stars-own at tag; capped",
+   "holds": [
+    "GBrain C3 family hold",
+    "version sync pending"
+   ],
+   "confidence": "high",
+   "notes": "Exact match; new generic realized.",
+   "shard": "gbrain-b",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "None. Source path matches. The founder choice 'new' was realized via the knowledge-query generic.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1973,
+   "title": "[intake] garrytan/repo-architecture",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/repo-architecture/SKILL.md",
+   "sourceRevision": "issue main; registry v0.60.474.0",
+   "proposedSkillIds": [
+    "garrytan/repo-architecture"
+   ],
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/repo-architecture"
+    ],
+    "genericIds": [
+     "knowledge-management"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/repo-architecture.md"
+    ],
+    "landingCommitOrPR": "PR #2273 (merge 0aaddc21)",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4: other (maybe an architecture skill), remapped to closest existing generic in PR #2273"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/repo-architecture.md, source path matches, 2★ TM 49.9/C, added PR #2273 (2026-11-02T21:54:51Z) under generic knowledge-management; q-bfd37238 Ruling 2; PLAN.md row #1973.",
+   "evidenceStatus": "github-stars-own at tag; capped",
+   "holds": [
+    "GBrain C3 family hold",
+    "version sync pending"
+   ],
+   "confidence": "medium",
+   "notes": "Founder choice 'other' was remapped by agent to knowledge-management (PR #2273 says 5 'other' remapped to closest existing generic), not the 'architecture skill' hint. Registry admission exact; generic mapping may merit founder awareness but does not block A1 closure.",
+   "shard": "gbrain-b",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Founder choice was 'other' (maybe an architecture skill). The registry maps it to knowledge-management. Source and A1 match hold, so the closure claim stands. The mapping nuance is correctly flagged as medium confidence. Do not present it as a founder-confirmed topology.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1974,
+   "title": "[intake] garrytan/reports",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/reports/SKILL.md",
+   "sourceRevision": "issue main; registry v0.60.474.0",
+   "proposedSkillIds": [
+    "garrytan/reports"
+   ],
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/reports"
+    ],
+    "genericIds": [
+     "write-report"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/reports.md"
+    ],
+    "landingCommitOrPR": "PR #2273 (merge 0aaddc21)",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4: approve"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/reports.md, source path matches, 2★ TM 49.9/C, added PR #2273 (2026-11-02T21:54:53Z); q-bfd37238 Ruling 2; PLAN.md row #1974.",
+   "evidenceStatus": "github-stars-own at tag; capped",
+   "holds": [
+    "GBrain C3 family hold",
+    "version sync pending"
+   ],
+   "confidence": "high",
+   "notes": "Exact match.",
+   "shard": "gbrain-b",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "None.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1976,
+   "title": "[intake] garrytan/resolve-before-asking",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/resolve-before-asking/SKILL.md",
+   "sourceRevision": "issue main; registry v0.60.474.0",
+   "proposedSkillIds": [
+    "garrytan/resolve-before-asking"
+   ],
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/resolve-before-asking"
+    ],
+    "genericIds": [
+     "guardrails"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/resolve-before-asking.md"
+    ],
+    "landingCommitOrPR": "PR #2273 (merge 0aaddc21)",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4: approve"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/resolve-before-asking.md, source path matches, 2★ TM 49.9/C, added PR #2273 (2026-11-02T21:54:54Z); q-bfd37238 Ruling 2; PLAN.md row #1976.",
+   "evidenceStatus": "github-stars-own at tag; capped",
+   "holds": [
+    "GBrain C3 family hold",
+    "version sync pending"
+   ],
+   "confidence": "high",
+   "notes": "Exact match.",
+   "shard": "gbrain-b",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "None.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1977,
+   "title": "[intake] garrytan/schema-author",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/schema-author/SKILL.md",
+   "sourceRevision": "issue main; registry v0.60.474.0",
+   "proposedSkillIds": [
+    "garrytan/schema-author"
+   ],
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/schema-author"
+    ],
+    "genericIds": [
+     "schema-design"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/schema-author.md"
+    ],
+    "landingCommitOrPR": "PR #2273 (merge 0aaddc21)",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4: approve"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/schema-author.md, source path matches, 2★ TM 49.9/C, added PR #2273 (2026-11-02T21:54:55Z); q-bfd37238 Ruling 2; PLAN.md row #1977.",
+   "evidenceStatus": "github-stars-own at tag; capped",
+   "holds": [
+    "GBrain C3 family hold",
+    "version sync pending"
+   ],
+   "confidence": "high",
+   "notes": "Exact match.",
+   "shard": "gbrain-b",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "None.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1978,
+   "title": "[intake] garrytan/schema-unify",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/schema-unify/SKILL.md",
+   "sourceRevision": "issue main; registry v0.60.474.0",
+   "proposedSkillIds": [
+    "garrytan/schema-unify"
+   ],
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/schema-unify"
+    ],
+    "genericIds": [
+     "schema-design"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/schema-unify.md"
+    ],
+    "landingCommitOrPR": "PR #2273 (merge 0aaddc21)",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4: approve"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/schema-unify.md, source path matches, 2★ TM 49.9/C, added PR #2273 (2026-11-02T21:54:56Z); q-bfd37238 Ruling 2; PLAN.md row #1978.",
+   "evidenceStatus": "github-stars-own at tag; capped",
+   "holds": [
+    "GBrain C3 family hold",
+    "version sync pending"
+   ],
+   "confidence": "high",
+   "notes": "Exact match; shares generic schema-design with schema-author (not a collision).",
+   "shard": "gbrain-b",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "None.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1982,
+   "title": "[intake] garrytan/skill-creator",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/skill-creator/SKILL.md",
+   "sourceRevision": "issue main; registry v0.60.474.0",
+   "proposedSkillIds": [
+    "garrytan/skill-creator"
+   ],
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/skill-creator"
+    ],
+    "genericIds": [
+     "skill-authoring"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/skill-creator.md"
+    ],
+    "landingCommitOrPR": "PR #2273 (merge 0aaddc21)",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4: approve"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/skill-creator.md, links.github gbrain/blob/v0.60.474.0/skills/skill-creator/SKILL.md, 2★ TM 49.9/C, added PR #2273 (2026-11-02T21:54:58Z); q-bfd37238 Ruling 2; PLAN.md row #1982.",
+   "evidenceStatus": "github-stars-own at tag; capped",
+   "holds": [
+    "GBrain C3 family hold",
+    "version sync pending"
+   ],
+   "confidence": "high",
+   "notes": "Source is the gbrain path, not anthropic/skill-creator or any other skill-creator; no collision with other contributors' records.",
+   "shard": "gbrain-b",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Registry skill-creator source is gbrain skills/skill-creator. Separately, anthropic/skill-creator exists under a different source repo, so slug-only matching would be wrong. Here the source path was checked and matches.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1984,
+   "title": "[intake] garrytan/skillify",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/skillify/SKILL.md",
+   "sourceRevision": "bb91d56d8c5b7dec6e9a3be810dc672548a4ae97 (gbrain HEAD 2026-12-20); registry record sources garrytan/gstack@d26318f5bbba83c92a01176a7b9deb38d26c21d5 skillify/SKILL.md",
+   "registryMatch": {
+    "status": "collision",
+    "namedIds": [
+     "garrytan/skillify"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/skillify.md",
+     "registry/suites/garrytan/gstack.json"
+    ],
+    "suiteRef": "garrytan/gstack",
+    "landingCommitOrPR": "Record pre-dates the Nov-2026 admissions (createdAt 2026-05-18, gstack batch, issue #230 batch era). Not in PR #2273. Local shallow clone shows only graft commit b205814e (2026-11-09) via --diff-filter=A, which is not a true admission commit."
+   },
+   "l4": {
+    "status": "none",
+    "refs": [
+     "founder/reports/yggdrasil-iv-october-2026/reconciliation/INTAKE-L4-PACKET.md (section 'Not in this packet': #1984 not closed, equivalence unproven, needs a human look)",
+     "founder/reports/yggdrasil-iv-october-2026/reconciliation/ledger.json (listed 'reconciled-already-equivalent' on slug only)",
+     "founder/reports/upstream-backlog-2026-11/PLAN.md L56, L322 (lists #1984 as 'in registry' via suiteRef garrytan/gstack; slug match only)",
+     "founder/reports/upstream-backlog-2026-11/VERIFIED_DISPOSITION.csv row 1984: 'not proved / explicitly held'"
+    ]
+   },
+   "proposedDisposition": "founder-decision",
+   "closureRoute": "none",
+   "closureProof": "NOT closure-eligible. Do NOT close under A1. Identity collision proven: (a) issue evidence/source = garrytan/gbrain skills/skillify/SKILL.md (exists at gbrain HEAD bb91d56d; version 2.0.0; 'The meta skill. Turn any raw feature into a properly-skilled, tested, resolvable unit'; 15-item checklist, eval_contract, NO-REGRESSION LAW; listed in gbrain skills/manifest.json L168 and RESOLVER.md L148; raw URL gstack path 404s under gbrain and vice versa). (b) registry record registry/named/garrytan/skillify.md links.github = garrytan/gstack/blob/main/skillify/SKILL.md (gstack HEAD d26318f5; version 1.0.0; 'Codify the most recent successful /scrape flow into a permanent browser-skill on disk', preamble-tier 2, gstack-skill-load). These are two different upstream skills sharing only the slug 'skillify'. The registry description ('Converts a freeform prompt, repo pattern, or workflow description into a complete, registry-ready named skill ... opens a PR') matches neither source and the title 'Gstack Skillify — Skill Authoring Pipeline' / generic skill-authoring mapping looks like a pre-existing description-vs-source mismatch for the gstack skill. Registry: 2★, suiteRef garrytan/gstack (listed in registry/suites/garrytan/gstack.json L56), evidence repo (gstack path) + github-stars-own.",
+   "confidence": "high",
+   "evidenceStatus": "Both upstream SKILL.md files fetched live and read via raw.githubusercontent.com and a depth-1 git clone (scratchpad only). Collision verified against content, not slug. No gbrain-sourced skillify record exists in registry/named, registry/nodes, suites, or registry/support/components.json.",
+   "holds": [
+    "GBrain C3 (issue-question-q-bfd37238): new/absent/alias-suspect GBrain candidates stay HELD; Ruling 2 lifts only exact-A1 children (same upstream source path), which this is not",
+    "No silent redirect, no relabel, no second implementation registered without founder L4",
+    "Unresolved governance: umbrella #1835 child list claims 'in registry' on slug only",
+    "skip-child-gate forbidden on GBrain"
+   ],
+   "proposedSkillIds": [
+    "garrytan/skillify (existing, gstack source) -- unchanged"
+   ],
+   "relatedPRs": [
+    "#2273 (October L4 execution; did not touch skillify)",
+    "#230 (gstack batch)",
+    "#2199 (October intake triage; flagged #1984)"
+   ],
+   "sourcePath_note": "n/a",
+   "notes": "Founder-decision record to prepare. Options for the card (no pre-selection): (A) keep registry garrytan/skillify as the gstack skill; treat gbrain skills/skillify as a NEW distinct candidate (needs a distinct non-colliding ID, e.g. a gbrain-prefixed name chosen by founder, plus L4 topology: likely generic skill-authoring/ skill-quality sibling, and it stays held under C3 until the founder lifts new-candidate hold); close #1984 only after that decision, as 'declined/held-new-candidate' or after intake; (B) reject/decline the gbrain skillify (e.g. covered by gbrain breadth audit #2276) and close #1984 with a rationale comment that it was never registered, leaving gstack skillify as the sole skillify; (C) keep #1984 open under hold pending breadth audit #2276. Also disclose to founder: registry description for garrytan/skillify does not match the gstack SKILL.md description and may need a separate evidence-backed relink/description repair (do not hand-edit; use gaia dev update-named). Also note the gbrain->gstack watcher routing: umbrella #1835 emitted this child because gbrain ships skills/skillify. Version note: gstack records are synced under #2226, not this issue. Local repo clone is shallow (grafted at 2026-11-05), so true admission commits for older records cannot be resolved with git log here.",
+   "shard": "special-identity",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Holds. Registry record links.github is garrytan/gstack/blob/main/skillify/SKILL.md, while the issue's source is garrytan/gbrain skills/skillify, so this is a slug-only match and not an A1 match. Not closure-eligible. The gbrain upstream content was not re-fetched, only the registry side was checked here. Minor caveat: the landing commit cannot be resolved because the clone is shallow.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1986,
+   "title": "[intake] garrytan/skillpack-harvest",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/skillpack-harvest/SKILL.md",
+   "sourceRevision": "issue main; registry v0.60.474.0",
+   "proposedSkillIds": [
+    "garrytan/skillpack-harvest"
+   ],
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/skillpack-harvest"
+    ],
+    "genericIds": [
+     "skill-authoring"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/skillpack-harvest.md"
+    ],
+    "landingCommitOrPR": "PR #2273 (merge 0aaddc21)",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4: approve"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/skillpack-harvest.md, source path matches, 2★ TM 49.9/C, added PR #2273 (2026-11-02T21:54:59Z); q-bfd37238 Ruling 2; PLAN.md row #1986.",
+   "evidenceStatus": "github-stars-own at tag; capped",
+   "holds": [
+    "GBrain C3 family hold",
+    "version sync pending"
+   ],
+   "confidence": "high",
+   "notes": "Exact match.",
+   "shard": "gbrain-b",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "None.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1987,
+   "title": "[intake] garrytan/smoke-test",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/smoke-test/SKILL.md",
+   "sourceRevision": "issue main; registry v0.60.474.0",
+   "proposedSkillIds": [
+    "garrytan/smoke-test"
+   ],
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/smoke-test"
+    ],
+    "genericIds": [
+     "automated-testing"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/smoke-test.md"
+    ],
+    "landingCommitOrPR": "PR #2273 (merge 0aaddc21)",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4: approve"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/smoke-test.md, source path matches, 2★ TM 49.9/C, added PR #2273 (2026-11-02T21:55:00Z); q-bfd37238 Ruling 2; PLAN.md row #1987.",
+   "evidenceStatus": "github-stars-own at tag; capped",
+   "holds": [
+    "GBrain C3 family hold",
+    "version sync pending"
+   ],
+   "confidence": "high",
+   "notes": "Exact match.",
+   "shard": "gbrain-b",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "None.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1988,
+   "title": "[intake] garrytan/soul-audit",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/soul-audit/SKILL.md",
+   "sourceRevision": "issue main; registry v0.60.474.0",
+   "proposedSkillIds": [
+    "garrytan/soul-audit"
+   ],
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/soul-audit"
+    ],
+    "genericIds": [
+     "interview-me"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/soul-audit.md"
+    ],
+    "landingCommitOrPR": "PR #2273 (merge 0aaddc21)",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4: approve",
+     "PR #2273 renamed generic grill-me to interview-me"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/soul-audit.md, source path matches, 2★ TM 49.9/C, added PR #2273 (2026-11-02T21:55:02Z) under generic interview-me; q-bfd37238 Ruling 2; PLAN.md row #1988.",
+   "evidenceStatus": "github-stars-own at tag; capped",
+   "holds": [
+    "GBrain C3 family hold",
+    "version sync pending"
+   ],
+   "confidence": "high",
+   "notes": "Exact match; generic is the renamed interview-me (shared with mattpocock/grill-me and addy-osmani/interview-me), no source collision.",
+   "shard": "gbrain-b",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "None.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1990,
+   "title": "[intake] garrytan/testing",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/testing/SKILL.md",
+   "sourceRevision": "issue main; registry v0.60.474.0",
+   "proposedSkillIds": [
+    "garrytan/testing"
+   ],
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/testing"
+    ],
+    "genericIds": [
+     "automated-testing"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/testing.md"
+    ],
+    "landingCommitOrPR": "PR #2273 (merge 0aaddc21)",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4: approve"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/testing.md, source path matches, 2★ TM 49.9/C, added PR #2273 (2026-11-02T21:55:03Z); q-bfd37238 Ruling 2; PLAN.md row #1990.",
+   "evidenceStatus": "github-stars-own at tag; capped",
+   "holds": [
+    "GBrain C3 family hold",
+    "version sync pending"
+   ],
+   "confidence": "high",
+   "notes": "Exact match.",
+   "shard": "gbrain-b",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "None.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1992,
+   "title": "[intake] garrytan/voice-note-ingest",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/voice-note-ingest/SKILL.md",
+   "sourceRevision": "issue main; registry v0.60.474.0",
+   "proposedSkillIds": [
+    "garrytan/voice-note-ingest"
+   ],
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/voice-note-ingest"
+    ],
+    "genericIds": [
+     "voice-knowledge-ingestion"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/voice-note-ingest.md"
+    ],
+    "landingCommitOrPR": "PR #2273 (merge 0aaddc21)",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4: garrytan/voice-note-ingest new (fusion of voice-agent and something)",
+     "PR #2273 created fusion voice-knowledge-ingestion"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/voice-note-ingest.md, source path matches, 2★ TM 49.9/C, added PR #2273 (2026-11-02T21:55:04Z) under new fusion generic voice-knowledge-ingestion; q-bfd37238 Ruling 2; PLAN.md row #1992.",
+   "evidenceStatus": "github-stars-own at tag; capped",
+   "holds": [
+    "GBrain C3 family hold",
+    "version sync pending"
+   ],
+   "confidence": "high",
+   "notes": "Exact match; founder 'new' realized as new fusion generic.",
+   "shard": "gbrain-b",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "None.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1993,
+   "title": "[intake] garrytan/webhook-transforms",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/webhook-transforms/SKILL.md",
+   "sourceRevision": "issue main; registry v0.60.474.0",
+   "proposedSkillIds": [
+    "garrytan/webhook-transforms"
+   ],
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/webhook-transforms"
+    ],
+    "genericIds": [
+     "workflow-automation"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/webhook-transforms.md"
+    ],
+    "landingCommitOrPR": "PR #2273 (merge 0aaddc21)",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4: other (webhook, fused with brain-related node), remapped to closest existing generic in PR #2273"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/webhook-transforms.md, source path matches, 2★ TM 49.9/C, added PR #2273 (2026-11-02T21:55:06Z) under generic workflow-automation; q-bfd37238 Ruling 2; PLAN.md row #1993.",
+   "evidenceStatus": "github-stars-own at tag; capped",
+   "holds": [
+    "GBrain C3 family hold",
+    "version sync pending"
+   ],
+   "confidence": "medium",
+   "notes": "Founder choice 'other' suggested a webhook+brain fusion; the agent remapped to existing workflow-automation. Registry admission exact; mapping nuance worth noting to founder but not a closure blocker.",
+   "shard": "gbrain-b",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Founder choice was 'other' (webhook fused with a brain node). The registry placed it under workflow-automation. A1 match holds, and the mapping nuance is rightly flagged medium.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1996,
+   "title": "[intake] heygen-com/hyperframes-studio",
+   "kind": "watcher-child",
+   "umbrella": 1823,
+   "sourceRepo": "heygen-com/hyperframes",
+   "sourcePath": "skills/hyperframes-studio/SKILL.md",
+   "sourceRevision": "HEAD 599116e8bfd9e3956de9daff364ff1819b3ebb9d (2026-12-21); file deleted in 688229314 (PR #5651, 2026-10-21)",
+   "registryMatch": {
+    "status": "none",
+    "namedIds": [],
+    "recordPaths": [],
+    "suiteRef": "heygen-com/hyperframes (parent suite named; no hyperframes-studio record)"
+   },
+   "l4": {
+    "status": "historical-rejection-recommendation",
+    "refs": [
+     "founder/reports/yggdrasil-iv-october-2026/reconciliation/intake-triage.json L504-509 (disposition reject)",
+     "INTAKE-L4-PACKET.md L144 ('Reject (1)')",
+     "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-relinks.md HOLD-083 (recommend consolidation note on #1996, no one-to-one rename/intake)",
+     "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md L200-201 (HOLD-083: choice research_case, note 'most likely renamed')",
+     "founder/steward/decisions/steward-campaign-directives-2026-11-23.json (#1996: reconcile only with individual child-level proof; preserve holds)"
+    ]
+   },
+   "proposedDisposition": "founder-decision",
+   "closureRoute": "none",
+   "closureProof": "Not closure-ready. Upstream retirement VERIFIED: git history of heygen-com/hyperframes shows skills/hyperframes-studio/SKILL.md added 2db126d4c (2026-09-18, PR #4125) and deleted in 688229314 ('feat(skills)!: publish seven knowledge skills aligned with Studio and retire the workflow skills (#5651)', 2026-10-21, WaterrrForever; the studio guidance was folded into a frontmatter-free GUIDE.md so installers no longer see it as a skill; published list 21 -> 15). At HEAD there is no skills/hyperframes-studio and no studio skill under skills/hyperframes/ (skills dir: community, figma, hyperframes, hyperframes-cli, hyperframes-registry, media-use, remotion-to-hyperframes, reverse-any-video, slideshow, style-sampling). Registry has no hyperframes-studio record (registry/named/heygen-com has 19 files, none studio). Umbrella #1823 is CLOSED (completed).",
+   "confidence": "high",
+   "evidenceStatus": "Retirement/removal proven from upstream git history (full fetch of depth-unshallowed clone) and current tree. No binding rejection exists: the October 'reject' is a triage recommendation in a packet titled 'no admissions'; #1996 was never labelled upstream:rejected; zero comments; VERIFIED_DISPOSITION.csv row 1996 = 'unknown or requiring founder decision / historical rejection recommendation; no authorized live outcome established'; EPIC2527 closeout states closing needs an explicit founder ruling (holds.json).",
+   "holds": [
+    "HOLD-083 (founder-gated; closing needs explicit founder ruling)",
+    "Closed umbrella #1823: preserve history; child-level proof only (2026-11-23 directive)"
+   ],
+   "proposedSkillIds": [],
+   "relatedPRs": [
+    "#2199",
+    "upstream heygen-com/hyperframes#5651 and #4125"
+   ],
+   "notes": "No binding-rejection exists. Founder-decision card: (A) close #1996 as superseded/consolidated into parent heygen-com/hyperframes with the retirement proof above (or let maintainer apply upstream:rejected per PLAN.md L143); (B) keep open. Recommend A. Side finding for the lead (out of shard scope): the same upstream commit folded hyperframes-core/-animation/-keyframes/-creative/-audio into guides, yet registry/named/heygen-com still has those five named records and they are suiteComponents of heygen-com/hyperframes; PLAN.md notes 'Hyperframes removal findings are not authority to freeze'. Do not act without a separate founder decision.",
+   "shard": "special-identity",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "The founder-decision disposition and no-closure route hold. No hyperframes-studio record exists in registry/named/heygen-com. #1823 is closed, and the 2026-11-23 directive requires child-level proof for #1996. The issue has 0 comments and carries only needs-triage, intake and upstream:child labels. The upstream deletion commit (PR #5651) was not re-verified here; it is plausible but unchecked. Do not treat the October 'reject' triage recommendation as binding.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 1997,
+   "title": "[intake] garrytan/mcp-access",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/mcp-access/SKILL.md",
+   "sourceRevision": "issue main; registry v0.60.474.0",
+   "proposedSkillIds": [
+    "garrytan/mcp-access"
+   ],
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/mcp-access"
+    ],
+    "genericIds": [
+     "mcp-integration"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/mcp-access.md"
+    ],
+    "landingCommitOrPR": "PR #2273 (merge 0aaddc21)",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md L4: approve"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/mcp-access.md, source path matches, 2★ TM 49.9/C, added PR #2273 (2026-11-02T21:54:43Z); q-bfd37238 Ruling 2; PLAN.md row #1997. Note: registry/named/garrytan/remote-mcp.md is a separate skill (Arbor pin), not this source.",
+   "evidenceStatus": "github-stars-own at tag; capped",
+   "holds": [
+    "GBrain C3 family hold",
+    "version sync pending"
+   ],
+   "confidence": "high",
+   "notes": "Exact match; no collision.",
+   "shard": "gbrain-b",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "None. remote-mcp is a different record and not this source.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 2002,
+   "title": "[upstream] addyosmani/agent-skills → 0.6.14",
+   "kind": "umbrella",
+   "umbrella": null,
+   "sourceRepo": "addyosmani/agent-skills",
+   "sourcePath": "suite root (registry id addy-osmani/agent-skills)",
+   "sourceRevision": "issue targets 0.6.14; registry records upstream.version 0.6.15 (syncedAt 2026-11-02T22:17:01Z via PR #2273); upstream latest tag 0.6.20; HEAD 6d9652ef3c1d10676d2bd61284e66c86cd3c6b41 (2026-12-19)",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "addy-osmani/agent-skills"
+    ],
+    "recordPaths": [
+     "registry/named/addy-osmani/agent-skills.md",
+     "registry/suites/addy-osmani/agent-skills.json"
+    ],
+    "suiteRef": "addy-osmani/agent-skills",
+    "landingCommitOrPR": "suite record createdAt 2026-07-03; October-cutoff version sync to 0.6.15 in PR #2273 (merge 0aaddc214cf1)"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "Founder ruling C2 locked 2026-11-05 (#2002 comment; receipt #2283): canonical GitHub identity addyosmani; published addy-osmani/* IDs need separate migration",
+     "founder/steward/decisions/issue-question-q-2568173e.json (amended 2026-11-15 Ruling 3 B: close four children with proof, sync version under existing identifiers)",
+     "founder/reports/upstream-backlog-2026-11/CAMPAIGN.md Founder rulings 2026-11-15 (d3-addy choice b)"
+    ]
+   },
+   "proposedDisposition": "keep-open-held",
+   "closureRoute": "none",
+   "closureProof": "Umbrella stays open. Version sync under EXISTING identifiers is pending: the umbrella payload (0.6.14) is already stale since the registry is at 0.6.15 and upstream is at 0.6.20; no migration, no rename, no skip-child-gate, no silent alias. A fresh human `upstream:approved` on the refreshed umbrella is required for a sync PR (ruling 1 umbrella route). The umbrella can close only after the sync lands and the four children close. Label state: upstream:release, upstream:needs-info, P3.",
+   "confidence": "high",
+   "evidenceStatus": "Registry source paths use canonical addyosmani/agent-skills while IDs remain addy-osmani/* (no identity change needed). Umbrella comments (8) read in full: watcher refresh to 0.6.12/0.6.13/0.6.14, child lists, founder ruling C2.",
+   "holds": [
+    "C2 identity migration deferred (addy-osmani -> addyosmani and any published-ID rename)",
+    "Needs fresh human upstream:approved on a refreshed umbrella before sync; watcher label vocabulary says skip-child-gate must not be used",
+    "Child list in comments is stale: 2008/2013/2014/2015 are the four registered children; 2236-2247 are new candidates not in this shard"
+   ],
+   "proposedSkillIds": [],
+   "relatedPRs": [
+    "#2273",
+    "#2283"
+   ],
+   "notes": "Preserve approved canonical attribution and published identifiers. The umbrella payload lists 17 componentAdds; only four (#2008, #2013, #2014, #2015) are in this shard; others tracked as #2003-2007, #2009-2012, #2016-2019, #2236-2247.",
+   "shard": "special-identity",
+   "labelsAtCensus": [
+    "upstream:release",
+    "upstream:needs-info"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Holds. The umbrella is open, labelled upstream:release and upstream:needs-info, and has 8 comments. The 2026-11-05 founder ruling C2 comment is present, and the registry records upstream.version 0.6.15. Keeping it open is correct: the ruling forbids watcher sync, silent alias and migration. The version sync under existing IDs needs a fresh upstream:approved on a refreshed umbrella. The issue title (0.6.14) is stale.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 2008,
+   "title": "[intake] addy-osmani/debugging-and-error-recovery",
+   "kind": "watcher-child",
+   "umbrella": 2002,
+   "sourceRepo": "addyosmani/agent-skills",
+   "sourcePath": "skills/debugging-and-error-recovery/SKILL.md",
+   "sourceRevision": "issue names blob/main; registry pins tag 0.6.13; upstream HEAD 6d9652ef still has the file (sha256 1d3cf0730acb...)",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "addy-osmani/debugging-and-error-recovery"
+    ],
+    "genericIds": [
+     "systematic-debugging"
+    ],
+    "recordPaths": [
+     "registry/named/addy-osmani/debugging-and-error-recovery.md"
+    ],
+    "suiteRef": "addy-osmani/agent-skills",
+    "landingCommitOrPR": "PR #2273 (merge 0aaddc214cf1, merged 2026-11-02T23:05Z into dev/yggdrasil-iv; 'execute 76 recorded founder L4 topology choices'); timeline add 2026-11-02T21:53:41Z by mbtiongson1; later local graft commit 8ad344a4/ae0598f0 (2026-11-05 only visible, shallow clone)"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "founder/reports/yggdrasil-iv-october-2026/CAMPAIGN.md (76 recorded founder L4 choices; approved)",
+     "PR #2273 body",
+     "founder/steward/decisions/issue-question-q-2568173e.json",
+     "founder/reports/upstream-backlog-2026-11/VERIFIED_DISPOSITION.csv row 2008 'A1 exact candidate and file; eligible for closure with proof'"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "Exact A1 match: registry/named/addy-osmani/debugging-and-error-recovery.md links.github = https://github.com/addyosmani/agent-skills/blob/0.6.13/skills/debugging-and-error-recovery/SKILL.md, same source repo and path as the issue evidence (skills/debugging-and-error-recovery/SKILL.md). Named, 2★, TM 49.9 C, suiteRef addy-osmani/agent-skills, generic systematic-debugging. Admission: PR #2273. Authority: C2 amended 2026-11-15 Ruling 3 B (q-2568173e) closes the four children with proof under existing identifiers; Steward execution blocked while issueHygiene.writesEnabled=false.",
+   "confidence": "high",
+   "evidenceStatus": "Source path verified at upstream HEAD; registry file read; PR #2273 file list confirmed it adds the record (and docs/api/v1 JSON).",
+   "holds": [
+    "Addy C2: no identity migration, no rename",
+    "Steward closure writes OFF (POLICY.yaml issueHygiene.writesEnabled=false)"
+   ],
+   "proposedSkillIds": [
+    "addy-osmani/debugging-and-error-recovery"
+   ],
+   "relatedPRs": [
+    "#2273",
+    "#2283"
+   ],
+   "notes": "Version sync of the record's upstream pin (0.6.13 -> current) is part of the umbrella sync, under existing IDs. Closing comment should cite the registry path and PR #2273, and state that handle migration remains deferred.",
+   "shard": "special-identity",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Holds. registry/named/addy-osmani/debugging-and-error-recovery.md links.github is addyosmani/agent-skills/blob/0.6.13/skills/debugging-and-error-recovery/SKILL.md, the same repo and path as the issue, with suiteRef addy-osmani/agent-skills. PR #2273 is closed, with merge commit 0aaddc214cf1 into dev/yggdrasil-iv. Ruling 3 B authorizes the close. The route must stay steward-closure-held, because writes are off for this held family. The closing comment must keep the identity migration deferred.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 2013,
+   "title": "[intake] addy-osmani/git-workflow-and-versioning",
+   "kind": "watcher-child",
+   "umbrella": 2002,
+   "sourceRepo": "addyosmani/agent-skills",
+   "sourcePath": "skills/git-workflow-and-versioning/SKILL.md",
+   "sourceRevision": "issue names blob/main; registry pins tag 0.6.13; upstream HEAD 6d9652ef still has the file (sha256 eda099c54b9f...)",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "addy-osmani/git-workflow-and-versioning"
+    ],
+    "genericIds": [
+     "git-integration"
+    ],
+    "recordPaths": [
+     "registry/named/addy-osmani/git-workflow-and-versioning.md"
+    ],
+    "suiteRef": "addy-osmani/agent-skills",
+    "landingCommitOrPR": "PR #2273 (merge 0aaddc214cf1, 2026-11-02); timeline add 2026-11-02T21:53:42Z"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "PR #2273 (founder L4 choice executed; October packet had marked it needs-info/'likely NEW_GENERIC, best guess git-integration (low)', INTAKE-L4-PACKET.md Needs info table; founder choice mapped it to git-integration)",
+     "founder/steward/decisions/issue-question-q-2568173e.json",
+     "VERIFIED_DISPOSITION.csv row 2013"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "Exact A1 match: registry/named/addy-osmani/git-workflow-and-versioning.md links.github = https://github.com/addyosmani/agent-skills/blob/0.6.13/skills/git-workflow-and-versioning/SKILL.md (same repo/path as issue). Named 2★ TM 49.9 C, suiteRef addy-osmani/agent-skills, generic git-integration. Admission PR #2273. Authority: q-2568173e Ruling 3 B. Steward write route held.",
+   "confidence": "high",
+   "evidenceStatus": "Source verified at HEAD; registry file read; PR #2273 file list contains the record.",
+   "holds": [
+    "Addy C2 no identity migration",
+    "Steward closure writes OFF"
+   ],
+   "proposedSkillIds": [
+    "addy-osmani/git-workflow-and-versioning"
+   ],
+   "relatedPRs": [
+    "#2273",
+    "#2283"
+   ],
+   "notes": "Note the generic mapping git-integration was flagged low-confidence in the October packet (poor fit: GitHub-automation fusion). That is a topology-quality observation, not a closure blocker, since the founder L4 choice was recorded and executed; do not remap in this run.",
+   "shard": "special-identity",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Holds. links.github is the same repo and path (addyosmani/agent-skills 0.6.13 skills/git-workflow-and-versioning), and suiteRef is set. Admission was via PR #2273. The same steward-closure-held route applies. The generic mapping of git-integration was flagged low-confidence in the October packet. That is not a closure blocker, so do not remap it here.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 2014,
+   "title": "[intake] addy-osmani/idea-refine",
+   "kind": "watcher-child",
+   "umbrella": 2002,
+   "sourceRepo": "addyosmani/agent-skills",
+   "sourcePath": "skills/idea-refine/SKILL.md",
+   "sourceRevision": "issue names blob/main; registry pins tag 0.6.13; upstream HEAD 6d9652ef still has the file (sha256 c226c1cd369b...)",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "addy-osmani/idea-refine"
+    ],
+    "genericIds": [
+     "brainstorming"
+    ],
+    "recordPaths": [
+     "registry/named/addy-osmani/idea-refine.md"
+    ],
+    "suiteRef": "addy-osmani/agent-skills",
+    "landingCommitOrPR": "PR #2273 (merge 0aaddc214cf1, 2026-11-02); timeline add 2026-11-02T21:53:43Z"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "PR #2273 (founder L4 choice executed)",
+     "founder/steward/decisions/issue-question-q-2568173e.json",
+     "VERIFIED_DISPOSITION.csv row 2014"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "Exact A1 match: registry/named/addy-osmani/idea-refine.md links.github = https://github.com/addyosmani/agent-skills/blob/0.6.13/skills/idea-refine/SKILL.md (same repo/path as issue). Named 2★ TM 49.9 C, suiteRef addy-osmani/agent-skills, generic brainstorming. Admission PR #2273. Authority: q-2568173e Ruling 3 B. Steward write route held.",
+   "confidence": "high",
+   "evidenceStatus": "Source verified at HEAD; registry file read; PR #2273 file list contains the record.",
+   "holds": [
+    "Addy C2 no identity migration",
+    "Steward closure writes OFF"
+   ],
+   "proposedSkillIds": [
+    "addy-osmani/idea-refine"
+   ],
+   "relatedPRs": [
+    "#2273",
+    "#2283"
+   ],
+   "notes": "Same pattern as #2008.",
+   "shard": "special-identity",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Holds. links.github is the same repo and path (addyosmani/agent-skills 0.6.13 skills/idea-refine), and suiteRef is set. Admission was via PR #2273. The same steward-closure-held route applies.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 2015,
+   "title": "[intake] addy-osmani/interview-me",
+   "kind": "watcher-child",
+   "umbrella": 2002,
+   "sourceRepo": "addyosmani/agent-skills",
+   "sourcePath": "skills/interview-me/SKILL.md",
+   "sourceRevision": "issue names blob/main; registry pins tag 0.6.13; upstream HEAD 6d9652ef still has the file (sha256 ace4b675999b...)",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "addy-osmani/interview-me"
+    ],
+    "genericIds": [
+     "interview-me"
+    ],
+    "recordPaths": [
+     "registry/named/addy-osmani/interview-me.md"
+    ],
+    "suiteRef": "addy-osmani/agent-skills",
+    "landingCommitOrPR": "PR #2273 (merge 0aaddc214cf1, 2026-11-02; same PR renamed generic grill-me -> interview-me); timeline add 2026-11-02T21:53:45Z"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "PR #2273 body (generic grill-me renamed to interview-me, with mattpocock/grill-me, addy-osmani/interview-me and garrytan/soul-audit as named implementations)",
+     "founder/steward/decisions/issue-question-q-2568173e.json",
+     "VERIFIED_DISPOSITION.csv row 2015"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "Exact A1 match: registry/named/addy-osmani/interview-me.md links.github = https://github.com/addyosmani/agent-skills/blob/0.6.13/skills/interview-me/SKILL.md (same repo/path as issue). Named 2★ TM 49.9 C, suiteRef addy-osmani/agent-skills, generic interview-me. Admission PR #2273. Authority: q-2568173e Ruling 3 B. Steward write route held.",
+   "confidence": "high",
+   "evidenceStatus": "Source verified at HEAD; registry file read; PR #2273 file list contains the record.",
+   "holds": [
+    "Addy C2 no identity migration",
+    "Steward closure writes OFF"
+   ],
+   "proposedSkillIds": [
+    "addy-osmani/interview-me"
+   ],
+   "relatedPRs": [
+    "#2273",
+    "#2283"
+   ],
+   "notes": "Same pattern as #2008. Generic id equals the skill slug because #2273 renamed generic grill-me to interview-me; slug match alone was NOT used as proof.",
+   "shard": "special-identity",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Holds. links.github is the same repo and path (addyosmani/agent-skills 0.6.13 skills/interview-me), and suiteRef is set. Admission was via PR #2273. The same steward-closure-held route applies. The generic id equals the slug because #2273 renamed grill-me. The record correctly relies on the source path and not on the slug.",
+    "correctedDisposition": null
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 2081,
+   "title": "[intake] Timestamped spoken quote retrieval - Arcmira find-quotes",
+   "kind": "single-intake",
+   "umbrella": null,
+   "sourceRepo": "arcmira/mcp",
+   "sourcePath": "plugins/arcmira/skills/find-quotes/SKILL.md",
+   "sourceRevision": "v0.10.6",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "arcmira/find-quotes"
+    ],
+    "genericIds": [
+     "retrieve"
+    ],
+    "recordPaths": [
+     "registry/named/arcmira/find-quotes.md"
+    ],
+    "landingCommitOrPR": "PR #2273 (merged 2026-11-02; timeline add 2026-11-02T21:53:46Z)"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md founder rulings 2026-10-30 (arcmira/find-quotes approve)",
+     "l4-preparation/decision-inventory.json (approved-map -> retrieve; submitter proposed new generic timestamped-spoken-quote-retrieval, founder mapped to existing retrieve)"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "hand-close-free-record",
+   "closureProof": "registry/named/arcmira/find-quotes.md: links.github == issue skill_file_url at tag v0.10.6, genericSkillRef retrieve, named, 2star, TM 30.83 grade C. Admitted PR #2273. PLAN.md L100 confirms approved October and in registry.",
+   "confidence": "high",
+   "notes": "Issue proposed a new basic generic; outcome was mapping to existing `retrieve`, so the issue's own proposed id was not created (disclose in closing comment). Never held.",
+   "evidenceStatus": "repo blob (Apache-2.0 plugin license), 76 stars; TM 30.83 C.",
+   "holds": [],
+   "relatedPRs": [
+    "#2273"
+   ],
+   "shard": "singles-nonstandard",
+   "labelsAtCensus": [],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Verified. The record's links.github is arcmira/mcp blob/v0.10.6/plugins/arcmira/skills/find-quotes/SKILL.md, matching the issue's source path and tag. genericSkillRef is retrieve, 2★, TM 30.83 grade C, founder approve in CAMPAIGN.md L125. The submitter's proposed generic id (timestamped-spoken-quote-retrieval) was NOT created; the founder mapped to existing retrieve, and the closing comment must disclose this. Landing PR #2273 is verified via REST.",
+    "correctedDisposition": "close-resolved via hand-close-free-record"
+   },
+   "finalState": "closed 2026-12-21 (hand closure, founder ruling 5)"
+  },
+  {
+   "issue": 2082,
+   "title": "[intake] single: qml-code-review - TheQtCompanyRnD qt-qml-review",
+   "kind": "single-intake",
+   "umbrella": null,
+   "sourceRepo": "TheQtCompanyRnD/agent-skills",
+   "sourcePath": "skills/qt-qml-review/SKILL.md",
+   "sourceRevision": "main",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "theqtcompanyrnd/qt-qml-review"
+    ],
+    "genericIds": [
+     "code-review-pipeline"
+    ],
+    "recordPaths": [
+     "registry/named/theqtcompanyrnd/qt-qml-review.md"
+    ],
+    "landingCommitOrPR": "PR #2273 (merged 2026-11-02; timeline add 2026-11-02T21:55:09Z); later calibrated 2star to 3star by steward B commit cef1e3d5"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md (theqtcompanyrnd/qt-qml-review | approve | note 'accepted but')",
+     "l4-preparation/decision-inventory.json (approved-map -> code-review-pipeline)"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "hand-close-free-record",
+   "closureProof": "registry/named/theqtcompanyrnd/qt-qml-review.md: links.github == issue URL, genericSkillRef code-review-pipeline, named, 3star, TM 59.74 grade B. Admitted PR #2273; steward calibration cef1e3d5.",
+   "confidence": "high",
+   "notes": "Founder note 'accepted but' is truncated and unexplained in the record; mention to lead in case a qualifier exists (not recorded elsewhere). Issue proposed new generic qml-code-review; founder mapped to existing code-review-pipeline. Never held.",
+   "evidenceStatus": "repo blob + skills.sh social-signal; 509 stars; TM 59.74 B.",
+   "holds": [
+    "founder note 'accepted but' unexplained"
+   ],
+   "relatedPRs": [
+    "#2273"
+   ],
+   "shard": "singles-nonstandard",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Verified. The record's links.github equals TheQtCompanyRnD/agent-skills skills/qt-qml-review/SKILL.md, genericSkillRef is code-review-pipeline, 3★, TM 59.74 grade B. Commit cef1e3d5 exists locally. The founder note 'accepted but' (CAMPAIGN.md L192) is truncated with no recorded qualifier, so surface it to the lead before closing. The submitter's proposed generic qml-code-review was not created (mapped to code-review-pipeline), and the closing comment must say so.",
+    "correctedDisposition": "close-resolved via hand-close-free-record, after the lead acknowledges the unexplained 'accepted but' note"
+   },
+   "finalState": "closed 2026-12-21 (hand closure, founder ruling 5)"
+  },
+  {
+   "issue": 2083,
+   "title": "[intake] single: branded-diagram-authoring - cathrynlavery diagram-design",
+   "kind": "single-intake",
+   "umbrella": null,
+   "sourceRepo": "cathrynlavery/diagram-design",
+   "sourcePath": "skills/diagram-design/SKILL.md",
+   "sourceRevision": "main",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "cathrynlavery/diagram-design"
+    ],
+    "genericIds": [
+     "architecture-diagram"
+    ],
+    "recordPaths": [
+     "registry/named/cathrynlavery/diagram-design.md"
+    ],
+    "landingCommitOrPR": "PR #2273 (merged 2026-11-02; timeline add 2026-11-02T21:53:47Z)"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md founder rulings 2026-10-30 (cathrynlavery/diagram-design approve)",
+     "l4-preparation/decision-inventory.json (approved-map -> architecture-diagram)"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "hand-close-free-record",
+   "closureProof": "registry/named/cathrynlavery/diagram-design.md: links.github == issue URL, genericSkillRef architecture-diagram, named, 4star, TM 132.67 grade A. Admitted PR #2273. Issue itself left topology open and preferred dedup into an existing diagram capability; outcome matches.",
+   "confidence": "high",
+   "notes": "4star Suite/Unique origin gates not my concern here; frontmatter origin false. Never held.",
+   "evidenceStatus": "repo blob + skills.sh social-signal; 61,758 stars; TM 132.67 A.",
+   "holds": [],
+   "relatedPRs": [
+    "#2273"
+   ],
+   "shard": "singles-nonstandard",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Verified. The record's links.github equals cathrynlavery/diagram-design skills/diagram-design/SKILL.md, genericSkillRef is architecture-diagram, 4★, TM 132.67 grade A, founder approve in CAMPAIGN.md L126. The submitter's branded-diagram-authoring generic was not created, and the closing comment must disclose the mapping. Origin is automatic and the frontmatter origin:false is non-authoritative, so no hand-set Origin issue arises.",
+    "correctedDisposition": "close-resolved via hand-close-free-record"
+   },
+   "finalState": "closed 2026-12-21 (hand closure, founder ruling 5)"
+  },
+  {
+   "issue": 2135,
+   "title": "[intake] garrytan/skill-autobench",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/skill-autobench/SKILL.md",
+   "sourceRevision": "issue main; registry links v0.51.6.0 (older tag)",
+   "proposedSkillIds": [
+    "garrytan/skill-autobench"
+   ],
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "garrytan/skill-autobench"
+    ],
+    "genericIds": [
+     "skill-performance-benchmarking"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/skill-autobench.md"
+    ],
+    "landingCommitOrPR": "added 2026-09-23T06:08:11Z (contributor unknown), most likely upstream-sync PR #1919 (garrytan/gbrain -> v0.51.6.0, merged 2026-09-23T07:26Z); not directly provable (history grafted at b205814e)",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "historical-admission",
+    "refs": [
+     "Registry record added at upstream sync; no L4 row in October packet (not in the 76 choices)",
+     "closed #1981 (Steward A1-child-curated, 2026-10-22)",
+     "ledger.json: #2135 disposition duplicate",
+     "Evidence added 2026-10-29 (FD-7)"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/skill-autobench.md: links.github gbrain/blob/v0.51.6.0/skills/skill-autobench/SKILL.md (same path), 2★ TM 49.9/C (github-stars-own + repo-own), suiteRef garrytan/gbrain. Duplicate of closed #1981 (same candidate, opened 2026-10-22 by watcher after #1981 closed); reconciliation/ledger.json marks #2135 duplicate; PLAN.md row #2135; VERIFIED_DISPOSITION.csv eligible/proof-only; q-bfd37238 Ruling 2.",
+   "evidenceStatus": "github-stars-own + repo-own (FD-7 backfill 2026-10-29)",
+   "holds": [
+    "GBrain C3 family hold",
+    "version sync pending: record links old tag v0.51.6.0 while upstream is v0.60.489.0"
+   ],
+   "confidence": "high",
+   "notes": "Admission is a historical registry admission without a recorded L4 choice, but it is the A1 exact-path match and closed twin #1981 sets precedent. Includes the Ruling-2 version-only sync target: this record's link is stale versus siblings (v0.60.474.0).",
+   "shard": "gbrain-b",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": false,
+    "problems": "The close-duplicate framing and the 'closed twin #1981 sets precedent' rationale are wrong. Per founder/steward/decisions/steward-issue-1981-incident.json, #1981 was an accidental verifier closure at 2026-10-22T04:57:42Z. The founder ruled 'keep it closed' and audit it. It is not a deliberate A1 curation precedent. #2135 was opened by the watcher about 6 hours later, which looks like a watcher self-correction. Its own basis is the registry record: exact source path (skills/skill-autobench/SKILL.md) at v0.51.6.0 and PR #1919 (merged 2026-09-23T07:26Z). The record was added at 06:08:11Z, so the landing PR is only inferred. There is no L4 row. The registry link is stale (v0.51.6.0 versus v0.60.474.0 for siblings). That is a version-only sync item under Ruling 2, not a duplicate-closure matter.",
+    "correctedDisposition": "close-resolved (A1 exact named record, historical admission with no L4 row, closureRoute=steward-closure-held). Do not cite #1981 as precedent. Note the 1981 accidental-closure incident and the watcher re-open. Queue the version-only sync of the record to the current tag."
+   },
+   "leadNote": "Verifier correction adopted: A1 exact-path match, not a duplicate of #1981 (#1981 was an accidental closure per steward-issue-1981-incident.json).",
+   "finalState": "open"
+  },
+  {
+   "issue": 2137,
+   "title": "[intake] single: bounded-product-execution-review - UX3 complete MIT source",
+   "kind": "single-intake",
+   "umbrella": null,
+   "sourceRepo": "cis2042/ux3-product-design-harness",
+   "sourcePath": "skills/product-design-harness/SKILL.md",
+   "sourceRevision": "7f9f724c5e31813d1c35767f9f454fe9a1e96891 (evidence pinned); named link follows blob/main",
+   "registryMatch": {
+    "status": "exact-named",
+    "namedIds": [
+     "cis2042/product-design-harness"
+    ],
+    "genericIds": [
+     "product-design-review"
+    ],
+    "recordPaths": [
+     "registry/named/cis2042/product-design-harness.md"
+    ],
+    "landingCommitOrPR": "PR #2273 (merged 2026-11-02; timeline add 2026-11-02T21:53:49Z)"
+   },
+   "l4": {
+    "status": "recorded-founder-decision",
+    "refs": [
+     "CAMPAIGN.md founder rulings 2026-10-30 (choice 'new', note 'product design plus design review fusion')",
+     "l4-preparation/decision-inventory.json (disposition approved-new-generic, proposal id product-design-review)"
+    ]
+   },
+   "proposedDisposition": "close-resolved",
+   "closureRoute": "hand-close-free-record",
+   "closureProof": "registry/named/cis2042/product-design-harness.md: links.github pins the same commit 7f9f724 SKILL.md as the issue, genericSkillRef product-design-review (new generic created per founder 'new'), named, 1star (redacted level), TM 9.76 ungraded. Admitted PR #2273. All 7 identity checks match; submitter's own proposed generic id bounded-product-execution-review was NOT used.",
+   "confidence": "high",
+   "notes": "Level 1star means redacted/Origin-ineligible; admission still real. Verify generic registry/nodes/*/product-design-review.json exists before closing (genericSkillRef resolves per record; I did not open the node file). Lead said #2137 is out of the upstream campaign; PLAN.md L104 lists it adjacent. Never held.",
+   "evidenceStatus": "repo blob at immutable commit; 19 stars; no independent adoption; TM 9.76.",
+   "holds": [],
+   "relatedPRs": [
+    "#2273"
+   ],
+   "shard": "singles-nonstandard",
+   "labelsAtCensus": [],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Verified with caveats. The record's links.github pins the same commit 7f9f724 skills/product-design-harness/SKILL.md, and the generic registry/nodes/fusion/product-design-review.json exists (confirmed). The founder chose 'new' (note 'product design plus design review fusion'). The record is now 1★ (HOLD-004: calibrated 2★→1★ by PR #2581, merge af303bd7, 2026-12-01, because ungraded TM 9.76 is capped at 1★), not '2star'. A 1★ skill is redacted and Origin-ineligible, but the A1 rule (exact named skill in the registry) still makes the child curated. The closing comment must disclose that the submitter's bounded-product-execution-review id was not used, and that the published level is 1★ (redacted). The lead said the item is out of the campaign, so this is a free-record hand-close.",
+    "correctedDisposition": "close-resolved via hand-close-free-record, citing #2273 and #2581"
+   },
+   "finalState": "closed 2026-12-21 (hand closure, founder ruling 5)"
+  },
+  {
+   "issue": 2204,
+   "title": "[intake] garrytan/academic-verify",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/academic-verify/SKILL.md",
+   "sourceRevision": "main (issue URL); registry pins v0.51.6.0 at plugin/skills/academic-verify/SKILL.md",
+   "proposedSkillIds": [
+    "garrytan/academic-verify"
+   ],
+   "registryMatch": {
+    "status": "named-different-source",
+    "namedIds": [
+     "garrytan/academic-verify"
+    ],
+    "genericIds": [
+     "grounding"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/academic-verify.md"
+    ],
+    "landingCommitOrPR": "ae99d443 (2026-09-23 feat(integration): apply accepted upstream curation); suiteRef set b4517125 (2026-10-30 C1b)",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "historical-admission",
+    "refs": [
+     "founder/reports/upstream-backlog-2026-11/PLAN.md (baseline row, baselineRegistryAdmitted=True)",
+     "founder/reports/upstream-backlog-2026-11/VERIFIED_DISPOSITION.csv (explicitly held)",
+     "#1923 closed 2026-10-27 as moot (already in registry)"
+    ]
+   },
+   "proposedDisposition": "founder-decision",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "Exact named record registry/named/garrytan/academic-verify.md (status named, 2star, genericSkillRef grounding, suiteRef garrytan/gbrain, links.github blob/v0.51.6.0/plugin/skills/academic-verify/SKILL.md), admitted in ae99d443; not frozen, not in registry/support/components.json. Same repo and skill name but path differs from the intake (skills/ vs plugin/skills/), so A1 path match is NOT proven (reconcile.linkDifferences gives registry-path-differs; tests/steward/issuehygiene/test_b_reconcile.py LIVE_PATH_ONLY_CHILDREN classes this pattern as B, not A). Twin intakes #1836 and #1923 for the identical URL were already closed completed. Decision records: q-bfd37238 (C3 amended 2026-11-15). Closure-ready only if founder/Steward accepts path-only difference (upstream layout) as equivalent source; steward writes are off (issueHygiene.writesEnabled=false).",
+   "evidenceStatus": "registry record carries repo-own and github-stars-own evidence (2026-10-29 FD-7), TM 49.9 capped by suite; no new evidence needed for closure",
+   "holds": [
+    "C3 GBrain family hold (record/version-sync lift only)",
+    "A1 path mismatch",
+    "Steward writes off"
+   ],
+   "confidence": "medium",
+   "notes": "Third-generation duplicate: #1836 (closed 2026-09-22) and #1923 (closed 2026-10-27) share the same source. Not a new candidate. Upstream could not be fetched (no access to garrytan/gbrain) so skills/ vs plugin/skills/ layout was not verified live; registry's own timeline says path is inside the suite repo. No comments on the issue.",
+   "shard": "gbrain-c",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Verified: issue open, body source is garrytan/gbrain blob/main/skills/academic-verify/SKILL.md, umbrella #1835, no comments. Registry record is status named, 2star, genericSkillRef grounding, suiteRef garrytan/gbrain, links.github blob/v0.51.6.0/plugin/skills/academic-verify/SKILL.md, not frozen, not in registry/support/components.json. Path differs (skills/ vs plugin/skills/), and tests/steward/issuehygiene/test_b_reconcile.py LIVE_PATH_ONLY_CHILDREN classes this pattern as B (registry-path-differs), so correctly NOT A1 and NOT hand-closeable. Twins #1836/#1923 are closed completed. Caveats: (a) landing commit ae99d443 and b4517125 cannot be confirmed here because the checkout is shallow (earliest visible commit b205814e); registry timeline independently confirms add 2026-09-23 and suite_ref_set 2026-10-30, so the dates are consistent. (b) Upstream layout could not be fetched (gh denied access to garrytan/gbrain), so 'upstream path is plugin/skills' rests only on the registry timeline note. (c) TM is 49.9 grade C (record's 'capped' wording is fine). (d) Historical closure of twin #1923 does not confer current eligibility, which the record correctly respects.",
+    "correctedDisposition": "Keep as held. Cleaner label would be closureRoute=steward-closure-held with closure-ready proof, pending a founder/Steward ruling that the path-only difference (upstream layout) is equivalent source, rather than a bare 'founder-decision'. No hand-close, because these are held GBrain children (Ruling 5) and issueHygiene.writesEnabled=false."
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 2205,
+   "title": "[intake] garrytan/archive-crawler",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/archive-crawler/SKILL.md",
+   "sourceRevision": "main (issue URL); registry pins v0.51.6.0 at plugin/skills/archive-crawler/SKILL.md",
+   "proposedSkillIds": [
+    "garrytan/archive-crawler"
+   ],
+   "registryMatch": {
+    "status": "named-different-source",
+    "namedIds": [
+     "garrytan/archive-crawler"
+    ],
+    "genericIds": [
+     "knowledge-harvest"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/archive-crawler.md"
+    ],
+    "landingCommitOrPR": "ae99d443 (2026-09-23); suiteRef b4517125 (2026-10-30)",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "historical-admission",
+    "refs": [
+     "PLAN.md baseline row",
+     "VERIFIED_DISPOSITION.csv explicitly held",
+     "#1924 closed 2026-10-27 as moot"
+    ]
+   },
+   "proposedDisposition": "founder-decision",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/archive-crawler.md (named, 2star, knowledge-harvest, suiteRef garrytan/gbrain, links.github blob/v0.51.6.0/plugin/skills/archive-crawler/SKILL.md), admitted ae99d443. Path differs from intake skills/archive-crawler/SKILL.md so A1 not proven (path-only B pattern). Twins #1837, #1924 closed completed. Decision record q-bfd37238.",
+   "evidenceStatus": "FD-7 host-repo evidence on record; TM 49.9 capped",
+   "holds": [
+    "C3 GBrain family hold",
+    "A1 path mismatch",
+    "Steward writes off"
+   ],
+   "confidence": "medium",
+   "notes": "Same pattern as #2204; duplicate of closed #1837/#1924.",
+   "shard": "gbrain-c",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Same as 2204: source skills/archive-crawler/SKILL.md vs registry plugin/skills/archive-crawler/SKILL.md at v0.51.6.0; named, 2star, suiteRef garrytan/gbrain, TM 49.9, not frozen, not support. Path-only B; held. Commit hashes unverifiable in shallow clone.",
+    "correctedDisposition": "steward-closure-held pending path-equivalence acceptance"
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 2206,
+   "title": "[intake] garrytan/blog-ingest",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/blog-ingest/SKILL.md",
+   "sourceRevision": "main (issue); registry v0.51.6.0 plugin/skills/blog-ingest/SKILL.md",
+   "proposedSkillIds": [
+    "garrytan/blog-ingest"
+   ],
+   "registryMatch": {
+    "status": "named-different-source",
+    "namedIds": [
+     "garrytan/blog-ingest"
+    ],
+    "genericIds": [
+     "knowledge-harvest"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/blog-ingest.md"
+    ],
+    "landingCommitOrPR": "ae99d443 (2026-09-23); suiteRef b4517125",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "historical-admission",
+    "refs": [
+     "PLAN.md baseline row",
+     "VERIFIED_DISPOSITION.csv explicitly held",
+     "#1927 closed 2026-10-27 as moot"
+    ]
+   },
+   "proposedDisposition": "founder-decision",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/blog-ingest.md (named, 2star, knowledge-harvest, suiteRef garrytan/gbrain), admitted ae99d443. Path differs (skills/ vs plugin/skills/): A1 not proven. Twins #1840, #1927 closed completed. Record q-bfd37238.",
+   "evidenceStatus": "FD-7 evidence on record; TM 49.9 capped",
+   "holds": [
+    "C3 GBrain family hold",
+    "A1 path mismatch",
+    "Steward writes off"
+   ],
+   "confidence": "medium",
+   "notes": "Duplicate of closed #1840/#1927.",
+   "shard": "gbrain-c",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Same pattern as 2204 (blog-ingest); registry path plugin/skills/blog-ingest; not frozen/support; TM 49.9. Held.",
+    "correctedDisposition": "steward-closure-held pending path-equivalence acceptance"
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 2207,
+   "title": "[intake] garrytan/book-mirror",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/book-mirror/SKILL.md",
+   "sourceRevision": "main (issue); registry v0.51.6.0 plugin/skills/book-mirror/SKILL.md",
+   "proposedSkillIds": [
+    "garrytan/book-mirror"
+   ],
+   "registryMatch": {
+    "status": "named-different-source",
+    "namedIds": [
+     "garrytan/book-mirror"
+    ],
+    "genericIds": [
+     "document-analyst"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/book-mirror.md"
+    ],
+    "landingCommitOrPR": "ae99d443 (2026-09-23); suiteRef b4517125",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "historical-admission",
+    "refs": [
+     "PLAN.md baseline row",
+     "VERIFIED_DISPOSITION.csv explicitly held",
+     "#1928 closed 2026-10-27 as moot"
+    ]
+   },
+   "proposedDisposition": "founder-decision",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/book-mirror.md (named, 2star, document-analyst, suiteRef garrytan/gbrain), admitted ae99d443. Path differs: A1 not proven. Twins #1841, #1928 closed completed. Record q-bfd37238.",
+   "evidenceStatus": "FD-7 evidence on record; TM 49.9 capped",
+   "holds": [
+    "C3 GBrain family hold",
+    "A1 path mismatch",
+    "Steward writes off"
+   ],
+   "confidence": "medium",
+   "notes": "Duplicate of closed #1841/#1928.",
+   "shard": "gbrain-c",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Same pattern (book-mirror); verified registry record, suiteRef, path difference; held.",
+    "correctedDisposition": "steward-closure-held pending path-equivalence acceptance"
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 2208,
+   "title": "[intake] garrytan/bulk-ingestion",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/bulk-ingestion/SKILL.md",
+   "sourceRevision": "main (issue); registry v0.51.6.0 plugin/skills/bulk-ingestion/SKILL.md",
+   "proposedSkillIds": [
+    "garrytan/bulk-ingestion"
+   ],
+   "registryMatch": {
+    "status": "named-different-source",
+    "namedIds": [
+     "garrytan/bulk-ingestion"
+    ],
+    "genericIds": [
+     "knowledge-harvest"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/bulk-ingestion.md"
+    ],
+    "landingCommitOrPR": "ae99d443 (2026-09-23); suiteRef b4517125",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "historical-admission",
+    "refs": [
+     "PLAN.md baseline row",
+     "VERIFIED_DISPOSITION.csv explicitly held",
+     "#1934 closed 2026-10-27 as moot"
+    ]
+   },
+   "proposedDisposition": "founder-decision",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/bulk-ingestion.md (named, 2star, knowledge-harvest, suiteRef garrytan/gbrain), admitted ae99d443. Path differs: A1 not proven. Twins #1847, #1934 closed completed. Record q-bfd37238.",
+   "evidenceStatus": "FD-7 evidence on record; TM 49.9 capped",
+   "holds": [
+    "C3 GBrain family hold",
+    "A1 path mismatch",
+    "Steward writes off"
+   ],
+   "confidence": "medium",
+   "notes": "Duplicate of closed #1847/#1934.",
+   "shard": "gbrain-c",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Same pattern (bulk-ingestion); verified; held.",
+    "correctedDisposition": "steward-closure-held pending path-equivalence acceptance"
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 2209,
+   "title": "[intake] garrytan/citation-graph-ingest",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/citation-graph-ingest/SKILL.md",
+   "sourceRevision": "main (issue); registry v0.51.6.0 plugin/skills/citation-graph-ingest/SKILL.md",
+   "proposedSkillIds": [
+    "garrytan/citation-graph-ingest"
+   ],
+   "registryMatch": {
+    "status": "named-different-source",
+    "namedIds": [
+     "garrytan/citation-graph-ingest"
+    ],
+    "genericIds": [
+     "knowledge-graph-build"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/citation-graph-ingest.md"
+    ],
+    "landingCommitOrPR": "ae99d443 (2026-09-23); suiteRef b4517125",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "historical-admission",
+    "refs": [
+     "PLAN.md baseline row",
+     "VERIFIED_DISPOSITION.csv explicitly held",
+     "#1937 closed 2026-10-27 as moot"
+    ]
+   },
+   "proposedDisposition": "founder-decision",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/citation-graph-ingest.md (named, 2star, knowledge-graph-build, suiteRef garrytan/gbrain), admitted ae99d443. Path differs: A1 not proven. Twins #1850, #1937 closed completed. Record q-bfd37238.",
+   "evidenceStatus": "FD-7 evidence on record; TM 49.9 capped",
+   "holds": [
+    "C3 GBrain family hold",
+    "A1 path mismatch",
+    "Steward writes off"
+   ],
+   "confidence": "medium",
+   "notes": "Duplicate of closed #1850/#1937.",
+   "shard": "gbrain-c",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Same pattern (citation-graph-ingest); verified; held.",
+    "correctedDisposition": "steward-closure-held pending path-equivalence acceptance"
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 2210,
+   "title": "[intake] garrytan/context-audit",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/context-audit/SKILL.md",
+   "sourceRevision": "main (issue); registry v0.51.6.0 plugin/skills/context-audit/SKILL.md",
+   "proposedSkillIds": [
+    "garrytan/context-audit"
+   ],
+   "registryMatch": {
+    "status": "named-different-source",
+    "namedIds": [
+     "garrytan/context-audit"
+    ],
+    "genericIds": [
+     "context-compression"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/context-audit.md"
+    ],
+    "landingCommitOrPR": "ae99d443 (2026-09-23); suiteRef b4517125",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "historical-admission",
+    "refs": [
+     "PLAN.md baseline row",
+     "VERIFIED_DISPOSITION.csv explicitly held",
+     "#1940 closed 2026-10-27 as moot"
+    ]
+   },
+   "proposedDisposition": "founder-decision",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/context-audit.md (named, 2star, context-compression, suiteRef garrytan/gbrain), admitted ae99d443. Path differs: A1 not proven. Twins #1853, #1940 closed completed. Record q-bfd37238.",
+   "evidenceStatus": "FD-7 evidence on record; TM 49.9 capped",
+   "holds": [
+    "C3 GBrain family hold",
+    "A1 path mismatch",
+    "Steward writes off"
+   ],
+   "confidence": "medium",
+   "notes": "Duplicate of closed #1853/#1940.",
+   "shard": "gbrain-c",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Same pattern (context-audit); verified; held.",
+    "correctedDisposition": "steward-closure-held pending path-equivalence acceptance"
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 2211,
+   "title": "[intake] garrytan/conversation-archive",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/conversation-archive/SKILL.md",
+   "sourceRevision": "main (issue); registry v0.51.6.0 plugin/skills/conversation-archive/SKILL.md",
+   "proposedSkillIds": [
+    "garrytan/conversation-archive"
+   ],
+   "registryMatch": {
+    "status": "named-different-source",
+    "namedIds": [
+     "garrytan/conversation-archive"
+    ],
+    "genericIds": [
+     "personal-knowledge-management"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/conversation-archive.md"
+    ],
+    "landingCommitOrPR": "ae99d443 (2026-09-23); suiteRef b4517125",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "historical-admission",
+    "refs": [
+     "PLAN.md baseline row",
+     "VERIFIED_DISPOSITION.csv explicitly held",
+     "#1941 closed 2026-10-27 as moot"
+    ]
+   },
+   "proposedDisposition": "founder-decision",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/conversation-archive.md (named, 2star, personal-knowledge-management, suiteRef garrytan/gbrain), admitted ae99d443. Path differs: A1 not proven. Twins #1854, #1941 closed completed. Record q-bfd37238.",
+   "evidenceStatus": "FD-7 evidence on record; TM 49.9 capped",
+   "holds": [
+    "C3 GBrain family hold",
+    "A1 path mismatch",
+    "Steward writes off"
+   ],
+   "confidence": "medium",
+   "notes": "Duplicate of closed #1854/#1941.",
+   "shard": "gbrain-c",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Same pattern (conversation-archive); verified; held.",
+    "correctedDisposition": "steward-closure-held pending path-equivalence acceptance"
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 2212,
+   "title": "[intake] garrytan/data-research",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/data-research/SKILL.md",
+   "sourceRevision": "main (issue); registry v0.51.6.0 plugin/skills/data-research/SKILL.md",
+   "proposedSkillIds": [
+    "garrytan/data-research"
+   ],
+   "registryMatch": {
+    "status": "named-different-source",
+    "namedIds": [
+     "garrytan/data-research"
+    ],
+    "genericIds": [
+     "research"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/data-research.md"
+    ],
+    "landingCommitOrPR": "ae99d443 (2026-09-23); suiteRef b4517125",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "historical-admission",
+    "refs": [
+     "PLAN.md baseline row",
+     "VERIFIED_DISPOSITION.csv explicitly held",
+     "#1948 closed 2026-10-27 as moot"
+    ]
+   },
+   "proposedDisposition": "founder-decision",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/data-research.md (named, 2star, research, suiteRef garrytan/gbrain), admitted ae99d443. Path differs: A1 not proven. Twins #1861, #1948 closed completed. Record q-bfd37238.",
+   "evidenceStatus": "FD-7 evidence on record; TM 49.9 capped",
+   "holds": [
+    "C3 GBrain family hold",
+    "A1 path mismatch",
+    "Steward writes off"
+   ],
+   "confidence": "medium",
+   "notes": "Duplicate of closed #1861/#1948.",
+   "shard": "gbrain-c",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Same pattern (data-research); verified; held.",
+    "correctedDisposition": "steward-closure-held pending path-equivalence acceptance"
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 2213,
+   "title": "[intake] garrytan/draft-in-voice",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/draft-in-voice/SKILL.md",
+   "sourceRevision": "main (issue); registry v0.51.6.0 plugin/skills/draft-in-voice/SKILL.md",
+   "proposedSkillIds": [
+    "garrytan/draft-in-voice"
+   ],
+   "registryMatch": {
+    "status": "named-different-source",
+    "namedIds": [
+     "garrytan/draft-in-voice"
+    ],
+    "genericIds": [
+     "ghostwrite"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/draft-in-voice.md"
+    ],
+    "landingCommitOrPR": "ae99d443 (2026-09-23); suiteRef b4517125",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "historical-admission",
+    "refs": [
+     "PLAN.md baseline row",
+     "VERIFIED_DISPOSITION.csv explicitly held",
+     "#1950 closed 2026-10-27 as moot"
+    ]
+   },
+   "proposedDisposition": "founder-decision",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/draft-in-voice.md (named, 2star, ghostwrite, suiteRef garrytan/gbrain), admitted ae99d443. Path differs: A1 not proven. Twins #1863, #1950 closed completed. Record q-bfd37238.",
+   "evidenceStatus": "FD-7 evidence on record; TM 49.9 capped",
+   "holds": [
+    "C3 GBrain family hold",
+    "A1 path mismatch",
+    "Steward writes off"
+   ],
+   "confidence": "medium",
+   "notes": "Duplicate of closed #1863/#1950.",
+   "shard": "gbrain-c",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Same pattern (draft-in-voice); verified; held.",
+    "correctedDisposition": "steward-closure-held pending path-equivalence acceptance"
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 2214,
+   "title": "[intake] garrytan/fact-check",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/fact-check/SKILL.md",
+   "sourceRevision": "main (issue); registry v0.51.6.0 plugin/skills/fact-check/SKILL.md",
+   "proposedSkillIds": [
+    "garrytan/fact-check"
+   ],
+   "registryMatch": {
+    "status": "named-different-source",
+    "namedIds": [
+     "garrytan/fact-check"
+    ],
+    "genericIds": [
+     "grounding"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/fact-check.md"
+    ],
+    "landingCommitOrPR": "ae99d443 (2026-09-23); suiteRef b4517125",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "historical-admission",
+    "refs": [
+     "PLAN.md baseline row",
+     "VERIFIED_DISPOSITION.csv explicitly held",
+     "#1953 closed 2026-10-27 as moot"
+    ]
+   },
+   "proposedDisposition": "founder-decision",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/fact-check.md (named, 2star, grounding, suiteRef garrytan/gbrain), admitted ae99d443. Path differs: A1 not proven. Twins #1866, #1953 closed completed. Record q-bfd37238.",
+   "evidenceStatus": "FD-7 evidence on record; TM 49.9 capped",
+   "holds": [
+    "C3 GBrain family hold",
+    "A1 path mismatch",
+    "Steward writes off"
+   ],
+   "confidence": "medium",
+   "notes": "Duplicate of closed #1866/#1953.",
+   "shard": "gbrain-c",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Same pattern (fact-check); verified; held.",
+    "correctedDisposition": "steward-closure-held pending path-equivalence acceptance"
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 2215,
+   "title": "[intake] garrytan/functional-area-resolver",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/functional-area-resolver/SKILL.md",
+   "sourceRevision": "main (issue); registry v0.51.6.0 plugin/skills/functional-area-resolver/SKILL.md",
+   "proposedSkillIds": [
+    "garrytan/functional-area-resolver"
+   ],
+   "registryMatch": {
+    "status": "named-different-source",
+    "namedIds": [
+     "garrytan/functional-area-resolver"
+    ],
+    "genericIds": [
+     "route-intent"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/functional-area-resolver.md"
+    ],
+    "landingCommitOrPR": "ae99d443 (2026-09-23); suiteRef b4517125",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "historical-admission",
+    "refs": [
+     "PLAN.md baseline row",
+     "VERIFIED_DISPOSITION.csv explicitly held",
+     "#1955 closed 2026-10-27 as moot"
+    ]
+   },
+   "proposedDisposition": "founder-decision",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/functional-area-resolver.md (named, 2star, route-intent, suiteRef garrytan/gbrain), admitted ae99d443. Path differs: A1 not proven. Twins #1868, #1955 closed completed. Record q-bfd37238.",
+   "evidenceStatus": "FD-7 evidence on record; TM 49.9 capped",
+   "holds": [
+    "C3 GBrain family hold",
+    "A1 path mismatch",
+    "Steward writes off"
+   ],
+   "confidence": "medium",
+   "notes": "Duplicate of closed #1868/#1955.",
+   "shard": "gbrain-c",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Same pattern (functional-area-resolver); verified; held.",
+    "correctedDisposition": "steward-closure-held pending path-equivalence acceptance"
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 2216,
+   "title": "[intake] garrytan/idea-lineage",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/idea-lineage/SKILL.md",
+   "sourceRevision": "main (issue); registry v0.51.6.0 plugin/skills/idea-lineage/SKILL.md",
+   "proposedSkillIds": [
+    "garrytan/idea-lineage"
+   ],
+   "registryMatch": {
+    "status": "named-different-source",
+    "namedIds": [
+     "garrytan/idea-lineage"
+    ],
+    "genericIds": [
+     "concept-synthesis"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/idea-lineage.md"
+    ],
+    "landingCommitOrPR": "ae99d443 (2026-09-23); suiteRef b4517125",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "historical-admission",
+    "refs": [
+     "PLAN.md baseline row",
+     "VERIFIED_DISPOSITION.csv explicitly held",
+     "#1960 closed 2026-10-27 as moot"
+    ]
+   },
+   "proposedDisposition": "founder-decision",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/idea-lineage.md (named, 2star, concept-synthesis, suiteRef garrytan/gbrain), admitted ae99d443. Path differs: A1 not proven. Twins #1873, #1960 closed completed. Record q-bfd37238.",
+   "evidenceStatus": "FD-7 evidence on record; TM 49.9 capped",
+   "holds": [
+    "C3 GBrain family hold",
+    "A1 path mismatch",
+    "Steward writes off"
+   ],
+   "confidence": "medium",
+   "notes": "Duplicate of closed #1873/#1960.",
+   "shard": "gbrain-c",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Same pattern (idea-lineage); verified; held.",
+    "correctedDisposition": "steward-closure-held pending path-equivalence acceptance"
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 2217,
+   "title": "[intake] garrytan/measure-before-you-fix",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/measure-before-you-fix/SKILL.md",
+   "sourceRevision": "main (issue); registry v0.51.6.0 plugin/skills/measure-before-you-fix/SKILL.md",
+   "proposedSkillIds": [
+    "garrytan/measure-before-you-fix"
+   ],
+   "registryMatch": {
+    "status": "named-different-source",
+    "namedIds": [
+     "garrytan/measure-before-you-fix"
+    ],
+    "genericIds": [
+     "systematic-debugging"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/measure-before-you-fix.md"
+    ],
+    "landingCommitOrPR": "ae99d443 (2026-09-23); suiteRef b4517125",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "historical-admission",
+    "refs": [
+     "PLAN.md baseline row",
+     "VERIFIED_DISPOSITION.csv explicitly held",
+     "#1963 closed 2026-10-27 as moot"
+    ]
+   },
+   "proposedDisposition": "founder-decision",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/measure-before-you-fix.md (named, 2star, systematic-debugging, suiteRef garrytan/gbrain), admitted ae99d443. Path differs: A1 not proven. Twins #1876, #1963 closed completed. Record q-bfd37238.",
+   "evidenceStatus": "FD-7 evidence on record; TM 49.9 capped",
+   "holds": [
+    "C3 GBrain family hold",
+    "A1 path mismatch",
+    "Steward writes off"
+   ],
+   "confidence": "medium",
+   "notes": "Duplicate of closed #1876/#1963.",
+   "shard": "gbrain-c",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Same pattern (measure-before-you-fix); verified; held.",
+    "correctedDisposition": "steward-closure-held pending path-equivalence acceptance"
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 2218,
+   "title": "[intake] garrytan/meeting-ingestion",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/meeting-ingestion/SKILL.md",
+   "sourceRevision": "main (issue); registry v0.51.6.0 plugin/skills/meeting-ingestion/SKILL.md",
+   "proposedSkillIds": [
+    "garrytan/meeting-ingestion"
+   ],
+   "registryMatch": {
+    "status": "named-different-source",
+    "namedIds": [
+     "garrytan/meeting-ingestion"
+    ],
+    "genericIds": [
+     "personal-knowledge-management"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/meeting-ingestion.md"
+    ],
+    "landingCommitOrPR": "ae99d443 (2026-09-23); suiteRef b4517125",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "historical-admission",
+    "refs": [
+     "PLAN.md baseline row",
+     "VERIFIED_DISPOSITION.csv explicitly held",
+     "#1965 closed 2026-10-27 as moot"
+    ]
+   },
+   "proposedDisposition": "founder-decision",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/meeting-ingestion.md (named, 2star, personal-knowledge-management, suiteRef garrytan/gbrain), admitted ae99d443. Path differs: A1 not proven. Twins #1878, #1965 closed completed. Record q-bfd37238.",
+   "evidenceStatus": "FD-7 evidence on record; TM 49.9 capped",
+   "holds": [
+    "C3 GBrain family hold",
+    "A1 path mismatch",
+    "Steward writes off"
+   ],
+   "confidence": "medium",
+   "notes": "Duplicate of closed #1878/#1965.",
+   "shard": "gbrain-c",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Same pattern (meeting-ingestion); verified; held.",
+    "correctedDisposition": "steward-closure-held pending path-equivalence acceptance"
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 2219,
+   "title": "[intake] garrytan/minion-orchestrator",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/minion-orchestrator/SKILL.md",
+   "sourceRevision": "main (issue); registry v0.51.6.0 plugin/skills/minion-orchestrator/SKILL.md",
+   "proposedSkillIds": [
+    "garrytan/minion-orchestrator"
+   ],
+   "registryMatch": {
+    "status": "named-different-source",
+    "namedIds": [
+     "garrytan/minion-orchestrator"
+    ],
+    "genericIds": [
+     "multi-agent-orchestration-v"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/minion-orchestrator.md"
+    ],
+    "landingCommitOrPR": "ae99d443 (2026-09-23); suiteRef b4517125",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "historical-admission",
+    "refs": [
+     "PLAN.md baseline row",
+     "VERIFIED_DISPOSITION.csv explicitly held",
+     "#1967 closed 2026-10-27 as moot"
+    ]
+   },
+   "proposedDisposition": "founder-decision",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/minion-orchestrator.md (named, 2star, multi-agent-orchestration-v, suiteRef garrytan/gbrain), admitted ae99d443. Path differs: A1 not proven. Twins #1880, #1967 closed completed. Record q-bfd37238.",
+   "evidenceStatus": "FD-7 evidence on record; TM 49.9 capped",
+   "holds": [
+    "C3 GBrain family hold",
+    "A1 path mismatch",
+    "Steward writes off"
+   ],
+   "confidence": "medium",
+   "notes": "Duplicate of closed #1880/#1967.",
+   "shard": "gbrain-c",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Same pattern (minion-orchestrator); verified; held.",
+    "correctedDisposition": "steward-closure-held pending path-equivalence acceptance"
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 2220,
+   "title": "[intake] garrytan/remote-mcp",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/remote-mcp/SKILL.md",
+   "sourceRevision": "main (issue); registry v0.51.6.0 plugin/skills/remote-mcp/SKILL.md",
+   "proposedSkillIds": [
+    "garrytan/remote-mcp"
+   ],
+   "registryMatch": {
+    "status": "named-different-source",
+    "namedIds": [
+     "garrytan/remote-mcp"
+    ],
+    "genericIds": [
+     "mcp-server-deployment"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/remote-mcp.md",
+     "registry/arbor/pins/garrytan/remote-mcp/a78b42e2e2e5a412514ddebd62540bdbdfa9de1f6714512b5058b026458b94c0.json"
+    ],
+    "landingCommitOrPR": "ae99d443 (2026-09-23); suiteRef b4517125",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "historical-admission",
+    "refs": [
+     "PLAN.md baseline row",
+     "VERIFIED_DISPOSITION.csv explicitly held",
+     "#1972 closed 2026-10-27 as moot"
+    ]
+   },
+   "proposedDisposition": "founder-decision",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/remote-mcp.md (named, 2star, mcp-server-deployment, suiteRef garrytan/gbrain; also an Arbor pin), admitted ae99d443. Path differs: A1 not proven. Twins #1913, #1972 closed completed. Record q-bfd37238.",
+   "evidenceStatus": "FD-7 evidence on record; TM 49.9 capped",
+   "holds": [
+    "C3 GBrain family hold",
+    "A1 path mismatch",
+    "Steward writes off"
+   ],
+   "confidence": "medium",
+   "notes": "Duplicate of closed #1913/#1972. Version sync touching this record would also need Arbor projection regeneration (pinned subject).",
+   "shard": "gbrain-c",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Same pattern (remote-mcp); also verified an Arbor pin exists at registry/arbor/pins/garrytan/remote-mcp/a78b42e2...json, so any version sync must regenerate Arbor projection, as the record notes. Held.",
+    "correctedDisposition": "steward-closure-held pending path-equivalence acceptance; version sync needs Arbor regen"
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 2221,
+   "title": "[intake] garrytan/research-compendium",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/research-compendium/SKILL.md",
+   "sourceRevision": "main (issue); registry v0.51.6.0 plugin/skills/research-compendium/SKILL.md",
+   "proposedSkillIds": [
+    "garrytan/research-compendium"
+   ],
+   "registryMatch": {
+    "status": "named-different-source",
+    "namedIds": [
+     "garrytan/research-compendium"
+    ],
+    "genericIds": [
+     "research"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/research-compendium.md"
+    ],
+    "landingCommitOrPR": "ae99d443 (2026-09-23); suiteRef b4517125",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "historical-admission",
+    "refs": [
+     "PLAN.md baseline row",
+     "VERIFIED_DISPOSITION.csv explicitly held",
+     "#1975 closed 2026-10-27 as moot"
+    ]
+   },
+   "proposedDisposition": "founder-decision",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/research-compendium.md (named, 2star, research, suiteRef garrytan/gbrain), admitted ae99d443. Path differs: A1 not proven. Twins #1887, #1975 closed completed. Record q-bfd37238.",
+   "evidenceStatus": "FD-7 evidence on record; TM 49.9 capped",
+   "holds": [
+    "C3 GBrain family hold",
+    "A1 path mismatch",
+    "Steward writes off"
+   ],
+   "confidence": "medium",
+   "notes": "Duplicate of closed #1887/#1975.",
+   "shard": "gbrain-c",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Same pattern (research-compendium); verified; held.",
+    "correctedDisposition": "steward-closure-held pending path-equivalence acceptance"
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 2222,
+   "title": "[intake] garrytan/signal-detector",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/signal-detector/SKILL.md",
+   "sourceRevision": "main (issue); registry v0.51.6.0 plugin/skills/signal-detector/SKILL.md",
+   "proposedSkillIds": [
+    "garrytan/signal-detector"
+   ],
+   "registryMatch": {
+    "status": "named-different-source",
+    "namedIds": [
+     "garrytan/signal-detector"
+    ],
+    "genericIds": [
+     "personal-knowledge-management"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/signal-detector.md"
+    ],
+    "landingCommitOrPR": "ae99d443 (2026-09-23); suiteRef b4517125",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "historical-admission",
+    "refs": [
+     "PLAN.md baseline row",
+     "VERIFIED_DISPOSITION.csv explicitly held",
+     "#1980 closed 2026-10-27 as moot"
+    ]
+   },
+   "proposedDisposition": "founder-decision",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/signal-detector.md (named, 2star, personal-knowledge-management, suiteRef garrytan/gbrain), admitted ae99d443. Path differs: A1 not proven. Twins #1892, #1980 closed completed. Record q-bfd37238.",
+   "evidenceStatus": "FD-7 evidence on record; TM 49.9 capped",
+   "holds": [
+    "C3 GBrain family hold",
+    "A1 path mismatch",
+    "Steward writes off"
+   ],
+   "confidence": "medium",
+   "notes": "Duplicate of closed #1892/#1980.",
+   "shard": "gbrain-c",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Same pattern (signal-detector); verified; held.",
+    "correctedDisposition": "steward-closure-held pending path-equivalence acceptance"
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 2223,
+   "title": "[intake] garrytan/skill-optimizer",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/skill-optimizer/SKILL.md",
+   "sourceRevision": "main (issue); registry v0.51.6.0 plugin/skills/skill-optimizer/SKILL.md",
+   "proposedSkillIds": [
+    "garrytan/skill-optimizer"
+   ],
+   "registryMatch": {
+    "status": "named-different-source",
+    "namedIds": [
+     "garrytan/skill-optimizer"
+    ],
+    "genericIds": [
+     "prompt-optimization"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/skill-optimizer.md"
+    ],
+    "landingCommitOrPR": "ae99d443 (2026-09-23); suiteRef b4517125",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "historical-admission",
+    "refs": [
+     "PLAN.md baseline row",
+     "VERIFIED_DISPOSITION.csv explicitly held",
+     "#1983 closed 2026-10-27 as moot"
+    ]
+   },
+   "proposedDisposition": "founder-decision",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/skill-optimizer.md (named, 2star, prompt-optimization, suiteRef garrytan/gbrain), admitted ae99d443. Path differs: A1 not proven. Twins #1895, #1983 closed completed. Record q-bfd37238.",
+   "evidenceStatus": "FD-7 evidence on record; TM 49.9 capped",
+   "holds": [
+    "C3 GBrain family hold",
+    "A1 path mismatch",
+    "Steward writes off"
+   ],
+   "confidence": "medium",
+   "notes": "Duplicate of closed #1895/#1983.",
+   "shard": "gbrain-c",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Same pattern (skill-optimizer); verified; held.",
+    "correctedDisposition": "steward-closure-held pending path-equivalence acceptance"
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 2224,
+   "title": "[intake] garrytan/strategic-reading",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/strategic-reading/SKILL.md",
+   "sourceRevision": "main (issue); registry v0.51.6.0 plugin/skills/strategic-reading/SKILL.md",
+   "proposedSkillIds": [
+    "garrytan/strategic-reading"
+   ],
+   "registryMatch": {
+    "status": "named-different-source",
+    "namedIds": [
+     "garrytan/strategic-reading"
+    ],
+    "genericIds": [
+     "document-analyst"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/strategic-reading.md"
+    ],
+    "landingCommitOrPR": "ae99d443 (2026-09-23); suiteRef b4517125",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "historical-admission",
+    "refs": [
+     "PLAN.md baseline row",
+     "VERIFIED_DISPOSITION.csv explicitly held",
+     "#1989 closed 2026-10-27 as moot"
+    ]
+   },
+   "proposedDisposition": "founder-decision",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/strategic-reading.md (named, 2star, document-analyst, suiteRef garrytan/gbrain), admitted ae99d443. Path differs: A1 not proven. Twins #1901, #1989 closed completed. Record q-bfd37238.",
+   "evidenceStatus": "FD-7 evidence on record; TM 49.9 capped",
+   "holds": [
+    "C3 GBrain family hold",
+    "A1 path mismatch",
+    "Steward writes off"
+   ],
+   "confidence": "medium",
+   "notes": "Duplicate of closed #1901/#1989.",
+   "shard": "gbrain-c",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Same pattern (strategic-reading); verified; held.",
+    "correctedDisposition": "steward-closure-held pending path-equivalence acceptance"
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 2225,
+   "title": "[intake] garrytan/two-tier-extraction",
+   "kind": "watcher-child",
+   "umbrella": 1835,
+   "sourceRepo": "garrytan/gbrain",
+   "sourcePath": "skills/two-tier-extraction/SKILL.md",
+   "sourceRevision": "main (issue); registry v0.51.6.0 plugin/skills/two-tier-extraction/SKILL.md",
+   "proposedSkillIds": [
+    "garrytan/two-tier-extraction"
+   ],
+   "registryMatch": {
+    "status": "named-different-source",
+    "namedIds": [
+     "garrytan/two-tier-extraction"
+    ],
+    "genericIds": [
+     "knowledge-harvest"
+    ],
+    "recordPaths": [
+     "registry/named/garrytan/two-tier-extraction.md"
+    ],
+    "landingCommitOrPR": "ae99d443 (2026-09-23); suiteRef b4517125",
+    "suiteRef": "garrytan/gbrain"
+   },
+   "l4": {
+    "status": "historical-admission",
+    "refs": [
+     "PLAN.md baseline row",
+     "VERIFIED_DISPOSITION.csv explicitly held",
+     "#1991 closed 2026-10-27 as moot"
+    ]
+   },
+   "proposedDisposition": "founder-decision",
+   "closureRoute": "steward-closure-held",
+   "closureProof": "registry/named/garrytan/two-tier-extraction.md (named, 2star, knowledge-harvest, suiteRef garrytan/gbrain), admitted ae99d443. Path differs: A1 not proven. Twins #1903, #1991 closed completed. Record q-bfd37238.",
+   "evidenceStatus": "FD-7 evidence on record; TM 49.9 capped",
+   "holds": [
+    "C3 GBrain family hold",
+    "A1 path mismatch",
+    "Steward writes off"
+   ],
+   "confidence": "medium",
+   "notes": "Duplicate of closed #1903/#1991.",
+   "shard": "gbrain-c",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ],
+   "independentVerification": {
+    "upheld": true,
+    "problems": "Same pattern (two-tier-extraction); issue body source skills/two-tier-extraction/SKILL.md, registry plugin/skills/two-tier-extraction; twins #1903/#1991 closed completed; held.",
+    "correctedDisposition": "steward-closure-held pending path-equivalence acceptance"
+   },
+   "finalState": "open"
+  },
+  {
+   "issue": 2274,
+   "title": "[intake] single: reader-adapted-technical-explanation — mizchi/explainer",
+   "labelsAtCensus": [
+    "intake",
+    "intake:topology-approved",
+    "intake:evidence-review"
+   ],
+   "handledBy": "one-shot run oneshot-1882b00e5acf (Lane B)",
+   "finalState": "open (see report)"
+  },
+  {
+   "issue": 2275,
+   "title": "[intake] single: mutation-guided-change-verification — timini/agentic-verification",
+   "labelsAtCensus": [
+    "intake",
+    "intake:topology-approved",
+    "intake:evidence-review"
+   ],
+   "handledBy": "one-shot run oneshot-1882b00e5acf (Lane B)",
+   "finalState": "open (see report)"
+  },
+  {
+   "issue": 2438,
+   "title": "[intake] Cloudflare security-audit — adversarial vulnerability verification",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake"
+   ],
+   "handledBy": "Lane C L4 packet",
+   "finalState": "open (see report)"
+  },
+  {
+   "issue": 2476,
+   "title": "[intake] single: fastify-api-development — mcollina/fastify-best-practices",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake"
+   ],
+   "handledBy": "Lane C L4 packet",
+   "finalState": "open (see report)"
+  },
+  {
+   "issue": 2477,
+   "title": "[intake] single: modern-web-platform-guidance — GoogleChrome/modern-web-guidance",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake"
+   ],
+   "handledBy": "Lane C L4 packet",
+   "finalState": "open (see report)"
+  },
+  {
+   "issue": 2521,
+   "title": "[intake] single: model-serving-performance-tuning — sybil-solutions/inference-optimisation",
+   "labelsAtCensus": [
+    "needs-triage",
+    "intake"
+   ],
+   "handledBy": "Lane C L4 packet",
+   "finalState": "open (see report)"
+  },
+  {
+   "issue": 2707,
+   "title": "[intake] 5 health & nutrition skills from healthvietnam/healthvietnam.com",
+   "labelsAtCensus": [],
+   "handledBy": "Lane C L4 packet (5 candidates)",
+   "finalState": "open (see report)"
+  }
+ ]
+}
