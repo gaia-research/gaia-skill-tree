@@ -1,6 +1,23 @@
 {
   "skills": [
     {
+      "id": "garrytan/brain-ops",
+      "name": "Brain Ops",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 40.0,
+      "contributor": "garrytan",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/brain-ops.json"
+      },
+      "genericSkillRef": "knowledge-management"
+    },
+    {
       "id": "garrytan/brain-pdf",
       "name": "brain-pdf",
       "level": "2★",
@@ -832,28 +849,11 @@
         "self": "/api/v1/skills/garrytan/query.json"
       },
       "genericSkillRef": "knowledge-query"
-    },
-    {
-      "id": "garrytan/remote-mcp",
-      "name": "remote-mcp",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 0.0,
-      "contributor": "garrytan",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/garrytan/remote-mcp.json"
-      },
-      "genericSkillRef": "mcp-server-deployment"
     }
   ],
   "page": 4,
   "totalPages": 8,
-  "totalSkills": 356,
+  "totalSkills": 357,
   "_links": {
     "self": "/api/v1/skills/page-4.json",
     "prev": "/api/v1/skills/page-3.json",

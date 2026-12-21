@@ -713,6 +713,23 @@
       "genericSkillRef": "systematic-debugging"
     },
     {
+      "id": "mizchi/explainer",
+      "name": "Explainer",
+      "level": "3★",
+      "trustMagnitude": 63.85,
+      "overallTrustGrade": "B",
+      "fusionScore": 40.0,
+      "contributor": "mizchi",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/mizchi/explainer.json"
+      },
+      "genericSkillRef": "verified-adaptive-explanation"
+    },
+    {
       "id": "mattpocock/grill-me",
       "name": "Grill Me",
       "level": "3★",
@@ -881,28 +898,11 @@
         "self": "/api/v1/skills/garrytan/db-repair.json"
       },
       "genericSkillRef": "postgres-best-practices"
-    },
-    {
-      "id": "garrytan/postgres-adopt",
-      "name": "postgres-adopt",
-      "level": "3★",
-      "trustMagnitude": 54.9,
-      "overallTrustGrade": "B",
-      "fusionScore": 0.0,
-      "contributor": "garrytan",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/garrytan/postgres-adopt.json"
-      },
-      "genericSkillRef": "postgres-best-practices"
     }
   ],
   "page": 2,
   "totalPages": 8,
-  "totalSkills": 356,
+  "totalSkills": 357,
   "_links": {
     "self": "/api/v1/skills/page-2.json",
     "prev": "/api/v1/skills/index.json",
