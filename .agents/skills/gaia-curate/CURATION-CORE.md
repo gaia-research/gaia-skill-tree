@@ -31,7 +31,7 @@ Cosine similarity scores and threshold tiers are **retrieval recall hints, not n
 3. **Proximity flags are not fusion or suite proof.** Multiple high-similarity generic options (`IMPLIED_FUSION`) indicate multi-domain semantic overlap or phrasing ambiguity; they do not prove an implied fusion node is missing or required. Similarly, nearby named neighbor skills are advisory context, not an automatic suite declaration.
 4. **Exact deduplication requires proof.** An exact duplicate decision requires matching canonical URL, cited origin, or exact SHA-256 content hash. A non-null dedupe object with `matched: false` is not a duplicate.
 5. **Mandatory advisory principles receipt before L4.** Every prefilled candidate automatically receives a durable principles assessment receipt (`generated-output/curation/<candidate>.assessment.json`) evaluated against the versioned curation principles rubric (`src/gaia_cli/data/curation/principles.json`). This receipt evaluates source validity, packaging, neutrality, and ontological fit. An assessment receipt is mandatory input for L4 review.
-6. **The machine never ratifies or makes an L4 decision.** Machine proposals, embedding ranks, and advisory outputs (including Jev sidecars) are strictly non-authoritative advisory context. Only an authorized human reviewer inspecting the candidate, the discovery packet, and the principles assessment receipt holds the authority to ratify topology.
+6. **Retrieval never ratifies.** Machine proposals, embedding ranks, and advisory outputs (including Jev sidecars) are strictly non-authoritative advisory context. Topology is ratified by a maintainer's recorded L4 decision (manual mode) or by the lead's recorded decision under a founder one-shot run grant ([ratification](../../../founder/ONESHOT_RATIFICATION_2026-12-20.md) §IX); either way the decision reads the candidate, the packet and the principles assessment receipt.
 7. **Historical viability fixtures are harness threshold tests, not gold ontology.** Older test fixtures (such as `luna-viability-page.json` and `luna-viability-expected.json`) capture historical test-harness threshold behaviors; they do not define canonical Gaia ontological ground truth.
 
 The persisted generic snapshot still governs validation: persist the complete `gaia dev list --generic --json` array before worker dispatch, copy it into `genericSnapshot.generics`, record that exact command, and SHA-256 canonical JSON (`sort_keys=True`, compact separators) into `contentSha256`. Validate every mapped packet against that separate persisted JSON array: the validator rejects absent or mismatched trusted snapshots and mapping IDs absent from the receipt.
@@ -68,28 +68,11 @@ An L4 human reviews every candidate row, all deferrals, proposed new generics, a
    Reruns principles evaluation with live Jev advisory advice if requested.
 3. **L4 human review:**
    Human examines candidate SKILL.md, packet mapping options, and assessment receipt.
-4. **L4 ratification (operator + independently verified human authorization):**
-   ```bash
-   # For MAP the generic metadata flags are OPTIONAL and are resolved from the
-   # live canonical node; supply them only to assert a value (mismatches are
-   # rejected, so MAP can never rewrite canonical metadata).
-   gaia dev ratify registry-for-review/discovery-packets/<candidate>.json \
-     --decision {MAP,NEW_GENERIC} \
-     --generic-id <generic-id> \
-     [--generic-name <name> --generic-description <desc> --generic-type {basic,fusion}] \
-     [--prereqs <a,b,c>] \
-     --contributor <handle> \
-     --skill-name <kebab-name> \
-     [--skill-file-url https://github.com/owner/repo/blob/branch/SKILL.md] \
-     --assessment generated-output/curation/<candidate>.assessment.json \
-     --reviewed-by <user> \
-     --approval-ref <ref> \
-     --reason "<rationale>" \
-     --acknowledge-human-review
-   ```
-   `NEW_GENERIC` requires `--generic-name`, `--generic-description` and `--generic-type`. Atomically attaches `l4Resolution` containing the ratified generic/named identities, blob URL, and `humanReview` attestation metadata. Requires operator override and explicit human acknowledgement; operator authorization alone is not L4 approval.
+4. **L4 decision (recorded, never inferred):**
+   - **Manual mode (default):** submit the reviewed `skills:` YAML with `gaia push --from-file`, record the topology decision as an issue comment, and a maintainer applies `intake:topology-approved` (the `intake-approval.yml` gate checks the actor's permission).
+   - **One-shot mode:** the lead records the decision on the intake issue as a policy delegation under the founder run grant, after an independent adversarial check for new generics, fusions and suites, then applies the label.
 
-   **Enforcement boundary:** local flags, comments, invented reviewer identities/references, timestamps, rationales and `humanOverride=true` are never approval authority. Ratification and trusted submission independently verify the complete reviewed inventory, exact named identities, full generic definitions/topology, source and packet digests, mandatory assessment/rubric, live snapshot, submission route and manifest digest against a trusted authorization envelope. The review payload is hashed independently of that envelope. Without an established independent human ceremony, leave L4 pending and do not ratify or submit. Authenticated human approval may select an outside-top-K generic without fabricating retrieval scores. Ordinary YAML and issue-form submissions remain unreviewed proposals, not trusted post-L4 intake.
+   **Enforcement boundary:** local flags, comments, invented reviewer identities/references, timestamps, rationales and `humanOverride=true` are never approval authority, and a delegated decision is never described as a human review. `gaia dev ratify` (with `--assessment`) still records `l4Resolution` metadata for packet routes, but its `--authorization-envelope` / trusted-packet path is **unwired and is not the L4 route** (`_verifyTrustedEnvelope` is a permanent fail-closed stub; #2453). Do not treat it as a blocker and do not build a ceremony around it. Authenticated choices may select an outside-top-K generic without fabricating retrieval scores.
 5. **Intake submission (new discoveries only; existing intakes continue evidence review):**
    ```bash
    gaia push --from-file registry-for-review/discovery-packets/<candidate>.json

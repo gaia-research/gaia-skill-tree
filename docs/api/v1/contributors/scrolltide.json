@@ -1,0 +1,36 @@
+{
+  "handle": "scrolltide",
+  "namedSkills": [
+    {
+      "id": "scrolltide/scrolltide-ai-studio",
+      "name": "Scrolltide AI Studio",
+      "level": "3★",
+      "trustMagnitude": 78.75,
+      "overallTrustGrade": "B",
+      "fusionScore": 0.0,
+      "contributor": "scrolltide",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/scrolltide/scrolltide-ai-studio.json"
+      },
+      "genericSkillRef": "scroll-world"
+    }
+  ],
+  "namedSkillsCount": 1,
+  "topSkill": {
+    "id": "scrolltide/scrolltide-ai-studio",
+    "level": "3★",
+    "trustMagnitude": 78.75
+  },
+  "prestigeScore": 78.75,
+  "gradeDistribution": {
+    "B": 1
+  },
+  "_links": {
+    "self": "/api/v1/contributors/scrolltide.json",
+    "list": "/api/v1/contributors/index.json"
+  }
+}
