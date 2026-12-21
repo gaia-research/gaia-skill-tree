@@ -103,6 +103,57 @@
       "genericSkillRef": "web-scrape"
     },
     {
+      "id": "fahniazz/cartoon-3d-short",
+      "name": "Cartoon 3D Short",
+      "level": "3★",
+      "trustMagnitude": 105.8,
+      "overallTrustGrade": "A",
+      "fusionScore": 160.0,
+      "contributor": "fahniazz",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/fahniazz/cartoon-3d-short.json"
+      },
+      "genericSkillRef": "video-composition"
+    },
+    {
+      "id": "fahniazz/minecraft-shorts",
+      "name": "Minecraft Shorts",
+      "level": "3★",
+      "trustMagnitude": 105.8,
+      "overallTrustGrade": "A",
+      "fusionScore": 160.0,
+      "contributor": "fahniazz",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/fahniazz/minecraft-shorts.json"
+      },
+      "genericSkillRef": "video-composition"
+    },
+    {
+      "id": "fahniazz/minecraft-story",
+      "name": "Minecraft Story",
+      "level": "3★",
+      "trustMagnitude": 105.8,
+      "overallTrustGrade": "A",
+      "fusionScore": 160.0,
+      "contributor": "fahniazz",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/fahniazz/minecraft-story.json"
+      },
+      "genericSkillRef": "video-composition"
+    },
+    {
       "id": "fahniazz/captions",
       "name": "Captions",
       "level": "4★",
@@ -847,62 +898,11 @@
         "self": "/api/v1/skills/google-deepmind/workflow-skill-creator.json"
       },
       "genericSkillRef": "skill-authoring"
-    },
-    {
-      "id": "obra/test-driven-development",
-      "name": "test-driven-development",
-      "level": "3★",
-      "trustMagnitude": 58.9,
-      "overallTrustGrade": "B",
-      "fusionScore": 0.0,
-      "contributor": "obra",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/obra/test-driven-development.json"
-      },
-      "genericSkillRef": "test-driven-development"
-    },
-    {
-      "id": "mattpocock/triage",
-      "name": "Triage",
-      "level": "3★",
-      "trustMagnitude": 56.21,
-      "overallTrustGrade": "B",
-      "fusionScore": 0.0,
-      "contributor": "mattpocock",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/mattpocock/triage.json"
-      },
-      "genericSkillRef": "issue-triage"
-    },
-    {
-      "id": "garrytan/db-repair",
-      "name": "db-repair",
-      "level": "3★",
-      "trustMagnitude": 54.9,
-      "overallTrustGrade": "B",
-      "fusionScore": 0.0,
-      "contributor": "garrytan",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/garrytan/db-repair.json"
-      },
-      "genericSkillRef": "postgres-best-practices"
     }
   ],
   "page": 2,
   "totalPages": 8,
-  "totalSkills": 357,
+  "totalSkills": 360,
   "_links": {
     "self": "/api/v1/skills/page-2.json",
     "prev": "/api/v1/skills/index.json",

@@ -1303,6 +1303,66 @@
       "resolvedRevision": null,
       "deliveredContentSha256": null
     },
+    "fahniazz/cartoon-3d-short": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/cartoon-3d-short/SKILL.md",
+        "owner": "fahniazz",
+        "repo": "claude-shorts-skills",
+        "ref": "main",
+        "subpath": "skills/cartoon-3d-short",
+        "entrypoint": "skills/cartoon-3d-short/SKILL.md",
+        "installSubpath": "skills/cartoon-3d-short"
+      },
+      "currentSkillContentSha256": "859240e71108c688490d05ec2667889a6e32d4baa1d3110809fd1a13e8f267c5",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "fahniazz/minecraft-shorts": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-shorts/SKILL.md",
+        "owner": "fahniazz",
+        "repo": "claude-shorts-skills",
+        "ref": "main",
+        "subpath": "skills/minecraft-shorts",
+        "entrypoint": "skills/minecraft-shorts/SKILL.md",
+        "installSubpath": "skills/minecraft-shorts"
+      },
+      "currentSkillContentSha256": "cf9e0741bd0c01a216ff85d20fb09017c695d6ef13918e7bd9483f2ceec3fff9",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "fahniazz/minecraft-story": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-story/SKILL.md",
+        "owner": "fahniazz",
+        "repo": "claude-shorts-skills",
+        "ref": "main",
+        "subpath": "skills/minecraft-story",
+        "entrypoint": "skills/minecraft-story/SKILL.md",
+        "installSubpath": "skills/minecraft-story"
+      },
+      "currentSkillContentSha256": "9c5466b02374aa74e10a45e53be6c163ca7473f3fe924a66dd846f798651be0e",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
     "favorchurch/attendees": {
       "state": "unknown",
       "reason": "not-observed",
