@@ -572,6 +572,9 @@ class TestS8TrustAnnotations:
 
         monkeypatch.setattr(helpers, "_preflight_star_gate", spy)
         monkeypatch.setattr("gaia_cli.origin.contenderPool", lambda root, merged: {"pool": True})
+        # The fake pool holds no contender, so hold Origin explicitly: otherwise the
+        # Unique-branch Origin cap (#2730) lowers the target to 3★ and no 4★ gate runs.
+        monkeypatch.setattr("gaia_cli.promotion.checkUniqueBranchGate", lambda *a, **kw: {"originPresent": True})
         root = _trust_repo(tmp_path, **{"owner/child": {"level": "1★", "links": BLOB, "evidence": [
             {"type": "github-stars-own", "source": "https://github.com/owner/child", "stars": 100000}
         ]}})
