@@ -68,7 +68,7 @@ gaia curate --resume <RUN_ID>
 
 Run state lives at `.gaia/curation/runs/<run_id>/state.json`. Resume must verify source, packet and generic-catalog freshness before reusing completed work. Failed, deferred, rejected and proven-duplicate candidates remain visible in the full L4 inventory; a review-ready packet is not a human-approved packet.
 
-**L4 is independent human authority.** Editing `l4Resolution`, inventing a reviewer/reference, setting an acknowledgement flag or using operator override never clears the gate. Trusted ratification and packet submission require independently verified authorization over the exact reviewed inventory and payload. When that ceremony is unavailable, the protected workflow remains pending human approval.
+**L4 is a recorded topology decision, never an agent's say-so.** Editing `l4Resolution`, inventing a reviewer/reference, setting an acknowledgement flag or using operator override never clears the gate. In manual mode L4 is the `skills:` YAML submitted with `gaia push --from-file`, the decision as an issue comment, and the maintainer-applied `intake:topology-approved` label. In a founder-granted one-shot run, L4 is a policy delegation recorded on the intake issue under the run grant ([ratification](founder/ONESHOT_RATIFICATION_2026-12-20.md) §IX). The `gaia dev ratify --authorization-envelope` / trusted-packet route is unwired and is not the L4 route.
 
 After authorized L4, use the existing intake, `/ev-pipeline`, evidence approval, CLI-only ingestion, Trust Magnitude appraisal and human calibration workflows. The CLI does not automatically run these downstream governance steps, open a promotion PR, close issues, or merge. Final merge requires founder authorization; green CI is not merge permission.
 

@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-07T14:38:08Z",
+  "generatedAt": "2026-12-19T20:55:00Z",
   "distribution": {
-    "total": 351,
+    "total": 356,
     "S": 3,
-    "A": 54,
-    "B": 57,
+    "A": 56,
+    "B": 60,
     "C": 235,
     "ungraded": 2,
     "floor": 0,
@@ -680,6 +680,19 @@
       "branch": "unique"
     },
     {
+      "id": "mankidev/antialgorithm",
+      "trustMagnitude": 115.68,
+      "grade": "A",
+      "level": "4★",
+      "storedStars": "4★",
+      "typeBreakdown": {
+        "github-stars-own": 79.68,
+        "repo-own": 36.0
+      },
+      "origin": true,
+      "branch": "unique"
+    },
+    {
       "id": "k-dense-ai/deepchem",
       "trustMagnitude": 111.0,
       "grade": "A",
@@ -745,6 +758,19 @@
         "social-signal": 60.02,
         "repo-own": 24.66,
         "github-stars-own": 25.24
+      },
+      "origin": true,
+      "branch": "unique"
+    },
+    {
+      "id": "fahniazz/captions",
+      "trustMagnitude": 104.98,
+      "grade": "A",
+      "level": "4★",
+      "storedStars": "4★",
+      "typeBreakdown": {
+        "github-stars-own": 68.98,
+        "repo-own": 36.0
       },
       "origin": true,
       "branch": "unique"
@@ -999,6 +1025,32 @@
       "branch": "suite"
     },
     {
+      "id": "danielwh2/sprite-stacking",
+      "trustMagnitude": 87.45,
+      "grade": "B",
+      "level": "3★",
+      "storedStars": "3★",
+      "typeBreakdown": {
+        "github-stars-own": 86.09,
+        "repo-own": 1.36
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
+      "id": "aaryan1524/visualize",
+      "trustMagnitude": 84.85,
+      "grade": "B",
+      "level": "3★",
+      "storedStars": "3★",
+      "typeBreakdown": {
+        "github-stars-own": 82.87,
+        "repo-own": 1.98
+      },
+      "origin": false,
+      "branch": "standard"
+    },
+    {
       "id": "t3dotgg/modernize",
       "trustMagnitude": 83.83,
       "grade": "B",
@@ -1076,6 +1128,19 @@
         "github-stars-own": 39.7,
         "repo-own": 10.2,
         "peer-review": 30.0
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
+      "id": "scrolltide/scrolltide-ai-studio",
+      "trustMagnitude": 78.75,
+      "grade": "B",
+      "level": "3★",
+      "storedStars": "3★",
+      "typeBreakdown": {
+        "github-stars-own": 77.54,
+        "repo-own": 1.21
       },
       "origin": true,
       "branch": "standard"
@@ -1206,7 +1271,7 @@
       "typeBreakdown": {
         "social-signal": 60.98
       },
-      "origin": true,
+      "origin": false,
       "branch": "standard"
     },
     {
@@ -1325,7 +1390,7 @@
         "github-stars-own": 39.14,
         "repo-own": 10.76
       },
-      "origin": true,
+      "origin": false,
       "branch": "standard"
     },
     {
@@ -4881,6 +4946,16 @@
         "contributor": "heygen-com"
       }
     ],
+    "creative-divergence": [
+      {
+        "origin": true,
+        "level": "4★",
+        "status": "named",
+        "redacted": false,
+        "id": "mankidev/antialgorithm",
+        "contributor": "mankidev"
+      }
+    ],
     "decision-ticket-planning": [
       {
         "origin": true,
@@ -5593,6 +5668,16 @@
         "contributor": "garrytan"
       }
     ],
+    "layered-sprite-construction": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "danielwh2/sprite-stacking",
+        "contributor": "danielwh2"
+      }
+    ],
     "literature-search": [
       {
         "origin": true,
@@ -6175,8 +6260,8 @@
         "level": "3★",
         "status": "named",
         "redacted": false,
-        "id": "oso95/scroll-world",
-        "contributor": "oso95"
+        "id": "scrolltide/scrolltide-ai-studio",
+        "contributor": "scrolltide"
       }
     ],
     "security-audit": [
@@ -6536,11 +6621,11 @@
     "video-captions": [
       {
         "origin": true,
-        "level": "3★",
+        "level": "4★",
         "status": "named",
         "redacted": false,
-        "id": "heygen-com/embedded-captions",
-        "contributor": "heygen-com"
+        "id": "fahniazz/captions",
+        "contributor": "fahniazz"
       }
     ],
     "video-composition": [
