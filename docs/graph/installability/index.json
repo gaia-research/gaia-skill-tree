@@ -9067,6 +9067,26 @@
       "resolvedRevision": null,
       "deliveredContentSha256": null
     },
+    "timini/verify": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/timini/agentic-verification/blob/main/plugin/skills/verify/SKILL.md",
+        "owner": "timini",
+        "repo": "agentic-verification",
+        "ref": "main",
+        "subpath": "plugin/skills/verify",
+        "entrypoint": "plugin/skills/verify/SKILL.md",
+        "installSubpath": "plugin/skills/verify"
+      },
+      "currentSkillContentSha256": "9351d2e93f872cdb7683a264d593258f2cb97b2a46a9670cb7e3a8247aa3ce0c",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
     "trailhq/trail-code": {
       "state": "unknown",
       "reason": "not-observed",

@@ -94,7 +94,7 @@ Uniques — Basic Skills that reached elite mastery (4★+) through depth alone,
     └─ ○ emilkowalski/animate  [4★]
   ◉ cathrynlavery/diagram-design  [4★]
 
-(321 skills total — see docs/tree.md)
+(322 skills total — see docs/tree.md)
 ```
 <!-- gaia:registry-end -->
 

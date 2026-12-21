@@ -2,29 +2,29 @@
   "schema": "gaia.skill-index/v2",
   "generatedAt": "2026-12-21T00:00:00.000Z",
   "source": "https://gaiaskilltree.com",
-  "sourceDigest": "sha256:2a060f98d6739375d1406e2e11e9d3ec0b149484ba3a8484c537e8dd7f73f35b",
-  "sourceRevision": "sha256:2a060f98d6739375d1406e2e11e9d3ec0b149484ba3a8484c537e8dd7f73f35b",
+  "sourceDigest": "sha256:e9de77391a38c917f4e3eade694fdc07615e190715f13cfe1312633b6262f806",
+  "sourceRevision": "sha256:e9de77391a38c917f4e3eade694fdc07615e190715f13cfe1312633b6262f806",
   "sourceWorkflow": "gaia-skill-tree/scripts/generateNamedIndex.py -> registry/named-skills.json",
   "builder": {
     "version": "skill-index-builder/0.2.0",
     "expansion": "generated"
   },
   "stats": {
-    "docs": 474,
+    "docs": 475,
     "awaitingClassification": 44,
     "unreachable": 93,
-    "missingTags": 311,
+    "missingTags": 312,
     "expandedDocs": 385,
     "staleExpansions": 1,
     "avgFieldLen": {
-      "name": 2.2236,
-      "id": 3.4515,
-      "title": 2.6245,
-      "tags": 2.2637,
-      "genericSkillRef": 2.3586,
-      "expansions": 63.3523,
-      "terms": 51.5063,
-      "description": 33.5148
+      "name": 2.2211,
+      "id": 3.4484,
+      "title": 2.6211,
+      "tags": 2.2589,
+      "genericSkillRef": 2.3621,
+      "expansions": 63.2189,
+      "terms": 51.3979,
+      "description": 33.5495
     }
   },
   "docs": [
@@ -41727,6 +41727,32 @@
         "level": "3★",
         "grade": "B",
         "trustNumber": 59.74
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
+      "id": "timini/verify",
+      "name": "Verify",
+      "title": "Verify",
+      "contributor": "timini",
+      "genericSkillRef": "mutation-based-test-adequacy",
+      "description": "Proves that a code change in a Python/pytest project is actually checked by its tests: defines the check before coding, runs every mutant of the changed lines in a disposable copy, writes tests until they catch the mutants, and hands back replayable evidence instead of a diff to read.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/timini/agentic-verification/blob/main/plugin/skills/verify/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "1★",
+      "trust": {
+        "level": "1★",
+        "trustNumber": 1.29
       },
       "retrieval": {
         "expansions": [],
