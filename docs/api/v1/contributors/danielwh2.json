@@ -1,0 +1,36 @@
+{
+  "handle": "danielwh2",
+  "namedSkills": [
+    {
+      "id": "danielwh2/sprite-stacking",
+      "name": "Sprite Stacking",
+      "level": "3★",
+      "trustMagnitude": 87.45,
+      "overallTrustGrade": "B",
+      "fusionScore": 0.0,
+      "contributor": "danielwh2",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/danielwh2/sprite-stacking.json"
+      },
+      "genericSkillRef": "layered-sprite-construction"
+    }
+  ],
+  "namedSkillsCount": 1,
+  "topSkill": {
+    "id": "danielwh2/sprite-stacking",
+    "level": "3★",
+    "trustMagnitude": 87.45
+  },
+  "prestigeScore": 87.45,
+  "gradeDistribution": {
+    "B": 1
+  },
+  "_links": {
+    "self": "/api/v1/contributors/danielwh2.json",
+    "list": "/api/v1/contributors/index.json"
+  }
+}
