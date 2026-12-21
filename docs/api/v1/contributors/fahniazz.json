@@ -1,0 +1,36 @@
+{
+  "handle": "fahniazz",
+  "namedSkills": [
+    {
+      "id": "fahniazz/captions",
+      "name": "Captions",
+      "level": "4★",
+      "trustMagnitude": 104.98,
+      "overallTrustGrade": "A",
+      "fusionScore": 0.0,
+      "contributor": "fahniazz",
+      "type": "basic",
+      "branch": "unique",
+      "rankWord": "Unique",
+      "medallion": "◉",
+      "_links": {
+        "self": "/api/v1/skills/fahniazz/captions.json"
+      },
+      "genericSkillRef": "video-captions"
+    }
+  ],
+  "namedSkillsCount": 1,
+  "topSkill": {
+    "id": "fahniazz/captions",
+    "level": "4★",
+    "trustMagnitude": 104.98
+  },
+  "prestigeScore": 104.98,
+  "gradeDistribution": {
+    "A": 1
+  },
+  "_links": {
+    "self": "/api/v1/contributors/fahniazz.json",
+    "list": "/api/v1/contributors/index.json"
+  }
+}

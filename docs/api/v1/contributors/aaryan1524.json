@@ -1,0 +1,36 @@
+{
+  "handle": "aaryan1524",
+  "namedSkills": [
+    {
+      "id": "aaryan1524/visualize",
+      "name": "Visualize",
+      "level": "3★",
+      "trustMagnitude": 84.85,
+      "overallTrustGrade": "B",
+      "fusionScore": 0.0,
+      "contributor": "aaryan1524",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/aaryan1524/visualize.json"
+      },
+      "genericSkillRef": "interactive-mechanism-illustration"
+    }
+  ],
+  "namedSkillsCount": 1,
+  "topSkill": {
+    "id": "aaryan1524/visualize",
+    "level": "3★",
+    "trustMagnitude": 84.85
+  },
+  "prestigeScore": 84.85,
+  "gradeDistribution": {
+    "B": 1
+  },
+  "_links": {
+    "self": "/api/v1/contributors/aaryan1524.json",
+    "list": "/api/v1/contributors/index.json"
+  }
+}

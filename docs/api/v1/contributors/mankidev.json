@@ -1,0 +1,36 @@
+{
+  "handle": "mankidev",
+  "namedSkills": [
+    {
+      "id": "mankidev/antialgorithm",
+      "name": "Antialgorithm",
+      "level": "4★",
+      "trustMagnitude": 115.68,
+      "overallTrustGrade": "A",
+      "fusionScore": 0.0,
+      "contributor": "mankidev",
+      "type": "basic",
+      "branch": "unique",
+      "rankWord": "Unique",
+      "medallion": "◉",
+      "_links": {
+        "self": "/api/v1/skills/mankidev/antialgorithm.json"
+      },
+      "genericSkillRef": "creative-divergence"
+    }
+  ],
+  "namedSkillsCount": 1,
+  "topSkill": {
+    "id": "mankidev/antialgorithm",
+    "level": "4★",
+    "trustMagnitude": 115.68
+  },
+  "prestigeScore": 115.68,
+  "gradeDistribution": {
+    "A": 1
+  },
+  "_links": {
+    "self": "/api/v1/contributors/mankidev.json",
+    "list": "/api/v1/contributors/index.json"
+  }
+}
