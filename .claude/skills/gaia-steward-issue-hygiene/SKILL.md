@@ -76,7 +76,8 @@ The executor re-derives every gate below before any forge is built:
    closure dry run or pilot is authorized by it.
 1. `founder/steward/POLICY.yaml` sets `issueHygiene.writesEnabled: true`, and the policy parses.
    Changing this switch alone cannot ratify Class A issue-write authority, and the ratified record alone
-   never turns writes on. It stays false until the lead has independently verified the path.
+   never turns writes on. It is false except during a founder-approved bounded batch (currently
+   `decisions/steward-issue-hygiene-batch-2026-12-21.json`: A1 only, the 43 children it names).
    A bounded pilot (`--pilot-decision <id>`, see "Pilot procedure") neither reads nor changes this switch: it
    replaces this item with the stricter pilot gate, and every other item below still applies.
 2. The action's rule is in `issueHygiene.enabledRules`. An A5 closure also needs a
