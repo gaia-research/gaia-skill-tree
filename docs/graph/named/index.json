@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19",
+  "generatedAt": "2026-12-21",
   "originStandings": {
     "adaptive-pattern-learning": [
       {
@@ -2055,6 +2055,16 @@
         "redacted": false,
         "id": "obra/verification-before-completion",
         "contributor": "obra"
+      }
+    ],
+    "verified-adaptive-explanation": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "mizchi/explainer",
+        "contributor": "mizchi"
       }
     ],
     "vertical-slice-planning": [
@@ -49204,6 +49214,100 @@
         }
       }
     ],
+    "verified-adaptive-explanation": [
+      {
+        "id": "mizchi/explainer",
+        "name": "Explainer",
+        "contributor": "mizchi",
+        "origin": true,
+        "genericSkillRef": "verified-adaptive-explanation",
+        "status": "named",
+        "level": "3★",
+        "description": "Explains a concept, pull request or design to one specific reader as a short briefing that covers only what that reader does not already know. Builds the reader's persona from questions and public information, re-runs every quoted code output, checks Mermaid/D2 figures against a fact sheet and gates the HTML through tooling before delivery.",
+        "title": "Explainer",
+        "links": {
+          "github": "https://github.com/mizchi/explainer/blob/main/skills/explainer/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/mizchi/explainer",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-21",
+            "type": "github-stars-own",
+            "notes": "477 stars verified 2026-12-21 via GitHub REST repos/{owner}/{repo} (Composio GitHub connector), re-measured by an independent auditor. Host repository created 2026-09-24; it bundles five explainer-family skills, so this is host-repository evidence, not skill-specific validation.",
+            "stars": 477,
+            "sourceStartedAt": "2026-09-24",
+            "grade": "B"
+          },
+          {
+            "source": "https://github.com/mizchi/explainer",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-21",
+            "type": "repo-own",
+            "notes": "Full git history at pinned commit 5ae3ddaca6552dd18361067aacc56e7edcf68867: commits=100; contributors=2 human identities (mizchi, takeaship). The 'claude' account (63 commits) is Claude Code co-author attribution and is excluded. Host repository evidence, not component-specific.",
+            "commits": 100,
+            "contributors": 2,
+            "sourceStartedAt": "2026-09-24"
+          }
+        ],
+        "createdAt": "2026-12-21",
+        "updatedAt": "2026-12-21",
+        "timeline": [
+          {
+            "timestamp": "2026-12-21T08:54:22Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill mizchi/explainer"
+          },
+          {
+            "timestamp": "2026-12-21T08:54:34Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/mizchi/explainer (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-21T08:54:47Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/mizchi/explainer (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-21T08:55:07Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 2★ to 3★"
+          }
+        ],
+        "type": "fusion",
+        "installBody": "Add installation instructions here.",
+        "role": "origin",
+        "trustMagnitude": 63.85,
+        "overallTrustGrade": "B",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 3,
+        "rankWord": "Evolved",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 40.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 2,
+          "transitiveCount": 2,
+          "maxDepth": 1,
+          "nestedSuiteCount": 0
+        }
+      }
+    ],
     "context-safe-execution": [
       {
         "id": "mksglu/context-mode",
@@ -64545,6 +64649,9 @@
       "mbtiongson1/gaia-preview",
       "mbtiongson1/gaia-triage",
       "mbtiongson1/graphify-triage"
+    ],
+    "mizchi": [
+      "mizchi/explainer"
     ],
     "mksglu": [
       "mksglu/context-mode"

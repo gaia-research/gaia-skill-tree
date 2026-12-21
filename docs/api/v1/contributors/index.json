@@ -534,6 +534,19 @@
       }
     },
     {
+      "handle": "mizchi",
+      "namedSkills": 1,
+      "topSkill": {
+        "id": "mizchi/explainer",
+        "level": "3★",
+        "trustMagnitude": 63.85
+      },
+      "prestigeScore": 63.85,
+      "_links": {
+        "self": "/api/v1/contributors/mizchi.json"
+      }
+    },
+    {
       "handle": "oso95",
       "namedSkills": 1,
       "topSkill": {
@@ -807,7 +820,7 @@
       }
     }
   ],
-  "totalContributors": 62,
+  "totalContributors": 63,
   "_links": {
     "self": "/api/v1/contributors/index.json"
   }
