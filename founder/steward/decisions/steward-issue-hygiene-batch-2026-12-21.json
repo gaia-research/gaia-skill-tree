@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "steward-decision-v1",
+  "id": "steward-issue-hygiene-batch-2026-12-21",
+  "status": "decided",
+  "resolution": "approved",
+  "decision": "Turn on issueHygiene closure writes for a bounded batch: A1-child-curated only, for the exact-source GBrain (C3, ruling 2) and Addy (C2, ruling 3) child intakes whose per-row proof the December 2026 census prepared?",
+  "whyItMatters": "CURRENT STATUS: decided, resolution approved (founder decision 2026-12-21, card a-held-closures: 'Turn on issueHygiene writes for a bounded batch (founder .github/founder change)'). Founder rulings 2 and 3 (2026-11-15) released these children for record closure with per-row proof, and ruling 5 routes held children to Steward closure, which was inert while issueHygiene.writesEnabled was false. The approval takes effect only once this record and the POLICY.yaml change are merged to main. Executing the closures is a separate Steward run (gaia-steward-issue-hygiene), capped at maxClosuresPerRun per run.",
+  "evidence": [
+    "Founder decision 2026-12-21, recorded verbatim at founder/reports/december-intake-2026-12/FOUNDER_DECISIONS_2026-12-21.md (card a-held-closures).",
+    "Intended batch (A1 exact-source children, 39 GBrain + 4 Addy): #1931, #1932, #1933, #1935, #1936, #1938, #1939, #1942, #1943, #1944, #1945, #1946, #1947, #1949, #1951, #1952, #1954, #1958, #1959, #1961, #1964, #1968, #1969, #1970, #1971, #1973, #1974, #1976, #1977, #1978, #1982, #1986, #1987, #1988, #1990, #1992, #1993, #1997, #2135, #2008, #2013, #2014, #2015. Per-row proof: founder/reports/december-intake-2026-12/CENSUS.json (each upheld by an independent adversarial verifier).",
+    "Bound: POLICY.yaml enables A1-child-curated only (A2-A5 off) and keeps maxClosuresPerRun 10; the executor still re-derives every proof from a fresh census and re-reads each issue live before closing.",
+    "Not authorized by this record: A2-A5 closures; the 22 path-only GBrain children #2204-#2225 and the support-migrated #1957 (Steward classes both as B, which A1 never closes; separate founder question); new GBrain candidates; #2276; identifier migration; any rank or trust change; any issue outside the A1 rule.",
+    "Revert: when the batch is complete or on revocation, set issueHygiene.writesEnabled back to false and restore the full A1-A5 enabledRules list in a founder-merged change."
+  ],
+  "recommended": "Approved: turn on issueHygiene closure writes for a bounded A1-child-curated batch (founder decision 2026-12-21, card a-held-closures); A2-A5 stay off.",
+  "alternative": "Keep writesEnabled false and close the held children by hand.",
+  "unblocks": "A separate Steward run (gaia-steward-issue-hygiene) may close the listed exact-source A1 children, at most maxClosuresPerRun per run; nothing outside A1 is authorized.",
+  "links": [
+    "founder/steward/POLICY.yaml",
+    "founder/steward/decisions/steward-issue-closure-authority.json"
+  ]
+}

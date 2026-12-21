@@ -29,6 +29,9 @@ def policyPath(repo):
     return repo / "founder" / "steward" / "POLICY.yaml"
 
 
+from tests.steward.issuehygiene.e_fakes import pinPolicyFile
+
+
 def setPolicy(repo, text: str, new: str) -> None:
     target = policyPath(repo)
     target.write_text(target.read_text(encoding="utf-8").replace(text, new, 1), encoding="utf-8")
@@ -42,7 +45,7 @@ def test_switching_writes_off_after_emission_cancels_the_pending_closures_and_se
     view = runner.start("full")
     assert len(closeActions(view)) == 2
 
-    setPolicy(repo, "writesEnabled: true", "writesEnabled: false")
+    pinPolicyFile(policyPath(repo), False)
     view = runner.resume(view.runId)
 
     assert view.status == "completed"
@@ -131,7 +134,7 @@ def test_the_ready_but_disabled_count_is_on_the_desk_backlog_line(tmp_path, monk
     rows = closureRows(2)
     writeCensus(repo, makeCensus(rows))
     stubReconcile(monkeypatch, makeManifest(closureItems(rows)))
-    setPolicy(repo, "writesEnabled: true", "writesEnabled: false")
+    pinPolicyFile(policyPath(repo), False)
 
     view = runner.start("full")
 

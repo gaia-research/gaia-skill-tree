@@ -895,16 +895,14 @@ issueHygiene:
   # it is not an operational rollout. Closures need an attributable Steward owner and worker on every receipt, exact
   # proof and before/after state; a reopened issue is respected and never re-closed; ambiguous, contested or
   # unsupported cases are excluded.
-  # writesEnabled stays false: rollout waits for independent verification with the existing write switches and gates
-  # explicitly satisfied. A switch edit alone never authorizes closures (the approved record is required too), and the
-  # approved record alone never turns writes on. No live closure dry run or pilot is authorized by this ratification.
-  writesEnabled: false
+  # Bounded batch (founder decision 2026-12-21, card a-held-closures, recorded in
+  # founder/steward/decisions/steward-issue-hygiene-batch-2026-12-21.json): writes are on for A1-child-curated ONLY,
+  # at most maxClosuresPerRun per run, for the 43 exact-source GBrain/Addy child intakes that record lists. A2-A5 stay
+  # off. A switch edit alone never authorizes closures (the approved closure-authority record is required too). When
+  # the batch is done (or the record is revoked), set writesEnabled back to false and restore the full rule list.
+  writesEnabled: true
   enabledRules:
     - A1-child-curated
-    - A2-umbrella-synced
-    - A3-umbrella-superseded
-    - A4-duplicate-child
-    - A5-botreport-superseded
   # Workflow files whose disabled state proves a bot family is no longer running (A5).
   # Empty = A5 can never be proven, so it stays Class B/C.
   a5Disabled: []
