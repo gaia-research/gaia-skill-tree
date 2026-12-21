@@ -654,7 +654,11 @@ def _preflight_evidence_index_bounds(skill_id: str, ev_list: list, index: int | 
 
 
 def _preflight_duplicate_evidence_source(
-    skill_id: str, ev_list: list, source: str | None, evidence_type: str | None = None
+    skill_id: str,
+    ev_list: list,
+    source: str | None,
+    evidence_type: str | None = None,
+    index: int | None = None,
 ) -> None:
     """Warn when the new entry's (type, url) key already exists.
 
@@ -663,10 +667,17 @@ def _preflight_duplicate_evidence_source(
     of the SAME type at the SAME url do. Only warn when both match; a same-URL
     different-type entry (e.g. repo-own + github-stars-own at one repo) is normal
     and does not risk dedup collapse.
+
+    ``index`` is the row an ``--index N`` call rewrites in place. That row is
+    the one being refreshed, not a second copy, so it is left out (#2594).
     """
     if not source:
         return
-    sameUrl = [entry for entry in (ev_list or []) if entry.get("source") == source]
+    sameUrl = [
+        entry
+        for position, entry in enumerate(ev_list or [])
+        if entry.get("source") == source and position != index
+    ]
     if evidence_type is not None:
         duplicates = [entry for entry in sameUrl if entry.get("type") == evidence_type]
     else:
