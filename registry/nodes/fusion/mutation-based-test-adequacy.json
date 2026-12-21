@@ -1,0 +1,25 @@
+{
+  "id": "mutation-based-test-adequacy",
+  "name": "Mutation-Based Test Adequacy",
+  "type": "fusion",
+  "description": "Determines whether a change is actually covered by its tests by injecting controlled faults into the changed lines of a disposable copy, running the suite against each mutant, and iterating until surviving mutants are killed or reported as reproducible gaps.",
+  "prerequisites": [
+    "automated-testing",
+    "verification-before-completion"
+  ],
+  "derivatives": [],
+  "evidence": [],
+  "knownAgents": [],
+  "status": "provisional",
+  "createdAt": "2026-12-21",
+  "updatedAt": "2026-12-21",
+  "version": "0.1.0",
+  "timeline": [
+    {
+      "timestamp": "2026-12-21T09:10:19Z",
+      "action": "add",
+      "contributor": "mbtiongson1",
+      "details": "Added generic skill mutation-based-test-adequacy"
+    }
+  ]
+}
