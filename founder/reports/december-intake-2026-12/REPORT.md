@@ -44,7 +44,7 @@ They merged on the one-shot route as `f5a12f4d` (#2739) and `abc28258` (#2743), 
 | Former named skill now support | 1 | 1 | #1957 `garrytan/gbrain-upgrade`, now an unranked support piece (`registry/support/components.json`, migration record `retiredAt 2026-12-02`). Not resurrected. |
 | Approved topology pending evidence | 2 | 2 → **landed** | #2274, #2275 (§B) |
 | Fresh L4 candidates | 9 | 9 | #2477, #2476, #2521, #2438, #2707 ×5 (§C) |
-| Historical rejection recommendation | 1 | 1 | #1996 (no binding rejection exists; §C reconciliation cards) |
+| Historical rejection recommendation | 1 | 1 | #1996: no binding rejection existed; the founder ruled on 2026-12-21 and it is now closed |
 
 Method: five Sonnet census shards, each followed by an adversarial Sonnet verifier that re-read every close or collision claim. 80 of 81 records were upheld. One was corrected: #2135 is an A1 exact-path match, not a duplicate of #1981, which was an accidental closure (`steward-issue-1981-incident.json`). The lead re-verified each hand closure itself.
 
@@ -70,7 +70,7 @@ All seven were admitted by PR #2273 (merged 2026-11-02, `0aaddc21`, via `dev/ygg
 - **22 records #2204–#2225:** the skills are in the registry, but the registry links `plugin/skills/<x>/SKILL.md` while the issues cite `skills/<x>/SKILL.md`. Steward's reconciler classes path-only differences as B, not A1, and the upstream layout equivalence was not verified live. Founder decision.
 - **Umbrellas #1835 (GBrain) and #2002 (Addy):** stay open. Version-only sync under existing identifiers needs a fresh human `upstream:approved` on a refreshed umbrella. GBrain new candidates and the breadth audit #2276 remain held. The Addy handle migration remains deferred, and no identifier changed.
 - **#1512 Lark/Larksuite:** founder hold and investigation instructions stand (all `larksuite/cli` rows rejected for now; `open.feishu.cn` investigation only). Untouched.
-- **#1984, #1996, #814:** founder decisions (cards on the review page).
+- **#1984, #1996, #814:** decided by the founder on 2026-12-21 and closed: #1984 declined, #1996 superseded by upstream retirement (review #2740 opened), #814 closed with the router admitted.
 - **#845** (contributor call to action) and **#1499** (one-line skills.sh automation idea) are not intake records. Left open.
 
 Side finding (not acted on): the same upstream commit that retired `hyperframes-studio` (heygen-com/hyperframes `6882293`, PR #5651) also retired `hyperframes-core`, `-animation`, `-keyframes`, `-creative` and `-audio`. They are still registry records and `suiteComponents` of `heygen-com/hyperframes`. This is offered as an option on the #1996 card.
