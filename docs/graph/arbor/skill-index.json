@@ -1,30 +1,30 @@
 {
   "schema": "gaia.skill-index/v2",
-  "generatedAt": "2026-12-19T00:00:00.000Z",
+  "generatedAt": "2026-12-21T00:00:00.000Z",
   "source": "https://gaiaskilltree.com",
-  "sourceDigest": "sha256:cce572425f318a058642ab0bfb6e85f520ac3eb36ebe15095dbe2927758d7af7",
-  "sourceRevision": "sha256:cce572425f318a058642ab0bfb6e85f520ac3eb36ebe15095dbe2927758d7af7",
+  "sourceDigest": "sha256:2a060f98d6739375d1406e2e11e9d3ec0b149484ba3a8484c537e8dd7f73f35b",
+  "sourceRevision": "sha256:2a060f98d6739375d1406e2e11e9d3ec0b149484ba3a8484c537e8dd7f73f35b",
   "sourceWorkflow": "gaia-skill-tree/scripts/generateNamedIndex.py -> registry/named-skills.json",
   "builder": {
     "version": "skill-index-builder/0.2.0",
     "expansion": "generated"
   },
   "stats": {
-    "docs": 473,
+    "docs": 474,
     "awaitingClassification": 44,
     "unreachable": 93,
-    "missingTags": 310,
+    "missingTags": 311,
     "expandedDocs": 385,
     "staleExpansions": 1,
     "avgFieldLen": {
-      "name": 2.2262,
-      "id": 3.4545,
-      "title": 2.6279,
-      "tags": 2.2685,
-      "genericSkillRef": 2.3573,
-      "expansions": 63.4863,
-      "terms": 51.6152,
-      "description": 33.4651
+      "name": 2.2236,
+      "id": 3.4515,
+      "title": 2.6245,
+      "tags": 2.2637,
+      "genericSkillRef": 2.3586,
+      "expansions": 63.3523,
+      "terms": 51.5063,
+      "description": 33.5148
     }
   },
   "docs": [
@@ -31453,6 +31453,33 @@
         "vector": null,
         "expandedBy": "skill-index-builder/0.1.0",
         "expandedFrom": "sha256:b24c745963ad"
+      }
+    },
+    {
+      "id": "mizchi/explainer",
+      "name": "Explainer",
+      "title": "Explainer",
+      "contributor": "mizchi",
+      "genericSkillRef": "verified-adaptive-explanation",
+      "description": "Explains a concept, pull request or design to one specific reader as a short briefing that covers only what that reader does not already know. Builds the reader's persona from questions and public information, re-runs every quoted code output, checks Mermaid/D2 figures against a fact sheet and gates the HTML through tooling before delivery.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/mizchi/explainer/blob/main/skills/explainer/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "3★",
+      "trust": {
+        "level": "3★",
+        "grade": "B",
+        "trustNumber": 63.85
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
       }
     },
     {
