@@ -1,0 +1,1167 @@
+{
+  "contract": "gaia-oneshot-ledger-v1",
+  "runId": "oneshot-1882b00e5acf",
+  "profile": {
+    "name": "curation-full-pipeline",
+    "version": 1
+  },
+  "sources": [
+    "fahniazz/claude-shorts-skills",
+    "mizchi/explainer",
+    "timini/agentic-verification"
+  ],
+  "createdAt": "2026-12-21T08:39:09Z",
+  "mode": "preview",
+  "steps": [
+    {
+      "id": "declare",
+      "title": "Declare the upstream sources",
+      "state": "done",
+      "at": "2026-12-21T08:39:09Z",
+      "note": "3 sources"
+    },
+    {
+      "id": "search",
+      "title": "Search existing intake issues and registry entries",
+      "state": "done",
+      "at": "2026-12-21T08:39:10Z",
+      "note": "registry and intake issues searched"
+    },
+    {
+      "id": "issue",
+      "title": "Create or reuse the canonical intake issue",
+      "state": "done",
+      "at": "2026-12-21T08:39:19Z",
+      "note": "intake issue #2274 (adopt)"
+    },
+    {
+      "id": "retrieve",
+      "title": "Retrieve topology, provenance and evidence",
+      "state": "done",
+      "at": "2026-12-21T08:40:57Z",
+      "note": "5 candidates, lexical topology top-5"
+    },
+    {
+      "id": "forecast",
+      "title": "Advisory Trust Magnitude forecasts",
+      "state": "done",
+      "at": "2026-12-21T08:40:57Z",
+      "note": "advisory, scope named-own/proposal"
+    },
+    {
+      "id": "decide",
+      "title": "Early curation decisions (lead tier)",
+      "state": "done",
+      "at": "2026-12-21T08:41:19Z",
+      "note": "{\"MAP\": 3, \"NEW_FUSION\": 2}"
+    },
+    {
+      "id": "packet",
+      "title": "Generate packets and reference them from the intake issue",
+      "state": "done",
+      "at": "2026-12-21T10:02:53Z",
+      "note": "batches on main reused (#2274/#2275); fahniazz on review/meta/oneshot-2274-video-composition"
+    },
+    {
+      "id": "execute",
+      "title": "Intake workflow, evidence verification, ingest, calibration",
+      "state": "done",
+      "at": "2026-12-21T11:25:04Z",
+      "note": "5 candidates ingested and calibrated (computed ceilings)"
+    },
+    {
+      "id": "verify",
+      "title": "Independent review, required checks, policy merge, readback",
+      "state": "done",
+      "at": "2026-12-21T11:25:04Z",
+      "note": "#2739 f5a12f4d and #2743 abc28258 merged on the one-shot route; readback ok"
+    },
+    {
+      "id": "close",
+      "title": "Close the intake with a reconciliation report",
+      "state": "done",
+      "at": "2026-12-21T11:25:04Z",
+      "note": "reconciliation posted on #2274"
+    }
+  ],
+  "intakeIssue": {
+    "action": "adopt",
+    "number": 2274,
+    "title": "[intake] single: reader-adapted-technical-explanation — mizchi/explainer",
+    "labels": [
+      "intake",
+      "intake:topology-approved",
+      "intake:evidence-review"
+    ]
+  },
+  "existing": {
+    "registry": {
+      "fahniazz/claude-shorts-skills": [
+        "registry/named/fahniazz/captions.md"
+      ],
+      "mizchi/explainer": [],
+      "timini/agentic-verification": []
+    },
+    "issues": {
+      "byRun": [],
+      "bySource": {},
+      "errors": [
+        "offline: issue search skipped"
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "candidateId": "fahniazz/cartoon-3d-short",
+      "source": "fahniazz/claude-shorts-skills",
+      "path": "skills/cartoon-3d-short/SKILL.md",
+      "blobUrl": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/cartoon-3d-short/SKILL.md",
+      "name": "cartoon-3d-short",
+      "description": "Make a ~55-70 s vertical cartoon story short (\"2D characters in a 3D world\", rendered with three.js in Remotion). Looks - painted (rail, bridge, palace), PBR (court), diorama (our house style), Minecraft voxel. Use for any story short with cartoon characters in 3D, formula-B (mocked then proven right) or formula-C (how you invented X) stories, or \"use the cartoon short skill\".",
+      "sha256": "bd92d04d8d935b9813afc76f5ab34535fc50efd1a952d0c72430ca58f3b5419d",
+      "revision": "e744eb1d06f87517d308531440c524c904ce0b24",
+      "category": "named",
+      "topology": [
+        {
+          "genericId": "registry-entry-audit",
+          "name": "Gaia Audit",
+          "type": "fusion",
+          "prerequisites": [
+            "retrieve",
+            "cite-sources",
+            "evaluate-output"
+          ],
+          "score": 0.0303,
+          "sharedTerms": [
+            "skill",
+            "then"
+          ]
+        },
+        {
+          "genericId": "code-review-pipeline",
+          "name": "Code Review Pipeline",
+          "type": "fusion",
+          "prerequisites": [
+            "code-generation",
+            "diff-content",
+            "evaluate-output"
+          ],
+          "score": 0.0227,
+          "sharedTerms": [
+            "style"
+          ]
+        },
+        {
+          "genericId": "requirements-analysis",
+          "name": "Requirements Analysis",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0222,
+          "sharedTerms": [
+            "stories"
+          ]
+        },
+        {
+          "genericId": "scroll-world",
+          "name": "Scroll World",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0217,
+          "sharedTerms": [
+            "world"
+          ]
+        },
+        {
+          "genericId": "skill-discovery",
+          "name": "Skill Discovery",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0217,
+          "sharedTerms": [
+            "skill"
+          ]
+        }
+      ],
+      "existingRegistry": [
+        "registry/named/fahniazz/captions.md"
+      ],
+      "forecast": {
+        "scope": "named-own/proposal",
+        "genericResolution": "not evaluated",
+        "canonical": false,
+        "verifiedOnly": {
+          "tm": 105.801,
+          "grade": "A",
+          "maxStars": 4,
+          "limits": []
+        },
+        "withProvisional": {
+          "tm": 105.801,
+          "grade": "A",
+          "maxStars": 4,
+          "limits": []
+        },
+        "unknownTypes": [],
+        "rowCount": {
+          "verified": 2,
+          "reported": 0,
+          "inferred": 0,
+          "unknown": 0
+        }
+      },
+      "sharedRepositoryWith": [
+        "fahniazz/minecraft-shorts",
+        "fahniazz/minecraft-story"
+      ],
+      "decision": {
+        "value": "MAP",
+        "rationale": "Founder-locked L4 in #2725 (D4, 2026-12-20): map to video-composition, no new generic, no suite. Deferred from run oneshot-009d5d56b4bc only by tooling conflict #2730. Forecast TM 105.80 / A but the Unique-branch Origin gate caps it at 3 stars (Origin of video-composition: heygen-com/hyperframes, 4 stars).",
+        "genericId": "video-composition",
+        "proposal": null,
+        "decidedBy": "lead",
+        "at": "2026-12-21T08:41:19Z",
+        "adversarialReviewRequired": false,
+        "authority": "one-shot policy delegation"
+      }
+    },
+    {
+      "candidateId": "fahniazz/minecraft-shorts",
+      "source": "fahniazz/claude-shorts-skills",
+      "path": "skills/minecraft-shorts/SKILL.md",
+      "blobUrl": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-shorts/SKILL.md",
+      "name": "minecraft-shorts",
+      "description": "Write ~30-60 s Minecraft short scripts (narration EN + ID, fact check, in-game test list, footage prep) with three proven formulas - \"What happens if...?\" rule-collision test, Formula C \"How you built X\" evolution ladder (ends \"Congratulations, you have built a ___\"), and the \"How to stop X\" defense cascade. Script-only by default (the user records and voices); optional in-game mode where Claude r",
+      "sha256": "17b1b815dce927875bda69823d154a138608c42278c909f5f86ca5e22446f31b",
+      "revision": "e744eb1d06f87517d308531440c524c904ce0b24",
+      "category": "named",
+      "topology": [
+        {
+          "genericId": "event-attendance-metrics",
+          "name": "Event Attendance Metrics",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0339,
+          "sharedTerms": [
+            "check",
+            "records"
+          ]
+        },
+        {
+          "genericId": "dual-mode",
+          "name": "Dual Mode",
+          "type": "fusion",
+          "prerequisites": [
+            "headless-worker-spawn",
+            "headless-worker-collect",
+            "hybrid-workflow-coordination"
+          ],
+          "score": 0.0317,
+          "sharedTerms": [
+            "claude",
+            "mode"
+          ]
+        },
+        {
+          "genericId": "x-twitter-automation",
+          "name": "X/Twitter Automation",
+          "type": "fusion",
+          "prerequisites": [
+            "browser-automation",
+            "web-scrape",
+            "workflow-automation"
+          ],
+          "score": 0.0312,
+          "sharedTerms": [
+            "user",
+            "write"
+          ]
+        },
+        {
+          "genericId": "guided-setup-scripting",
+          "name": "Guided Setup Scripting",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0308,
+          "sharedTerms": [
+            "only",
+            "script"
+          ]
+        },
+        {
+          "genericId": "brainstorming",
+          "name": "Brainstorming",
+          "type": "fusion",
+          "prerequisites": [
+            "requirements-analysis",
+            "question-answer"
+          ],
+          "score": 0.0196,
+          "sharedTerms": [
+            "user"
+          ]
+        }
+      ],
+      "existingRegistry": [
+        "registry/named/fahniazz/captions.md"
+      ],
+      "forecast": {
+        "scope": "named-own/proposal",
+        "genericResolution": "not evaluated",
+        "canonical": false,
+        "verifiedOnly": {
+          "tm": 105.801,
+          "grade": "A",
+          "maxStars": 4,
+          "limits": []
+        },
+        "withProvisional": {
+          "tm": 105.801,
+          "grade": "A",
+          "maxStars": 4,
+          "limits": []
+        },
+        "unknownTypes": [],
+        "rowCount": {
+          "verified": 2,
+          "reported": 0,
+          "inferred": 0,
+          "unknown": 0
+        }
+      },
+      "sharedRepositoryWith": [
+        "fahniazz/cartoon-3d-short",
+        "fahniazz/minecraft-story"
+      ],
+      "decision": {
+        "value": "MAP",
+        "rationale": "Founder-locked L4 in #2725 (D4, 2026-12-20): map to video-composition, no new generic, no suite. Deferred from run oneshot-009d5d56b4bc only by tooling conflict #2730. Forecast TM 105.80 / A but the Unique-branch Origin gate caps it at 3 stars (Origin of video-composition: heygen-com/hyperframes, 4 stars).",
+        "genericId": "video-composition",
+        "proposal": null,
+        "decidedBy": "lead",
+        "at": "2026-12-21T08:41:19Z",
+        "adversarialReviewRequired": false,
+        "authority": "one-shot policy delegation"
+      }
+    },
+    {
+      "candidateId": "fahniazz/minecraft-story",
+      "source": "fahniazz/claude-shorts-skills",
+      "path": "skills/minecraft-story/SKILL.md",
+      "blobUrl": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-story/SKILL.md",
+      "name": "minecraft-story",
+      "description": "Bikin video cerita Minecraft format \"In this world / In this town\" (fiktif, vertikal) yang dirender penuh di Remotion + three.js tanpa membuka game. Satu sutradara (sesi utama) memimpin - script dari user dikunci apa adanya (atau ditulis sekali dari ide) → cast + VO terkunci → shotlist → dunia W0 → STORYBOARD bergambar (gate) → keying per section paralel + rencana suara → draft (gate) → final 2K 6",
+      "sha256": "336645c47dcb109f8d35e7f8e7c304cfff420a8b252e45fbec21d13c1187cf4a",
+      "revision": "e744eb1d06f87517d308531440c524c904ce0b24",
+      "category": "named",
+      "topology": [
+        {
+          "genericId": "auto-review",
+          "name": "Auto-Review",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0303,
+          "sharedTerms": [
+            "gate",
+            "script"
+          ]
+        },
+        {
+          "genericId": "brainstorming",
+          "name": "Brainstorming",
+          "type": "fusion",
+          "prerequisites": [
+            "requirements-analysis",
+            "question-answer"
+          ],
+          "score": 0.0172,
+          "sharedTerms": [
+            "user"
+          ]
+        },
+        {
+          "genericId": "prd-generation",
+          "name": "PRD Generation",
+          "type": "fusion",
+          "prerequisites": [
+            "write-report",
+            "plan-decompose"
+          ],
+          "score": 0.0169,
+          "sharedTerms": [
+            "format",
+            "user"
+          ]
+        },
+        {
+          "genericId": "format-output",
+          "name": "Format Output",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0167,
+          "sharedTerms": [
+            "format"
+          ]
+        },
+        {
+          "genericId": "route-intent",
+          "name": "Route Intent",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0164,
+          "sharedTerms": [
+            "user"
+          ]
+        }
+      ],
+      "existingRegistry": [
+        "registry/named/fahniazz/captions.md"
+      ],
+      "forecast": {
+        "scope": "named-own/proposal",
+        "genericResolution": "not evaluated",
+        "canonical": false,
+        "verifiedOnly": {
+          "tm": 105.801,
+          "grade": "A",
+          "maxStars": 4,
+          "limits": []
+        },
+        "withProvisional": {
+          "tm": 105.801,
+          "grade": "A",
+          "maxStars": 4,
+          "limits": []
+        },
+        "unknownTypes": [],
+        "rowCount": {
+          "verified": 2,
+          "reported": 0,
+          "inferred": 0,
+          "unknown": 0
+        }
+      },
+      "sharedRepositoryWith": [
+        "fahniazz/cartoon-3d-short",
+        "fahniazz/minecraft-shorts"
+      ],
+      "decision": {
+        "value": "MAP",
+        "rationale": "Founder-locked L4 in #2725 (D4, 2026-12-20): map to video-composition, no new generic, no suite. Deferred from run oneshot-009d5d56b4bc only by tooling conflict #2730. Forecast TM 105.80 / A but the Unique-branch Origin gate caps it at 3 stars (Origin of video-composition: heygen-com/hyperframes, 4 stars).",
+        "genericId": "video-composition",
+        "proposal": null,
+        "decidedBy": "lead",
+        "at": "2026-12-21T08:41:19Z",
+        "adversarialReviewRequired": false,
+        "authority": "one-shot policy delegation"
+      }
+    },
+    {
+      "candidateId": "mizchi/explainer",
+      "source": "mizchi/explainer",
+      "path": "skills/explainer/SKILL.md",
+      "blobUrl": "https://github.com/mizchi/explainer/blob/main/skills/explainer/SKILL.md",
+      "name": "explainer",
+      "description": "特定の読み手に向けて、概念・PR・設計を「冗長にならない水準」の速習資料として説明し、図と主張を道具で検証する。読み手のペルソナ（既に知っていること・知らないこと・読み方）を質問と公開情報から作り、その差分だけを書く。図は Mermaid / D2 で描いて事実シートに照らし、本文に引用するコード・出力は再実行して照合し、HTML は vlmkit のゲートに通す。Use when the user says \"explain this to me / to <person>\", \"速習資料\", \"解説ドキュメント\", \"この PR を理解したい\", \"わかるように説明して\", \"I can't keep up with what the agent wrote\", \"この PR を <人> が理解できるように説明して\", or when a reviewer asks what a ch",
+      "sha256": "99e089961affbf6f52dcc9ddb78ef4af886c35cb4b1616d350888b72e93778ea",
+      "revision": "5ae3ddaca6552dd18361067aacc56e7edcf68867",
+      "category": "named",
+      "topology": [
+        {
+          "genericId": "route-intent",
+          "name": "Route Intent",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0714,
+          "sharedTerms": [
+            "agent",
+            "user"
+          ]
+        },
+        {
+          "genericId": "pr-lifecycle-orchestration",
+          "name": "PR Lifecycle Orchestration",
+          "type": "fusion",
+          "prerequisites": [
+            "autonomous-pr-delivery",
+            "merge-ready-pr-delivery",
+            "receiving-code-review",
+            "finishing-a-development-branch",
+            "pr-ci-monitoring",
+            "format-output",
+            "multi-agent-debate",
+            "pull-request-authoring",
+            "stale-pr-reconciliation"
+          ],
+          "score": 0.0652,
+          "sharedTerms": [
+            "agent",
+            "pr",
+            "reviewer"
+          ]
+        },
+        {
+          "genericId": "x-twitter-automation",
+          "name": "X/Twitter Automation",
+          "type": "fusion",
+          "prerequisites": [
+            "browser-automation",
+            "web-scrape",
+            "workflow-automation"
+          ],
+          "score": 0.0513,
+          "sharedTerms": [
+            "agent",
+            "user"
+          ]
+        },
+        {
+          "genericId": "pr-ci-monitoring",
+          "name": "PR CI Monitoring",
+          "type": "fusion",
+          "prerequisites": [
+            "receiving-code-review",
+            "workflow-automation"
+          ],
+          "score": 0.0488,
+          "sharedTerms": [
+            "pr",
+            "up"
+          ]
+        },
+        {
+          "genericId": "agent-handoff",
+          "name": "agent-handoff",
+          "type": "fusion",
+          "prerequisites": [
+            "summarize",
+            "document-editing",
+            "context-compression"
+          ],
+          "score": 0.04,
+          "sharedTerms": [
+            "agent"
+          ]
+        }
+      ],
+      "existingRegistry": [],
+      "forecast": {
+        "scope": "named-own/proposal",
+        "genericResolution": "not evaluated",
+        "canonical": false,
+        "verifiedOnly": {
+          "tm": 63.848,
+          "grade": "B",
+          "maxStars": 3,
+          "limits": []
+        },
+        "withProvisional": {
+          "tm": 63.848,
+          "grade": "B",
+          "maxStars": 3,
+          "limits": []
+        },
+        "unknownTypes": [],
+        "rowCount": {
+          "verified": 2,
+          "reported": 0,
+          "inferred": 0,
+          "unknown": 0
+        }
+      },
+      "sharedRepositoryWith": [],
+      "decision": {
+        "value": "NEW_FUSION",
+        "rationale": "Topology unchanged from the human L4 approval of #2274 (mbtiongson1, 2026-11-06, Intake Approval run 42212853588, batch sha256 6e042edf, issue body sha256 51a31f31, both reproduced 2026-12-21). No new topology decision is made by this run. Forecast verifiedOnly TM 63.85 / B (477 stars, 100 commits, 2 human contributors).",
+        "genericId": null,
+        "proposal": {
+          "id": "verified-adaptive-explanation",
+          "name": "Verified Adaptive Explanation",
+          "prerequisites": [
+            "audience-model",
+            "code-explain"
+          ]
+        },
+        "decidedBy": "lead",
+        "at": "2026-12-21T08:41:19Z",
+        "adversarialReviewRequired": true,
+        "authority": "one-shot policy delegation"
+      }
+    },
+    {
+      "candidateId": "timini/verify",
+      "source": "timini/agentic-verification",
+      "path": "plugin/skills/verify/SKILL.md",
+      "blobUrl": "https://github.com/timini/agentic-verification/blob/main/plugin/skills/verify/SKILL.md",
+      "name": "verify",
+      "description": "Prove that code you wrote or changed is actually checked by tests. Defines the check before coding, then runs every mutant of the changed lines, writes tests until the tests catch them, and hands back evidence instead of a diff to read. Use after implementing a feature or fix in a Python/pytest project, before saying the work is done, or when the user asks whether a change is tested.",
+      "sha256": "c6fe8bd7eabde611939437f6b99e4e01d03b46af63e5a330f9ca5a4ffaf7343e",
+      "revision": "4efc8b9f2a976d7a05c2515b41588ba20aca9f5f",
+      "category": "named",
+      "topology": [
+        {
+          "genericId": "code-execution",
+          "name": "Code Execution",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0769,
+          "sharedTerms": [
+            "code",
+            "until",
+            "verify",
+            "writes"
+          ]
+        },
+        {
+          "genericId": "implement-with-discernment",
+          "name": "implement-with-discernment",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0645,
+          "sharedTerms": [
+            "before",
+            "code",
+            "done",
+            "whether"
+          ]
+        },
+        {
+          "genericId": "test-driven-development",
+          "name": "Test-Driven Development",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0625,
+          "sharedTerms": [
+            "before",
+            "code",
+            "tests",
+            "writes"
+          ]
+        },
+        {
+          "genericId": "ci-churn-analysis",
+          "name": "CI Churn Analysis",
+          "type": "basic",
+          "prerequisites": [],
+          "score": 0.0597,
+          "sharedTerms": [
+            "feature",
+            "fix",
+            "them",
+            "work"
+          ]
+        },
+        {
+          "genericId": "using-git-worktrees",
+          "name": "Using Git Worktrees",
+          "type": "fusion",
+          "prerequisites": [
+            "code-execution",
+            "tool-use"
+          ],
+          "score": 0.0566,
+          "sharedTerms": [
+            "before",
+            "feature",
+            "work"
+          ]
+        }
+      ],
+      "existingRegistry": [],
+      "forecast": {
+        "scope": "named-own/proposal",
+        "genericResolution": "not evaluated",
+        "canonical": false,
+        "verifiedOnly": {
+          "tm": 1.287,
+          "grade": "ungraded",
+          "maxStars": 1,
+          "limits": [
+            "TM below 20: 1★ (no badge)"
+          ]
+        },
+        "withProvisional": {
+          "tm": 1.287,
+          "grade": "ungraded",
+          "maxStars": 1,
+          "limits": [
+            "TM below 20: 1★ (no badge)"
+          ]
+        },
+        "unknownTypes": [],
+        "rowCount": {
+          "verified": 2,
+          "reported": 0,
+          "inferred": 0,
+          "unknown": 0
+        }
+      },
+      "sharedRepositoryWith": [],
+      "decision": {
+        "value": "NEW_FUSION",
+        "rationale": "Topology unchanged from the human L4 approval of #2275 (mbtiongson1, 2026-11-06, Intake Approval run 42212983779, batch sha256 abe9620b, issue body sha256 59d51bd4, both reproduced 2026-12-21). Evidence is thin: 0 stars, 1 contributor, 29 commits; forecast TM 1.29 ungraded, so it lands at the computed 1 star (Awakened, redacted) unless audit finds more.",
+        "genericId": null,
+        "proposal": {
+          "id": "mutation-based-test-adequacy",
+          "name": "Mutation-Based Test Adequacy",
+          "prerequisites": [
+            "automated-testing",
+            "verification-before-completion"
+          ]
+        },
+        "decidedBy": "lead",
+        "at": "2026-12-21T08:41:19Z",
+        "adversarialReviewRequired": true,
+        "authority": "one-shot policy delegation"
+      }
+    }
+  ],
+  "grant": {
+    "contract": "gaia-oneshot-grant-v1",
+    "repository": "gaia-research/gaia-skill-tree",
+    "runId": "oneshot-1882b00e5acf",
+    "profile": "curation-full-pipeline",
+    "profileVersion": 1,
+    "sources": [
+      "fahniazz/claude-shorts-skills",
+      "mizchi/explainer",
+      "timini/agentic-verification"
+    ],
+    "baseBranches": [
+      "main"
+    ],
+    "grantedAt": "2026-12-21T08:39:28Z",
+    "expiresAt": "2026-12-28T08:39:28Z",
+    "origin": "founder-invocation",
+    "invocation": "/gaia-full-pipeline --oneshot mizchi/explainer timini/agentic-verification fahniazz/claude-shorts-skills\n\nThis is my explicit founder invocation and upfront\nauthorization for the one-shot execution described\nbelow, restricted to the five individually named,\npreviously L4-approved candidates.",
+    "scopeSha256": "9319e480830b74bda0c21aa9fa51f9e9c48c417ef46cd0aed16c6643f135fbf8",
+    "delegates": [
+      "L4 topology (policy-valid mappings and new topology)",
+      "topology/intake labels",
+      "evidence acceptance",
+      "policy-derived calibration",
+      "promotion PR merge",
+      "accepted and rejected closeout"
+    ],
+    "doesNotDelegate": [
+      "policy, schema, permission or rubric changes",
+      "Class C adjudication",
+      "visitor-facing design changes",
+      "scope beyond the listed sources"
+    ],
+    "commentId": 7906480674,
+    "issue": 2274
+  },
+  "receipts": [
+    {
+      "kind": "step:declare",
+      "at": "2026-12-21T08:39:09Z",
+      "payload": {
+        "state": "done",
+        "note": "3 sources"
+      },
+      "previous": null,
+      "digest": "060c1dbac1d32e010f9ed38bbe962bdd5ee7e67578999c34f8bd5b21dcaac435"
+    },
+    {
+      "kind": "step:search",
+      "at": "2026-12-21T08:39:10Z",
+      "payload": {
+        "state": "done",
+        "note": "registry and intake issues searched"
+      },
+      "previous": "060c1dbac1d32e010f9ed38bbe962bdd5ee7e67578999c34f8bd5b21dcaac435",
+      "digest": "ed0f05041123e83b26c3f36619a5bdd2a342fd2bcf4c1689938aaf1dda80d425"
+    },
+    {
+      "kind": "step:issue",
+      "at": "2026-12-21T08:39:19Z",
+      "payload": {
+        "state": "done",
+        "note": "intake issue #2274 (adopt)"
+      },
+      "previous": "ed0f05041123e83b26c3f36619a5bdd2a342fd2bcf4c1689938aaf1dda80d425",
+      "digest": "eac345c7a5b94fb5b7a5c410fbbc7ec241bb6802b0a353f0a49df72db7e2a11e"
+    },
+    {
+      "kind": "grant",
+      "at": "2026-12-21T08:39:30Z",
+      "payload": {
+        "issue": 2274,
+        "commentId": 7906480674,
+        "scopeSha256": "9319e480830b74bda0c21aa9fa51f9e9c48c417ef46cd0aed16c6643f135fbf8",
+        "expiresAt": "2026-12-28T08:39:28Z"
+      },
+      "previous": "eac345c7a5b94fb5b7a5c410fbbc7ec241bb6802b0a353f0a49df72db7e2a11e",
+      "digest": "b23860605f8a0a3a378f09b32024be310f23c046795743898fe59ffc0fb2322d"
+    },
+    {
+      "kind": "step:retrieve",
+      "at": "2026-12-21T08:40:57Z",
+      "payload": {
+        "state": "done",
+        "note": "5 candidates, lexical topology top-5"
+      },
+      "previous": "b23860605f8a0a3a378f09b32024be310f23c046795743898fe59ffc0fb2322d",
+      "digest": "3ebc219179d8d97a6ed91e81ef07c2b947e3ae4a77e753f519bc8dc8ad66d5ca"
+    },
+    {
+      "kind": "step:forecast",
+      "at": "2026-12-21T08:40:57Z",
+      "payload": {
+        "state": "done",
+        "note": "advisory, scope named-own/proposal"
+      },
+      "previous": "3ebc219179d8d97a6ed91e81ef07c2b947e3ae4a77e753f519bc8dc8ad66d5ca",
+      "digest": "547ba6ec96dc9c6565a43b31bf72d1840091cff332b34c36816a59ec2aad906e"
+    },
+    {
+      "kind": "decision",
+      "at": "2026-12-21T08:41:19Z",
+      "payload": {
+        "candidateId": "mizchi/explainer",
+        "value": "NEW_FUSION",
+        "rationale": "Topology unchanged from the human L4 approval of #2274 (mbtiongson1, 2026-11-06, Intake Approval run 42212853588, batch sha256 6e042edf, issue body sha256 51a31f31, both reproduced 2026-12-21). No new topology decision is made by this run. Forecast verifiedOnly TM 63.85 / B (477 stars, 100 commits, 2 human contributors).",
+        "genericId": null,
+        "proposal": {
+          "id": "verified-adaptive-explanation",
+          "name": "Verified Adaptive Explanation",
+          "prerequisites": [
+            "audience-model",
+            "code-explain"
+          ]
+        },
+        "decidedBy": "lead",
+        "at": "2026-12-21T08:41:19Z",
+        "adversarialReviewRequired": true,
+        "authority": "one-shot policy delegation"
+      },
+      "previous": "547ba6ec96dc9c6565a43b31bf72d1840091cff332b34c36816a59ec2aad906e",
+      "digest": "0de13f456e5e2b88c1efdca3e424f7ee1e1e67cd0bd345375a16d0a42aeb3108"
+    },
+    {
+      "kind": "decision",
+      "at": "2026-12-21T08:41:19Z",
+      "payload": {
+        "candidateId": "timini/verify",
+        "value": "NEW_FUSION",
+        "rationale": "Topology unchanged from the human L4 approval of #2275 (mbtiongson1, 2026-11-06, Intake Approval run 42212983779, batch sha256 abe9620b, issue body sha256 59d51bd4, both reproduced 2026-12-21). Evidence is thin: 0 stars, 1 contributor, 29 commits; forecast TM 1.29 ungraded, so it lands at the computed 1 star (Awakened, redacted) unless audit finds more.",
+        "genericId": null,
+        "proposal": {
+          "id": "mutation-based-test-adequacy",
+          "name": "Mutation-Based Test Adequacy",
+          "prerequisites": [
+            "automated-testing",
+            "verification-before-completion"
+          ]
+        },
+        "decidedBy": "lead",
+        "at": "2026-12-21T08:41:19Z",
+        "adversarialReviewRequired": true,
+        "authority": "one-shot policy delegation"
+      },
+      "previous": "0de13f456e5e2b88c1efdca3e424f7ee1e1e67cd0bd345375a16d0a42aeb3108",
+      "digest": "284058f994758fb2adf61b5fc3eeaf16cca9a0deac0879de593453e7b571f2f6"
+    },
+    {
+      "kind": "decision",
+      "at": "2026-12-21T08:41:19Z",
+      "payload": {
+        "candidateId": "fahniazz/cartoon-3d-short",
+        "value": "MAP",
+        "rationale": "Founder-locked L4 in #2725 (D4, 2026-12-20): map to video-composition, no new generic, no suite. Deferred from run oneshot-009d5d56b4bc only by tooling conflict #2730. Forecast TM 105.80 / A but the Unique-branch Origin gate caps it at 3 stars (Origin of video-composition: heygen-com/hyperframes, 4 stars).",
+        "genericId": "video-composition",
+        "proposal": null,
+        "decidedBy": "lead",
+        "at": "2026-12-21T08:41:19Z",
+        "adversarialReviewRequired": false,
+        "authority": "one-shot policy delegation"
+      },
+      "previous": "284058f994758fb2adf61b5fc3eeaf16cca9a0deac0879de593453e7b571f2f6",
+      "digest": "52d1e9a72d65f35d5a4b1dd6a72f736c753f200dd3fcb406a95c07408af3ad45"
+    },
+    {
+      "kind": "decision",
+      "at": "2026-12-21T08:41:19Z",
+      "payload": {
+        "candidateId": "fahniazz/minecraft-shorts",
+        "value": "MAP",
+        "rationale": "Founder-locked L4 in #2725 (D4, 2026-12-20): map to video-composition, no new generic, no suite. Deferred from run oneshot-009d5d56b4bc only by tooling conflict #2730. Forecast TM 105.80 / A but the Unique-branch Origin gate caps it at 3 stars (Origin of video-composition: heygen-com/hyperframes, 4 stars).",
+        "genericId": "video-composition",
+        "proposal": null,
+        "decidedBy": "lead",
+        "at": "2026-12-21T08:41:19Z",
+        "adversarialReviewRequired": false,
+        "authority": "one-shot policy delegation"
+      },
+      "previous": "52d1e9a72d65f35d5a4b1dd6a72f736c753f200dd3fcb406a95c07408af3ad45",
+      "digest": "cfd71955e39021221bc083107d93ce44803ef62a68244f77c47ae948f7562a56"
+    },
+    {
+      "kind": "decision",
+      "at": "2026-12-21T08:41:19Z",
+      "payload": {
+        "candidateId": "fahniazz/minecraft-story",
+        "value": "MAP",
+        "rationale": "Founder-locked L4 in #2725 (D4, 2026-12-20): map to video-composition, no new generic, no suite. Deferred from run oneshot-009d5d56b4bc only by tooling conflict #2730. Forecast TM 105.80 / A but the Unique-branch Origin gate caps it at 3 stars (Origin of video-composition: heygen-com/hyperframes, 4 stars).",
+        "genericId": "video-composition",
+        "proposal": null,
+        "decidedBy": "lead",
+        "at": "2026-12-21T08:41:19Z",
+        "adversarialReviewRequired": false,
+        "authority": "one-shot policy delegation"
+      },
+      "previous": "cfd71955e39021221bc083107d93ce44803ef62a68244f77c47ae948f7562a56",
+      "digest": "92551e75fddeb2a7dd40ef6908b9648149a83a6d5ad3f43de4c4db30f47c50c0"
+    },
+    {
+      "kind": "step:decide",
+      "at": "2026-12-21T08:41:19Z",
+      "payload": {
+        "state": "done",
+        "note": "{\"MAP\": 3, \"NEW_FUSION\": 2}"
+      },
+      "previous": "92551e75fddeb2a7dd40ef6908b9648149a83a6d5ad3f43de4c4db30f47c50c0",
+      "digest": "28b7f96428821b538719ad7e7d7430425463883234a9fbc97503ca01151290c5"
+    },
+    {
+      "kind": "topology-redispatch",
+      "at": "2026-12-21T10:02:53Z",
+      "payload": {
+        "note": "#2305: original 2026-11-06 artifacts expired; topology transition re-dispatched for byte-unchanged bodies and batches",
+        "runs": {
+          "2274": 50763628664,
+          "2275": 50763632545
+        },
+        "issueBodySha256": {
+          "2274": "51a31f314aaf5d49da4552a3e2a4992e8b68624f3b48ae02fbc806a0b51d1869",
+          "2275": "59d51bd4332a40c448e24a638c1d4693ebed839a3d66a4d912bd82b0c084361e"
+        }
+      },
+      "previous": "28b7f96428821b538719ad7e7d7430425463883234a9fbc97503ca01151290c5",
+      "digest": "c5efc9c7dc49493dc9d2c2b217c94b614496f809f88768e75c9519fd17688b33"
+    },
+    {
+      "kind": "evidence-audit",
+      "at": "2026-12-21T10:02:53Z",
+      "payload": {
+        "auditor": "independent fresh-context Sonnet",
+        "verdict": "approve all rows as proposed",
+        "comments": {
+          "2274": 7906769813,
+          "2275": 7906770422
+        }
+      },
+      "previous": "c5efc9c7dc49493dc9d2c2b217c94b614496f809f88768e75c9519fd17688b33",
+      "digest": "da11bcbe5fd86a5200fedc894ba5cf5c9de038e98b209e304cb317c28a51fa91"
+    },
+    {
+      "kind": "evidence-transition",
+      "at": "2026-12-21T10:02:53Z",
+      "payload": {
+        "runs": {
+          "2274": 50764137831,
+          "2275": 50764134135
+        },
+        "promotionPRs": {
+          "2274": 2738,
+          "2275": 2737
+        }
+      },
+      "previous": "da11bcbe5fd86a5200fedc894ba5cf5c9de038e98b209e304cb317c28a51fa91",
+      "digest": "17f31d48b9653ea204d8bc3e112e2d5d9613626fd1d4070f2f6c03d93c95ae5d"
+    },
+    {
+      "kind": "step:packet",
+      "at": "2026-12-21T10:02:53Z",
+      "payload": {
+        "state": "done",
+        "note": "batches on main reused (#2274/#2275); fahniazz on review/meta/oneshot-2274-video-composition"
+      },
+      "previous": "17f31d48b9653ea204d8bc3e112e2d5d9613626fd1d4070f2f6c03d93c95ae5d",
+      "digest": "5cc2d37d78e41597bc25983a81addcbd752ca4eebabbed447bc3a8ce1e4f9aca"
+    },
+    {
+      "kind": "promotion-merge",
+      "at": "2026-12-21T10:02:53Z",
+      "payload": {
+        "pr2738": "d4ca801d728934bd3e8c2cbdf5671614290e701c",
+        "pr2737": "99155cfde5f146290b8a377bfabe45996d2078ad"
+      },
+      "previous": "5cc2d37d78e41597bc25983a81addcbd752ca4eebabbed447bc3a8ce1e4f9aca",
+      "digest": "4b98162b5ae63f4c645e035a9eab7ffeb440ef395fee294218d869fdd80db79b"
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-21T10:02:53Z",
+      "payload": {
+        "pr": 2739,
+        "head": "99155cfde5f146290b8a377bfabe45996d2078ad",
+        "verdict": "changes",
+        "marker": 7907584438,
+        "reason": "missing TM stamps; fixed in 3bc702ee"
+      },
+      "previous": "4b98162b5ae63f4c645e035a9eab7ffeb440ef395fee294218d869fdd80db79b",
+      "digest": "fdf1236ea52ce7ed0ac033202fa2cef0108ea8c6f99572c60a01991442d146a6"
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-21T10:02:53Z",
+      "payload": {
+        "pr": 2739,
+        "head": "3bc702ee9f239f512d2f1de20d2d302fc30833df",
+        "verdict": "approve",
+        "marker": 7907986595,
+        "reviewer": "sonnet-reviewer-1882-a"
+      },
+      "previous": "fdf1236ea52ce7ed0ac033202fa2cef0108ea8c6f99572c60a01991442d146a6",
+      "digest": "7269ffe2a8293dcdad11f98358843daba7bd4e26fe9c08a6e3b832957c80a3df"
+    },
+    {
+      "kind": "merge-gate",
+      "at": "2026-12-21T10:02:53Z",
+      "payload": {
+        "authorized": true,
+        "headSha": "3bc702ee9f239f512d2f1de20d2d302fc30833df",
+        "notes": [],
+        "reasons": [],
+        "receipt": {
+          "baseRef": "main",
+          "contract": "gaia-oneshot-v1",
+          "evaluatedAt": "2026-12-21T09:59:15Z",
+          "executor": "opus-lead-oneshot-1882b00e5acf",
+          "final": true,
+          "grantCommentId": 7906480674,
+          "grantIssue": 2274,
+          "headSha": "3bc702ee9f239f512d2f1de20d2d302fc30833df",
+          "profile": "curation-full-pipeline",
+          "profileVersion": 1,
+          "requiredChecks": [
+            "Schema + DAG + Integrity Checks",
+            "Verify branch scope matches changed files"
+          ],
+          "reviewer": "sonnet-reviewer-1882-a",
+          "runId": "oneshot-1882b00e5acf"
+        },
+        "route": "one-shot"
+      },
+      "previous": "7269ffe2a8293dcdad11f98358843daba7bd4e26fe9c08a6e3b832957c80a3df",
+      "digest": "265a0117f728c13cc82ca1265927405bc2ac2c9dff33ffec924ee6558992fe19"
+    },
+    {
+      "kind": "merge",
+      "at": "2026-12-21T10:02:53Z",
+      "payload": {
+        "pr": 2739,
+        "mergeSha": "f5a12f4d032820c32935d2305d04d13e8442cffa",
+        "readback": "main build_docs --check up to date; live API mizchi/explainer 3★ TM 63.85 B origin true; both generics in docs/graph/gaia.json"
+      },
+      "previous": "265a0117f728c13cc82ca1265927405bc2ac2c9dff33ffec924ee6558992fe19",
+      "digest": "7bbddae7e8be60ad7746e6e6c9c4f0cfa811720aba8b2a4b3ae1e007fad7d73c"
+    },
+    {
+      "kind": "founder-merge",
+      "at": "2026-12-21T11:25:04Z",
+      "payload": {
+        "pr": 2736,
+        "mergeSha": "19238261cd876e5efdda3f5a26930d65f1d88447",
+        "authority": "founder decision e-2736 (2026-12-21), floor code; head 8dfad5cc reviewed (a5a4f6d6 + no-diff main update), all checks green"
+      },
+      "previous": "7bbddae7e8be60ad7746e6e6c9c4f0cfa811720aba8b2a4b3ae1e007fad7d73c",
+      "digest": "d14a9486dd31ed4a468f2bd047e89f0b3e56cd27b9644272ae1c79ffa16118d4"
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-21T11:25:04Z",
+      "payload": {
+        "pr": 2743,
+        "head": "9d63a24e0e0c23fb124e226c4f075e9f6be18951",
+        "verdict": "approve",
+        "marker": 7910361192,
+        "reviewer": "sonnet-reviewer-1882-b"
+      },
+      "previous": "d14a9486dd31ed4a468f2bd047e89f0b3e56cd27b9644272ae1c79ffa16118d4",
+      "digest": "13e61652397de5de158d078d2bd502c7debbd14dfca6cbbe3982f5a4451edffd"
+    },
+    {
+      "kind": "merge-gate",
+      "at": "2026-12-21T11:25:04Z",
+      "payload": {
+        "authorized": true,
+        "headSha": "9d63a24e0e0c23fb124e226c4f075e9f6be18951",
+        "notes": [],
+        "reasons": [],
+        "receipt": {
+          "baseRef": "main",
+          "contract": "gaia-oneshot-v1",
+          "evaluatedAt": "2026-12-21T11:21:14Z",
+          "executor": "opus-lead-oneshot-1882b00e5acf",
+          "final": true,
+          "grantCommentId": 7906480674,
+          "grantIssue": 2274,
+          "headSha": "9d63a24e0e0c23fb124e226c4f075e9f6be18951",
+          "profile": "curation-full-pipeline",
+          "profileVersion": 1,
+          "requiredChecks": [
+            "Schema + DAG + Integrity Checks",
+            "Verify branch scope matches changed files"
+          ],
+          "reviewer": "sonnet-reviewer-1882-b",
+          "runId": "oneshot-1882b00e5acf"
+        },
+        "route": "one-shot"
+      },
+      "previous": "13e61652397de5de158d078d2bd502c7debbd14dfca6cbbe3982f5a4451edffd",
+      "digest": "d66faf08ccf365b56586f755a63d8b14b87fe73633a3d1df745550fae49de119"
+    },
+    {
+      "kind": "merge",
+      "at": "2026-12-21T11:25:04Z",
+      "payload": {
+        "pr": 2743,
+        "mergeSha": "abc2825829cc572fd13392337ade55b44e02c961",
+        "readback": "main build_docs --check up to date; live API fahniazz/{cartoon-3d-short,minecraft-shorts,minecraft-story} 3★ TM 105.8"
+      },
+      "previous": "d66faf08ccf365b56586f755a63d8b14b87fe73633a3d1df745550fae49de119",
+      "digest": "5a45968873853977bcaff00ff0ac6a57f52de9b6affef719768d69cbcb24b376"
+    },
+    {
+      "kind": "step:execute",
+      "at": "2026-12-21T11:25:04Z",
+      "payload": {
+        "state": "done",
+        "note": "5 candidates ingested and calibrated (computed ceilings)"
+      },
+      "previous": "5a45968873853977bcaff00ff0ac6a57f52de9b6affef719768d69cbcb24b376",
+      "digest": "2a088af5073fe45935d42e13661b71c8365ef708be25ff0b2e26e0a33d42e51f"
+    },
+    {
+      "kind": "step:verify",
+      "at": "2026-12-21T11:25:04Z",
+      "payload": {
+        "state": "done",
+        "note": "#2739 f5a12f4d and #2743 abc28258 merged on the one-shot route; readback ok"
+      },
+      "previous": "2a088af5073fe45935d42e13661b71c8365ef708be25ff0b2e26e0a33d42e51f",
+      "digest": "5c8a5ccacd8d542a547a41bee9195c9ce74646ac9c682c89142c720a47c16855"
+    },
+    {
+      "kind": "step:close",
+      "at": "2026-12-21T11:25:04Z",
+      "payload": {
+        "state": "done",
+        "note": "reconciliation posted on #2274"
+      },
+      "previous": "5c8a5ccacd8d542a547a41bee9195c9ce74646ac9c682c89142c720a47c16855",
+      "digest": "04a41abcc3999c7a7d3d6844d2ef735fe3abde370c5dd3d2454b46689e4c49b7"
+    }
+  ],
+  "exceptions": [
+    {
+      "candidate": "fahniazz/cartoon-3d-short,fahniazz/minecraft-shorts,fahniazz/minecraft-story",
+      "issue": 2730,
+      "nextAction": "founder merge of PR #2736 (founder chose 'Merge #2736' 2026-12-21); then land review/meta/oneshot-2274-video-composition",
+      "resolved": "PR #2736 merged 19238261; landed via #2743 abc28258"
+    }
+  ],
+  "nextCommand": "gaia dev prefill / gaia push --from-file for proceeding candidates (see ONESHOT.md step 7)"
+}

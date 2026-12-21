@@ -4,13 +4,32 @@
 
 The founder's invocation authorized one-shot execution for five previously L4-approved candidates, plus reconciliation and evidence gathering. This report is the record of what was done under that authority. Every delegated approval below is a **one-shot policy delegation under grant #2274**, not a human review. Machine-readable records live beside this file: [`CENSUS.json`](CENSUS.json) (one record per intake issue, with its independent verification) and [`L4_PACKET.json`](L4_PACKET.json) (Lane C evidence). The founder-facing decision list is [`L4_PACKET.md`](L4_PACKET.md), and the review surface is the private [December intake L4 decisions](https://claude.ai/artifact/7JzmPyWJpqWETVbnKBLQHE) artifact.
 
-## Decisions waiting for you (summary)
+## Founder decisions taken today, and what remains
 
-1. **Merge PR #2736** (#2730 drift-sensor fix, founder-gated code). It unblocks the three fahniazz `video-composition` skills, which are ingested at 3★ on `review/meta/oneshot-2274-video-composition` and ready to land.
-2. **Nine L4 candidates** (Lane C): recommend accept #2477 and #2438 under existing generics; defer #2476, #2521 and three #2707 skills; reject two #2707 skills.
-3. **Held intake records:** 44 are closure-ready but Steward closure writes are off; 22 GBrain children differ only by path layout; #1984 identity collision; #1996 upstream retirement (HOLD-083); #814 components.
+The founder decided all 15 cards on 2026-12-21, recorded verbatim in [`FOUNDER_DECISIONS_2026-12-21.md`](FOUNDER_DECISIONS_2026-12-21.md). Executed:
+- #2736 merged.
+- #2476 and #2521 rejected and closed.
+- #2707: nutrition and navigator rejected; lab, medical-qa and maternal deferred. The issue stays open.
+- L4 recorded on #2477 and #2438 (existing generics).
+- #1984 declined and closed.
+- #814 closed.
+- #1996 closed after locating the upstream. The new founder review is #2740: 13 retired HyperFrames records, wider than the 5 on the card; HeyGen's widely adopted skills live in `heygen-com/skills`.
+- The 22 path-only GBrain children were live-checked as equivalent: `plugin/skills/` is generated from `skills/`, adding one `when_to_use` line.
+- The bounded Steward batch is PR #2741 (founder merge).
 
-**Landed so far:** #2274 `mizchi/explainer` (3★, TM 63.85/B, Origin of the new fusion `verified-adaptive-explanation`) and #2275 `timini/verify` (1★ Awakened, TM 1.29) merged to `main` on the one-shot route as `f5a12f4d` (PR #2739). Fix #2736 (#2730) is merged on your instruction; the three fahniazz skills land after it (§B).
+**Still yours to do or decide:**
+1. Merge #2741, then run the Steward batch: at most 10 closures per run for the 43 exact A1 children, then revert the switch.
+2. The 22 path-only GBrain children and #1957 are Class B, which A1 never closes even with writes on. Choose: hand closure on your say, or a code change teaching A1 about the generated plugin tree.
+3. #2477: which repository is canonical for `links.github` (install mirror or source). Then build the batch and run evidence for #2477 and #2438 in standard mode.
+4. #2740: the HyperFrames review.
+5. Merge this report (#2742).
+
+**All five approved candidates landed.**
+- #2274 `mizchi/explainer`: 3★, TM 63.85 / B, Origin of the new fusion `verified-adaptive-explanation`.
+- #2275 `timini/verify`: 1★ Awakened, TM 1.29.
+- The three fahniazz `video-composition` skills: 3★, TM 105.80 / A, capped by the Origin gate.
+
+They merged on the one-shot route as `f5a12f4d` (#2739) and `abc28258` (#2743), after #2736 (the #2730 fix) merged on your decision as `19238261`. Run closeout: [#2274 comment](https://github.com/gaia-research/gaia-skill-tree/issues/2274#issuecomment-7910471162).
 
 ## A. Reconciliation (Lane A)
 
@@ -62,9 +81,9 @@ Side finding (not acted on): the same upstream commit that retired `hyperframes-
 |---|---|---|---|---|---|---|---|
 | `mizchi/explainer` (#2274) | **Accepted, landed** | new fusion `verified-adaptive-explanation` (`audience-model`, `code-explain`) | 477 stars; 100 commits, 2 human contributors | 63.85 / B | **3★**, Origin | promotion #2738, landing #2739, `f5a12f4d` | [API](https://gaiaskilltree.com/api/v1/skills/mizchi/explainer.json) · [profile](https://gaiaskilltree.com/u/mizchi/) live (3★, origin true) |
 | `timini/verify` (#2275) | **Accepted, landed at the computed 1★** | new fusion `mutation-based-test-adequacy` (`automated-testing`, `verification-before-completion`) | 0 stars; 29 commits, 1 contributor | 1.29 / ungraded | **1★** Awakened (redacted, no Origin, no badge) | promotion #2737, landing #2739, `f5a12f4d` | redacted by design; generic live in `docs/graph/gaia.json` |
-| `fahniazz/cartoon-3d-short` | **{{FAHNIAZZ_STATE}}** | existing `video-composition` (founder lock D4a) | shared host: 987 stars; 58 commits, 8 humans | 105.80 / A | **3★** (CLI refuses 4★: Origin is `heygen-com/hyperframes`, 4★, TM 171.92) | {{FAHNIAZZ_PR}} | {{FAHNIAZZ_LIVE}} |
-| `fahniazz/minecraft-shorts` | **{{FAHNIAZZ_STATE}}** | `video-composition` (D4b) | same host rows | 105.80 / A | **3★** | {{FAHNIAZZ_PR}} | {{FAHNIAZZ_LIVE}} |
-| `fahniazz/minecraft-story` | **{{FAHNIAZZ_STATE}}** | `video-composition` (D4c) | same host rows | 105.80 / A | **3★** | {{FAHNIAZZ_PR}} | {{FAHNIAZZ_LIVE}} |
+| `fahniazz/cartoon-3d-short` | **Accepted, landed** | existing `video-composition` (founder lock D4a) | shared host: 987 stars; 58 commits, 8 humans | 105.80 / A | **3★** (CLI refuses 4★: Origin is `heygen-com/hyperframes`, 4★, TM 171.92) | #2743, `abc28258` | live API 3★, TM 105.8, not Origin |
+| `fahniazz/minecraft-shorts` | **Accepted, landed** | `video-composition` (D4b) | same host rows | 105.80 / A | **3★** | #2743, `abc28258` | live API 3★, TM 105.8, not Origin |
+| `fahniazz/minecraft-story` | **Accepted, landed** | `video-composition` (D4c) | same host rows | 105.80 / A | **3★** | #2743, `abc28258` | live API 3★, TM 105.8, not Origin |
 
 **How the run went**
 
@@ -98,10 +117,10 @@ The security research stayed within provenance, documentation and taxonomy; noth
 
 | Item | PR | Status | Verification |
 |---|---|---|---|
-| #2730 drift sensor caps promotions that the Unique-branch Origin gate refuses (founder-gated code) | #2736 | {{PR2736}} | 10 new tests (4 fail without the fix, including the #2730 end-to-end repro); 4,805 steward and calibration tests pass; independent review of `2e725cc3` and of the final `a5a4f6d6` found no blocking issues. On the live registry it changes exactly two findings (`emilkowalski/apple-design`, `emil-design-eng`: a refused 2★→4★ becomes an executable 2★→3★). On the fahniazz tree, `main`'s sensor FAILS and the fix PASSES. |
+| #2730 drift sensor caps promotions that the Unique-branch Origin gate refuses (founder-gated code) | #2736 | **merged `19238261`** on the founder's decision `e-2736` (head `8dfad5cc` = reviewed `a5a4f6d6` plus a no-diff update from `main`; all checks green, including the full test job); #2730 closed | 10 new tests (4 fail without the fix, including the #2730 end-to-end repro); 4,805 steward and calibration tests pass; independent review of `2e725cc3` and of the final `a5a4f6d6` found no blocking issues. On the live registry it changes exactly two findings (`emilkowalski/apple-design`, `emil-design-eng`: a refused 2★→4★ becomes an executable 2★→3★). On the fahniazz tree, `main`'s sensor FAILS and the fix PASSES. |
 | One-shot landing #2274/#2275 | #2739 | merged `f5a12f4d` | first review `changes` (missing TM stamps; required check failed), fixed with `gaia dev calibrate-trust-magnitude`; re-review `approve` on `3bc702ee` (marker 7907986595); every check green; `merge-check --final` `authorized: true`, route one-shot. `main` readback: `build_docs.py --check` up to date. |
 | Bounded Steward closure batch (founder decision a-held-closures) | #2741 | open, founder merge | A1 only, cap 10 per run, decision record; test fixtures pin their own policy state; 1,054 issue-hygiene tests pass; independent review: no blocking findings, and a dry-run reconcile shows A1 would close exactly the 43 named issues. |
-| This report and the founder decision record | {{REPORTPR}} | founder merge | — |
+| This report and the founder decision record | #2742 | founder merge | — |
 
 **Merge authorization receipts:** #2739: gate receipt `{"authorized": true, "route": "one-shot", "final": true, "headSha": "3bc702ee…", "grantIssue": 2274, "grantCommentId": 7906480674, "reviewer": "sonnet-reviewer-1882-a", "executor": "opus-lead-oneshot-1882b00e5acf", "evaluatedAt": "2026-12-21T09:59:15Z"}`. #2736 was merged on the founder's explicit decision `e-2736` at an independently reviewed head with green checks (no admin bypass).
 
@@ -109,7 +128,7 @@ The security research stayed within provenance, documentation and taxonomy; noth
 
 **Evidence limitations:** stargazer-timeline spike checks were not possible with the read-only tools available. The fahniazz and mizchi rows are host-repository rows. Health and security candidates were researched within the stated restrictions.
 
-**Rollback:** `git revert -m 1 f5a12f4d` (landing A), `git revert -m 1 <#2736 merge>`, then `gaia dev docs`; for the fahniazz landing, revert its merge commit the same way.
+**Rollback:** `git revert -m 1 f5a12f4d` (landing A), `git revert -m 1 19238261`, then `gaia dev docs`; for the fahniazz landing, revert its merge commit the same way.
 
 ## E. Execution economics
 
