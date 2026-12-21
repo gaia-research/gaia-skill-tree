@@ -1,30 +1,30 @@
 {
   "schema": "gaia.skill-index/v2",
-  "generatedAt": "2026-12-19T00:00:00.000Z",
+  "generatedAt": "2026-12-21T00:00:00.000Z",
   "source": "https://gaiaskilltree.com",
-  "sourceDigest": "sha256:cce572425f318a058642ab0bfb6e85f520ac3eb36ebe15095dbe2927758d7af7",
-  "sourceRevision": "sha256:cce572425f318a058642ab0bfb6e85f520ac3eb36ebe15095dbe2927758d7af7",
+  "sourceDigest": "sha256:a51dddae282c73247bfb385297a1cbd9d275276f6cc6d1d431aac93ee957453c",
+  "sourceRevision": "sha256:a51dddae282c73247bfb385297a1cbd9d275276f6cc6d1d431aac93ee957453c",
   "sourceWorkflow": "gaia-skill-tree/scripts/generateNamedIndex.py -> registry/named-skills.json",
   "builder": {
     "version": "skill-index-builder/0.2.0",
     "expansion": "generated"
   },
   "stats": {
-    "docs": 473,
+    "docs": 475,
     "awaitingClassification": 44,
     "unreachable": 93,
-    "missingTags": 310,
+    "missingTags": 312,
     "expandedDocs": 385,
     "staleExpansions": 1,
     "avgFieldLen": {
-      "name": 2.2262,
-      "id": 3.4545,
-      "title": 2.6279,
-      "tags": 2.2685,
-      "genericSkillRef": 2.3573,
-      "expansions": 63.4863,
-      "terms": 51.6152,
-      "description": 33.4651
+      "name": 2.2211,
+      "id": 3.4484,
+      "title": 2.6211,
+      "tags": 2.2589,
+      "genericSkillRef": 2.3621,
+      "expansions": 63.2189,
+      "terms": 51.3979,
+      "description": 33.5495
     }
   },
   "docs": [
@@ -31456,6 +31456,33 @@
       }
     },
     {
+      "id": "mizchi/explainer",
+      "name": "Explainer",
+      "title": "Explainer",
+      "contributor": "mizchi",
+      "genericSkillRef": "verified-adaptive-explanation",
+      "description": "Explains a concept, pull request or design to one specific reader as a short briefing that covers only what that reader does not already know. Builds the reader's persona from questions and public information, re-runs every quoted code output, checks Mermaid/D2 figures against a fact sheet and gates the HTML through tooling before delivery.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/mizchi/explainer/blob/main/skills/explainer/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "3★",
+      "trust": {
+        "level": "3★",
+        "grade": "B",
+        "trustNumber": 63.85
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
       "id": "mksglu/context-mode",
       "name": "Context Mode",
       "title": "Context Mode",
@@ -41700,6 +41727,33 @@
         "level": "3★",
         "grade": "B",
         "trustNumber": 59.74
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
+      "id": "timini/verify",
+      "name": "Verify",
+      "title": "Verify",
+      "contributor": "timini",
+      "genericSkillRef": "mutation-based-test-adequacy",
+      "description": "Proves that a code change in a Python/pytest project is actually checked by its tests: defines the check before coding, runs every mutant of the changed lines in a disposable copy, writes tests until they catch the mutants, and hands back replayable evidence instead of a diff to read.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/timini/agentic-verification/blob/main/plugin/skills/verify/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "1★",
+      "trust": {
+        "level": "1★",
+        "grade": "ungraded",
+        "trustNumber": 1.29
       },
       "retrieval": {
         "expansions": [],

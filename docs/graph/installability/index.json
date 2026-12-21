@@ -6967,6 +6967,26 @@
       "resolvedRevision": null,
       "deliveredContentSha256": null
     },
+    "mizchi/explainer": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/mizchi/explainer/blob/main/skills/explainer/SKILL.md",
+        "owner": "mizchi",
+        "repo": "explainer",
+        "ref": "main",
+        "subpath": "skills/explainer",
+        "entrypoint": "skills/explainer/SKILL.md",
+        "installSubpath": "skills/explainer"
+      },
+      "currentSkillContentSha256": "ed3786f90b64c206358675c5209e1f5f65be1f8eff77d20e3b272b259e1383e5",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
     "mksglu/context-mode": {
       "state": "unknown",
       "reason": "not-observed",
@@ -9042,6 +9062,26 @@
         "installSubpath": "skills/qt-qml-review"
       },
       "currentSkillContentSha256": "1115925b7d84122b61bc32a2d530ae39ab13253155d1a8be47d7cd69eacebe51",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "timini/verify": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/timini/agentic-verification/blob/main/plugin/skills/verify/SKILL.md",
+        "owner": "timini",
+        "repo": "agentic-verification",
+        "ref": "main",
+        "subpath": "plugin/skills/verify",
+        "entrypoint": "plugin/skills/verify/SKILL.md",
+        "installSubpath": "plugin/skills/verify"
+      },
+      "currentSkillContentSha256": "13732a0a72369111dabfcfc89bcbe6f82e05c389ad46903e0f062e4d73e2bba0",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
