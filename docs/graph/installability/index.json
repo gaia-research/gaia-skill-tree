@@ -43,6 +43,26 @@
       "resolvedRevision": null,
       "deliveredContentSha256": null
     },
+    "aaryan1524/visualize": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/Aaryan1524/Visualize/blob/main/SKILL.md",
+        "owner": "Aaryan1524",
+        "repo": "Visualize",
+        "ref": "main",
+        "subpath": "",
+        "entrypoint": "SKILL.md",
+        "installSubpath": ""
+      },
+      "currentSkillContentSha256": "ba78ac1ec9d9c2349b9d76b84db09a349e6723f0d2a28ad55f6202a1a21ab135",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
     "addy-osmani/agent-skills": {
       "state": "unknown",
       "reason": "not-observed",
@@ -883,6 +903,26 @@
       "resolvedRevision": null,
       "deliveredContentSha256": null
     },
+    "danielwh2/sprite-stacking": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/danielwh2/ply2d/blob/main/skills/sprite-stacking/SKILL.md",
+        "owner": "danielwh2",
+        "repo": "ply2d",
+        "ref": "main",
+        "subpath": "skills/sprite-stacking",
+        "entrypoint": "skills/sprite-stacking/SKILL.md",
+        "installSubpath": "skills/sprite-stacking"
+      },
+      "currentSkillContentSha256": "6732d25ed9994f1de6ebcbfaaeeb8db9cfbf0c15863e25b398e3d17782292050",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
     "dietrichgebert/ponytail": {
       "state": "unknown",
       "reason": "not-observed",
@@ -1238,6 +1278,26 @@
         "installSubpath": "skills/write-swift"
       },
       "currentSkillContentSha256": "a985cf6d455c3ae0f79e03919603228fd354ba8ab3c2acbac4cc7dbbff205e49",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "fahniazz/captions": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/captions/SKILL.md",
+        "owner": "fahniazz",
+        "repo": "claude-shorts-skills",
+        "ref": "main",
+        "subpath": "skills/captions",
+        "entrypoint": "skills/captions/SKILL.md",
+        "installSubpath": "skills/captions"
+      },
+      "currentSkillContentSha256": "0da18c04dd6ec47a6d91693aa990ca4e6ce158002ecae4589e9d10420bbd309a",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5919,6 +5979,26 @@
       "resolvedRevision": null,
       "deliveredContentSha256": null
     },
+    "mankidev/antialgorithm": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/mankidev/antialgorithm/blob/main/SKILL.md",
+        "owner": "mankidev",
+        "repo": "antialgorithm",
+        "ref": "main",
+        "subpath": "",
+        "entrypoint": "SKILL.md",
+        "installSubpath": ""
+      },
+      "currentSkillContentSha256": "f1f958d7191ca5a6be88f300b8c0c8e43cd6ce776e45ae665516a699319da70e",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
     "martin-stepanoski/nielsen-heuristics-audit": {
       "state": "unknown",
       "reason": "not-observed",
@@ -8642,6 +8722,26 @@
         "installSubpath": ".agents/skills/career-ops"
       },
       "currentSkillContentSha256": "94d7ee9ab0952890d45f479b168ea5c31a9ef6cb436129a2cd1f940755ece0f3",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "scrolltide/scrolltide-ai-studio": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/scrolltide/ai-studio-skill/blob/main/skills/scrolltide-ai-studio/SKILL.md",
+        "owner": "scrolltide",
+        "repo": "ai-studio-skill",
+        "ref": "main",
+        "subpath": "skills/scrolltide-ai-studio",
+        "entrypoint": "skills/scrolltide-ai-studio/SKILL.md",
+        "installSubpath": "skills/scrolltide-ai-studio"
+      },
+      "currentSkillContentSha256": "5217d837f8adcb080b5eee94a74684d9271f2f3b4adf0599f9d6b43e0e30c52c",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,

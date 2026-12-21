@@ -41,6 +41,7 @@ Decisions are made through Pull Requests. Most PRs require one Maintainer approv
 - **Schema Changes**: the founder's (repository owner's) approval.
   Founder ruling 2026-11-23 (reconciliation decision U2): the two-Core-Maintainer approval rule is retired; the #2487 merge counts as the schema approval for the #2469 widening.
 - **Named Skills**: 1 Maintainer approval (standard intake process, then `gaia propose` promotion).
+- **One-shot runs** (founder ratification 2026-12-20, RFC #2723): a founder run grant recorded once at the start of an allowlisted workflow (`curation-full-pipeline@1`, `generated-artifact-sync@1`) delegates that run's routine approvals and the merge of its own scoped PR. Validation is never delegated: independent review of the exact head, required checks, the ruleset and the Trust Magnitude engine still decide. Policy, schema, permissions, code, skills, governance, founder records, design surfaces and Class C matters are never one-shot; a mixed PR takes its strictest gate. Allowlist, floor, grant, revocation and kill switch: [`founder/ONESHOT_RATIFICATION_2026-12-20.md`](founder/ONESHOT_RATIFICATION_2026-12-20.md).
 
 ## 2.1 Named Skill Governance
 
