@@ -380,7 +380,7 @@
       "level": "4★",
       "trustMagnitude": 174.68,
       "overallTrustGrade": "A",
-      "fusionScore": 256.57,
+      "fusionScore": 260.0,
       "contributor": "leonxlnx",
       "type": "fusion",
       "branch": "suite",
@@ -474,7 +474,7 @@
       "level": "4★",
       "trustMagnitude": 171.27,
       "overallTrustGrade": "A",
-      "fusionScore": 60.0,
+      "fusionScore": 80.0,
       "contributor": "pbakaus",
       "type": "fusion",
       "branch": "unique",
@@ -736,7 +736,7 @@
       "level": "2★",
       "trustMagnitude": 129.67,
       "overallTrustGrade": "A",
-      "fusionScore": 60.0,
+      "fusionScore": 80.0,
       "contributor": "emilkowalski",
       "type": "fusion",
       "branch": "standard",
@@ -770,7 +770,7 @@
       "level": "2★",
       "trustMagnitude": 129.67,
       "overallTrustGrade": "A",
-      "fusionScore": 60.0,
+      "fusionScore": 80.0,
       "contributor": "emilkowalski",
       "type": "fusion",
       "branch": "standard",
@@ -1061,7 +1061,7 @@
   ],
   "page": 1,
   "totalPages": 8,
-  "totalSkills": 351,
+  "totalSkills": 356,
   "_links": {
     "self": "/api/v1/skills/index.json",
     "next": "/api/v1/skills/page-2.json"
@@ -1459,6 +1459,16 @@
         "redacted": false,
         "id": "heygen-com/hyperframes-creative",
         "contributor": "heygen-com"
+      }
+    ],
+    "creative-divergence": [
+      {
+        "origin": true,
+        "level": "4★",
+        "status": "named",
+        "redacted": false,
+        "id": "mankidev/antialgorithm",
+        "contributor": "mankidev"
       }
     ],
     "decision-ticket-planning": [
@@ -2173,6 +2183,16 @@
         "contributor": "garrytan"
       }
     ],
+    "layered-sprite-construction": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "danielwh2/sprite-stacking",
+        "contributor": "danielwh2"
+      }
+    ],
     "literature-search": [
       {
         "origin": true,
@@ -2755,8 +2775,8 @@
         "level": "3★",
         "status": "named",
         "redacted": false,
-        "id": "oso95/scroll-world",
-        "contributor": "oso95"
+        "id": "scrolltide/scrolltide-ai-studio",
+        "contributor": "scrolltide"
       }
     ],
     "security-audit": [
@@ -3116,11 +3136,11 @@
     "video-captions": [
       {
         "origin": true,
-        "level": "3★",
+        "level": "4★",
         "status": "named",
         "redacted": false,
-        "id": "heygen-com/embedded-captions",
-        "contributor": "heygen-com"
+        "id": "fahniazz/captions",
+        "contributor": "fahniazz"
       }
     ],
     "video-composition": [

@@ -17,7 +17,7 @@ Read [CURATION-CORE.md](CURATION-CORE.md). This skill is discovery-only and proc
 3. Run `gaia dev prefill` to compile candidate facts, retrieve nearest generic mapping options as recall hints, and automatically write an advisory principles assessment receipt to `generated-output/curation/<candidate>.assessment.json`. Embeddings and cosine scores are recall hints, not normative mapping decisions; zero matches do not prove novelty, and multi-match flags do not prove fusion.
 4. (Optional) Run `gaia dev assess <packet.json> --jev live` to attach bounded Jev advisory insights to the assessment receipt. Machine advice is strictly non-authoritative.
 5. Present the discovery packet and assessment receipt to the human reviewer for L4 review. The machine never ratifies topology or makes L4 decisions.
-6. Stop and hand off for L4 review. After independently verified human approval, the subsequent curation phase may ratify with `gaia dev ratify` using mandatory human review attestation flags (`--assessment`, `--reviewed-by`, `--approval-ref`, `--reason`, and `--acknowledge-human-review`), then submit via `gaia push --from-file <packet.json>`.
+6. Stop and hand off for L4 review. L4 is a recorded topology decision (manual: `skills:` YAML via `gaia push --from-file`, decision comment, maintainer `intake:topology-approved` label; one-shot: the lead's decision under the founder run grant). See [CURATION-CORE.md](CURATION-CORE.md) step 4; the `--authorization-envelope` route is unwired and is not the L4 route.
 
 Never gather or score evidence, assign manual grades/classes, calculate TM, calibrate stars, mutate registry files, regenerate docs, commit, push, or open a PR.
 

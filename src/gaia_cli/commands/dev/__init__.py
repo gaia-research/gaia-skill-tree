@@ -76,6 +76,8 @@ Registry development commands (requires Verifier authorization):
   gaia dev rename <old_id> <new_id> [--notes TEXT] [--keep-name] [--with-suite]
   gaia dev lineage <skill_id> --repo <owner/repo> --predecessor <owner/repo> \\
            --reachable-at YYYY-MM-DD --reachability-ref <receipt> --approval-ref <ruling>
+  gaia dev oneshot plan <sources...> [--candidates FILE] [--apply]   # issue-first run (RFC #2723)
+  gaia dev oneshot decide|forecast|grant|trailers|review-marker|merge-check|status ...
   gaia dev calibrate <skill_id> <level>
   gaia dev rm <skill_id> [--with-support] [--yes]
   gaia dev link <target> <prereqs> [--reset]
@@ -140,6 +142,9 @@ class DevCommand(Command):
 
         from gaia_cli.commands.dev.lineageCmd import configureLineage
         configureLineage(dev_sub.add_parser("lineage", help="Declare or withdraw a founder-approved repository lineage (rename/successor) on a named skill or suite"))
+
+        from gaia_cli.commands.dev.oneshotCmd import configureOneshot
+        configureOneshot(dev_sub.add_parser("oneshot", help="Issue-first one-shot run: plan, decide, forecast, grant, merge-check (RFC #2723)"))
 
         dev_list = dev_sub.add_parser(
             "list", help="List skills in the registry with filtering"
@@ -1382,6 +1387,9 @@ class DevCommand(Command):
         if dev_cmd == "lineage":
             from gaia_cli.commands.dev.lineageCmd import lineageCommand
             return lineageCommand(args)
+        if dev_cmd == "oneshot":
+            from gaia_cli.commands.dev.oneshotCmd import oneshotCommand
+            return oneshotCommand(args)
         if dev_cmd == "list":
             from gaia_cli.commands.dev.list import meta_list_command
             meta_list_command(args)
