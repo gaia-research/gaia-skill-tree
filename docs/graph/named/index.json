@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07",
+  "generatedAt": "2026-12-19",
   "originStandings": {
     "adaptive-pattern-learning": [
       {
@@ -393,6 +393,16 @@
         "redacted": false,
         "id": "heygen-com/hyperframes-creative",
         "contributor": "heygen-com"
+      }
+    ],
+    "creative-divergence": [
+      {
+        "origin": true,
+        "level": "4★",
+        "status": "named",
+        "redacted": false,
+        "id": "mankidev/antialgorithm",
+        "contributor": "mankidev"
       }
     ],
     "decision-ticket-planning": [
@@ -1107,6 +1117,16 @@
         "contributor": "garrytan"
       }
     ],
+    "layered-sprite-construction": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "danielwh2/sprite-stacking",
+        "contributor": "danielwh2"
+      }
+    ],
     "literature-search": [
       {
         "origin": true,
@@ -1689,8 +1709,8 @@
         "level": "3★",
         "status": "named",
         "redacted": false,
-        "id": "oso95/scroll-world",
-        "contributor": "oso95"
+        "id": "scrolltide/scrolltide-ai-studio",
+        "contributor": "scrolltide"
       }
     ],
     "security-audit": [
@@ -2050,11 +2070,11 @@
     "video-captions": [
       {
         "origin": true,
-        "level": "3★",
+        "level": "4★",
         "status": "named",
         "redacted": false,
-        "id": "heygen-com/embedded-captions",
-        "contributor": "heygen-com"
+        "id": "fahniazz/captions",
+        "contributor": "fahniazz"
       }
     ],
     "video-composition": [
@@ -3046,6 +3066,245 @@
           "directCount": 2,
           "transitiveCount": 4,
           "maxDepth": 2,
+          "nestedSuiteCount": 0
+        }
+      }
+    ],
+    "interactive-mechanism-illustration": [
+      {
+        "id": "wheresryan22/anatomy",
+        "name": "anatomy",
+        "contributor": "wheresryan22",
+        "origin": true,
+        "genericSkillRef": "interactive-mechanism-illustration",
+        "status": "named",
+        "level": "4★",
+        "description": "Build crafted, highly detailed, interactive isometric SVG figures that explain a technical idea as a real physical object (a test rig, a dial gauge, a cabinet of drawers, a plotter, a lock), with many small precise solid parts, four-tone shading, correct painter's order, a framed card with title, hint and live readout, and calm eased motion. Use this whenever someone wants an isometric illustration, an explanatory diagram or figure for docs, a blog post, a landing page or an article, a 'Linear-style' or 'premium' technical drawing, an interactive explainer, or an SVG that shows how a system, algorithm or component works, even if they never say 'isometric'. Works framework-free (TypeScript/JS that writes SVG and HTML) and in React/Next.js, and can add realistic WebGL shaders (fire, exhaust, water, caustics, lamp light) that live inside the drawing in the same isometric perspective. Also prints a figure as an A4 PDF (poster, drawing or handout) and publishes it to the Anatomy community gallery when asked.",
+        "title": "Anatomy",
+        "links": {
+          "github": "https://github.com/wheresryan22/anatomy/blob/main/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/wheresryan22/anatomy",
+            "evaluator": "unknown",
+            "date": "2026-10-27",
+            "type": "repo-own",
+            "notes": "Official upstream repository. MIT-licensed model-driven SVG/WebGL interactive isometric illustrations with verification scripts.",
+            "commits": 153,
+            "contributors": 13,
+            "sourceStartedAt": "2026-10-08",
+            "grade": "B"
+          },
+          {
+            "source": "https://github.com/wheresryan22/anatomy/blob/main/SKILL.md",
+            "evaluator": "unknown",
+            "date": "2026-10-27",
+            "type": "github-stars-own",
+            "notes": "Live GitHub stargazers for wheresryan22/anatomy verified via GitHub API (21,279 stars).",
+            "stars": 21279,
+            "skillCountInRepo": 1,
+            "sourceStartedAt": "2026-10-08",
+            "grade": "A"
+          },
+          {
+            "source": "https://github.com/juliobsz/skills/blob/main/README.md",
+            "evaluator": "unknown",
+            "date": "2026-10-27",
+            "type": "social-signal",
+            "notes": "Downstream integration reference: juliobsz/skills (/awwwards) recommends wheresryan22/anatomy for interactive explainer sections."
+          },
+          {
+            "source": "https://github.com/wheresryan22/anatomy/blob/main/SKILL.md",
+            "evaluator": "unknown",
+            "date": "2026-10-27",
+            "type": "self-attestation",
+            "notes": "Baseline self-attestation for wheresryan22/anatomy.",
+            "grade": "C"
+          }
+        ],
+        "createdAt": "2026-10-27",
+        "updatedAt": "2026-10-30",
+        "timeline": [
+          {
+            "timestamp": "2026-10-27T12:58:31Z",
+            "action": "add",
+            "contributor": "unknown",
+            "details": "Added named skill wheresryan22/anatomy"
+          },
+          {
+            "timestamp": "2026-10-27T12:58:43Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://github.com/wheresryan22/anatomy (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-10-27T12:58:54Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://github.com/wheresryan22/anatomy/blob/main/SKILL.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-10-27T12:59:05Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://github.com/juliobsz/skills/blob/main/README.md (type: social-signal)"
+          },
+          {
+            "timestamp": "2026-10-27T12:59:17Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://github.com/wheresryan22/anatomy/blob/main/SKILL.md (type: self-attestation)"
+          },
+          {
+            "timestamp": "2026-10-27T13:02:19Z",
+            "action": "rank_up",
+            "contributor": "unknown",
+            "details": "Calibrated level from 2★ to 4★"
+          },
+          {
+            "timestamp": "2026-10-27T13:02:34Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "unknown",
+            "details": "TM (none) -> 152.48, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-10-30T13:02:39Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "nova-gaia",
+            "details": "TM 152.48 -> 157.48, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "trustMagnitude": 157.48,
+        "overallTrustGrade": "A",
+        "trustMagnitudeInputHash": "67d3ad43c0f7fe517d484e80ba05a9263b6bfe1d57854ff08cacf5f6a45c3cf5",
+        "type": "basic",
+        "installBody": "Add installation instructions here.",
+        "role": "origin",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "unique",
+        "rank": 4,
+        "rankWord": "Unique",
+        "medallion": "◉",
+        "contractVersion": "gaia-public-v1",
+        "ultimateGateStatus": {
+          "passes": false,
+          "reason": "need ≥1 graded source(s) at S+, have 0"
+        },
+        "fusionScore": 0.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 0,
+          "transitiveCount": 0,
+          "maxDepth": 0,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
+        "id": "aaryan1524/visualize",
+        "name": "Visualize",
+        "contributor": "aaryan1524",
+        "origin": false,
+        "genericSkillRef": "interactive-mechanism-illustration",
+        "status": "named",
+        "level": "3★",
+        "description": "Use Visualize when someone wants to see how something works, explore a what-if, compare changing inputs, or follow a process visually. Create an interactive offline model or a guided visual lesson for mechanisms, spatial relationships, algorithms, data flow and math. Examples include cutaways, simulations and step-by-step explanations. Respect requests for plain text, Mermaid, raw SVG or another specific format. Skip simple fact lookups, image generation and UI styling.",
+        "title": "Visualize",
+        "links": {
+          "github": "https://github.com/Aaryan1524/Visualize/blob/main/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/Aaryan1524/Visualize",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-19",
+            "type": "github-stars-own",
+            "notes": "2332 stars verified 2026-12-19 via GitHub REST repos/{owner}/{repo} (Composio GitHub connector). Host repository created 2026-11-10.",
+            "stars": 2332,
+            "sourceStartedAt": "2026-11-10",
+            "grade": "A"
+          },
+          {
+            "source": "https://github.com/Aaryan1524/Visualize",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-19",
+            "type": "repo-own",
+            "notes": "Full git history at pinned commit b4811cfd3c1b7ebb3907979a22be6879c86052d2; commits=259; contributors=1 human accounts per GitHub contributors API 2026-12-19 (bots excluded). Host repository evidence is shared across skills in the repo and is not component-specific validation.",
+            "commits": 259,
+            "contributors": 1,
+            "sourceStartedAt": "2026-11-10"
+          }
+        ],
+        "createdAt": "2026-12-19",
+        "updatedAt": "2026-12-19",
+        "timeline": [
+          {
+            "timestamp": "2026-12-19T19:47:22Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill aaryan1524/visualize"
+          },
+          {
+            "timestamp": "2026-12-19T19:48:01Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/Aaryan1524/Visualize (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-19T19:48:13Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/Aaryan1524/Visualize (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-19T19:53:11Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 2★ to 3★"
+          },
+          {
+            "timestamp": "2026-12-19T20:54:35Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 84.85, grade (none) -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "trustMagnitude": 84.85,
+        "overallTrustGrade": "B",
+        "trustMagnitudeInputHash": "844a9d553a8737096301f88f8e9f7b739e9242f31e70a78e0ad224ed697751cd",
+        "type": "basic",
+        "installBody": "Add installation instructions here.",
+        "role": "variant",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 3,
+        "rankWord": "Evolved",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 0.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 0,
+          "transitiveCount": 0,
+          "maxDepth": 0,
           "nestedSuiteCount": 0
         }
       }
@@ -9787,11 +10046,11 @@
           "passes": false,
           "reason": "need ≥1 component(s) graded S+, have 0"
         },
-        "fusionScore": 256.57,
+        "fusionScore": 260.0,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 14,
-          "transitiveCount": 18,
+          "directCount": 15,
+          "transitiveCount": 19,
           "maxDepth": 3,
           "nestedSuiteCount": 0
         }
@@ -10010,11 +10269,11 @@
           "passes": false,
           "reason": "only 2/3 graded evidence sources"
         },
-        "fusionScore": 60.0,
+        "fusionScore": 80.0,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 3,
-          "transitiveCount": 3,
+          "directCount": 4,
+          "transitiveCount": 4,
           "maxDepth": 1,
           "nestedSuiteCount": 0
         }
@@ -10136,11 +10395,11 @@
         "rankWord": "Named",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
-        "fusionScore": 60.0,
+        "fusionScore": 80.0,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 3,
-          "transitiveCount": 3,
+          "directCount": 4,
+          "transitiveCount": 4,
           "maxDepth": 1,
           "nestedSuiteCount": 0
         }
@@ -10212,11 +10471,11 @@
         "rankWord": "Named",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
-        "fusionScore": 60.0,
+        "fusionScore": 80.0,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 3,
-          "transitiveCount": 3,
+          "directCount": 4,
+          "transitiveCount": 4,
           "maxDepth": 1,
           "nestedSuiteCount": 0
         }
@@ -10288,11 +10547,11 @@
         "rankWord": "Named",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
-        "fusionScore": 60.0,
+        "fusionScore": 80.0,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 3,
-          "transitiveCount": 3,
+          "directCount": 4,
+          "transitiveCount": 4,
           "maxDepth": 1,
           "nestedSuiteCount": 0
         }
@@ -10449,11 +10708,11 @@
         "rankWord": "Named",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
-        "fusionScore": 60.0,
+        "fusionScore": 80.0,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 3,
-          "transitiveCount": 3,
+          "directCount": 4,
+          "transitiveCount": 4,
           "maxDepth": 1,
           "nestedSuiteCount": 0
         }
@@ -10610,11 +10869,11 @@
         "rankWord": "Named",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
-        "fusionScore": 60.0,
+        "fusionScore": 80.0,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 3,
-          "transitiveCount": 3,
+          "directCount": 4,
+          "transitiveCount": 4,
           "maxDepth": 1,
           "nestedSuiteCount": 0
         }
@@ -10771,11 +11030,11 @@
         "rankWord": "Named",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
-        "fusionScore": 60.0,
+        "fusionScore": 80.0,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 3,
-          "transitiveCount": 3,
+          "directCount": 4,
+          "transitiveCount": 4,
           "maxDepth": 1,
           "nestedSuiteCount": 0
         }
@@ -10932,11 +11191,11 @@
         "rankWord": "Named",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
-        "fusionScore": 60.0,
+        "fusionScore": 80.0,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 3,
-          "transitiveCount": 3,
+          "directCount": 4,
+          "transitiveCount": 4,
           "maxDepth": 1,
           "nestedSuiteCount": 0
         }
@@ -11048,11 +11307,11 @@
         "rankWord": "Named",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
-        "fusionScore": 60.0,
+        "fusionScore": 80.0,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 3,
-          "transitiveCount": 3,
+          "directCount": 4,
+          "transitiveCount": 4,
           "maxDepth": 1,
           "nestedSuiteCount": 0
         }
@@ -20180,12 +20439,113 @@
         "rankWord": "Awakened",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
-        "fusionScore": 140.0,
+        "fusionScore": 160.0,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
           "directCount": 2,
-          "transitiveCount": 7,
+          "transitiveCount": 8,
           "maxDepth": 2,
+          "nestedSuiteCount": 0
+        }
+      }
+    ],
+    "layered-sprite-construction": [
+      {
+        "id": "danielwh2/sprite-stacking",
+        "name": "Sprite Stacking",
+        "contributor": "danielwh2",
+        "origin": true,
+        "genericSkillRef": "layered-sprite-construction",
+        "status": "named",
+        "level": "3★",
+        "description": "Makes fake-3D rotatable pixel art with sprite stacking. Turns four orthographic views (top, side, front, back) into a visual-hull carved slice strip, checks it, and renders a crisp turntable for web Canvas, Godot, Unity or Phaser. Use when someone asks to \"make a rotatable pixel art car\", \"sprite stacking\", \"fake 3D pixel art\", \"pixel art turntable\", \"stacked slices\", \"voxel-style 2D sprite\", or wants a top-down vehicle, prop, tree or building that turns without drawing every angle.",
+        "title": "Sprite Stacking",
+        "links": {
+          "github": "https://github.com/danielwh2/ply2d/blob/main/skills/sprite-stacking/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/danielwh2/ply2d",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-19",
+            "type": "github-stars-own",
+            "notes": "2882 stars verified 2026-12-19 via GitHub REST repos/{owner}/{repo} (Composio GitHub connector). Host repository created 2026-11-20.",
+            "stars": 2882,
+            "sourceStartedAt": "2026-11-20",
+            "grade": "A"
+          },
+          {
+            "source": "https://github.com/danielwh2/ply2d",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-19",
+            "type": "repo-own",
+            "notes": "Full git history at pinned commit d375859b6950fd9b33c91dbf69a991bbf1e4a784; commits=52; contributors=1 human accounts per GitHub contributors API 2026-12-19 (bots excluded). Host repository evidence is shared across skills in the repo and is not component-specific validation.",
+            "commits": 52,
+            "contributors": 1,
+            "sourceStartedAt": "2026-11-20"
+          }
+        ],
+        "createdAt": "2026-12-19",
+        "updatedAt": "2026-12-19",
+        "timeline": [
+          {
+            "timestamp": "2026-12-19T19:47:38Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill danielwh2/sprite-stacking"
+          },
+          {
+            "timestamp": "2026-12-19T19:48:25Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/danielwh2/ply2d (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-19T19:48:37Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/danielwh2/ply2d (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-19T19:53:15Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 2★ to 3★"
+          },
+          {
+            "timestamp": "2026-12-19T20:54:38Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 87.45, grade (none) -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "trustMagnitude": 87.45,
+        "overallTrustGrade": "B",
+        "trustMagnitudeInputHash": "73ebc777410370e3c48c80c8afcb8dc084f32bb7df7f8ad0ffb935a12b9afc4a",
+        "type": "basic",
+        "installBody": "Add installation instructions here.",
+        "role": "origin",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 3,
+        "rankWord": "Evolved",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 0.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 0,
+          "transitiveCount": 0,
+          "maxDepth": 0,
           "nestedSuiteCount": 0
         }
       }
@@ -23054,6 +23414,310 @@
         "branch": "standard",
         "rank": 2,
         "rankWord": "Named",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 0.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 0,
+          "transitiveCount": 0,
+          "maxDepth": 0,
+          "nestedSuiteCount": 0
+        }
+      }
+    ],
+    "video-captions": [
+      {
+        "id": "fahniazz/captions",
+        "name": "Captions",
+        "contributor": "fahniazz",
+        "origin": true,
+        "genericSkillRef": "video-captions",
+        "status": "named",
+        "level": "4★",
+        "description": "Make word-synced captions for a short as a SEPARATE green-screen clip (plus optional ProRes 4444 alpha) for After Effects - white uppercase text, black outline, hard drop shadow, 2-3 words at a time, centred low on the frame, kept clear of the YouTube Shorts UI, timed to the narration voice. Use when the user asks for captions, subtitles, \"caption greenscreen\", \"teks ikut suara\", or \"captions skill\" for any short.",
+        "title": "Captions",
+        "links": {
+          "github": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/captions/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/fahniazz/claude-shorts-skills",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-19",
+            "type": "github-stars-own",
+            "notes": "935 stars verified 2026-12-19 via GitHub REST repos/{owner}/{repo} (Composio GitHub connector). Host repository created 2026-11-18.",
+            "stars": 935,
+            "sourceStartedAt": "2026-11-18",
+            "grade": "A"
+          },
+          {
+            "source": "https://github.com/fahniazz/claude-shorts-skills",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-19",
+            "type": "repo-own",
+            "notes": "Full git history at pinned commit e744eb1d06f87517d308531440c524c904ce0b24; commits=58; contributors=8 human accounts per GitHub contributors API 2026-12-19 (bots excluded). Host repository evidence is shared across skills in the repo and is not component-specific validation.",
+            "commits": 58,
+            "contributors": 8,
+            "sourceStartedAt": "2026-11-18",
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-12-19",
+        "updatedAt": "2026-12-19",
+        "timeline": [
+          {
+            "timestamp": "2026-12-19T19:47:35Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill fahniazz/captions"
+          },
+          {
+            "timestamp": "2026-12-19T19:48:49Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/fahniazz/claude-shorts-skills (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-19T19:49:02Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/fahniazz/claude-shorts-skills (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-19T19:52:49Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 2★ to 4★"
+          },
+          {
+            "timestamp": "2026-12-19T20:54:37Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 104.98, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "trustMagnitude": 104.98,
+        "overallTrustGrade": "A",
+        "trustMagnitudeInputHash": "be66f0d5724cf99ee6fdd5b19f3b0c95faea4b8a9449ac7d85b6c9d4db400ba0",
+        "type": "basic",
+        "installBody": "Add installation instructions here.",
+        "role": "origin",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "unique",
+        "rank": 4,
+        "rankWord": "Unique",
+        "medallion": "◉",
+        "contractVersion": "gaia-public-v1",
+        "ultimateGateStatus": {
+          "passes": false,
+          "reason": "only 2/3 graded evidence sources"
+        },
+        "fusionScore": 0.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 0,
+          "transitiveCount": 0,
+          "maxDepth": 0,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
+        "id": "heygen-com/embedded-captions",
+        "name": "Embedded Captions",
+        "contributor": "heygen-com",
+        "origin": false,
+        "genericSkillRef": "video-captions",
+        "status": "named",
+        "level": "3★",
+        "description": "Subtitle and caption synchronization engine for code-defined video, generating word-level animated typography, styling, and transcript alignments.",
+        "title": "The Typographic Director",
+        "installable": false,
+        "links": {
+          "github": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/embedded-captions/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/embedded-captions/SKILL.md",
+            "updatedAt": "2026-10-01",
+            "evaluator": "mbtiongson1",
+            "date": "2026-09-07",
+            "type": "github-stars-own",
+            "notes": "Host repository stars for heygen-com/hyperframes",
+            "stars": 55019,
+            "skillCountInRepo": 20,
+            "grade": "A"
+          },
+          {
+            "source": "https://github.com/heygen-com/hyperframes",
+            "evaluator": "mbtiongson1",
+            "date": "2026-09-07",
+            "type": "repo-own",
+            "notes": "Host repository metrics for heygen-com/hyperframes",
+            "commits": 4199,
+            "contributors": 57,
+            "skillCountInRepo": 20,
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-09-07",
+        "updatedAt": "2026-09-07",
+        "timeline": [
+          {
+            "timestamp": "2026-09-06T16:20:26Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill heygen-com/embedded-captions"
+          },
+          {
+            "timestamp": "2026-09-06T16:20:39Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Origin status set to true."
+          },
+          {
+            "timestamp": "2026-09-06T16:21:00Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/embedded-captions/SKILL.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-09-06T16:21:01Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/heygen-com/hyperframes (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-09-06T16:21:47Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 2★ to 3★"
+          },
+          {
+            "timestamp": "2026-09-06T17:24:39Z",
+            "action": "suite_ref_set",
+            "contributor": "mbtiongson1",
+            "details": "Set suiteRef to heygen-com/hyperframes"
+          },
+          {
+            "timestamp": "2026-09-06T17:46:24Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 50.0, grade (none) -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-09-06T18:00:19Z",
+            "action": "installation_updated",
+            "contributor": "mbtiongson1",
+            "details": "Replaced ## Installation section from /data/data/com.termux/files/usr/tmp/hyperframes-install.j4kT8q/embedded-captions.md"
+          },
+          {
+            "timestamp": "2026-10-29T16:33:17Z",
+            "action": "upstream_deprecated",
+            "contributor": "mbtiongson1",
+            "previousValue": null,
+            "newValue": null,
+            "details": "founder ruling 2026-10-30 FD-8 (Freeze): removed from heygen-com/hyperframes skills/ at upstream v0.8.209; links.github kept, installable false"
+          }
+        ],
+        "suiteRef": "heygen-com/hyperframes",
+        "trustMagnitude": 50.0,
+        "overallTrustGrade": "B",
+        "trustMagnitudeInputHash": "eace656a5b0345855a22825e833bfd82684113ce7608e11939295951c65b06b4",
+        "type": "basic",
+        "installBody": "Install or update this workflow with the HyperFrames CLI:\n\n```bash\nnpx hyperframes skills update embedded-captions\n```\n\nThe workflow is documented in the pinned upstream [SKILL.md](https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/embedded-captions/SKILL.md).",
+        "role": "variant",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 3,
+        "rankWord": "Evolved",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 0.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 0,
+          "transitiveCount": 0,
+          "maxDepth": 0,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
+        "id": "remotion-dev/remotion-captions",
+        "name": "Remotion Captions",
+        "contributor": "remotion-dev",
+        "origin": false,
+        "genericSkillRef": "video-captions",
+        "status": "named",
+        "level": "1★",
+        "description": "remotion-dev named skill for remotion-captions",
+        "title": "Remotion Captions",
+        "createdAt": "2026-08-10",
+        "updatedAt": "2026-09-10",
+        "timeline": [
+          {
+            "timestamp": "2026-08-10T14:48:06Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill remotion-dev/remotion-captions"
+          },
+          {
+            "timestamp": "2026-08-11T08:38:17Z",
+            "action": "rank_up",
+            "contributor": "unknown",
+            "details": "Origin status set to true."
+          },
+          {
+            "timestamp": "2026-08-29T17:15:57Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 0.0, grade (none) -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-09-09T20:31:11Z",
+            "action": "demote",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 2★ to 1★"
+          }
+        ],
+        "suiteRef": "remotion-dev/remotion-best-practices",
+        "trustMagnitude": 0.0,
+        "overallTrustGrade": "ungraded",
+        "trustMagnitudeInputHash": "26835c8c07bd3ed9c551d7c211495036e249bdb30e3a449dab86fc1b2de73eb1",
+        "type": "basic",
+        "installBody": "Add installation instructions here.",
+        "role": "variant",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 1,
+        "rankWord": "Awakened",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
         "fusionScore": 0.0,
@@ -37945,206 +38609,6 @@
         }
       }
     ],
-    "video-captions": [
-      {
-        "id": "heygen-com/embedded-captions",
-        "name": "Embedded Captions",
-        "contributor": "heygen-com",
-        "origin": true,
-        "genericSkillRef": "video-captions",
-        "status": "named",
-        "level": "3★",
-        "description": "Subtitle and caption synchronization engine for code-defined video, generating word-level animated typography, styling, and transcript alignments.",
-        "title": "The Typographic Director",
-        "installable": false,
-        "links": {
-          "github": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/embedded-captions/SKILL.md"
-        },
-        "evidence": [
-          {
-            "source": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/embedded-captions/SKILL.md",
-            "updatedAt": "2026-10-01",
-            "evaluator": "mbtiongson1",
-            "date": "2026-09-07",
-            "type": "github-stars-own",
-            "notes": "Host repository stars for heygen-com/hyperframes",
-            "stars": 55019,
-            "skillCountInRepo": 20,
-            "grade": "A"
-          },
-          {
-            "source": "https://github.com/heygen-com/hyperframes",
-            "evaluator": "mbtiongson1",
-            "date": "2026-09-07",
-            "type": "repo-own",
-            "notes": "Host repository metrics for heygen-com/hyperframes",
-            "commits": 4199,
-            "contributors": 57,
-            "skillCountInRepo": 20,
-            "grade": "B"
-          }
-        ],
-        "createdAt": "2026-09-07",
-        "updatedAt": "2026-09-07",
-        "timeline": [
-          {
-            "timestamp": "2026-09-06T16:20:26Z",
-            "action": "add",
-            "contributor": "mbtiongson1",
-            "details": "Added named skill heygen-com/embedded-captions"
-          },
-          {
-            "timestamp": "2026-09-06T16:20:39Z",
-            "action": "rank_up",
-            "contributor": "mbtiongson1",
-            "details": "Origin status set to true."
-          },
-          {
-            "timestamp": "2026-09-06T16:21:00Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/embedded-captions/SKILL.md (type: github-stars-own)"
-          },
-          {
-            "timestamp": "2026-09-06T16:21:01Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/heygen-com/hyperframes (type: repo-own)"
-          },
-          {
-            "timestamp": "2026-09-06T16:21:47Z",
-            "action": "rank_up",
-            "contributor": "mbtiongson1",
-            "details": "Calibrated level from 2★ to 3★"
-          },
-          {
-            "timestamp": "2026-09-06T17:24:39Z",
-            "action": "suite_ref_set",
-            "contributor": "mbtiongson1",
-            "details": "Set suiteRef to heygen-com/hyperframes"
-          },
-          {
-            "timestamp": "2026-09-06T17:46:24Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM (none) -> 50.0, grade (none) -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-09-06T18:00:19Z",
-            "action": "installation_updated",
-            "contributor": "mbtiongson1",
-            "details": "Replaced ## Installation section from /data/data/com.termux/files/usr/tmp/hyperframes-install.j4kT8q/embedded-captions.md"
-          },
-          {
-            "timestamp": "2026-10-29T16:33:17Z",
-            "action": "upstream_deprecated",
-            "contributor": "mbtiongson1",
-            "previousValue": null,
-            "newValue": null,
-            "details": "founder ruling 2026-10-30 FD-8 (Freeze): removed from heygen-com/hyperframes skills/ at upstream v0.8.209; links.github kept, installable false"
-          }
-        ],
-        "suiteRef": "heygen-com/hyperframes",
-        "trustMagnitude": 50.0,
-        "overallTrustGrade": "B",
-        "trustMagnitudeInputHash": "eace656a5b0345855a22825e833bfd82684113ce7608e11939295951c65b06b4",
-        "type": "basic",
-        "installBody": "Install or update this workflow with the HyperFrames CLI:\n\n```bash\nnpx hyperframes skills update embedded-captions\n```\n\nThe workflow is documented in the pinned upstream [SKILL.md](https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/embedded-captions/SKILL.md).",
-        "role": "origin",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "branch": "standard",
-        "rank": 3,
-        "rankWord": "Evolved",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 0.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 0,
-          "transitiveCount": 0,
-          "maxDepth": 0,
-          "nestedSuiteCount": 0
-        }
-      },
-      {
-        "id": "remotion-dev/remotion-captions",
-        "name": "Remotion Captions",
-        "contributor": "remotion-dev",
-        "origin": false,
-        "genericSkillRef": "video-captions",
-        "status": "named",
-        "level": "1★",
-        "description": "remotion-dev named skill for remotion-captions",
-        "title": "Remotion Captions",
-        "createdAt": "2026-08-10",
-        "updatedAt": "2026-09-10",
-        "timeline": [
-          {
-            "timestamp": "2026-08-10T14:48:06Z",
-            "action": "add",
-            "contributor": "mbtiongson1",
-            "details": "Added named skill remotion-dev/remotion-captions"
-          },
-          {
-            "timestamp": "2026-08-11T08:38:17Z",
-            "action": "rank_up",
-            "contributor": "unknown",
-            "details": "Origin status set to true."
-          },
-          {
-            "timestamp": "2026-08-29T17:15:57Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM (none) -> 0.0, grade (none) -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-09-09T20:31:11Z",
-            "action": "demote",
-            "contributor": "mbtiongson1",
-            "details": "Calibrated level from 2★ to 1★"
-          }
-        ],
-        "suiteRef": "remotion-dev/remotion-best-practices",
-        "trustMagnitude": 0.0,
-        "overallTrustGrade": "ungraded",
-        "trustMagnitudeInputHash": "26835c8c07bd3ed9c551d7c211495036e249bdb30e3a449dab86fc1b2de73eb1",
-        "type": "basic",
-        "installBody": "Add installation instructions here.",
-        "role": "variant",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 0.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 0,
-          "transitiveCount": 0,
-          "maxDepth": 0,
-          "nestedSuiteCount": 0
-        }
-      }
-    ],
     "video-composition": [
       {
         "id": "heygen-com/hyperframes",
@@ -43806,7 +44270,7 @@
         "role": "origin",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
+          "sourceTenureDaysGte180AorS": true,
           "directNestedSuiteGte1": false,
           "depth2OnlyReachableGte1": false,
           "overallGradeS": false,
@@ -44622,6 +45086,112 @@
           "directCount": 2,
           "transitiveCount": 4,
           "maxDepth": 2,
+          "nestedSuiteCount": 0
+        }
+      }
+    ],
+    "creative-divergence": [
+      {
+        "id": "mankidev/antialgorithm",
+        "name": "Antialgorithm",
+        "contributor": "mankidev",
+        "origin": true,
+        "genericSkillRef": "creative-divergence",
+        "status": "named",
+        "level": "4★",
+        "description": "'Stops the safe, average, comfortable pick that AI reaches for first. Use when a creative choice is left open to the agent: ideas, names, story, game mechanics, visual style, color, poster or page layout, app or web interface design, composition, slogans, titles, taglines, creative copy. Not for code identifiers, bug fixes, choices the user already made, or texts whose form the user''s standing rules already set, such as a README, a store page, a commit message, release notes or license text. Also use when the user says \"too generic\", \"boring\", \"typical AI\", \"too safe\", \"cliche\", \"average\", \"seen it before\".'",
+        "title": "Antialgorithm",
+        "links": {
+          "github": "https://github.com/mankidev/antialgorithm/blob/main/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/mankidev/antialgorithm",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-19",
+            "type": "github-stars-own",
+            "notes": "1890 stars verified 2026-12-19 via GitHub REST repos/{owner}/{repo} (Composio GitHub connector). Host repository created 2026-11-14.",
+            "stars": 1890,
+            "sourceStartedAt": "2026-11-14",
+            "grade": "A"
+          },
+          {
+            "source": "https://github.com/mankidev/antialgorithm",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-19",
+            "type": "repo-own",
+            "notes": "Full git history at pinned commit c40b60225b07eae3b720c716f393820caae36bd6; commits=94; contributors=7 human accounts per GitHub contributors API 2026-12-19 (bots excluded). Host repository evidence is shared across skills in the repo and is not component-specific validation.",
+            "commits": 94,
+            "contributors": 7,
+            "sourceStartedAt": "2026-11-14",
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-12-19",
+        "updatedAt": "2026-12-19",
+        "timeline": [
+          {
+            "timestamp": "2026-12-19T19:47:16Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill mankidev/antialgorithm"
+          },
+          {
+            "timestamp": "2026-12-19T19:50:27Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/mankidev/antialgorithm (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-19T19:50:38Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/mankidev/antialgorithm (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-19T19:52:41Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 2★ to 4★"
+          },
+          {
+            "timestamp": "2026-12-19T20:54:32Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 115.68, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "trustMagnitude": 115.68,
+        "overallTrustGrade": "A",
+        "trustMagnitudeInputHash": "57803953be95b4ecf7810d261810aefe5a01177693b65b6d9b110f3952bb823f",
+        "type": "basic",
+        "installBody": "Add installation instructions here.",
+        "role": "origin",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "unique",
+        "rank": 4,
+        "rankWord": "Unique",
+        "medallion": "◉",
+        "contractVersion": "gaia-public-v1",
+        "ultimateGateStatus": {
+          "passes": false,
+          "reason": "only 2/3 graded evidence sources"
+        },
+        "fusionScore": 0.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 0,
+          "transitiveCount": 0,
+          "maxDepth": 0,
           "nestedSuiteCount": 0
         }
       }
@@ -51288,10 +51858,109 @@
     ],
     "scroll-world": [
       {
+        "id": "scrolltide/scrolltide-ai-studio",
+        "name": "Scrolltide AI Studio",
+        "contributor": "scrolltide",
+        "origin": true,
+        "genericSkillRef": "scroll-world",
+        "status": "named",
+        "level": "3★",
+        "description": "Build scroll-driven websites (pinned scroll films, layered parallax scenes, paths that draw themselves, sideways reels) starting from the complete source of real Scrolltide builds, styled by Scrolltide's measured house style, and checked with screenshots at scroll checkpoints on desktop and phone. Also writes full-source prompts for Lovable, Bolt, v0 and Cursor. Use whenever the user asks for a website, landing page, hero section, portfolio, storefront, product page, scroll animation or scrollytelling, a redesign, or a prompt for an AI site builder.",
+        "title": "Scrolltide AI Studio",
+        "links": {
+          "github": "https://github.com/scrolltide/ai-studio-skill/blob/main/skills/scrolltide-ai-studio/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/scrolltide/ai-studio-skill",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-19",
+            "type": "github-stars-own",
+            "notes": "1642 stars verified 2026-12-19 via GitHub REST repos/{owner}/{repo} (Composio GitHub connector). Host repository created 2026-11-23.",
+            "stars": 1642,
+            "sourceStartedAt": "2026-11-23",
+            "grade": "A"
+          },
+          {
+            "source": "https://github.com/scrolltide/ai-studio-skill",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-19",
+            "type": "repo-own",
+            "notes": "Full git history at pinned commit c8f31ea93ee21ffc1531f7acdcc9a76d9775f062; commits=4; contributors=1 human accounts per GitHub contributors API 2026-12-19 (bots excluded). Host repository evidence is shared across skills in the repo and is not component-specific validation.",
+            "commits": 4,
+            "contributors": 1,
+            "sourceStartedAt": "2026-11-23"
+          }
+        ],
+        "createdAt": "2026-12-19",
+        "updatedAt": "2026-12-19",
+        "timeline": [
+          {
+            "timestamp": "2026-12-19T19:47:19Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill scrolltide/scrolltide-ai-studio"
+          },
+          {
+            "timestamp": "2026-12-19T19:50:50Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/scrolltide/ai-studio-skill (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-19T19:51:02Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/scrolltide/ai-studio-skill (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-19T19:53:19Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 2★ to 3★"
+          },
+          {
+            "timestamp": "2026-12-19T20:54:33Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 78.75, grade (none) -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "trustMagnitude": 78.75,
+        "overallTrustGrade": "B",
+        "trustMagnitudeInputHash": "ed93088438f878585214fc5151d38ebac91ec4f65adea3b634e8cdf1acb89ca8",
+        "type": "basic",
+        "installBody": "Add installation instructions here.",
+        "role": "origin",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 3,
+        "rankWord": "Evolved",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 0.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 0,
+          "transitiveCount": 0,
+          "maxDepth": 0,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
         "id": "oso95/scroll-world",
         "name": "Scroll World",
         "contributor": "oso95",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "scroll-world",
         "status": "named",
         "level": "3★",
@@ -51393,7 +52062,7 @@
         "trustMagnitudeInputHash": "7e0e17c63325393f3e37796bbce7a2fdd3b91024edccd60dd4fc744d4afc31ac",
         "type": "basic",
         "installBody": "Add installation instructions here.",
-        "role": "origin",
+        "role": "variant",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -57735,146 +58404,6 @@
         }
       }
     ],
-    "interactive-mechanism-illustration": [
-      {
-        "id": "wheresryan22/anatomy",
-        "name": "anatomy",
-        "contributor": "wheresryan22",
-        "origin": true,
-        "genericSkillRef": "interactive-mechanism-illustration",
-        "status": "named",
-        "level": "4★",
-        "description": "Build crafted, highly detailed, interactive isometric SVG figures that explain a technical idea as a real physical object (a test rig, a dial gauge, a cabinet of drawers, a plotter, a lock), with many small precise solid parts, four-tone shading, correct painter's order, a framed card with title, hint and live readout, and calm eased motion. Use this whenever someone wants an isometric illustration, an explanatory diagram or figure for docs, a blog post, a landing page or an article, a 'Linear-style' or 'premium' technical drawing, an interactive explainer, or an SVG that shows how a system, algorithm or component works, even if they never say 'isometric'. Works framework-free (TypeScript/JS that writes SVG and HTML) and in React/Next.js, and can add realistic WebGL shaders (fire, exhaust, water, caustics, lamp light) that live inside the drawing in the same isometric perspective. Also prints a figure as an A4 PDF (poster, drawing or handout) and publishes it to the Anatomy community gallery when asked.",
-        "title": "Anatomy",
-        "links": {
-          "github": "https://github.com/wheresryan22/anatomy/blob/main/SKILL.md"
-        },
-        "evidence": [
-          {
-            "source": "https://github.com/wheresryan22/anatomy",
-            "evaluator": "unknown",
-            "date": "2026-10-27",
-            "type": "repo-own",
-            "notes": "Official upstream repository. MIT-licensed model-driven SVG/WebGL interactive isometric illustrations with verification scripts.",
-            "commits": 153,
-            "contributors": 13,
-            "sourceStartedAt": "2026-10-08",
-            "grade": "B"
-          },
-          {
-            "source": "https://github.com/wheresryan22/anatomy/blob/main/SKILL.md",
-            "evaluator": "unknown",
-            "date": "2026-10-27",
-            "type": "github-stars-own",
-            "notes": "Live GitHub stargazers for wheresryan22/anatomy verified via GitHub API (21,279 stars).",
-            "stars": 21279,
-            "skillCountInRepo": 1,
-            "sourceStartedAt": "2026-10-08",
-            "grade": "A"
-          },
-          {
-            "source": "https://github.com/juliobsz/skills/blob/main/README.md",
-            "evaluator": "unknown",
-            "date": "2026-10-27",
-            "type": "social-signal",
-            "notes": "Downstream integration reference: juliobsz/skills (/awwwards) recommends wheresryan22/anatomy for interactive explainer sections."
-          },
-          {
-            "source": "https://github.com/wheresryan22/anatomy/blob/main/SKILL.md",
-            "evaluator": "unknown",
-            "date": "2026-10-27",
-            "type": "self-attestation",
-            "notes": "Baseline self-attestation for wheresryan22/anatomy.",
-            "grade": "C"
-          }
-        ],
-        "createdAt": "2026-10-27",
-        "updatedAt": "2026-10-30",
-        "timeline": [
-          {
-            "timestamp": "2026-10-27T12:58:31Z",
-            "action": "add",
-            "contributor": "unknown",
-            "details": "Added named skill wheresryan22/anatomy"
-          },
-          {
-            "timestamp": "2026-10-27T12:58:43Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://github.com/wheresryan22/anatomy (type: repo-own)"
-          },
-          {
-            "timestamp": "2026-10-27T12:58:54Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://github.com/wheresryan22/anatomy/blob/main/SKILL.md (type: github-stars-own)"
-          },
-          {
-            "timestamp": "2026-10-27T12:59:05Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://github.com/juliobsz/skills/blob/main/README.md (type: social-signal)"
-          },
-          {
-            "timestamp": "2026-10-27T12:59:17Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://github.com/wheresryan22/anatomy/blob/main/SKILL.md (type: self-attestation)"
-          },
-          {
-            "timestamp": "2026-10-27T13:02:19Z",
-            "action": "rank_up",
-            "contributor": "unknown",
-            "details": "Calibrated level from 2★ to 4★"
-          },
-          {
-            "timestamp": "2026-10-27T13:02:34Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "unknown",
-            "details": "TM (none) -> 152.48, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-10-30T13:02:39Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "nova-gaia",
-            "details": "TM 152.48 -> 157.48, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          }
-        ],
-        "trustMagnitude": 157.48,
-        "overallTrustGrade": "A",
-        "trustMagnitudeInputHash": "67d3ad43c0f7fe517d484e80ba05a9263b6bfe1d57854ff08cacf5f6a45c3cf5",
-        "type": "basic",
-        "installBody": "Add installation instructions here.",
-        "role": "origin",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "branch": "unique",
-        "rank": 4,
-        "rankWord": "Unique",
-        "medallion": "◉",
-        "contractVersion": "gaia-public-v1",
-        "ultimateGateStatus": {
-          "passes": false,
-          "reason": "need ≥1 graded source(s) at S+, have 0"
-        },
-        "fusionScore": 0.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 0,
-          "transitiveCount": 0,
-          "maxDepth": 0,
-          "nestedSuiteCount": 0
-        }
-      }
-    ],
     "x-twitter-automation": [
       {
         "id": "xquik-dev/hermes-tweet",
@@ -63580,6 +64109,9 @@
     "Manavarya09": [
       "Manavarya09/design-extract"
     ],
+    "aaryan1524": [
+      "aaryan1524/visualize"
+    ],
     "addy-osmani": [
       "addy-osmani/agent-skills",
       "addy-osmani/api-and-interface-design",
@@ -63652,6 +64184,9 @@
     "citrolabs": [
       "citrolabs/ego-browser"
     ],
+    "danielwh2": [
+      "danielwh2/sprite-stacking"
+    ],
     "dietrichgebert": [
       "dietrichgebert/ponytail"
     ],
@@ -63677,6 +64212,9 @@
       "emilkowalski/prototype",
       "emilkowalski/review-animations",
       "emilkowalski/write-swift"
+    ],
+    "fahniazz": [
+      "fahniazz/captions"
     ],
     "favorchurch": [
       "favorchurch/attendees",
@@ -63949,6 +64487,9 @@
       "leonxlnx/taste-skill",
       "leonxlnx/unlazy"
     ],
+    "mankidev": [
+      "mankidev/antialgorithm"
+    ],
     "martin-stepanoski": [
       "martin-stepanoski/nielsen-heuristics-audit"
     ],
@@ -64136,6 +64677,9 @@
     ],
     "santifer": [
       "santifer/career-ops"
+    ],
+    "scrolltide": [
+      "scrolltide/scrolltide-ai-studio"
     ],
     "sickn33": [
       "sickn33/ai-dev-jobs-mcp",

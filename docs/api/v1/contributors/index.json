@@ -404,6 +404,19 @@
       }
     },
     {
+      "handle": "mankidev",
+      "namedSkills": 1,
+      "topSkill": {
+        "id": "mankidev/antialgorithm",
+        "level": "4★",
+        "trustMagnitude": 115.68
+      },
+      "prestigeScore": 115.68,
+      "_links": {
+        "self": "/api/v1/contributors/mankidev.json"
+      }
+    },
+    {
       "handle": "hikari9",
       "namedSkills": 2,
       "topSkill": {
@@ -414,6 +427,19 @@
       "prestigeScore": 113.31,
       "_links": {
         "self": "/api/v1/contributors/hikari9.json"
+      }
+    },
+    {
+      "handle": "fahniazz",
+      "namedSkills": 1,
+      "topSkill": {
+        "id": "fahniazz/captions",
+        "level": "4★",
+        "trustMagnitude": 104.98
+      },
+      "prestigeScore": 104.98,
+      "_links": {
+        "self": "/api/v1/contributors/fahniazz.json"
       }
     },
     {
@@ -430,6 +456,32 @@
       }
     },
     {
+      "handle": "danielwh2",
+      "namedSkills": 1,
+      "topSkill": {
+        "id": "danielwh2/sprite-stacking",
+        "level": "3★",
+        "trustMagnitude": 87.45
+      },
+      "prestigeScore": 87.45,
+      "_links": {
+        "self": "/api/v1/contributors/danielwh2.json"
+      }
+    },
+    {
+      "handle": "aaryan1524",
+      "namedSkills": 1,
+      "topSkill": {
+        "id": "aaryan1524/visualize",
+        "level": "3★",
+        "trustMagnitude": 84.85
+      },
+      "prestigeScore": 84.85,
+      "_links": {
+        "self": "/api/v1/contributors/aaryan1524.json"
+      }
+    },
+    {
       "handle": "gaia-research",
       "namedSkills": 2,
       "topSkill": {
@@ -440,6 +492,19 @@
       "prestigeScore": 82.62,
       "_links": {
         "self": "/api/v1/contributors/gaia-research.json"
+      }
+    },
+    {
+      "handle": "scrolltide",
+      "namedSkills": 1,
+      "topSkill": {
+        "id": "scrolltide/scrolltide-ai-studio",
+        "level": "3★",
+        "trustMagnitude": 78.75
+      },
+      "prestigeScore": 78.75,
+      "_links": {
+        "self": "/api/v1/contributors/scrolltide.json"
       }
     },
     {
@@ -742,7 +807,7 @@
       }
     }
   ],
-  "totalContributors": 57,
+  "totalContributors": 62,
   "_links": {
     "self": "/api/v1/contributors/index.json"
   }

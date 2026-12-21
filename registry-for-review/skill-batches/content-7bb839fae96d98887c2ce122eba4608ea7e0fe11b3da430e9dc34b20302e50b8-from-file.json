@@ -1,0 +1,428 @@
+{
+  "batchId": "content-7bb839fae96d98887c2ce122eba4608ea7e0fe11b3da430e9dc34b20302e50b8-from-file",
+  "userId": "mbtiongson1",
+  "sourceRepo": "gaia-research/gaia-skill-tree",
+  "generatedAt": "2026-12-19T19:45:11Z",
+  "fromFile": true,
+  "knownSkills": [],
+  "proposedSkills": [
+    {
+      "id": "creative-divergence",
+      "name": "Creative Divergence",
+      "type": "basic",
+      "prerequisites": [],
+      "description": "Deliberately generates context-grounded alternatives to predictable creative choices through structured divergence, novelty constraints and originality evaluation.",
+      "attribution": {
+        "upstream_author": "mankidev",
+        "skill_file_url": "https://github.com/mankidev/antialgorithm/blob/main/SKILL.md",
+        "type": "attributed"
+      },
+      "evidence": [
+        {
+          "grade": "B",
+          "type": "repo",
+          "url": "https://github.com/mankidev/antialgorithm/blob/main/SKILL.md",
+          "notes": "MIT upstream skill pinned at c40b60225b07eae3b720c716f393820caae36bd6 (SKILL.md sha256 32551777372feaea); commits=94, contributors=9 (full-history count, inferred). No independent effectiveness result asserted."
+        },
+        {
+          "grade": "C",
+          "type": "github-stars-own",
+          "url": "https://github.com/mankidev/antialgorithm",
+          "notes": "1890 stars verified 2026-12-19 via GitHub REST (repos/{owner}/{repo}). Shared host repository evidence is not component-specific validation."
+        }
+      ],
+      "named": {
+        "contributor": "mankidev",
+        "skill_name": "antialgorithm",
+        "links_github": "https://github.com/mankidev/antialgorithm/blob/main/SKILL.md",
+        "level": "2\u2605"
+      },
+      "candidateId": "mankidev/antialgorithm",
+      "sourceRepo": "gaia-research/gaia-skill-tree",
+      "lifecycle": "pending"
+    },
+    {
+      "id": "scroll-world",
+      "name": "Scroll World",
+      "type": "basic",
+      "prerequisites": [],
+      "description": "Builds scroll-scrubbed 3D world landing pages for any brand or industry with zero-cut camera paths through connected scenes.",
+      "attribution": {
+        "upstream_author": "scrolltide",
+        "skill_file_url": "https://github.com/scrolltide/ai-studio-skill/blob/main/skills/scrolltide-ai-studio/SKILL.md",
+        "type": "attributed"
+      },
+      "evidence": [
+        {
+          "grade": "B",
+          "type": "repo",
+          "url": "https://github.com/scrolltide/ai-studio-skill/blob/main/skills/scrolltide-ai-studio/SKILL.md",
+          "notes": "NOASSERTION upstream skill pinned at c8f31ea93ee21ffc1531f7acdcc9a76d9775f062 (SKILL.md sha256 21318d49bdde15d5); commits=4, contributors=1 (full-history count, inferred). No independent effectiveness result asserted."
+        },
+        {
+          "grade": "C",
+          "type": "github-stars-own",
+          "url": "https://github.com/scrolltide/ai-studio-skill",
+          "notes": "1642 stars verified 2026-12-19 via GitHub REST (repos/{owner}/{repo}). Shared host repository evidence is not component-specific validation."
+        }
+      ],
+      "named": {
+        "contributor": "scrolltide",
+        "skill_name": "scrolltide-ai-studio",
+        "links_github": "https://github.com/scrolltide/ai-studio-skill/blob/main/skills/scrolltide-ai-studio/SKILL.md",
+        "level": "2\u2605"
+      },
+      "candidateId": "scrolltide/scrolltide-ai-studio",
+      "mapsToGeneric": "scroll-world",
+      "sourceRepo": "gaia-research/gaia-skill-tree",
+      "lifecycle": "pending"
+    },
+    {
+      "id": "interactive-mechanism-illustration",
+      "name": "Interactive Mechanism Illustration",
+      "type": "basic",
+      "prerequisites": [],
+      "description": "Explains a technical concept by constructing an interactive physical mechanism whose geometry, motion, controls and numeric readouts share a coherent model, and verifies that the rendered explanation behaves consistently across interaction states.",
+      "attribution": {
+        "upstream_author": "aaryan1524",
+        "skill_file_url": "https://github.com/Aaryan1524/Visualize/blob/main/SKILL.md",
+        "type": "attributed"
+      },
+      "evidence": [
+        {
+          "grade": "B",
+          "type": "repo",
+          "url": "https://github.com/Aaryan1524/Visualize/blob/main/SKILL.md",
+          "notes": "MIT upstream skill pinned at b4811cfd3c1b7ebb3907979a22be6879c86052d2 (SKILL.md sha256 a37126a80349b52c); commits=259, contributors=1 (full-history count, inferred). No independent effectiveness result asserted."
+        },
+        {
+          "grade": "C",
+          "type": "github-stars-own",
+          "url": "https://github.com/Aaryan1524/Visualize",
+          "notes": "2332 stars verified 2026-12-19 via GitHub REST (repos/{owner}/{repo}). Shared host repository evidence is not component-specific validation."
+        }
+      ],
+      "named": {
+        "contributor": "aaryan1524",
+        "skill_name": "visualize",
+        "links_github": "https://github.com/Aaryan1524/Visualize/blob/main/SKILL.md",
+        "level": "2\u2605"
+      },
+      "candidateId": "aaryan1524/visualize",
+      "mapsToGeneric": "interactive-mechanism-illustration",
+      "sourceRepo": "gaia-research/gaia-skill-tree",
+      "lifecycle": "pending"
+    },
+    {
+      "id": "video-composition",
+      "name": "Video Composition",
+      "type": "fusion",
+      "prerequisites": [
+        "video-scaffolding",
+        "timeline-animation",
+        "video-preview",
+        "video-rendering",
+        "map-animation",
+        "video-saas",
+        "video-interactivity",
+        "video-captions"
+      ],
+      "description": "Guiding agents to create, organize, and render code-defined video compositions using programmatic frameworks across the full workflow from scaffolding to render.",
+      "attribution": {
+        "upstream_author": "fahniazz",
+        "skill_file_url": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/cartoon-3d-short/SKILL.md",
+        "type": "attributed"
+      },
+      "evidence": [
+        {
+          "grade": "B",
+          "type": "repo",
+          "url": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/cartoon-3d-short/SKILL.md",
+          "notes": "MIT upstream skill pinned at e744eb1d06f87517d308531440c524c904ce0b24 (SKILL.md sha256 bd92d04d8d935b98); commits=58, contributors=8 (full-history count, inferred). No independent effectiveness result asserted."
+        },
+        {
+          "grade": "C",
+          "type": "github-stars-own",
+          "url": "https://github.com/fahniazz/claude-shorts-skills",
+          "notes": "935 stars verified 2026-12-19 via GitHub REST (repos/{owner}/{repo}). Shared host repository evidence is not component-specific validation."
+        }
+      ],
+      "named": {
+        "contributor": "fahniazz",
+        "skill_name": "cartoon-3d-short",
+        "links_github": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/cartoon-3d-short/SKILL.md",
+        "level": "2\u2605"
+      },
+      "candidateId": "fahniazz/cartoon-3d-short",
+      "mapsToGeneric": "video-composition",
+      "sourceRepo": "gaia-research/gaia-skill-tree",
+      "lifecycle": "pending"
+    },
+    {
+      "id": "video-composition",
+      "name": "Video Composition",
+      "type": "fusion",
+      "prerequisites": [
+        "video-scaffolding",
+        "timeline-animation",
+        "video-preview",
+        "video-rendering",
+        "map-animation",
+        "video-saas",
+        "video-interactivity",
+        "video-captions"
+      ],
+      "description": "Guiding agents to create, organize, and render code-defined video compositions using programmatic frameworks across the full workflow from scaffolding to render.",
+      "attribution": {
+        "upstream_author": "fahniazz",
+        "skill_file_url": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-shorts/SKILL.md",
+        "type": "attributed"
+      },
+      "evidence": [
+        {
+          "grade": "B",
+          "type": "repo",
+          "url": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-shorts/SKILL.md",
+          "notes": "MIT upstream skill pinned at e744eb1d06f87517d308531440c524c904ce0b24 (SKILL.md sha256 17b1b815dce92787); commits=58, contributors=8 (full-history count, inferred). No independent effectiveness result asserted."
+        },
+        {
+          "grade": "C",
+          "type": "github-stars-own",
+          "url": "https://github.com/fahniazz/claude-shorts-skills",
+          "notes": "935 stars verified 2026-12-19 via GitHub REST (repos/{owner}/{repo}). Shared host repository evidence is not component-specific validation."
+        }
+      ],
+      "named": {
+        "contributor": "fahniazz",
+        "skill_name": "minecraft-shorts",
+        "links_github": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-shorts/SKILL.md",
+        "level": "2\u2605"
+      },
+      "candidateId": "fahniazz/minecraft-shorts",
+      "mapsToGeneric": "video-composition",
+      "sourceRepo": "gaia-research/gaia-skill-tree",
+      "lifecycle": "pending"
+    },
+    {
+      "id": "video-composition",
+      "name": "Video Composition",
+      "type": "fusion",
+      "prerequisites": [
+        "video-scaffolding",
+        "timeline-animation",
+        "video-preview",
+        "video-rendering",
+        "map-animation",
+        "video-saas",
+        "video-interactivity",
+        "video-captions"
+      ],
+      "description": "Guiding agents to create, organize, and render code-defined video compositions using programmatic frameworks across the full workflow from scaffolding to render.",
+      "attribution": {
+        "upstream_author": "fahniazz",
+        "skill_file_url": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-story/SKILL.md",
+        "type": "attributed"
+      },
+      "evidence": [
+        {
+          "grade": "B",
+          "type": "repo",
+          "url": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-story/SKILL.md",
+          "notes": "MIT upstream skill pinned at e744eb1d06f87517d308531440c524c904ce0b24 (SKILL.md sha256 336645c47dcb109f); commits=58, contributors=8 (full-history count, inferred). No independent effectiveness result asserted."
+        },
+        {
+          "grade": "C",
+          "type": "github-stars-own",
+          "url": "https://github.com/fahniazz/claude-shorts-skills",
+          "notes": "935 stars verified 2026-12-19 via GitHub REST (repos/{owner}/{repo}). Shared host repository evidence is not component-specific validation."
+        }
+      ],
+      "named": {
+        "contributor": "fahniazz",
+        "skill_name": "minecraft-story",
+        "links_github": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-story/SKILL.md",
+        "level": "2\u2605"
+      },
+      "candidateId": "fahniazz/minecraft-story",
+      "mapsToGeneric": "video-composition",
+      "sourceRepo": "gaia-research/gaia-skill-tree",
+      "lifecycle": "pending"
+    },
+    {
+      "id": "video-captions",
+      "name": "video-captions",
+      "type": "basic",
+      "prerequisites": [],
+      "description": "Transcribing, displaying, and animating caption and subtitle tracks in code-defined media.",
+      "attribution": {
+        "upstream_author": "fahniazz",
+        "skill_file_url": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/captions/SKILL.md",
+        "type": "attributed"
+      },
+      "evidence": [
+        {
+          "grade": "B",
+          "type": "repo",
+          "url": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/captions/SKILL.md",
+          "notes": "MIT upstream skill pinned at e744eb1d06f87517d308531440c524c904ce0b24 (SKILL.md sha256 ff2111f7588b2c43); commits=58, contributors=8 (full-history count, inferred). No independent effectiveness result asserted."
+        },
+        {
+          "grade": "C",
+          "type": "github-stars-own",
+          "url": "https://github.com/fahniazz/claude-shorts-skills",
+          "notes": "935 stars verified 2026-12-19 via GitHub REST (repos/{owner}/{repo}). Shared host repository evidence is not component-specific validation."
+        }
+      ],
+      "named": {
+        "contributor": "fahniazz",
+        "skill_name": "captions",
+        "links_github": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/captions/SKILL.md",
+        "level": "2\u2605"
+      },
+      "candidateId": "fahniazz/captions",
+      "mapsToGeneric": "video-captions",
+      "sourceRepo": "gaia-research/gaia-skill-tree",
+      "lifecycle": "pending"
+    },
+    {
+      "id": "layered-sprite-construction",
+      "name": "Layered Sprite Construction",
+      "type": "basic",
+      "prerequisites": [],
+      "description": "Constructs and renders rotatable 2.5D visual assets by compositing spatially ordered two-dimensional slices, optionally reconstructing the slice volume from orthographic reference views.",
+      "attribution": {
+        "upstream_author": "danielwh2",
+        "skill_file_url": "https://github.com/danielwh2/ply2d/blob/main/skills/sprite-stacking/SKILL.md",
+        "type": "attributed"
+      },
+      "evidence": [
+        {
+          "grade": "B",
+          "type": "repo",
+          "url": "https://github.com/danielwh2/ply2d/blob/main/skills/sprite-stacking/SKILL.md",
+          "notes": "MIT upstream skill pinned at d375859b6950fd9b33c91dbf69a991bbf1e4a784 (SKILL.md sha256 f48b9d6d49ae794f); commits=52, contributors=2 (full-history count, inferred). No independent effectiveness result asserted."
+        },
+        {
+          "grade": "C",
+          "type": "github-stars-own",
+          "url": "https://github.com/danielwh2/ply2d",
+          "notes": "2882 stars verified 2026-12-19 via GitHub REST (repos/{owner}/{repo}). Shared host repository evidence is not component-specific validation."
+        }
+      ],
+      "named": {
+        "contributor": "danielwh2",
+        "skill_name": "sprite-stacking",
+        "links_github": "https://github.com/danielwh2/ply2d/blob/main/skills/sprite-stacking/SKILL.md",
+        "level": "2\u2605"
+      },
+      "candidateId": "danielwh2/sprite-stacking",
+      "sourceRepo": "gaia-research/gaia-skill-tree",
+      "lifecycle": "pending"
+    }
+  ],
+  "similarity": [
+    {
+      "sourceSkillId": "creative-divergence",
+      "targetSkillId": "creative-direction",
+      "score": 0.703,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "creative-divergence",
+      "targetSkillId": "collaborative-diagramming",
+      "score": 0.545,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "creative-divergence",
+      "targetSkillId": "generative-media",
+      "score": 0.514,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "scroll-world",
+      "targetSkillId": "scroll-world",
+      "score": 1.0,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "scroll-world",
+      "targetSkillId": "scroll-driven-web-design",
+      "score": 0.5,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "interactive-mechanism-illustration",
+      "targetSkillId": "interactive-mechanism-illustration",
+      "score": 1.0,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "interactive-mechanism-illustration",
+      "targetSkillId": "interactive-presentation-authoring",
+      "score": 0.588,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "interactive-mechanism-illustration",
+      "targetSkillId": "mathematical-animation",
+      "score": 0.536,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "video-composition",
+      "targetSkillId": "video-composition",
+      "score": 1.0,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "video-composition",
+      "targetSkillId": "video-captions",
+      "score": 0.774,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "video-composition",
+      "targetSkillId": "distributed-consensus-coordination",
+      "score": 0.615,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "video-captions",
+      "targetSkillId": "video-captions",
+      "score": 1.0,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "video-captions",
+      "targetSkillId": "video-composition",
+      "score": 0.774,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "video-captions",
+      "targetSkillId": "image-caption",
+      "score": 0.741,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "layered-sprite-construction",
+      "targetSkillId": "knowledge-graph-build",
+      "score": 0.655,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "layered-sprite-construction",
+      "targetSkillId": "system-integration",
+      "score": 0.533,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "layered-sprite-construction",
+      "targetSkillId": "advanced-swarm-coordination",
+      "score": 0.519,
+      "reason": "Lexical similarity from Gaia push scan."
+    }
+  ],
+  "submissionKey": "7bb839fae96d98887c2ce122eba4608ea7e0fe11b3da430e9dc34b20302e50b8"
+}
