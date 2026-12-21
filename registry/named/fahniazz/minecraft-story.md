@@ -35,6 +35,11 @@ timeline:
   action: rank_up
   contributor: mbtiongson1
   details: Calibrated level from 2★ to 3★
+- timestamp: '2026-12-21T09:31:18Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM (none) -> 105.8, grade (none) -> A (gaia dev calibrate-trust-magnitude;
+    Issue #1600)'
 evidence:
 - source: https://github.com/fahniazz/claude-shorts-skills
   evaluator: mbtiongson1
@@ -61,6 +66,9 @@ evidence:
   grade: B
 verification:
   firstEvidenceAt: '2026-12-21T09:18:49Z'
+trustMagnitude: 105.8
+overallTrustGrade: A
+trustMagnitudeInputHash: 25f71e038cac21f6edf42bfcb390d06b482cda269c247ed59b8a408142aa1a09
 ---
 
 ## Installation
