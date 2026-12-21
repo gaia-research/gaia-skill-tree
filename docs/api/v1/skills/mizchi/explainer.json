@@ -83,6 +83,12 @@
       "action": "rank_up",
       "contributor": "mbtiongson1",
       "details": "Calibrated level from 2★ to 3★"
+    },
+    {
+      "timestamp": "2026-12-21T09:21:11Z",
+      "action": "recalibrate_trust_magnitude",
+      "contributor": "mbtiongson1",
+      "details": "TM (none) -> 63.85, grade (none) -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
     }
   ],
   "links": {

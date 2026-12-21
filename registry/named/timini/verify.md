@@ -30,6 +30,11 @@ timeline:
   contributor: mbtiongson1
   details: 'Added evidence from https://github.com/timini/agentic-verification (type:
     repo-own)'
+- timestamp: '2026-12-21T09:21:13Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM (none) -> 1.29, grade (none) -> ungraded (gaia dev calibrate-trust-magnitude;
+    Issue #1600)'
 evidence:
 - source: https://github.com/timini/agentic-verification
   evaluator: mbtiongson1
@@ -52,6 +57,9 @@ evidence:
   sourceStartedAt: '2026-10-15'
 verification:
   firstEvidenceAt: '2026-12-21T09:10:32Z'
+trustMagnitude: 1.29
+overallTrustGrade: ungraded
+trustMagnitudeInputHash: 3d6db6bf05dd1b2ff81c190635f675b344e6b8d412694b26a88fbc69b40ae3a1
 ---
 
 ## Installation

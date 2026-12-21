@@ -49276,13 +49276,20 @@
             "action": "rank_up",
             "contributor": "mbtiongson1",
             "details": "Calibrated level from 2★ to 3★"
+          },
+          {
+            "timestamp": "2026-12-21T09:21:11Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 63.85, grade (none) -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
           }
         ],
+        "trustMagnitude": 63.85,
+        "overallTrustGrade": "B",
+        "trustMagnitudeInputHash": "83a9f60e1bce485f2cef5eb3c0d95b42c412ac1e337b04a6b94c2553a1850d63",
         "type": "fusion",
         "installBody": "Add installation instructions here.",
         "role": "origin",
-        "trustMagnitude": 63.85,
-        "overallTrustGrade": "B",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -57970,12 +57977,20 @@
             "action": "evidence_added",
             "contributor": "mbtiongson1",
             "details": "Added evidence from https://github.com/timini/agentic-verification (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-21T09:21:13Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 1.29, grade (none) -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
           }
         ],
+        "trustMagnitude": 1.29,
+        "overallTrustGrade": "ungraded",
+        "trustMagnitudeInputHash": "3d6db6bf05dd1b2ff81c190635f675b344e6b8d412694b26a88fbc69b40ae3a1",
         "type": "fusion",
         "installBody": "Add installation instructions here.",
         "role": "variant",
-        "trustMagnitude": 1.29,
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,

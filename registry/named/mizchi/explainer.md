@@ -33,6 +33,11 @@ timeline:
   action: rank_up
   contributor: mbtiongson1
   details: Calibrated level from 2★ to 3★
+- timestamp: '2026-12-21T09:21:11Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM (none) -> 63.85, grade (none) -> B (gaia dev calibrate-trust-magnitude;
+    Issue #1600)'
 evidence:
 - source: https://github.com/mizchi/explainer
   evaluator: mbtiongson1
@@ -58,6 +63,9 @@ evidence:
   sourceStartedAt: '2026-09-24'
 verification:
   firstEvidenceAt: '2026-12-21T08:54:32Z'
+trustMagnitude: 63.85
+overallTrustGrade: B
+trustMagnitudeInputHash: 83a9f60e1bce485f2cef5eb3c0d95b42c412ac1e337b04a6b94c2553a1850d63
 ---
 
 ## Installation

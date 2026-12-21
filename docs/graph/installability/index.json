@@ -6981,7 +6981,7 @@
         "entrypoint": "skills/explainer/SKILL.md",
         "installSubpath": "skills/explainer"
       },
-      "currentSkillContentSha256": "ec4535d1508b875581b94c073bef69046eec004b2f74e69a346aaa388baeb395",
+      "currentSkillContentSha256": "ed3786f90b64c206358675c5209e1f5f65be1f8eff77d20e3b272b259e1383e5",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -9081,7 +9081,7 @@
         "entrypoint": "plugin/skills/verify/SKILL.md",
         "installSubpath": "plugin/skills/verify"
       },
-      "currentSkillContentSha256": "9351d2e93f872cdb7683a264d593258f2cb97b2a46a9670cb7e3a8247aa3ce0c",
+      "currentSkillContentSha256": "13732a0a72369111dabfcfc89bcbe6f82e05c389ad46903e0f062e4d73e2bba0",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
