@@ -37,10 +37,10 @@ def row(payload, number=50, titled=None, version="v2.0.0"):
     return mkRow(number, titled or f"[upstream] {REPO} → {version}", body, labels=("upstream:release",))
 
 
-def record(root, skillId=ONE, version="v2.0.0", components=("acme/hammer",), extra=""):
+def record(root, skillId=ONE, version="v2.0.0", components=("acme/hammer",), extra="", upstream="acme/tools"):
     writeNamed(root, skillId, skill(skillId, extra=(
         "suiteComponents:\n" + "".join(f"  - {name}\n" for name in components)
-        + f"upstream:\n  repo: acme/tools\n  version: {version}\n" + extra)))
+        + "upstream:\n" + (f"  repo: {upstream}\n" if upstream else "") + f"  version: {version}\n" + extra)))
 
 
 def judged(root, payload, *others, **kwargs):
@@ -172,3 +172,76 @@ def test_a_child_of_an_envelope_keeps_it_open(tmp_path):
 def test_the_digest_is_the_watchers_own():
     payload = envelope(finding(candidates=[candidate(note="→ é")]))
     assert payloadDigest(payload) == canonical_hash(payload) == payload["payloadSha256"]
+
+
+def test_a_finding_for_a_suite_of_another_repository_is_not_proven(tmp_path):
+    record(tmp_path)
+    record(tmp_path, "other/suite", upstream="other/suite")
+    payload = envelope(finding("other/suite"))
+    refused(judged(tmp_path, payload), "other/suite:suite-record-tracks-another-repository")
+    # The title repository's own record is not needed for that verdict.
+    (tmp_path / "registry/named/acme/tools.md").unlink()
+    refused(judged(tmp_path, payload), "other/suite:suite-record-tracks-another-repository")
+
+
+def test_a_suite_record_without_an_upstream_repository_is_not_proven(tmp_path):
+    record(tmp_path, upstream=None)
+    refused(judged(tmp_path, envelope(finding())), "acme/tools:suite-record-names-no-upstream-repository")
+    record(tmp_path, upstream="Acme/Tools")
+    assert judged(tmp_path, envelope(finding()))["ruleId"] == "A2-umbrella-synced"
+
+
+@pytest.mark.parametrize("titled", ["v9.9.9", "repository-envelope-v2"])
+def test_the_title_must_name_the_findings_release(tmp_path, titled):
+    record(tmp_path)
+    refused(judged(tmp_path, envelope(finding()), version=titled), "envelope-title-names-another-release")
+
+
+def test_different_releases_need_the_watchers_label_in_the_title(tmp_path):
+    record(tmp_path)
+    record(tmp_path, TWO, version="v3.0.0")
+    payload = envelope(finding(TWO, "v3.0.0"), finding())
+    refused(judged(tmp_path, payload, version="v3.0.0"), "envelope-title-names-another-release")
+    assert judged(tmp_path, payload, version="repository-envelope-v2")["ruleId"] == "A2-umbrella-synced"
+
+
+@pytest.mark.parametrize("version", [1, 2])
+@pytest.mark.parametrize("field", ["findings", "envelopeVersion"])
+def test_an_envelope_relabelled_as_an_older_version_is_not_proven(tmp_path, version, field):
+    record(tmp_path)
+    whole = envelope(finding(candidates=[candidate()]), payloadVersion=version, candidates=[])
+    refused(judged(tmp_path, whole), "payload-version-unknown")
+    single = {"payloadVersion": version, "skillId": ONE, "newVersion": "v2.0.0", "candidates": [], field: whole[field]}
+    refused(judged(tmp_path, single), "payload-version-unknown")
+
+
+def oneRelease(version, removes):
+    head = {} if version is None else {"payloadVersion": version}
+    return {**head, "skillId": ONE, "newVersion": "v2.0.0", "componentAdds": [], "candidates": [], "componentRemoves": removes}
+
+
+@pytest.mark.parametrize("version", [None, 1, 2])
+def test_an_outstanding_removal_blocks_the_proof_in_the_older_versions(tmp_path, version):
+    record(tmp_path, components=("acme/hammer", "acme/saw"))
+    refused(judged(tmp_path, oneRelease(version, ["hammer", "acme/saw", "gone"])),
+            "component-remove-outstanding:hammer", "component-remove-outstanding:acme/saw")
+    refused(judged(tmp_path, oneRelease(version, "hammer")), "component-removes-malformed")
+    assert judged(tmp_path, oneRelease(version, ["gone"]))["ruleId"] == "A2-umbrella-synced"
+
+
+def test_an_outstanding_removal_blocks_an_envelope(tmp_path):
+    record(tmp_path)
+    refused(judged(tmp_path, envelope(finding(componentRemoves=["hammer"]))),
+            "acme/tools:component-remove-outstanding:hammer")
+    assert judged(tmp_path, envelope(finding(componentRemoves=["gone"])))["ruleId"] == "A2-umbrella-synced"
+
+
+def test_supersession_keeps_an_outstanding_removal(tmp_path):
+    record(tmp_path)
+
+    def older(removes):
+        newer = row({**oneRelease(2, removes), "newVersion": "v3.0.0"}, number=51, version="v3.0.0")
+        return judged(tmp_path, oneRelease(2, ["hammer"]), newer)
+
+    refused(older([]), "superseder-lacks-removes:hammer")
+    assert older(["hammer"])["canonical"] == 51

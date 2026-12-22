@@ -26,8 +26,8 @@ from gaia_cli.steward.issuehygiene.questions import (
 )
 from gaia_cli.steward.primitives.redact import scrub
 from gaia_cli.steward.issuehygiene.identity import (
-    BATCH, ENVELOPE, LEGACY, Graph, Identity, buildGraph, classify, compareVersions, envelopeFindings, labelNames,
-    payloadKind,
+    BATCH, ENVELOPE, ENVELOPE_LABEL, LEGACY, Graph, Identity, buildGraph, classify, compareVersions,
+    envelopeFindings, labelNames, payloadKind,
 )
 from gaia_cli.steward.issuehygiene.registryindex import (
     GithubRef,
@@ -535,16 +535,30 @@ def suiteFailures(ctx: Context, draft: Draft, repoId: str | None, version: str |
     return record, failures
 
 
+def componentId(repoId: str | None, slug: str) -> str | None:
+    """The named id a payload's component means: itself when full, else under the suite's contributor."""
+    contributor = repoId.split("/", 1)[0] if repoId and "/" in repoId else ""
+    return slug if "/" in slug else f"{contributor}/{slug}" if contributor else None
+
+
 def unresolvedAdds(record: NamedRecord | None, repoId: str | None, adds: list[str]) -> list[str]:
     """The component adds that the suite's own record does not list."""
     suiteIds = set(record.suiteComponents) if record is not None else set()
     if suiteIds:
         # A suite never lists itself, so an add naming the capstone resolves to the record just read.
         suiteIds.add(record.id)
-    contributor = repoId.split("/", 1)[0] if repoId and "/" in repoId else ""
-    slugs = [slug.strip() for slug in adds]
-    return [slug for slug in slugs
-            if (slug if "/" in slug else f"{contributor}/{slug}" if contributor else None) not in suiteIds]
+    return [slug for slug in (item.strip() for item in adds) if componentId(repoId, slug) not in suiteIds]
+
+
+def removalFailures(record: NamedRecord | None, repoId: str | None, removes: Any) -> list[str]:
+    """The component removals the suite's own record has not made. One the founder rejects stays outstanding here."""
+    if removes is None:
+        return []
+    if not isinstance(removes, list) or not all(isinstance(slug, str) and slug.strip() for slug in removes):
+        return ["component-removes-malformed"]
+    listed = set(record.suiteComponents) if record is not None else set()
+    return [f"component-remove-outstanding:{slug}" for slug in (item.strip() for item in removes)
+            if componentId(repoId, slug) in listed]
 
 
 def componentAddsOf(identity: Identity) -> list | None:
@@ -605,6 +619,9 @@ def evaluateUmbrella(ctx: Context, draft: Draft) -> None:
         failures.extend(problems)
         if findings and (repoId is None or payload["repository"] != repoId.lower()):
             failures.append("envelope-names-another-repository-than-the-title")
+        versions = {finding["newVersion"] for finding in findings}
+        if findings and identity.version != (versions.pop() if len(versions) == 1 else ENVELOPE_LABEL):
+            failures.append("envelope-title-names-another-release")
         for finding in findings:
             if ctx.registry.unreadableNear(finding["skillId"]):
                 draft.state = STATE_NOT_EVALUATED
@@ -615,6 +632,11 @@ def evaluateUmbrella(ctx: Context, draft: Draft) -> None:
             record, unmet = suiteFailures(ctx, draft, named, finding["newVersion"])
             unmet.extend(f"candidate-unresolved:{row['id']}" for row in finding["candidates"] if not candidateResolved(ctx, row))
             unmet.extend(f"component-add-unresolved:{slug}" for slug in unresolvedAdds(record, named, finding["componentAdds"]))
+            unmet.extend(removalFailures(record, named, finding["componentRemoves"]))
+            if record is not None and record.upstreamRepo is None:
+                unmet.append("suite-record-names-no-upstream-repository")
+            elif record is not None and record.upstreamRepo.strip().lower() != payload["repository"]:
+                unmet.append("suite-record-tracks-another-repository")
             failures.extend(f"{named}:{reason}" for reason in unmet)
     else:
         if layout is None:
@@ -631,6 +653,8 @@ def evaluateUmbrella(ctx: Context, draft: Draft) -> None:
             return
         record, unmet = suiteFailures(ctx, draft, repoId, identity.version)
         failures.extend(unmet)
+        if payload is not None and layout is not None:
+            failures.extend(removalFailures(record, repoId, payload.get("componentRemoves")))
         legacyAdds = payload.get("componentAdds") if payload is not None and layout == LEGACY else None
         if legacyAdds is not None:
             if not isinstance(legacyAdds, list) or not all(isinstance(slug, str) and slug.strip() for slug in legacyAdds):
@@ -677,6 +701,14 @@ def a3Ok(ctx: Context, draft: Draft, umbrellas: tuple[int, ...]) -> bool:
         missing = sorted(set(unresolved) - set(newerAdds))
         if missing:
             reasons.append("superseder-lacks-adds:" + ",".join(missing))
+        # An outstanding removal must live on in the superseder, like an add. Known adds mean both layouts are known.
+        repoId = suiteRepo(draft.identity.suite)
+        outstanding = removalFailures(ctx.registry.byId(repoId or ""), repoId, draft.identity.payload.get("componentRemoves"))
+        carried = newer.identity.payload.get("componentRemoves")
+        carried = {slug.strip() for slug in carried if isinstance(slug, str)} if isinstance(carried, list) else set()
+        dropped = sorted(slug for slug in (reason.rpartition(":")[2] for reason in outstanding) if slug not in carried)
+        if dropped:
+            reasons.append("superseder-lacks-removes:" + ",".join(dropped))
     listed = set(LIST_ITEM_RE.findall(newer.row.get("body") or ""))
     refs = set(newer.identity.childRefs)
     for child in children:

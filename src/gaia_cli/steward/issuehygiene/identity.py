@@ -112,6 +112,7 @@ def parsePayload(body: str) -> tuple[dict | None, str | None]:
 LEGACY = "legacy"
 BATCH = "batch"
 ENVELOPE = "envelope"
+ENVELOPE_LABEL = "repository-envelope-v2"  # the title version when the findings name different releases
 ENVELOPE_KEYS = frozenset({"format", "envelopeVersion", "payloadVersion", "repository", "findings", "payloadSha256"})
 SKILL_ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*")
 
@@ -120,12 +121,15 @@ def payloadKind(payload: dict) -> str | None:
     """Which layout an upstream payload uses, or None when this code does not know it.
 
     No version (or 1) is one release with its adds; 2 is one release with candidate rows; 3 is a repository
-    envelope whose named findings each carry their own. An unknown layout proves nothing.
+    envelope whose named findings each carry their own. An unknown layout proves nothing, and so does an older
+    version number on a payload that carries an envelope's fields.
     """
     version = payload.get("payloadVersion")
+    wrapped = "envelopeVersion" in payload or "findings" in payload
     if version is None:
-        return ENVELOPE if "envelopeVersion" in payload or "findings" in payload else LEGACY
-    return {1: LEGACY, 2: BATCH, 3: ENVELOPE}.get(version) if type(version) is int else None
+        return ENVELOPE if wrapped else LEGACY
+    layout = {1: LEGACY, 2: BATCH, 3: ENVELOPE}.get(version) if type(version) is int else None
+    return None if wrapped and layout != ENVELOPE else layout
 
 
 def payloadDigest(payload: dict) -> str:
@@ -422,6 +426,7 @@ __all__ = [
     "BATCH",
     "BOT_LOGIN",
     "ENVELOPE",
+    "ENVELOPE_LABEL",
     "GH_AW_FAMILY",
     "KINDS",
     "LEGACY",
