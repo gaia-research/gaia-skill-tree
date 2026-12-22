@@ -1,6 +1,17 @@
 {
   "posts": [
     {
+      "id": "2026-12-22-gaia-holiday-steward-marathon-operation-pristine-gaia",
+      "type": "report",
+      "date": "2026-12-22",
+      "title": "Gaia Holiday Steward Marathon — Operation Pristine Gaia",
+      "summary": "One day of autonomous maintenance: open Steward findings fell from 259 to 138, twelve waiting pull requests reached main, and the Steward gained a one-shot mode with written limits.",
+      "label": "Meta Report",
+      "url": "meta/reports/2026-12-22-gaia-holiday-steward-marathon-operation-pristine-gaia.html",
+      "author": "Gaia Research",
+      "source": "docs/meta/2026-12-HOLIDAY-STEWARD-MARATHON.md"
+    },
+    {
       "id": "2026-12-02-november-2026-every-record-re-read-origin-earned-at-2-support-skills-unranked",
       "type": "report",
       "date": "2026-12-02",
