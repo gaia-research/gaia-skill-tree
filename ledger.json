@@ -1,5 +1,5 @@
 {
- "generation": 2573,
+ "generation": 2574,
  "lane": {
   "entries": [
    {
@@ -203784,6 +203784,15 @@
      "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
      "emittedAt": "2026-12-22T14:08:52.435350Z",
      "idempotencyKey": "dispatch-fec35ca0c56afc7c6f2e:1",
+     "outcome": {
+      "agentId": "ad2520594697ac439",
+      "diffPath": ".gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-be5b23ce3a6b.diff",
+      "effort": "medium",
+      "model": "sonnet",
+      "noChange": false,
+      "proofPath": ".gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-be5b23ce3a6b.proof.json",
+      "summary": "Reproduced the below-ceiling finding and ran the one governed calibration of emilkowalski/apple-design from 2 stars to 3 stars; the diff is that record only."
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -203804,7 +203813,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-be5b23ce3a6b.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-22T14:21:02.316653Z",
+     "status": "done",
      "stepId": "build:be5b23ce3a6b:1",
      "type": "agent.build"
     },
@@ -203866,7 +203876,20 @@
     }
    ],
    "actor": "cli",
-   "agentAssignments": [],
+   "agentAssignments": [
+    {
+     "agentId": "ad2520594697ac439",
+     "at": "2026-12-22T14:21:02.316698Z",
+     "costUsd": null,
+     "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+     "effort": "medium",
+     "model": "sonnet",
+     "role": "builder",
+     "stepId": "build:be5b23ce3a6b:1",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "branches": [],
    "ciResults": [],
    "costUsd": 0.0,
@@ -204277,8 +204300,10 @@
     }
    ],
    "mode": "full",
-   "modelIds": [],
-   "mutated": false,
+   "modelIds": [
+    "sonnet"
+   ],
+   "mutated": true,
    "nextAction": "perform 3 pending action(s) (agent.build), record each with `gaia steward full record run-20261222T140348Z-ff20a4a3 <stepId> --input FILE`, then `gaia steward full run --resume run-20261222T140348Z-ff20a4a3`",
    "oneShot": {
     "grantIssue": 2756,
@@ -205065,7 +205090,14 @@
      "skippedActive": []
     }
    },
-   "proofArtifacts": [],
+   "proofArtifacts": [
+    {
+     "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+     "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-be5b23ce3a6b.diff",
+     "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-be5b23ce3a6b.proof.json",
+     "stepId": "build:be5b23ce3a6b:1"
+    }
+   ],
    "pullRequests": [],
    "receipts": [
     {
@@ -205110,11 +205142,11 @@
      "stepId": "phase:class_a"
     },
     {
-     "at": "2026-12-22T14:08:52.435350Z",
+     "at": "2026-12-22T14:21:02.316653Z",
      "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
      "idempotencyKey": "dispatch-fec35ca0c56afc7c6f2e:1",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:be5b23ce3a6b:1"
     },
     {
@@ -205134,15 +205166,18 @@
      "stepId": "build:eedb44c3b6da:1"
     }
    ],
-   "thinkingEfforts": [],
+   "thinkingEfforts": [
+    "medium"
+   ],
    "tokensIn": 0,
    "tokensOut": 0,
    "trigger": "manual",
-   "unresolvedWork": []
+   "unresolvedWork": [],
+   "updatedAt": "2026-12-22T14:21:02.316653Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-22T14:09:39.127393Z",
+ "updatedAt": "2026-12-22T14:21:02.319585Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
@@ -206251,19 +206286,41 @@
    }
   },
   "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1": {
-   "assignments": [],
+   "assignments": [
+    {
+     "agentId": "ad2520594697ac439",
+     "at": "2026-12-22T14:21:02.316698Z",
+     "costUsd": null,
+     "effort": "medium",
+     "model": "sonnet",
+     "role": "builder",
+     "stepId": "build:be5b23ce3a6b:1",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "dev/steward-oneshot-2756",
    "branch": "steward/b/trust-calibration-drift-be5b23ce3a6b",
-   "build": null,
+   "build": {
+    "agentId": "ad2520594697ac439",
+    "attempt": 1,
+    "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-be5b23ce3a6b.diff",
+    "dispatchId": "dispatch-fec35ca0c56afc7c6f2e",
+    "noChange": false,
+    "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-be5b23ce3a6b.proof.json",
+    "recordedAt": "2026-12-22T14:21:02.316698Z",
+    "summary": "Reproduced the below-ceiling finding and ran the one governed calibration of emilkowalski/apple-design from 2 stars to 3 stars; the diff is that record only."
+   },
    "createdAt": "2026-12-22T14:08:52.435350Z",
    "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
    "dispatchId": "dispatch-fec35ca0c56afc7c6f2e",
    "dispatchedAt": "2026-12-22T14:08:52.435350Z",
    "evidence": {
+    "buildBundle": "24778f7b355bd8459687b6f4139e1bb18aa92c8ca2c0b499a5fa1d72a60a608f",
     "dispatchBundle": "5d5fdb3445299cae7a23977128f587786e202eb087447164145cf33a3ece09f4",
-    "evidenceCommit": "bffb057e80098886e26c422e6d77ca6fcc74d5c7"
+    "evidenceCommit": "3384e2519595ebf1e773f54898f94be1098d0a99"
    },
    "history": [
     {
@@ -206281,7 +206338,7 @@
    "runId": "run-20261222T140348Z-ff20a4a3",
    "source": "trust-calibration-drift",
    "state": "building",
-   "updatedAt": "2026-12-22T14:08:52.435350Z",
+   "updatedAt": "2026-12-22T14:21:02.316698Z",
    "verification": null
   },
   "debt:trust_calibration_drift:emilkowalski-break-ui:aabb29218917b154": {
