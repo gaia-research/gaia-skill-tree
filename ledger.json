@@ -1,5 +1,5 @@
 {
- "generation": 2613,
+ "generation": 2614,
  "lane": {
   "entries": [
    {
@@ -206404,7 +206404,12 @@
     {
      "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
      "emittedAt": "2026-12-22T15:45:53.441863Z",
+     "heldOnly": true,
      "idempotencyKey": "integrate:dispatch-fec35ca0c56afc7c6f2e:1",
+     "outcome": {
+      "by": "lead: founder rulings HOLD-007 and HOLD-008 of 2026-12-01 keep both skills at 2 stars; waiting for founder card MD-10",
+      "decision": "hold"
+     },
      "params": {
       "attempt": 1,
       "base": "dev/steward-oneshot-2756",
@@ -206412,7 +206417,8 @@
       "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
       "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-be5b23ce3a6b.diff"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-22T15:49:34.795214Z",
+     "status": "held",
      "stepId": "integrate:be5b23ce3a6b:1",
      "type": "lead.integrate"
     },
@@ -206462,7 +206468,15 @@
    "branches": [],
    "ciResults": [],
    "costUsd": 0.0,
-   "decisions": [],
+   "decisions": [
+    {
+     "at": "2026-12-22T15:49:34.795256Z",
+     "by": "lead: founder rulings HOLD-007 and HOLD-008 of 2026-12-01 keep both skills at 2 stars; waiting for founder card MD-10",
+     "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+     "decision": "hold",
+     "type": "integrate"
+    }
+   ],
    "deferred": [],
    "finishedAt": null,
    "floor": {
@@ -206569,11 +206583,11 @@
      "stepId": "verify:1e272e3600be:1"
     },
     {
-     "at": "2026-12-22T15:45:53.441863Z",
+     "at": "2026-12-22T15:49:34.795214Z",
      "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
      "idempotencyKey": "integrate:dispatch-fec35ca0c56afc7c6f2e:1",
      "kind": "lead.integrate",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "integrate:be5b23ce3a6b:1"
     },
     {
@@ -206609,11 +206623,11 @@
      "state": "building"
     }
    ],
-   "updatedAt": "2026-12-22T15:49:27.149653Z"
+   "updatedAt": "2026-12-22T15:49:34.795214Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-22T15:49:27.158362Z",
+ "updatedAt": "2026-12-22T15:49:34.804225Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
@@ -207817,7 +207831,12 @@
     }
    ],
    "kind": "trust_calibration_drift",
-   "notes": [],
+   "notes": [
+    {
+     "at": "2026-12-22T15:49:34.795256Z",
+     "note": "integration held by lead: founder rulings HOLD-007 and HOLD-008 of 2026-12-01 keep both skills at 2 stars; waiting for founder card MD-10"
+    }
+   ],
    "priorVerifications": [
     {
      "receipt": "steward-20261222T152927Z-9f444eac1f1a421c",
@@ -207832,7 +207851,7 @@
    "runId": "run-20261222T140348Z-ff20a4a3",
    "source": "trust-calibration-drift",
    "state": "verified",
-   "updatedAt": "2026-12-22T15:45:53.441863Z",
+   "updatedAt": "2026-12-22T15:49:34.795256Z",
    "verification": {
     "agentId": "ac06a27be43d7d74d",
     "rationale": "The finding is real and reproduces on base 4728266ed: stored 2 stars, TM 129.67, grade A, target 3 stars because the Unique-branch Origin gate refuses 4 stars. Every gate allows 3 stars. The diff is what `gaia dev calibrate emilkowalski/apple-design 3 stars --no-build` writes (replayed, only the timestamp differs), and calibrationViolations returns no violations. An earlier founder ruling, HOLD-007 (2026-12-01, 'retain' 2 stars), is not in the dispatch or the prompt. I read it as superseded for 3 stars by FD-03 and e-2736. That is my inference, not an express revocation, so the lead must disclose it in the landing.",
