@@ -32,15 +32,24 @@ copied into the desk.
 
 from __future__ import annotations
 
-import json
-import os
+# json and os are read by decisionrecords.py now. They stay importable from here because
+# tests/steward/test_desk.py, whose bytes are pinned as reviewed, patches these shared modules
+# through this one (docs/agents/security/2283-dispositions.json).
+import json  # noqa: F401
+import os  # noqa: F401
 import re
 import textwrap
 from dataclasses import dataclass, field, replace
 from datetime import timedelta, timezone
-from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
+from gaia_cli.steward.decisionrecords import (
+    DECISION_RECORD_SCHEMA,
+    DECISIONS_RELATIVE_DIR,  # noqa: F401  re-exported
+    _RECORD_OPTIONAL_KEYS,  # noqa: F401  re-exported
+    _check_record,
+    load_decision_records,  # noqa: F401  re-exported
+)
 from gaia_cli.steward.digest import ISSUE_FOUNDER_RULE, ROUTINE_PR_FOUNDER_RULE, _evidence_lines, _parse, _recommendation, issueQuestion
 from gaia_cli.steward.lane import Lane
 from gaia_cli.steward.models import (
@@ -55,8 +64,6 @@ from gaia_cli.steward.routing import LANE_ESCALATION_OBJECTIVE, LANE_ESCALATION_
 
 
 DESK_SCHEMA = "steward-desk-v1"
-DECISION_RECORD_SCHEMA = "steward-decision-v1"
-DECISIONS_RELATIVE_DIR = "founder/steward/decisions"
 QUIET_LINE = "Gaia Steward: nothing needs you."
 TRUST_STAMP_ISSUE = "https://github.com/gaia-research/gaia-skill-tree/issues/1642"
 TRUST_GAP_ISSUE = "https://github.com/gaia-research/gaia-skill-tree/issues/2201"
@@ -75,19 +82,9 @@ OPERATION_KINDS = (
     "issue_backlog",
 )
 
-_RECORD_KEYS = frozenset({
-    "schemaVersion", "id", "status", "decision", "whyItMatters", "evidence",
-    "recommended", "alternative", "unblocks", "links",
-})
-_RECORD_OPTIONAL_KEYS = frozenset({
-    "resolution", "landedIn", "authorizedDebtIds", "authorizedWorkItems", "authorizedTargets",
-})
-
 # A decided record carrying this resolution is a founder approval whose change
 # is not yet recorded as landed: it still needs someone to implement or land it.
 APPROVED_RESOLUTION = "approved"
-_RECORD_ID = re.compile(r"[a-z0-9][a-z0-9._-]{0,127}")
-_MAX_RECORD_BYTES = 64 * 1024
 _MAX_EVIDENCE_ITEMS = 8
 _WIDTH = 78
 
@@ -195,106 +192,6 @@ class Desk:
 
 
 # --- decision records ----------------------------------------------------------
-
-
-def load_decision_records(repo_root: Path) -> tuple[dict, ...]:
-    """Read ``founder/steward/decisions/*.json`` without ever raising.
-
-    Every file yields exactly one mapping carrying a ``_source`` key (its
-    repo-relative path).  A file that cannot be read or parsed yields
-    ``{"_source": ..., "_error": ...}`` so ``build_desk`` can surface it as an
-    operation instead of dropping it.  Validation lives in ``build_desk``.
-    """
-
-    directory = Path(repo_root) / DECISIONS_RELATIVE_DIR
-    try:
-        if not directory.exists() and not directory.is_symlink():
-            return ()  # no records directory is the normal, quiet case
-        if directory.is_symlink() or not directory.is_dir():
-            raise OSError("not a regular directory")
-        with os.scandir(directory) as entries:
-            paths = sorted(
-                directory / entry.name for entry in entries if entry.name.endswith(".json")
-            )
-    except OSError as exc:
-        # Present but unusable: say so, rather than looking like "no decisions".
-        return ({"_source": DECISIONS_RELATIVE_DIR, "_error": f"directory unreadable: {exc}"},)
-    records: list[dict] = []
-    for path in paths:
-        source = f"{DECISIONS_RELATIVE_DIR}/{path.name}"
-        try:
-            if path.is_symlink() or not path.is_file():
-                raise ValueError("not a regular file")
-            raw = path.read_bytes()
-            if len(raw) > _MAX_RECORD_BYTES:
-                raise ValueError(f"exceeds {_MAX_RECORD_BYTES} bytes")
-            parsed = json.loads(raw.decode("utf-8"))
-        # ValueError covers UnicodeDecodeError and JSONDecodeError; pathological
-        # nesting raises RecursionError and a huge literal can raise MemoryError.
-        except (OSError, ValueError, RecursionError, MemoryError) as exc:
-            records.append({"_source": source, "_error": f"unreadable: {type(exc).__name__}: {exc}"[:240]})
-            continue
-        if not isinstance(parsed, dict):
-            records.append({"_source": source, "_error": "top level must be a JSON object"})
-            continue
-        records.append({**parsed, "_source": source})
-    return tuple(records)
-
-
-def _check_record(record: Mapping[str, Any]) -> str | None:
-    """Return why a record is malformed, or None when it is valid."""
-
-    if "_error" in record:
-        return str(record["_error"])
-    body = {key: value for key, value in record.items() if not str(key).startswith("_")}
-    if body.get("schemaVersion") != DECISION_RECORD_SCHEMA:
-        return f"schemaVersion must be {DECISION_RECORD_SCHEMA!r}"
-    missing = sorted(_RECORD_KEYS - set(body))
-    extra = sorted(set(body) - _RECORD_KEYS - _RECORD_OPTIONAL_KEYS)
-    if missing:
-        return "missing keys: " + ", ".join(missing)
-    if extra:
-        return "unknown keys: " + ", ".join(extra)
-    identifier = body["id"]
-    if not isinstance(identifier, str) or not _RECORD_ID.fullmatch(identifier):
-        return "id must be a lowercase identifier"
-    source = record.get("_source")
-    if isinstance(source, str) and Path(source).stem != identifier:
-        return f"id {identifier!r} does not match the file name"
-    if body["status"] not in ("open", "decided"):
-        return "status must be 'open' or 'decided'"
-    if "resolution" in body and (not isinstance(body["resolution"], str) or not body["resolution"].strip()):
-        return "resolution must be a non-empty string when present"
-    if "landedIn" in body and (not isinstance(body["landedIn"], str) or not body["landedIn"].strip()):
-        return "landedIn must be a non-empty string when present"
-    if "authorizedDebtIds" in body and (
-        not isinstance(body["authorizedDebtIds"], list)
-        or not all(isinstance(item, str) and item.strip() for item in body["authorizedDebtIds"])
-    ):
-        return "authorizedDebtIds must be a list of non-empty strings when present"
-    if "authorizedTargets" in body and (
-        not isinstance(body["authorizedTargets"], list)
-        or not all(
-            isinstance(item, dict)
-            and isinstance(item.get("runId"), str) and item["runId"].strip()
-            and isinstance(item.get("debtId"), str) and item["debtId"].strip()
-            for item in body["authorizedTargets"]
-        )
-    ):
-        return "authorizedTargets must be a list of mappings with non-empty runId and debtId"
-    if "authorizedWorkItems" in body and (
-        not isinstance(body["authorizedWorkItems"], list)
-        or not all(isinstance(item, str) and item.strip() for item in body["authorizedWorkItems"])
-    ):
-        return "authorizedWorkItems must be a list of non-empty strings when present"
-    for key in ("decision", "whyItMatters", "recommended", "alternative", "unblocks"):
-        if not isinstance(body[key], str) or not body[key].strip():
-            return f"{key} must be a non-empty string"
-    for key in ("evidence", "links"):
-        value = body[key]
-        if not isinstance(value, list) or not all(isinstance(item, str) and item.strip() for item in value):
-            return f"{key} must be a list of non-empty strings"
-    return None
 
 
 @dataclass(frozen=True)

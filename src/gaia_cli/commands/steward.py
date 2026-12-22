@@ -217,6 +217,14 @@ class StewardCommand(Command):
         run.add_argument("--debt", metavar="ID", help="Restrict triage to one debt id")
         run.add_argument("--resume", metavar="RUN", help="Continue an existing run from its recorded phase")
         run.add_argument("--afk", action="store_true", help="Founder decisions queue silently; never prompt")
+        run.add_argument(
+            "--oneshot", metavar="RUN_ID", default=None,
+            help=(
+                "Work for a founder-granted one-shot campaign (from `gaia dev oneshot steward-plan`). Implies --afk; a full or "
+                "verify run needs --integration-branch dev/steward-oneshot-<grant issue>[-<topic>]. Grants no merge "
+                "authority: landing on main is `gaia dev oneshot land`."
+            ),
+        )
         run.add_argument("--trigger", choices=("manual", "scheduled"), default="manual", help="What started this run")
         run.add_argument(
             "--interactive-browser", dest="interactiveBrowser", action="store_true",
@@ -872,6 +880,7 @@ class StewardCommand(Command):
                 interactive_browser=bool(getattr(args, "interactiveBrowser", False)),
                 browser_collection=getattr(args, "browserCollection", "local"),
                 holder=os.environ.get("GAIA_STEWARD_ACTOR", "cli"),
+                oneshot=getattr(args, "oneshot", None),
                 evidence=getattr(args, "evidence", None),
                 evidence_remote=getattr(args, "evidence_remote", "origin"),
                 roster_decision=(
@@ -1012,6 +1021,9 @@ class StewardCommand(Command):
         shared = "shared" if ledger.get("shared") else "local only (ledger_local_only)"
         print(f"Run                  {view.runId}  (mode {view.mode})")
         print(f"Status               {view.status}  (phase {view.phase})")
+        if view.oneShot is not None:
+            print(f"One-shot             {view.oneShot['runId']}  ({view.oneShot['profile']}, "
+                  f"grant issue {'#' + str(view.oneShot['grantIssue']) if view.oneShot['grantIssue'] else 'not named'})")
         print(f"Ledger               {ledger.get('transport')}  {shared}")
         if view.browser is not None:
             print(
