@@ -290,7 +290,7 @@ def test_the_recovery_module_cannot_widen_the_founder_gated_paths(repo, monkeypa
         render_dispatch_prompt(repo, debt.id, controller=ctl)
 
 
-def build_exact(repo, *, alter_json=False, prune=False, alter_html_shell=False, mismatch_source=False,
+def build_exact(repo, monkeypatch, *, alter_json=False, prune=False, alter_html_shell=False, mismatch_source=False,
                 unpublished_source=False, misorder=False, snapshot=False):
     if snapshot:
         indexes(repo, ["2026-28"], shell=MAIN.format("2026-07-20"))
@@ -309,12 +309,13 @@ def build_exact(repo, *, alter_json=False, prune=False, alter_html_shell=False, 
     source = commit(repo)
     remote = repo.parent / f"{repo.name}-origin.git"
     git(repo, "init", "--quiet", "--bare", str(remote))
-    git(repo, "remote", "add", "origin", str(remote))
-    git(repo, "push", "--quiet", "origin", f"{packet.head_commit if unpublished_source else source}:refs/heads/kept")
+    monkeypatch.setattr(weekly_recovery, "PUBLICATION", str(remote))
+    git(repo, "push", "--quiet", str(remote), f"{packet.head_commit if unpublished_source else source}:refs/heads/kept")
     if unpublished_source:
         # Everything a builder can write locally still proves nothing.
         git(repo, "tag", "builder-made", source)
         git(repo, "update-ref", "refs/remotes/origin/exact-source", source)
+        git(repo, "remote", "add", "origin", str(repo))  # an origin the builder controls does not count either
     git(repo, "checkout", "--detach", packet.head_commit)
     for path in week_paths("2026-29"):
         write(repo, path, git(repo, "show", f"{source}:{path}"))
@@ -341,8 +342,8 @@ def build_exact(repo, *, alter_json=False, prune=False, alter_html_shell=False, 
     return ctl, debt, packet, diff, transcript
 
 
-def test_exact_recovery_routes_through_mechanical_and_independent_review(repo, tmp_path):
-    ctl, debt, packet, diff, transcript = build_exact(repo)
+def test_exact_recovery_routes_through_mechanical_and_independent_review(repo, tmp_path, monkeypatch):
+    ctl, debt, packet, diff, transcript = build_exact(repo, monkeypatch)
     # Put only proposal evidence (not report writes) into the local verification handoff.
     diff_path, proof_path = tmp_path / "candidate.diff", tmp_path / "proof.json"
     diff_path.write_text(diff)
@@ -358,8 +359,8 @@ def test_exact_recovery_routes_through_mechanical_and_independent_review(repo, t
     ("mismatch_source", "does not match the canonical JSON"),
     ("unpublished_source", "not on any fetched branch"), ("misorder", "newest-first"),
 ])
-def test_recovery_refuses_fabricated_bytes_and_collateral_edits(repo, mutation, reason):
-    _, _, packet, diff, transcript = build_exact(repo, **{mutation: True})
+def test_recovery_refuses_fabricated_bytes_and_collateral_edits(repo, mutation, reason, monkeypatch):
+    _, _, packet, diff, transcript = build_exact(repo, monkeypatch, **{mutation: True})
     violations = weekly_recovery.recovery_violations(
         repo, packet, parse_unified_diff(diff), diff,
         parse_proof_transcript(transcript, proof_contract_length=len(packet.proof)), packet.head_commit, NOW,
@@ -367,18 +368,18 @@ def test_recovery_refuses_fabricated_bytes_and_collateral_edits(repo, mutation, 
     assert reason in violations[0]
 
 
-def test_exact_recovery_is_refused_when_origin_cannot_be_asked(repo):
-    _, _, packet, diff, transcript = build_exact(repo)
-    git(repo, "remote", "set-url", "origin", str(repo.parent / "gone.git"))
+def test_exact_recovery_is_refused_when_github_cannot_be_asked(repo, monkeypatch):
+    _, _, packet, diff, transcript = build_exact(repo, monkeypatch)
+    monkeypatch.setattr(weekly_recovery, "PUBLICATION", str(repo.parent / "gone.git"))
     violations = weekly_recovery.recovery_violations(
         repo, packet, parse_unified_diff(diff), diff,
         parse_proof_transcript(transcript, proof_contract_length=len(packet.proof)), packet.head_commit, NOW,
     )
-    assert "origin could not be asked" in violations[0]
+    assert "GitHub could not be asked" in violations[0]
 
 
-def test_recovery_accepts_the_prerender_snapshot_date_but_no_other_shell_change(repo):
-    _, _, packet, diff, transcript = build_exact(repo, snapshot=True)
+def test_recovery_accepts_the_prerender_snapshot_date_but_no_other_shell_change(repo, monkeypatch):
+    _, _, packet, diff, transcript = build_exact(repo, monkeypatch, snapshot=True)
 
     def violations(text):
         return weekly_recovery.recovery_violations(
@@ -456,8 +457,8 @@ def test_historical_projection_source_pins_and_postdating(repo):
         weekly_recovery._require_source(repo, main, week, candidate, {**artifact, "artifactId": True}, tree)
 
 
-def test_verification_refuses_moved_main_even_if_gap_still_exists(repo):
-    _, _, packet, diff, transcript = build_exact(repo)
+def test_verification_refuses_moved_main_even_if_gap_still_exists(repo, monkeypatch):
+    _, _, packet, diff, transcript = build_exact(repo, monkeypatch)
     git(repo, "checkout", "--detach", "--force", packet.head_commit)
     commit(repo, publish=True)
     violations = weekly_recovery.recovery_violations(

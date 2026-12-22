@@ -16,6 +16,8 @@ from typing import Iterator
 from urllib.parse import urljoin, urlsplit
 
 from gaia_cli.steward.models import Observation, Subject
+# Founder-gated: which weeks may be missing without a finding.
+from gaia_cli.steward.policy import WEEKLYFIRSTWEEK as FIRST_WEEK, WEEKLYSKIPS as INTENTIONAL_SKIPS
 from gaia_cli.steward.primitives.files import SensorUnavailable
 from gaia_cli.steward.primitives.inputs import parse_instant
 
@@ -25,13 +27,10 @@ SITE = "docs/reports"
 JSON_INDEX = f"{API}/index.json"
 HTML_INDEX = f"{SITE}/index.html"
 ORIGIN = "https://gaiaskilltree.com"
-FIRST_WEEK = date.fromisocalendar(2026, 28, 1)
 # Monday 08:00 UTC (weekly-content-engine.yml). Allow two days after that
 # run for publication approval, and in all cases exclude the whole current week.
 RUN_TIME = time(8, tzinfo=timezone.utc)
 GRACE = timedelta(days=2)
-# Only exact weeks with a documented founder disposition may be added here.
-INTENTIONAL_SKIPS: dict[str, str] = {}
 WEEK = r"[0-9]{4}-[0-9]{2}"
 OID = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})\Z")
 MAX_BLOB = 2 * 1024 * 1024

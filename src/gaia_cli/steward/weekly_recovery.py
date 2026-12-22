@@ -11,13 +11,14 @@ from typing import TYPE_CHECKING, Mapping
 
 from gaia_cli.steward.models import stable_json
 # The founder-gated policy module owns what this route is and where it may write.
-from gaia_cli.steward.policy import WEEKLYDEBTKIND as KIND, WEEKLYRULE as RULE
+from gaia_cli.steward.policy import WEEKLYDEBTKIND as KIND, WEEKLYFIRSTWEEK as FIRST_WEEK, WEEKLYRULE as RULE
 from gaia_cli.steward.primitives.files import SensorUnavailable
 from gaia_cli.steward.weekly_reports import (
-    HTML_INDEX, JSON_INDEX, FIRST_WEEK, MAX_BLOB, OID, RUN_TIME, ArchiveTree,
+    HTML_INDEX, JSON_INDEX, MAX_BLOB, OID, RUN_TIME, ArchiveTree,
     ReportHTML, WeeklyReportSensor, archive_links, archive_shell_valid, git, index_row_valid,
     instant, json_object, published_commit, read_index, read_report, report_html_valid, week_date, week_paths,
 )
+from gaia_cli.steward.workflowhistory import DEFAULT_REPOSITORY
 from gaia_cli.steward.workflowproof import WorkflowProofError, apply_patch
 
 if TYPE_CHECKING:
@@ -28,6 +29,8 @@ FINDINGS = ("missing-report-json", "missing-report-html", "missing-archive-json-
 INPUTS = tuple(f"docs/api/v1/trending/{name}.json" for name in ("7d", "ascended", "contested"))
 GENERATOR = "scripts/contentEngine/generate_weekly_report.py"
 TEMPLATES = "scripts/contentEngine/templates"
+# Fixed, not whatever the local ``origin`` points at.
+PUBLICATION = f"https://github.com/{DEFAULT_REPOSITORY}.git"
 DIGEST = re.compile(r"[0-9a-f]{64}\Z")
 # The Atlas prerender restamps this one registry date on <main>, which sits before the start marker.
 SNAPSHOT = re.compile(r'(<main\b[^<>]*\bdata-atlas-page="reports"[^<>]*\bdata-snapshot=")[0-9]{4}-[0-9]{2}-[0-9]{2}(")')
@@ -68,17 +71,18 @@ def _sha(text: str) -> str:
 
 
 def _requirePublished(root: Path, commit: str) -> None:
-    """Any local ref can be written by a builder, so ask origin which tips it really has.
+    """Any local ref can be written by a builder, so ask GitHub which tips the repository has now.
 
-    Refuses, never passes, when origin cannot be asked.
+    Refuses, never passes, when GitHub cannot be asked. A pass shows only that the commit is there: anyone who may
+    push a branch could have put it there, so the independent reviewer still has to check where it came from.
     """
-    remote = git(root, "ls-remote", "origin")
+    remote = git(root, "ls-remote", PUBLICATION)
     if remote.returncode or not remote.stdout.strip():
-        raise RecoveryRefused("origin could not be asked whether the exact source was ever published")
+        raise RecoveryRefused("GitHub could not be asked whether the exact source was ever published")
     local = git(root, "for-each-ref", "--contains", commit, "--format=%(objectname)")
     published = {line.split(b"\t", 1)[0] for line in remote.stdout.splitlines()}
     if local.returncode or not published & set(local.stdout.split()):
-        raise RecoveryRefused("exact source is not on any fetched branch, pull request or tag that origin has now")
+        raise RecoveryRefused("exact source is not on any fetched branch, pull request or tag that the repository has now")
 
 
 def _require_source(root: Path, main: str, week: str, candidate: dict[str, str], proof: dict,

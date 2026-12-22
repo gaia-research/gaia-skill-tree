@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path, PurePosixPath
 import re
 from typing import Any, Mapping
@@ -144,6 +145,10 @@ WORKFLOW_ROUTE_RULE_ID = _WORKFLOW_ROUTE_RULE_ID
 WEEKLYDEBTKIND = "weekly_report_gap"
 WEEKLYRULE = "weekly-report-recovery"
 WEEKLYPATHS = ("docs/api/v1/reports/**", "docs/reports/**")
+# What may be missing without a finding: anything before the first published week, and
+# exact ``YYYY-WW`` weeks a recorded founder decision skips.
+WEEKLYFIRSTWEEK = date.fromisocalendar(2026, 28, 1)
+WEEKLYSKIPS: dict[str, str] = {}
 _WORKFLOW_ROUTE_ALLOWED = (".github/workflows/*.yml",)
 _WORKFLOW_ROUTE_REQUIRED_FORBIDDEN = (
     ".github/workflows/*.lock.yml",
