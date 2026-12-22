@@ -1,5 +1,5 @@
 {
- "generation": 2597,
+ "generation": 2598,
  "lane": {
   "entries": [
    {
@@ -7453,7 +7453,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-22T15:00:40.161752Z",
-   "expiresAt": "2026-12-22T15:31:03.133882Z",
+   "expiresAt": "2026-12-22T15:46:06.648180Z",
    "holder": "run-20261222T150040Z-5ea2cf0a"
   }
  },
@@ -205289,6 +205289,20 @@
    "ciResults": [],
    "costUsd": 0.0,
    "decisions": [],
+   "deferred": [
+    {
+     "debtId": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac",
+     "reason": "BLOCKED: verification deferred: attribution deferred: sensor input coverage is incomplete with and without the patch (pr-maintenance); restore the sensor input and verify again"
+    },
+    {
+     "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+     "reason": "BLOCKED: verification deferred: sensor coverage is unknown; refusing routing: pr-maintenance"
+    },
+    {
+     "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
+     "reason": "BLOCKED: verification deferred: sensor coverage is unknown; refusing routing: pr-maintenance"
+    }
+   ],
    "finishedAt": null,
    "floor": {
     "branch": "dev/steward-oneshot-2756",
@@ -205324,8 +205338,41 @@
     "push": true,
     "routine": null
    },
-   "phase": "verify",
-   "phases": {},
+   "phase": "reobserve",
+   "phases": {
+    "verify": {
+     "deferred": [
+      {
+       "debtId": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac",
+       "reason": "BLOCKED: verification deferred: attribution deferred: sensor input coverage is incomplete with and without the patch (pr-maintenance); restore the sensor input and verify again"
+      },
+      {
+       "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+       "reason": "BLOCKED: verification deferred: sensor coverage is unknown; refusing routing: pr-maintenance"
+      },
+      {
+       "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
+       "reason": "BLOCKED: verification deferred: sensor coverage is unknown; refusing routing: pr-maintenance"
+      }
+     ],
+     "expired": [],
+     "results": [
+      {
+       "debtId": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac",
+       "result": "deferred"
+      },
+      {
+       "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+       "result": "deferred"
+      },
+      {
+       "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
+       "result": "deferred"
+      }
+     ],
+     "status": "deferred"
+    }
+   },
    "proofArtifacts": [],
    "pullRequests": [],
    "receipts": [],
@@ -205340,6 +205387,12 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:recover"
+    },
+    {
+     "at": "2026-12-22T15:16:05.984407Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:verify"
     }
    ],
    "thinkingEfforts": [],
@@ -205366,7 +205419,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-22T15:01:03.135344Z",
+ "updatedAt": "2026-12-22T15:16:06.648518Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
@@ -205513,6 +205566,7 @@
     }
    ],
    "kind": "issue_suite_review",
+   "lastDeferral": "BLOCKED: verification deferred: attribution deferred: sensor input coverage is incomplete with and without the patch (pr-maintenance); restore the sensor input and verify again",
    "notes": [],
    "promptPath": ".gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-eedb44c3b6da.prompt.md",
    "pullRequest": null,
@@ -206549,6 +206603,7 @@
     }
    ],
    "kind": "trust_calibration_drift",
+   "lastDeferral": "BLOCKED: verification deferred: sensor coverage is unknown; refusing routing: pr-maintenance",
    "notes": [],
    "promptPath": ".gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-be5b23ce3a6b.prompt.md",
    "pullRequest": null,
@@ -206744,6 +206799,7 @@
     }
    ],
    "kind": "trust_calibration_drift",
+   "lastDeferral": "BLOCKED: verification deferred: sensor coverage is unknown; refusing routing: pr-maintenance",
    "notes": [],
    "promptPath": ".gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-1e272e3600be.prompt.md",
    "pullRequest": null,
