@@ -1,9 +1,9 @@
 {
   "counts_by_code": {
     "E722": 1,
-    "F401": 252,
+    "F401": 251,
     "S110": 70,
-    "S112": 14
+    "S112": 13
   },
   "file_counts": {
     ".agents/skills/pi-cost/scripts/pi_cost.py": {
@@ -149,7 +149,7 @@
     },
     "src/gaia_cli/commands/dev/calibrate.py": {
       "S110": 1,
-      "S112": 3
+      "S112": 2
     },
     "src/gaia_cli/commands/dev/helpers.py": {
       "S110": 3
@@ -298,9 +298,6 @@
       "F401": 2
     },
     "tests/test_benchmark_projection.py": {
-      "F401": 1
-    },
-    "tests/test_calibrate_evidence_grades.py": {
       "F401": 1
     },
     "tests/test_calibrate_trust_magnitude.py": {
@@ -485,7 +482,7 @@
       "F401": 2
     }
   },
-  "total_ratchet_violations": 337,
+  "total_ratchet_violations": 335,
   "version": 1,
   "violations": [
     {
@@ -800,7 +797,7 @@
       "code": "F401",
       "column": 8,
       "file": "scripts/jev_advisory.py",
-      "line": 15,
+      "line": 21,
       "message": "`os` imported but unused"
     },
     {
@@ -1255,49 +1252,42 @@
       "code": "S112",
       "column": 13,
       "file": "src/gaia_cli/commands/dev/calibrate.py",
-      "line": 114,
+      "line": 115,
       "message": "`try`-`except`-`continue` detected, consider logging the exception"
     },
     {
       "code": "S112",
       "column": 17,
       "file": "src/gaia_cli/commands/dev/calibrate.py",
-      "line": 123,
+      "line": 124,
       "message": "`try`-`except`-`continue` detected, consider logging the exception"
     },
     {
       "code": "S110",
       "column": 13,
       "file": "src/gaia_cli/commands/dev/calibrate.py",
-      "line": 162,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S112",
-      "column": 13,
-      "file": "src/gaia_cli/commands/dev/calibrate.py",
-      "line": 174,
-      "message": "`try`-`except`-`continue` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 5,
-      "file": "src/gaia_cli/commands/dev/helpers.py",
-      "line": 785,
+      "line": 163,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
       "code": "S110",
       "column": 5,
       "file": "src/gaia_cli/commands/dev/helpers.py",
-      "line": 804,
+      "line": 796,
+      "message": "`try`-`except`-`pass` detected, consider logging the exception"
+    },
+    {
+      "code": "S110",
+      "column": 5,
+      "file": "src/gaia_cli/commands/dev/helpers.py",
+      "line": 815,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
       "code": "S110",
       "column": 21,
       "file": "src/gaia_cli/commands/dev/helpers.py",
-      "line": 1671,
+      "line": 1752,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
@@ -1521,21 +1511,21 @@
       "code": "S110",
       "column": 9,
       "file": "src/gaia_cli/jev.py",
-      "line": 584,
+      "line": 595,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
       "code": "S110",
       "column": 9,
       "file": "src/gaia_cli/jev.py",
-      "line": 838,
+      "line": 859,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
       "code": "S110",
       "column": 5,
       "file": "src/gaia_cli/jevAdvisory.py",
-      "line": 92,
+      "line": 94,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
@@ -1780,14 +1770,14 @@
       "code": "F401",
       "column": 8,
       "file": "tests/contentEngine/test_generate.py",
-      "line": 7,
+      "line": 8,
       "message": "`tempfile` imported but unused"
     },
     {
       "code": "F401",
       "column": 25,
       "file": "tests/contentEngine/test_generate.py",
-      "line": 21,
+      "line": 22,
       "message": "`synthesizer.synthesize` imported but unused"
     },
     {
@@ -2097,13 +2087,6 @@
       "file": "tests/test_benchmark_projection.py",
       "line": 11,
       "message": "`os` imported but unused"
-    },
-    {
-      "code": "F401",
-      "column": 21,
-      "file": "tests/test_calibrate_evidence_grades.py",
-      "line": 16,
-      "message": "`pathlib.Path` imported but unused"
     },
     {
       "code": "F401",
@@ -2508,28 +2491,28 @@
       "code": "F401",
       "column": 5,
       "file": "tests/test_jev.py",
-      "line": 18,
+      "line": 17,
       "message": "`gaia_cli.jev.MAX_QUESTIONS` imported but unused"
     },
     {
       "code": "F401",
       "column": 5,
       "file": "tests/test_jev_advisory.py",
-      "line": 34,
+      "line": 36,
       "message": "`gaia_cli.jevAdvisory.CONFIDENCE_THRESHOLD` imported but unused"
     },
     {
       "code": "F401",
       "column": 5,
       "file": "tests/test_jev_advisory.py",
-      "line": 44,
+      "line": 46,
       "message": "`gaia_cli.jevAdvisory.handle_evaluation_result` imported but unused"
     },
     {
       "code": "F401",
       "column": 5,
       "file": "tests/test_jev_advisory.py",
-      "line": 47,
+      "line": 49,
       "message": "`gaia_cli.jevAdvisory.load_generic_nodes` imported but unused"
     },
     {
