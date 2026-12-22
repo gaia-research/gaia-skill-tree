@@ -1,6 +1,74 @@
 {
   "skills": [
     {
+      "id": "garrytan/book-mirror",
+      "name": "book-mirror",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 120.0,
+      "contributor": "garrytan",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/book-mirror.json"
+      },
+      "genericSkillRef": "document-analyst"
+    },
+    {
+      "id": "garrytan/brain-ingest-gate",
+      "name": "brain-ingest-gate",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 40.0,
+      "contributor": "garrytan",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/brain-ingest-gate.json"
+      },
+      "genericSkillRef": "knowledge-management"
+    },
+    {
+      "id": "garrytan/brain-link-discipline",
+      "name": "brain-link-discipline",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 40.0,
+      "contributor": "garrytan",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/brain-link-discipline.json"
+      },
+      "genericSkillRef": "knowledge-management"
+    },
+    {
+      "id": "garrytan/brain-ops",
+      "name": "Brain Ops",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 40.0,
+      "contributor": "garrytan",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/brain-ops.json"
+      },
+      "genericSkillRef": "knowledge-management"
+    },
+    {
       "id": "garrytan/brain-pdf",
       "name": "brain-pdf",
       "level": "2★",
@@ -781,79 +849,11 @@
         "self": "/api/v1/skills/garrytan/plan-devex-review.json"
       },
       "genericSkillRef": "ux-audit"
-    },
-    {
-      "id": "garrytan/publish",
-      "name": "publish",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 0.0,
-      "contributor": "garrytan",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/garrytan/publish.json"
-      },
-      "genericSkillRef": "brain-publishing"
-    },
-    {
-      "id": "garrytan/qa",
-      "name": "QA",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 140.0,
-      "contributor": "garrytan",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/garrytan/qa.json"
-      },
-      "genericSkillRef": "e2e-testing"
-    },
-    {
-      "id": "garrytan/query",
-      "name": "query",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 0.0,
-      "contributor": "garrytan",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/garrytan/query.json"
-      },
-      "genericSkillRef": "knowledge-query"
-    },
-    {
-      "id": "garrytan/remote-mcp",
-      "name": "remote-mcp",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 0.0,
-      "contributor": "garrytan",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/garrytan/remote-mcp.json"
-      },
-      "genericSkillRef": "mcp-server-deployment"
     }
   ],
   "page": 4,
   "totalPages": 8,
-  "totalSkills": 356,
+  "totalSkills": 360,
   "_links": {
     "self": "/api/v1/skills/page-4.json",
     "prev": "/api/v1/skills/page-3.json",

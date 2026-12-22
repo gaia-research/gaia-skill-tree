@@ -1,0 +1,36 @@
+{
+  "handle": "mizchi",
+  "namedSkills": [
+    {
+      "id": "mizchi/explainer",
+      "name": "Explainer",
+      "level": "3★",
+      "trustMagnitude": 63.85,
+      "overallTrustGrade": "B",
+      "fusionScore": 40.0,
+      "contributor": "mizchi",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/mizchi/explainer.json"
+      },
+      "genericSkillRef": "verified-adaptive-explanation"
+    }
+  ],
+  "namedSkillsCount": 1,
+  "topSkill": {
+    "id": "mizchi/explainer",
+    "level": "3★",
+    "trustMagnitude": 63.85
+  },
+  "prestigeScore": 63.85,
+  "gradeDistribution": {
+    "B": 1
+  },
+  "_links": {
+    "self": "/api/v1/contributors/mizchi.json",
+    "list": "/api/v1/contributors/index.json"
+  }
+}

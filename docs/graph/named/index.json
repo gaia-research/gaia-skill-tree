@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19",
+  "generatedAt": "2026-12-21",
   "originStandings": {
     "adaptive-pattern-learning": [
       {
@@ -2055,6 +2055,16 @@
         "redacted": false,
         "id": "obra/verification-before-completion",
         "contributor": "obra"
+      }
+    ],
+    "verified-adaptive-explanation": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "mizchi/explainer",
+        "contributor": "mizchi"
       }
     ],
     "vertical-slice-planning": [
@@ -23730,6 +23740,1418 @@
         }
       }
     ],
+    "video-composition": [
+      {
+        "id": "heygen-com/hyperframes",
+        "name": "HyperFrames",
+        "contributor": "heygen-com",
+        "origin": true,
+        "genericSkillRef": "video-composition",
+        "status": "named",
+        "level": "4★",
+        "description": "Suite orchestrator and router for HyperFrames: programmatic video composition framework compiling HTML, CSS, JavaScript, WebGL, WebGPU, and Canvas into production videos.",
+        "title": "HyperFrames",
+        "links": {
+          "github": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/hyperframes/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/hyperframes/SKILL.md",
+            "updatedAt": "2026-10-01",
+            "evaluator": "mbtiongson1",
+            "date": "2026-09-06",
+            "type": "github-stars-own",
+            "notes": "Host repository stars for heygen-com/hyperframes",
+            "stars": 55019,
+            "skillCountInRepo": 20,
+            "grade": "A",
+            "sourceStartedAt": "2025-06-16"
+          },
+          {
+            "source": "https://github.com/heygen-com/hyperframes",
+            "evaluator": "mbtiongson1",
+            "date": "2026-09-06",
+            "type": "repo-own",
+            "notes": "Live verified repository metrics for heygen-com/hyperframes",
+            "commits": 4199,
+            "contributors": 57,
+            "skillCountInRepo": 20,
+            "grade": "B"
+          },
+          {
+            "source": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/hyperframes/SKILL.md",
+            "evaluator": "mbtiongson1",
+            "date": "2026-09-06",
+            "type": "self-attestation",
+            "notes": "Upstream orchestrator and router entry point SKILL.md",
+            "grade": "C"
+          }
+        ],
+        "createdAt": "2026-09-06",
+        "updatedAt": "2026-12-02",
+        "timeline": [
+          {
+            "timestamp": "2026-09-06T15:29:17Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill heygen-com/hyperframes"
+          },
+          {
+            "timestamp": "2026-09-06T15:29:26Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/hyperframes/SKILL.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-09-06T15:29:29Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/heygen-com/hyperframes (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-09-06T15:29:31Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/hyperframes/SKILL.md (type: self-attestation)"
+          },
+          {
+            "timestamp": "2026-09-06T15:30:00Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 2★ to 3★"
+          },
+          {
+            "timestamp": "2026-09-06T16:21:13Z",
+            "action": "suite_ref_set",
+            "contributor": "mbtiongson1",
+            "details": "Updated via `gaia dev fuse`: suiteRef=heygen-com/hyperframes, suiteComponents+=['heygen-com/hyperframes-core', 'heygen-com/hyperframes-cli', 'heygen-com/hyperframes-animation', 'heygen-com/embedded-captions']."
+          },
+          {
+            "timestamp": "2026-09-06T16:21:50Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 3★ to 4★"
+          },
+          {
+            "timestamp": "2026-09-06T16:48:08Z",
+            "action": "evidence_graded",
+            "contributor": "mbtiongson1",
+            "details": "Updated evidence #0 metadata from https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/hyperframes/SKILL.md; changed notes, sourceStartedAt"
+          },
+          {
+            "timestamp": "2026-09-06T17:24:15Z",
+            "action": "suite_ref_set",
+            "contributor": "mbtiongson1",
+            "details": "Updated via `gaia dev fuse`: suiteRef=heygen-com/hyperframes, suiteComponents+=['heygen-com/hyperframes-keyframes', 'heygen-com/hyperframes-creative', 'heygen-com/hyperframes-audio', 'heygen-com/hyperframes-registry', 'heygen-com/media-use', 'heygen-com/motion-graphics', 'heygen-com/music-to-video', 'heygen-com/pr-to-video', 'heygen-com/product-launch-video', 'heygen-com/remotion-to-hyperframes', 'heygen-com/slideshow', 'heygen-com/talking-head-recut', 'heygen-com/faceless-explainer', 'heygen-com/figma']."
+          },
+          {
+            "timestamp": "2026-09-06T17:25:44Z",
+            "action": "suite_ref_set",
+            "contributor": "mbtiongson1",
+            "details": "Set suiteRef to heygen-com/hyperframes"
+          },
+          {
+            "timestamp": "2026-09-06T17:44:42Z",
+            "action": "suite_ref_set",
+            "contributor": "mbtiongson1",
+            "details": "Updated via `gaia dev fuse`: suiteRef=heygen-com/hyperframes."
+          },
+          {
+            "timestamp": "2026-09-06T17:47:41Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 163.63, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-09-06T18:00:36Z",
+            "action": "installation_updated",
+            "contributor": "mbtiongson1",
+            "details": "Replaced ## Installation section from /data/data/com.termux/files/usr/tmp/hyperframes-install.j4kT8q/hyperframes.md"
+          },
+          {
+            "timestamp": "2026-09-11T13:31:17Z",
+            "action": "upstream_synced",
+            "contributor": "github-actions[bot]",
+            "previousValue": null,
+            "newValue": "v0.8.34",
+            "details": "first-run baseline"
+          },
+          {
+            "timestamp": "2026-09-22T19:48:03Z",
+            "action": "upstream_synced",
+            "contributor": "github-actions[bot]",
+            "previousValue": "v0.8.34",
+            "newValue": "v0.8.60",
+            "details": "synced from https://github.com/heygen-com/hyperframes/releases/tag/v0.8.60"
+          },
+          {
+            "timestamp": "2026-10-24T04:37:55Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 163.63 -> 166.92, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-10-27T21:38:52Z",
+            "action": "upstream_synced",
+            "contributor": "mbtiongson1",
+            "previousValue": "v0.8.60",
+            "newValue": "v0.8.209",
+            "details": "synced from https://github.com/heygen-com/hyperframes/releases/tag/v0.8.209"
+          },
+          {
+            "timestamp": "2026-10-30T13:02:39Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "nova-gaia",
+            "details": "TM 166.92 -> 171.92, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-02T22:17:09Z",
+            "action": "upstream_synced",
+            "contributor": "mbtiongson1",
+            "previousValue": "v0.8.209",
+            "newValue": "v0.8.225",
+            "details": "synced from https://github.com/heygen-com/hyperframes/releases/tag/v0.8.225"
+          },
+          {
+            "timestamp": "2026-12-02T03:22:47Z",
+            "action": "upstream_deprecated",
+            "contributor": "mbtiongson1",
+            "details": "Component heygen-com/remotion-to-hyperframes permanently removed (not frozen) from this suite: migrated to unranked support piece 'remotion-to-hyperframes'. Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
+          },
+          {
+            "timestamp": "2026-12-02T03:22:50Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Support piece 'remotion-to-hyperframes' attached (unranked; formerly named skill heygen-com/remotion-to-hyperframes, last rank 2★). Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
+          }
+        ],
+        "suiteComponents": [
+          "heygen-com/embedded-captions",
+          "heygen-com/faceless-explainer",
+          "heygen-com/figma",
+          "heygen-com/hyperframes-animation",
+          "heygen-com/hyperframes-audio",
+          "heygen-com/hyperframes-cli",
+          "heygen-com/hyperframes-core",
+          "heygen-com/hyperframes-creative",
+          "heygen-com/hyperframes-keyframes",
+          "heygen-com/hyperframes-registry",
+          "heygen-com/media-use",
+          "heygen-com/motion-graphics",
+          "heygen-com/music-to-video",
+          "heygen-com/pr-to-video",
+          "heygen-com/product-launch-video",
+          "heygen-com/slideshow",
+          "heygen-com/talking-head-recut"
+        ],
+        "trustMagnitude": 171.92,
+        "overallTrustGrade": "A",
+        "trustMagnitudeInputHash": "db32830b323d3998d9bdc26306e24d73b4a60d47ae7e8639b19ab1f9c039dadf",
+        "type": "fusion",
+        "installBody": "Initialize a HyperFrames project with the upstream CLI:\n\n```bash\nnpx hyperframes init\n```\n\nTo install or update the upstream HyperFrames entry skill:\n\n```bash\nnpx skills add heygen-com/hyperframes --skill hyperframes\n```\n\nThe entry skill is documented in the pinned upstream [SKILL.md](https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/hyperframes/SKILL.md).",
+        "role": "origin",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": true,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "suite",
+        "rank": 4,
+        "rankWord": "Extra",
+        "medallion": "◆",
+        "contractVersion": "gaia-public-v1",
+        "ultimateGateStatus": {
+          "passes": false,
+          "reason": "need ≥1 component(s) graded S+, have 0"
+        },
+        "fusionScore": 277.46,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 25,
+          "transitiveCount": 25,
+          "maxDepth": 1,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
+        "id": "fahniazz/cartoon-3d-short",
+        "name": "Cartoon 3D Short",
+        "contributor": "fahniazz",
+        "origin": false,
+        "genericSkillRef": "video-composition",
+        "status": "named",
+        "level": "3★",
+        "description": "Makes a 55-70 second vertical cartoon story short with 2D characters in a 3D world, rendered with three.js inside Remotion, in painted, PBR, diorama or voxel looks, following proven story formulas. Credits an MIT-licensed upstream skill by Mr omi and carries its own licence.",
+        "title": "Cartoon 3D Short",
+        "links": {
+          "github": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/cartoon-3d-short/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/fahniazz/claude-shorts-skills",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-21",
+            "type": "github-stars-own",
+            "notes": "987 stars verified 2026-12-21 via GitHub REST repos/{owner}/{repo} (Composio GitHub connector), re-measured by an independent auditor. Host repository created 2026-11-18; it holds four skills (captions, cartoon-3d-short, minecraft-shorts, minecraft-story), so this is shared host-repository evidence.",
+            "stars": 987,
+            "sourceStartedAt": "2026-11-18",
+            "grade": "A"
+          },
+          {
+            "source": "https://github.com/fahniazz/claude-shorts-skills",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-21",
+            "type": "repo-own",
+            "notes": "Full git history at pinned commit e744eb1d06f87517d308531440c524c904ce0b24: commits=58; contributors=8 human accounts per GitHub contributors API 2026-12-21 (no bots). Host repository evidence is shared across skills in the repo and is not component-specific validation.",
+            "commits": 58,
+            "contributors": 8,
+            "sourceStartedAt": "2026-11-18",
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-12-21",
+        "updatedAt": "2026-12-21",
+        "timeline": [
+          {
+            "timestamp": "2026-12-21T09:17:34Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill fahniazz/cartoon-3d-short"
+          },
+          {
+            "timestamp": "2026-12-21T09:17:47Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/fahniazz/claude-shorts-skills (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-21T09:18:01Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/fahniazz/claude-shorts-skills (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-21T09:19:14Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 2★ to 3★"
+          },
+          {
+            "timestamp": "2026-12-21T09:31:15Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 105.8, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "trustMagnitude": 105.8,
+        "overallTrustGrade": "A",
+        "trustMagnitudeInputHash": "fed87efe6e3ae6b87cfbf7407f83a33d6fd03975007fee5bebcf140a36c31765",
+        "type": "fusion",
+        "installBody": "Add installation instructions here.",
+        "role": "variant",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 3,
+        "rankWord": "Evolved",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 160.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 8,
+          "transitiveCount": 8,
+          "maxDepth": 1,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
+        "id": "fahniazz/minecraft-shorts",
+        "name": "Minecraft Shorts",
+        "contributor": "fahniazz",
+        "origin": false,
+        "genericSkillRef": "video-composition",
+        "status": "named",
+        "level": "3★",
+        "description": "Writes 30-60 second Minecraft short scripts (English and Indonesian narration, fact check, in-game test list, footage prep) from three proven formulas: rule-collision tests, a how-you-built-X evolution ladder and a how-to-stop-X defence cascade; optionally records the footage in-game itself.",
+        "title": "Minecraft Shorts",
+        "links": {
+          "github": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-shorts/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/fahniazz/claude-shorts-skills",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-21",
+            "type": "github-stars-own",
+            "notes": "987 stars verified 2026-12-21 via GitHub REST repos/{owner}/{repo} (Composio GitHub connector), re-measured by an independent auditor. Host repository created 2026-11-18; it holds four skills (captions, cartoon-3d-short, minecraft-shorts, minecraft-story), so this is shared host-repository evidence.",
+            "stars": 987,
+            "sourceStartedAt": "2026-11-18",
+            "grade": "A"
+          },
+          {
+            "source": "https://github.com/fahniazz/claude-shorts-skills",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-21",
+            "type": "repo-own",
+            "notes": "Full git history at pinned commit e744eb1d06f87517d308531440c524c904ce0b24: commits=58; contributors=8 human accounts per GitHub contributors API 2026-12-21 (no bots). Host repository evidence is shared across skills in the repo and is not component-specific validation.",
+            "commits": 58,
+            "contributors": 8,
+            "sourceStartedAt": "2026-11-18",
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-12-21",
+        "updatedAt": "2026-12-21",
+        "timeline": [
+          {
+            "timestamp": "2026-12-21T09:18:07Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill fahniazz/minecraft-shorts"
+          },
+          {
+            "timestamp": "2026-12-21T09:18:19Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/fahniazz/claude-shorts-skills (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-21T09:18:34Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/fahniazz/claude-shorts-skills (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-21T09:19:29Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 2★ to 3★"
+          },
+          {
+            "timestamp": "2026-12-21T09:31:17Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 105.8, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "trustMagnitude": 105.8,
+        "overallTrustGrade": "A",
+        "trustMagnitudeInputHash": "458a0601624fa9fd2e543df96d46b5db2b5f1dc3f27d96e7c3eb252c3229cfcb",
+        "type": "fusion",
+        "installBody": "Add installation instructions here.",
+        "role": "variant",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 3,
+        "rankWord": "Evolved",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 160.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 8,
+          "transitiveCount": 8,
+          "maxDepth": 1,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
+        "id": "fahniazz/minecraft-story",
+        "name": "Minecraft Story",
+        "contributor": "fahniazz",
+        "origin": false,
+        "genericSkillRef": "video-composition",
+        "status": "named",
+        "level": "3★",
+        "description": "Produces fictional vertical Minecraft story videos in the In this world / In this town format rendered entirely in Remotion and three.js without opening the game: a director session locks the script and voice-over, then drives cast, shot list, an illustrated storyboard gate, parallel section keying, a draft gate and a final 2K 60 fps render with stems, captions and a publish package.",
+        "title": "Minecraft Story",
+        "links": {
+          "github": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-story/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/fahniazz/claude-shorts-skills",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-21",
+            "type": "github-stars-own",
+            "notes": "987 stars verified 2026-12-21 via GitHub REST repos/{owner}/{repo} (Composio GitHub connector), re-measured by an independent auditor. Host repository created 2026-11-18; it holds four skills (captions, cartoon-3d-short, minecraft-shorts, minecraft-story), so this is shared host-repository evidence.",
+            "stars": 987,
+            "sourceStartedAt": "2026-11-18",
+            "grade": "A"
+          },
+          {
+            "source": "https://github.com/fahniazz/claude-shorts-skills",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-21",
+            "type": "repo-own",
+            "notes": "Full git history at pinned commit e744eb1d06f87517d308531440c524c904ce0b24: commits=58; contributors=8 human accounts per GitHub contributors API 2026-12-21 (no bots). Host repository evidence is shared across skills in the repo and is not component-specific validation.",
+            "commits": 58,
+            "contributors": 8,
+            "sourceStartedAt": "2026-11-18",
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-12-21",
+        "updatedAt": "2026-12-21",
+        "timeline": [
+          {
+            "timestamp": "2026-12-21T09:18:39Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill fahniazz/minecraft-story"
+          },
+          {
+            "timestamp": "2026-12-21T09:18:50Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/fahniazz/claude-shorts-skills (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-21T09:19:04Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/fahniazz/claude-shorts-skills (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-21T09:19:43Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 2★ to 3★"
+          },
+          {
+            "timestamp": "2026-12-21T09:31:18Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 105.8, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "trustMagnitude": 105.8,
+        "overallTrustGrade": "A",
+        "trustMagnitudeInputHash": "25f71e038cac21f6edf42bfcb390d06b482cda269c247ed59b8a408142aa1a09",
+        "type": "fusion",
+        "installBody": "Add installation instructions here.",
+        "role": "variant",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 3,
+        "rankWord": "Evolved",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 160.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 8,
+          "transitiveCount": 8,
+          "maxDepth": 1,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
+        "id": "heygen-com/faceless-explainer",
+        "name": "Faceless Explainer",
+        "contributor": "heygen-com",
+        "origin": false,
+        "genericSkillRef": "video-composition",
+        "status": "named",
+        "level": "3★",
+        "description": "Turn arbitrary text — an article, notes, a topic, a brief — into a faceless explainer video: there is no site or footage to capture, so the visuals are invented per scene (typography, abstract graphics, diagrams, data-viz). Use for topic explainers, concept breakdowns, how-tos, listicles. Not a video built from a website (/product-launch-video — promo or tour). Unclear → /hyperframes.",
+        "title": "The Explainer",
+        "installable": false,
+        "links": {
+          "github": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/faceless-explainer/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/faceless-explainer/SKILL.md",
+            "updatedAt": "2026-10-01",
+            "evaluator": "mbtiongson1",
+            "date": "2026-09-07",
+            "type": "github-stars-own",
+            "notes": "Host repository stars for heygen-com/hyperframes",
+            "stars": 55019,
+            "skillCountInRepo": 20,
+            "sourceStartedAt": "2025-06-16",
+            "grade": "A"
+          },
+          {
+            "source": "https://github.com/heygen-com/hyperframes",
+            "evaluator": "mbtiongson1",
+            "date": "2026-09-07",
+            "type": "repo-own",
+            "notes": "Host repository metrics for heygen-com/hyperframes",
+            "commits": 4199,
+            "contributors": 57,
+            "skillCountInRepo": 20,
+            "sourceStartedAt": "2025-06-16",
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-09-07",
+        "updatedAt": "2026-09-07",
+        "timeline": [
+          {
+            "timestamp": "2026-09-06T17:23:11Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill heygen-com/faceless-explainer"
+          },
+          {
+            "timestamp": "2026-09-06T17:23:12Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Updated GitHub link to https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/faceless-explainer/SKILL.md"
+          },
+          {
+            "timestamp": "2026-09-06T17:23:51Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/faceless-explainer/SKILL.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-09-06T17:23:52Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/heygen-com/hyperframes (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-09-06T17:25:30Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Origin status set to true."
+          },
+          {
+            "timestamp": "2026-09-06T17:25:30Z",
+            "action": "suite_ref_set",
+            "contributor": "mbtiongson1",
+            "details": "Set suiteRef to heygen-com/hyperframes"
+          },
+          {
+            "timestamp": "2026-09-06T17:28:18Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 2★ to 3★"
+          },
+          {
+            "timestamp": "2026-09-06T17:43:13Z",
+            "action": "demote",
+            "contributor": "mbtiongson1",
+            "details": "Origin status set to false."
+          },
+          {
+            "timestamp": "2026-09-06T17:46:28Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 50.0, grade (none) -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-09-06T18:00:20Z",
+            "action": "installation_updated",
+            "contributor": "mbtiongson1",
+            "details": "Replaced ## Installation section from /data/data/com.termux/files/usr/tmp/hyperframes-install.j4kT8q/faceless-explainer.md"
+          },
+          {
+            "timestamp": "2026-10-29T16:33:18Z",
+            "action": "upstream_deprecated",
+            "contributor": "mbtiongson1",
+            "previousValue": null,
+            "newValue": null,
+            "details": "founder ruling 2026-10-30 FD-8 (Freeze): removed from heygen-com/hyperframes skills/ at upstream v0.8.209; links.github kept, installable false"
+          }
+        ],
+        "suiteRef": "heygen-com/hyperframes",
+        "trustMagnitude": 50.0,
+        "overallTrustGrade": "B",
+        "trustMagnitudeInputHash": "87adfb1c249e8058c6b8c873a939e2c1027a4be6166ea899d538d369918e99da",
+        "type": "fusion",
+        "installBody": "Install or update this workflow with the HyperFrames CLI:\n\n```bash\nnpx hyperframes skills update faceless-explainer\n```\n\nThe workflow is documented in the pinned upstream [SKILL.md](https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/faceless-explainer/SKILL.md).",
+        "role": "variant",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": true,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 3,
+        "rankWord": "Evolved",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 160.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 8,
+          "transitiveCount": 8,
+          "maxDepth": 1,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
+        "id": "heygen-com/music-to-video",
+        "name": "Music To Video",
+        "contributor": "heygen-com",
+        "origin": false,
+        "genericSkillRef": "video-composition",
+        "status": "named",
+        "level": "3★",
+        "description": "Turn a music track (an audio file, a video to pull audio from, or a track generated from a mood brief) into a beat-synced video — lyric video, slideshow, or kinetic promo. The music drives all pacing; any user-supplied images/videos are cut onto the same beat grid, and a complete video needs zero assets. Narrated pieces → the input-matched workflow (see /hyperframes). Unclear → /hyperframes.",
+        "title": "The Beat Director",
+        "installable": false,
+        "links": {
+          "github": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/music-to-video/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/music-to-video/SKILL.md",
+            "updatedAt": "2026-10-01",
+            "evaluator": "mbtiongson1",
+            "date": "2026-09-07",
+            "type": "github-stars-own",
+            "notes": "Host repository stars for heygen-com/hyperframes",
+            "stars": 55019,
+            "skillCountInRepo": 20,
+            "sourceStartedAt": "2025-06-16",
+            "grade": "A"
+          },
+          {
+            "source": "https://github.com/heygen-com/hyperframes",
+            "evaluator": "mbtiongson1",
+            "date": "2026-09-07",
+            "type": "repo-own",
+            "notes": "Host repository metrics for heygen-com/hyperframes",
+            "commits": 4199,
+            "contributors": 57,
+            "skillCountInRepo": 20,
+            "sourceStartedAt": "2025-06-16",
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-09-07",
+        "updatedAt": "2026-09-07",
+        "timeline": [
+          {
+            "timestamp": "2026-09-06T17:23:04Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill heygen-com/music-to-video"
+          },
+          {
+            "timestamp": "2026-09-06T17:23:05Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Updated GitHub link to https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/music-to-video/SKILL.md"
+          },
+          {
+            "timestamp": "2026-09-06T17:23:40Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/music-to-video/SKILL.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-09-06T17:23:41Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/heygen-com/hyperframes (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-09-06T17:25:00Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Origin status set to true."
+          },
+          {
+            "timestamp": "2026-09-06T17:25:00Z",
+            "action": "suite_ref_set",
+            "contributor": "mbtiongson1",
+            "details": "Set suiteRef to heygen-com/hyperframes"
+          },
+          {
+            "timestamp": "2026-09-06T17:28:13Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 2★ to 3★"
+          },
+          {
+            "timestamp": "2026-09-06T17:43:26Z",
+            "action": "demote",
+            "contributor": "mbtiongson1",
+            "details": "Origin status set to false."
+          },
+          {
+            "timestamp": "2026-09-06T17:47:14Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 50.0, grade (none) -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-09-06T18:00:30Z",
+            "action": "installation_updated",
+            "contributor": "mbtiongson1",
+            "details": "Replaced ## Installation section from /data/data/com.termux/files/usr/tmp/hyperframes-install.j4kT8q/music-to-video.md"
+          },
+          {
+            "timestamp": "2026-10-29T16:33:23Z",
+            "action": "upstream_deprecated",
+            "contributor": "mbtiongson1",
+            "previousValue": null,
+            "newValue": null,
+            "details": "founder ruling 2026-10-30 FD-8 (Freeze): removed from heygen-com/hyperframes skills/ at upstream v0.8.209; links.github kept, installable false"
+          }
+        ],
+        "suiteRef": "heygen-com/hyperframes",
+        "trustMagnitude": 50.0,
+        "overallTrustGrade": "B",
+        "trustMagnitudeInputHash": "5116ad71a3ccf5f1af53353e015029d692e3186ea5512ee30fb7e0f4d8c9226e",
+        "type": "fusion",
+        "installBody": "Install or update this workflow with the HyperFrames CLI:\n\n```bash\nnpx hyperframes skills update music-to-video\n```\n\nThe workflow is documented in the pinned upstream [SKILL.md](https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/music-to-video/SKILL.md).",
+        "role": "variant",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": true,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 3,
+        "rankWord": "Evolved",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 160.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 8,
+          "transitiveCount": 8,
+          "maxDepth": 1,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
+        "id": "heygen-com/pr-to-video",
+        "name": "Pr To Video",
+        "contributor": "heygen-com",
+        "origin": false,
+        "genericSkillRef": "video-composition",
+        "status": "named",
+        "level": "3★",
+        "description": "Turn a GitHub pull request (a PR URL, owner/repo#N, or 'this PR' in a checked-out repo) into a code-change explainer video — changelog, feature reveal, fix, or refactor walkthrough built from the diff, commits, and files: the input is a code change, not a website. Not a product promo (/product-launch-video) or a no-PR topic explainer (/faceless-explainer). Unclear → /hyperframes.",
+        "title": "The Change Narrator",
+        "installable": false,
+        "links": {
+          "github": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/pr-to-video/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/pr-to-video/SKILL.md",
+            "updatedAt": "2026-10-01",
+            "evaluator": "mbtiongson1",
+            "date": "2026-09-07",
+            "type": "github-stars-own",
+            "notes": "Host repository stars for heygen-com/hyperframes",
+            "stars": 55019,
+            "skillCountInRepo": 20,
+            "sourceStartedAt": "2025-06-16",
+            "grade": "A"
+          },
+          {
+            "source": "https://github.com/heygen-com/hyperframes",
+            "evaluator": "mbtiongson1",
+            "date": "2026-09-07",
+            "type": "repo-own",
+            "notes": "Host repository metrics for heygen-com/hyperframes",
+            "commits": 4199,
+            "contributors": 57,
+            "skillCountInRepo": 20,
+            "sourceStartedAt": "2025-06-16",
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-09-07",
+        "updatedAt": "2026-09-07",
+        "timeline": [
+          {
+            "timestamp": "2026-09-06T17:23:06Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill heygen-com/pr-to-video"
+          },
+          {
+            "timestamp": "2026-09-06T17:23:06Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Updated GitHub link to https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/pr-to-video/SKILL.md"
+          },
+          {
+            "timestamp": "2026-09-06T17:23:42Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/pr-to-video/SKILL.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-09-06T17:23:43Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/heygen-com/hyperframes (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-09-06T17:25:04Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Origin status set to true."
+          },
+          {
+            "timestamp": "2026-09-06T17:25:04Z",
+            "action": "suite_ref_set",
+            "contributor": "mbtiongson1",
+            "details": "Set suiteRef to heygen-com/hyperframes"
+          },
+          {
+            "timestamp": "2026-09-06T17:28:14Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 2★ to 3★"
+          },
+          {
+            "timestamp": "2026-09-06T17:43:26Z",
+            "action": "demote",
+            "contributor": "mbtiongson1",
+            "details": "Origin status set to false."
+          },
+          {
+            "timestamp": "2026-09-06T17:47:18Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 50.0, grade (none) -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-09-06T18:00:31Z",
+            "action": "installation_updated",
+            "contributor": "mbtiongson1",
+            "details": "Replaced ## Installation section from /data/data/com.termux/files/usr/tmp/hyperframes-install.j4kT8q/pr-to-video.md"
+          },
+          {
+            "timestamp": "2026-10-29T16:33:24Z",
+            "action": "upstream_deprecated",
+            "contributor": "mbtiongson1",
+            "previousValue": null,
+            "newValue": null,
+            "details": "founder ruling 2026-10-30 FD-8 (Freeze): removed from heygen-com/hyperframes skills/ at upstream v0.8.209; links.github kept, installable false"
+          }
+        ],
+        "suiteRef": "heygen-com/hyperframes",
+        "trustMagnitude": 50.0,
+        "overallTrustGrade": "B",
+        "trustMagnitudeInputHash": "9b10dcfb1007f4f0a42af3f38eba661a55a59fc08ed0ef97660d359561362328",
+        "type": "fusion",
+        "installBody": "Install or update this workflow with the HyperFrames CLI:\n\n```bash\nnpx hyperframes skills update pr-to-video\n```\n\nThe workflow is documented in the pinned upstream [SKILL.md](https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/pr-to-video/SKILL.md).",
+        "role": "variant",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": true,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 3,
+        "rankWord": "Evolved",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 160.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 8,
+          "transitiveCount": 8,
+          "maxDepth": 1,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
+        "id": "heygen-com/product-launch-video",
+        "name": "Product Launch Video",
+        "contributor": "heygen-com",
+        "origin": false,
+        "genericSkillRef": "video-composition",
+        "status": "named",
+        "level": "3★",
+        "description": "Turn a product or marketing URL, pasted script, or brief into a product launch / promo video — SaaS promos, feature reveals, product demos, app and company launches. Use when the user wants to market, launch, promote, or reveal a product; the default for any commercial URL. Site tours / showcases of a website route here too — the brief carries the show-it-as-is intent. Unclear → /hyperframes.",
+        "title": "The Launch Director",
+        "installable": false,
+        "links": {
+          "github": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/product-launch-video/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/product-launch-video/SKILL.md",
+            "updatedAt": "2026-10-01",
+            "evaluator": "mbtiongson1",
+            "date": "2026-09-07",
+            "type": "github-stars-own",
+            "notes": "Host repository stars for heygen-com/hyperframes",
+            "stars": 55019,
+            "skillCountInRepo": 20,
+            "sourceStartedAt": "2025-06-16",
+            "grade": "A"
+          },
+          {
+            "source": "https://github.com/heygen-com/hyperframes",
+            "evaluator": "mbtiongson1",
+            "date": "2026-09-07",
+            "type": "repo-own",
+            "notes": "Host repository metrics for heygen-com/hyperframes",
+            "commits": 4199,
+            "contributors": 57,
+            "skillCountInRepo": 20,
+            "sourceStartedAt": "2025-06-16",
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-09-07",
+        "updatedAt": "2026-09-07",
+        "timeline": [
+          {
+            "timestamp": "2026-09-06T17:23:07Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill heygen-com/product-launch-video"
+          },
+          {
+            "timestamp": "2026-09-06T17:23:08Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Updated GitHub link to https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/product-launch-video/SKILL.md"
+          },
+          {
+            "timestamp": "2026-09-06T17:23:44Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/product-launch-video/SKILL.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-09-06T17:23:45Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/heygen-com/hyperframes (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-09-06T17:25:09Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Origin status set to true."
+          },
+          {
+            "timestamp": "2026-09-06T17:25:09Z",
+            "action": "suite_ref_set",
+            "contributor": "mbtiongson1",
+            "details": "Set suiteRef to heygen-com/hyperframes"
+          },
+          {
+            "timestamp": "2026-09-06T17:28:15Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 2★ to 3★"
+          },
+          {
+            "timestamp": "2026-09-06T17:43:27Z",
+            "action": "demote",
+            "contributor": "mbtiongson1",
+            "details": "Origin status set to false."
+          },
+          {
+            "timestamp": "2026-09-06T17:47:23Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 50.0, grade (none) -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-09-06T18:00:32Z",
+            "action": "installation_updated",
+            "contributor": "mbtiongson1",
+            "details": "Replaced ## Installation section from /data/data/com.termux/files/usr/tmp/hyperframes-install.j4kT8q/product-launch-video.md"
+          },
+          {
+            "timestamp": "2026-10-29T16:33:25Z",
+            "action": "upstream_deprecated",
+            "contributor": "mbtiongson1",
+            "previousValue": null,
+            "newValue": null,
+            "details": "founder ruling 2026-10-30 FD-8 (Freeze): removed from heygen-com/hyperframes skills/ at upstream v0.8.209; links.github kept, installable false"
+          }
+        ],
+        "suiteRef": "heygen-com/hyperframes",
+        "trustMagnitude": 50.0,
+        "overallTrustGrade": "B",
+        "trustMagnitudeInputHash": "24908bdf10da061372653b0884648c50e5bff1eb9b35554a85173ff889e0d60d",
+        "type": "fusion",
+        "installBody": "Install or update this workflow with the HyperFrames CLI:\n\n```bash\nnpx hyperframes skills update product-launch-video\n```\n\nThe workflow is documented in the pinned upstream [SKILL.md](https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/product-launch-video/SKILL.md).",
+        "role": "variant",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": true,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 3,
+        "rankWord": "Evolved",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 160.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 8,
+          "transitiveCount": 8,
+          "maxDepth": 1,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
+        "id": "heygen-com/talking-head-recut",
+        "name": "Talking Head Recut",
+        "contributor": "heygen-com",
+        "origin": false,
+        "genericSkillRef": "video-composition",
+        "status": "named",
+        "level": "3★",
+        "description": "Package an existing talking-head / interview / podcast video with timed, designed GRAPHIC OVERLAY cards — kinetic titles, lower-thirds, data callouts, quotes, side panels, picture-in-picture — synced to the transcript, on a 16:9 / 9:16 / 4:5 canvas of your choice; the clip plays untouched underneath. Trigger on \"graphic overlays\", \"on-screen graphics\", \"package / dress up my video\". Not plain subtitles (/embedded-captions). Unclear → /hyperframes.",
+        "title": "The Overlay Producer",
+        "installable": false,
+        "links": {
+          "github": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/talking-head-recut/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/talking-head-recut/SKILL.md",
+            "updatedAt": "2026-10-01",
+            "evaluator": "mbtiongson1",
+            "date": "2026-09-07",
+            "type": "github-stars-own",
+            "notes": "Host repository stars for heygen-com/hyperframes",
+            "stars": 55019,
+            "skillCountInRepo": 20,
+            "sourceStartedAt": "2025-06-16",
+            "grade": "A"
+          },
+          {
+            "source": "https://github.com/heygen-com/hyperframes",
+            "evaluator": "mbtiongson1",
+            "date": "2026-09-07",
+            "type": "repo-own",
+            "notes": "Host repository metrics for heygen-com/hyperframes",
+            "commits": 4199,
+            "contributors": 57,
+            "skillCountInRepo": 20,
+            "sourceStartedAt": "2025-06-16",
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-09-07",
+        "updatedAt": "2026-09-07",
+        "timeline": [
+          {
+            "timestamp": "2026-09-06T17:23:10Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill heygen-com/talking-head-recut"
+          },
+          {
+            "timestamp": "2026-09-06T17:23:11Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Updated GitHub link to https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/talking-head-recut/SKILL.md"
+          },
+          {
+            "timestamp": "2026-09-06T17:23:49Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/talking-head-recut/SKILL.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-09-06T17:23:50Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/heygen-com/hyperframes (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-09-06T17:25:25Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Origin status set to true."
+          },
+          {
+            "timestamp": "2026-09-06T17:25:25Z",
+            "action": "suite_ref_set",
+            "contributor": "mbtiongson1",
+            "details": "Set suiteRef to heygen-com/hyperframes"
+          },
+          {
+            "timestamp": "2026-09-06T17:28:17Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 2★ to 3★"
+          },
+          {
+            "timestamp": "2026-09-06T17:43:30Z",
+            "action": "demote",
+            "contributor": "mbtiongson1",
+            "details": "Origin status set to false."
+          },
+          {
+            "timestamp": "2026-09-06T17:47:36Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 50.0, grade (none) -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-09-06T18:00:35Z",
+            "action": "installation_updated",
+            "contributor": "mbtiongson1",
+            "details": "Replaced ## Installation section from /data/data/com.termux/files/usr/tmp/hyperframes-install.j4kT8q/talking-head-recut.md"
+          },
+          {
+            "timestamp": "2026-10-29T16:33:26Z",
+            "action": "upstream_deprecated",
+            "contributor": "mbtiongson1",
+            "previousValue": null,
+            "newValue": null,
+            "details": "founder ruling 2026-10-30 FD-8 (Freeze): removed from heygen-com/hyperframes skills/ at upstream v0.8.209; links.github kept, installable false"
+          }
+        ],
+        "suiteRef": "heygen-com/hyperframes",
+        "trustMagnitude": 50.0,
+        "overallTrustGrade": "B",
+        "trustMagnitudeInputHash": "c9cb9c9b16b1d3b6ebb3b046622fdb3f13557d2097e1930b58b2426cbee13ee9",
+        "type": "fusion",
+        "installBody": "Install or update this workflow with the HyperFrames CLI:\n\n```bash\nnpx hyperframes skills update talking-head-recut\n```\n\nThe workflow is documented in the pinned upstream [SKILL.md](https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/talking-head-recut/SKILL.md).",
+        "role": "variant",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": true,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 3,
+        "rankWord": "Evolved",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 160.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 8,
+          "transitiveCount": 8,
+          "maxDepth": 1,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
+        "id": "heygen-com/general-video",
+        "name": "general-video",
+        "contributor": "heygen-com",
+        "origin": false,
+        "genericSkillRef": "video-composition",
+        "status": "named",
+        "level": "2★",
+        "description": "Author or edit a custom HyperFrames composition when no specialized workflow fits, or when BRIEF.md sets flow: companion. Use for longer or multi-scene pieces, brand and sizzle reels, montages, static loops, static title cards, footage remixes, and freeform builds. Use motion-graphics instead for a short unnarrated motion-first unit, including an animated title. Route fresh creation through hyperframes before using this skill.",
+        "title": "general-video",
+        "installable": false,
+        "links": {
+          "github": "https://github.com/heygen-com/hyperframes/blob/v0.8.60/skills/general-video/SKILL.md"
+        },
+        "createdAt": "2026-09-23",
+        "updatedAt": "2026-09-23",
+        "timeline": [
+          {
+            "timestamp": "2026-09-23T06:08:04Z",
+            "action": "add",
+            "contributor": "unknown",
+            "details": "Added named skill heygen-com/general-video"
+          },
+          {
+            "timestamp": "2026-10-30T13:03:32Z",
+            "action": "upstream_deprecated",
+            "contributor": "mbtiongson1",
+            "previousValue": null,
+            "newValue": null,
+            "details": "founder ruling 2026-10-30 (r2-general-video, Freeze): general-video is absent from heygen-com/hyperframes skills/ at upstream v0.8.209 and main (HTTP 404), same as FD-8; links.github kept, installable false"
+          }
+        ],
+        "trustMagnitude": 0.0,
+        "overallTrustGrade": "ungraded",
+        "trustMagnitudeInputHash": "9df0e8fa801f5053e1dc22c9a63795e062fb06ab5f0a34fa26067bd8657be677",
+        "type": "fusion",
+        "installBody": "Add installation instructions here.",
+        "role": "variant",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 2,
+        "rankWord": "Named",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 160.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 8,
+          "transitiveCount": 8,
+          "maxDepth": 1,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
+        "id": "remotion-dev/remotion-best-practices",
+        "name": "Remotion Best Practices",
+        "contributor": "remotion-dev",
+        "origin": false,
+        "genericSkillRef": "video-composition",
+        "status": "named",
+        "level": "1★",
+        "description": "remotion-dev named skill for remotion-best-practices",
+        "title": "Remotion Best Practices",
+        "createdAt": "2026-08-10",
+        "updatedAt": "2026-12-01",
+        "timeline": [
+          {
+            "timestamp": "2026-08-10T14:48:24Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill remotion-dev/remotion-best-practices"
+          },
+          {
+            "timestamp": "2026-08-10T14:48:57Z",
+            "action": "suite_ref_set",
+            "contributor": "mbtiongson1",
+            "details": "Set suiteRef=remotion-dev/remotion-best-practices, genericSkillRef=video-composition via `gaia dev fuse`."
+          },
+          {
+            "timestamp": "2026-08-11T08:38:18Z",
+            "action": "rank_up",
+            "contributor": "unknown",
+            "details": "Origin status set to true."
+          },
+          {
+            "timestamp": "2026-08-29T17:15:57Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 0.0, grade (none) -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-09-09T20:31:10Z",
+            "action": "demote",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 2★ to 1★"
+          },
+          {
+            "timestamp": "2026-12-01T09:10:24Z",
+            "action": "upstream_deprecated",
+            "contributor": "mbtiongson1",
+            "details": "Component remotion-dev/remotion-upgrade permanently removed (not frozen) from this suite: Founder ruling 2026-12-01 (#2527 support-skills Q-A, choice remove): support skill with nothing to support; removed entirely."
+          }
+        ],
+        "suiteComponents": [
+          "remotion-dev/remotion-captions",
+          "remotion-dev/remotion-create",
+          "remotion-dev/remotion-docs",
+          "remotion-dev/remotion-interactivity",
+          "remotion-dev/remotion-maps",
+          "remotion-dev/remotion-markup",
+          "remotion-dev/remotion-multimedia",
+          "remotion-dev/remotion-render",
+          "remotion-dev/remotion-saas",
+          "remotion-dev/remotion-studio"
+        ],
+        "trustMagnitude": 0.0,
+        "overallTrustGrade": "ungraded",
+        "trustMagnitudeInputHash": "3ab1301895028e3ccee4324051e0bf4343ede64a0e4232e05ff2aac3fd75dadd",
+        "type": "fusion",
+        "installBody": "Add installation instructions here.",
+        "role": "variant",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "suite",
+        "rank": 1,
+        "rankWord": "Awakened",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "ultimateGateStatus": {
+          "passes": false,
+          "reason": "only 0/3 components carry graded evidence"
+        },
+        "fusionScore": 272.11,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 18,
+          "transitiveCount": 23,
+          "maxDepth": 2,
+          "nestedSuiteCount": 0
+        }
+      }
+    ],
     "event-attendance-metrics": [
       {
         "id": "favorchurch/attendees",
@@ -38609,1118 +40031,6 @@
         }
       }
     ],
-    "video-composition": [
-      {
-        "id": "heygen-com/hyperframes",
-        "name": "HyperFrames",
-        "contributor": "heygen-com",
-        "origin": true,
-        "genericSkillRef": "video-composition",
-        "status": "named",
-        "level": "4★",
-        "description": "Suite orchestrator and router for HyperFrames: programmatic video composition framework compiling HTML, CSS, JavaScript, WebGL, WebGPU, and Canvas into production videos.",
-        "title": "HyperFrames",
-        "links": {
-          "github": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/hyperframes/SKILL.md"
-        },
-        "evidence": [
-          {
-            "source": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/hyperframes/SKILL.md",
-            "updatedAt": "2026-10-01",
-            "evaluator": "mbtiongson1",
-            "date": "2026-09-06",
-            "type": "github-stars-own",
-            "notes": "Host repository stars for heygen-com/hyperframes",
-            "stars": 55019,
-            "skillCountInRepo": 20,
-            "grade": "A",
-            "sourceStartedAt": "2025-06-16"
-          },
-          {
-            "source": "https://github.com/heygen-com/hyperframes",
-            "evaluator": "mbtiongson1",
-            "date": "2026-09-06",
-            "type": "repo-own",
-            "notes": "Live verified repository metrics for heygen-com/hyperframes",
-            "commits": 4199,
-            "contributors": 57,
-            "skillCountInRepo": 20,
-            "grade": "B"
-          },
-          {
-            "source": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/hyperframes/SKILL.md",
-            "evaluator": "mbtiongson1",
-            "date": "2026-09-06",
-            "type": "self-attestation",
-            "notes": "Upstream orchestrator and router entry point SKILL.md",
-            "grade": "C"
-          }
-        ],
-        "createdAt": "2026-09-06",
-        "updatedAt": "2026-12-02",
-        "timeline": [
-          {
-            "timestamp": "2026-09-06T15:29:17Z",
-            "action": "add",
-            "contributor": "mbtiongson1",
-            "details": "Added named skill heygen-com/hyperframes"
-          },
-          {
-            "timestamp": "2026-09-06T15:29:26Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/hyperframes/SKILL.md (type: github-stars-own)"
-          },
-          {
-            "timestamp": "2026-09-06T15:29:29Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/heygen-com/hyperframes (type: repo-own)"
-          },
-          {
-            "timestamp": "2026-09-06T15:29:31Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/hyperframes/SKILL.md (type: self-attestation)"
-          },
-          {
-            "timestamp": "2026-09-06T15:30:00Z",
-            "action": "rank_up",
-            "contributor": "mbtiongson1",
-            "details": "Calibrated level from 2★ to 3★"
-          },
-          {
-            "timestamp": "2026-09-06T16:21:13Z",
-            "action": "suite_ref_set",
-            "contributor": "mbtiongson1",
-            "details": "Updated via `gaia dev fuse`: suiteRef=heygen-com/hyperframes, suiteComponents+=['heygen-com/hyperframes-core', 'heygen-com/hyperframes-cli', 'heygen-com/hyperframes-animation', 'heygen-com/embedded-captions']."
-          },
-          {
-            "timestamp": "2026-09-06T16:21:50Z",
-            "action": "rank_up",
-            "contributor": "mbtiongson1",
-            "details": "Calibrated level from 3★ to 4★"
-          },
-          {
-            "timestamp": "2026-09-06T16:48:08Z",
-            "action": "evidence_graded",
-            "contributor": "mbtiongson1",
-            "details": "Updated evidence #0 metadata from https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/hyperframes/SKILL.md; changed notes, sourceStartedAt"
-          },
-          {
-            "timestamp": "2026-09-06T17:24:15Z",
-            "action": "suite_ref_set",
-            "contributor": "mbtiongson1",
-            "details": "Updated via `gaia dev fuse`: suiteRef=heygen-com/hyperframes, suiteComponents+=['heygen-com/hyperframes-keyframes', 'heygen-com/hyperframes-creative', 'heygen-com/hyperframes-audio', 'heygen-com/hyperframes-registry', 'heygen-com/media-use', 'heygen-com/motion-graphics', 'heygen-com/music-to-video', 'heygen-com/pr-to-video', 'heygen-com/product-launch-video', 'heygen-com/remotion-to-hyperframes', 'heygen-com/slideshow', 'heygen-com/talking-head-recut', 'heygen-com/faceless-explainer', 'heygen-com/figma']."
-          },
-          {
-            "timestamp": "2026-09-06T17:25:44Z",
-            "action": "suite_ref_set",
-            "contributor": "mbtiongson1",
-            "details": "Set suiteRef to heygen-com/hyperframes"
-          },
-          {
-            "timestamp": "2026-09-06T17:44:42Z",
-            "action": "suite_ref_set",
-            "contributor": "mbtiongson1",
-            "details": "Updated via `gaia dev fuse`: suiteRef=heygen-com/hyperframes."
-          },
-          {
-            "timestamp": "2026-09-06T17:47:41Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM (none) -> 163.63, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-09-06T18:00:36Z",
-            "action": "installation_updated",
-            "contributor": "mbtiongson1",
-            "details": "Replaced ## Installation section from /data/data/com.termux/files/usr/tmp/hyperframes-install.j4kT8q/hyperframes.md"
-          },
-          {
-            "timestamp": "2026-09-11T13:31:17Z",
-            "action": "upstream_synced",
-            "contributor": "github-actions[bot]",
-            "previousValue": null,
-            "newValue": "v0.8.34",
-            "details": "first-run baseline"
-          },
-          {
-            "timestamp": "2026-09-22T19:48:03Z",
-            "action": "upstream_synced",
-            "contributor": "github-actions[bot]",
-            "previousValue": "v0.8.34",
-            "newValue": "v0.8.60",
-            "details": "synced from https://github.com/heygen-com/hyperframes/releases/tag/v0.8.60"
-          },
-          {
-            "timestamp": "2026-10-24T04:37:55Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 163.63 -> 166.92, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-10-27T21:38:52Z",
-            "action": "upstream_synced",
-            "contributor": "mbtiongson1",
-            "previousValue": "v0.8.60",
-            "newValue": "v0.8.209",
-            "details": "synced from https://github.com/heygen-com/hyperframes/releases/tag/v0.8.209"
-          },
-          {
-            "timestamp": "2026-10-30T13:02:39Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "nova-gaia",
-            "details": "TM 166.92 -> 171.92, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-11-02T22:17:09Z",
-            "action": "upstream_synced",
-            "contributor": "mbtiongson1",
-            "previousValue": "v0.8.209",
-            "newValue": "v0.8.225",
-            "details": "synced from https://github.com/heygen-com/hyperframes/releases/tag/v0.8.225"
-          },
-          {
-            "timestamp": "2026-12-02T03:22:47Z",
-            "action": "upstream_deprecated",
-            "contributor": "mbtiongson1",
-            "details": "Component heygen-com/remotion-to-hyperframes permanently removed (not frozen) from this suite: migrated to unranked support piece 'remotion-to-hyperframes'. Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
-          },
-          {
-            "timestamp": "2026-12-02T03:22:50Z",
-            "action": "note",
-            "contributor": "mbtiongson1",
-            "details": "Support piece 'remotion-to-hyperframes' attached (unranked; formerly named skill heygen-com/remotion-to-hyperframes, last rank 2★). Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
-          }
-        ],
-        "suiteComponents": [
-          "heygen-com/embedded-captions",
-          "heygen-com/faceless-explainer",
-          "heygen-com/figma",
-          "heygen-com/hyperframes-animation",
-          "heygen-com/hyperframes-audio",
-          "heygen-com/hyperframes-cli",
-          "heygen-com/hyperframes-core",
-          "heygen-com/hyperframes-creative",
-          "heygen-com/hyperframes-keyframes",
-          "heygen-com/hyperframes-registry",
-          "heygen-com/media-use",
-          "heygen-com/motion-graphics",
-          "heygen-com/music-to-video",
-          "heygen-com/pr-to-video",
-          "heygen-com/product-launch-video",
-          "heygen-com/slideshow",
-          "heygen-com/talking-head-recut"
-        ],
-        "trustMagnitude": 171.92,
-        "overallTrustGrade": "A",
-        "trustMagnitudeInputHash": "db32830b323d3998d9bdc26306e24d73b4a60d47ae7e8639b19ab1f9c039dadf",
-        "type": "fusion",
-        "installBody": "Initialize a HyperFrames project with the upstream CLI:\n\n```bash\nnpx hyperframes init\n```\n\nTo install or update the upstream HyperFrames entry skill:\n\n```bash\nnpx skills add heygen-com/hyperframes --skill hyperframes\n```\n\nThe entry skill is documented in the pinned upstream [SKILL.md](https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/hyperframes/SKILL.md).",
-        "role": "origin",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": true,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "branch": "suite",
-        "rank": 4,
-        "rankWord": "Extra",
-        "medallion": "◆",
-        "contractVersion": "gaia-public-v1",
-        "ultimateGateStatus": {
-          "passes": false,
-          "reason": "need ≥1 component(s) graded S+, have 0"
-        },
-        "fusionScore": 277.46,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 25,
-          "transitiveCount": 25,
-          "maxDepth": 1,
-          "nestedSuiteCount": 0
-        }
-      },
-      {
-        "id": "heygen-com/faceless-explainer",
-        "name": "Faceless Explainer",
-        "contributor": "heygen-com",
-        "origin": false,
-        "genericSkillRef": "video-composition",
-        "status": "named",
-        "level": "3★",
-        "description": "Turn arbitrary text — an article, notes, a topic, a brief — into a faceless explainer video: there is no site or footage to capture, so the visuals are invented per scene (typography, abstract graphics, diagrams, data-viz). Use for topic explainers, concept breakdowns, how-tos, listicles. Not a video built from a website (/product-launch-video — promo or tour). Unclear → /hyperframes.",
-        "title": "The Explainer",
-        "installable": false,
-        "links": {
-          "github": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/faceless-explainer/SKILL.md"
-        },
-        "evidence": [
-          {
-            "source": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/faceless-explainer/SKILL.md",
-            "updatedAt": "2026-10-01",
-            "evaluator": "mbtiongson1",
-            "date": "2026-09-07",
-            "type": "github-stars-own",
-            "notes": "Host repository stars for heygen-com/hyperframes",
-            "stars": 55019,
-            "skillCountInRepo": 20,
-            "sourceStartedAt": "2025-06-16",
-            "grade": "A"
-          },
-          {
-            "source": "https://github.com/heygen-com/hyperframes",
-            "evaluator": "mbtiongson1",
-            "date": "2026-09-07",
-            "type": "repo-own",
-            "notes": "Host repository metrics for heygen-com/hyperframes",
-            "commits": 4199,
-            "contributors": 57,
-            "skillCountInRepo": 20,
-            "sourceStartedAt": "2025-06-16",
-            "grade": "B"
-          }
-        ],
-        "createdAt": "2026-09-07",
-        "updatedAt": "2026-09-07",
-        "timeline": [
-          {
-            "timestamp": "2026-09-06T17:23:11Z",
-            "action": "add",
-            "contributor": "mbtiongson1",
-            "details": "Added named skill heygen-com/faceless-explainer"
-          },
-          {
-            "timestamp": "2026-09-06T17:23:12Z",
-            "action": "note",
-            "contributor": "mbtiongson1",
-            "details": "Updated GitHub link to https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/faceless-explainer/SKILL.md"
-          },
-          {
-            "timestamp": "2026-09-06T17:23:51Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/faceless-explainer/SKILL.md (type: github-stars-own)"
-          },
-          {
-            "timestamp": "2026-09-06T17:23:52Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/heygen-com/hyperframes (type: repo-own)"
-          },
-          {
-            "timestamp": "2026-09-06T17:25:30Z",
-            "action": "rank_up",
-            "contributor": "mbtiongson1",
-            "details": "Origin status set to true."
-          },
-          {
-            "timestamp": "2026-09-06T17:25:30Z",
-            "action": "suite_ref_set",
-            "contributor": "mbtiongson1",
-            "details": "Set suiteRef to heygen-com/hyperframes"
-          },
-          {
-            "timestamp": "2026-09-06T17:28:18Z",
-            "action": "rank_up",
-            "contributor": "mbtiongson1",
-            "details": "Calibrated level from 2★ to 3★"
-          },
-          {
-            "timestamp": "2026-09-06T17:43:13Z",
-            "action": "demote",
-            "contributor": "mbtiongson1",
-            "details": "Origin status set to false."
-          },
-          {
-            "timestamp": "2026-09-06T17:46:28Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM (none) -> 50.0, grade (none) -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-09-06T18:00:20Z",
-            "action": "installation_updated",
-            "contributor": "mbtiongson1",
-            "details": "Replaced ## Installation section from /data/data/com.termux/files/usr/tmp/hyperframes-install.j4kT8q/faceless-explainer.md"
-          },
-          {
-            "timestamp": "2026-10-29T16:33:18Z",
-            "action": "upstream_deprecated",
-            "contributor": "mbtiongson1",
-            "previousValue": null,
-            "newValue": null,
-            "details": "founder ruling 2026-10-30 FD-8 (Freeze): removed from heygen-com/hyperframes skills/ at upstream v0.8.209; links.github kept, installable false"
-          }
-        ],
-        "suiteRef": "heygen-com/hyperframes",
-        "trustMagnitude": 50.0,
-        "overallTrustGrade": "B",
-        "trustMagnitudeInputHash": "87adfb1c249e8058c6b8c873a939e2c1027a4be6166ea899d538d369918e99da",
-        "type": "fusion",
-        "installBody": "Install or update this workflow with the HyperFrames CLI:\n\n```bash\nnpx hyperframes skills update faceless-explainer\n```\n\nThe workflow is documented in the pinned upstream [SKILL.md](https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/faceless-explainer/SKILL.md).",
-        "role": "variant",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": true,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "branch": "standard",
-        "rank": 3,
-        "rankWord": "Evolved",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 160.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 8,
-          "transitiveCount": 8,
-          "maxDepth": 1,
-          "nestedSuiteCount": 0
-        }
-      },
-      {
-        "id": "heygen-com/music-to-video",
-        "name": "Music To Video",
-        "contributor": "heygen-com",
-        "origin": false,
-        "genericSkillRef": "video-composition",
-        "status": "named",
-        "level": "3★",
-        "description": "Turn a music track (an audio file, a video to pull audio from, or a track generated from a mood brief) into a beat-synced video — lyric video, slideshow, or kinetic promo. The music drives all pacing; any user-supplied images/videos are cut onto the same beat grid, and a complete video needs zero assets. Narrated pieces → the input-matched workflow (see /hyperframes). Unclear → /hyperframes.",
-        "title": "The Beat Director",
-        "installable": false,
-        "links": {
-          "github": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/music-to-video/SKILL.md"
-        },
-        "evidence": [
-          {
-            "source": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/music-to-video/SKILL.md",
-            "updatedAt": "2026-10-01",
-            "evaluator": "mbtiongson1",
-            "date": "2026-09-07",
-            "type": "github-stars-own",
-            "notes": "Host repository stars for heygen-com/hyperframes",
-            "stars": 55019,
-            "skillCountInRepo": 20,
-            "sourceStartedAt": "2025-06-16",
-            "grade": "A"
-          },
-          {
-            "source": "https://github.com/heygen-com/hyperframes",
-            "evaluator": "mbtiongson1",
-            "date": "2026-09-07",
-            "type": "repo-own",
-            "notes": "Host repository metrics for heygen-com/hyperframes",
-            "commits": 4199,
-            "contributors": 57,
-            "skillCountInRepo": 20,
-            "sourceStartedAt": "2025-06-16",
-            "grade": "B"
-          }
-        ],
-        "createdAt": "2026-09-07",
-        "updatedAt": "2026-09-07",
-        "timeline": [
-          {
-            "timestamp": "2026-09-06T17:23:04Z",
-            "action": "add",
-            "contributor": "mbtiongson1",
-            "details": "Added named skill heygen-com/music-to-video"
-          },
-          {
-            "timestamp": "2026-09-06T17:23:05Z",
-            "action": "note",
-            "contributor": "mbtiongson1",
-            "details": "Updated GitHub link to https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/music-to-video/SKILL.md"
-          },
-          {
-            "timestamp": "2026-09-06T17:23:40Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/music-to-video/SKILL.md (type: github-stars-own)"
-          },
-          {
-            "timestamp": "2026-09-06T17:23:41Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/heygen-com/hyperframes (type: repo-own)"
-          },
-          {
-            "timestamp": "2026-09-06T17:25:00Z",
-            "action": "rank_up",
-            "contributor": "mbtiongson1",
-            "details": "Origin status set to true."
-          },
-          {
-            "timestamp": "2026-09-06T17:25:00Z",
-            "action": "suite_ref_set",
-            "contributor": "mbtiongson1",
-            "details": "Set suiteRef to heygen-com/hyperframes"
-          },
-          {
-            "timestamp": "2026-09-06T17:28:13Z",
-            "action": "rank_up",
-            "contributor": "mbtiongson1",
-            "details": "Calibrated level from 2★ to 3★"
-          },
-          {
-            "timestamp": "2026-09-06T17:43:26Z",
-            "action": "demote",
-            "contributor": "mbtiongson1",
-            "details": "Origin status set to false."
-          },
-          {
-            "timestamp": "2026-09-06T17:47:14Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM (none) -> 50.0, grade (none) -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-09-06T18:00:30Z",
-            "action": "installation_updated",
-            "contributor": "mbtiongson1",
-            "details": "Replaced ## Installation section from /data/data/com.termux/files/usr/tmp/hyperframes-install.j4kT8q/music-to-video.md"
-          },
-          {
-            "timestamp": "2026-10-29T16:33:23Z",
-            "action": "upstream_deprecated",
-            "contributor": "mbtiongson1",
-            "previousValue": null,
-            "newValue": null,
-            "details": "founder ruling 2026-10-30 FD-8 (Freeze): removed from heygen-com/hyperframes skills/ at upstream v0.8.209; links.github kept, installable false"
-          }
-        ],
-        "suiteRef": "heygen-com/hyperframes",
-        "trustMagnitude": 50.0,
-        "overallTrustGrade": "B",
-        "trustMagnitudeInputHash": "5116ad71a3ccf5f1af53353e015029d692e3186ea5512ee30fb7e0f4d8c9226e",
-        "type": "fusion",
-        "installBody": "Install or update this workflow with the HyperFrames CLI:\n\n```bash\nnpx hyperframes skills update music-to-video\n```\n\nThe workflow is documented in the pinned upstream [SKILL.md](https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/music-to-video/SKILL.md).",
-        "role": "variant",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": true,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "branch": "standard",
-        "rank": 3,
-        "rankWord": "Evolved",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 160.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 8,
-          "transitiveCount": 8,
-          "maxDepth": 1,
-          "nestedSuiteCount": 0
-        }
-      },
-      {
-        "id": "heygen-com/pr-to-video",
-        "name": "Pr To Video",
-        "contributor": "heygen-com",
-        "origin": false,
-        "genericSkillRef": "video-composition",
-        "status": "named",
-        "level": "3★",
-        "description": "Turn a GitHub pull request (a PR URL, owner/repo#N, or 'this PR' in a checked-out repo) into a code-change explainer video — changelog, feature reveal, fix, or refactor walkthrough built from the diff, commits, and files: the input is a code change, not a website. Not a product promo (/product-launch-video) or a no-PR topic explainer (/faceless-explainer). Unclear → /hyperframes.",
-        "title": "The Change Narrator",
-        "installable": false,
-        "links": {
-          "github": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/pr-to-video/SKILL.md"
-        },
-        "evidence": [
-          {
-            "source": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/pr-to-video/SKILL.md",
-            "updatedAt": "2026-10-01",
-            "evaluator": "mbtiongson1",
-            "date": "2026-09-07",
-            "type": "github-stars-own",
-            "notes": "Host repository stars for heygen-com/hyperframes",
-            "stars": 55019,
-            "skillCountInRepo": 20,
-            "sourceStartedAt": "2025-06-16",
-            "grade": "A"
-          },
-          {
-            "source": "https://github.com/heygen-com/hyperframes",
-            "evaluator": "mbtiongson1",
-            "date": "2026-09-07",
-            "type": "repo-own",
-            "notes": "Host repository metrics for heygen-com/hyperframes",
-            "commits": 4199,
-            "contributors": 57,
-            "skillCountInRepo": 20,
-            "sourceStartedAt": "2025-06-16",
-            "grade": "B"
-          }
-        ],
-        "createdAt": "2026-09-07",
-        "updatedAt": "2026-09-07",
-        "timeline": [
-          {
-            "timestamp": "2026-09-06T17:23:06Z",
-            "action": "add",
-            "contributor": "mbtiongson1",
-            "details": "Added named skill heygen-com/pr-to-video"
-          },
-          {
-            "timestamp": "2026-09-06T17:23:06Z",
-            "action": "note",
-            "contributor": "mbtiongson1",
-            "details": "Updated GitHub link to https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/pr-to-video/SKILL.md"
-          },
-          {
-            "timestamp": "2026-09-06T17:23:42Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/pr-to-video/SKILL.md (type: github-stars-own)"
-          },
-          {
-            "timestamp": "2026-09-06T17:23:43Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/heygen-com/hyperframes (type: repo-own)"
-          },
-          {
-            "timestamp": "2026-09-06T17:25:04Z",
-            "action": "rank_up",
-            "contributor": "mbtiongson1",
-            "details": "Origin status set to true."
-          },
-          {
-            "timestamp": "2026-09-06T17:25:04Z",
-            "action": "suite_ref_set",
-            "contributor": "mbtiongson1",
-            "details": "Set suiteRef to heygen-com/hyperframes"
-          },
-          {
-            "timestamp": "2026-09-06T17:28:14Z",
-            "action": "rank_up",
-            "contributor": "mbtiongson1",
-            "details": "Calibrated level from 2★ to 3★"
-          },
-          {
-            "timestamp": "2026-09-06T17:43:26Z",
-            "action": "demote",
-            "contributor": "mbtiongson1",
-            "details": "Origin status set to false."
-          },
-          {
-            "timestamp": "2026-09-06T17:47:18Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM (none) -> 50.0, grade (none) -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-09-06T18:00:31Z",
-            "action": "installation_updated",
-            "contributor": "mbtiongson1",
-            "details": "Replaced ## Installation section from /data/data/com.termux/files/usr/tmp/hyperframes-install.j4kT8q/pr-to-video.md"
-          },
-          {
-            "timestamp": "2026-10-29T16:33:24Z",
-            "action": "upstream_deprecated",
-            "contributor": "mbtiongson1",
-            "previousValue": null,
-            "newValue": null,
-            "details": "founder ruling 2026-10-30 FD-8 (Freeze): removed from heygen-com/hyperframes skills/ at upstream v0.8.209; links.github kept, installable false"
-          }
-        ],
-        "suiteRef": "heygen-com/hyperframes",
-        "trustMagnitude": 50.0,
-        "overallTrustGrade": "B",
-        "trustMagnitudeInputHash": "9b10dcfb1007f4f0a42af3f38eba661a55a59fc08ed0ef97660d359561362328",
-        "type": "fusion",
-        "installBody": "Install or update this workflow with the HyperFrames CLI:\n\n```bash\nnpx hyperframes skills update pr-to-video\n```\n\nThe workflow is documented in the pinned upstream [SKILL.md](https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/pr-to-video/SKILL.md).",
-        "role": "variant",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": true,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "branch": "standard",
-        "rank": 3,
-        "rankWord": "Evolved",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 160.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 8,
-          "transitiveCount": 8,
-          "maxDepth": 1,
-          "nestedSuiteCount": 0
-        }
-      },
-      {
-        "id": "heygen-com/product-launch-video",
-        "name": "Product Launch Video",
-        "contributor": "heygen-com",
-        "origin": false,
-        "genericSkillRef": "video-composition",
-        "status": "named",
-        "level": "3★",
-        "description": "Turn a product or marketing URL, pasted script, or brief into a product launch / promo video — SaaS promos, feature reveals, product demos, app and company launches. Use when the user wants to market, launch, promote, or reveal a product; the default for any commercial URL. Site tours / showcases of a website route here too — the brief carries the show-it-as-is intent. Unclear → /hyperframes.",
-        "title": "The Launch Director",
-        "installable": false,
-        "links": {
-          "github": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/product-launch-video/SKILL.md"
-        },
-        "evidence": [
-          {
-            "source": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/product-launch-video/SKILL.md",
-            "updatedAt": "2026-10-01",
-            "evaluator": "mbtiongson1",
-            "date": "2026-09-07",
-            "type": "github-stars-own",
-            "notes": "Host repository stars for heygen-com/hyperframes",
-            "stars": 55019,
-            "skillCountInRepo": 20,
-            "sourceStartedAt": "2025-06-16",
-            "grade": "A"
-          },
-          {
-            "source": "https://github.com/heygen-com/hyperframes",
-            "evaluator": "mbtiongson1",
-            "date": "2026-09-07",
-            "type": "repo-own",
-            "notes": "Host repository metrics for heygen-com/hyperframes",
-            "commits": 4199,
-            "contributors": 57,
-            "skillCountInRepo": 20,
-            "sourceStartedAt": "2025-06-16",
-            "grade": "B"
-          }
-        ],
-        "createdAt": "2026-09-07",
-        "updatedAt": "2026-09-07",
-        "timeline": [
-          {
-            "timestamp": "2026-09-06T17:23:07Z",
-            "action": "add",
-            "contributor": "mbtiongson1",
-            "details": "Added named skill heygen-com/product-launch-video"
-          },
-          {
-            "timestamp": "2026-09-06T17:23:08Z",
-            "action": "note",
-            "contributor": "mbtiongson1",
-            "details": "Updated GitHub link to https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/product-launch-video/SKILL.md"
-          },
-          {
-            "timestamp": "2026-09-06T17:23:44Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/product-launch-video/SKILL.md (type: github-stars-own)"
-          },
-          {
-            "timestamp": "2026-09-06T17:23:45Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/heygen-com/hyperframes (type: repo-own)"
-          },
-          {
-            "timestamp": "2026-09-06T17:25:09Z",
-            "action": "rank_up",
-            "contributor": "mbtiongson1",
-            "details": "Origin status set to true."
-          },
-          {
-            "timestamp": "2026-09-06T17:25:09Z",
-            "action": "suite_ref_set",
-            "contributor": "mbtiongson1",
-            "details": "Set suiteRef to heygen-com/hyperframes"
-          },
-          {
-            "timestamp": "2026-09-06T17:28:15Z",
-            "action": "rank_up",
-            "contributor": "mbtiongson1",
-            "details": "Calibrated level from 2★ to 3★"
-          },
-          {
-            "timestamp": "2026-09-06T17:43:27Z",
-            "action": "demote",
-            "contributor": "mbtiongson1",
-            "details": "Origin status set to false."
-          },
-          {
-            "timestamp": "2026-09-06T17:47:23Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM (none) -> 50.0, grade (none) -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-09-06T18:00:32Z",
-            "action": "installation_updated",
-            "contributor": "mbtiongson1",
-            "details": "Replaced ## Installation section from /data/data/com.termux/files/usr/tmp/hyperframes-install.j4kT8q/product-launch-video.md"
-          },
-          {
-            "timestamp": "2026-10-29T16:33:25Z",
-            "action": "upstream_deprecated",
-            "contributor": "mbtiongson1",
-            "previousValue": null,
-            "newValue": null,
-            "details": "founder ruling 2026-10-30 FD-8 (Freeze): removed from heygen-com/hyperframes skills/ at upstream v0.8.209; links.github kept, installable false"
-          }
-        ],
-        "suiteRef": "heygen-com/hyperframes",
-        "trustMagnitude": 50.0,
-        "overallTrustGrade": "B",
-        "trustMagnitudeInputHash": "24908bdf10da061372653b0884648c50e5bff1eb9b35554a85173ff889e0d60d",
-        "type": "fusion",
-        "installBody": "Install or update this workflow with the HyperFrames CLI:\n\n```bash\nnpx hyperframes skills update product-launch-video\n```\n\nThe workflow is documented in the pinned upstream [SKILL.md](https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/product-launch-video/SKILL.md).",
-        "role": "variant",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": true,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "branch": "standard",
-        "rank": 3,
-        "rankWord": "Evolved",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 160.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 8,
-          "transitiveCount": 8,
-          "maxDepth": 1,
-          "nestedSuiteCount": 0
-        }
-      },
-      {
-        "id": "heygen-com/talking-head-recut",
-        "name": "Talking Head Recut",
-        "contributor": "heygen-com",
-        "origin": false,
-        "genericSkillRef": "video-composition",
-        "status": "named",
-        "level": "3★",
-        "description": "Package an existing talking-head / interview / podcast video with timed, designed GRAPHIC OVERLAY cards — kinetic titles, lower-thirds, data callouts, quotes, side panels, picture-in-picture — synced to the transcript, on a 16:9 / 9:16 / 4:5 canvas of your choice; the clip plays untouched underneath. Trigger on \"graphic overlays\", \"on-screen graphics\", \"package / dress up my video\". Not plain subtitles (/embedded-captions). Unclear → /hyperframes.",
-        "title": "The Overlay Producer",
-        "installable": false,
-        "links": {
-          "github": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/talking-head-recut/SKILL.md"
-        },
-        "evidence": [
-          {
-            "source": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/talking-head-recut/SKILL.md",
-            "updatedAt": "2026-10-01",
-            "evaluator": "mbtiongson1",
-            "date": "2026-09-07",
-            "type": "github-stars-own",
-            "notes": "Host repository stars for heygen-com/hyperframes",
-            "stars": 55019,
-            "skillCountInRepo": 20,
-            "sourceStartedAt": "2025-06-16",
-            "grade": "A"
-          },
-          {
-            "source": "https://github.com/heygen-com/hyperframes",
-            "evaluator": "mbtiongson1",
-            "date": "2026-09-07",
-            "type": "repo-own",
-            "notes": "Host repository metrics for heygen-com/hyperframes",
-            "commits": 4199,
-            "contributors": 57,
-            "skillCountInRepo": 20,
-            "sourceStartedAt": "2025-06-16",
-            "grade": "B"
-          }
-        ],
-        "createdAt": "2026-09-07",
-        "updatedAt": "2026-09-07",
-        "timeline": [
-          {
-            "timestamp": "2026-09-06T17:23:10Z",
-            "action": "add",
-            "contributor": "mbtiongson1",
-            "details": "Added named skill heygen-com/talking-head-recut"
-          },
-          {
-            "timestamp": "2026-09-06T17:23:11Z",
-            "action": "note",
-            "contributor": "mbtiongson1",
-            "details": "Updated GitHub link to https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/talking-head-recut/SKILL.md"
-          },
-          {
-            "timestamp": "2026-09-06T17:23:49Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/talking-head-recut/SKILL.md (type: github-stars-own)"
-          },
-          {
-            "timestamp": "2026-09-06T17:23:50Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/heygen-com/hyperframes (type: repo-own)"
-          },
-          {
-            "timestamp": "2026-09-06T17:25:25Z",
-            "action": "rank_up",
-            "contributor": "mbtiongson1",
-            "details": "Origin status set to true."
-          },
-          {
-            "timestamp": "2026-09-06T17:25:25Z",
-            "action": "suite_ref_set",
-            "contributor": "mbtiongson1",
-            "details": "Set suiteRef to heygen-com/hyperframes"
-          },
-          {
-            "timestamp": "2026-09-06T17:28:17Z",
-            "action": "rank_up",
-            "contributor": "mbtiongson1",
-            "details": "Calibrated level from 2★ to 3★"
-          },
-          {
-            "timestamp": "2026-09-06T17:43:30Z",
-            "action": "demote",
-            "contributor": "mbtiongson1",
-            "details": "Origin status set to false."
-          },
-          {
-            "timestamp": "2026-09-06T17:47:36Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM (none) -> 50.0, grade (none) -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-09-06T18:00:35Z",
-            "action": "installation_updated",
-            "contributor": "mbtiongson1",
-            "details": "Replaced ## Installation section from /data/data/com.termux/files/usr/tmp/hyperframes-install.j4kT8q/talking-head-recut.md"
-          },
-          {
-            "timestamp": "2026-10-29T16:33:26Z",
-            "action": "upstream_deprecated",
-            "contributor": "mbtiongson1",
-            "previousValue": null,
-            "newValue": null,
-            "details": "founder ruling 2026-10-30 FD-8 (Freeze): removed from heygen-com/hyperframes skills/ at upstream v0.8.209; links.github kept, installable false"
-          }
-        ],
-        "suiteRef": "heygen-com/hyperframes",
-        "trustMagnitude": 50.0,
-        "overallTrustGrade": "B",
-        "trustMagnitudeInputHash": "c9cb9c9b16b1d3b6ebb3b046622fdb3f13557d2097e1930b58b2426cbee13ee9",
-        "type": "fusion",
-        "installBody": "Install or update this workflow with the HyperFrames CLI:\n\n```bash\nnpx hyperframes skills update talking-head-recut\n```\n\nThe workflow is documented in the pinned upstream [SKILL.md](https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/talking-head-recut/SKILL.md).",
-        "role": "variant",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": true,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "branch": "standard",
-        "rank": 3,
-        "rankWord": "Evolved",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 160.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 8,
-          "transitiveCount": 8,
-          "maxDepth": 1,
-          "nestedSuiteCount": 0
-        }
-      },
-      {
-        "id": "heygen-com/general-video",
-        "name": "general-video",
-        "contributor": "heygen-com",
-        "origin": false,
-        "genericSkillRef": "video-composition",
-        "status": "named",
-        "level": "2★",
-        "description": "Author or edit a custom HyperFrames composition when no specialized workflow fits, or when BRIEF.md sets flow: companion. Use for longer or multi-scene pieces, brand and sizzle reels, montages, static loops, static title cards, footage remixes, and freeform builds. Use motion-graphics instead for a short unnarrated motion-first unit, including an animated title. Route fresh creation through hyperframes before using this skill.",
-        "title": "general-video",
-        "installable": false,
-        "links": {
-          "github": "https://github.com/heygen-com/hyperframes/blob/v0.8.60/skills/general-video/SKILL.md"
-        },
-        "createdAt": "2026-09-23",
-        "updatedAt": "2026-09-23",
-        "timeline": [
-          {
-            "timestamp": "2026-09-23T06:08:04Z",
-            "action": "add",
-            "contributor": "unknown",
-            "details": "Added named skill heygen-com/general-video"
-          },
-          {
-            "timestamp": "2026-10-30T13:03:32Z",
-            "action": "upstream_deprecated",
-            "contributor": "mbtiongson1",
-            "previousValue": null,
-            "newValue": null,
-            "details": "founder ruling 2026-10-30 (r2-general-video, Freeze): general-video is absent from heygen-com/hyperframes skills/ at upstream v0.8.209 and main (HTTP 404), same as FD-8; links.github kept, installable false"
-          }
-        ],
-        "trustMagnitude": 0.0,
-        "overallTrustGrade": "ungraded",
-        "trustMagnitudeInputHash": "9df0e8fa801f5053e1dc22c9a63795e062fb06ab5f0a34fa26067bd8657be677",
-        "type": "fusion",
-        "installBody": "Add installation instructions here.",
-        "role": "variant",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "branch": "standard",
-        "rank": 2,
-        "rankWord": "Named",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 160.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 8,
-          "transitiveCount": 8,
-          "maxDepth": 1,
-          "nestedSuiteCount": 0
-        }
-      },
-      {
-        "id": "remotion-dev/remotion-best-practices",
-        "name": "Remotion Best Practices",
-        "contributor": "remotion-dev",
-        "origin": false,
-        "genericSkillRef": "video-composition",
-        "status": "named",
-        "level": "1★",
-        "description": "remotion-dev named skill for remotion-best-practices",
-        "title": "Remotion Best Practices",
-        "createdAt": "2026-08-10",
-        "updatedAt": "2026-12-01",
-        "timeline": [
-          {
-            "timestamp": "2026-08-10T14:48:24Z",
-            "action": "add",
-            "contributor": "mbtiongson1",
-            "details": "Added named skill remotion-dev/remotion-best-practices"
-          },
-          {
-            "timestamp": "2026-08-10T14:48:57Z",
-            "action": "suite_ref_set",
-            "contributor": "mbtiongson1",
-            "details": "Set suiteRef=remotion-dev/remotion-best-practices, genericSkillRef=video-composition via `gaia dev fuse`."
-          },
-          {
-            "timestamp": "2026-08-11T08:38:18Z",
-            "action": "rank_up",
-            "contributor": "unknown",
-            "details": "Origin status set to true."
-          },
-          {
-            "timestamp": "2026-08-29T17:15:57Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM (none) -> 0.0, grade (none) -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-09-09T20:31:10Z",
-            "action": "demote",
-            "contributor": "mbtiongson1",
-            "details": "Calibrated level from 2★ to 1★"
-          },
-          {
-            "timestamp": "2026-12-01T09:10:24Z",
-            "action": "upstream_deprecated",
-            "contributor": "mbtiongson1",
-            "details": "Component remotion-dev/remotion-upgrade permanently removed (not frozen) from this suite: Founder ruling 2026-12-01 (#2527 support-skills Q-A, choice remove): support skill with nothing to support; removed entirely."
-          }
-        ],
-        "suiteComponents": [
-          "remotion-dev/remotion-captions",
-          "remotion-dev/remotion-create",
-          "remotion-dev/remotion-docs",
-          "remotion-dev/remotion-interactivity",
-          "remotion-dev/remotion-maps",
-          "remotion-dev/remotion-markup",
-          "remotion-dev/remotion-multimedia",
-          "remotion-dev/remotion-render",
-          "remotion-dev/remotion-saas",
-          "remotion-dev/remotion-studio"
-        ],
-        "trustMagnitude": 0.0,
-        "overallTrustGrade": "ungraded",
-        "trustMagnitudeInputHash": "3ab1301895028e3ccee4324051e0bf4343ede64a0e4232e05ff2aac3fd75dadd",
-        "type": "fusion",
-        "installBody": "Add installation instructions here.",
-        "role": "variant",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "branch": "suite",
-        "rank": 1,
-        "rankWord": "Awakened",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "ultimateGateStatus": {
-          "passes": false,
-          "reason": "only 0/3 components carry graded evidence"
-        },
-        "fusionScore": 272.11,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 18,
-          "transitiveCount": 23,
-          "maxDepth": 2,
-          "nestedSuiteCount": 0
-        }
-      }
-    ],
     "design-source-import": [
       {
         "id": "heygen-com/figma",
@@ -49204,6 +49514,107 @@
         }
       }
     ],
+    "verified-adaptive-explanation": [
+      {
+        "id": "mizchi/explainer",
+        "name": "Explainer",
+        "contributor": "mizchi",
+        "origin": true,
+        "genericSkillRef": "verified-adaptive-explanation",
+        "status": "named",
+        "level": "3★",
+        "description": "Explains a concept, pull request or design to one specific reader as a short briefing that covers only what that reader does not already know. Builds the reader's persona from questions and public information, re-runs every quoted code output, checks Mermaid/D2 figures against a fact sheet and gates the HTML through tooling before delivery.",
+        "title": "Explainer",
+        "links": {
+          "github": "https://github.com/mizchi/explainer/blob/main/skills/explainer/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/mizchi/explainer",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-21",
+            "type": "github-stars-own",
+            "notes": "477 stars verified 2026-12-21 via GitHub REST repos/{owner}/{repo} (Composio GitHub connector), re-measured by an independent auditor. Host repository created 2026-09-24; it bundles five explainer-family skills, so this is host-repository evidence, not skill-specific validation.",
+            "stars": 477,
+            "sourceStartedAt": "2026-09-24",
+            "grade": "B"
+          },
+          {
+            "source": "https://github.com/mizchi/explainer",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-21",
+            "type": "repo-own",
+            "notes": "Full git history at pinned commit 5ae3ddaca6552dd18361067aacc56e7edcf68867: commits=100; contributors=2 human identities (mizchi, takeaship). The 'claude' account (63 commits) is Claude Code co-author attribution and is excluded. Host repository evidence, not component-specific.",
+            "commits": 100,
+            "contributors": 2,
+            "sourceStartedAt": "2026-09-24"
+          }
+        ],
+        "createdAt": "2026-12-21",
+        "updatedAt": "2026-12-21",
+        "timeline": [
+          {
+            "timestamp": "2026-12-21T08:54:22Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill mizchi/explainer"
+          },
+          {
+            "timestamp": "2026-12-21T08:54:34Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/mizchi/explainer (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-21T08:54:47Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/mizchi/explainer (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-21T08:55:07Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 2★ to 3★"
+          },
+          {
+            "timestamp": "2026-12-21T09:21:11Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 63.85, grade (none) -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "trustMagnitude": 63.85,
+        "overallTrustGrade": "B",
+        "trustMagnitudeInputHash": "83a9f60e1bce485f2cef5eb3c0d95b42c412ac1e337b04a6b94c2553a1850d63",
+        "type": "fusion",
+        "installBody": "Add installation instructions here.",
+        "role": "origin",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 3,
+        "rankWord": "Evolved",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 40.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 2,
+          "transitiveCount": 2,
+          "maxDepth": 1,
+          "nestedSuiteCount": 0
+        }
+      }
+    ],
     "context-safe-execution": [
       {
         "id": "mksglu/context-mode",
@@ -57811,6 +58222,100 @@
         }
       }
     ],
+    "mutation-based-test-adequacy": [
+      {
+        "id": "timini/verify",
+        "name": "Verify",
+        "contributor": "timini",
+        "origin": false,
+        "genericSkillRef": "mutation-based-test-adequacy",
+        "status": "named",
+        "level": "1★",
+        "description": "Proves that a code change in a Python/pytest project is actually checked by its tests: defines the check before coding, runs every mutant of the changed lines in a disposable copy, writes tests until they catch the mutants, and hands back replayable evidence instead of a diff to read.",
+        "title": "Verify",
+        "links": {
+          "github": "https://github.com/timini/agentic-verification/blob/main/plugin/skills/verify/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/timini/agentic-verification",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-21",
+            "type": "github-stars-own",
+            "notes": "0 stars verified 2026-12-21 via GitHub REST repos/{owner}/{repo} (Composio GitHub connector), re-measured by an independent auditor. Host repository created 2026-10-15; it holds two skills (verify, audit).",
+            "stars": 0,
+            "sourceStartedAt": "2026-10-15"
+          },
+          {
+            "source": "https://github.com/timini/agentic-verification",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-21",
+            "type": "repo-own",
+            "notes": "Full git history at pinned commit 4efc8b9f2a976d7a05c2515b41588ba20aca9f5f: commits=29; contributors=1 (timini). Last push 2026-10-16. Host repository evidence, not component-specific. README study results are first-party and not counted.",
+            "commits": 29,
+            "contributors": 1,
+            "sourceStartedAt": "2026-10-15"
+          }
+        ],
+        "createdAt": "2026-12-21",
+        "updatedAt": "2026-12-21",
+        "timeline": [
+          {
+            "timestamp": "2026-12-21T09:10:22Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill timini/verify"
+          },
+          {
+            "timestamp": "2026-12-21T09:10:33Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/timini/agentic-verification (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-21T09:10:46Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/timini/agentic-verification (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-21T09:21:13Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 1.29, grade (none) -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "trustMagnitude": 1.29,
+        "overallTrustGrade": "ungraded",
+        "trustMagnitudeInputHash": "3d6db6bf05dd1b2ff81c190635f675b344e6b8d412694b26a88fbc69b40ae3a1",
+        "type": "fusion",
+        "installBody": "Add installation instructions here.",
+        "role": "variant",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 1,
+        "rankWord": "Awakened",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 120.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 2,
+          "transitiveCount": 6,
+          "maxDepth": 2,
+          "nestedSuiteCount": 0
+        }
+      }
+    ],
     "codebase-graph-retrieval": [
       {
         "id": "trailhq/trail-code",
@@ -64214,7 +64719,10 @@
       "emilkowalski/write-swift"
     ],
     "fahniazz": [
-      "fahniazz/captions"
+      "fahniazz/captions",
+      "fahniazz/cartoon-3d-short",
+      "fahniazz/minecraft-shorts",
+      "fahniazz/minecraft-story"
     ],
     "favorchurch": [
       "favorchurch/attendees",
@@ -64546,6 +65054,9 @@
       "mbtiongson1/gaia-triage",
       "mbtiongson1/graphify-triage"
     ],
+    "mizchi": [
+      "mizchi/explainer"
+    ],
     "mksglu": [
       "mksglu/context-mode"
     ],
@@ -64707,6 +65218,9 @@
     ],
     "theqtcompanyrnd": [
       "theqtcompanyrnd/qt-qml-review"
+    ],
+    "timini": [
+      "timini/verify"
     ],
     "trailhq": [
       "trailhq/trail-code"

@@ -19,11 +19,13 @@ from introducing NEW drift relative to its base:
 * a skill whose stored level moved strictly toward the same target it already
   drifted from at the base (same direction, no overshoot) is "narrowed", not
   new: the PR reduced the gap. This covers a governed partial calibration, e.g.
-  1★ -> 3★ against a 4★ grade ceiling when another 4★ gate (e.g. the Unique
-  branch Origin requirement) fails; the remaining gap stays visible as tolerated
-  drift. The META 2.4 live-usage gate is not such a case: the sensor caps the
-  target at 3★ itself when the record has no own live-usage evidence
-  (``gaia_cli.liveUsage``, founder ruling 2026-12-01);
+  1★ -> 3★ against a 4★ grade ceiling when another 4★ gate fails; the remaining
+  gap stays visible as tolerated drift. The META 2.4 live-usage gate and the
+  Unique-branch Origin gate are not such cases: the sensor caps the target itself,
+  at 3★ when the record has no own live-usage evidence (``gaia_cli.liveUsage``,
+  founder ruling 2026-12-01), and, for a promotion only, at the highest level the
+  Origin gate allows when the skill is not its bucket's derived Origin (#2730), so
+  a new record is never told to run a calibration ``gaia dev calibrate`` refuses;
 * frozen skills (``gaia_cli.frozen``, as the sensor marks them) are skipped;
 * it fails closed (exit 2) when the base cannot be resolved to exactly one
   commit, when either scan is unavailable, or when the head leaves a named
