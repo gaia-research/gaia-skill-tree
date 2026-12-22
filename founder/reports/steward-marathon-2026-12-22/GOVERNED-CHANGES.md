@@ -70,7 +70,7 @@ To undo a section, run its commands in the order given. Each was tried on this b
   version, which caused needless conflicts between pull requests. Only that line is removed from each.
 - **Also changed:** two lines in `CLAUDE.md` that described those version numbers.
 - **What visitors see:** no change. No page shows either value.
-- **To undo it:** `git revert 84299270d`.
+- **To undo it:** `git revert 4375427e5` (the sentence section 5 adds beside it), then `git revert 84299270d`.
 
 ## 5. Safer release proposals (please read the credential note)
 
