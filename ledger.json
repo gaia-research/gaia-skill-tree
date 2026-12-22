@@ -1,5 +1,5 @@
 {
- "generation": 2568,
+ "generation": 2569,
  "lane": {
   "entries": [
    {
@@ -83,6 +83,25 @@
      }
     ],
     "lastTransitionAt": "2026-12-12T21:51:17.875896Z",
+    "lastVerdict": null,
+    "priority": 0.324,
+    "rule": "issue-suite-review",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac",
+    "firstQueuedAt": "2026-12-22T14:08:52.435350Z",
+    "history": [
+     {
+      "at": "2026-12-22T14:08:52.435350Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-22T14:08:52.435350Z",
     "lastVerdict": null,
     "priority": 0.324,
     "rule": "issue-suite-review",
@@ -216,14 +235,20 @@
       "from": "closed",
       "reason": "condition observed again after closing",
       "to": "queued"
+     },
+     {
+      "at": "2026-12-22T14:08:52.435350Z",
+      "from": "queued",
+      "reason": "the condition is no longer observed",
+      "to": "closed"
      }
     ],
-    "lastTransitionAt": "2026-12-12T21:51:17.875896Z",
+    "lastTransitionAt": "2026-12-22T14:08:52.435350Z",
     "lastVerdict": null,
     "priority": 0.324,
     "rule": "issue-suite-review",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "queued"
+    "state": "closed"
    },
    {
     "attempts": 0,
@@ -1060,7 +1085,7 @@
     "state": "closed"
    },
    {
-    "attempts": 0,
+    "attempts": 1,
     "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
     "firstQueuedAt": "2026-11-04T02:54:14.093628Z",
     "history": [
@@ -1075,14 +1100,26 @@
       "from": "queued",
       "reason": "the debt is no longer eligible for agent repair",
       "to": "closed"
+     },
+     {
+      "at": "2026-12-22T14:08:52.435350Z",
+      "from": "closed",
+      "reason": "condition observed again after closing",
+      "to": "queued"
+     },
+     {
+      "at": "2026-12-22T14:08:52.435350Z",
+      "from": "queued",
+      "reason": "handed out as dispatch-fec35ca0c56afc7c6f2e",
+      "to": "dispatched"
      }
     ],
-    "lastTransitionAt": "2026-11-07T20:12:06.869150Z",
+    "lastTransitionAt": "2026-12-22T14:08:52.435350Z",
     "lastVerdict": null,
     "priority": 2.916,
     "rule": "trust-calibration-drift",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "closed"
+    "state": "dispatched"
    },
    {
     "attempts": 2,
@@ -1143,14 +1180,20 @@
       "from": "queued",
       "reason": "the debt is no longer eligible for agent repair",
       "to": "closed"
+     },
+     {
+      "at": "2026-12-22T14:08:52.435350Z",
+      "from": "closed",
+      "reason": "condition observed again after closing",
+      "to": "queued"
      }
     ],
-    "lastTransitionAt": "2026-11-07T20:12:06.869150Z",
+    "lastTransitionAt": "2026-12-22T14:08:52.435350Z",
     "lastVerdict": null,
     "priority": 2.916,
     "rule": "trust-calibration-drift",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "closed"
+    "state": "queued"
    },
    {
     "attempts": 1,
@@ -7398,7 +7441,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-22T14:03:48.476122Z",
-   "expiresAt": "2026-12-22T14:38:46.390946Z",
+   "expiresAt": "2026-12-22T14:38:59.255052Z",
    "holder": "run-20261222T140348Z-ff20a4a3"
   }
  },
@@ -203724,7 +203767,36 @@
    "unresolvedWork": []
   },
   "run-20261222T140348Z-ff20a4a3": {
-   "actions": [],
+   "actions": [
+    {
+     "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+     "emittedAt": "2026-12-22T14:08:52.435350Z",
+     "idempotencyKey": "dispatch-fec35ca0c56afc7c6f2e:1",
+     "params": {
+      "allowedModels": [
+       "haiku",
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "base": "dev/steward-oneshot-2756",
+      "branch": "steward/b/trust-calibration-drift-be5b23ce3a6b",
+      "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+      "dispatchId": "dispatch-fec35ca0c56afc7c6f2e",
+      "effortRequired": true,
+      "outputs": {
+       "diffPath": ".gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-be5b23ce3a6b.diff",
+       "proofPath": ".gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-be5b23ce3a6b.proof.json"
+      },
+      "promptPath": ".gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-be5b23ce3a6b.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "build:be5b23ce3a6b:1",
+     "type": "agent.build"
+    }
+   ],
    "actor": "cli",
    "agentAssignments": [],
    "branches": [],
@@ -204554,6 +204626,14 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:class_a"
+    },
+    {
+     "at": "2026-12-22T14:08:52.435350Z",
+     "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+     "idempotencyKey": "dispatch-fec35ca0c56afc7c6f2e:1",
+     "kind": "agent.build",
+     "status": "awaiting",
+     "stepId": "build:be5b23ce3a6b:1"
     }
    ],
    "thinkingEfforts": [],
@@ -204564,7 +204644,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-22T14:08:46.393290Z",
+ "updatedAt": "2026-12-22T14:08:59.261586Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
@@ -205637,6 +205717,40 @@
     "stage": "judged",
     "verdict": "accept"
    }
+  },
+  "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1": {
+   "assignments": [],
+   "attempt": 1,
+   "authority": "B",
+   "baseBranch": "dev/steward-oneshot-2756",
+   "branch": "steward/b/trust-calibration-drift-be5b23ce3a6b",
+   "build": null,
+   "createdAt": "2026-12-22T14:08:52.435350Z",
+   "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+   "dispatchId": "dispatch-fec35ca0c56afc7c6f2e",
+   "dispatchedAt": "2026-12-22T14:08:52.435350Z",
+   "evidence": {
+    "dispatchBundle": "5d5fdb3445299cae7a23977128f587786e202eb087447164145cf33a3ece09f4",
+    "evidenceCommit": "bffb057e80098886e26c422e6d77ca6fcc74d5c7"
+   },
+   "history": [
+    {
+     "at": "2026-12-22T14:08:52.435350Z",
+     "from": "queued",
+     "reason": "dispatched as dispatch-fec35ca0c56afc7c6f2e (attempt 1)",
+     "to": "building"
+    }
+   ],
+   "kind": "trust_calibration_drift",
+   "notes": [],
+   "promptPath": ".gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-be5b23ce3a6b.prompt.md",
+   "pullRequest": null,
+   "routine": "gaia-trust-calibration-steward",
+   "runId": "run-20261222T140348Z-ff20a4a3",
+   "source": "trust-calibration-drift",
+   "state": "building",
+   "updatedAt": "2026-12-22T14:08:52.435350Z",
+   "verification": null
   },
   "debt:trust_calibration_drift:emilkowalski-break-ui:aabb29218917b154": {
    "assignments": [
