@@ -52,11 +52,21 @@ def test_world_tree_hero_mobile_clearance():
     assert "inset: -1.5rem -0.5rem -2.25rem" in css
 
 
-def test_leaderboard_js_mobile_adaptations():
-    js = (REPO_ROOT / "docs/trust/leaderboard/leaderboard.js").read_text(encoding="utf-8")
+def test_leaderboard_chart_mobile_adaptations():
+    js = (REPO_ROOT / "docs/js/atlas-leaderboard.js").read_text(encoding="utf-8")
+    css = (REPO_ROOT / "docs/css/atlas-leaderboard.css").read_text(encoding="utf-8")
+    rules = {line.split("{", 1)[0].strip(): line for line in css.splitlines() if "{" in line}
 
-    # Total width adaptive to container width
-    assert "Math.min(chartContainerW(), 320)" in js
+    # A narrow viewport scrolls the bars inside the chart instead of widening the page
+    assert 'class="scr" data-scroller' in js
+    assert "overflow-x: auto" in rules[".atlas .scr"]
+    assert "min-width: 0" in rules[".atlas .scr"]
 
-    # Dense mobile bars omit unrotated overlapping sub-labels
-    assert "if (!isMobileViewport())" in js
+    # Bar names run vertically and truncate, so neighbouring labels cannot overlap
+    assert "writing-mode: vertical-rl" in rules[".atlas .bar .nm"]
+    assert "text-overflow: ellipsis" in rules[".atlas .bar .nm"]
+
+    # The ranked list drops its wide-only columns on a phone
+    mobile = css.split("@media (max-width: 760px)", 1)[1].split("@media", 1)[0]
+    assert ".atlas .tr .hc { display: none; }" in mobile
+    assert 'class="c hc"' in js

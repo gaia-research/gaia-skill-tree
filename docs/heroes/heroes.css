@@ -758,7 +758,7 @@ body:has(.heroes-gallery) {
 
 /* ── "All plates" trigger (opens the full index dialog) ──────────
    Spans its own full-width row in both the mobile strip and the desktop rail
-   grid (grid-column: 1 / -1). Injected by heroes.js after the list.          */
+   grid (grid-column: 1 / -1). Injected after the list.                       */
 .heroes-ledger-rail__all {
   grid-column: 1 / -1;
   display: inline-flex;
@@ -1763,8 +1763,7 @@ html[data-world="arbor"] .heroes-arbor-notice {
 
 /* ── Fusion Score readout ────────────────────────────────────────
    Two shapes for two branches, because the underlying numbers are not
-   comparable. See heroFusionHtml() in heroes.js for the data check behind
-   this split. */
+   comparable. */
 .hero-card__fusion {
   display: grid;
   gap: 0.2rem;

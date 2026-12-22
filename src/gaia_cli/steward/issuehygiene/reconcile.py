@@ -585,6 +585,9 @@ def evaluateUmbrella(ctx: Context, draft: Draft) -> None:
                 failures.append("legacy-component-adds-malformed")
             elif legacyAdds:
                 suiteIds = set(record.suiteComponents) if record is not None else set()
+                if suiteIds:
+                    # A suite never lists itself, so an add naming the capstone resolves to the record just read.
+                    suiteIds.add(record.id)
                 contributor = repoId.split("/", 1)[0] if repoId and "/" in repoId else ""
                 for rawSlug in legacyAdds:
                     slug = rawSlug.strip()

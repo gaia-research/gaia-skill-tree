@@ -896,8 +896,8 @@
   }
 
   // ── Fusion Score readout for the hall plate ─────────────────────
-  // Mirrors docs/heroes/heroes.js heroFusionHtml() so the homepage teaser and
-  // the Hall page state the same fact the same way. The two branches carry
+  // The homepage teaser and the Hall page (atlas-heroes.js stage()) state the
+  // same fact. The two branches carry
   // genuinely different numbers, so they get genuinely different readouts:
   //   suite  — composition IS the branch's defining fact, so it reads as a
   //            headline figure with a bar scaled against the set's own maximum.
