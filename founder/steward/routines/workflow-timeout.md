@@ -42,7 +42,9 @@ code-pinned exception, and it is as narrow as the ruling:
      quoting, trailing newline) is untouched. A YAML loader calling two versions
      "equal" is never accepted as proof: `on` and `yes`, `012` and `10` are different
      to GitHub Actions. Each inserted line must match exactly
-     `^( +)timeout-minutes: (1..360)$`: no comment, quotes or trailing space.
+     `^( +)timeout-minutes: (1..360)$`: no comment, quotes or trailing space. It ends the
+     way every line of the file ends (CRLF in a CRLF file, such as `verify-evidence.yml`);
+     a file with mixed line endings takes no insertion.
   2. *Structure.* The patched file loads as a single anchor-free, alias-free,
      tag-free, duplicate-key-free YAML document; the only semantic change is that
      integer key, as the key of a top-level job in a block mapping, at that job's
