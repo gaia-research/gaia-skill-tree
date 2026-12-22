@@ -1125,6 +1125,11 @@ _SINK_ACK_TRAILER = re.compile(r"\*/|--!?>")
 _HTML_ASSIGN = re.compile(r"\.(innerHTML|outerHTML)\s*\+?=(?!=)\s*")
 _INSERT_ADJACENT = re.compile(r"\.insertAdjacentHTML\s*\(\s*[^,()]+,\s*")
 _DOCUMENT_WRITE = re.compile(r"\bdocument\.write(?:ln)?\s*\(")
+# Calls that parse a string as HTML; the same list scripts/check_html_sinks.py
+# watches (tests compare the two). DOMParser.parseFromString builds an inert
+# document, so it is deliberately absent.
+_HTML_CALL_SINKS = ("createContextualFragment", "setHTMLUnsafe", "parseHTMLUnsafe")
+_HTML_CALL = re.compile(rf"\.({'|'.join(_HTML_CALL_SINKS)})\s*(?:\?\.)?\(\s*")
 _EVAL = re.compile(r"(?<![\w$])eval\s*\(")
 _NEW_FUNCTION = re.compile(r"\bnew\s+Function\s*\(")
 _STRING_TIMER = re.compile(r"(?<![\w$.])(?:setTimeout|setInterval)\s*\(\s*[\"'`]")
@@ -1299,6 +1304,19 @@ class BrowserSinkSensor:
             item = {
                 "line": self._line(text, match.start()),
                 "pattern": "insertAdjacentHTML",
+                "shape": _sink_shape(text, match.end()),
+            }
+            if escaper:
+                item["escaperPresent"] = True
+                item["note"] = "escaper present; data-flow not proven"
+            results.append(item)
+        for match in _HTML_CALL.finditer(text):
+            if not live(match.start()) or text[match.end():match.end() + 1] == ")" \
+                    or _pure_literal(text, match.end()):
+                continue
+            item = {
+                "line": self._line(text, match.start()),
+                "pattern": match.group(1),
                 "shape": _sink_shape(text, match.end()),
             }
             if escaper:
