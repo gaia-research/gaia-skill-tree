@@ -1,5 +1,5 @@
 {
- "generation": 2578,
+ "generation": 2579,
  "lane": {
   "entries": [
    {
@@ -7453,7 +7453,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-22T14:03:48.476122Z",
-   "expiresAt": "2026-12-22T14:56:00.382018Z",
+   "expiresAt": "2026-12-22T14:56:07.329901Z",
    "holder": "run-20261222T140348Z-ff20a4a3"
   }
  },
@@ -204326,7 +204326,7 @@
     "sonnet"
    ],
    "mutated": true,
-   "nextAction": "",
+   "nextAction": "perform 1 pending action(s) (agent.build), record each with `gaia steward full record run-20261222T140348Z-ff20a4a3 <stepId> --input FILE`, then `gaia steward full run --resume run-20261222T140348Z-ff20a4a3`",
    "oneShot": {
     "grantIssue": 2756,
     "profile": "steward-maintenance@1",
@@ -205137,7 +205137,7 @@
    "sequence": 79,
    "sourceHead": "4728266eda63f28a06febda39b3f4d28c2c027f6",
    "startedAt": "2026-12-22T14:03:48.476122Z",
-   "status": "active",
+   "status": "awaiting-action",
    "steps": [
     {
      "at": "2026-12-22T14:03:48.476122Z",
@@ -205205,7 +205205,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-22T14:26:00.382338Z",
+ "updatedAt": "2026-12-22T14:26:07.330150Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
