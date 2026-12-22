@@ -1,5 +1,5 @@
 {
- "generation": 2604,
+ "generation": 2605,
  "lane": {
   "entries": [
    {
@@ -7453,7 +7453,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-22T15:21:02.534596Z",
-   "expiresAt": "2026-12-22T15:51:09.594072Z",
+   "expiresAt": "2026-12-22T15:51:17.885930Z",
    "holder": "run-20261222T152102Z-69bc41b7"
   }
  },
@@ -206323,6 +206323,11 @@
    "costUsd": 0.0,
    "decisions": [],
    "finishedAt": null,
+   "floor": {
+    "branch": "dev/steward-oneshot-2756",
+    "ok": true,
+    "reason": null
+   },
    "integrationBranch": "dev/steward-oneshot-2756",
    "integrationHead": null,
    "leases": [
@@ -206394,7 +206399,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-22T15:21:09.594473Z",
+ "updatedAt": "2026-12-22T15:21:17.886134Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
