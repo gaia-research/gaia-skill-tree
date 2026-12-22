@@ -49,8 +49,9 @@ standard mode and stop at the integration branch.
    |---|---|
    | On the absolute floor, or a Class C question | founder; leave it out of the landing |
    | A visible design decision (layout, composition, tokens, type, colour, spacing, motion, new or removed interface) | founder, with rendered previews; leave it out |
-   | Frontend source with no design decision | landing, with a design attestation |
-   | Guard code (`guardPaths` in the policy: validators, sensors, `gaia dev` commands, workflows, Steward tests and skills, named records, the schema mirror, new top-level modules) | landing, with two reviewers |
+   | Frontend source, a script that writes pages, or code together with a page or SVG under `docs/`, with no design decision | landing, with a design attestation |
+   | Guard code (`guardPaths` in the policy: all of `src/gaia_cli/`, validators, scripts that privileged workflows run, workflows, Steward tests and skills, named records, any file added under `scripts/`, a new founder record) | landing, with two reviewers |
+   | An existing founder ruling, ratification, decision or choice | founder; leave it out |
    | Everything else the profile lists | landing, with one reviewer |
 
 6. **Land.**
@@ -60,15 +61,17 @@ standard mode and stop at the integration branch.
      `gaia dev oneshot review-marker <sha> --verdict approve|changes --reviewer <id>`. For frontend source, a reviewer renders the
      changed pages from base and head, compares them and posts the line printed by
      `gaia dev oneshot design-marker <sha> --verdict none|design --basis equivalent|factual|accessibility|generated --reviewer <id>`.
+     Paste the printed line unchanged: a marker for this head that does not parse blocks the landing until its comment is deleted.
      Any later push makes both stale.
    - Mark it ready. `gaia dev oneshot land <PR>` shows the gate's decision; `--apply` merges only when it is authorized,
-     pinned to that head, and reads the result back. The auto-merge workflow can also evaluate a ready PR; if it merged first,
+     pinned to that head, and reads the result back. `--apply` needs an authorized operator (`gaia whoami`), like other `gaia dev` writes. The auto-merge workflow can also evaluate a ready PR; if it merged first,
      `land` says the PR is not open: read the merge back, do not retry.
    - A refusal is information: fix it in scope, or leave the PR for the founder. An unknown merge outcome is read back, never sent again.
 7. **Prove it.** On the merged `main`: re-observe (`gaia steward full run --observe`), compare with the baseline, and run the checks a
    merge does not trigger. A finding counts as resolved only when a later observation no longer reports it.
 8. **Close.** Comment on `#N` with every adopted pull request, landing, merge commit, reviewer, resolved and remaining debt, and what waits
-   for the founder; close `#N`; render the desk.
+   for the founder; close `#N`; render the desk. Closing `#N` ends the grant, so close it
+   only after the last landing.
 
 ## Checkpoints
 
