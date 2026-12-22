@@ -1,5 +1,5 @@
 {
- "generation": 2579,
+ "generation": 2580,
  "lane": {
   "entries": [
    {
@@ -203860,6 +203860,15 @@
      "debtId": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac",
      "emittedAt": "2026-12-22T14:08:52.435350Z",
      "idempotencyKey": "dispatch-3ee9ed6b9866ce537b12:1",
+     "outcome": {
+      "agentId": "abbb4dc7f28f92ef9",
+      "diffPath": ".gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-eedb44c3b6da.diff",
+      "effort": "medium",
+      "model": "sonnet",
+      "noChange": false,
+      "proofPath": ".gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-eedb44c3b6da.proof.json",
+      "summary": "Reviewed the one auto-office umbrella row (#2693) and wrote a disposition proposal: needs founder or verifier approval, nothing proven preserved, nothing closed."
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -203880,7 +203889,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-eedb44c3b6da.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-22T14:33:44.623360Z",
+     "status": "done",
      "stepId": "build:eedb44c3b6da:1",
      "type": "agent.build"
     }
@@ -203908,6 +203918,18 @@
      "model": "sonnet",
      "role": "builder",
      "stepId": "build:1e272e3600be:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "abbb4dc7f28f92ef9",
+     "at": "2026-12-22T14:33:44.623409Z",
+     "costUsd": null,
+     "debtId": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac",
+     "effort": "medium",
+     "model": "sonnet",
+     "role": "builder",
+     "stepId": "build:eedb44c3b6da:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -205124,6 +205146,12 @@
      "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-1e272e3600be.diff",
      "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-1e272e3600be.proof.json",
      "stepId": "build:1e272e3600be:1"
+    },
+    {
+     "debtId": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac",
+     "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-eedb44c3b6da.diff",
+     "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-eedb44c3b6da.proof.json",
+     "stepId": "build:eedb44c3b6da:1"
     }
    ],
    "pullRequests": [],
@@ -205186,11 +205214,11 @@
      "stepId": "build:1e272e3600be:1"
     },
     {
-     "at": "2026-12-22T14:08:52.435350Z",
+     "at": "2026-12-22T14:33:44.623360Z",
      "debtId": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac",
      "idempotencyKey": "dispatch-3ee9ed6b9866ce537b12:1",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:eedb44c3b6da:1"
     }
    ],
@@ -205201,11 +205229,11 @@
    "tokensOut": 0,
    "trigger": "manual",
    "unresolvedWork": [],
-   "updatedAt": "2026-12-22T14:23:17.399558Z"
+   "updatedAt": "2026-12-22T14:33:44.623360Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-22T14:26:07.330150Z",
+ "updatedAt": "2026-12-22T14:33:44.626948Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
@@ -205306,19 +205334,41 @@
    }
   },
   "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac": {
-   "assignments": [],
+   "assignments": [
+    {
+     "agentId": "abbb4dc7f28f92ef9",
+     "at": "2026-12-22T14:33:44.623409Z",
+     "costUsd": null,
+     "effort": "medium",
+     "model": "sonnet",
+     "role": "builder",
+     "stepId": "build:eedb44c3b6da:1",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "dev/steward-oneshot-2756",
    "branch": "steward/b/issue-suite-review-eedb44c3b6da",
-   "build": null,
+   "build": {
+    "agentId": "abbb4dc7f28f92ef9",
+    "attempt": 1,
+    "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-eedb44c3b6da.diff",
+    "dispatchId": "dispatch-3ee9ed6b9866ce537b12",
+    "noChange": false,
+    "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-eedb44c3b6da.proof.json",
+    "recordedAt": "2026-12-22T14:33:44.623409Z",
+    "summary": "Reviewed the one auto-office umbrella row (#2693) and wrote a disposition proposal: needs founder or verifier approval, nothing proven preserved, nothing closed."
+   },
    "createdAt": "2026-12-22T14:08:52.435350Z",
    "debtId": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac",
    "dispatchId": "dispatch-3ee9ed6b9866ce537b12",
    "dispatchedAt": "2026-12-22T14:08:52.435350Z",
    "evidence": {
+    "buildBundle": "fbd3624eafbf7c53c62b2708477e229123d7a4357ea6c117409c03495d462254",
     "dispatchBundle": "839ec47d482098768fb5588b40a97006d8de0c5dfb32849d76eb9ddaff0e6682",
-    "evidenceCommit": "1b385bbcb3121f5a7819602de371b86ccd8d5e54"
+    "evidenceCommit": "4dc18bbb35e35af205e5b6ed47046ade4dade8c9"
    },
    "history": [
     {
@@ -205336,7 +205386,7 @@
    "runId": "run-20261222T140348Z-ff20a4a3",
    "source": "issue-hygiene",
    "state": "building",
-   "updatedAt": "2026-12-22T14:08:52.435350Z",
+   "updatedAt": "2026-12-22T14:33:44.623409Z",
    "verification": null
   },
   "debt:issue_suite_review:obra-superpowers:dc92428120a70e04": {
