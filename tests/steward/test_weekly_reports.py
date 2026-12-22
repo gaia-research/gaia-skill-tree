@@ -278,7 +278,13 @@ def test_policy_cannot_expand_weekly_proposal(repo):
         StewardPolicy.load(repo)
 
 
-def build_exact(repo, *, alter_json=False, prune=False, alter_html_shell=False, mismatch_source=False):
+MAIN = '<main class="atlas" data-atlas-page="reports" data-root="../" data-snapshot="{}">'
+
+
+def build_exact(repo, *, alter_json=False, prune=False, alter_html_shell=False, mismatch_source=False,
+                unfetched_source=False, misorder=False, snapshot=False):
+    if snapshot:
+        indexes(repo, ["2026-28"], shell=MAIN.format("2026-07-20"))
     commit(repo, publish=True)
     ctl = controller()
     debt = next(d for d in ctl.scan(repo).open_debts if d.subject.id == "2026-29")
@@ -292,10 +298,13 @@ def build_exact(repo, *, alter_json=False, prune=False, alter_html_shell=False, 
         path = week_paths("2026-29")[1]
         write(repo, path, (repo / path).read_text().replace(">Test skill</a>", ">Different skill</a>"))
     source = commit(repo)
+    if not unfetched_source:
+        git(repo, "update-ref", "refs/remotes/origin/exact-source", source)
     git(repo, "checkout", "--detach", packet.head_commit)
     for path in week_paths("2026-29"):
         write(repo, path, git(repo, "show", f"{source}:{path}"))
-    indexes(repo, ["2026-29"] if prune else ["2026-29", "2026-28"], shell="changed" if alter_html_shell else "")
+    shell = "changed" if alter_html_shell else MAIN.format("2026-07-21") if snapshot else ""
+    indexes(repo, ["2026-29"] if prune else ["2026-28", "2026-29"] if misorder else ["2026-29", "2026-28"], shell=shell)
     pair = week_paths("2026-29")
     if alter_json:
         data = json.loads((repo / pair[0]).read_text())
@@ -332,6 +341,7 @@ def test_exact_recovery_routes_through_mechanical_and_independent_review(repo, t
 @pytest.mark.parametrize("mutation, reason", [
     ("alter_json", "original Git blobs"), ("prune", "preserve all existing rows"), ("alter_html_shell", "archive HTML must preserve"),
     ("mismatch_source", "does not match the canonical JSON"),
+    ("unfetched_source", "fetched remote, pull request or tag ref"), ("misorder", "newest-first"),
 ])
 def test_recovery_refuses_fabricated_bytes_and_collateral_edits(repo, mutation, reason):
     _, _, packet, diff, transcript = build_exact(repo, **{mutation: True})
@@ -340,6 +350,22 @@ def test_recovery_refuses_fabricated_bytes_and_collateral_edits(repo, mutation, 
         parse_proof_transcript(transcript, proof_contract_length=len(packet.proof)), packet.head_commit, NOW,
     )
     assert reason in violations[0]
+
+
+def test_recovery_accepts_the_prerender_snapshot_date_but_no_other_shell_change(repo):
+    _, _, packet, diff, transcript = build_exact(repo, snapshot=True)
+
+    def violations(text):
+        return weekly_recovery.recovery_violations(
+            repo, packet, parse_unified_diff(text), text,
+            parse_proof_transcript(transcript, proof_contract_length=len(packet.proof)), packet.head_commit, NOW,
+        )
+
+    assert violations(diff) == []
+    dated = 'data-snapshot="2026-07-21">'
+    assert dated in diff
+    for wrong in ('data-snapshot="soon">', 'data-snapshot="2026-07-21" onclick="x()">'):
+        assert "archive HTML must preserve" in violations(diff.replace(dated, wrong))[0]
 
 
 @pytest.mark.parametrize("surface", ["json", "html", "pair"])

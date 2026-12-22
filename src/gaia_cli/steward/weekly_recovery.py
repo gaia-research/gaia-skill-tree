@@ -30,6 +30,9 @@ INPUTS = tuple(f"docs/api/v1/trending/{name}.json" for name in ("7d", "ascended"
 GENERATOR = "scripts/contentEngine/generate_weekly_report.py"
 TEMPLATES = "scripts/contentEngine/templates"
 DIGEST = re.compile(r"[0-9a-f]{64}\Z")
+FETCHED_REFS = ("refs/remotes", "refs/pull", "refs/tags")
+# The Atlas prerender restamps this one registry date on <main>, which sits before the start marker.
+SNAPSHOT = re.compile(r'(<main\b[^<>]*\bdata-atlas-page="reports"[^<>]*\bdata-snapshot=")[0-9]{4}-[0-9]{2}-[0-9]{2}(")')
 
 
 class RecoveryRefused(ValueError):
@@ -92,9 +95,10 @@ def _require_source(root: Path, main: str, week: str, candidate: dict[str, str],
     if not isinstance(commit, str) or not OID.fullmatch(commit) or not _object_type(root, commit, "commit"):
         raise RecoveryRefused("source commit is not pinned or cannot be read")
     if mode == "exact-git":
-        refs = git(root, "for-each-ref", "--contains", commit, "--format=%(objectname)")
+        # Local branches do not count: a builder can commit a fabricated pair and cite it as the original.
+        refs = git(root, "for-each-ref", "--contains", commit, "--format=%(objectname)", *FETCHED_REFS)
         if refs.returncode or not refs.stdout.strip():
-            raise RecoveryRefused("exact source is not proven reachable from a local ref")
+            raise RecoveryRefused("exact source is not reachable from a fetched remote, pull request or tag ref")
         original = ArchiveTree(root, commit)
         if any(original.read(path) != candidate[path] for path in pair):
             raise RecoveryRefused("exact recovery does not match the original Git blobs")
@@ -146,7 +150,7 @@ def _shell(text: str) -> tuple[str, str]:
     before, _, render = text.partition(start)
     if end in before:
         raise RecoveryRefused("archive Atlas render markers reversed")
-    return before, render.partition(end)[2]
+    return SNAPSHOT.sub(r"\1\2", before), render.partition(end)[2]
 
 
 def recovery_violations(root: Path, packet: DispatchPacket, changes: ChangeSet, diff: str,
@@ -203,6 +207,9 @@ def recovery_violations(root: Path, packet: DispatchPacket, changes: ChangeSet, 
                 or {k: v for k, v in old_index.items() if k not in ("reports", "generatedAt")}
                 != {k: v for k, v in index.items() if k not in ("reports", "generatedAt")}):
             raise RecoveryRefused("archive JSON must preserve all existing rows and add only the subject row")
+        weeks = [row["reportId"] for row in index["reports"]]
+        if weeks != sorted(weeks, reverse=True):
+            raise RecoveryRefused("archive JSON must keep the publisher's newest-first order")
         old_page, page = ReportHTML(before[HTML_INDEX]), ReportHTML(patched[HTML_INDEX])
         old_links, old_wrong = archive_links(old_page)
         links, wrong = archive_links(page)

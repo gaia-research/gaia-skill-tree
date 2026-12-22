@@ -622,6 +622,8 @@ class WeeklyReportSensor:
                 if wrong[label]:
                     findings.append("invalid-or-mismatched-archive-html-link")
             if findings or (json_known and html_known and not malformed_row_identity):
+                # An archive anomaly can make an apparently missing index member meaningless;
+                # such debt stays visible but cannot commission a write.
                 eligible = not archive_issues and all(item.startswith("missing-") for item in findings)
                 observations.append(self._observation(label, findings, commit, observed_at, bool(findings) and eligible))
 
@@ -634,8 +636,6 @@ class WeeklyReportSensor:
             "coverageLimits": ["local origin/main snapshot only; remote freshness requires a separate fetch",
                                "no PR, retained-artifact, historical source or live-site census"],
         }))
-        # A report-archive anomaly can make an apparently missing index member
-        # meaningless; these debts remain visible but cannot commission a write.
         return observations
 
     def _observation(self, subject: str, findings: list[str], commit: str, at: str,
