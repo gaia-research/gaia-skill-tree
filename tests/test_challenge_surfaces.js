@@ -38,7 +38,8 @@ class El {
       this.children.map(c => c.serialize()).join('') + '</' + this.tag + '>';
   }
 }
-const doc = {createElementNS: (ns, tag) => new El(tag, doc)};
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const doc = {createElementNS: (ns, tag) => Object.assign(new El(tag, doc), {ns})};
 function fakeChart(ids) {
   const svg = new El('svg', doc);
   const group = svg.appendChild(new El('g', doc));
@@ -125,6 +126,10 @@ test('contested marks keep every bar and figure byte-identical', () => {
   for (const mark of marks) {
     assert.match(mark.attrs['aria-label'], /^(Origin contested\. )?Contested by 1 open admitted challenge/);
     assert.match(mark.attrs.href, /^\.\.\/\.\.\/trust\/challenges\/#subject-skill%2F/);
+    // Appended inside the chart's svg: anything outside its namespace is not drawn.
+    const parts = [mark].concat(mark.all());
+    assert.ok(parts.length > 3, 'a chart mark has a title, a hit ring and its shapes');
+    assert.deepEqual(parts.filter(e => e.ns !== SVG_NS).map(e => e.tag), []);
   }
   // Re-running replaces marks rather than stacking them, and still never touches a bar.
   surfaces.decorateBars(chart, id => index[id] ? {entry: surfaces.combineEntries([index[id]])} : null, {root: '../../'});
