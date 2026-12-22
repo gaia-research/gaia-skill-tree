@@ -10,6 +10,7 @@ Output (--json):  {"apexCount": N, "systemWideCap": M, "withinCap": true/false}
 Exit code:
   0 — within system-wide cap (or cap check not requested)
   1 — exceeds system-wide cap (only when --check-cap flag is given)
+  2 — a record could not be read, so the count would be too low
 """
 
 from __future__ import annotations
@@ -41,18 +42,21 @@ def readSystemWideCap() -> int:
 
 
 def parseFrontmatter(path: Path) -> dict:
-    """Parse YAML frontmatter from a Markdown file; return {} on error.
+    """Parse YAML frontmatter from a Markdown file; {} when it has none.
 
-    A damaged fence raises: the cap gate must not leave such a record uncounted.
+    A record that cannot be read raises ValueError: the cap gate must not leave it uncounted.
     """
     frontmatter = splitRecordFences(path.read_text(encoding="utf-8-sig"), path)[0]
     if frontmatter is None:
         return {}
+    import yaml
     try:
-        import yaml
-        return yaml.safe_load(frontmatter) or {}
-    except Exception:
-        return {}
+        data = yaml.safe_load(frontmatter) or {}
+    except yaml.YAMLError as exc:
+        raise ValueError(f"{path}: the frontmatter is not valid YAML") from exc
+    if not isinstance(data, dict):
+        raise ValueError(f"{path}: the frontmatter is not a mapping")
+    return data
 
 
 def countApexSkills() -> list[str]:
@@ -71,8 +75,8 @@ def countApexSkills() -> list[str]:
     for jsonFile in _NODES_DIR.rglob("*.json"):
         try:
             data = json.loads(jsonFile.read_text(encoding="utf-8"))
-        except (json.JSONDecodeError, OSError):
-            continue
+        except (ValueError, OSError) as exc:
+            raise ValueError(f"{jsonFile}: the node cannot be read ({type(exc).__name__})") from exc
         level = str(data.get("level", ""))
         if level.startswith("6"):
             sid = data.get("id") or jsonFile.stem
@@ -88,7 +92,11 @@ def main() -> int:
                         help="Exit 1 if count exceeds apexGate.systemWideCap.")
     args = parser.parse_args()
 
-    apexIds = countApexSkills()
+    try:
+        apexIds = countApexSkills()
+    except ValueError as exc:
+        print(f"ERROR: apex skills not counted: {exc}", file=sys.stderr)
+        return 2
     count = len(apexIds)
     cap = readSystemWideCap()
     withinCap = count <= cap

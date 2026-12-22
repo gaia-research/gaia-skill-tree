@@ -102,8 +102,8 @@ def buildRegistryState(repoRoot: Path) -> dict:
     for jsonFile in nodesDir.rglob("*.json"):
         try:
             data = json.loads(jsonFile.read_text(encoding="utf-8"))
-        except (json.JSONDecodeError, OSError):
-            continue
+        except (ValueError, OSError) as exc:
+            raise ValueError(f"{jsonFile}: the node cannot be read ({type(exc).__name__})") from exc
         sid = data.get("id")
         if sid:
             genericSkillMap[sid] = data

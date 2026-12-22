@@ -140,3 +140,25 @@ def test_windows_bytes_still_name_the_record(tmp_path: Path, monkeypatch: pytest
     monkeypatch.setattr("gaia_cli.registry.named_skills_dir", lambda _registry: str(path.parents[1]))
     assert list(trustRestamp._recordDigests(str(tmp_path))) == ["owner/dashed"]
     assert "level: 6★" in sensors._recordFrontmatter(path)
+
+
+def test_the_apex_count_refuses_what_it_cannot_read(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys) -> None:
+    named, nodes = tmp_path / "registry/named/owner", tmp_path / "registry/nodes/basic"
+    named.mkdir(parents=True)
+    nodes.mkdir(parents=True)
+    monkeypatch.setattr(countApexSkills, "_NAMED_DIR", named.parent)
+    monkeypatch.setattr(countApexSkills, "_NODES_DIR", nodes.parent)
+    monkeypatch.setattr(sys, "argv", ["countApexSkills.py", "--json", "--check-cap"])
+    for path, damaged in (
+        (named / "broken.md", "---\nid: owner/broken\nlevel: [6★\n---\nBody\n"),
+        (named / "list.md", "---\n- level: 6★\n---\nBody\n"),
+        (nodes / "broken.json", '{"id": "broken", "level": "6'),
+    ):
+        path.write_text(damaged, encoding="utf-8")
+        assert countApexSkills.main() == 2
+        output = capsys.readouterr()
+        assert output.out == "" and path.name in output.err
+        path.unlink()
+    (nodes / "broken.json").write_text("{", encoding="utf-8")
+    with pytest.raises(ValueError, match="broken.json"):
+        auditApexAtG7.buildRegistryState(tmp_path)
