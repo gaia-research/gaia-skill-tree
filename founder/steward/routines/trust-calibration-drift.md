@@ -75,6 +75,14 @@ target**, and never:
 
 No other skill can change, because no other path may be in the diff.
 
+## Publication sequencing (#2680, FD-03)
+
+Do not merge a new calibration into `main` until the historical weekly-report
+repairs and Week 50 have landed, eligible newer reports have been reconciled,
+and the archive has been verified on refreshed `main`. This is an independent
+review/merge dependency, not a hard gate added to the calibration CLI. See
+[weekly report recovery](weekly-report-recovery.md).
+
 ## Class S artifacts: once per wave, by the lead
 
 Builders commit only the verb-written registry record. Parallel per-skill PRs

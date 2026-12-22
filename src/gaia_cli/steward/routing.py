@@ -52,7 +52,7 @@ from gaia_cli.steward.calibrationroute import (
     CALIBRATION_ROUTE_RULE_ID,
     ineligibilityReason,
 )
-from gaia_cli.steward.policy import WORKFLOW_ROUTE_DEBT_KIND, WORKFLOW_ROUTE_RULE_ID, StewardPolicy
+from gaia_cli.steward.policy import WEEKLYPATHS, WORKFLOW_ROUTE_DEBT_KIND, WORKFLOW_ROUTE_RULE_ID, StewardPolicy
 from gaia_cli.steward.receipts import (
     ensure_local_state_path,
     exclusive_scan_lock,
@@ -65,6 +65,7 @@ from gaia_cli.steward.verification import (
     MAX_TRANSCRIPT_BYTES,
     VerificationError,
     VerificationVerdict,
+    _in_scope,
     calibration_structure_violations,
     workflow_history_check,
     evaluate,
@@ -75,6 +76,8 @@ from gaia_cli.steward.verification import (
     read_text_input,
 )
 from gaia_cli.steward.primitives.inputs import parse_instant, SensorUnavailable
+from gaia_cli.steward import weekly_recovery
+from gaia_cli.steward.weekly_reports import WeeklyReportSensor, published_commit
 
 LOGGER = logging.getLogger(__name__)
 
@@ -252,6 +255,26 @@ def _assert_calibration_eligible(rule: Any, debt: Debt) -> None:
         reason = ineligibilityReason(debt.observed_state, debt.current_state.get("level"))
     if reason is not None:
         raise RoutingError(f"debt {debt.id} is not eligible for rule {rule.id}: {reason}")
+
+
+def _packet_paths(root: Path, rule: Any, debt: Debt) -> tuple[str, ...]:
+    if rule.id != weekly_recovery.RULE and debt.kind != weekly_recovery.KIND:
+        return rule.allowed_paths
+    scoped = weekly_recovery.paths_for(debt.subject.id, debt.observed_state)
+    if (rule.id != weekly_recovery.RULE or debt.kind != weekly_recovery.KIND
+            or debt.source != WeeklyReportSensor.id or not scoped):
+        reason = debt.observed_state.get("laneIneligibleReason") or "not a proven additive one-week recovery"
+        raise RoutingError(f"debt {debt.id} is not eligible for weekly recovery: {reason}")
+    try:
+        current = published_commit(root)
+    except SensorUnavailable as exc:
+        raise RoutingError(str(exc)) from exc
+    if debt.observed_state.get("mainCommit") != current:
+        raise RoutingError("weekly publication ref changed; rescan before dispatching")
+    # The recovery module narrows the founder-gated limit to one week; it can never widen it.
+    if any(not any(_in_scope(path, pattern) for pattern in WEEKLYPATHS) for path in scoped):
+        raise RoutingError("weekly recovery asked for a path outside the report archive")
+    return scoped
 
 
 def _routing_evidence(debt: Debt) -> dict[str, Any]:
@@ -507,6 +530,14 @@ def _is_scan_fresh(
                     != _input_status_at(ts, now_dt, max_age, future_tol)
                 ):
                     return False
+    # HEAD cleanliness alone cannot authenticate a cached publication observation.
+    publication = next((obs for obs in scan.observations if obs.source == WeeklyReportSensor.id), None)
+    if publication is not None:
+        try:
+            if published_commit(root) != publication.provenance.get("mainCommit") or started_dt.date() != now_dt.date():
+                return False
+        except SensorUnavailable:
+            return False
     # Ensure time-sensitive sensor inputs have not transitioned status
     max_census_age = getattr(getattr(policy, "issue_hygiene", None), "maxCensusAgeSeconds", 6 * 3600)
     for observation in scan.observations:
@@ -728,7 +759,7 @@ def render_lane_next(
         packet = DispatchPacket.create(
             head_commit=head_commit, debt=debt.to_dict(), evidence=_routing_evidence(debt), authority=debt.authority,
             rule=rule.id, routine=rule.routine, objective=rule.objective,
-            allowed_paths=rule.allowed_paths, allowed_commands=rule.allowed_commands,
+            allowed_paths=_packet_paths(root, rule, debt), allowed_commands=rule.allowed_commands,
             forbidden_paths=rule.forbidden_paths, stop_conditions=rule.stop_conditions,
             proof=rule.proof, budget=policy.routing_budget, capability=rule.capability,
         )
@@ -833,7 +864,7 @@ def render_dispatch(
         return DispatchPacket.create(
             head_commit=head_commit, debt=debt.to_dict(), evidence=_routing_evidence(debt), authority=debt.authority,
             rule=rule.id, routine=rule.routine, objective=rule.objective,
-            allowed_paths=rule.allowed_paths, allowed_commands=rule.allowed_commands,
+            allowed_paths=_packet_paths(root, rule, debt), allowed_commands=rule.allowed_commands,
             forbidden_paths=rule.forbidden_paths, stop_conditions=rule.stop_conditions,
             proof=rule.proof, budget=policy.routing_budget, capability=rule.capability,
         )
@@ -1560,6 +1591,9 @@ def render_verification(
             "workflow_baseline": workflow_baseline,
             "calibration_violations": calibration_structure_violations(root, packet, change_set),
             "history_check": workflow_history_check(packet, transcript_text),
+            "weekly_recovery_violations": weekly_recovery.recovery_violations(
+                root, packet, change_set, diff_text, transcript, resolved_base_commit, scan.receipt.finished_at
+            ),
         }
         # Scope is a pure function of the diff and the envelope, so it is decided
         # before anything is applied. An out-of-scope change set is never handed to

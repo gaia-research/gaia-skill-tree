@@ -4475,7 +4475,7 @@ def trust_explain_command(args):
     the CLI resolved, so the explanation and the appraisal cannot drift.
     Returns the process exit code: 0 on success, 1 when the id is unknown.
     """
-    from gaia_cli.frozen import frozenLock, registryFrozenIds
+    from gaia_cli.frozen import FrozenCustodyError, frozenLock, registryFrozenIds
     from gaia_cli.fusionScore import explainFusionScore
     from gaia_cli.registryMaps import buildMergedSkillMap
     from gaia_cli.trustMagnitude import explainTrustMagnitude
@@ -4504,7 +4504,12 @@ def trust_explain_command(args):
             )
         return 1
 
-    if skillId in registryFrozenIds([*namedSkillMap.values(), skill], registryPath):
+    try:
+        frozen = registryFrozenIds([*namedSkillMap.values(), skill], registryPath)
+    except FrozenCustodyError as error:
+        print(f"Error: {error}\nFix: {error.fix}", file=sys.stderr)
+        return 1
+    if skillId in frozen:
         lock = frozenLock(skill)
         if lock is None:
             print(

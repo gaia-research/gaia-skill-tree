@@ -386,7 +386,7 @@ def test_coverage_catalog_and_retired_docs_bindings_are_consistent() -> None:
     result = validate_steward_coverage(REPO_ROOT)
     assert result["ok"], result["errors"]
     assert result["routineCount"] == 19
-    assert result["registeredSensorCount"] == result["accountedSensorCount"] == 33
+    assert result["registeredSensorCount"] == result["accountedSensorCount"] == 34
 
     producers = json.loads((REPO_ROOT / "founder/steward/pr-producers.json").read_text(encoding="utf-8"))
     docs_producer = next(p for p in producers["producers"] if p["id"] == "scheduled-docs-routine")

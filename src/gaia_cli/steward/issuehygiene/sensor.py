@@ -122,10 +122,10 @@ def reconcileCensus(census: Census, root: Path, hygiene: HygienePolicy, now: Any
     try:
         index = buildRegistryIndex(root)
         probes = workflowProbesFor(census, hygiene)
-        from gaia_cli.steward.issuehygiene.questions import loadIssueDecisions
+        from gaia_cli.steward.issuehygiene.questions import loadIssueDecisions, loadRepointDecisions
 
         manifest = reconcile(census, index, hygiene, now, workflowDisabled=probes,
-                             decisionRecords=loadIssueDecisions(root),
+                             decisionRecords=loadIssueDecisions(root), repointRecords=loadRepointDecisions(root),
                              closedHistoryUnavailable=closedHistoryUnavailable)
     except Exception as exc:  # noqa: BLE001 - any reconciliation failure is coverage unknown
         raise SensorUnavailable(f"issue reconciliation failed: {type(exc).__name__}") from exc

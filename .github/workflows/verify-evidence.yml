@@ -62,4 +62,4 @@ jobs:
           gh issue create \
             --title "Evidence Health: dead links detected ($(date +%Y-%m-%d))" \
             --body "$BODY" \
-            --label "evidence,automated"
+            --label "evidence"
