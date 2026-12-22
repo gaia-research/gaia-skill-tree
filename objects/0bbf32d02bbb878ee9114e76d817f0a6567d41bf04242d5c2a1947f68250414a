@@ -1,0 +1,80 @@
+{
+  "action": "verify",
+  "artifact": {
+    "attributionFailed": false,
+    "authorityStillValid": true,
+    "changeSet": {
+      "deletedGuardFiles": [],
+      "diffHash": "5b226df87e78237cc195c4e6d2d8c204b4b7d436daa5c064c56096472c5fc2a0",
+      "fileCount": 1,
+      "files": [
+        {
+          "added": 6,
+          "deletedFile": false,
+          "path": "registry/named/emilkowalski/apple-design.md",
+          "removed": 2
+        }
+      ],
+      "guardSignalAdded": 0,
+      "guardSignalRemoved": 0
+    },
+    "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+    "decidedBy": "pending-independent-judgment",
+    "dispatchId": "dispatch-fec35ca0c56afc7c6f2e",
+    "findingConfirmed": true,
+    "globalNewDebt": [],
+    "guardsWeakened": false,
+    "newDebt": [],
+    "proof": {
+      "entries": [
+        {
+          "command": "PYTHONPATH=$PWD/src GAIA_OPERATOR_OVERRIDE=1 /home/user/gaia-skill-tree/.venv/bin/python -m gaia_cli.main steward scan --json  # before calibrate; output excerpted to the subject finding",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "PYTHONPATH=$PWD/src GAIA_OPERATOR_OVERRIDE=1 /home/user/gaia-skill-tree/.venv/bin/python scripts/inspectTrustMagnitude.py --skill emilkowalski/apple-design  # base commit 4728266ed (stored level before)",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "PYTHONPATH=$PWD/src GAIA_OPERATOR_OVERRIDE=1 /home/user/gaia-skill-tree/.venv/bin/python -m gaia_cli.main dev calibrate emilkowalski/apple-design '3★' --no-build",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "PYTHONPATH=$PWD/src GAIA_OPERATOR_OVERRIDE=1 /home/user/gaia-skill-tree/.venv/bin/python -m pytest tests/steward/test_calibration_route.py -q",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "PYTHONPATH=$PWD/src GAIA_OPERATOR_OVERRIDE=1 /home/user/gaia-skill-tree/.venv/bin/python scripts/inspectTrustMagnitude.py --skill emilkowalski/apple-design  # after calibrate",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "git diff --name-status origin/dev/steward-oneshot-2756...HEAD && git diff origin/dev/steward-oneshot-2756...HEAD",
+          "contractIndex": 3,
+          "exitCode": 0
+        }
+      ],
+      "transcriptHash": "ee47cae2d9fb2e2d04f1322af0f42cdb591287d2d03de60cdf415178958dc018"
+    },
+    "proofValid": true,
+    "reasons": [
+      "no disqualifying fact found mechanically; whether the patch resolves the finding and whether the proof is genuine require independent judgment"
+    ],
+    "schemaVersion": "steward-verification-verdict-v1",
+    "scopeValid": true,
+    "unrelatedNewDebt": [],
+    "verdict": "pending"
+  },
+  "models": [],
+  "repairs": [],
+  "result": {
+    "status": "verdict:pending"
+  },
+  "runId": "steward-20261222T144604Z-82f338d22138e7a4",
+  "scanReceiptId": "steward-20261222T144604Z-fd9c15dae9b9d343",
+  "schemaVersion": "steward-routing-receipt-v1"
+}
