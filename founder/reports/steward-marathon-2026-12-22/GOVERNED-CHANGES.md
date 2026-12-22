@@ -226,7 +226,7 @@ records.
 
 ## 15. Read every skill in the newer kind of upstream issue
 
-**Commits:** `4406d0c74`, then `a95f1f218` (stricter checks)
+**Commits:** `4406d0c74`, then `a95f1f218` and `82b24b0b4` (stricter checks)
 **Your decision:** none on 2026-12-14. It needs you because it changes how the Steward judges whether an
 issue is resolved.
 
@@ -235,11 +235,11 @@ issue is resolved.
   waiting. It now checks every skill listed. If it cannot read the whole list, or the title and the list
   disagree, it calls nothing resolved.
 - **Removals count too, in every kind of upstream issue:** if an issue asks to remove a skill that the suite
-  still lists, it is not resolved. If you decide to keep such a skill, that needs a recorded decision before
-  the issue can close by itself. Today this concerns #2227, which asks for 12 removals.
+  still lists, it is not resolved. If you decide to keep such a skill, the issue will not close by itself;
+  a person closes it. Today this concerns #2227, which asks for 12 removals.
 - **What changes today:** no result. Two open issues now list more reasons for staying open: #2693, the only one of
   the newer kind, and #2227. Neither was resolved before. Closures are switched off, so nothing was closed wrongly.
-- **To undo it:** `git revert a95f1f218`, `git revert 4406d0c74`.
+- **To undo it:** `git revert 82b24b0b4`, `git revert a95f1f218`, `git revert 4406d0c74`.
 
 ## 16. A correct note about the docs check
 

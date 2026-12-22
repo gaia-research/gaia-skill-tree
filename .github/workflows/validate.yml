@@ -177,7 +177,7 @@ jobs:
         # `gaia dev docs --check` regenerates the Class P (gitignored) and
         # Class S (tracked docs/graph/*) artifacts on a scratch copy and changes
         # no file here. It fails (exit 1) if the tracked Class S output drifts
-        # from what's committed, and exits 2 if it could not check. On drift, run
+        # from what's committed, and exits 2 if it could not copy the tree. On drift, run
         # `gaia dev docs` locally and commit the regenerated docs/graph/* files.
         # See CLAUDE.md § "Class P vs Class S".
         run: |
