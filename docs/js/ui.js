@@ -286,71 +286,6 @@ window.switchOsTab = function(btn) {
     });
   }
 
-  /* ─────────────────────────────────────────
-     AGENT COPY BUTTONS
-     ───────────────────────────────────────── */
-  function initAgentCopyBtn() {
-    var btn = document.getElementById('copyAgentBtn');
-    var footerBtn = document.getElementById('copyAgentFooterBtn');
-
-    function handleCopy(targetBtn) {
-      if (!targetBtn || targetBtn.disabled) return;
-      var origNodes = Array.prototype.slice.call(targetBtn.childNodes);
-      function restore() { targetBtn.replaceChildren.apply(targetBtn, origNodes); }
-      var origAria = targetBtn.getAttribute('aria-label') || 'Copy page context for agents';
-      targetBtn.disabled = true;
-      targetBtn.replaceChildren(icon('copy', { size: 15, className: 'ico' }));
-      targetBtn.style.opacity = '0.5';
-      targetBtn.setAttribute('aria-label', 'Fetching page context...');
-
-      var version = window.GAIA_VERSION ? '?v=' + window.GAIA_VERSION : '';
-      var prefix = (typeof window.gaiaIconBase === 'function') ? window.gaiaIconBase().replace(/assets\/icons\.svg(\?.*)?$/, '') : '';
-      fetch(prefix + 'agent.md' + version)
-        .then(function(r) {
-          if (!r.ok) throw new Error(r.status);
-          return r.text();
-        })
-        .then(function(text) {
-          return copyToClipboard(text);
-        })
-        .then(function() {
-          targetBtn.replaceChildren(icon('copy-check', { size: 15, className: 'ico ico--ok' }));
-          targetBtn.style.opacity = '';
-          targetBtn.setAttribute('aria-label', 'Page context copied successfully!');
-          targetBtn.classList.add('copied');
-          setTimeout(function() {
-            restore();
-            targetBtn.style.opacity = '';
-            targetBtn.setAttribute('aria-label', origAria);
-            targetBtn.classList.remove('copied');
-            targetBtn.disabled = false;
-          }, 1800);
-        })
-        .catch(function() {
-          restore();
-          targetBtn.style.opacity = '';
-          targetBtn.setAttribute('aria-label', 'Failed to copy page context');
-          targetBtn.disabled = false;
-          setTimeout(function() {
-            targetBtn.setAttribute('aria-label', origAria);
-          }, 1800);
-        });
-    }
-
-    if (btn) {
-      btn.addEventListener('click', function(e) {
-        e.preventDefault();
-        handleCopy(btn);
-      });
-    }
-    if (footerBtn) {
-      footerBtn.addEventListener('click', function(e) {
-        e.preventDefault();
-        handleCopy(footerBtn);
-      });
-    }
-  }
-
   function initAgentPrompts() {
     document.querySelectorAll('[data-prompt-copy]').forEach(function(button) {
       var label = button.querySelector('span');
@@ -576,7 +511,6 @@ window.switchOsTab = function(btn) {
     initHeroInstallCopy();
     initNavSheet();
     initScrollToTop();
-    initAgentCopyBtn();
     initAgentPrompts();
     initAgentPromptBuilder();
   }
