@@ -1,5 +1,5 @@
 {
- "generation": 2569,
+ "generation": 2570,
  "lane": {
   "entries": [
    {
@@ -1165,7 +1165,7 @@
     "state": "closed"
    },
    {
-    "attempts": 0,
+    "attempts": 1,
     "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
     "firstQueuedAt": "2026-11-04T02:54:14.093628Z",
     "history": [
@@ -1186,6 +1186,12 @@
       "from": "closed",
       "reason": "condition observed again after closing",
       "to": "queued"
+     },
+     {
+      "at": "2026-12-22T14:08:52.435350Z",
+      "from": "queued",
+      "reason": "handed out as dispatch-4923b2d1bab3e9660625",
+      "to": "dispatched"
      }
     ],
     "lastTransitionAt": "2026-12-22T14:08:52.435350Z",
@@ -1193,7 +1199,7 @@
     "priority": 2.916,
     "rule": "trust-calibration-drift",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "queued"
+    "state": "dispatched"
    },
    {
     "attempts": 1,
@@ -7441,7 +7447,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-22T14:03:48.476122Z",
-   "expiresAt": "2026-12-22T14:38:59.255052Z",
+   "expiresAt": "2026-12-22T14:39:11.788386Z",
    "holder": "run-20261222T140348Z-ff20a4a3"
   }
  },
@@ -203795,6 +203801,34 @@
      "status": "pending",
      "stepId": "build:be5b23ce3a6b:1",
      "type": "agent.build"
+    },
+    {
+     "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
+     "emittedAt": "2026-12-22T14:08:52.435350Z",
+     "idempotencyKey": "dispatch-4923b2d1bab3e9660625:1",
+     "params": {
+      "allowedModels": [
+       "haiku",
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "base": "dev/steward-oneshot-2756",
+      "branch": "steward/b/trust-calibration-drift-1e272e3600be",
+      "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
+      "dispatchId": "dispatch-4923b2d1bab3e9660625",
+      "effortRequired": true,
+      "outputs": {
+       "diffPath": ".gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-1e272e3600be.diff",
+       "proofPath": ".gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-1e272e3600be.proof.json"
+      },
+      "promptPath": ".gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-1e272e3600be.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "build:1e272e3600be:1",
+     "type": "agent.build"
     }
    ],
    "actor": "cli",
@@ -204634,6 +204668,14 @@
      "kind": "agent.build",
      "status": "awaiting",
      "stepId": "build:be5b23ce3a6b:1"
+    },
+    {
+     "at": "2026-12-22T14:08:52.435350Z",
+     "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
+     "idempotencyKey": "dispatch-4923b2d1bab3e9660625:1",
+     "kind": "agent.build",
+     "status": "awaiting",
+     "stepId": "build:1e272e3600be:1"
     }
    ],
    "thinkingEfforts": [],
@@ -204644,7 +204686,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-22T14:08:59.261586Z",
+ "updatedAt": "2026-12-22T14:09:11.797235Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
@@ -205884,6 +205926,40 @@
     "stage": "judged",
     "verdict": "accept"
    }
+  },
+  "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a": {
+   "assignments": [],
+   "attempt": 1,
+   "authority": "B",
+   "baseBranch": "dev/steward-oneshot-2756",
+   "branch": "steward/b/trust-calibration-drift-1e272e3600be",
+   "build": null,
+   "createdAt": "2026-12-22T14:08:52.435350Z",
+   "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
+   "dispatchId": "dispatch-4923b2d1bab3e9660625",
+   "dispatchedAt": "2026-12-22T14:08:52.435350Z",
+   "evidence": {
+    "dispatchBundle": "d245fe8961a5ff603e35b1aac630565e15297a1deaf0a1d6adc2d4928cb6e59a",
+    "evidenceCommit": "9611eb8e0f7e6942cca6d356ffeb503eecfb0e8a"
+   },
+   "history": [
+    {
+     "at": "2026-12-22T14:08:52.435350Z",
+     "from": "queued",
+     "reason": "dispatched as dispatch-4923b2d1bab3e9660625 (attempt 1)",
+     "to": "building"
+    }
+   ],
+   "kind": "trust_calibration_drift",
+   "notes": [],
+   "promptPath": ".gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-1e272e3600be.prompt.md",
+   "pullRequest": null,
+   "routine": "gaia-trust-calibration-steward",
+   "runId": "run-20261222T140348Z-ff20a4a3",
+   "source": "trust-calibration-drift",
+   "state": "building",
+   "updatedAt": "2026-12-22T14:08:52.435350Z",
+   "verification": null
   },
   "debt:trust_calibration_drift:emilkowalski-find-animation-opportunities:8bb20c9945bcfaaa": {
    "assignments": [
