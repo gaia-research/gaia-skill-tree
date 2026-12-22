@@ -55,12 +55,62 @@
     ]);
   }));
 
+  const copyLabel = 'Copy page context for agents';
+  const copyButton = make('button', { id: 'copyAgentFooterBtn', type: 'button', class: 'foot-copy', 'aria-label': copyLabel, text: 'Copy page for agents' });
+
+  // Pages that load icons.js show an icon while copying; every other page keeps the label.
+  function showIcon(id, className) {
+    if (typeof window.gaiaIconBase !== 'function') return;
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    const attrs = { class: className, 'aria-hidden': 'true', width: 15, height: 15 };
+    Object.keys(attrs).forEach(function (key) { svg.setAttribute(key, attrs[key]); });
+    const use = document.createElementNS(ns, 'use');
+    use.setAttribute('href', window.gaiaIconBase() + '#' + id);
+    svg.appendChild(use);
+    copyButton.replaceChildren(svg);
+  }
+
+  // The button works here, not in ui.js, because most pages with this footer do not load ui.js.
+  copyButton.addEventListener('click', function () {
+    if (copyButton.disabled) return;
+    const label = Array.from(copyButton.childNodes);
+    function restore() { copyButton.replaceChildren.apply(copyButton, label); }
+    function laterReset(run) { setTimeout(function () { copyButton.setAttribute('aria-label', copyLabel); run(); }, 1800); }
+    copyButton.disabled = true;
+    copyButton.style.opacity = '0.5';
+    copyButton.setAttribute('aria-label', 'Fetching page context...');
+    showIcon('copy', 'ico');
+    fetch(r + 'agent.md' + (window.GAIA_VERSION ? '?v=' + window.GAIA_VERSION : ''))
+      .then(function (response) {
+        if (!response.ok) throw new Error(response.status);
+        return response.text();
+      })
+      .then(function (text) {
+        return window.copyToClipboard ? window.copyToClipboard(text) : navigator.clipboard.writeText(text);
+      })
+      .then(function () {
+        showIcon('copy-check', 'ico ico--ok');
+        copyButton.style.opacity = '';
+        copyButton.setAttribute('aria-label', 'Page context copied successfully!');
+        copyButton.classList.add('copied');
+        laterReset(function () { restore(); copyButton.classList.remove('copied'); copyButton.disabled = false; });
+      })
+      .catch(function () {
+        restore();
+        copyButton.style.opacity = '';
+        copyButton.setAttribute('aria-label', 'Failed to copy page context');
+        copyButton.disabled = false;
+        laterReset(function () {});
+      });
+  });
+
   const bar = make('div', { class: 'foot-bar' }, [
     make('span', { class: 'foot-fine' }, [
       document.createTextNode('A Gaia Research project · '),
       make('a', { href: 'https://research.gaiaskilltree.com', target: '_blank', rel: 'noopener', text: 'research.gaiaskilltree.com' }),
     ]),
-    make('button', { id: 'copyAgentFooterBtn', type: 'button', class: 'foot-copy', 'aria-label': 'Copy page context for agents', text: 'Copy page for agents' }),
+    copyButton,
   ]);
 
   el.textContent = '';

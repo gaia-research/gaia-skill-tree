@@ -161,26 +161,39 @@ test('the copy button icon keeps a hostile icon base inside one attribute', () =
   assert.equal(button.children[0].ns, SVG_NS);
 });
 
-test('the footer copy button finds agent.md from the script address when icons.js is absent', async () => {
-  for (const [src, wanted] of [['../js/ui.js?v=10.0.1', '../agent.md'], ['js/ui.js', 'agent.md'], [null, 'agent.md']]) {
-    const doc = makeDocument();
-    const clicks = [];
-    const button = Object.assign(doc.createElement('button'), {
-      classList: {add() {}, remove() {}}, childNodes: [], style: {}, addEventListener: (type, run) => clicks.push(run)
-    });
-    Object.assign(doc, {readyState: 'complete', addEventListener() {}, querySelectorAll: () => [], querySelector: () => null,
-      getElementById: (id) => (id === 'copyAgentFooterBtn' ? button : null),
-      currentScript: src && {getAttribute: () => src}});
-    const asked = [];
-    const sandbox = {document: doc, setTimeout: () => 0, window: null, sessionStorage: {getItem: () => '1', setItem() {}},
-      fetch: (url) => { asked.push(url); return Promise.reject(new Error('stop')); }};
-    sandbox.window = sandbox;
-    vm.runInContext(source('ui.js'), vm.createContext(sandbox));
-    assert.equal(clicks.length, 1);
-    clicks[0]({preventDefault() {}});
-    await Promise.resolve();
-    assert.deepEqual(asked, [wanted]);
+test('the footer copy button copies agent.md without ui.js, from every depth, and keeps its label without icons', async () => {
+  const cases = [['/', 'agent.md'], ['/about.html', 'agent.md'], ['/share/', '../agent.md'], ['/codex/trust-methodology.html', '../agent.md'],
+    ['/meta/reports/one.html', '../../agent.md'], ['/u/someone/', '../../agent.md']];
+  for (const [pathname, wanted] of cases) {
+    for (const icons of [false, true]) {
+      const doc = makeDocument();
+      const mount = doc.createElement('div');
+      doc.getElementById = (id) => (id === 'site-footer-mount' ? mount : null);
+      const asked = []; const copied = []; const later = [];
+      const sandbox = {document: doc, window: null, location: {pathname}, setTimeout: (run) => later.push(run), Array, Object,
+        fetch: (url) => { asked.push(url); return Promise.resolve({ok: true, text: () => Promise.resolve('context')}); },
+        navigator: {clipboard: {writeText: (text) => { copied.push(text); return Promise.resolve(); }}}};
+      sandbox.window = sandbox;
+      if (icons) sandbox.gaiaIconBase = () => 'assets/icons.svg';
+      const context = vm.createContext(sandbox);
+      vm.runInContext(source('mounts.js'), context);
+      vm.runInContext(source('site-footer.js'), context);
+      const button = findTag(mount, 'button')[0];
+      button.style = {}; button.classList = {add() {}, remove() {}}; button.childNodes = button.children.length ? button.children : [button.textContent];
+      const before = innerHtml(button);
+      button.listeners.click();
+      await new Promise(setImmediate);
+      assert.deepEqual([asked, copied], [[wanted], ['context']]);
+      assert.equal(button.attrs['aria-label'], 'Page context copied successfully!');
+      if (icons) assert.equal(findTag(button, 'use')[0].attrs.href, 'assets/icons.svg#copy-check');
+      else assert.equal(innerHtml(button), before);
+      assert.equal(later.length, 1);
+      later[0]();
+      assert.equal(button.attrs['aria-label'], 'Copy page context for agents');
+      assert.equal(button.disabled, false);
+    }
   }
+  assert.ok(!source('ui.js').includes('copyAgentFooterBtn'), 'one script owns the button');
 });
 
 test('the Atlas stale notice renders a hostile snapshot date as text', async () => {
