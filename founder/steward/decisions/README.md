@@ -131,6 +131,16 @@ malformed, open or differently resolved record acknowledges nothing. A stored
 level that differs from the frozen level is never acknowledged this way; it stays
 a founder decision. Steward never writes these records.
 
+## Credential findings sent to review (FD-01)
+
+`steward-credential-review-list-fd-01.json` uses the optional `credentialFindings`
+field: a list of findings, each with exactly `path`, `pattern`, `fingerprint`,
+`occurrence` and `contextSha256`, never a value. The secret scan reports those
+findings as Class B `credential_review` instead of Class C `credential_leak`. They
+stay open and each still needs an independently verified disposition record. The
+record's content is pinned in `credentialDispositions.py`; an edit other than
+adding `landedIn` empties the list until a new ruling changes the pin.
+
 ## Scoped unsafe-execution exceptions (#2283 F6)
 
 `unsafe_execution` findings the founder ruled a scoped exception are pinned in

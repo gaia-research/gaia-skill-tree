@@ -1402,9 +1402,10 @@ class SecretScanSensor:
 
     Routing defaults to Class C (``credential_leak``). The scanner never classifies
     a credential finding as B (``credential_review``) from source text alone.
-    A credential finding leaves Class C ONLY through an independently verified
-    per-finding disposition record (see ``credentialDispositions``).
-    Everything else, including every reference-looking value, stays C (``credential_leak``).
+    A credential finding leaves Class C in two ways only (see ``credentialDispositions``):
+    an independently verified per-finding disposition record decides it, or the
+    founder's pinned FD-01 list names it exactly, which moves it, still open, to
+    Class B review. Everything else, including every reference-looking value, stays C.
     """
 
     id = "secret-scan"
@@ -1483,10 +1484,7 @@ class SecretScanSensor:
             source=self.id,
             status="drift",
             current_state=current,
-            observed_state={
-                **finding_payload(findings),
-                "patternCounts": dict(sorted(Counter(item["pattern"] for item in findings).items())),
-            },
+            observed_state=self._payload(findings),
             confidence=confidence,
             provenance={
                 "check": "credential-shaped regular expressions; matches are fingerprinted, never stored",
@@ -1502,11 +1500,18 @@ class SecretScanSensor:
         # Identical occurrences (same pattern, fingerprint AND context) cannot be
         # told apart after any edit, so neither is rebound: fail closed.
         shared = Counter((item.finding["pattern"], item.finding["fingerprint"], item.contextHash) for item in located)
+        distinct = [
+            shared[(item.finding["pattern"], item.finding["fingerprint"], item.contextHash)] == 1 for item in located
+        ]
         matches = [
-            None
-            if shared[(item.finding["pattern"], item.finding["fingerprint"], item.contextHash)] > 1
-            else registry.match(leak.debt_id, rel, item.finding, index, item.contextHash)
-            for item, index in zip(located, indexes)
+            registry.match(leak.debt_id, rel, item.finding, index, item.contextHash) if alone else None
+            for item, index, alone in zip(located, indexes, distinct)
+        ]
+        # Findings the founder's pinned list (FD-01) sends to review. They stay open.
+        review = [
+            item
+            for item, index, alone, match in zip(located, indexes, distinct, matches)
+            if match is None and alone and registry.listed(rel, item.finding, index, item.contextHash)
         ]
         decided = [(item, match) for item, match in zip(located, matches) if match is not None]
         undecided = [item for item, match in zip(located, matches) if match is None]
@@ -1535,9 +1540,35 @@ class SecretScanSensor:
                 "decidedFindings": [match.summary(item.finding["line"]) for item, match in decided],
                 "undecidedFindingCount": len(undecided),
             }
-        if not annotations:
-            return [leak]
-        return [replace(leak, observed_state={**leak.observed_state, **annotations})]
+        if not review:
+            return [replace(leak, observed_state={**leak.observed_state, **annotations})] if annotations else [leak]
+        routed = {id(item) for item in review}
+        kept = [item for item in located if id(item) not in routed]
+        if annotations:
+            annotations["undecidedFindingCount"] = len(undecided) - len(review)
+        reviewDebt = replace(
+            leak,
+            kind="credential_review",
+            observed_state={
+                **self._payload([item.finding for item in review]),
+                "reviewList": f"{credentialDispositions.DECISIONSDIR}/{credentialDispositions.REVIEWLISTID}.json",
+            },
+        )
+        if len(undecided) > len(review):
+            leak = replace(leak, observed_state={**self._payload([item.finding for item in kept]), **annotations})
+        else:
+            # Nothing Class C is left in this file. The findings are not resolved: they are open under review.
+            leak = replace(leak, status="healthy", observed_state={
+                "reclassifiedTo": "credential_review", "reviewDebtId": reviewDebt.debt_id, **annotations,
+            })
+        return [leak, reviewDebt]
+
+    @staticmethod
+    def _payload(findings: list[dict[str, Any]]) -> dict[str, Any]:
+        return {
+            **finding_payload(findings),
+            "patternCounts": dict(sorted(Counter(item["pattern"] for item in findings).items())),
+        }
 
     @staticmethod
     def _locate(rel: str, text: str, tally: _SecretTally) -> list[_Located]:

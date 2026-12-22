@@ -80,7 +80,10 @@ _RECORD_KEYS = frozenset({
 })
 _RECORD_OPTIONAL_KEYS = frozenset({
     "resolution", "landedIn", "authorizedDebtIds", "authorizedWorkItems", "authorizedTargets",
+    "credentialFindings",
 })
+# One credential-shaped finding by exact identity: never the matched value, never a line number.
+_CREDENTIAL_FINDING_KEYS = frozenset({"path", "pattern", "fingerprint", "occurrence", "contextSha256"})
 
 # A decided record carrying this resolution is a founder approval whose change
 # is not yet recorded as landed: it still needs someone to implement or land it.
@@ -240,6 +243,26 @@ def load_decision_records(repo_root: Path) -> tuple[dict, ...]:
     return tuple(records)
 
 
+def _credentialFindingsValid(value: Any) -> bool:
+    """A non-empty list of exact, distinct finding identities and nothing else."""
+
+    if not isinstance(value, list) or not value:
+        return False
+    seen = set()
+    for item in value:
+        if (
+            not isinstance(item, dict)
+            or set(item) != _CREDENTIAL_FINDING_KEYS
+            or not all(isinstance(item[key], str) and item[key].strip() for key in ("path", "pattern"))
+            or not isinstance(item["fingerprint"], str) or not re.fullmatch(r"[0-9a-f]{12}", item["fingerprint"])
+            or not isinstance(item["contextSha256"], str) or not re.fullmatch(r"[0-9a-f]{64}", item["contextSha256"])
+            or type(item["occurrence"]) is not int or item["occurrence"] < 0
+        ):
+            return False
+        seen.add((item["path"], item["pattern"], item["fingerprint"], item["occurrence"]))
+    return len(seen) == len(value)
+
+
 def _check_record(record: Mapping[str, Any]) -> str | None:
     """Return why a record is malformed, or None when it is valid."""
 
@@ -286,6 +309,8 @@ def _check_record(record: Mapping[str, Any]) -> str | None:
         or not all(isinstance(item, str) and item.strip() for item in body["authorizedWorkItems"])
     ):
         return "authorizedWorkItems must be a list of non-empty strings when present"
+    if "credentialFindings" in body and not _credentialFindingsValid(body["credentialFindings"]):
+        return "credentialFindings must list distinct findings by path, pattern, fingerprint, occurrence and contextSha256"
     for key in ("decision", "whyItMatters", "recommended", "alternative", "unblocks"):
         if not isinstance(body[key], str) or not body[key].strip():
             return f"{key} must be a non-empty string"
