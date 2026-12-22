@@ -150,6 +150,7 @@
 | ○ [ruvnet](../docs/u/ruvnet/)/github-multi-repo | Basic | 2★ | `/multi-repo-coordination` |
 | · [ruvnet](../docs/u/ruvnet/)/ruflo | Fusion | 4★ | `/multi-topology-orchestration` |
 | · ████████/transformers-js | Fusion | — | `/multimodal-reasoning` |
+| · ████████/verify | Fusion | — | `/mutation-based-test-adequacy` |
 | · [k-dense-ai](../docs/u/k-dense-ai/)/pytorch-lightning | Fusion | 2★ | `/neural-training-orchestration` |
 | · /ontology-alignment | Fusion | — | `/ontology-alignment` |
 | ○ [disler](../docs/u/disler/)/opinion | Basic | 2★ | `/opinion` |
@@ -256,6 +257,7 @@
 | ○ [ruvnet](../docs/u/ruvnet/)/agentdb-optimization | Basic | 2★ | `/vector-db-optimization` |
 | ○ [ruvnet](../docs/u/ruvnet/)/agentdb-vector-search | Basic | 2★ | `/vector-search` |
 | · [obra](../docs/u/obra/)/verification-before-completion | Fusion | 3★ | `/verification-before-completion` |
+| · [mizchi](../docs/u/mizchi/)/explainer | Fusion | 3★ | `/verified-adaptive-explanation` |
 | · [addy-osmani](../docs/u/addy-osmani/)/planning-and-task-breakdown | Fusion | 3★ | `/vertical-slice-planning` |
 | ○ [fahniazz](../docs/u/fahniazz/)/captions | Basic | 4★ | `/video-captions` |
 | · [heygen-com](../docs/u/heygen-com/)/hyperframes | Fusion | 4★ | `/video-composition` |
