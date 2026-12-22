@@ -20,6 +20,13 @@ class FakeNode {
   removeAttribute(k) { delete this.attrs[k]; if (k === 'hidden') this.hidden = false; }
   getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; }
   appendChild(c) { this.children.push(c); return c; }
+  append(...nodes) { nodes.forEach((n) => this.children.push(typeof n === 'string' ? new FakeText(n) : n)); }
+  insertBefore(c, before) {
+    const at = this.children.indexOf(before);
+    this.children.splice(at < 0 ? this.children.length : at, 0, c);
+    return c;
+  }
+  get firstChild() { return this.children[0] || null; }
   replaceChildren(...nodes) { this.own = ''; this.children = nodes; }
   addEventListener(type, fn) { this.listeners[type] = fn; }
   querySelector() { return null; }
@@ -39,11 +46,29 @@ function makeDocument(extra) {
     readyState: 'complete',
     documentElement: { getAttribute() { return null; } },
     createElement: (tag) => new FakeNode(tag),
+    createElementNS: (ns, tag) => new FakeNode(tag),
     createTextNode: (value) => new FakeText(value),
     getElementById: (id) => byId[id] || null,
     addElementById(id) { byId[id] = new FakeNode('div'); byId[id].id = id; return byId[id]; },
   }, extra || {});
   return doc;
+}
+
+// Markup-like text of a fake tree, so a test can assert on structure. Attributes
+// keep the order they were set in; text and attribute values are escaped.
+const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const escapeText = (value) => String(value).replace(/[&<>"']/g, (c) => ENTITIES[c]);
+
+function toHtml(node) {
+  if (node.tag === '#text') return escapeText(node.value);
+  const attrs = Object.assign(node.className ? { class: node.className } : {}, node.attrs);
+  const open = '<' + node.tag + Object.keys(attrs).map((k) => ' ' + k + '="' + escapeText(attrs[k]) + '"').join('');
+  if ((node.tag === 'path' || node.tag === 'line') && !node.children.length) return open + '/>';
+  return open + '>' + innerHtml(node) + '</' + node.tag + '>';
+}
+
+function innerHtml(node) {
+  return escapeText(node.own) + node.children.map(toHtml).join('');
 }
 
 // Every element tag and attribute name under root, for "nothing executable" checks.
@@ -54,4 +79,4 @@ function inventory(root) {
   return { tags, attrs };
 }
 
-module.exports = { FakeNode, FakeText, makeDocument, inventory };
+module.exports = { FakeNode, FakeText, makeDocument, inventory, toHtml, innerHtml };
