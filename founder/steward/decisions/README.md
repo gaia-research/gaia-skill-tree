@@ -4,9 +4,9 @@ One JSON file per open founder decision that is **not** produced by a sensor:
 a product, ontology, or policy question someone has to answer. The Steward
 founder desk (`src/gaia_cli/steward/desk.py`) reads every `*.json` file in this
 directory; each record whose `status` is `open` appears under
-`NEEDS YOUR DECISION`. The scoped issue-family lock consumer also reads the four
-`issue-question-q-*.json` records described below; the existing #2283 marker document
-is an explicit prerequisite, not a decision record.
+`NEEDS YOUR DECISION`. Issue reconciliation also reads the four `issue-question-q-*.json`
+records and the scoped #1796 repoint decision described below. The existing #2283
+marker document is an explicit prerequisite for the four locks, not a decision record.
 
 Records are for questions a person raises on purpose. Questions Steward
 discovers itself (Class C debt, escalated lane entries) reach the desk
@@ -94,6 +94,15 @@ cites the decision record; it does not rewrite issue or registry payloads.
 These records do **not** decide `steward-issue-closure-authority.json`, change
 `writesEnabled`, activate workflows or update a live ledger. Old persisted debt
 requires a separate authorized re-observation before its queue state can change.
+
+## Closed issue #1796 — intentional repoint (FD-05)
+
+`steward-issue-1796-intentional-repoint.json` records only the founder's #1796
+ruling. Issue hygiene omits the version-discrepancy reason for that exact closed
+Ruflo v3.41.2 umbrella only if the AgentDB record still matches the repoint and
+its latest upstream sync event matches the pinned digest. Missing or mismatched
+proof leaves version detection unchanged. This does not decide any proposal or
+question, cover open children (including #1996 under #1823), or authorize writes.
 
 ## Frozen post-freeze history acknowledgements (#2283 S7)
 

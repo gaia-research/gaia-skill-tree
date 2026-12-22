@@ -21,7 +21,9 @@ from typing import Any, Mapping
 
 from gaia_cli.steward.issuehygiene.census import closedOnlyIncomplete, COMPLETE, Census, validateCensus
 from gaia_cli.steward.issuehygiene.hygienepolicy import HygienePolicy
-from gaia_cli.steward.issuehygiene.questions import AMENDED_RESOLUTIONS, BASELINE_CHILDREN, BINDINGS, decidedBindings
+from gaia_cli.steward.issuehygiene.questions import (
+    AMENDED_RESOLUTIONS, BASELINE_CHILDREN, BINDINGS, REPOINT_EVENT_SHA256, REPOINT_REPO, decidedBindings, repointDecided,
+)
 from gaia_cli.steward.primitives.redact import scrub
 from gaia_cli.steward.issuehygiene.identity import Graph, Identity, buildGraph, classify, compareVersions, labelNames
 from gaia_cli.steward.issuehygiene.registryindex import (
@@ -713,6 +715,7 @@ class ClosedUmbrella:
     candidateIds: frozenset | None
     childRefs: tuple[int, ...]
     identityReasons: tuple[str, ...]
+    title: str | None
     # Normalized identities of the candidates this closed batch carried, and the child issues its rows name.
     candidateForms: frozenset = frozenset()
     rowChildren: frozenset = frozenset()
@@ -819,13 +822,14 @@ def childVerdict(ctx: Context, draft: Draft, closed: ClosedUmbrella) -> str:
 def closedUmbrellaOf(identity: Identity, row: dict) -> ClosedUmbrella:
     reason = row.get("stateReason")
     closedAt = row.get("closedAt")
+    title = row.get("title")
     forms, rowChildren = candidateForms(identity)
     return ClosedUmbrella(
         number=identity.number, kind=identity.kind, key=identity.key, suite=identity.suite, version=identity.version,
         stateReason=reason if isinstance(reason, str) else None,
         closedAt=closedAt if isinstance(closedAt, str) else None,
         candidateIds=candidateIdsOf(identity), childRefs=identity.childRefs, identityReasons=identity.reasons,
-        candidateForms=forms, rowChildren=rowChildren,
+        title=title if isinstance(title, str) else None, candidateForms=forms, rowChildren=rowChildren,
     )
 
 
@@ -850,7 +854,24 @@ def closedBatchRepeatOf(ctx: Context, draft: Draft) -> int | None:
     return max(closed.number for closed in repeats) if repeats else None
 
 
-def evaluateClosedUmbrellas(ctx: Context) -> list[dict]:
+def isIntentionalRepoint(ctx: Context, closed: ClosedUmbrella, record: NamedRecord) -> bool:
+    """FD-05: recognize only the pinned historical Ruflo release and proven AgentDB repoint."""
+    return (
+        ctx.census.document is not None and ctx.census.document.get("repo") == REPOINT_REPO
+        and closed.number == 1796 and closed.number not in ctx.drafts
+        and closed.stateReason == "completed" and closed.closedAt == "2026-09-12T12:30:12Z"
+        and closed.title == "[upstream] ruvnet/ruflo → v3.41.2"
+        and closed.suite == "upstream-suite:ruvnet/agentdb" and closed.version == "v3.41.2"
+        and closed.identityReasons == ("title-payload-suite-mismatch:ruvnet/ruflo!=ruvnet/agentdb",)
+        and record.path == "registry/named/ruvnet/agentdb.md"
+        and record.upstreamRepo == "ruvnet/agentdb" and record.upstreamVersion == "v3.10.0"
+        and record.upstreamSourceUrl == "https://github.com/ruvnet/agentdb/releases/tag/v3.10.0"
+        and record.github is not None and record.github.repo == "ruvnet/agentdb"
+        and record.upstreamSyncSha256 == REPOINT_EVENT_SHA256
+    )
+
+
+def evaluateClosedUmbrellas(ctx: Context, repointAuthorized: bool) -> list[dict]:
     """Founder ruling #6. A closed umbrella is a completed epic: the closure is preserved and never reversed here.
 
     Two consequences. A repeat of that exact batch (same suite and version, no new candidate) is duplicate
@@ -884,7 +905,8 @@ def evaluateClosedUmbrellas(ctx: Context) -> list[dict]:
             record = ctx.registry.byId(repoId)
             if record is not None and record.upstreamVersion is not None \
                     and compareVersions(closed.version, record.upstreamVersion) > 0 \
-                    and mergedSyncFor(ctx, repoId, closed.version) is None:
+                    and mergedSyncFor(ctx, repoId, closed.version) is None \
+                    and not (repointAuthorized and isIntentionalRepoint(ctx, closed, record)):
                 reasons.append(f"registry-behind-closure:registry={record.upstreamVersion},umbrella={closed.version}")
                 evidence.append(ev("registry", record.path, record.sha256,
                                    f"suite record carries upstream version {record.upstreamVersion}; the closed umbrella claims {closed.version} and no merged sync pull request names it"))
@@ -1307,7 +1329,7 @@ def reconcile(
             draft = ctx.drafts[number]
             if draft.kind == "umbrella":
                 evaluateUmbrella(ctx, draft)
-        discrepancies = evaluateClosedUmbrellas(ctx)
+        discrepancies = evaluateClosedUmbrellas(ctx, repointAuthorized=not degraded and repointDecided(decisionRecords))
         applyFounderLocks(ctx, decisionRecords)
         # A3 reads its superseder's final authority, so superseded umbrellas are finalized after all others.
         for number in sorted(ctx.drafts):
