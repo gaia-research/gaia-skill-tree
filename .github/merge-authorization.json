@@ -1,5 +1,5 @@
 {
-  "$comment": "Unattended PR merge policy (issue #2175). There are no approvers and no grant commands (founder ruling 2026-11-27): this file IS the authority. Read from the DEFAULT branch through the API on every evaluation; a PR that edits it touches .github/** and is never auto-merged. A same-repo, non-draft PR lands unattended only if every changed path (incl. rename sources) matches unattendedPaths and none matches protectedPaths (the code's built-in list and ABSOLUTEFLOOR are always added), it changes at most maxChangedFiles files, its base is in allowedBaseBranches, and required checks are green. Everything else waits for the founder's manual merge, except a PR that qualifies for the oneShot route below (founder ratification 2026-12-20, RFC #2723; Steward profile: docs/adr/0001-steward-one-shot.md). Widening unattendedPaths is a founder decision. See scripts/pr_merge_authorization.py. Requires a repository ruleset with required status checks on the base branch (classic branch protection is not detected and fails closed). maxChangedFiles 19 matches the previous '< 20' limit. Set unattendedPaths to [] to switch unattended landing off.",
+  "$comment": "Unattended PR merge policy (issue #2175). There are no approvers and no grant commands (founder ruling 2026-11-27): this file IS the authority. Read from the DEFAULT branch through the API on every evaluation; a PR that edits it touches .github/** and is never auto-merged. A same-repo, non-draft PR lands unattended only if every changed path (incl. rename sources) matches unattendedPaths and none matches protectedPaths (the code's built-in list, ABSOLUTEFLOOR and the tests that need review, guardTest, are always added), it changes at most maxChangedFiles files, its base is in allowedBaseBranches, and required checks are green. Everything else waits for the founder's manual merge, except a PR that qualifies for the oneShot route below (founder ratification 2026-12-20, RFC #2723; Steward profile: docs/adr/0001-steward-one-shot.md). Widening unattendedPaths is a founder decision. See scripts/pr_merge_authorization.py. Requires a repository ruleset with required status checks on the base branch (classic branch protection is not detected and fails closed). maxChangedFiles 19 matches the previous '< 20' limit. Set unattendedPaths to [] to switch unattended landing off.",
   "allowedBaseBranches": [
     "main"
   ],
@@ -161,7 +161,7 @@
         ]
       },
       "steward-maintenance": {
-        "$comment": "gaia-steward-full --oneshot (ADR-0001): the run's integration branch dev/steward-oneshot-<grant issue>, or -<grant issue>-<topic>, landing on main. The only profile that narrows the default floor, so four controls replace the founder click it removes: guardPaths (two reviewers), frontendPaths (design attestation), workflowPaths (structural guard) and the check rules. A path outside the lists below, or on the absolute floor, takes the founder gate, and so does the whole PR that carries it. How the lists interact: a page in both regionOnlyPaths and frontendPaths needs no attestation when only its generated regions changed; otherwise it falls through to the attestation instead of refusing (README.md is region-only and refuses). An added, removed or renamed page needs basis=generated, and top-level and section pages (modifyOnlyPaths) cannot be added or removed at all. The scripts and modules in frontendPaths write what a visitor sees; a diff that touches code and a page or SVG under docs/ needs the attestation whichever files they are. All of src/gaia_cli/ is a guard path, so a module nobody listed still gets a second reviewer; so is any file added under scripts/ and any new founder record (the gate's NEWCODEPATHS and FOUNDERRECORDNAME). An existing founder record cannot change. The bundled schema mirror may be modified as a guard path; the canonical registry/schema may not. A workflow that holds a write permission or a secret, defines a check named here, runs on a privileged trigger or is on the gate's TIMEOUTONLYWORKFLOWS list may only gain timeout-minutes.",
+        "$comment": "gaia-steward-full --oneshot (ADR-0001): the run's integration branch dev/steward-oneshot-<grant issue>, or -<grant issue>-<topic>, landing on main. The only profile that narrows the default floor, so four controls replace the founder click it removes: guardPaths (two reviewers), frontendPaths (design attestation), workflowPaths (structural guard) and the check rules. A path outside the lists below, or on the absolute floor, takes the founder gate, and so does the whole PR that carries it. All code is a guard path. So are, by rule in the gate, tests/steward/**, the authorization and trust tests, every Python file under tests/ that is not a test module, and a campaign record named like a decision. Every page or SVG under docs/ needs the design attestation, regenerated output included (basis=generated), and so do the scripts and modules in frontendPaths, which write what a visitor sees. README.md may change only inside its generated regions and needs none. An added, removed or renamed page needs basis=generated, and top-level and section pages (modifyOnlyPaths) cannot be added or removed at all. An existing file under founder/reports/ or founder/handovers/ cannot change outside founder/reports/<campaign>/, where the campaign is the one named in the run's grant. The bundled schema mirror may be modified; the canonical registry/schema may not. A workflow that holds a write permission or a secret, defines a check named here, runs on a privileged trigger or is on the gate's TIMEOUTONLYWORKFLOWS list may only gain timeout-minutes.",
         "version": 1,
         "skill": "gaia-steward-full",
         "allowedBaseBranches": [
@@ -174,7 +174,8 @@
           "tests/**",
           ".agents/skills/**",
           ".claude/skills/**",
-          "docs/agents/**",
+          "docs/agents/**/*.md",
+          "docs/agents/**/*.json",
           "docs/architecture/**/*.md",
           "docs/en/**/*.md",
           "docs/tree.md",
@@ -238,46 +239,12 @@
         ],
         "guardPaths": [
           "src/gaia_cli/**",
-          "scripts/validate*.py",
-          "scripts/build_docs.py",
-          "scripts/check_*.py",
-          "scripts/pr_guards.py",
-          "scripts/verify_*.py",
-          "scripts/sync_*.py",
-          "scripts/lib/**",
-          "scripts/lint/**",
-          "scripts/lexicon/**",
-          "scripts/license-matrix.json",
-          "scripts/html_sinks_baseline.json",
-          "scripts/validate-licenses.ts",
-          "scripts/steward_*",
-          "scripts/steward-browser/**",
-          "scripts/gen_steward_agent_workflows.py",
-          "scripts/quick_validate*.py",
-          "scripts/merge_gate_check.py",
-          "scripts/upstream_watcher/**",
-          "scripts/publication_context.py",
-          "scripts/assemble_gaia.py",
-          "scripts/intake_recovery.py",
-          "scripts/buildChallengeReceipt.py",
-          "scripts/auditApexAtG7.py",
-          "scripts/countApexSkills.py",
-          "scripts/stargazerHeartbeat.py",
-          "scripts/generateOgCards.py",
-          "scripts/regen_og_pngs.js",
-          "scripts/jev_advisory.py",
-          "scripts/jev_ci_budget.py",
-          "scripts/contentEngine/**",
-          "scripts/benchmarks/humaneval/**",
-          "tests/**/conftest.py",
-          "tests/steward/**",
-          "tests/test_authz.py",
-          "tests/test_trust*.py",
+          "scripts/**",
+          ".github/workflows/*.yml",
           ".agents/skills/gaia-steward-*/**",
           ".claude/skills/gaia-steward-*/**",
           ".agents/skills/gaia-full-pipeline/**",
           ".claude/skills/gaia-full-pipeline/**",
-          ".github/workflows/*.yml",
           "docs/agents/curation-authority-map.md",
           "docs/agents/curation-principles.md",
           "founder/steward/README.md",
@@ -309,6 +276,7 @@
           "scripts/run_meta_sweep.py",
           "src/gaia_cli/graph.py",
           "src/gaia_cli/cardRenderer.py",
+          "src/gaia_cli/formatting.py",
           "src/gaia_cli/tui/**"
         ],
         "workflowPaths": [
@@ -318,15 +286,12 @@
           "registry/named/**",
           "docs/*.html",
           "docs/*/index.html",
-          "src/gaia_cli/data/registry/schema/**"
+          "src/gaia_cli/data/registry/schema/**",
+          "founder/MEMORY.md"
         ],
         "numericOnlyPaths": [],
         "regionOnlyPaths": [
-          "README.md",
-          "docs/*.html",
-          "docs/*/index.html",
-          "docs/*/*/index.html",
-          "docs/named/report.html"
+          "README.md"
         ],
         "requiredChecks": [
           "Schema + DAG + Integrity Checks",

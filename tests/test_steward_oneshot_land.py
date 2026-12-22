@@ -125,7 +125,7 @@ def testPlanPreviewWritesNothingAndApplyCreatesExactlyOneIssue(tmp_path, capsys,
     code, out = plan(tmp_path, capsys, "--apply")  # resume: anchored, nothing written again
     assert code == 0 and len(fake.writes) == 1 and out["trackingIssue"]["number"] == 501
     # The body neither carries a grant nor reads as a revocation.
-    assert not gate.GRANTBLOCK.search(write[-1]) and not gate.REVOKELINE.search(write[-1])
+    assert not gate.GRANTBLOCK.search(write[-1]) and not gate.revokes(write[-1], RUNID)
 
 
 @pytest.mark.parametrize("fake", [
@@ -208,6 +208,25 @@ def testGrantForAStewardRun(anchored, capsys, fakeGh):
     assert "--integration-branch dev/steward-oneshot-77" in status["nextCommand"]
 
 
+def testTheGrantCarriesTheCampaignInItsScope():
+    ledger = oneshot.newStewardLedger("december-sweep")
+    grant = oneshot.renderGrant(ledger, invocation=INVOCATION, now=NOW)
+    other = oneshot.renderGrant({**ledger, "campaign": "january-sweep"}, invocation=INVOCATION, now=NOW)
+    assert grant["campaign"] == "december-sweep" and gate.CAMPAIGNSLUG.fullmatch(grant["campaign"])
+    assert grant["scopeSha256"] != other["scopeSha256"]
+    assert gate.CAMPAIGNSLUG.pattern == oneshot.CAMPAIGNSLUG.pattern
+    assert not gate.revokes(oneshot.grantComment(grant), RUNID), "the grant explains the marker without using it"
+
+
+def testANewCampaignMayNotReuseAnOldFolder(tmp_path, capsys, fakeGh):
+    (tmp_path / "founder" / "reports" / "december-sweep").mkdir(parents=True)
+    fake = fakeGh(PlanGh())
+    code, err = plan(tmp_path, capsys, "--apply")
+    assert code == 1 and "already exists" in err and fake.writes == []
+    fakeGh(PlanGh(issues=[issue(77, MARKER)]))  # the same run, resumed: its folder is its own
+    assert plan(tmp_path, capsys, "--apply")[0] == 0
+
+
 def testCurationGrantIsUnchanged():
     """The bytes the 2026-12-20 CLI produced for the same input."""
     granted = datetime.datetime(2026, 12, 20, tzinfo=datetime.timezone.utc)
@@ -225,7 +244,7 @@ def testBranchTrailersAndSteps(anchored, capsys):
     assert cli("trailers", RUNID, "--executor", "steward-lead", *root) == 0
     assert gate.parseTrailers(capsys.readouterr().out) == {
         "profile": "steward-maintenance@1", "grant": "#77", "run": RUNID, "executor": "steward-lead"}
-    for refused in (("reconcile",), ("grant",), ("land",), ("nope",)):  # out of order, or not this command's to record
+    for refused in (("reconcile",), ("grant",), ("land",), ("land", "--note", "early"), ("nope",)):
         assert cli("step", RUNID, *refused, *root) == 1
     unanchored = oneshot.newStewardLedger("december-sweep")
     with pytest.raises(ValueError, match="no anchored issue"):
@@ -255,7 +274,7 @@ class LandGh:
     """GitHub as the landing command sees it, with one switch per failure."""
 
     def __init__(self, merge="ok", checks="success", reviewer="reviewer-1", commentFails=False, landsAnyway=False,
-                 parents=(BASE, HEAD), mainStatus="ahead", files=("scripts/exportGexf.py",), readFails=False,
+                 parents=(BASE, HEAD), mainStatus="ahead", files=("docs/agents/domain.md", "tests/test_graph.py"), readFails=False,
                  mergedBase="main"):
         self.merge, self.checks, self.reviewer, self.commentFails = merge, checks, reviewer, commentFails
         self.landsAnyway, self.parents, self.mainStatus, self.files = landsAnyway, parents, mainStatus, files
@@ -362,9 +381,11 @@ def testLandMergesPinnedReadsBackAndPostsOneReceipt(anchored, capsys, fakeGh):
     receipt = json.loads(body.split("```gaia-oneshot-landing\n")[1].split("\n```")[0])
     assert where == "issues/77/comments" and receipt["mergeCommit"] == MERGE and receipt["readBack"] is True
     assert receipt["decision"] == out["decision"]["receipt"]
-    assert not gate.GRANTBLOCK.search(body) and not gate.REVOKELINE.search(body)
+    assert not gate.GRANTBLOCK.search(body) and not gate.revokes(body, RUNID)
     kinds = [r["kind"] for r in oneshot.loadLedger(RUNID, anchored)["receipts"]]
     assert kinds.count("landing") == 1
+    # Earlier steps were never recorded here, so landing says which instead of skipping them.
+    assert next(s for s in oneshot.loadLedger(RUNID, anchored)["steps"] if s["id"] == "land")["state"] == "pending"
 
 
 @pytest.mark.parametrize("fake", [
@@ -463,3 +484,83 @@ def testMergeCheckDumpsWorkflowContentsAndIgnoresPathsThatRewriteTheUrl(capsys, 
     assert seen == [f"contents/.github/workflows/sdk-tests.yml?ref={BASE}", f"contents/.github/workflows/sdk-tests.yml?ref={HEAD}"]
     out = json.loads(capsys.readouterr().out)
     assert any("identical contents" in r for r in out["reasons"])
+
+
+# --- the whole run, by following the CLI's own next command -----------------------------------
+
+class RunGh(PlanGh):
+    """Planning until the merge, then GitHub as the landing command sees it."""
+
+    def __init__(self, **landing):
+        super().__init__()
+        self.landing = LandGh(**landing)
+
+    def __call__(self, args):
+        path = next(a for a in args if a.startswith(("repos/", "search/")))
+        planning = path == "search/issues" or "/issues?state=open" in path or path.endswith("/issues") or path.endswith("/labels") \
+            or (path.endswith("/issues/77/comments") and not self.landing.merged)
+        if planning:
+            answer = super().__call__(args)
+            return answer.replace("501", "77")
+        if "--paginate" in args and "/issues/77/comments" in path and not self.grantPosted():
+            return "[]"
+        return self.landing(args)
+
+    def grantPosted(self):
+        return any("gaia-oneshot-grant" in str(w) for w in self.writes)
+
+
+def nextOf(capsys, root):
+    assert cli("status", RUNID, "--root", str(root)) == 0
+    return json.loads(capsys.readouterr().out)["nextCommand"]
+
+
+@pytest.mark.parametrize("answer", ["ok", "lost"])
+def testFollowingTheNextCommandReachesClose(tmp_path, capsys, fakeGh, answer):
+    fake = fakeGh(RunGh(**({} if answer == "ok" else {"merge": ghError(502), "landsAnyway": True})))
+    root = ("--root", str(tmp_path))
+    code, out = plan(tmp_path, capsys)
+    assert code == 0 and out["nextCommand"] == "gaia dev oneshot steward-plan --campaign december-sweep --apply"
+    assert plan(tmp_path, capsys, "--apply")[0] == 0
+    assert nextOf(capsys, tmp_path) == f"gaia dev oneshot grant {RUNID} --invocation '<founder invocation>' --apply"
+    assert cli("grant", RUNID, "--invocation", INVOCATION, "--apply", *root) == 0
+    capsys.readouterr()
+    for step in ("reconcile", "observe", "execute"):
+        command = nextOf(capsys, tmp_path)
+        assert f"gaia steward full run --oneshot {RUNID}" in command and command.endswith(f"gaia dev oneshot step {RUNID} {step}")
+        assert cli("step", RUNID, step, *root) == 0
+        capsys.readouterr()
+    assert nextOf(capsys, tmp_path).startswith("gaia dev oneshot land <PR>")
+    assert land(capsys, tmp_path)[0] == 0
+    assert land(capsys, tmp_path, "--apply")[0] == 0
+    assert nextOf(capsys, tmp_path) == f"gaia dev oneshot step {RUNID} close"
+    assert cli("step", RUNID, "close", *root) == 0
+    capsys.readouterr()
+    assert nextOf(capsys, tmp_path) == "nothing: every step is recorded"
+    ledger = oneshot.loadLedger(RUNID, tmp_path)
+    assert [s["state"] for s in ledger["steps"]] == ["done"] * 10 and not oneshot.verifyReceiptChain(ledger)
+    assert oneshot.landedPullRequests(ledger) == [9] and len(fake.landing.merges) == 1
+
+
+def testAMergeMadeAnotherWayCanStillBeRecorded(anchored, capsys):
+    root = ("--root", str(anchored))
+    ledger = oneshot.loadLedger(RUNID, anchored)
+    for step in ("grant", "reconcile", "observe", "execute", "verify"):
+        oneshot.markStep(ledger, step, "done")
+    ledger["grant"] = {"commentId": 1}
+    oneshot.saveLedger(ledger, anchored)
+    assert cli("step", RUNID, "land", *root) == 1
+    assert "how it was read back" in capsys.readouterr().err
+    assert cli("step", RUNID, "land", "--note", f"#9 merged by the workflow as {MERGE}; read back on main", *root) == 0
+    assert cli("step", RUNID, "close", *root) == 0
+
+
+def testLandingBeforeTheEarlierStepsAreRecordedIsRecoverable(anchored, capsys, fakeGh):
+    fakeGh(LandGh())
+    assert cli("land", "9", "--apply", "--root", str(anchored)) == 0
+    assert "steps grant, reconcile, observe, execute are not recorded yet" in capsys.readouterr().err
+    ledger = oneshot.loadLedger(RUNID, anchored)
+    oneshot.markStep(ledger, "grant", "done")
+    oneshot.saveLedger(ledger, anchored)
+    for step in ("reconcile", "observe", "execute", "verify", "land", "close"):
+        assert cli("step", RUNID, step, "--root", str(anchored)) == 0, step

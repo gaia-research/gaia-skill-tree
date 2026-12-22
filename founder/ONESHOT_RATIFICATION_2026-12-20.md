@@ -177,12 +177,14 @@ The founder extended this framework to Gaia Steward. The contract, the verbatim 
   **default floor** is the list in §IV; it still binds every profile, except where a profile names `floorExceptions`.
   Only the Steward profile does.
 - **§V** gains four controls that apply where the profile asks for them: a second independent reviewer when the diff touches
-  code that judges other code, a design attestation when it touches frontend source, a content guard on workflow files, and
+  code or the tests that judge it, a design attestation when it touches a page or the code that writes one, a content guard on workflow files, and
   the rule that every check run on the head must have finished.
 - **§VII** is unchanged. Class C matters, design decisions and floor paths stop for the founder.
 
-The paths and checks of the two §III profiles are unchanged. Three rules now reach every one-shot profile: closing the grant
-issue ends the grant, a malformed review marker for the exact head refuses instead of being ignored, and a revoke comment is
-read however GitHub stores its line ends. The unattended test-only route now also refuses absolute-floor paths, such as the
-gate's own tests. The bootstrap pull request that carries this amendment was
+The paths and checks of the two §III profiles are unchanged. Four rules now reach every one-shot profile: closing the grant
+issue ends the grant; a malformed review marker for the exact head refuses instead of being ignored; any admin comment line that
+starts with the revoke marker revokes, whatever its case or formatting, unless it names only another run; and bodies with
+Windows line ends are read on every route, so trailers written that way now count. A pull request that declares the one-shot
+route is judged only on it. The unattended test-only route now also refuses absolute-floor paths, such as the gate's own tests,
+and the tests that judge Steward, authorization and trust. The bootstrap pull request that carries this amendment was
 merged on the founder's explicit instruction, not on the route it creates.

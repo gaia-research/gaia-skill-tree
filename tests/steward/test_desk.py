@@ -475,6 +475,7 @@ def test_to_dict_is_json_serialisable_and_complete() -> None:
 # Review fixes (D8, D9, D11, D13 and mutation gaps)
 # =============================================================================
 
+import gaia_cli.steward.decisionrecords as decisionrecords
 import gaia_cli.steward.desk as desk_module
 import gaia_cli.steward.models as models_module
 from gaia_cli.steward.desk import DECISIONS_RELATIVE_DIR
@@ -540,7 +541,7 @@ def test_recursion_and_memory_errors_are_contained(
     def explode(*args, **kwargs):
         raise error("simulated")
 
-    monkeypatch.setattr(desk_module.json, "loads", explode)
+    monkeypatch.setattr(decisionrecords.json, "loads", explode)
     records = load_decision_records(tmp_path)
     assert len(records) == 1 and error.__name__ in records[0]["_error"]
 
@@ -613,7 +614,7 @@ def test_a_decisions_directory_that_cannot_be_listed_is_an_operation(
     def denied(path):
         raise PermissionError("denied")
 
-    monkeypatch.setattr(desk_module.os, "scandir", denied)
+    monkeypatch.setattr(decisionrecords.os, "scandir", denied)
     (record,) = load_decision_records(tmp_path)
     assert record["_source"] == DECISIONS_RELATIVE_DIR and "denied" in record["_error"]
 

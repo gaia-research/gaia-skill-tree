@@ -28,10 +28,10 @@ PROFILE = POLICY["oneShot"]["profiles"]["steward-maintenance"]
 RUN = "oneshot-0123456789ab"
 GRANT = {"contract": "gaia-oneshot-grant-v1", "repository": "gaia-research/gaia-skill-tree", "runId": RUN,
          "profile": "steward-maintenance", "profileVersion": 1, "baseBranches": ["main"],
-         "grantedAt": "2026-12-22T00:00:00Z", "expiresAt": "2026-12-29T00:00:00Z"}
+         "campaign": "steward-2026-12", "grantedAt": "2026-12-22T00:00:00Z", "expiresAt": "2026-12-29T00:00:00Z"}
 TRAILERS = (f"Gaia-OneShot-Profile: steward-maintenance@1\nGaia-OneShot-Grant: #77\n"
             f"Gaia-OneShot-Run: {RUN}\nGaia-OneShot-Executor: executor-1\n")
-CODE = ["scripts/exportGexf.py", "tests/test_graph.py"]  # neither guarded nor visitor-facing
+CODE = ["docs/agents/domain.md", "tests/test_graph.py"]  # one reviewer, nothing a visitor sees
 ALLCHECKS = sorted(set(PROFILE["requiredChecks"]) | {n for e in PROFILE["conditionalChecks"] for n in e["checks"]})
 PYTHONCHECKS = ["Test, Build, and Smoke Test", "Ruff Multi-Tier Lint Gate",
                 "PR guards (vocabulary, taxonomy, version stamp, HTML sinks, licenses)", "Calibration Drift Gate"]
@@ -123,15 +123,24 @@ def testEngineeringRepairLandsWithReceipt():
 @pytest.mark.parametrize("files", [
     [".agents/skills/fuse/SKILL.md", ".claude/skills/fuse/SKILL.md"],
     ["docs/agents/domain.md", "docs/architecture/world-tree-model.md", "docs/en/NOTES.md", "DEV.md", "CHANGELOG.md"],
-    ["founder/reports/steward-2026-12/RUN.md", "founder/handovers/x.md", "founder/MEMORY.md"],
-    ["docs/graph/gaia.json", "docs/graph/gaia.svg", "docs/graph/gaia.gexf", "docs/api/v1/leaderboard.json",
-     "docs/tree.md", "docs/sitemap.xml", "docs/u/mattpocock/index.html", "registry/registry.md",
-     "skill-trees/mattpocock/skill-tree.md"],
-    ["scripts/exportGexf.py", "scripts/environment/setup.sh"],
+    ["founder/reports/steward-2026-12/RUN.md", "founder/MEMORY.md"],
+    ["docs/graph/gaia.json", "docs/graph/gaia.gexf", "docs/api/v1/leaderboard.json", "docs/tree.md", "docs/sitemap.xml",
+     "registry/registry.md", "skill-trees/mattpocock/skill-tree.md"],
     ["docs/meta/2026-12-SWEEP.md", "docs/meta/posts.json"],
+    ["tests/test_graph.py", "tests/fixtures/graph.json"],
 ])
 def testRepresentativeStewardDiffsLandWithOneReview(files):
     allows(decide(snapshot(files=files)))
+
+
+def testARealisticLandingNeedsTwoReviewersAndAnAttestation():
+    files = ["src/gaia_cli/graph.py", "scripts/build_docs.py", "docs/u/mattpocock/index.html", "docs/graph/gaia.svg",
+             "tests/steward/test_sensors.py", "founder/reports/steward-2026-12/FOUNDER-CHOICES.md"]
+    receipt = allows(decide(snapshot(files=files, comments=[*TWO, design(basis="generated,equivalent")])))
+    assert receipt["guardPaths"] == [files[5], files[1], files[0], files[4]]
+    assert receipt["frontendPaths"] == [files[3], files[2], files[1], files[0]]
+    refuses(decide(snapshot(files=files, comments=TWO)), "no design attestation")
+    refuses(decide(snapshot(files=files, comments=[review(), design()])), "only 1 of 2")
 
 
 def testBranchesAreTheGrantsOwn():
@@ -167,7 +176,11 @@ def testAClosedIntakeIssueEndsACurationGrantToo():
 @pytest.mark.parametrize("body", [
     "gaia-oneshot-revoke", "gaia-oneshot-revoke\r\nstop now", "Stopping this.\r\ngaia-oneshot-revoke\r\n",
     "Stop.\rgaia-oneshot-revoke\r", "`gaia-oneshot-revoke`", f"  `gaia-oneshot-revoke {RUN}`\r\n",
-    f"gaia-oneshot-revoke {RUN}", "```\r\ngaia-oneshot-revoke\r\n```", f"gaia-oneshot-revoke `{RUN}`"])
+    f"gaia-oneshot-revoke {RUN}", "```\r\ngaia-oneshot-revoke\r\n```", f"gaia-oneshot-revoke `{RUN}`",
+    "**gaia-oneshot-revoke**", "gaia-oneshot-revoke.", "Gaia-Oneshot-Revoke", "gaia-oneshot-revoke #77",
+    "gaia-oneshot-revoke please stop", "- gaia-oneshot-revoke", "* __gaia-oneshot-revoke__!", "> gaia-oneshot-revoke",
+    "1. gaia-oneshot-revoke", "- [ ] gaia-oneshot-revoke", "\"gaia-oneshot-revoke\"", "\u200bgaia-oneshot-revoke",
+    f"gaia-oneshot-revoke oneshot-ffffffffffff and {RUN.upper()}", "Stop.\u2028gaia-oneshot-revoke"])
 def testRevokeCommentIsReadAsPeopleTypeIt(body):
     snap = snapshot()
     snap["grantIssue"]["comments"].append(marker(body))
@@ -175,10 +188,17 @@ def testRevokeCommentIsReadAsPeopleTypeIt(body):
 
 
 @pytest.mark.parametrize("body", [
-    "To stop this, comment `gaia-oneshot-revoke`.", "gaia-oneshot-revoke oneshot-ffffffffffff", "see gaia-oneshot-revoke"])
+    "To stop this, comment `gaia-oneshot-revoke`.", "gaia-oneshot-revoke oneshot-ffffffffffff", "see gaia-oneshot-revoke",
+    "- gaia-oneshot-revoke `oneshot-ffffffffffff`.", "gaia-oneshot-revoked last week", "gaia-oneshot-revoke-later"])
 def testMentioningTheRevokeMarkerDoesNotRevoke(body):
     snap = snapshot()
     snap["grantIssue"]["comments"].append(marker(body))
+    allows(decide(snap))
+
+
+def testOnlyAnAdminRevokes():
+    snap = snapshot()
+    snap["grantIssue"]["comments"].append(marker("gaia-oneshot-revoke", author="writer"))
     allows(decide(snap))
 
 
@@ -200,6 +220,8 @@ REVIEWTEXT = f"<!-- gaia-oneshot-review v1 head={HEAD} "
     f"<!--\r\ngaia-oneshot-review v1\r\nhead = {HEAD}\r\nverdict=changes reviewer=b -->",
     f"<!-- gaia-oneshot-design v1 head={HEAD} verdict=design basis=new layout reviewer=d2 -->",
     f"<!-- gaia-oneshot-design v1 head={HEAD} verdict=Design reviewer=d2 -->",
+    f"gaia-oneshot-review v1 head={HEAD} verdict=changes reviewer=b", f"`gaia-oneshot-review v1 by b, head = {HEAD[:8]}`",
+    f"&lt;!-- gaia-oneshot-review v1 head={HEAD} verdict=changes --&gt;",
 ])
 def testAnUnreadableMarkerForThisHeadBlocksUntilItIsDeleted(body):
     bad = marker(body, at="2026-12-22T03:00:00Z")
@@ -217,6 +239,7 @@ def testAnUnreadableMarkerForThisHeadBlocksUntilItIsDeleted(body):
     "Please post a gaia-oneshot-review marker once CI is green.", "`gaia-oneshot-design` is still missing.",
     f"Reviewed {HEAD}, all good.", f"<!-- gaia-oneshot-review v1 head={OLDHEAD} verdict=reject reviewer=b -->",
     f"The gaia-oneshot-review marker is above. --> The head is {HEAD}.",
+    f"I will post the gaia-oneshot-review marker for {HEAD[:7]} later.", f"gaia-oneshot-design for {HEAD}: coming",
 ])
 def testProseAboutMarkersDoesNotBlock(body):
     allows(decide(snapshot(comments=[review(), marker(body)])))
@@ -263,7 +286,11 @@ ABSOLUTE = [
     "src/gaia_cli/steward/campaigns.py", "src/gaia_cli/steward/prmaintenance/executor.py",
     "src/gaia_cli/steward/prmaintenance/coordination.py", "src/gaia_cli/steward/prmaintenance/cli.py",
     "src/gaia_cli/steward/issuehygiene/executor.py", "src/gaia_cli/steward/issuehygiene/closure.py",
-    "src/gaia_cli/steward/issuehygiene/questions.py",
+    "src/gaia_cli/steward/issuehygiene/questions.py", "src/gaia_cli/steward/issuehygiene/pilotledger.py",
+    "src/gaia_cli/steward/issuehygiene/reconcile.py", "src/gaia_cli/steward/decisionrecords.py",
+    "src/gaia_cli/steward/prmaintenance/evaluate.py",
+    "scripts/gaia_cli/__init__.py", "scripts/gaia_cli/trustMagnitude.py", "scripts/gaia_cli.py",
+    "tests/gaia_cli/__init__.py", "tests/upstream/gaia_cli/x/y.py", "tests/upstream/gaia_cli.py",
     ".agents/skills/x/CLAUDE.local.md", "src/gaia_cli/AGENTS.override.md", ".claude/settings.json", ".claude/agents/a.md",
     ".agents/skills/x/.claude/settings.json", ".agents/plugins/p.json", "scripts/.codex/config.toml",
     # what Python would import instead of a floored module, and compiled files anywhere
@@ -345,6 +372,26 @@ def testUnattendedRouteCannotLandTheGatesOwnTests():
     assert decide(snapshot(files=["tests/test_graph.py"], pullRequest={"body": "none"})).route == "unattended"
 
 
+@pytest.mark.parametrize("path", [
+    "tests/steward/test_models_policy.py", "tests/steward/issuehygiene/test_d1_policy.py", "tests/test_authz.py",
+    "tests/test_trust_magnitude.py", "tests/TEST_AUTHZ.py", "tests/conftest.py", "tests/helpers.py"])
+def testUnattendedRouteRefusesTheTestsThatJudgeAuthority(path):
+    refuses(decide(snapshot(files=[path], pullRequest={"body": "no trailers"})), "tests that need independent review")
+
+
+def testDeclaringTheOneShotRouteLeavesTheUnattendedOne():
+    """A tests-only diff would land unattended; once it names a run, that run's rules decide."""
+    files = ["tests/test_graph.py"]
+    assert allows(decide(snapshot(files=files)))["reviewers"] == ["reviewer-1"]
+    refuses(decide(snapshot(files=files, comments=[review(verdict="changes")])), "requests changes")
+    refuses(decide(snapshot(files=files, comments=[review(), design(verdict="design")])), "design decision")
+    refuses(decide(snapshot(files=files, comments=[])), "stale or missing review")
+    revoked = snapshot(files=files)
+    revoked["grantIssue"]["labels"].append("oneshot:revoked")
+    refuses(decide(revoked), "revoke label")
+    refuses(decide(snapshot(files=files, pullRequest={"body": "Gaia-OneShot-Run: x\n"})), "trailers missing")
+
+
 def testTrackedFilesCurationProfilesListAreNeverOnTheAbsoluteFloor():
     """The new layer changes nothing for the profiles of 2026-12-20."""
     tracked = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
@@ -392,36 +439,58 @@ def importsOf(path):
     return found
 
 
-def testWhatAFlooredModuleImportsIsFlooredOrGuarded():
-    """The trust engine, authorization and Steward ceilings are only as fixed as what they import."""
-    tracked = subprocess.run(["git", "ls-files", "src/*.py", "scripts/*.py"], cwd=ROOT, capture_output=True, text=True,
+# What floored modules import without being floored. Each was read; two reviewers
+# judge a change to it. A new import must be floored or added here with its reason.
+REVIEWEDASSAFE = {
+    "__init__.py": "console encoding only",
+    "frontmatter.py": "parses text; decides nothing about it",
+    "registry.py": "path helpers",
+    "scanner.py": "reads the local config that names the user; authz.py decides what that user may do",
+    "curation/assessment.py": "builds the receipt that curation/authorization.py judges",
+    "curation/freshness.py": "hashes compared by curation/authorization.py",
+    "curation/reconciliation.py": "compares catalogues; grants nothing",
+    "steward/__init__.py": "package marker",
+    "steward/clock.py": "real clock with a test seam",
+    "steward/lane.py": "state machine; its limits are bounded by steward/policy.py",
+    "steward/custody.py": "append-only git store; git refuses a stale writer and pilotledger.py checks what it reads",
+    "steward/ledger.py": "compare-and-swap store; the executors re-check what they read from it",
+    "steward/mirrors.py": "lists the two mirrors; steward/policy.py pins the writable paths",
+    "steward/models.py": "data shapes",
+    "steward/primitives/redact.py": "removes secrets from text",
+    "steward/sensors.py": "observes; a finding authorizes nothing by itself",
+    "steward/issuehygiene/census.py": "reads and validates the snapshot; reconcile.py decides what it proves",
+    "steward/issuehygiene/identity.py": "names an issue from its text; reconcile.py demands the proof",
+    "steward/issuehygiene/registryindex.py": "reads registry records",
+    "steward/issuehygiene/sensor.py": "file names and debt rendering; never consulted for authority",
+    "steward/issuehygiene/outcomes.py": "local memory of finished closures; the published pilot ledger and the budget are the limits",
+    "steward/prmaintenance/__init__.py": "package marker",
+    "steward/prmaintenance/census.py": "reads and validates the snapshot",
+    "steward/prmaintenance/collect.py": "GET requests only; gate.py judges the answer",
+    "steward/prmaintenance/proofs.py": "reads git objects and answers pass, fail or unknown; gate.py and evaluate.py say which proofs are needed",
+    "steward/prmaintenance/receipts.py": "renders and finds receipts",
+    "steward/prmaintenance/reconcile.py": "builds a replacement commit; it cannot merge",
+    "steward/prmaintenance/roster.py": "describes what an environment can run",
+    "steward/prmaintenance/state.py": "local diagnostics, by its own contract not authority",
+}
+
+
+def testWhatAFlooredModuleImportsIsFlooredOrReviewed():
+    """The trust engine, authorization, Steward ceilings and executors are only as fixed as what they import."""
+    tracked = subprocess.run(["git", "ls-files", "src/*.py"], cwd=ROOT, capture_output=True, text=True,
                              check=True).stdout.splitlines()
     floored = [f for f in tracked if absoluteFloorMatches(f)]
-    assert "src/gaia_cli/trustMagnitude.py" in floored and "scripts/generateNamedIndex.py" in floored
-    loose = {f: sorted(d for d in importsOf(f) if not absoluteFloorMatches(d) and not pathMatches(d, PROFILE["guardPaths"]))
-             for f in floored}
-    assert {f: d for f, d in loose.items() if d} == {}
-
-
-def testScriptsThatPrivilegedWorkflowsRunAreGuardedOrFloored():
-    import re
-    runs = {}
-    for path in WORKFLOWS.glob("*.yml"):
-        if path.name.endswith(".lock.yml"):
-            continue
-        text = path.read_text(encoding="utf-8")
-        if path.name in gate.TIMEOUTONLYWORKFLOWS or gate.holdsPrivilege(WorkflowReader(text).read()):
-            live = "\n".join(line for line in text.split("\n") if not line.lstrip().startswith("#"))
-            named = re.findall(r"(?<![\w/])(scripts/[\w./-]+\.(?:py|sh|js|mjs|ts))\b", live)
-            named += [m.replace(".", "/") + ".py" for m in re.findall(r"-m (scripts\.[\w.]+)", live)]
-            runs.update({script: path.name for script in named if (ROOT / script).is_file()})
-    assert "scripts/assemble_gaia.py" in runs and "scripts/upstream_watcher/watcher.py" in runs
-    assert {s: w for s, w in runs.items()
-            if not absoluteFloorMatches(s) and not pathMatches(s, PROFILE["guardPaths"])} == {}
+    for executor in ("prmaintenance/executor.py", "prmaintenance/gate.py", "issuehygiene/executor.py", "issuehygiene/pilotledger.py",
+                     "issuehygiene/reconcile.py", "decisionrecords.py", "campaigns.py"):
+        assert f"src/gaia_cli/steward/{executor}" in floored
+    # Only the CLI's own command module reaches further, for the operator check it shares.
+    used = {d.removeprefix("src/gaia_cli/"): f for f in floored for d in importsOf(f) if not absoluteFloorMatches(d)}
+    assert {d: f for d, f in used.items() if d not in REVIEWEDASSAFE} == {}
+    assert set(REVIEWEDASSAFE) - set(used) == set(), "no longer imported by a floored module: drop it"
 
 
 @pytest.mark.parametrize("name", ["docs/meta/a.xht", "docs/meta/a.xml", "docs/reports/a.shtml", "docs/meta/a.pdf",
-                                  "docs/meta/a.mp4", "docs/reports/x/a.wasm"])
+                                  "docs/meta/a.mp4", "docs/reports/x/a.wasm", "docs/agents/a.xht",
+                                  "docs/agents/a.xml", "docs/agents/x/a.shtml"])
 def testReportFoldersTakeOnlyKnownTypes(name):
     refuses(decide(snapshot(files=[name], comments=[*TWO, design(basis="generated")])), "outside profile")
 
@@ -443,12 +512,12 @@ def testExceptionsHelpOnlyTheirOwnProfile():
 
 
 @pytest.mark.parametrize("added,path", [
-    ("scripts/buildSkillsIndex.py", "scripts/buildSkillsIndex.py"), ("scripts/build*.py", "scripts/buildSkillsIndex.py"),
+    ("DEV.md", "DEV.md"), ("docs/agents/**", "docs/agents/domain.md"), ("scripts/**", "scripts/exportGexf.py"),
     ("**/*.html", "docs/about.html")])
 def testPolicyAddedFloorPathsCannotBeExcepted(added, path):
     policy = copy.deepcopy(POLICY)
     policy["oneShot"]["floorPaths"] = [added]
-    snap = snapshot(files=["scripts/exportGexf.py", path], comments=[review(), design()])
+    snap = snapshot(files=["tests/test_graph.py", path], comments=[*TWO, design()])
     allows(decide(snap))
     refuses(decide(snap, policy=policy), "one-shot floor")
 
@@ -475,8 +544,10 @@ def testUnknownOrMalformedProfileKeysFailClosed(key, value):
 
 # --- guard paths ------------------------------------------------------------------------
 
-GUARDED = ["scripts/validate.py", "scripts/check_ruff.py", "src/gaia_cli/steward/sensors.py",
-           "src/gaia_cli/commands/dev/calibrate.py", "src/gaia_cli/impl.py", "tests/upstream/conftest.py",
+GUARDED = ["scripts/validate.py", "scripts/exportGexf.py", "scripts/generateSitemap.py", "scripts/deep/er/tool.sh",
+           "src/gaia_cli/steward/sensors.py", "src/gaia_cli/windowsLinks.py", "src/gaia_cli/__init__.py",
+           "tests/conftest.py", "tests/helpers.py", "tests/upstream/yaml.py", "tests/yaml/__init__.py", "tests/x/Test_a.py",
+           "tests/steward/test_sensors.py", "tests/test_authz.py", "tests/test_trust_magnitude.py",
            ".agents/skills/gaia-steward-full/SKILL.md", "founder/steward/routines/heartbeat.md",
            "founder/steward/README.md", "registry/named/mattpocock/grill-me.md", "scripts/lint/ruff-baseline.json"]
 
@@ -499,33 +570,19 @@ def testSecondGuardReviewMustBeAnotherPersonOnThisHead(second):
     refuses(decide(snapshot(files=CODE + [GUARDED[0]], comments=[review(), second])), "only 1 of 2")
 
 
-@pytest.mark.parametrize("path", [
-    "scripts/yaml.py", "scripts/yaml/__init__.py", "scripts/lib/requests.py", "scripts/deep/er/tool.sh", "tests/pytest.py",
-    "tests/yaml/__init__.py", "scripts/YAML.PY", "src/gaia_cli/newModule.py", "src/gaia_cli/json/__init__.py"])
-def testAnAddedCodeFileIsGuardCode(path):
-    refuses(decide(snapshot(files=[path], statuses={path: "added"})), "only 1 of 2")
-    allows(decide(snapshot(files=[path], statuses={path: "added"}, comments=TWO)))
-    refuses(decide(snapshot(files=[path], statuses={path: None})), "only 1 of 2")
+def testAddingOrRenamingCodeIsGuardCodeToo():
+    for status in ("added", "renamed", "removed", None):
+        refuses(decide(snapshot(files=["scripts/yaml.py"], statuses={"scripts/yaml.py": status})), "only 1 of 2")
 
 
-def testRenamingOntoANewNameIsGuardCode():
-    snap = snapshot(files=["scripts/yaml.py"], previous=["scripts/exportGexf.py"], statuses={"scripts/yaml.py": "renamed"})
-    refuses(decide(snap), "only 1 of 2")
-
-
-@pytest.mark.parametrize("path,status", [
-    ("scripts/buildSkillsIndex.py", "modified"), ("scripts/buildSkillsIndex.py", "removed"), ("tests/test_new.py", "added")])
-def testOtherScriptAndTestChangesStillNeedOneReviewer(path, status):
-    allows(decide(snapshot(files=CODE + [path], statuses={path: status})))
-
-
-def testAnUnlistedModuleOfTheCliStillNeedsTwoReviewers():
-    refuses(decide(snapshot(files=["src/gaia_cli/windowsLinks.py"])), "only 1 of 2")
+def testAnOrdinaryTestModuleNeedsOneReviewer():
+    for status in ("added", "modified", "removed"):
+        allows(decide(snapshot(files=["tests/deep/test_new.py"], statuses={"tests/deep/test_new.py": status})))
 
 
 def testGuardMatchingIgnoresCase():
-    policy = variant(guardPaths=["SCRIPTS/exportgexf.py"])
-    refuses(decide(snapshot(files=["scripts/exportGexf.py"]), policy=policy), "only 1 of 2")
+    policy = variant(guardPaths=["DOCS/agents/domain.MD"])
+    refuses(decide(snapshot(files=["docs/agents/domain.md"]), policy=policy), "only 1 of 2")
 
 
 def testEachReviewersNewestVerdictCounts():
@@ -553,7 +610,7 @@ def testEditedOrSelfPostedReviewBlocks():
 FRONTEND = ["docs/js/atlas-core.js", "docs/meta/2026-10-YGGDRASIL-IV/data.frag", "docs/badges/index.html",
             "docs/samples/nav.html", "scripts/generateOgCards.py", "scripts/atlas/prerender.mjs",
             "scripts/build_docs.py", "scripts/injectJsonLd.py", "scripts/contentEngine/templates/report.html.j2",
-            "src/gaia_cli/graph.py", "src/gaia_cli/tui/tokens.py"]
+            "src/gaia_cli/graph.py", "src/gaia_cli/tui/tokens.py", "src/gaia_cli/formatting.py"]
 
 
 @pytest.mark.parametrize("path", FRONTEND)
@@ -602,14 +659,23 @@ PAGE = ("<html>\n<main data-snapshot=\"2026-12-02\">\n<p class=plate>Intro</p>\n
         "<!-- gaia:atlas-end -->\n</html>\n")
 
 
-def testRegionOnlyChangeNeedsNoAttestationButAnythingElseFallsThrough():
-    path = "docs/trust/index.html"
-    regenerated = {path: {"base": PAGE, "head": PAGE.replace("318", "321").replace("12-02", "12-22")}}
-    assert allows(decide(snapshot(files=[path], contents=regenerated)))["frontendPaths"] == []
-    edited = {path: {"base": PAGE, "head": PAGE.replace("Intro", "An intro")}}
-    refuses(decide(snapshot(files=[path], contents=edited)), "no design attestation")
-    allows(decide(snapshot(files=[path], contents=edited, comments=[review(), design(basis="factual")])))
-    refuses(decide(snapshot(files=[path])), "no design attestation")  # contents unavailable
+@pytest.mark.parametrize("path", [
+    "docs/index.html", "docs/about.html", "docs/named/index.html", "docs/trust/index.html", "docs/reports/2026-50/index.html",
+    "docs/u/mattpocock/index.html", "docs/graph/gaia.svg"])
+def testEveryPageNeedsAnAttestationGeneratedOrNot(path):
+    """A docs-only diff does not run the check that compares a region with its generator."""
+    payloads = [PAGE.replace("318", "321"), PAGE.replace("318", "<div style=position:fixed;inset:0>318</div>"),
+                PAGE.replace("Intro", "An intro")]
+    for head in payloads:
+        contents = {path: {"base": PAGE, "head": head}}
+        refuses(decide(snapshot(files=[path], contents=contents)), "no design attestation")
+        receipt = allows(decide(snapshot(files=[path], contents=contents, comments=[review(), design(basis="generated")])))
+        assert receipt["frontendPaths"] == [path]
+
+
+def testCurationStillRegeneratesPagesWithoutAnAttestation():
+    from tests.test_oneshot_merge_gate import PAGE as page, decide as curationDecide, pageSnap
+    assert curationDecide(pageSnap("docs/index.html", page.replace("318", "321"))).authorized
 
 
 def testReadmeStaysRegionOnly():
@@ -637,25 +703,6 @@ def testMovedPageSourceCountsAsAMovedPage():
     refuses(decide(snap), "added, removed or renamed page")
 
 
-def testCodeAndAPageTogetherNeedAnAttestation():
-    """A page the build regenerates is judged by the same build, so its code cannot vouch for it."""
-    for page in ("docs/u/mattpocock/index.html", "docs/graph/gaia.svg"):
-        allows(decide(snapshot(files=[page, "docs/graph/gaia.json"])))  # a plain regeneration
-        for code in ("scripts/exportGexf.py", "src/gaia_cli/windowsLinks.py"):
-            files = [code, page]
-            refuses(decide(snapshot(files=files, comments=TWO)), "no design attestation")
-            receipt = allows(decide(snapshot(files=files, comments=[*TWO, design(basis="generated")])))
-            assert receipt["frontendPaths"] == [page]
-
-
-def testReviewersGeneratorPayloadsRefuse():
-    about = "docs/about.html"
-    region = {about: {"base": PAGE, "head": PAGE.replace("318", "<section style=position:fixed>318</section>")}}
-    for code in ("scripts/build_docs.py", "scripts/buildSkillsIndex.py"):
-        refuses(decide(snapshot(files=[code, about], contents=region, comments=TWO)), "no design attestation")
-    refuses(decide(snapshot(files=["scripts/injectJsonLd.py", "docs/u/mattpocock/index.html"])), "no design attestation")
-
-
 NOTPAGEWRITERS = {
     "scripts/check_html_sinks.py": "reads pages", "scripts/check_hex_colors.py": "reads pages",
     "scripts/pr_merge_authorization.py": "absolute floor", "scripts/pr_guards.py": "reads pages",
@@ -681,41 +728,71 @@ def testEveryPageWriterIsAFrontendPath():
     assert unlisted == []
 
 
-# --- founder records ---------------------------------------------------------------------------
+# --- campaign records ---------------------------------------------------------------------------
 
-EXISTINGRECORDS = [
+OWN = "founder/reports/steward-2026-12/"
+HISTORY = [
     "founder/handovers/2026-11-november-closeout/CAMPAIGN.md", "founder/reports/upstream-backlog-2026-11/CAMPAIGN.md",
-    "founder/handovers/archive/YGGDRASIL_II_RATIFICATION_2026-07-07.md",
-    "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
-    "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-design.json",
-    "founder/handovers/archive/2026-11-14-leonxlnx-cook-intake-2446/FOUNDER-RULING.md",
-    "founder/reports/steward-campaign-2026-11-05/FOUNDER_RULING_SUITE_CAP_2026-11-08.md"]
+    "founder/handovers/archive/YGGDRASIL_II_RATIFICATION_2026-07-07.md", "founder/reports/arbor-dependency-2026-11-29/DECISIONS.md",
+    "founder/reports/yggdrasil-iv-october-2026/adjudication/approvals.json",
+    "founder/handovers/2026-11-27-issue-2175-merge-authorization.md",
+    "founder/reports/steward-campaign-2026-11-05/OPEN_DECISIONS_LOCK_2026-11-08.md",
+    "founder/handovers/2026-09-01-issue-1644-agent-playbooks.md"]
 
 
-@pytest.mark.parametrize("path", EXISTINGRECORDS)
+@pytest.mark.parametrize("path", HISTORY)
 @pytest.mark.parametrize("status", ["modified", "removed", "renamed", "changed", None])
-def testAnExistingFounderRecordNeverChanges(path, status):
+def testAnExistingCampaignRecordNeverChanges(path, status):
     assert (ROOT / path).is_file()
-    refuses(decide(snapshot(files=[path], comments=TWO, statuses={path: status})), "existing founder record")
+    refuses(decide(snapshot(files=[path], comments=TWO, statuses={path: status})), "existing campaign record")
 
 
-def testMovingAFounderRecordRefusesAndAddingOneNeedsTwoReviewers():
-    moved = snapshot(files=["founder/handovers/old.md"], previous=[EXISTINGRECORDS[0]], comments=TWO,
-                     statuses={"founder/handovers/old.md": "renamed"})
-    refuses(decide(moved), "existing founder record")
-    for new in ("founder/reports/steward-2026-12/FOUNDER_RULING_2026-12-22.md", "founder/reports/x/Founder Choices.json"):
-        refuses(decide(snapshot(files=[new], statuses={new: "added"})), "only 1 of 2")
-        allows(decide(snapshot(files=[new], statuses={new: "added"}, comments=TWO)))
-    allows(decide(snapshot(files=["founder/reports/steward-2026-12/RUN.md"])))  # an ordinary campaign record
+def testTheRunsOwnFolderIsOpen():
+    for status in ("added", "modified", "removed"):
+        allows(decide(snapshot(files=[OWN + "RUN.md"], statuses={OWN + "RUN.md": status})))
+    refuses(decide(snapshot(files=[OWN + "FOUNDER_RULING.md"])), "only 1 of 2")
+    allows(decide(snapshot(files=[OWN + "new.md"], previous=[OWN + "old.md"], statuses={OWN + "new.md": "renamed"})))
+    moved = snapshot(files=[OWN + "taken.md"], previous=[HISTORY[0]], comments=TWO, statuses={OWN + "taken.md": "renamed"})
+    refuses(decide(moved), "existing campaign record")
+    for near in ("founder/reports/steward-2026-12-b/RUN.md", "founder/reports/Steward-2026-12/RUN.md",
+                 "founder/handovers/steward-2026-12/RUN.md", "founder/reports/steward-2026-12.md"):
+        refuses(decide(snapshot(files=[near], comments=TWO)), "existing campaign record")
 
 
-def testEveryRecordCitedAsAuthorityIsProtected():
-    import re
-    sources = [ROOT / n for n in ("META.md", "GOVERNANCE.md", "CONTEXT.md")] + sorted((ROOT / "src" / "gaia_cli").rglob("*.py"))
-    cited = {m for f in sources for m in re.findall(r"founder/(?:handovers|reports)/[A-Za-z0-9_./-]+\.(?:md|json)",
-                                                    f.read_text(encoding="utf-8"))}
-    existing = sorted(c for c in cited if (ROOT / c).is_file())
-    assert existing and [c for c in existing if not gate.founderRecord(c)] == []
+@pytest.mark.parametrize("campaign", [None, "", "..", "*", "steward-2026-12/..", "a/b", "Steward", 7, ["steward-2026-12"]])
+def testAGrantWithoutAPlainCampaignSlugOpensNoFolder(campaign):
+    grant = {k: v for k, v in GRANT.items() if k != "campaign"} | ({"campaign": campaign} if campaign is not None else {})
+    snap = snapshot(files=[OWN + "RUN.md"])
+    snap["grantIssue"]["comments"][0]["body"] = "```gaia-oneshot-grant\n" + json.dumps(grant) + "\n```"
+    refuses(decide(snap), "names no campaign")
+
+
+def testAGrantThatDoesNotVerifyOpensNoFolder():
+    snap = snapshot(files=[OWN + "RUN.md"])
+    snap["grantIssue"]["comments"][0]["updatedAt"] = "2026-12-22T09:00:00Z"
+    refuses(decide(snap), "names no campaign")
+
+
+@pytest.mark.parametrize("name", [
+    "FOUNDER_RULING_2026-12-22.md", "Founder Choices.json", "RATIFICATION.md", "DECISIONS.md", "approvals.json",
+    "EDIT_AUTHORIZATION.json", "authority.md", "OPEN_DECISIONS_LOCK.md", "locked-items.md", "directives.md"])
+def testANewRecordNamedLikeADecisionNeedsTwoReviewers(name):
+    for folder in ("founder/reports/x/", "founder/handovers/"):
+        path = folder + name
+        refuses(decide(snapshot(files=[path], statuses={path: "added"})), "only 1 of 2")
+        allows(decide(snapshot(files=[path], statuses={path: "added"}, comments=TWO)))
+
+
+def testAnOrdinaryNewRecordNeedsOneReviewer():
+    for path in ("founder/reports/x/RUN.md", "founder/handovers/2026-12-22-clock-blockers.md"):
+        allows(decide(snapshot(files=[path], statuses={path: "added"})))
+
+
+def testSessionMemoryIsOnlyEverModified():
+    allows(decide(snapshot(files=["founder/MEMORY.md"])))
+    for status in ("removed", "added", "renamed"):
+        refuses(decide(snapshot(files=["founder/MEMORY.md"], comments=TWO, statuses={"founder/MEMORY.md": status})),
+                "may only modify existing files")
 
 
 # --- named records ---------------------------------------------------------------------------
@@ -1123,7 +1200,7 @@ def writeDumps(d: Path, files, contents) -> None:
 
 
 def testEndToEndFromApiDumps(tmp_path, capsys):
-    files = {WF: "modified", RECORD: "modified", "docs/js/atlas-core.js": "modified", "scripts/exportGexf.py": "modified"}
+    files = {WF: "modified", RECORD: "modified", "docs/js/atlas-core.js": "modified", "DEV.md": "modified"}
     writeDumps(tmp_path, files, {WF: (PLAIN, TIMEOUT)})
     assert contentPathsFor(tmp_path, POLICY) == [WF]
     code = gate.main(["--api-dir", str(tmp_path), "--policy", str(tmp_path / "policy.json"), "--now", NOW, "--final"])

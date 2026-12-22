@@ -800,6 +800,12 @@ def readBackLanding(pr: int, headSha: str, baseRef: str, gh: GhRunner = ghRun) -
     return out
 
 
+def landedPullRequests(ledger: dict[str, Any]) -> list[int]:
+    """Pull requests whose landing this ledger recorded and read back."""
+    return [receipt["payload"]["pullRequest"] for receipt in ledger["receipts"]
+            if receipt["kind"] == "landing" and receipt["payload"].get("status") == "landed"]
+
+
 def landingComment(pr: int, decision: dict[str, Any], landing: dict[str, Any]) -> str:
     receipt = {"contract": "gaia-oneshot-landing-v1", "repository": REPOSITORY, "pullRequest": pr,
                "mergeCommit": landing["mergeCommit"], "readBack": landing["verified"], "decision": decision["receipt"]}

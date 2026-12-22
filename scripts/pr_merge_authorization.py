@@ -39,11 +39,13 @@ merge, unless it qualifies for the ONE-SHOT route (founder ratification
 A profile that narrows the default floor states what replaces the founder
 click, and the gate checks it (all optional, all fail closed):
 
-  * ``guardPaths``: two approving reviewers when the diff touches the code that
-    judges it, adds code (NEWCODEPATHS) or adds a founder record;
+  * ``guardPaths``: two approving reviewers for code, for the tests and helpers
+    that judge it (guardTest) and for a campaign record named like a decision;
   * ``frontendPaths``: a design attestation for the exact head, saying that the
-    change to a visitor-facing file, or to the code that writes one, carries no
-    design decision; also whenever code and a page or SVG change together;
+    change to a page or SVG, or to the code that writes one, carries no design
+    decision. Regenerated output needs it too, on the basis ``generated``;
+  * an existing file in RECORDFOLDERS never changes outside the run's own campaign
+    folder, which the grant names;
   * ``workflowPaths``: existing workflow files only, compared structurally. One
     that holds a write permission or a secret may only gain timeouts; in the rest
     permissions, triggers, conditions and actions cannot move;
@@ -149,10 +151,12 @@ DEFAULTUNATTENDEDPATHS = ("tests/test_*.py", "tests/**/test_*.py")
 ONESHOTCONTRACT = "gaia-oneshot-v1"
 GRANTCONTRACT = "gaia-oneshot-grant-v1"
 GRANTMARKER = "gaia-oneshot-grant"
-# A revocation is a comment line that is exactly the marker (optionally with
-# the run ID), so prose that merely mentions the marker never revokes.
-# Backticks around it are how people quote a command, not a reason to ignore it.
-REVOKELINE = re.compile(r"^[ \t`]*gaia-oneshot-revoke(?:[ \t`]+([^\s`]+))?[ \t`]*$", re.MULTILINE)
+# Revocation is a stop control, so it is read generously: any line that STARTS with
+# the marker, whatever the case, bullet, quote or emphasis around it. A mention in
+# the middle of a sentence is not one.
+REVOKELINE = re.compile(
+    r"(?:[ \t\xa0>*+\-_~`#\"'(\[]|\[[ xX]?\]|\d+[.)])*gaia-oneshot-revoke(?![a-z0-9-])(.*)", re.IGNORECASE)
+RUNID = re.compile(r"oneshot-[0-9a-f]{12}(?![0-9a-z])", re.IGNORECASE)
 REVIEWMARKER = re.compile(
     r"<!--\s*gaia-oneshot-review\s+v1\s+head=([0-9a-f]{40})\s+verdict=(approve|changes)\s+reviewer=([A-Za-z0-9._:/-]+)\s*-->")
 # The design attestation (ADR-0001 section 3): an independent agent states that a
@@ -162,9 +166,10 @@ DESIGNMARKER = re.compile(
     r"<!--\s*gaia-oneshot-design\s+v1\s+head=([0-9a-f]{40})\s+verdict=(none|design)"
     r"(?:\s+basis=([A-Za-z0-9,._-]+))?\s+reviewer=([A-Za-z0-9._:/-]+)\s*-->")
 DESIGNBASES = ("equivalent", "factual", "accessibility", "generated")
-# Anything that names a marker and this head but does not parse is an objection or
-# an approval nobody can read (markersFor). It ends at the comment's end mark.
-LOOSEMARKER = r"gaia-oneshot-{kind}\b((?:(?!-->|gaia-oneshot-).){{0,600}})"
+# Text written as a marker (an HTML comment, or "v1 ... head=") that names this head
+# but does not parse is a verdict nobody can read (markersFor).
+LOOSEMARKER = r"(<!--\s*)?gaia-oneshot-{kind}\b((?:(?!-->|gaia-oneshot-).){{0,600}})"
+MARKERFIELD = re.compile(r"^\s*v\d+\b.*?\bhead\s*=|^\s*head\s*=", re.DOTALL)
 HEXTOKEN = re.compile(r"(?<![0-9a-z])[0-9a-f]{7,40}(?![0-9a-z])")
 TRAILER = re.compile(r"^Gaia-OneShot-(Profile|Grant|Run|Executor):[ \t]*(\S+)[ \t]*$", re.MULTILINE)
 GRANTBLOCK = re.compile(r"```" + GRANTMARKER + r"\s*\n(.*?)\n```", re.DOTALL)
@@ -202,10 +207,12 @@ ABSOLUTEFLOOR = (
     "src/gaia_cli/steward/calibrationroute.py",
     "src/gaia_cli/steward/issuehygiene/hygienepolicy.py", "src/gaia_cli/steward/issuehygiene/authority.py",
     "src/gaia_cli/steward/issuehygiene/executor.py", "src/gaia_cli/steward/issuehygiene/closure.py",
-    "src/gaia_cli/steward/issuehygiene/questions.py",
+    "src/gaia_cli/steward/issuehygiene/questions.py", "src/gaia_cli/steward/issuehygiene/pilotledger.py",
+    "src/gaia_cli/steward/issuehygiene/reconcile.py", "src/gaia_cli/steward/decisionrecords.py",
     "src/gaia_cli/steward/prmaintenance/policy.py", "src/gaia_cli/steward/prmaintenance/producers.py",
     "src/gaia_cli/steward/prmaintenance/gate.py", "src/gaia_cli/steward/prmaintenance/executor.py",
     "src/gaia_cli/steward/prmaintenance/coordination.py", "src/gaia_cli/steward/prmaintenance/cli.py",
+    "src/gaia_cli/steward/prmaintenance/evaluate.py",
     # Governance and founder rulings. Agent instruction files at any depth.
     "founder/*.md", "docs/adr/**", "**/CLAUDE.md", "**/AGENTS.md", "**/GEMINI.md",
     "**/CLAUDE.local.md", "**/AGENTS.override.md",
@@ -214,8 +221,7 @@ ABSOLUTEFLOOR = (
     # Schema and rubric: canonical and mirrored schemas, bundled trust roots and
     # principles, the Trust Magnitude engine and everything that turns evidence
     # into a grade, a level, an Origin or an operator's permission. What these
-    # modules import is on this floor or in the profile's guardPaths; a test walks
-    # the imports.
+    # modules import is on this floor, or named with a reason in the gate's tests.
     "registry/schema/**", "docs/schema/**", "src/gaia_cli/data/**",
     "src/gaia_cli/trustMagnitude.py", "src/gaia_cli/grading.py", "src/gaia_cli/fusionScore.py",
     "src/gaia_cli/leveling.py", "src/gaia_cli/promotion.py", "src/gaia_cli/evidence.py",
@@ -240,9 +246,11 @@ ABSOLUTEFLOOR = (
     "**/*.gif", "**/*.webp", "**/*.avif", "**/*.ico",
 )
 # Python prefers `X/` (a package) and `X.<abi>.so` over `X.py`, so a floored module
-# is only floored together with every name that would be imported in its place.
+# is only floored together with every name that would be imported in its place. A
+# gaia_cli package beside a script or a test is found before the real one.
 SHADOWFORMS = tuple(form for pattern in ABSOLUTEFLOOR if pattern.endswith(".py") and "*" not in pattern
-                    for form in (pattern[:-3] + "/**", pattern[:-3] + ".*"))
+                    for form in (pattern[:-3] + "/**", pattern[:-3] + ".*")) + (
+    "scripts/gaia_cli/**", "scripts/gaia_cli.*", "tests/**/gaia_cli/**", "tests/**/gaia_cli.*")
 # Agent configuration lives in these folders; only the two skills roots are work.
 AGENTFOLDERS = (".claude", ".agents", ".codex")
 AGENTSKILLROOTS = (".claude/skills/", ".agents/skills/")
@@ -257,24 +265,18 @@ ABSOLUTEFLOOREXCEPTIONS = (
     "founder/MEMORY.md", "docs/graph/gaia.svg", "docs/badges/index.html",
     "src/gaia_cli/CLAUDE.md", "src/gaia_cli/GEMINI.md", "src/gaia_cli/data/registry/schema/**/*.json",
 )
-# A file that is NEW here is guard code under any profile with guardPaths: no list
-# can name a module before it exists, and one beside the scripts or tests CI runs
-# can be imported in place of a library. Test modules cannot, and stay ordinary.
-NEWCODEPATHS = ("src/gaia_cli/**", "scripts/**", "tests/*.py", "tests/*/__init__.*")
-NEWCODEEXEMPT = ("tests/test_*.py",)
+# Tests that judge Steward, authorization and trust. With every test helper
+# (guardTest) they are guard code on the one-shot route, and the unattended route,
+# which needs no review, refuses them.
+GUARDTESTS = ("tests/steward/**", "tests/test_authz.py", "tests/test_trust*.py")
 
-# Founder records below founder/ (founder/*.md is on the absolute floor). An
-# existing one never changes on this route; a new one is guard code. By name, plus
-# the records that code or a governance document cites as its authority.
-FOUNDERRECORDNAME = re.compile(r"ruling|ratification|founder[-_ ]?(?:decision|choice)")
-CITEDFOUNDERRECORDS = (
-    "founder/handovers/2026-11-november-closeout/CAMPAIGN.md",
-    "founder/handovers/archive/yggdrasil-iv/YGGDRASIL_IV_HANDOVER_2026-10-27.md",
-    "founder/handovers/done/G7_TRUST_TAXONOMY_RFC.md",
-    "founder/reports/upstream-backlog-2026-11/CAMPAIGN.md",
-    "founder/reports/upstream-backlog-2026-11/PLAN.md",
-    "founder/reports/yggdrasil-iv-october-2026/CAMPAIGN.md",
-)
+# Campaign records. A file that is already in one of these folders is history: no
+# list says which ones hold a founder ruling, so none may change except inside the
+# run's own campaign folder. A new file whose name reads like a decision is guard code.
+RECORDFOLDERS = ("founder/reports/", "founder/handovers/")
+CAMPAIGNSLUG = re.compile(r"[a-z0-9](?:[a-z0-9-]{1,58}[a-z0-9])")
+DECISIONNAME = re.compile(
+    r"ruling|ratif|decision|choice|approv|authori[sz]|authority|directive|(?<![a-z])lock(?:s|ed)?(?![a-z])")
 
 # Workflows that merge, gate, publish, deploy, attest, approve or drive Steward.
 # Under any profile they may only gain timeout-minutes lines (workflowProblem). The
@@ -433,10 +435,16 @@ def agentConfiguration(path: str) -> bool:
     return any(segment in AGENTFOLDERS for segment in path[len(root):].casefold().split("/"))
 
 
-def founderRecord(path: str) -> bool:
-    """True for a founder ruling, ratification, decision or choice, or a cited record."""
-    return strictMatches(path, CITEDFOUNDERRECORDS) or any(
-        form.startswith("founder/") and FOUNDERRECORDNAME.search(form.rsplit("/", 1)[-1]) for form in pathForms(path))
+def guardTest(path: str) -> bool:
+    """True for a test in GUARDTESTS, and for any Python file under tests/ that is
+    not a test module: a helper or conftest can change what every test proves."""
+    return strictMatches(path, GUARDTESTS) or (not path.rsplit("/", 1)[-1].startswith("test_") and any(
+        form.startswith("tests/") and form.endswith(".py") for form in pathForms(path)))
+
+
+def decisionRecord(path: str) -> bool:
+    """True for a campaign record whose name says it holds a decision."""
+    return any(form.startswith(RECORDFOLDERS) and DECISIONNAME.search(form.rsplit("/", 1)[-1]) for form in pathForms(path))
 
 
 def absoluteFloorMatches(path: str) -> bool:
@@ -444,12 +452,6 @@ def absoluteFloorMatches(path: str) -> bool:
     if oddPath(path) or agentConfiguration(path) or strictMatches(path, SHADOWFORMS):
         return True
     return not pathMatches(path, ABSOLUTEFLOOREXCEPTIONS) and strictMatches(path, ABSOLUTEFLOOR)
-
-
-def isNewCode(snapshot: Mapping[str, Any], path: str, status: Any) -> bool:
-    """True for a file that appears at ``path`` where new code needs a second reviewer."""
-    return (path in (snapshot.get("files") or []) and status not in ("modified", "removed")
-            and strictMatches(path, NEWCODEPATHS) and not pathMatches(path, NEWCODEEXEMPT))
 
 
 def profileFloorMatches(path: str, oneShot: Mapping[str, Any], profile: Mapping[str, Any]) -> bool:
@@ -704,8 +706,12 @@ def unattendedReasons(policy: Mapping[str, Any], pr: Mapping[str, Any], touched:
     protected = [f for f in touched if pathMatches(f, policy["protectedPaths"])]
     if protected:
         reasons.append(f"pull request touches protected surfaces ({len(protected)} paths, e.g. {protected[0]})")
-    # The unattended route needs no review at all, so the gate's own test files
-    # (tests/test_*.py) must not land there either (ADR-0001 section 1).
+    # The unattended route needs no review at all, so neither the gate's own test
+    # files nor the tests that judge Steward, authorization and trust land there
+    # (ADR-0001 sections 1 and 3).
+    judging = [f for f in touched if guardTest(f)]
+    if judging:
+        reasons.append(f"pull request touches tests that need independent review ({len(judging)} paths, e.g. {judging[0]})")
     absolute = [f for f in touched if absoluteFloorMatches(f)]
     if absolute:
         reasons.append(f"pull request touches the absolute floor ({len(absolute)} paths, e.g. {absolute[0]})")
@@ -738,14 +744,13 @@ def evaluate(snapshot: Any, rawPolicy: Any, expectHead: str | None = None,
         return refuse(common + [unknown], headSha)
 
     standard = unattendedReasons(policy, pr, touched, fileCount)
-    if not common and not standard:
-        return Decision(True, [], headSha, route="unattended")
-
     trailers = parseTrailers(pr.get("body"))
     if not trailers:
-        return refuse(common + standard, headSha)
-    # A PR that declares the one-shot route is judged ONLY on that route: the
-    # standard refusals are context, never a second path to authority.
+        if common or standard:
+            return refuse(common + standard, headSha)
+        return Decision(True, [], headSha, route="unattended")
+    # A PR that declares the one-shot route is judged ONLY on that route, even when
+    # the unattended one would take it: an objection or a revocation must count.
     oneShotReasons, receipt = evaluateOneShot(snapshot, policy, pr, headSha, touched,
                                               fileCount, trailers, now, final)
     reasons = common + oneShotReasons
@@ -846,13 +851,18 @@ def evaluateOneShot(snapshot: Mapping[str, Any], policy: Mapping[str, Any], pr: 
 
     # Hand-maintained pages that the build only restamps (stat strips, dates):
     # their diff may change digits and dates and nothing else.
-    needsDesign: list[str] = []  # frontend source whose change someone must attest
+    needsDesign: list[str] = []  # what a visitor sees, or what writes it: someone must attest
     for path in touched:
         lowered = path.lower()
         numeric = pathMatches(path, profile["numericOnlyPaths"])
         regional = pathMatches(path, profile["regionOnlyPaths"])
         frontend = pathMatches(path, profile["frontendPaths"])
         wholeFile = pathMatches(path, list(WHOLEFILEGENERATED))
+        # Generated output included: nothing here can tell a regenerated page from an
+        # edited one, and a docs-only diff does not run the check that could.
+        rendered = lowered.startswith("docs/") and lowered.endswith(PAGESUFFIXES + (".svg",))
+        if profile["frontendPaths"] and (rendered or strictMatches(path, profile["frontendPaths"])):
+            needsDesign.append(path)
         if not (numeric or regional or frontend or wholeFile):
             page = lowered.endswith((".html", ".htm", ".svg")) and not pathMatches(path, profile["floorExceptions"])
             if page or (lowered.startswith("docs/") and lowered.endswith(FRONTENDSUFFIXES)):
@@ -865,18 +875,8 @@ def evaluateOneShot(snapshot: Mapping[str, Any], policy: Mapping[str, Any], pr: 
                 reasons.append(problem)
         if regional:
             problem = regionOnlyProblem(snapshot, path)
-            if problem is None:
-                continue  # generated content only: nothing for a designer to judge
-            if not frontend:
+            if problem:
                 reasons.append(problem)
-        if frontend:
-            needsDesign.append(path)
-
-    # A page the build regenerates is only as innocent as the code that built it:
-    # the required check compares it with that same code's output.
-    if profile["frontendPaths"] and any(f.lower().startswith(("scripts/", "src/")) for f in touched):
-        needsDesign += [f for f in touched if f not in needsDesign and f.lower().startswith("docs/")
-                        and f.lower().endswith(PAGESUFFIXES + (".svg",))]
 
     # --- records that may be edited, never added, removed or renamed ----------
     statuses = snapshot.get("fileStatuses")
@@ -885,11 +885,6 @@ def evaluateOneShot(snapshot: Mapping[str, Any], policy: Mapping[str, Any], pr: 
     if notModified:
         reasons.append(f"profile {name} may only modify existing files here, not add, remove or rename them "
                        f"({len(notModified)} paths, e.g. {notModified[0]})")
-
-    changedRecords = [f for f in touched if founderRecord(f) and statuses.get(f) != "added" and not absoluteFloorMatches(f)]
-    if changedRecords:
-        reasons.append(f"an existing founder record may not be changed, renamed or removed (founder gate; "
-                       f"{len(changedRecords)} paths, e.g. {changedRecords[0]})")
 
     # --- workflow files -------------------------------------------------------
     for path in touched:
@@ -909,15 +904,25 @@ def evaluateOneShot(snapshot: Mapping[str, Any], policy: Mapping[str, Any], pr: 
     if nowTime is None:
         reasons.append("evaluation time is missing; grant expiry cannot be checked")
     if not isinstance(grantData, Mapping) or str(grantData.get("number")) != grantRef:
-        reasons.append(f"grant issue #{grantRef} could not be read")
+        grantReasons = [f"grant issue #{grantRef} could not be read"]
+        reasons.extend(grantReasons)
     else:
         grant, grantReasons = verifyGrant(snapshot, grantData, oneShot, name, profile, runId, pr, nowTime)
         reasons.extend(grantReasons)
 
+    # --- campaign records: history does not change -----------------------------
+    # The run's own folder is named by its grant, so only a grant that verified opens it.
+    campaign = grant.get("campaign") if grant and not grantReasons else None
+    ownFolder = f"founder/reports/{campaign}/" if isinstance(campaign, str) and CAMPAIGNSLUG.fullmatch(campaign) else None
+    history = [f for f in touched if any(form.startswith(RECORDFOLDERS) for form in pathForms(f))
+               and statuses.get(f) != "added" and not (ownFolder and f.startswith(ownFolder))]
+    if history:
+        reasons.append(f"an existing campaign record may not be changed, renamed or removed outside the run's own "
+                       f"folder {ownFolder or '(the grant names no campaign)'} (founder gate; {len(history)} paths, e.g. {history[0]})")
+
     # --- independent review of the exact head --------------------------------
     guarded = [f for f in touched if strictMatches(f, profile["guardPaths"])
-               or (profile["guardPaths"] and (
-                   isNewCode(snapshot, f, statuses.get(f)) or founderRecord(f)))]
+               or (profile["guardPaths"] and (guardTest(f) or decisionRecord(f)))]
     if profile["guardPaths"]:
         reviewReasons, reviewers = verifyReviewers(snapshot, headSha, executor, pr.get("author"), 2 if guarded else 1)
         if reviewReasons and guarded:
@@ -1384,6 +1389,17 @@ def workflowProblem(snapshot: Mapping[str, Any], path: str, status: Any, require
     return None
 
 
+def revokes(body: str, runId: str) -> bool:
+    """True when a line of ``body`` starts with the revoke marker, unless it names only other runs."""
+    for line in "".join(ch for ch in body if unicodedata.category(ch) != "Cf").splitlines():
+        match = REVOKELINE.match(line)
+        if match:
+            named = [run.lower() for run in RUNID.findall(match.group(1))]
+            if not named or runId.lower() in named:
+                return True
+    return False
+
+
 def verifyGrant(snapshot: Mapping[str, Any], issue: Mapping[str, Any], oneShot: Mapping[str, Any],
                 name: str, profile: Mapping[str, Any], runId: str, pr: Mapping[str, Any],
                 nowTime: datetime.datetime | None) -> tuple[dict[str, Any] | None, list[str]]:
@@ -1407,8 +1423,7 @@ def verifyGrant(snapshot: Mapping[str, Any], issue: Mapping[str, Any], oneShot: 
         if not isinstance(comment, Mapping) or not isinstance(comment.get("body"), str):
             continue
         body = plainLines(comment["body"])
-        if permissionOf(snapshot, comment.get("author")) == "admin" and any(
-                target in ("", runId) for target in REVOKELINE.findall(body)):
+        if permissionOf(snapshot, comment.get("author")) == "admin" and revokes(body, runId):
             reasons.append("grant is revoked (admin revoke marker on the grant issue)")
         match = GRANTBLOCK.search(body)
         if not match:
@@ -1509,16 +1524,19 @@ def markersFor(snapshot: Mapping[str, Any], headSha: str, pattern: re.Pattern[st
     if not isinstance(comments, list):
         return [], ["pull request comments could not be read"]
     loose = re.compile(LOOSEMARKER.format(kind=kind), re.DOTALL)
+
+    def unreadable(text: str) -> bool:
+        # Read without caring about case, spelling or a shortened SHA.
+        return any((opener or MARKERFIELD.search(rest)) and any(headSha.startswith(token) for token in HEXTOKEN.findall(rest))
+                   for opener, rest in loose.findall(text.lower()))
+
     markers: list[tuple[str, tuple[str, ...]]] = []
     for comment in comments:
         if not isinstance(comment, Mapping) or not isinstance(comment.get("body"), str):
             continue
         body = plainLines(comment["body"])
-        # What is left once the well-formed markers are gone, read without caring
-        # about case, spelling or a shortened SHA.
-        rest = pattern.sub(" ", body).lower()
-        if (permissionOf(snapshot, comment.get("author")) in WRITEPERMISSIONS
-                and any(headSha.startswith(token) for text in loose.findall(rest) for token in HEXTOKEN.findall(text))):
+        # What is left once the well-formed markers are gone.
+        if permissionOf(snapshot, comment.get("author")) in WRITEPERMISSIONS and unreadable(pattern.sub(" ", body)):
             return [], [f"unreadable {kind} marker for this head in comment {comment.get('id')} by "
                         f"{comment.get('author')}; delete that comment and post a well-formed marker (a later one does not clear it)"]
         for head, *fields in pattern.findall(body):

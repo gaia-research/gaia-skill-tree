@@ -617,7 +617,7 @@ class FullRunner:
         kindLabel: str,
         run: Mapping[str, Any] | None = None,
     ) -> None:
-        from gaia_cli.steward.desk import DECISIONS_RELATIVE_DIR, _check_record
+        from gaia_cli.steward.decisionrecords import DECISIONS_RELATIVE_DIR, _check_record
 
         recordPath = self.root / DECISIONS_RELATIVE_DIR / f"{decisionId}.json"
         if recordPath.is_symlink() or not recordPath.is_file():
@@ -1326,7 +1326,7 @@ class FullRunner:
         re-runs mechanical verification with attribution, and emits fresh
         agent.verify actions for independent verifiers.
         """
-        from gaia_cli.steward.desk import DECISIONS_RELATIVE_DIR, _check_record
+        from gaia_cli.steward.decisionrecords import DECISIONS_RELATIVE_DIR, _check_record
         from gaia_cli.steward.models import DispatchPacket
         from gaia_cli.steward.prompt import render_verifier_prompt
         from gaia_cli.steward.routing import (

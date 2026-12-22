@@ -243,6 +243,10 @@ def stewardPlanCommand(args) -> int:
         if args.issue and not search["byRun"]:
             planned = oneshot.adoptIntakeIssue(ledger, args.issue, apply=args.apply)
         else:
+            if not search["byRun"] and (root / "founder" / "reports" / args.campaign).exists():
+                # The grant opens this folder for changes, so a new run must not inherit an old one's.
+                raise ValueError(f"founder/reports/{args.campaign}/ already exists and this run has no tracking issue; "
+                                 "choose a campaign slug that is not in use")
             planned = oneshot.ensureTrackingIssue(ledger, search, apply=args.apply)
         ledger["intakeIssue"] = {k: planned.get(k) for k in ("action", "number", "title", "labels")}
         if oneshot.issueSettled(planned):
@@ -266,12 +270,13 @@ def stewardNextCommand(ledger) -> str:
     pending = next((s["id"] for s in ledger["steps"] if s["state"] not in ("done", "skipped")), None)
     if pending is None:
         return "nothing: every step is recorded"
+    record = f"gaia dev oneshot step {runId} {pending}"
     if pending in ("reconcile", "observe", "execute"):
-        return (f"gaia steward full run --oneshot {runId} --integration-branch {oneshot.runBranches(ledger)[0]}, "
-                f"then gaia dev oneshot step {runId} {pending}")
+        return f"gaia steward full run --oneshot {runId} --integration-branch {oneshot.runBranches(ledger)[0]}, then {record}"
     if pending in ("verify", "land"):
-        return "gaia dev oneshot land <PR>, then again with --apply once it prints \"authorized\": true"
-    return f"gaia dev oneshot step {runId} {pending}"
+        return ("gaia dev oneshot land <PR>, then again with --apply once it prints \"authorized\": true "
+                "(it records verify and land)")
+    return record
 
 
 def nextCommand(ledger) -> str:
@@ -348,8 +353,12 @@ def stepCommand(args) -> int:
     steps = {s["id"]: s["state"] for s in ledger["steps"]}
     if args.step_id not in steps:
         raise ValueError(f"unknown step {args.step_id!r}; this run has {', '.join(steps)}")
-    if args.step_id in ("issue", "grant", "land"):
+    if args.step_id in ("issue", "grant"):
         raise ValueError(f"step {args.step_id!r} is recorded by the command that performs it")
+    if args.step_id == "land" and not args.note and not oneshot.landedPullRequests(ledger):
+        # Normally `land --apply` records it. A merge made another way (the auto-merge workflow, or one whose
+        # answer was lost) is recorded by hand, with what was read back.
+        raise ValueError("no landing is recorded; give --note with the pull request, its merge commit and how it was read back")
     if args.state == "skipped" and not args.note:
         raise ValueError("a skipped step needs a --note saying why")
     oneshot.markStep(ledger, args.step_id, args.state, args.note)
@@ -522,9 +531,20 @@ def recordLanding(decision, landing, root) -> None:
     ledger = oneshot.loadLedger(runId, root)
     oneshot.addReceipt(ledger, "landing", {"receipt": decision["receipt"],
                                            **{k: v for k, v in landing.items() if k != "receiptBody"}})
-    states = {s["id"]: s["state"] for s in ledger["steps"]}
-    if landing["status"] == "landed" and states.get("land") == "pending" and states.get("verify") == "done":
-        oneshot.markStep(ledger, "land", "done", f"#{landing['pullRequest']} as {landing['mergeCommit']}")
+    if landing["status"] == "landed":
+        # The gate just checked the reviews and the checks of that head, which is what verify records.
+        notes = {"verify": f"gate decision for head {landing['headSha']}",
+                 "land": f"#{landing['pullRequest']} as {landing['mergeCommit']}"}
+        states = {s["id"]: s["state"] for s in ledger["steps"]}
+        early = [sid for sid in list(states)[:list(states).index("land")] if sid != "verify" and states[sid] == "pending"] \
+            if "land" in states else []
+        if early:
+            print(f"gaia dev oneshot land: landed, but steps {', '.join(early)} are not recorded yet; record them, then "
+                  "`step verify` and `step land`", file=sys.stderr)
+        else:
+            for sid, note in notes.items():
+                if states.get(sid) == "pending":
+                    oneshot.markStep(ledger, sid, "done", note)
     ledger["nextCommand"] = nextCommand(ledger)
     oneshot.saveLedger(ledger, root)
 
