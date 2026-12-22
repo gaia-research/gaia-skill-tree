@@ -12,7 +12,7 @@ const lifecycle = require('../docs/js/trust-lifecycle.js');
 const fixtures = JSON.parse(execFileSync('python3', [path.join(__dirname, 'fixtures/lifecycle_dto_test_ports.py')], {encoding: 'utf8'}));
 const clone = value => JSON.parse(JSON.stringify(value));
 const read = file => fs.readFileSync(path.join(__dirname, file), 'utf8');
-const mockMount = () => ({innerHTML: ''});
+const mockMount = () => ({innerHTML: '', replaceChildren() { this.innerHTML = ''; }});
 // Only the scoped fixture is a pending challenge with a non-material scope; material is pending+material;
 // resolved is resolved-by-upstream-improvement with a technical-resolution event.
 const withoutChallenges = entry => {
@@ -134,7 +134,7 @@ test('untrusted content is escaped and unsafe links are rejected', () => {
 });
 
 test('mount clears invalid inputs and renders accessible native section', () => {
-  const mount = {innerHTML: 'old'};
+  const mount = mockMount(); mount.innerHTML = 'old';
   lifecycle.renderLifecycleSection(mount, {});
   assert.equal(mount.innerHTML, '');
   lifecycle.renderLifecycleSection(mount, fixtures.scoped);
@@ -520,7 +520,7 @@ test('doctrine prose stays out of the visible surface: only tooltips and collaps
 });
 
 test('absent payload and null entry clear the mount exactly', () => {
-  const mount = {innerHTML: 'pre-existing-content-should-clear'};
+  const mount = mockMount(); mount.innerHTML = 'pre-existing-content-should-clear';
   lifecycle.renderLifecycleSection(mount, {id: 'x'});
   assert.equal(mount.innerHTML, '');
   mount.innerHTML = 'again';

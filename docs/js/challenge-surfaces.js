@@ -62,7 +62,9 @@
 
   function tl() {
     var mod = lifecycle();
-    return mod && typeof mod.normalizeChallenge === 'function' && mod.components ? mod : null;
+    // A cached trust-lifecycle.js from before the node builders counts as not loaded.
+    return mod && typeof mod.normalizeChallenge === 'function' && mod.components &&
+      typeof mod.components.challengeMarkNode === 'function' ? mod : null;
   }
 
   function isObj(v) { return v !== null && typeof v === 'object' && !Array.isArray(v); }
@@ -100,14 +102,6 @@
     return false;
   }
 
-  function esc(value) {
-    var mod = lifecycle();
-    if (mod && typeof mod.esc === 'function') return mod.esc(value);
-    return String(value == null ? '' : value).replace(/[&<>"']/g, function(c) {
-      return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c];
-    });
-  }
-
   function safeHttps(url) {
     var mod = lifecycle();
     return !!mod && typeof mod.isSafeHttps === 'function' && mod.isSafeHttps(url);
@@ -116,6 +110,30 @@
   function dateOf(iso) {
     var mod = lifecycle();
     return mod && typeof mod.formatDateUTC === 'function' ? mod.formatDateUTC(iso) : String(iso || '');
+  }
+
+  // Every surface below is built as DOM nodes: data only ever reaches the page as
+  // text or as the value of a named attribute, never as markup to be parsed.
+  // `children` are nodes or strings; empty strings and nulls are left out.
+  function node(doc, tag, attrs, children) {
+    var el = doc.createElement(tag);
+    var names = Object.keys(attrs || {});
+    for (var i = 0; i < names.length; i++) el.setAttribute(names[i], attrs[names[i]]);
+    var list = children == null ? [] : [].concat(children);
+    for (var c = 0; c < list.length; c++) {
+      var child = list[c];
+      if (child == null || child === '') continue;
+      el.appendChild(typeof child === 'object' ? child : doc.createTextNode(String(child)));
+    }
+    return el;
+  }
+
+  function docOf(el) {
+    return el.ownerDocument || document;
+  }
+
+  function fill(mount, nodes) {
+    mount.replaceChildren.apply(mount, nodes);
   }
 
   // ── 2. The admitted-challenge projection ──────────────────────────────
@@ -322,10 +340,9 @@
     return rootPrefix + 'trust/challenges/#subject-' + encodeURIComponent(subjectId);
   }
 
-  function markInner(severity) {
+  function markShapes(doc, severity) {
     var mod = tl();
-    var svg = mod && mod.components.markSvg ? mod.components.markSvg('open', severity) : '';
-    return svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+    return mod && mod.components.markShapeNodes ? mod.components.markShapeNodes(doc, 'open', severity) : [];
   }
 
   function chartMark(doc, cx, cy, entry, opts) {
@@ -354,7 +371,7 @@
     g.setAttribute('data-severity', severity);
     g.setAttribute('data-size', 'sm');
     g.setAttribute('transform', 'translate(' + (cx - half) + ' ' + (cy - half) + ') scale(' + (size / 24) + ')');
-    g.innerHTML = markInner(severity);
+    markShapes(doc, severity).forEach(function(shape) { g.appendChild(shape); });
     a.appendChild(g);
     return a;
   }
@@ -392,12 +409,12 @@
     return count;
   }
 
-  function rowMarkHtml(entry, rootPrefix, isOrigin) {
+  function rowMarkNode(doc, entry, rootPrefix, isOrigin) {
     var mod = tl();
     var label = contestLabel(entry, {isOrigin: isOrigin});
-    var mark = mod.components.challengeMark('open', {severity: entry.originContested ? 'material' : 'scoped', size: 'sm', decorative: true});
-    return '<a class="cs-rowmark" href="' + esc(pageHref(rootPrefix, entry.subjectId)) + '" aria-label="' + esc(label) +
-      '" title="' + esc(label) + '">' + mark + '<span class="cs-rowmark__word">Contested</span></a>';
+    var mark = mod.components.challengeMarkNode(doc, 'open', {severity: entry.originContested ? 'material' : 'scoped', size: 'sm', decorative: true});
+    return node(doc, 'a', {'class': 'cs-rowmark', href: pageHref(rootPrefix, entry.subjectId), 'aria-label': label, title: label},
+      [mark, node(doc, 'span', {'class': 'cs-rowmark__word'}, 'Contested')]);
   }
 
   /**
@@ -416,7 +433,7 @@
       var id = anchor ? String(anchor.textContent || '').trim() : '';
       var found = id ? lookup(id) : null;
       if (!found || !found.entry) continue;
-      cell.insertAdjacentHTML('beforeend', rowMarkHtml(found.entry, opts.root || '', found.isOrigin === true));
+      cell.appendChild(rowMarkNode(docOf(cell), found.entry, opts.root || '', found.isOrigin === true));
       count += 1;
     }
     return count;
@@ -445,9 +462,13 @@
     return out;
   }
 
-  function externalLink(href, label) {
-    return '<a class="cs-link" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(label) +
-      '<span aria-hidden="true"> &#8599;</span></a>';
+  function externalLink(doc, href, label) {
+    var attrs = {'class': 'cs-link'};
+    // Receipt, notice and source addresses come from data: only https is linked.
+    if (/^https:\/\//i.test(String(href))) attrs.href = href;
+    attrs.target = '_blank';
+    attrs.rel = 'noopener noreferrer';
+    return node(doc, 'a', attrs, [label, node(doc, 'span', {'aria-hidden': 'true'}, ' \u2197')]);
   }
 
   /**
@@ -459,24 +480,25 @@
     opts = opts || {};
     var events = historyEvents(projection);
     if (!events.length || !tl()) {
-      mount.innerHTML = '';
+      mount.replaceChildren();
       mount.hidden = true;
       return 0;
     }
-    var h = ['<h2 class="cs-history__title" id="csHistoryTitle">Challenge history</h2>',
-      '<p class="cs-history__lede">Events from admitted challenges only. A challenge appears here after the trusted issuer has verified it; ' +
-      'it does not change a Trust Magnitude, star or grade in the table above. Standing moves only by an approved decision.</p>',
-      '<ol class="cs-history__list" aria-labelledby="csHistoryTitle">'];
-    events.forEach(function(ev) {
-      h.push('<li class="cs-event" data-event="' + esc(ev.type) + '">' +
-        '<time class="cs-event__date" datetime="' + esc(ev.atUTC) + '">' + esc(dateOf(ev.atUTC)) + '</time>' +
-        '<span class="cs-event__what"><strong>' + esc(EVENT_LABELS[ev.type] || ev.type) + '</strong>' +
-        '<a class="cs-event__subject" href="' + esc(pageHref(opts.root || '', ev.subjectId)) + '">' + esc(ev.subjectId) + '</a>' +
-        '<span class="cs-event__claim">' + esc(ev.claim) + '</span></span>' +
-        (ev.receiptUrl ? '<span class="cs-event__receipt">' + externalLink(ev.receiptUrl, 'Receipt') + '</span>' : '') + '</li>');
+    var doc = docOf(mount);
+    var items = events.map(function(ev) {
+      return node(doc, 'li', {'class': 'cs-event', 'data-event': ev.type}, [
+        node(doc, 'time', {'class': 'cs-event__date', datetime: ev.atUTC}, dateOf(ev.atUTC)),
+        node(doc, 'span', {'class': 'cs-event__what'}, [
+          node(doc, 'strong', null, EVENT_LABELS[ev.type] || ev.type),
+          node(doc, 'a', {'class': 'cs-event__subject', href: pageHref(opts.root || '', ev.subjectId)}, ev.subjectId),
+          node(doc, 'span', {'class': 'cs-event__claim'}, ev.claim)]),
+        ev.receiptUrl ? node(doc, 'span', {'class': 'cs-event__receipt'}, externalLink(doc, ev.receiptUrl, 'Receipt')) : null]);
     });
-    h.push('</ol>');
-    mount.innerHTML = h.join('');
+    fill(mount, [
+      node(doc, 'h2', {'class': 'cs-history__title', id: 'csHistoryTitle'}, 'Challenge history'),
+      node(doc, 'p', {'class': 'cs-history__lede'}, 'Events from admitted challenges only. A challenge appears here after the trusted issuer has verified it; ' +
+        'it does not change a Trust Magnitude, star or grade in the table above. Standing moves only by an approved decision.'),
+      node(doc, 'ol', {'class': 'cs-history__list', 'aria-labelledby': 'csHistoryTitle'}, items)]);
     mount.hidden = false;
     return events.length;
   }
@@ -517,7 +539,13 @@
     return 'The canonical standing source is unavailable, so no rank or Trust Magnitude is shown.';
   }
 
-  function boutHtml(ch, comps) {
+  function keyValues(doc, rows) {
+    return node(doc, 'dl', {'class': 'cs-kvs'}, rows.filter(function(r) { return r[1]; }).map(function(r) {
+      return node(doc, 'div', {'class': 'cs-kv'}, [node(doc, 'dt', null, r[0]), node(doc, 'dd', null, r[1])]);
+    }));
+  }
+
+  function boutNode(doc, ch, comps) {
     var open = !ch.isResolved;
     var state = open ? 'open' : (ch.isUpstreamSuperseded ? 'upstream' : 'rebutted');
     var severity = ch.materialToOrigin ? 'material' : 'scoped';
@@ -527,44 +555,48 @@
       ['Pinned', [ch.pinnedVersion, ch.pinnedSha].filter(Boolean).join(' @ ')],
       ['Comparator', ch.comparator],
       ['Baseline', ch.baseline]];
-    var dl = rows.filter(function(r) { return r[1]; }).map(function(r) {
-      return '<div class="cs-kv"><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
-    }).join('');
-    var links = [externalLink(ch.verifier.receiptUrl, 'Verification receipt')];
-    if (ch.contributorNoticeRef) links.push(externalLink(ch.contributorNoticeRef, 'Contributor notice'));
-    if (ch.resolution) links.push(externalLink(ch.resolution.receiptUrl, 'Resolution receipt'));
+    var links = [externalLink(doc, ch.verifier.receiptUrl, 'Verification receipt')];
+    if (ch.contributorNoticeRef) links.push(externalLink(doc, ch.contributorNoticeRef, 'Contributor notice'));
+    if (ch.resolution) links.push(externalLink(doc, ch.resolution.receiptUrl, 'Resolution receipt'));
     var events = ch.history.map(function(ev) {
-      return '<li><time datetime="' + esc(ev.atUTC) + '">' + esc(dateOf(ev.atUTC)) + '</time> ' +
-        esc(EVENT_LABELS[ev.type] || ev.type) + (ev.actor ? ' <span class="cs-dim">by ' + esc(ev.actor) + '</span>' : '') + '</li>';
-    }).join('');
-    return '<li class="cs-bout" data-state="' + state + '" data-severity="' + severity + '">' +
-      '<div class="cs-bout__mark">' + comps.challengeMark(state, {severity: severity, size: 'md', decorative: true}) + '</div>' +
-      '<div class="cs-bout__body"><p class="cs-bout__claim">' + esc(ch.claim) + '</p>' +
-      '<dl class="cs-kvs">' + dl + '</dl>' +
-      '<p class="cs-bout__links">' + links.join('') + '</p>' +
-      '<details class="cs-bout__history"><summary>History (' + ch.history.length + ')</summary><ol>' + events + '</ol></details>' +
-      '</div></li>';
+      return node(doc, 'li', null, [
+        node(doc, 'time', {datetime: ev.atUTC}, dateOf(ev.atUTC)),
+        ' ' + (EVENT_LABELS[ev.type] || ev.type) + (ev.actor ? ' ' : ''),
+        ev.actor ? node(doc, 'span', {'class': 'cs-dim'}, 'by ' + ev.actor) : null]);
+    });
+    return node(doc, 'li', {'class': 'cs-bout', 'data-state': state, 'data-severity': severity}, [
+      node(doc, 'div', {'class': 'cs-bout__mark'}, comps.challengeMarkNode(doc, state, {severity: severity, size: 'md', decorative: true})),
+      node(doc, 'div', {'class': 'cs-bout__body'}, [
+        node(doc, 'p', {'class': 'cs-bout__claim'}, ch.claim),
+        keyValues(doc, rows),
+        node(doc, 'p', {'class': 'cs-bout__links'}, links),
+        node(doc, 'details', {'class': 'cs-bout__history'}, [
+          node(doc, 'summary', null, 'History (' + ch.history.length + ')'),
+          node(doc, 'ol', null, events)])])]);
   }
 
-  function subjectHtml(s, opts, comps) {
+  function subjectNode(doc, s, opts, comps) {
     var open = s.challenges.filter(function(ch) { return !ch.isResolved; });
     var resolved = s.challenges.length - open.length;
     var chips = [];
-    if (open.length) chips.push(comps.stateChip(s.materialOriginContested ? 'open-material' : 'open-scoped',
+    if (open.length) chips.push(comps.stateChipNode(doc, s.materialOriginContested ? 'open-material' : 'open-scoped',
       {label: open.length > 1 ? (s.materialOriginContested ? 'Contests Origin' : 'Scoped challenge') + ' x' + open.length : null}));
-    else chips.push(comps.stateChip('rebutted-scoped', {label: 'All resolved'}));
+    else chips.push(comps.stateChipNode(doc, 'rebutted-scoped', {label: 'All resolved'}));
     var id = 'subject-' + s.subjectId;
     var ordered = open.concat(s.challenges.filter(function(ch) { return ch.isResolved; }));
-    return '<article class="cs-subject" id="' + esc(id) + '" data-origin-contested="' + (s.materialOriginContested ? 'true' : 'false') + '" data-open="' + open.length + '">' +
-      '<header class="cs-subject__head"><h3 class="cs-subject__id"><a href="' + esc((opts.root || '') + 'named/#explorer/' + encodeURI(s.subjectId)) + '">' +
-      esc(s.subjectId) + '</a></h3><div class="cs-subject__chips">' + chips.join('') + '</div></header>' +
-      '<p class="cs-subject__bucket">Capability bucket <span>' + esc(s.genericSkillRef) + '</span> &middot; ' +
-      open.length + ' open, ' + resolved + ' resolved</p>' +
-      '<p class="cs-subject__standing">' + esc(consequenceLine(s.consequence)) + ' A challenge never changes these figures by itself.</p>' +
-      '<ol class="cs-bouts">' + ordered.map(function(ch) { return boutHtml(ch, comps); }).join('') + '</ol></article>';
+    return node(doc, 'article', {'class': 'cs-subject', id: id,
+      'data-origin-contested': s.materialOriginContested ? 'true' : 'false', 'data-open': open.length}, [
+      node(doc, 'header', {'class': 'cs-subject__head'}, [
+        node(doc, 'h3', {'class': 'cs-subject__id'},
+          node(doc, 'a', {href: (opts.root || '') + 'named/#explorer/' + encodeURI(s.subjectId)}, s.subjectId)),
+        node(doc, 'div', {'class': 'cs-subject__chips'}, chips)]),
+      node(doc, 'p', {'class': 'cs-subject__bucket'}, ['Capability bucket ', node(doc, 'span', null, s.genericSkillRef),
+        ' \u00b7 ' + open.length + ' open, ' + resolved + ' resolved']),
+      node(doc, 'p', {'class': 'cs-subject__standing'}, consequenceLine(s.consequence) + ' A challenge never changes these figures by itself.'),
+      node(doc, 'ol', {'class': 'cs-bouts'}, ordered.map(function(ch) { return boutNode(doc, ch, comps); }))]);
   }
 
-  function reviewHtml(r) {
+  function reviewNode(doc, r) {
     var rows = [
       ['Status', r.statusLabel],
       ['Reason', r.reasonLine],
@@ -573,19 +605,22 @@
       ['Experiment result', RESULT_WORDS[r.experimentResult] || r.experimentResult],
       ['Comparator', r.comparator],
       ['Independence', r.independence ? r.independence.replace(/-/g, ' ') : '']];
-    var dl = rows.filter(function(x) { return x[1]; }).map(function(x) {
-      return '<div class="cs-kv"><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>';
-    }).join('');
     var challenger = r.challenger.name + (r.challenger.version ? ' ' + r.challenger.version : '');
-    var links = [externalLink(r.evidenceUrl, 'Case evidence')];
-    if (r.challenger.sourceUrl) links.push(externalLink(r.challenger.sourceUrl, 'Challenger source'));
-    return '<article class="cs-review" id="case-' + esc(r.caseId) + '" data-reason="' + esc(r.holdReason) + '">' +
-      '<h3 class="cs-review__title"><span class="cs-review__side">' + esc(challenger) + '</span>' +
-      '<span class="cs-review__vs">against</span><span class="cs-review__side">' + esc(r.subjectId) + '</span></h3>' +
-      '<p class="cs-review__claim">' + esc(r.claim) + '</p>' +
-      '<dl class="cs-kvs">' + dl + '</dl>' +
-      (r.disclosure ? '<p class="cs-review__note">' + esc(r.disclosure) + '</p>' : '') +
-      '<p class="cs-review__links">' + links.join('') + '</p></article>';
+    var links = [externalLink(doc, r.evidenceUrl, 'Case evidence')];
+    if (r.challenger.sourceUrl) links.push(externalLink(doc, r.challenger.sourceUrl, 'Challenger source'));
+    return node(doc, 'article', {'class': 'cs-review', id: 'case-' + r.caseId, 'data-reason': r.holdReason}, [
+      node(doc, 'h3', {'class': 'cs-review__title'}, [
+        node(doc, 'span', {'class': 'cs-review__side'}, challenger),
+        node(doc, 'span', {'class': 'cs-review__vs'}, 'against'),
+        node(doc, 'span', {'class': 'cs-review__side'}, r.subjectId)]),
+      node(doc, 'p', {'class': 'cs-review__claim'}, r.claim),
+      keyValues(doc, rows),
+      r.disclosure ? node(doc, 'p', {'class': 'cs-review__note'}, r.disclosure) : null,
+      node(doc, 'p', {'class': 'cs-review__links'}, links)]);
+  }
+
+  function emptyNode(mount, state, text) {
+    return node(docOf(mount), 'p', {'class': 'cs-empty', 'data-state': state}, text);
   }
 
   /**
@@ -600,20 +635,22 @@
     if (mounts.admitted) {
       if (!mod || projection.status !== 'verified') {
         var failed = !mod || projection.loadFailed;
-        mounts.admitted.innerHTML = '<p class="cs-empty" data-state="' + (failed ? 'failed' : 'unavailable') + '">' +
-          (failed ? 'The challenge projection could not be loaded, so nothing is shown here.'
-            : 'No challenge has been admitted. A challenge is listed here only after the trusted receipt issuer has verified it; until then nothing on this page, and no standing anywhere on the site, is affected.') + '</p>';
+        fill(mounts.admitted, [emptyNode(mounts.admitted, failed ? 'failed' : 'unavailable',
+          failed ? 'The challenge projection could not be loaded, so nothing is shown here.'
+            : 'No challenge has been admitted. A challenge is listed here only after the trusted receipt issuer has verified it; until then nothing on this page, and no standing anywhere on the site, is affected.')]);
       } else {
-        mounts.admitted.innerHTML = projection.subjects.map(function(s) { return subjectHtml(s, opts, mod.components); }).join('');
+        var admittedDoc = docOf(mounts.admitted);
+        fill(mounts.admitted, projection.subjects.map(function(s) { return subjectNode(admittedDoc, s, opts, mod.components); }));
       }
     }
     if (mounts.held) {
       if (reviews.loadFailed) {
-        mounts.held.innerHTML = '<p class="cs-empty" data-state="failed">The held reviews could not be loaded.</p>';
+        fill(mounts.held, [emptyNode(mounts.held, 'failed', 'The held reviews could not be loaded.')]);
       } else if (!reviews.reviews.length) {
-        mounts.held.innerHTML = '<p class="cs-empty" data-state="none">No review is on record.</p>';
+        fill(mounts.held, [emptyNode(mounts.held, 'none', 'No review is on record.')]);
       } else {
-        mounts.held.innerHTML = reviews.reviews.map(reviewHtml).join('');
+        var heldDoc = docOf(mounts.held);
+        fill(mounts.held, reviews.reviews.map(function(r) { return reviewNode(heldDoc, r); }));
       }
     }
     if (mod && opts.bindTipsOn) mod.components.bindTips(opts.bindTipsOn);

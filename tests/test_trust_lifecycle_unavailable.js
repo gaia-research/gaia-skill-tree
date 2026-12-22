@@ -14,7 +14,7 @@ test('untrusted metadata cannot activate the lifecycle panel', () => {
   }};
   for (const entry of [null, {}, forged, ...Object.values(fixtures)]) {
     assert.equal(buildTrustLifecycleViewModel(entry), null);
-    const mount = {innerHTML: 'stale'};
+    const mount = {innerHTML: 'stale', replaceChildren() { this.innerHTML = ''; }};
     renderLifecycleSection(mount, entry);
     assert.equal(mount.innerHTML, '');
   }
