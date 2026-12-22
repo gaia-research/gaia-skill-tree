@@ -25,7 +25,10 @@ from gaia_cli.steward.issuehygiene.questions import (
     AMENDED_RESOLUTIONS, BASELINE_CHILDREN, BINDINGS, REPOINT_EVENT_SHA256, REPOINT_REPO, decidedBindings, repointDecided,
 )
 from gaia_cli.steward.primitives.redact import scrub
-from gaia_cli.steward.issuehygiene.identity import Graph, Identity, buildGraph, classify, compareVersions, labelNames
+from gaia_cli.steward.issuehygiene.identity import (
+    BATCH, ENVELOPE, LEGACY, Graph, Identity, buildGraph, classify, compareVersions, envelopeFindings, labelNames,
+    payloadKind,
+)
 from gaia_cli.steward.issuehygiene.registryindex import (
     GithubRef,
     NamedRecord,
@@ -255,7 +258,8 @@ def scrubbedJson(value: Any) -> Any:
 def original(identity: Identity, row: dict) -> dict:
     """What a closure must preserve: title, labels, body digest and the full candidate information.
 
-    The candidate keeps the full original body and, for a v2 batch umbrella, every candidate row. Text
+    The candidate keeps the full original body and, for a v2 batch umbrella, every candidate row
+    (every finding, for a repository envelope). Text
     is scrubbed of credential-shaped substrings and the title is capped, so nothing secret is posted or stored.
     """
     body = row.get("body") if isinstance(row.get("body"), str) else ""
@@ -265,14 +269,17 @@ def original(identity: Identity, row: dict) -> dict:
                      "umbrella": identity.parent, "body": body}
     elif identity.kind in ("umbrella", "bootstrap"):
         payload = identity.payload or {}
+        layout = payloadKind(payload)
         candidate = {
             "skillId": suiteRepo(identity.suite),
             "newVersion": identity.version,
-            "componentAdds": list(payload.get("componentAdds") or []),
+            "componentAdds": list(payload.get("componentAdds") or []) if layout in (LEGACY, BATCH) else [],
             "payloadVersion": payload.get("payloadVersion"),
-            "candidates": list(payload.get("candidates") or []) if payload.get("payloadVersion") == 2 else [],
+            "candidates": list(payload.get("candidates") or []) if layout == BATCH else [],
             "body": body,
         }
+        if layout == ENVELOPE:
+            candidate["findings"] = payload.get("findings")
     elif identity.kind == "botreport":
         candidate = {"titleHash": identity.titleHash, "body": body}
     title = row.get("title") if isinstance(row.get("title"), str) else ""
@@ -510,6 +517,44 @@ def candidateResolved(ctx: Context, row: dict) -> bool:
     return isinstance(child, int) and not isinstance(child, bool) and child in ctx.closedNumbers and child not in ctx.graph.items
 
 
+def suiteFailures(ctx: Context, draft: Draft, repoId: str | None, version: str | None) -> tuple[NamedRecord | None, list[str]]:
+    """The suite record and why it does not prove this release: missing, frozen, or neither at the version nor synced."""
+    record = ctx.registry.byId(repoId) if repoId else None
+    if record is None:
+        return None, ["suite-record-missing"]
+    failures = []
+    draft.evidence.append(ev("registry", record.path, record.sha256, "suite record"))
+    if record.installable is False:
+        failures.append("suite-frozen")
+    versionMatch = record.upstreamVersion is not None and record.upstreamVersion == version
+    sync = mergedSyncFor(ctx, repoId, version) if version else None
+    if sync is not None:
+        draft.evidence.append(ev("pr", f"#{sync['number']}", sync.get("bodySha256"), "merged upstream sync PR for this version"))
+    if not (versionMatch or sync is not None):
+        failures.append("registry-version-differs")
+    return record, failures
+
+
+def unresolvedAdds(record: NamedRecord | None, repoId: str | None, adds: list[str]) -> list[str]:
+    """The component adds that the suite's own record does not list."""
+    suiteIds = set(record.suiteComponents) if record is not None else set()
+    if suiteIds:
+        # A suite never lists itself, so an add naming the capstone resolves to the record just read.
+        suiteIds.add(record.id)
+    contributor = repoId.split("/", 1)[0] if repoId and "/" in repoId else ""
+    slugs = [slug.strip() for slug in adds]
+    return [slug for slug in slugs
+            if (slug if "/" in slug else f"{contributor}/{slug}" if contributor else None) not in suiteIds]
+
+
+def componentAddsOf(identity: Identity) -> list | None:
+    """The adds of a one-release payload, or None when they are unknown: no payload, or a layout that keeps them
+    elsewhere. A repository envelope is judged finding by finding, never through another umbrella."""
+    if not identity.payload or payloadKind(identity.payload) not in (LEGACY, BATCH):
+        return None
+    return list(identity.payload.get("componentAdds") or [])
+
+
 def evaluateUmbrella(ctx: Context, draft: Draft) -> None:
     identity = draft.identity
     draft.dependencies = sorted(ctx.graph.children.get(draft.number, ()))
@@ -554,51 +599,44 @@ def evaluateUmbrella(ctx: Context, draft: Draft) -> None:
         if ctx.graph.items[childNumber].parent != draft.number:
             failures.append(f"listed-child-owned-elsewhere:{childNumber}")
     payload = identity.payload if isinstance(identity.payload, dict) else None
-    if payload is not None and payload.get("payloadVersion") == 2:
-        rows = payload.get("candidates")
-        if not isinstance(rows, list) or not all(isinstance(row, dict) and isinstance(row.get("id"), str) for row in rows):
-            failures.append("candidates-malformed")
-        else:
-            failures.extend(f"candidate-unresolved:{row['id']}" for row in rows if not candidateResolved(ctx, row))
-
-    suiteRecords = ctx.registry.unreadableNear(repoId) if repoId else []
-    if repoId and suiteRecords:
-        draft.state = STATE_NOT_EVALUATED
-        draft.unknowns.append("registry-unreadable:" + repoId)
-        return
-    record = ctx.registry.byId(repoId) if repoId else None
-    if record is None:
-        failures.append("suite-record-missing")
+    layout = payloadKind(payload) if payload is not None else LEGACY
+    if layout == ENVELOPE:
+        findings, problems = envelopeFindings(payload)
+        failures.extend(problems)
+        if findings and (repoId is None or payload["repository"] != repoId.lower()):
+            failures.append("envelope-names-another-repository-than-the-title")
+        for finding in findings:
+            if ctx.registry.unreadableNear(finding["skillId"]):
+                draft.state = STATE_NOT_EVALUATED
+                draft.unknowns.append("registry-unreadable:" + finding["skillId"])
+                return
+        for finding in findings:
+            named = finding["skillId"]
+            record, unmet = suiteFailures(ctx, draft, named, finding["newVersion"])
+            unmet.extend(f"candidate-unresolved:{row['id']}" for row in finding["candidates"] if not candidateResolved(ctx, row))
+            unmet.extend(f"component-add-unresolved:{slug}" for slug in unresolvedAdds(record, named, finding["componentAdds"]))
+            failures.extend(f"{named}:{reason}" for reason in unmet)
     else:
-        draft.evidence.append(ev("registry", record.path, record.sha256, "suite record"))
-        if record.installable is False:
-            failures.append("suite-frozen")
-        versionMatch = record.upstreamVersion is not None and record.upstreamVersion == identity.version
-        sync = mergedSyncFor(ctx, repoId, identity.version) if repoId and identity.version else None
-        if sync is not None:
-            draft.evidence.append(ev("pr", f"#{sync['number']}", sync.get("bodySha256"), "merged upstream sync PR for this version"))
-        if not (versionMatch or sync is not None):
-            failures.append("registry-version-differs")
-
-    if payload is not None and payload.get("payloadVersion") != 2:
-        legacyAdds = payload.get("componentAdds")
+        if layout is None:
+            failures.append("payload-version-unknown")
+        if layout == BATCH:
+            rows = payload.get("candidates")
+            if not isinstance(rows, list) or not all(isinstance(row, dict) and isinstance(row.get("id"), str) for row in rows):
+                failures.append("candidates-malformed")
+            else:
+                failures.extend(f"candidate-unresolved:{row['id']}" for row in rows if not candidateResolved(ctx, row))
+        if repoId and ctx.registry.unreadableNear(repoId):
+            draft.state = STATE_NOT_EVALUATED
+            draft.unknowns.append("registry-unreadable:" + repoId)
+            return
+        record, unmet = suiteFailures(ctx, draft, repoId, identity.version)
+        failures.extend(unmet)
+        legacyAdds = payload.get("componentAdds") if payload is not None and layout == LEGACY else None
         if legacyAdds is not None:
             if not isinstance(legacyAdds, list) or not all(isinstance(slug, str) and slug.strip() for slug in legacyAdds):
                 failures.append("legacy-component-adds-malformed")
-            elif legacyAdds:
-                suiteIds = set(record.suiteComponents) if record is not None else set()
-                if suiteIds:
-                    # A suite never lists itself, so an add naming the capstone resolves to the record just read.
-                    suiteIds.add(record.id)
-                contributor = repoId.split("/", 1)[0] if repoId and "/" in repoId else ""
-                for rawSlug in legacyAdds:
-                    slug = rawSlug.strip()
-                    if "/" in slug:
-                        ok = slug in suiteIds
-                    else:
-                        ok = bool(contributor) and f"{contributor}/{slug}" in suiteIds
-                    if not ok:
-                        failures.append(f"legacy-component-add-unresolved:{slug}")
+            else:
+                failures.extend(f"legacy-component-add-unresolved:{slug}" for slug in unresolvedAdds(record, repoId, legacyAdds))
 
     if not failures:
         draft.proofRule = RULE_A2
@@ -628,15 +666,15 @@ def a3Ok(ctx: Context, draft: Draft, umbrellas: tuple[int, ...]) -> bool:
         reasons.append("version-unknown")
     elif compareVersions(newer.identity.version, draft.identity.version) <= 0:
         reasons.append("superseder-not-newer")
-    adds = list((draft.identity.payload or {}).get("componentAdds") or []) if draft.identity.payload else None
-    newerAdds = set((newer.identity.payload or {}).get("componentAdds") or []) if newer.identity.payload else None
+    adds = componentAddsOf(draft.identity)
+    newerAdds = componentAddsOf(newer.identity)
     if adds is None or newerAdds is None:
         reasons.append("component-adds-unknown")
     children = [ctx.drafts[number] for number in ctx.graph.children.get(draft.number, ())]
     resolvedSlugs = {child.identity.slug for child in children if child.a1Ok}
     if adds is not None and newerAdds is not None:
         unresolved = [slug for slug in adds if slug not in resolvedSlugs]
-        missing = sorted(set(unresolved) - newerAdds)
+        missing = sorted(set(unresolved) - set(newerAdds))
         if missing:
             reasons.append("superseder-lacks-adds:" + ",".join(missing))
     listed = set(LIST_ITEM_RE.findall(newer.row.get("body") or ""))
@@ -724,10 +762,11 @@ class ClosedUmbrella:
 def candidateIdsOf(identity: Identity) -> frozenset | None:
     """Every candidate id an umbrella payload names (v2 candidate rows and component adds), or None when unreadable.
 
-    None means the batch cannot be compared: it is then never treated as a repeat of a closed batch.
+    None means the batch cannot be compared: it is then never treated as a repeat of a closed batch. That includes a
+    repository envelope and any layout this code does not know.
     """
     payload = identity.payload
-    if not isinstance(payload, dict):
+    if not isinstance(payload, dict) or payloadKind(payload) not in (LEGACY, BATCH):
         return None
     found: set[str] = set()
     known = False
@@ -757,6 +796,8 @@ def candidateForms(identity: Identity) -> tuple[frozenset, frozenset]:
       repository, so it matches only a child whose evidence repository is that suite.
     """
     payload = identity.payload if isinstance(identity.payload, dict) else {}
+    if payloadKind(payload) not in (LEGACY, BATCH):
+        return frozenset(), frozenset()  # never compared: candidateIdsOf is None for the same umbrella
     entries: set[tuple] = set()
     children: set[int] = set()
     for row in payload.get("candidates") or []:
