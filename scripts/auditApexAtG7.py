@@ -45,14 +45,17 @@ from gaia_cli.trustMagnitude import (  # noqa: E402
 
 
 def parseFrontmatter(path: Path) -> dict:
-    """Parse YAML frontmatter from a Markdown file."""
+    """Parse YAML frontmatter from a Markdown file; an error names the file."""
     import yaml
 
-    content = path.read_text(encoding="utf-8")
-    frontmatter, _body = splitRecordFences(content)
+    content = path.read_text(encoding="utf-8-sig")
+    frontmatter, _body = splitRecordFences(content, path)
     if frontmatter is None:
         return {}
-    return yaml.safe_load(frontmatter) or {}
+    try:
+        return yaml.safe_load(frontmatter) or {}
+    except yaml.YAMLError as exc:
+        raise ValueError(f"{path}: {exc}") from exc
 
 
 def loadSkillById(skillId: str, repoRoot: Path) -> Optional[dict]:
@@ -107,11 +110,8 @@ def buildRegistryState(repoRoot: Path) -> dict:
 
     namedSkillMap: dict[str, dict] = {}
     for mdFile in namedDir.rglob("*.md"):
-        try:
-            meta = parseFrontmatter(mdFile)
-        except Exception as exc:
-            print(f"warning: skipping unparseable named skill {mdFile}: {exc}", file=sys.stderr)
-            continue
+        # No skip on error: an unread 6★ record would raise the free apex slots.
+        meta = parseFrontmatter(mdFile)
         sid = meta.get("id")
         if sid:
             namedSkillMap[sid] = meta

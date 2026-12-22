@@ -45,7 +45,7 @@ def parseFrontmatter(path: Path) -> dict:
 
     A damaged fence raises: the cap gate must not leave such a record uncounted.
     """
-    frontmatter = splitRecordFences(path.read_text(encoding="utf-8"))[0]
+    frontmatter = splitRecordFences(path.read_text(encoding="utf-8-sig"), path)[0]
     if frontmatter is None:
         return {}
     try:

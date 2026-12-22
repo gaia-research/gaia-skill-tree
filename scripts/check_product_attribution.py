@@ -103,9 +103,9 @@ class AttributionResult:
 def load_named_skills():
     named = {}
     for path in glob.glob(os.path.join(NAMED_DIR, "**", "*.md"), recursive=True):
-        with open(path, "r", encoding="utf-8") as f:
+        with open(path, "r", encoding="utf-8-sig") as f:
             content = f.read()
-        frontmatter, body = splitRecordFences(content)
+        frontmatter, body = splitRecordFences(content, path)
         if frontmatter is None:
             continue
         data = yaml.safe_load(frontmatter)

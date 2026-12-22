@@ -170,9 +170,9 @@ def collect_named_urls():
     items = []
     md_files = glob.glob(os.path.join(NAMED_DIR, "**", "*.md"), recursive=True)
     for path in sorted(md_files):
-        with open(path, "r", encoding="utf-8") as f:
+        with open(path, "r", encoding="utf-8-sig") as f:
             content = f.read()
-        frontmatter, _body = splitRecordFences(content)
+        frontmatter, _body = splitRecordFences(content, path)
         if frontmatter is None:
             continue
         data = yaml.safe_load(frontmatter)

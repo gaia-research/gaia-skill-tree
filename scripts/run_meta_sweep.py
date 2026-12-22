@@ -78,9 +78,9 @@ def load_registry():
 
     named = {}
     for path in glob.glob(os.path.join(REPO_ROOT, "registry", "named", "**", "*.md"), recursive=True):
-        with open(path, "r", encoding="utf-8") as f:
+        with open(path, "r", encoding="utf-8-sig") as f:
             content = f.read()
-        frontmatter, body = splitRecordFences(content)
+        frontmatter, body = splitRecordFences(content, path)
         if frontmatter is None:
             continue
         data = yaml.safe_load(frontmatter)
