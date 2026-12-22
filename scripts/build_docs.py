@@ -2189,7 +2189,7 @@ def build_docs_graph_assets(check: bool) -> bool:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build generated Gaia docs regions.")
-    parser.add_argument("--check", action="store_true", help="Fail (exit 1) if generated docs drift from source. Not read-only: regenerates Class P/S artifacts before comparing (commit any docs/graph/* Class S changes).")
+    parser.add_argument("--check", action="store_true", help="Fail (exit 1) if generated docs drift from source. Needs registry/named-skills.json. Not read-only: regenerates Class P/S artifacts before comparing (commit any docs/graph/* Class S changes).")
     parser.add_argument("--auto-clean", action="store_true", help="(Opt-in) In write mode, remove left-only generated files in safe bundles (use cautiously)")
     parser.add_argument("--publication-rehearsal", metavar="OUTPUT_ROOT", help="Run the real docs builder in an isolated external scratch copy and stamp a rehearsal snapshot; never publishes approval.")
     parser.add_argument("--publication-rehearsal-worker", metavar="CONTEXT", help=argparse.SUPPRESS)
@@ -2302,6 +2302,16 @@ def main(argv: list[str] | None = None) -> int:
         changed = html_changed or readme_changed or health_changed
         print("Cache-bust strings updated." if changed else "Cache-bust strings already current.")
         return 0
+
+    # Without the (gitignored) named index, steps that regenerate in place would
+    # rewrite tracked files from partial input, so --check stops before any step.
+    if args.check and not (ROOT / "registry" / "named-skills.json").is_file():
+        print(
+            "Error: registry/named-skills.json is missing, so --check cannot run; nothing was changed.\n"
+            "Prepare it with `python scripts/assemble_gaia.py && python scripts/generateNamedIndex.py --no-frontmatter-sync`, then retry.",
+            file=sys.stderr,
+        )
+        return 1
 
     # Set the global AUTO_CLEAN flag for helper functions to consult.
     globals()["AUTO_CLEAN"] = bool(getattr(args, "auto_clean", False))

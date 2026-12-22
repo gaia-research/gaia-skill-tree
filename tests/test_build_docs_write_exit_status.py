@@ -56,8 +56,12 @@ def test_write_mode_exits_nonzero_and_names_the_failing_step(monkeypatch, capsys
     assert "Failing steps: tree-md" in err
 
 
-def test_check_mode_still_fails_on_a_step_error(monkeypatch):
+def test_check_mode_still_fails_on_a_step_error(monkeypatch, tmp_path):
     bd = _load()
+    # --check stops early without the gitignored named index.
+    (tmp_path / "registry").mkdir()
+    (tmp_path / "registry" / "named-skills.json").write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(bd, "ROOT", tmp_path)
     _stubAllSteps(bd, monkeypatch, {"build_tree_md": RuntimeError("boom")})
     assert bd.main(["--check"]) == 1
 

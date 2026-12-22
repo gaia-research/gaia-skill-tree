@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "steward-decision-v1",
+  "id": "steward-oneshot-2026-12-22",
+  "status": "decided",
+  "decision": "May the Steward land verified, eligible Class A and Class B non-design maintenance on main by itself, under one founder grant per run, through the existing one-shot merge gate?",
+  "whyItMatters": "Verified Steward repairs stopped at an integration branch and waited for a founder merge. On 2026-12-22 the repository had 32 open pull requests, including Steward work verified ten days earlier.",
+  "evidence": [
+    "Founder ruling, 2026-12-22 (verbatim): \"Gaia Steward has demonstrated sufficient operational maturity through repeated successful maintenance passes. I authorize the Steward to execute eligible non-design maintenance autonomously through to merge into main. This authorization includes implementing and ratifying the governance amendments necessary to make this a canonical, reusable capability.\"",
+    "Founder ruling, 2026-12-22 (verbatim): \"Extend the existing one-shot architecture to support: /gaia-steward-full --oneshot [...] Reuse the existing authorization framework rather than creating a competing merge mechanism. Explicitly authorize Steward Class A and Class B non-design changes, including appropriate engineering, tooling, tests, sensors, skills, documentation, and generated-artifact corrections. Amend the existing one-shot floor and allowlist where necessary to enable specifically authorized Steward profiles.\"",
+    "Founder ruling, 2026-12-22 (verbatim): \"I explicitly authorize the governance implementation and bootstrap PR required to establish this capability. [...] Independently review and land the governance amendment using the legitimate founder-authorized PR route before relying on the new one-shot capability.\"",
+    "Founder ruling, 2026-12-22 (verbatim): \"Require my explicit approval for genuine user-facing design decisions [...] Do not unnecessarily classify non-design engineering as design work merely because it touches a frontend file.\"",
+    "Founder ruling, 2026-12-22 (verbatim): \"Removing repeated human approvals does not remove: Independent verification. Required CI. Exact-head merge authorization. Evidence and provenance validation. Security and integrity checks. Branch protection. Durable audit receipts. Applicable kill switches and rollback mechanisms. Class C substantive decisions that cannot be determined from existing policy must still be surfaced rather than invented by the Steward.\""
+  ],
+  "recommended": "Approved as stated in the verbatim ruling. Contract: docs/adr/0001-steward-one-shot.md. Profile steward-maintenance@1 in .github/merge-authorization.json, enforced by scripts/pr_merge_authorization.py.",
+  "alternative": "Keep the founder merge for every Steward integration branch; rejected by the ruling.",
+  "unblocks": "Landing verified Steward work on main in the run that produced it, under one founder grant. Does not authorize design decisions, Class C decisions, changes to merge or Steward authority, schema or rubric changes, releases, or a grant that no founder invocation supports.",
+  "links": [
+    "docs/adr/0001-steward-one-shot.md",
+    "founder/ONESHOT_RATIFICATION_2026-12-20.md"
+  ],
+  "resolution": "approved"
+}

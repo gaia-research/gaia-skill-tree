@@ -28,6 +28,10 @@ Properties the rest of the design leans on:
   contains.
 * **Unknown is not healthy.** Unknown sensor coverage refuses Class A and
   Class B, and the retro table never counts an unexecuted sensor as healthy.
+* **A one-shot run holds no merge authority.** `--oneshot` ties a run to a
+  founder-granted campaign (docs/adr/0001-steward-one-shot.md): its integration
+  branch must be the grant's own. The runner records that and stops there;
+  landing on `main` is `gaia dev oneshot land`, judged by the merge gate.
 """
 
 from __future__ import annotations
@@ -40,12 +44,28 @@ import re
 import subprocess
 import unicodedata
 import uuid
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Sequence
 
+from gaia_cli.oneshot import STEWARDPROFILE
 from gaia_cli.steward.primitives.redact import scrub
+from gaia_cli.steward.campaigns import (
+    BADEFFORTS,
+    BUILDERMODELS,  # noqa: F401  re-exported
+    CAMPAIGN_DISPATCH_CAPS,
+    CAMPAIGN_ROSTER_MODELS,
+    CampaignAuthorizationError,
+    DISPATCH_CAP_DECISION_ENV,
+    FullRunError,
+    ROSTER_DECISION_ENV,
+    ROSTER_DECISION_PATTERN,
+    VERIFIERMODELS,  # noqa: F401  re-exported
+    allowedModels,
+    effectiveDispatchCaps,
+    reverifyAuthorization,
+)
 from gaia_cli.steward.controller import ScanResult, StewardController
 from gaia_cli.steward.ledger import (
     LedgerConflict,
@@ -69,6 +89,7 @@ from gaia_cli.steward.lane import (
     mark_dispatched,
     next_dispatchable,
     reconcile,
+    recordBlocked,
     record_verdict,
 )
 from gaia_cli.steward.models import AuthorityClass, Debt, stable_json
@@ -124,55 +145,18 @@ HELDWORK = ("escalated", "no_change", "landed")
 OPENRUNSTATES = ("active", "awaiting-action")
 TERMINALRUNSTATES = ("completed", "blocked", "failed", "abandoned")
 
-# Agent *families*, never version identifiers: the runner constrains who may
-# build and verify, not which release of a model answers. For Claude these are
-# model families (haiku, sonnet); for other agents the token is the engine name
-# (copilot, codex, pi). Campaign-scoped roster decisions may extend these sets
-# when backed by an approved decision record in founder/steward/decisions/.
-# `outcome.model` is matched against these tokens exactly.
-# Independence (verifier agentId != builder agentId, forbiddenAgentIds) is
-# enforced separately from the family check, so the family set is not a
-# separation mechanism.
-BUILDERMODELS = ("haiku", "sonnet", "copilot", "codex", "pi")
-VERIFIERMODELS = ("sonnet", "copilot", "codex", "pi")
-BADEFFORTS = frozenset({"", "default", "inherit"})
-ROSTER_DECISION_ENV = "GAIA_STEWARD_ROSTER_DECISION"
-ROSTER_DECISION_PATTERN = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
-CAMPAIGN_ROSTER_MODELS: dict[str, dict[str, Any]] = {
-    "steward-agy-hydrogen-roster-2026-11-22": {
-        "builder": ("gemini-4-hydrogen",),
-        "verifier": ("gemini-4-hydrogen",),
-        "triggers": ("manual",),
-        "integrationBranches": ("dev/steward-integration",),
-        "notBefore": datetime(2026, 11, 22, 0, 0, 0, tzinfo=timezone.utc),
-        "expiresAt": datetime(2026, 11, 25, 0, 0, 0, tzinfo=timezone.utc),
-    },
-    "steward-agy-hydrogen-roster-2026-11-23": {
-        "builder": ("gemini-4-hydrogen",),
-        "verifier": ("gemini-4-hydrogen",),
-        "triggers": ("manual",),
-        "integrationBranches": ("dev/steward-continuation-2026-11-23",),
-        "notBefore": datetime(2026, 11, 23, 0, 0, 0, tzinfo=timezone.utc),
-        "expiresAt": datetime(2026, 11, 26, 0, 0, 0, tzinfo=timezone.utc),
-    },
-}
-DISPATCH_CAP_DECISION_ENV = "GAIA_STEWARD_DISPATCH_CAP_DECISION"
-CAMPAIGN_DISPATCH_CAPS: dict[str, dict[str, Any]] = {
-    "steward-class-b-cap-10-campaign-2026-11-23": {
-        "maxDispatchesPerRun": 10,
-        "maxInFlight": 10,
-        "triggers": ("manual",),
-        "integrationBranches": ("dev/steward-continuation-2026-11-23",),
-        "notBefore": datetime(2026, 11, 23, 0, 0, 0, tzinfo=timezone.utc),
-        "expiresAt": datetime(2026, 11, 26, 0, 0, 0, tzinfo=timezone.utc),
-    },
-}
-
 # Lane limits live in policy (maxInFlight, maxAttempts, cooldownSeconds). This
 # one is the runner's own: work that has been `building` this long without a
 # verified outcome is a stuck dispatch, not a slow one. It escalates and frees
 # the lane instead of holding the maxInFlight slot forever.
 STUCKBUILDINGSECONDS = 24 * 3600
+
+# One-shot campaigns (ADR-0001). The branch names the grant issue, so work done
+# anywhere else can never ride the grant.
+ONESHOTRUNID = re.compile(r"oneshot-[0-9a-f]{12}")
+ONESHOTBRANCH = re.compile(r"dev/steward-oneshot-([1-9][0-9]*)(?:-[a-z0-9][a-z0-9-]*)?")
+ONESHOTACTINGMODES = ("full", "verify")
+MERGEPOLICYPATH = Path(".github/merge-authorization.json")
 
 RUNLEASE = "run"
 # No run-retention constants live here: terminal runs are retained in full (founder
@@ -180,10 +164,6 @@ RUNLEASE = "run"
 # (decision steward-ledger-capacity-64mib-2283); archival is parked in #2287.
 CONTENDEDRETRIES = 80
 STATEDIRECTORY = Path(".gaia/steward/full")
-
-
-class FullRunError(RuntimeError):
-    """A runner precondition failed; nothing was changed."""
 
 
 class RecordRefused(FullRunError):
@@ -198,8 +178,8 @@ class LeaseLost(FullRunError):
     """This run no longer holds the `run` lease; another run owns the ledger."""
 
 
-class CampaignAuthorizationError(FullRunError):
-    """Raised when campaign roster or dispatch-cap authorization fails or expires."""
+class OneShotRefused(FullRunError):
+    """The one-shot route is not open to this run (policy, branch or run id)."""
 
 
 def _checkpoint(name: str) -> None:
@@ -211,6 +191,7 @@ def _utcNow() -> datetime:
 
 
 HANDOFFHEADING = "\n## Steward hand-off\n"
+MAXBLOCKEDCHARS = 2000
 BLOCKEDPREFIX = "BLOCKED: provenance unavailable"
 
 
@@ -225,7 +206,7 @@ def withHandoff(prompt: str, *, base: str, branch: str, diffPath: str, proofPath
     body = prompt.split(HANDOFFHEADING, 1)[0].rstrip("\n")
     return body + "\n" + HANDOFFHEADING + f"""
 This dispatch is driven by `gaia steward full`. Hand back exactly these, and
-nothing else:
+nothing else (unless you are blocked, see the end of this section):
 
 1. Commit the correction on branch `{branch}`, created from `{base}`. Do not
    push, open a pull request, or merge; the lead integrates after review.
@@ -257,6 +238,19 @@ Independent review is not yours to obtain: Steward hands your diff and
 transcript to a different agent after you report, and that step discharges the
 proof item. Do not escalate because it has not happened yet, and do not write
 an entry for it.
+
+If a stop condition above really fired and you cannot do the work, do not report
+"no change": that claims the finding does not reproduce. Commit nothing, write no
+diff and no transcript, and report the `blocked` outcome instead:
+
+```json
+{{"blocked": {{"stopCondition": "the stop condition, quoted",
+              "reason": "what you ran and what you observed"}},
+ "summary": "one line"}}
+```
+
+It goes straight to the founder desk with your reason. There is no verifier and
+no second attempt.
 """
 
 
@@ -316,9 +310,14 @@ class FullRunConfig:
     evidence_remote: str = "origin"
     roster_decision: str | None = None
     dispatch_cap_decision: str | None = None
+    # Run ID of the one-shot campaign this run works for (`gaia dev oneshot steward-plan`). Implies afk.
+    oneshot: str | None = None
 
     def __post_init__(self) -> None:
         from gaia_cli.steward.custody import requestedMode
+
+        if self.oneshot is not None and not ONESHOTRUNID.fullmatch(str(self.oneshot)):
+            raise OneShotRefused(f"--oneshot needs a one-shot run id (oneshot-<12 hex>), not {self.oneshot!r}")
 
         self.evidence = requestedMode(self.evidence)
         if self.evidence == "git" and not getattr(self.store, "shared", False):
@@ -381,6 +380,7 @@ class RunView:
     ledger: dict[str, Any] = field(default_factory=dict)
     error: str | None = None
     browser: dict[str, bool] | None = None
+    oneShot: dict[str, Any] | None = None
 
     @property
     def exitCode(self) -> int:
@@ -409,6 +409,8 @@ class RunView:
         }
         if self.browser is not None:
             data["browser"] = self.browser
+        if self.oneShot is not None:
+            data["oneShot"] = self.oneShot
         if self.holder is not None:
             data["holder"] = self.holder
             data["holderPhase"] = self.holderPhase
@@ -604,115 +606,13 @@ class FullRunner:
             raise UnknownRun(f"unknown run {runId}")
         return run
 
-    def _campaignDecisionFor(
-        self, configured: str | None, field: str, run: Mapping[str, Any] | None = None,
-    ) -> str | None:
-        if run is None:
-            return configured
-        recorded = run.get(field)
-        if configured is not None and configured != recorded:
-            raise CampaignAuthorizationError(
-                f"run {run.get('runId', '')} was started with {field} {recorded!r}; "
-                f"refusing conflicting {configured!r}"
-            )
-        return recorded
-
-    def _validateCampaignDecision(
-        self,
-        decisionId: str,
-        spec: Mapping[str, Any],
-        *,
-        kindLabel: str,
-        run: Mapping[str, Any] | None = None,
-    ) -> None:
-        from gaia_cli.steward.desk import DECISIONS_RELATIVE_DIR, _check_record
-
-        recordPath = self.root / DECISIONS_RELATIVE_DIR / f"{decisionId}.json"
-        if recordPath.is_symlink() or not recordPath.is_file():
-            raise CampaignAuthorizationError(f"{kindLabel} record not found: {decisionId}")
-        try:
-            record = json.loads(recordPath.read_text(encoding="utf-8"))
-        except (OSError, ValueError) as exc:
-            raise CampaignAuthorizationError(f"cannot read {kindLabel} record {decisionId}: {exc}") from exc
-        if not isinstance(record, dict):
-            raise CampaignAuthorizationError(f"{kindLabel} record {decisionId} must be a JSON object")
-        checkErr = _check_record({**record, "_source": f"{DECISIONS_RELATIVE_DIR}/{decisionId}.json"})
-        if checkErr:
-            raise CampaignAuthorizationError(f"invalid {kindLabel} record {decisionId}: {checkErr}")
-        if record.get("id") != decisionId:
-            raise CampaignAuthorizationError(
-                f"{kindLabel} record id {record.get('id')!r} does not match {decisionId!r}"
-            )
-        if record.get("status") != "decided" or record.get("resolution") != "approved":
-            raise CampaignAuthorizationError(
-                f"{kindLabel} {decisionId} is not decided and approved "
-                f"(status={record.get('status')!r}, resolution={record.get('resolution')!r})"
-            )
-        trigger = run.get("trigger") if run is not None else self.config.trigger
-        if trigger not in spec["triggers"]:
-            raise CampaignAuthorizationError(
-                f"{kindLabel} {decisionId} is not authorized for trigger {trigger!r}"
-            )
-        branch = run.get("integrationBranch") if run is not None else self.config.integration_branch
-        if branch not in spec["integrationBranches"]:
-            raise CampaignAuthorizationError(
-                f"{kindLabel} {decisionId} is not authorized for integration branch {branch!r}"
-            )
-        nowTime = self.config.clock().astimezone(timezone.utc)
-        if not (spec["notBefore"] <= nowTime < spec["expiresAt"]):
-            raise CampaignAuthorizationError(
-                f"{kindLabel} {decisionId} is outside authorized campaign window "
-                f"({spec['notBefore'].isoformat()} to {spec['expiresAt'].isoformat()}; got {nowTime.isoformat()})"
-            )
-        if run is not None:
-            try:
-                runTime = parseTime(run.get("startedAt"))
-            except ValueError as exc:
-                raise CampaignAuthorizationError(
-                    f"{kindLabel} {decisionId} requires valid startedAt: {exc}"
-                ) from exc
-            if not (spec["notBefore"] <= runTime < spec["expiresAt"]):
-                raise CampaignAuthorizationError(
-                    f"{kindLabel} {decisionId} is outside authorized campaign window "
-                    f"({spec['notBefore'].isoformat()} to {spec['expiresAt'].isoformat()}; got {runTime.isoformat()})"
-                )
-
     def _allowedModels(self, role: str, run: Mapping[str, Any] | None = None) -> tuple[str, ...]:
-        if role not in {"builder", "verifier"}:
-            raise ValueError(f"unknown role {role!r}")
-        base = BUILDERMODELS if role == "builder" else VERIFIERMODELS
-        decisionId = self._campaignDecisionFor(self.config.roster_decision, "rosterDecision", run)
-        if decisionId is None:
-            return base
-        if (
-            not isinstance(decisionId, str)
-            or not ROSTER_DECISION_PATTERN.fullmatch(decisionId)
-            or decisionId not in CAMPAIGN_ROSTER_MODELS
-        ):
-            raise CampaignAuthorizationError(f"unknown or unauthorized campaign roster decision {decisionId!r}")
-        spec = CAMPAIGN_ROSTER_MODELS[decisionId]
-        self._validateCampaignDecision(decisionId, spec, kindLabel="campaign roster decision", run=run)
-        return base + spec[role]
+        return allowedModels(self.config, role, run)
 
     def _effectiveDispatchCaps(
         self, policy: StewardPolicy, run: Mapping[str, Any] | None = None,
     ) -> tuple[int, LanePolicy]:
-        decisionId = self._campaignDecisionFor(self.config.dispatch_cap_decision, "dispatchCapDecision", run)
-        if decisionId is None:
-            return policy.max_dispatches_per_run, policy.lane
-        if (
-            not isinstance(decisionId, str)
-            or not ROSTER_DECISION_PATTERN.fullmatch(decisionId)
-            or decisionId not in CAMPAIGN_DISPATCH_CAPS
-        ):
-            raise CampaignAuthorizationError(f"unknown or unauthorized campaign dispatch cap decision {decisionId!r}")
-        spec = CAMPAIGN_DISPATCH_CAPS[decisionId]
-        self._validateCampaignDecision(decisionId, spec, kindLabel="campaign dispatch cap decision", run=run)
-        # Policy limits below the global default 8 were explicitly narrowed in POLICY.yaml;
-        # campaign overrides only raise the global default 8->10 without overriding narrower caps.
-        maxDispatches = policy.max_dispatches_per_run if policy.max_dispatches_per_run < 8 else spec["maxDispatchesPerRun"]
-        maxInFlight = policy.lane.max_in_flight if policy.lane.max_in_flight < 8 else spec["maxInFlight"]
-        return maxDispatches, replace(policy.lane, max_in_flight=maxInFlight)
+        return effectiveDispatchCaps(self.config, policy, run)
 
     def _validateRunCampaignDecisions(
         self, run: Mapping[str, Any] | None = None, policy: StewardPolicy | None = None,
@@ -720,6 +620,50 @@ class FullRunner:
         """Validate both campaign roster and dispatch-cap decisions for a run."""
         self._allowedModels("builder", run)
         self._effectiveDispatchCaps(policy or self._policyLoaded(), run)
+
+    def _oneShotRecord(self, campaignRunId: str, mode: str, branch: str | None) -> dict[str, Any]:
+        """What a one-shot run records about its campaign, or a refusal.
+
+        Reads only the checkout: the merge policy must carry the Steward profile
+        with the route switched on, and a run that can act must work on one of the
+        grant's own branches. The grant itself is judged by the merge gate at
+        landing time, never here.
+        """
+
+        name, version = STEWARDPROFILE
+        try:
+            policy = json.loads((self.root / MERGEPOLICYPATH).read_text(encoding="utf-8"))
+            oneShot = policy["oneShot"]
+            enabled, profile = oneShot["enabled"], oneShot["profiles"].get(name)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+            raise OneShotRefused(f"cannot read the one-shot policy from {MERGEPOLICYPATH}: {type(exc).__name__}") from exc
+        if enabled is not True:
+            raise OneShotRefused(f"the one-shot route is switched off (oneShot.enabled in {MERGEPOLICYPATH})")
+        if not isinstance(profile, dict) or profile.get("version") != version:
+            raise OneShotRefused(f"{MERGEPOLICYPATH} has no one-shot profile {name}@{version}")
+        match = ONESHOTBRANCH.fullmatch(branch or "")
+        if match is None and mode in ONESHOTACTINGMODES:
+            raise OneShotRefused(
+                f"a one-shot {mode} run works on dev/steward-oneshot-<grant issue> or "
+                f"dev/steward-oneshot-<grant issue>-<topic>, not {branch!r}; "
+                f"`gaia dev oneshot branch {campaignRunId}` prints the name for --integration-branch"
+            )
+        return {"runId": campaignRunId, "grantIssue": int(match.group(1)) if match else None,
+                "profile": f"{name}@{version}"}
+
+    @staticmethod
+    def _completedText(run: Mapping[str, Any]) -> str:
+        """What is left once a run completed. A one-shot run still has to land."""
+
+        oneShot = run.get("oneShot")
+        if not oneShot or run.get("mode") not in ONESHOTACTINGMODES:
+            return "nothing further for this run"
+        return (
+            f"the run is complete but nothing is on main yet, and this run grants no merge authority. Open the pull "
+            f"request from {run.get('integrationBranch')} with the trailers from `gaia dev oneshot trailers "
+            f"{oneShot['runId']}`, have its exact head reviewed independently, then land it with "
+            f"`gaia dev oneshot land <PR>` under grant issue #{oneShot['grantIssue']}"
+        )
 
     # ------------------------------------------------------------------
     # public API
@@ -733,11 +677,14 @@ class FullRunner:
         if routine is not None and not 1 <= int(routine) <= 19:
             raise FullRunError("routine must be between 1 and 19")
         self._validateRunCampaignDecisions(None)
+        oneShot = None
+        if self.config.oneshot is not None:
+            oneShot = self._oneShotRecord(self.config.oneshot, mode, self.config.integration_branch)
         now = self._now()
         runId = f"run-{self.config.clock().astimezone(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}-{uuid.uuid4().hex[:8]}"
         phases = MODEPHASES[mode]
         options = {
-            "routine": routine, "debt": debt, "afk": bool(afk),
+            "routine": routine, "debt": debt, "afk": bool(afk) or oneShot is not None,
             "push": bool(self.config.push), "agents": bool(self.config.agents),
             "browser": self._browserSetting(),
         }
@@ -792,6 +739,8 @@ class FullRunner:
                 runEntry["rosterDecision"] = self.config.roster_decision
             if self.config.dispatch_cap_decision is not None:
                 runEntry["dispatchCapDecision"] = self.config.dispatch_cap_decision
+            if oneShot is not None:
+                runEntry["oneShot"] = oneShot
             doc["runs"][runId] = runEntry
             acquire_lease(doc, RUNLEASE, runId, now, self.config.lease_ttl_seconds)
             return {"existing": False, "unresolved": len(unresolved)}
@@ -818,8 +767,16 @@ class FullRunner:
             run = doc["runs"].get(runId)
             if run is None:
                 raise UnknownRun(f"unknown run {runId}")
+            recorded = run.get("oneShot")
+            if self.config.oneshot is not None and self.config.oneshot != (recorded or {}).get("runId"):
+                raise OneShotRefused(
+                    f"run {runId} was started with --oneshot {(recorded or {}).get('runId')!r}; "
+                    f"refusing to resume it with {self.config.oneshot!r}"
+                )
             if run["status"] not in OPENRUNSTATES:
                 return {"state": run["status"]}
+            if recorded is not None:
+                self._oneShotRecord(recorded["runId"], run["mode"], run["integrationBranch"])
             requested = self.config.integration_branch
             if requested is not None and requested != run["integrationBranch"]:
                 raise FullRunError(
@@ -1129,7 +1086,7 @@ class FullRunner:
                 return
             run["status"] = "completed"
             run["finishedAt"] = now
-            run["nextAction"] = "nothing further for this run"
+            run["nextAction"] = self._completedText(run)
             release_lease(doc, RUNLEASE, runId)
 
         self._mutateRun(runId, apply, message="steward full settle")
@@ -1237,7 +1194,8 @@ class FullRunner:
             holderPhase=holderRun.get("phase"),
             holderExpiresAt=doc["leases"][RUNLEASE]["expiresAt"] if held else None,
             activeRuns=[
-                {"runId": r["runId"], "mode": r["mode"], "phase": r["phase"], "status": r["status"]}
+                {"runId": r["runId"], "mode": r["mode"], "phase": r["phase"], "status": r["status"],
+                 **({"oneShot": r["oneShot"]} if r.get("oneShot") else {})}
                 for r in runs if r["status"] in OPENRUNSTATES
             ],
             workCounts=dict(sorted(counts.items())),
@@ -1250,7 +1208,8 @@ class FullRunner:
             lastScheduledRunAt=max(scheduled) if scheduled else None,
             recentRuns=[
                 {"runId": r["runId"], "mode": r["mode"], "status": r["status"], "startedAt": r["startedAt"],
-                 "readyWritesDisabled": (r.get("issueBacklog") or {}).get("readyWritesDisabled")}
+                 "readyWritesDisabled": (r.get("issueBacklog") or {}).get("readyWritesDisabled"),
+                 **({"oneShot": r["oneShot"]} if r.get("oneShot") else {})}
                 for r in runs[:10]
             ],
         )
@@ -1275,49 +1234,16 @@ class FullRunner:
         re-runs mechanical verification with attribution, and emits fresh
         agent.verify actions for independent verifiers.
         """
-        from gaia_cli.steward.desk import DECISIONS_RELATIVE_DIR, _check_record
         from gaia_cli.steward.models import DispatchPacket
         from gaia_cli.steward.prompt import render_verifier_prompt
         from gaia_cli.steward.routing import (
+            CoverageDeferred,
             _dispatch_receipt_for,
             render_verification,
         )
 
-        ruling_stem = Path(ruling).stem
-        record_path = self.root / DECISIONS_RELATIVE_DIR / f"{ruling_stem}.json"
-        if not record_path.is_file():
-            raise FullRunError(f"decision record not found: {ruling}")
-        try:
-            record_data = json.loads(record_path.read_text(encoding="utf-8"))
-        except Exception as exc:
-            raise FullRunError(f"cannot parse decision record {ruling}: {exc}") from exc
-        if not isinstance(record_data, dict):
-            raise FullRunError(f"decision record {ruling} must be a JSON object")
-        record_data["_source"] = f"{DECISIONS_RELATIVE_DIR}/{ruling_stem}.json"
-        check_err = _check_record(record_data)
-        if check_err:
-            raise FullRunError(f"invalid decision record {ruling}: {check_err}")
-
-        canonical_ruling_id = str(record_data.get("id") or ruling_stem)
-        ruling = canonical_ruling_id
-
-        if record_data.get("status") != "decided" or record_data.get("resolution") != "approved":
-            raise FullRunError(
-                f"decision record {ruling} is not decided and approved "
-                f"(status={record_data.get('status')!r}, resolution={record_data.get('resolution')!r})"
-            )
-
-        authorized_debts = set(record_data.get("authorizedDebtIds") or ())
-        authorized_slugs = set(record_data.get("authorizedWorkItems") or ())
-        authorized_targets = record_data.get("authorizedTargets") or []
-
-        def authorized_for_run(debt_id: str) -> bool:
-            slug = _hash12(debt_id)
-            return any(
-                target["runId"] == runId
-                and (target["debtId"] == debt_id or target.get("workItem") == slug)
-                for target in authorized_targets
-            )
+        authorization = reverifyAuthorization(self.root, ruling)
+        ruling = authorization.ruling
 
         doc = self._load()
         run = doc["runs"].get(runId)
@@ -1328,11 +1254,6 @@ class FullRunner:
         target_debt_ids: list[str] = []
         if item_ids:
             for req in item_ids:
-                is_authorized = (
-                    req in authorized_debts
-                    or req in authorized_slugs
-                    or _hash12(req) in authorized_slugs
-                )
                 matched_debt_id: str | None = None
                 if req in doc["work"]:
                     matched_debt_id = req
@@ -1341,25 +1262,18 @@ class FullRunner:
                         if _hash12(d_id) == req:
                             matched_debt_id = d_id
                             break
-                if matched_debt_id is not None:
-                    if (
-                        matched_debt_id in authorized_debts
-                        or _hash12(matched_debt_id) in authorized_slugs
-                    ):
-                        is_authorized = True
-
-                if not is_authorized:
+                if not (authorization.covers(req) or (matched_debt_id is not None and authorization.coversDebt(matched_debt_id))):
                     raise FullRunError(f"item {req!r} is not authorized by decision record {ruling}")
                 if matched_debt_id is None:
                     raise FullRunError(f"work item {req!r} does not exist in run {runId}")
-                if not authorized_for_run(matched_debt_id):
+                if not authorization.coversRun(matched_debt_id, runId):
                     raise FullRunError(f"item {req!r} is not authorized for run {runId} by decision record {ruling}")
                 target_debt_ids.append(matched_debt_id)
         else:
             target_debt_ids = [
                 d_id
                 for d_id, w in doc["work"].items()
-                if authorized_for_run(d_id)
+                if authorization.coversRun(d_id, runId)
                 and w.get("runId") == runId
                 and w.get("state") == "escalated"
             ]
@@ -1404,7 +1318,7 @@ class FullRunner:
             existing = {Path(str(r)).stem for r in (work.get("consumedRulings") or []) if r}
             current = (work.get("verification") or {}).get("ruling")
             prior = {Path(str(v["ruling"])).stem for v in (work.get("priorVerifications") or []) if v.get("ruling")}
-            return canonical_ruling_id in existing or (bool(current) and Path(str(current)).stem == canonical_ruling_id) or canonical_ruling_id in prior
+            return ruling in existing or (bool(current) and Path(str(current)).stem == ruling) or ruling in prior
 
         resolved_targets: list[tuple[str, dict[str, Any], Path, Path]] = []
         for debt_id in target_debt_ids:
@@ -1459,6 +1373,10 @@ class FullRunner:
                     dispatch_id=item.get("dispatchId") or item.get("build", {}).get("dispatchId"),
                     runner_baseline=runner_baseline(item),
                 )
+            except CoverageDeferred as exc:
+                # Nothing was judged, so the item keeps its state and the ruling; the rest still run.
+                verifications.append({"debtId": debt_id, "status": "deferred", "reason": str(exc)})
+                continue
             except Exception as exc:
                 raise FullRunError(f"verification failed for {debt_id}: {exc}") from exc
 
@@ -1518,8 +1436,6 @@ class FullRunner:
 
             for v in verifications:
                 debt_id = v["debtId"]
-                slug = v["slug"]
-                verdict = v["verdict"]
                 work = doc["work"][debt_id]
 
                 if ruling_consumed(work):
@@ -1533,6 +1449,15 @@ class FullRunner:
                         f"work item {debt_id} concurrently modified: runId is {work.get('runId')!r}"
                     )
 
+                if v["status"] == "deferred":
+                    work["lastDeferral"] = v["reason"]
+                    FullRunner._note(work, now, f"reverification under ruling {ruling} deferred: {v['reason']}")
+                    action_results.append({"debtId": debt_id, "result": "deferred", "reasons": [v["reason"]]})
+                    continue
+                work.pop("lastDeferral", None)
+
+                slug = v["slug"]
+                verdict = v["verdict"]
                 reverify_seq = len(work.get("priorVerifications") or ()) + 1
                 prior_verifications = list(work.get("priorVerifications") or [])
                 if "verification" in work and work["verification"]:
@@ -1757,6 +1682,8 @@ class FullRunner:
         except FullRunError as exc:
             raise RecordRefused(str(exc)) from exc
         validateAgent(outcome, allowed, "builder")
+        if outcome.get("blocked") is not None:
+            return self._recordBlockedBuild(action, outcome)
         noChange = outcome.get("noChange")
         if not isinstance(noChange, bool):
             raise RecordRefused("builder outcome needs a boolean noChange")
@@ -1822,6 +1749,7 @@ class FullRunner:
                 raise RecordRefused("a build outcome is already recorded for this dispatch")
             now = self._now()
             self._noteAgent(doc, run, debtId, "builder", live["stepId"], outcome, now)
+            item.pop("blocker", None)
             item["build"] = {
                 "dispatchId": params["dispatchId"], "attempt": params.get("attempt"), "noChange": noChange,
                 "diffPath": str(self._resolvePath(outcome["diffPath"])) if outcome.get("diffPath") else None,
@@ -1833,6 +1761,57 @@ class FullRunner:
             if outcome.get("proofPath"):
                 run["proofArtifacts"].append({"debtId": debtId, "stepId": live["stepId"],
                                               "diffPath": item["build"]["diffPath"], "proofPath": item["build"]["proofPath"]})
+
+        return prepared
+
+    def _recordBlockedBuild(self, action: dict[str, Any], outcome: dict[str, Any]) -> Callable:
+        """A builder that stopped at a stop condition: escalate, never verify or integrate.
+
+        No build is recorded and nothing is published to custody (there is no patch),
+        so no later step has anything it could accept.
+        """
+
+        blocked = outcome["blocked"]
+        if not isinstance(blocked, Mapping):
+            raise RecordRefused("blocked must be an object with stopCondition and reason")
+        if set(blocked) - {"stopCondition", "reason"}:
+            raise RecordRefused("blocked takes only stopCondition and reason")
+        for key in ("stopCondition", "reason"):
+            value = blocked.get(key)
+            if not isinstance(value, str) or not value.strip() or len(value) > MAXBLOCKEDCHARS:
+                raise RecordRefused(f"blocked needs a non-empty {key} of at most {MAXBLOCKEDCHARS} characters")
+        if outcome.get("noChange") not in (None, False):
+            raise RecordRefused("a blocked build makes no finding claim; noChange must be false or absent")
+        for key in ("diffPath", "proofPath"):
+            if outcome.get(key):
+                raise RecordRefused(f"a blocked build hands back no {key}")
+        if not isinstance(outcome.get("summary"), str) or not outcome["summary"].strip():
+            raise RecordRefused("builder outcome needs a non-empty summary")
+        stopCondition, reason = (scrub(blocked[key].strip()) for key in ("stopCondition", "reason"))
+        debtId = action["debtId"]
+        params = action["params"]
+
+        def prepared(doc: dict[str, Any], run: dict[str, Any], live: dict[str, Any]) -> None:
+            item = doc["work"].get(debtId)
+            if item is None or item["state"] != "building" or item.get("build"):
+                raise RecordRefused(f"work for {debtId} is not building; refusing the build outcome")
+            if item.get("dispatchId") != params["dispatchId"] or item.get("attempt") != params.get("attempt"):
+                raise RecordRefused("blocked outcome belongs to a different dispatch or attempt than the work item holds")
+            now = self._now()
+            self._noteAgent(doc, run, debtId, "builder", live["stepId"], outcome, now)
+            note = f"builder stopped: {reason} (stop condition: {stopCondition})"
+            _, lanePolicy = self._effectiveDispatchCaps(self._policyLoaded(), run)
+            lane = load_lane(doc["lane"], lanePolicy)
+            entry = lane.by_id(debtId)
+            if entry is not None and entry.state == "dispatched":
+                set_lane(doc, lane_document(recordBlocked(lane, debtId, now=now, reason=note)))
+            else:
+                self._note(item, now, "shared lane entry is not dispatched; blocked recorded on work only")
+            item["build"] = item["verification"] = None
+            item["blocker"] = {"stopCondition": stopCondition, "reason": reason,
+                               "agentId": outcome["agentId"], "recordedAt": now}
+            self._setState(doc, debtId, "escalated", now, note)
+            item["updatedAt"] = now
 
         return prepared
 
@@ -2149,6 +2128,7 @@ class FullRunner:
             ledger=self._ledgerInfo(),
             error=run.get("error"),
             browser=copy.deepcopy(run.get("options", {}).get("browser")),
+            oneShot=copy.deepcopy(run.get("oneShot")),
         )
 
     # ------------------------------------------------------------------
@@ -3390,6 +3370,9 @@ class FullRunner:
                 if since is None or (parseTime(now) - parseTime(since)).total_seconds() <= STUCKBUILDINGSECONDS:
                     continue
                 reason = f"building for more than {STUCKBUILDINGSECONDS // 3600}h without a verified outcome"
+                deferral = item.pop("lastDeferral", None)
+                if deferral:
+                    reason = f"{reason}; last deferral: {deferral}"
                 entry = lane.by_id(debtId)
                 if entry is not None and entry.state == "dispatched":
                     lane = record_verdict(lane, debtId, "escalate", now=now, note=reason)
@@ -3433,8 +3416,15 @@ class FullRunner:
                 continue
             results.append(self._verifyOne(runId, item, deferred, policy))
 
-        def store(_doc: dict[str, Any], record: dict[str, Any]) -> None:
+        def store(doc: dict[str, Any], record: dict[str, Any]) -> None:
             record["deferred"] = deferred
+            reasons = {entry["debtId"]: entry["reason"] for entry in deferred}
+            for result in results:
+                work = doc["work"][result["debtId"]]
+                if result["debtId"] in reasons:
+                    work["lastDeferral"] = reasons[result["debtId"]]
+                else:
+                    work.pop("lastDeferral", None)
 
         summary = {"results": results, "deferred": deferred, "expired": expired}
         run = self._loadRun(runId)
@@ -3807,10 +3797,10 @@ class FullRunner:
                 status = "awaiting-action"
                 action = (f"verification was deferred for {len(deferred)} item(s) "
                           f"({'; '.join(d['reason'] for d in deferred)[:200]}); restore the missing "
-                          "artifacts and run `gaia steward full run --verify`. Nothing is finished.")
+                          "inputs or coverage and run `gaia steward full run --verify`. Nothing is finished.")
             else:
                 status = "completed"
-                action = "nothing further for this run"
+                action = self._completedText(record)
             record["status"] = status
             record["desk"] = desk
             record["nextAction"] = action
@@ -3932,10 +3922,18 @@ class FullRunner:
             if i["state"] == "blocked" and not str(i.get("blockedReason", "")).startswith("landing target")
         ]
         failed += [
-            {"subject": d["debtId"], "detail": f"verification deferred: {d['reason']}"}
+            {"subject": d["debtId"],
+             "detail": d["reason"] if d["reason"].removeprefix("BLOCKED: ").startswith("verification deferred")
+             else f"verification deferred: {d['reason']}"}
             for d in run.get("deferred") or []
         ]
         _, lanePolicy = self._effectiveDispatchCaps(policy, run)
+        builderBlocks = [
+            {"subject": i["debtId"],
+             "detail": f"builder stopped without a repair. Stop condition: {i['blocker']['stopCondition']}. "
+                       f"Reason: {i['blocker']['reason']}"}
+            for i in doc["work"].values() if i["state"] == "escalated" and i.get("blocker")
+        ]
         desk = build_desk(
             open_debts=scan.open_debts,
             founder_queue=self._founderQueue(scan.open_debts),
@@ -3953,6 +3951,7 @@ class FullRunner:
             last_scheduled_run_at=max(scheduled) if scheduled else None,
             now=now,
             failed_dispatches=failed,
+            builderBlocks=builderBlocks,
             backlog=self._issueBacklog(runId, doc, run),
         )
         return desk.to_dict()

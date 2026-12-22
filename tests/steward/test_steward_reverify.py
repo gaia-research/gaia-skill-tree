@@ -10,6 +10,7 @@ Covers:
 
 from __future__ import annotations
 
+import copy
 import json
 import shutil
 import subprocess
@@ -401,6 +402,37 @@ def test_reverify_success_reopens_item_and_emits_verify_action(tmp_path: Path) -
     assert action["status"] == "pending"
     assert action["params"]["forbiddenAgentIds"] == ["builder-opus"]
     assert action["params"]["attempt"] == 2
+
+
+def test_reverify_defers_a_coverage_gap_item_and_continues_with_the_others(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    from gaia_cli.steward import routing
+
+    runner, run_id, debt_id, _, _ = _setup_runner_and_escalated_item(tmp_path)
+    blind = "debt:unused_import:scripts-quick-validate-skill-py:e5ff1aea8c1acbe0"
+    update(runner.config.store, lambda doc: doc["work"].update(
+        {blind: {**copy.deepcopy(doc["work"][debt_id]), "debtId": blind}}), message="second item")
+    real = routing.render_verification
+
+    def render(root: Path, debtId: str, **kwargs: Any):
+        if debtId == blind:
+            raise routing.CoverageDeferred("attribution deferred: coverage-probe input is missing")
+        return real(root, debtId, **kwargs)
+
+    monkeypatch.setattr(routing, "render_verification", render)
+
+    res = runner.reverify_escalated(run_id, [blind, debt_id])
+
+    assert res["reopened"] == [debt_id]
+    assert [(r["debtId"], r["result"]) for r in res["results"]] == [(blind, "deferred"), (debt_id, "awaiting-verifier")]
+    assert "coverage-probe" in res["results"][0]["reasons"][0]
+    doc, _ = runner.config.store.load()
+    work = doc["work"][blind]
+    assert work["state"] == "escalated"
+    assert "coverage-probe" in work["lastDeferral"]
+    assert "coverage-probe" in work["notes"][-1]["note"]
+    assert not work.get("consumedRulings") and not work.get("priorVerifications")
 
 
 # --- 3. CLI Tests -----------------------------------------------------------

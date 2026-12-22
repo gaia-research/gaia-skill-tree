@@ -123,6 +123,7 @@ GUARDS = [
             "docs/codex/trust-methodology.html",
             "docs/js/atlas-evidence.js",
             "docs/js/tm-config.js",
+            "docs/**/*.js",
             "evidence/README.md",
             "CLAUDE.md",
             "META.md",

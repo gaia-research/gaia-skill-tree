@@ -1112,7 +1112,7 @@ _BROWSER_EXCLUDE = (
     "docs/okf",
     "docs/experiments",
 )
-# The house helper is a local ``function esc(s)`` (trending.js, page-ia.js, ...);
+# The house helper is a local ``function esc(s)`` (page-ia.js, site-nav.js, ...);
 # ``esc(`` is matched as a call or definition, never as a prefix of another word.
 _ESCAPER = re.compile(r"escape|esc[A-Z_]|\besc\s*\(|sanitize|DOMPurify")
 # The audited per-line marker the repository's own guard defines

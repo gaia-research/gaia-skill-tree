@@ -837,16 +837,22 @@ def _confirm_destructive(message: str, args) -> None:
 
 def _parse_md(path):
     import yaml
-    content = path.read_text(encoding="utf-8")
-    if not content.startswith("---"):
-        return {}, content
-    _, frontmatter, body = content.split("---", 2)
-    return (yaml.safe_load(frontmatter) or {}), body
+    from gaia_cli.frontmatter import splitRecordFences
+
+    # utf-8-sig: a BOM record is the record it is, never an unfenced empty one.
+    frontmatter, body = splitRecordFences(path.read_text(encoding="utf-8-sig"))
+    if frontmatter is None:
+        return {}, body
+    meta = yaml.safe_load(frontmatter)
+    # Only empty frontmatter is an empty mapping; [] or false stays visibly wrong.
+    return ({} if meta is None else meta), body
 
 
 def serializeMarkdown(meta, body) -> str:
     """Shared legacy/transaction serializer; no canonical write side effects."""
     import yaml
+    if body and not body.startswith("\n"):
+        body = "\n" + body  # the closing fence must be a whole line
     return "---\n" + yaml.dump(meta, sort_keys=False, allow_unicode=True) + "---" + body
 
 
@@ -931,8 +937,12 @@ def namedFrozenIds(registry_path, *, prospective: dict | None = None) -> frozens
     for path in sorted(named_dir.rglob("*.md")):
         try:
             meta, _body = _parse_md(path)
+            fenced = path.read_text(encoding="utf-8-sig").startswith("---")
         except (OSError, UnicodeDecodeError, ValueError, yaml.YAMLError) as error:
             unreadable.append(f"{path} ({type(error).__name__})")
+            continue
+        if not fenced:
+            unreadable.append(f"{path} (no frontmatter fence)")
             continue
         if not isinstance(meta, dict):
             unreadable.append(f"{path} (frontmatter is not a YAML mapping)")

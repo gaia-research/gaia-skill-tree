@@ -338,7 +338,7 @@ def pilotSpecDigest(pilotDecision: str) -> str:
 def validateDecisionRecordFile(root: Path, decisionId: str) -> dict[str, Any]:
     """Validate a founder decision JSON file: no symlinks, valid schema via ``_check_record``, decided and approved."""
 
-    from gaia_cli.steward.desk import _check_record
+    from gaia_cli.steward.decisionrecords import _check_record
 
     decisionRel = Path("founder/steward/decisions") / f"{decisionId}.json"
     walked = root

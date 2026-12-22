@@ -9,7 +9,8 @@ required, and the first one is the primary:
    proof (``on`` and ``yes`` both load as ``True`` in YAML 1.1 and are different strings
    to GitHub Actions; ``012`` and ``10`` collide too), so equality is never what protects
    an existing token. Every inserted line must be exactly an unquoted, uncommented
-   ``timeout-minutes: 1..360`` entry.
+   ``timeout-minutes: 1..360`` entry, ended the way every line of that file ends (LF, or
+   CRLF in a file that is CRLF throughout); a file with mixed endings takes none.
 2. **Structure.** The patched file must also load strictly (one document, no anchors,
    aliases, tags or duplicate keys) with the only semantic change being that integer key
    added directly under an existing top-level job, in a block mapping, at the job's own
@@ -29,8 +30,8 @@ MAX_TIMEOUT_MINUTES = 360
 _INT_TAG = "tag:yaml.org,2002:int"
 _PLAIN_DECIMAL = re.compile(r"[1-9][0-9]{0,2}", re.ASCII)
 _KEY = "timeout-minutes"
-# The only line a patch may insert: no comment, quotes or trailing space, LF-terminated
-# (the line's own LF is not part of the text matched here), integer 1..360.
+# The only line a patch may insert: no comment, quotes or trailing space, integer 1..360.
+# The line's own ending (LF, or the file's CRLF) is not part of the text matched here.
 _INSERTED = re.compile(r"( +)timeout-minutes: (?:[1-9][0-9]?|[1-2][0-9]{2}|3[0-5][0-9]|360)", re.ASCII)
 
 # (marker, text, no-newline-at-end-of-file flag)
@@ -295,10 +296,25 @@ def _position_problems(after: str, inserted: Sequence[int], added_jobs: set[Any]
     return problems
 
 
-def byte_gate_problems(hunks: Sequence[Hunk]) -> list[str]:
-    """The primary gate: the patch must be pure insertions of exact timeout lines."""
+def _lineEnding(text: str) -> str | None:
+    """The one ending every line of ``text`` has (LF or CRLF), or None when they are mixed."""
+
+    pairs = text.count("\r\n")
+    if text.count("\r") != pairs or pairs not in (0, text.count("\n")):
+        return None
+    return "\r\n" if pairs else "\n"
+
+
+def byte_gate_problems(hunks: Sequence[Hunk], before: str | None = None) -> list[str]:
+    """The primary gate: the patch must be pure insertions of exact timeout lines.
+
+    ``before`` is the baseline the line ending is read from; without it only LF lines pass.
+    """
 
     problems: list[str] = []
+    ending = "\n" if before is None else _lineEnding(before)
+    if ending is None:
+        problems.append("the file mixes line endings, so no inserted line can match them")
     insertions = 0
     for _, _, body in hunks:
         for marker, text, no_newline in body:
@@ -308,6 +324,10 @@ def byte_gate_problems(hunks: Sequence[Hunk]) -> list[str]:
                 problems.append(f"removes or rewrites an existing line ({text.strip()[:40]!r}); only insertions are allowed")
             elif marker == "+":
                 insertions += 1
+                if ending == "\r\n":
+                    if not text.endswith("\r"):
+                        problems.append(f"inserted line {text.strip()[:40]!r} does not end with the file's CRLF")
+                    text = text.removesuffix("\r")
                 if _INSERTED.fullmatch(text) is None:
                     problems.append(
                         f"inserted line {text.strip()[:40]!r} is not exactly an unquoted, uncommented "
@@ -321,7 +341,7 @@ def byte_gate_problems(hunks: Sequence[Hunk]) -> list[str]:
 def prove_workflow_edit(before: str, hunks: Sequence[Hunk]) -> list[str]:
     """Both gates for one modified workflow file; an empty list means proven."""
 
-    problems = byte_gate_problems(hunks)
+    problems = byte_gate_problems(hunks, before)
     if problems:
         return problems
     try:

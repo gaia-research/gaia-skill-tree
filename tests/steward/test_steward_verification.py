@@ -18,6 +18,7 @@ from gaia_cli.steward.models import AuthorityClass, DispatchPacket, Observation,
 from gaia_cli.steward.policy import POLICY_RELATIVE_PATH
 from gaia_cli.steward.prompt import render_verifier_prompt
 from gaia_cli.steward.routing import (
+    CoverageDeferred,
     RoutingError,
     compute_patch_attribution,
     render_dispatch,
@@ -1469,3 +1470,156 @@ def test_unreadable_input_fails_closed(tmp_path: Path, monkeypatch: pytest.Monke
     controller = StewardController(sensors=[IntegritySensor(), sensor], clock=lambda: FROZEN)
     assert compute_patch_attribution(root, diff, "debt:x", controller, base_commit=base) is None
     assert sensor.seen == []  # refused before any scan
+
+
+# --- Input coverage gaps defer; patch-caused gaps still escalate ---
+
+
+class CoverageProbe:
+    """A second sensor whose coverage a test controls per scanned tree.
+
+    ``when(root)`` decides whether this scan has a gap; ``kind`` picks the gap: a skipped subject
+    (partial coverage) or a sensor that cannot read its input (unknown coverage).
+    """
+
+    id = "coverage-probe"
+
+    def __init__(self, kind: str, when) -> None:
+        self.kind = kind
+        self.when = when
+        self.ages = itertools.count(3601)
+
+    def scan(self, root: Path, observed_at: str):
+        from gaia_cli.steward.models import SensorScan
+        from gaia_cli.steward.primitives.files import SensorUnavailable
+
+        if not self.when(root):
+            return SensorScan(observations=())
+        if self.kind == "partial":
+            return SensorScan(observations=(), skipped=(
+                {"subjectType": "advisory-input", "subjectId": "advisories", "reason": "wrong environment"},))
+        # The message carries an age, as the census sensors' does: it differs on every scan.
+        raise SensorUnavailable(f"census is stale: fetchedAt-too-old:{next(self.ages)}s")
+
+
+def _patched(root: Path) -> bool:
+    target = root / "scripts/fix.py"
+    return target.is_file() and "new line" in target.read_text(encoding="utf-8")
+
+
+def _verificationSetup(tmp_path: Path):
+    """A dispatched repair plus its candidate files, commissioned while every input was fine."""
+
+    root = _repo(tmp_path)
+    _write(root, "scripts/fix.py", "old line\n")
+    state = {"when": lambda tree: False}
+    probe = CoverageProbe("unknown", lambda tree: state["when"](tree))
+    controller = StewardController(sensors=[IntegritySensor(), probe], clock=lambda: FROZEN)
+    debt_id = controller.scan(root).open_debts[0].id
+    dispatch = render_dispatch(root, debt_id, controller=controller)
+    diff_path = _write(root, "candidate.diff", _diff("scripts/fix.py"))
+    proof_path = _write(root, "proof.json", _transcript(items=len(dispatch.artifact.proof)))
+    return root, controller, probe, state, debt_id, diff_path, proof_path, dispatch
+
+
+def _stateBytes(root: Path) -> dict[str, bytes]:
+    base = root / ".gaia/steward"
+    return {p.relative_to(base).as_posix(): p.read_bytes() for p in sorted(base.rglob("*")) if p.is_file()}
+
+
+def _scratchOf(root: Path):
+    return lambda tree: tree.resolve() != root.resolve()
+
+
+def _scratchFromSecondScan(root: Path):
+    """Fine for the root scan and the first scratch scan, expired from then on."""
+
+    calls = itertools.count(1)
+    return lambda tree: tree.resolve() != root.resolve() and next(calls) >= 2
+
+
+@pytest.mark.parametrize(
+    "kind,arm",
+    [
+        ("partial", lambda root: lambda tree: True),
+        ("unknown", _scratchOf),
+        ("unknown", _scratchFromSecondScan),
+    ],
+    ids=["partial-in-every-scan", "unknown-in-both-scratch-scans", "input-expires-between-scratch-scans"],
+)
+def test_input_coverage_gap_defers_and_stays_retryable(tmp_path: Path, kind: str, arm) -> None:
+    root, controller, probe, state, debt_id, diff_path, proof_path, _ = _verificationSetup(tmp_path)
+    probe.kind = kind
+    state["when"] = arm(root)
+    before = _stateBytes(root)
+
+    with pytest.raises(CoverageDeferred, match="attribution deferred") as refused:
+        render_verification(root, debt_id, diff_path=diff_path, proof_path=proof_path, controller=controller)
+
+    assert "coverage-probe" in str(refused.value)
+    assert _stateBytes(root) == before, "a deferral records no receipt, lane move or attempt"
+    state["when"] = lambda tree: False
+    result, _, _ = render_verification(
+        root, debt_id, diff_path=diff_path, proof_path=proof_path, controller=controller
+    )
+    assert result.artifact.verdict == "pending"
+
+
+@pytest.mark.parametrize("kind", ["partial", "unknown"])
+def test_coverage_gap_the_patch_causes_still_escalates(tmp_path: Path, kind: str) -> None:
+    root, controller, probe, state, debt_id, diff_path, proof_path, _ = _verificationSetup(tmp_path)
+    probe.kind = kind
+    state["when"] = _patched
+    result, _, _ = render_verification(
+        root, debt_id, diff_path=diff_path, proof_path=proof_path, controller=controller
+    )
+    assert result.artifact.verdict == "escalate"
+    assert result.artifact.attribution_failed is True
+
+
+def test_patch_that_worsens_an_existing_gap_still_escalates(tmp_path: Path) -> None:
+    from gaia_cli.steward.primitives.files import SensorUnavailable
+
+    root, controller, probe, state, debt_id, diff_path, proof_path, _ = _verificationSetup(tmp_path)
+
+    def scan(tree: Path, observed_at: str):
+        if tree.resolve() == root.resolve():
+            return []
+        raise SensorUnavailable("patched file is unparsable" if _patched(tree) else "input is stale")
+
+    probe.scan = scan
+    result, _, _ = render_verification(
+        root, debt_id, diff_path=diff_path, proof_path=proof_path, controller=controller
+    )
+    assert result.artifact.verdict == "escalate"
+    assert result.artifact.attribution_failed is True
+
+
+@pytest.mark.parametrize("kind", ["partial", "unknown"])
+def test_patch_introduced_debt_is_charged_even_under_an_input_gap(tmp_path: Path, kind: str) -> None:
+    root, controller, probe, state, debt_id, diff_path, proof_path, _ = _verificationSetup(tmp_path)
+    probe.kind = kind
+    state["when"] = _scratchOf(root)
+
+    class Introducing(IntegritySensor):
+        def scan(self, tree: Path, observed_at: str) -> list[Observation]:
+            self.extra = 1 if _patched(tree) else 0
+            return super().scan(tree, observed_at)
+
+    controller = StewardController(sensors=[Introducing(), probe], clock=lambda: FROZEN)
+    result, _, _ = render_verification(
+        root, debt_id, diff_path=diff_path, proof_path=proof_path, controller=controller
+    )
+    assert result.artifact.verdict == "escalate"
+    assert any("patch introduced new debt" in r for r in result.artifact.reasons)
+
+
+def test_input_gap_never_defers_a_failing_proof(tmp_path: Path) -> None:
+    root, controller, probe, state, debt_id, diff_path, proof_path, dispatch = _verificationSetup(tmp_path)
+    probe.kind = "partial"
+    state["when"] = lambda tree: True
+    proof_path.write_text(_transcript(items=len(dispatch.artifact.proof), exit_code=1), encoding="utf-8")
+    result, _, _ = render_verification(
+        root, debt_id, diff_path=diff_path, proof_path=proof_path, controller=controller
+    )
+    assert result.artifact.verdict == "reject"

@@ -296,7 +296,9 @@ def stubEveryStep(buildDocs, monkeypatch):
     for name in buildDocs.main.__code__.co_names:
         if name.startswith("build_"):
             monkeypatch.setattr(buildDocs, name, lambda check: False)
-    buildDocs.ROOT.mkdir(exist_ok=True)
+    index = buildDocs.ROOT / "registry" / "named-skills.json"
+    index.parent.mkdir(parents=True, exist_ok=True)
+    index.write_text("{}", encoding="utf-8")  # --check stops without it
 
 
 @pytest.mark.parametrize("failing", ["arbor-skill-index", "arbor-projection"])

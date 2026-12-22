@@ -13,7 +13,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
-from gaia_cli.steward.desk import _check_record, load_decision_records
+from gaia_cli.steward.decisionrecords import _check_record, load_decision_records
 
 AUTHORITY = "https://github.com/gaia-research/gaia-skill-tree/issues/2283#issuecomment-6640916880"
 CAMPAIGN_AUTHORITY = "founder/reports/upstream-backlog-2026-11/CAMPAIGN.md"

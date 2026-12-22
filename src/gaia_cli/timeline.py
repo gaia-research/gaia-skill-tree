@@ -58,12 +58,8 @@ def _append_skill_tree_event(username, skill_id, action, details, registry_path,
     save_tree(username, tree_data, registry_path)
 
 def _parse_md(path):
-    import yaml
-    content = path.read_text(encoding="utf-8")
-    if not content.startswith("---"):
-        return {}, content
-    _, frontmatter, body = content.split("---", 2)
-    return (yaml.safe_load(frontmatter) or {}), body
+    from gaia_cli.commands.dev.helpers import _parse_md as parseMarkdown
+    return parseMarkdown(path)
 
 def _write_md(path, meta, body) -> None:
     from gaia_cli.commands.dev.helpers import _write_md as writeMarkdown
