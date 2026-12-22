@@ -112,3 +112,21 @@ def test_non_suite_rules_unchanged():
     assert set(found) == {"a/none", "a/root"}
     assert found["a/none"] == "3★ skill has no links.github"
     assert "does not point to a concrete blob/ path" in found["a/root"]
+
+
+def test_component_reached_twice_is_listed_once():
+    found = sweep(
+        skill("a/top", "4★", components=["a/left", "a/right"]),
+        skill("a/left", "2★", components=["a/x"]),
+        skill("a/right", "2★", components=["a/x"]),
+        skill("a/x", "2★"),
+    )
+    assert found["a/top"].count("a/x (") == 1
+
+
+def test_frozen_component_is_never_recommended_for_edit():
+    assert sweep(
+        skill("a/suite", "4★", components=["a/x", "a/cold"]),
+        skill("a/x", "2★", BLOB.format("x")),
+        skill("a/cold", "3★", "https://github.com/o/r", frozen=True),
+    ) == {}

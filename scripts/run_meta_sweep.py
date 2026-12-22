@@ -274,7 +274,7 @@ def githubLink(data: dict) -> str:
     return links.get("github", "") if isinstance(links, dict) else ""
 
 
-def unsatisfiedSuiteComponents(skillId, named, ancestors=()):
+def unsatisfiedSuiteComponents(skillId, named, isFrozen=lambda data: False, ancestors=()):
     """Leaf components of a suite that lack a concrete ``blob/`` link.
 
     A suite root needs no ``links.github`` of its own (CLAUDE.md § Curation
@@ -282,7 +282,9 @@ def unsatisfiedSuiteComponents(skillId, named, ancestors=()):
     component carries its own ``blob/branch/subpath`` link instead. Nested
     suites are expanded; a cycle or an unknown component is reported, never
     followed forever. ``ancestors`` is the expansion path, so a component shared
-    by two sibling suites is not mistaken for a cycle.
+    by two sibling suites is not mistaken for a cycle. Frozen components are
+    left alone (the sweep never recommends changing a frozen record), and each
+    component is reported once even when several nested suites reach it.
     """
     path = (*ancestors, skillId)
     missing = []
@@ -290,13 +292,15 @@ def unsatisfiedSuiteComponents(skillId, named, ancestors=()):
         component = named.get(componentId)
         if component is None:
             missing.append(f"{componentId} (not a named record)")
+        elif isFrozen(component["meta"]):
+            continue
         elif componentId in path:
             missing.append(f"{componentId} (suite cycle)")
         elif component["meta"].get("suiteComponents"):
-            missing.extend(unsatisfiedSuiteComponents(componentId, named, path))
+            missing.extend(unsatisfiedSuiteComponents(componentId, named, isFrozen, path))
         elif "blob/" not in githubLink(component["meta"]):
             missing.append(f"{componentId} (links.github {githubLink(component['meta']) or 'missing'})")
-    return missing
+    return list(dict.fromkeys(missing))
 
 
 def starBarFindings(named, isFrozen):
@@ -315,7 +319,7 @@ def starBarFindings(named, isFrozen):
             continue
         gh = githubLink(data)
         if data.get("suiteComponents"):
-            missing = unsatisfiedSuiteComponents(skillId, named)
+            missing = unsatisfiedSuiteComponents(skillId, named, isFrozen)
             if missing:
                 results.append({
                     "target": skillId,
@@ -650,9 +654,6 @@ def run_meta_sweep():
             total_flagged += 1
             # Filter criteria: must have verifiable target, non-empty reason, and valid source
             if not item.get("target") or not item.get("reason"):
-                continue
-            # Star bar exceptions: suite capstones legitimately point to repo root
-            if dim == "star-bar" and "suite capstone" in item["reason"].lower():
                 continue
             verified_findings[dim].append(item)
             total_survived += 1
