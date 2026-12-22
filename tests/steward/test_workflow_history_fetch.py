@@ -1257,6 +1257,19 @@ def test_twins_without_distinct_literal_steps_are_refused_with_the_remedy(
     assert "legacy-close" in printed and "name:" in printed and "step names" in printed
 
 
+def test_twins_whose_steps_are_a_prefix_of_the_others_are_refused(checkout, tmp_path, capsys) -> None:
+    # ``legacy-close`` declares ``close``'s steps plus one more, so its row cut off before
+    # the last step would be read as ``close``'s.
+    longer = TWINS.replace("      - name: Checkout\n", "      - name: Checkout trusted main\n")
+    longer += "      - name: Report\n        run: echo done\n"
+    truncated = _ran(NEW, "cancelled")
+    truncated["steps"] = truncated["steps"][:3]
+    code, out = _runTwins(checkout, tmp_path, {30: [truncated, _idle()]}, workflow=longer)
+    printed = capsys.readouterr().out
+    assert code == 2 and not out.exists()
+    assert "legacy-close" in printed and "name:" in printed and "step names" in printed
+
+
 def test_twins_are_attributed_by_the_steps_of_the_revision_that_ran(checkout, tmp_path, capsys) -> None:
     old = TWINS.replace("Re-fire", "Fire again")
     (checkout / WF).write_text(TWINS, encoding="utf-8")

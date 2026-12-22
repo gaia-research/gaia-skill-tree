@@ -172,10 +172,16 @@ def _stepSignature(job: Mapping[str, Any]) -> tuple[str, ...] | None:
 
 
 def _twinSignatures(key: str, jobs: Mapping[str, Any], twins: Sequence[str]) -> dict[str, tuple[str, ...]] | None:
-    """Step signatures of ``key`` and the jobs sharing its display name, or None when not all distinct."""
+    """Step signatures of ``key`` and the jobs sharing its display name, or None when they cannot separate rows.
+
+    One signature that begins another (or equals it) cannot: a row of the longer
+    job cut off before its last step reads exactly as the shorter job's row.
+    """
 
     signatures = {name: _stepSignature(jobs[name]) for name in (key, *twins)}
-    if None in signatures.values() or len(set(signatures.values())) != len(signatures):
+    if None in signatures.values() or any(
+        longer[: len(shorter)] == shorter for shorter, longer in itertools.permutations(signatures.values(), 2)
+    ):
         return None
     return signatures
 
@@ -183,7 +189,7 @@ def _twinSignatures(key: str, jobs: Mapping[str, Any], twins: Sequence[str]) -> 
 def _twinRemedy(key: str, twins: Sequence[str]) -> str:
     return (
         f"their steps cannot tell them apart. Give jobs {[key, *twins]} different `name:` values, "
-        "or give every step a literal name so that the step names differ"
+        "or give every step a literal name so that neither job's step names begin the other's"
     )
 
 
