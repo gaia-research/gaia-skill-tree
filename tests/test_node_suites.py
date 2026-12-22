@@ -25,6 +25,7 @@ SUITES = (
     "atlas-pages.test.js",
     "atlas-safety.test.js",
     "changelog-redaction.test.js",
+    "html-sinks-dom.test.js",
     "hud-lens-routing.test.js",
     "leaderboard-safety.test.js",
     "plaque-specimen-share.test.js",
