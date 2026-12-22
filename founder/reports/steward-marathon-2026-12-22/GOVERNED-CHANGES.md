@@ -192,7 +192,7 @@ issue is resolved.
 
 - **What it does:** One sentence. If a kind of finding needs you but has no rule for how to ask, the queue
   lists it and says it is incomplete, instead of saying that nothing requires a decision. The behaviour
-  itself (#2733) arrives separately.
+  itself (#2733) is in the second Steward landing.
 - **To undo it:** `git revert 713d82541`.
 
 ## 13. Test the page scripts when only they change
@@ -206,3 +206,14 @@ issue is resolved.
   `gemini/`, `design/`, `docs/` and `dev/` branches, and pull requests with ten or more files. A smaller
   pull request from any other branch still skips it.
 - **To undo it:** `git revert 3c02e6f3d`.
+
+## 14. A dash in a description cannot damage a skill record
+
+**Commit:** `d7c8de2ed`
+**Your decision:** none on 2026-12-14. It needs you because this script decides Origin and writes to skill
+records.
+
+- **What it does:** Rebuilding the site reads every skill record. A description with ` --- ` in it made the
+  script cut the record in two, and could make it rewrite a frozen suite. It now recognises only a whole
+  `---` line. No record has that shape today, and the rebuilt index is the same.
+- **To undo it:** `git revert d7c8de2ed`.
