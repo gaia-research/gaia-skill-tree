@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import json
 import subprocess
-from datetime import date
 from html import escape
 from pathlib import Path
 
@@ -20,6 +19,7 @@ DATA = json.loads((HERE / "figures-data.json").read_text(encoding="utf-8"))
 STARS = ("5★", "4★", "3★", "2★", "1★")
 EVIDENCE = {"github-stars-own": "GitHub stars", "repo-own": "Its own repository", "arxiv": "Research paper",
             "peer-review": "Peer review", "social-signal": "Public posts"}
+SHORT = {"repo-own": "Repo", "arxiv": "Paper", "social-signal": "Posts"}
 
 
 def registry(commit: str, path: str) -> dict:
@@ -131,12 +131,14 @@ def treeMap() -> None:
     assert len(ends) == 2, "the crown labels stand left and right of two dots"
     for i, side, anchor in ((ends[0], -9, "end"), (ends[1], 9, "start")):
         fresh += f'<text class="t" x="{place[i][0] + side:.0f}" y="{place[i][1] + 4:.0f}" text-anchor="{anchor}">{escape(caps[i]["name"])}</text>'
-    tiles = "".join(f'<div class="tile"><b>{len(now)}</b><span>{label}</span><i>+{len(now) - len(then)} this month</i></div>' for now, then, label in (
+    tiles = "".join(f'<div class="tile"><b>{len(now)}</b><span>{label}</span><i>+{len(now) - len(then)} since 2 December</i></div>' for now, then, label in (
         (AFTER.capabilities, BEFORE.capabilities, "capabilities"), (AFTER.named, BEFORE.named, "named skills"),
         (AFTER.contributors, BEFORE.contributors, "contributors")))
-    body = (f'<svg class="crown" viewBox="0 {peak - 16:.0f} {width:.0f} {base + 58 - peak:.0f}" role="img" aria-label="Map of {len(caps)} capabilities in {top + 1} rows, '
+    key = "".join(f'<li><a href="#fig-capabilities"><i>{n}</i>{escape(caps[i]["name"])}</a></li>' for i, n in NUMBER.items())
+    body = (f'<svg class="crown" viewBox="0 {peak - 16:.0f} {width:.0f} {base + 64 - peak:.0f}" role="img" aria-label="Map of {len(caps)} capabilities in {top + 1} rows, '
             f'with {len(ADDED)} new ones marked"><path class="e" d="{old}"/><path class="h" d="{hot}"/>{dots}{fresh}</svg>'
-            f'<p class="base"><span>Bottom row: {len(layers[0])} basics</span><span>Higher up: built from what is below</span></p><div class="tiles">{tiles}</div>')
+            f'<p class="base"><span>Bottom row: {len(layers[0])} basics</span><span>Higher up: built from what is below</span></p><ol class="key">{key}</ol><div class="tiles">{tiles}</div>'
+            '<p class="more"><a href="../../graph/">Explore the whole tree</a></p>')
     figure("map", "The Gaia Skill Tree, with its four new capabilities",
            "Every dot is a capability: one kind of work an AI agent can do. Lines run down to what it builds on. Blue is new.", body, cls="hero",
            hint="Point at or tap a dot for its name.")
@@ -147,7 +149,7 @@ def newcomers() -> None:
         ref = AFTER.named[i]["genericSkillRef"]
         if ref in NUMBER:
             return f'<i class="tag">opened capability {NUMBER[ref]}</i>'
-        return '<i class="tag gold">took the top spot</i>' if AFTER.trust[i]["origin"] else ""
+        return '<i class="tag gold">took over the top spot</i>' if AFTER.trust[i]["origin"] else ""
 
     cells = "".join(
         f'<li><p class="who">{skillLink(i)} <b>{level(i)}</b></p><p>{escape(DATA["does"][i])}</p>{tag(i)}</li>' for i in SHOWN)
@@ -159,7 +161,7 @@ def newcomers() -> None:
         makers[i.split("/")[0]] = makers.get(i.split("/")[0], 0) + 1
     busiest = max(makers, key=lambda m: makers[m])
     assert (makers[busiest], len(NEW), hidden) == (4, 10, 1), "the caption counts these in words"
-    figure("newcomers", "Ten new skills, and what they do", "Open one to see its proof and copy its install command.",
+    figure("newcomers", "Ten new skills, and what they do", "Open one to see its proof and its source. The one-command install covers them from release 10.1.0.",
            f'<ul class="arrivals">{cells}</ul>', f"{escape(busiest)} brought four of the ten.")
 
 
@@ -203,6 +205,8 @@ def origin() -> None:
                if bool(AFTER.trust.get(i, {}).get("origin")) != bool(BEFORE.trust.get(i, {}).get("origin")) and i in BEFORE.trust}
     assert changed == {loser for _, _, loser in pairs}
 
+    assert sum(bool(AFTER.trust.get(i, {}).get("origin")) for i in NEW) == len(pairs) + 3, "the caption counts these in words"
+
     def row(skillId: str, holds: bool) -> str:
         value = tm(skillId)
         laurel = f'<span class="laurel" aria-hidden="true"><img src="../../assets/origin-wreath-gold.svg" alt="" width="40" height="40"><b>{skillId[0].upper()}</b></span>'
@@ -215,9 +219,10 @@ def origin() -> None:
     body += axis(top, ((0, ""), (50, "grade B"), (100, "grade A")))
     body += table(("Kind of work", "Skill", "Stars", "Trust Magnitude", "Origin"),
                   [(t, i, level(i), f"{tm(i):.2f}", "now" if i == w else "until 19 December") for t, w, lo in pairs for i in (w, lo)])
-    figure("origin", "Two newcomers went straight to the top spot",
+    figure("origin", "Two newcomers took over the top spot",
            "Origin marks the best-proven skill for one kind of work. It does not say who had the idea first.", body,
-           "The bars show Trust Magnitude, the sum of all proof behind a skill. More published stars win; with equal stars the higher Trust Magnitude wins. The build works it out, nobody hands it out.")
+           "The bars show Trust Magnitude, the sum of all proof behind a skill. More published stars win; with equal stars the higher Trust Magnitude wins. The build works it out, nobody hands it out. "
+           "Three more newcomers hold Origin as the first skill for their capability.")
 
 
 def score() -> None:
@@ -230,14 +235,14 @@ def score() -> None:
         parts = AFTER.trust[i]["typeBreakdown"]
         assert set(parts) <= set(kinds) and abs(sum(parts.values()) - tm(i)) < 0.02
         segments = "".join(
-            f'<span class="k{kinds.index(k)}" style="flex:{v} 0 0" data-t="{EVIDENCE[k]}: {v:.2f}">{f"{v:.0f}" if v > 30 else ""}</span>'
+            f'<span class="k{kinds.index(k)}" style="flex:{v} 0 0" data-t="{EVIDENCE[k]}: {v:.2f}"><b>{SHORT.get(k, EVIDENCE[k])}</b> {v:.0f}</span>'
             for k, v in sorted(parts.items(), key=lambda kv: kinds.index(kv[0])))
         body += (f'<div class="sc"><p>{skillLink(i)} <b>{tm(i):.2f}</b></p><div class="seg" role="img" style="width:{tm(i) / top * 100:.2f}%" '
                  f'aria-label="{", ".join(f"{EVIDENCE[k]} {v:.2f}" for k, v in parts.items())}">{segments}</div></div>')
         rows += [(i, EVIDENCE[k], f"{v:.2f}") for k, v in parts.items()]
     figure("score", "What a score is made of", "The leader has five kinds of proof. The new captions skill made it to grade A with two.",
            body + table(("Skill", "Kind of proof", "Points"), rows),
-           "In a terminal, <code>gaia trust explain fahniazz/captions</code> shows the same sum. The command crashes today; its repair ships with release 10.1.0.")
+           "From release 10.1.0, <code>gaia trust explain</code> shows this sum for any skill in a terminal.")
 
 
 def leaders() -> None:
@@ -256,13 +261,13 @@ def leaders() -> None:
         rows.append((place, i, row["currentStars"], row["grade"], f"{value:.2f}"))
     assert short == ["panniantong/agent-reach"]
     body += axis(top, ((0, ""), (100, "grade A"), (250, "grade S")))
-    figure("leaders", "The overall top ten did not move", "Same skills, same order as at the start of December. The letter is the grade.",
+    figure("leaders", "The overall top ten did not move", "Same skills, same order as on 2 December. The letter is the grade.",
            f'<div class="rank">{body}</div>' + table(("Place", "Skill", "Stars", "Grade", "Trust Magnitude"), rows),
            "The open bar has the points for grade S, but not the independent proof that S also asks for.")
 
 
 def stars() -> None:
-    body = '<div class="legend"><span><s class="new"></s>new in December</span><span><s class="old"></s>already in the tree</span></div>\n<div class="stars">'
+    body = '<div class="legend"><span><s class="new"></s>new since 2 December</span><span><s class="old"></s>already in the tree</span></div>\n<div class="stars">'
     rows = []
     for star in STARS:
         ids = sorted((i for i in AFTER.named if level(i) == star), key=lambda i: (i in NEW, -tm(i), i))
@@ -282,11 +287,12 @@ def stars() -> None:
     assert (high, len(NEW)) == (9, 10), "the title counts these in words"
     body += "</div>" + table(("Stars", "Named skills", "New"), rows, '<p class="more"><a href="../../named/">Browse all named skills</a></p>')
     figure("stars", "Nine of the ten newcomers arrived at 3★ or higher", "Each dot is one named skill.", body,
-           "Stars show how much proof stands behind a skill. No skill that was already in the tree gained or lost a star this month.",
+           "Stars show how much proof stands behind a skill. Since 2 December, no skill that was already in the tree gained or lost a star. Eight K-Dense AI skills had moved up the day before.",
            hint="Point at or tap a dot for its name.")
 
 
 def upkeep() -> None:
+    """Three small before-and-after bars; the operations record has the rest."""
     def bars(rows: tuple, whole: float) -> str:
         return "".join(f'<div class="ub"><span>{label}</span><div><u style="width:{value / whole * 100:.2f}%"></u></div><b>{shown}</b></div>'
                        for label, value, shown in rows)
@@ -296,21 +302,13 @@ def upkeep() -> None:
              f'<p>Open findings of the daily checks. {found["falseAlarms"]} of those that went away were false alarms.</p></section>'
              f'<section><h4>“Copy page for agents” works</h4>{bars((("before", button["workedBefore"] / button["pagesBefore"], button["workedBefore"]), ("now", button["worksAfter"] / button["pagesAfter"], button["worksAfter"])), 1)}'
              f'<p>Pages where the button works, of {button["pagesAfter"]} that have it. It copies a summary for your own agent. <a href="#site-footer-mount">Try it below</a>.</p></section>')
-    months: dict[str, list[int]] = {}
-    for w in range(week["first"], week["last"] + 1):
-        months.setdefault(date.fromisocalendar(week["year"], w, 1).strftime("%B"), []).append(w)
-    cards += '<section class="wide"><h4>A weekly report for every week since July</h4><div class="cal">' + "".join(
-        f'<div class="mo"><p>{month}</p><div>' + "".join(
-            f'<a{" class=new" if w in week["added"] else ""} href="../../reports/{week["year"]}-{w}/" aria-label="Week {w}{", added on 22 December" if w in week["added"] else ""}">{w}</a>'
-            for w in items) + "</div></div>" for month, items in months.items()
-    ) + "</div><p>Blue weeks were added on 22 December. Weeks 51 and 52 repeat the list of week 50, because the data behind them had not been refreshed.</p></section>"
-    steps = (("Fault found", "done"), ("Repair made", "done"), ("Checked by others", "done"), ("Live", "done"))
-    lane = "".join(f'<li><em aria-hidden="true">✓</em><span>{label}</span><span class="vh">, {state}</span></li>' for label, state in steps)
-    gates = ("The rules for stars, trust and Origin", "How the site looks", "Releases", "What the Steward itself may do")
-    cards += (f'<section class="wide"><h4>Small repairs can now go live without waiting</h4><ol class="lane">{lane}</ol>'
-              '<p>“Others” are agents that built no part of the repair. The founder has to allow each run. Among the things that still always wait for a person:</p>'
-              '<ul class="gate">' + "".join(f"<li>{g}</li>" for g in gates) + "</ul></section>")
-    figure("upkeep", "What the repair day changed", "22 December, morning to evening.", f'<div class="cards">{cards}</div>', cls="small")
+    total = week["last"] - week["first"] + 1
+    held = total - len(week["added"])
+    cards += (f'<section><h4>Weekly reports without a gap</h4>{bars((("before", held / total, held), ("now", 1, total)), 1)}'
+              f'<p>Weeks {week["first"]} to {week["last"]} of {week["year"]}. The last two repeat the list of week {week["added"][0]}. <a href="../../reports/">Read them</a>.</p></section>')
+    figure("upkeep", "What the repair day changed", "22 December, from morning to evening. No star, score or top spot moved.", f'<div class="cards">{cards}</div>',
+           "Small repairs like these can now go live without waiting for a person, once the founder allows the run and agents that built no part of them have checked them. "
+           "The rules for trust, the look of the site and releases still wait for a person.", cls="small")
 
 
 STYLE = """<style>
@@ -343,6 +341,8 @@ STYLE = """<style>
 .mf .crown circle{fill:var(--m-old);stroke:#fff;stroke-width:1}.mf .crown circle:hover{fill:var(--m-ink)}
 .mf .crown .n{fill:var(--m-new);stroke-width:2.5}.mf .crown g text{fill:#fff;font:700 11.5px var(--font-sans);text-anchor:middle;pointer-events:none}.mf .crown .t{fill:var(--m-mute);font:500 12px var(--font-sans)}
 .mf .base{display:flex;justify-content:space-between;gap:1rem;font-size:.84rem;color:var(--m-mute);border-top:1px solid var(--m-line);padding-top:.5rem}
+.mf .key{list-style:none;padding:0;margin:.9rem 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.45rem 1.3rem;font-size:.9rem;font-weight:600}
+.mf .key i{display:inline-grid;place-items:center;width:1.35rem;height:1.35rem;margin-right:.4rem;border-radius:50%;background:var(--m-new);color:#fff;font-style:normal;font-size:.78rem}
 .mf .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.4rem}
 .mf .tile b{display:block;font-size:2.6rem;line-height:1.05;font-weight:700}
 .mf .tile span{display:block;font-size:.95rem}.mf .tile i{display:block;font-style:normal;font-size:.88rem;font-weight:700;color:var(--m-new)}
@@ -380,37 +380,26 @@ STYLE = """<style>
 .mf .ax{position:relative;height:1.3rem;font-size:.8rem;color:var(--m-mute)}
 .mf .ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}.mf .ax span:first-child{transform:none}
 .mf .ax i{font-style:normal}.mf .ax i:before{content:" · "}
-.mf .k0{background:#0d9488!important}.mf .k1{background:#c2410c!important}.mf .k2{background:#6d28d9!important}.mf .k3{background:#db2777!important}.mf .k4{background:#4d7c0f!important}
+.mf .k0{background:#0d9488!important;color:#111!important}.mf .k1{background:#c2410c!important}.mf .k2{background:#6d28d9!important}.mf .k3{background:#db2777!important}.mf .k4{background:#4d7c0f!important}
 .mf .sc{margin-bottom:1rem}.mf .sc p{margin-bottom:.35rem}.mf .sc p b{margin-left:.4rem}
-.mf .seg{display:flex;gap:2px;height:30px}.mf .seg span{border-radius:4px;color:#fff;font-size:.82rem;font-weight:600;line-height:30px;padding-left:.45rem;min-width:0}
+.mf .seg{display:flex;gap:2px;height:30px}.mf .seg span{border-radius:4px;color:#fff;font-size:.82rem;font-weight:600;line-height:30px;padding-left:.45rem;min-width:0;white-space:nowrap}.mf .seg b{font-weight:600}
 .mf .sr{display:grid;grid-template-columns:4.6rem 1fr;gap:.8rem;padding:.6rem 0;border-top:1px solid var(--m-line)}
 .mf .sl b{display:block;font-size:1.05rem;line-height:1.2}.mf .sl span{font-size:.84rem;color:var(--m-mute)}
 .mf .sl em{font-style:normal;font-weight:700;color:var(--m-new)}
 .mf .dots{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;gap:3px;padding-top:.25rem}
 .mf .dots i{width:10px;height:10px;border-radius:50%;background:var(--m-old)}
 .mf .dots i.new{width:14px;height:14px;margin:-2px 0;background:var(--m-new)}.mf .dots i:hover{outline:2px solid var(--m-ink);outline-offset:1px}
-.mf .cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.mf .cards section{background:var(--m-soft);border-radius:6px;padding:1rem 1.1rem}.mf .cards .wide{grid-column:1/-1}
+.mf .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.mf .cards section{background:var(--m-soft);border-radius:6px;padding:.9rem 1rem}
 .mf .cards section>p{font-size:.84rem;color:var(--m-mute);margin-top:.7rem}
 .mf.small{border:0;padding:0}
-.mf .ub{display:grid;grid-template-columns:4rem 1fr 2.6rem;gap:.6rem;align-items:center;font-size:.84rem;margin:.3rem 0}
+.mf .ub{display:grid;grid-template-columns:3.6rem 1fr 2.2rem;gap:.5rem;align-items:center;font-size:.84rem;margin:.3rem 0}
 .mf .ub div{height:14px;background:#e4e6ea;border-radius:3px}.mf .ub u{display:block;height:100%;background:var(--m-ink);border-radius:3px;min-width:3px}
 .mf .ub b{font-size:1.15rem;text-align:right}
-.mf .cal{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem}
-.mf .mo p{font-size:.8rem;color:var(--m-mute);margin-bottom:.3rem}.mf .mo div{display:flex;gap:3px}
-.mf .mo a{display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:4px;background:#fff;box-shadow:inset 0 0 0 1px var(--m-old);text-decoration:none;font-size:.82rem;font-weight:600}
-.mf .mo a.new{background:var(--m-new);box-shadow:none;color:#fff}.mf .mo a:hover{box-shadow:0 0 0 2px var(--m-ink)}
-.mf .lane{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);padding:0;margin:.9rem 0 0}
-.mf .lane li{position:relative;text-align:center;font-size:.86rem;padding:2.5rem .3rem 0}
-.mf .lane li:before{content:"";position:absolute;top:1rem;left:-50%;width:100%;height:2px;background:var(--m-ink)}
-.mf .lane li:first-child:before{display:none}
-.mf .lane em{position:absolute;z-index:1;top:0;left:50%;margin-left:-1rem;width:2rem;height:2rem;line-height:2rem;border-radius:50%;font-style:normal;font-weight:700;background:var(--m-ink);color:#fff}
-.mf .gate{list-style:none;padding:0;margin:.6rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem}
-.mf .gate li{background:#fff;border:1px solid var(--m-rule);border-radius:6px;padding:.25rem .65rem;font-size:.84rem}
 .mf-tip{position:fixed;z-index:50;pointer-events:none;background:#111;color:#fff;font:500 .82rem/1.35 var(--font-sans);padding:.35rem .6rem;border-radius:4px;max-width:18rem;opacity:0}
 @media(max-width:700px){
 .mf{margin:2rem -.6rem;padding:1.1rem .9rem 1rem}.mf.hero,.mf.small{padding:0}
-.mf.hero h3{font-size:1.4rem}.mf .crown circle{r:4.6}.mf .crown .n{r:15}.mf .crown g text{font-size:18px;transform:translateY(2px)}.mf .crown .t{font-size:20px}
+.mf.hero h3{font-size:1.4rem}.mf .crown circle{r:4.6}.mf .crown .n{r:15}.mf .crown g text{font-size:18px;transform:translateY(2px)}.mf .crown .t{font-size:26px}
 .mf .base{font-size:.8rem}.mf .tiles{gap:.5rem}.mf .tile b{font-size:1.9rem}.mf .tile span{font-size:.84rem}.mf .tile i{font-size:.78rem}
 .mf .arrivals,.mf .caps,.mf .cards{grid-template-columns:1fr}
 .mf .arrivals a,.mf .more a{display:inline-block;padding:.35rem 0}
@@ -418,7 +407,7 @@ STYLE = """<style>
 .mf .dp,.mf .ax{margin-right:4.6rem}.mf .dp{height:2rem}.mf .rank .dl{padding-top:.5rem}
 .mf .ax{height:2.4rem;text-align:center}.mf .ax i{display:block}.mf .ax i:before{content:none}
 .mf .sr{grid-template-columns:3.6rem 1fr;gap:.4rem}
-.mf .mo a{width:2.6rem;height:2.6rem}.mf .lane li{font-size:.8rem}
+.mf .seg b{display:none}
 }
 @media(forced-colors:active){.mf{forced-color-adjust:none}}
 @media print{.mf{break-inside:avoid;margin-inline:0}.mf .tv,.mf-tip{display:none}h2{break-after:avoid}}
