@@ -1,8 +1,9 @@
-"""An unreadable named record may be a frozen suite, so custody writes refuse.
+"""An unreadable named record or suite manifest may hold frozen custody, so writes refuse.
 
 Covers `gaia dev freeze` and `gaia dev calibrate-trust-magnitude --all`.
 """
 
+from contextlib import contextmanager
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -10,6 +11,8 @@ import pytest
 
 from gaia_cli.commands.dev.calibrate import calibrate_trust_magnitude_command
 from gaia_cli.commands.dev.freeze import freeze_command
+from gaia_cli.commands.dev.helpers import DevPreflightError, namedFrozenIds
+from gaia_cli.frozen import FrozenCustodyError, manifestCustodyEdges, registryFrozenIds
 from tests.authindex import writeBootstrapIndex
 
 pytestmark = [pytest.mark.integration]
@@ -62,3 +65,69 @@ def test_restamp_all_refuses_while_a_record_is_unreadable(tmp_path: Path, form: 
         ))
     assert "Frozen custody cannot be checked" in capsys.readouterr().err
     assert member.read_bytes() == before
+
+
+# The frozen suite is readable; the manifest that alone names its member is not.
+FROZENSUITE = b"---\nid: owner/suite\nfrozen: true\n---\nbody\n"
+MANIFEST = '{"id": "owner/suite", "suites": [{"id": "x", "name": "X", "fusion": null, "members": ["owner/member"]}]}'
+BROKENMANIFESTS = {
+    "not-utf8": b'{"id": "\xff"}',
+    "bad-json": MANIFEST[:-1].encode(),
+    "not-an-object": b"[]",
+    "members-not-a-list": MANIFEST.replace('["owner/member"]', '"owner/member"').encode(),
+    "member-not-an-id": MANIFEST.replace('["owner/member"]', '[{"id": "owner/member"}]').encode(),
+    "suites-empty-object": b'{"id": "owner/suite", "suites": {}}',
+    "suites-null": b'{"id": "owner/suite", "suites": null}',
+    "no-id": MANIFEST.replace('"id": "owner/suite", ', "", 1).encode(),
+    "id-not-a-string": MANIFEST.replace('"id": "owner/suite"', '"id": ["owner/suite"]').encode(),
+    "id-empty": MANIFEST.replace('"id": "owner/suite"', '"id": ""').encode(),
+    "capstone-not-a-string": MANIFEST.replace('"suites"', '"capstone": 1, "suites"', 1).encode(),
+    "capstone-null": MANIFEST.replace('"suites"', '"capstone": null, "suites"', 1).encode(),
+    "suites-not-a-list": b'{"id": "owner/suite", "suites": {"members": ["owner/member"]}}',
+}
+
+
+def writeManifest(root: Path, content: bytes) -> None:
+    path = root / "registry" / "suites" / "owner" / "suite.json"
+    path.parent.mkdir(parents=True)
+    path.write_bytes(content)
+
+
+def test_a_member_frozen_only_by_its_manifest_is_frozen(tmp_path: Path) -> None:
+    buildRegistry(tmp_path, FROZENSUITE)
+    writeManifest(tmp_path, MANIFEST.encode())
+    assert namedFrozenIds(tmp_path) == {"owner/suite", "owner/member"}
+
+
+@pytest.mark.parametrize("form", BROKENMANIFESTS)
+def test_custody_refuses_while_a_manifest_is_unreadable(tmp_path: Path, form: str, capsys) -> None:
+    member = buildRegistry(tmp_path, FROZENSUITE)
+    writeManifest(tmp_path, BROKENMANIFESTS[form])
+    before = member.read_bytes()
+    with pytest.raises(FrozenCustodyError, match="suite.json"):
+        registryFrozenIds([], tmp_path)
+    with pytest.raises(DevPreflightError):
+        namedFrozenIds(tmp_path)
+    with pytest.raises(SystemExit):
+        freeze_command(SimpleNamespace(
+            registry=str(tmp_path), skill_id="owner/member", reason="removed upstream",
+            dry_run=False, user="tester",
+        ))
+    error = capsys.readouterr().err
+    assert "Frozen custody cannot be checked: 1 suite manifest(s)" in error and "Fix: " in error
+    assert member.read_bytes() == before
+
+
+def test_a_refusal_raised_inside_a_with_block_is_still_the_refusal() -> None:
+    @contextmanager
+    def held():
+        yield
+
+    with pytest.raises(DevPreflightError) as caught, held():
+        raise DevPreflightError("refused", "do this")
+    assert (caught.value.message, caught.value.fix) == ("refused", "do this")
+    assert len({caught.value}) == 1  # still hashable
+
+
+def test_every_committed_manifest_can_be_read() -> None:
+    assert manifestCustodyEdges(Path(__file__).resolve().parents[1])

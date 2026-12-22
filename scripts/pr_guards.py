@@ -121,7 +121,7 @@ GUARDS = [
             "docs/architecture/ecosystem-intelligence.md",
             "docs/en/evidence-classes.html",
             "docs/codex/trust-methodology.html",
-            "docs/trust/leaderboard/leaderboard.js",
+            "docs/js/atlas-evidence.js",
             "docs/js/tm-config.js",
             "docs/**/*.js",
             "evidence/README.md",

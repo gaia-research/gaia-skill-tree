@@ -1369,10 +1369,13 @@ class DevCommand(Command):
         surface as a traceback instead of the standard Error/Fix refusal.
         """
         from gaia_cli.commands.dev.helpers import DevPreflightError, _format_dev_preflight_error
+        from gaia_cli.frozen import FrozenCustodyError
 
         try:
             return self._dispatch(args)
-        except DevPreflightError as error:
+        except (DevPreflightError, FrozenCustodyError) as error:
+            if isinstance(error, FrozenCustodyError):
+                error = DevPreflightError(str(error), error.fix)
             print(_format_dev_preflight_error(error), file=__import__("sys").stderr)
             return 1
 

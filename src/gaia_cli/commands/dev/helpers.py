@@ -50,7 +50,10 @@ _VERSION_FILES = {
 }
 
 
-@dataclass(frozen=True)
+# Not ``frozen=True``: Python assigns ``__traceback__`` on an exception that leaves a
+# ``with`` block, which a frozen dataclass refuses, hiding the refusal. ``eq=False``
+# keeps exceptions hashable and compared by identity.
+@dataclass(eq=False)
 class DevPreflightError(Exception):
     """A mutating `gaia dev` command would violate an invariant before writing."""
 
@@ -932,9 +935,10 @@ def namedFrozenIds(registry_path, *, prospective: dict | None = None) -> frozens
     """Every frozen named skill id, by the one suite-aware frozen definition.
 
     Frozen custody includes the suite manifest edges (``registryFrozenIds``), so
-    a member frozen only through a manifest is refused here too (S1-F2).
+    a member frozen only through a manifest is refused here too (S1-F2). An
+    unreadable manifest refuses like an unreadable record.
     """
-    from gaia_cli.frozen import registryFrozenIds
+    from gaia_cli.frozen import FrozenCustodyError, registryFrozenIds
 
     import yaml
 
@@ -971,7 +975,10 @@ def namedFrozenIds(registry_path, *, prospective: dict | None = None) -> frozens
         )
     if prospective is not None:
         metas.append(prospective)
-    return frozenset(registryFrozenIds(metas, registry_path))
+    try:
+        return frozenset(registryFrozenIds(metas, registry_path))
+    except FrozenCustodyError as error:
+        _fail_dev_preflight(str(error), fix=error.fix)
 
 
 def preflightNamedSkillMutable(registry_path, skill_id: str, *, knownFrozen: frozenset[str] | None = None) -> None:

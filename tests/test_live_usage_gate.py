@@ -380,7 +380,7 @@ def test_add_refuses_to_create_a_manifest_held_record(tmp_path, capsys):
     root, _ = _registry(tmp_path, "bob/other", "level: 2★\nfrozen: true\n")
     suites = tmp_path / "registry/suites/bob"
     suites.mkdir(parents=True)
-    (suites / "other.json").write_text('{"standalones":["alice/new-skill"]}')
+    (suites / "other.json").write_text('{"id":"bob/other","standalones":["alice/new-skill"]}')
     with pytest.raises(SystemExit):
         meta_add_command(_addArgs(root, "2★"))
     assert not (tmp_path / "registry/named/alice").exists()

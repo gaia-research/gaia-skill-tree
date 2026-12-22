@@ -1,4 +1,4 @@
-"""Consume the four scoped founder locks from #2283, not closure authority.
+"""Consume scoped founder decisions, not closure authority.
 
 The existing decision schema has no structured family fields. Exact question and
 source-debt mappings therefore live in its allowed links/evidence fields. These
@@ -17,6 +17,17 @@ from gaia_cli.steward.decisionrecords import _check_record, load_decision_record
 
 AUTHORITY = "https://github.com/gaia-research/gaia-skill-tree/issues/2283#issuecomment-6640916880"
 CAMPAIGN_AUTHORITY = "founder/reports/upstream-backlog-2026-11/CAMPAIGN.md"
+REPOINT_DECISION_ID = "steward-issue-1796-intentional-repoint"
+REPOINT_EVENT_SHA256 = "b91b00b917828e445281c21518321e8db07867e390eba2a7eb62c6d127c7fbab"
+REPOINT_REPO = "gaia-research/gaia-skill-tree"
+REPOINT_CHOICE_LINK = (
+    f"https://github.com/{REPOINT_REPO}/blob/7c9c13ff1918751d462a97409a503d92573fb0c2/"
+    "founder/reports/steward-ultra-2026-12-13/FOUNDER-CHOICES.md"
+)
+REPOINT_CHOICE = (
+    "2026-12-14 FD-05 record-1796-intentional-rule-proposals: "
+    "Resolve the #1796 discrepancy as an intentional repository repointing."
+)
 # qid: (current/default resolution, source debt suffix, affected issues, exact suite identities)
 BINDINGS = {
     "q-08ecd62d": ("technical-reconciliation-only", "b46650ebeefbdb87", (1833,), ("ruvnet/ruflo", "ruvnet/agentdb")),
@@ -86,6 +97,31 @@ def loadIssueDecisions(root: Path) -> tuple[dict, ...]:
     if enabled and set(bindings) != set(BINDINGS):
         raise ValueError("founder lock #2283 requires all four finalized decision records")
     return selected
+
+
+def loadRepointDecisions(root: Path) -> tuple[dict, ...]:
+    """The #1796 repoint ruling, read apart from the four family locks: it is neither a lock nor needs one."""
+    return tuple(record for record in load_decision_records(root)
+                 if Path(record.get("_source", "")).name == f"{REPOINT_DECISION_ID}.json")
+
+
+def repointDecided(records: Sequence[Mapping[str, Any]]) -> bool:
+    """FD-05 applies only to the pinned version discrepancy. Invalid records acknowledge nothing."""
+    matched = [record for record in records if record.get("id") == REPOINT_DECISION_ID]
+    if len(matched) != 1:
+        return False
+    record = matched[0]
+    return (
+        _check_record(record) is None
+        and record["status"] == "decided"
+        and record.get("resolution") == "intentional-repoint"
+        and {
+            REPOINT_CHOICE_LINK,
+            f"https://github.com/{REPOINT_REPO}/issues/1796",
+            f"https://github.com/{REPOINT_REPO}/commit/da255f0ee136226be434fe486e1d07e3d547616b",
+        } <= set(record["links"])
+        and {REPOINT_CHOICE, f"upstreamSyncEventSha256:{REPOINT_EVENT_SHA256}"} <= set(record["evidence"])
+    )
 
 
 def decidedBindings(records: Sequence[Mapping[str, Any]]) -> dict[str, Mapping[str, Any]]:
