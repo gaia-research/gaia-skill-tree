@@ -32,6 +32,10 @@ window.switchOsTab = function(btn) {
   // title), so no markup is parsed. Falls back to a no-op svg if icons.js failed
   // to load (e.g. while debugging) so the copy button stays clickable.
   var SVG_NS = 'http://www.w3.org/2000/svg';
+  // The way from this page to the site root, read from this script's own address.
+  // icons.js knows it too, but the documentation, badges and share pages do not load that.
+  var ownSrc = document.currentScript && document.currentScript.getAttribute('src');
+  var SITE_ROOT = ownSrc ? ownSrc.replace(/js\/ui\.js(\?.*)?$/, '') : '';
   function icon(id, opts){
     var svg = document.createElementNS(SVG_NS, 'svg');
     if (typeof window.gaiaIcon !== 'function') {
@@ -304,7 +308,7 @@ window.switchOsTab = function(btn) {
       targetBtn.setAttribute('aria-label', 'Fetching page context...');
 
       var version = window.GAIA_VERSION ? '?v=' + window.GAIA_VERSION : '';
-      var prefix = (typeof window.gaiaIconBase === 'function') ? window.gaiaIconBase().replace(/assets\/icons\.svg(\?.*)?$/, '') : '';
+      var prefix = (typeof window.gaiaIconBase === 'function') ? window.gaiaIconBase().replace(/assets\/icons\.svg(\?.*)?$/, '') : SITE_ROOT;
       fetch(prefix + 'agent.md' + version)
         .then(function(r) {
           if (!r.ok) throw new Error(r.status);

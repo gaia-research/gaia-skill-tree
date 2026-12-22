@@ -161,6 +161,28 @@ test('the copy button icon keeps a hostile icon base inside one attribute', () =
   assert.equal(button.children[0].ns, SVG_NS);
 });
 
+test('the footer copy button finds agent.md from the script address when icons.js is absent', async () => {
+  for (const [src, wanted] of [['../js/ui.js?v=10.0.1', '../agent.md'], ['js/ui.js', 'agent.md'], [null, 'agent.md']]) {
+    const doc = makeDocument();
+    const clicks = [];
+    const button = Object.assign(doc.createElement('button'), {
+      classList: {add() {}, remove() {}}, childNodes: [], style: {}, addEventListener: (type, run) => clicks.push(run)
+    });
+    Object.assign(doc, {readyState: 'complete', addEventListener() {}, querySelectorAll: () => [], querySelector: () => null,
+      getElementById: (id) => (id === 'copyAgentFooterBtn' ? button : null),
+      currentScript: src && {getAttribute: () => src}});
+    const asked = [];
+    const sandbox = {document: doc, setTimeout: () => 0, window: null, sessionStorage: {getItem: () => '1', setItem() {}},
+      fetch: (url) => { asked.push(url); return Promise.reject(new Error('stop')); }};
+    sandbox.window = sandbox;
+    vm.runInContext(source('ui.js'), vm.createContext(sandbox));
+    assert.equal(clicks.length, 1);
+    clicks[0]({preventDefault() {}});
+    await Promise.resolve();
+    assert.deepEqual(asked, [wanted]);
+  }
+});
+
 test('the Atlas stale notice renders a hostile snapshot date as text', async () => {
   const doc = makeDocument();
   doc.readyState = 'loading';
