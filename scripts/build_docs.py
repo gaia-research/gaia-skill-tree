@@ -2194,9 +2194,56 @@ def build_docs_graph_assets(check: bool) -> bool:
         raise RuntimeError(f"syncDocsGraphAssets.py failed: rc={rc}")
     return False
 
-def main(argv: list[str] | None = None) -> int:
+# Directories that are never build inputs; copying them would only cost time.
+_SCRATCHSKIP = frozenset({
+    ".git", ".venv", "venv", "node_modules", "__pycache__", ".pytest_cache", ".ruff_cache", ".worktrees",
+})
+
+
+def _scratchIgnore(directory: str, names: list[str]) -> set[str]:
+    """Skip caches, environments and any nested checkout (a directory with its own .git)."""
+    parent = Path(directory)
+    return {
+        name for name in names
+        if name in _SCRATCHSKIP or (parent / name / ".git").exists() or (parent / name / "pyvenv.cfg").is_file()
+    }
+
+
+def _checkInScratchCopy() -> int:
+    """Run --check on a throwaway copy of the tree, so it cannot change a file here.
+
+    Check-mode steps regenerate artifacts in place and later steps read them, so
+    the whole pipeline runs unchanged on the copy. An interrupted run leaves at
+    most a temporary directory behind.
+    """
+    import shutil
+
+    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    gitDir = subprocess.run(
+        ["git", "rev-parse", "--absolute-git-dir"],
+        cwd=ROOT, env=env, capture_output=True, text=True, check=False, encoding="utf-8",
+    )
+    with tempfile.TemporaryDirectory(prefix="gaia-docs-check-") as tmp:
+        scratch = Path(tmp) / "tree"
+        shutil.copytree(ROOT, scratch, ignore=_scratchIgnore, ignore_dangling_symlinks=True)
+        if gitDir.returncode == 0:
+            # Steps read history. A pointer file shares it without copying it.
+            (scratch / ".git").write_text(f"gitdir: {gitDir.stdout.strip()}\n", encoding="utf-8")
+        env["PYTHONPATH"] = os.pathsep.join(
+            [str(scratch / "src")] + [p for p in env.get("PYTHONPATH", "").split(os.pathsep) if p]
+        )
+        sys.stdout.flush()
+        worker = subprocess.run(
+            [sys.executable, str(scratch / "scripts" / "build_docs.py"), "--check", "--check-in-place"],
+            cwd=scratch, env=env, check=False,
+        )
+    return worker.returncode if worker.returncode >= 0 else 128 - worker.returncode
+
+
+def main(argv: list[str] | None = None, isolate: bool = False) -> int:
     parser = argparse.ArgumentParser(description="Build generated Gaia docs regions.")
-    parser.add_argument("--check", action="store_true", help="Fail (exit 1) if generated docs drift from source. Needs registry/named-skills.json. Not read-only: regenerates Class P/S artifacts before comparing (commit any docs/graph/* Class S changes).")
+    parser.add_argument("--check", action="store_true", help="Fail (exit 1) if generated docs drift from source. Needs registry/named-skills.json. Run from the command line it works on a scratch copy and changes no file.")
+    parser.add_argument("--check-in-place", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--auto-clean", action="store_true", help="(Opt-in) In write mode, remove left-only generated files in safe bundles (use cautiously)")
     parser.add_argument("--publication-rehearsal", metavar="OUTPUT_ROOT", help="Run the real docs builder in an isolated external scratch copy and stamp a rehearsal snapshot; never publishes approval.")
     parser.add_argument("--publication-rehearsal-worker", metavar="CONTEXT", help=argparse.SUPPRESS)
@@ -2310,8 +2357,8 @@ def main(argv: list[str] | None = None) -> int:
         print("Cache-bust strings updated." if changed else "Cache-bust strings already current.")
         return 0
 
-    # Without the (gitignored) named index, steps that regenerate in place would
-    # rewrite tracked files from partial input, so --check stops before any step.
+    # Without the (gitignored) named index, steps would work from partial input
+    # (and, run in place, rewrite tracked files from it), so --check stops here.
     if args.check and not (ROOT / "registry" / "named-skills.json").is_file():
         print(
             "Error: registry/named-skills.json is missing, so --check cannot run; nothing was changed.\n"
@@ -2319,6 +2366,9 @@ def main(argv: list[str] | None = None) -> int:
             file=sys.stderr,
         )
         return 1
+
+    if args.check and isolate and not args.check_in_place:
+        return _checkInScratchCopy()
 
     # Set the global AUTO_CLEAN flag for helper functions to consult.
     globals()["AUTO_CLEAN"] = bool(getattr(args, "auto_clean", False))
@@ -2560,7 +2610,7 @@ def main(argv: list[str] | None = None) -> int:
             if _drift_steps:
                 print(f"Drifting steps: {', '.join(_drift_steps)}", file=sys.stderr)
             print("Generated documentation is stale (source changed but committed docs/graph/* did not).")
-            print("Note: --check is NOT read-only — it already regenerated the Class S artifacts locally.")
+            print("Note: --check changed none of your files.")
             print("Run `gaia dev docs` and commit the updated docs/graph/* files (see CLAUDE.md § Class P vs Class S).")
             return 1
         print("Documentation is up to date.")
@@ -2585,4 +2635,4 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main(isolate=True))

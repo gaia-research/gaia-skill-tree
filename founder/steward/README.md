@@ -180,6 +180,11 @@ gaia steward founder --json     # the queue as data, unchanged
 The digest *is* the human surface. A terse list of decision ids was machine
 output wearing a person's clothes.
 
+A Class C kind with no rule in `routing.founderRules` is listed once, with its
+open count, apart from the decisions: nothing is asked and nothing is decided
+about it. The routed decisions still render, the queue says it is incomplete
+(`complete: false` in `--json`) and the command exits 2.
+
 Three rules shape it, and each is easy to lose by "improving" it:
 
 - **Report by exception.** A digest that summarises a healthy repository at

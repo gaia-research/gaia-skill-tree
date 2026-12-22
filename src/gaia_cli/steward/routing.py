@@ -1686,6 +1686,7 @@ def render_founder_queue(repo_root: Path, *, controller: StewardController | Non
     def build(scan: ScanResult) -> FounderQueue:
         _assert_known_fresh_scan(scan)
         groups: dict[tuple[str, str], list[Debt]] = {}
+        unrouted: dict[str, int] = {}
         # Debt the rolling lane gave up on belongs here. Exhausting the attempt
         # ceiling is exactly the permitted B → C downgrade: bounded repair kept
         # failing, so the envelope — not the attempt — is the likelier defect,
@@ -1713,7 +1714,10 @@ def render_founder_queue(repo_root: Path, *, controller: StewardController | Non
                 continue
             rule = policy.founder_rule_for(debt.kind)
             if rule is None:
-                raise RoutingError(f"unsupported Class C routing debt: {debt.id}")
+                # No rule, so no question: count it and keep the rest of the
+                # queue. The count marks the queue incomplete (#2733).
+                unrouted[debt.kind] = unrouted.get(debt.kind, 0) + 1
+                continue
             if rule.authority is not AuthorityClass.C:
                 raise RoutingError(f"authority mismatch for founder debt: {debt.id}")
             raw_target = debt.observed_state.get(rule.decision_target_field)
@@ -1735,7 +1739,7 @@ def render_founder_queue(repo_root: Path, *, controller: StewardController | Non
                 debt_ids=tuple(item.id for item in ordered),
                 evidence=tuple(_routing_evidence(item) for item in ordered),
             ))
-        return FounderQueue.create(tuple(decisions))
+        return FounderQueue.create(tuple(decisions), unrouted)
 
     return _scan_and_persist_routing(root, policy, "founder", controller or StewardController(), build)
 

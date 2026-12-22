@@ -83,7 +83,7 @@ def test_build_docs_check_message_uses_copyable_python_command(monkeypatch, caps
     output = capsys.readouterr().out
     # On drift, the message must point to the FIX command (`gaia dev docs`,
     # write mode) and the Class S artifacts to commit — not the circular
-    # "run --check again". `--check` is not read-only; it already regenerated.
+    # "run --check again": `--check` applies nothing, write mode does.
     assert "gaia dev docs" in output
     assert "docs/graph" in output
 
