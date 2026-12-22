@@ -1266,13 +1266,13 @@
 
     // Invariant: If trustLifecycle payload is absent, preserve existing DOM exactly (clear mount).
     if (!entry || !entry.trustLifecycle) {
-      el.innerHTML = '';
+      el.replaceChildren();
       return;
     }
 
     var vm = buildTrustLifecycleViewModel(entry);
     if (!vm) {
-      el.innerHTML = '';
+      el.replaceChildren();
       return;
     }
 
