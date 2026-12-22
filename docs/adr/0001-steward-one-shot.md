@@ -54,7 +54,7 @@ The absolute floor holds whatever decides authority, trust or design:
 - **Merge authority:** `.github/merge-authorization.json`, the gate, its tests, the one-shot library and CLI,
   `CODEOWNERS`, composite actions.
 - **Steward authority:** `founder/steward/POLICY.yaml`, `founder/steward/decisions/**`, the producer registry, the code that
-  pins policy ceilings (campaign rosters and dispatch caps included), the code that judges a founder decision record, and the
+  pins policy ceilings (campaign rosters and dispatch caps included), the code that lets a run act on a founder decision record, and the
   executors that merge or close under it, with the pilot ledger and the reconciliation that decide what they may do.
 - **Governance and rubric:** agent instruction files (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`) at every depth except the developer
   references in `src/gaia_cli/`, other agent configuration outside the two skills folders, `META.md`, `GOVERNANCE.md`, `CONTEXT.md`, `SECURITY.md`,
@@ -120,7 +120,8 @@ the rest.
 ## Consequences
 
 - Verified Steward work reaches `main` in the same run that produced it.
-- The unattended test-only route also refuses the absolute floor now, and the tests that judge Steward, authorization and trust.
+- The unattended test-only route also refuses the absolute floor now, and the tests of Steward, authorization and trust that the
+  gate names (`GUARDTESTS`).
   Before, a pull request that touched only those could have merged without a review. This tightens that route and
   widens nothing.
 - A pull request that declares the one-shot route is judged only on it, even when the unattended route would have taken it.
