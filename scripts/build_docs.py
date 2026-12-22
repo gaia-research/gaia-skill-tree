@@ -2552,8 +2552,17 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     else:
         if warnings:
-            print("\nDocumentation build completed with warnings/errors.", file=sys.stderr)
-            return 0
+            # A step that raised was recorded as "not changed", so the rest of
+            # the run looks complete. Fail like --check does so a caller that
+            # reads the exit status (`gaia dev docs`, sync-artifacts.yml) cannot
+            # commit a partial regeneration (#2498).
+            failed = ", ".join(w.split(":", 1)[0] for w in warnings)
+            print(
+                f"\nDocumentation build FAILED: {len(warnings)} step(s) errored and "
+                f"their artifacts were not regenerated. Failing steps: {failed}",
+                file=sys.stderr,
+            )
+            return 1
         print("Documentation is up to date." if not changed else "Documentation regenerated.")
         return 0
 
