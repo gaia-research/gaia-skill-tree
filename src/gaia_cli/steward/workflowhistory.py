@@ -15,6 +15,11 @@ write inside the repository. ``fetch`` closes that gap:
   so a later re-run never changes the bytes;
 * it keeps only rows whose name is a current display name of this job: a job that
   was renamed contributes rows for its current name only;
+* jobs that share a display name (a job and its legacy twin) are told apart by their
+  literal step names at the revision that ran, since the jobs API reports no job key.
+  A row with no steps is attributed only when the other rows leave it no other job,
+  and a run where every such row was skipped records one skip with no times. Anything
+  less certain is refused;
 * it writes one canonical JSON document (sorted keys, no timestamps of its own) to
   an ``--out`` path that must lie outside the repository checkout, and prints its
   sha256 and the pinned ``--run-ids``;
@@ -67,6 +72,9 @@ _SAFE_KEY = re.compile(r"[A-Za-z_][A-Za-z0-9_-]{0,99}")
 _SAFE_SHA = re.compile(r"[A-Za-z0-9_.-]+")
 _SAFE_PATH = re.compile(r"\.github/workflows/[A-Za-z0-9._-]+\.yml")
 _SHELL_BREAKS = {"&&", "||", ";", "|", ">", ">>", "2>&1", "<"}
+# Steps the runner adds around a job's declared steps; a declared name like these cannot identify a job.
+_RUNNER_STEPS = ("Set up job", "Complete job")
+_HOOK_STEPS = ("Pre ", "Post ")
 
 Gh = Callable[[Sequence[str]], str]
 
@@ -143,6 +151,93 @@ def _sibling_display_names(key: str, job: Mapping[str, Any]) -> tuple[str, ...]:
     return _job_display_names(key, job)
 
 
+def _stepSignature(job: Mapping[str, Any]) -> tuple[str, ...] | None:
+    """The literal step names that can identify one job's rows, or None when they cannot."""
+
+    strategy = job.get("strategy")
+    if "uses" in job or (isinstance(strategy, dict) and strategy.get("matrix") is not None):
+        return None
+    steps = job.get("steps")
+    if not isinstance(steps, list) or not steps:
+        return None
+    names: list[str] = []
+    for step in steps:
+        name = step.get("name") if isinstance(step, dict) else None
+        if not isinstance(name, str) or not name or "${{" in name:
+            return None
+        if name in _RUNNER_STEPS or name.startswith(_HOOK_STEPS):
+            return None
+        names.append(name)
+    return tuple(names)
+
+
+def _twinSignatures(key: str, jobs: Mapping[str, Any], twins: Sequence[str]) -> dict[str, tuple[str, ...]] | None:
+    """Step signatures of ``key`` and the jobs sharing its display name, or None when not all distinct."""
+
+    signatures = {name: _stepSignature(jobs[name]) for name in (key, *twins)}
+    if None in signatures.values() or len(set(signatures.values())) != len(signatures):
+        return None
+    return signatures
+
+
+def _twinRemedy(key: str, twins: Sequence[str]) -> str:
+    return (
+        f"their steps cannot tell them apart. Give jobs {[key, *twins]} different `name:` values, "
+        "or give every step a literal name so that the step names differ"
+    )
+
+
+def _matchesSteps(row: Mapping[str, Any], signature: Sequence[str]) -> bool:
+    """Whether a row ran exactly these declared steps, between the runner's own set-up and clean-up steps."""
+
+    steps = row.get("steps")
+    if not isinstance(steps, list) or not all(
+        isinstance(step, dict) and isinstance(step.get("name"), str) and type(step.get("number")) is int
+        for step in steps
+    ):
+        return False
+    ordered = sorted(steps, key=lambda step: step["number"])
+    declared = len(signature) + 1
+    if [(step["number"], step["name"]) for step in ordered[:declared]] != [(1, "Set up job"), *enumerate(signature, 2)]:
+        return False
+    return all(step["name"] == "Complete job" or step["name"].startswith("Post ") for step in ordered[declared:])
+
+
+def _twinRow(
+    rows: Sequence[Mapping[str, Any]], key: str, signatures: Mapping[str, Sequence[str]], where: str
+) -> Mapping[str, Any] | None:
+    """Job ``key``'s row among one run's rows of a shared display name; None when it certainly has none."""
+
+    refusal = HistoryRefused(
+        f"{where}: cannot tell which row of the shared display name belongs to job {key!r} and which to "
+        f"{sorted(name for name in signatures if name != key)}; refusing to guess"
+    )
+    owners: dict[str, Mapping[str, Any]] = {}
+    stepless: list[Mapping[str, Any]] = []
+    for row in rows:
+        if not row.get("steps"):
+            stepless.append(row)
+            continue
+        found = [name for name, signature in signatures.items() if _matchesSteps(row, signature)]
+        if len(found) != 1 or found[0] in owners:
+            raise refusal
+        owners[found[0]] = row
+    if len(rows) > len(signatures):
+        raise refusal
+    if key in owners:
+        return owners[key]
+    if not stepless:
+        return None
+    # Each job has one row per run, so only a full set of rows allows elimination.
+    if len(rows) == len(signatures):
+        if len(stepless) == 1:
+            return stepless[0]
+        if all(row.get("conclusion") == "skipped" for row in stepless):
+            # Skipped whichever it is; its times are not known to be this job's, so none are recorded.
+            return {"name": stepless[0].get("name"), "conclusion": "skipped", "started_at": None, "completed_at": None}
+    raise refusal
+
+
 def resolve_job(workflow_text: str, job: str) -> tuple[str, tuple[str, ...]]:
     """``(yaml key, display names)`` for ``job``, given as a YAML key or a display name."""
 
@@ -174,6 +269,7 @@ def resolve_job(workflow_text: str, job: str) -> tuple[str, tuple[str, ...]]:
     if "uses" in body:
         raise HistoryRefused(f"job {key!r} is a reusable-workflow call; it cannot take timeout-minutes")
     names = _job_display_names(key, body)
+    twins: list[str] = []
     for other, other_body in jobs.items():
         if str(other) == key or not isinstance(other_body, dict):
             continue
@@ -183,11 +279,13 @@ def resolve_job(workflow_text: str, job: str) -> tuple[str, tuple[str, ...]]:
             raise HistoryRefused(
                 f"cannot rule out display-name collision for job {key!r}: job {other!r} is unresolvable ({exc})"
             ) from exc
-        clash = set(names) & set(other_names)
-        if clash:
-            raise HistoryRefused(
-                f"job {key!r} shares display name(s) {sorted(clash)} with job {other!r}; rows cannot be attributed"
-            )
+        if set(names) & set(other_names):
+            twins.append(str(other))
+    if twins and _twinSignatures(key, {str(name): value for name, value in jobs.items()}, twins) is None:
+        raise HistoryRefused(
+            f"job {key!r} shares display name(s) {sorted(names)} with job(s) {twins}; rows cannot be attributed: "
+            f"{_twinRemedy(key, twins)}"
+        )
     return key, names
 
 
@@ -314,8 +412,12 @@ def _historical_attribution_names(
     wanted: set[str],
     run_id: int,
     head_sha: str,
-) -> set[str]:
-    """Verify no sibling job at ``head_sha`` collided with ``wanted`` and return ``key``'s display names there."""
+) -> tuple[set[str], dict[str, tuple[str, ...]]]:
+    """``key``'s display names at ``head_sha`` and, when siblings shared them there, everyone's step signature.
+
+    A sibling that used a ``wanted`` name is refused unless ``key`` used it too at that revision
+    and their step names tell them apart.
+    """
 
     try:
         document = yaml.safe_load(revision_text)
@@ -327,6 +429,7 @@ def _historical_attribution_names(
     if not isinstance(jobs, dict) or not jobs:
         raise HistoryUnavailable(f"workflow at revision {head_sha} (run {run_id}) has no jobs mapping")
     key_body: dict[str, Any] | None = None
+    twins: dict[str, list[str]] = {}
     for raw_other_key, other_body in jobs.items():
         other_key = str(raw_other_key)
         if other_key == key:
@@ -349,18 +452,27 @@ def _historical_attribution_names(
             ) from exc
         clash = set(other_names) & wanted
         if clash:
+            twins[other_key] = sorted(clash)
+    names: set[str] = set()
+    if key_body is not None and "uses" not in key_body:
+        try:
+            names = set(_job_display_names(key, key_body))
+        except HistoryRefused as exc:
             raise HistoryRefused(
-                f"run {run_id} (revision {head_sha}): job {other_key!r} used display name(s) {sorted(clash)} "
-                f"of current job {key!r}; historical rows cannot be attributed"
-            )
-    if key_body is None or "uses" in key_body:
-        return set()
-    try:
-        return set(_job_display_names(key, key_body))
-    except HistoryRefused as exc:
-        raise HistoryRefused(
-            f"run {run_id} (revision {head_sha}): cannot resolve historical display name(s) of job {key!r}: {exc}"
-        ) from exc
+                f"run {run_id} (revision {head_sha}): cannot resolve historical display name(s) of job {key!r}: {exc}"
+            ) from exc
+    if not twins:
+        return names, {}
+    used = "; ".join(f"job {other!r} used display name(s) {clash}" for other, clash in twins.items())
+    refusal = (
+        f"run {run_id} (revision {head_sha}): {used} of current job {key!r}; historical rows cannot be attributed"
+    )
+    if not names & wanted:
+        raise HistoryRefused(refusal)
+    signatures = _twinSignatures(key, {str(name): value for name, value in jobs.items()}, list(twins))
+    if signatures is None:
+        raise HistoryRefused(f"{refusal}: {_twinRemedy(key, list(twins))}")
+    return names, signatures
 
 
 def verify_latest_sample(
@@ -480,7 +592,7 @@ def build_document(
     rows: list[dict[str, Any]] = []
     without: list[int] = []
     wanted = set(names)
-    revision_cache: dict[str, set[str]] = {}
+    revision_cache: dict[str, tuple[set[str], dict[str, tuple[str, ...]]]] = {}
     for run_id, attempt, maybe_sha in sampled_with_sha:
         head_sha = maybe_sha if maybe_sha is not None else _run_head_sha(run_id, repository, gh)
         if head_sha not in revision_cache:
@@ -488,26 +600,27 @@ def build_document(
             revision_cache[head_sha] = _historical_attribution_names(
                 revision_text, key=key, wanted=wanted, run_id=run_id, head_sha=head_sha
             )
-        historical_key_names = revision_cache[head_sha]
-        found = False
-        for item in run_jobs(run_id, attempt, repository, gh):
-            row_name = item.get("name")
-            if row_name in wanted:
-                if row_name not in historical_key_names:
-                    raise HistoryRefused(
-                        f"run {run_id} (revision {head_sha}): job row {row_name!r} matches {key!r} display name(s) "
-                        f"but {key!r} did not define that name in that workflow revision"
-                    )
-                found = True
-                rows.append({
-                    "runId": run_id,
-                    "attempt": attempt,
-                    "name": row_name,
-                    "conclusion": item.get("conclusion"),
-                    "started_at": item.get("started_at"),
-                    "completed_at": item.get("completed_at"),
-                })
-        if not found:
+        historical_key_names, signatures = revision_cache[head_sha]
+        matched = [item for item in run_jobs(run_id, attempt, repository, gh) if item.get("name") in wanted]
+        for item in matched:
+            if item["name"] not in historical_key_names:
+                raise HistoryRefused(
+                    f"run {run_id} (revision {head_sha}): job row {item['name']!r} matches {key!r} display name(s) "
+                    f"but {key!r} did not define that name in that workflow revision"
+                )
+        if signatures and matched:
+            own = _twinRow(matched, key, signatures, f"run {run_id} (revision {head_sha})")
+            matched = [own] if own is not None else []
+        for item in matched:
+            rows.append({
+                "runId": run_id,
+                "attempt": attempt,
+                "name": item["name"],
+                "conclusion": item.get("conclusion"),
+                "started_at": item.get("started_at"),
+                "completed_at": item.get("completed_at"),
+            })
+        if not matched:
             without.append(run_id)
     if not rows:
         raise HistoryUnavailable(
