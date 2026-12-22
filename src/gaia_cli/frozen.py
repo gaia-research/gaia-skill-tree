@@ -98,6 +98,15 @@ def frozenIds(
     return frozen
 
 
+class FrozenCustodyError(ValueError):
+    """A suite manifest cannot be read, so which skills are frozen cannot be proven."""
+
+    fix = (
+        "Restore the file from git (`git restore <path>`) or repair its JSON, then rerun. "
+        "A suite manifest may be the only record that a member is frozen."
+    )
+
+
 def manifestCustodyEdges(registryPath) -> dict[str, set[str]]:
     """Parent-to-child edges the suite manifests under ``registry/suites/`` declare.
 
@@ -105,43 +114,57 @@ def manifestCustodyEdges(registryPath) -> dict[str, set[str]]:
     standalones, components, nested fusions and their members; a nested fusion
     holds its members. These edges let frozen custody reach a member that only a
     manifest names (no ``suiteComponents`` or ``suiteRef`` on a named record yet).
-    Unreadable manifests add no edges; edges only ever add frozen ids.
+    Edges only ever add frozen ids, so a manifest that cannot be read, or whose
+    membership is malformed, raises :class:`FrozenCustodyError`: dropping its edges
+    would report a frozen member as unfrozen.
     """
     import json
     from pathlib import Path
 
     from gaia_cli.registry import registry_dir
 
-    def items(value):
-        return value if isinstance(value, list) else ()
+    def ids(value) -> set[str]:
+        if value is None:
+            return set()
+        if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
+            raise ValueError("membership is not a list of skill ids")
+        return set(value)
 
     edges: dict[str, set[str]] = {}
     suitesDir = Path(registry_dir(registryPath)) / "suites"
     if not suitesDir.is_dir():
         return edges
+    unreadable = []
     for manifest in sorted(suitesDir.rglob("*.json")):
         try:
             data = json.loads(manifest.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
+            if not isinstance(data, dict):
+                raise ValueError("manifest is not a JSON object")
+            owners = {manifest.relative_to(suitesDir).with_suffix("").as_posix()}
+            owners |= {value for value in (data.get("id"), data.get("capstone")) if isinstance(value, str)}
+            listed = ids(data.get("standalones")) | ids(data.get("components"))
+            groups = data.get("suites") or []
+            if not isinstance(groups, list) or not all(isinstance(group, dict) for group in groups):
+                raise ValueError("suites is not a list of objects")
+            for group in groups:
+                members = ids(group.get("members"))
+                listed |= members
+                fusion = group.get("fusion")
+                if isinstance(fusion, str):
+                    listed.add(fusion)
+                    edges.setdefault(fusion, set()).update(members)
+                elif fusion is not None:
+                    raise ValueError("fusion is not a skill id")
+        except (OSError, ValueError) as error:
+            unreadable.append(f"{manifest} ({type(error).__name__})")
             continue
-        if not isinstance(data, dict):
-            continue
-        owners = {manifest.relative_to(suitesDir).with_suffix("").as_posix()}
-        owners |= {value for value in (data.get("id"), data.get("capstone")) if isinstance(value, str)}
-        listed: set[str] = set()
-        for key in ("standalones", "components"):
-            listed |= {item for item in items(data.get(key)) if isinstance(item, str)}
-        for group in items(data.get("suites")):
-            if not isinstance(group, dict):
-                continue
-            members = {item for item in items(group.get("members")) if isinstance(item, str)}
-            listed |= members
-            fusion = group.get("fusion")
-            if isinstance(fusion, str):
-                listed.add(fusion)
-                edges.setdefault(fusion, set()).update(members)
         for owner in owners:
             edges.setdefault(owner, set()).update(listed - {owner})
+    if unreadable:
+        raise FrozenCustodyError(
+            f"Frozen custody cannot be checked: {len(unreadable)} suite manifest(s) "
+            f"could not be read: {'; '.join(unreadable)}."
+        )
     return edges
 
 
