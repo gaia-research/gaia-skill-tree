@@ -1,5 +1,5 @@
 {
- "generation": 2584,
+ "generation": 2585,
  "lane": {
   "entries": [
    {
@@ -7453,7 +7453,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-22T14:03:48.476122Z",
-   "expiresAt": "2026-12-22T15:07:04.983220Z",
+   "expiresAt": "2026-12-22T15:07:10.458505Z",
    "holder": "run-20261222T140348Z-ff20a4a3"
   }
  },
@@ -204365,7 +204365,7 @@
     "push": true,
     "routine": null
    },
-   "phase": "class_b",
+   "phase": "verify",
    "phases": {
     "class_a": {
      "issueClosures": {
@@ -204378,28 +204378,9 @@
      "status": "ok"
     },
     "class_b": {
-     "dispatchId": "dispatch-fec35ca0c56afc7c6f2e",
-     "dispatched": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
-     "dispatchedAll": [
-      {
-       "dispatchId": "dispatch-fec35ca0c56afc7c6f2e",
-       "dispatched": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
-       "stepId": "build:be5b23ce3a6b:1"
-      },
-      {
-       "dispatchId": "dispatch-4923b2d1bab3e9660625",
-       "dispatched": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
-       "stepId": "build:1e272e3600be:1"
-      },
-      {
-       "dispatchId": "dispatch-3ee9ed6b9866ce537b12",
-       "dispatched": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac",
-       "stepId": "build:eedb44c3b6da:1"
-      }
-     ],
-     "status": "awaiting-build",
-     "stepId": "build:be5b23ce3a6b:1",
-     "stopReason": "no queued Class B debt"
+     "dispatched": null,
+     "reason": "this run already dispatched 3 (maxDispatchesPerRun 8)",
+     "status": "ok"
     },
     "observe": {
      "authorityCounts": {
@@ -205220,6 +205201,12 @@
      "kind": "agent.build",
      "status": "done",
      "stepId": "build:eedb44c3b6da:1"
+    },
+    {
+     "at": "2026-12-22T14:37:09.887014Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:class_b"
     }
    ],
    "thinkingEfforts": [
@@ -205233,7 +205220,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-22T14:37:04.984879Z",
+ "updatedAt": "2026-12-22T14:37:10.458812Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
