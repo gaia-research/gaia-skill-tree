@@ -1348,15 +1348,30 @@ class DevCommand(Command):
             # This command takes its own lock only on apply; dry runs must not
             # create the canonical lock state on the selected checkout.
             if dev_cmd in {"add-nested-suite-members", "remove-nested-suite-members"}:
-                return self._dispatch(args)
+                return self._guardedDispatch(args)
             from gaia_cli.canonicalTransaction import canonicalTransactionLock, TransactionError
             try:
                 with canonicalTransactionLock(args.registry):
-                    return self._dispatch(args)
+                    return self._guardedDispatch(args)
             except TransactionError as exc:
                 print(f"Canonical writer refused: {exc}", file=__import__("sys").stderr)
                 return 1
-        return self._dispatch(args)
+        return self._guardedDispatch(args)
+
+    def _guardedDispatch(self, args):
+        """Report a pre-flight refusal raised outside ``_run_dev_preflights`` cleanly.
+
+        Most verbs run their checks through ``_run_dev_preflights``; a check
+        reached directly (for example frozen custody, #2608) would otherwise
+        surface as a traceback instead of the standard Error/Fix refusal.
+        """
+        from gaia_cli.commands.dev.helpers import DevPreflightError, _format_dev_preflight_error
+
+        try:
+            return self._dispatch(args)
+        except DevPreflightError as error:
+            print(_format_dev_preflight_error(error), file=__import__("sys").stderr)
+            return 1
 
     def _dispatch(self, args):
         dev_cmd = getattr(args, "dev_command", None)

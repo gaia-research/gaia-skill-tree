@@ -842,11 +842,61 @@ def _write_md(path, meta, body) -> None:
         path.write_text(serializeMarkdown(meta, body), encoding="utf-8")
 
 
+def readNamedId(path):
+    """Return a named record's ``id``, or raise ``ValueError`` when unreadable."""
+    import yaml
+
+    try:
+        meta, _ = _parse_md(path)
+    except (OSError, UnicodeDecodeError, ValueError, yaml.YAMLError) as error:
+        raise ValueError(f"{type(error).__name__}: {error}".splitlines()[0]) from error
+    if not isinstance(meta, dict):
+        raise ValueError("frontmatter is not a YAML mapping")
+    return meta.get("id")
+
+
 def _find_named_file(named_dir, skill_id):
-    for p in named_dir.glob("**/*.md"):
-        meta, _ = _parse_md(p)
-        if meta.get("id") == skill_id:
-            return p
+    """Locate the named record whose frontmatter ``id`` is ``skill_id``.
+
+    One malformed record must not stop lookups of other ids (#2608). The
+    conventional ``<owner>/<slug>.md`` path is tried first, and unreadable
+    records are skipped during the scan. The lookup never exits: it returns
+    ``None`` when the id is not among the readable records, so existence probes
+    (rename to a new id, timeline, fuse) keep working. When records were
+    skipped, a stderr warning names each one, because the target may be among
+    them and the caller's own "not found" message would otherwise mislead.
+    """
+    named_dir = Path(named_dir)
+    if not isinstance(skill_id, str) or not skill_id:
+        return None
+    root = named_dir.resolve()
+    conventional = named_dir / f"{skill_id}.md"
+    if conventional.resolve().is_relative_to(root) and conventional.is_file():
+        try:
+            if readNamedId(conventional) == skill_id:
+                return conventional
+        except ValueError:
+            pass  # the scan below records it as unreadable
+    unreadable = []
+    for p in sorted(named_dir.glob("**/*.md")):
+        try:
+            if readNamedId(p) == skill_id:
+                return p
+        except ValueError as error:
+            unreadable.append((p, str(error)))
+    if unreadable:
+        print(
+            f"Warning: {len(unreadable)} named record(s) could not be parsed and were "
+            f"skipped while looking up '{skill_id}':",
+            file=sys.stderr,
+        )
+        for path, reason in unreadable:
+            print(f"  {path}: {reason}", file=sys.stderr)
+        print(
+            "Fix: restore the listed file(s) from git (`git restore <path>`) or repair "
+            "the YAML frontmatter (a mapping between '---' fences), then rerun the command.",
+            file=sys.stderr,
+        )
     return None
 
 
@@ -858,15 +908,35 @@ def namedFrozenIds(registry_path, *, prospective: dict | None = None) -> frozens
     """
     from gaia_cli.frozen import registryFrozenIds
 
+    import yaml
+
     named_dir = Path(named_skills_dir(registry_path))
     metas = []
-    for path in named_dir.rglob("*.md"):
+    unreadable = []
+    for path in sorted(named_dir.rglob("*.md")):
         try:
             meta, _body = _parse_md(path)
-        except (OSError, ValueError):
+        except (OSError, UnicodeDecodeError, ValueError, yaml.YAMLError) as error:
+            unreadable.append(f"{path} ({type(error).__name__})")
             continue
-        if isinstance(meta, dict) and meta.get("id"):
+        if not isinstance(meta, dict):
+            unreadable.append(f"{path} (frontmatter is not a YAML mapping)")
+            continue
+        if meta.get("id"):
             metas.append(meta)
+    if unreadable:
+        # Fail closed (#2608): an unreadable record may be a frozen suite whose
+        # members must stay immutable, so custody cannot be proven without it.
+        _fail_dev_preflight(
+            f"Frozen custody cannot be checked: {len(unreadable)} named record(s) "
+            f"could not be parsed: {'; '.join(unreadable)}.",
+            fix=(
+                "Every mutating `gaia dev` verb refuses until this is fixed. No verb can "
+                "parse these files, so restore them from git (`git restore <path>`) or "
+                "repair the YAML frontmatter (a mapping between '---' fences), then rerun "
+                "the command."
+            ),
+        )
     if prospective is not None:
         metas.append(prospective)
     return frozenset(registryFrozenIds(metas, registry_path))

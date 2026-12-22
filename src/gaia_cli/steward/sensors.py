@@ -2172,12 +2172,23 @@ class _CalibrationGateProbe:
         self._skips = skips
         self._pool: Any = None
         self._frozen: frozenset[str] | None = None
+        self._frozenUnprovable = False
 
     def frozen(self, skill_id: str) -> bool:
         if self._frozen is None:
-            from gaia_cli.commands.dev.helpers import namedFrozenIds
+            from gaia_cli.commands.dev.helpers import DevPreflightError, namedFrozenIds
 
-            self._frozen = namedFrozenIds(str(self._root))
+            try:
+                self._frozen = namedFrozenIds(str(self._root))
+            except DevPreflightError:
+                # Unreadable named records make custody unprovable (#2608):
+                # treat every skill as frozen so nothing is proposed for change.
+                self._frozenUnprovable = True
+                self._frozen = frozenset()
+                if self._skips is not None:
+                    self._skips.add("calibration-gate", "named-records", "frozen custody unprovable: unreadable named record")
+        if self._frozenUnprovable:
+            return True
         return skill_id in self._frozen
 
     def _originPool(self) -> Any:
@@ -2228,6 +2239,8 @@ class _CalibrationGateProbe:
 
         def mutable() -> None:
             self.frozen(skill_id)  # computes the canonical frozen set once per scan
+            if self._frozenUnprovable:
+                raise DevPreflightError(message="frozen custody unprovable: a named record could not be parsed")
             preflightNamedSkillMutable(root, skill_id, knownFrozen=self._frozen)
 
         # The same predicates, in the same order, as meta_calibrate_command.
