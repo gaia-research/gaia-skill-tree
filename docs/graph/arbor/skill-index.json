@@ -1,30 +1,30 @@
 {
   "schema": "gaia.skill-index/v2",
-  "generatedAt": "2026-12-19T00:00:00.000Z",
+  "generatedAt": "2026-12-21T00:00:00.000Z",
   "source": "https://gaiaskilltree.com",
-  "sourceDigest": "sha256:cce572425f318a058642ab0bfb6e85f520ac3eb36ebe15095dbe2927758d7af7",
-  "sourceRevision": "sha256:cce572425f318a058642ab0bfb6e85f520ac3eb36ebe15095dbe2927758d7af7",
+  "sourceDigest": "sha256:c7aadc6312430b5071810c4c2941b719a30dbf289569c61821e1f0f1861656d4",
+  "sourceRevision": "sha256:c7aadc6312430b5071810c4c2941b719a30dbf289569c61821e1f0f1861656d4",
   "sourceWorkflow": "gaia-skill-tree/scripts/generateNamedIndex.py -> registry/named-skills.json",
   "builder": {
     "version": "skill-index-builder/0.2.0",
     "expansion": "generated"
   },
   "stats": {
-    "docs": 473,
+    "docs": 478,
     "awaitingClassification": 44,
     "unreachable": 93,
-    "missingTags": 310,
+    "missingTags": 315,
     "expandedDocs": 385,
     "staleExpansions": 1,
     "avgFieldLen": {
-      "name": 2.2262,
-      "id": 3.4545,
-      "title": 2.6279,
-      "tags": 2.2685,
-      "genericSkillRef": 2.3573,
-      "expansions": 63.4863,
-      "terms": 51.6152,
-      "description": 33.4651
+      "name": 2.2218,
+      "id": 3.4477,
+      "title": 2.6192,
+      "tags": 2.2448,
+      "genericSkillRef": 2.3598,
+      "expansions": 62.8222,
+      "terms": 51.0753,
+      "description": 33.6715
     }
   },
   "docs": [
@@ -5141,6 +5141,87 @@
         "level": "4★",
         "grade": "A",
         "trustNumber": 104.98
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
+      "id": "fahniazz/cartoon-3d-short",
+      "name": "Cartoon 3D Short",
+      "title": "Cartoon 3D Short",
+      "contributor": "fahniazz",
+      "genericSkillRef": "video-composition",
+      "description": "Makes a 55-70 second vertical cartoon story short with 2D characters in a 3D world, rendered with three.js inside Remotion, in painted, PBR, diorama or voxel looks, following proven story formulas. Credits an MIT-licensed upstream skill by Mr omi and carries its own licence.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/cartoon-3d-short/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "3★",
+      "trust": {
+        "level": "3★",
+        "grade": "A",
+        "trustNumber": 105.8
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
+      "id": "fahniazz/minecraft-shorts",
+      "name": "Minecraft Shorts",
+      "title": "Minecraft Shorts",
+      "contributor": "fahniazz",
+      "genericSkillRef": "video-composition",
+      "description": "Writes 30-60 second Minecraft short scripts (English and Indonesian narration, fact check, in-game test list, footage prep) from three proven formulas: rule-collision tests, a how-you-built-X evolution ladder and a how-to-stop-X defence cascade; optionally records the footage in-game itself.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-shorts/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "3★",
+      "trust": {
+        "level": "3★",
+        "grade": "A",
+        "trustNumber": 105.8
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
+      "id": "fahniazz/minecraft-story",
+      "name": "Minecraft Story",
+      "title": "Minecraft Story",
+      "contributor": "fahniazz",
+      "genericSkillRef": "video-composition",
+      "description": "Produces fictional vertical Minecraft story videos in the In this world / In this town format rendered entirely in Remotion and three.js without opening the game: a director session locks the script and voice-over, then drives cast, shot list, an illustrated storyboard gate, parallel section keying, a draft gate and a final 2K 60 fps render with stems, captions and a publish package.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-story/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "3★",
+      "trust": {
+        "level": "3★",
+        "grade": "A",
+        "trustNumber": 105.8
       },
       "retrieval": {
         "expansions": [],
@@ -31456,6 +31537,33 @@
       }
     },
     {
+      "id": "mizchi/explainer",
+      "name": "Explainer",
+      "title": "Explainer",
+      "contributor": "mizchi",
+      "genericSkillRef": "verified-adaptive-explanation",
+      "description": "Explains a concept, pull request or design to one specific reader as a short briefing that covers only what that reader does not already know. Builds the reader's persona from questions and public information, re-runs every quoted code output, checks Mermaid/D2 figures against a fact sheet and gates the HTML through tooling before delivery.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/mizchi/explainer/blob/main/skills/explainer/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "3★",
+      "trust": {
+        "level": "3★",
+        "grade": "B",
+        "trustNumber": 63.85
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
       "id": "mksglu/context-mode",
       "name": "Context Mode",
       "title": "Context Mode",
@@ -41700,6 +41808,33 @@
         "level": "3★",
         "grade": "B",
         "trustNumber": 59.74
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
+      "id": "timini/verify",
+      "name": "Verify",
+      "title": "Verify",
+      "contributor": "timini",
+      "genericSkillRef": "mutation-based-test-adequacy",
+      "description": "Proves that a code change in a Python/pytest project is actually checked by its tests: defines the check before coding, runs every mutant of the changed lines in a disposable copy, writes tests until they catch the mutants, and hands back replayable evidence instead of a diff to read.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/timini/agentic-verification/blob/main/plugin/skills/verify/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "1★",
+      "trust": {
+        "level": "1★",
+        "grade": "ungraded",
+        "trustNumber": 1.29
       },
       "retrieval": {
         "expansions": [],
