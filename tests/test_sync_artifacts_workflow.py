@@ -126,21 +126,28 @@ def writeFiles(repo, paths):
 
 def test_release_stages_only_allowlisted_outputs_including_deletions(repo):
     deleted = "docs/api/v1/skills/example/retired.json"
-    excludedDeletion = "docs/api/v1/trending/history/retired.json"
+    rolled = "docs/api/v1/trending/history/retired.json"
+    oldCard = "docs/og/example/old.svg"
+    excludedDeletion = "docs/okf/skills/basic/retired.md"
     prior = "docs/named/index.html"
-    writeFiles(repo, [deleted, excludedDeletion, prior])
-    git(repo, "add", "--", deleted, excludedDeletion, prior)
+    before = [deleted, rolled, oldCard, excludedDeletion, prior]
+    writeFiles(repo, before)
+    git(repo, "add", "--", *before)
     commit(repo, "test: fixture baseline")
     (repo / deleted).unlink()
+    (repo / rolled).unlink()
     (repo / excludedDeletion).unlink()
+    (repo / oldCard).write_text("redrawn\n")
     (repo / prior).write_text("rendered\n")
     included = {
         "docs/api/v1/skills/example/new.json", "docs/api/v1/leaderboard.json",
         "docs/graph/ledger/data.json", "docs/u/example/index.html", "docs/graph/arbor/skill-index.json",
         "registry/arbor/runtime/example.json", "skill-trees/example/skill-tree.md",
+        "docs/api/v1/trending/7d.json", "docs/api/v1/trending/feed.xml", "docs/api/v1/trending/history/new.json",
+        "docs/og/example/new.svg", "docs/og/example/new.png",
     }
     excluded = {
-        "docs/api/v1/trending/7d.json", "docs/badges/_assets/example/new.svg", "docs/og/example/new.svg",
+        "docs/badges/_assets/example/new.svg",
         "docs/experiments/ml-graph-viz/layouts_3d.json", "docs/okf/index.json", "docs/okf/skills/basic/name.md",
         "docs/api/v1/reports/unrelated.json", "docs/new-source.html", "registry/nodes/basic/example.json",
         "skill-trees/example/skill-tree.json", "pyproject.toml", "unrelated.txt",
@@ -149,7 +156,33 @@ def test_release_stages_only_allowlisted_outputs_including_deletions(repo):
     assert step("Stage release artifacts")["run"] == "python scripts/stage_release_artifacts.py"
     subprocess.run([sys.executable, ROOT / "scripts/stage_release_artifacts.py"], cwd=repo, check=True)
     staged = set(git(repo, "diff", "--cached", "--name-only", "--no-renames").splitlines())
-    assert staged == included | {deleted, prior}
+    assert staged == included | {deleted, rolled, prior}
+
+
+def test_every_declared_site_output_is_staged_or_left_out_for_a_reason(repo):
+    """The build declares what it writes; a file in neither list would quietly stop being published."""
+    from scripts import publication_context as build
+    from scripts import stage_release_artifacts as staging
+
+    # json-ld edits existing pages; a page is covered by the tracked-HTML rule.
+    declared = {output for specs in (build.STAGE_SPECS, build.AUXILIARY_SPECS) for name, (_, outputs) in specs.items()
+                for output in outputs if output.startswith("docs/") and name != "json-ld"}
+    kinds = {"docs/u/": "example/index.html", "docs/og/": "example/card.svg"}
+    files = {path + kinds.get(path, "example.json") if path.endswith("/") else path for path in declared}
+    writeFiles(repo, files)
+    result = subprocess.run([sys.executable, ROOT / "scripts/stage_release_artifacts.py"], cwd=repo, check=True,
+                            capture_output=True, text=True)
+    staged = set(git(repo, "diff", "--cached", "--name-only").splitlines())
+    missed = {path for path in files - staged if not path.startswith(tuple(f"{omitted}/" for omitted in staging.OMITTED))}
+    assert missed == set() and "::warning::" not in result.stdout
+    assert all(reason.strip() for reason in staging.OMITTED.values())
+
+
+def test_an_unlisted_regenerated_file_is_named(repo):
+    writeFiles(repo, ["docs/api/v1/brand-new.json"])
+    result = subprocess.run([sys.executable, ROOT / "scripts/stage_release_artifacts.py"], cwd=repo, check=True,
+                            capture_output=True, text=True)
+    assert "::warning::" in result.stdout and "docs/api/v1/brand-new.json" in result.stdout
 
 
 def test_release_staging_refuses_a_dirty_index(repo):

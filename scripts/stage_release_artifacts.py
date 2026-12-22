@@ -2,9 +2,9 @@
 """Stage deterministic documentation outputs after the local release bump.
 
 The release CLI has already committed the manifests and version-only surfaces.
-Leave rolling/decorative data, badge assets and everything else out of the
-proposal. In particular, keep the committed OKF Markdown and its dependent
-index together; the index's hard check reads the committed Markdown.
+Stage every generated file the site serves except the ones in OMITTED, and
+nothing else. A regenerated file that is in neither list is named in a warning,
+so a new output cannot silently stop being published.
 """
 from __future__ import annotations
 
@@ -32,6 +32,8 @@ ARTIFACTS = (
     "docs/api/v1/leaderboard.json",
     "docs/api/v1/search-index.json",
     ":(glob)docs/api/v1/benchmarks/*.json",
+    # Releases are what refresh the public /trending/ page and its API.
+    "docs/api/v1/trending",
     "docs/api/v1/challenges/index.json",
     "docs/api/v1/challenges/reviews.json",
     ":(glob)docs/api/v1/contributors/*.json",
@@ -47,15 +49,24 @@ ARTIFACTS = (
     ":(glob)skill-trees/*/skill-tree.md",
 )
 
+# Share cards for a skill or contributor that has none yet; see OMITTED for the rest.
+NEW_FILES = (":(glob)docs/og/*/*.svg", ":(glob)docs/og/*/*.png")
+
+# Regenerated under docs/ but left out on purpose, each with its reason.
+OMITTED = {
+    "docs/badges": "badges change only in a reviewed badge pull request",
+    "docs/og": "cards that already exist render differently per machine; they change in curation pull requests",
+    "docs/okf": "decorative export; its index is checked against the committed pages, so both change together",
+    "docs/experiments": "the experimental 3D layout is not reproducible",
+    "docs/reports/DRAFT": "drafts are never published",
+    "docs/samples": "hand-kept design samples",
+}
+
 # JSON-LD, Atlas prerender and cache-busting also update existing pages. New
 # HTML is only allowed at the profile outputs listed above.
 TRACKED_HTML = (
     ":(glob)docs/**/*.html",
-    ":(exclude)docs/badges",
-    ":(exclude)docs/experiments",
-    ":(exclude)docs/og",
-    ":(exclude)docs/reports/DRAFT",
-    ":(exclude)docs/samples",
+    *(f":(exclude){path}" for path in OMITTED),
 )
 
 
@@ -69,8 +80,13 @@ def main() -> int:
         return 1
     paths = git("ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", *ARTIFACTS)
     paths += git("ls-files", "-z", "--cached", "--", *TRACKED_HTML)
+    paths += git("ls-files", "-z", "--others", "--exclude-standard", "--", *NEW_FILES)
     if paths:
         git("--literal-pathspecs", "add", "-A", "--pathspec-from-file=-", "--pathspec-file-nul", input=paths)
+    left = git("ls-files", "-z", "--modified", "--deleted", "--others", "--exclude-standard", "--", "docs",
+               *(f":(exclude){path}" for path in OMITTED))
+    for path in sorted(set(left.decode("utf-8", "replace").split("\0")) - {""}):
+        print(f"::warning::Regenerated file left out of the release proposal: {path}")
     return 0
 
 
