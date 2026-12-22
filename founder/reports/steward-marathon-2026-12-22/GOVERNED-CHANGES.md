@@ -2,7 +2,7 @@
 
 These changes touch files that only you may approve: policy, decision records, workflows, project
 rules and the reviewed credential list. You approved sections 1 to 6 and 9 on 2026-12-14. Sections 7,
-8, 10, 11, 12 and 13 were not on a card then. Nothing here publishes a release, closes an issue,
+8 and 10 to 14 were not on a card then. Nothing here publishes a release, closes an issue,
 changes a permission or settles a credential finding.
 
 To undo a section, run its commands in the order given. Each was tried on this branch.
