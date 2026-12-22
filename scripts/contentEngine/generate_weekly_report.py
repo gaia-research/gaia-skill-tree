@@ -139,12 +139,25 @@ def loadContested(apiDir: Path, top: int = 3) -> list[dict]:
 # ---------------------------------------------------------------------------
 
 
+class ReportNotPublished(RuntimeError):
+    """A publish run without trustworthy rankings. Nothing was written."""
+
+
+def _unreadableTrending(apiDir: Path) -> list[str]:
+    """Trending files that are missing or malformed, which is not the same as empty."""
+    return [
+        f"trending/{name}.json"
+        for name, key in (("7d", "skills"), ("ascended", "skills"), ("contested", "buckets"))
+        if key not in _readJson(apiDir / "trending" / f"{name}.json")
+    ]
+
+
 def _needsRefresh(apiDir: Path, year: int, week: int) -> bool:
     """True when this week's report would otherwise repeat an earlier week's rows.
 
-    Only for this checkout's own API directory and the week in progress: an
-    explicit --api-dir or a past week is a replay of pinned inputs, and old weeks
-    are never rebuilt from today's rankings.
+    Only for this checkout's own API directory and the week in progress: another
+    directory or a past week is a replay of pinned inputs, and old weeks are
+    never rebuilt from today's rankings.
     """
     if apiDir.resolve() != (ROOT / "docs" / "api" / "v1").resolve():
         return False
@@ -552,12 +565,17 @@ def run(
     docsRoot: Path,
     publishFlag: bool,
     now: datetime | None = None,
+    refresh: bool = True,
 ) -> dict:
     """Execute one full content-engine cycle.
 
     Returns the assembled report dict (for tests / callers). Writes:
       - draft markdown if publishFlag is False
       - canonical JSON + public HTML + archive rebuild if publishFlag is True
+
+    A publish run raises ReportNotPublished, before writing anything, when the
+    stale files cannot be rebuilt or a trending file cannot be read.
+    ``refresh=False`` reads apiDir as given.
     """
     from synthesizer import synthesize  # noqa: WPS433 — local import to avoid cycle
 
@@ -571,18 +589,24 @@ def run(
     version = _readVersion()
 
     # 1. Load + shape sections (mechanical, always succeeds on valid data).
-    refreshNotice = None
+    draftNotice = None
     with tempfile.TemporaryDirectory(prefix="gaia-weekly-trending-") as tmp:
-        if _needsRefresh(apiDir, year, week):
+        if refresh and _needsRefresh(apiDir, year, week):
             try:
                 apiDir = _buildFreshTrending(apiDir, Path(tmp))
                 print("[content-engine] committed trending files predate this week; "
                       "rebuilt them in a temporary copy", file=sys.stderr)
-            except (OSError, subprocess.SubprocessError, RuntimeError, ValueError, KeyError) as exc:
-                # Stale rows are worse than none: empty sections reach the L3-empty stub.
-                refreshNotice = f"Trending refresh failed, so no rankings are shown: {exc}"
-                print(f"[content-engine] {refreshNotice}", file=sys.stderr)
+            except (OSError, subprocess.SubprocessError, RuntimeError, ValueError, KeyError, TypeError) as exc:
+                detail = (getattr(exc, "stderr", None) or "").strip()
+                cause = f"trending refresh failed: {exc}" + (f": {detail}" if detail else "")
+                if publishFlag:
+                    raise ReportNotPublished(cause) from exc
+                # A draft is never published; it shows no rows rather than stale ones.
+                print(f"[content-engine] {cause}", file=sys.stderr)
+                draftNotice = "The trending refresh failed, so no rankings are shown."
                 apiDir = Path(tmp) / "unavailable"
+        if publishFlag and (unreadable := _unreadableTrending(apiDir)):
+            raise ReportNotPublished(f"cannot read {', '.join(unreadable)} under {apiDir}")
         trending = renderTrendingSection(loadTrending(apiDir, "7d", top=5))
         ascended = renderAscendedSection(loadAscended(apiDir, top=5))
         contested = renderContestedSection(loadContested(apiDir, top=3))
@@ -599,13 +623,14 @@ def run(
     # 3. L1 → L2 → L3 salvage — synthesize() reports its own layer flag.
     try:
         report, layerFlag = synthesize(firstPass)
-    except ValueError as exc:
+    except ValueError:
         # L3 refused because ALL sections are empty. Emit a stub report so
         # the URL still exists — the header tells readers no data was available.
         emptyStub = assembleReport(
             year, week, sections, "L3-empty", generatedAt, version, docsRoot
         )
-        emptyStub["notice"] = refreshNotice or f"No trending data available: {exc}"
+        # Fixed text: the canonical JSON is public and permanent.
+        emptyStub["notice"] = draftNotice or "No trending data available for this week."
         report, layerFlag = emptyStub, "L3-empty"
 
     report["salvageLayer"] = layerFlag
@@ -618,8 +643,9 @@ def run(
         renderDraftMarkdown(report, templateDir, targets["draftMd"])
         print(f"[content-engine] wrote DRAFT: {targets['draftMd']}", file=sys.stderr)
     else:
-        writeCanonicalJson(report, targets["canonicalJson"])
+        # Render first: if it fails, the report already there is left whole.
         renderHtml(report, templateDir, targets["publicHtml"])
+        writeCanonicalJson(report, targets["canonicalJson"])
         _rebuildArchive(
             docsRoot,
             templateDir,
@@ -676,23 +702,29 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--api-dir",
-        default=str(ROOT / "docs" / "api" / "v1"),
-        help="Directory containing trending/{7d,ascended,contested}.json.",
+        default=None,
+        help="Directory containing trending/{7d,ascended,contested}.json, read as given. "
+             "Without it: <repo>/docs/api/v1, rebuilt in a temporary copy when stale.",
     )
     args = parser.parse_args(argv)
 
-    apiDir = Path(args.api_dir).resolve()
+    apiDir = Path(args.api_dir or ROOT / "docs" / "api" / "v1").resolve()
+    refresh = args.api_dir is None
 
     if args.dry_run:
         dryRoot = Path(args.dry_run).resolve()
         dryRoot.mkdir(parents=True, exist_ok=True)
         # Dry-run writes a full publish tree so the operator sees every file.
-        run(apiDir, dryRoot, publishFlag=True)
-        return 0
+        docsRoot, publishFlag = dryRoot, True
+    else:
+        docsRoot = Path(args.out_dir).resolve()
+        publishFlag = _resolveFlag(args.publish, os.environ.get("GAIA_CONTENT_ENGINE_PUBLISH"))
 
-    docsRoot = Path(args.out_dir).resolve()
-    publishFlag = _resolveFlag(args.publish, os.environ.get("GAIA_CONTENT_ENGINE_PUBLISH"))
-    run(apiDir, docsRoot, publishFlag=publishFlag)
+    try:
+        run(apiDir, docsRoot, publishFlag=publishFlag, refresh=refresh)
+    except ReportNotPublished as exc:
+        print(f"[content-engine] nothing was published: {exc}", file=sys.stderr)
+        return 1
     return 0
 
 

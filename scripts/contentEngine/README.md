@@ -20,8 +20,10 @@ tweetable URL.
 The committed trending files only move at a release. When they predate the
 report's week, the generator rebuilds them in a temporary copy (measuring the 7d
 change against the skill projection committed 7 days earlier, from git history)
-and never writes `docs/api/v1/trending/`. A failed rebuild yields an `L3-empty`
-report with a notice. An explicit `--api-dir` or a past week is left as given.
+and never writes `docs/api/v1/trending/`. A publish run whose rebuild fails, or
+that cannot read a trending file, exits 1 and writes nothing; `L3-empty` is only
+for data that is really empty. An explicit `--api-dir` or a past week is left as
+given.
 
 ## Publish gate
 

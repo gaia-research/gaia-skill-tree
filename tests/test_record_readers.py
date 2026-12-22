@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
@@ -17,6 +18,7 @@ import run_meta_sweep  # noqa: E402
 import update_suite_instructions  # noqa: E402
 import validate  # noqa: E402
 import verify_evidence  # noqa: E402
+from monthly_closeout import coverage  # noqa: E402
 
 from gaia_cli import frontier  # noqa: E402
 from gaia_cli.steward import sensors  # noqa: E402
@@ -45,6 +47,7 @@ def test_parsers_keep_the_fields_after_a_dashed_value(record: Path) -> None:
         validate._parse_named_frontmatter(RECORD),
         auditApexAtG7.parseFrontmatter(record),
         countApexSkills.parseFrontmatter(record),
+        coverage._parse_named_frontmatter(record)[0],
     ):
         assert fields["description"] == "fast --- and small"
         assert fields["level"] == "6★"
@@ -78,9 +81,53 @@ def test_a_damaged_fence_is_refused_never_read_as_a_clean_record(tmp_path: Path,
     path = tmp_path / "a.md"
     path.write_text(damaged, encoding="utf-8")
     assert sensors._recordFrontmatter(path) is None  # a visible sensor skip
+    fields, _body, error = coverage._parse_named_frontmatter(path)
+    assert fields is None and "fence" in error  # a coverage error in the closeout ledger
     for reader in (validate._parse_named_frontmatter, lambda _text: countApexSkills.parseFrontmatter(path)):
         with pytest.raises(ValueError):
             reader(damaged)
+
+
+@pytest.mark.parametrize("damaged", ["---\nid: a\n", "---\nid: a\n--- \nBody\n"])
+def test_every_reader_that_refuses_a_record_names_it(
+    record: Path, monkeypatch: pytest.MonkeyPatch, damaged: str
+) -> None:
+    record.write_text(damaged, encoding="utf-8")
+    root = record.parents[3]
+    named = str(record.parents[1])
+    monkeypatch.setattr(verify_evidence, "NAMED_DIR", named)
+    monkeypatch.setattr(check_product_attribution, "NAMED_DIR", named)
+    monkeypatch.setattr(run_meta_sweep, "REPO_ROOT", str(root))
+    monkeypatch.setattr(countApexSkills, "_NAMED_DIR", record.parents[1])
+    for reader in (
+        countApexSkills.countApexSkills,
+        verify_evidence.collect_named_urls,
+        check_product_attribution.load_named_skills,
+        run_meta_sweep.load_registry,
+        lambda: update_suite_instructions.surgical_update(str(record), "New steps."),
+        lambda: auditApexAtG7.buildRegistryState(root),  # one apex fewer would open a slot
+    ):
+        with pytest.raises(ValueError, match=re.escape(str(record))):
+            reader()
+    assert record.read_text(encoding="utf-8") == damaged
+
+
+def test_the_apex_audit_names_a_record_with_broken_yaml(record: Path) -> None:
+    record.write_text("---\nlevel: [\n---\n", encoding="utf-8")
+    with pytest.raises(ValueError, match=re.escape(str(record))):
+        auditApexAtG7.buildRegistryState(record.parents[3])
+
+
+def test_the_section_rewrite_reads_a_bom_and_says_when_it_skips(record: Path, capsys) -> None:
+    record.write_bytes(b"\xef\xbb\xbf" + RECORD.encode("utf-8"))
+    update_suite_instructions.surgical_update(str(record), "New steps.")
+    assert "New steps." in record.read_text(encoding="utf-8")
+
+    record.write_text("no frontmatter here\n", encoding="utf-8")
+    update_suite_instructions.surgical_update(str(record), "New steps.")
+    update_suite_instructions.surgical_update(str(record.with_name("absent.md")), "New steps.")
+    output = capsys.readouterr().out
+    assert f"Skipped {record}: it has no frontmatter" in output and "absent.md: no such file" in output
 
 
 @pytest.mark.parametrize("prefix,newline", [(b"", b"\r\n"), (b"\xef\xbb\xbf", b"\n")])

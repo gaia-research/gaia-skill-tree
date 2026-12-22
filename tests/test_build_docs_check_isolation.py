@@ -3,7 +3,12 @@
 from __future__ import annotations
 
 import importlib.util
+import os
+import shutil
+import signal
 import subprocess
+import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -70,10 +75,13 @@ def test_the_scratch_check_passes_on_the_exit_code_and_writes_nothing_here(
     monkeypatch.setattr(buildDocs, "ROOT", checkout)
     before = _tree(checkout)
 
+    os.mkfifo(checkout / "pipe.txt")  # not copyable, and not an input
+
     assert buildDocs._checkInScratchCopy() == 7
 
     assert _tree(checkout) == before
     output = capfd.readouterr().out
+    assert "Note: --check changed none of your files." in output
     assert "['--check', '--check-in-place'] fixture head" in output
     # Ignored inputs travel; environments and nested checkouts do not.
     assert "ignored.txt" in output
@@ -92,4 +100,78 @@ def test_only_the_command_line_entry_isolates(buildDocs, tmp_path: Path, monkeyp
     assert buildDocs.main(["--check"], isolate=True) == 42
     assert buildDocs.main(["--check"]) == 0
     assert buildDocs.main(["--check", "--check-in-place"], isolate=True) == 0
+    with pytest.raises(SystemExit) as refused:  # alone it would be a write run
+        buildDocs.main(["--check-in-place"])
+    assert refused.value.code == 2
     assert "raise SystemExit(main(isolate=True))" in SCRIPT.read_text(encoding="utf-8")
+
+
+def test_a_tree_that_cannot_be_copied_is_exit_2_not_drift(buildDocs, checkout: Path, monkeypatch, capfd) -> None:
+    def refuse(source, target, **_kwargs):
+        raise shutil.Error([(str(checkout / "tracked.txt"), str(target), "[Errno 13] Permission denied")])
+
+    monkeypatch.setattr(buildDocs, "ROOT", checkout)
+    monkeypatch.setattr(shutil, "copytree", refuse)
+
+    assert buildDocs._checkInScratchCopy() == 2
+
+    error = capfd.readouterr().err
+    assert "could not copy the tree" in error and "tracked.txt: [Errno 13] Permission denied" in error
+
+
+SLEEPER = """
+import os, subprocess, sys, time
+child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
+with open(os.environ["PIDS"] + ".part", "w") as handle:
+    handle.write(f"{os.getpid()} {child.pid}")
+os.replace(os.environ["PIDS"] + ".part", os.environ["PIDS"])
+time.sleep(60)
+"""
+
+DRIVER = """
+import importlib.util, sys
+from pathlib import Path
+spec = importlib.util.spec_from_file_location("driven", sys.argv[1])
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+module.ROOT = Path(sys.argv[2])
+raise SystemExit(module._checkInScratchCopy())
+"""
+
+
+def _running(pid: int) -> bool:
+    try:
+        state = Path(f"/proc/{pid}/stat").read_text(encoding="utf-8").rsplit(")", 1)[1].split()[0]
+    except OSError:
+        return False
+    return state != "Z"
+
+
+@pytest.mark.skipif(not Path("/proc/self/stat").exists(), reason="needs /proc to see the worker")
+def test_a_terminated_check_leaves_no_copy_and_no_worker(checkout: Path, tmp_path: Path) -> None:
+    (checkout / "scripts" / "build_docs.py").write_text(SLEEPER, encoding="utf-8")
+    scratch, pids = tmp_path / "scratch", tmp_path / "pids"
+    scratch.mkdir()
+    driver = subprocess.Popen(
+        [sys.executable, "-c", DRIVER, str(SCRIPT), str(checkout)],
+        env={**os.environ, "TMPDIR": str(scratch), "PIDS": str(pids)},
+    )
+    try:
+        for _ in range(600):
+            if pids.exists() or driver.poll() is not None:
+                break
+            time.sleep(0.05)
+        started = [int(pid) for pid in pids.read_text(encoding="utf-8").split()]
+        assert list(scratch.glob("gaia-docs-check-*"))
+
+        driver.send_signal(signal.SIGTERM)
+
+        assert driver.wait(timeout=30) == 128 + signal.SIGTERM
+    finally:
+        driver.kill()
+    assert list(scratch.glob("gaia-docs-check-*")) == []
+    for _ in range(100):
+        if not any(_running(pid) for pid in started):
+            break
+        time.sleep(0.05)
+    assert [pid for pid in started if _running(pid)] == []

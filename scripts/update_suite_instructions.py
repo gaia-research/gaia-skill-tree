@@ -254,13 +254,15 @@ def standardize_markdown(content: str) -> str:
 def surgical_update(file_path: str, new_install_body: str):
     """Update only the ## Installation section of a file."""
     if not os.path.exists(file_path):
+        print(f"Skipped {file_path}: no such file")
         return
 
-    with open(file_path, 'r', encoding='utf-8') as f:
+    with open(file_path, 'r', encoding='utf-8-sig') as f:
         text = f.read()
 
-    frontmatter, body = splitRecordFences(text)
+    frontmatter, body = splitRecordFences(text, file_path)
     if frontmatter is None:
+        print(f"Skipped {file_path}: it has no frontmatter")
         return
 
     header = "---" + frontmatter + "---"
