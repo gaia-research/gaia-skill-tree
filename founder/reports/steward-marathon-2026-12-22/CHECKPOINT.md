@@ -79,6 +79,10 @@ had no founder answer. #2757 did them as routine engineering under the 22 Decemb
 It answered a summary that recommended merging #2759 first and #2761 second. It was applied to #2759 (card MD-07) and to the report. #2761 belongs to another session, was not reviewed here and
 was not up to date, so it was left alone. No other card is answered.
 
+**Founder order on the report, same session, word for word:** "ok you HAVE to make sure our meta report is USER FACING and focuses on meta and has DIAGRAMS, graphs and whatnot. show dont tell."
+The report now shows the state of the tree and what changed for readers in figures drawn from the registry (`build_report_figures.py`, `figures-data.json`). The detailed account moved to
+`OPERATIONS.md` in this folder.
+
 **Issues closed after the landings:** #2733 by #2758; #2498, #2516, #2608, #2618 and #2700 by keyword; #2499, #2508, #2510 and #2625 with proof under founder card FD-23. #2680 was closed by keyword
 and reopened, because its detector waits in the founder's pull request.
 
