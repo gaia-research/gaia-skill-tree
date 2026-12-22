@@ -19,6 +19,7 @@ from gaia_cli.commands.dev.helpers import (
     _preflight_star_gate,
     _fail_dev_preflight,
     preflightNamedSkillMutable,
+    namedFrozenIds,
 )
 
 
@@ -162,20 +163,8 @@ def calibrate_evidence_grades_command(args):
             except Exception:
                 pass
 
-    frozen_named_ids: set[str] = set()
     named_dir = Path(named_skills_dir(registry_path))
-    if named_dir.exists():
-        from gaia_cli.frozen import registryFrozenIds
-
-        named_metas = []
-        for md_file in named_dir.rglob("*.md"):
-            try:
-                meta_fm, _body = _parse_md(md_file)
-            except Exception:
-                continue
-            if isinstance(meta_fm, dict) and meta_fm.get("id"):
-                named_metas.append(meta_fm)
-        frozen_named_ids = registryFrozenIds(named_metas, registry_path)
+    frozen_named_ids = namedFrozenIds(registry_path)
 
     total_updated = 0
     total_skipped = 0
