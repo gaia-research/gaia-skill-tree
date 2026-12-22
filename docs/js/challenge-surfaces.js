@@ -62,7 +62,9 @@
 
   function tl() {
     var mod = lifecycle();
-    return mod && typeof mod.normalizeChallenge === 'function' && mod.components ? mod : null;
+    // A cached trust-lifecycle.js from before the node builders counts as not loaded.
+    return mod && typeof mod.normalizeChallenge === 'function' && mod.components &&
+      typeof mod.components.challengeMarkNode === 'function' ? mod : null;
   }
 
   function isObj(v) { return v !== null && typeof v === 'object' && !Array.isArray(v); }
