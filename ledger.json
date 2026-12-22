@@ -1,5 +1,5 @@
 {
- "generation": 2555,
+ "generation": 2556,
  "lane": {
   "entries": [
    {
@@ -7395,7 +7395,13 @@
   },
   "schemaVersion": "steward-lane-v1"
  },
- "leases": {},
+ "leases": {
+  "run": {
+   "acquiredAt": "2026-12-22T14:03:48.476122Z",
+   "expiresAt": "2026-12-22T14:33:48.476122Z",
+   "holder": "run-20261222T140348Z-ff20a4a3"
+  }
+ },
  "runs": {
   "run-20261021T162622Z-2b8067d3": {
    "abandonedAt": "2026-10-21T17:04:53.527758Z",
@@ -203716,10 +203722,72 @@
    "tokensOut": 0,
    "trigger": "manual",
    "unresolvedWork": []
+  },
+  "run-20261222T140348Z-ff20a4a3": {
+   "actions": [],
+   "actor": "cli",
+   "agentAssignments": [],
+   "branches": [],
+   "ciResults": [],
+   "costUsd": 0.0,
+   "decisions": [],
+   "finishedAt": null,
+   "integrationBranch": "dev/steward-oneshot-2756",
+   "integrationHead": null,
+   "leases": [
+    {
+     "acquiredAt": "2026-12-22T14:03:48.476122Z",
+     "holder": "run-20261222T140348Z-ff20a4a3",
+     "key": "run"
+    }
+   ],
+   "mode": "full",
+   "modelIds": [],
+   "mutated": false,
+   "nextAction": "",
+   "oneShot": {
+    "grantIssue": 2756,
+    "profile": "steward-maintenance@1",
+    "runId": "oneshot-1983df93c951"
+   },
+   "options": {
+    "afk": true,
+    "agents": true,
+    "browser": {
+     "headless": true,
+     "interactive": false
+    },
+    "debt": null,
+    "push": true,
+    "routine": null
+   },
+   "phase": "reconcile",
+   "phases": {},
+   "proofArtifacts": [],
+   "pullRequests": [],
+   "receipts": [],
+   "runId": "run-20261222T140348Z-ff20a4a3",
+   "sequence": 79,
+   "sourceHead": null,
+   "startedAt": "2026-12-22T14:03:48.476122Z",
+   "status": "active",
+   "steps": [
+    {
+     "at": "2026-12-22T14:03:48.476122Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:recover"
+    }
+   ],
+   "thinkingEfforts": [],
+   "tokensIn": 0,
+   "tokensOut": 0,
+   "trigger": "manual",
+   "unresolvedWork": []
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-22T08:54:41.024199Z",
+ "updatedAt": "2026-12-22T14:03:49.195788Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
