@@ -716,37 +716,79 @@
     'upstream:material': 'Material challenge resolved by upstream improvement'
   };
 
+  // Marks and chips are described once, as {tag, attrs, children} records (a
+  // string child is text), and rendered two ways: to markup for the string
+  // renderers below, and to DOM nodes for hosts that build elements. An element
+  // with `children: null` is written self-closing.
+  function spec(tag, attrs, children) {
+    return {tag: tag, attrs: attrs, children: children === undefined ? null : children};
+  }
+
+  function specHtml(node) {
+    if (typeof node === 'string') return esc(node);
+    var names = Object.keys(node.attrs);
+    var out = '<' + node.tag;
+    for (var i = 0; i < names.length; i++) out += ' ' + names[i] + '="' + esc(node.attrs[names[i]]) + '"';
+    if (!node.children) return out + '/>';
+    return out + '>' + node.children.map(specHtml).join('') + '</' + node.tag + '>';
+  }
+
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+
+  function specNode(doc, node, inSvg) {
+    if (typeof node === 'string') return doc.createTextNode(node);
+    var svg = inSvg || node.tag === 'svg';
+    var el = svg ? doc.createElementNS(SVG_NS, node.tag) : doc.createElement(node.tag);
+    var names = Object.keys(node.attrs);
+    for (var i = 0; i < names.length; i++) el.setAttribute(names[i], node.attrs[names[i]]);
+    var children = node.children || [];
+    for (var c = 0; c < children.length; c++) el.appendChild(specNode(doc, children[c], svg));
+    return el;
+  }
+
+  /** The shapes inside a mark's <svg>. */
+  function markShapes(state, severity) {
+    var shapes = [];
+    if (state === 'open') {
+      var poly = notchedPlate(severity);
+      var d = pathOf(poly);
+      shapes.push(spec('path', {'class': 'lc-mark__slate', d: d}));
+      var segs = hatchSegments(poly, HATCH_STEP[severity]);
+      var lines = [];
+      for (var i = 0; i < segs.length; i++) {
+        var g = segs[i];
+        lines.push(spec('line', {x1: round2(g[0]), y1: round2(g[1]), x2: round2(g[2]), y2: round2(g[3]), style: '--i:' + i}));
+      }
+      shapes.push(spec('g', {'class': 'lc-mark__hatch'}, lines));
+      shapes.push(spec('path', {'class': 'lc-mark__edge', d: d}));
+    } else {
+      var plate = pathOf(PLATE);
+      shapes.push(spec('path', {'class': 'lc-mark__steel', d: plate}));
+      shapes.push(spec('path', {'class': 'lc-mark__bevel-hi', d: 'M3 19V5L5 3H19'}));
+      shapes.push(spec('path', {'class': 'lc-mark__bevel-lo', d: 'M21 5V19L19 21H5'}));
+      var parts = HALLMARK[state][severity];
+      for (var p = 0; p < parts.length; p++) shapes.push(spec('path', {'class': 'lc-mark__chev', d: parts[p]}));
+      shapes.push(spec('path', {'class': 'lc-mark__rim', d: plate}));
+    }
+    return shapes;
+  }
+
+  function markSvgSpec(state, severity) {
+    return spec('svg', {'class': 'lc-mark__svg', viewBox: '0 0 24 24', focusable: 'false', 'aria-hidden': 'true'},
+      markShapes(state, severity));
+  }
+
   var markSvgCache = {};
 
   function markSvg(state, severity) {
     var key = state + ':' + severity;
-    if (markSvgCache[key]) return markSvgCache[key];
-    var s = ['<svg class="lc-mark__svg" viewBox="0 0 24 24" focusable="false" aria-hidden="true">'];
-    if (state === 'open') {
-      var poly = notchedPlate(severity);
-      var d = pathOf(poly);
-      s.push('<path class="lc-mark__slate" d="' + d + '"/>');
-      s.push('<g class="lc-mark__hatch">');
-      var segs = hatchSegments(poly, HATCH_STEP[severity]);
-      for (var i = 0; i < segs.length; i++) {
-        var g = segs[i];
-        s.push('<line x1="' + round2(g[0]) + '" y1="' + round2(g[1]) + '" x2="' + round2(g[2]) +
-          '" y2="' + round2(g[3]) + '" style="--i:' + i + '"/>');
-      }
-      s.push('</g>');
-      s.push('<path class="lc-mark__edge" d="' + d + '"/>');
-    } else {
-      var plate = pathOf(PLATE);
-      s.push('<path class="lc-mark__steel" d="' + plate + '"/>');
-      s.push('<path class="lc-mark__bevel-hi" d="M3 19V5L5 3H19"/>');
-      s.push('<path class="lc-mark__bevel-lo" d="M21 5V19L19 21H5"/>');
-      var parts = HALLMARK[state][severity];
-      for (var p = 0; p < parts.length; p++) s.push('<path class="lc-mark__chev" d="' + parts[p] + '"/>');
-      s.push('<path class="lc-mark__rim" d="' + plate + '"/>');
-    }
-    s.push('</svg>');
-    markSvgCache[key] = s.join('');
+    if (!markSvgCache[key]) markSvgCache[key] = specHtml(markSvgSpec(state, severity));
     return markSvgCache[key];
+  }
+
+  /** The shapes of `markSvg` as SVG nodes, for a host that owns its own <svg>. */
+  function markShapeNodes(doc, state, severity) {
+    return markShapes(state, severity).map(function(shape) { return specNode(doc, shape, true); });
   }
 
   /**
@@ -757,16 +799,27 @@
    *   opts.label       accessible name override
    *   opts.decorative  true => aria-hidden (an adjacent label carries meaning)
    */
-  function challengeMark(state, opts) {
+  function challengeMarkSpec(state, opts) {
     opts = opts || {};
     if (state !== 'open' && state !== 'rebutted' && state !== 'upstream') state = 'open';
     var severity = opts.severity === 'material' ? 'material' : 'scoped';
     var size = MARK_SIZES[opts.size] ? opts.size : 'md';
-    var a11y = opts.decorative
-      ? ' aria-hidden="true"'
-      : ' role="img" aria-label="' + esc(opts.label || MARK_LABELS[state + ':' + severity]) + '"';
-    return '<span class="lc-mark" data-state="' + state + '" data-severity="' + severity +
-      '" data-size="' + size + '"' + a11y + '>' + markSvg(state, severity) + '</span>';
+    var attrs = {'class': 'lc-mark', 'data-state': state, 'data-severity': severity, 'data-size': size};
+    if (opts.decorative) {
+      attrs['aria-hidden'] = 'true';
+    } else {
+      attrs.role = 'img';
+      attrs['aria-label'] = opts.label || MARK_LABELS[state + ':' + severity];
+    }
+    return spec('span', attrs, [markSvgSpec(state, severity)]);
+  }
+
+  function challengeMark(state, opts) {
+    return specHtml(challengeMarkSpec(state, opts));
+  }
+
+  function challengeMarkNode(doc, state, opts) {
+    return specNode(doc, challengeMarkSpec(state, opts), false);
   }
 
   /** Map a normalized challenge to its mark state and severity. */
@@ -797,14 +850,22 @@
    *   kind  key of CHIPS ('open-scoped', 'rebutted-material', 'approved-decision', ...)
    *   opts.label  visible label override
    */
-  function stateChip(kind, opts) {
+  function stateChipSpec(kind, opts) {
     opts = opts || {};
-    var spec = CHIPS[kind] || CHIPS.unavailable;
-    var glyph = spec.mark
-      ? challengeMark(spec.mark[0], {severity: spec.mark[1], size: 'sm', decorative: true})
-      : '<span class="lc-chip__swatch" data-swatch="' + spec.swatch + '" aria-hidden="true"></span>';
-    return '<span class="lc-chip" data-chip="' + esc(kind) + '" data-tone="' + spec.tone + '">' +
-      glyph + '<span class="lc-chip__label">' + esc(opts.label || spec.label) + '</span></span>';
+    var chip = CHIPS[kind] || CHIPS.unavailable;
+    var glyph = chip.mark
+      ? challengeMarkSpec(chip.mark[0], {severity: chip.mark[1], size: 'sm', decorative: true})
+      : spec('span', {'class': 'lc-chip__swatch', 'data-swatch': chip.swatch, 'aria-hidden': 'true'}, []);
+    return spec('span', {'class': 'lc-chip', 'data-chip': kind, 'data-tone': chip.tone},
+      [glyph, spec('span', {'class': 'lc-chip__label'}, [String(opts.label || chip.label)])]);
+  }
+
+  function stateChip(kind, opts) {
+    return specHtml(stateChipSpec(kind, opts));
+  }
+
+  function stateChipNode(doc, kind, opts) {
+    return specNode(doc, stateChipSpec(kind, opts), false);
   }
 
   // Trust Magnitude is drawn on a log scale; ticks mark the grade floors.
@@ -1241,9 +1302,12 @@
     renderLifecycleSection: renderLifecycleSection,
     components: {
       challengeMark: challengeMark,
+      challengeMarkNode: challengeMarkNode,
       markSvg: markSvg,
+      markShapeNodes: markShapeNodes,
       markStateOf: markStateOf,
       stateChip: stateChip,
+      stateChipNode: stateChipNode,
       trustMeter: trustMeter,
       tip: tip,
       bindTips: bindTips
