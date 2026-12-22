@@ -1,5 +1,5 @@
 {
- "generation": 2609,
+ "generation": 2610,
  "lane": {
   "entries": [
    {
@@ -7453,7 +7453,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-22T15:21:02.534596Z",
-   "expiresAt": "2026-12-22T16:15:11.412733Z",
+   "expiresAt": "2026-12-22T16:15:17.722910Z",
    "holder": "run-20261222T152102Z-69bc41b7"
   }
  },
@@ -206392,6 +206392,7 @@
    "ciResults": [],
    "costUsd": 0.0,
    "decisions": [],
+   "deferred": [],
    "finishedAt": null,
    "floor": {
     "branch": "dev/steward-oneshot-2756",
@@ -206428,7 +206429,33 @@
     "routine": null
    },
    "phase": "verify",
-   "phases": {},
+   "phases": {
+    "verify": {
+     "deferred": [],
+     "expired": [],
+     "results": [
+      {
+       "debtId": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac",
+       "receipt": "steward-20261222T152131Z-a15262466dfd9a00",
+       "result": "awaiting-verifier",
+       "verdict": "pending"
+      },
+      {
+       "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+       "receipt": "steward-20261222T152927Z-9f444eac1f1a421c",
+       "result": "awaiting-verifier",
+       "verdict": "pending"
+      },
+      {
+       "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
+       "receipt": "steward-20261222T153719Z-f0a04eb320c220ea",
+       "result": "awaiting-verifier",
+       "verdict": "pending"
+      }
+     ],
+     "status": "awaiting-verifier"
+    }
+   },
    "proofArtifacts": [],
    "pullRequests": [],
    "receipts": [],
@@ -206493,7 +206520,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-22T15:45:11.413064Z",
+ "updatedAt": "2026-12-22T15:45:17.723247Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
@@ -206640,7 +206667,6 @@
     }
    ],
    "kind": "issue_suite_review",
-   "lastDeferral": "BLOCKED: verification deferred: attribution deferred: sensor input coverage is incomplete with and without the patch (pr-maintenance); restore the sensor input and verify again",
    "notes": [],
    "promptPath": ".gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-eedb44c3b6da.prompt.md",
    "pullRequest": null,
@@ -207681,7 +207707,6 @@
     }
    ],
    "kind": "trust_calibration_drift",
-   "lastDeferral": "BLOCKED: verification deferred: sensor coverage is unknown; refusing routing: pr-maintenance",
    "notes": [],
    "promptPath": ".gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-be5b23ce3a6b.prompt.md",
    "pullRequest": null,
@@ -207877,7 +207902,6 @@
     }
    ],
    "kind": "trust_calibration_drift",
-   "lastDeferral": "BLOCKED: verification deferred: sensor coverage is unknown; refusing routing: pr-maintenance",
    "notes": [],
    "promptPath": ".gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-1e272e3600be.prompt.md",
    "pullRequest": null,
