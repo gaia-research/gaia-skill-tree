@@ -1294,6 +1294,7 @@ class FullRunner:
         from gaia_cli.steward.models import DispatchPacket
         from gaia_cli.steward.prompt import render_verifier_prompt
         from gaia_cli.steward.routing import (
+            CoverageDeferred,
             _dispatch_receipt_for,
             render_verification,
         )
@@ -1474,6 +1475,10 @@ class FullRunner:
                     dispatch_id=item.get("dispatchId") or item.get("build", {}).get("dispatchId"),
                     runner_baseline=runner_baseline(item),
                 )
+            except CoverageDeferred as exc:
+                # Nothing was judged, so the item keeps its state and the ruling; the rest still run.
+                verifications.append({"debtId": debt_id, "status": "deferred", "reason": str(exc)})
+                continue
             except Exception as exc:
                 raise FullRunError(f"verification failed for {debt_id}: {exc}") from exc
 
@@ -1533,8 +1538,6 @@ class FullRunner:
 
             for v in verifications:
                 debt_id = v["debtId"]
-                slug = v["slug"]
-                verdict = v["verdict"]
                 work = doc["work"][debt_id]
 
                 if ruling_consumed(work):
@@ -1548,6 +1551,15 @@ class FullRunner:
                         f"work item {debt_id} concurrently modified: runId is {work.get('runId')!r}"
                     )
 
+                if v["status"] == "deferred":
+                    work["lastDeferral"] = v["reason"]
+                    FullRunner._note(work, now, f"reverification under ruling {ruling} deferred: {v['reason']}")
+                    action_results.append({"debtId": debt_id, "result": "deferred", "reasons": [v["reason"]]})
+                    continue
+                work.pop("lastDeferral", None)
+
+                slug = v["slug"]
+                verdict = v["verdict"]
                 reverify_seq = len(work.get("priorVerifications") or ()) + 1
                 prior_verifications = list(work.get("priorVerifications") or [])
                 if "verification" in work and work["verification"]:
@@ -3459,6 +3471,9 @@ class FullRunner:
                 if since is None or (parseTime(now) - parseTime(since)).total_seconds() <= STUCKBUILDINGSECONDS:
                     continue
                 reason = f"building for more than {STUCKBUILDINGSECONDS // 3600}h without a verified outcome"
+                deferral = item.pop("lastDeferral", None)
+                if deferral:
+                    reason = f"{reason}; last deferral: {deferral}"
                 entry = lane.by_id(debtId)
                 if entry is not None and entry.state == "dispatched":
                     lane = record_verdict(lane, debtId, "escalate", now=now, note=reason)
@@ -3502,8 +3517,15 @@ class FullRunner:
                 continue
             results.append(self._verifyOne(runId, item, deferred, policy))
 
-        def store(_doc: dict[str, Any], record: dict[str, Any]) -> None:
+        def store(doc: dict[str, Any], record: dict[str, Any]) -> None:
             record["deferred"] = deferred
+            reasons = {entry["debtId"]: entry["reason"] for entry in deferred}
+            for result in results:
+                work = doc["work"][result["debtId"]]
+                if result["debtId"] in reasons:
+                    work["lastDeferral"] = reasons[result["debtId"]]
+                else:
+                    work.pop("lastDeferral", None)
 
         summary = {"results": results, "deferred": deferred, "expired": expired}
         run = self._loadRun(runId)
@@ -3876,7 +3898,7 @@ class FullRunner:
                 status = "awaiting-action"
                 action = (f"verification was deferred for {len(deferred)} item(s) "
                           f"({'; '.join(d['reason'] for d in deferred)[:200]}); restore the missing "
-                          "artifacts and run `gaia steward full run --verify`. Nothing is finished.")
+                          "inputs or coverage and run `gaia steward full run --verify`. Nothing is finished.")
             else:
                 status = "completed"
                 action = "nothing further for this run"
@@ -4001,7 +4023,9 @@ class FullRunner:
             if i["state"] == "blocked" and not str(i.get("blockedReason", "")).startswith("landing target")
         ]
         failed += [
-            {"subject": d["debtId"], "detail": f"verification deferred: {d['reason']}"}
+            {"subject": d["debtId"],
+             "detail": d["reason"] if d["reason"].removeprefix("BLOCKED: ").startswith("verification deferred")
+             else f"verification deferred: {d['reason']}"}
             for d in run.get("deferred") or []
         ]
         _, lanePolicy = self._effectiveDispatchCaps(policy, run)

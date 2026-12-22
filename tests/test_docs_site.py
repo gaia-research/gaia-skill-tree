@@ -61,7 +61,7 @@ def test_badge_registry_generated_at_mirrors_source(tmp_path, monkeypatch):
     assert regenerated["generatedAt"] == "2026-06-20"
 
 
-def test_build_docs_check_message_uses_copyable_python_command(monkeypatch, capsys):
+def test_build_docs_check_message_uses_copyable_python_command(monkeypatch, capsys, tmp_path):
     # This test inspects stdout only — it has no reason to regenerate real
     # artifacts. Left unstubbed, `main(["--check"])` runs the whole pipeline
     # against the live tree and rewrites tracked Class S files (docs/graph/
@@ -73,6 +73,10 @@ def test_build_docs_check_message_uses_copyable_python_command(monkeypatch, caps
             monkeypatch.setattr(build_docs, name, lambda check=False: False)
     monkeypatch.setattr(build_docs, "build_readme", lambda check: True)
     monkeypatch.setattr(build_docs, "build_docs_index", lambda check: False)
+    # --check stops early without the gitignored named index.
+    (tmp_path / "registry").mkdir()
+    (tmp_path / "registry" / "named-skills.json").write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(build_docs, "ROOT", tmp_path)
 
     assert build_docs.main(["--check"]) == 1
 
