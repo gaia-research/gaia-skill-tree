@@ -6,6 +6,7 @@ import os
 import subprocess
 from pathlib import Path
 
+import pytest
 import yaml
 
 REPO = Path(__file__).resolve().parents[2]
@@ -71,3 +72,29 @@ def test_workflow_stays_founder_paused():
     assert "workflow_dispatch" in workflow[True]
     assert workflow["jobs"]["drive"]["if"] == "${{ false }}"
     assert workflow["jobs"]["drive"]["env"]["STEWARD_AGENT"] == "${{ inputs.agent || vars.STEWARD_AGENT || '' }}"
+
+
+@pytest.mark.parametrize(("workflow", "job", "artifact", "paths"), [
+    ("steward.yml", "class-a", "steward-receipts", [
+        "steward-scan.json", "steward-run.json", "steward-repair.patch",
+        ".gaia/steward/receipts/steward-*.json",
+    ]),
+    ("steward.yml", "full-observe", "steward-test-history", [
+        ".gaia/steward/inputs/test-history.json",
+    ]),
+    ("steward.yml", "full-observe", "steward-full", [
+        "steward-full.json", ".gaia/steward/receipts/steward-*.json",
+        ".gaia/steward/full/ledger.json",
+    ]),
+    ("steward-full.yml", "drive", "steward-full-drive", [
+        "drive-report.json", ".gaia/steward/receipts/steward-*.json",
+    ]),
+])
+def test_hidden_artifacts_are_limited_to_intended_output(workflow, job, artifact, paths):
+    doc = yaml.safe_load((WORKFLOW.parent / workflow).read_text(encoding="utf-8"))
+    steps = doc["jobs"][job]["steps"]
+    step, = [step for step in steps if step.get("with", {}).get("name") == artifact]
+    assert step["uses"] == "actions/upload-artifact@v4"
+    assert step["with"]["include-hidden-files"] is True
+    assert step["with"]["if-no-files-found"] == "warn"
+    assert step["with"]["path"].splitlines() == paths

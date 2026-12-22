@@ -307,9 +307,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: steward-full-drive
-          if-no-files-found: ignore
+          include-hidden-files: true
+          if-no-files-found: warn
           retention-days: 30
+          # The shared ledger is not local. Export receipts, not agent work files.
           path: |
             drive-report.json
-            .gaia/steward/receipts/
-            .gaia/steward/full/
+            .gaia/steward/receipts/steward-*.json
