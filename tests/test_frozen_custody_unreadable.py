@@ -12,7 +12,7 @@ import pytest
 from gaia_cli.commands.dev.calibrate import calibrate_trust_magnitude_command
 from gaia_cli.commands.dev.freeze import freeze_command
 from gaia_cli.commands.dev.helpers import DevPreflightError, namedFrozenIds
-from gaia_cli.frozen import FrozenCustodyError, registryFrozenIds
+from gaia_cli.frozen import FrozenCustodyError, manifestCustodyEdges, registryFrozenIds
 from tests.authindex import writeBootstrapIndex
 
 pytestmark = [pytest.mark.integration]
@@ -76,6 +76,13 @@ BROKENMANIFESTS = {
     "not-an-object": b"[]",
     "members-not-a-list": MANIFEST.replace('["owner/member"]', '"owner/member"').encode(),
     "member-not-an-id": MANIFEST.replace('["owner/member"]', '[{"id": "owner/member"}]').encode(),
+    "suites-empty-object": b'{"id": "owner/suite", "suites": {}}',
+    "suites-null": b'{"id": "owner/suite", "suites": null}',
+    "no-id": MANIFEST.replace('"id": "owner/suite", ', "", 1).encode(),
+    "id-not-a-string": MANIFEST.replace('"id": "owner/suite"', '"id": ["owner/suite"]').encode(),
+    "id-empty": MANIFEST.replace('"id": "owner/suite"', '"id": ""').encode(),
+    "capstone-not-a-string": MANIFEST.replace('"suites"', '"capstone": 1, "suites"', 1).encode(),
+    "capstone-null": MANIFEST.replace('"suites"', '"capstone": null, "suites"', 1).encode(),
     "suites-not-a-list": b'{"id": "owner/suite", "suites": {"members": ["owner/member"]}}',
 }
 
@@ -120,3 +127,7 @@ def test_a_refusal_raised_inside_a_with_block_is_still_the_refusal() -> None:
         raise DevPreflightError("refused", "do this")
     assert (caught.value.message, caught.value.fix) == ("refused", "do this")
     assert len({caught.value}) == 1  # still hashable
+
+
+def test_every_committed_manifest_can_be_read() -> None:
+    assert manifestCustodyEdges(Path(__file__).resolve().parents[1])

@@ -115,7 +115,7 @@ def manifestCustodyEdges(registryPath) -> dict[str, set[str]]:
     holds its members. These edges let frozen custody reach a member that only a
     manifest names (no ``suiteComponents`` or ``suiteRef`` on a named record yet).
     Edges only ever add frozen ids, so a manifest that cannot be read, or whose
-    membership is malformed, raises :class:`FrozenCustodyError`: dropping its edges
+    ``id``, ``capstone`` or membership is malformed, raises :class:`FrozenCustodyError`: dropping its edges
     would report a frozen member as unfrozen.
     """
     import json
@@ -141,9 +141,12 @@ def manifestCustodyEdges(registryPath) -> dict[str, set[str]]:
             if not isinstance(data, dict):
                 raise ValueError("manifest is not a JSON object")
             owners = {manifest.relative_to(suitesDir).with_suffix("").as_posix()}
-            owners |= {value for value in (data.get("id"), data.get("capstone")) if isinstance(value, str)}
+            declared = [data.get("id"), *([data["capstone"]] if "capstone" in data else [])]
+            if not all(isinstance(value, str) and value for value in declared):
+                raise ValueError("id or capstone is not a skill id")
+            owners |= set(declared)
             listed = ids(data.get("standalones")) | ids(data.get("components"))
-            groups = data.get("suites") or []
+            groups = data.get("suites", [])
             if not isinstance(groups, list) or not all(isinstance(group, dict) for group in groups):
                 raise ValueError("suites is not a list of objects")
             for group in groups:
