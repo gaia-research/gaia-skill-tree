@@ -74,7 +74,7 @@ To undo a section, run its commands in the order given. Each was tried on this b
 
 ## 5. Safer release proposals (please read the credential note)
 
-**Commits:** `bc8a56c80`, then `1c997a62e` (correction)
+**Commits:** `bc8a56c80`, then `1c997a62e` (correction) and `4375427e5` (one sentence in `CLAUDE.md`)
 **Your decision:** FD-25 (#2496, louder warning only; #2497; #2501)
 
 - **Louder warning:** If the release credential is missing you get a warning. If it is set but rejected
@@ -84,7 +84,7 @@ To undo a section, run its commands in the order given. Each was tried on this b
   today's history the next proposal would be a minor version, 10.1.0.
 - **Only the right files:** The proposal includes a fixed list of generated files instead of everything
   that happened to change. The trending page and its data stay on the list, because only releases
-  refresh them. So do share cards for skills that have none yet.
+  refresh them. So do share cards for skills that have none yet. `CLAUDE.md` now states this exception.
 - **Left out on purpose:**
   - badges, which change only in a badge pull request you review
   - share cards that already exist, because they draw slightly differently on each machine
@@ -110,7 +110,7 @@ that second look.**
 - The reviewed list changes by one entry: the new fingerprint of this file.
 
 **What to look at:** the "Validate Token for Branch and PR Creation" step.
-**To undo it:** `git revert 1c997a62e`, `git revert bc8a56c80`.
+**To undo it:** `git revert 4375427e5`, `git revert 1c997a62e`, `git revert bc8a56c80`.
 
 ## 6. Send the 52 credential findings to independent review
 
