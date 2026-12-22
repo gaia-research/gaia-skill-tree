@@ -2,7 +2,7 @@
 
 These changes touch files that only you may approve: policy, decision records, workflows, project
 rules and the reviewed credential list. You approved sections 1 to 6 and 9 on 2026-12-14. Sections 7,
-8 and 10 to 14 were not on a card then. Nothing here publishes a release, closes an issue,
+8 and 10 to 15 were not on a card then. Nothing here publishes a release, closes an issue,
 changes a permission or settles a credential finding.
 
 To undo a section, run its commands in the order given. Each was tried on this branch.
@@ -217,3 +217,16 @@ records.
   script cut the record in two, and could make it rewrite a frozen suite. It now recognises only a whole
   `---` line. No record has that shape today, and the rebuilt index is the same.
 - **To undo it:** `git revert d7c8de2ed`.
+
+## 15. Read every skill in the newer kind of upstream issue
+
+**Commit:** `4406d0c74`
+**Your decision:** none on 2026-12-14. It needs you because it changes how the Steward judges whether an
+issue is resolved.
+
+- **What it does:** A newer kind of upstream issue lists several skills at once. The Steward looked only at
+  the version in the title, so it could call such an issue resolved while new skills in it were still
+  waiting. It now checks every skill listed. If it cannot read the whole list, it calls nothing resolved.
+- **What changes today:** no result. One open issue has this form (#2693); it was not resolved before and is
+  not now. Closures are switched off, so nothing was closed wrongly.
+- **To undo it:** `git revert 4406d0c74`.
