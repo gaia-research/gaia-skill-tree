@@ -34,9 +34,11 @@ only that the machine did not object.
 On an ephemeral cloud host the builder's files are gone. With custody on
 (`GAIA_STEWARD_EVIDENCE=git`) run `gaia steward evidence verify DEBT_ID` instead: it
 retrieves the ORIGINAL receipts, diff and proof from `steward/evidence`, authenticates
-them, runs the same mechanical verifier and publishes the verdict. If it prints
-`BLOCKED: provenance unavailable`, stop and report that. Never dispatch again to make
-a verification possible.
+them, runs the same mechanical verifier and publishes the verdict. If it exits `4` with
+`BLOCKED: provenance unavailable` or `BLOCKED: verification deferred`, stop and report it:
+either is final for that item in this run and is never a reason to dispatch again. A
+deferred item is verified again once sensor input coverage is back. Never dispatch again
+to make a verification possible.
 
 ## Output
 

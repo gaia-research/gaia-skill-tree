@@ -40,7 +40,10 @@ class StewardCommand(Command):
                 help=(
                     "Durable evidence custody on the shared steward/evidence ref (default: "
                     "GAIA_STEWARD_EVIDENCE, else off). With 'git' a failure to persist or read "
-                    "back is BLOCKED: provenance unavailable (exit 4); there is no local fallback."
+                    "back is BLOCKED: provenance unavailable (exit 4); there is no local fallback. "
+                    "Missing sensor input coverage is BLOCKED: verification deferred (exit 4). Either is "
+                    "final for that item in this run and never a reason to dispatch again; verify a "
+                    "deferred item again once coverage is back."
                 ),
             )
             target.add_argument("--evidence-remote", default="origin", help="Git remote that holds steward/evidence")
@@ -184,7 +187,10 @@ class StewardCommand(Command):
                 "--evidence", choices=("git", "off"), default=None,
                 help=(
                     "Durable evidence custody on the shared steward/evidence ref (default: GAIA_STEWARD_EVIDENCE, "
-                    "else off). With 'git' every Class B boundary fails closed: BLOCKED: provenance unavailable."
+                    "else off). With 'git' every Class B boundary fails closed (exit 4): BLOCKED: provenance "
+                    "unavailable, or BLOCKED: verification deferred when sensor input coverage is missing. "
+                    "Either is final for that item in this run and never a reason to dispatch again; verify "
+                    "a deferred item again once coverage is back."
                 ),
             )
             target.add_argument("--evidence-remote", default="origin", help="Git remote that holds steward/evidence")
@@ -301,8 +307,10 @@ class StewardCommand(Command):
                 "dispatch receipts, the candidate diff, the proof transcript and the "
                 "verification receipt on the shared steward/evidence git ref, read every write "
                 "back from the remote, and let a different clean checkout retrieve and "
-                "authenticate them. Every failure is 'BLOCKED: provenance unavailable' (exit 4). "
-                "Nothing is re-dispatched, re-rendered or fabricated."
+                "authenticate them. Every failure is 'BLOCKED: provenance unavailable' (exit 4), except "
+                "missing sensor input coverage, which is 'BLOCKED: verification deferred' (exit 4). Either is "
+                "final for that item in this run and never a reason to dispatch again; verify a deferred item "
+                "again once coverage is back. Nothing is re-dispatched, re-rendered or fabricated."
             ),
         )
         actions = evidence.add_subparsers(

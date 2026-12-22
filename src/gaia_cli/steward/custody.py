@@ -28,7 +28,11 @@ Design (and why)
   and re-verifies every object it just wrote. Only then does it report success.
 * **Fail closed.** Every failure is a `CustodyError` carrying the actionable
   reason; callers surface `BLOCKED: provenance unavailable`. There is no local
-  fallback and no "best effort" success.
+  fallback and no "best effort" success. The one other prefix is
+  `BLOCKED: verification deferred` (`CustodyDeferred`): the evidence is intact
+  but sensor input coverage is missing. With either prefix, exit 4 is final for
+  that item in this run and is never a reason to dispatch again; a deferred item
+  is verified again once coverage is back.
 
 Bundle kinds form a chain: `dispatch` -> `build` -> `verdict`. A build bundle
 names its parent dispatch bundle, so the verifier is always handed the exact
