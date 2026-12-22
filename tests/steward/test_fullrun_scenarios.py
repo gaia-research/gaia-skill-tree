@@ -1666,6 +1666,8 @@ def test_scenario_d4_input_coverage_gap_defers_verification_without_costing_an_a
 
     doc = ledgerOf(store)
     assert deferred.actions == [] and "attribution deferred" in deferred.nextAction
+    assert "provenance" not in deferred.nextAction, "a coverage gap is not lost provenance"
+    assert "attribution deferred" in doc["work"][debtId]["lastDeferral"]
     assert doc["work"][debtId]["state"] == "building"
     assert doc["work"][debtId]["attempt"] == attempt
     assert load_lane(doc["lane"], StewardPolicy.load(repo).lane).by_id(debtId).state == "dispatched"
@@ -1675,6 +1677,31 @@ def test_scenario_d4_input_coverage_gap_defers_verification_without_costing_an_a
 
     assert actionTypes(retried) == ["agent.verify"]
     assert ledgerOf(store)["work"][debtId]["attempt"] == attempt
+    assert "lastDeferral" not in ledgerOf(store)["work"][debtId], "a verified item is no longer deferred"
+
+
+@pytest.mark.parametrize("evidence", ["off", "git"])
+def test_scenario_d4_expiry_names_the_cause_of_the_last_deferral(tmp_path: Path, evidence: str) -> None:
+    repo, _bare, sensor, store, _runner = hygieneRunner(tmp_path)
+    if evidence == "git":
+        store = GitRefLedgerStore(repo)
+    probe = PartialProbe()
+    runner = makeRunner(repo, store, [sensor, probe], evidence=evidence)
+    view = runner.start("full")
+    debtId = view.actions[0]["params"]["debtId"]
+    diff, proof = writeBuildArtifacts(repo, "d4")
+    runner.record(view.runId, view.actions[0]["stepId"], {**BUILD, "diffPath": str(diff), "proofPath": str(proof)})
+    probe.partial = True
+    runner.resume(view.runId)
+    editLedger(store, lambda doc: doc["work"][debtId].update(dispatchedAt="2020-01-01T00:00:00Z"))
+
+    makeRunner(repo, store, [sensor, probe], evidence=evidence).start("verify")
+
+    work = ledgerOf(store)["work"][debtId]
+    assert work["state"] == "escalated"
+    reason = work["history"][-1]["reason"]
+    assert "without a verified outcome" in reason and "coverage-probe" in reason
+    assert "lastDeferral" not in work
 
 
 # --- a builder that stops at a stop condition reports `blocked`, not "no change" ---------------

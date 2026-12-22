@@ -67,6 +67,7 @@ BUNDLES_DIRECTORY = "bundles"
 ENVIRONMENT_VARIABLE = "GAIA_STEWARD_EVIDENCE"
 REF_VARIABLE = "GAIA_STEWARD_EVIDENCE_REF"  # rehearsals and tests only; production uses EVIDENCE_REF
 BLOCKED_PREFIX = "BLOCKED: provenance unavailable"
+DEFERRED_PREFIX = "BLOCKED: verification deferred"
 
 # Safety bounds. A diff or proof beyond these is refused, never truncated.
 MAX_OBJECT_BYTES = 8 * 1024 * 1024
@@ -90,6 +91,13 @@ class CustodyUnavailable(CustodyError):
 
 class CustodyRefused(CustodyError):
     """The evidence is missing, altered, stale or malformed."""
+
+
+class CustodyDeferred(CustodyRefused):
+    """The evidence is intact but sensor input coverage is incomplete: refused for now, not lost."""
+
+    def blocked(self) -> str:
+        return f"{DEFERRED_PREFIX}: {self}"
 
 
 # ---------------------------------------------------------------------------

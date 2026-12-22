@@ -18,6 +18,7 @@ from gaia_cli.steward.models import AuthorityClass, DispatchPacket, Observation,
 from gaia_cli.steward.policy import POLICY_RELATIVE_PATH
 from gaia_cli.steward.prompt import render_verifier_prompt
 from gaia_cli.steward.routing import (
+    CoverageDeferred,
     RoutingError,
     compute_patch_attribution,
     render_dispatch,
@@ -1552,7 +1553,7 @@ def test_input_coverage_gap_defers_and_stays_retryable(tmp_path: Path, kind: str
     state["when"] = arm(root)
     before = _stateBytes(root)
 
-    with pytest.raises(RoutingError, match="attribution deferred") as refused:
+    with pytest.raises(CoverageDeferred, match="attribution deferred") as refused:
         render_verification(root, debt_id, diff_path=diff_path, proof_path=proof_path, controller=controller)
 
     assert "coverage-probe" in str(refused.value)

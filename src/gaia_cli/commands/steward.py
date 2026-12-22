@@ -950,7 +950,12 @@ class StewardCommand(Command):
                     debt_id = item.get("debtId")
                     step_id = item.get("stepId")
                     print(f"    - {debt_id} (awaiting-verifier, step {step_id})")
-        non_reopened = [item for item in results if item.get("result") != "awaiting-verifier"]
+        deferred = [item for item in results if item.get("result") == "deferred"]
+        if deferred:
+            print(f"  Deferred {len(deferred)} item(s); nothing was judged:")
+            for item in deferred:
+                print(f"    - {item.get('debtId')} ({'; '.join(item.get('reasons', []))})")
+        non_reopened = [item for item in results if item.get("result") not in {"awaiting-verifier", "deferred"}]
         if non_reopened:
             print(f"  Refused/escalated {len(non_reopened)} item(s):")
             for item in non_reopened:

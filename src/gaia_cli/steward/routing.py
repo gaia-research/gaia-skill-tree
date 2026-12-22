@@ -83,6 +83,10 @@ class RoutingError(RuntimeError):
     """A routing precondition was not proven; no report is rendered."""
 
 
+class CoverageDeferred(RoutingError):
+    """Sensor input coverage is incomplete, so nothing was judged; verify again once it is restored."""
+
+
 class LaneEmpty(RoutingError):
     """The lane has nothing it may hand out. This is a healthy outcome.
 
@@ -149,7 +153,7 @@ class RoutingResult:
 
 def _assert_known_fresh_scan(scan: ScanResult) -> None:
     if scan.receipt.coverage_unknown:
-        raise RoutingError(
+        raise CoverageDeferred(
             "sensor coverage is unknown; refusing routing: "
             + ", ".join(scan.receipt.coverage_unknown)
         )
@@ -1586,7 +1590,7 @@ def render_verification(
             and unattributed.authority_still_valid
             and not unattributed.guards_weakened
         ):
-            raise RoutingError(inputGaps[0])
+            raise CoverageDeferred(inputGaps[0])
         attribution_failed = patch_introduced_debt is None
         verdict = evaluate(
             **common, patch_introduced_debt=patch_introduced_debt, attribution_failed=attribution_failed

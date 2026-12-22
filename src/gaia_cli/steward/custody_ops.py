@@ -24,6 +24,7 @@ from gaia_cli.steward.custody import (
     BLOCKED_PREFIX,
     Custody,
     CustodyError,
+    CustodyDeferred,
     CustodyRefused,
     Loaded,
     PublishResult,
@@ -172,6 +173,7 @@ def verifyFromCustody(
     """
 
     from gaia_cli.steward.routing import (
+        CoverageDeferred,
         RoutingError,
         _dispatch_receipt_for,
         render_verification,
@@ -203,6 +205,8 @@ def verifyFromCustody(
             root, debtId, diff_path=restored.diffPath, proof_path=restored.proofPath,
             controller=controller, dispatch_id=str(dispatchIdentity["dispatchId"]),
         )
+    except CoverageDeferred as exc:
+        raise CustodyDeferred(str(exc)) from exc
     except RoutingError as exc:
         raise CustodyRefused(f"verification against restored evidence was refused: {exc}") from exc
     if prompt:
