@@ -1,0 +1,41 @@
+{
+ "schemaVersion": "steward-proof-transcript-v1",
+ "entries": [
+  {
+   "contractIndex": 1,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "`gh issue view` is refused in this cloud session (GraphQL); the census .gaia/steward/inputs/github-issues.json (fetchedAt 2026-12-22T13:36:35Z), which holds the same fields, was read instead."
+  },
+  {
+   "contractIndex": 1,
+   "command": "python - <<'PY'\nimport hashlib, json\nfrom scripts.upstream_watcher.envelope import canonical_hash\nfrom gaia_cli.steward.issuehygiene.identity import parsePayload\nd=json.load(open('/home/user/gaia-skill-tree/.gaia/steward/inputs/github-issues.json'))\ni=next(x for x in d['issues'] if x['number']==2693)\nh=hashlib.sha256(i['body'].encode()).hexdigest(); assert h==i['bodySha256']\np,_=parsePayload(i['body']); f=p['findings']; assert len(f)==1\nassert canonical_hash(p)==p['payloadSha256'] and canonical_hash(f[0])==f[0]['payloadSha256']\nassert d['closedUmbrellas']['complete'] and 'auto-office' not in json.dumps(d['closedUmbrellas'])\nprint(d['fetchedAt'], i['number'], i['title'], i['state'], i['labels'], i['updatedAt'], i['comments'], h)\nprint(p['payloadSha256'], f[0]['payloadSha256'], f[0]['skillId'], f[0]['findingType'], f[0]['newVersion'], f[0]['candidates'], f[0]['componentAdds'], f[0]['componentRemoves'])\nPY",
+   "exitCode": 0,
+   "output": "2026-12-22T13:36:35Z 2693 [upstream] hikari9/auto-office \u2192 v3.28.12 open ['needs-triage', 'upstream:release'] 2026-12-15T01:10:09Z 0 2a3dbf4e03be8f8741d506f2bbffcebef84f5322ecd9ae382285d7e29d636ea1\n90109da41540d220b93088167ce10d84d40a5d4ceab4ac0cf327cf1c9f9fe174 fa0f46f23ed10a96a2c98e8e9d3a65df5a1f117c26a5e13d6ab0a16bb1b4b7a8 hikari9/auto-office bootstrap v3.28.12 [] [] []\n"
+  },
+  {
+   "contractIndex": 1,
+   "command": "ls registry/named/hikari9/ registry/suites/hikari9/ && sha256sum registry/named/hikari9/*.md registry/suites/hikari9/auto-office.json && grep -nE '^(id|status|level|genericSkillRef|trustMagnitude|overallTrustGrade):|github: |^suiteComponents|^- hikari9/' registry/named/hikari9/auto-office.md && ! grep -nE '^upstream:|upstream_synced|^installable:' registry/named/hikari9/auto-office.md",
+   "exitCode": 0,
+   "output": "registry/named/hikari9/:\nauto-office.md\noffice-submit.md\n\nregistry/suites/hikari9/:\nauto-office.json\n5cfa2e0481aa319345709d480be2feaab1cde549baa1cb91cd758fba47764332  registry/named/hikari9/auto-office.md\n8ddb562b79220533c32f95d5cbd668a144b21431dd76555bcf664203dc08cc58  registry/named/hikari9/office-submit.md\n7a2520b88bbcc35795229e958413af084fdb2c1d4f8a6feb3d7cb25938e2efe8  registry/suites/hikari9/auto-office.json\n2:id: hikari9/auto-office\n6:genericSkillRef: autonomous-engineering-platform\n7:status: named\n8:level: 3\u2605\n21:  github: https://github.com/Hikari9/auto-office/blob/da6aa9a93dbab98c03d2fbb3593f994acf85d7a7/SKILL.md\n90:suiteComponents:\n91:- hikari9/office-submit\n92:trustMagnitude: 88.97\n93:overallTrustGrade: B\n"
+  },
+  {
+   "contractIndex": 2,
+   "command": "git diff --name-only origin/dev/steward-oneshot-2756...HEAD && test -z \"$(git diff --name-only origin/dev/steward-oneshot-2756...HEAD | grep -vE '^(docs/agents/issue-hygiene|tests/steward)/')\" && git status --short",
+   "exitCode": 0,
+   "output": "docs/agents/issue-hygiene/hikari9-auto-office-2693.md\n"
+  },
+  {
+   "contractIndex": 3,
+   "command": "python -m pytest tests/steward/issuehygiene -n 2 -q -p no:cacheprovider",
+   "exitCode": 0,
+   "output": "bringing up nodes...\nbringing up nodes...\n\n........................................................................ [  6%]\n........................................................................ [ 13%]\n........................................................................ [ 20%]\n........................................................................ [ 27%]\n........................................................................ [ 34%]\n........................................................................ [ 40%]\n........................................................................ [ 47%]\n........................................................................ [ 54%]\n........................................................................ [ 61%]\n........................................................................ [ 68%]\n........................................................................ [ 74%]\n........................................................................ [ 81%]\n........................................................................ [ 88%]\n........................................................................ [ 95%]\n.................................................                        [100%]\n1057 passed in 178.86s (0:02:58)\n"
+  },
+  {
+   "contractIndex": 3,
+   "command": "python scripts/check_steward_coverage.py --check",
+   "exitCode": 0,
+   "output": "Steward coverage check: ok\n"
+  }
+ ]
+}

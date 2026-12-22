@@ -1,0 +1,37 @@
+{
+  "bundleId": "fbd3624eafbf7c53c62b2708477e229123d7a4357ea6c117409c03495d462254",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "84492c970c7f68c892406b3da5382341e177076886ab4ab5fad978786d48e439",
+        "size": 7374
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "f967192d8da984292aac413404e2e9ae52a27532a2f74794824dd9cab634bda7",
+        "size": 4932
+      }
+    },
+    "debtId": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac",
+    "dispatchId": "dispatch-3ee9ed6b9866ce537b12",
+    "dispatchReceiptId": "steward-20261222T140504Z-e0d9f23b0767edbe",
+    "kind": "build",
+    "noChange": false,
+    "parent": "839ec47d482098768fb5588b40a97006d8de0c5dfb32849d76eb9ddaff0e6682",
+    "scanReceiptId": "steward-20261222T140504Z-be22f03a1298f6d3",
+    "sourceCommit": "4728266eda63f28a06febda39b3f4d28c2c027f6",
+    "summary": "Reviewed the one auto-office umbrella row (#2693) and wrote a disposition proposal: needs founder or verifier approval, nothing proven preserved, nothing closed.",
+    "writer": {
+      "agentId": "abbb4dc7f28f92ef9",
+      "effort": "medium",
+      "model": "sonnet",
+      "role": "builder",
+      "runId": "run-20261222T140348Z-ff20a4a3"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-22T14:33:39Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}

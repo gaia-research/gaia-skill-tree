@@ -1,0 +1,118 @@
+diff --git a/docs/agents/issue-hygiene/hikari9-auto-office-2693.md b/docs/agents/issue-hygiene/hikari9-auto-office-2693.md
+new file mode 100644
+index 000000000..7fa6e6cb2
+--- /dev/null
++++ b/docs/agents/issue-hygiene/hikari9-auto-office-2693.md
+@@ -0,0 +1,112 @@
++# Issue-suite review proposal: `hikari9/auto-office` (umbrella #2693)
++
++| | |
++|---|---|
++| **Routine / rule** | `issue-hygiene` / `issue-suite-review` (Class B, proposal only) |
++| **Debt** | `debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac` |
++| **Dispatch** | `dispatch-3ee9ed6b9866ce537b12`, receipt `steward-20261222T140504Z-e0d9f23b0767edbe` |
++| **Batch** | one suite: `hikari9/auto-office`, one umbrella: #2693 (`manifestDigest` `c1d0c196706f15a8a7a249aea2fb975bc209515fe3c1bc0760579014b091074f`, `truncated: false`) |
++| **Census** | `.gaia/steward/inputs/github-issues.json`, `fetchedAt` 2026-12-22T13:36:35Z, `completeness` issues, pulls, open and closed all true |
++| **Registry state read** | `origin/dev/steward-oneshot-2756` at `4728266ed` |
++
++This file is a proposal. It closes nothing, comments on nothing, applies no label, accepts no
++candidate and edits no registry record. A person decides what happens next.
++
++## The umbrella row
++
++| Field | Value |
++|---|---|
++| Issue | #2693 `[upstream] hikari9/auto-office → v3.28.12` |
++| State / labels | open / `needs-triage`, `upstream:release` (no `upstream:approved`, no `upstream:rejected`) |
++| Census snapshot | `updatedAt` 2026-12-15T01:10:09Z, `comments` 0, `bodySha256` `2a3dbf4e03be8f8741d506f2bbffcebef84f5322ecd9ae382285d7e29d636ea1` (recomputed from the census body, matches) |
++| Payload | repository envelope (`gaia-upstream-repository`, `envelopeVersion` 2, `payloadVersion` 3), envelope digest `90109da41540d220b93088167ce10d84d40a5d4ceab4ac0cf327cf1c9f9fe174` |
++| Findings | one: `hikari9/auto-office`, `findingType: bootstrap`, `previousVersion: null`, `newVersion: v3.28.12`, `releasedAt` 2026-11-17T12:26:44Z, finding digest `fa0f46f23ed10a96a2c98e8e9d3a65df5a1f117c26a5e13d6ab0a16bb1b4b7a8` |
++| `componentAdds` / `componentRemoves` / `candidates` / `linkLiveness` / `nameDrift` | all empty |
++| Child intakes | none listed in the body; the census has no open child whose body names this suite |
++| Sensor `notProven` | `registry-version-differs` |
++
++Both digests were recomputed with `scripts/upstream_watcher/envelope.py::canonical_hash` and match.
++
++## Registry checks and exact results
++
++| File | sha256 |
++|---|---|
++| `registry/named/hikari9/auto-office.md` | `5cfa2e0481aa319345709d480be2feaab1cde549baa1cb91cd758fba47764332` |
++| `registry/named/hikari9/office-submit.md` | `8ddb562b79220533c32f95d5cbd668a144b21431dd76555bcf664203dc08cc58` |
++| `registry/suites/hikari9/auto-office.json` | `7a2520b88bbcc35795229e958413af084fdb2c1d4f8a6feb3d7cb25938e2efe8` |
++
++- **Identity:** exact id `hikari9/auto-office` is present (`status: named`, `level: 3★`,
++  `trustMagnitude: 88.97`, grade `B`, `genericSkillRef: autonomous-engineering-platform`,
++  `installable` unset). Not an alias: same handle, same slug. It is the suite capstone;
++  `suiteComponents` lists `hikari9/office-submit`, which the finding does not mention.
++- **Version:** the record has **no `upstream:` block** and no `upstream_synced` timeline event, so
++  there is no registry version to compare with `v3.28.12`. The census has no merged sync pull
++  request for this suite and version. `registry-version-differs` reproduces.
++- **Evidence URL:** `links.github` is
++  `https://github.com/Hikari9/auto-office/blob/da6aa9a93dbab98c03d2fbb3593f994acf85d7a7/SKILL.md`.
++  The finding's `sourceUrl` is the release page
++  `https://github.com/Hikari9/auto-office/releases/tag/v3.28.12`. The repository matches
++  (case-insensitive). The finding has no candidate URL, so there is no URL equality to show.
++- **Prior umbrellas:** none. `closedUmbrellas` (`complete: true`) does not mention `auto-office`,
++  and #2693 is the only open umbrella for the suite in the census.
++
++## Disposition
++
++| # | Item | Disposition | Class | Reason |
++|---|---|---|---|---|
++| 1 | Bootstrap finding `hikari9/auto-office` → `v3.28.12` | **needs-founder** | needs curation, behind an approval | The named record exists, but the first upstream baseline has not been written. Writing it is a registry mutation that needs approval of this exact finding. Nothing here is proven preserved. |
++
++This is not `accept-candidate`: the record being curated does not preserve the thing the umbrella
++asks for, which is the baseline. It is not an alias and nothing argues for rejection.
++
++The canonical path, described only and not run here: a Verifier dispatches `upstream-approve.yml`
++for #2693 with `named_skill_id` `hikari9/auto-office`, `finding_sha256` `fa0f46f2...b4b7a8` and
++`approved_source_url` set to the release URL above. The workflow then runs
++`gaia dev sync-upstream hikari9/auto-office --tag v3.28.12 --source-url <release URL> --released-at 2026-11-17T12:26:44Z --bootstrap`.
++If the issue body changes first, the digests above are stale.
++
++### Founder question
++
++> #2693 proposes `v3.28.12` as the first upstream baseline for `hikari9/auto-office`. Should that
++> exact finding be approved?
++>
++> - **Approve**: baseline at `v3.28.12`; later releases then arrive as ordinary updates.
++> - **Wait for the watcher to move the finding** to a newer release first.
++> - **Reject**: do not baseline this release.
++>
++> Agent recommendation: before approving, confirm which release is current upstream. The closed
++> issue #2564 (2026-11-29) records repository head `68f4278` as `v3.31.23`, and the registry pin
++> `da6aa9a` as 1,065 commits older than it. That is a recorded statement, not re-verified here, and
++> it does not show whether `v3.31.23` is a published release. This is a recommendation only.
++
++## Noticed, not proposed
++
++- The finding is `findingType: bootstrap` but the issue carries `upstream:release`, not
++  `upstream:bootstrap`, and is titled as a release. The approval workflow reads `findingType`, so
++  the approval path above still selects `--bootstrap`.
++- `evaluateUmbrella` (`src/gaia_cli/steward/issuehygiene/reconcile.py`) does not read the
++  `findings` of a `payloadVersion: 3` envelope: it takes the non-v2 branch and looks only for a
++  top-level `componentAdds`. It does not change this row (all finding lists are empty). For an
++  envelope with candidates, those rows would not be checked there.
++- #2078 (badge queue) and #2158 (RFC) mention Auto Office; neither belongs to this batch.
++
++## Reproduction
++
++`gh issue view 2693 --json number,title,state,labels,body` is refused in this environment
++(GraphQL), so the census file, which holds the same fields, was read instead. All commands are
++read-only.
++
++```bash
++# run from the repository root; CENSUS points at the Steward checkout's census file
++python3 - "$CENSUS" <<'PY'
++import hashlib, json, sys
++d = json.load(open(sys.argv[1]))
++i = next(x for x in d['issues'] if x['number'] == 2693)
++print(d['fetchedAt'], i['state'], i['labels'], i['updatedAt'])
++print(i['bodySha256'], hashlib.sha256(i['body'].encode()).hexdigest())
++print(i['body'])
++PY
++ls registry/named/hikari9/ registry/suites/hikari9/
++grep -c '^upstream:' registry/named/hikari9/auto-office.md
++sha256sum registry/named/hikari9/*.md registry/suites/hikari9/auto-office.json
++```
