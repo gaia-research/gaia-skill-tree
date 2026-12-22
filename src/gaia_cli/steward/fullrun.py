@@ -3898,7 +3898,7 @@ class FullRunner:
                 status = "awaiting-action"
                 action = (f"verification was deferred for {len(deferred)} item(s) "
                           f"({'; '.join(d['reason'] for d in deferred)[:200]}); restore the missing "
-                          "artifacts and run `gaia steward full run --verify`. Nothing is finished.")
+                          "inputs or coverage and run `gaia steward full run --verify`. Nothing is finished.")
             else:
                 status = "completed"
                 action = "nothing further for this run"
@@ -4023,7 +4023,9 @@ class FullRunner:
             if i["state"] == "blocked" and not str(i.get("blockedReason", "")).startswith("landing target")
         ]
         failed += [
-            {"subject": d["debtId"], "detail": f"verification deferred: {d['reason']}"}
+            {"subject": d["debtId"],
+             "detail": d["reason"] if d["reason"].removeprefix("BLOCKED: ").startswith("verification deferred")
+             else f"verification deferred: {d['reason']}"}
             for d in run.get("deferred") or []
         ]
         _, lanePolicy = self._effectiveDispatchCaps(policy, run)

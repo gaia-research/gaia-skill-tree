@@ -1668,6 +1668,9 @@ def test_scenario_d4_input_coverage_gap_defers_verification_without_costing_an_a
     assert deferred.actions == [] and "attribution deferred" in deferred.nextAction
     assert "provenance" not in deferred.nextAction, "a coverage gap is not lost provenance"
     assert "attribution deferred" in doc["work"][debtId]["lastDeferral"]
+    assert "restore the missing inputs or coverage" in deferred.nextAction
+    desk = str(doc["runs"][view.runId]["desk"])
+    assert "coverage-probe" in desk and "verification deferred: BLOCKED: verification deferred" not in desk
     assert doc["work"][debtId]["state"] == "building"
     assert doc["work"][debtId]["attempt"] == attempt
     assert load_lane(doc["lane"], StewardPolicy.load(repo).lane).by_id(debtId).state == "dispatched"
