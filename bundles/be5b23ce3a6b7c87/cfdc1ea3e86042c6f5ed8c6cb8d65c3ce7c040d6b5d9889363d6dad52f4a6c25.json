@@ -1,0 +1,35 @@
+{
+  "bundleId": "cfdc1ea3e86042c6f5ed8c6cb8d65c3ce7c040d6b5d9889363d6dad52f4a6c25",
+  "identity": {
+    "artifacts": {
+      "verification-receipt": {
+        "name": "steward-20261222T152927Z-9f444eac1f1a421c.json",
+        "sha256": "5dd5c8e88d431e08e3ba4d8aa4f28a3f9209c14c66fc40aa506f4a8ff0895515",
+        "size": 3118
+      }
+    },
+    "binds": {
+      "candidateDiff": "eee49ee86d767405592496bee1f4353c706f653d545304eef6f1c0e4ec1ed3ff",
+      "diffHash": "5b226df87e78237cc195c4e6d2d8c204b4b7d436daa5c064c56096472c5fc2a0",
+      "proofTranscript": "65bba02f532d82f047f9fc09e7a10c744adbb785593ad108ce40280ae12a6d35",
+      "transcriptHash": "ee47cae2d9fb2e2d04f1322af0f42cdb591287d2d03de60cdf415178958dc018"
+    },
+    "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+    "dispatchId": "dispatch-fec35ca0c56afc7c6f2e",
+    "dispatchReceiptId": "steward-20261222T140504Z-0f7a1a6472eb17f1",
+    "kind": "verdict",
+    "parent": "24778f7b355bd8459687b6f4139e1bb18aa92c8ca2c0b499a5fa1d72a60a608f",
+    "scanReceiptId": "steward-20261222T140504Z-be22f03a1298f6d3",
+    "sourceCommit": "4728266eda63f28a06febda39b3f4d28c2c027f6",
+    "verdict": "pending",
+    "writer": {
+      "agentId": "cli",
+      "role": "mechanical",
+      "runId": "run-20261222T152102Z-69bc41b7"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-22T15:37:08Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
