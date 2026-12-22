@@ -69,6 +69,7 @@ from gaia_cli.steward.lane import (
     mark_dispatched,
     next_dispatchable,
     reconcile,
+    recordBlocked,
     record_verdict,
 )
 from gaia_cli.steward.models import AuthorityClass, Debt, stable_json
@@ -211,6 +212,7 @@ def _utcNow() -> datetime:
 
 
 HANDOFFHEADING = "\n## Steward hand-off\n"
+MAXBLOCKEDCHARS = 2000
 BLOCKEDPREFIX = "BLOCKED: provenance unavailable"
 
 
@@ -225,7 +227,7 @@ def withHandoff(prompt: str, *, base: str, branch: str, diffPath: str, proofPath
     body = prompt.split(HANDOFFHEADING, 1)[0].rstrip("\n")
     return body + "\n" + HANDOFFHEADING + f"""
 This dispatch is driven by `gaia steward full`. Hand back exactly these, and
-nothing else:
+nothing else (unless you are blocked, see the end of this section):
 
 1. Commit the correction on branch `{branch}`, created from `{base}`. Do not
    push, open a pull request, or merge; the lead integrates after review.
@@ -257,6 +259,19 @@ Independent review is not yours to obtain: Steward hands your diff and
 transcript to a different agent after you report, and that step discharges the
 proof item. Do not escalate because it has not happened yet, and do not write
 an entry for it.
+
+If a stop condition above really fired and you cannot do the work, do not report
+"no change": that claims the finding does not reproduce. Commit nothing, write no
+diff and no transcript, and report the `blocked` outcome instead:
+
+```json
+{{"blocked": {{"stopCondition": "the stop condition, quoted",
+              "reason": "what you ran and what you observed"}},
+ "summary": "one line"}}
+```
+
+It goes straight to the founder desk with your reason. There is no verifier and
+no second attempt.
 """
 
 
@@ -1757,6 +1772,8 @@ class FullRunner:
         except FullRunError as exc:
             raise RecordRefused(str(exc)) from exc
         validateAgent(outcome, allowed, "builder")
+        if outcome.get("blocked") is not None:
+            return self._recordBlockedBuild(action, outcome)
         noChange = outcome.get("noChange")
         if not isinstance(noChange, bool):
             raise RecordRefused("builder outcome needs a boolean noChange")
@@ -1822,6 +1839,7 @@ class FullRunner:
                 raise RecordRefused("a build outcome is already recorded for this dispatch")
             now = self._now()
             self._noteAgent(doc, run, debtId, "builder", live["stepId"], outcome, now)
+            item.pop("blocker", None)
             item["build"] = {
                 "dispatchId": params["dispatchId"], "attempt": params.get("attempt"), "noChange": noChange,
                 "diffPath": str(self._resolvePath(outcome["diffPath"])) if outcome.get("diffPath") else None,
@@ -1833,6 +1851,57 @@ class FullRunner:
             if outcome.get("proofPath"):
                 run["proofArtifacts"].append({"debtId": debtId, "stepId": live["stepId"],
                                               "diffPath": item["build"]["diffPath"], "proofPath": item["build"]["proofPath"]})
+
+        return prepared
+
+    def _recordBlockedBuild(self, action: dict[str, Any], outcome: dict[str, Any]) -> Callable:
+        """A builder that stopped at a stop condition: escalate, never verify or integrate.
+
+        No build is recorded and nothing is published to custody (there is no patch),
+        so no later step has anything it could accept.
+        """
+
+        blocked = outcome["blocked"]
+        if not isinstance(blocked, Mapping):
+            raise RecordRefused("blocked must be an object with stopCondition and reason")
+        if set(blocked) - {"stopCondition", "reason"}:
+            raise RecordRefused("blocked takes only stopCondition and reason")
+        for key in ("stopCondition", "reason"):
+            value = blocked.get(key)
+            if not isinstance(value, str) or not value.strip() or len(value) > MAXBLOCKEDCHARS:
+                raise RecordRefused(f"blocked needs a non-empty {key} of at most {MAXBLOCKEDCHARS} characters")
+        if outcome.get("noChange") not in (None, False):
+            raise RecordRefused("a blocked build makes no finding claim; noChange must be false or absent")
+        for key in ("diffPath", "proofPath"):
+            if outcome.get(key):
+                raise RecordRefused(f"a blocked build hands back no {key}")
+        if not isinstance(outcome.get("summary"), str) or not outcome["summary"].strip():
+            raise RecordRefused("builder outcome needs a non-empty summary")
+        stopCondition, reason = (scrub(blocked[key].strip()) for key in ("stopCondition", "reason"))
+        debtId = action["debtId"]
+        params = action["params"]
+
+        def prepared(doc: dict[str, Any], run: dict[str, Any], live: dict[str, Any]) -> None:
+            item = doc["work"].get(debtId)
+            if item is None or item["state"] != "building" or item.get("build"):
+                raise RecordRefused(f"work for {debtId} is not building; refusing the build outcome")
+            if item.get("dispatchId") != params["dispatchId"] or item.get("attempt") != params.get("attempt"):
+                raise RecordRefused("blocked outcome belongs to a different dispatch or attempt than the work item holds")
+            now = self._now()
+            self._noteAgent(doc, run, debtId, "builder", live["stepId"], outcome, now)
+            note = f"builder stopped: {reason} (stop condition: {stopCondition})"
+            _, lanePolicy = self._effectiveDispatchCaps(self._policyLoaded(), run)
+            lane = load_lane(doc["lane"], lanePolicy)
+            entry = lane.by_id(debtId)
+            if entry is not None and entry.state == "dispatched":
+                set_lane(doc, lane_document(recordBlocked(lane, debtId, now=now, reason=note)))
+            else:
+                self._note(item, now, "shared lane entry is not dispatched; blocked recorded on work only")
+            item["build"] = item["verification"] = None
+            item["blocker"] = {"stopCondition": stopCondition, "reason": reason,
+                               "agentId": outcome["agentId"], "recordedAt": now}
+            self._setState(doc, debtId, "escalated", now, note)
+            item["updatedAt"] = now
 
         return prepared
 
@@ -3936,6 +4005,12 @@ class FullRunner:
             for d in run.get("deferred") or []
         ]
         _, lanePolicy = self._effectiveDispatchCaps(policy, run)
+        builderBlocks = [
+            {"subject": i["debtId"],
+             "detail": f"builder stopped without a repair. Stop condition: {i['blocker']['stopCondition']}. "
+                       f"Reason: {i['blocker']['reason']}"}
+            for i in doc["work"].values() if i["state"] == "escalated" and i.get("blocker")
+        ]
         desk = build_desk(
             open_debts=scan.open_debts,
             founder_queue=self._founderQueue(scan.open_debts),
@@ -3953,6 +4028,7 @@ class FullRunner:
             last_scheduled_run_at=max(scheduled) if scheduled else None,
             now=now,
             failed_dispatches=failed,
+            builderBlocks=builderBlocks,
             backlog=self._issueBacklog(runId, doc, run),
         )
         return desk.to_dict()

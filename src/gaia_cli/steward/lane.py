@@ -460,6 +460,19 @@ def record_verdict(lane: Lane, debt_id: str, verdict: str, *, now: str, note: st
     raise LaneError(f"unknown verification verdict: {verdict}")
 
 
+def recordBlocked(lane: Lane, debtId: str, *, now: str, reason: str) -> Lane:
+    """A builder stopped at a stop condition: leave the agent lane for the founder queue.
+
+    Only dispatched work can be blocked. This is one-way: nothing here can accept,
+    integrate or requeue the entry, and the attempt already counted stays counted.
+    """
+
+    entry = lane.by_id(debtId)
+    if entry is None or entry.state != "dispatched":
+        raise LaneError(f"only dispatched debt may be blocked; {debtId} is not")
+    return lane.replaced(entry.moved(to="escalated", at=now, reason=reason, last_verdict="escalate"))
+
+
 def lane_document(lane: Lane) -> dict[str, Any]:
     document = lane.to_dict()
     stable_json(document)

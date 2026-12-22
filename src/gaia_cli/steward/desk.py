@@ -68,6 +68,7 @@ OPERATION_KINDS = (
     "not_evaluated",
     "exhausted_attempts",
     "failed_dispatch",
+    "builder_blocked",
     "stale_schedule",
     "ledger_local_only",
     "invalid_decision_record",
@@ -650,7 +651,7 @@ def _class_c_group(kind: str, debts: Sequence[Debt]) -> DeskDecision:
 
 _RULE_WHY = {
     LANE_ESCALATION_RULE: (
-        "Bounded repair stopped: the attempt ceiling was reached or a verifier escalated. "
+        "Bounded repair stopped: the attempt ceiling was reached, a verifier escalated, or a builder stopped. "
         "The envelope, not the attempt, is the likelier defect, and nothing retries until you rule."
     ),
     "generic-mapping-decision": (
@@ -794,6 +795,7 @@ def _operations(
     failed_dispatches: Sequence[Mapping[str, Any]],
     ledger_shared: bool,
     coverage_unknown_reasons: Mapping[str, str] | None = None,
+    builderBlocks: Sequence[Mapping[str, Any]] = (),
     last_scheduled_run_at: str | None,
     now: str,
     stale_after_hours: int,
@@ -826,6 +828,8 @@ def _operations(
             "failed_dispatch", str(item.get("subject", "unknown")),
             str(item.get("detail", "dispatch failed")),
         ))
+    for item in sorted(builderBlocks, key=lambda row: str(row.get("subject", ""))):
+        operations.append(DeskOperation("builder_blocked", str(item.get("subject", "unknown")), str(item.get("detail", ""))))
     if not ledger_shared:
         operations.append(DeskOperation(
             "ledger_local_only", "steward ledger",
@@ -871,6 +875,7 @@ def build_desk(
     failed_dispatches: Sequence[Mapping[str, Any]] = (),
     coverage_unknown_reasons: Mapping[str, str] | None = None,
     backlog: Mapping[str, Any] | None = None,
+    builderBlocks: Sequence[Mapping[str, Any]] = (),
 ) -> Desk:
     """Assemble the desk from already-computed inputs. Pure: no I/O, no clock."""
 
@@ -910,6 +915,7 @@ def build_desk(
         coverage_unknown_reasons=coverage_unknown_reasons,
         not_evaluated=not_evaluated,
         failed_dispatches=failed_dispatches,
+        builderBlocks=builderBlocks,
         ledger_shared=ledger_shared,
         last_scheduled_run_at=last_scheduled_run_at,
         now=now,
