@@ -135,6 +135,19 @@ discovered and recalculated through canonical Trust Magnitude semantics, or a
 governed decision (#2148) rules otherwise. Discovery is the bounded read-only
 routine in `trust-evidence-gap.md`.
 
+## Frozen records and stale stamps (FD-02, approved 2026-12-14)
+
+Frozen records retain their intentionally locked trust stamps: the sensor does not
+emit `trust_stamp_stale` for them. This exclusion applies only to stale-stamp
+emission. A frozen record with no `upstream_deprecated` timeline event remains in
+calibration-drift evaluation, so its calibration finding stays visible with the
+canonical `frozen` annotation and refused-preflight details (a record that has
+that event is skipped by the drift evaluation). Unresolved-parent skips and
+frozen-integrity validation are unchanged. If a named record cannot be parsed,
+frozen custody is unprovable: the sensor treats every record as frozen, emits no
+`trust_stamp_stale` and records the skip. The calibration route still refuses
+frozen records.
+
 ## Stale stamps: event-driven restamp, periodic backstop (founder ruling 2026-11-06, #1642, option 8A)
 
 `trust_stamp_stale` reports a stamp that no longer matches the engine: a stored
