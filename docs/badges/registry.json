@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02",
+  "generatedAt": "2026-12-22",
   "schema": "gaia-badges-registry/2",
   "description": "Approved repos per contributor for Gaia README badges. Derived from registry/named-skills.json `links.github` URLs. The site Worker at worker/index.js handles /badges/<handle>/<file>.svg (the real SVGs live at /badges/_assets/<handle>/<file>.svg) and serves the `validating\u2026` SVG (docs/badges/not-found.svg) when the `?repo=` query string doesn't match a repo listed here. Schema v2 adds `fileSeal` for the seal-only (no 'Gaia' wordmark) variant.",
   "contributors": {
@@ -1449,6 +1449,58 @@
           "slash": "/design-extract",
           "file": "design-extract.svg",
           "fileSeal": "design-extract-seal.svg"
+        }
+      ]
+    },
+    "wheresryan22": {
+      "repos": [
+        "wheresryan22/anatomy"
+      ],
+      "skillsByRepo": {
+        "wheresryan22/anatomy": [
+          "wheresryan22/anatomy"
+        ]
+      },
+      "topSkill": "wheresryan22/anatomy",
+      "topRank": 4,
+      "topIsUnique": true,
+      "count": 1,
+      "namedSkills": [
+        {
+          "id": "wheresryan22/anatomy",
+          "name": "anatomy",
+          "rank": 4,
+          "type": "basic",
+          "branch": "unique",
+          "slash": "/anatomy",
+          "file": "anatomy.svg",
+          "fileSeal": "anatomy-seal.svg"
+        }
+      ]
+    },
+    "aaryan1524": {
+      "repos": [
+        "Aaryan1524/Visualize"
+      ],
+      "skillsByRepo": {
+        "Aaryan1524/Visualize": [
+          "aaryan1524/visualize"
+        ]
+      },
+      "topSkill": "aaryan1524/visualize",
+      "topRank": 3,
+      "topIsUnique": false,
+      "count": 1,
+      "namedSkills": [
+        {
+          "id": "aaryan1524/visualize",
+          "name": "Visualize",
+          "rank": 3,
+          "type": "basic",
+          "branch": "standard",
+          "slash": "/visualize",
+          "file": "visualize.svg",
+          "fileSeal": "visualize-seal.svg"
         }
       ]
     },
@@ -3676,6 +3728,32 @@
         }
       ]
     },
+    "danielwh2": {
+      "repos": [
+        "danielwh2/ply2d"
+      ],
+      "skillsByRepo": {
+        "danielwh2/ply2d": [
+          "danielwh2/sprite-stacking"
+        ]
+      },
+      "topSkill": "danielwh2/sprite-stacking",
+      "topRank": 3,
+      "topIsUnique": false,
+      "count": 1,
+      "namedSkills": [
+        {
+          "id": "danielwh2/sprite-stacking",
+          "name": "Sprite Stacking",
+          "rank": 3,
+          "type": "basic",
+          "branch": "standard",
+          "slash": "/sprite-stacking",
+          "file": "sprite-stacking.svg",
+          "fileSeal": "sprite-stacking-seal.svg"
+        }
+      ]
+    },
     "dietrichgebert": {
       "repos": [
         "DietrichGebert/ponytail"
@@ -4008,6 +4086,65 @@
           "slash": "/slideshow",
           "file": "slideshow.svg",
           "fileSeal": "slideshow-seal.svg"
+        }
+      ]
+    },
+    "fahniazz": {
+      "repos": [
+        "fahniazz/claude-shorts-skills"
+      ],
+      "skillsByRepo": {
+        "fahniazz/claude-shorts-skills": [
+          "fahniazz/captions",
+          "fahniazz/cartoon-3d-short",
+          "fahniazz/minecraft-shorts",
+          "fahniazz/minecraft-story"
+        ]
+      },
+      "topSkill": "fahniazz/captions",
+      "topRank": 4,
+      "topIsUnique": true,
+      "count": 4,
+      "namedSkills": [
+        {
+          "id": "fahniazz/captions",
+          "name": "Captions",
+          "rank": 4,
+          "type": "basic",
+          "branch": "unique",
+          "slash": "/captions",
+          "file": "captions.svg",
+          "fileSeal": "captions-seal.svg"
+        },
+        {
+          "id": "fahniazz/cartoon-3d-short",
+          "name": "Cartoon 3D Short",
+          "rank": 3,
+          "type": "fusion",
+          "branch": "standard",
+          "slash": "/cartoon-3d-short",
+          "file": "cartoon-3d-short.svg",
+          "fileSeal": "cartoon-3d-short-seal.svg"
+        },
+        {
+          "id": "fahniazz/minecraft-shorts",
+          "name": "Minecraft Shorts",
+          "rank": 3,
+          "type": "fusion",
+          "branch": "standard",
+          "slash": "/minecraft-shorts",
+          "file": "minecraft-shorts.svg",
+          "fileSeal": "minecraft-shorts-seal.svg"
+        },
+        {
+          "id": "fahniazz/minecraft-story",
+          "name": "Minecraft Story",
+          "rank": 3,
+          "type": "fusion",
+          "branch": "standard",
+          "slash": "/minecraft-story",
+          "file": "minecraft-story.svg",
+          "fileSeal": "minecraft-story-seal.svg"
         }
       ]
     },
@@ -4410,6 +4547,58 @@
         }
       ]
     },
+    "mankidev": {
+      "repos": [
+        "mankidev/antialgorithm"
+      ],
+      "skillsByRepo": {
+        "mankidev/antialgorithm": [
+          "mankidev/antialgorithm"
+        ]
+      },
+      "topSkill": "mankidev/antialgorithm",
+      "topRank": 4,
+      "topIsUnique": true,
+      "count": 1,
+      "namedSkills": [
+        {
+          "id": "mankidev/antialgorithm",
+          "name": "Antialgorithm",
+          "rank": 4,
+          "type": "basic",
+          "branch": "unique",
+          "slash": "/antialgorithm",
+          "file": "antialgorithm.svg",
+          "fileSeal": "antialgorithm-seal.svg"
+        }
+      ]
+    },
+    "mizchi": {
+      "repos": [
+        "mizchi/explainer"
+      ],
+      "skillsByRepo": {
+        "mizchi/explainer": [
+          "mizchi/explainer"
+        ]
+      },
+      "topSkill": "mizchi/explainer",
+      "topRank": 3,
+      "topIsUnique": false,
+      "count": 1,
+      "namedSkills": [
+        {
+          "id": "mizchi/explainer",
+          "name": "Explainer",
+          "rank": 3,
+          "type": "fusion",
+          "branch": "standard",
+          "slash": "/explainer",
+          "file": "explainer.svg",
+          "fileSeal": "explainer-seal.svg"
+        }
+      ]
+    },
     "mksglu": {
       "repos": [
         "mksglu/context-mode"
@@ -4531,6 +4720,32 @@
           "slash": "/synthetic-data",
           "file": "synthetic-data.svg",
           "fileSeal": "synthetic-data-seal.svg"
+        }
+      ]
+    },
+    "scrolltide": {
+      "repos": [
+        "scrolltide/ai-studio-skill"
+      ],
+      "skillsByRepo": {
+        "scrolltide/ai-studio-skill": [
+          "scrolltide/scrolltide-ai-studio"
+        ]
+      },
+      "topSkill": "scrolltide/scrolltide-ai-studio",
+      "topRank": 3,
+      "topIsUnique": false,
+      "count": 1,
+      "namedSkills": [
+        {
+          "id": "scrolltide/scrolltide-ai-studio",
+          "name": "Scrolltide AI Studio",
+          "rank": 3,
+          "type": "basic",
+          "branch": "standard",
+          "slash": "/scrolltide-ai-studio",
+          "file": "scrolltide-ai-studio.svg",
+          "fileSeal": "scrolltide-ai-studio-seal.svg"
         }
       ]
     },
@@ -4681,32 +4896,6 @@
           "slash": "/vercel-react-best-practices",
           "file": "vercel-react-best-practices.svg",
           "fileSeal": "vercel-react-best-practices-seal.svg"
-        }
-      ]
-    },
-    "wheresryan22": {
-      "repos": [
-        "wheresryan22/anatomy"
-      ],
-      "skillsByRepo": {
-        "wheresryan22/anatomy": [
-          "wheresryan22/anatomy"
-        ]
-      },
-      "topSkill": "wheresryan22/anatomy",
-      "topRank": 4,
-      "topIsUnique": true,
-      "count": 1,
-      "namedSkills": [
-        {
-          "id": "wheresryan22/anatomy",
-          "name": "anatomy",
-          "rank": 4,
-          "type": "basic",
-          "branch": "unique",
-          "slash": "/anatomy",
-          "file": "anatomy.svg",
-          "fileSeal": "anatomy-seal.svg"
         }
       ]
     },

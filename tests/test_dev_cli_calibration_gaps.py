@@ -12,6 +12,7 @@ from types import SimpleNamespace
 import pytest
 
 from gaia_cli.commands.dev.calibrate import meta_calibrate_command
+from tests.authindex import writeBootstrapIndex
 
 pytestmark = [pytest.mark.integration]
 
@@ -31,6 +32,7 @@ def _registry(tmp_path: Path, slug: str, frontmatter: str) -> str:
     schema = tmp_path / "registry" / "schema"
     schema.mkdir(parents=True)
     (schema / "meta.json").write_text("{}")
+    writeBootstrapIndex(tmp_path)
     return str(tmp_path)
 
 
