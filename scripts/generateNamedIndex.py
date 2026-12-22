@@ -867,6 +867,15 @@ def main():
     named_skills = [(fp, fm) for fp, fm in named_skills
                     if not fp.endswith("index.json")]
 
+    # Before anything is written: a damaged record may be the frozen suite that
+    # protects one of the records the sync below would rewrite.
+    damaged = [f"{os.path.relpath(fp)}: {fm['_parse_error']}" for fp, fm in named_skills if "_parse_error" in fm]
+    if damaged:
+        print(f"\n{len(damaged)} named skill record(s) cannot be read. Nothing was written:")
+        for line in damaged:
+            print(f"  {line}")
+        sys.exit(1)
+
     print(f"Loading skill IDs from: {graph_path}")
     valid_ids = {s["id"] for s in graph_data.get("skills", [])}
 
