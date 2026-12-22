@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import hashlib
+import os
 import re
+import subprocess
+import tempfile
 from collections import Counter
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -70,13 +73,26 @@ def _sha(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def _askPublication() -> subprocess.CompletedProcess[bytes]:
+    """``ls-remote`` where no local Git setting can redirect it: outside any checkout, with no system, user or
+    environment configuration. Only the session's proxy variables and CA settings are kept."""
+    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_") or key.startswith("GIT_SSL_CA")}
+    with tempfile.TemporaryDirectory(prefix="steward-ls-remote-") as outside:
+        env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_TERMINAL_PROMPT="0",
+                   GIT_CEILING_DIRECTORIES=str(Path(outside).resolve().parent))
+        try:
+            return subprocess.run(["git", "ls-remote", PUBLICATION], cwd=outside, env=env, capture_output=True, timeout=15)
+        except (OSError, subprocess.SubprocessError) as exc:
+            raise RecoveryRefused("GitHub could not be asked whether the exact source was ever published") from exc
+
+
 def _requirePublished(root: Path, commit: str) -> None:
     """Any local ref can be written by a builder, so ask GitHub which tips the repository has now.
 
     Refuses, never passes, when GitHub cannot be asked. A pass shows only that the commit is there: anyone who may
     push a branch could have put it there, so the independent reviewer still has to check where it came from.
     """
-    remote = git(root, "ls-remote", PUBLICATION)
+    remote = _askPublication()
     if remote.returncode or not remote.stdout.strip():
         raise RecoveryRefused("GitHub could not be asked whether the exact source was ever published")
     local = git(root, "for-each-ref", "--contains", commit, "--format=%(objectname)")

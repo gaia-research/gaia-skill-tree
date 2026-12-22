@@ -378,6 +378,25 @@ def test_exact_recovery_is_refused_when_github_cannot_be_asked(repo, monkeypatch
     assert "GitHub could not be asked" in violations[0]
 
 
+def test_local_git_settings_cannot_redirect_the_published_check(repo, monkeypatch):
+    """A builder who controls the checkout's configuration must not choose who answers."""
+    commit(repo, publish=True)
+    real, fake = (str(repo.parent / f"{repo.name}-{name}.git") for name in ("real", "fake"))
+    for remote in (real, fake):
+        git(repo, "init", "--quiet", "--bare", remote)
+    git(repo, "push", "--quiet", real, "HEAD:refs/heads/main")
+    invented = commit(repo)
+    git(repo, "push", "--quiet", fake, "HEAD:refs/heads/main")
+    monkeypatch.setattr(weekly_recovery, "PUBLICATION", real)
+    git(repo, "config", f"url.{fake}.insteadOf", real)
+    for name, value in {"GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": f"url.{fake}.insteadOf", "GIT_CONFIG_VALUE_0": real,
+                        "GIT_DIR": str(repo / ".git")}.items():
+        monkeypatch.setenv(name, value)
+    assert invented in subprocess.run(["git", "ls-remote", real], cwd=repo, capture_output=True, text=True).stdout
+    with pytest.raises(weekly_recovery.RecoveryRefused, match="not on any fetched branch"):
+        weekly_recovery._requirePublished(repo, invented)
+
+
 def test_recovery_accepts_the_prerender_snapshot_date_but_no_other_shell_change(repo, monkeypatch):
     _, _, packet, diff, transcript = build_exact(repo, monkeypatch, snapshot=True)
 
