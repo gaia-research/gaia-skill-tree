@@ -2,7 +2,7 @@
 
 These changes touch files that only you may approve: policy, decision records, workflows, project
 rules and the reviewed credential list. You approved sections 1 to 6 and 9 on 2026-12-14. Sections 7,
-8 and 10 to 15 were not on a card then. Nothing here publishes a release, closes an issue,
+8 and 10 to 16 were not on a card then. Nothing here publishes a release, closes an issue,
 changes a permission or settles a credential finding.
 
 To undo a section, run its commands in the order given. Each was tried on this branch.
@@ -240,3 +240,12 @@ issue is resolved.
 - **What changes today:** no result. Two open issues now list more reasons for staying open: #2693, the only one of
   the newer kind, and #2227. Neither was resolved before. Closures are switched off, so nothing was closed wrongly.
 - **To undo it:** `git revert a95f1f218`, `git revert 4406d0c74`.
+
+## 16. A correct note about the docs check
+
+**Commit:** `2f626dcf9`
+**Your decision:** none on 2026-12-14. It needs you because it edits a workflow file.
+
+- **What it does:** Only a comment and one printed line in `validate.yml`. They said that the docs check
+  rewrites files. Since the second Steward landing it works on a copy and changes nothing.
+- **To undo it:** `git revert 2f626dcf9`.
