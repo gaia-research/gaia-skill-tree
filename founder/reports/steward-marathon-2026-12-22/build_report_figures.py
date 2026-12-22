@@ -301,7 +301,7 @@ def upkeep() -> None:
     cards = (f'<section><h4>Fewer faults</h4>{bars((("morning", found["before"], found["before"]), ("evening", found["after"], found["after"])), found["before"])}'
              f'<p>Open findings of the daily checks. {found["falseAlarms"]} of those that went away were false alarms.</p></section>'
              f'<section><h4>“Copy page for agents” works</h4>{bars((("before", button["workedBefore"] / button["pagesBefore"], button["workedBefore"]), ("now", button["worksAfter"] / button["pagesAfter"], button["worksAfter"])), 1)}'
-             f'<p>Pages where the button works, of {button["pagesAfter"]} that have it. It copies a summary for your own agent. <a href="#site-footer-mount">Try it below</a>.</p></section>')
+             f'<p>Pages where the button works, of {button["pagesAfter"]} that have it. It copies a summary of Gaia for your own agent. <a href="#copyAgentFooterBtn">Try it below</a>.</p></section>')
     total = week["last"] - week["first"] + 1
     held = total - len(week["added"])
     cards += (f'<section><h4>Weekly reports without a gap</h4>{bars((("before", held / total, held), ("now", 1, total)), 1)}'
@@ -397,6 +397,7 @@ STYLE = """<style>
 .mf .ub div{height:14px;background:#e4e6ea;border-radius:3px}.mf .ub u{display:block;height:100%;background:var(--m-ink);border-radius:3px;min-width:3px}
 .mf .ub b{font-size:1.15rem;text-align:right}
 .mf-tip{position:fixed;z-index:50;pointer-events:none;background:#111;color:#fff;font:500 .82rem/1.35 var(--font-sans);padding:.35rem .6rem;border-radius:4px;max-width:18rem;opacity:0}
+@media print,(max-width:860px){.mf .seg b{display:none}.mf .ax{height:2.4rem;text-align:center}.mf .ax i{display:block}.mf .ax i:before{content:none}}
 @media(max-width:700px){
 .mf{margin:2rem -.6rem;padding:1.1rem .9rem 1rem}.mf.hero,.mf.small{padding:0}
 .mf.hero h3{font-size:1.4rem}.mf .crown circle{r:4.6}.mf .crown .n{r:15}.mf .crown g text{font-size:18px;transform:translateY(2px)}.mf .crown .t{font-size:26px}
@@ -405,9 +406,7 @@ STYLE = """<style>
 .mf .arrivals a,.mf .more a{display:inline-block;padding:.35rem 0}
 .mf .dr,.mf .axis,.mf .rank .dr,.mf .rank .axis{grid-template-columns:1fr;gap:.1rem}.mf .axis>div:first-child{display:none}
 .mf .dp,.mf .ax{margin-right:4.6rem}.mf .dp{height:2rem}.mf .rank .dl{padding-top:.5rem}
-.mf .ax{height:2.4rem;text-align:center}.mf .ax i{display:block}.mf .ax i:before{content:none}
 .mf .sr{grid-template-columns:3.6rem 1fr;gap:.4rem}
-.mf .seg b{display:none}
 }
 @media(forced-colors:active){.mf{forced-color-adjust:none}}
 @media print{.mf{break-inside:avoid;margin-inline:0}.mf .tv,.mf-tip{display:none}h2{break-after:avoid}}
