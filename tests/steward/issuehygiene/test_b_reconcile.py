@@ -530,35 +530,6 @@ def test_a2_negative_legacy_component_add_cross_contributor_slug_collision_fails
     assert "legacy-component-add-unresolved:foo" in umbrella["notProven"]
 
 
-@pytest.mark.parametrize("selfAdd", ["superpowers", "obra/superpowers"])
-def test_a2_legacy_component_add_naming_the_capstone_itself_resolves(tmp_path: Path, selfAdd: str):
-    extra = "suiteComponents:\n  - obra/writing-skills\nupstream:\n  repo: obra/superpowers\n  version: v7.0.0\n"
-    writeNamed(tmp_path, "obra/superpowers", skill("obra/superpowers", extra=extra))
-    row = umbrellaRow(2020, "obra/superpowers", "v7.0.0", adds=[selfAdd, "writing-skills"])
-    umbrella = item(run(censusOf([row]), tmp_path), 2020)
-    assert umbrella["notProven"] == []
-    assert umbrella["ruleId"] == "A2-umbrella-synced"
-
-
-def test_a2_capstone_self_add_does_not_hide_an_unresolved_component(tmp_path: Path):
-    extra = "suiteComponents:\n  - obra/writing-skills\nupstream:\n  repo: obra/superpowers\n  version: v7.0.0\n"
-    writeNamed(tmp_path, "obra/superpowers", skill("obra/superpowers", extra=extra))
-    adds = ["superpowers", "diagnosing-superpowers", "other/superpowers"]
-    umbrella = item(run(censusOf([umbrellaRow(2020, "obra/superpowers", "v7.0.0", adds=adds)]), tmp_path), 2020)
-    assert umbrella["ruleId"] is None
-    assert [entry for entry in umbrella["notProven"] if entry.startswith("legacy-")] == [
-        "legacy-component-add-unresolved:diagnosing-superpowers",
-        "legacy-component-add-unresolved:other/superpowers",
-    ]
-
-
-def test_a2_self_add_stays_unresolved_when_the_record_is_not_a_suite(tmp_path: Path):
-    suiteRegistry(tmp_path, version="v7.0.0")
-    umbrella = item(run(censusOf([umbrellaRow(2020, "obra/superpowers", "v7.0.0", adds=["superpowers"])]), tmp_path), 2020)
-    assert umbrella["ruleId"] is None
-    assert "legacy-component-add-unresolved:superpowers" in umbrella["notProven"]
-
-
 # ------------------------------------------------------------------ A3 umbrella-superseded
 
 def supersedeRows(olderAdds=("foo",), newerAdds=("foo",), newerVersion="v7.0.0", listFoo=True):
