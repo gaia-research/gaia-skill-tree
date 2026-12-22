@@ -161,7 +161,7 @@
         ]
       },
       "steward-maintenance": {
-        "$comment": "gaia-steward-full --oneshot (ADR-0001): the run's integration branch dev/steward-oneshot-<grant issue>, or -<grant issue>-<topic>, landing on main. The only profile that narrows the default floor, so four controls replace the founder click it removes: guardPaths (two reviewers), frontendPaths (design attestation), workflowPaths (structural guard) and the check rules. A path outside the lists below, or on the absolute floor, takes the founder gate, and so does the whole PR that carries it. How the lists interact: a page in both regionOnlyPaths and frontendPaths needs no attestation when only its generated regions changed; otherwise it falls through to the attestation instead of refusing (README.md is region-only and refuses). An added, removed or renamed page needs basis=generated, and top-level and section pages (modifyOnlyPaths) cannot be added or removed at all. The scripts in frontendPaths render what a visitor sees. A workflow that defines a check named here, runs on a privileged trigger or is on the gate's TIMEOUTONLYWORKFLOWS list may only gain timeout-minutes.",
+        "$comment": "gaia-steward-full --oneshot (ADR-0001): the run's integration branch dev/steward-oneshot-<grant issue>, or -<grant issue>-<topic>, landing on main. The only profile that narrows the default floor, so four controls replace the founder click it removes: guardPaths (two reviewers), frontendPaths (design attestation), workflowPaths (structural guard) and the check rules. A path outside the lists below, or on the absolute floor, takes the founder gate, and so does the whole PR that carries it. How the lists interact: a page in both regionOnlyPaths and frontendPaths needs no attestation when only its generated regions changed; otherwise it falls through to the attestation instead of refusing (README.md is region-only and refuses). An added, removed or renamed page needs basis=generated, and top-level and section pages (modifyOnlyPaths) cannot be added or removed at all. The scripts in frontendPaths render what a visitor sees. A workflow that defines a check named here, runs on a privileged trigger or is on the gate's TIMEOUTONLYWORKFLOWS list may only gain timeout-minutes. A new module under scripts/ or tests/ that could shadow an import (the gate's SHADOWINGPATHS) counts as a guard path. The bundled schema mirror may land as a guard path; the canonical registry/schema may not.",
         "version": 1,
         "skill": "gaia-steward-full",
         "allowedBaseBranches": [
@@ -277,7 +277,10 @@
           "founder/steward/routines/**",
           "founder/steward/routine-coverage.json",
           "founder/steward/security-dispositions/**",
-          "registry/named/**"
+          "registry/named/**",
+          "src/gaia_cli/CLAUDE.md",
+          "src/gaia_cli/GEMINI.md",
+          "src/gaia_cli/data/registry/schema/**"
         ],
         "frontendPaths": [
           "docs/**/*.html",

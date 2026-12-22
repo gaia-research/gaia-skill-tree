@@ -40,7 +40,7 @@ A profile that narrows the default floor states what replaces the founder
 click, and the gate checks it (all optional, all fail closed):
 
   * ``guardPaths``: two approving reviewers when the diff touches the code that
-    judges it;
+    judges it, or adds a module that CI scripts could import by mistake;
   * ``frontendPaths``: a design attestation for the exact head, saying that the
     change to a visitor-facing file carries no design decision;
   * ``workflowPaths``: existing workflow files only, compared structurally, so
@@ -217,10 +217,24 @@ ABSOLUTEFLOOR = (
     "**/*.woff", "**/*.woff2", "**/*.ttf", "**/*.otf", "**/*.png", "**/*.jpg", "**/*.jpeg",
     "**/*.gif", "**/*.webp", "**/*.avif", "**/*.ico",
 )
-# The only holes in the patterns above, by exact path: the founder's session
-# memory is a running log, the graph SVG is regenerated and diffed, and the badge
-# builder is hand-written frontend source (design attestation), not a badge asset.
-ABSOLUTEFLOOREXCEPTIONS = ("founder/MEMORY.md", "docs/graph/gaia.svg", "docs/badges/index.html")
+# The only holes in the patterns above, matched case-sensitively: the founder's
+# session memory is a running log, the graph SVG is regenerated and diffed, the
+# badge builder is hand-written frontend source (design attestation), the two
+# nested developer references describe the CLI rather than govern agents, and the
+# bundled schema mirror (a Class A repair) is a copy of registry/schema, which
+# stays on this floor; tests/test_validate.py fails when a copy differs from it.
+ABSOLUTEFLOOREXCEPTIONS = (
+    "founder/MEMORY.md", "docs/graph/gaia.svg", "docs/badges/index.html",
+    "src/gaia_cli/CLAUDE.md", "src/gaia_cli/GEMINI.md", "src/gaia_cli/data/registry/schema/**/*.json",
+)
+# Where a NEW module can be imported in place of a library by the scripts and
+# tests that CI runs from these folders. A profile with guardPaths treats an
+# added or renamed-to file here as guard code; test modules cannot shadow one.
+SHADOWINGPATHS = (
+    "scripts/*.py", "scripts/*.so", "scripts/*.pyc", "scripts/*/__init__.py", "scripts/lib/**",
+    "tests/*.py", "tests/*.so", "tests/*.pyc", "tests/*/__init__.py",
+)
+SHADOWINGEXEMPT = ("tests/test_*.py",)
 
 # Workflows that merge, gate, publish, deploy, attest, approve or drive Steward
 # with a write token. Under any profile they may only gain timeout-minutes lines
@@ -337,7 +351,7 @@ def globRegex(pattern: str) -> re.Pattern[str]:
     return re.compile(out + r"\Z")
 
 
-def pathMatches(path: str, patterns: list[str]) -> bool:
+def pathMatches(path: str, patterns: Any) -> bool:
     return any(globRegex(pattern).match(path) for pattern in patterns)
 
 
@@ -376,7 +390,13 @@ def absoluteFloorMatches(path: str) -> bool:
     """True when ``path`` may never land on the one-shot route, whatever the policy says."""
     if oddPath(path):
         return True
-    return path not in ABSOLUTEFLOOREXCEPTIONS and strictMatches(path, ABSOLUTEFLOOR)
+    return not pathMatches(path, ABSOLUTEFLOOREXCEPTIONS) and strictMatches(path, ABSOLUTEFLOOR)
+
+
+def mayShadowImport(snapshot: Mapping[str, Any], path: str, status: Any) -> bool:
+    """True for a file that appears at ``path`` where it could shadow an import."""
+    return (path in (snapshot.get("files") or []) and status not in ("modified", "removed")
+            and strictMatches(path, SHADOWINGPATHS) and not pathMatches(path, SHADOWINGEXEMPT))
 
 
 def profileFloorMatches(path: str, oneShot: Mapping[str, Any], profile: Mapping[str, Any]) -> bool:
@@ -826,7 +846,8 @@ def evaluateOneShot(snapshot: Mapping[str, Any], policy: Mapping[str, Any], pr: 
         reasons.extend(grantReasons)
 
     # --- independent review of the exact head --------------------------------
-    guarded = [f for f in touched if strictMatches(f, profile["guardPaths"])]
+    guarded = [f for f in touched if strictMatches(f, profile["guardPaths"])
+               or (profile["guardPaths"] and mayShadowImport(snapshot, f, statuses.get(f)))]
     if profile["guardPaths"]:
         reviewReasons, reviewers = verifyReviewers(snapshot, headSha, executor, pr.get("author"), 2 if guarded else 1)
         if reviewReasons and guarded:

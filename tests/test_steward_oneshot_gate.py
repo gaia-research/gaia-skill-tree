@@ -166,9 +166,12 @@ ABSOLUTE = [
     "src/gaia_cli/steward/prmaintenance/policy.py", "src/gaia_cli/steward/prmaintenance/producers.py",
     "src/gaia_cli/steward/prmaintenance/gate.py",
     "founder/STEWARD.md", "founder/ONESHOT_RATIFICATION_2026-12-20.md", "founder/ENDGAME - SCHEMA.md",
-    "docs/adr/0001-steward-one-shot.md", "CLAUDE.md", "AGENTS.md", "GEMINI.md", "src/gaia_cli/CLAUDE.md", "META.md",
+    "docs/adr/0001-steward-one-shot.md", "CLAUDE.md", "AGENTS.md", "GEMINI.md", "META.md", "src/gaia_cli/AGENTS.md",
+    "src/gaia_cli/steward/CLAUDE.md", "scripts/GEMINI.md", ".agents/skills/x/AGENTS.md", "tests/CLAUDE.md",
     "GOVERNANCE.md", "CONTEXT.md", "SECURITY.md", "CONTRIBUTING.md", "LICENSE", "PATENTS.md", "PRIVACY.md", "PRODUCT.md",
-    "registry/schema/meta.json", "docs/schema/meta.json", "src/gaia_cli/data/registry/schema/meta.json",
+    "registry/schema/meta.json", "docs/schema/meta.json", "src/gaia_cli/data/registry/schema/run.py",
+    "src/gaia_cli/data/registry/schema/CLAUDE.md", "src/gaia_cli/data/registry/benchmark-sources.json",
+    "src/gaia_cli/data/curation/principles.json", "src/gaia_cli/data/new/x.json",
     "src/gaia_cli/data/trust/sigstore-trusted-root.jsonl",
     "src/gaia_cli/trustMagnitude.py", "src/gaia_cli/grading.py", "src/gaia_cli/taxonomy.py", "src/gaia_cli/origin.py",
     "src/gaia_cli/frozen.py", "src/gaia_cli/authz.py", "src/gaia_cli/evidence.py", "src/gaia_cli/promotion.py",
@@ -208,9 +211,34 @@ def testRenamingAFileOffTheAbsoluteFloorRefuses():
     refuses(decide(snap), "absolute floor")
 
 
-def testOnlyThreePathsAreExceptedFromTheAbsoluteFloor():
-    assert gate.ABSOLUTEFLOOREXCEPTIONS == ("founder/MEMORY.md", "docs/graph/gaia.svg", "docs/badges/index.html")
-    assert absoluteFloorMatches("founder/memory.md"), "an odd spelling is not the excepted file"
+def testAbsoluteFloorExceptionsArePinned():
+    assert gate.ABSOLUTEFLOOREXCEPTIONS == (
+        "founder/MEMORY.md", "docs/graph/gaia.svg", "docs/badges/index.html", "src/gaia_cli/CLAUDE.md",
+        "src/gaia_cli/GEMINI.md", "src/gaia_cli/data/registry/schema/**/*.json")
+    for odd in ("founder/memory.md", "src/gaia_cli/claude.md", "src/gaia_cli/data/registry/Schema/meta.json"):
+        assert absoluteFloorMatches(odd), "an odd spelling is not the excepted file"
+
+
+MIRROR = "src/gaia_cli/data/registry/schema/meta.json"
+
+
+@pytest.mark.parametrize("path", [
+    MIRROR, "src/gaia_cli/data/registry/schema/evidence/benchmark-result.schema.json",
+    "src/gaia_cli/CLAUDE.md", "src/gaia_cli/GEMINI.md"])
+def testSchemaMirrorAndDeveloperReferencesLandWithTwoReviewers(path):
+    refuses(decide(snapshot(files=[path])), "only 1 of 2")
+    receipt = allows(decide(snapshot(files=[path], comments=[review(), review("reviewer-2")])))
+    assert receipt["guardPaths"] == [path]
+    assert "Test, Build, and Smoke Test" in receipt["conditionalChecks"]  # the job that proves mirror parity
+    curation = copy.deepcopy(POLICY)
+    curation["oneShot"]["profiles"]["curation-full-pipeline"]["paths"].append("src/**")
+    oneShot = loadPolicy(curation)[0]["oneShot"]
+    assert profileFloorMatches(path, oneShot, oneShot["profiles"]["curation-full-pipeline"])
+
+
+@pytest.mark.parametrize("canonical", ["registry/schema/meta.json", "docs/schema/meta.json"])
+def testMirrorTogetherWithACanonicalSchemaRefuses(canonical):
+    refuses(decide(snapshot(files=[MIRROR, canonical], comments=[review(), review("reviewer-2")])), "absolute floor")
 
 
 def testUnattendedRouteCannotLandTheGatesOwnTests():
@@ -306,6 +334,28 @@ def testGuardPathNeedsTwoReviewers(path):
 ])
 def testSecondGuardReviewMustBeAnotherPersonOnThisHead(second):
     refuses(decide(snapshot(files=CODE + [GUARDED[0]], comments=[review(), second])), "only 1 of 2")
+
+
+@pytest.mark.parametrize("path", [
+    "scripts/yaml.py", "scripts/yaml/__init__.py", "scripts/json.so", "scripts/lib/requests.py", "tests/pytest.py",
+    "tests/yaml/__init__.py", "scripts/YAML.PY"])
+def testAnAddedModuleThatCouldShadowAnImportIsGuardCode(path):
+    snap = snapshot(files=[path], statuses={path: "added"})
+    refuses(decide(snap), "only 1 of 2")
+    allows(decide(snapshot(files=[path], statuses={path: "added"}, comments=[review(), review("reviewer-2")])))
+    refuses(decide(snapshot(files=[path], statuses={path: None})), "only 1 of 2")
+
+
+def testRenamingOntoAShadowingNameIsGuardCode():
+    snap = snapshot(files=["scripts/yaml.py"], previous=["src/gaia_cli/old.py"], statuses={"scripts/yaml.py": "renamed"})
+    refuses(decide(snap), "only 1 of 2")
+
+
+@pytest.mark.parametrize("path,status", [
+    ("scripts/exportGexf.py", "modified"), ("scripts/exportGexf.py", "removed"), ("tests/test_new.py", "added"),
+    ("src/gaia_cli/newModule.py", "added")])
+def testOtherModuleChangesStillNeedOneReviewer(path, status):
+    allows(decide(snapshot(files=["src/gaia_cli/graph.py", path], statuses={path: status})))
 
 
 def testGuardMatchingIgnoresCase():
