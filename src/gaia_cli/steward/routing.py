@@ -52,7 +52,7 @@ from gaia_cli.steward.calibrationroute import (
     CALIBRATION_ROUTE_RULE_ID,
     ineligibilityReason,
 )
-from gaia_cli.steward.policy import WORKFLOW_ROUTE_DEBT_KIND, WORKFLOW_ROUTE_RULE_ID, StewardPolicy
+from gaia_cli.steward.policy import WEEKLYPATHS, WORKFLOW_ROUTE_DEBT_KIND, WORKFLOW_ROUTE_RULE_ID, StewardPolicy
 from gaia_cli.steward.receipts import (
     ensure_local_state_path,
     exclusive_scan_lock,
@@ -65,6 +65,7 @@ from gaia_cli.steward.verification import (
     MAX_TRANSCRIPT_BYTES,
     VerificationError,
     VerificationVerdict,
+    _in_scope,
     calibration_structure_violations,
     workflow_history_check,
     evaluate,
@@ -270,6 +271,9 @@ def _packet_paths(root: Path, rule: Any, debt: Debt) -> tuple[str, ...]:
         raise RoutingError(str(exc)) from exc
     if debt.observed_state.get("mainCommit") != current:
         raise RoutingError("weekly publication ref changed; rescan before dispatching")
+    # The recovery module narrows the founder-gated limit to one week; it can never widen it.
+    if any(not any(_in_scope(path, pattern) for pattern in WEEKLYPATHS) for path in scoped):
+        raise RoutingError("weekly recovery asked for a path outside the report archive")
     return scoped
 
 

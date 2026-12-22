@@ -10,9 +10,11 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Mapping
 
 from gaia_cli.steward.models import stable_json
+# The founder-gated policy module owns what this route is and where it may write.
+from gaia_cli.steward.policy import WEEKLYDEBTKIND as KIND, WEEKLYRULE as RULE
 from gaia_cli.steward.primitives.files import SensorUnavailable
 from gaia_cli.steward.weekly_reports import (
-    API, SITE, HTML_INDEX, JSON_INDEX, FIRST_WEEK, MAX_BLOB, OID, RUN_TIME, ArchiveTree,
+    HTML_INDEX, JSON_INDEX, FIRST_WEEK, MAX_BLOB, OID, RUN_TIME, ArchiveTree,
     ReportHTML, WeeklyReportSensor, archive_links, archive_shell_valid, git, index_row_valid,
     instant, json_object, published_commit, read_index, read_report, report_html_valid, week_date, week_paths,
 )
@@ -22,15 +24,11 @@ if TYPE_CHECKING:
     from gaia_cli.steward.models import DispatchPacket
     from gaia_cli.steward.verification import ChangeSet, ProofTranscript
 
-RULE = "weekly-report-recovery"
-KIND = "weekly_report_gap"
-POLICY_PATHS = (f"{API}/**", f"{SITE}/**")
 FINDINGS = ("missing-report-json", "missing-report-html", "missing-archive-json-row", "missing-archive-html-link")
 INPUTS = tuple(f"docs/api/v1/trending/{name}.json" for name in ("7d", "ascended", "contested"))
 GENERATOR = "scripts/contentEngine/generate_weekly_report.py"
 TEMPLATES = "scripts/contentEngine/templates"
 DIGEST = re.compile(r"[0-9a-f]{64}\Z")
-FETCHED_REFS = ("refs/remotes", "refs/pull", "refs/tags")
 # The Atlas prerender restamps this one registry date on <main>, which sits before the start marker.
 SNAPSHOT = re.compile(r'(<main\b[^<>]*\bdata-atlas-page="reports"[^<>]*\bdata-snapshot=")[0-9]{4}-[0-9]{2}-[0-9]{2}(")')
 
@@ -69,6 +67,20 @@ def _sha(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def _requirePublished(root: Path, commit: str) -> None:
+    """Any local ref can be written by a builder, so ask origin which tips it really has.
+
+    Refuses, never passes, when origin cannot be asked.
+    """
+    remote = git(root, "ls-remote", "origin")
+    if remote.returncode or not remote.stdout.strip():
+        raise RecoveryRefused("origin could not be asked whether the exact source was ever published")
+    local = git(root, "for-each-ref", "--contains", commit, "--format=%(objectname)")
+    published = {line.split(b"\t", 1)[0] for line in remote.stdout.splitlines()}
+    if local.returncode or not published & set(local.stdout.split()):
+        raise RecoveryRefused("exact source is not on any fetched branch, pull request or tag that origin has now")
+
+
 def _require_source(root: Path, main: str, week: str, candidate: dict[str, str], proof: dict,
                     main_tree: ArchiveTree) -> None:
     """Bind candidate bytes to pins; provenance judgments/replay still require a verifier."""
@@ -95,10 +107,7 @@ def _require_source(root: Path, main: str, week: str, candidate: dict[str, str],
     if not isinstance(commit, str) or not OID.fullmatch(commit) or not _object_type(root, commit, "commit"):
         raise RecoveryRefused("source commit is not pinned or cannot be read")
     if mode == "exact-git":
-        # Local branches do not count: a builder can commit a fabricated pair and cite it as the original.
-        refs = git(root, "for-each-ref", "--contains", commit, "--format=%(objectname)", *FETCHED_REFS)
-        if refs.returncode or not refs.stdout.strip():
-            raise RecoveryRefused("exact source is not reachable from a fetched remote, pull request or tag ref")
+        _requirePublished(root, commit)
         original = ArchiveTree(root, commit)
         if any(original.read(path) != candidate[path] for path in pair):
             raise RecoveryRefused("exact recovery does not match the original Git blobs")

@@ -38,8 +38,7 @@ from gaia_cli.steward.models import (
     content_hash,
     stable_json,
 )
-from gaia_cli.steward.policy import DISPATCH_EXEMPT_SUBTREES, WORKFLOW_ROUTE_RULE_ID
-from gaia_cli.steward.weekly_recovery import RULE as WEEKLY_RULE
+from gaia_cli.steward.policy import DISPATCH_EXEMPT_SUBTREES, WEEKLYRULE, WORKFLOW_ROUTE_RULE_ID
 
 
 VERDICT_SCHEMA = "steward-verification-verdict-v1"
@@ -915,7 +914,7 @@ def evaluate(
             else ["no calibration proof was computed, so the edit cannot be accepted"]
         )
     weekly = ()
-    if packet.rule == WEEKLY_RULE:
+    if packet.rule == WEEKLYRULE:
         weekly = (tuple(weekly_recovery_violations) if weekly_recovery_violations is not None
                   else ("no weekly recovery proof was computed",))
     reasons.extend(weekly)

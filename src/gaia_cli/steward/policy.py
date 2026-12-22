@@ -19,7 +19,6 @@ from gaia_cli.steward.prmaintenance.policy import PrMaintenancePolicy, PrPolicyE
 from gaia_cli.steward.lane import LanePolicy
 from gaia_cli.steward.mirrors import spec_by_id
 from gaia_cli.steward.models import AuthorityClass, Priority, RoutingBudget
-from gaia_cli.steward.weekly_recovery import KIND as WEEKLY_DEBT_KIND, POLICY_PATHS as WEEKLY_POLICY_PATHS, RULE as WEEKLY_RULE
 
 
 POLICY_RELATIVE_PATH = Path("founder/steward/POLICY.yaml")
@@ -140,6 +139,11 @@ _WORKFLOW_ROUTE_DEBT_KIND = "workflow_hygiene"
 _WORKFLOW_ROUTE_RULE_ID = "workflow-timeout-repair"
 WORKFLOW_ROUTE_DEBT_KIND = _WORKFLOW_ROUTE_DEBT_KIND
 WORKFLOW_ROUTE_RULE_ID = _WORKFLOW_ROUTE_RULE_ID
+# The weekly report recovery route (#2680, FD-07): what it is and the only places
+# it may write. Pinned here, where only the founder may change it.
+WEEKLYDEBTKIND = "weekly_report_gap"
+WEEKLYRULE = "weekly-report-recovery"
+WEEKLYPATHS = ("docs/api/v1/reports/**", "docs/reports/**")
 _WORKFLOW_ROUTE_ALLOWED = (".github/workflows/*.yml",)
 _WORKFLOW_ROUTE_REQUIRED_FORBIDDEN = (
     ".github/workflows/*.lock.yml",
@@ -679,10 +683,10 @@ class StewardPolicy:
                     f"routing.dispatchRules.{rule_id}.allowedPaths may not reach registry/named/**; "
                     f"canonical records are written only by the {_CALIBRATION_ROUTE_RULE_ID} route"
                 )
-            if (debt_kind == WEEKLY_DEBT_KIND) != (rule_id == WEEKLY_RULE):
+            if (debt_kind == WEEKLYDEBTKIND) != (rule_id == WEEKLYRULE):
                 raise PolicyError("weekly report debt must use its pinned recovery rule")
-            if rule_id == WEEKLY_RULE and (
-                allowed_paths != WEEKLY_POLICY_PATHS or not any(_glob_covers(path, "registry/**") for path in forbidden_paths)
+            if rule_id == WEEKLYRULE and (
+                allowed_paths != WEEKLYPATHS or not any(_glob_covers(path, "registry/**") for path in forbidden_paths)
             ):
                 raise PolicyError("weekly report recovery must be confined to report surfaces and forbid registry writes")
             if set(allowed_paths) & set(forbidden_paths):
