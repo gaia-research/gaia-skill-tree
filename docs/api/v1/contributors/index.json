@@ -131,6 +131,19 @@
       }
     },
     {
+      "handle": "fahniazz",
+      "namedSkills": 4,
+      "topSkill": {
+        "id": "fahniazz/cartoon-3d-short",
+        "level": "3★",
+        "trustMagnitude": 105.8
+      },
+      "prestigeScore": 422.38,
+      "_links": {
+        "self": "/api/v1/contributors/fahniazz.json"
+      }
+    },
+    {
       "handle": "open-gsd",
       "namedSkills": 6,
       "topSkill": {
@@ -430,19 +443,6 @@
       }
     },
     {
-      "handle": "fahniazz",
-      "namedSkills": 1,
-      "topSkill": {
-        "id": "fahniazz/captions",
-        "level": "4★",
-        "trustMagnitude": 104.98
-      },
-      "prestigeScore": 104.98,
-      "_links": {
-        "self": "/api/v1/contributors/fahniazz.json"
-      }
-    },
-    {
       "handle": "nateherkai",
       "namedSkills": 1,
       "topSkill": {
@@ -531,6 +531,19 @@
       "prestigeScore": 66.0,
       "_links": {
         "self": "/api/v1/contributors/anthropic.json"
+      }
+    },
+    {
+      "handle": "mizchi",
+      "namedSkills": 1,
+      "topSkill": {
+        "id": "mizchi/explainer",
+        "level": "3★",
+        "trustMagnitude": 63.85
+      },
+      "prestigeScore": 63.85,
+      "_links": {
+        "self": "/api/v1/contributors/mizchi.json"
       }
     },
     {
@@ -807,7 +820,7 @@
       }
     }
   ],
-  "totalContributors": 62,
+  "totalContributors": 63,
   "_links": {
     "self": "/api/v1/contributors/index.json"
   }
