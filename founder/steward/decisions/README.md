@@ -102,7 +102,8 @@ ruling. Issue hygiene omits the version-discrepancy reason for that exact closed
 Ruflo v3.41.2 umbrella only if the AgentDB record still matches the repoint and
 its latest upstream sync event matches the pinned digest. Missing or mismatched
 proof leaves version detection unchanged. This does not decide any proposal or
-question, cover open children (including #1996 under #1823), or authorize writes.
+question, cover other children, or authorize writes. #1996 is separate: the founder closed it on
+2026-12-21 (follow-up #2740).
 
 ## Frozen post-freeze history acknowledgements (#2283 S7)
 
