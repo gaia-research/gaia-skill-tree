@@ -1,5 +1,5 @@
 {
- "generation": 2642,
+ "generation": 2643,
  "lane": {
   "entries": [
    {
@@ -7459,7 +7459,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-22T17:39:51.442284Z",
-   "expiresAt": "2026-12-22T18:13:36.678021Z",
+   "expiresAt": "2026-12-22T18:13:42.813677Z",
    "holder": "run-20261222T173951Z-23582d44"
   }
  },
@@ -210497,7 +210497,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-22T17:43:36.678418Z",
+ "updatedAt": "2026-12-22T17:43:42.814060Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
