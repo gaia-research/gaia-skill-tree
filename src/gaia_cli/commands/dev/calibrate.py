@@ -36,6 +36,14 @@ def _needsFirstStamp(skill_data: dict) -> bool:
     )
 
 
+def _hasRankHistory(skill_data: dict) -> bool:
+    """Whether the timeline already records a star level change."""
+    return any(
+        isinstance(event, dict) and event.get("action") in ("rank_up", "demote")
+        for event in skill_data.get("timeline") or []
+    )
+
+
 def _firstStamp(registry_path, skill_id: str, *, dry_run: bool) -> None:
     """Write (or, dry-run, only prove computable) the first stamp, through the one stamp writer."""
     calibrate_trust_magnitude_command(SimpleNamespace(
@@ -78,6 +86,9 @@ def meta_calibrate_command(args):
         lambda: _preflight_star_gate(skill_id, skill_data, level, registry_path),
     ])
     needs_first_stamp = _needsFirstStamp(skill_data)
+    # Without a stamp or a rank event the record was never published, so its level is only the
+    # `gaia dev add` placeholder (#2745): going below it is not a demotion.
+    is_placeholder_level = needs_first_stamp and not _hasRankHistory(skill_data)
     if needs_first_stamp:
         # Before the level is written: an unauthorized or uncomputable stamp stops the
         # command here, so it cannot leave a level behind without its stamp.
@@ -95,12 +106,16 @@ def meta_calibrate_command(args):
     )
     if level_num != old_level_num:
         action = "rank_up" if level_num > old_level_num else "demote"
+        details = f"Calibrated level from {old_level} to {level}"
+        if action == "demote" and is_placeholder_level:
+            action = "note"
+            details = f"First calibration: level set to {level} (unpublished placeholder was {old_level})"
 
         append_skill_event(
             skill_id,
             action,
             _get_contributor(),
-            f"Calibrated level from {old_level} to {level}",
+            details,
             registry_path=registry_path,
         )
 

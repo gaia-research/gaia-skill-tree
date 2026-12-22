@@ -13,6 +13,7 @@ import yaml
 
 from gaia_cli.commands.dev import calibrate as calibrateModule
 from gaia_cli.commands.dev.calibrate import meta_calibrate_command
+from gaia_cli.steward.sensors import _lastGovernedDemotion
 from gaia_cli.trustMagnitude import computeTrustMagnitudeInputHash
 from tests.authindex import writeBootstrapIndex
 
@@ -113,3 +114,42 @@ def test_an_unauthorized_stamp_writes_nothing(tmp_path):
     with pytest.raises(SystemExit):
         _calibrate(tmp_path)
     assert path.read_bytes() == original
+
+
+def _rankEvents(path: Path) -> list[tuple[str, str]]:
+    return [
+        (event["action"], event["details"]) for event in _frontmatter(path)["timeline"]
+        if event["action"] != "recalibrate_trust_magnitude"
+    ]
+
+
+def test_first_calibration_below_the_placeholder_is_not_a_demotion(tmp_path):
+    """#2745: the Steward drift sensor must not see a demotion that never happened."""
+    path = _registry(tmp_path, level="2★")
+    _calibrate(tmp_path, "1★")
+    assert _frontmatter(path)["level"] == "1★"
+    assert _rankEvents(path) == [
+        ("note", "First calibration: level set to 1★ (unpublished placeholder was 2★)")
+    ]
+    assert _lastGovernedDemotion(_frontmatter(path)["timeline"]) is None
+
+
+def test_the_next_lowering_is_a_real_demotion(tmp_path):
+    path = _registry(tmp_path, level="3★")
+    _calibrate(tmp_path, "2★")
+    _calibrate(tmp_path, "1★")
+    assert [action for action, _ in _rankEvents(path)] == ["note", "demote"]
+
+
+def test_a_published_record_without_rank_history_is_still_demoted(tmp_path):
+    stamp = "trustMagnitude: 12.5\noverallTrustGrade: C\ntrustMagnitudeInputHash: h\n"
+    path = _registry(tmp_path, stamp, level="2★")
+    _calibrate(tmp_path, "1★")
+    assert _rankEvents(path) == [("demote", "Calibrated level from 2★ to 1★")]
+
+
+def test_an_unstamped_record_with_rank_history_is_still_demoted(tmp_path):
+    history = "timeline:\n- timestamp: '2026-12-01T00:00:00Z'\n  action: rank_up\n  details: earlier\n"
+    path = _registry(tmp_path, history, level="2★")
+    _calibrate(tmp_path, "1★")
+    assert [action for action, _ in _rankEvents(path)] == ["rank_up", "demote"]
