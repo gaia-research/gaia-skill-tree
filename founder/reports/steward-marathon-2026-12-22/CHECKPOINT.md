@@ -48,7 +48,7 @@ Governance bootstrap: #2754, merged as `e271db916`.
 | #2735, #2703, #2708, #2704, #2712, #2691 | adopted whole in the first Steward landing |
 | #2679, #2690 | adopted in the first Steward landing, except the parts listed below |
 | #2684 | superseded by #2735 (same fix, and #2684 left a test failing) |
-| #2715 | superseded by #2708 |
+| #2715 | not adopted, left open: it narrows the stop that #2708 adds, so it can follow as its own change |
 | #2683, #2692, #2686 | adopted in the founder's pull request (they change Steward policy, decision records and privileged workflows) |
 | #2674, #2694, #2746, #2713, #2714 | superseded by one reconciled weekly-report landing for weeks 50 to 52 |
 | #2742, #2702, #2705, #2734 | dated records under `founder/`; adopted in a records landing where the gate allows |
