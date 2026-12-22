@@ -1,5 +1,5 @@
 {
- "generation": 2606,
+ "generation": 2607,
  "lane": {
   "entries": [
    {
@@ -7453,7 +7453,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-22T15:21:02.534596Z",
-   "expiresAt": "2026-12-22T15:51:23.754930Z",
+   "expiresAt": "2026-12-22T15:59:20.592308Z",
    "holder": "run-20261222T152102Z-69bc41b7"
   }
  },
@@ -206315,7 +206315,31 @@
    ]
   },
   "run-20261222T152102Z-69bc41b7": {
-   "actions": [],
+   "actions": [
+    {
+     "debtId": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac",
+     "emittedAt": "2026-12-22T15:29:19.927242Z",
+     "idempotencyKey": "verify:dispatch-3ee9ed6b9866ce537b12:1",
+     "params": {
+      "allowedModels": [
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "debtId": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac",
+      "effortRequired": true,
+      "forbiddenAgentIds": [
+       "abbb4dc7f28f92ef9"
+      ],
+      "verifierPromptPath": ".gaia/steward/full/run-20261222T152102Z-69bc41b7/verify-eedb44c3b6da.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "verify:eedb44c3b6da:1",
+     "type": "agent.verify"
+    }
+   ],
    "actor": "cli",
    "agentAssignments": [],
    "branches": [],
@@ -206373,6 +206397,14 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:recover"
+    },
+    {
+     "at": "2026-12-22T15:29:19.927242Z",
+     "debtId": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac",
+     "idempotencyKey": "verify:dispatch-3ee9ed6b9866ce537b12:1",
+     "kind": "agent.verify",
+     "status": "awaiting",
+     "stepId": "verify:eedb44c3b6da:1"
     }
    ],
    "thinkingEfforts": [],
@@ -206399,7 +206431,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-22T15:21:23.756404Z",
+ "updatedAt": "2026-12-22T15:29:20.592682Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
@@ -206556,10 +206588,10 @@
    "state": "building",
    "updatedAt": "2026-12-22T14:33:44.623409Z",
    "verification": {
-    "receipt": "steward-20261222T143730Z-7cff168c606da749",
+    "receipt": "steward-20261222T152131Z-a15262466dfd9a00",
     "stage": "awaiting-verifier",
     "verdict": "pending",
-    "verifierPromptPath": ".gaia/steward/full/run-20261222T140348Z-ff20a4a3/verify-eedb44c3b6da.prompt.md"
+    "verifierPromptPath": ".gaia/steward/full/run-20261222T152102Z-69bc41b7/verify-eedb44c3b6da.prompt.md"
    }
   },
   "debt:issue_suite_review:obra-superpowers:dc92428120a70e04": {
