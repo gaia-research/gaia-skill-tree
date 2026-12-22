@@ -50,4 +50,4 @@ def test_check_without_the_index_stops_and_changes_nothing(tmp_path, monkeypatch
     assert bd.main(["--check"]) == 1
 
     assert _git(tmp_path, "diff", "--name-only") == ""
-    assert "python scripts/generateNamedIndex.py --no-frontmatter-sync" in capsys.readouterr().err
+    assert "`python scripts/assemble_gaia.py && python scripts/generateNamedIndex.py --no-frontmatter-sync`" in capsys.readouterr().err

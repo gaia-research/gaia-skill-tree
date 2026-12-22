@@ -2310,7 +2310,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.check and not (ROOT / "registry" / "named-skills.json").is_file():
         print(
             "Error: registry/named-skills.json is missing, so --check cannot run; nothing was changed.\n"
-            "Prepare it with `python scripts/generateNamedIndex.py --no-frontmatter-sync`, then retry.",
+            "Prepare it with `python scripts/assemble_gaia.py && python scripts/generateNamedIndex.py --no-frontmatter-sync`, then retry.",
             file=sys.stderr,
         )
         return 1
