@@ -32,6 +32,11 @@ copied into the desk.
 
 from __future__ import annotations
 
+# json and os are read by decisionrecords.py now. They stay importable from here because
+# tests/steward/test_desk.py, whose bytes are pinned as reviewed, patches these shared modules
+# through this one (docs/agents/security/2283-dispositions.json).
+import json  # noqa: F401
+import os  # noqa: F401
 import re
 import textwrap
 from dataclasses import dataclass, field, replace

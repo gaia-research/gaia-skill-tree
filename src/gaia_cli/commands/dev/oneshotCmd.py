@@ -211,6 +211,19 @@ def planCommand(args) -> int:
     return 0
 
 
+def campaignFolderInUse(root: Path, campaign: str) -> bool:
+    """True when founder/reports/<campaign>/ exists in this checkout or in the fetched origin/main."""
+    folder = f"founder/reports/{campaign}"
+    if (root / folder).exists():
+        return True
+    tree = subprocess.run(["git", "-C", str(root), "ls-tree", "--full-tree", "origin/main", "--", folder],
+                          capture_output=True, text=True, check=False)
+    if tree.returncode != 0:
+        print("gaia dev oneshot steward-plan: origin/main could not be read; only this checkout was checked for "
+              f"{folder}/", file=sys.stderr)
+    return tree.returncode == 0 and bool(tree.stdout.strip())
+
+
 def stewardPlanCommand(args) -> int:
     root = Path(args.root)
     ledger = oneshot.newStewardLedger(args.campaign)
@@ -240,13 +253,13 @@ def stewardPlanCommand(args) -> int:
         if args.issue and (others or (args.apply and search["errors"])):
             raise ValueError(f"run {ledger['runId']} already has tracking issue(s) {others}; refusing a second" if others
                              else f"tracking issue search failed ({'; '.join(search['errors'])}); refusing to adopt")
+        if not search["byRun"] and campaignFolderInUse(root, args.campaign):
+            # The grant opens this folder for changes, so a new run must not inherit an old one's.
+            raise ValueError(f"founder/reports/{args.campaign}/ already exists and this run has no tracking issue of its own; "
+                             "choose a campaign slug that is not in use")
         if args.issue and not search["byRun"]:
             planned = oneshot.adoptIntakeIssue(ledger, args.issue, apply=args.apply)
         else:
-            if not search["byRun"] and (root / "founder" / "reports" / args.campaign).exists():
-                # The grant opens this folder for changes, so a new run must not inherit an old one's.
-                raise ValueError(f"founder/reports/{args.campaign}/ already exists and this run has no tracking issue; "
-                                 "choose a campaign slug that is not in use")
             planned = oneshot.ensureTrackingIssue(ledger, search, apply=args.apply)
         ledger["intakeIssue"] = {k: planned.get(k) for k in ("action", "number", "title", "labels")}
         if oneshot.issueSettled(planned):

@@ -96,8 +96,10 @@ def issue(number, body="", association="OWNER", state="open", **extra):
 @pytest.fixture
 def fakeGh(monkeypatch):
     def install(fake):
-        # oneshot's functions bind ghRun as a default argument, so replace what it calls.
-        monkeypatch.setattr(oneshot.subprocess, "run", lambda cmd, **kw: subprocess.CompletedProcess(cmd, 0, fake(cmd[1:]), ""))
+        # oneshot's functions bind ghRun as a default argument, so replace what it calls. Git stays real.
+        real = subprocess.run
+        monkeypatch.setattr(oneshot.subprocess, "run", lambda cmd, **kw: subprocess.CompletedProcess(cmd, 0, fake(cmd[1:]), "")
+                            if cmd[0] == "gh" else real(cmd, **kw))
         return fake
     return install
 
@@ -218,11 +220,25 @@ def testTheGrantCarriesTheCampaignInItsScope():
     assert not gate.revokes(oneshot.grantComment(grant), RUNID), "the grant explains the marker without using it"
 
 
-def testANewCampaignMayNotReuseAnOldFolder(tmp_path, capsys, fakeGh):
-    (tmp_path / "founder" / "reports" / "december-sweep").mkdir(parents=True)
-    fake = fakeGh(PlanGh())
-    code, err = plan(tmp_path, capsys, "--apply")
-    assert code == 1 and "already exists" in err and fake.writes == []
+@pytest.mark.parametrize("where", ["checkout", "origin/main"])
+def testANewCampaignMayNotReuseAnOldFolder(tmp_path, capsys, fakeGh, where):
+    record = tmp_path / "founder" / "reports" / "december-sweep" / "CAMPAIGN.md"
+    record.parent.mkdir(parents=True)
+    record.write_text("founder rulings\n")
+    if where == "origin/main":  # a stale checkout: only the fetched main has the folder
+        def git(*args):
+            subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t@example.invalid", *args],
+                           check=True, capture_output=True)
+        git("init", "-q")
+        git("add", "-A")
+        git("commit", "-qm", "x")
+        git("update-ref", "refs/remotes/origin/main", "HEAD")
+        record.unlink()
+        record.parent.rmdir()
+    fake = fakeGh(PlanGh(issues=[issue(80)]))
+    for extra in ((), ("--apply",), ("--issue", "80"), ("--issue", "80", "--apply")):
+        code, err = plan(tmp_path, capsys, *extra)
+        assert code == 1 and "already exists" in err and fake.writes == [], extra
     fakeGh(PlanGh(issues=[issue(77, MARKER)]))  # the same run, resumed: its folder is its own
     assert plan(tmp_path, capsys, "--apply")[0] == 0
 

@@ -44,7 +44,7 @@ import re
 import subprocess
 import unicodedata
 import uuid
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Sequence
@@ -53,13 +53,18 @@ from gaia_cli.oneshot import STEWARDPROFILE
 from gaia_cli.steward.primitives.redact import scrub
 from gaia_cli.steward.campaigns import (
     BADEFFORTS,
-    BUILDERMODELS,
+    BUILDERMODELS,  # noqa: F401  re-exported
     CAMPAIGN_DISPATCH_CAPS,
     CAMPAIGN_ROSTER_MODELS,
+    CampaignAuthorizationError,
     DISPATCH_CAP_DECISION_ENV,
+    FullRunError,
     ROSTER_DECISION_ENV,
     ROSTER_DECISION_PATTERN,
-    VERIFIERMODELS,
+    VERIFIERMODELS,  # noqa: F401  re-exported
+    allowedModels,
+    effectiveDispatchCaps,
+    reverifyAuthorization,
 )
 from gaia_cli.steward.controller import ScanResult, StewardController
 from gaia_cli.steward.ledger import (
@@ -162,10 +167,6 @@ CONTENDEDRETRIES = 80
 STATEDIRECTORY = Path(".gaia/steward/full")
 
 
-class FullRunError(RuntimeError):
-    """A runner precondition failed; nothing was changed."""
-
-
 class RecordRefused(FullRunError):
     """A driver-supplied outcome was refused. Input error; exit code 2."""
 
@@ -180,10 +181,6 @@ class LeaseLost(FullRunError):
 
 class OneShotRefused(FullRunError):
     """The one-shot route is not open to this run (policy, branch or run id)."""
-
-
-class CampaignAuthorizationError(FullRunError):
-    """Raised when campaign roster or dispatch-cap authorization fails or expires."""
 
 
 def _checkpoint(name: str) -> None:
@@ -596,115 +593,13 @@ class FullRunner:
             raise UnknownRun(f"unknown run {runId}")
         return run
 
-    def _campaignDecisionFor(
-        self, configured: str | None, field: str, run: Mapping[str, Any] | None = None,
-    ) -> str | None:
-        if run is None:
-            return configured
-        recorded = run.get(field)
-        if configured is not None and configured != recorded:
-            raise CampaignAuthorizationError(
-                f"run {run.get('runId', '')} was started with {field} {recorded!r}; "
-                f"refusing conflicting {configured!r}"
-            )
-        return recorded
-
-    def _validateCampaignDecision(
-        self,
-        decisionId: str,
-        spec: Mapping[str, Any],
-        *,
-        kindLabel: str,
-        run: Mapping[str, Any] | None = None,
-    ) -> None:
-        from gaia_cli.steward.decisionrecords import DECISIONS_RELATIVE_DIR, _check_record
-
-        recordPath = self.root / DECISIONS_RELATIVE_DIR / f"{decisionId}.json"
-        if recordPath.is_symlink() or not recordPath.is_file():
-            raise CampaignAuthorizationError(f"{kindLabel} record not found: {decisionId}")
-        try:
-            record = json.loads(recordPath.read_text(encoding="utf-8"))
-        except (OSError, ValueError) as exc:
-            raise CampaignAuthorizationError(f"cannot read {kindLabel} record {decisionId}: {exc}") from exc
-        if not isinstance(record, dict):
-            raise CampaignAuthorizationError(f"{kindLabel} record {decisionId} must be a JSON object")
-        checkErr = _check_record({**record, "_source": f"{DECISIONS_RELATIVE_DIR}/{decisionId}.json"})
-        if checkErr:
-            raise CampaignAuthorizationError(f"invalid {kindLabel} record {decisionId}: {checkErr}")
-        if record.get("id") != decisionId:
-            raise CampaignAuthorizationError(
-                f"{kindLabel} record id {record.get('id')!r} does not match {decisionId!r}"
-            )
-        if record.get("status") != "decided" or record.get("resolution") != "approved":
-            raise CampaignAuthorizationError(
-                f"{kindLabel} {decisionId} is not decided and approved "
-                f"(status={record.get('status')!r}, resolution={record.get('resolution')!r})"
-            )
-        trigger = run.get("trigger") if run is not None else self.config.trigger
-        if trigger not in spec["triggers"]:
-            raise CampaignAuthorizationError(
-                f"{kindLabel} {decisionId} is not authorized for trigger {trigger!r}"
-            )
-        branch = run.get("integrationBranch") if run is not None else self.config.integration_branch
-        if branch not in spec["integrationBranches"]:
-            raise CampaignAuthorizationError(
-                f"{kindLabel} {decisionId} is not authorized for integration branch {branch!r}"
-            )
-        nowTime = self.config.clock().astimezone(timezone.utc)
-        if not (spec["notBefore"] <= nowTime < spec["expiresAt"]):
-            raise CampaignAuthorizationError(
-                f"{kindLabel} {decisionId} is outside authorized campaign window "
-                f"({spec['notBefore'].isoformat()} to {spec['expiresAt'].isoformat()}; got {nowTime.isoformat()})"
-            )
-        if run is not None:
-            try:
-                runTime = parseTime(run.get("startedAt"))
-            except ValueError as exc:
-                raise CampaignAuthorizationError(
-                    f"{kindLabel} {decisionId} requires valid startedAt: {exc}"
-                ) from exc
-            if not (spec["notBefore"] <= runTime < spec["expiresAt"]):
-                raise CampaignAuthorizationError(
-                    f"{kindLabel} {decisionId} is outside authorized campaign window "
-                    f"({spec['notBefore'].isoformat()} to {spec['expiresAt'].isoformat()}; got {runTime.isoformat()})"
-                )
-
     def _allowedModels(self, role: str, run: Mapping[str, Any] | None = None) -> tuple[str, ...]:
-        if role not in {"builder", "verifier"}:
-            raise ValueError(f"unknown role {role!r}")
-        base = BUILDERMODELS if role == "builder" else VERIFIERMODELS
-        decisionId = self._campaignDecisionFor(self.config.roster_decision, "rosterDecision", run)
-        if decisionId is None:
-            return base
-        if (
-            not isinstance(decisionId, str)
-            or not ROSTER_DECISION_PATTERN.fullmatch(decisionId)
-            or decisionId not in CAMPAIGN_ROSTER_MODELS
-        ):
-            raise CampaignAuthorizationError(f"unknown or unauthorized campaign roster decision {decisionId!r}")
-        spec = CAMPAIGN_ROSTER_MODELS[decisionId]
-        self._validateCampaignDecision(decisionId, spec, kindLabel="campaign roster decision", run=run)
-        return base + spec[role]
+        return allowedModels(self.config, role, run)
 
     def _effectiveDispatchCaps(
         self, policy: StewardPolicy, run: Mapping[str, Any] | None = None,
     ) -> tuple[int, LanePolicy]:
-        decisionId = self._campaignDecisionFor(self.config.dispatch_cap_decision, "dispatchCapDecision", run)
-        if decisionId is None:
-            return policy.max_dispatches_per_run, policy.lane
-        if (
-            not isinstance(decisionId, str)
-            or not ROSTER_DECISION_PATTERN.fullmatch(decisionId)
-            or decisionId not in CAMPAIGN_DISPATCH_CAPS
-        ):
-            raise CampaignAuthorizationError(f"unknown or unauthorized campaign dispatch cap decision {decisionId!r}")
-        spec = CAMPAIGN_DISPATCH_CAPS[decisionId]
-        self._validateCampaignDecision(decisionId, spec, kindLabel="campaign dispatch cap decision", run=run)
-        # Policy limits below the global default 8 were explicitly narrowed in POLICY.yaml;
-        # campaign overrides only raise the global default 8->10 without overriding narrower caps.
-        maxDispatches = policy.max_dispatches_per_run if policy.max_dispatches_per_run < 8 else spec["maxDispatchesPerRun"]
-        maxInFlight = policy.lane.max_in_flight if policy.lane.max_in_flight < 8 else spec["maxInFlight"]
-        return maxDispatches, replace(policy.lane, max_in_flight=maxInFlight)
+        return effectiveDispatchCaps(self.config, policy, run)
 
     def _validateRunCampaignDecisions(
         self, run: Mapping[str, Any] | None = None, policy: StewardPolicy | None = None,
@@ -1326,7 +1221,6 @@ class FullRunner:
         re-runs mechanical verification with attribution, and emits fresh
         agent.verify actions for independent verifiers.
         """
-        from gaia_cli.steward.decisionrecords import DECISIONS_RELATIVE_DIR, _check_record
         from gaia_cli.steward.models import DispatchPacket
         from gaia_cli.steward.prompt import render_verifier_prompt
         from gaia_cli.steward.routing import (
@@ -1334,41 +1228,8 @@ class FullRunner:
             render_verification,
         )
 
-        ruling_stem = Path(ruling).stem
-        record_path = self.root / DECISIONS_RELATIVE_DIR / f"{ruling_stem}.json"
-        if not record_path.is_file():
-            raise FullRunError(f"decision record not found: {ruling}")
-        try:
-            record_data = json.loads(record_path.read_text(encoding="utf-8"))
-        except Exception as exc:
-            raise FullRunError(f"cannot parse decision record {ruling}: {exc}") from exc
-        if not isinstance(record_data, dict):
-            raise FullRunError(f"decision record {ruling} must be a JSON object")
-        record_data["_source"] = f"{DECISIONS_RELATIVE_DIR}/{ruling_stem}.json"
-        check_err = _check_record(record_data)
-        if check_err:
-            raise FullRunError(f"invalid decision record {ruling}: {check_err}")
-
-        canonical_ruling_id = str(record_data.get("id") or ruling_stem)
-        ruling = canonical_ruling_id
-
-        if record_data.get("status") != "decided" or record_data.get("resolution") != "approved":
-            raise FullRunError(
-                f"decision record {ruling} is not decided and approved "
-                f"(status={record_data.get('status')!r}, resolution={record_data.get('resolution')!r})"
-            )
-
-        authorized_debts = set(record_data.get("authorizedDebtIds") or ())
-        authorized_slugs = set(record_data.get("authorizedWorkItems") or ())
-        authorized_targets = record_data.get("authorizedTargets") or []
-
-        def authorized_for_run(debt_id: str) -> bool:
-            slug = _hash12(debt_id)
-            return any(
-                target["runId"] == runId
-                and (target["debtId"] == debt_id or target.get("workItem") == slug)
-                for target in authorized_targets
-            )
+        authorization = reverifyAuthorization(self.root, ruling)
+        ruling = authorization.ruling
 
         doc = self._load()
         run = doc["runs"].get(runId)
@@ -1379,11 +1240,6 @@ class FullRunner:
         target_debt_ids: list[str] = []
         if item_ids:
             for req in item_ids:
-                is_authorized = (
-                    req in authorized_debts
-                    or req in authorized_slugs
-                    or _hash12(req) in authorized_slugs
-                )
                 matched_debt_id: str | None = None
                 if req in doc["work"]:
                     matched_debt_id = req
@@ -1392,25 +1248,18 @@ class FullRunner:
                         if _hash12(d_id) == req:
                             matched_debt_id = d_id
                             break
-                if matched_debt_id is not None:
-                    if (
-                        matched_debt_id in authorized_debts
-                        or _hash12(matched_debt_id) in authorized_slugs
-                    ):
-                        is_authorized = True
-
-                if not is_authorized:
+                if not (authorization.covers(req) or (matched_debt_id is not None and authorization.coversDebt(matched_debt_id))):
                     raise FullRunError(f"item {req!r} is not authorized by decision record {ruling}")
                 if matched_debt_id is None:
                     raise FullRunError(f"work item {req!r} does not exist in run {runId}")
-                if not authorized_for_run(matched_debt_id):
+                if not authorization.coversRun(matched_debt_id, runId):
                     raise FullRunError(f"item {req!r} is not authorized for run {runId} by decision record {ruling}")
                 target_debt_ids.append(matched_debt_id)
         else:
             target_debt_ids = [
                 d_id
                 for d_id, w in doc["work"].items()
-                if authorized_for_run(d_id)
+                if authorization.coversRun(d_id, runId)
                 and w.get("runId") == runId
                 and w.get("state") == "escalated"
             ]
@@ -1455,7 +1304,7 @@ class FullRunner:
             existing = {Path(str(r)).stem for r in (work.get("consumedRulings") or []) if r}
             current = (work.get("verification") or {}).get("ruling")
             prior = {Path(str(v["ruling"])).stem for v in (work.get("priorVerifications") or []) if v.get("ruling")}
-            return canonical_ruling_id in existing or (bool(current) and Path(str(current)).stem == canonical_ruling_id) or canonical_ruling_id in prior
+            return ruling in existing or (bool(current) and Path(str(current)).stem == ruling) or ruling in prior
 
         resolved_targets: list[tuple[str, dict[str, Any], Path, Path]] = []
         for debt_id in target_debt_ids:

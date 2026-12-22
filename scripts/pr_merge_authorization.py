@@ -152,10 +152,10 @@ ONESHOTCONTRACT = "gaia-oneshot-v1"
 GRANTCONTRACT = "gaia-oneshot-grant-v1"
 GRANTMARKER = "gaia-oneshot-grant"
 # Revocation is a stop control, so it is read generously: any line that STARTS with
-# the marker, whatever the case, bullet, quote or emphasis around it. A mention in
-# the middle of a sentence is not one.
+# the marker after nothing but symbols, a list number or simple tags, in any case. A
+# mention in the middle of a sentence is not one.
 REVOKELINE = re.compile(
-    r"(?:[ \t\xa0>*+\-_~`#\"'/(\[]|\[[ xX]?\]|\d+[.)])*gaia-oneshot-revoke(?![a-z0-9-])(.*)", re.IGNORECASE)
+    r"(?:[\W_]|</?[a-z][a-z0-9]*(?:\s[^<>]*)?>|\[x\]|\d+[.)])*gaia-oneshot-revoke(?![a-z0-9-])(.*)", re.IGNORECASE)
 RUNID = re.compile(r"oneshot-[0-9a-f]{12}(?![0-9a-z])", re.IGNORECASE)
 REVIEWMARKER = re.compile(
     r"<!--\s*gaia-oneshot-review\s+v1\s+head=([0-9a-f]{40})\s+verdict=(approve|changes)\s+reviewer=([A-Za-z0-9._:/-]+)\s*-->")
@@ -269,7 +269,10 @@ ABSOLUTEFLOOREXCEPTIONS = (
 # Tests that judge Steward, authorization and trust. With every test helper
 # (guardTest) they are guard code on the one-shot route, and the unattended route,
 # which needs no review, refuses them.
-GUARDTESTS = ("tests/steward/**", "tests/test_authz.py", "tests/test_trust*.py")
+GUARDTESTS = (
+    "tests/steward/**", "tests/test_authz.py", "tests/test_trust*.py", "tests/test_curation_authorization.py",
+    "tests/test_grading.py", "tests/test_origin_rule.py", "tests/test_frozen_skills.py", "tests/test_meta_guard.py",
+)
 
 # Campaign records. A file that is already in one of these folders is history: no
 # list says which ones hold a founder ruling, so none may change except inside the

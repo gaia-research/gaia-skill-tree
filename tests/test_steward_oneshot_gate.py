@@ -179,7 +179,9 @@ def testAClosedIntakeIssueEndsACurationGrantToo():
     f"gaia-oneshot-revoke {RUN}", "```\r\ngaia-oneshot-revoke\r\n```", f"gaia-oneshot-revoke `{RUN}`",
     "**gaia-oneshot-revoke**", "gaia-oneshot-revoke.", "Gaia-Oneshot-Revoke", "gaia-oneshot-revoke #77",
     "gaia-oneshot-revoke please stop", "- gaia-oneshot-revoke", "* __gaia-oneshot-revoke__!", "> gaia-oneshot-revoke",
-    "/gaia-oneshot-revoke", "1. gaia-oneshot-revoke", "- [ ] gaia-oneshot-revoke", "\"gaia-oneshot-revoke\"", "\u200bgaia-oneshot-revoke",
+    "/gaia-oneshot-revoke", "<!-- gaia-oneshot-revoke -->", "<b>gaia-oneshot-revoke</b>",
+    '<p class="x"><b>gaia-oneshot-revoke</b></p>', "\U0001f6d1 gaia-oneshot-revoke", "! gaia-oneshot-revoke", "- [x] gaia-oneshot-revoke",
+    "1. gaia-oneshot-revoke", "- [ ] gaia-oneshot-revoke", "\"gaia-oneshot-revoke\"", "\u200bgaia-oneshot-revoke",
     f"gaia-oneshot-revoke oneshot-ffffffffffff and {RUN.upper()}", "Stop.\u2028gaia-oneshot-revoke"])
 def testRevokeCommentIsReadAsPeopleTypeIt(body):
     snap = snapshot()
@@ -189,6 +191,7 @@ def testRevokeCommentIsReadAsPeopleTypeIt(body):
 
 @pytest.mark.parametrize("body", [
     "To stop this, comment `gaia-oneshot-revoke`.", "gaia-oneshot-revoke oneshot-ffffffffffff", "see gaia-oneshot-revoke",
+    "<b>Never</b> gaia-oneshot-revoke", "\u00e9 gaia-oneshot-revoke",
     "- gaia-oneshot-revoke `oneshot-ffffffffffff`.", "gaia-oneshot-revoked last week", "gaia-oneshot-revoke-later"])
 def testMentioningTheRevokeMarkerDoesNotRevoke(body):
     snap = snapshot()
@@ -376,7 +379,8 @@ def testUnattendedRouteCannotLandTheGatesOwnTests():
 
 @pytest.mark.parametrize("path", [
     "tests/steward/test_models_policy.py", "tests/steward/issuehygiene/test_d1_policy.py", "tests/test_authz.py",
-    "tests/test_trust_magnitude.py", "tests/TEST_AUTHZ.py", "tests/conftest.py", "tests/helpers.py"])
+    "tests/test_curation_authorization.py", "tests/test_grading.py", "tests/test_origin_rule.py", "tests/test_frozen_skills.py",
+    "tests/test_meta_guard.py", "tests/test_trust_magnitude.py", "tests/TEST_AUTHZ.py", "tests/conftest.py", "tests/helpers.py"])
 def testUnattendedRouteRefusesTheTestsThatJudgeAuthority(path):
     refuses(decide(snapshot(files=[path], pullRequest={"body": "no trailers"})), "tests that need independent review")
 
