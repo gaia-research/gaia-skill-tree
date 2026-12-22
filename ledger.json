@@ -1,5 +1,5 @@
 {
- "generation": 2588,
+ "generation": 2589,
  "lane": {
   "entries": [
    {
@@ -7453,7 +7453,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-22T14:03:48.476122Z",
-   "expiresAt": "2026-12-22T15:15:58.635961Z",
+   "expiresAt": "2026-12-22T15:26:23.166919Z",
    "holder": "run-20261222T140348Z-ff20a4a3"
   }
  },
@@ -203916,6 +203916,29 @@
      "status": "pending",
      "stepId": "verify:eedb44c3b6da:1",
      "type": "agent.verify"
+    },
+    {
+     "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+     "emittedAt": "2026-12-22T14:56:22.531825Z",
+     "idempotencyKey": "verify:dispatch-fec35ca0c56afc7c6f2e:1",
+     "params": {
+      "allowedModels": [
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+      "effortRequired": true,
+      "forbiddenAgentIds": [
+       "ad2520594697ac439"
+      ],
+      "verifierPromptPath": ".gaia/steward/full/run-20261222T140348Z-ff20a4a3/verify-be5b23ce3a6b.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "verify:be5b23ce3a6b:1",
+     "type": "agent.verify"
     }
    ],
    "actor": "cli",
@@ -205238,6 +205261,14 @@
      "kind": "agent.verify",
      "status": "awaiting",
      "stepId": "verify:eedb44c3b6da:1"
+    },
+    {
+     "at": "2026-12-22T14:56:22.531825Z",
+     "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+     "idempotencyKey": "verify:dispatch-fec35ca0c56afc7c6f2e:1",
+     "kind": "agent.verify",
+     "status": "awaiting",
+     "stepId": "verify:be5b23ce3a6b:1"
     }
    ],
    "thinkingEfforts": [
@@ -205251,7 +205282,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-22T14:45:58.636390Z",
+ "updatedAt": "2026-12-22T14:56:23.167330Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
@@ -206440,7 +206471,12 @@
    "source": "trust-calibration-drift",
    "state": "building",
    "updatedAt": "2026-12-22T14:21:02.316698Z",
-   "verification": null
+   "verification": {
+    "receipt": "steward-20261222T144604Z-82f338d22138e7a4",
+    "stage": "awaiting-verifier",
+    "verdict": "pending",
+    "verifierPromptPath": ".gaia/steward/full/run-20261222T140348Z-ff20a4a3/verify-be5b23ce3a6b.prompt.md"
+   }
   },
   "debt:trust_calibration_drift:emilkowalski-break-ui:aabb29218917b154": {
    "assignments": [
