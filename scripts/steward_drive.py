@@ -427,9 +427,10 @@ class Driver:
             result, out = self.spawn(self.builderModelId(), self.buildEffort, promptPath)
         if out is None:
             return Handled(reason=self.failureText("builder", result))
+        blocked = out.get("blocked")
         noChange = out.get("noChange")
         summary = out.get("summary")
-        if not isinstance(noChange, bool):
+        if blocked is None and not isinstance(noChange, bool):
             return Handled(reason="builder output needs a boolean noChange")
         if not isinstance(summary, str) or not summary.strip():
             return Handled(reason="builder output needs a non-empty summary")
@@ -439,7 +440,11 @@ class Driver:
             "tokensIn": self.numberOrNone(out.get("tokensIn")),
             "tokensOut": self.numberOrNone(out.get("tokensOut")),
         }
-        if not noChange:
+        if blocked is not None:
+            # The builder stopped: pass its stop through for the runner to validate and escalate.
+            del outcome["noChange"]
+            outcome["blocked"] = blocked
+        elif not noChange:
             outputs = params.get("outputs") or {}
             diffRel = outputs.get("diffPath")
             proofRel = outputs.get("proofPath")
@@ -782,7 +787,7 @@ class Driver:
     @staticmethod
     def handledEntry(stepId: str, kind: str, outcome: Mapping[str, Any], status: str) -> dict[str, Any]:
         entry: dict[str, Any] = {"stepId": stepId, "type": kind, "recordedStatus": status}
-        for key in ("agentId", "model", "effort", "verdict", "decision", "noChange", "tokensIn", "tokensOut",
+        for key in ("agentId", "model", "effort", "verdict", "decision", "noChange", "blocked", "tokensIn", "tokensOut",
                     "outcome", "issue"):
             if key in outcome:
                 entry[key] = outcome[key]

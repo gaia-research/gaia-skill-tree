@@ -1142,7 +1142,7 @@ def build_docs_named_index(check: bool) -> bool:
                         file=sys.stderr,
                     )
                     return False
-            except Exception:
+            except Exception:  # steward: best-effort: a failure while classifying drift as routine falls through to the strict hard-fail diff below (fail-closed)
                 pass
         print("diff docs/graph/named/index.json")
         return True
@@ -1191,7 +1191,7 @@ def build_trust_ledger(check: bool) -> bool:
                 if json.dumps(a, sort_keys=True, ensure_ascii=False) == json.dumps(b, sort_keys=True, ensure_ascii=False):
                     globals()["_TRUST_LEDGER_ROUTINE"] = True
                     return False
-            except Exception:
+            except Exception:  # steward: best-effort: a failure in the normalized-equality check falls through to the materiality check and then the strict hard-fail diff (fail-closed)
                 pass
 
             # Materiality check: distinguish routine adoption drift from material trust changes
@@ -1273,7 +1273,7 @@ def build_installability_projection(check: bool) -> bool:
                         file=sys.stderr,
                     )
                     return False
-            except Exception:
+            except Exception:  # steward: best-effort: a failure while classifying drift as routine falls through to the strict hard-fail diff below (fail-closed)
                 pass
             print("diff docs/graph/installability/index.json")
             return True
@@ -1373,7 +1373,7 @@ def build_api_projection(check: bool) -> bool:
                         file=sys.stderr,
                     )
                     return False
-            except Exception:
+            except Exception:  # steward: best-effort: a failure while classifying drift as routine falls through to the strict hard-fail diff below (fail-closed)
                 pass
             for d in drifts:
                 print(f"diff docs/api/v1/{d}")
@@ -1780,6 +1780,11 @@ def build_profile_pages(check: bool) -> bool:
             shutil.rmtree(committed)
             shutil.copytree(out_dir, committed)
         return True
+
+
+# The warn-only artifacts of CLAUDE.md § Curation PR. An error in one of these steps
+# is printed but does not fail a write; --check still fails on any step error.
+WARNONLYSTEPS = frozenset({"badges", "og-cards", "okf-bundle", "trending-projection"})
 
 
 def build_badges(check: bool) -> bool:
@@ -2191,7 +2196,7 @@ def build_docs_graph_assets(check: bool) -> bool:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build generated Gaia docs regions.")
-    parser.add_argument("--check", action="store_true", help="Fail (exit 1) if generated docs drift from source. Not read-only: regenerates Class P/S artifacts before comparing (commit any docs/graph/* Class S changes).")
+    parser.add_argument("--check", action="store_true", help="Fail (exit 1) if generated docs drift from source. Needs registry/named-skills.json. Not read-only: regenerates Class P/S artifacts before comparing (commit any docs/graph/* Class S changes).")
     parser.add_argument("--auto-clean", action="store_true", help="(Opt-in) In write mode, remove left-only generated files in safe bundles (use cautiously)")
     parser.add_argument("--publication-rehearsal", metavar="OUTPUT_ROOT", help="Run the real docs builder in an isolated external scratch copy and stamp a rehearsal snapshot; never publishes approval.")
     parser.add_argument("--publication-rehearsal-worker", metavar="CONTEXT", help=argparse.SUPPRESS)
@@ -2304,6 +2309,16 @@ def main(argv: list[str] | None = None) -> int:
         changed = html_changed or readme_changed or health_changed
         print("Cache-bust strings updated." if changed else "Cache-bust strings already current.")
         return 0
+
+    # Without the (gitignored) named index, steps that regenerate in place would
+    # rewrite tracked files from partial input, so --check stops before any step.
+    if args.check and not (ROOT / "registry" / "named-skills.json").is_file():
+        print(
+            "Error: registry/named-skills.json is missing, so --check cannot run; nothing was changed.\n"
+            "Prepare it with `python scripts/assemble_gaia.py && python scripts/generateNamedIndex.py --no-frontmatter-sync`, then retry.",
+            file=sys.stderr,
+        )
+        return 1
 
     # Set the global AUTO_CLEAN flag for helper functions to consult.
     globals()["AUTO_CLEAN"] = bool(getattr(args, "auto_clean", False))
@@ -2551,9 +2566,20 @@ def main(argv: list[str] | None = None) -> int:
         print("Documentation is up to date.")
         return 0
     else:
-        if warnings:
-            print("\nDocumentation build completed with warnings/errors.", file=sys.stderr)
-            return 0
+        # A step that raised was recorded as "not changed", so the rest of the
+        # run looks complete. Fail like --check does so a caller that reads the
+        # exit status (`gaia dev docs`, sync-artifacts.yml) cannot commit a
+        # partial regeneration (#2498). The documented warn-only artifacts only
+        # warn: sync-artifacts.yml restores docs/badges itself and must not stop
+        # when the badge step refuses a stale snapshot.
+        failed = [name for name in (w.split(":", 1)[0] for w in warnings) if name not in WARNONLYSTEPS]
+        if failed:
+            print(
+                f"\nDocumentation build FAILED: {len(failed)} step(s) errored and "
+                f"their artifacts were not regenerated. Failing steps: {', '.join(failed)}",
+                file=sys.stderr,
+            )
+            return 1
         print("Documentation is up to date." if not changed else "Documentation regenerated.")
         return 0
 

@@ -112,12 +112,12 @@ def fast_yaml(enabled: bool) -> Iterator[None]:
 
     import yaml
 
-    loader = getattr(yaml, "CSafeLoader", None)
-    if not enabled or loader is None:
+    loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+    if not enabled or loader is yaml.SafeLoader:
         yield
         return
     original = yaml.safe_load
-    yaml.safe_load = lambda stream: yaml.load(stream, Loader=loader)  # CSafeLoader is a safe loader
+    yaml.safe_load = lambda stream: yaml.load(stream, Loader=loader)
     try:
         yield
     finally:

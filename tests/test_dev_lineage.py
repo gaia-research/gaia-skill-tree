@@ -19,6 +19,9 @@ from gaia_cli.commands.dev.lineageCmd import lineageCommand, normalizeRepo  # no
 from gaia_cli import trustMagnitude as tm  # noqa: E402
 
 TODAY = datetime.date.today().isoformat()
+# Resolved to "tomorrow" when the test body runs, not when pytest collects the parametrize list: a session that
+# collects just before midnight and executes just after would otherwise hold a value that is already "today".
+TOMORROW = "<tomorrow at execution time>"
 COMPONENTS = ["gsd-build/gsd-ship", "gsd-build/gsd-plan-phase"]
 
 
@@ -119,18 +122,47 @@ def test_dry_run_writes_nothing(registry, capsys):
     ({"approvalRef": "  "}, "--approval-ref is required"),
     ({"reachabilityRef": ""}, "--reachability-ref is required"),
     ({"reachableAt": "2026-13-01"}, "is not a YYYY-MM-DD date"),
-    ({"reachableAt": (datetime.date.today() + datetime.timedelta(days=1)).isoformat()}, "is in the future"),
+    ({"reachableAt": TOMORROW}, "is in the future"),
     ({"reachableAt": (datetime.date.today() - datetime.timedelta(days=31)).isoformat()}, "more than 30 days old"),
     ({"predecessorRepo": "https://github.com/open-gsd/gsd-core"}, "name the same repository"),
     ({"lineageRepo": "not-a-repo"}, "--repo must be"),
     ({"removePredecessor": "gsd-build/get-shit-done"}, "cannot be combined"),
 ])
 def test_preflight_refusals_write_nothing(registry, capsys, override, needle):
+    if override.get("reachableAt") == TOMORROW:
+        override = {**override, "reachableAt": (datetime.date.today() + datetime.timedelta(days=1)).isoformat()}
     before = snapshot(registry)
     with pytest.raises(SystemExit):
         lineageCommand(args(registry, **override))
     assert snapshot(registry) == before
     assert needle in capsys.readouterr().err
+
+
+def freezeClock(monkeypatch, day):
+    """Pin the date source lineageCmd reads (datetime.date.today) to ``day``."""
+    class FrozenDate(datetime.date):
+        @classmethod
+        def today(cls):
+            return day
+
+    monkeypatch.setattr("gaia_cli.commands.dev.lineageCmd.datetime", SimpleNamespace(date=FrozenDate))
+
+
+def test_future_boundary_survives_a_midnight_crossing(registry, capsys, monkeypatch):
+    """Today is accepted and tomorrow refused on whichever day the command runs; a value fixed at collection time
+    (the old parametrization) is no longer in the future once the clock has crossed midnight."""
+    one = datetime.timedelta(days=1)
+    day = datetime.date(2026, 12, 12)
+    collectedTomorrow = (day + one).isoformat()  # what the old parametrization captured at collection time
+    freezeClock(monkeypatch, day + one)  # the clock crosses midnight before the test executes
+    assert lineageCommand(args(registry, dryRun=True, reachableAt=collectedTomorrow)) == 0  # old form: DID NOT RAISE
+    capsys.readouterr()
+    # Execution-time form: tomorrow (relative to the clock now in force) is still refused ...
+    with pytest.raises(SystemExit):
+        lineageCommand(args(registry, reachableAt=(day + 2 * one).isoformat()))
+    assert "is in the future" in capsys.readouterr().err
+    # ... and the boundary holds: the clock's own today is accepted.
+    assert lineageCommand(args(registry, dryRun=True, reachableAt=(day + one).isoformat())) == 0
 
 
 def test_component_targets_are_refused_with_the_capstone_route(registry, capsys):

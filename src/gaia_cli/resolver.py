@@ -1,6 +1,5 @@
 import functools
 import json
-import os
 from gaia_cli.registry import registry_graph_path
 
 
@@ -8,15 +7,13 @@ from gaia_cli.registry import registry_graph_path
 def load_canonical_skills(registry_path=None):
     if registry_path is None:
         registry_path = registry_graph_path(".")
-    if not os.path.exists(registry_path):
-        pass
     canonical_skills = set()
     try:
         with open(registry_path, "r", encoding="utf-8") as f:
             data = json.load(f)
             for skill in data.get("skills", []):
                 canonical_skills.add(skill["id"])
-    except Exception:
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
         pass
     return canonical_skills
 

@@ -30,6 +30,7 @@ from urllib.parse import quote
 
 from scripts.lib.github_api import GitHubFetchError, fetch_json, head_check, is_permanent_unavailable
 from scripts.upstream_watcher.envelope import MAX_ROWS
+from scripts.upstream_watcher.envelope import is_valid_component_root as _is_valid_component_root
 from scripts.upstream_watcher.live import SuiteUnavailable, UnknownEvidenceError, retry_transient, unknown_read_detail
 
 # C9 (H-B): the requests a truncated tree's directory walk may make for one suite. Exhausting the budget makes the
@@ -39,17 +40,6 @@ TREE_REQUEST_BUDGET = 200
 _SLUG_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*\Z")
 _GIT_SHA_RE = re.compile(r"[0-9a-f]{40}\Z")
 _VALID_TREE_TYPES = frozenset({"blob", "tree", "commit"})
-
-
-def _is_valid_component_root(value: Any) -> bool:
-    if not isinstance(value, str) or not value:
-        return False
-    if value.startswith("/") or value.endswith("/") or "\\" in value:
-        return False
-    if any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in value):
-        return False
-    segments = value.split("/")
-    return not any(not seg or seg in (".", "..") for seg in segments)
 
 
 def _has_control_char(value: str) -> bool:

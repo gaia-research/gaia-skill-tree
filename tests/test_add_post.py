@@ -1327,3 +1327,12 @@ def test_inject_structured_data_stays_inside_docs(tmp_path, monkeypatch, capsys)
     assert changed == []
     assert "gaia-json-ld" not in outside.read_text(encoding="utf-8")
     assert capsys.readouterr().err.count("JSON-LD skipped") == 2
+
+
+def test_report_frontmatter_keeps_timestamp_spelling_and_rejects_python_tags():
+    module = _load_add_post()
+    meta, body = module.parse_frontmatter("---\ndate: 2026-02-30\nwhen: 2026-01-02 03:04:05\ntitle: T\n---\nbody\n")
+    assert meta == {"date": "2026-02-30", "when": "2026-01-02 03:04:05", "title": "T"}
+    assert body == "body"
+    with pytest.raises(ValueError):
+        module.parse_frontmatter("---\nx: !!python/object/apply:os.system [echo]\n---\nbody\n")

@@ -101,6 +101,7 @@ jobs:
     # cancellation (e.g. superseded PR push) stops it, as before.
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       # Always-reporting required check. Heavy steps are skipped ONLY when
       # `changes` succeeded with an explicit relevant=false.
@@ -211,6 +212,7 @@ jobs:
     # Fail closed: skipped only on an explicit, successful relevant=false.
     if: ${{ !cancelled() && !(needs.changes.result == 'success' && needs.changes.outputs.relevant == 'false') }}
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Checkout
         uses: actions/checkout@v4

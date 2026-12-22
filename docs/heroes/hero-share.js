@@ -3,7 +3,8 @@
  * Delegates to openHohFullscreenModal (from hoh-modal.js) with the
  * correct skill metadata. Also adds "scroll to stage" on modal close.
  *
- * Load AFTER hoh-modal.js and heroes.js.
+ * No page loads this file: the Hall renders from docs/js/atlas-heroes.js, and
+ * heroes.js, which drew the buttons handled here, is removed.
  */
 (function () {
   'use strict';
@@ -20,7 +21,7 @@
     var slug = skillId.split('/').pop() || handle;
 
     // Rank, type and branch ride on the button as data attributes written by
-    // heroes.js renderHeroStage. They used to be scraped back out of the
+    // the removed heroes.js renderHeroStage. They used to be scraped back out of the
     // rendered stats row, which read the "fused" count as the level and put the
     // wrong rank on every shared plaque; the DOM read is kept only as a
     // fallback for a stage rendered before those attributes existed.

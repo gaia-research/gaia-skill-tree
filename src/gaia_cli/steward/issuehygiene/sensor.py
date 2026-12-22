@@ -60,6 +60,7 @@ MAX_ITEMS_PER_DEBT = 200
 # Plans are derived for every proven item; the runner applies the per-run cap, not the sensor.
 PLAN_CEILING = 1_000_000
 NOT_EVALUATED_LIMIT = 10
+NOT_PROVEN_LIMIT = 3
 _TEXT_LIMIT = 400
 
 
@@ -226,11 +227,13 @@ def isReopened(item: Mapping[str, Any], closedAt: str | None) -> bool:
 
 def _suiteRow(item: Mapping[str, Any]) -> dict[str, Any]:
     notProven = item.get("notProven") if isinstance(item.get("notProven"), list) else []
+    reasons = [reason for reason in notProven if isinstance(reason, str)]
     return {
         "issue": item["issue"], "key": _text(item["key"], 200), "kind": _text(item.get("kind"), 32),
         "state": _text(item.get("state"), 32), "ruleId": _text(item.get("ruleId"), 64),
         "authority": item.get("authority"),
-        "notProven": [_text(reason, 120) for reason in notProven[:3] if isinstance(reason, str)],
+        "notProven": [_text(reason, 120) for reason in reasons[:NOT_PROVEN_LIMIT]],
+        "notProvenTotal": len(reasons), "notProvenCapped": len(reasons) > NOT_PROVEN_LIMIT,
     }
 
 

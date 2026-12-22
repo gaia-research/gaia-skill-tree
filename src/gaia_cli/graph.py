@@ -399,7 +399,7 @@ def write_graph_artifact(
                 with open(custom_state_path, "r", encoding="utf-8") as f:
                     custom_state = json.load(f)
                     custom_skills = custom_state.get("customSkills", [])
-            except Exception:
+            except (OSError, ValueError, KeyError, TypeError, AttributeError):
                 pass
         else:
             from gaia_cli.scanner import scan_skill_mds
@@ -561,7 +561,7 @@ def graph_command(args: Any) -> None:
             repo_title = detect_source_repo(config) if config else ""
         except NonPublicRepoError:
             is_workspace = True
-        except Exception:
+        except Exception:  # steward: best-effort: repo title is cosmetic
             pass
 
         if username or repo_title:
@@ -572,7 +572,7 @@ def graph_command(args: Any) -> None:
                 "named_map": ctx.named_map,
                 "title": repo_title or username,
             }
-    except Exception:
+    except Exception:  # steward: best-effort: degrade to canon mode when local context cannot load
         pass  # Degrade gracefully to canon mode
 
     try:
@@ -610,7 +610,7 @@ def graph_command(args: Any) -> None:
                 write_gexf(registry_path, output=Path.cwd() / ".gaia" / "gaia.gexf", skills=filtered_graph.get("skills"))
             else:
                 write_gexf(registry_path, skills=filtered_graph.get("skills"))
-        except Exception:
+        except Exception:  # steward: best-effort: GEXF regeneration must not block HTML output
             pass  # GEXF regen is best-effort
 
     if getattr(args, "open", True):

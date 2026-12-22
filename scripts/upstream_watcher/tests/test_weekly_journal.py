@@ -1535,3 +1535,34 @@ def test_save_commit_and_load_share_bounded_parser_without_masking_programmer_er
         commit_poll(tmp_path / "bug-commit.json", p1, authority, allow_bootstrap=True)
     with pytest.raises(AttributeError, match="simulated programmer error"):
         load_journal(save_path, authority)
+
+
+def test_shared_atomic_write_and_lock_helpers(tmp_path):
+    import fcntl
+
+    from scripts.upstream_watcher import weekly_effect as we
+
+    target = tmp_path / "ckpt.json"
+    weekly_journal._atomic_write_bytes(target, b"one")
+    weekly_journal._atomic_write_bytes(target, b"two")
+    assert target.read_bytes() == b"two"
+    assert [p.name for p in tmp_path.iterdir()] == ["ckpt.json"]
+
+    assert weekly_journal._lock_path_for(target) == tmp_path / "ckpt.json.lock"
+    # weekly_effect reuses the journal helpers rather than carrying copies.
+    assert we._atomic_write_bytes is weekly_journal._atomic_write_bytes
+    assert we._lock_path_for is weekly_journal._lock_path_for
+    assert we._exclusive_intent_lock is weekly_journal._exclusive_journal_lock
+
+    with weekly_journal._exclusive_journal_lock(target):
+        fd = os.open(str(weekly_journal._lock_path_for(target)), os.O_RDWR)
+        try:
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                held = False
+            except BlockingIOError:
+                held = True
+        finally:
+            os.close(fd)
+        assert held
+    assert (weekly_journal._lock_path_for(target).stat().st_mode & 0o777) == 0o600

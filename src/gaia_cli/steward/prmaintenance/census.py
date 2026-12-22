@@ -135,7 +135,8 @@ def validateCensus(raw: Any, now: Any, maxAgeSeconds: int = DEFAULT_MAX_AGE_SECO
         level = INCOMPLETE
     else:
         age = (nowAt - fetchedAt).total_seconds()
-        if age < 0:
+        # ``now`` is when the scan started; a census refreshed since then is not from the future.
+        if fetchedAt > utcNow():
             reasons.append("fetchedAt-in-future")
             level = INCOMPLETE
         elif age > maxAgeSeconds:
