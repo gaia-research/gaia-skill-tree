@@ -431,7 +431,7 @@ window.switchOsTab = function(btn) {
         fetcherContainer.removeAttribute('hidden');
       } else {
         fetcherContainer.setAttribute('hidden', '');
-        checkboxesContainer.innerHTML = '';
+        checkboxesContainer.replaceChildren();
         currentSkills = [];
         allDetectedSkills = [];
         if (skillTools) skillTools.setAttribute('hidden', '');
@@ -503,7 +503,7 @@ window.switchOsTab = function(btn) {
           .then(function(data) {
             fetchBtn.textContent = 'Fetch SKILL.md files';
             fetchBtn.disabled = false;
-            checkboxesContainer.innerHTML = '';
+            checkboxesContainer.replaceChildren();
             currentSkills = [];
             allDetectedSkills = [];
             renderPrompts();
@@ -528,7 +528,10 @@ window.switchOsTab = function(btn) {
             });
 
             if (skills.length === 0) {
-              checkboxesContainer.innerHTML = '<span style="font-size:.7rem;color:var(--muted)">No SKILL.md files found.</span>';
+              var none = document.createElement('span');
+              none.setAttribute('style', 'font-size:.7rem;color:var(--muted)');
+              none.textContent = 'No SKILL.md files found.';
+              checkboxesContainer.replaceChildren(none);
               if (skillTools) skillTools.setAttribute('hidden', '');
               return;
             }
