@@ -94,7 +94,7 @@ Spawn one agent per audit dimension. Parallelism matters here: 13 dimensions × 
 
 Dimensions:
 
-1. `star-bar` — every 3★+ named skill missing/dead `links.github` (META §2.4)
+1. `star-bar` — every 3★+ non-suite named skill missing a `blob/` `links.github`; a suite root is judged by its components, each needing its own `blob/` link (META §2.4)
 2. `liveness` — run `python scripts/verify_evidence.py`, return broken URLs (META §2.2 Liveness Heartbeat)
 3. `origin-attribution` — Origin is automatic (META §4.1, `src/gaia_cli/origin.py`): eligible contenders are named skills published at 2★ or above that are not support skills; highest published level, then TM; tied top contenders all hold it; a bucket with no eligible contender has no Origin; frozen skills keep their locked TM/grade. This dimension only reports a non-frozen file whose frontmatter `origin` mirror differs from the derived value (fix: `gaia dev docs`). Never propose a manual Origin reassignment.
 4. `unbacked-star` — named skills whose `level` is not backed by their own + inherited evidence (generics are starless — no overshoot possible)
