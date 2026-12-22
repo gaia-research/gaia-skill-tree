@@ -7,6 +7,12 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const {execFileSync} = require('node:child_process');
 const surfaces = require('../docs/js/challenge-surfaces.js');
+const {makeDocument, innerHtml} = require('./fixtures/fakeDom.js');
+
+// The page surfaces are built as DOM nodes; these mounts record them.
+const pageDoc = makeDocument();
+const mountNode = () => Object.assign(pageDoc.createElement('div'), {ownerDocument: pageDoc});
+const pageMounts = () => ({admitted: mountNode(), held: mountNode()});
 
 const fixture = JSON.parse(execFileSync('python3', [path.join(__dirname, 'fixtures/challenge_surfaces_fixture.py'),
   'skill/material-example', 'skill/scoped-example', 'skill/resolved-example'],
@@ -136,16 +142,18 @@ test('an unavailable projection leaves the chart byte-identical', () => {
 
 test('table rows gain a Contested link only when contested', () => {
   const cell = id => {
-    const out = {html: [], querySelector: sel => (sel === 'a' ? {textContent: id} : null), insertAdjacentHTML(where, html) { this.html.push(html); }};
+    const out = mountNode();
+    out.querySelector = sel => (sel === 'a' ? {textContent: id} : null);
     return out;
   };
   const cells = [cell('skill/scoped-example'), cell('someone/plain')];
   const tbody = {querySelectorAll: () => cells};
   const index = surfaces.contestedIndex(verified());
   assert.equal(surfaces.decorateRows(tbody, id => index[id] ? {entry: surfaces.combineEntries([index[id]])} : null, {root: '../../'}), 1);
-  assert.equal(cells[1].html.length, 0);
-  assert.match(cells[0].html[0], /class="cs-rowmark" href="\.\.\/\.\.\/trust\/challenges\/#subject-skill%2Fscoped-example"/);
-  assert.match(cells[0].html[0], /<span class="cs-rowmark__word">Contested<\/span>/);
+  assert.equal(cells[1].children.length, 0);
+  assert.equal(cells[0].children.length, 1);
+  assert.match(innerHtml(cells[0]), /class="cs-rowmark" href="\.\.\/\.\.\/trust\/challenges\/#subject-skill%2Fscoped-example"/);
+  assert.match(innerHtml(cells[0]), /<span class="cs-rowmark__word">Contested<\/span>/);
 });
 
 test('challenge history lists admitted events only, newest first; unavailable hides the block', () => {
@@ -154,14 +162,16 @@ test('challenge history lists admitted events only, newest first; unavailable hi
   assert.deepEqual(events.map(e => e.atUTC), events.map(e => e.atUTC).slice().sort().reverse());
   assert.ok(events.every(e => ['verified-publication', 'technical-resolution'].includes(e.type)));
   assert.ok(events.filter(e => e.type === 'technical-resolution').every(e => /^https:/.test(e.receiptUrl)));
-  const mount = {innerHTML: 'stale', hidden: false};
+  const mount = mountNode();
+  mount.textContent = 'stale';
   assert.equal(surfaces.renderHistory(mount, verified(), {root: '../../'}), events.length);
   assert.equal(mount.hidden, false);
-  assert.match(mount.innerHTML, /Events from admitted challenges only/);
-  assert.doesNotMatch(mount.innerHTML, /propos/i);
-  const empty = {innerHTML: 'stale', hidden: false};
+  assert.match(innerHtml(mount), /Events from admitted challenges only/);
+  assert.doesNotMatch(innerHtml(mount), /propos/i);
+  const empty = mountNode();
+  empty.textContent = 'stale';
   assert.equal(surfaces.renderHistory(empty, surfaces.parseProjection(unavailableDoc), {}), 0);
-  assert.equal(empty.innerHTML, '');
+  assert.equal(innerHtml(empty), '');
   assert.equal(empty.hidden, true);
   assert.deepEqual(surfaces.historyEvents(null), []);
 });
@@ -170,14 +180,14 @@ test('held reviews parse separately and never read as contested', () => {
   const parsed = surfaces.parseReviews(clone(fixture.reviews));
   assert.equal(parsed.reviews.length, 4);
   assert.match(parsed.reviews[0].evidenceUrl, /^https:\/\/github\.com\/gaia-research\/gaia-skill-tree\/tree\/main\/evidence\/frontier-challenges\/synthetic-review-0001$/);
-  const mounts = {admitted: {innerHTML: ''}, held: {innerHTML: ''}};
+  const mounts = pageMounts();
   surfaces.renderPage(mounts, {projection: surfaces.parseProjection(unavailableDoc), reviews: parsed}, {root: '../../'});
-  assert.doesNotMatch(mounts.held.innerHTML, /contested/i);
-  assert.doesNotMatch(mounts.held.innerHTML, /lc-mark|lc-chip|cs-chartmark|cs-rowmark/);
-  assert.match(mounts.held.innerHTML, /Case evidence/);
-  assert.match(mounts.held.innerHTML, /Synthetic Challenger 0\.0\.1<\/span><span class="cs-review__vs">against<\/span><span class="cs-review__side">skill\/held-example/);
-  assert.match(mounts.held.innerHTML, /Substantiated/);
-  assert.match(mounts.held.innerHTML, /changes no Trust Magnitude, star, grade, Origin or ranking/);
+  assert.doesNotMatch(innerHtml(mounts.held), /contested/i);
+  assert.doesNotMatch(innerHtml(mounts.held), /lc-mark|lc-chip|cs-chartmark|cs-rowmark/);
+  assert.match(innerHtml(mounts.held), /Case evidence/);
+  assert.match(innerHtml(mounts.held), /Synthetic Challenger 0\.0\.1<\/span><span class="cs-review__vs">against<\/span><span class="cs-review__side">skill\/held-example/);
+  assert.match(innerHtml(mounts.held), /Substantiated/);
+  assert.match(innerHtml(mounts.held), /changes no Trust Magnitude, star, grade, Origin or ranking/);
   assert.equal(surfaces.HELD_HEADING, 'Admission held, no effect on standing');
 });
 
@@ -200,22 +210,21 @@ test('a review that carries a dispute label, a proposal or a Gaia number is drop
 });
 
 test('the page states unavailable and empty truthfully and quietly', () => {
-  const mounts = () => ({admitted: {innerHTML: ''}, held: {innerHTML: ''}});
-  const quiet = mounts();
+  const quiet = pageMounts();
   surfaces.renderPage(quiet, {projection: surfaces.parseProjection(unavailableDoc), reviews: surfaces.parseReviews({contract: 'gaia-challenge-review/v1', reviews: []})}, {root: '../../'});
-  assert.match(quiet.admitted.innerHTML, /data-state="unavailable">No challenge has been admitted\./);
-  assert.match(quiet.held.innerHTML, /data-state="none">No review is on record\./);
-  assert.doesNotMatch(quiet.admitted.innerHTML + quiet.held.innerHTML, /lc-mark|lc-chip|<article|<table/);
-  const failed = mounts();
+  assert.match(innerHtml(quiet.admitted), /data-state="unavailable">No challenge has been admitted\./);
+  assert.match(innerHtml(quiet.held), /data-state="none">No review is on record\./);
+  assert.doesNotMatch(innerHtml(quiet.admitted) + innerHtml(quiet.held), /lc-mark|lc-chip|<article|<table/);
+  const failed = pageMounts();
   surfaces.renderPage(failed, {projection: {status: 'unavailable', subjects: [], loadFailed: true}, reviews: {reviews: [], loadFailed: true}}, {root: '../../'});
-  assert.match(failed.admitted.innerHTML, /data-state="failed"/);
-  assert.match(failed.held.innerHTML, /data-state="failed"/);
+  assert.match(innerHtml(failed.admitted), /data-state="failed"/);
+  assert.match(innerHtml(failed.held), /data-state="failed"/);
 });
 
 test('the page renders admitted subjects with marks, standing from approved data and receipt links', () => {
-  const mounts = {admitted: {innerHTML: ''}, held: {innerHTML: ''}};
+  const mounts = pageMounts();
   surfaces.renderPage(mounts, {projection: verified(), reviews: {reviews: [], loadFailed: false}}, {root: '../../'});
-  const html = mounts.admitted.innerHTML;
+  const html = innerHtml(mounts.admitted);
   assert.equal((html.match(/<article class="cs-subject"/g) || []).length, 3);
   assert.match(html, /id="subject-skill\/material-example" data-origin-contested="true"/);
   assert.match(html, /data-origin-contested="false"/);
@@ -264,9 +273,9 @@ test('held and triage reviews carry their own neutral reason line and never "con
   const parsed = surfaces.parseReviews(clone(fixture.reviews));
   assert.deepEqual(parsed.reviews.map(r => r.statusLabel), ['Admission held', 'Admission held', 'Rejected at triage', 'Deferred at triage']);
   assert.equal(parsed.reviews[1].holdReason, 'meta-not-recommended');
-  const mounts = {admitted: {innerHTML: ''}, held: {innerHTML: ''}};
+  const mounts = pageMounts();
   surfaces.renderPage(mounts, {projection: surfaces.parseProjection(unavailableDoc), reviews: parsed}, {root: '../../'});
-  const html = mounts.held.innerHTML;
+  const html = innerHtml(mounts.held);
   assert.match(html, /<dt>Reason<\/dt><dd>The independent assessment of this review does not recommend an admission review\.<\/dd>/);
   assert.match(html, /<dt>Reason<\/dt><dd>The lead was rejected at triage, before any experiment was preregistered or run\.<\/dd>/);
   assert.match(html, /<dt>Reason<\/dt><dd>The lead was deferred at triage, with no effect on standing; no experiment was run\.<\/dd>/);
