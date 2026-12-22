@@ -1,0 +1,127 @@
+{
+  "action": "dispatch",
+  "artifact": {
+    "allowedCommands": [
+      "gaia dev calibrate <skill_id> <target_level> --no-build",
+      "python scripts/inspectTrustMagnitude.py --skill <skill_id>",
+      "gaia steward scan",
+      "python -m pytest tests/steward/test_calibration_route.py"
+    ],
+    "allowedPaths": [
+      "registry/named/**"
+    ],
+    "authority": "B",
+    "budget": {
+      "maxMinutes": 0,
+      "maxTokens": 0,
+      "modelCalls": 0
+    },
+    "capability": "Confirm that one named skill's stored level sits below the level its recomputed Trust Magnitude grade allows, that the canonical calibrate preflights accept the promotion, and perform exactly that one governed calibration with the canonical verb, refusing rather than working around any gate.",
+    "debt": {
+      "authority": {
+        "class": "B"
+      },
+      "confidence": 1.0,
+      "currentState": {
+        "level": "2★"
+      },
+      "firstObservedAt": "2026-12-22T08:51:46Z",
+      "id": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+      "kind": "trust_calibration_drift",
+      "lastObservedAt": "2026-12-22T14:05:04Z",
+      "observationCount": 3,
+      "observedState": {
+        "calibrationCommand": "gaia dev calibrate emilkowalski/apple-design 3★",
+        "capOnlySuiteComponent": false,
+        "commandWouldBeRefused": false,
+        "direction": "promotion-candidate",
+        "frozen": false,
+        "gatesUnmet": [],
+        "priorGovernedDemotion": null,
+        "targetLevel": "3★",
+        "trustGrade": "A",
+        "trustMagnitude": 129.67,
+        "uniqueOriginCapped": true
+      },
+      "priority": {
+        "decisionImpact": 0.9,
+        "expectedCost": 0.2,
+        "exposure": 0.9,
+        "freshnessNeed": 0.8,
+        "importance": 0.9,
+        "score": 2.916
+      },
+      "schemaVersion": "steward-debt-v1",
+      "source": "trust-calibration-drift",
+      "status": "open",
+      "subject": {
+        "id": "emilkowalski/apple-design",
+        "type": "named-skill"
+      }
+    },
+    "dispatchId": "dispatch-fec35ca0c56afc7c6f2e",
+    "evidence": {
+      "confidence": 1.0,
+      "currentState": {
+        "level": "2★"
+      },
+      "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+      "lastObservedAt": "2026-12-22T14:05:04Z",
+      "observedState": {
+        "calibrationCommand": "gaia dev calibrate emilkowalski/apple-design 3★",
+        "capOnlySuiteComponent": false,
+        "commandWouldBeRefused": false,
+        "direction": "promotion-candidate",
+        "frozen": false,
+        "gatesUnmet": [],
+        "priorGovernedDemotion": null,
+        "targetLevel": "3★",
+        "trustGrade": "A",
+        "trustMagnitude": 129.67,
+        "uniqueOriginCapped": true
+      },
+      "source": "trust-calibration-drift",
+      "subject": {
+        "id": "emilkowalski/apple-design",
+        "type": "named-skill"
+      }
+    },
+    "forbiddenPaths": [
+      ".agents/skills/**",
+      ".claude/skills/**",
+      ".gaia/steward/**",
+      ".github/**",
+      "docs/**",
+      "founder/**",
+      "registry/nodes/**",
+      "registry/schema/**",
+      "skill-trees/**"
+    ],
+    "headCommit": "4728266eda63f28a06febda39b3f4d28c2c027f6",
+    "objective": "For the one subject skill, reproduce the below-ceiling finding on the current head, run exactly one `gaia dev calibrate <skill_id> <target_level> --no-build` to the packet's grade target, and return the diff the verb wrote (that skill's registry record only, with its timeline event). A refused preflight is a stop with no change. Never edit the record by hand, never regenerate docs, never touch another skill.",
+    "proof": [
+      "reproduce the below-ceiling finding for the subject skill on the current head, with stored level, recomputed Trust Magnitude, grade and target",
+      "run exactly one gaia dev calibrate <skill_id> <target_level> --no-build and report its exact output and exit code",
+      "show a diff confined to the subject skill's registry/named record, with the appended rank_up timeline event",
+      "obtain independent review before integration"
+    ],
+    "routine": "gaia-trust-calibration-steward",
+    "rule": "trust-calibration-drift",
+    "schemaVersion": "steward-dispatch-packet-v1",
+    "stopConditions": [
+      "the finding does not reproduce on the current head, or its stored level or target differs from the packet",
+      "the finding is lane-ineligible (ceiling-exceeded, frozen, last rank event a recorded demotion, cap-only suite component to 3★ or higher, or a refused or unevaluable preflight)",
+      "gaia dev calibrate exits non-zero (a refused preflight); report no_change and do not retry another way",
+      "the diff touches any path other than the subject skill's registry/named record",
+      "the verb would need --no-build removed, a docs regeneration, or a hand edit"
+    ]
+  },
+  "models": [],
+  "repairs": [],
+  "result": {
+    "status": "reported"
+  },
+  "runId": "steward-20261222T140504Z-0f7a1a6472eb17f1",
+  "scanReceiptId": "steward-20261222T140504Z-be22f03a1298f6d3",
+  "schemaVersion": "steward-routing-receipt-v1"
+}
