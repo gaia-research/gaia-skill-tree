@@ -27,6 +27,7 @@ from typing import Optional
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_REPO_ROOT / "src"))
 
+from gaia_cli.frontmatter import splitRecordFences  # noqa: E402
 from gaia_cli.trustMagnitude import (  # noqa: E402
     APEX_AGRADED_ORIGINS_MIN,
     APEX_TENURE_DAYS_MIN,
@@ -44,16 +45,17 @@ from gaia_cli.trustMagnitude import (  # noqa: E402
 
 
 def parseFrontmatter(path: Path) -> dict:
-    """Parse YAML frontmatter from a Markdown file."""
+    """Parse YAML frontmatter from a Markdown file; an error names the file."""
     import yaml
 
-    content = path.read_text(encoding="utf-8")
-    if not content.startswith("---"):
+    content = path.read_text(encoding="utf-8-sig")
+    frontmatter, _body = splitRecordFences(content, path)
+    if frontmatter is None:
         return {}
-    parts = content.split("---", 2)
-    if len(parts) < 3:
-        return {}
-    return yaml.safe_load(parts[1]) or {}
+    try:
+        return yaml.safe_load(frontmatter) or {}
+    except yaml.YAMLError as exc:
+        raise ValueError(f"{path}: {exc}") from exc
 
 
 def loadSkillById(skillId: str, repoRoot: Path) -> Optional[dict]:
@@ -100,19 +102,16 @@ def buildRegistryState(repoRoot: Path) -> dict:
     for jsonFile in nodesDir.rglob("*.json"):
         try:
             data = json.loads(jsonFile.read_text(encoding="utf-8"))
-        except (json.JSONDecodeError, OSError):
-            continue
+        except (ValueError, OSError) as exc:
+            raise ValueError(f"{jsonFile}: the node cannot be read ({type(exc).__name__})") from exc
         sid = data.get("id")
         if sid:
             genericSkillMap[sid] = data
 
     namedSkillMap: dict[str, dict] = {}
     for mdFile in namedDir.rglob("*.md"):
-        try:
-            meta = parseFrontmatter(mdFile)
-        except Exception as exc:
-            print(f"warning: skipping unparseable named skill {mdFile}: {exc}", file=sys.stderr)
-            continue
+        # No skip on error: an unread 6★ record would raise the free apex slots.
+        meta = parseFrontmatter(mdFile)
         sid = meta.get("id")
         if sid:
             namedSkillMap[sid] = meta

@@ -5,9 +5,11 @@ from __future__ import annotations
 
 import re
 import argparse
+import contextlib
 import filecmp
 import json
 import os
+import signal
 import subprocess
 import sys
 import tempfile
@@ -1226,7 +1228,9 @@ def build_trust_ledger(check: bool) -> bool:
                     b["version"] = "<normalized>"
                 fa = json.dumps(a, indent=2, ensure_ascii=False).splitlines(keepends=True)
                 fb = json.dumps(b, indent=2, ensure_ascii=False).splitlines(keepends=True)
-                for line in difflib.unified_diff(fa, fb, fromfile=str(committed), tofile=str(out_path)):
+                # Repository paths: under --check, ROOT is a temporary copy.
+                name = committed.relative_to(ROOT).as_posix()
+                for line in difflib.unified_diff(fa, fb, fromfile=name, tofile=f"{name} (regenerated)"):
                     print(line.rstrip())
             except Exception:
                 print("diff docs/graph/ledger/data.json")
@@ -2192,9 +2196,97 @@ def build_docs_graph_assets(check: bool) -> bool:
         raise RuntimeError(f"syncDocsGraphAssets.py failed: rc={rc}")
     return False
 
-def main(argv: list[str] | None = None) -> int:
+# Directories that are never build inputs; copying them would only cost time.
+_SCRATCHSKIP = frozenset({
+    ".git", ".venv", "venv", "node_modules", "__pycache__", ".pytest_cache", ".ruff_cache", ".worktrees",
+})
+
+
+def _scratchIgnore(directory: str, names: list[str]) -> set[str]:
+    """Skip caches, environments, nested checkouts (with their own .git), pipes and sockets."""
+    parent = Path(directory)
+    return {
+        name for name in names
+        if name in _SCRATCHSKIP or (parent / name / ".git").exists() or (parent / name / "pyvenv.cfg").is_file()
+        or not ((parent / name).is_dir() or (parent / name).is_file())
+    }
+
+
+def _runWorker(command: list[str], cwd: Path, env: dict[str, str]) -> int:
+    """Run the check worker in its own process group and leave none of it behind."""
+    grouped = hasattr(os, "killpg")
+    worker = subprocess.Popen(command, cwd=cwd, env=env, start_new_session=grouped)
+    try:
+        return worker.wait()
+    finally:
+        if worker.poll() is None:
+            with contextlib.suppress(ProcessLookupError):
+                if grouped:
+                    os.killpg(worker.pid, signal.SIGKILL)
+                else:
+                    worker.kill()
+            worker.wait()
+
+
+def _exitOnSignal(signum: int, _frame: object) -> None:
+    signal.signal(signum, signal.SIG_IGN)  # a second one must not cut the clean-up short
+    raise SystemExit(128 + signum)
+
+
+def _checkInScratchCopy() -> int:
+    """Run --check on a throwaway copy of the tree, so it cannot change a file here.
+
+    Check-mode steps regenerate artifacts in place and later steps read them, so
+    the whole pipeline runs unchanged on the copy. Interrupting or terminating
+    the run removes the copy and stops the worker. Returns 2 when the tree
+    cannot be copied, so that is never read as drift.
+    """
+    import shutil
+
+    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    gitDir = subprocess.run(
+        ["git", "rev-parse", "--absolute-git-dir"],
+        cwd=ROOT, env=env, capture_output=True, text=True, check=False, encoding="utf-8",
+    )
+    # The worker has its own group, so a hang-up or a kill of this process must reach it from here.
+    previous = {
+        signum: signal.signal(signum, _exitOnSignal)
+        for signum in (getattr(signal, name, None) for name in ("SIGTERM", "SIGHUP"))
+        if signum is not None and signal.getsignal(signum) is not signal.SIG_IGN
+    }
+    try:
+        with tempfile.TemporaryDirectory(prefix="gaia-docs-check-") as tmp:
+            scratch = Path(tmp) / "tree"
+            try:
+                shutil.copytree(ROOT, scratch, ignore=_scratchIgnore, ignore_dangling_symlinks=True)
+            except (OSError, shutil.Error) as exc:
+                failures = exc.args[0] if isinstance(exc, shutil.Error) else [(exc.filename, None, exc.strerror)]
+                print("Error: --check could not copy the tree, so nothing was checked and nothing was changed:\n"
+                      + "\n".join(f"  {source}: {why}" for source, _target, why in failures[:5]), file=sys.stderr)
+                return 2
+            if gitDir.returncode == 0:
+                # Steps read history. A pointer file shares it without copying it.
+                (scratch / ".git").write_text(f"gitdir: {gitDir.stdout.strip()}\n", encoding="utf-8")
+            env["PYTHONPATH"] = os.pathsep.join(
+                [str(scratch / "src")] + [p for p in env.get("PYTHONPATH", "").split(os.pathsep) if p]
+            )
+            sys.stdout.flush()
+            code = _runWorker(
+                [sys.executable, str(scratch / "scripts" / "build_docs.py"), "--check", "--check-in-place"],
+                scratch, env,
+            )
+    finally:
+        for signum, handler in previous.items():
+            signal.signal(signum, handler)
+    if code != 0:
+        print("Note: --check changed none of your files.")
+    return code if code >= 0 else 128 - code
+
+
+def main(argv: list[str] | None = None, isolate: bool = False) -> int:
     parser = argparse.ArgumentParser(description="Build generated Gaia docs regions.")
-    parser.add_argument("--check", action="store_true", help="Fail (exit 1) if generated docs drift from source. Needs registry/named-skills.json. Not read-only: regenerates Class P/S artifacts before comparing (commit any docs/graph/* Class S changes).")
+    parser.add_argument("--check", action="store_true", help="Fail (exit 1) if generated docs drift from source. Needs registry/named-skills.json. Run from the command line it works on a scratch copy and changes no file.")
+    parser.add_argument("--check-in-place", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--auto-clean", action="store_true", help="(Opt-in) In write mode, remove left-only generated files in safe bundles (use cautiously)")
     parser.add_argument("--publication-rehearsal", metavar="OUTPUT_ROOT", help="Run the real docs builder in an isolated external scratch copy and stamp a rehearsal snapshot; never publishes approval.")
     parser.add_argument("--publication-rehearsal-worker", metavar="CONTEXT", help=argparse.SUPPRESS)
@@ -2207,6 +2299,8 @@ def main(argv: list[str] | None = None) -> int:
              "without regenerating badges or other Class S artifacts.",
     )
     args = parser.parse_args(argv)
+    if args.check_in_place and not args.check:
+        parser.error("--check-in-place is only valid with --check")
     strict_rehearsal = bool(args.publication_rehearsal_worker)
     globals()["_STRICT_REHEARSAL"] = strict_rehearsal
     rehearsal_context = None
@@ -2308,8 +2402,8 @@ def main(argv: list[str] | None = None) -> int:
         print("Cache-bust strings updated." if changed else "Cache-bust strings already current.")
         return 0
 
-    # Without the (gitignored) named index, steps that regenerate in place would
-    # rewrite tracked files from partial input, so --check stops before any step.
+    # Without the (gitignored) named index, steps would work from partial input
+    # (and, run in place, rewrite tracked files from it), so --check stops here.
     if args.check and not (ROOT / "registry" / "named-skills.json").is_file():
         print(
             "Error: registry/named-skills.json is missing, so --check cannot run; nothing was changed.\n"
@@ -2317,6 +2411,9 @@ def main(argv: list[str] | None = None) -> int:
             file=sys.stderr,
         )
         return 1
+
+    if args.check and isolate and not args.check_in_place:
+        return _checkInScratchCopy()
 
     # Set the global AUTO_CLEAN flag for helper functions to consult.
     globals()["AUTO_CLEAN"] = bool(getattr(args, "auto_clean", False))
@@ -2558,7 +2655,6 @@ def main(argv: list[str] | None = None) -> int:
             if _drift_steps:
                 print(f"Drifting steps: {', '.join(_drift_steps)}", file=sys.stderr)
             print("Generated documentation is stale (source changed but committed docs/graph/* did not).")
-            print("Note: --check is NOT read-only — it already regenerated the Class S artifacts locally.")
             print("Run `gaia dev docs` and commit the updated docs/graph/* files (see CLAUDE.md § Class P vs Class S).")
             return 1
         print("Documentation is up to date.")
@@ -2583,4 +2679,4 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main(isolate=True))

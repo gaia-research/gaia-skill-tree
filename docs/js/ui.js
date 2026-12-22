@@ -28,12 +28,27 @@ window.switchOsTab = function(btn) {
 };
 
 (function(){
-  // Stage 1 — icon helper. Falls back to a no-op svg if icons.js failed to
-  // load (e.g. while debugging) so the copy button stays clickable.
+  // Stage 1 — icon helper. Builds the same node window.gaiaIcon describes (no
+  // title), so no markup is parsed. Falls back to a no-op svg if icons.js failed
+  // to load (e.g. while debugging) so the copy button stays clickable.
+  var SVG_NS = 'http://www.w3.org/2000/svg';
   function icon(id, opts){
-    return (typeof window.gaiaIcon === 'function')
-      ? window.gaiaIcon(id, opts || { size: 14 })
-      : '<svg class="ico" width="14" height="14" aria-hidden="true"></svg>';
+    var svg = document.createElementNS(SVG_NS, 'svg');
+    if (typeof window.gaiaIcon !== 'function') {
+      svg.setAttribute('class', 'ico');
+      svg.setAttribute('width', '14');
+      svg.setAttribute('height', '14');
+      svg.setAttribute('aria-hidden', 'true');
+      return svg;
+    }
+    svg.setAttribute('class', opts.className || 'ico');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('width', opts.size);
+    svg.setAttribute('height', opts.size);
+    var use = document.createElementNS(SVG_NS, 'use');
+    use.setAttribute('href', window.gaiaIconBase() + '#' + id);
+    svg.appendChild(use);
+    return svg;
   }
   function CLIP(){ return icon('copy', { size: 14 }); }
   function CHECK(){ return icon('copy-check', { size: 14, className: 'ico ico--ok' }); }
@@ -145,11 +160,11 @@ window.switchOsTab = function(btn) {
   window.copyToClipboard = copyToClipboard;
 
   function flashCopied(btn){
-    btn.innerHTML = CHECK();
+    btn.replaceChildren(CHECK());
     btn.classList.add('copied');
     btn.classList.add('copy-delight');
     setTimeout(function(){
-      btn.innerHTML = CLIP();
+      btn.replaceChildren(CLIP());
       btn.classList.remove('copied');
       btn.classList.remove('copy-delight');
     }, 1600);
@@ -167,7 +182,7 @@ window.switchOsTab = function(btn) {
       wrap.appendChild(pre);
       var btn = document.createElement('button');
       btn.className = 'copy-btn';
-      btn.innerHTML = CLIP();
+      btn.replaceChildren(CLIP());
       btn.title = 'Copy';
       btn.setAttribute('aria-label', 'Copy to clipboard');
       btn.addEventListener('click', function(){
@@ -280,10 +295,11 @@ window.switchOsTab = function(btn) {
 
     function handleCopy(targetBtn) {
       if (!targetBtn || targetBtn.disabled) return;
-      var origHTML = targetBtn.innerHTML;
+      var origNodes = Array.prototype.slice.call(targetBtn.childNodes);
+      function restore() { targetBtn.replaceChildren.apply(targetBtn, origNodes); }
       var origAria = targetBtn.getAttribute('aria-label') || 'Copy page context for agents';
       targetBtn.disabled = true;
-      targetBtn.innerHTML = icon('copy', { size: 15, className: 'ico' });
+      targetBtn.replaceChildren(icon('copy', { size: 15, className: 'ico' }));
       targetBtn.style.opacity = '0.5';
       targetBtn.setAttribute('aria-label', 'Fetching page context...');
 
@@ -298,12 +314,12 @@ window.switchOsTab = function(btn) {
           return copyToClipboard(text);
         })
         .then(function() {
-          targetBtn.innerHTML = icon('copy-check', { size: 15, className: 'ico ico--ok' });
+          targetBtn.replaceChildren(icon('copy-check', { size: 15, className: 'ico ico--ok' }));
           targetBtn.style.opacity = '';
           targetBtn.setAttribute('aria-label', 'Page context copied successfully!');
           targetBtn.classList.add('copied');
           setTimeout(function() {
-            targetBtn.innerHTML = origHTML;
+            restore();
             targetBtn.style.opacity = '';
             targetBtn.setAttribute('aria-label', origAria);
             targetBtn.classList.remove('copied');
@@ -311,7 +327,7 @@ window.switchOsTab = function(btn) {
           }, 1800);
         })
         .catch(function() {
-          targetBtn.innerHTML = origHTML;
+          restore();
           targetBtn.style.opacity = '';
           targetBtn.setAttribute('aria-label', 'Failed to copy page context');
           targetBtn.disabled = false;
@@ -415,7 +431,7 @@ window.switchOsTab = function(btn) {
         fetcherContainer.removeAttribute('hidden');
       } else {
         fetcherContainer.setAttribute('hidden', '');
-        checkboxesContainer.innerHTML = '';
+        checkboxesContainer.replaceChildren();
         currentSkills = [];
         allDetectedSkills = [];
         if (skillTools) skillTools.setAttribute('hidden', '');
@@ -487,7 +503,7 @@ window.switchOsTab = function(btn) {
           .then(function(data) {
             fetchBtn.textContent = 'Fetch SKILL.md files';
             fetchBtn.disabled = false;
-            checkboxesContainer.innerHTML = '';
+            checkboxesContainer.replaceChildren();
             currentSkills = [];
             allDetectedSkills = [];
             renderPrompts();
@@ -512,7 +528,10 @@ window.switchOsTab = function(btn) {
             });
 
             if (skills.length === 0) {
-              checkboxesContainer.innerHTML = '<span style="font-size:.7rem;color:var(--muted)">No SKILL.md files found.</span>';
+              var none = document.createElement('span');
+              none.setAttribute('style', 'font-size:.7rem;color:var(--muted)');
+              none.textContent = 'No SKILL.md files found.';
+              checkboxesContainer.replaceChildren(none);
               if (skillTools) skillTools.setAttribute('hidden', '');
               return;
             }

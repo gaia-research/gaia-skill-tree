@@ -34,6 +34,8 @@ import yaml
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAMED_DIR = os.path.join(REPO_ROOT, "registry", "named")
+sys.path.insert(0, os.path.join(REPO_ROOT, "src"))
+from gaia_cli.frontmatter import splitRecordFences  # noqa: E402
 
 # Seed list from #1803's audit. Each entry: skill id -> (tool name, maker/maintainer
 # name(s) that count as attribution — any one appearing in body or evidence notes
@@ -101,20 +103,17 @@ class AttributionResult:
 def load_named_skills():
     named = {}
     for path in glob.glob(os.path.join(NAMED_DIR, "**", "*.md"), recursive=True):
-        with open(path, "r", encoding="utf-8") as f:
+        with open(path, "r", encoding="utf-8-sig") as f:
             content = f.read()
-        if not content.startswith("---"):
+        frontmatter, body = splitRecordFences(content, path)
+        if frontmatter is None:
             continue
-        parts = content.split("---", 2)
-        if len(parts) < 3:
-            continue
-        data = yaml.safe_load(parts[1])
+        data = yaml.safe_load(frontmatter)
         if not isinstance(data, dict) or "id" not in data:
             continue
-        body = parts[2].strip()
         named[data["id"]] = {
             "meta": data,
-            "body": body,
+            "body": body.strip(),
             "path": os.path.relpath(path, REPO_ROOT),
         }
     return named
