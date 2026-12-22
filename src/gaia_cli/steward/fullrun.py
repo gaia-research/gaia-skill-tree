@@ -28,6 +28,10 @@ Properties the rest of the design leans on:
   contains.
 * **Unknown is not healthy.** Unknown sensor coverage refuses Class A and
   Class B, and the retro table never counts an unexecuted sensor as healthy.
+* **A one-shot run holds no merge authority.** `--oneshot` ties a run to a
+  founder-granted campaign (docs/adr/0001-steward-one-shot.md): its integration
+  branch must be the grant's own. The runner records that and stops there;
+  landing on `main` is `gaia dev oneshot land`, judged by the merge gate.
 """
 
 from __future__ import annotations
@@ -45,6 +49,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Sequence
 
+from gaia_cli.oneshot import STEWARDPROFILE
 from gaia_cli.steward.primitives.redact import scrub
 from gaia_cli.steward.controller import ScanResult, StewardController
 from gaia_cli.steward.ledger import (
@@ -174,6 +179,13 @@ CAMPAIGN_DISPATCH_CAPS: dict[str, dict[str, Any]] = {
 # the lane instead of holding the maxInFlight slot forever.
 STUCKBUILDINGSECONDS = 24 * 3600
 
+# One-shot campaigns (ADR-0001). The branch names the grant issue, so work done
+# anywhere else can never ride the grant.
+ONESHOTRUNID = re.compile(r"oneshot-[0-9a-f]{12}")
+ONESHOTBRANCH = re.compile(r"dev/steward-oneshot-([1-9][0-9]*)(?:-[a-z0-9][a-z0-9-]*)?")
+ONESHOTACTINGMODES = ("full", "verify")
+MERGEPOLICYPATH = Path(".github/merge-authorization.json")
+
 RUNLEASE = "run"
 RETAINEDRUNS = 25
 # Of the retained terminal runs, only the newest keep their full phase payloads
@@ -198,6 +210,10 @@ class UnknownRun(FullRunError):
 
 class LeaseLost(FullRunError):
     """This run no longer holds the `run` lease; another run owns the ledger."""
+
+
+class OneShotRefused(FullRunError):
+    """The one-shot route is not open to this run (policy, branch or run id)."""
 
 
 class CampaignAuthorizationError(FullRunError):
@@ -318,9 +334,14 @@ class FullRunConfig:
     evidence_remote: str = "origin"
     roster_decision: str | None = None
     dispatch_cap_decision: str | None = None
+    # Run ID of the one-shot campaign this run works for (`gaia dev oneshot steward-plan`). Implies afk.
+    oneshot: str | None = None
 
     def __post_init__(self) -> None:
         from gaia_cli.steward.custody import requestedMode
+
+        if self.oneshot is not None and not ONESHOTRUNID.fullmatch(str(self.oneshot)):
+            raise OneShotRefused(f"--oneshot needs a one-shot run id (oneshot-<12 hex>), not {self.oneshot!r}")
 
         self.evidence = requestedMode(self.evidence)
         if self.evidence == "git" and not getattr(self.store, "shared", False):
@@ -383,6 +404,7 @@ class RunView:
     ledger: dict[str, Any] = field(default_factory=dict)
     error: str | None = None
     browser: dict[str, bool] | None = None
+    oneShot: dict[str, Any] | None = None
 
     @property
     def exitCode(self) -> int:
@@ -411,6 +433,8 @@ class RunView:
         }
         if self.browser is not None:
             data["browser"] = self.browser
+        if self.oneShot is not None:
+            data["oneShot"] = self.oneShot
         if self.holder is not None:
             data["holder"] = self.holder
             data["holderPhase"] = self.holderPhase
@@ -723,6 +747,50 @@ class FullRunner:
         self._allowedModels("builder", run)
         self._effectiveDispatchCaps(policy or self._policyLoaded(), run)
 
+    def _oneShotRecord(self, campaignRunId: str, mode: str, branch: str | None) -> dict[str, Any]:
+        """What a one-shot run records about its campaign, or a refusal.
+
+        Reads only the checkout: the merge policy must carry the Steward profile
+        with the route switched on, and a run that can act must work on one of the
+        grant's own branches. The grant itself is judged by the merge gate at
+        landing time, never here.
+        """
+
+        name, version = STEWARDPROFILE
+        try:
+            policy = json.loads((self.root / MERGEPOLICYPATH).read_text(encoding="utf-8"))
+            oneShot = policy["oneShot"]
+            enabled, profile = oneShot["enabled"], oneShot["profiles"].get(name)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+            raise OneShotRefused(f"cannot read the one-shot policy from {MERGEPOLICYPATH}: {type(exc).__name__}") from exc
+        if enabled is not True:
+            raise OneShotRefused(f"the one-shot route is switched off (oneShot.enabled in {MERGEPOLICYPATH})")
+        if not isinstance(profile, dict) or profile.get("version") != version:
+            raise OneShotRefused(f"{MERGEPOLICYPATH} has no one-shot profile {name}@{version}")
+        match = ONESHOTBRANCH.fullmatch(branch or "")
+        if match is None and mode in ONESHOTACTINGMODES:
+            raise OneShotRefused(
+                f"a one-shot {mode} run works on dev/steward-oneshot-<grant issue> or "
+                f"dev/steward-oneshot-<grant issue>-<topic>, not {branch!r}; "
+                f"`gaia dev oneshot branch {campaignRunId}` prints the name for --integration-branch"
+            )
+        return {"runId": campaignRunId, "grantIssue": int(match.group(1)) if match else None,
+                "profile": f"{name}@{version}"}
+
+    @staticmethod
+    def _completedText(run: Mapping[str, Any]) -> str:
+        """What is left once a run completed. A one-shot run still has to land."""
+
+        oneShot = run.get("oneShot")
+        if not oneShot or run.get("mode") not in ONESHOTACTINGMODES:
+            return "nothing further for this run"
+        return (
+            f"the run is complete but nothing is on main yet, and this run grants no merge authority. Open the pull "
+            f"request from {run.get('integrationBranch')} with the trailers from `gaia dev oneshot trailers "
+            f"{oneShot['runId']}`, have its exact head reviewed independently, then land it with "
+            f"`gaia dev oneshot land <PR>` under grant issue #{oneShot['grantIssue']}"
+        )
+
     # ------------------------------------------------------------------
     # public API
     # ------------------------------------------------------------------
@@ -735,11 +803,14 @@ class FullRunner:
         if routine is not None and not 1 <= int(routine) <= 19:
             raise FullRunError("routine must be between 1 and 19")
         self._validateRunCampaignDecisions(None)
+        oneShot = None
+        if self.config.oneshot is not None:
+            oneShot = self._oneShotRecord(self.config.oneshot, mode, self.config.integration_branch)
         now = self._now()
         runId = f"run-{self.config.clock().astimezone(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}-{uuid.uuid4().hex[:8]}"
         phases = MODEPHASES[mode]
         options = {
-            "routine": routine, "debt": debt, "afk": bool(afk),
+            "routine": routine, "debt": debt, "afk": bool(afk) or oneShot is not None,
             "push": bool(self.config.push), "agents": bool(self.config.agents),
             "browser": self._browserSetting(),
         }
@@ -794,6 +865,8 @@ class FullRunner:
                 runEntry["rosterDecision"] = self.config.roster_decision
             if self.config.dispatch_cap_decision is not None:
                 runEntry["dispatchCapDecision"] = self.config.dispatch_cap_decision
+            if oneShot is not None:
+                runEntry["oneShot"] = oneShot
             doc["runs"][runId] = runEntry
             acquire_lease(doc, RUNLEASE, runId, now, self.config.lease_ttl_seconds)
             return {"existing": False, "unresolved": len(unresolved)}
@@ -820,8 +893,16 @@ class FullRunner:
             run = doc["runs"].get(runId)
             if run is None:
                 raise UnknownRun(f"unknown run {runId}")
+            recorded = run.get("oneShot")
+            if self.config.oneshot is not None and self.config.oneshot != (recorded or {}).get("runId"):
+                raise OneShotRefused(
+                    f"run {runId} was started with --oneshot {(recorded or {}).get('runId')!r}; "
+                    f"refusing to resume it with {self.config.oneshot!r}"
+                )
             if run["status"] not in OPENRUNSTATES:
                 return {"state": run["status"]}
+            if recorded is not None:
+                self._oneShotRecord(recorded["runId"], run["mode"], run["integrationBranch"])
             requested = self.config.integration_branch
             if requested is not None and requested != run["integrationBranch"]:
                 raise FullRunError(
@@ -1131,7 +1212,7 @@ class FullRunner:
                 return
             run["status"] = "completed"
             run["finishedAt"] = now
-            run["nextAction"] = "nothing further for this run"
+            run["nextAction"] = self._completedText(run)
             release_lease(doc, RUNLEASE, runId)
 
         self._mutateRun(runId, apply, message="steward full settle")
@@ -1239,7 +1320,8 @@ class FullRunner:
             holderPhase=holderRun.get("phase"),
             holderExpiresAt=doc["leases"][RUNLEASE]["expiresAt"] if held else None,
             activeRuns=[
-                {"runId": r["runId"], "mode": r["mode"], "phase": r["phase"], "status": r["status"]}
+                {"runId": r["runId"], "mode": r["mode"], "phase": r["phase"], "status": r["status"],
+                 **({"oneShot": r["oneShot"]} if r.get("oneShot") else {})}
                 for r in runs if r["status"] in OPENRUNSTATES
             ],
             workCounts=dict(sorted(counts.items())),
@@ -1252,7 +1334,8 @@ class FullRunner:
             lastScheduledRunAt=max(scheduled) if scheduled else None,
             recentRuns=[
                 {"runId": r["runId"], "mode": r["mode"], "status": r["status"], "startedAt": r["startedAt"],
-                 "readyWritesDisabled": (r.get("issueBacklog") or {}).get("readyWritesDisabled")}
+                 "readyWritesDisabled": (r.get("issueBacklog") or {}).get("readyWritesDisabled"),
+                 **({"oneShot": r["oneShot"]} if r.get("oneShot") else {})}
                 for r in runs[:10]
             ],
         )
@@ -2151,6 +2234,7 @@ class FullRunner:
             ledger=self._ledgerInfo(),
             error=run.get("error"),
             browser=copy.deepcopy(run.get("options", {}).get("browser")),
+            oneShot=copy.deepcopy(run.get("oneShot")),
         )
 
     # ------------------------------------------------------------------
@@ -3812,7 +3896,7 @@ class FullRunner:
                           "artifacts and run `gaia steward full run --verify`. Nothing is finished.")
             else:
                 status = "completed"
-                action = "nothing further for this run"
+                action = self._completedText(record)
             record["status"] = status
             record["desk"] = desk
             record["nextAction"] = action
