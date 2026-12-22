@@ -2270,6 +2270,10 @@ def _checkInScratchCopy() -> int:
             env["PYTHONPATH"] = os.pathsep.join(
                 [str(scratch / "src")] + [p for p in env.get("PYTHONPATH", "").split(os.pathsep) if p]
             )
+            # A killed worker cannot remove its own temporary folders, so they live inside this one.
+            workerTmp = Path(tmp) / "tmp"
+            workerTmp.mkdir()
+            env.update(dict.fromkeys(("TMPDIR", "TEMP", "TMP"), str(workerTmp)))
             sys.stdout.flush()
             code = _runWorker(
                 [sys.executable, str(scratch / "scripts" / "build_docs.py"), "--check", "--check-in-place"],

@@ -120,7 +120,8 @@ def test_a_tree_that_cannot_be_copied_is_exit_2_not_drift(buildDocs, checkout: P
 
 
 SLEEPER = """
-import os, subprocess, sys, time
+import os, subprocess, sys, tempfile, time
+tempfile.mkdtemp()
 child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
 with open(os.environ["PIDS"] + ".part", "w") as handle:
     handle.write(f"{os.getpid()} {child.pid}")
@@ -169,7 +170,7 @@ def test_a_terminated_check_leaves_no_copy_and_no_worker(checkout: Path, tmp_pat
         assert driver.wait(timeout=30) == 128 + signal.SIGTERM
     finally:
         driver.kill()
-    assert list(scratch.glob("gaia-docs-check-*")) == []
+    assert list(scratch.iterdir()) == []  # neither the copy nor the worker's own temporary folders
     for _ in range(100):
         if not any(_running(pid) for pid in started):
             break

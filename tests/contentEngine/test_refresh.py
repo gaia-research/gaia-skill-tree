@@ -137,17 +137,22 @@ def _brokenBuilder(tmp_path: Path, monkeypatch) -> list[str]:
     return []
 
 
-def _unreadableFile(tmp_path: Path, monkeypatch) -> list[str]:
-    api = _checkout(tmp_path, monkeypatch)
-    _trending(api, NOW.strftime("%Y-%m-%dT%H:%M:%SZ"))
-    (api / "trending" / "7d.json").write_text("<<<<<<< conflict", encoding="utf-8")
-    return ["--api-dir", str(api)]  # read as given, so no rebuild can replace it
+def _damagedFile(text: str):
+    def breakIt(tmp_path: Path, monkeypatch) -> list[str]:
+        api = _checkout(tmp_path, monkeypatch)
+        _trending(api, NOW.strftime("%Y-%m-%dT%H:%M:%SZ"))
+        (api / "trending" / "7d.json").write_text(text, encoding="utf-8")
+        return ["--api-dir", str(api)]  # read as given, so no rebuild can replace it
+
+    return breakIt
 
 
 @pytest.mark.parametrize(
     "breakIt, cause",
     [(_noBaseline, "no commit from 7 days ago"), (_noGit, "not a git repository"),
-     (_brokenBuilder, "boom"), (_unreadableFile, "cannot read trending/7d.json")],
+     (_brokenBuilder, "boom"),
+     *((_damagedFile(text), "cannot read trending/7d.json")
+       for text in ("<<<<<<< conflict", "null", "[]", '{"skills": null}'))],
 )
 def test_a_failed_publish_writes_nothing(tmp_path: Path, monkeypatch, capsys, breakIt, cause: str) -> None:
     extra = breakIt(tmp_path, monkeypatch)

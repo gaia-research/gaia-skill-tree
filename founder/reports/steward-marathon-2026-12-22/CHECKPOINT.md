@@ -49,8 +49,8 @@ Governance bootstrap: #2754, merged as `e271db916`.
 | #2679, #2690 | adopted in the first Steward landing, except the parts listed below |
 | #2684 | superseded by #2735 (same fix, and #2684 left a test failing) |
 | #2715 | not adopted, left open: it narrows the stop that #2708 adds, so it can follow as its own change |
-| #2683, #2692, #2686 | adopted in the founder's pull request (they change Steward policy, decision records and privileged workflows) |
-| #2674, #2694, #2746, #2713, #2714 | superseded by weeks 50 to 52 rebuilt in order in the first Steward landing, payload bytes unchanged |
+| #2683, #2692, #2686 | to be adopted in the founder's pull request (they change Steward policy, decision records and privileged workflows) |
+| #2674, #2694, #2746, #2713, #2714 | superseded by weeks 50 to 52 rebuilt in order in the first Steward landing, payload bytes unchanged. Left open for the founder: closing them is outside the grant, and routine 19 refuses to write until `prMaintenance.writeCoordination` is set up |
 | #2742, #2702, #2705, #2734 | dated records under `founder/reports/`; adopted whole in the first Steward landing. The 15 founder choices in #2742 were read back from the review page and match its record word for word |
 | #2741 | founder decision (issue-closure switch) |
 | #2752, #2753, #2755 and `integration/holiday-2026` | owned by another active session; not touched |
@@ -61,8 +61,35 @@ Left out of #2679 on purpose: its versions of #2608 and #2618 (the adopted pull 
 (#2712 replaces it), its fixes for #2594 and #2635 (another session's branch owns them), and the founder-gated files: `steward.yml`, `steward-full.yml`,
 `verify-evidence.yml` and the 10-issue closure pilot (#2741 replaces it).
 
+## Landings
+
+| Landing | Merge commit | Reviewed head | What it brought |
+|---|---|---|---|
+| Governance bootstrap, #2754 | `e271db916` | `b1174e6fd` | `/gaia-steward-full --oneshot`, ADR-0001 |
+| First Steward landing, #2757 | `3b565c07e` | `b3976a992` | twelve adopted pull requests, weekly reports 50 to 52, runner and detector repairs |
+| Second Steward landing | see its pull request | | second repair batch; this file travels with it |
+
+**Issues closed after #2757:** #2498, #2516, #2608, #2618 and #2700 by keyword; #2499, #2508, #2510 and #2625 with proof under founder card FD-23. #2680 was closed by keyword
+and reopened, because its detector waits in the founder's pull request.
+
+## Steward runs
+
+- `run-20261222T085037Z-1e1ccc64`: baseline on `main` `abc282582`. 33 of 33 detectors evaluated, 259 open debts.
+- `run-20261222T140348Z-ff20a4a3`: full lifecycle on the integration branch after the first landing. Every detector evaluated, 138 open debts, three dispatches. It ended as failed because
+  the machine's time limit stopped a scan during verification. The three builds stayed in shared custody.
+- A `--verify` run then adopted those three builds. Nothing was dispatched a second time.
+
+| Dispatch | Build | Outcome |
+|---|---|---|
+| `emilkowalski/apple-design`, 2 to 3 stars | `f2c19ba93` | verified, held at integration |
+| `emilkowalski/emil-design-eng`, 2 to 3 stars | `895019262` | built, held at integration |
+| `hikari9/auto-office` suite review (#2693) | `8b29add3d` | proposal only; nothing closed |
+
+**Why both calibrations are held:** the founder ruled on 2026-12-01 (HOLD-007 and HOLD-008) that both skills stay at 2 stars. FD-03 and e-2736 came later and are general.
+Neither takes that ruling back, so the founder decides (card MD-10). Do not land either before then.
+
 ## Resume here
 
 1. `gaia dev oneshot status oneshot-1983df93c951`, then this file, then the shared ledger (`GAIA_STEWARD_LEDGER_MAX_BYTES=67108864`, `--ledger git --evidence git`).
-2. Landings, in order: Steward repairs with weekly reports 50 to 52 and the dated records; then the second repair batch and lane work; then the Meta report.
+2. Landings, in order: Steward repairs with weekly reports 50 to 52 and the dated records (done, #2757); then the second repair batch; then the Meta report with the last lane work.
 3. The founder's pull request carries what the gate refuses. Never move those files into a landing.
