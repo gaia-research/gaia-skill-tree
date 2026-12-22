@@ -1178,16 +1178,14 @@ def build_trust_ledger(check: bool) -> bool:
                 committed.write_bytes(out_path.read_bytes())
             return True
         if check:
-            # Structural compare: normalize volatile fields (generatedAt, version)
+            # Structural compare: normalize the volatile generation timestamp.
             try:
                 import json
                 a = json.loads(committed.read_text(encoding="utf-8"))
                 b = json.loads(out_path.read_text(encoding="utf-8"))
-                for k in ("generatedAt", "version"):
-                    if k in a:
-                        a[k] = "<normalized>"
-                    if k in b:
-                        b[k] = "<normalized>"
+                for payload in (a, b):
+                    if "generatedAt" in payload:
+                        payload["generatedAt"] = "<normalized>"
                 if json.dumps(a, sort_keys=True, ensure_ascii=False) == json.dumps(b, sort_keys=True, ensure_ascii=False):
                     globals()["_TRUST_LEDGER_ROUTINE"] = True
                     return False
@@ -1213,7 +1211,7 @@ def build_trust_ledger(check: bool) -> bool:
             except Exception:
                 globals()["_TRUST_LEDGER_ROUTINE"] = False
 
-            # Emit a unified diff of the JSON payloads (with normalized timestamps/version)
+            # Emit a unified diff of the JSON payloads (with normalized timestamps).
             try:
                 import json, difflib
                 a = json.loads(committed.read_text(encoding="utf-8"))

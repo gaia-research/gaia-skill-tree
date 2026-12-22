@@ -4,7 +4,6 @@
 Writes ``docs/graph/ledger/data.json`` containing:
 
     {
-      "version":   "<gaia.json version>",
       "generatedAt": "<ISO 8601 UTC>",
       "rows": [ { skillId, tm, grade, currentStars, mayStars, juneStars, g7Stars, flag, apexResults, branch }, ... ],
       "summary": { total, S, A, B, C, ungraded, floor, up }
@@ -48,19 +47,10 @@ from gaia_cli.taxonomy import branchFor  # noqa: E402
 from gaia_cli.redaction import is_redacted  # noqa: E402
 
 DEFAULT_OUT = REPO_ROOT / "docs" / "graph" / "ledger" / "data.json"
-GAIA_JSON = REPO_ROOT / "registry" / "gaia.json"
 SKILL_TREES_DIR = REPO_ROOT / "skill-trees"
 
 # G7 cutover — anything before this date is "May meta" (pre-G7), at/after is "June meta".
 G7_CUTOVER = "2026-06-18T12:54:50Z"
-
-
-def readGaiaVersion() -> str:
-    try:
-        gj = json.loads(GAIA_JSON.read_text(encoding="utf-8"))
-        return gj.get("version") or ""
-    except Exception:
-        return ""
 
 
 def buildMayStarsMap() -> dict[str, str]:
@@ -228,7 +218,6 @@ def main() -> int:
     standings = publicOriginStandings(named_index.get("buckets", {}))
     payload = {
         "originStandings": standings,
-        "version":     readGaiaVersion(),
         "generatedAt": (evaluation_at_utc or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")),
         "summary":     summary,
         "rows":        rows,
