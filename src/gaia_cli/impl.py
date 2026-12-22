@@ -4138,7 +4138,7 @@ def get_parser():
     dev_docs.add_argument(
         "--check",
         action="store_true",
-        help="Fail (exit 1) if generated docs drift from source. NOTE: not read-only — it regenerates Class P/S artifacts, then compares; commit any docs/graph/* (Class S) changes it produces.",
+        help="Fail (exit 1) if generated docs drift from source. It works on a scratch copy and changes no file; run `gaia dev docs` to apply.",
     )
 
     dev_mcp = dev_sub.add_parser(
