@@ -69,6 +69,7 @@ from types import MappingProxyType
 from typing import Any, Mapping, Sequence
 
 from scripts.upstream_watcher import envelope
+from scripts.upstream_watcher.envelope import is_valid_component_root as _is_valid_component_root
 from scripts.upstream_watcher.approval import PayloadError
 from scripts.upstream_watcher.live import GhError
 from scripts.upstream_watcher.releaseidentity import validateReleaseSource
@@ -195,17 +196,6 @@ def format_utc(value: dt.datetime) -> str:
     if utc.microsecond:
         return utc.strftime("%Y-%m-%dT%H:%M:%S.%fZ")
     return utc.strftime("%Y-%m-%dT%H:%M:%SZ")
-
-
-def _is_valid_component_root(value: Any) -> bool:
-    if not isinstance(value, str) or not value:
-        return False
-    if value.startswith("/") or value.endswith("/") or "\\" in value:
-        return False
-    if any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in value):
-        return False
-    segments = value.split("/")
-    return not any(not seg or seg in (".", "..") for seg in segments)
 
 
 def _validate_poll_id(poll_id: Any) -> str:

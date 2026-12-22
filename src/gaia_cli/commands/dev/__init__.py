@@ -1316,6 +1316,7 @@ class DevCommand(Command):
             "provenance",
             "evidence-seed",
             "lineage",
+            "challenge",
         }
         # `embed --check` only reads the embeddings artifact and reports freshness: it
         # writes nothing, so it is never gated and takes no canonical writer lock.

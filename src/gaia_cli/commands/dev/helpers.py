@@ -793,7 +793,7 @@ def _get_contributor():
             )
             if match:
                 return match.group(1)
-    except Exception:
+    except (OSError, subprocess.SubprocessError):
         pass
     return "unknown"
 
@@ -812,7 +812,7 @@ def _is_verifier(username, registry_path=".") -> bool:
                     level = e.get("level", "2★")
                     if level and level[0].isdigit() and int(level[0]) >= 4:
                         return True
-    except Exception:
+    except (OSError, ValueError, TypeError, AttributeError):
         pass
     return False
 
@@ -1749,7 +1749,7 @@ def preflightLinkCommand(args) -> None:
                     try:
                         data = json.load(f)
                         targetPrereqs = data.get("prerequisites", [])
-                    except Exception:
+                    except (OSError, ValueError, AttributeError):
                         pass
                 break
         existingDups = [p for p in prereqsList if p in targetPrereqs]

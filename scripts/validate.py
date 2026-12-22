@@ -730,7 +730,9 @@ def validate_suites(graph, suites_dir=None, named_dir=None, schema_dir=None):
             skill_id = fm.get("id")
             if skill_id:
                 named_ids.add(skill_id)
-        except Exception:
+        except (OSError, ValueError):
+            # Unreadable/unparseable named files are already reported as errors
+            # by validate_named_skills; here the id is simply left out.
             pass
 
     # Load skillSuite schema if jsonschema is available

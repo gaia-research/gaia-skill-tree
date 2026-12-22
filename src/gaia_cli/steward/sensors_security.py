@@ -50,6 +50,7 @@ from gaia_cli.steward.primitives import (
     read_text_bounded,
     tracked_files,
 )
+from gaia_cli.steward.primitives.pyast import dotted_name
 from gaia_cli.steward.primitives.redact import CREDENTIAL_PATTERNS
 
 _IMPL_PATH = "src/gaia_cli/impl.py"
@@ -109,19 +110,6 @@ _OS_WRITES = frozenset(
 )
 
 
-def _dotted(node: ast.AST) -> str:
-    """Return ``a.b.c`` for a Name/Attribute chain, else an empty string."""
-
-    parts: list[str] = []
-    while isinstance(node, ast.Attribute):
-        parts.append(node.attr)
-        node = node.value
-    if isinstance(node, ast.Name):
-        parts.append(node.id)
-        return ".".join(reversed(parts))
-    return ""
-
-
 def _mode_writes(mode: ast.AST | None) -> bool:
     if isinstance(mode, ast.Constant) and isinstance(mode.value, str):
         return any(flag in mode.value for flag in "wax+")
@@ -141,9 +129,9 @@ def _write_call(call: ast.Call) -> str | None:
     if not isinstance(func, ast.Attribute):
         return None
     attr = func.attr
-    owner = _dotted(func.value)
+    owner = dotted_name(func.value)
     if owner == "json" and attr == "dump":
-        sink = _dotted(call.args[1]) if positional > 1 else ""
+        sink = dotted_name(call.args[1]) if positional > 1 else ""
         return None if sink in {"sys.stdout", "sys.stderr"} else "json.dump"
     if owner == "shutil" and attr in _SHUTIL_WRITES:
         return f"shutil.{attr}"
@@ -406,7 +394,7 @@ def _entry_guarded(function: ast.AST | None) -> bool:
         return False
     for statement in function.body:
         if isinstance(statement, ast.Expr) and isinstance(statement.value, ast.Call):
-            return _dotted(statement.value.func).endswith("require_operator")
+            return dotted_name(statement.value.func).endswith("require_operator")
         if isinstance(statement, ast.Expr) and isinstance(statement.value, ast.Constant):
             continue
         if isinstance(statement, (ast.Import, ast.ImportFrom)):
@@ -427,7 +415,7 @@ def _conditionally_gated(tree: ast.Module) -> frozenset[str]:
         if not isinstance(node, ast.If):
             continue
         calls_guard = any(
-            isinstance(call, ast.Call) and _dotted(call.func).endswith("require_operator")
+            isinstance(call, ast.Call) and dotted_name(call.func).endswith("require_operator")
             for statement in node.body
             for call in ast.walk(statement)
         )
@@ -505,11 +493,11 @@ def _calls_legacy_main(tree: ast.Module, function: str) -> bool:
         for node in ast.walk(functions[name]):
             if not isinstance(node, ast.Call):
                 continue
-            dotted = _dotted(node.func)
+            dotted = dotted_name(node.func)
             if dotted == f"{_LEGACY_MODULE}.main" or (
                 isinstance(node.func, ast.Attribute)
                 and node.func.attr == "main"
-                and _dotted(node.func.value) in legacy_aliases
+                and dotted_name(node.func.value) in legacy_aliases
             ):
                 return True
             if isinstance(node.func, ast.Name):
@@ -1041,7 +1029,7 @@ class _UnsafeVisitor:
     def _archive_kind(value: ast.AST) -> str | None:
         if not isinstance(value, ast.Call):
             return None
-        name = _dotted(value.func)
+        name = dotted_name(value.func)
         if name.endswith("ZipFile"):
             return "zip"
         if name.endswith(("tarfile.open", "TarFile", "TarFile.open")):
@@ -1104,7 +1092,7 @@ class _UnsafeVisitor:
             loader = call.args[1]
         if loader is None:
             return False
-        terminal = _dotted(loader).split(".")[-1]
+        terminal = dotted_name(loader).split(".")[-1]
         if terminal in _SAFE_YAML_LOADERS and terminal not in self._extended:
             return True
         # #2283 S5: a module-local SafeLoader subclass or a name bound only to

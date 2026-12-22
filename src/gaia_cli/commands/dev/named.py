@@ -230,7 +230,7 @@ def meta_update_named_command(args):
                     skill_id,
                     "note",
                     contributor,
-                    "Cleared GitHub link.",
+                    "Cleared GitHub link." + notesSuffix,
                     registry_path=registry_path,
                 )
             else:
@@ -238,7 +238,7 @@ def meta_update_named_command(args):
                     skill_id,
                     "note",
                     contributor,
-                    f"Updated GitHub link to {args.github_link}",
+                    f"Updated GitHub link to {args.github_link}" + notesSuffix,
                     registry_path=registry_path,
                 )
         if docsChanged:

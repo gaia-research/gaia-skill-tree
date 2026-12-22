@@ -3785,9 +3785,7 @@
           syntaxCopyBtn.className = 'copy-btn';
           syntaxCopyBtn.setAttribute('aria-label', 'Copy syntax for ' + name.textContent);
           syntaxCopyBtn.title = 'Copy syntax';
-          syntaxCopyBtn.innerHTML = (typeof window.gaiaIcon === 'function')
-            ? window.gaiaIcon('copy', { size: 14 })
-            : '<svg class="ico" width="14" height="14" aria-hidden="true"><use href="../assets/icons.svg#copy"></use></svg>';
+          setCopyIcon(syntaxCopyBtn);
           syntaxCopyBtn.addEventListener('click', function (e) {
             e.stopPropagation();
             if (typeof window.copyToClipboard === 'function') {
@@ -3837,10 +3835,21 @@
         table.after(list);
       });
 
-      function makeCopyIcon() {
-        return (typeof window.gaiaIcon === 'function')
-          ? window.gaiaIcon('copy', { size: 14 })
-          : '<svg class="ico" width="14" height="14" aria-hidden="true"><use href="../assets/icons.svg#copy"></use></svg>';
+      /* Fill a copy button with the site copy icon, built as SVG nodes (same shape window.gaiaIcon emits; constant inputs). */
+      function setCopyIcon(btn) {
+        const svgNs = 'http://www.w3.org/2000/svg';
+        const iconBase = (typeof window.gaiaIconBase === 'function')
+          ? window.gaiaIconBase()
+          : '../assets/icons.svg';
+        const svg = document.createElementNS(svgNs, 'svg');
+        svg.setAttribute('class', 'ico');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('width', '14');
+        svg.setAttribute('height', '14');
+        const use = document.createElementNS(svgNs, 'use');
+        use.setAttribute('href', iconBase + '#copy');
+        svg.appendChild(use);
+        btn.replaceChildren(svg);
       }
 
       /* Enhance authored example blocks: whole-block copy in label, per-line copy for runnable commands. */
@@ -3856,7 +3865,7 @@
           blockCopyBtn.className = 'copy-btn example-block-copy-btn';
           blockCopyBtn.setAttribute('aria-label', 'Copy all examples');
           blockCopyBtn.title = 'Copy all examples';
-          blockCopyBtn.innerHTML = makeCopyIcon();
+          setCopyIcon(blockCopyBtn);
           blockCopyBtn.addEventListener('click', function (e) {
             e.stopPropagation();
             if (typeof window.copyToClipboard === 'function') {
@@ -3922,7 +3931,7 @@
           btn.className = 'copy-btn example-line-btn';
           btn.setAttribute('aria-label', 'Copy command: ' + cmdText.split('\n')[0]);
           btn.title = 'Copy command';
-          btn.innerHTML = makeCopyIcon();
+          setCopyIcon(btn);
 
           btn.addEventListener('click', function (e) {
             e.stopPropagation();
