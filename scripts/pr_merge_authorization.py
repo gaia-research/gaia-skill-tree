@@ -155,7 +155,7 @@ GRANTMARKER = "gaia-oneshot-grant"
 # the marker, whatever the case, bullet, quote or emphasis around it. A mention in
 # the middle of a sentence is not one.
 REVOKELINE = re.compile(
-    r"(?:[ \t\xa0>*+\-_~`#\"'(\[]|\[[ xX]?\]|\d+[.)])*gaia-oneshot-revoke(?![a-z0-9-])(.*)", re.IGNORECASE)
+    r"(?:[ \t\xa0>*+\-_~`#\"'/(\[]|\[[ xX]?\]|\d+[.)])*gaia-oneshot-revoke(?![a-z0-9-])(.*)", re.IGNORECASE)
 RUNID = re.compile(r"oneshot-[0-9a-f]{12}(?![0-9a-z])", re.IGNORECASE)
 REVIEWMARKER = re.compile(
     r"<!--\s*gaia-oneshot-review\s+v1\s+head=([0-9a-f]{40})\s+verdict=(approve|changes)\s+reviewer=([A-Za-z0-9._:/-]+)\s*-->")
@@ -166,8 +166,8 @@ DESIGNMARKER = re.compile(
     r"<!--\s*gaia-oneshot-design\s+v1\s+head=([0-9a-f]{40})\s+verdict=(none|design)"
     r"(?:\s+basis=([A-Za-z0-9,._-]+))?\s+reviewer=([A-Za-z0-9._:/-]+)\s*-->")
 DESIGNBASES = ("equivalent", "factual", "accessibility", "generated")
-# Text written as a marker (an HTML comment, or "v1 ... head=") that names this head
-# but does not parse is a verdict nobody can read (markersFor).
+# Text written as a marker (an HTML comment, or "v1 ... head=") that names this head,
+# or no commit at all, but does not parse is a verdict nobody can read (markersFor).
 LOOSEMARKER = r"(<!--\s*)?gaia-oneshot-{kind}\b((?:(?!-->|gaia-oneshot-).){{0,600}})"
 MARKERFIELD = re.compile(r"^\s*v\d+\b.*?\bhead\s*=|^\s*head\s*=", re.DOTALL)
 HEXTOKEN = re.compile(r"(?<![0-9a-z])[0-9a-f]{7,40}(?![0-9a-z])")
@@ -238,6 +238,7 @@ ABSOLUTEFLOOR = (
     "**/yarn.lock", "**/pnpm-lock.yaml", "**/.npmrc", "**/*requirements*.txt", "**/setup.py",
     "**/wrangler.toml", "worker/**", "workers/**", ".githooks/**", "**/.mcp.json",
     "**/.gitattributes", "**/.gitmodules", "**/pytest.ini", "**/tox.ini", "**/setup.cfg",
+    "**/ruff.toml", "**/.ruff.toml",
     # Design: styles, tokens, fonts, images, badge and share-card assets, the
     # navigation mounts.
     "**/*.css", "docs/og/**", "docs/assets/**", "docs/badges/**", "DESIGN.md",
@@ -1527,7 +1528,8 @@ def markersFor(snapshot: Mapping[str, Any], headSha: str, pattern: re.Pattern[st
 
     def unreadable(text: str) -> bool:
         # Read without caring about case, spelling or a shortened SHA.
-        return any((opener or MARKERFIELD.search(rest)) and any(headSha.startswith(token) for token in HEXTOKEN.findall(rest))
+        return any((opener or MARKERFIELD.search(rest)) and any(
+                       headSha.startswith(token) for token in HEXTOKEN.findall(rest) or [headSha])
                    for opener, rest in loose.findall(text.lower()))
 
     markers: list[tuple[str, tuple[str, ...]]] = []

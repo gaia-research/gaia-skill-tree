@@ -179,7 +179,7 @@ def testAClosedIntakeIssueEndsACurationGrantToo():
     f"gaia-oneshot-revoke {RUN}", "```\r\ngaia-oneshot-revoke\r\n```", f"gaia-oneshot-revoke `{RUN}`",
     "**gaia-oneshot-revoke**", "gaia-oneshot-revoke.", "Gaia-Oneshot-Revoke", "gaia-oneshot-revoke #77",
     "gaia-oneshot-revoke please stop", "- gaia-oneshot-revoke", "* __gaia-oneshot-revoke__!", "> gaia-oneshot-revoke",
-    "1. gaia-oneshot-revoke", "- [ ] gaia-oneshot-revoke", "\"gaia-oneshot-revoke\"", "\u200bgaia-oneshot-revoke",
+    "/gaia-oneshot-revoke", "1. gaia-oneshot-revoke", "- [ ] gaia-oneshot-revoke", "\"gaia-oneshot-revoke\"", "\u200bgaia-oneshot-revoke",
     f"gaia-oneshot-revoke oneshot-ffffffffffff and {RUN.upper()}", "Stop.\u2028gaia-oneshot-revoke"])
 def testRevokeCommentIsReadAsPeopleTypeIt(body):
     snap = snapshot()
@@ -221,6 +221,8 @@ REVIEWTEXT = f"<!-- gaia-oneshot-review v1 head={HEAD} "
     f"<!-- gaia-oneshot-design v1 head={HEAD} verdict=design basis=new layout reviewer=d2 -->",
     f"<!-- gaia-oneshot-design v1 head={HEAD} verdict=Design reviewer=d2 -->",
     f"gaia-oneshot-review v1 head={HEAD} verdict=changes reviewer=b", f"`gaia-oneshot-review v1 by b, head = {HEAD[:8]}`",
+    "<!-- gaia-oneshot-review v1 verdict=changes reviewer=b -->", f"<!-- gaia-oneshot-review: changes --> {HEAD}",
+    f"<!-- gaia-oneshot-review v1 head={HEAD[:6]} verdict=changes reviewer=b -->",
     f"&lt;!-- gaia-oneshot-review v1 head={HEAD} verdict=changes --&gt;",
 ])
 def testAnUnreadableMarkerForThisHeadBlocksUntilItIsDeleted(body):
@@ -302,7 +304,7 @@ ABSOLUTE = [
     "src/gaia_cli/x.pyd", "src/gaia_cli/__pycache__/registry.cpython-312.pyc", "scripts/a.pth", "scripts/sitecustomize.py",
     "pyproject.toml", "uv.lock", "package.json", "scripts/steward-browser/package-lock.json", "wrangler.toml",
     "worker/index.js", "workers/x.js", ".githooks/pre-commit", ".mcp.json", "scripts/compress-assets.requirements.txt",
-    "tests/pytest.ini", "scripts/.gitattributes",
+    "tests/pytest.ini", "tests/ruff.toml", "scripts/.gitattributes",
     "docs/css/tokens.css", ".agents/skills/x/a.css", "docs/og/a.json", "docs/assets/readme.txt",
     "docs/badges/registry.json", "docs/badges/_assets/a/b.svg", "docs/meta/reports/tree.svg", "founder/reports/shot.png",
     "tests/fixtures/x.woff2", "DESIGN.md", "docs/js/mounts.js", "docs/js/site-nav.js",
