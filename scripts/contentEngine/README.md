@@ -15,6 +15,14 @@ tweetable URL.
 | `templates/archive.html.j2` | `/reports/index.html` landing page. |
 | `templates/_partials/{header,trending,ascended,contested}.md.j2` | Per-section fragments. |
 
+## Freshness
+
+The committed trending files only move at a release. When they predate the
+report's week, the generator rebuilds them in a temporary copy (measuring the 7d
+change against the skill projection committed 7 days earlier, from git history)
+and never writes `docs/api/v1/trending/`. A failed rebuild yields an `L3-empty`
+report with a notice. An explicit `--api-dir` or a past week is left as given.
+
 ## Publish gate
 
 `GAIA_CONTENT_ENGINE_PUBLISH`:

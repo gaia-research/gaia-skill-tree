@@ -24,8 +24,11 @@ import argparse
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
-from datetime import datetime, timezone
+import tempfile
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 # Repo root is three parents up: contentEngine/ → scripts/ → repo root
@@ -129,6 +132,74 @@ def loadContested(apiDir: Path, top: int = 3) -> list[dict]:
         )
     buckets = data.get("buckets", []) or []
     return buckets[:top]
+
+
+# ---------------------------------------------------------------------------
+# Refresh — the committed trending files only move when a release runs
+# ---------------------------------------------------------------------------
+
+
+def _needsRefresh(apiDir: Path, year: int, week: int) -> bool:
+    """True when this week's report would otherwise repeat an earlier week's rows.
+
+    Only for this checkout's own API directory and the week in progress: an
+    explicit --api-dir or a past week is a replay of pinned inputs, and old weeks
+    are never rebuilt from today's rankings.
+    """
+    if apiDir.resolve() != (ROOT / "docs" / "api" / "v1").resolve():
+        return False
+    if (year, week) != isoYearWeek(datetime.now(timezone.utc)):
+        return False
+    weekStart = datetime.fromisocalendar(year, week, 1).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return any(
+        str(_readJson(apiDir / "trending" / f"{name}.json").get("generatedAt") or "") < weekStart
+        for name in ("7d", "ascended", "contested")
+    )
+
+
+def _git(*args: str) -> str:
+    return subprocess.run(
+        ["git", "-C", str(ROOT), *args], capture_output=True, text=True, check=True,
+        encoding="utf-8", timeout=60,
+    ).stdout.strip()
+
+
+def _writeBaseline(historyDir: Path) -> None:
+    """Add the committed skill projection of 7 days ago to the builder's history.
+
+    That history only gains a day when a release runs. With none near that date
+    the builder lists every skill as new, its whole TM as the change.
+    """
+    then = datetime.now(timezone.utc) - timedelta(days=7)
+    commit = _git("rev-list", "-1", "--first-parent", f"--before={then:%Y-%m-%dT%H:%M:%SZ}", "HEAD")
+    if not commit:
+        raise RuntimeError("git history holds no commit from 7 days ago")
+    index = json.loads(_git("show", f"{commit}:docs/api/v1/skills/index.json"))
+    skills = list(index["skills"])
+    for page in range(2, index.get("totalPages", 1) + 1):
+        skills += json.loads(_git("show", f"{commit}:docs/api/v1/skills/page-{page}.json"))["skills"]
+    historyDir.mkdir(parents=True, exist_ok=True)
+    state = {s["id"]: {"tm": s.get("trustMagnitude", 0)} for s in skills}
+    (historyDir / f"{then:%Y-%m-%d}.json").write_text(json.dumps({"skills": state}), encoding="utf-8")
+
+
+def _buildFreshTrending(apiDir: Path, workDir: Path) -> Path:
+    """Rebuild the trending projection under workDir and return it as an API dir.
+
+    docs/api/v1/trending is never written: it is warn-only and must not ride
+    along in the report's pull request.
+    """
+    if (apiDir / "trending").is_dir():
+        shutil.copytree(apiDir / "trending", workDir / "trending")
+    _writeBaseline(workDir / "trending" / "history")
+    built = subprocess.run(
+        [sys.executable, str(_SCRIPTS_DIR / "buildTrendingProjection.py"), "--out-dir", str(workDir)],
+        capture_output=True, text=True, check=False, encoding="utf-8", errors="replace", timeout=180,
+    )
+    if built.returncode != 0:
+        tail = (built.stderr.strip().splitlines() or ["no output"])[-1]
+        raise RuntimeError(f"buildTrendingProjection.py exited {built.returncode}: {tail}")
+    return workDir
 
 
 # ---------------------------------------------------------------------------
@@ -354,13 +425,33 @@ def renderDraftMarkdown(report: dict, templateDir: Path, outPath: Path) -> None:
     outPath.write_text(text, encoding="utf-8")
 
 
+def _publishedPreviousUrl(report: dict, templateDir: Path, outPath: Path) -> str:
+    """Link to the previous week when its page is published but the payload says none.
+
+    The canonical JSON is frozen, and a report can be generated before the week
+    before it has landed. A page rendered outside the tree (the Steward proof)
+    is judged against the tree its templates come from.
+    """
+    try:
+        label = prevWeekLabel(report["isoYear"], report["isoWeek"])
+    except (KeyError, TypeError, ValueError):
+        return ""
+    reportsDir = outPath.parent.parent
+    if outPath.parent.name != report.get("reportId"):
+        reportsDir = templateDir.resolve().parents[2] / "docs" / "reports"
+    return f"/reports/{label}/" if (reportsDir / label / "index.html").is_file() else ""
+
+
 def renderHtml(report: dict, templateDir: Path, outPath: Path) -> None:
     """Render report.html.j2 → the public /reports/YYYY-WW/index.html."""
     env = _jinjaEnv(templateDir)
     mdTpl = env.get_template("report.md.j2")
     markdownBody = mdTpl.render(report=report)
     htmlTpl = env.get_template("report.html.j2")
-    text = htmlTpl.render(report=report, markdownBody=markdownBody)
+    urls = report.get("urls") or {}
+    previous = "" if urls.get("previous") else _publishedPreviousUrl(report, templateDir, outPath)
+    page = {**report, "urls": {**urls, "previous": previous}} if previous else report
+    text = htmlTpl.render(report=page, markdownBody=markdownBody)
     outPath.parent.mkdir(parents=True, exist_ok=True)
     outPath.write_text(text, encoding="utf-8")
 
@@ -430,9 +521,6 @@ def _prerenderArchive(docsRoot: Path) -> None:
     effort: without Node the template's plain list stands until the next `gaia dev docs`
     build, whose atlas-pages step renders it.
     """
-    import shutil
-    import subprocess
-
     node = shutil.which("node")
     script = Path(__file__).resolve().parents[1] / "atlas" / "prerender.mjs"
     if not node or not script.exists():
@@ -483,9 +571,21 @@ def run(
     version = _readVersion()
 
     # 1. Load + shape sections (mechanical, always succeeds on valid data).
-    trending = renderTrendingSection(loadTrending(apiDir, "7d", top=5))
-    ascended = renderAscendedSection(loadAscended(apiDir, top=5))
-    contested = renderContestedSection(loadContested(apiDir, top=3))
+    refreshNotice = None
+    with tempfile.TemporaryDirectory(prefix="gaia-weekly-trending-") as tmp:
+        if _needsRefresh(apiDir, year, week):
+            try:
+                apiDir = _buildFreshTrending(apiDir, Path(tmp))
+                print("[content-engine] committed trending files predate this week; "
+                      "rebuilt them in a temporary copy", file=sys.stderr)
+            except (OSError, subprocess.SubprocessError, RuntimeError, ValueError, KeyError) as exc:
+                # Stale rows are worse than none: empty sections reach the L3-empty stub.
+                refreshNotice = f"Trending refresh failed, so no rankings are shown: {exc}"
+                print(f"[content-engine] {refreshNotice}", file=sys.stderr)
+                apiDir = Path(tmp) / "unavailable"
+        trending = renderTrendingSection(loadTrending(apiDir, "7d", top=5))
+        ascended = renderAscendedSection(loadAscended(apiDir, top=5))
+        contested = renderContestedSection(loadContested(apiDir, top=3))
 
     sections = {
         "trending": trending,
@@ -505,7 +605,7 @@ def run(
         emptyStub = assembleReport(
             year, week, sections, "L3-empty", generatedAt, version, docsRoot
         )
-        emptyStub["notice"] = f"No trending data available: {exc}"
+        emptyStub["notice"] = refreshNotice or f"No trending data available: {exc}"
         report, layerFlag = emptyStub, "L3-empty"
 
     report["salvageLayer"] = layerFlag
