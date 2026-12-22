@@ -107,7 +107,7 @@ The 52 findings in routines 14 and 16 are files. Together they hold 101 pieces o
 
 The Steward handed out three bounded repairs of its own. Two rank promotions were built and verified, but both are **held**: the founder ruled on 1 December that these two skills stay at 2★, and no later ruling clearly takes that back. The third, a review of one upstream issue, was **rejected** by its verifier because it left out an earlier decision. Nothing from the three was merged.
 
-Three questions put to the founder in mid-December had no answer yet. The run treated them as routine engineering under the new ruling: it deleted five page scripts that no page loads, rewrote the sample pages instead of leaving them out of the check, and fixed the list of build steps that may fail with only a warning. The landing said so, and a revert restores each one.
+Three questions put to the founder in mid-December had no answer yet. The run treated them as routine engineering under the new ruling: it deleted five page scripts that no page loads, rewrote part of the sample pages instead of leaving them all out of the check, and fixed the list of build steps that may fail with only a warning. The landing said so, and a revert restores each one.
 
 ## How the work was checked
 

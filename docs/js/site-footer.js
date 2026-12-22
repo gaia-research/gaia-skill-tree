@@ -60,13 +60,13 @@
 
   // Pages that load icons.js show an icon while copying; every other page keeps the label.
   function showIcon(id, className) {
-    if (typeof window.gaiaIconBase !== 'function') return;
+    if (typeof window.gaiaIcon !== 'function') return;
     const ns = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(ns, 'svg');
     const attrs = { class: className, 'aria-hidden': 'true', width: 15, height: 15 };
     Object.keys(attrs).forEach(function (key) { svg.setAttribute(key, attrs[key]); });
     const use = document.createElementNS(ns, 'use');
-    use.setAttribute('href', window.gaiaIconBase() + '#' + id);
+    use.setAttribute('href', r + 'assets/icons.svg#' + id);
     svg.appendChild(use);
     copyButton.replaceChildren(svg);
   }

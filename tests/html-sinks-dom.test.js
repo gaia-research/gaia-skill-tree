@@ -174,23 +174,28 @@ test('the footer copy button copies agent.md without ui.js, from every depth, an
         fetch: (url) => { asked.push(url); return Promise.resolve({ok: true, text: () => Promise.resolve('context')}); },
         navigator: {clipboard: {writeText: (text) => { copied.push(text); return Promise.resolve(); }}}};
       sandbox.window = sandbox;
-      if (icons) sandbox.gaiaIconBase = () => 'assets/icons.svg';
+      if (icons) sandbox.gaiaIcon = () => '';
       const context = vm.createContext(sandbox);
       vm.runInContext(source('mounts.js'), context);
       vm.runInContext(source('site-footer.js'), context);
       const button = findTag(mount, 'button')[0];
-      button.style = {}; button.classList = {add() {}, remove() {}}; button.childNodes = button.children.length ? button.children : [button.textContent];
+      button.style = {}; button.classList = {add() {}, remove() {}}; button.childNodes = [doc.createTextNode(button.textContent)];
       const before = innerHtml(button);
       button.listeners.click();
       await new Promise(setImmediate);
       assert.deepEqual([asked, copied], [[wanted], ['context']]);
       assert.equal(button.attrs['aria-label'], 'Page context copied successfully!');
-      if (icons) assert.equal(findTag(button, 'use')[0].attrs.href, 'assets/icons.svg#copy-check');
+      if (icons) assert.equal(findTag(button, 'use')[0].attrs.href, wanted.replace('agent.md', 'assets/icons.svg#copy-check'));
       else assert.equal(innerHtml(button), before);
       assert.equal(later.length, 1);
       later[0]();
-      assert.equal(button.attrs['aria-label'], 'Copy page context for agents');
-      assert.equal(button.disabled, false);
+      const atRest = () => [innerHtml(button), button.attrs['aria-label'], button.disabled, button.style.opacity];
+      assert.deepEqual(atRest(), [before, 'Copy page context for agents', false, '']);
+      sandbox.fetch = () => Promise.resolve({ok: false, status: 404, text: () => Promise.resolve('not found page')});
+      button.listeners.click();
+      await new Promise(setImmediate);
+      assert.deepEqual(copied, ['context'], 'an error page is never copied');
+      assert.deepEqual(atRest(), [before, 'Failed to copy page context', false, '']);
     }
   }
   assert.ok(!source('ui.js').includes('copyAgentFooterBtn'), 'one script owns the button');

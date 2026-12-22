@@ -61,7 +61,7 @@ Left out of #2679 on purpose: its versions of #2608 and #2618 (the adopted pull 
 (#2712 replaces it), its fixes for #2594 and #2635 (another session's branch owns them), and the founder-gated files: `steward.yml`, `steward-full.yml`,
 `verify-evidence.yml` and the 10-issue closure pilot (#2741 replaces it).
 
-**December cards handled without an answer:** FD-16 (five unused page scripts deleted), FD-17 (sample pages rewritten instead of excluded) and FD-24 (which docs steps may fail softly)
+**December cards handled without an answer:** FD-16 (five unused page scripts deleted), FD-17 (four of its eight sample pages rewritten, none excluded) and FD-24 (which docs steps may fail softly)
 had no founder answer. #2757 did them as routine engineering under the 22 December ruling and says so; a revert restores each one.
 
 ## Landings

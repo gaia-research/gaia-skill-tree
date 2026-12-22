@@ -20,7 +20,7 @@ Maintained by the Orchestrator agent. Newest entries first within each section.
 ### TLDR
 - **Steward one-shot is live** (ADR-0001, #2754): `/gaia-steward-full --oneshot` may land verified, non-design maintenance. Policy, governance, schemas, the trust engine, releases and design stay with the founder.
 - **Open Steward findings 259 to 138**, all 33 detectors evaluated. No star, Trust Magnitude or Origin changed. Landings #2757 and #2758; Meta report 2026-12-22.
-- **Founder actions left:** merge #2759, and ten cards on the private decision page named in `reports/steward-marathon-2026-12-22/CHECKPOINT.md`.
+- **Founder actions left:** ten cards on the private decision page named in `reports/steward-marathon-2026-12-22/CHECKPOINT.md` (merging #2759 is card MD-07), and the repository setting behind #2732.
 - **Do not land** `emilkowalski/apple-design` or `emil-design-eng` at 3★ before the founder answers: HOLD-007 and HOLD-008 of 2026-12-01 keep both at 2★.
 - **Next orchestrator:** read that checkpoint first. `integration/holiday-2026` belongs to another session.
 
