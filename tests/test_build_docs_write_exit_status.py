@@ -56,6 +56,36 @@ def test_write_mode_exits_nonzero_and_names_the_failing_step(monkeypatch, capsys
     assert "Failing steps: tree-md" in err
 
 
+def test_write_mode_only_warns_for_the_documented_warn_only_artifacts(monkeypatch, capsys):
+    bd = _load()
+    _stubAllSteps(bd, monkeypatch, {
+        "build_badges": RuntimeError("docs/badges/ regen aborted: catastrophic drop"),
+        "build_og_cards": RuntimeError("no renderer"),
+        "build_okf_bundle": RuntimeError("no bundle"),
+        "build_trending_projection": RuntimeError("no window"),
+    })
+    assert bd.main([]) == 0
+    err = capsys.readouterr().err
+    assert "badges: docs/badges/ regen aborted: catastrophic drop" in err
+    assert "FAILED" not in err
+
+
+def test_a_warn_only_failure_does_not_hide_a_real_one(monkeypatch, capsys):
+    bd = _load()
+    _stubAllSteps(bd, monkeypatch, {"build_badges": RuntimeError("stale"), "build_tree_md": RuntimeError("boom")})
+    assert bd.main([]) == 1
+    assert "Failing steps: tree-md\n" in capsys.readouterr().err
+
+
+def test_check_mode_still_fails_on_a_warn_only_step_error(monkeypatch, tmp_path):
+    bd = _load()
+    (tmp_path / "registry").mkdir()
+    (tmp_path / "registry" / "named-skills.json").write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(bd, "ROOT", tmp_path)
+    _stubAllSteps(bd, monkeypatch, {"build_badges": RuntimeError("stale")})
+    assert bd.main(["--check"]) == 1
+
+
 def test_check_mode_still_fails_on_a_step_error(monkeypatch, tmp_path):
     bd = _load()
     # --check stops early without the gitignored named index.
