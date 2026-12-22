@@ -337,13 +337,14 @@ def _calibrateTrustMagnitudeLocked(args):
             sys.exit(1)
 
         named_dir = Path(named_skills_dir(registry_path))
+        # Refuses on any unreadable record, before anything is read or written.
+        frozen_ids: set[str] = set()
+        _run_dev_preflights([lambda: frozen_ids.update(namedFrozenIds(registry_path))])
         all_metas = []
         for md_file in sorted(named_dir.rglob("*.md")):
             meta, _ = _parse_md(md_file)
-            if isinstance(meta, dict) and meta.get("id"):
+            if meta.get("id"):
                 all_metas.append(meta)
-        from gaia_cli.frozen import registryFrozenIds
-        frozen_ids = registryFrozenIds(all_metas, registry_path)
 
         if refresh_all:
             skill_ids = []
