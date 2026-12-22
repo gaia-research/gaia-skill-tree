@@ -370,3 +370,19 @@ jobs:
             exit 1
           fi
           echo "All cohesion guards passed."
+
+      # ── Guard F — Page-script suites ─────────────────────────────────────
+      # Every Node suite sits at the top of tests/ and its helpers in
+      # tests/fixtures/, so the pattern picks up a new suite without a list. It
+      # uses the runner's own Node. Two suites build their fixtures with a Python
+      # helper that imports pytest, hence the small venv. Runs even when an
+      # earlier guard failed, so one push reports both.
+      - name: Guard F — Run the page-script Node suites
+        if: ${{ !cancelled() }}
+        timeout-minutes: 2
+        run: |
+          set -euo pipefail
+          shopt -s failglob
+          python3 -m venv "$RUNNER_TEMP/page-suites"
+          "$RUNNER_TEMP/page-suites/bin/pip" install --quiet --only-binary :all: "pytest==9.2.0"
+          PATH="$RUNNER_TEMP/page-suites/bin:$PATH" node --test tests/*.js
