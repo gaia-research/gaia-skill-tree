@@ -45,8 +45,8 @@ Governance bootstrap: #2754, merged as `e271db916`.
 
 | Pull request | Outcome |
 |---|---|
-| #2735, #2703, #2708, #2704, #2712, #2691 | adopted whole in the first Steward landing |
-| #2679, #2690 | adopted in the first Steward landing, except the parts listed below |
+| #2735, #2703, #2708, #2704, #2712, #2691, #2690 | adopted whole in the first Steward landing |
+| #2679 | adopted in the first Steward landing, except the parts listed below |
 | #2684 | superseded by #2735 (same fix, and #2684 left a test failing) |
 | #2715 | not adopted, left open: it narrows the stop that #2708 adds, so it can follow as its own change |
 | #2683, #2692, #2686 | adopted in the founder's pull request, #2759 (they change Steward policy, decision records and privileged workflows) |
@@ -61,6 +61,9 @@ Left out of #2679 on purpose: its versions of #2608 and #2618 (the adopted pull 
 (#2712 replaces it), its fixes for #2594 and #2635 (another session's branch owns them), and the founder-gated files: `steward.yml`, `steward-full.yml`,
 `verify-evidence.yml` and the 10-issue closure pilot (#2741 replaces it).
 
+**December cards handled without an answer:** FD-16 (five unused page scripts deleted), FD-17 (sample pages rewritten instead of excluded) and FD-24 (which docs steps may fail softly)
+had no founder answer. #2757 did them as routine engineering under the 22 December ruling and says so; a revert restores each one.
+
 ## Landings
 
 | Landing | Merge commit | Reviewed head | What it brought |
@@ -68,7 +71,7 @@ Left out of #2679 on purpose: its versions of #2608 and #2618 (the adopted pull 
 | Governance bootstrap, #2754 | `e271db916` | `b1174e6fd` | `/gaia-steward-full --oneshot`, ADR-0001 |
 | First Steward landing, #2757 | `3b565c07e` | `b3976a992` | twelve adopted pull requests, weekly reports 50 to 52, runner and detector repairs |
 | Second Steward landing, #2758 | `af76c11be` | `57ddbd890` | fresh weekly data, safer page scripts, a docs check that changes nothing, the founder queue |
-| Last landing | see its pull request | | the Meta report, "Copy page for agents" on 13 pages, two test clean-ups; this file travels with it |
+| Last landing | see its pull request | | the Meta report, "Copy page for agents" on all 161 footer pages (it worked on 5), two test clean-ups; this file travels with it |
 | Founder pull request, #2759 | open, founder merge only | | sixteen changes to policy, decision records and workflows |
 
 **Issues closed after the landings:** #2733 by #2758; #2498, #2516, #2608, #2618 and #2700 by keyword; #2499, #2508, #2510 and #2625 with proof under founder card FD-23. #2680 was closed by keyword
@@ -82,7 +85,7 @@ and reopened, because its detector waits in the founder's pull request.
 - `run-20261222T150040Z-5ea2cf0a`: `--verify`, blocked because the pull request census had passed its one-hour limit. All three checks were deferred and no attempt was used.
 - `run-20261222T152102Z-69bc41b7`: `--verify` with a fresh census, completed. Nothing was dispatched a second time.
 - Scan of `main` at `af76c11be`, receipt `steward-20261222T154619Z-bbb8520cfd33ec8f`: 33 of 33 detectors evaluated, 138 open debts (A 1, B 84, C 53); 125 of the baseline's
-  findings are gone and 4 are new (the three superseded weekly pull requests and a conflict on #2713).
+  findings are gone (20 of them false alarms about frozen skills, retired by the detector repair in #2735) and 4 are new (the three superseded weekly pull requests and a conflict on #2713).
 
 | Dispatch | Build | Outcome |
 |---|---|---|
