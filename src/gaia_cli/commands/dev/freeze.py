@@ -178,7 +178,7 @@ def freeze_command(args) -> None:
         )
         sys.exit(1)
 
-    raw_text = named_file.read_text(encoding="utf-8")
+    raw_text = named_file.read_text(encoding="utf-8-sig")  # a BOM would hide the fence
     _fence, fm_text, _body = split_frontmatter(raw_text)
     meta: dict = load_yaml_simple(fm_text)
 

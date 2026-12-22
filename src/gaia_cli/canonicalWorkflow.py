@@ -241,7 +241,8 @@ def validatePlan(root, document):
         data = base64.b64decode(item["after"], validate=True).decode("utf-8")
         if item["path"].endswith(".md"):
             import yaml
-            instance = yaml.safe_load(data.split("---", 2)[1])
+            from gaia_cli.frontmatter import splitRecordFences
+            instance = yaml.safe_load(splitRecordFences(data)[0] or "")
             name = "namedSkill.schema.json"
         else:
             instance, name = json.loads(data), "skillTree.schema.json"
