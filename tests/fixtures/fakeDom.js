@@ -4,9 +4,13 @@
 // textContent and setAttribute. There is deliberately no innerHTML: a script
 // that assigns one is a test failure, because the assignment is not modelled.
 
+const HTML_NS = 'http://www.w3.org/1999/xhtml';
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
 class FakeNode {
-  constructor(tag) {
+  constructor(tag, ns = HTML_NS) {
     this.tag = tag;
+    this.ns = ns;
     this.attrs = {};
     this.children = [];
     this.own = '';
@@ -46,7 +50,7 @@ function makeDocument(extra) {
     readyState: 'complete',
     documentElement: { getAttribute() { return null; } },
     createElement: (tag) => new FakeNode(tag),
-    createElementNS: (ns, tag) => new FakeNode(tag),
+    createElementNS: (ns, tag) => new FakeNode(tag, ns),
     createTextNode: (value) => new FakeText(value),
     getElementById: (id) => byId[id] || null,
     addElementById(id) { byId[id] = new FakeNode('div'); byId[id].id = id; return byId[id]; },
@@ -79,4 +83,19 @@ function inventory(root) {
   return { tags, attrs };
 }
 
-module.exports = { FakeNode, FakeText, makeDocument, inventory, toHtml, innerHtml };
+// Tags of elements that sit in an <svg> subtree (the svg itself included) but were
+// not created in the SVG namespace: a browser keeps them in the tree and draws
+// nothing. Pass insideSvg for shapes that are about to be appended to an svg.
+function outsideSvg(root, insideSvg) {
+  const wrong = [];
+  const visit = (node, inSvg) => {
+    if (node.tag === '#text') return;
+    const here = inSvg || node.tag === 'svg';
+    if (here && node.ns !== SVG_NS) wrong.push(node.tag);
+    node.children.forEach((child) => visit(child, here));
+  };
+  visit(root, insideSvg === true);
+  return wrong;
+}
+
+module.exports = { FakeNode, FakeText, SVG_NS, makeDocument, inventory, outsideSvg, toHtml, innerHtml };
