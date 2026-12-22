@@ -1,0 +1,29 @@
+diff --git a/registry/named/emilkowalski/emil-design-eng.md b/registry/named/emilkowalski/emil-design-eng.md
+index 019b2078b..373b42726 100644
+--- a/registry/named/emilkowalski/emil-design-eng.md
++++ b/registry/named/emilkowalski/emil-design-eng.md
+@@ -5,11 +5,11 @@ contributor: emilkowalski
+ origin: false
+ genericSkillRef: design-generation
+ status: named
+-level: 2★
++level: 3★
+ description: This skill encodes Emil Kowalski's philosophy on UI polish, component
+   design, animation decisions, and the invisible details that make software feel great.
+ createdAt: '2026-11-03'
+-updatedAt: '2026-11-03'
++updatedAt: '2026-12-22'
+ title: Emil Design Eng
+ links:
+   github: https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/emil-design-eng/SKILL.md
+@@ -28,6 +28,10 @@ timeline:
+   contributor: mbtiongson1
+   details: 'TM (none) -> 129.67, grade (none) -> A (gaia dev calibrate-trust-magnitude;
+     Issue #1600)'
++- timestamp: '2026-12-22T14:22:29Z'
++  action: rank_up
++  contributor: unknown
++  details: Calibrated level from 2★ to 3★
+ evidence:
+ - source: https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/emil-design-eng/SKILL.md
+   evaluator: mbtiongson1

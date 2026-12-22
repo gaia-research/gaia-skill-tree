@@ -1,0 +1,37 @@
+{
+  "bundleId": "e2c89f4850aac4a8bb0271483036e752b7143c997609d31e2b9d7e2a0e6ec1ae",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "69e6b122ee8d49c22d1a2c57f9936516d6dcb68f7e93943967dc2a0bd0556f0c",
+        "size": 1250
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "52e5cec0bcc4874ac16353a006047e6a66b8b808c134682fad09679d7c0cd7fe",
+        "size": 5963
+      }
+    },
+    "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
+    "dispatchId": "dispatch-4923b2d1bab3e9660625",
+    "dispatchReceiptId": "steward-20261222T140504Z-9e98e2b82a410739",
+    "kind": "build",
+    "noChange": false,
+    "parent": "d245fe8961a5ff603e35b1aac630565e15297a1deaf0a1d6adc2d4928cb6e59a",
+    "scanReceiptId": "steward-20261222T140504Z-be22f03a1298f6d3",
+    "sourceCommit": "4728266eda63f28a06febda39b3f4d28c2c027f6",
+    "summary": "Reproduced the below-ceiling finding and ran the one governed calibration of emilkowalski/emil-design-eng from 2 stars to 3 stars; the diff is that record only.",
+    "writer": {
+      "agentId": "a05d83f19745d71a5",
+      "effort": "medium",
+      "model": "sonnet",
+      "role": "builder",
+      "runId": "run-20261222T140348Z-ff20a4a3"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-22T14:23:12Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}

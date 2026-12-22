@@ -1,0 +1,41 @@
+{
+ "schemaVersion": "steward-proof-transcript-v1",
+ "entries": [
+  {
+   "contractIndex": 1,
+   "command": "python scripts/inspectTrustMagnitude.py --skill emilkowalski/emil-design-eng  (on an export of base 4728266ed, before the change)",
+   "exitCode": 0,
+   "output": "Loading skill maps from /tmp/claude-0/s/689193730887/scratchpad/base.EbwB/registry/nodes + /tmp/claude-0/s/689193730887/scratchpad/base.EbwB/registry/named...\n\n======================================================================\nTrust Magnitude Inspection: emilkowalski/emil-design-eng\nFile: registry/named/emilkowalski/emil-design-eng.md\n======================================================================\n\nTrust Magnitude: 129.67 (grade: A)\n\nEffective pool (1 rows):\n  github-stars-own: https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/emil-design-eng/SKILL.md\n    base 129.67 x weight 1.0 x freshness 1.00\n    = 129.67\n\n\n--- Stars & Grade ---\n  Current stars:  2★ Named\n  Trust Grade:    A  (TM 129.67)\n  G7 Eff. stars:  4★ Extra  [up]\n\n--- Next Grade Analysis ---\n  Next grade: S\n  Points needed: 120.33\n  Most efficient type to add: verifier-attestation (30 TM per verifier, weight 1.5 = 45 raw)\n"
+  },
+  {
+   "contractIndex": 1,
+   "command": "PYTHONPATH=$PWD/src GAIA_OPERATOR_OVERRIDE=1 /home/user/gaia-skill-tree/.venv/bin/python -m gaia_cli.main steward scan --json  (before the change; output filtered to this subject's debt)",
+   "exitCode": 0,
+   "output": "{\n \"authority\": {\n  \"class\": \"B\"\n },\n \"confidence\": 1.0,\n \"currentState\": {\n  \"level\": \"2★\"\n },\n \"firstObservedAt\": \"2026-12-22T14:11:22Z\",\n \"id\": \"debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a\",\n \"kind\": \"trust_calibration_drift\",\n \"lastObservedAt\": \"2026-12-22T14:11:22Z\",\n \"observationCount\": 1,\n \"observedState\": {\n  \"calibrationCommand\": \"gaia dev calibrate emilkowalski/emil-design-eng 3★\",\n  \"capOnlySuiteComponent\": false,\n  \"commandWouldBeRefused\": false,\n  \"direction\": \"promotion-candidate\",\n  \"frozen\": false,\n  \"gatesUnmet\": [],\n  \"priorGovernedDemotion\": null,\n  \"targetLevel\": \"3★\",\n  \"trustGrade\": \"A\",\n  \"trustMagnitude\": 129.67,\n  \"uniqueOriginCapped\": true\n },\n \"priority\": {\n  \"decisionImpact\": 0.9,\n  \"expectedCost\": 0.2,\n  \"exposure\": 0.9,\n  \"freshnessNeed\": 0.8,\n  \"importance\": 0.9,\n  \"score\": 2.916\n },\n \"schemaVersion\": \"steward-debt-v1\",\n \"source\": \"trust-calibration-drift\",\n \"status\": \"open\",\n \"subject\": {\n  \"id\": \"emilkowalski/emil-design-eng\",\n  \"type\": \"named-skill\"\n }\n}"
+  },
+  {
+   "contractIndex": 2,
+   "command": "PYTHONPATH=$PWD/src GAIA_OPERATOR_OVERRIDE=1 /home/user/gaia-skill-tree/.venv/bin/python -m gaia_cli.main dev calibrate emilkowalski/emil-design-eng 3★ --no-build",
+   "exitCode": 0,
+   "output": "Skipping documentation rebuild as requested (--no-build).\nSuccessfully calibrated 'emilkowalski/emil-design-eng' to 3★.\n"
+  },
+  {
+   "contractIndex": 3,
+   "command": "git diff origin/dev/steward-oneshot-2756...HEAD",
+   "exitCode": 0,
+   "output": "diff --git a/registry/named/emilkowalski/emil-design-eng.md b/registry/named/emilkowalski/emil-design-eng.md\nindex 019b2078b..373b42726 100644\n--- a/registry/named/emilkowalski/emil-design-eng.md\n+++ b/registry/named/emilkowalski/emil-design-eng.md\n@@ -5,11 +5,11 @@ contributor: emilkowalski\n origin: false\n genericSkillRef: design-generation\n status: named\n-level: 2★\n+level: 3★\n description: This skill encodes Emil Kowalski's philosophy on UI polish, component\n   design, animation decisions, and the invisible details that make software feel great.\n createdAt: '2026-11-03'\n-updatedAt: '2026-11-03'\n+updatedAt: '2026-12-22'\n title: Emil Design Eng\n links:\n   github: https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/emil-design-eng/SKILL.md\n@@ -28,6 +28,10 @@ timeline:\n   contributor: mbtiongson1\n   details: 'TM (none) -> 129.67, grade (none) -> A (gaia dev calibrate-trust-magnitude;\n     Issue #1600)'\n+- timestamp: '2026-12-22T14:22:29Z'\n+  action: rank_up\n+  contributor: unknown\n+  details: Calibrated level from 2★ to 3★\n evidence:\n - source: https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/emil-design-eng/SKILL.md\n   evaluator: mbtiongson1\n"
+  },
+  {
+   "contractIndex": 3,
+   "command": "python scripts/inspectTrustMagnitude.py --skill emilkowalski/emil-design-eng  (after the change)",
+   "exitCode": 0,
+   "output": "Loading skill maps from /tmp/claude-0/s/689193730887/scratchpad/wt/lane-trust-calibration-drift-1e272e3600be/registry/nodes + /tmp/claude-0/s/689193730887/scratchpad/wt/lane-trust-calibration-drift-1e272e3600be/registry/named...\n\n======================================================================\nTrust Magnitude Inspection: emilkowalski/emil-design-eng\nFile: registry/named/emilkowalski/emil-design-eng.md\n======================================================================\n\nTrust Magnitude: 129.67 (grade: A)\n\nEffective pool (1 rows):\n  github-stars-own: https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/emil-design-eng/SKILL.md\n    base 129.67 x weight 1.0 x freshness 1.00\n    = 129.67\n\n\n--- Stars & Grade ---\n  Current stars:  3★ Evolved\n  Trust Grade:    A  (TM 129.67)\n  G7 Eff. stars:  4★ Extra  [up]\n\n--- Next Grade Analysis ---\n  Next grade: S\n  Points needed: 120.33\n  Most efficient type to add: verifier-attestation (30 TM per verifier, weight 1.5 = 45 raw)\n"
+  },
+  {
+   "contractIndex": 3,
+   "command": "python -m pytest tests/steward/test_calibration_route.py -q",
+   "exitCode": 0,
+   "output": "............................                                             [100%]\n28 passed in 1.90s\n"
+  }
+ ]
+}
