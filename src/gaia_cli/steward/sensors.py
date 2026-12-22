@@ -1710,6 +1710,40 @@ class TrustCalibrationDriftSensor:
             return "3★", True
         return target, False
 
+    @classmethod
+    def _uniqueOriginCapFor(
+        cls, target: str, current_level: str, skill: dict, frozen: bool, gates: "_CalibrationGateProbe",
+    ) -> tuple[str, bool]:
+        """Cap a promotion target the Unique-branch Origin gate would refuse (#2730).
+
+        META.md 4.1 / founder ruling 2026-10-30: on the Unique branch (no
+        ``suiteComponents``) 4★ Unique and 5★ Unique Ultimate require the skill to be
+        its own bucket's derived Origin, and ``gaia dev calibrate`` refuses a raise to
+        either when it is not. Proposing that raise would demand a promotion the
+        canonical command refuses, so the target becomes the highest level the gate
+        allows: 4★ when a refused 5★ target would still hold Origin at 4★, else the
+        stored level when it is already 3★ or above, else 3★ (no Origin requirement
+        below 4★).
+
+        Promotions only. A target at or below the stored level is unchanged: lowering
+        a level is always permitted and re-calibrating at the same level is not gated,
+        so an existing 4★ that no longer holds Origin gains no new demotion finding
+        here (moving Origin is governed by merit, META.md 4.1, not by this sensor).
+        Frozen records and the Suite branch are never capped.
+        """
+
+        order = cls._LEVEL_ORDER
+        current = order.get(current_level, 0)
+        if frozen or order[target] < 4 or order[target] <= current:
+            return target, False
+        if not gates.uniqueOriginRefuses(skill, target):
+            return target, False
+        # A 5★ target refused at 5★ may still hold Origin at 4★ (grade S clears A).
+        if target == "5★" and current < 4 and not gates.uniqueOriginRefuses(skill, "4★"):
+            return "4★", True
+        capped = current_level if current >= 3 else "3★"
+        return capped, True
+
     @staticmethod
     def _evidenceGap(skill: dict, context: dict, catalog: dict | None = None) -> dict[str, Any] | None:
         """Describe an effective evidence pool that cannot support any rating.
@@ -1770,6 +1804,7 @@ class TrustCalibrationDriftSensor:
         catalog: dict | None = None,
         *,
         liveUsageCapped: bool = False,
+        uniqueOriginCapped: bool = False,
     ) -> dict[str, Any]:
         """The observed state of one ``trust_calibration_drift`` finding."""
 
@@ -1805,6 +1840,10 @@ class TrustCalibrationDriftSensor:
             # The grade alone would publish 4★+, but the record has no own live-usage
             # evidence (META.md 2.4, founder ruling 2026-12-01), so the target is 3★.
             state["liveUsageCapped"] = True
+        if uniqueOriginCapped:
+            # The grade alone would publish 4★+, but the skill is not its bucket's
+            # derived Origin, so the Unique-branch gate refuses that raise (#2730).
+            state["uniqueOriginCapped"] = True
         # Founder ruling F1 makes below-ceiling promotions an executable route;
         # every finding that route may never carry is marked here, stays open
         # and visible, and never holds a lane slot (calibrationroute).
@@ -1854,6 +1893,9 @@ class TrustCalibrationDriftSensor:
             return current_level, None
         gates = _CalibrationGateProbe(repo_root, context, None)
         target_level, capped = cls._targetFor(grade, skill, gates.frozen(skill_id))
+        target_level, originCapped = cls._uniqueOriginCapFor(
+            target_level, current_level, skill, gates.frozen(skill_id), gates,
+        )
         if current_level == target_level:
             return current_level, None
         gap = cls._evidenceGap(skill, context, catalog)
@@ -1861,7 +1903,7 @@ class TrustCalibrationDriftSensor:
             return current_level, None
         return current_level, sensor._driftState(
             skill_id, skill, current_level, target_level, tm, grade, timeline, gates, context, catalog,
-            liveUsageCapped=capped,
+            liveUsageCapped=capped, uniqueOriginCapped=originCapped,
         )
 
     def scan(self, repo_root: Path, observed_at: str) -> list[Observation]:
@@ -2016,6 +2058,9 @@ class TrustCalibrationDriftSensor:
             if current_level not in self._TARGET_LEVEL.values():
                 continue
             target_level, capped = self._targetFor(grade, skill, gates.frozen(skill_id))
+            target_level, originCapped = self._uniqueOriginCapFor(
+                target_level, current_level, skill, gates.frozen(skill_id), gates,
+            )
             if current_level == target_level:
                 continue
             gap = self._evidenceGap(skill, context, catalog)
@@ -2054,7 +2099,7 @@ class TrustCalibrationDriftSensor:
                 current_state={"level": current_level},
                 observed_state=self._driftState(
                     skill_id, skill, current_level, target_level, tm, grade, timeline, gates, context, catalog,
-                    liveUsageCapped=capped,
+                    liveUsageCapped=capped, uniqueOriginCapped=originCapped,
                 ),
                 confidence=1.0,
                 provenance={"path": relative},
@@ -2135,6 +2180,36 @@ class _CalibrationGateProbe:
             self._frozen = namedFrozenIds(str(self._root))
         return skill_id in self._frozen
 
+    def _originPool(self) -> Any:
+        if self._pool is None:
+            from gaia_cli.origin import contenderPool
+
+            self._pool = contenderPool(str(self._root), self._context)
+        return self._pool
+
+    def uniqueOriginRefuses(self, skill: dict, level: str) -> bool:
+        """True when the Unique-branch Origin requirement refuses ``level`` (#2730).
+
+        The same predicate and inputs as ``_preflight_star_gate`` (the canonical
+        ``gaia dev calibrate`` star gate): ``promotion.checkUniqueBranchGate`` with
+        the scan's merged context and the shared Origin contender pool. Only the
+        Origin clause is read here; the grade and live-usage clauses are already
+        reflected in the target. Suite-branch skills (``suiteComponents``) and levels
+        below 4★ have no bucket-Origin requirement. A predicate that raises caps
+        nothing: the finding keeps its grade target, and ``unmet`` still records
+        the error on it.
+        """
+
+        if skill.get("suiteComponents") or level not in ("4★", "5★"):
+            return False
+        try:
+            from gaia_cli.promotion import checkUniqueBranchGate
+
+            result = checkUniqueBranchGate(skill, level, self._context, self._context, originPool=self._originPool())
+        except Exception:  # noqa: BLE001 - never cap on an error; unmet() records it on the finding
+            return False
+        return not result.get("originPresent")
+
     def unmet(self, skill_id: str, skill: dict, level: str) -> list[dict[str, str]]:
         from gaia_cli.commands.dev.helpers import (
             DevPreflightError,
@@ -2147,10 +2222,8 @@ class _CalibrationGateProbe:
         root = str(self._root)
 
         def star_gate() -> None:
-            if level in ("4★", "5★", "6★") and self._pool is None:
-                from gaia_cli.origin import contenderPool
-
-                self._pool = contenderPool(root, self._context)
+            if level in ("4★", "5★", "6★"):
+                self._originPool()
             _preflight_star_gate(skill_id, skill, level, root, mergedMap=self._context, originPool=self._pool)
 
         def mutable() -> None:
