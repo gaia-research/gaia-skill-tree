@@ -3,6 +3,7 @@ import json
 import sys
 import datetime
 from pathlib import Path
+from types import SimpleNamespace
 
 from gaia_cli.registry import named_skills_dir, registry_nodes_dir
 from gaia_cli.timeline import append_skill_event
@@ -20,6 +21,27 @@ from gaia_cli.commands.dev.helpers import (
     _fail_dev_preflight,
     preflightNamedSkillMutable,
 )
+
+
+STAMP_FIELDS = ("trustMagnitude", "overallTrustGrade", "trustMagnitudeInputHash")
+
+
+def _needsFirstStamp(skill_data: dict) -> bool:
+    """A Named record with no part of a Trust Magnitude stamp, which `gaia dev validate` rejects (#2744).
+
+    A partial or stale stamp is not a first stamp: it keeps its governed authority (#1642).
+    """
+    return skill_data.get("status") == "named" and all(
+        skill_data.get(name) is None for name in STAMP_FIELDS
+    )
+
+
+def _firstStamp(registry_path, skill_id: str, *, dry_run: bool) -> None:
+    """Write (or, dry-run, only prove computable) the first stamp, through the one stamp writer."""
+    calibrate_trust_magnitude_command(SimpleNamespace(
+        registry=registry_path, skill=[skill_id], all=False, dry_run=dry_run,
+        yes=True, no_build=True, refresh_apex=False, recomputation_only=False,
+    ))
 
 
 def meta_calibrate_command(args):
@@ -55,6 +77,13 @@ def meta_calibrate_command(args):
         lambda: _preflight_calibrate_status(skill_id, skill_data, level),
         lambda: _preflight_star_gate(skill_id, skill_data, level, registry_path),
     ])
+    needs_first_stamp = _needsFirstStamp(skill_data)
+    if needs_first_stamp:
+        # Before the level is written: an unauthorized or uncomputable stamp stops the
+        # command here, so it cannot leave a level behind without its stamp.
+        print(f"'{skill_id}' has no Trust Magnitude stamp yet; checking that one can be computed...")
+        _firstStamp(registry_path, skill_id, dry_run=True)
+
     old_level = skill_data.get("level", "2★")
     skill_data["level"] = level
     skill_data["updatedAt"] = datetime.date.today().isoformat()
@@ -74,6 +103,9 @@ def meta_calibrate_command(args):
             f"Calibrated level from {old_level} to {level}",
             registry_path=registry_path,
         )
+
+    if needs_first_stamp:
+        _firstStamp(registry_path, skill_id, dry_run=False)
 
     if not getattr(args, "no_build", False):
         print("Regenerating registry and documentation...")

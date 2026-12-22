@@ -12,6 +12,7 @@ from types import SimpleNamespace
 import pytest
 
 from gaia_cli.commands.dev.calibrate import meta_calibrate_command
+from tests.authindex import writeBootstrapIndex
 pytestmark = [pytest.mark.integration]
 
 
@@ -43,6 +44,7 @@ def _make_registry(tmp_path: Path, *, level: str = "2★", github_link: str = ""
     schema = tmp_path / "registry" / "schema"
     schema.mkdir(parents=True)
     (schema / "meta.json").write_text(json.dumps({}))
+    writeBootstrapIndex(tmp_path)
     return str(tmp_path)
 
 
@@ -199,6 +201,7 @@ def test_starbar_allows_suite_components_without_github_link(tmp_path, monkeypat
     schema = tmp_path / "registry" / "schema"
     schema.mkdir(parents=True)
     (schema / "meta.json").write_text(json.dumps({}))
+    writeBootstrapIndex(tmp_path)
     root = str(tmp_path)
 
     monkeypatch.setattr("gaia_cli.commands.dev.calibrate._get_contributor", lambda: "alice")
@@ -232,7 +235,8 @@ def test_calibrate_same_level_does_not_log_rank_event(tmp_path, monkeypatch):
     events = []
 
     def mock_append_skill_event(skill_id, action, contributor, message, registry_path=None):
-        events.append((skill_id, action, contributor, message))
+        if action in ("rank_up", "demote"):  # the first stamp (#2744) logs its own event
+            events.append((skill_id, action, contributor, message))
 
     monkeypatch.setattr("gaia_cli.commands.dev.calibrate.append_skill_event", mock_append_skill_event)
 
@@ -254,7 +258,8 @@ def test_calibrate_changes_log_appropriate_events(tmp_path, monkeypatch):
     events = []
 
     def mock_append_skill_event(skill_id, action, contributor, message, registry_path=None):
-        events.append((skill_id, action, contributor, message))
+        if action in ("rank_up", "demote"):  # the first stamp (#2744) logs its own event
+            events.append((skill_id, action, contributor, message))
 
     monkeypatch.setattr("gaia_cli.commands.dev.calibrate.append_skill_event", mock_append_skill_event)
 

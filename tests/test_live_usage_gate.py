@@ -28,6 +28,7 @@ from gaia_cli.liveUsage import (
     liveUsageRequired,
     passesLiveUsageGate,
 )
+from tests.authindex import writeBootstrapIndex
 
 pytestmark = [pytest.mark.integration]
 
@@ -158,6 +159,7 @@ def _registry(tmp_path: Path, slug: str, frontmatter: str) -> tuple[str, Path]:
     schema = tmp_path / "registry" / "schema"
     schema.mkdir(parents=True, exist_ok=True)
     (schema / "meta.json").write_text("{}")
+    writeBootstrapIndex(tmp_path)
     return str(tmp_path), path
 
 
