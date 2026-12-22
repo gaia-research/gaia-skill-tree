@@ -55,28 +55,32 @@ The absolute floor holds whatever decides authority, trust or design:
   `CODEOWNERS`, composite actions.
 - **Steward authority:** `founder/steward/POLICY.yaml`, `founder/steward/decisions/**`, the producer registry, and the
   code that pins policy ceilings.
-- **Governance and rubric:** root `CLAUDE.md`, `AGENTS.md`, `META.md`, `GOVERNANCE.md`, `CONTEXT.md`, `SECURITY.md`,
+- **Governance and rubric:** agent instruction files (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`) at every depth except the developer
+  references in `src/gaia_cli/`, `META.md`, `GOVERNANCE.md`, `CONTEXT.md`, `SECURITY.md`,
   `CONTRIBUTING.md`, licences, founder rulings, `docs/adr/**`, `registry/schema/**`, the Trust Magnitude engine,
   taxonomy, Origin and frozen rules, and the operator authorization guard.
-- **Supply chain and release:** package manifests, lock files, publishing and release workflows, deployed workers.
+- **Supply chain and release:** package manifests, lock files, deployed workers, and the content of publishing and release
+  workflows (they may only gain `timeout-minutes` lines, like the other privileged workflows in section 3).
 - **Design:** stylesheets, tokens, fonts and images, badge and share-card assets, `DESIGN.md`, navigation mounts.
 
 ### 2. What the Steward profile may change
 
-Python and shell under `src/`, `scripts/` and `tests/`, agent skills (both mirrors), agent and developer
-documentation, Steward routines and coverage catalogue, campaign records, Class S generated files, existing named
-records (modified only, never added, removed or renamed), existing workflow files under the guard below, and
-frontend source under the design attestation below. Anything else takes the founder gate, and a mixed pull request
-takes its strictest gate.
+Files under `src/gaia_cli/`, `scripts/` and `tests/` that are not on the absolute floor (the bundled schema mirror included: it
+is a Class A repair, and the full test job proves it equals the founder-gated original), agent skills (both mirrors), agent and
+developer documentation, the generated regions of `README.md`, Steward routines and coverage catalogue, campaign records
+(`founder/reports/`, `founder/handovers/`, `founder/MEMORY.md`), reports and posts (`docs/meta/`, `docs/reports/`), Class S
+generated files, existing named records (modified only, never added, removed or renamed), existing workflow files under the
+guard below, and frontend source under the design attestation below. Anything else takes the founder gate, and a mixed pull
+request takes its strictest gate. The exact lists are in the policy file; this section only summarizes them.
 
 ### 3. Compensating controls
 
 | Risk | Control, checked mechanically by the gate |
 |---|---|
 | A repair changes what a visitor sees | Touching frontend source needs a **design attestation** for the exact head, by a reviewer other than the executor, that says no design decision is present and on what basis. `verdict=design` blocks the route. |
-| A repair weakens the checks that judge it | Touching a **guard path** (validators, `check_*` scripts, sensors, verification code, workflow files, Steward skills) needs **two** approving reviews of the exact head from two different reviewers, neither the executor. |
-| A workflow edit widens privilege | Only existing workflow files, and only when every line about permissions, secrets, triggers, environments and tokens is unchanged. Files that define a required check or run with a privileged trigger may only gain `timeout-minutes` lines. |
-| A check never ran | Every check run on the head must be complete, none may have failed, and the full test job must be green whenever the diff could affect it. |
+| A repair weakens the checks that judge it | Touching a **guard path** (validators, `check_*` scripts, sensors, verification and mutation-gate code, `gaia dev` commands, workflow files, Steward tests and skills, named records, the schema mirror, and any new module placed where it could shadow an import) needs **two** approving reviews of the exact head from two different reviewers, neither the executor. |
+| A workflow edit widens privilege | Only existing workflow files, and only when every line about permissions, secrets, triggers, environments and tokens is unchanged. Files that define a check the policy names, run on a privileged trigger, or publish, deploy, approve or drive the Steward may only gain `timeout-minutes` lines. |
+| A check never ran | Every check run on the head must be complete and none may have failed; the required checks, and each check the policy ties to the touched paths (the full test job among them), must have succeeded. A cancelled or skipped check that the diff does not need is tolerated. |
 
 ### 4. Grant and scope
 
@@ -106,6 +110,9 @@ the rest.
 ## Consequences
 
 - Verified Steward work reaches `main` in the same run that produced it.
+- The unattended test-only route also refuses the absolute floor now. Before, a pull request that touched only the gate's own
+  tests could have merged without a review.
+- The gate can compare a reviewer only with the executor id. That no reviewer also built part of the diff is the lead's duty.
 - The gate's trust boundary is unchanged: agents act under the founder's GitHub account, so the grant's origin rests on the
   founder's invocation and on the rule above (ratification section II).
 - The gate cannot judge taste or intent. The design attestation and the reviews are statements by independent agents,

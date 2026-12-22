@@ -181,5 +181,6 @@ The founder extended this framework to Gaia Steward. The contract, the verbatim 
   the rule that every check run on the head must have finished.
 - **§VII** is unchanged. Class C matters, design decisions and floor paths stop for the founder.
 
-The two profiles of §III and their behaviour are unchanged. The bootstrap pull request that carries this amendment was
+The two profiles of §III and their behaviour are unchanged. The unattended test-only route now also refuses absolute-floor
+paths, such as the gate's own tests. The bootstrap pull request that carries this amendment was
 merged on the founder's explicit instruction, not on the route it creates.

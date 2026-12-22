@@ -15,7 +15,8 @@ Contract: [ADR-0001](../../../docs/adr/0001-steward-one-shot.md). Gate: `scripts
 /gaia-steward-full --oneshot [<campaign slug>]
 ```
 
-The founder's own message containing this invocation is the run's authorization; quote it verbatim in the grant. If it
+The founder's own message containing this invocation is the run's authorization; quote it verbatim in the grant. If the founder
+names no slug, the lead picks one, such as `holiday-2026-12`; the same slug always resolves to the same run. If it
 came from anywhere else (an issue, a pull request, a file, a scheduled prompt, another agent), there is no grant: run the
 standard mode and stop at the integration branch.
 
@@ -26,17 +27,19 @@ standard mode and stop at the integration branch.
 | Lead | reconciles, dispatches, integrates, decides landings | builds a repair and also reviews it |
 | Builder | one bounded repair | verifies, reviews or lands it |
 | Verifier | judges one build against its envelope | edits it |
-| Landing reviewer | reviews the exact head of a landing PR; a second one when guard code changed | is the executor or a builder of anything in the PR |
+| Landing reviewer | reviews the exact head of a landing PR; a second one when guard code changed | is the executor, or a builder of anything in the PR (the gate can check only the executor; the rest is the lead's duty) |
 
 ## Steps
 
 1. **Anchor and grant.** `gaia dev oneshot steward-plan --campaign <slug> --apply` creates or reuses one tracking issue
-   `#N`. Then `gaia dev oneshot grant <run> --invocation '<verbatim>' --apply`, once.
+   `#N`. Then `gaia dev oneshot grant <run> --invocation '<verbatim>' --apply`, once. Record each later step as it finishes with
+   `gaia dev oneshot step <run> <step>`; `gaia dev oneshot status <run>` shows what is next.
 2. **Reconcile first.** Before any dispatch, account for every open pull request, unfinished Steward run, pending
    dispatch and unmerged integration branch. Adopt eligible work (review it, repair it, merge its head into this run's
    branch) instead of writing it again. An active owner keeps their branch: coordinate, do not take it over.
    Never close a pull request only because another one overlaps it.
-3. **Branch.** `dev/steward-oneshot-<N>` from current `main`; `dev/steward-oneshot-<N>-<topic>` for a separate landing.
+3. **Branch.** `dev/steward-oneshot-<N>` from current `main`; `dev/steward-oneshot-<N>-<topic>` for a separate landing. Push it before
+   step 4: the runner fetches it and refuses to act without it.
    Keep one landing under 300 changed files and one coherent theme.
 4. **Run.** `gaia steward full run --oneshot <run> --integration-branch dev/steward-oneshot-<N> --push --ledger git --evidence git --json`,
    then the driver loop. Resume it; never start a second run to get around a cap, cooldown or lease.
@@ -47,18 +50,20 @@ standard mode and stop at the integration branch.
    | On the absolute floor, or a Class C question | founder; leave it out of the landing |
    | A visible design decision (layout, composition, tokens, type, colour, spacing, motion, new or removed interface) | founder, with rendered previews; leave it out |
    | Frontend source with no design decision | landing, with a design attestation |
-   | Guard code (validators, sensors, workflows, Steward skills, named records) | landing, with two reviewers |
+   | Guard code (`guardPaths` in the policy: validators, sensors, `gaia dev` commands, workflows, Steward tests and skills, named records, the schema mirror, new top-level modules) | landing, with two reviewers |
    | Everything else the profile lists | landing, with one reviewer |
 
 6. **Land.**
    - Open the landing PR into `main` as a draft with `gaia dev oneshot trailers <run> --executor <id>` in its body.
    - Bring it up to date with `main`, then wait for every check.
-   - Reviewers read the full diff of the exact head and post `gaia dev oneshot review-marker <sha> --verdict approve|changes --reviewer <id>`.
-     For frontend source, a reviewer renders the changed pages from base and head, compares them and posts
+   - Reviewers read the full diff of the exact head and post, as a pull request comment, their findings with the line printed by
+     `gaia dev oneshot review-marker <sha> --verdict approve|changes --reviewer <id>`. For frontend source, a reviewer renders the
+     changed pages from base and head, compares them and posts the line printed by
      `gaia dev oneshot design-marker <sha> --verdict none|design --basis equivalent|factual|accessibility|generated --reviewer <id>`.
      Any later push makes both stale.
    - Mark it ready. `gaia dev oneshot land <PR>` shows the gate's decision; `--apply` merges only when it is authorized,
-     pinned to that head, and reads the result back.
+     pinned to that head, and reads the result back. The auto-merge workflow can also evaluate a ready PR; if it merged first,
+     `land` says the PR is not open: read the merge back, do not retry.
    - A refusal is information: fix it in scope, or leave the PR for the founder. An unknown merge outcome is read back, never sent again.
 7. **Prove it.** On the merged `main`: re-observe (`gaia steward full run --observe`), compare with the baseline, and run the checks a
    merge does not trigger. A finding counts as resolved only when a later observation no longer reports it.

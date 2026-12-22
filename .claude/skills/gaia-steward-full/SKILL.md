@@ -32,7 +32,7 @@ to a skill, and states the rules that hold across all of them.
 | `--status` | `gaia steward full status --json` | `gaia-steward-desk` |
 | `--resume RUN` | `gaia steward full run --resume RUN --json` | this loop |
 | `--afk` | add `--afk` to any `run` | this loop |
-| `--oneshot` | `gaia steward full run --oneshot RUN` (implies `--afk`) | [ONESHOT.md](ONESHOT.md) |
+| `--oneshot` | `gaia steward full run --oneshot RUN --integration-branch dev/steward-oneshot-N` (implies `--afk`) | [ONESHOT.md](ONESHOT.md) |
 
 The runner itself never prompts in any mode; `--afk` is recorded on the run for audit and
 tells the driver to queue founder decisions instead of asking. An `awaiting-action` run keeps
