@@ -164,6 +164,8 @@ or not `decided`. Current entry: `steward-humaneval-exec-benchmark-exception`
 - **Cannot be read**: malformed records, never dropped silently.
 
 The command prints "Nothing requires a decision." only when all three groups and the Class C queue are empty.
+A Class C kind that has no founder rule also keeps the queue incomplete: it is listed with its open count, nothing is
+asked about it, and the command exits 2.
 `--json` carries the same grouping under `decisionRecords`.
 
 ## Malformed records
