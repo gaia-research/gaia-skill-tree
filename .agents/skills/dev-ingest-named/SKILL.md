@@ -103,8 +103,10 @@ calibration.
   the star level against the appraisal table. A newly added named skill starts at
   a placeholder level; the Trust Magnitude band is not applied automatically.
 - **Build, stage, validate, PR:** `/gaia-review-meta-close` owns the single build,
-  the allowlisted staging, `gaia dev validate` (which needs the build because the
-  build stamps Trust Magnitude), and the pull request. Do not build here.
+  the allowlisted staging, `gaia dev validate` (which needs the build because it
+  reads the built index), and the pull request. Do not build here.
+- **Trust Magnitude stamp:** the first `gaia dev calibrate` writes it, even at an
+  unchanged level; `gaia dev docs` does not. `gaia dev validate` fails without it (#2744).
 - **Suites:** a contributor's suite capstone is `/gaia-fuse-full-suite`.
 
 ## Batch use
