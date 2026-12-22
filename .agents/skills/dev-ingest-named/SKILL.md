@@ -101,7 +101,8 @@ calibration.
 
 - **Calibration:** run the `dev-calibrate` playbook only after a human approves
   the star level against the appraisal table. A newly added named skill starts at
-  a placeholder level; the Trust Magnitude band is not applied automatically.
+  a placeholder level; the Trust Magnitude band is not applied automatically. A first
+  calibration below the placeholder is logged as a `note`, not a `demote` (#2745).
 - **Build, stage, validate, PR:** `/gaia-review-meta-close` owns the single build,
   the allowlisted staging, `gaia dev validate` (which needs the build because it
   reads the built index), and the pull request. Do not build here.
