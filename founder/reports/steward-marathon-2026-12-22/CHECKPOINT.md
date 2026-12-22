@@ -50,8 +50,8 @@ Governance bootstrap: #2754, merged as `e271db916`.
 | #2684 | superseded by #2735 (same fix, and #2684 left a test failing) |
 | #2715 | not adopted, left open: it narrows the stop that #2708 adds, so it can follow as its own change |
 | #2683, #2692, #2686 | adopted in the founder's pull request (they change Steward policy, decision records and privileged workflows) |
-| #2674, #2694, #2746, #2713, #2714 | superseded by one reconciled weekly-report landing for weeks 50 to 52 |
-| #2742, #2702, #2705, #2734 | dated records under `founder/`; adopted in a records landing where the gate allows |
+| #2674, #2694, #2746, #2713, #2714 | superseded by weeks 50 to 52 rebuilt in order in the first Steward landing, payload bytes unchanged |
+| #2742, #2702, #2705, #2734 | dated records under `founder/reports/`; adopted whole in the first Steward landing. The 15 founder choices in #2742 were read back from the review page and match its record word for word |
 | #2741 | founder decision (issue-closure switch) |
 | #2752, #2753, #2755 and `integration/holiday-2026` | owned by another active session; not touched |
 | #2709, #2698, #2677, #2711, #2699 | left open: founder-owned text, a privacy edit, an unverified model route, a stale changelog, and evidence files outside this route |
@@ -64,5 +64,5 @@ Left out of #2679 on purpose: its versions of #2608 and #2618 (the adopted pull 
 ## Resume here
 
 1. `gaia dev oneshot status oneshot-1983df93c951`, then this file, then the shared ledger (`GAIA_STEWARD_LEDGER_MAX_BYTES=67108864`, `--ledger git --evidence git`).
-2. Landings, in order: Steward repairs, weekly reports 50 to 52, then calibrations and lane work, then the Meta report.
+2. Landings, in order: Steward repairs with weekly reports 50 to 52 and the dated records; then the second repair batch and lane work; then the Meta report.
 3. The founder's pull request carries what the gate refuses. Never move those files into a landing.
