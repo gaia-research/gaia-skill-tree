@@ -154,8 +154,9 @@ GRANTMARKER = "gaia-oneshot-grant"
 # Revocation is a stop control, so it is read generously: any line that STARTS with
 # the marker after nothing but symbols, a list number or simple tags, in any case. A
 # mention in the middle of a sentence is not one.
-REVOKELINE = re.compile(
-    r"(?:[\W_]|</?[a-z][a-z0-9]*(?:\s[^<>]*)?>|\[x\]|\d+[.)])*gaia-oneshot-revoke(?![a-z0-9-])(.*)", re.IGNORECASE)
+REVOKEMARKER = re.compile(r"gaia-oneshot-revoke(?![a-z0-9-])", re.IGNORECASE)
+SIMPLETAG = re.compile(r"</?[a-z][a-z0-9]*(?:\s[^<>]*)?>", re.IGNORECASE)
+LISTNUMBER = re.compile(r"\d+[.)]")
 RUNID = re.compile(r"oneshot-[0-9a-f]{12}(?![0-9a-z])", re.IGNORECASE)
 REVIEWMARKER = re.compile(
     r"<!--\s*gaia-oneshot-review\s+v1\s+head=([0-9a-f]{40})\s+verdict=(approve|changes)\s+reviewer=([A-Za-z0-9._:/-]+)\s*-->")
@@ -172,7 +173,11 @@ LOOSEMARKER = r"(<!--\s*)?gaia-oneshot-{kind}\b((?:(?!-->|gaia-oneshot-).){{0,60
 MARKERFIELD = re.compile(r"^\s*v\d+\b.*?\bhead\s*=|^\s*head\s*=", re.DOTALL)
 HEXTOKEN = re.compile(r"(?<![0-9a-z])[0-9a-f]{7,40}(?![0-9a-z])")
 TRAILER = re.compile(r"^Gaia-OneShot-(Profile|Grant|Run|Executor):[ \t]*(\S+)[ \t]*$", re.MULTILINE)
-GRANTBLOCK = re.compile(r"```" + GRANTMARKER + r"\s*\n(.*?)\n```", re.DOTALL)
+GRANTFENCE = "```" + GRANTMARKER
+# GitHub's own limit on a comment. A longer body did not come from GitHub, and it
+# is refused instead of read. Every pattern applied to a comment, a page or a
+# workflow must also take time linear in its input: anyone can post one.
+MAXCOMMENTCHARS = 65536
 WRITEPERMISSIONS = ("admin", "maintain", "write")
 # Conclusions that block a one-shot merge when they are the newest run of a check.
 FAILEDCONCLUSIONS = ("failure", "timed_out", "action_required", "startup_failure", "stale")
@@ -990,7 +995,13 @@ MONTHS = re.compile(
 FREENUMBER = re.compile(r"(?<![A-Za-z0-9_./\-])\d[\d,]*(?![A-Za-z0-9_/\-]|\.[A-Za-z0-9])")
 
 
-TAG = re.compile(r"(<[^>]*>)")
+def splitTags(line: str) -> list[str]:
+    """Text and tags in turn (text, tag, text, ...); a tag runs from "<" to the next ">"."""
+    parts, at = [], 0
+    while (start := line.find("<", at)) != -1 and (end := line.find(">", start)) != -1:
+        parts += [line[at:start], line[start:end + 1]]
+        at = end + 1
+    return [*parts, line[at:]]
 
 
 def normalizeNumeric(line: str, html: bool = False) -> str:
@@ -1004,8 +1015,8 @@ def normalizeNumeric(line: str, html: bool = False) -> str:
     line = DESCRIPTIONATTR.sub(lambda m: m.group(1) + FREENUMBER.sub("#", m.group(2)) + m.group(3), line)
     if line.count("<") != line.count(">"):
         return line
-    parts = TAG.split(line)
-    return "".join(part if (TAG.fullmatch(part) or index in (0, len(parts) - 1))
+    parts = splitTags(line)
+    return "".join(part if (index % 2 or index in (0, len(parts) - 1))
                    else FREENUMBER.sub("#", MONTHS.sub("@", part))
                    for index, part in enumerate(parts))
 
@@ -1015,11 +1026,31 @@ SNAPSHOTATTR = re.compile(r'data-snapshot="\d{4}-\d{2}-\d{2}"')
 
 
 # Generated regions, optionally named (prerender.mjs writes
-# "<!-- gaia:atlas-start:top -->" ... "<!-- gaia:atlas-end:top -->"). The name
-# group always participates (possibly empty) so the end backreference matches.
-REGION = re.compile(r"(<!-- gaia:([a-z0-9-]+)-start(:[a-z0-9-]+|) -->)(.*?)(<!-- gaia:\2-end\3 -->)", re.DOTALL)
+# "<!-- gaia:atlas-start:top -->" ... "<!-- gaia:atlas-end:top -->").
+REGIONMARK = re.compile(r"<!-- gaia:([a-z0-9-]+)(:[a-z0-9-]+)? -->")
 # Count restamps in page descriptions (SEO text inside a tag attribute).
 DESCRIPTIONATTR = re.compile(r'(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")([^"<>]*)(")')
+
+
+def outsideRegions(text: str) -> str:
+    """``text`` with the content of every generated region taken out: from a start
+    mark to the next end mark of the same name, the marks themselves kept."""
+    marks = [(m.start(), m.end(), m.group(1), m.group(2) or "") for m in REGIONMARK.finditer(text)]
+    ends: dict[tuple[str, str], list[int]] = {}
+    for index in range(len(marks) - 1, -1, -1):  # popped from the back, so nearest first
+        ends.setdefault(marks[index][2:], []).append(index)
+    out, at, skipTo = [], 0, 0
+    for index, (_, markEnd, name, suffix) in enumerate(marks):
+        if index < skipTo or not name.endswith("-start") or name == "-start":
+            continue
+        waiting = ends.get((name[:-len("-start")] + "-end", suffix), [])
+        while waiting and waiting[-1] <= index:
+            waiting.pop()
+        if waiting:
+            skipTo = waiting[-1] + 1
+            out.append(text[at:markEnd])
+            at = marks[waiting[-1]][0]
+    return "".join(out) + text[at:]
 
 
 def regionOnlyProblem(snapshot: Mapping[str, Any], path: str) -> str | None:
@@ -1032,10 +1063,7 @@ def regionOnlyProblem(snapshot: Mapping[str, Any], path: str) -> str | None:
     if not isinstance(pair, Mapping) or not isinstance(pair.get("base"), str) or not isinstance(pair.get("head"), str):
         return f"{path} may change only inside generated regions, but its base/head contents are unavailable"
 
-    def outside(text: str) -> str:
-        return REGION.sub(lambda m: m.group(1) + m.group(5), text)
-
-    base, head = outside(pair["base"]), outside(pair["head"])
+    base, head = outsideRegions(pair["base"]), outsideRegions(pair["head"])
     if path.lower().endswith((".html", ".htm")):
         baseLines, headLines = base.split("\n"), head.split("\n")
         same = len(baseLines) == len(headLines) and all(
@@ -1157,14 +1185,18 @@ class WorkflowReader:
         return None
 
     def mapping(self, indent: int) -> dict[str, Any]:
+        if indent > 100:  # every nested level is indented further: this bounds the recursion too
+            raise self.problem("nesting too deep")
         out: dict[str, Any] = {}
+        seen: set[str] = set()
         while (line := self.peek()) is not None and line[0] >= indent:
             match = YAMLKEY.fullmatch(line[1])
             if line[0] > indent or match is None:
                 raise self.problem("not a plain 'key: value' line at the expected indentation")
             key = match.group(1)
-            if key.casefold() in (k.casefold() for k in out):
+            if key.casefold() in seen:
                 raise self.problem(f"duplicate key {key}")
+            seen.add(key.casefold())
             self.at += 1
             out[key] = self.value(match.group(2) or "", indent, True)
         return out
@@ -1393,12 +1425,45 @@ def workflowProblem(snapshot: Mapping[str, Any], path: str, status: Any, require
     return None
 
 
+def afterFormatting(line: str) -> int:
+    """Index of the first thing in ``line`` that is not a symbol, a simple tag, a
+    checkbox or a list number. One pass, so a hostile line costs no more than its length."""
+    at = 0
+    while at < len(line):
+        ch = line[at]
+        token = SIMPLETAG.match(line, at) if ch == "<" else LISTNUMBER.match(line, at) if ch.isdigit() else None
+        if token:
+            at = token.end()
+        elif line[at:at + 3].lower() == "[x]":
+            at += 3
+        elif not ch.isalnum():
+            at += 1
+        else:
+            break
+    return at
+
+
+def grantText(body: str) -> str | None:
+    """The text of the first fenced ``gaia-oneshot-grant`` block, or None."""
+    at = body.find(GRANTFENCE)
+    while at != -1:
+        start = at + len(GRANTFENCE)
+        while start < len(body) and body[start].isspace():
+            start += 1
+        opened = body.rfind("\n", at, start)
+        if opened != -1:
+            end = body.find("\n```", opened + 1)
+            return None if end == -1 else body[opened + 1:end]
+        at = body.find(GRANTFENCE, start)
+    return None
+
+
 def revokes(body: str, runId: str) -> bool:
     """True when a line of ``body`` starts with the revoke marker, unless it names only other runs."""
     for line in "".join(ch for ch in body if unicodedata.category(ch) != "Cf").splitlines():
-        match = REVOKELINE.match(line)
+        match = REVOKEMARKER.match(line, afterFormatting(line))
         if match:
-            named = [run.lower() for run in RUNID.findall(match.group(1))]
+            named = [run.lower() for run in RUNID.findall(line, match.end())]
             if not named or runId.lower() in named:
                 return True
     return False
@@ -1426,15 +1491,18 @@ def verifyGrant(snapshot: Mapping[str, Any], issue: Mapping[str, Any], oneShot: 
     for comment in comments:
         if not isinstance(comment, Mapping) or not isinstance(comment.get("body"), str):
             continue
+        if len(comment["body"]) > MAXCOMMENTCHARS:
+            reasons.append(f"comment {comment.get('id')} on the grant issue is longer than GitHub allows")
+            continue
         body = plainLines(comment["body"])
         if permissionOf(snapshot, comment.get("author")) == "admin" and revokes(body, runId):
             reasons.append("grant is revoked (admin revoke marker on the grant issue)")
-        match = GRANTBLOCK.search(body)
-        if not match:
+        text = grantText(body)
+        if text is None:
             continue
         try:
-            data = json.loads(match.group(1))
-        except ValueError:
+            data = json.loads(text)
+        except (ValueError, RecursionError):
             continue
         if isinstance(data, Mapping) and data.get("runId") == runId:
             candidates.append((comment, data))
@@ -1539,6 +1607,8 @@ def markersFor(snapshot: Mapping[str, Any], headSha: str, pattern: re.Pattern[st
     for comment in comments:
         if not isinstance(comment, Mapping) or not isinstance(comment.get("body"), str):
             continue
+        if len(comment["body"]) > MAXCOMMENTCHARS:
+            return [], [f"comment {comment.get('id')} is longer than GitHub allows"]
         body = plainLines(comment["body"])
         # What is left once the well-formed markers are gone.
         if permissionOf(snapshot, comment.get("author")) in WRITEPERMISSIONS and unreadable(pattern.sub(" ", body)):

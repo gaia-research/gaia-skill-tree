@@ -205,6 +205,77 @@ def testOnlyAnAdminRevokes():
     allows(decide(snap))
 
 
+def hostileLines(units, tail=""):
+    limit = gate.MAXCOMMENTCHARS - len(tail)
+    return ["".join([u * (limit // len(u)), tail]) for u in units]
+
+
+REVOKEUNITS = ["0)", "[x]", "<a ", "<!--", "[", "1", "<b>", "</b", "- ", "[ ]", "0)[x]<a <!--", "<a 0)>", "<x " + " " * 50, "*_~`"]
+MARKERUNITS = ["<!-- ", "<!--", "gaia-oneshot-review v1 ", "<!-- gaia-oneshot-review v1 ", "gaia-oneshot-design v1 head=",
+               f"<!-- gaia-oneshot-review v1 head={HEAD} verdict=approve reviewer=a", "head = ", " ", "\n", "a" * 39 + " ",
+               f"<!-- gaia-oneshot-design v1 head={HEAD} verdict=none basis=a "]
+GRANTUNITS = ["```gaia-oneshot-grant\n", "```gaia-oneshot-grant", "```gaia-oneshot-grant\n\n", "\n", "\n```", "[", "{\"a\":"]
+
+
+def testHostileCommentsAreReadInLinearTime():
+    """Anyone can comment on a public issue; none of it may stall the gate."""
+    import time
+    grantStart = "```gaia-oneshot-grant"
+    started = time.monotonic()
+    for line in hostileLines(REVOKEUNITS) + hostileLines(REVOKEUNITS, "gaia-oneshot-revoke-x"):
+        assert not gate.revokes(line, RUN)
+    for unit in REVOKEUNITS[:4]:
+        assert not gate.revokes(unit * 50000, RUN)
+    assert gate.revokes(hostileLines(["0)[x]"], "gaia-oneshot-revoke")[0], RUN)
+    for body in hostileLines(MARKERUNITS):
+        snap = snapshot(comments=[marker(body)])
+        for pattern, kind in ((gate.REVIEWMARKER, "review"), (gate.DESIGNMARKER, "design")):
+            gate.markersFor(snap, HEAD, pattern, "founder", kind)
+    for body in hostileLines(GRANTUNITS) + [grantStart + b for b in hostileLines(GRANTUNITS, grantStart)]:
+        gate.grantText(body)
+    for body in hostileLines(["Gaia-OneShot-Run: ", "Gaia-OneShot-Run: x ", " ", "Gaia-OneShot-Run: x\n", "x\t"], "y"):
+        gate.parseTrailers("Gaia-OneShot-Run: " + body)
+    assert time.monotonic() - started < 10
+
+
+def testHostileGrantCommentsDoNotStopTheRealOne():
+    snap = snapshot()
+    fence = "```gaia-oneshot-grant\n%s\n```"
+    snap["grantIssue"]["comments"] += [marker(fence % ("[" * 60000), author="outsider"), marker(fence % "\n" * 2000, author="outsider")]
+    allows(decide(snap))
+
+
+def testAnOverlongCommentRefuses():
+    long = marker("x" * (gate.MAXCOMMENTCHARS + 1))
+    refuses(decide(snapshot(comments=[review(), long])), "longer than GitHub allows")
+    snap = snapshot()
+    snap["grantIssue"]["comments"].append(long)
+    refuses(decide(snap), "longer than GitHub allows")
+
+
+def testHostileFilesAreReadInLinearTime():
+    import time
+    started = time.monotonic()
+    size = 400_000
+    for unit in ("<!-- gaia:a-start -->", "<!-- gaia:a-start-start", "<!-- gaia:a-end -->", "<!-- gaia:a-start --><!-- gaia:b-end -->",
+                 "<!-- gaia:" + "a-start-" * 50):
+        gate.outsideRegions(unit * (size // len(unit)))
+    gate.outsideRegions("".join(f"<!-- gaia:n{i}-start -->" for i in range(size // 25)))
+    for line in (">" * (size // 2) + "<" * (size // 2), "<" * (size // 2) + ">" * (size // 2), "1," * (size // 2) + "x",
+                 "1" * size + "x", '<meta name="description" content="' * (size // 34)):
+        gate.normalizeNumeric(line, True)
+        gate.normalizeNumeric(line)
+    for text in ("".join(f"k{i}: v\n" for i in range(size // 9)), "a: '" + "''" * (size // 2), "a: [" + "b, " * (size // 3),
+                 "a: |\n" + "  x\n" * (size // 4), "a: >" + " " * size + "x", "a: '" + " " * size + "x", "a: b" + " #" * (size // 2),
+                 "".join(" " * i + "a:\n" for i in range(800)), "".join(" " * (2 * i) + "- a:\n" for i in range(400)),
+                 "a:\n" + "  - b\n" * (size // 6), "a" * size + ": x", "a: github" + " " * size + "x\n"):
+        try:
+            gate.privilegeFacts(WorkflowReader(text).read())
+        except WorkflowUnreadable:
+            pass
+    assert time.monotonic() - started < 15
+
+
 def testCrlfBodiesReadLikeAnyOther():
     allows(decide(snapshot(pullRequest={"body": "Landing.\r\n\r\n" + TRAILERS.replace("\n", "\r\n")})))
     doubled = TRAILERS.replace("\n", "\r\n") + "Gaia-OneShot-Run: oneshot-ffffffffffff\n"

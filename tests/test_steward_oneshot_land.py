@@ -127,7 +127,7 @@ def testPlanPreviewWritesNothingAndApplyCreatesExactlyOneIssue(tmp_path, capsys,
     code, out = plan(tmp_path, capsys, "--apply")  # resume: anchored, nothing written again
     assert code == 0 and len(fake.writes) == 1 and out["trackingIssue"]["number"] == 501
     # The body neither carries a grant nor reads as a revocation.
-    assert not gate.GRANTBLOCK.search(write[-1]) and not gate.revokes(write[-1], RUNID)
+    assert gate.grantText(write[-1]) is None and not gate.revokes(write[-1], RUNID)
 
 
 @pytest.mark.parametrize("fake", [
@@ -191,7 +191,7 @@ def anchored(tmp_path):
 def testGrantForAStewardRun(anchored, capsys, fakeGh):
     assert cli("grant", RUNID, "--invocation", INVOCATION, "--root", str(anchored)) == 0
     text = capsys.readouterr().out
-    grant = json.loads(gate.GRANTBLOCK.search(text).group(1))
+    grant = json.loads(gate.grantText(text))
     assert grant["profile"] == "steward-maintenance" and grant["campaign"] == "december-sweep"
     assert grant["invocation"] == INVOCATION and grant["sources"] == [REPO]
     assert any("absolute floor" in item for item in grant["doesNotDelegate"])
@@ -397,7 +397,7 @@ def testLandMergesPinnedReadsBackAndPostsOneReceipt(anchored, capsys, fakeGh):
     receipt = json.loads(body.split("```gaia-oneshot-landing\n")[1].split("\n```")[0])
     assert where == "issues/77/comments" and receipt["mergeCommit"] == MERGE and receipt["readBack"] is True
     assert receipt["decision"] == out["decision"]["receipt"]
-    assert not gate.GRANTBLOCK.search(body) and not gate.revokes(body, RUNID)
+    assert gate.grantText(body) is None and not gate.revokes(body, RUNID)
     kinds = [r["kind"] for r in oneshot.loadLedger(RUNID, anchored)["receipts"]]
     assert kinds.count("landing") == 1
     # Earlier steps were never recorded here, so landing says which instead of skipping them.
