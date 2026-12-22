@@ -15,6 +15,7 @@ from gaia_cli.commands.dev.evidence import meta_evidence_command
 from gaia_cli.curation.freshness import verifyPacketFreshness
 from gaia_cli.steward import evidencediscovery
 from gaia_cli.steward.knowledge_contracts import (
+    EVIDENCE_POLICY_CLAIM_ONLY_SURFACES,
     EVIDENCE_POLICY_SURFACES,
     check_evidence_policy,
 )
@@ -161,7 +162,7 @@ def test_evidence_policy_guard_rejects_reintroduced_ban_or_cooldown(tmp_path: Pa
         "docs/schema/meta.json",
         "docs/api/v1/evidence-types.json",
         "docs/agents/curation-authority-map.md",
-        "docs/js/tm-config.js",
+        *EVIDENCE_POLICY_CLAIM_ONLY_SURFACES,
         "founder/handovers/done/G7_TRUST_TAXONOMY_RFC.md",
         *EVIDENCE_POLICY_SURFACES,
     }
