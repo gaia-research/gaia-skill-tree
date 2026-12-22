@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from gaia_cli.steward.issuehygiene.identity import payloadDigest
+from gaia_cli.steward.issuehygiene.reconcile import payloadDigest
 from scripts.upstream_watcher.approval import canonical_hash
 from scripts.upstream_watcher.envelope import FORMAT, seal, title
 from tests.steward.issuehygiene.test_b_reconcile import (

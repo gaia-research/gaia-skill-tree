@@ -18,6 +18,7 @@ import json
 import re
 from dataclasses import dataclass
 from typing import Any, Mapping
+from urllib.parse import quote
 
 from gaia_cli.steward.issuehygiene.census import closedOnlyIncomplete, COMPLETE, Census, validateCensus
 from gaia_cli.steward.issuehygiene.hygienepolicy import HygienePolicy
@@ -26,8 +27,7 @@ from gaia_cli.steward.issuehygiene.questions import (
 )
 from gaia_cli.steward.primitives.redact import scrub
 from gaia_cli.steward.issuehygiene.identity import (
-    BATCH, ENVELOPE, ENVELOPE_LABEL, LEGACY, Graph, Identity, buildGraph, classify, compareVersions,
-    envelopeFindings, labelNames, payloadKind,
+    Graph, Identity, buildGraph, classify, compareVersions, labelNames,
 )
 from gaia_cli.steward.issuehygiene.registryindex import (
     GithubRef,
@@ -535,6 +535,97 @@ def suiteFailures(ctx: Context, draft: Draft, repoId: str | None, version: str |
     if not (versionMatch or sync is not None):
         failures.append("registry-version-differs")
     return record, failures
+
+
+# ----------------------------------------------------------- upstream payloads
+# How a payload is read decides what counts as proven, so it lives in this founder-gated file.
+
+LEGACY = "legacy"
+BATCH = "batch"
+ENVELOPE = "envelope"
+ENVELOPE_LABEL = "repository-envelope-v2"  # the title version when the findings name different releases
+ENVELOPE_KEYS = frozenset({"format", "envelopeVersion", "payloadVersion", "repository", "findings", "payloadSha256"})
+SKILL_ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*")
+
+
+def payloadKind(payload: dict) -> str | None:
+    """Which layout an upstream payload uses, or None when this code does not know it.
+
+    No version (or 1) is one release with its adds; 2 is one release with candidate rows; 3 is a repository
+    envelope whose named findings each carry their own. An unknown layout proves nothing, and so does an older
+    version number on a payload that carries an envelope's fields.
+    """
+    version = payload.get("payloadVersion")
+    wrapped = "envelopeVersion" in payload or "findings" in payload
+    if version is None:
+        return ENVELOPE if wrapped else LEGACY
+    layout = {1: LEGACY, 2: BATCH, 3: ENVELOPE}.get(version) if type(version) is int else None
+    return None if wrapped and layout != ENVELOPE else layout
+
+
+def payloadDigest(payload: dict) -> str:
+    """The digest the upstream watcher seals a payload with (``approval.canonical_hash``)."""
+    data = {key: value for key, value in payload.items() if key != "payloadSha256"}
+    encoded = json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(encoded.encode("utf-8", errors="replace")).hexdigest()
+
+
+def textList(value: Any) -> bool:
+    return isinstance(value, list) and all(isinstance(item, str) and item.strip() for item in value)
+
+
+def findingProblem(finding: Any, repository: str) -> str | None:
+    """Why one named finding of an envelope cannot be judged, or None."""
+    if not isinstance(finding, dict):
+        return "not-an-object"
+    if "rowStorage" in finding or "candidateRecords" in finding:
+        return "rows-stored-elsewhere"
+    if type(finding.get("payloadVersion")) is not int or finding["payloadVersion"] != 2:
+        return "unknown-version"
+    if not isinstance(finding.get("skillId"), str) or not SKILL_ID_RE.fullmatch(finding["skillId"]):
+        return "skill-id-malformed"
+    if not isinstance(finding.get("newVersion"), str) or not finding["newVersion"].strip():
+        return "release-version-missing"
+    source = finding.get("sourceUrl")
+    base, _, tag = source.rpartition("/") if isinstance(source, str) else ("", "", "")
+    if base.lower() != f"https://github.com/{repository}/releases/tag" or tag != quote(finding["newVersion"], safe=""):
+        return "source-is-not-this-release"
+    if not textList(finding.get("componentAdds")) or not textList(finding.get("componentRemoves")):
+        return "component-changes-malformed"
+    rows = finding.get("candidates")
+    if not isinstance(rows, list) or not all(
+        isinstance(row, dict) and isinstance(row.get("id"), str) and row["id"].strip()
+        and isinstance(row.get("status"), str) for row in rows
+    ):
+        return "candidates-malformed"
+    if finding.get("payloadSha256") != payloadDigest(finding):
+        return "digest-mismatch"
+    return None
+
+
+def envelopeFindings(payload: dict) -> tuple[list[dict], list[str]]:
+    """``(findings, problems)`` of a version 3 repository envelope. Any problem means none of it may be judged."""
+    if "candidateRecords" in payload:
+        return [], ["envelope-rows-stored-elsewhere"]
+    repository = payload.get("repository")
+    if set(payload) != ENVELOPE_KEYS or payload.get("format") != "gaia-upstream-repository" \
+            or type(payload.get("envelopeVersion")) is not int or payload["envelopeVersion"] != 2 \
+            or not isinstance(repository, str) or not SKILL_ID_RE.fullmatch(repository) \
+            or repository != repository.lower() or not isinstance(payload.get("findings"), list):
+        return [], ["envelope-malformed"]
+    findings = payload["findings"]
+    if not findings:
+        return [], ["envelope-has-no-findings"]
+    problems = []
+    for index, finding in enumerate(findings, 1):
+        problem = findingProblem(finding, repository)
+        if problem is not None:
+            problems.append(f"envelope-finding-{index}-{problem}")
+    if not problems and len({finding["skillId"] for finding in findings}) != len(findings):
+        problems.append("envelope-names-a-skill-twice")
+    if not problems and payload.get("payloadSha256") != payloadDigest(payload):
+        problems.append("envelope-digest-mismatch")
+    return ([], problems) if problems else (findings, [])
 
 
 def componentId(repoId: str | None, slug: str) -> str | None:
