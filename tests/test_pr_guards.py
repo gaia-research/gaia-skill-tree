@@ -6,6 +6,8 @@ import sys
 
 import yaml
 
+from gaia_cli.steward import knowledge_contracts as knowledgeContracts
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("prguards", ROOT / "scripts" / "pr_guards.py")
 prguards = importlib.util.module_from_spec(spec)
@@ -31,7 +33,8 @@ def test_glob_star_stops_at_slash_and_doublestar_does_not():
 def test_selection_matches_old_workflow_triggers():
     assert names(["src/gaia_cli/main.py"]) == {"taxonomy-authority", "version-stamp"}
     assert names(["CLAUDE.md"]) == {"rank-vocabulary", "lexicon", "evidence-policy"}
-    assert names(["docs/js/skill-graph.js"]) == {"html-sink", "taxonomy-authority"}
+    # Scripts can restate trust policy, so evidence-policy watches them all.
+    assert names(["docs/js/skill-graph.js"]) == {"html-sink", "taxonomy-authority", "evidence-policy"}
     assert names(["docs/graph/gaia.json"]) == {"license"}
     assert names(["registry/nodes/x.json"]) == {"rank-vocabulary"}
     assert names(["tests/test_push.py", "skill-trees/a/skill-tree.json"]) == set()
@@ -55,3 +58,9 @@ def test_workflow_paths_equal_union_of_guard_globs():
 def test_workflow_defaults_to_read_only_token():
     workflow = yaml.load((ROOT / ".github/workflows/pr-guards.yml").read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
     assert workflow["permissions"] == {"contents": "read"}
+
+
+def test_every_evidence_policy_surface_selects_the_guard():
+    surfaces = (*knowledgeContracts.EVIDENCE_POLICY_SURFACES, *knowledgeContracts.EVIDENCE_POLICY_CLAIM_ONLY_SURFACES)
+    unguarded = [surface for surface in surfaces if "evidence-policy" not in names([surface])]
+    assert unguarded == []
