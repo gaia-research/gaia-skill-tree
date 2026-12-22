@@ -221,6 +221,20 @@ test('the page states unavailable and empty truthfully and quietly', () => {
   assert.match(innerHtml(failed.held), /data-state="failed"/);
 });
 
+test('a cached trust-lifecycle.js without the node builders reads as not loaded instead of throwing', () => {
+  const components = require('../docs/js/trust-lifecycle.js').components;
+  const builder = components.challengeMarkNode;
+  const projection = verified();
+  delete components.challengeMarkNode;
+  try {
+    const mounts = pageMounts();
+    surfaces.renderPage(mounts, {projection, reviews: {reviews: [], loadFailed: false}}, {root: '../../'});
+    assert.match(innerHtml(mounts.admitted), /could not be loaded/);
+  } finally {
+    components.challengeMarkNode = builder;
+  }
+});
+
 test('the page renders admitted subjects with marks, standing from approved data and receipt links', () => {
   const mounts = pageMounts();
   surfaces.renderPage(mounts, {projection: verified(), reviews: {reviews: [], loadFailed: false}}, {root: '../../'});
