@@ -238,6 +238,8 @@ class DriveOptions:
     stewardOwner: str | None = None
     # "external": an earlier least-privilege job collected the browser render and a validator accepted it.
     browserCollection: str = "local"
+    # Run ID of a founder-granted one-shot campaign; the runner validates it. The driver never lands on main.
+    oneshot: str | None = None
 
 
 @dataclass
@@ -336,6 +338,8 @@ class Driver:
             tail += ["--trigger", o.trigger]
         if o.afk:
             tail.append("--afk")
+        if o.oneshot:
+            tail += ["--oneshot", o.oneshot]
         if noAgents:
             tail.append("--no-agents")
         tail += ["--ledger", o.ledger]
@@ -880,7 +884,8 @@ class Driver:
             "census": self.censusReport or {"state": "skipped", "detail": "census refresh disabled for this run"},
             "prCensus": self.prCensusReport or {"state": "skipped", "detail": "census refresh disabled for this run"},
             "options": {"integrationBranch": self.options.integrationBranch,
-                        "ledger": self.options.ledger, "push": self.options.push},
+                        "ledger": self.options.ledger, "push": self.options.push,
+                        **({"oneshot": self.options.oneshot} if self.options.oneshot else {})},
             "handled": self.handled,
             "refused": self.refused,
             "skipped": self.skipped,
@@ -944,6 +949,8 @@ def buildParser() -> argparse.ArgumentParser:
     parser.add_argument("--no-push", action="store_true", help="Do not push Class A landing branches")
     parser.add_argument("--trigger", choices=("manual", "scheduled"), default="scheduled")
     parser.add_argument("--afk", action="store_true", help="Queue founder decisions instead of prompting")
+    parser.add_argument("--oneshot", metavar="RUN_ID", default=None,
+                        help="One-shot campaign this drive works for (implies --afk; needs its own integration branch)")
     parser.add_argument("--no-agents", action="store_true", help="Never dispatch Class B agent work")
     parser.add_argument("--report", default=DEFAULTREPORT, metavar="PATH",
                         help=f"Machine-readable summary (default: {DEFAULTREPORT})")
@@ -973,6 +980,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if refusal:
             print(f"steward drive refused: {refusal}", file=sys.stderr)
             return EXITREFUSEDINPUT
+    options.oneshot = args.oneshot
     options.browserCollection = args.browser_collection
     options.census = not args.no_census
     options.stewardOwner = args.steward_owner

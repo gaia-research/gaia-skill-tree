@@ -77,7 +77,9 @@ Registry development commands (requires Verifier authorization):
   gaia dev lineage <skill_id> --repo <owner/repo> --predecessor <owner/repo> \\
            --reachable-at YYYY-MM-DD --reachability-ref <receipt> --approval-ref <ruling>
   gaia dev oneshot plan <sources...> [--candidates FILE] [--apply]   # issue-first run (RFC #2723)
-  gaia dev oneshot decide|forecast|grant|trailers|review-marker|merge-check|status ...
+  gaia dev oneshot steward-plan --campaign SLUG [--issue N] [--apply]  # Steward campaign (ADR-0001)
+  gaia dev oneshot decide|forecast|grant|branch|step|trailers|review-marker|design-marker|merge-check|status ...
+  gaia dev oneshot land <PR> [--apply]                     # merge a PR the main-branch gate authorizes
   gaia dev calibrate <skill_id> <level>
   gaia dev rm <skill_id> [--with-support] [--yes]
   gaia dev link <target> <prereqs> [--reset]
@@ -144,7 +146,7 @@ class DevCommand(Command):
         configureLineage(dev_sub.add_parser("lineage", help="Declare or withdraw a founder-approved repository lineage (rename/successor) on a named skill or suite"))
 
         from gaia_cli.commands.dev.oneshotCmd import configureOneshot
-        configureOneshot(dev_sub.add_parser("oneshot", help="Issue-first one-shot run: plan, decide, forecast, grant, merge-check (RFC #2723)"))
+        configureOneshot(dev_sub.add_parser("oneshot", help="Issue-first one-shot run: plan, steward-plan, grant, merge-check, land (RFC #2723)"))
 
         dev_list = dev_sub.add_parser(
             "list", help="List skills in the registry with filtering"
