@@ -136,7 +136,8 @@ that second look.**
 
 ## 7. Never treat a frozen skill as unfrozen because a file is broken
 
-**Commits:** `cc6246767`, then `95eebe1b6` (covers more kinds of damage)
+**Commits:** `cc6246767`, then `95eebe1b6` (covers more kinds of damage) and `e1cca96dc` (a test sample gets the `id`
+that every suite file must have)
 **Your decision:** none on 2026-12-14. This is a repair that protects your existing frozen-skill rules.
 
 - **What it does:** Some skills are frozen only because a suite file lists them. If that file was
@@ -144,7 +145,7 @@ that second look.**
 - **Also fixed:** on Python 3.13 a refusal could appear as an unrelated crash. It now shows properly.
 - **What you may notice:** building the site also stops if a suite file is damaged. All current suite
   files pass.
-- **To undo it:** `git revert 95eebe1b6`, `git revert cc6246767`.
+- **To undo it:** `git revert 95eebe1b6`, `git revert cc6246767`. The test correction can stay.
 
 ## 8. Watch the page file that is really used
 
