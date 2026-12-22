@@ -7,7 +7,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const {makeDocument, inventory, toHtml, innerHtml} = require('./fixtures/fakeDom.js');
+const {SVG_NS, makeDocument, inventory, outsideSvg, toHtml, innerHtml} = require('./fixtures/fakeDom.js');
 const lifecycle = require('../docs/js/trust-lifecycle.js');
 const surfaces = require('../docs/js/challenge-surfaces.js');
 
@@ -35,7 +35,10 @@ test('the node builders for marks and chips match the markup builders', () => {
       for (const size of ['sm', 'xl', undefined]) {
         for (const decorative of [true, false]) {
           const opts = {severity, size, decorative, label: decorative ? undefined : HOSTILE};
-          assert.equal(toHtml(c.challengeMarkNode(doc, state, opts)), c.challengeMark(state, opts));
+          const mark = c.challengeMarkNode(doc, state, opts);
+          assert.equal(toHtml(mark), c.challengeMark(state, opts));
+          assert.equal(findTag(mark, 'svg').length, 1);
+          assert.deepEqual(outsideSvg(mark), []);
         }
       }
     }
@@ -45,7 +48,10 @@ test('the node builders for marks and chips match the markup builders', () => {
       assert.equal(toHtml(c.stateChipNode(doc, kind, {label})), c.stateChip(kind, {label}));
     }
   }
-  const shapes = c.markShapeNodes(doc, 'open', 'material').map(toHtml).join('');
+  const shapeNodes = c.markShapeNodes(doc, 'open', 'material');
+  assert.ok(shapeNodes.length > 0);
+  for (const shape of shapeNodes) assert.deepEqual(outsideSvg(shape, true), []);
+  const shapes = shapeNodes.map(toHtml).join('');
   assert.ok(c.markSvg('open', 'material').includes('aria-hidden="true">' + shapes + '</svg>'));
 });
 
@@ -69,6 +75,7 @@ test('hostile challenge, review and history values render as text; script URLs a
   assert.equal(surfaces.renderHistory(history, projection, {root: '../../'}), 1);
   for (const mount of [mounts.admitted, mounts.held, history]) {
     assertInert(mount);
+    assert.deepEqual(outsideSvg(mount), []);
     assert.ok(mount.textContent.includes(HOSTILE));
   }
   assert.equal(findTag(mounts.admitted, 'p').filter((n) => n.textContent === HOSTILE).length, 1);
@@ -79,7 +86,54 @@ test('hostile challenge, review and history values render as text; script URLs a
   const entry = {subjectId: HOSTILE, open: 1, originContested: true};
   assert.equal(surfaces.decorateRows({querySelectorAll: () => [cell]}, () => ({entry}), {root: ''}), 1);
   assertInert(cell);
+  assert.ok(findTag(cell, 'svg').length > 0);
+  assert.deepEqual(outsideSvg(cell), []);
   assert.equal(cell.children[0].attrs.href, 'trust/challenges/#subject-' + encodeURIComponent(HOSTILE));
+});
+
+test('challenge bouts list open before resolved, keep history folded and open receipts safely', () => {
+  const doc = makeDocument();
+  const bout = (claim, isResolved) => ({
+    challengeId: claim, claim, status: 'verified-pending', isResolved, materialToOrigin: false,
+    verifiedAtUTC: '2026-01-02T00:00:00Z', verifier: {receiptUrl: 'https://example.test/receipt'},
+    contributorNoticeRef: 'https://example.test/notice',
+    resolution: isResolved ? {receiptUrl: 'https://example.test/resolution'} : null,
+    history: [{type: 'verified-publication', atUTC: '2026-01-02T00:00:00Z', actor: ''}]
+  });
+  const projection = {status: 'verified', subjects: [{subjectId: 'someone/skill', genericSkillRef: 'skill',
+    materialOriginContested: false, consequence: {kind: 'unavailable'},
+    challenges: [bout('settled c', true), bout('open a', false), bout('settled d', true), bout('open b', false)]}]};
+  const review = {caseId: 'r-1', subjectId: 'someone/skill', claim: 'claim', statusLabel: 'Held', reasonLine: '',
+    challenger: {name: 'other', version: '1', sourceUrl: 'https://example.test/source'},
+    evidenceUrl: 'https://example.test/evidence'};
+  const mounts = {admitted: mountFor(doc), held: mountFor(doc)};
+  surfaces.renderPage(mounts, {projection, reviews: {reviews: [review], loadFailed: false}}, {root: '../../'});
+
+  const withClass = (root, cls) => { const out = []; root.walk((n) => { if (n.attrs.class === cls) out.push(n); }); return out; };
+  assert.deepEqual(withClass(mounts.admitted, 'cs-bout__claim').map((n) => n.textContent),
+    ['open a', 'open b', 'settled c', 'settled d']);
+
+  const folds = withClass(mounts.admitted, 'cs-bout__history');
+  assert.equal(folds.length, 4);
+  for (const fold of folds) {
+    assert.equal(fold.tag, 'details');
+    assert.deepEqual(fold.children.map((n) => n.tag), ['summary', 'ol']);
+  }
+
+  // Four bouts give a receipt and a notice each, plus two resolution receipts.
+  assert.equal(withClass(mounts.admitted, 'cs-link').length, 10);
+  const links = withClass(mounts.admitted, 'cs-link').concat(withClass(mounts.held, 'cs-link'));
+  assert.ok(withClass(mounts.held, 'cs-link').length > 0);
+  for (const link of links) {
+    assert.equal(link.tag, 'a');
+    assert.match(link.attrs.href, /^https:\/\/example\.test\//);
+    assert.equal(link.attrs.target, '_blank');
+    assert.equal(link.attrs.rel, 'noopener noreferrer');
+    const arrow = link.children[link.children.length - 1];
+    assert.equal(arrow.tag, 'span');
+    assert.equal(arrow.textContent, ' \u2197');
+    assert.equal(arrow.attrs['aria-hidden'], 'true');
+  }
 });
 
 test('the copy button icon keeps a hostile icon base inside one attribute', () => {
@@ -95,11 +149,16 @@ test('the copy button icon keeps a hostile icon base inside one attribute', () =
   sandbox.gaiaFlashCopied(button);
   assertInert(button);
   assert.deepEqual(button.children.map((n) => n.tag), ['svg']);
-  assert.equal(button.children[0].children[0].attrs.href, HOSTILE + '#copy-check');
+  const use = button.children[0].children[0];
+  assert.equal(use.tag, 'use');
+  assert.equal(use.attrs.href, HOSTILE + '#copy-check');
+  assert.deepEqual([button.children[0].ns, use.ns], [SVG_NS, SVG_NS]);
+  assert.deepEqual(outsideSvg(button), []);
 
   delete sandbox.gaiaIcon;
   sandbox.gaiaFlashCopied(button);
   assert.equal(innerHtml(button), '<svg class="ico" width="14" height="14" aria-hidden="true"></svg>');
+  assert.equal(button.children[0].ns, SVG_NS);
 });
 
 test('the Atlas stale notice renders a hostile snapshot date as text', async () => {
@@ -119,6 +178,11 @@ test('the Atlas stale notice renders a hostile snapshot date as text', async () 
   assert.equal(main.children.length, 1);
   assertInert(main);
   assert.ok(main.textContent.includes('Showing the registry snapshot from ' + HOSTILE + '. Ranks'));
+  const notice = []; main.walk((n) => { if (n.attrs.class === 'stale') notice.push(n); });
+  assert.equal(notice.length, 1);
+  assert.equal(notice[0].attrs.role, 'status');
+  assert.equal(findTag(main, 'svg').length, 1);
+  assert.deepEqual(outsideSvg(main), []);
   findTag(main, 'button')[0].listeners.click();
   assert.equal(reloaded, 1);
 });
@@ -135,9 +199,25 @@ test('the Trust Magnitude calculator builds nodes and coerces typed values to nu
   assert.deepEqual(mount.children.map((n) => n.attrs.class), ['tm-calc-presets', 'tm-calc-grid']);
   assert.equal(mount.querySelectorAll('.tm-calc-preset-btn').length, 5);
 
+  const curveDrawn = () => {
+    assert.ok(findTag(mount, 'svg').length > 0, 'the curve is drawn');
+    assert.deepEqual(outsideSvg(mount), []);
+  };
+  const ticked = () => all((n) => n.attrs.type === 'checkbox' && 'checked' in n.attrs).map((n) => n.attrs.id);
+  curveDrawn();
+  assert.equal(all((n) => n.attrs.type === 'checkbox').length, 8);
+  assert.deepEqual(ticked(), ['tm-check-benchmark', 'tm-check-verifier']);
+  const preset = (key) => all((n) => n.attrs['data-preset'] === key)[0].listeners.click();
+  preset('seedBaseline');
+  assert.deepEqual(ticked(), ['tm-check-self']);
+  curveDrawn();
+  preset('highTmNoWitness');
+  assert.deepEqual(ticked(), ['tm-check-proxy', 'tm-check-social']);
+
   const typed = doc.getElementById('tm-input-stars-num');
   typed.value = HOSTILE;
   typed.listeners.change();
   assertInert(mount);
   assert.ok(!mount.textContent.includes('<img'));
+  curveDrawn();
 });
