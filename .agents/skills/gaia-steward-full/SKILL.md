@@ -32,6 +32,7 @@ to a skill, and states the rules that hold across all of them.
 | `--status` | `gaia steward full status --json` | `gaia-steward-desk` |
 | `--resume RUN` | `gaia steward full run --resume RUN --json` | this loop |
 | `--afk` | add `--afk` to any `run` | this loop |
+| `--oneshot` | `gaia steward full run --oneshot RUN` (implies `--afk`) | [ONESHOT.md](ONESHOT.md) |
 
 The runner itself never prompts in any mode; `--afk` is recorded on the run for audit and
 tells the driver to queue founder decisions instead of asking. An `awaiting-action` run keeps
@@ -116,7 +117,7 @@ execution. Full-run completion does not settle an outstanding critical operation
 
 ## Hard limits (enforced in code, repeated here)
 
-- Never merge into `main`, push to `main`, force-push, tag, release or publish. The one exception is the ratified, narrowly scoped route `forge.merge_pr` (routine 19): a registered producer's pull request, one exact head SHA, an independent verification, GitHub's own branch protection, a merge commit, never a squash. It is never a general permission and is revoked by the kill switch.
+- Never push to `main`, force-push, tag, release or publish. Merging into `main` has two ratified routes and no other: `forge.merge_pr` (routine 19: a registered producer's pull request, one exact head SHA, an independent verification, branch protection, a merge commit) and a one-shot landing ([ONESHOT.md](ONESHOT.md): founder grant, independent review of the exact head, green checks, `gaia dev oneshot land`). Each has a kill switch; neither is a general permission.
 - Class B: maxInFlight 8 (the policy value; the code accepts 1 to 8), maxDispatchesPerRun 8 (1 up to maxInFlight; one run emits up to the lesser of it and the free lane slots, as parallel `agent.build` actions over distinct debts), maxAttempts 2, cooldown 3600 s. Founder decision `steward-class-b-throughput-2026-11-06`.
 - Closures (`forge.close_issue`) need `GH_TOKEN` or `GITHUB_TOKEN`. Without one they are reported under the driver's
   `unperformed` list with the reason, and nothing is written. A closure the executor refuses (exit 2) is recorded as a
@@ -126,8 +127,7 @@ execution. Full-run completion does not settle an outstanding critical operation
   (`founder/steward/decisions/`); never loop the CLI to get around the cap.
 - Unknown coverage blocks Class A for the run. A not-evaluated sensor is never
   healthy.
-- Class C goes to the desk. Founder availability is not permission, and `--afk`
-  only queues decisions while A/B work continues.
+- Class C goes to the desk. Founder availability is not permission, and `--afk` only queues decisions while A/B work continues.
 - The builder never verifies its own work; the machine can reject or escalate
   but never accept.
 
