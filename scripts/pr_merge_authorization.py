@@ -27,14 +27,31 @@ merge, unless it qualifies for the ONE-SHOT route (founder ratification
     admin, with no revocation (revoke label, grant label removed, revoke
     marker) and the policy kill switch (``oneShot.enabled``) on;
   * every touched path is inside the profile's paths and outside the
-    one-shot floor (``ONESHOTFLOOR``, which a policy can only extend);
+    one-shot floor. The floor has two layers (docs/adr/0001-steward-one-shot.md):
+    ``ABSOLUTEFLOOR`` is pinned here and nothing lifts it; ``ONESHOTFLOOR`` is
+    the default, which a policy can extend for every profile and a single
+    profile can narrow for itself (``floorExceptions``);
   * an independent review marker for the EXACT head SHA, by a write-capable
     account, from a reviewer other than the executor, has the last word;
   * on the final evaluation (``--final``) every profile-required check has
     succeeded on that head and no check on it has failed.
 
+A profile that narrows the default floor states what replaces the founder
+click, and the gate checks it (all optional, all fail closed):
+
+  * ``guardPaths``: two approving reviewers when the diff touches the code that
+    judges it;
+  * ``frontendPaths``: a design attestation for the exact head, saying that the
+    change to a visitor-facing file carries no design decision;
+  * ``workflowPaths``: existing workflow files only, compared structurally, so
+    permissions, secrets, triggers and environments cannot move;
+  * ``modifyOnlyPaths``: records that may be edited, never added or removed;
+  * ``conditionalChecks`` and ``requireAllChecksComplete``: checks that must be
+    green when the diff could affect them, and no check left unfinished.
+
 Provenance still never authorizes: the trailers are pointers, the authority is
-the default-branch policy plus the grant record they point to. Every unknown or missing input fails closed. The gate only decides; it
+the default-branch policy plus the grant record they point to. Every unknown or
+missing input fails closed. The gate only decides; it
 never merges, labels, edits or promotes a draft. Callers must re-run it on a
 fresh snapshot (with the policy re-read from the default branch) immediately
 before the merge write, pass ``--expect-head``/``--expect-base`` from the first
@@ -56,10 +73,12 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import functools
 import hashlib
 import json
 import re
 import sys
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Mapping
@@ -133,6 +152,13 @@ GRANTMARKER = "gaia-oneshot-grant"
 REVOKELINE = re.compile(r"^[ \t]*gaia-oneshot-revoke(?:[ \t]+(\S+))?[ \t]*$", re.MULTILINE)
 REVIEWMARKER = re.compile(
     r"<!--\s*gaia-oneshot-review\s+v1\s+head=([0-9a-f]{40})\s+verdict=(approve|changes)\s+reviewer=([A-Za-z0-9._:/-]+)\s*-->")
+# The design attestation (ADR-0001 section 3): an independent agent states that a
+# change to a frontend file carries no design decision, and on what basis. A
+# "design" verdict needs no basis; it always refuses.
+DESIGNMARKER = re.compile(
+    r"<!--\s*gaia-oneshot-design\s+v1\s+head=([0-9a-f]{40})\s+verdict=(none|design)"
+    r"(?:\s+basis=([A-Za-z0-9,._-]+))?\s+reviewer=([A-Za-z0-9._:/-]+)\s*-->")
+DESIGNBASES = ("equivalent", "factual", "accessibility", "generated")
 TRAILER = re.compile(r"^Gaia-OneShot-(Profile|Grant|Run|Executor):[ \t]*(\S+)[ \t]*$", re.MULTILINE)
 GRANTBLOCK = re.compile(r"```" + GRANTMARKER + r"\s*\n(.*?)\n```", re.DOTALL)
 WRITEPERMISSIONS = ("admin", "maintain", "write")
@@ -144,10 +170,76 @@ SELFCHECKNAMES = ("Auto-merge if eligible",)
 # ruleset's required checks name, integration 15368); any app's failure blocks.
 ACTIONSAPPID = 15368
 
-# The one-shot floor: no profile can ever make these land without the founder.
-# Policy, permissions, schema, code, skills/governance, founder records and
-# visitor-facing design surfaces (CLAUDE.md frontend gate). A policy may ADD
-# to this list (oneShot.floorPaths); it can never remove from it.
+# The absolute floor (ADR-0001 section 1): whatever decides authority, trust or
+# design. Evaluated on its own, before and apart from the policy: no profile, no
+# floorExceptions entry and no policy edit can lift it. Matching ignores case and
+# Unicode compatibility forms, and an odd path always matches.
+ABSOLUTEFLOOR = (
+    # Merge authority: the policy, this gate and its tests, the one-shot ledger
+    # and CLI, ownership, composite actions, compiled agent workflows and their
+    # sources, and workflow files GitHub runs under any other name.
+    ".github/merge-authorization.json", "**/CODEOWNERS", ".github/actions/**", ".github/aw/**",
+    ".github/workflows/*.lock.yml", ".github/workflows/**/*.md", ".github/workflows/**/*.yaml",
+    "scripts/pr_merge_authorization.py", "src/gaia_cli/oneshot.py",
+    "src/gaia_cli/commands/dev/oneshotCmd.py",
+    "tests/test_pr_merge_authorization.py", "tests/test_oneshot_merge_gate.py",
+    "tests/test_steward_oneshot_gate.py", "tests/test_auto_merge_workflow.py",
+    "tests/test_oneshot_ledger.py", "tests/test_steward_oneshot_land.py",
+    # Steward authority: policy, decisions, producers and the code that pins
+    # their ceilings or reads the founder's ratification records.
+    "founder/steward/POLICY.yaml", "founder/steward/decisions/**", "founder/steward/pr-producers.json",
+    "src/gaia_cli/steward/policy.py", "src/gaia_cli/steward/calibrationroute.py",
+    "src/gaia_cli/steward/issuehygiene/hygienepolicy.py", "src/gaia_cli/steward/issuehygiene/authority.py",
+    "src/gaia_cli/steward/prmaintenance/policy.py", "src/gaia_cli/steward/prmaintenance/producers.py",
+    "src/gaia_cli/steward/prmaintenance/gate.py",
+    # Governance and founder rulings. Agent instruction files at any depth.
+    "founder/*.md", "docs/adr/**", "**/CLAUDE.md", "**/AGENTS.md", "**/GEMINI.md",
+    "META.md", "GOVERNANCE.md", "CONTEXT.md", "SECURITY.md", "CONTRIBUTING.md",
+    "LICENSE", "PATENTS.md", "PRIVACY.md", "PRODUCT.md",
+    # Schema and rubric: canonical and mirrored schemas, bundled trust roots and
+    # principles, the Trust Magnitude engine and everything that turns evidence
+    # into a grade, a level, an Origin or an operator's permission.
+    "registry/schema/**", "docs/schema/**", "src/gaia_cli/data/**",
+    "src/gaia_cli/trustMagnitude.py", "src/gaia_cli/grading.py", "src/gaia_cli/fusionScore.py",
+    "src/gaia_cli/leveling.py", "src/gaia_cli/promotion.py", "src/gaia_cli/evidence.py",
+    "src/gaia_cli/evidenceLifecycle.py", "src/gaia_cli/taxonomy.py", "src/gaia_cli/origin.py",
+    "src/gaia_cli/frozen.py", "src/gaia_cli/authz.py", "src/gaia_cli/curation/authorization.py",
+    # Supply chain, release and deployment. Publishing workflows are in
+    # TIMEOUTONLYWORKFLOWS below.
+    "**/pyproject.toml", "**/uv.lock", "**/package.json", "**/package-lock.json", "**/npm-shrinkwrap.json",
+    "**/yarn.lock", "**/pnpm-lock.yaml", "**/.npmrc", "**/*requirements*.txt", "**/setup.py",
+    "**/wrangler.toml", "worker/**", "workers/**", ".githooks/**", "**/.mcp.json",
+    "**/.gitattributes", "**/.gitmodules", "**/pytest.ini", "**/tox.ini", "**/setup.cfg",
+    # Design: styles, tokens, fonts, images, badge and share-card assets, the
+    # navigation mounts.
+    "**/*.css", "docs/og/**", "docs/assets/**", "docs/badges/**", "DESIGN.md",
+    "docs/js/mounts.js", "docs/js/site-nav.js", "**/*.svg",
+    "**/*.woff", "**/*.woff2", "**/*.ttf", "**/*.otf", "**/*.png", "**/*.jpg", "**/*.jpeg",
+    "**/*.gif", "**/*.webp", "**/*.avif", "**/*.ico",
+)
+# The only holes in the patterns above, by exact path: the founder's session
+# memory is a running log, the graph SVG is regenerated and diffed, and the badge
+# builder is hand-written frontend source (design attestation), not a badge asset.
+ABSOLUTEFLOOREXCEPTIONS = ("founder/MEMORY.md", "docs/graph/gaia.svg", "docs/badges/index.html")
+
+# Workflows that merge, gate, publish, deploy, attest, approve or drive Steward
+# with a write token. Under any profile they may only gain timeout-minutes lines
+# (workflowProblem); the same applies to every workflow that defines a check the
+# policy or the ruleset requires, or that runs on a privileged trigger.
+TIMEOUTONLYWORKFLOWS = (
+    "auto-merge-small-prs.yml", "auto-triage.yml", "pr-first-time-contributor.yml",
+    "branch-scope.yml", "validate.yml", "meta-guard.yml",
+    "publish-pypi.yml", "release.yml", "sync-artifacts.yml", "backfill-releases.yml",
+    "cf-pr-preview.yml", "challenge-receipt-issuer.yml",
+    "intake-approval.yml", "upstream-approve.yml", "steward.yml", "steward-full.yml",
+)
+PRIVILEGEDTRIGGERS = ("pull_request_target", "workflow_run")
+
+# The default one-shot floor. Policy, permissions, schema, code,
+# skills/governance, founder records and visitor-facing design surfaces
+# (CLAUDE.md frontend gate). A policy may ADD to it for every profile
+# (oneShot.floorPaths); only a profile's own floorExceptions narrow it, for that
+# profile alone, and never past ABSOLUTEFLOOR or a policy-added path.
 ONESHOTFLOOR = (
     ".github/**", ".githooks/**", ".claude/**", ".agents/**", ".mcp.json",
     "founder/**", "src/**", "scripts/**", "packages/**", "tests/**",
@@ -170,6 +262,21 @@ ONESHOTFLOOREXCEPTIONS = ("docs/**/*.html", "docs/graph/gaia.svg")
 # must be region-guarded or numbers-only guarded, so a hand-made design change
 # outside the build's generated regions can never ride a one-shot PR.
 WHOLEFILEGENERATED = ("docs/u/*/index.html", "docs/graph/gaia.svg", "docs/sitemap.xml")
+# Hand-written or rendered files a browser loads from docs/.
+PAGESUFFIXES = (".html", ".htm", ".xhtml")
+FRONTENDSUFFIXES = PAGESUFFIXES + (".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx", ".frag")
+# Every key a profile may carry. An unknown key is refused: a misspelled control
+# would otherwise switch itself off silently.
+PROFILEKEYS = frozenset({
+    "$comment", "version", "skill", "allowedBaseBranches", "maxChangedFiles", "paths", "requiredChecks",
+    "headBranches", "regionOnlyPaths", "numericOnlyPaths", "requireIndependentReview",
+    "floorExceptions", "guardPaths", "frontendPaths", "workflowPaths", "modifyOnlyPaths",
+    "conditionalChecks", "requireAllChecksComplete",
+})
+# The controls that came with ADR-0001. A profile that uses none of them is
+# evaluated, and its receipt written, exactly as before.
+CONTROLKEYS = ("floorExceptions", "guardPaths", "frontendPaths", "workflowPaths", "modifyOnlyPaths",
+               "conditionalChecks", "requireAllChecksComplete")
 
 
 @dataclass
@@ -199,6 +306,7 @@ def refuse(reasons: list[str], headSha: str | None = None, notes: list[str] | No
     return Decision(False, reasons, headSha, notes or [])
 
 
+@functools.lru_cache(maxsize=None)
 def globRegex(pattern: str) -> re.Pattern[str]:
     """Segment-aware glob: `*` and `?` never cross "/", `**` spans segments.
 
@@ -243,6 +351,45 @@ def floorMatches(path: str, patterns: list[str]) -> bool:
         return any(globRegex(p.lower()).match(lowered) for p in patterns
                    if p not in ("**/*.html", "**/*.htm", "**/*.svg"))
     return any(globRegex(p.lower()).match(lowered) for p in patterns)
+
+
+def pathForms(path: str) -> set[str]:
+    """The spellings a path is compared under: lower case, and Unicode
+    compatibility-folded, so a look-alike cannot stand in for a pinned path."""
+    return {path.lower(), unicodedata.normalize("NFKC", path).casefold()}
+
+
+def strictMatches(path: str, patterns: Any) -> bool:
+    """Case- and form-insensitive match for patterns that only ever ADD a demand."""
+    return any(globRegex(p.lower()).match(form) for form in pathForms(path) for p in patterns)
+
+
+def oddPath(path: str) -> bool:
+    """A path no ordinary commit produces: absolute or dotted segments,
+    backslashes, control, invisible or line-breaking characters."""
+    return (path.startswith(("/", "./")) or "\\" in path or path != path.strip()
+            or any(segment in ("", ".", "..") for segment in path.split("/"))
+            or any(unicodedata.category(ch) in ("Cc", "Cf", "Co", "Cn", "Cs", "Zl", "Zp") for ch in path))
+
+
+def absoluteFloorMatches(path: str) -> bool:
+    """True when ``path`` may never land on the one-shot route, whatever the policy says."""
+    if oddPath(path):
+        return True
+    return path not in ABSOLUTEFLOOREXCEPTIONS and strictMatches(path, ABSOLUTEFLOOR)
+
+
+def profileFloorMatches(path: str, oneShot: Mapping[str, Any], profile: Mapping[str, Any]) -> bool:
+    """The whole floor as one profile meets it: absolute, policy-added, and the
+    default floor minus the profile's own exceptions (matched case-sensitively,
+    so an odd spelling of an excepted path stays floored)."""
+    if absoluteFloorMatches(path):
+        return True
+    if not profile["floorExceptions"]:
+        return floorMatches(path, oneShot["floorPaths"])
+    if strictMatches(path, oneShot["addedFloorPaths"]):
+        return True
+    return floorMatches(path, list(ONESHOTFLOOR)) and not pathMatches(path, profile["floorExceptions"])
 
 
 def loadPolicy(raw: Any) -> tuple[dict[str, Any] | None, list[str]]:
@@ -352,6 +499,23 @@ def loadOneShot(raw: Any) -> tuple[dict[str, Any] | None, list[str]]:
         if not isPatternList(numericOnly):
             problems.append(f"{where}.numericOnlyPaths must be a list of glob patterns")
             numericOnly = []
+        unknown = sorted(str(k) for k in prof if k not in PROFILEKEYS)
+        if unknown:
+            problems.append(f"{where} has unknown keys: {', '.join(unknown)}")
+        controls: dict[str, list[str]] = {}
+        for key in ("floorExceptions", "guardPaths", "frontendPaths", "workflowPaths", "modifyOnlyPaths"):
+            value = prof.get(key, [])
+            if not isPatternList(value) or (key in prof and not value):
+                problems.append(f"{where}.{key} must be a non-empty list of glob patterns")
+                value = []
+            controls[key] = list(value)
+        conditional = loadConditionalChecks(prof.get("conditionalChecks", []))
+        if conditional is None:
+            problems.append(f"{where}.conditionalChecks must be a list of {{paths, checks}} objects")
+            conditional = []
+        allComplete = prof.get("requireAllChecksComplete", False)
+        if not isinstance(allComplete, bool):
+            problems.append(f"{where}.requireAllChecksComplete must be true or false")
         if prof.get("requireIndependentReview") is not True:
             # Independent review is never waived by a profile (RFC #2723).
             problems.append(f"{where}.requireIndependentReview must be true")
@@ -365,6 +529,10 @@ def loadOneShot(raw: Any) -> tuple[dict[str, Any] | None, list[str]]:
             "numericOnlyPaths": list(numericOnly),
             "headBranches": list(headPatterns or []),
             "regionOnlyPaths": list(regionOnly),
+            **controls,
+            "conditionalChecks": conditional,
+            "requireAllChecksComplete": allComplete is True,
+            "hasControls": any(key in prof for key in CONTROLKEYS),
         }
     if problems:
         return None, problems
@@ -374,8 +542,24 @@ def loadOneShot(raw: Any) -> tuple[dict[str, Any] | None, list[str]]:
         "revokeLabel": labels["revokeLabel"],
         "grantMaxAgeDays": maxAge,
         "floorPaths": sorted(set(floor) | set(ONESHOTFLOOR)),
+        "addedFloorPaths": sorted(set(floor)),
         "profiles": profiles,
     }, []
+
+
+def loadConditionalChecks(raw: Any) -> list[dict[str, list[str]]] | None:
+    """Validated ``conditionalChecks``, or None when any entry has another shape."""
+    if not isinstance(raw, list):
+        return None
+    out = []
+    for entry in raw:
+        if not isinstance(entry, Mapping) or set(entry) - {"$comment", "paths", "checks"}:
+            return None
+        paths, checks = entry.get("paths"), entry.get("checks")
+        if not (isPatternList(paths) and paths and isPatternList(checks) and checks):
+            return None
+        out.append({"paths": list(paths), "checks": list(checks)})
+    return out
 
 
 def commonReasons(snapshot: Mapping[str, Any], pr: Mapping[str, Any], headSha: str,
@@ -447,6 +631,11 @@ def unattendedReasons(policy: Mapping[str, Any], pr: Mapping[str, Any], touched:
     protected = [f for f in touched if pathMatches(f, policy["protectedPaths"])]
     if protected:
         reasons.append(f"pull request touches protected surfaces ({len(protected)} paths, e.g. {protected[0]})")
+    # The unattended route needs no review at all, so the gate's own test files
+    # (tests/test_*.py) must not land there either (ADR-0001 section 1).
+    absolute = [f for f in touched if absoluteFloorMatches(f)]
+    if absolute:
+        reasons.append(f"pull request touches the absolute floor ({len(absolute)} paths, e.g. {absolute[0]})")
     outside = [f for f in touched if not pathMatches(f, policy["unattendedPaths"])]
     if outside:
         reasons.append(f"pull request touches paths outside the unattended allowlist ({len(outside)} paths, e.g. {outside[0]})")
@@ -567,31 +756,62 @@ def evaluateOneShot(snapshot: Mapping[str, Any], policy: Mapping[str, Any], pr: 
         reasons.append(f"base branch is not allowed for profile {name}")
     if fileCount > profile["maxChangedFiles"]:
         reasons.append(f"pull request changes {fileCount} files (profile limit {profile['maxChangedFiles']})")
-    floored = [f for f in touched if floorMatches(f, oneShot["floorPaths"])]
+    floored = [f for f in touched if profileFloorMatches(f, oneShot, profile)]
     if floored:
         reasons.append(f"pull request touches the one-shot floor ({len(floored)} paths, e.g. {floored[0]}); a mixed diff takes the founder gate")
+    absolute = [f for f in touched if absoluteFloorMatches(f)]
+    if absolute:
+        reasons.append(f"pull request touches the absolute floor, which no profile can lift ({len(absolute)} paths, e.g. {absolute[0]})")
     outside = [f for f in touched if not pathMatches(f, profile["paths"])]
     if outside:
         reasons.append(f"pull request touches paths outside profile {name} ({len(outside)} paths, e.g. {outside[0]})")
 
     # Hand-maintained pages that the build only restamps (stat strips, dates):
     # their diff may change digits and dates and nothing else.
+    needsDesign: list[str] = []  # frontend source whose change someone must attest
     for path in touched:
         lowered = path.lower()
-        guarded = (pathMatches(path, profile["numericOnlyPaths"]) or pathMatches(path, profile["regionOnlyPaths"]))
+        numeric = pathMatches(path, profile["numericOnlyPaths"])
+        regional = pathMatches(path, profile["regionOnlyPaths"])
+        frontend = pathMatches(path, profile["frontendPaths"])
         wholeFile = pathMatches(path, list(WHOLEFILEGENERATED))
-        if lowered.endswith((".html", ".htm", ".svg")) and not guarded and not wholeFile:
-            reasons.append(f"{path} is a page that is neither whole-file generated nor region-guarded (founder gate)")
+        if not (numeric or regional or frontend or wholeFile):
+            page = lowered.endswith((".html", ".htm", ".svg")) and not pathMatches(path, profile["floorExceptions"])
+            if page or (lowered.startswith("docs/") and lowered.endswith(FRONTENDSUFFIXES)):
+                reasons.append(f"{path} is a page that is neither whole-file generated nor region-guarded (founder gate)")
         if wholeFile:
             continue
-        if pathMatches(path, profile["numericOnlyPaths"]):
+        if numeric:
             problem = numericOnlyProblem(snapshot, path)
             if problem:
                 reasons.append(problem)
-        if pathMatches(path, profile["regionOnlyPaths"]):
+        if regional:
             problem = regionOnlyProblem(snapshot, path)
+            if problem is None:
+                continue  # generated content only: nothing for a designer to judge
+            if not frontend:
+                reasons.append(problem)
+        if frontend:
+            needsDesign.append(path)
+
+    # --- records that may be edited, never added, removed or renamed ----------
+    statuses = snapshot.get("fileStatuses")
+    statuses = statuses if isinstance(statuses, Mapping) else {}
+    notModified = [f for f in touched if strictMatches(f, profile["modifyOnlyPaths"]) and statuses.get(f) != "modified"]
+    if notModified:
+        reasons.append(f"profile {name} may only modify existing files here, not add, remove or rename them "
+                       f"({len(notModified)} paths, e.g. {notModified[0]})")
+
+    # --- workflow files -------------------------------------------------------
+    for path in touched:
+        if not path.lower().startswith(".github/workflows/") or absoluteFloorMatches(path):
+            continue
+        if pathMatches(path, profile["workflowPaths"]):
+            problem = workflowProblem(snapshot, path, statuses.get(path), requiredCheckNames(oneShot, snapshot))
             if problem:
                 reasons.append(problem)
+        elif not floored:
+            reasons.append(f"{path} is a workflow file outside the profile's workflowPaths (founder gate)")
 
     # --- grant ---------------------------------------------------------------
     grantData = snapshot.get("grantIssue")
@@ -606,16 +826,35 @@ def evaluateOneShot(snapshot: Mapping[str, Any], policy: Mapping[str, Any], pr: 
         reasons.extend(grantReasons)
 
     # --- independent review of the exact head --------------------------------
-    reviewReasons, reviewer = verifyReview(snapshot, headSha, executor, pr.get("author"))
+    guarded = [f for f in touched if strictMatches(f, profile["guardPaths"])]
+    if profile["guardPaths"]:
+        reviewReasons, reviewers = verifyReviewers(snapshot, headSha, executor, pr.get("author"), 2 if guarded else 1)
+        if reviewReasons and guarded:
+            reviewReasons.append(f"guard paths need two independent reviewers ({len(guarded)} paths, e.g. {guarded[0]})")
+        reviewer = reviewers[-1] if reviewers else None
+    else:
+        reviewReasons, reviewer = verifyReview(snapshot, headSha, executor, pr.get("author"))
+        reviewers = [reviewer] if reviewer else []
     reasons.extend(reviewReasons)
 
+    # --- design attestation -----------------------------------------------------
+    design = None
+    if profile["frontendPaths"]:
+        movedPages = [f for f in needsDesign if f.lower().endswith(PAGESUFFIXES) and statuses.get(f) != "modified"]
+        designReasons, design = verifyDesign(snapshot, headSha, executor, pr.get("author"), needsDesign, movedPages)
+        reasons.extend(designReasons)
+
     # --- checks ---------------------------------------------------------------
-    checkReasons = verifyChecks(snapshot, profile["requiredChecks"], headSha, final)
+    applied = [n for entry in profile["conditionalChecks"] if any(strictMatches(f, entry["paths"]) for f in touched)
+               for n in entry["checks"]]
+    applied = list(dict.fromkeys(applied))
+    checkReasons = verifyChecks(snapshot, list(dict.fromkeys(profile["requiredChecks"] + applied)), headSha, final,
+                                profile["requireAllChecksComplete"])
     reasons.extend(checkReasons)
 
     if reasons:
         return reasons, None
-    return [], {
+    receipt = {
         "contract": ONESHOTCONTRACT,
         "profile": name,
         "profileVersion": profile["version"],
@@ -630,6 +869,15 @@ def evaluateOneShot(snapshot: Mapping[str, Any], policy: Mapping[str, Any], pr: 
         "final": final,
         "evaluatedAt": now,
     }
+    if profile["hasControls"]:
+        receipt.update({
+            "reviewers": reviewers,
+            "design": design,
+            "frontendPaths": needsDesign,
+            "guardPaths": guarded,
+            "conditionalChecks": applied,
+        })
+    return [], receipt
 
 
 # Whole month words only (S1: a prefix match let "Marketplace" -> "Margarine"
@@ -741,6 +989,305 @@ def numericOnlyProblem(snapshot: Mapping[str, Any], path: str) -> str | None:
     return None
 
 
+# --- workflow files (ADR-0001 section 3) ---------------------------------------
+# The gate runs with the standard library only, so it reads workflow files with a
+# deliberately small YAML reader: block mappings and sequences with plain keys,
+# one-line scalars, flat flow lists, and block scalars. Anything else (tabs in
+# indentation, anchors, aliases, tags, flow mappings, quoted or spaced keys,
+# escapes, multi-line scalars, duplicate keys, several documents) raises, and a
+# file the reader cannot read is a file the route cannot land.
+TIMEOUTLINE = re.compile(r"\s+timeout-minutes:\s*(\d{1,3})\s*")
+YAMLKEY = re.compile(r"([A-Za-z_][A-Za-z0-9_.-]*):(?: +(.*))?")
+BLOCKSCALAR = re.compile(r"[|>][+-]?(?: +#.*)?")
+SINGLEQUOTED = re.compile(r"'((?:[^']|'')*)'(?: +#.*)?")
+DOUBLEQUOTED = re.compile(r'"([^"\\]*)"(?: +#.*)?')
+FLOWLIST = re.compile(r"\[([^\[\]{}]*)\](?: +#.*)?")
+FLOWITEM = re.compile(r"""'[^'"]*'|"[^'"\\]*"|[A-Za-z0-9_./*$-][^'"#&!|>%@`:]*""")
+SHAREF = re.compile(r"[0-9a-f]{40}")
+HOSTEDRUNNER = re.compile(r"(?:ubuntu|windows|macos)-[A-Za-z0-9.-]+")
+# Keys whose whole value is privilege, wherever they appear.
+PRIVILEGEKEYS = ("permissions", "environment", "secrets", "id-token", "persist-credentials", "container", "services")
+# Text that names a credential, in any scalar, script line or key.
+PRIVILEGETEXT = re.compile(
+    r"\bsecrets\b|github_token|gh_token|github\s*\.\s*(?:token|\*)|github\s*\[|tojson\s*\(|"
+    r"id-token|persist-credentials|actions_id_token|actions_runtime", re.IGNORECASE)
+
+
+class WorkflowUnreadable(ValueError):
+    """The workflow uses YAML this gate does not read with confidence."""
+
+
+class WorkflowReader:
+    """One workflow file as nested dicts, lists and strings, or an error."""
+
+    def __init__(self, text: str) -> None:
+        if any(unicodedata.category(ch) in ("Cc", "Cf", "Zl", "Zp") and ch not in "\n\t" for ch in text):
+            raise WorkflowUnreadable("control or invisible characters")
+        self.lines = text.split("\n")
+        self.at = 0
+
+    def read(self) -> dict[str, Any]:
+        first = self.peek()
+        if first is None or first[0] != 0 or self.isItem(first[1]):
+            raise WorkflowUnreadable("no top-level mapping")
+        document = self.mapping(0)
+        if self.peek() is not None:
+            raise self.problem("unexpected indentation")
+        return document
+
+    def problem(self, why: str) -> WorkflowUnreadable:
+        return WorkflowUnreadable(f"line {self.at + 1}: {why}")
+
+    @staticmethod
+    def isItem(content: str) -> bool:
+        return content == "-" or content.startswith("- ")
+
+    def peek(self) -> tuple[int, str] | None:
+        """Indent and text of the next line that is neither blank nor a comment."""
+        while self.at < len(self.lines):
+            content = self.lines[self.at].lstrip(" ")
+            if content and not content.startswith("#"):
+                if content.startswith("\t"):
+                    raise self.problem("a tab in the indentation")
+                return len(self.lines[self.at]) - len(content), content.rstrip(" \t")
+            self.at += 1
+        return None
+
+    def mapping(self, indent: int) -> dict[str, Any]:
+        out: dict[str, Any] = {}
+        while (line := self.peek()) is not None and line[0] >= indent:
+            match = YAMLKEY.fullmatch(line[1])
+            if line[0] > indent or match is None:
+                raise self.problem("not a plain 'key: value' line at the expected indentation")
+            key = match.group(1)
+            if key.casefold() in (k.casefold() for k in out):
+                raise self.problem(f"duplicate key {key}")
+            self.at += 1
+            out[key] = self.value(match.group(2) or "", indent, True)
+        return out
+
+    def sequence(self, indent: int) -> list[Any]:
+        out: list[Any] = []
+        while (line := self.peek()) is not None and line[0] >= indent and self.isItem(line[1]):
+            if line[0] > indent:
+                raise self.problem("unexpected indentation")
+            rest = line[1][1:].lstrip(" ")
+            inner = indent + len(line[1]) - len(rest)
+            if self.isItem(rest):
+                raise self.problem("a sequence inside a sequence")
+            if YAMLKEY.fullmatch(rest):
+                self.lines[self.at] = " " * inner + rest
+                out.append(self.mapping(inner))
+            else:
+                self.at += 1
+                out.append(self.value(rest, indent, False))
+        return out
+
+    def value(self, rest: str, indent: int, inMapping: bool) -> Any:
+        if not rest or rest.startswith("#"):
+            line = self.peek()
+            if line is not None and line[0] > indent:
+                return self.sequence(line[0]) if self.isItem(line[1]) else self.mapping(line[0])
+            if inMapping and line is not None and line[0] == indent and self.isItem(line[1]):
+                return self.sequence(indent)
+            return ""
+        if BLOCKSCALAR.fullmatch(rest):
+            return self.blockScalar(indent)
+        parsed = self.scalar(rest)
+        line = self.peek()
+        if line is not None and line[0] > indent:
+            raise self.problem("a value continued on the next line")
+        return parsed
+
+    def scalar(self, rest: str) -> Any:
+        if match := SINGLEQUOTED.fullmatch(rest):
+            return match.group(1).replace("''", "'")
+        if match := DOUBLEQUOTED.fullmatch(rest):
+            return match.group(1)
+        if re.fullmatch(r"\{ *\}(?: +#.*)?", rest):
+            return {}
+        if match := FLOWLIST.fullmatch(rest):
+            items = [item.strip(" ") for item in match.group(1).split(",")] if match.group(1).strip(" ") else []
+            if not all(FLOWITEM.fullmatch(item) for item in items):
+                raise self.problem("a flow list this gate does not read")
+            return [item.strip("'\"") for item in items]
+        plain = re.split(r"[ \t]#", rest, maxsplit=1)[0].rstrip(" \t")
+        if plain[:1] in "[]{}&*!|>%@`\"'#," or plain[:2] in ("- ", "? ", ": ") or re.search(r":[ \t]|:$", plain):
+            raise self.problem("a value this gate does not read")
+        return plain
+
+    def blockScalar(self, indent: int) -> str:
+        """Raw text of a `|` or `>` scalar; its first line sets the indentation."""
+        body: list[str] = []
+        depth: int | None = None
+        while self.at < len(self.lines):
+            line = self.lines[self.at]
+            content = line.lstrip(" ")
+            width = len(line) - len(content)
+            if content:
+                if width <= indent:
+                    break
+                if depth is None:
+                    depth = width
+                    if any(len(blank) > depth for blank in body):
+                        raise self.problem("a block scalar with ambiguous indentation")
+                if width < depth:
+                    raise self.problem("a block scalar with uneven indentation")
+            body.append(line)
+            self.at += 1
+        return "\n".join(line[depth or 0:] for line in body).rstrip("\n")
+
+
+def leavesOf(node: Any, trail: tuple[str, ...] = ()) -> list[tuple[tuple[str, ...], str, str]]:
+    """``(keys above, key, scalar)`` in document order; list positions are left out
+    so that inserting a step does not look like changing every later one."""
+    if isinstance(node, dict):
+        out = []
+        for key, value in node.items():
+            out += leavesOf(value, trail + (key,)) if value not in ({}, []) else [(trail, key, json.dumps(value))]
+        return out
+    if isinstance(node, list):
+        return [leaf for item in node for leaf in leavesOf(item, trail)]
+    return [(trail[:-1], trail[-1] if trail else "", str(node))]
+
+
+def collapse(text: str) -> str:
+    return " ".join(text.split())
+
+
+def checkNamesOf(document: Mapping[str, Any]) -> list[str]:
+    """The check name each job reports under (its name, or its id)."""
+    jobs = document.get("jobs")
+    return [collapse(str(job.get("name") or key)) if isinstance(job, dict) else key
+            for key, job in jobs.items()] if isinstance(jobs, dict) else []
+
+
+def triggersOf(document: Mapping[str, Any]) -> list[str]:
+    on = document.get("on")
+    return [on] if isinstance(on, str) else [str(name) for name in on or []]
+
+
+def privilegeFacts(document: Mapping[str, Any]) -> list[Any]:
+    """Everything about a workflow that must not move: the whole ``on:`` block,
+    and, in order, each permission, environment, secret, token, container and
+    non-hosted runner line with the keys that lead to it."""
+    facts: list[Any] = [("on", json.dumps(document.get("on")))]
+    for trail, key, value in leavesOf(document):
+        keys = [k.casefold() for k in trail + (key,)]
+        if any(k in PRIVILEGEKEYS for k in keys):
+            facts.append((trail, key, collapse(value)))
+            continue
+        if "runs-on" in keys and not HOSTEDRUNNER.fullmatch(value):
+            facts.append((trail, key, value))
+        if key.casefold() == "name" and "${{" in value:
+            facts.append((trail, key, collapse(value)))  # could compute to a required check's name
+        facts += [(trail, key, collapse(line)) for line in f"{key}: {value}".split("\n") if PRIVILEGETEXT.search(line)]
+    return facts
+
+
+def usesOf(document: Mapping[str, Any]) -> list[tuple[tuple[str, ...], str]]:
+    return [(trail, collapse(value)) for trail, key, value in leavesOf(document) if key.casefold() == "uses"]
+
+
+def usesMayMove(base: str, head: str) -> bool:
+    """Unchanged, or the same action moving from a tag or branch to a pinned commit."""
+    baseAction, _, baseRef = base.partition("@")
+    headAction, _, headRef = head.partition("@")
+    return base == head or (baseAction == headAction and bool(baseRef) and not SHAREF.fullmatch(baseRef)
+                            and bool(SHAREF.fullmatch(headRef)))
+
+
+def withoutNewTimeouts(head: dict[str, Any], base: Mapping[str, Any]) -> dict[str, Any]:
+    """``head`` minus each ``timeout-minutes`` that ``base`` lacks on the same job or step."""
+    def strip(new: Any, old: Any) -> Any:
+        if isinstance(new, dict) and isinstance(old, dict) and "timeout-minutes" not in old:
+            return {k: v for k, v in new.items() if k != "timeout-minutes"}
+        return new
+
+    oldJobs, newJobs = base.get("jobs"), head.get("jobs")
+    if not isinstance(oldJobs, dict) or not isinstance(newJobs, dict):
+        return head
+    jobs = {}
+    for key, job in newJobs.items():
+        old = oldJobs.get(key)
+        job = strip(job, old)
+        if isinstance(job, dict) and isinstance(old, dict):
+            newSteps, oldSteps = job.get("steps"), old.get("steps")
+            if isinstance(newSteps, list) and isinstance(oldSteps, list) and len(newSteps) == len(oldSteps):
+                job = {**job, "steps": [strip(n, o) for n, o in zip(newSteps, oldSteps)]}
+        jobs[key] = job
+    return {**head, "jobs": jobs}
+
+
+def onlyTimeoutsInserted(base: str, head: str) -> bool:
+    """Every base line is still there, in order, and each other line is a
+    ``timeout-minutes`` of 1 to 360 minutes."""
+    baseLines, position = base.split("\n"), 0
+    for line in head.split("\n"):
+        if position < len(baseLines) and line == baseLines[position]:
+            position += 1
+            continue
+        match = TIMEOUTLINE.fullmatch(line)
+        if match is None or not 1 <= int(match.group(1)) <= 360:
+            return False
+    return position == len(baseLines)
+
+
+def requiredCheckNames(oneShot: Mapping[str, Any], snapshot: Mapping[str, Any]) -> set[str]:
+    """Every check name that this policy or the base branch's ruleset relies on."""
+    names: set[str] = set()
+    for profile in oneShot["profiles"].values():
+        names.update(profile["requiredChecks"])
+        names.update(n for entry in profile["conditionalChecks"] for n in entry["checks"])
+    names.update(SELFCHECKNAMES)  # ignored by verifyChecks, so nothing else may take the name
+    for rule in snapshot.get("baseRules") or []:
+        parameters = rule.get("parameters") if isinstance(rule, Mapping) else None
+        listed = parameters.get("required_status_checks") if isinstance(parameters, Mapping) else None
+        names.update(c["context"] for c in (listed if isinstance(listed, list) else [])
+                     if isinstance(c, Mapping) and isinstance(c.get("context"), str))
+    return {collapse(n).casefold() for n in names}
+
+
+def definesRequiredCheck(document: Mapping[str, Any], required: set[str]) -> bool:
+    """True when a job reports, or as a matrix job could report ("name (a, b)"), a required check."""
+    names = [name.casefold() for name in checkNamesOf(document)]
+    return any(check == name or check.startswith(name + " (") for name in names for check in required)
+
+
+def workflowProblem(snapshot: Mapping[str, Any], path: str, status: Any, required: set[str]) -> str | None:
+    """None when an existing workflow file changed without moving any privilege.
+
+    Workflows on the pinned list, on a privileged trigger, or that define a check
+    the gate relies on may only gain ``timeout-minutes``. Every other one keeps
+    its ``privilegeFacts`` and its actions, which may only be pinned."""
+    if status != "modified":
+        return f"{path}: a workflow file may only be modified, not added, removed or renamed (founder gate)"
+    contents = snapshot.get("fileContents")
+    pair = contents.get(path) if isinstance(contents, Mapping) else None
+    if not isinstance(pair, Mapping) or not isinstance(pair.get("base"), str) or not isinstance(pair.get("head"), str):
+        return f"{path}: the workflow's base/head contents are unavailable"
+    base, head = pair["base"], pair["head"]
+    if base == head:
+        return f"{path}: listed as changed with identical contents (a file mode or type change; founder gate)"
+    try:
+        old, new = WorkflowReader(base).read(), WorkflowReader(head).read()
+    except WorkflowUnreadable as exc:
+        return f"{path}: the workflow uses YAML this gate does not read ({exc}); founder gate"
+    if (path.rsplit("/", 1)[-1].lower() in TIMEOUTONLYWORKFLOWS
+            or definesRequiredCheck(old, required) or definesRequiredCheck(new, required)
+            or set(triggersOf(old) + triggersOf(new)) & set(PRIVILEGEDTRIGGERS)):
+        if not onlyTimeoutsInserted(base, head) or withoutNewTimeouts(new, old) != old:
+            return f"{path}: a gate-defining or privileged workflow may only gain timeout-minutes lines (founder gate)"
+        return None
+    if privilegeFacts(old) != privilegeFacts(new):
+        return f"{path}: changes a permission, secret, token, trigger, environment or runner line (founder gate)"
+    oldUses, newUses = usesOf(old), usesOf(new)
+    if len(oldUses) != len(newUses) or not all(
+            a[0] == b[0] and usesMayMove(a[1], b[1]) for a, b in zip(oldUses, newUses)):
+        return f"{path}: changes which actions run, other than pinning one to a commit (founder gate)"
+    return None
+
+
 def verifyGrant(snapshot: Mapping[str, Any], issue: Mapping[str, Any], oneShot: Mapping[str, Any],
                 name: str, profile: Mapping[str, Any], runId: str, pr: Mapping[str, Any],
                 nowTime: datetime.datetime | None) -> tuple[dict[str, Any] | None, list[str]]:
@@ -839,28 +1386,12 @@ def verifyReview(snapshot: Mapping[str, Any], headSha: str, executor: str,
     because founder-launched agents share the founder's account (ratification
     §II identity limitation). Reviewer and executor ids compare case-insensitively.
     """
-    comments = snapshot.get("prComments")
-    if not isinstance(comments, list):
-        return ["pull request comments could not be read"], None
-    verdicts = []
-    for comment in comments:
-        if not isinstance(comment, Mapping) or not isinstance(comment.get("body"), str):
-            continue
-        for head, verdict, reviewer in REVIEWMARKER.findall(comment["body"]):
-            if head != headSha:
-                continue
-            permission = permissionOf(snapshot, comment.get("author"))
-            if permission not in WRITEPERMISSIONS:
-                continue  # outsiders cannot review on a public repository
-            if not unedited(comment):
-                return ["a review marker for the exact head was edited; review again"], None
-            if comment.get("author") == prAuthor and permission != "admin":
-                return ["a review marker was posted by the pull request's author"], None
-            verdicts.append((comment.get("createdAt") or "", verdict, reviewer))
+    verdicts, reasons = markersFor(snapshot, headSha, REVIEWMARKER, prAuthor, "review")
+    if reasons:
+        return reasons, None
     if not verdicts:
         return ["no independent review marker for the exact head SHA (stale or missing review)"], None
-    verdicts.sort()
-    _, verdict, reviewer = verdicts[-1]
+    _, verdict, reviewer = max((at, verdict, reviewer) for at, (verdict, reviewer) in verdicts)
     if verdict != "approve":
         return ["the newest review of the exact head requests changes"], reviewer
     if reviewer.lower() == executor.lower():
@@ -868,13 +1399,105 @@ def verifyReview(snapshot: Mapping[str, Any], headSha: str, executor: str,
     return [], reviewer
 
 
+def markersFor(snapshot: Mapping[str, Any], headSha: str, pattern: re.Pattern[str], prAuthor: Any,
+               kind: str) -> tuple[list[tuple[str, tuple[str, ...]]], list[str]]:
+    """``(createdAt, fields after the head)`` of every marker for this exact head
+    by a write-capable account. An edited marker, or one a non-admin posted on
+    their own pull request, blocks instead of being skipped."""
+    comments = snapshot.get("prComments")
+    if not isinstance(comments, list):
+        return [], ["pull request comments could not be read"]
+    markers: list[tuple[str, tuple[str, ...]]] = []
+    for comment in comments:
+        if not isinstance(comment, Mapping) or not isinstance(comment.get("body"), str):
+            continue
+        for head, *fields in pattern.findall(comment["body"]):
+            if head != headSha:
+                continue
+            permission = permissionOf(snapshot, comment.get("author"))
+            if permission not in WRITEPERMISSIONS:
+                continue  # outsiders cannot review on a public repository
+            if not unedited(comment):
+                return [], [f"a {kind} marker for the exact head was edited; review again"]
+            if comment.get("author") == prAuthor and permission != "admin":
+                return [], [f"a {kind} marker was posted by the pull request's author"]
+            markers.append((comment.get("createdAt") or "", tuple(fields)))
+    return markers, []
+
+
+def verifyReviewers(snapshot: Mapping[str, Any], headSha: str, executor: str, prAuthor: Any,
+                    needed: int) -> tuple[list[str], list[str]]:
+    """``needed`` different reviewers approve this exact head and none objects.
+
+    The newest verdict of EACH reviewer counts, so one reviewer's approval never
+    overrides another's open request for changes. Reviewer ids compare
+    case-insensitively; the executor's own approval never counts."""
+    markers, reasons = markersFor(snapshot, headSha, REVIEWMARKER, prAuthor, "review")
+    if reasons:
+        return reasons, []
+    newest: dict[str, tuple[str, str, str]] = {}
+    for at, (verdict, reviewer) in markers:
+        key = reviewer.lower()
+        # "changes" sorts after "approve": two verdicts at one instant refuse.
+        if key not in newest or (at, verdict) >= newest[key][:2]:
+            newest[key] = (at, verdict, reviewer)
+    objecting = sorted(r for _, verdict, r in newest.values() if verdict != "approve")
+    if objecting:
+        return [f"the newest review of the exact head by {', '.join(objecting)} requests changes"], []
+    approving = [r for _, _, r in sorted(newest.values()) if r.lower() != executor.lower()]
+    if len(approving) >= needed:
+        return [], approving
+    if not newest:
+        return ["no independent review marker for the exact head SHA (stale or missing review)"], []
+    if not approving:
+        return ["the reviewer is the executor; self-review never authorizes"], []
+    return [f"only {len(approving)} of {needed} independent reviewers approved the exact head"], approving
+
+
+def verifyDesign(snapshot: Mapping[str, Any], headSha: str, executor: str, prAuthor: Any,
+                 needsDesign: list[str], movedPages: list[str]) -> tuple[list[str], dict[str, Any] | None]:
+    """The design attestation for this exact head (ADR-0001 section 3).
+
+    Any reviewer whose newest verdict is "design" blocks, whether or not the gate
+    found a frontend file. When it did, someone other than the executor must
+    attest "none" with a known basis. A page that was added, removed or renamed
+    is a new or moved surface, which only basis "generated" can explain."""
+    markers, reasons = markersFor(snapshot, headSha, DESIGNMARKER, prAuthor, "design")
+    if reasons:
+        return reasons, None
+    newest: dict[str, tuple[str, bool, str, str]] = {}
+    for at, (verdict, basis, reviewer) in markers:
+        key, row = reviewer.lower(), (at, verdict == "design", basis, reviewer)
+        if key not in newest or row[:2] >= newest[key][:2]:
+            newest[key] = row
+    if any(isDesign for _, isDesign, _, _ in newest.values()):
+        return ["a design attestation says this change carries a design decision (founder gate)"], None
+    if not needsDesign:
+        return [], None
+    where = f"({len(needsDesign)} frontend paths, e.g. {needsDesign[0]})"
+    attested = [row for key, row in newest.items() if key != executor.lower()]
+    if not attested:
+        if newest:
+            return [f"the design attestation is the executor's own; someone else must attest {where}"], None
+        return [f"no design attestation for the exact head SHA {where}"], None
+    _, _, basisText, reviewer = max(attested)
+    basis = basisText.split(",") if basisText else []
+    if not basis or len(set(basis)) != len(basis) or any(b not in DESIGNBASES for b in basis):
+        return [f"the design attestation's basis must be one or more of {', '.join(DESIGNBASES)}"], None
+    if movedPages and "generated" not in basis:
+        return [f"{movedPages[0]} is an added, removed or renamed page; only a generated page may be "
+                "one-shot (founder gate)"], None
+    return [], {"verdict": "none", "basis": basis, "reviewer": reviewer}
+
+
 def verifyChecks(snapshot: Mapping[str, Any], required: list[str], headSha: str,
-                 final: bool) -> list[str]:
+                 final: bool, allComplete: bool = False) -> list[str]:
     runs = snapshot.get("checkRuns")
     if not isinstance(runs, list):
         return ["check runs could not be read"] if final else []
     reasons: list[str] = []
     failed = set()
+    unfinished = set()
     newestActions: dict[str, Mapping[str, Any]] = {}
     for run in runs:
         if not isinstance(run, Mapping) or run.get("headSha") != headSha:
@@ -886,6 +1509,8 @@ def verifyChecks(snapshot: Mapping[str, Any], required: list[str], headSha: str,
         # any app or branch) cannot hide it.
         if run.get("conclusion") in FAILEDCONCLUSIONS:
             failed.add(runName)
+        if run.get("status") != "completed":
+            unfinished.add(runName)
         if run.get("appId") != ACTIONSAPPID:
             continue
         if runName not in newestActions or str(run.get("startedAt") or "") >= str(newestActions[runName].get("startedAt") or ""):
@@ -896,6 +1521,8 @@ def verifyChecks(snapshot: Mapping[str, Any], required: list[str], headSha: str,
         notGreen = [n for n in required if newestActions.get(n, {}).get("conclusion") != "success"]
         if notGreen:
             reasons.append(f"required checks are not green (from GitHub Actions) on the head SHA: {', '.join(notGreen)}")
+        if allComplete and unfinished:
+            reasons.append(f"checks are not complete on the head SHA: {', '.join(sorted(unfinished))}")
     return reasons
 
 
@@ -976,6 +1603,7 @@ def buildSnapshot(apiDir: Path) -> dict[str, Any]:
     if (isinstance(files, list) and len(files) < COMPAREFILECAP
             and all(isinstance(f, Mapping) and isinstance(f.get("filename"), str) for f in files)):
         snapshot["files"] = [f["filename"] for f in files]
+        snapshot["fileStatuses"] = {f["filename"]: f.get("status") for f in files}
         snapshot["filePatches"] = {f["filename"]: f.get("patch") for f in files if isinstance(f.get("patch"), str)}
         # A renamed (or copied) entry without its source path cannot be
         # checked against the protected list: leave previousFiles unknown so
@@ -1059,14 +1687,15 @@ def contentKey(path: str) -> str:
 
 
 def contentPathsFor(apiDir: Path, policy: Any) -> list[str]:
-    """Changed paths whose contents a one-shot region guard needs."""
+    """Changed paths whose contents a one-shot region or workflow guard needs."""
     compare = readApiDump(apiDir / "compare.json")
     files = [f.get("filename") for f in (compare.get("files") or [])] if isinstance(compare, Mapping) else []
     patterns: set[str] = set()
     profiles = ((policy or {}).get("oneShot") or {}).get("profiles") or {}
     for prof in profiles.values():
         if isinstance(prof, Mapping):
-            patterns.update(p for p in prof.get("regionOnlyPaths") or [] if isinstance(p, str))
+            for key in ("regionOnlyPaths", "workflowPaths"):
+                patterns.update(p for p in prof.get(key) or [] if isinstance(p, str))
     return [f for f in files if isinstance(f, str) and pathMatches(f, sorted(patterns))
             and not pathMatches(f, list(WHOLEFILEGENERATED))]
 
@@ -1091,7 +1720,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--final", action="store_true",
                         help="final pre-merge evaluation: one-shot required checks must be green")
     parser.add_argument("--print-content-paths", dest="printContentPaths", action="store_true",
-                        help="print 'key<TAB>path' for changed files the region guard needs, then exit")
+                        help="print 'key<TAB>path' for changed files the region and workflow guards need, then exit")
     parser.add_argument("--print-grant-issue", dest="printGrantIssue", action="store_true",
                         help="print the grant issue number declared by pr.json in --api-dir and exit")
     args = parser.parse_args(argv)
