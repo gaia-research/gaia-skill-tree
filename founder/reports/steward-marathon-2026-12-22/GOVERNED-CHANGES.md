@@ -248,4 +248,4 @@ issue is resolved.
 
 - **What it does:** Only a comment and one printed line in `validate.yml`. They said that the docs check
   rewrites files. Since the second Steward landing it works on a copy and changes nothing.
-- **To undo it:** `git revert 2f626dcf9`.
+- **To undo it:** `git checkout 2f626dcf9^ -- .github/workflows/validate.yml`, then commit.
