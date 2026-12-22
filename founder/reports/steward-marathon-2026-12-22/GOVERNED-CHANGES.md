@@ -9,7 +9,8 @@ To undo a section, run its commands in the order given. Each was tried on this b
 
 ## 1. Notice missing weekly reports
 
-**Commits:** `0d9dc4449` (merge of PR #2683), then `60eed0251` and `40e3320d5` (corrections)
+**Commits:** `0d9dc4449` (merge of PR #2683), then `60eed0251`, `40e3320d5`
+and `844183bee` (corrections)
 **Your decision:** FD-07 and "Historical report recovery" (#2680)
 
 - **What it does:** Every scan now checks that each finished week since Week 28 has its data file, its
@@ -23,13 +24,16 @@ To undo a section, run its commands in the order given. Each was tried on this b
 - **What we corrected:**
   - Someone could invent a report and present it as the recovered original. If a report is said to come
     from Git, the tool now asks GitHub whether it has that commit, and refuses if it cannot ask.
-  - The limits on where a repair may write now sit in the policy code that only you can change.
+  - The limits on where a repair may write, and the list of weeks that may be skipped (none today), now
+    sit in the policy code that only you can change.
   - A correct archive page was refused if its registry date had moved on. That one date may now differ.
   - A recovered week must now go in date order in the archive list.
-- **What the tool cannot prove:** a report taken from a saved workflow file, or rebuilt from old data. The
-  independent reviewer must download or rebuild it. The tool never accepts a repair by itself.
+- **What the tool cannot prove:** the GitHub check shows only that the commit is there now. Someone who can
+  push a branch could still push an invented report, so the independent reviewer must check where it came
+  from. A report taken from a saved workflow file, or rebuilt from old data, is not checked at all: the
+  reviewer must download or rebuild it. The tool never accepts a repair by itself.
 - **What to look at:** the `weekly-report-recovery` entry in `founder/steward/POLICY.yaml`.
-- **To undo it:** `git revert 40e3320d5`, `git revert 60eed0251`, `git revert -m 1 0d9dc4449`.
+- **To undo it:** `git revert 844183bee`, `git revert 40e3320d5`, `git revert 60eed0251`, `git revert -m 1 0d9dc4449`.
 
 ## 2. Record that issue #1796 was repointed on purpose
 
@@ -88,7 +92,8 @@ To undo a section, run its commands in the order given. Each was tried on this b
     that includes it will
   - the experimental 3D layout, which comes out different every time
   - report drafts and hand-made samples
-- **No silent gaps:** any other regenerated file that is left out is named in a warning.
+- **Gaps are named, with two limits:** any other regenerated file under `docs/` that is left out is named in
+  a warning. Files outside `docs/`, and the groups listed above, are not.
 - **Not touched:** the part of the workflow that tags and publishes is identical, byte for byte. So are
   its permissions and triggers.
 
@@ -109,7 +114,7 @@ that second look.**
 
 ## 6. Send the 52 credential findings to independent review
 
-**Commit:** `acf351cd9`
+**Commits:** `acf351cd9`, then `b1aeaf0b1` (keeps the checks passing if you reopen or delete the record)
 **Your decision:** FD-01
 
 - **What it does:** You asked for all 52 to be independently verified, but the review process could not
@@ -125,7 +130,7 @@ that second look.**
   your ruling and contains no credential values.
 - **To undo it, the simple way:** in that file change `"status": "decided"` to `"open"`, or delete the
   file. All 52 files return to your desk at once.
-- **To remove the code as well:** `git revert acf351cd9` stops with a conflict. Then run
+- **To remove the code as well:** `git revert b1aeaf0b1`. Then `git revert acf351cd9` stops with a conflict; run
   `git checkout HEAD -- src/gaia_cli/steward/desk.py`, `git add -A` and `git revert --continue`. One unused
   optional field stays in `decisionrecords.py`.
 
@@ -172,7 +177,7 @@ issue is resolved.
   accepts the suite's own record. Nothing closes because of this: closures stay switched off.
 - **What to look at:** three lines in `src/gaia_cli/steward/issuehygiene/reconcile.py`. The case came from
   umbrella #2020. The commit title names another issue by mistake.
-- **To undo it:** `git revert 0b1ccc005`.
+- **To undo it:** undo section 15 first, because it edits the same lines. Then `git revert 0b1ccc005`.
 
 ## 11. Two corrected sentences
 
@@ -197,7 +202,7 @@ issue is resolved.
 
 ## 13. Test the page scripts when only they change
 
-**Commit:** `3c02e6f3d`
+**Commits:** `3c02e6f3d`, then `5be447d1f` (no stored token, fixed package versions)
 **Your decision:** none on 2026-12-14. It needs you because it edits a workflow file.
 
 - **What it does:** A new step, "Guard F", runs all tests for the website's scripts. New tests are found
@@ -205,18 +210,19 @@ issue is resolved.
 - **When it runs:** with the other documentation checks. That means every push to `main` and to `claude/`,
   `gemini/`, `design/`, `docs/` and `dev/` branches, and pull requests with ten or more files. A smaller
   pull request from any other branch still skips it.
-- **To undo it:** `git revert 3c02e6f3d`.
+- **To undo it:** `git revert 5be447d1f`, `git revert 3c02e6f3d`.
 
 ## 14. A dash in a description cannot damage a skill record
 
-**Commit:** `d7c8de2ed`
+**Commits:** `d7c8de2ed`, then `924aacc4b` (stops before writing if a record is damaged)
 **Your decision:** none on 2026-12-14. It needs you because this script decides Origin and writes to skill
 records.
 
 - **What it does:** Rebuilding the site reads every skill record. A description with ` --- ` in it made the
   script cut the record in two, and could make it rewrite a frozen suite. It now recognises only a whole
-  `---` line. No record has that shape today, and the rebuilt index is the same.
-- **To undo it:** `git revert d7c8de2ed`.
+  `---` line, and if any record cannot be read it stops and writes nothing. No record has that shape
+  today, and the rebuilt index is the same.
+- **To undo it:** `git revert 924aacc4b`, `git revert d7c8de2ed`.
 
 ## 15. Read every skill in the newer kind of upstream issue
 
