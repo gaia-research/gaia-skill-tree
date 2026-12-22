@@ -1,0 +1,33 @@
+diff --git a/registry/named/emilkowalski/apple-design.md b/registry/named/emilkowalski/apple-design.md
+index ffb576985..5923d0073 100644
+--- a/registry/named/emilkowalski/apple-design.md
++++ b/registry/named/emilkowalski/apple-design.md
+@@ -5,7 +5,7 @@ contributor: emilkowalski
+ origin: false
+ genericSkillRef: design-generation
+ status: named
+-level: 2★
++level: 3★
+ description: Apple's approach to interface design and fluid, physical motion, translated
+   for the web. Use when building or reviewing gesture-driven UI, spring animations,
+   drag/swipe/sheet interactions, momentum and interruptible transitions, translucent
+@@ -13,7 +13,7 @@ description: Apple's approach to interface design and fluid, physical motion, tr
+   or the design foundations (feedback, spatial consistency, restraint) behind Apple-style
+   interfaces.
+ createdAt: '2026-11-03'
+-updatedAt: '2026-11-03'
++updatedAt: '2026-12-22'
+ title: Apple Design
+ links:
+   github: https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/apple-design/SKILL.md
+@@ -32,6 +32,10 @@ timeline:
+   contributor: mbtiongson1
+   details: 'TM (none) -> 129.67, grade (none) -> A (gaia dev calibrate-trust-magnitude;
+     Issue #1600)'
++- timestamp: '2026-12-22T14:16:30Z'
++  action: rank_up
++  contributor: unknown
++  details: Calibrated level from 2★ to 3★
+ evidence:
+ - source: https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/apple-design/SKILL.md
+   evaluator: mbtiongson1

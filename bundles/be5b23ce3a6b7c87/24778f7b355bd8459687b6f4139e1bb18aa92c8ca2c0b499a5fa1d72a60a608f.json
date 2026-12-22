@@ -1,0 +1,37 @@
+{
+  "bundleId": "24778f7b355bd8459687b6f4139e1bb18aa92c8ca2c0b499a5fa1d72a60a608f",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "eee49ee86d767405592496bee1f4353c706f653d545304eef6f1c0e4ec1ed3ff",
+        "size": 1520
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "65bba02f532d82f047f9fc09e7a10c744adbb785593ad108ce40280ae12a6d35",
+        "size": 6548
+      }
+    },
+    "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+    "dispatchId": "dispatch-fec35ca0c56afc7c6f2e",
+    "dispatchReceiptId": "steward-20261222T140504Z-0f7a1a6472eb17f1",
+    "kind": "build",
+    "noChange": false,
+    "parent": "5d5fdb3445299cae7a23977128f587786e202eb087447164145cf33a3ece09f4",
+    "scanReceiptId": "steward-20261222T140504Z-be22f03a1298f6d3",
+    "sourceCommit": "4728266eda63f28a06febda39b3f4d28c2c027f6",
+    "summary": "Reproduced the below-ceiling finding and ran the one governed calibration of emilkowalski/apple-design from 2 stars to 3 stars; the diff is that record only.",
+    "writer": {
+      "agentId": "ad2520594697ac439",
+      "effort": "medium",
+      "model": "sonnet",
+      "role": "builder",
+      "runId": "run-20261222T140348Z-ff20a4a3"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-22T14:20:57Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}

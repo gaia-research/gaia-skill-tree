@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "PYTHONPATH=$PWD/src GAIA_OPERATOR_OVERRIDE=1 /home/user/gaia-skill-tree/.venv/bin/python -m gaia_cli.main steward scan --json  # before calibrate; output excerpted to the subject finding",
+      "exitCode": 0,
+      "output": "{\"authority\": {\"class\": \"B\"}, \"confidence\": 1.0, \"currentState\": {\"level\": \"2★\"}, \"firstObservedAt\": \"2026-12-22T14:11:23Z\", \"id\": \"debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1\", \"kind\": \"trust_calibration_drift\", \"lastObservedAt\": \"2026-12-22T14:11:23Z\", \"observationCount\": 1, \"observedState\": {\"calibrationCommand\": \"gaia dev calibrate emilkowalski/apple-design 3★\", \"capOnlySuiteComponent\": false, \"commandWouldBeRefused\": false, \"direction\": \"promotion-candidate\", \"frozen\": false, \"gatesUnmet\": [], \"priorGovernedDemotion\": null, \"targetLevel\": \"3★\", \"trustGrade\": \"A\", \"trustMagnitude\": 129.67, \"uniqueOriginCapped\": true}, \"priority\": {\"decisionImpact\": 0.9, \"expectedCost\": 0.2, \"exposure\": 0.9, \"freshnessNeed\": 0.8, \"importance\": 0.9, \"score\": 2.916}, \"schemaVersion\": \"steward-debt-v1\", \"source\": \"trust-calibration-drift\", \"status\": \"open\", \"subject\": {\"id\": \"emilkowalski/apple-design\", \"type\": \"named-skill\"}}"
+    },
+    {
+      "contractIndex": 1,
+      "command": "PYTHONPATH=$PWD/src GAIA_OPERATOR_OVERRIDE=1 /home/user/gaia-skill-tree/.venv/bin/python scripts/inspectTrustMagnitude.py --skill emilkowalski/apple-design  # base commit 4728266ed (stored level before)",
+      "exitCode": 0,
+      "output": "Loading skill maps from /tmp/claude-0/s/689193730887/scratchpad/lane-be5b/base/registry/nodes + /tmp/claude-0/s/689193730887/scratchpad/lane-be5b/base/registry/named...\n\n======================================================================\nTrust Magnitude Inspection: emilkowalski/apple-design\nFile: registry/named/emilkowalski/apple-design.md\n======================================================================\n\nTrust Magnitude: 129.67 (grade: A)\n\nEffective pool (1 rows):\n  github-stars-own: https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/apple-design/SKILL.md\n    base 129.67 x weight 1.0 x freshness 1.00\n    = 129.67\n\n\n--- Stars & Grade ---\n  Current stars:  2★ Named\n  Trust Grade:    A  (TM 129.67)\n  G7 Eff. stars:  4★ Extra  [up]\n\n--- Next Grade Analysis ---\n  Next grade: S\n  Points needed: 120.33\n  Most efficient type to add: verifier-attestation (30 TM per verifier, weight 1.5 = 45 raw)\n"
+    },
+    {
+      "contractIndex": 2,
+      "command": "PYTHONPATH=$PWD/src GAIA_OPERATOR_OVERRIDE=1 /home/user/gaia-skill-tree/.venv/bin/python -m gaia_cli.main dev calibrate emilkowalski/apple-design '3★' --no-build",
+      "exitCode": 0,
+      "output": "Skipping documentation rebuild as requested (--no-build).\nSuccessfully calibrated 'emilkowalski/apple-design' to 3★.\n"
+    },
+    {
+      "contractIndex": 2,
+      "command": "PYTHONPATH=$PWD/src GAIA_OPERATOR_OVERRIDE=1 /home/user/gaia-skill-tree/.venv/bin/python scripts/inspectTrustMagnitude.py --skill emilkowalski/apple-design  # after calibrate",
+      "exitCode": 0,
+      "output": "Loading skill maps from /tmp/claude-0/s/689193730887/scratchpad/wt/lane-trust-calibration-drift-be5b23ce3a6b/registry/nodes + /tmp/claude-0/s/689193730887/scratchpad/wt/lane-trust-calibration-drift-be5b23ce3a6b/registry/named...\n\n======================================================================\nTrust Magnitude Inspection: emilkowalski/apple-design\nFile: registry/named/emilkowalski/apple-design.md\n======================================================================\n\nTrust Magnitude: 129.67 (grade: A)\n\nEffective pool (1 rows):\n  github-stars-own: https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/apple-design/SKILL.md\n    base 129.67 x weight 1.0 x freshness 1.00\n    = 129.67\n\n\n--- Stars & Grade ---\n  Current stars:  3★ Evolved\n  Trust Grade:    A  (TM 129.67)\n  G7 Eff. stars:  4★ Extra  [up]\n\n--- Next Grade Analysis ---\n  Next grade: S\n  Points needed: 120.33\n  Most efficient type to add: verifier-attestation (30 TM per verifier, weight 1.5 = 45 raw)\n"
+    },
+    {
+      "contractIndex": 2,
+      "command": "PYTHONPATH=$PWD/src GAIA_OPERATOR_OVERRIDE=1 /home/user/gaia-skill-tree/.venv/bin/python -m pytest tests/steward/test_calibration_route.py -q",
+      "exitCode": 0,
+      "output": "............................                                             [100%]\n28 passed in 14.50s\n"
+    },
+    {
+      "contractIndex": 3,
+      "command": "git diff --name-status origin/dev/steward-oneshot-2756...HEAD && git diff origin/dev/steward-oneshot-2756...HEAD",
+      "exitCode": 0,
+      "output": "M\tregistry/named/emilkowalski/apple-design.md\ndiff --git a/registry/named/emilkowalski/apple-design.md b/registry/named/emilkowalski/apple-design.md\nindex ffb576985..5923d0073 100644\n--- a/registry/named/emilkowalski/apple-design.md\n+++ b/registry/named/emilkowalski/apple-design.md\n@@ -5,7 +5,7 @@ contributor: emilkowalski\n origin: false\n genericSkillRef: design-generation\n status: named\n-level: 2★\n+level: 3★\n description: Apple's approach to interface design and fluid, physical motion, translated\n   for the web. Use when building or reviewing gesture-driven UI, spring animations,\n   drag/swipe/sheet interactions, momentum and interruptible transitions, translucent\n@@ -13,7 +13,7 @@ description: Apple's approach to interface design and fluid, physical motion, tr\n   or the design foundations (feedback, spatial consistency, restraint) behind Apple-style\n   interfaces.\n createdAt: '2026-11-03'\n-updatedAt: '2026-11-03'\n+updatedAt: '2026-12-22'\n title: Apple Design\n links:\n   github: https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/apple-design/SKILL.md\n@@ -32,6 +32,10 @@ timeline:\n   contributor: mbtiongson1\n   details: 'TM (none) -> 129.67, grade (none) -> A (gaia dev calibrate-trust-magnitude;\n     Issue #1600)'\n+- timestamp: '2026-12-22T14:16:30Z'\n+  action: rank_up\n+  contributor: unknown\n+  details: Calibrated level from 2★ to 3★\n evidence:\n - source: https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/apple-design/SKILL.md\n   evaluator: mbtiongson1\n"
+    }
+  ]
+}
