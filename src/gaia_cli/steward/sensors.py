@@ -3070,6 +3070,7 @@ def default_sensors() -> tuple[Sensor, ...]:
     )
     from gaia_cli.steward.issuehygiene.sensor import IssueHygieneSensor
     from gaia_cli.steward.prmaintenance.sensor import PrMaintenanceSensor
+    from gaia_cli.steward.weekly_reports import WeeklyReportSensor
     from gaia_cli.steward.sensors_tests import (
         TestHistorySensor,
         TestIsolationSensor,
@@ -3091,6 +3092,7 @@ def default_sensors() -> tuple[Sensor, ...]:
         TrustCalibrationDriftSensor(),
         FrozenSkillIntegritySensor(),
         RepositoryHygieneSensor(),
+        WeeklyReportSensor(),
         DeadCodeSensor(),
         CodeStructureSensor(),
         ErrorHandlingSensor(),

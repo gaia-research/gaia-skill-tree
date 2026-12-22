@@ -4,6 +4,7 @@ import json
 import shutil
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -13,9 +14,16 @@ from gaia_cli.main import PUBLIC_COMMANDS, get_parser, main
 from gaia_cli.steward.knowledge_contracts import AUTHORITY_MAP, TRUST_SURFACES
 from gaia_cli.steward.policy import POLICY_RELATIVE_PATH
 from tests.steward.sensor_fixtures import COMMANDS_INIT, FIXTURE_EVIDENCE_META, write_minimal_gaia_domains
+from tests.steward.test_weekly_reports import indexes, report
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+@pytest.fixture(autouse=True)
+def _fixed_clock(monkeypatch: pytest.MonkeyPatch) -> None:
+    # W28 and W29 are due; the synthetic publication ref contains both.
+    monkeypatch.setattr("gaia_cli.steward.controller.utcNow", lambda: datetime(2026, 7, 21, 10, tzinfo=timezone.utc))
 
 
 def _write(path: Path, content: str) -> None:
@@ -107,6 +115,14 @@ def _clean_cli_repo(root: Path) -> None:
     # Every registered sensor family needs its domain, or "clean" would only
     # mean "nobody looked".
     write_minimal_gaia_domains(root)
+    for week in ("2026-28", "2026-29"):
+        report(root, week)
+    indexes(root, ["2026-28", "2026-29"])
+    for page in (root / "docs/reports").rglob("*.html"):
+        text = page.read_text(encoding="utf-8")
+        text = text.replace('<html><head>', '<html lang="en"><head><title>Weekly report</title>'
+                            '<meta name="viewport" content="width=device-width, initial-scale=1">')
+        page.write_text(text, encoding="utf-8")
     subprocess.run(["git", "init", "-q"], cwd=root, check=True)
     subprocess.run(["git", "add", "."], cwd=root, check=True)
     subprocess.run(
@@ -114,6 +130,7 @@ def _clean_cli_repo(root: Path) -> None:
         cwd=root,
         check=True,
     )
+    subprocess.run(["git", "update-ref", "refs/remotes/origin/main", "HEAD"], cwd=root, check=True)
 
 
 def test_steward_is_dynamically_discovered_and_in_public_help() -> None:
@@ -142,16 +159,34 @@ def test_steward_scan_json_cli_is_clean_and_report_only(
 
     payload = json.loads(capsys.readouterr().out)
     assert payload["receipt"]["result"]["status"] == "no_change"
-    # 33 registered sensors: 27 observe (one coverage mark each) plus 11
-    # single-subject healthy observations; the 6 optional-input sensors (incl. the
-    # pull-request census of routine 19) are not evaluated and add no coverage mark.
-    assert payload["receipt"]["observationsCollected"] == 38
+    # Includes weekly archive and two healthy completed-week observations.
+    assert payload["receipt"]["observationsCollected"] == 42
     assert sorted(item["sensor"] for item in payload["receipt"]["notEvaluated"]) == [
         "browser-render", "ci-health", "dependency-advisory", "issue-hygiene", "pr-maintenance", "test-history",
     ]
     assert payload["receipt"]["dispatches"] == []
     assert payload["receipt"]["repairs"] == []
     assert payload["state"]["debt"].startswith(str(tmp_path / ".gaia/steward"))
+
+
+@pytest.mark.parametrize("failure", ["missing-ref", "missing-report"])
+def test_steward_scan_weekly_publication_failures_are_not_clean(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], failure: str,
+) -> None:
+    _clean_cli_repo(tmp_path)
+    if failure == "missing-ref":
+        subprocess.run(["git", "update-ref", "-d", "refs/remotes/origin/main"], cwd=tmp_path, check=True)
+    else:
+        subprocess.run(["git", "rm", "-q", "docs/reports/2026-28/index.html"], cwd=tmp_path, check=True)
+        subprocess.run(["git", "-c", "user.name=fixture", "-c", "user.email=fixture@example.test",
+                        "commit", "-qm", "remove published report"], cwd=tmp_path, check=True)
+        subprocess.run(["git", "update-ref", "refs/remotes/origin/main", "HEAD"], cwd=tmp_path, check=True)
+    monkeypatch.setattr(sys, "argv", ["gaia", "--registry", str(tmp_path), "steward", "scan", "--json"])
+    main()
+    receipt = json.loads(capsys.readouterr().out)["receipt"]
+    assert receipt["result"]["status"] == ("blocked" if failure == "missing-ref" else "debt_reported")
+    assert any(("sensor_coverage_unknown:weekly-report-archive" if failure == "missing-ref"
+                else "weekly_report_gap") in debt for debt in receipt["openDebt"])
 
 
 def test_steward_scan_human_output_is_concise(
