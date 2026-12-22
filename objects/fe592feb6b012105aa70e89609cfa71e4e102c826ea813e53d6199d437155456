@@ -1,0 +1,81 @@
+{
+  "action": "verify",
+  "artifact": {
+    "attributionFailed": false,
+    "authorityStillValid": true,
+    "changeSet": {
+      "deletedGuardFiles": [],
+      "diffHash": "04f17852514b9143f05201e4b3b0ab35a719ef9c0e17137cde6c6f446b7cfb4a",
+      "fileCount": 1,
+      "files": [
+        {
+          "added": 112,
+          "createdFile": true,
+          "deletedFile": false,
+          "path": "docs/agents/issue-hygiene/hikari9-auto-office-2693.md",
+          "removed": 0
+        }
+      ],
+      "guardSignalAdded": 0,
+      "guardSignalRemoved": 0
+    },
+    "debtId": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac",
+    "decidedBy": "pending-independent-judgment",
+    "dispatchId": "dispatch-3ee9ed6b9866ce537b12",
+    "findingConfirmed": true,
+    "globalNewDebt": [],
+    "guardsWeakened": false,
+    "newDebt": [],
+    "proof": {
+      "entries": [
+        {
+          "command": "ls registry/named/hikari9/ registry/suites/hikari9/ && sha256sum registry/named/hikari9/*.md registry/suites/hikari9/auto-office.json && grep -nE '^(id|status|level|genericSkillRef|trustMagnitude|overallTrustGrade):|github: |^suiteComponents|^- hikari9/' registry/named/hikari9/auto-office.md && ! grep -nE '^upstream:|upstream_synced|^installable:' registry/named/hikari9/auto-office.md",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "python - <<'PY'\nimport hashlib, json\nfrom scripts.upstream_watcher.envelope import canonical_hash\nfrom gaia_cli.steward.issuehygiene.identity import parsePayload\nd=json.load(open('/home/user/gaia-skill-tree/.gaia/steward/inputs/github-issues.json'))\ni=next(x for x in d['issues'] if x['number']==2693)\nh=hashlib.sha256(i['body'].encode()).hexdigest(); assert h==i['bodySha256']\np,_=parsePayload(i['body']); f=p['findings']; assert len(f)==1\nassert canonical_hash(p)==p['payloadSha256'] and canonical_hash(f[0])==f[0]['payloadSha256']\nassert d['closedUmbrellas']['complete'] and 'auto-office' not in json.dumps(d['closedUmbrellas'])\nprint(d['fetchedAt'], i['number'], i['title'], i['state'], i['labels'], i['updatedAt'], i['comments'], h)\nprint(p['payloadSha256'], f[0]['payloadSha256'], f[0]['skillId'], f[0]['findingType'], f[0]['newVersion'], f[0]['candidates'], f[0]['componentAdds'], f[0]['componentRemoves'])\nPY",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "statement",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "git diff --name-only origin/dev/steward-oneshot-2756...HEAD && test -z \"$(git diff --name-only origin/dev/steward-oneshot-2756...HEAD | grep -vE '^(docs/agents/issue-hygiene|tests/steward)/')\" && git status --short",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m pytest tests/steward/issuehygiene -n 2 -q -p no:cacheprovider",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "python scripts/check_steward_coverage.py --check",
+          "contractIndex": 3,
+          "exitCode": 0
+        }
+      ],
+      "transcriptHash": "64c7a09aa0ce604ac2a9b53b30fb0f0fbb1240465fad1cfc3baad249249e443b"
+    },
+    "proofValid": true,
+    "reasons": [
+      "no disqualifying fact found mechanically; whether the patch resolves the finding and whether the proof is genuine require independent judgment"
+    ],
+    "schemaVersion": "steward-verification-verdict-v1",
+    "scopeValid": true,
+    "unrelatedNewDebt": [],
+    "verdict": "pending"
+  },
+  "models": [],
+  "repairs": [],
+  "result": {
+    "status": "verdict:pending"
+  },
+  "runId": "steward-20261222T143730Z-7cff168c606da749",
+  "scanReceiptId": "steward-20261222T143730Z-dd7cd8a32b38fcaa",
+  "schemaVersion": "steward-routing-receipt-v1"
+}
