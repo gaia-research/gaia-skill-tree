@@ -796,7 +796,7 @@ def _get_contributor():
             )
             if match:
                 return match.group(1)
-    except (OSError, subprocess.SubprocessError):
+    except (OSError, subprocess.SubprocessError, UnicodeDecodeError):
         pass
     return "unknown"
 
