@@ -9,8 +9,8 @@ To undo a section, run its commands in the order given. Each was tried on this b
 
 ## 1. Notice missing weekly reports
 
-**Commits:** `0d9dc4449` (merge of PR #2683), then `60eed0251`, `40e3320d5`
-and `844183bee` (corrections)
+**Commits:** `0d9dc4449` (merge of PR #2683), then `60eed0251`, `40e3320d5`,
+`844183bee` and `cdaa0dfaf` (corrections)
 **Your decision:** FD-07 and "Historical report recovery" (#2680)
 
 - **What it does:** Every scan now checks that each finished week since Week 28 has its data file, its
@@ -33,7 +33,7 @@ and `844183bee` (corrections)
   from. A report taken from a saved workflow file, or rebuilt from old data, is not checked at all: the
   reviewer must download or rebuild it. The tool never accepts a repair by itself.
 - **What to look at:** the `weekly-report-recovery` entry in `founder/steward/POLICY.yaml`.
-- **To undo it:** `git revert 844183bee`, `git revert 40e3320d5`, `git revert 60eed0251`, `git revert -m 1 0d9dc4449`.
+- **To undo it:** `git revert cdaa0dfaf`, `git revert 844183bee`, `git revert 40e3320d5`, `git revert 60eed0251`, `git revert -m 1 0d9dc4449`.
 
 ## 2. Record that issue #1796 was repointed on purpose
 
@@ -226,13 +226,17 @@ records.
 
 ## 15. Read every skill in the newer kind of upstream issue
 
-**Commit:** `4406d0c74`
+**Commits:** `4406d0c74`, then `a95f1f218` (stricter checks)
 **Your decision:** none on 2026-12-14. It needs you because it changes how the Steward judges whether an
 issue is resolved.
 
 - **What it does:** A newer kind of upstream issue lists several skills at once. The Steward looked only at
   the version in the title, so it could call such an issue resolved while new skills in it were still
-  waiting. It now checks every skill listed. If it cannot read the whole list, it calls nothing resolved.
-- **What changes today:** no result. One open issue has this form (#2693); it was not resolved before and is
-  not now. Closures are switched off, so nothing was closed wrongly.
-- **To undo it:** `git revert 4406d0c74`.
+  waiting. It now checks every skill listed. If it cannot read the whole list, or the title and the list
+  disagree, it calls nothing resolved.
+- **Removals count too, in every kind of upstream issue:** if an issue asks to remove a skill that the suite
+  still lists, it is not resolved. If you decide to keep such a skill, that needs a recorded decision before
+  the issue can close by itself. Today this concerns #2227, which asks for 12 removals.
+- **What changes today:** no result. Two open issues now list more reasons for staying open: #2693, the only one of
+  the newer kind, and #2227. Neither was resolved before. Closures are switched off, so nothing was closed wrongly.
+- **To undo it:** `git revert a95f1f218`, `git revert 4406d0c74`.
