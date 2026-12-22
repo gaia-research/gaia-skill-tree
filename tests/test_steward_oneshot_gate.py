@@ -603,6 +603,9 @@ UNREADABLE = [
     PLAIN + "permissions: write-all\n", PLAIN + "Permissions: write-all\n",  # last duplicate wins
     PLAIN + "---\non: push\n", swapped("contents: read", "!!str write"),
     swapped("jobs:", "jobs: # \u2028permissions: write-all"),  # a line break only some parsers see
+    swapped("contents: read\njobs", "contents: read\t# x\njobs"), swapped("run: |\n", "run: |\n         \t\n"),
+    swapped("  schedule:\n", "  push:\n    branches: [main, - x]\n  schedule:\n"),
+    swapped("  schedule:\n", "  push:\n    branches: [main, *a]\n  schedule:\n"),
     swapped("        run: |\n", "        run: |2\n"), swapped("name: Nightly\n", "{name: Nightly}\n"), "", "just text",
 ]
 

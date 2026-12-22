@@ -992,8 +992,8 @@ def numericOnlyProblem(snapshot: Mapping[str, Any], path: str) -> str | None:
 # --- workflow files (ADR-0001 section 3) ---------------------------------------
 # The gate runs with the standard library only, so it reads workflow files with a
 # deliberately small YAML reader: block mappings and sequences with plain keys,
-# one-line scalars, flat flow lists, and block scalars. Anything else (tabs in
-# indentation, anchors, aliases, tags, flow mappings, quoted or spaced keys,
+# one-line scalars, flat flow lists, and block scalars. Anything else (tabs outside
+# a block scalar, anchors, aliases, tags, flow mappings, quoted or spaced keys,
 # escapes, multi-line scalars, duplicate keys, several documents) raises, and a
 # file the reader cannot read is a file the route cannot land.
 TIMEOUTLINE = re.compile(r"\s+timeout-minutes:\s*(\d{1,3})\s*")
@@ -1002,7 +1002,7 @@ BLOCKSCALAR = re.compile(r"[|>][+-]?(?: +#.*)?")
 SINGLEQUOTED = re.compile(r"'((?:[^']|'')*)'(?: +#.*)?")
 DOUBLEQUOTED = re.compile(r'"([^"\\]*)"(?: +#.*)?')
 FLOWLIST = re.compile(r"\[([^\[\]{}]*)\](?: +#.*)?")
-FLOWITEM = re.compile(r"""'[^'"]*'|"[^'"\\]*"|[A-Za-z0-9_./*$-][^'"#&!|>%@`:]*""")
+FLOWITEM = re.compile(r"""'[^'"]*'|"[^'"\\]*"|(?!- )[A-Za-z0-9_./$-][^'"#&!|>%@`:]*""")
 SHAREF = re.compile(r"[0-9a-f]{40}")
 HOSTEDRUNNER = re.compile(r"(?:ubuntu|windows|macos)-[A-Za-z0-9.-]+")
 # Keys whose whole value is privilege, wherever they appear.
@@ -1047,9 +1047,9 @@ class WorkflowReader:
         while self.at < len(self.lines):
             content = self.lines[self.at].lstrip(" ")
             if content and not content.startswith("#"):
-                if content.startswith("\t"):
-                    raise self.problem("a tab in the indentation")
-                return len(self.lines[self.at]) - len(content), content.rstrip(" \t")
+                if "\t" in content:
+                    raise self.problem("a tab outside a block scalar")
+                return len(self.lines[self.at]) - len(content), content.rstrip(" ")
             self.at += 1
         return None
 
@@ -1111,8 +1111,8 @@ class WorkflowReader:
             if not all(FLOWITEM.fullmatch(item) for item in items):
                 raise self.problem("a flow list this gate does not read")
             return [item.strip("'\"") for item in items]
-        plain = re.split(r"[ \t]#", rest, maxsplit=1)[0].rstrip(" \t")
-        if plain[:1] in "[]{}&*!|>%@`\"'#," or plain[:2] in ("- ", "? ", ": ") or re.search(r":[ \t]|:$", plain):
+        plain = rest.split(" #", 1)[0].rstrip(" ")
+        if plain[:1] in "[]{}&*!|>%@`\"'#," or plain[:2] in ("- ", "? ", ": ") or re.search(r": |:$", plain):
             raise self.problem("a value this gate does not read")
         return plain
 
@@ -1129,7 +1129,7 @@ class WorkflowReader:
                     break
                 if depth is None:
                     depth = width
-                    if any(len(blank) > depth for blank in body):
+                    if content.startswith("\t") or any(len(blank) > depth for blank in body):
                         raise self.problem("a block scalar with ambiguous indentation")
                 if width < depth:
                     raise self.problem("a block scalar with uneven indentation")
