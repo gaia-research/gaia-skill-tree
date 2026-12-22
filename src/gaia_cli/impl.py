@@ -313,7 +313,7 @@ def _detect_github_username():
             m = re.search(r"github\.com[:/]([^/]+?)(?:\.git)?(?:/|$)", r.stdout.strip())
             if m:
                 return m.group(1)
-    except (OSError, subprocess.SubprocessError):
+    except (OSError, subprocess.SubprocessError, UnicodeDecodeError):
         pass
     # Fallback: noreply GitHub email (e.g. 12345+username@users.noreply.github.com)
     try:
@@ -326,7 +326,7 @@ def _detect_github_username():
             )
             if m:
                 return m.group(1)
-    except (OSError, subprocess.SubprocessError):
+    except (OSError, subprocess.SubprocessError, UnicodeDecodeError):
         pass
     # Fallback: git display name → slug
     try:
@@ -339,7 +339,7 @@ def _detect_github_username():
             )
             if slug:
                 return slug
-    except (OSError, subprocess.SubprocessError):
+    except (OSError, subprocess.SubprocessError, UnicodeDecodeError):
         pass
     return None
 

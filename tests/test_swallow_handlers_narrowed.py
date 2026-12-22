@@ -3,6 +3,7 @@
 import subprocess
 
 from gaia_cli import impl
+from gaia_cli.commands.dev import helpers
 from gaia_cli.push import build_skill_batch
 
 
@@ -23,6 +24,18 @@ def test_username_probe_survives_missing_git(monkeypatch):
 
     monkeypatch.setattr(subprocess, "run", boom)
     assert impl._detect_github_username() is None
+
+
+def test_identity_probes_survive_output_the_locale_cannot_decode(monkeypatch):
+    def latin1(cmd, **kwargs):
+        raise UnicodeDecodeError("utf-8", b"Jos\xe9", 3, 4, "invalid continuation byte")
+
+    monkeypatch.setattr(subprocess, "run", latin1)
+    monkeypatch.setattr(helpers, "load_config", lambda: {})
+    for variable in ("GITHUB_ACTOR", "GAIA_USER", "GITHUB_USER"):
+        monkeypatch.delenv(variable, raising=False)
+    assert impl._detect_github_username() is None
+    assert helpers._get_contributor() == "unknown"
 
 
 def test_username_probe_survives_git_timeout(monkeypatch):
