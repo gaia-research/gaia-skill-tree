@@ -9,6 +9,8 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[2]
 PKG_DIR = ROOT / "scripts" / "contentEngine"
 TEMPLATES = PKG_DIR / "templates"
@@ -100,20 +102,86 @@ def test_pinned_inputs_and_past_weeks_are_never_refreshed(tmp_path: Path, monkey
     pinned = tmp_path / "pinned"
     shutil.copytree(api, pinned)
 
-    explicit = g.run(pinned, tmp_path / "explicit", publishFlag=True)
+    copy = g.run(pinned, tmp_path / "copy", publishFlag=True)
     past = g.run(api, tmp_path / "past", publishFlag=True, now=datetime(2021, 3, 1))
 
-    assert [_rows(explicit)[0][0], _rows(past)[0][0]] == ["old/row", "old/row"]
+    assert [_rows(copy)[0][0], _rows(past)[0][0]] == ["old/row", "old/row"]
 
 
-def test_a_failed_refresh_says_so_and_shows_no_old_rows(tmp_path: Path, monkeypatch) -> None:
-    api = _checkout(tmp_path, monkeypatch, baselineAgeDays=2)  # no commit 7 days back
+def test_an_explicit_api_dir_is_read_as_given_even_when_it_is_the_default(tmp_path: Path, monkeypatch) -> None:
+    api = _checkout(tmp_path, monkeypatch)
+    year, week = g.isoYearWeek(NOW)
+
+    def published(out: str, *extra: str) -> str:
+        assert g.main([*extra, "--publish", "1", "--out-dir", str(tmp_path / out)]) == 0
+        report = tmp_path / out / "api" / "v1" / "reports" / f"{year}-{week:02d}.json"
+        return _rows(json.loads(report.read_text(encoding="utf-8")))[0][0]
+
+    assert published("default") == "a/kept"
+    assert published("explicit", "--api-dir", str(api)) == "old/row"
+
+
+def _noBaseline(tmp_path: Path, monkeypatch) -> list[str]:
+    _checkout(tmp_path, monkeypatch, baselineAgeDays=2)  # no commit 7 days back
+    return []
+
+
+def _noGit(tmp_path: Path, monkeypatch) -> list[str]:
+    shutil.rmtree(_checkout(tmp_path, monkeypatch).parents[2] / ".git")
+    return []
+
+
+def _brokenBuilder(tmp_path: Path, monkeypatch) -> list[str]:
+    api = _checkout(tmp_path, monkeypatch)
+    (api.parents[2] / "scripts" / "buildTrendingProjection.py").write_text("raise SystemExit('boom')", encoding="utf-8")
+    return []
+
+
+def _unreadableFile(tmp_path: Path, monkeypatch) -> list[str]:
+    api = _checkout(tmp_path, monkeypatch)
+    _trending(api, NOW.strftime("%Y-%m-%dT%H:%M:%SZ"))
+    (api / "trending" / "7d.json").write_text("<<<<<<< conflict", encoding="utf-8")
+    return ["--api-dir", str(api)]  # read as given, so no rebuild can replace it
+
+
+@pytest.mark.parametrize(
+    "breakIt, cause",
+    [(_noBaseline, "no commit from 7 days ago"), (_noGit, "not a git repository"),
+     (_brokenBuilder, "boom"), (_unreadableFile, "cannot read trending/7d.json")],
+)
+def test_a_failed_publish_writes_nothing(tmp_path: Path, monkeypatch, capsys, breakIt, cause: str) -> None:
+    extra = breakIt(tmp_path, monkeypatch)
+    year, week = g.isoYearWeek(NOW)
+    out = tmp_path / "out"
+    _writeJson(out / "api" / "v1" / "reports" / f"{year}-{week:02d}.json", {"good": "report"})
+    before = _bytes(out)
+
+    assert g.main([*extra, "--publish", "1", "--out-dir", str(out)]) == 1
+
+    assert _bytes(out) == before
+    error = capsys.readouterr().err
+    assert "nothing was published" in error and cause in error
+
+
+def test_a_failed_refresh_drafts_no_old_rows_and_no_local_detail(tmp_path: Path, monkeypatch) -> None:
+    api = _checkout(tmp_path, monkeypatch, baselineAgeDays=2)
+
+    report = g.run(api, tmp_path / "out", publishFlag=False)
+
+    assert report["notice"] == "The trending refresh failed, so no rankings are shown."
+    assert str(tmp_path) not in json.dumps(report)
+    assert all(not section["entries"] for section in report["sections"].values())
+
+
+def test_data_that_is_really_empty_still_publishes(tmp_path: Path) -> None:
+    api = tmp_path / "api"
+    for name, key in (("7d", "skills"), ("ascended", "skills"), ("contested", "buckets")):
+        _writeJson(api / "trending" / f"{name}.json", {key: []})
 
     report = g.run(api, tmp_path / "out", publishFlag=True)
 
     assert report["salvageLayer"] == "L3-empty"
-    assert report["notice"].startswith("Trending refresh failed")
-    assert all(not section["entries"] for section in report["sections"].values())
+    assert report["notice"] == "No trending data available for this week."
 
 
 def _report(previous: str = "") -> dict:
