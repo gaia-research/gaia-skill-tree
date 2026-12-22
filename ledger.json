@@ -1,5 +1,5 @@
 {
- "generation": 2571,
+ "generation": 2572,
  "lane": {
   "entries": [
    {
@@ -7453,7 +7453,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-22T14:03:48.476122Z",
-   "expiresAt": "2026-12-22T14:39:24.868235Z",
+   "expiresAt": "2026-12-22T14:39:31.827781Z",
    "holder": "run-20261222T140348Z-ff20a4a3"
   }
  },
@@ -203918,6 +203918,30 @@
      "landings": [],
      "status": "ok"
     },
+    "class_b": {
+     "dispatchId": "dispatch-fec35ca0c56afc7c6f2e",
+     "dispatched": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+     "dispatchedAll": [
+      {
+       "dispatchId": "dispatch-fec35ca0c56afc7c6f2e",
+       "dispatched": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+       "stepId": "build:be5b23ce3a6b:1"
+      },
+      {
+       "dispatchId": "dispatch-4923b2d1bab3e9660625",
+       "dispatched": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
+       "stepId": "build:1e272e3600be:1"
+      },
+      {
+       "dispatchId": "dispatch-3ee9ed6b9866ce537b12",
+       "dispatched": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac",
+       "stepId": "build:eedb44c3b6da:1"
+      }
+     ],
+     "status": "awaiting-build",
+     "stepId": "build:be5b23ce3a6b:1",
+     "stopReason": "no queued Class B debt"
+    },
     "observe": {
      "authorityCounts": {
       "A": 1,
@@ -204728,7 +204752,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-22T14:09:24.877878Z",
+ "updatedAt": "2026-12-22T14:09:31.828100Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
