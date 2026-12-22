@@ -23,7 +23,7 @@ def reader(*pages):
     calls = []
 
     def api(path, params):
-        calls.append((path, dict(params)))
+        calls.append((path, dict(params or {})))
         reply = next(replies)
         if isinstance(reply, Exception):
             raise reply
@@ -44,7 +44,10 @@ def test_empty_and_paginated_threads():
 
 
 @pytest.mark.parametrize("pages", [
-    [CollectError("auth")],
+    [CollectError("auth"), CollectError("not here")],
+    [CollectError("auth"), {"message": "Not Found"}],
+    [CollectError("auth"), [{"resolved": False}, {"path": "no state"}]],
+    [CollectError("auth"), [{"isResolved": False}]],
     [{"errors": [{"message": "denied"}], **page([], 0)}],
     [{"errors": None, **page([], 0)}],
     [{"data": {"repository": None}}],
@@ -60,6 +63,24 @@ def test_empty_and_paginated_threads():
 def test_unknown_on_failure_or_incomplete(pages):
     api, _ = reader(*copy.deepcopy(pages))
     assert threadsUnresolved(api, "owner/repo", 42) is None
+
+
+def test_a_refused_graphql_request_falls_back_to_the_cloud_session_route():
+    api, calls = reader(CollectError("GraphQL is not available"),
+                        [{"resolved": False, "path": "a.py"}, {"resolved": True, "path": "b.py"}, {"resolved": False, "path": "c.py"}])
+    assert threadsUnresolved(api, "owner/repo", 42) == 2
+    assert [path for path, _ in calls] == ["graphql", "repos/owner/repo/pulls/42/ccr/review_threads"]
+
+
+@pytest.mark.parametrize("answer", [
+    {"errors": [{"message": "denied"}], **page([], 0)},
+    page([], 1),
+    page([node("a", False)], 2, True, "c"),
+])
+def test_a_bad_graphql_answer_never_consults_the_other_route(answer):
+    api, calls = reader(answer, CollectError("second page"), [])
+    assert threadsUnresolved(api, "owner/repo", 42) is None
+    assert all(path == "graphql" for path, _ in calls)
 
 
 def test_page_cap_never_returns_partial_count(monkeypatch):

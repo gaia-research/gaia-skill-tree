@@ -1782,6 +1782,11 @@ def build_profile_pages(check: bool) -> bool:
         return True
 
 
+# The warn-only artifacts of CLAUDE.md § Curation PR. An error in one of these steps
+# is printed but does not fail a write; --check still fails on any step error.
+WARNONLYSTEPS = frozenset({"badges", "og-cards", "okf-bundle", "trending-projection"})
+
+
 def build_badges(check: bool) -> bool:
     """Run generateBadges.py to a tempdir and diff against docs/badges/.
 
@@ -2611,15 +2616,17 @@ def main(argv: list[str] | None = None, isolate: bool = False) -> int:
         print("Documentation is up to date.")
         return 0
     else:
-        if warnings:
-            # A step that raised was recorded as "not changed", so the rest of
-            # the run looks complete. Fail like --check does so a caller that
-            # reads the exit status (`gaia dev docs`, sync-artifacts.yml) cannot
-            # commit a partial regeneration (#2498).
-            failed = ", ".join(w.split(":", 1)[0] for w in warnings)
+        # A step that raised was recorded as "not changed", so the rest of the
+        # run looks complete. Fail like --check does so a caller that reads the
+        # exit status (`gaia dev docs`, sync-artifacts.yml) cannot commit a
+        # partial regeneration (#2498). The documented warn-only artifacts only
+        # warn: sync-artifacts.yml restores docs/badges itself and must not stop
+        # when the badge step refuses a stale snapshot.
+        failed = [name for name in (w.split(":", 1)[0] for w in warnings) if name not in WARNONLYSTEPS]
+        if failed:
             print(
-                f"\nDocumentation build FAILED: {len(warnings)} step(s) errored and "
-                f"their artifacts were not regenerated. Failing steps: {failed}",
+                f"\nDocumentation build FAILED: {len(failed)} step(s) errored and "
+                f"their artifacts were not regenerated. Failing steps: {', '.join(failed)}",
                 file=sys.stderr,
             )
             return 1

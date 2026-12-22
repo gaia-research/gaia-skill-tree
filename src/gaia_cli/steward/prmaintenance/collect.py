@@ -107,8 +107,29 @@ THREAD_QUERY = """query($owner: String!, $name: String!, $number: Int!, $cursor:
 }"""
 
 
+def threadsFromRoute(api: Api, repo: str, number: int) -> int | None:
+    """The same count from the REST route Claude cloud sessions offer where GraphQL is refused.
+
+    Its rows say ``resolved``, not GraphQL's ``isResolved``. Rows without that boolean are unknown, never zero.
+    """
+
+    try:
+        body, _ = api(f"repos/{repo}/pulls/{number}/ccr/review_threads", None)
+    except CollectError:
+        return None
+    if not isinstance(body, list) or not all(
+        isinstance(thread, dict) and type(thread.get("resolved")) is bool for thread in body
+    ):
+        return None
+    return sum(1 for thread in body if thread["resolved"] is False)
+
+
 def threadsUnresolved(api: Api, repo: str, number: int) -> int | None:
-    """Count only a complete, internally consistent GraphQL thread connection."""
+    """Count only a complete, internally consistent GraphQL thread connection.
+
+    Only a GraphQL request that is refused outright falls back to the REST route. An answer that is malformed, partial or
+    inconsistent stays unknown: another source must not paper over it.
+    """
 
     parts = repo.split("/")
     if len(parts) != 2 or not all(parts):
@@ -119,8 +140,11 @@ def threadsUnresolved(api: Api, repo: str, number: int) -> int | None:
     expected = None
     unresolved = 0
     try:
-        for _ in range(MAX_PAGES):
-            body, _ = api("graphql", params)
+        for page in range(MAX_PAGES):
+            try:
+                body, _ = api("graphql", params)
+            except CollectError:
+                return threadsFromRoute(api, repo, number) if page == 0 else None
             if not isinstance(body, dict) or ("errors" in body and body["errors"] != []):
                 return None
             connection = body["data"]["repository"]["pullRequest"]["reviewThreads"]
@@ -149,7 +173,7 @@ def threadsUnresolved(api: Api, repo: str, number: int) -> int | None:
                 return None
             seenCursors.add(cursor)
             params = {**params, "cursor": cursor}
-    except (CollectError, KeyError, TypeError, AttributeError):
+    except (KeyError, TypeError, AttributeError):
         return None
     return None
 
