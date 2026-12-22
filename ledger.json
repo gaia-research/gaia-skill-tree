@@ -1,5 +1,5 @@
 {
- "generation": 2574,
+ "generation": 2575,
  "lane": {
   "entries": [
    {
@@ -203822,6 +203822,15 @@
      "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
      "emittedAt": "2026-12-22T14:08:52.435350Z",
      "idempotencyKey": "dispatch-4923b2d1bab3e9660625:1",
+     "outcome": {
+      "agentId": "a05d83f19745d71a5",
+      "diffPath": ".gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-1e272e3600be.diff",
+      "effort": "medium",
+      "model": "sonnet",
+      "noChange": false,
+      "proofPath": ".gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-1e272e3600be.proof.json",
+      "summary": "Reproduced the below-ceiling finding and ran the one governed calibration of emilkowalski/emil-design-eng from 2 stars to 3 stars; the diff is that record only."
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -203842,7 +203851,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-1e272e3600be.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-22T14:23:17.399558Z",
+     "status": "done",
      "stepId": "build:1e272e3600be:1",
      "type": "agent.build"
     },
@@ -203886,6 +203896,18 @@
      "model": "sonnet",
      "role": "builder",
      "stepId": "build:be5b23ce3a6b:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "a05d83f19745d71a5",
+     "at": "2026-12-22T14:23:17.399603Z",
+     "costUsd": null,
+     "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
+     "effort": "medium",
+     "model": "sonnet",
+     "role": "builder",
+     "stepId": "build:1e272e3600be:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -205096,6 +205118,12 @@
      "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-be5b23ce3a6b.diff",
      "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-be5b23ce3a6b.proof.json",
      "stepId": "build:be5b23ce3a6b:1"
+    },
+    {
+     "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
+     "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-1e272e3600be.diff",
+     "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-1e272e3600be.proof.json",
+     "stepId": "build:1e272e3600be:1"
     }
    ],
    "pullRequests": [],
@@ -205150,11 +205178,11 @@
      "stepId": "build:be5b23ce3a6b:1"
     },
     {
-     "at": "2026-12-22T14:08:52.435350Z",
+     "at": "2026-12-22T14:23:17.399558Z",
      "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
      "idempotencyKey": "dispatch-4923b2d1bab3e9660625:1",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:1e272e3600be:1"
     },
     {
@@ -205173,11 +205201,11 @@
    "tokensOut": 0,
    "trigger": "manual",
    "unresolvedWork": [],
-   "updatedAt": "2026-12-22T14:21:02.316653Z"
+   "updatedAt": "2026-12-22T14:23:17.399558Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-22T14:21:02.319585Z",
+ "updatedAt": "2026-12-22T14:23:17.402198Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
@@ -206475,19 +206503,41 @@
    }
   },
   "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a": {
-   "assignments": [],
+   "assignments": [
+    {
+     "agentId": "a05d83f19745d71a5",
+     "at": "2026-12-22T14:23:17.399603Z",
+     "costUsd": null,
+     "effort": "medium",
+     "model": "sonnet",
+     "role": "builder",
+     "stepId": "build:1e272e3600be:1",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "dev/steward-oneshot-2756",
    "branch": "steward/b/trust-calibration-drift-1e272e3600be",
-   "build": null,
+   "build": {
+    "agentId": "a05d83f19745d71a5",
+    "attempt": 1,
+    "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-1e272e3600be.diff",
+    "dispatchId": "dispatch-4923b2d1bab3e9660625",
+    "noChange": false,
+    "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-1e272e3600be.proof.json",
+    "recordedAt": "2026-12-22T14:23:17.399603Z",
+    "summary": "Reproduced the below-ceiling finding and ran the one governed calibration of emilkowalski/emil-design-eng from 2 stars to 3 stars; the diff is that record only."
+   },
    "createdAt": "2026-12-22T14:08:52.435350Z",
    "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
    "dispatchId": "dispatch-4923b2d1bab3e9660625",
    "dispatchedAt": "2026-12-22T14:08:52.435350Z",
    "evidence": {
+    "buildBundle": "e2c89f4850aac4a8bb0271483036e752b7143c997609d31e2b9d7e2a0e6ec1ae",
     "dispatchBundle": "d245fe8961a5ff603e35b1aac630565e15297a1deaf0a1d6adc2d4928cb6e59a",
-    "evidenceCommit": "9611eb8e0f7e6942cca6d356ffeb503eecfb0e8a"
+    "evidenceCommit": "a776080d8d8ade7624e24ddaec2205675ba8f5c8"
    },
    "history": [
     {
@@ -206505,7 +206555,7 @@
    "runId": "run-20261222T140348Z-ff20a4a3",
    "source": "trust-calibration-drift",
    "state": "building",
-   "updatedAt": "2026-12-22T14:08:52.435350Z",
+   "updatedAt": "2026-12-22T14:23:17.399603Z",
    "verification": null
   },
   "debt:trust_calibration_drift:emilkowalski-find-animation-opportunities:8bb20c9945bcfaaa": {
