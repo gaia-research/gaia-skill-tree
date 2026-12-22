@@ -231,7 +231,7 @@ Footgun history: commit `de3e77f7e` untracked both classes; auto-sync's `gaia de
 
 **Do NOT commit (warn-only or noisy):**
 - `docs/og/*.svg` — OG share cards: platform-sensitive SVG rendering (Windows CRLF ≠ Linux LF). Drift is warn-only in `build_docs.py`. Regenerating locally on Windows pollutes 159 files with CRLF; revert any accidental changes with `git checkout origin/main -- docs/og/` and keep only the new-contributor SVGs.
-- `docs/api/v1/trending/` — rolling time-window artifact; timestamps recompute on UTC-day rollover. Warn-only.
+- `docs/api/v1/trending/` — rolling time-window artifact; timestamps recompute on UTC-day rollover. Warn-only. Release commits are the exception: `scripts/stage_release_artifacts.py` stages trending data and new contributor share cards, because nothing else refreshes the public Trending page.
 - `docs/experiments/ml-graph-viz/layouts_3d.json` — non-deterministic 3D layout.
 - `docs/okf/` — decorative meta bundle. Warn-only.
 
