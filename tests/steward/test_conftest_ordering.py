@@ -20,7 +20,7 @@ FIRST_ISSUE_HYGIENE_FILE = "tests/steward/issuehygiene/test_b5_pilot.py"
 ISSUE_HYGIENE_ITEM = "tests/steward/issuehygiene/test_b8_budget.py::test_a_same_hour_second_run_emits_only_what_the_hour_has_left"
 PR_MAINTENANCE_FIRST_FILE = "tests/steward/prmaintenance/test_executor.py"
 PR_MAINTENANCE_FILE = "tests/steward/prmaintenance/test_advice.py"
-CLOSURE_ATTRIBUTION_FILE = "tests/steward/issuehygiene/test_closure_receipt_attribution.py"
+ENVIRONMENT_ITEM = f"{PARENT_FILE}::test_no_steward_variable_is_visible_to_a_test"
 
 
 def pytestRun(*arguments: str) -> subprocess.CompletedProcess[str]:
@@ -53,9 +53,13 @@ def test_the_pr_maintenance_clock_applies_after_a_parent_directory_file():
     assert "pinnedSteward" in fixturesUsed(result.stdout, first)
 
 
+def test_no_steward_variable_is_visible_to_a_test():
+    assert [name for name in os.environ if name.startswith("GAIA_STEWARD_")] == []
+
+
 def test_the_callers_steward_variables_do_not_reach_a_test(monkeypatch: pytest.MonkeyPatch):
     """#2763: an exported GAIA_STEWARD_EVIDENCE=git used to refuse custody in hundreds of unrelated tests."""
     monkeypatch.setenv("GAIA_STEWARD_EVIDENCE", "git")
     monkeypatch.setenv("GAIA_STEWARD_OWNER", "someone-from-the-shell")
-    result = pytestRun("tests/steward/test_steward_reverify.py", CLOSURE_ATTRIBUTION_FILE)
+    result = pytestRun(ENVIRONMENT_ITEM)
     assert result.returncode == 0, result.stdout + result.stderr
