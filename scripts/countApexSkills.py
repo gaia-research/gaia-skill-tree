@@ -23,6 +23,8 @@ _REPO_ROOT = Path(__file__).resolve().parent.parent
 _META_SCHEMA = _REPO_ROOT / "registry" / "schema" / "meta.json"
 _NAMED_DIR = _REPO_ROOT / "registry" / "named"
 _NODES_DIR = _REPO_ROOT / "registry" / "nodes"
+sys.path.insert(0, str(_REPO_ROOT / "src"))
+from gaia_cli.frontmatter import splitRecordFences  # noqa: E402
 
 
 def readSystemWideCap() -> int:
@@ -39,16 +41,16 @@ def readSystemWideCap() -> int:
 
 
 def parseFrontmatter(path: Path) -> dict:
-    """Parse YAML frontmatter from a Markdown file; return {} on error."""
+    """Parse YAML frontmatter from a Markdown file; return {} on error.
+
+    A damaged fence raises: the cap gate must not leave such a record uncounted.
+    """
+    frontmatter = splitRecordFences(path.read_text(encoding="utf-8"))[0]
+    if frontmatter is None:
+        return {}
     try:
         import yaml
-        content = path.read_text(encoding="utf-8")
-        if not content.startswith("---"):
-            return {}
-        parts = content.split("---", 2)
-        if len(parts) < 3:
-            return {}
-        return yaml.safe_load(parts[1]) or {}
+        return yaml.safe_load(frontmatter) or {}
     except Exception:
         return {}
 

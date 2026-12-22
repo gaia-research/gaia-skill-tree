@@ -30,6 +30,8 @@ import yaml
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GRAPH_PATH = os.path.join(REPO_ROOT, "registry", "gaia.json")
 NAMED_DIR = os.path.join(REPO_ROOT, "registry", "named")
+sys.path.insert(0, os.path.join(REPO_ROOT, "src"))
+from gaia_cli.frontmatter import splitRecordFences  # noqa: E402
 DEFAULT_TIMEOUT = 6
 DEFAULT_CONCURRENCY = 20
 
@@ -170,12 +172,10 @@ def collect_named_urls():
     for path in sorted(md_files):
         with open(path, "r", encoding="utf-8") as f:
             content = f.read()
-        if not content.startswith("---"):
+        frontmatter, _body = splitRecordFences(content)
+        if frontmatter is None:
             continue
-        parts = content.split("---", 2)
-        if len(parts) < 3:
-            continue
-        data = yaml.safe_load(parts[1])
+        data = yaml.safe_load(frontmatter)
         if not isinstance(data, dict):
             continue
         skill_id = data.get("id", os.path.basename(path).replace(".md", ""))

@@ -27,6 +27,7 @@ from typing import Optional
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_REPO_ROOT / "src"))
 
+from gaia_cli.frontmatter import splitRecordFences  # noqa: E402
 from gaia_cli.trustMagnitude import (  # noqa: E402
     APEX_AGRADED_ORIGINS_MIN,
     APEX_TENURE_DAYS_MIN,
@@ -48,12 +49,10 @@ def parseFrontmatter(path: Path) -> dict:
     import yaml
 
     content = path.read_text(encoding="utf-8")
-    if not content.startswith("---"):
+    frontmatter, _body = splitRecordFences(content)
+    if frontmatter is None:
         return {}
-    parts = content.split("---", 2)
-    if len(parts) < 3:
-        return {}
-    return yaml.safe_load(parts[1]) or {}
+    return yaml.safe_load(frontmatter) or {}
 
 
 def loadSkillById(skillId: str, repoRoot: Path) -> Optional[dict]:

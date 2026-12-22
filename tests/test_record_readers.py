@@ -1,0 +1,95 @@
+"""Record readers split on whole '---' lines, so dashes inside a value stay data."""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import auditApexAtG7  # noqa: E402
+import check_product_attribution  # noqa: E402
+import countApexSkills  # noqa: E402
+import run_meta_sweep  # noqa: E402
+import update_suite_instructions  # noqa: E402
+import validate  # noqa: E402
+import verify_evidence  # noqa: E402
+
+from gaia_cli import frontier  # noqa: E402
+from gaia_cli.steward import sensors  # noqa: E402
+
+# Everything after the dashed description is what a split on any '---' loses.
+FRONTMATTER = (
+    "id: owner/dashed\n"
+    "genericSkillRef: tool\n"
+    "description: fast --- and small\n"
+    "level: 6★\n"
+    "links:\n  github: https://github.com/owner/repo/blob/main/SKILL.md\n"
+)
+RECORD = f"---\n{FRONTMATTER}---\n## Installation\n\nRun it.\n"
+
+
+@pytest.fixture
+def record(tmp_path: Path) -> Path:
+    path = tmp_path / "registry/named/owner/dashed.md"
+    path.parent.mkdir(parents=True)
+    path.write_text(RECORD, encoding="utf-8")
+    return path
+
+
+def test_parsers_keep_the_fields_after_a_dashed_value(record: Path) -> None:
+    for fields in (
+        validate._parse_named_frontmatter(RECORD),
+        auditApexAtG7.parseFrontmatter(record),
+        countApexSkills.parseFrontmatter(record),
+    ):
+        assert fields["description"] == "fast --- and small"
+        assert fields["level"] == "6★"
+    assert frontier._read_named_generic(record) == "tool"
+    assert "level: 6★" in sensors._recordFrontmatter(record)
+
+
+def test_registry_walkers_keep_the_fields_after_a_dashed_value(
+    record: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = record.parents[3]
+    named = str(record.parents[1])
+    monkeypatch.setattr(verify_evidence, "NAMED_DIR", named)
+    assert any(url.endswith("SKILL.md") for url, *_rest in verify_evidence.collect_named_urls())
+    monkeypatch.setattr(check_product_attribution, "NAMED_DIR", named)
+    monkeypatch.setattr(run_meta_sweep, "REPO_ROOT", str(root))
+    for skills in (check_product_attribution.load_named_skills(), run_meta_sweep.load_registry()[1]):
+        assert skills["owner/dashed"]["meta"]["level"] == "6★"
+        assert skills["owner/dashed"]["body"].startswith("## Installation")
+
+
+def test_install_section_rewrite_keeps_the_frontmatter_bytes(record: Path) -> None:
+    update_suite_instructions.surgical_update(str(record), "New steps.")
+    written = record.read_text(encoding="utf-8")
+    assert written.startswith(f"---\n{FRONTMATTER}---\n")
+    assert "New steps." in written and "Run it." not in written
+
+
+@pytest.mark.parametrize("damaged", ["---\nid: a\n", "---\nid: a\n--- \nBody\n"])
+def test_a_damaged_fence_is_refused_never_read_as_a_clean_record(tmp_path: Path, damaged: str) -> None:
+    path = tmp_path / "a.md"
+    path.write_text(damaged, encoding="utf-8")
+    assert sensors._recordFrontmatter(path) is None  # a visible sensor skip
+    for reader in (validate._parse_named_frontmatter, lambda _text: countApexSkills.parseFrontmatter(path)):
+        with pytest.raises(ValueError):
+            reader(damaged)
+
+
+@pytest.mark.parametrize("prefix,newline", [(b"", b"\r\n"), (b"\xef\xbb\xbf", b"\n")])
+def test_windows_bytes_still_name_the_record(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, prefix, newline) -> None:
+    from gaia_cli import trustRestamp
+
+    path = tmp_path / "registry/named/owner/dashed.md"
+    path.parent.mkdir(parents=True)
+    path.write_bytes(prefix + RECORD.encode("utf-8").replace(b"\n", newline))
+    monkeypatch.setattr("gaia_cli.registry.named_skills_dir", lambda _registry: str(path.parents[1]))
+    assert list(trustRestamp._recordDigests(str(tmp_path))) == ["owner/dashed"]
+    assert "level: 6★" in sensors._recordFrontmatter(path)
