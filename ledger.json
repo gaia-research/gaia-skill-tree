@@ -1,5 +1,5 @@
 {
- "generation": 2608,
+ "generation": 2609,
  "lane": {
   "entries": [
    {
@@ -7453,7 +7453,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-22T15:21:02.534596Z",
-   "expiresAt": "2026-12-22T16:07:13.165761Z",
+   "expiresAt": "2026-12-22T16:15:11.412733Z",
    "holder": "run-20261222T152102Z-69bc41b7"
   }
  },
@@ -206361,6 +206361,29 @@
      "status": "pending",
      "stepId": "verify:be5b23ce3a6b:1",
      "type": "agent.verify"
+    },
+    {
+     "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
+     "emittedAt": "2026-12-22T15:45:10.693437Z",
+     "idempotencyKey": "verify:dispatch-4923b2d1bab3e9660625:1",
+     "params": {
+      "allowedModels": [
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
+      "effortRequired": true,
+      "forbiddenAgentIds": [
+       "a05d83f19745d71a5"
+      ],
+      "verifierPromptPath": ".gaia/steward/full/run-20261222T152102Z-69bc41b7/verify-1e272e3600be.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "verify:1e272e3600be:1",
+     "type": "agent.verify"
     }
    ],
    "actor": "cli",
@@ -206436,6 +206459,14 @@
      "kind": "agent.verify",
      "status": "awaiting",
      "stepId": "verify:be5b23ce3a6b:1"
+    },
+    {
+     "at": "2026-12-22T15:45:10.693437Z",
+     "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
+     "idempotencyKey": "verify:dispatch-4923b2d1bab3e9660625:1",
+     "kind": "agent.verify",
+     "status": "awaiting",
+     "stepId": "verify:1e272e3600be:1"
     }
    ],
    "thinkingEfforts": [],
@@ -206462,7 +206493,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-22T15:37:13.166294Z",
+ "updatedAt": "2026-12-22T15:45:11.413064Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
@@ -207855,7 +207886,12 @@
    "source": "trust-calibration-drift",
    "state": "building",
    "updatedAt": "2026-12-22T14:23:17.399603Z",
-   "verification": null
+   "verification": {
+    "receipt": "steward-20261222T153719Z-f0a04eb320c220ea",
+    "stage": "awaiting-verifier",
+    "verdict": "pending",
+    "verifierPromptPath": ".gaia/steward/full/run-20261222T152102Z-69bc41b7/verify-1e272e3600be.prompt.md"
+   }
   },
   "debt:trust_calibration_drift:emilkowalski-find-animation-opportunities:8bb20c9945bcfaaa": {
    "assignments": [
