@@ -160,6 +160,8 @@ class StewardCommand(Command):
                 ".gaia/steward/discovery-mapping-input.json with schemaVersion "
                 "steward-discovery-mapping-input-v1 and valid current/unresolved candidates. "
                 "Exits 0 after reporting a known-coverage queue (including zero decisions); "
+                "exits 2 after reporting it when open Class C debt has no founder rule, "
+                "because the queue is then incomplete; "
                 "exits 2, writes no founder queue, and reports coverage failure when a "
                 "current/unresolved controlled candidate is malformed."
             ),
@@ -383,6 +385,15 @@ class StewardCommand(Command):
         status = actions.add_parser("status", help="List what custody holds for a debt (quiet when nothing was dispatched)")
         evidenceCommon(status)
 
+    @staticmethod
+    def _founderExit(queue) -> int:
+        """2 when the rendered queue is incomplete, the same code it failed with before."""
+        if not queue.unrouted:
+            return 0
+        kinds = ", ".join(kind for kind, _count in queue.unrouted)
+        print(f"Steward founder queue is incomplete: no founder rule for {kinds}", file=sys.stderr)
+        return 2
+
     def execute(self, args: argparse.Namespace) -> int | None:
         if args.steward_command not in {"scan", "run", "dispatch", "lane", "verify", "founder", "full", "reverify", "evidence"}:
             print(
@@ -513,6 +524,8 @@ class StewardCommand(Command):
                 # The verdict must survive the output format. A machine reading
                 # JSON gets the same disposition a human reading the table does.
                 return {"pending": 0, "reject": 1, "escalate": 3}[result.artifact.verdict]
+            if args.steward_command == "founder":
+                return self._founderExit(result.artifact)
             return 0
 
         if custodyLine is not None:
@@ -526,6 +539,8 @@ class StewardCommand(Command):
             # The prompt is the whole output: it is meant to be piped or pasted
             # verbatim, so no status banner may precede it.
             print(prompt, end="")
+            if args.steward_command == "founder":
+                return self._founderExit(result.artifact)
             return 0
 
         if args.steward_command == "lane" and args.lane_action in {"status", "record"}:

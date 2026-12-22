@@ -88,7 +88,7 @@ On Termux (aarch64), `pip install torch` is not available. For the Termux route 
 |---|---|
 | `gaia dev validate` | Validate schema, identifiers, DAG cycles, and timelines (top-level `gaia validate` was retired in v7.0.0) |
 | `gaia dev docs` | Regenerate documentation and assets locally (top-level `gaia docs build` was retired in v7.0.0) |
-| `gaia dev docs --check` | Regenerate + compare generated docs; fails (exit 1) on drift. NOT read-only — rewrites Class P/S artifacts locally (runs in CI) |
+| `gaia dev docs --check` | Regenerate + compare generated docs on a scratch copy; fails (exit 1) on drift and changes no file (runs in CI) |
 | `gaia init --user <username>` | Initialize your local Gaia user profile |
 | `gaia scan` | Scan configured paths for skill evidence and detect fusions you can propose |
 | `gaia fuse <skillId>` | Confirm a detected combination or declare a custom fusion locally, then `gaia push` to propose it to canon |
@@ -316,7 +316,7 @@ Refer to [CLAUDE.md](file:///Users/marcotiongson/Documents/gaia-skill-tree/CLAUD
 
 ### A. Stale Documentation Crash (`gaia dev docs --check` fails)
 * **Symptom:** Modifying `registry/named/` or `registry/nodes/` triggers a CI failure on the docs check.
-* **Heads-up — `--check` is not read-only:** despite the name, it *regenerates* the Class P (gitignored `registry/gaia.json`) and Class S (tracked `docs/graph/*`) artifacts, then fails if the committed Class S output drifts. So running it locally will leave modified files in your working tree — that is expected. Commit the Class S changes; leave Class P (gitignored) alone. See CLAUDE.md § "Class P vs Class S".
+* **`--check` changes no file:** it copies the tree to a temporary directory, runs the whole build there and fails if the committed Class S output drifts. To apply the changes, run the build in write mode (below). See CLAUDE.md § "Class P vs Class S".
 * **Fix (Local):** Run the documentation build locally and commit the regenerated assets with a `[skip-gen]` commit tag so the auto-sync workflow does not double-regenerate:
   ```bash
   gaia dev docs

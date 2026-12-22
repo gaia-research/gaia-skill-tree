@@ -20,6 +20,7 @@ from gaia_cli.steward.mirrors import (
     MirrorSpec,
     is_ignored as _is_ignored,
 )
+from gaia_cli.frontmatter import splitRecordFences
 from gaia_cli.registryMaps import buildMergedSkillMap
 from gaia_cli.steward.models import Observation, SensorScan, Subject, stable_json
 from gaia_cli.steward.primitives.files import SensorUnavailable, SkipLog, tracked_files
@@ -1860,10 +1861,10 @@ class TrustCalibrationDriftSensor:
         from gaia_cli.steward.calibrationroute import subjectPath
 
         path = repo_root / subjectPath(skill_id)
-        parts = path.read_text(encoding="utf-8").split("---", 2)
-        if len(parts) < 3:
+        frontmatter = _recordFrontmatter(path)
+        if frontmatter is None:
             raise ValueError("no closed frontmatter fence")
-        skill = yaml.safe_load(parts[1]) or {}
+        skill = yaml.safe_load(frontmatter) or {}
         if not isinstance(skill, dict) or skill.get("id") != skill_id:
             raise ValueError("the record does not declare this skill id")
         context = buildMergedSkillMap(repo_root)
@@ -1926,11 +1927,11 @@ class TrustCalibrationDriftSensor:
         for path in sorted(named_root.rglob("*.md")):
             relative = str(path.relative_to(repo_root))
             try:
-                parts = path.read_text(encoding="utf-8").split("---", 2)
-                if len(parts) < 3:
+                frontmatter = _recordFrontmatter(path)
+                if frontmatter is None:
                     skips.add("named-skill-record", relative, "no closed frontmatter fence")
                     continue
-                skill = yaml.safe_load(parts[1]) or {}
+                skill = yaml.safe_load(frontmatter) or {}
             except (OSError, ValueError, yaml.YAMLError):
                 unreadable.append(relative)
                 continue
@@ -2379,11 +2380,11 @@ class FrozenSkillIntegritySensor:
         for path in sorted(named_root.rglob("*.md")):
             relative = str(path.relative_to(repo_root))
             try:
-                parts = path.read_text(encoding="utf-8").split("---", 2)
-                if len(parts) < 3:
+                frontmatter = _recordFrontmatter(path)
+                if frontmatter is None:
                     skips.add("named-skill-record", relative, "no closed frontmatter fence")
                     continue
-                skill = yaml.safe_load(parts[1]) or {}
+                skill = yaml.safe_load(frontmatter) or {}
                 if not isinstance(skill, dict):
                     skips.add("named-skill-record", relative, "frontmatter is not a mapping")
                     continue
@@ -3115,6 +3116,19 @@ def default_sensors() -> tuple[Sensor, ...]:
 
 # The controller emits this kind itself when a sensor cannot observe.
 CONTROLLER_DEBT_KINDS = ("sensor_coverage_unknown",)
+
+
+def _recordFrontmatter(path: Path) -> str | None:
+    """A named record's frontmatter; None when it has no closed whole-line fence.
+
+    Callers report None as a visible skip, so a damaged fence never reads as clean.
+    """
+
+    text = path.read_text(encoding="utf-8-sig")
+    try:
+        return splitRecordFences(text)[0]
+    except ValueError:
+        return None
 
 
 def _require_named_records(repo_root: Path, named_root: str) -> Path:

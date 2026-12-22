@@ -127,8 +127,8 @@ def threadsFromRoute(api: Api, repo: str, number: int) -> int | None:
 def threadsUnresolved(api: Api, repo: str, number: int) -> int | None:
     """Count only a complete, internally consistent GraphQL thread connection.
 
-    Only a GraphQL request that is refused outright falls back to the REST route. An answer that is malformed, partial or
-    inconsistent stays unknown: another source must not paper over it.
+    Only a failed first GraphQL request falls back to the REST route: ``gh`` fails when the request is refused and also when
+    the answer carries errors. An answer it does return that is malformed, partial or inconsistent stays unknown.
     """
 
     parts = repo.split("/")
