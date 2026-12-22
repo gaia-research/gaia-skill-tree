@@ -1,0 +1,80 @@
+{
+  "action": "verify",
+  "artifact": {
+    "attributionFailed": false,
+    "authorityStillValid": true,
+    "changeSet": {
+      "deletedGuardFiles": [],
+      "diffHash": "d69184184001af2961272a2956de65598bbac8625a9064b7967a17b1deea312c",
+      "fileCount": 1,
+      "files": [
+        {
+          "added": 6,
+          "deletedFile": false,
+          "path": "registry/named/emilkowalski/emil-design-eng.md",
+          "removed": 2
+        }
+      ],
+      "guardSignalAdded": 0,
+      "guardSignalRemoved": 0
+    },
+    "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
+    "decidedBy": "pending-independent-judgment",
+    "dispatchId": "dispatch-4923b2d1bab3e9660625",
+    "findingConfirmed": true,
+    "globalNewDebt": [],
+    "guardsWeakened": false,
+    "newDebt": [],
+    "proof": {
+      "entries": [
+        {
+          "command": "PYTHONPATH=$PWD/src GAIA_OPERATOR_OVERRIDE=1 /home/user/gaia-skill-tree/.venv/bin/python -m gaia_cli.main steward scan --json  (before the change; output filtered to this subject's debt)",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "python scripts/inspectTrustMagnitude.py --skill emilkowalski/emil-design-eng  (on an export of base 4728266ed, before the change)",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "PYTHONPATH=$PWD/src GAIA_OPERATOR_OVERRIDE=1 /home/user/gaia-skill-tree/.venv/bin/python -m gaia_cli.main dev calibrate emilkowalski/emil-design-eng 3★ --no-build",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "git diff origin/dev/steward-oneshot-2756...HEAD",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m pytest tests/steward/test_calibration_route.py -q",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "python scripts/inspectTrustMagnitude.py --skill emilkowalski/emil-design-eng  (after the change)",
+          "contractIndex": 3,
+          "exitCode": 0
+        }
+      ],
+      "transcriptHash": "9f8b4993720220ed48d7e098858d28fbf2cfd396ab7e766a4478de420914c821"
+    },
+    "proofValid": true,
+    "reasons": [
+      "no disqualifying fact found mechanically; whether the patch resolves the finding and whether the proof is genuine require independent judgment"
+    ],
+    "schemaVersion": "steward-verification-verdict-v1",
+    "scopeValid": true,
+    "unrelatedNewDebt": [],
+    "verdict": "pending"
+  },
+  "models": [],
+  "repairs": [],
+  "result": {
+    "status": "verdict:pending"
+  },
+  "runId": "steward-20261222T153719Z-f0a04eb320c220ea",
+  "scanReceiptId": "steward-20261222T153719Z-face4859706acf08",
+  "schemaVersion": "steward-routing-receipt-v1"
+}

@@ -1,0 +1,35 @@
+{
+  "bundleId": "69d9a1f82a21b961a69e26a04d9dc7a4e6a24bf81e0f04eafbb8d04110d2e111",
+  "identity": {
+    "artifacts": {
+      "verification-receipt": {
+        "name": "steward-20261222T153719Z-f0a04eb320c220ea.json",
+        "sha256": "a0476b3d865801fadb0d5ca45436a6edd90bac536c3228617b086dbb2135c424",
+        "size": 2827
+      }
+    },
+    "binds": {
+      "candidateDiff": "69e6b122ee8d49c22d1a2c57f9936516d6dcb68f7e93943967dc2a0bd0556f0c",
+      "diffHash": "d69184184001af2961272a2956de65598bbac8625a9064b7967a17b1deea312c",
+      "proofTranscript": "52e5cec0bcc4874ac16353a006047e6a66b8b808c134682fad09679d7c0cd7fe",
+      "transcriptHash": "9f8b4993720220ed48d7e098858d28fbf2cfd396ab7e766a4478de420914c821"
+    },
+    "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
+    "dispatchId": "dispatch-4923b2d1bab3e9660625",
+    "dispatchReceiptId": "steward-20261222T140504Z-9e98e2b82a410739",
+    "kind": "verdict",
+    "parent": "e2c89f4850aac4a8bb0271483036e752b7143c997609d31e2b9d7e2a0e6ec1ae",
+    "scanReceiptId": "steward-20261222T140504Z-be22f03a1298f6d3",
+    "sourceCommit": "4728266eda63f28a06febda39b3f4d28c2c027f6",
+    "verdict": "pending",
+    "writer": {
+      "agentId": "cli",
+      "role": "mechanical",
+      "runId": "run-20261222T152102Z-69bc41b7"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-22T15:45:06Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
