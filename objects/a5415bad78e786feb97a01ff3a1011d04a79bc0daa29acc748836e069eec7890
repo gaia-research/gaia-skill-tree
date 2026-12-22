@@ -1,0 +1,145 @@
+{
+  "action": "dispatch",
+  "artifact": {
+    "allowedCommands": [
+      "python -m pytest tests/steward/issuehygiene",
+      "python scripts/check_steward_coverage.py --check",
+      "gh issue view <number> --json number,title,state,labels,body"
+    ],
+    "allowedPaths": [
+      "docs/agents/issue-hygiene/**",
+      "tests/steward/**"
+    ],
+    "authority": "B",
+    "budget": {
+      "maxMinutes": 0,
+      "maxTokens": 0,
+      "modelCalls": 0
+    },
+    "capability": "Careful reading of one batch of related GitHub issues against the registry records they claim to duplicate, superseded or curated, distinguishing a provably preserved payload from a similar title, and expressing each disposition as a reviewable proposal rather than an action.",
+    "debt": {
+      "authority": {
+        "class": "B"
+      },
+      "confidence": 1.0,
+      "currentState": {
+        "count": 0
+      },
+      "firstObservedAt": "2026-12-22T08:51:46Z",
+      "id": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac",
+      "kind": "issue_suite_review",
+      "lastObservedAt": "2026-12-22T14:05:04Z",
+      "observationCount": 3,
+      "observedState": {
+        "count": 1,
+        "items": [
+          {
+            "authority": "B",
+            "issue": 2693,
+            "key": "upstream-release:hikari9/auto-office@v3.28.12",
+            "kind": "umbrella",
+            "notProven": [
+              "registry-version-differs"
+            ],
+            "notProvenCapped": false,
+            "notProvenTotal": 1,
+            "ruleId": "",
+            "state": "actionable"
+          }
+        ],
+        "manifestDigest": "c1d0c196706f15a8a7a249aea2fb975bc209515fe3c1bc0760579014b091074f",
+        "suite": "hikari9/auto-office",
+        "truncated": false,
+        "umbrella": 2693
+      },
+      "priority": {
+        "decisionImpact": 0.6,
+        "expectedCost": 0.4,
+        "exposure": 0.6,
+        "freshnessNeed": 0.6,
+        "importance": 0.6,
+        "score": 0.324
+      },
+      "schemaVersion": "steward-debt-v1",
+      "source": "issue-hygiene",
+      "status": "open",
+      "subject": {
+        "id": "hikari9/auto-office",
+        "type": "issue-suite"
+      }
+    },
+    "dispatchId": "dispatch-3ee9ed6b9866ce537b12",
+    "evidence": {
+      "confidence": 1.0,
+      "currentState": {
+        "count": 0
+      },
+      "debtId": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac",
+      "lastObservedAt": "2026-12-22T14:05:04Z",
+      "observedState": {
+        "count": 1,
+        "items": [
+          {
+            "authority": "B",
+            "issue": 2693,
+            "key": "upstream-release:hikari9/auto-office@v3.28.12",
+            "kind": "umbrella",
+            "notProven": [
+              "registry-version-differs"
+            ],
+            "notProvenCapped": false,
+            "notProvenTotal": 1,
+            "ruleId": "",
+            "state": "actionable"
+          }
+        ],
+        "manifestDigest": "c1d0c196706f15a8a7a249aea2fb975bc209515fe3c1bc0760579014b091074f",
+        "suite": "hikari9/auto-office",
+        "truncated": false,
+        "umbrella": 2693
+      },
+      "source": "issue-hygiene",
+      "subject": {
+        "id": "hikari9/auto-office",
+        "type": "issue-suite"
+      }
+    },
+    "forbiddenPaths": [
+      ".agents/skills/**",
+      ".claude/skills/**",
+      ".gaia/steward/**",
+      ".github/**",
+      "docs/graph/**",
+      "founder/**",
+      "registry/**",
+      "skill-trees/**",
+      "src/**"
+    ],
+    "headCommit": "4728266eda63f28a06febda39b3f4d28c2c027f6",
+    "objective": "Review exactly one suite batch named by the packet, check every row against its registry evidence, and return a disposition proposal file that marks each item as proven, needing curation, or a founder question. Closing issues and accepting candidates are never part of this work.",
+    "proof": [
+      "reproduce every disposition from the census and local registry state",
+      "show a diff confined to docs/agents/issue-hygiene and tests/steward",
+      "run the focused issue-hygiene tests and report exact results",
+      "obtain independent review before integration"
+    ],
+    "routine": "issue-hygiene",
+    "rule": "issue-suite-review",
+    "schemaVersion": "steward-dispatch-packet-v1",
+    "stopConditions": [
+      "the packet names more than one suite batch",
+      "a row's registry evidence cannot be read from local repository state",
+      "a disposition would close an issue or accept a candidate",
+      "the correction requires a registry mutation outside gaia dev verbs",
+      "the payload preservation proof for a row is incomplete"
+    ]
+  },
+  "models": [],
+  "repairs": [],
+  "result": {
+    "status": "reported"
+  },
+  "runId": "steward-20261222T140504Z-e0d9f23b0767edbe",
+  "scanReceiptId": "steward-20261222T140504Z-be22f03a1298f6d3",
+  "schemaVersion": "steward-routing-receipt-v1"
+}
