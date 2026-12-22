@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 import yaml
 
+from gaia_cli.steward.issuehygiene.questions import loadIssueDecisions, loadRepointDecisions
 from gaia_cli.steward.issuehygiene.sensor import reconcileCensus
 from tests.steward.issuehygiene.test_b_reconcile import NOW, childRow, item, policyFor, skill, umbrellaRow, writeNamed
 from tests.steward.issuehygiene.test_closed_umbrella_disposition import censusOf, closeoutNotes, closedUmbrella
@@ -108,6 +109,11 @@ def test_unfinalized_or_mismapped_decision_does_not_hide_drift(tmp_path, changes
     decide(tmp_path, **changes)
     [finding] = scan(tmp_path)["closeoutDiscrepancies"]
     assert finding["reasons"] == [VERSION_DRIFT]
+
+
+def test_the_repoint_ruling_is_not_one_of_the_family_locks():
+    assert [record["id"] for record in loadRepointDecisions(ROOT)] == [DECISION.stem]
+    assert DECISION.stem not in {record["id"] for record in loadIssueDecisions(ROOT)}
 
 
 def test_malformed_decision_does_not_break_reconciliation(tmp_path):

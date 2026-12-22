@@ -96,8 +96,13 @@ def loadIssueDecisions(root: Path) -> tuple[dict, ...]:
         raise ValueError("founder lock #2283 requires the FOUNDER_LOCK_2283.md document")
     if enabled and set(bindings) != set(BINDINGS):
         raise ValueError("founder lock #2283 requires all four finalized decision records")
-    repoint = tuple(record for record in records if Path(record["_source"]).stem == REPOINT_DECISION_ID)
-    return selected + (repoint if repointDecided(repoint) else ())
+    return selected
+
+
+def loadRepointDecisions(root: Path) -> tuple[dict, ...]:
+    """The #1796 repoint ruling, read apart from the four family locks: it is neither a lock nor needs one."""
+    return tuple(record for record in load_decision_records(root)
+                 if Path(record.get("_source", "")).name == f"{REPOINT_DECISION_ID}.json")
 
 
 def repointDecided(records: Sequence[Mapping[str, Any]]) -> bool:

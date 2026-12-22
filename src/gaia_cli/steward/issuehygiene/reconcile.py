@@ -1255,6 +1255,7 @@ def reconcile(
     now: Any,
     workflowDisabled: Mapping[str, dict] | None = None,
     decisionRecords: tuple[Mapping[str, Any], ...] = (),
+    repointRecords: tuple[Mapping[str, Any], ...] = (),
     closedHistoryUnavailable: bool = False,
 ) -> dict:
     """Build the reconciliation manifest. Deterministic: same inputs give the same bytes.
@@ -1329,7 +1330,7 @@ def reconcile(
             draft = ctx.drafts[number]
             if draft.kind == "umbrella":
                 evaluateUmbrella(ctx, draft)
-        discrepancies = evaluateClosedUmbrellas(ctx, repointAuthorized=not degraded and repointDecided(decisionRecords))
+        discrepancies = evaluateClosedUmbrellas(ctx, repointAuthorized=not degraded and repointDecided(repointRecords))
         applyFounderLocks(ctx, decisionRecords)
         # A3 reads its superseder's final authority, so superseded umbrellas are finalized after all others.
         for number in sorted(ctx.drafts):
