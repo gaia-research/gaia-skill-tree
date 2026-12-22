@@ -48,7 +48,6 @@ Each section is one commit, or a commit and a small correction to it. To undo on
 - **What is uploaded:** the scan and run summaries, any proposed repair, the receipts, the list of open
   findings and the test history. Agent prompts and working files are left out.
 - **What to look at:** the four `path:` lists in `steward.yml` and `steward-full.yml`.
-- **FD-09** (the wrong label in the weekly evidence check) was already fixed on this branch.
 
 ## 4. Stop writing the release version into two site files
 
@@ -124,3 +123,30 @@ that second look.**
 - **What it does:** An automatic check was watching a script that no page loads and that another change
   removes. It now watches the live one, `docs/js/atlas-evidence.js`. The check itself is unchanged.
 - **What to look at:** two matching lines in `.github/workflows/pr-guards.yml`.
+
+## 9. Use the right label in the weekly evidence check
+
+**Commit:** `eeecca208`
+**Your decision:** FD-09
+
+- **What it does:** The weekly check opens an issue when evidence links die. It asked for a label that
+  does not exist, so the issue was never created. It now uses only `evidence`.
+- **What to look at:** one line in `.github/workflows/verify-evidence.yml`.
+
+## 10. Recognise an old umbrella issue that names its own suite
+
+**Commit:** `0b1ccc005`
+**Your decision:** none on 2026-12-14. It needs you because it changes how the Steward judges whether an
+issue is resolved.
+
+- **What it does:** Some old umbrella issues list the suite itself among the skills to add. The Steward
+  could not find it, because a suite never lists itself, and reported the issue as unproven. It now
+  accepts the suite's own record. Nothing closes because of this: closures stay switched off.
+- **What to look at:** three lines in `src/gaia_cli/steward/issuehygiene/reconcile.py` (#2453).
+
+## 11. Two corrected sentences
+
+- `DESIGN.md` listed page scripts that no longer exist as users of the rank vocabulary. It now lists the
+  four that use it. No design rule changes.
+- `founder/steward/CLOUD_DAILY_BRIEF.md` now covers a second stop message, "verification deferred": the
+  proof is safe but an input was missing, so the item waits and is checked again later.
