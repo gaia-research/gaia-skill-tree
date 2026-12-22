@@ -90,6 +90,8 @@ LIST_ITEM_RE = re.compile(
     re.MULTILINE,
 )
 # "[upstream sync] <owner>/<repo> -> <version>" (the workflow form), with the arrow optional for older titles.
+# A component as the watcher writes it: a bare slug or contributor/slug.
+COMPONENT_RE = re.compile(r"(?:[\w.-]+/)?[\w.-]+")
 SYNC_TITLE_RE = re.compile(
     r"\[upstream sync\][ \t]+([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)[ \t]+(?:(?:->|\u2192)[ \t]+)?([A-Za-z0-9][A-Za-z0-9._+-]*)",
 )
@@ -554,11 +556,12 @@ def removalFailures(record: NamedRecord | None, repoId: str | None, removes: Any
     """The component removals the suite's own record has not made. One the founder rejects stays outstanding here."""
     if removes is None:
         return []
-    if not isinstance(removes, list) or not all(isinstance(slug, str) and slug.strip() for slug in removes):
+    if not isinstance(removes, list) or not all(isinstance(slug, str) and COMPONENT_RE.fullmatch(slug.strip()) for slug in removes):
         return ["component-removes-malformed"]
-    listed = set(record.suiteComponents) if record is not None else set()
+    # Compared without regard to case: a spelling difference must not make an outstanding removal look done.
+    listed = {component.casefold() for component in record.suiteComponents} if record is not None else set()
     return [f"component-remove-outstanding:{slug}" for slug in (item.strip() for item in removes)
-            if componentId(repoId, slug) in listed]
+            if (componentId(repoId, slug) or "").casefold() in listed]
 
 
 def componentAddsOf(identity: Identity) -> list | None:

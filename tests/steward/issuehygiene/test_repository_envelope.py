@@ -231,6 +231,11 @@ def test_an_outstanding_removal_blocks_the_proof_in_the_older_versions(tmp_path,
 
 def test_an_outstanding_removal_blocks_an_envelope(tmp_path):
     record(tmp_path)
+    for spelling in ("Acme/Hammer", "HAMMER", " hammer "):
+        refused(judged(tmp_path, envelope(finding(componentRemoves=[spelling]))),
+                f"acme/tools:component-remove-outstanding:{spelling.strip()}")
+    for unreadable in ("acme:hammer", "skills/acme/hammer", "acme/", " "):
+        assert judged(tmp_path, envelope(finding(componentRemoves=[unreadable])))["ruleId"] != "A2-umbrella-synced"
     refused(judged(tmp_path, envelope(finding(componentRemoves=["hammer"]))),
             "acme/tools:component-remove-outstanding:hammer")
     assert judged(tmp_path, envelope(finding(componentRemoves=["gone"])))["ruleId"] == "A2-umbrella-synced"
