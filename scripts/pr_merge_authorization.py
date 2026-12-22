@@ -40,11 +40,13 @@ A profile that narrows the default floor states what replaces the founder
 click, and the gate checks it (all optional, all fail closed):
 
   * ``guardPaths``: two approving reviewers when the diff touches the code that
-    judges it, or adds a module that CI scripts could import by mistake;
+    judges it, adds code (NEWCODEPATHS) or adds a founder record;
   * ``frontendPaths``: a design attestation for the exact head, saying that the
-    change to a visitor-facing file carries no design decision;
-  * ``workflowPaths``: existing workflow files only, compared structurally, so
-    permissions, secrets, triggers and environments cannot move;
+    change to a visitor-facing file, or to the code that writes one, carries no
+    design decision; also whenever code and a page or SVG change together;
+  * ``workflowPaths``: existing workflow files only, compared structurally. One
+    that holds a write permission or a secret may only gain timeouts; in the rest
+    permissions, triggers, conditions and actions cannot move;
   * ``modifyOnlyPaths``: records that may be edited, never added or removed;
   * ``conditionalChecks`` and ``requireAllChecksComplete``: checks that must be
     green when the diff could affect them, and no check left unfinished.
@@ -149,7 +151,8 @@ GRANTCONTRACT = "gaia-oneshot-grant-v1"
 GRANTMARKER = "gaia-oneshot-grant"
 # A revocation is a comment line that is exactly the marker (optionally with
 # the run ID), so prose that merely mentions the marker never revokes.
-REVOKELINE = re.compile(r"^[ \t]*gaia-oneshot-revoke(?:[ \t]+(\S+))?[ \t]*$", re.MULTILINE)
+# Backticks around it are how people quote a command, not a reason to ignore it.
+REVOKELINE = re.compile(r"^[ \t`]*gaia-oneshot-revoke(?:[ \t`]+([^\s`]+))?[ \t`]*$", re.MULTILINE)
 REVIEWMARKER = re.compile(
     r"<!--\s*gaia-oneshot-review\s+v1\s+head=([0-9a-f]{40})\s+verdict=(approve|changes)\s+reviewer=([A-Za-z0-9._:/-]+)\s*-->")
 # The design attestation (ADR-0001 section 3): an independent agent states that a
@@ -159,6 +162,10 @@ DESIGNMARKER = re.compile(
     r"<!--\s*gaia-oneshot-design\s+v1\s+head=([0-9a-f]{40})\s+verdict=(none|design)"
     r"(?:\s+basis=([A-Za-z0-9,._-]+))?\s+reviewer=([A-Za-z0-9._:/-]+)\s*-->")
 DESIGNBASES = ("equivalent", "factual", "accessibility", "generated")
+# Anything that names a marker and this head but does not parse is an objection or
+# an approval nobody can read (markersFor). It ends at the comment's end mark.
+LOOSEMARKER = r"gaia-oneshot-{kind}\b((?:(?!-->|gaia-oneshot-).){{0,600}})"
+HEXTOKEN = re.compile(r"(?<![0-9a-z])[0-9a-f]{7,40}(?![0-9a-z])")
 TRAILER = re.compile(r"^Gaia-OneShot-(Profile|Grant|Run|Executor):[ \t]*(\S+)[ \t]*$", re.MULTILINE)
 GRANTBLOCK = re.compile(r"```" + GRANTMARKER + r"\s*\n(.*?)\n```", re.DOTALL)
 WRITEPERMISSIONS = ("admin", "maintain", "write")
@@ -185,27 +192,42 @@ ABSOLUTEFLOOR = (
     "tests/test_pr_merge_authorization.py", "tests/test_oneshot_merge_gate.py",
     "tests/test_steward_oneshot_gate.py", "tests/test_auto_merge_workflow.py",
     "tests/test_oneshot_ledger.py", "tests/test_steward_oneshot_land.py",
-    # Steward authority: policy, decisions, producers and the code that pins
-    # their ceilings or reads the founder's ratification records.
+    # What proves the bundled schema mirror (an exception below) equals its original.
+    "tests/test_validate.py", "scripts/sync_bundled_schemas.py",
+    # Steward authority: policy, decisions, producers, the code that pins their
+    # ceilings or reads the founder's ratification records, and the executors that
+    # merge or close under that authority.
     "founder/steward/POLICY.yaml", "founder/steward/decisions/**", "founder/steward/pr-producers.json",
-    "src/gaia_cli/steward/policy.py", "src/gaia_cli/steward/calibrationroute.py",
+    "src/gaia_cli/steward/policy.py", "src/gaia_cli/steward/campaigns.py",
+    "src/gaia_cli/steward/calibrationroute.py",
     "src/gaia_cli/steward/issuehygiene/hygienepolicy.py", "src/gaia_cli/steward/issuehygiene/authority.py",
+    "src/gaia_cli/steward/issuehygiene/executor.py", "src/gaia_cli/steward/issuehygiene/closure.py",
+    "src/gaia_cli/steward/issuehygiene/questions.py",
     "src/gaia_cli/steward/prmaintenance/policy.py", "src/gaia_cli/steward/prmaintenance/producers.py",
-    "src/gaia_cli/steward/prmaintenance/gate.py",
+    "src/gaia_cli/steward/prmaintenance/gate.py", "src/gaia_cli/steward/prmaintenance/executor.py",
+    "src/gaia_cli/steward/prmaintenance/coordination.py", "src/gaia_cli/steward/prmaintenance/cli.py",
     # Governance and founder rulings. Agent instruction files at any depth.
     "founder/*.md", "docs/adr/**", "**/CLAUDE.md", "**/AGENTS.md", "**/GEMINI.md",
+    "**/CLAUDE.local.md", "**/AGENTS.override.md",
     "META.md", "GOVERNANCE.md", "CONTEXT.md", "SECURITY.md", "CONTRIBUTING.md",
     "LICENSE", "PATENTS.md", "PRIVACY.md", "PRODUCT.md",
     # Schema and rubric: canonical and mirrored schemas, bundled trust roots and
     # principles, the Trust Magnitude engine and everything that turns evidence
-    # into a grade, a level, an Origin or an operator's permission.
+    # into a grade, a level, an Origin or an operator's permission. What these
+    # modules import is on this floor or in the profile's guardPaths; a test walks
+    # the imports.
     "registry/schema/**", "docs/schema/**", "src/gaia_cli/data/**",
     "src/gaia_cli/trustMagnitude.py", "src/gaia_cli/grading.py", "src/gaia_cli/fusionScore.py",
     "src/gaia_cli/leveling.py", "src/gaia_cli/promotion.py", "src/gaia_cli/evidence.py",
     "src/gaia_cli/evidenceLifecycle.py", "src/gaia_cli/taxonomy.py", "src/gaia_cli/origin.py",
     "src/gaia_cli/frozen.py", "src/gaia_cli/authz.py", "src/gaia_cli/curation/authorization.py",
+    "src/gaia_cli/benchmarkCatalog.py", "src/gaia_cli/structuralGraph.py", "src/gaia_cli/suiteMembership.py",
+    "src/gaia_cli/registryMaps.py", "src/gaia_cli/redaction.py", "scripts/generateNamedIndex.py",
     # Supply chain, release and deployment. Publishing workflows are in
-    # TIMEOUTONLYWORKFLOWS below.
+    # TIMEOUTONLYWORKFLOWS below. Compiled files Python would import are refused
+    # anywhere: nobody can review them.
+    "src/gaia_cli/versioning.py", "**/*.so", "**/*.pyd", "**/*.pyc", "**/*.pyo", "**/*.pth",
+    "**/sitecustomize.py", "**/usercustomize.py",
     "**/pyproject.toml", "**/uv.lock", "**/package.json", "**/package-lock.json", "**/npm-shrinkwrap.json",
     "**/yarn.lock", "**/pnpm-lock.yaml", "**/.npmrc", "**/*requirements*.txt", "**/setup.py",
     "**/wrangler.toml", "worker/**", "workers/**", ".githooks/**", "**/.mcp.json",
@@ -217,29 +239,48 @@ ABSOLUTEFLOOR = (
     "**/*.woff", "**/*.woff2", "**/*.ttf", "**/*.otf", "**/*.png", "**/*.jpg", "**/*.jpeg",
     "**/*.gif", "**/*.webp", "**/*.avif", "**/*.ico",
 )
+# Python prefers `X/` (a package) and `X.<abi>.so` over `X.py`, so a floored module
+# is only floored together with every name that would be imported in its place.
+SHADOWFORMS = tuple(form for pattern in ABSOLUTEFLOOR if pattern.endswith(".py") and "*" not in pattern
+                    for form in (pattern[:-3] + "/**", pattern[:-3] + ".*"))
+# Agent configuration lives in these folders; only the two skills roots are work.
+AGENTFOLDERS = (".claude", ".agents", ".codex")
+AGENTSKILLROOTS = (".claude/skills/", ".agents/skills/")
+
 # The only holes in the patterns above, matched case-sensitively: the founder's
 # session memory is a running log, the graph SVG is regenerated and diffed, the
 # badge builder is hand-written frontend source (design attestation), the two
 # nested developer references describe the CLI rather than govern agents, and the
 # bundled schema mirror (a Class A repair) is a copy of registry/schema, which
-# stays on this floor; tests/test_validate.py fails when a copy differs from it.
+# stays on this floor; tests/test_validate.py, also on it, fails when a copy differs.
 ABSOLUTEFLOOREXCEPTIONS = (
     "founder/MEMORY.md", "docs/graph/gaia.svg", "docs/badges/index.html",
     "src/gaia_cli/CLAUDE.md", "src/gaia_cli/GEMINI.md", "src/gaia_cli/data/registry/schema/**/*.json",
 )
-# Where a NEW module can be imported in place of a library by the scripts and
-# tests that CI runs from these folders. A profile with guardPaths treats an
-# added or renamed-to file here as guard code; test modules cannot shadow one.
-SHADOWINGPATHS = (
-    "scripts/*.py", "scripts/*.so", "scripts/*.pyc", "scripts/*/__init__.py", "scripts/lib/**",
-    "tests/*.py", "tests/*.so", "tests/*.pyc", "tests/*/__init__.py",
-)
-SHADOWINGEXEMPT = ("tests/test_*.py",)
+# A file that is NEW here is guard code under any profile with guardPaths: no list
+# can name a module before it exists, and one beside the scripts or tests CI runs
+# can be imported in place of a library. Test modules cannot, and stay ordinary.
+NEWCODEPATHS = ("src/gaia_cli/**", "scripts/**", "tests/*.py", "tests/*/__init__.*")
+NEWCODEEXEMPT = ("tests/test_*.py",)
 
-# Workflows that merge, gate, publish, deploy, attest, approve or drive Steward
-# with a write token. Under any profile they may only gain timeout-minutes lines
-# (workflowProblem); the same applies to every workflow that defines a check the
-# policy or the ruleset requires, or that runs on a privileged trigger.
+# Founder records below founder/ (founder/*.md is on the absolute floor). An
+# existing one never changes on this route; a new one is guard code. By name, plus
+# the records that code or a governance document cites as its authority.
+FOUNDERRECORDNAME = re.compile(r"ruling|ratification|founder[-_ ]?(?:decision|choice)")
+CITEDFOUNDERRECORDS = (
+    "founder/handovers/2026-11-november-closeout/CAMPAIGN.md",
+    "founder/handovers/archive/yggdrasil-iv/YGGDRASIL_IV_HANDOVER_2026-10-27.md",
+    "founder/handovers/done/G7_TRUST_TAXONOMY_RFC.md",
+    "founder/reports/upstream-backlog-2026-11/CAMPAIGN.md",
+    "founder/reports/upstream-backlog-2026-11/PLAN.md",
+    "founder/reports/yggdrasil-iv-october-2026/CAMPAIGN.md",
+)
+
+# Workflows that merge, gate, publish, deploy, attest, approve or drive Steward.
+# Under any profile they may only gain timeout-minutes lines (workflowProblem). The
+# same applies to every workflow that holds a write permission or a secret of its
+# own, runs on a privileged trigger, or defines a check the policy or the ruleset
+# requires; this list only adds to that rule.
 TIMEOUTONLYWORKFLOWS = (
     "auto-merge-small-prs.yml", "auto-triage.yml", "pr-first-time-contributor.yml",
     "branch-scope.yml", "validate.yml", "meta-guard.yml",
@@ -386,17 +427,29 @@ def oddPath(path: str) -> bool:
             or any(unicodedata.category(ch) in ("Cc", "Cf", "Co", "Cn", "Cs", "Zl", "Zp") for ch in path))
 
 
+def agentConfiguration(path: str) -> bool:
+    """True for anything in an agent folder other than a file of the two skills roots."""
+    root = next((r for r in AGENTSKILLROOTS if path.startswith(r)), "")
+    return any(segment in AGENTFOLDERS for segment in path[len(root):].casefold().split("/"))
+
+
+def founderRecord(path: str) -> bool:
+    """True for a founder ruling, ratification, decision or choice, or a cited record."""
+    return strictMatches(path, CITEDFOUNDERRECORDS) or any(
+        form.startswith("founder/") and FOUNDERRECORDNAME.search(form.rsplit("/", 1)[-1]) for form in pathForms(path))
+
+
 def absoluteFloorMatches(path: str) -> bool:
     """True when ``path`` may never land on the one-shot route, whatever the policy says."""
-    if oddPath(path):
+    if oddPath(path) or agentConfiguration(path) or strictMatches(path, SHADOWFORMS):
         return True
     return not pathMatches(path, ABSOLUTEFLOOREXCEPTIONS) and strictMatches(path, ABSOLUTEFLOOR)
 
 
-def mayShadowImport(snapshot: Mapping[str, Any], path: str, status: Any) -> bool:
-    """True for a file that appears at ``path`` where it could shadow an import."""
+def isNewCode(snapshot: Mapping[str, Any], path: str, status: Any) -> bool:
+    """True for a file that appears at ``path`` where new code needs a second reviewer."""
     return (path in (snapshot.get("files") or []) and status not in ("modified", "removed")
-            and strictMatches(path, SHADOWINGPATHS) and not pathMatches(path, SHADOWINGEXEMPT))
+            and strictMatches(path, NEWCODEPATHS) and not pathMatches(path, NEWCODEEXEMPT))
 
 
 def profileFloorMatches(path: str, oneShot: Mapping[str, Any], profile: Mapping[str, Any]) -> bool:
@@ -708,7 +761,7 @@ def parseTrailers(body: Any) -> dict[str, str] | None:
     if not isinstance(body, str):
         return None
     found: dict[str, str] = {}
-    for key, value in TRAILER.findall(body):
+    for key, value in TRAILER.findall(plainLines(body)):
         key = key.lower()
         found[key] = value if key not in found else "\x00ambiguous"
     return found or None
@@ -722,6 +775,11 @@ def parseIso(value: Any) -> datetime.datetime | None:
     except ValueError:
         return None
     return parsed if parsed.tzinfo else None
+
+
+def plainLines(text: str) -> str:
+    """GitHub's web form stores CRLF, and ``$`` does not match before a CR."""
+    return text.replace("\r\n", "\n").replace("\r", "\n")
 
 
 def permissionOf(snapshot: Mapping[str, Any], login: Any) -> str | None:
@@ -814,6 +872,12 @@ def evaluateOneShot(snapshot: Mapping[str, Any], policy: Mapping[str, Any], pr: 
         if frontend:
             needsDesign.append(path)
 
+    # A page the build regenerates is only as innocent as the code that built it:
+    # the required check compares it with that same code's output.
+    if profile["frontendPaths"] and any(f.lower().startswith(("scripts/", "src/")) for f in touched):
+        needsDesign += [f for f in touched if f not in needsDesign and f.lower().startswith("docs/")
+                        and f.lower().endswith(PAGESUFFIXES + (".svg",))]
+
     # --- records that may be edited, never added, removed or renamed ----------
     statuses = snapshot.get("fileStatuses")
     statuses = statuses if isinstance(statuses, Mapping) else {}
@@ -821,6 +885,11 @@ def evaluateOneShot(snapshot: Mapping[str, Any], policy: Mapping[str, Any], pr: 
     if notModified:
         reasons.append(f"profile {name} may only modify existing files here, not add, remove or rename them "
                        f"({len(notModified)} paths, e.g. {notModified[0]})")
+
+    changedRecords = [f for f in touched if founderRecord(f) and statuses.get(f) != "added" and not absoluteFloorMatches(f)]
+    if changedRecords:
+        reasons.append(f"an existing founder record may not be changed, renamed or removed (founder gate; "
+                       f"{len(changedRecords)} paths, e.g. {changedRecords[0]})")
 
     # --- workflow files -------------------------------------------------------
     for path in touched:
@@ -847,7 +916,8 @@ def evaluateOneShot(snapshot: Mapping[str, Any], policy: Mapping[str, Any], pr: 
 
     # --- independent review of the exact head --------------------------------
     guarded = [f for f in touched if strictMatches(f, profile["guardPaths"])
-               or (profile["guardPaths"] and mayShadowImport(snapshot, f, statuses.get(f)))]
+               or (profile["guardPaths"] and (
+                   isNewCode(snapshot, f, statuses.get(f)) or founderRecord(f)))]
     if profile["guardPaths"]:
         reviewReasons, reviewers = verifyReviewers(snapshot, headSha, executor, pr.get("author"), 2 if guarded else 1)
         if reviewReasons and guarded:
@@ -1024,7 +1094,6 @@ SINGLEQUOTED = re.compile(r"'((?:[^']|'')*)'(?: +#.*)?")
 DOUBLEQUOTED = re.compile(r'"([^"\\]*)"(?: +#.*)?')
 FLOWLIST = re.compile(r"\[([^\[\]{}]*)\](?: +#.*)?")
 FLOWITEM = re.compile(r"""'[^'"]*'|"[^'"\\]*"|(?!- )[A-Za-z0-9_./$-][^'"#&!|>%@`:]*""")
-SHAREF = re.compile(r"[0-9a-f]{40}")
 HOSTEDRUNNER = re.compile(r"(?:ubuntu|windows|macos)-[A-Za-z0-9.-]+")
 # Keys whose whole value is privilege, wherever they appear.
 PRIVILEGEKEYS = ("permissions", "environment", "secrets", "id-token", "persist-credentials", "container", "services")
@@ -1032,6 +1101,10 @@ PRIVILEGEKEYS = ("permissions", "environment", "secrets", "id-token", "persist-c
 PRIVILEGETEXT = re.compile(
     r"\bsecrets\b|github_token|gh_token|github\s*\.\s*(?:token|\*)|github\s*\[|tojson\s*\(|"
     r"id-token|persist-credentials|actions_id_token|actions_runtime", re.IGNORECASE)
+
+
+REPOSITORYTOKEN = re.compile(r"\bsecrets\s*\.\s*GITHUB_TOKEN\b", re.IGNORECASE)
+ANYSECRET = re.compile(r"\bsecrets\b", re.IGNORECASE)
 
 
 class WorkflowUnreadable(ValueError):
@@ -1190,12 +1263,12 @@ def triggersOf(document: Mapping[str, Any]) -> list[str]:
 
 def privilegeFacts(document: Mapping[str, Any]) -> list[Any]:
     """Everything about a workflow that must not move: the whole ``on:`` block,
-    and, in order, each permission, environment, secret, token, container and
-    non-hosted runner line with the keys that lead to it."""
+    and, in order, each permission, environment, secret, token, container,
+    condition, action and non-hosted runner line with the keys that lead to it."""
     facts: list[Any] = [("on", json.dumps(document.get("on")))]
     for trail, key, value in leavesOf(document):
         keys = [k.casefold() for k in trail + (key,)]
-        if any(k in PRIVILEGEKEYS for k in keys):
+        if any(k in PRIVILEGEKEYS for k in keys) or keys[-1] in ("if", "uses"):
             facts.append((trail, key, collapse(value)))
             continue
         if "runs-on" in keys and not HOSTEDRUNNER.fullmatch(value):
@@ -1206,16 +1279,21 @@ def privilegeFacts(document: Mapping[str, Any]) -> list[Any]:
     return facts
 
 
-def usesOf(document: Mapping[str, Any]) -> list[tuple[tuple[str, ...], str]]:
-    return [(trail, collapse(value)) for trail, key, value in leavesOf(document) if key.casefold() == "uses"]
+def holdsPrivilege(document: Mapping[str, Any]) -> bool:
+    """True when a run of this workflow holds a write token or a secret of its own.
 
-
-def usesMayMove(base: str, head: str) -> bool:
-    """Unchanged, or the same action moving from a tag or branch to a pinned commit."""
-    baseAction, _, baseRef = base.partition("@")
-    headAction, _, headRef = head.partition("@")
-    return base == head or (baseAction == headAction and bool(baseRef) and not SHAREF.fullmatch(baseRef)
-                            and bool(SHAREF.fullmatch(headRef)))
+    Any ``write`` (or ``write-all``) below any ``permissions``, any ``id-token``,
+    any mention of ``secrets`` other than ``secrets.GITHUB_TOKEN``, and a job that
+    declares no permissions at any level, which takes the repository's default."""
+    for trail, key, value in leavesOf(document):
+        keys = [k.casefold() for k in trail + (key,)]
+        if "secrets" in keys or "id-token" in keys or ("permissions" in keys and "write" in value.casefold()):
+            return True
+        if ANYSECRET.search(REPOSITORYTOKEN.sub("", value)):
+            return True
+    jobs = document.get("jobs")
+    return "permissions" not in document and not (
+        isinstance(jobs, dict) and all(isinstance(job, dict) and "permissions" in job for job in jobs.values()))
 
 
 def withoutNewTimeouts(head: dict[str, Any], base: Mapping[str, Any]) -> dict[str, Any]:
@@ -1278,9 +1356,9 @@ def definesRequiredCheck(document: Mapping[str, Any], required: set[str]) -> boo
 def workflowProblem(snapshot: Mapping[str, Any], path: str, status: Any, required: set[str]) -> str | None:
     """None when an existing workflow file changed without moving any privilege.
 
-    Workflows on the pinned list, on a privileged trigger, or that define a check
-    the gate relies on may only gain ``timeout-minutes``. Every other one keeps
-    its ``privilegeFacts`` and its actions, which may only be pinned."""
+    Workflows on the pinned list, on a privileged trigger, holding a privilege, or
+    defining a check the gate relies on may only gain ``timeout-minutes``. The
+    read-only rest keeps its ``privilegeFacts``."""
     if status != "modified":
         return f"{path}: a workflow file may only be modified, not added, removed or renamed (founder gate)"
     contents = snapshot.get("fileContents")
@@ -1295,17 +1373,14 @@ def workflowProblem(snapshot: Mapping[str, Any], path: str, status: Any, require
     except WorkflowUnreadable as exc:
         return f"{path}: the workflow uses YAML this gate does not read ({exc}); founder gate"
     if (path.rsplit("/", 1)[-1].lower() in TIMEOUTONLYWORKFLOWS
+            or holdsPrivilege(old) or holdsPrivilege(new)
             or definesRequiredCheck(old, required) or definesRequiredCheck(new, required)
             or set(triggersOf(old) + triggersOf(new)) & set(PRIVILEGEDTRIGGERS)):
         if not onlyTimeoutsInserted(base, head) or withoutNewTimeouts(new, old) != old:
             return f"{path}: a gate-defining or privileged workflow may only gain timeout-minutes lines (founder gate)"
         return None
     if privilegeFacts(old) != privilegeFacts(new):
-        return f"{path}: changes a permission, secret, token, trigger, environment or runner line (founder gate)"
-    oldUses, newUses = usesOf(old), usesOf(new)
-    if len(oldUses) != len(newUses) or not all(
-            a[0] == b[0] and usesMayMove(a[1], b[1]) for a, b in zip(oldUses, newUses)):
-        return f"{path}: changes which actions run, other than pinning one to a commit (founder gate)"
+        return f"{path}: changes a permission, secret, token, trigger, environment, condition, action or runner line (founder gate)"
     return None
 
 
@@ -1313,6 +1388,11 @@ def verifyGrant(snapshot: Mapping[str, Any], issue: Mapping[str, Any], oneShot: 
                 name: str, profile: Mapping[str, Any], runId: str, pr: Mapping[str, Any],
                 nowTime: datetime.datetime | None) -> tuple[dict[str, Any] | None, list[str]]:
     reasons: list[str] = []
+    # Closing the tracking issue ends the run. (GitHub always reports a state; an
+    # unknown one refuses too, except for the profiles that predate ADR-0001.)
+    state = issue.get("state")
+    if state != "open" and (state is not None or profile["hasControls"]):
+        reasons.append("the grant issue is not open; closing it ends the run's grant")
     labels = issue.get("labels")
     labels = labels if isinstance(labels, list) else []
     if oneShot["revokeLabel"] in labels:
@@ -1326,7 +1406,7 @@ def verifyGrant(snapshot: Mapping[str, Any], issue: Mapping[str, Any], oneShot: 
     for comment in comments:
         if not isinstance(comment, Mapping) or not isinstance(comment.get("body"), str):
             continue
-        body = comment["body"]
+        body = plainLines(comment["body"])
         if permissionOf(snapshot, comment.get("author")) == "admin" and any(
                 target in ("", runId) for target in REVOKELINE.findall(body)):
             reasons.append("grant is revoked (admin revoke marker on the grant issue)")
@@ -1428,11 +1508,20 @@ def markersFor(snapshot: Mapping[str, Any], headSha: str, pattern: re.Pattern[st
     comments = snapshot.get("prComments")
     if not isinstance(comments, list):
         return [], ["pull request comments could not be read"]
+    loose = re.compile(LOOSEMARKER.format(kind=kind), re.DOTALL)
     markers: list[tuple[str, tuple[str, ...]]] = []
     for comment in comments:
         if not isinstance(comment, Mapping) or not isinstance(comment.get("body"), str):
             continue
-        for head, *fields in pattern.findall(comment["body"]):
+        body = plainLines(comment["body"])
+        # What is left once the well-formed markers are gone, read without caring
+        # about case, spelling or a shortened SHA.
+        rest = pattern.sub(" ", body).lower()
+        if (permissionOf(snapshot, comment.get("author")) in WRITEPERMISSIONS
+                and any(headSha.startswith(token) for text in loose.findall(rest) for token in HEXTOKEN.findall(text))):
+            return [], [f"unreadable {kind} marker for this head in comment {comment.get('id')} by "
+                        f"{comment.get('author')}; delete that comment and post a well-formed marker (a later one does not clear it)"]
+        for head, *fields in pattern.findall(body):
             if head != headSha:
                 continue
             permission = permissionOf(snapshot, comment.get("author"))
@@ -1513,6 +1602,11 @@ def verifyDesign(snapshot: Mapping[str, Any], headSha: str, executor: str, prAut
 
 def verifyChecks(snapshot: Mapping[str, Any], required: list[str], headSha: str,
                  final: bool, allComplete: bool = False) -> list[str]:
+    """Failures from any app block; a required check counts only from GitHub Actions.
+
+    Checks are matched by name and app, as the branch ruleset matches them: which
+    workflow file reported a name is not visible here, so a job of the same name in
+    another workflow on the head would count. No profile can add a workflow file."""
     runs = snapshot.get("checkRuns")
     if not isinstance(runs, list):
         return ["check runs could not be read"] if final else []

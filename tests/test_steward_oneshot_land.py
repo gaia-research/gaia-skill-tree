@@ -246,11 +246,16 @@ def testDesignMarkerIsWhatTheGateReads(capsys):
 
 # --- landing ----------------------------------------------------------------------------------------
 
+@pytest.fixture(autouse=True)
+def operator(monkeypatch):
+    monkeypatch.setenv("GAIA_OPERATOR_OVERRIDE", "1")
+
+
 class LandGh:
     """GitHub as the landing command sees it, with one switch per failure."""
 
     def __init__(self, merge="ok", checks="success", reviewer="reviewer-1", commentFails=False, landsAnyway=False,
-                 parents=(BASE, HEAD), mainStatus="ahead", files=("src/gaia_cli/graph.py",), readFails=False,
+                 parents=(BASE, HEAD), mainStatus="ahead", files=("scripts/exportGexf.py",), readFails=False,
                  mergedBase="main"):
         self.merge, self.checks, self.reviewer, self.commentFails = merge, checks, reviewer, commentFails
         self.landsAnyway, self.parents, self.mainStatus, self.files = landsAnyway, parents, mainStatus, files
@@ -328,6 +333,16 @@ def land(capsys, root, *extra):
     code = cli("land", "9", "--root", str(root), *extra)
     captured = capsys.readouterr()
     return code, json.loads(captured.out)
+
+
+def testLandApplyNeedsAnAuthorizedOperator(tmp_path, capsys, fakeGh, monkeypatch):
+    monkeypatch.delenv("GAIA_OPERATOR_OVERRIDE")
+    fake = fakeGh(LandGh())
+    with pytest.raises(SystemExit) as stopped:  # no readable named index here, so nobody is a Verifier
+        cli("land", "9", "--root", str(tmp_path), "--apply")
+    assert stopped.value.code == 1 and fake.merges == [] and fake.reads == []
+    assert "dev oneshot land --apply" in capsys.readouterr().err
+    assert land(capsys, tmp_path)[0] == 0  # the preview is read-only and open to all
 
 
 def testLandPreviewNeverWrites(tmp_path, capsys, fakeGh):

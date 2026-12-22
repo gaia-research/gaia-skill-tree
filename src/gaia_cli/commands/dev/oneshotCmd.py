@@ -488,6 +488,11 @@ def mergeCheckCommand(args) -> int:
 def landCommand(args) -> int:
     """Exit 0: authorized (preview) or landed and verified. 1: refused, nothing
     merged. 3: the merge happened or may have, and something needs a person."""
+    if args.apply:
+        # Like every other mutating dev verb. It adds a check, never an authority.
+        from gaia_cli.authz import require_operator
+
+        require_operator("dev oneshot land --apply", args.root)
     decision = json.loads(evaluatePullRequest(args.pr, True).toJson())
     oneShot = decision["authorized"] and decision.get("route") == "one-shot"
     out = {"decision": decision, "applied": False}
