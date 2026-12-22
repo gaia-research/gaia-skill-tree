@@ -1127,12 +1127,39 @@ def _not_evaluated_key(receipt: Any) -> frozenset[tuple[str, bool]]:
     )
 
 
+def _coverageGaps(scan: ScanResult, tree: Path) -> tuple[frozenset[tuple[str, str, str]], frozenset[str]]:
+    """What a scratch scan could not see: (unknown sensors with why, partial-coverage entries).
+
+    The scratch tree's own path and every number are blanked, so the same gap reads the same
+    in both trees even when its message carries an age that grows between the two scans.
+    """
+
+    def stable(text: str) -> str:
+        return re.sub(r"\d+", "N", text.replace(str(tree), "<tree>"))
+
+    why = {
+        observation.subject.id: observation.observed_state
+        for observation in scan.observations
+        if observation.kind == "sensor_coverage_unknown" and observation.status == "drift"
+    }
+    unknown = frozenset(
+        (sensor, str(why.get(sensor, {}).get("errorType", "")), stable(str(why.get(sensor, {}).get("error", ""))))
+        for sensor in scan.receipt.coverage_unknown
+    )
+    partial = frozenset(
+        json.dumps(item, sort_keys=True, default=str).replace(str(tree), "<tree>")
+        for item in scan.receipt.partial_coverage
+    )
+    return unknown, partial
+
+
 def compute_patch_attribution(
     repo_root: Path,
     diff_text: str,
     target_debt_id: str,
     controller: StewardController,
     base_commit: str | None = None,
+    deferReasons: list[str] | None = None,
 ) -> Sequence[str] | None:
     """Compute which debts were introduced specifically by a candidate patch.
 
@@ -1146,6 +1173,11 @@ def compute_patch_attribution(
     scratch directory exists: a diff naming an absolute, ``..``, ``.git`` or
     otherwise unsafe path is refused without touching the filesystem, and the
     apply never uses ``--unsafe-paths``.
+
+    None has one cause that is not the patch's doing: the unpatched tree has the
+    same sensor coverage gap as the patched one, and no debt the patch introduced
+    was seen. Only then is a reason appended to ``deferReasons``, so the caller can
+    defer the verification instead of judging the patch.
     """
     if not _diff_paths_safe(diff_text):
         return None
@@ -1221,25 +1253,42 @@ def compute_patch_attribution(
         # Scan patched directory with controller
         patched_scan = controller.scan(patched_dir)
 
-        # Fail closed on unknown or partial coverage, or when the two scans were
-        # blind in different places. A sensor that is not evaluated in BOTH scans
-        # (identically, e.g. an optional input that is absent) is a symmetric blind
-        # spot: it can neither add nor hide a difference between base and patch.
-        if any(
-            receipt.coverage_unknown or receipt.partial_coverage
-            for receipt in (base_scan.receipt, patched_scan.receipt)
-        ):
+        baseGaps = _coverageGaps(base_scan, base_dir)
+        patchedGaps = _coverageGaps(patched_scan, patched_dir)
+        base_debts = {debt.id for debt in base_scan.open_debts}
+        if patchedGaps[0] - baseGaps[0]:
+            # An input can expire between the two scans. Scan the unpatched tree again:
+            # only a gap it shows too is the input's; otherwise the patch stays the suspect.
+            base_scan = controller.scan(base_dir)
+            baseGaps = _coverageGaps(base_scan, base_dir)
+            base_debts |= {debt.id for debt in base_scan.open_debts}
+
+        # Fail closed when the two scans were blind in different places. A sensor
+        # that is not evaluated in BOTH scans (identically, e.g. an optional input
+        # that is absent) is a symmetric blind spot: it can neither add nor hide a
+        # difference between base and patch.
+        if baseGaps != patchedGaps:
             return None
         if _not_evaluated_key(base_scan.receipt) != _not_evaluated_key(patched_scan.receipt):
             return None
 
-        base_debts = {debt.id for debt in base_scan.open_debts}
         patched_debts = {debt.id for debt in patched_scan.open_debts}
 
         # Extract introduced debts
         introduced_debts = tuple(
             sorted(set(patched_debts) - set(base_debts) - {target_debt_id})
         )
+        unknown, partial = patchedGaps
+        if (unknown or partial) and not introduced_debts:
+            # Unknown is not healthy: nothing was seen to be wrong with the patch, but
+            # a blind or partial sensor cannot say so either.
+            if deferReasons is not None:
+                named = sorted({item[0] for item in unknown} | {str(json.loads(i).get("sensor")) for i in partial})
+                deferReasons.append(
+                    "attribution deferred: sensor input coverage is incomplete with and without the patch "
+                    f"({', '.join(named)}); restore the sensor input and verify again"
+                )
+            return None
         return introduced_debts
     except Exception:  # steward: best-effort: any scan or patch failure yields None (unknown), never an empty tuple
         return None
@@ -1518,13 +1567,26 @@ def render_verification(
                 reasons=unattributed.reasons
                 + ("patch attribution not run: the change set is out of scope",),
             )
+        inputGaps: list[str] = []
         patch_introduced_debt = compute_patch_attribution(
             repo_root=root,
             diff_text=diff_text,
             target_debt_id=str(packet.debt.get("id")),
             controller=active_controller,
             base_commit=resolved_base_commit,
+            deferReasons=inputGaps,
         )
+        # Deferred like an unknown root scan: raising rolls back, so no receipt, lane
+        # move or attempt is recorded. A disqualifying fact that needs no attribution
+        # is still judged now.
+        if (
+            inputGaps
+            and unattributed.proof_valid
+            and unattributed.finding_confirmed
+            and unattributed.authority_still_valid
+            and not unattributed.guards_weakened
+        ):
+            raise RoutingError(inputGaps[0])
         attribution_failed = patch_introduced_debt is None
         verdict = evaluate(
             **common, patch_introduced_debt=patch_introduced_debt, attribution_failed=attribution_failed

@@ -19,6 +19,7 @@ import gaia_cli.steward.fullrun as fullrun
 from gaia_cli.steward.fullrun import RecordRefused
 from gaia_cli.steward.ledger import GitRefLedgerStore
 from gaia_cli.steward.lane import load_lane
+from gaia_cli.steward.models import SensorScan
 from gaia_cli.steward.policy import StewardPolicy
 from gaia_cli.steward.sensors import AgentSkillMirrorSensor, TrustCalibrationDriftSensor
 from gaia_cli.steward.primitives import SensorUnavailable
@@ -1631,3 +1632,46 @@ def test_campaign_scoped_cap_10_and_hydrogen_roster_2026_11_23_end_to_end(
     ).start("full")
     assert "agent.build" not in actionTypes(second)
     assert "maxInFlight ceiling of 10" in second.summary["class_b"]["reason"]
+
+
+class PartialProbe(StubSensor):
+    """Reports nothing; while ``partial`` is set it also could not evaluate one input subject."""
+
+    def __init__(self) -> None:
+        super().__init__("coverage-probe", "stale_generated_artifact")
+        self.partial = False
+
+    def scan(self, repo_root: Path, observed_at: str):
+        skipped = ({"subjectType": "advisory-input", "subjectId": "advisories", "reason": "wrong environment"},)
+        return SensorScan(observations=(), skipped=skipped if self.partial else ())
+
+
+@pytest.mark.parametrize("evidence", ["off", "git"])
+def test_scenario_d4_input_coverage_gap_defers_verification_without_costing_an_attempt(
+    tmp_path: Path, evidence: str
+) -> None:
+    repo, _bare, sensor, store, _runner = hygieneRunner(tmp_path)
+    if evidence == "git":
+        store = GitRefLedgerStore(repo)  # custody needs the shared git-ref ledger
+    probe = PartialProbe()
+    runner = makeRunner(repo, store, [sensor, probe], evidence=evidence)
+    view = runner.start("full")
+    debtId = view.actions[0]["params"]["debtId"]
+    diff, proof = writeBuildArtifacts(repo, "d4")
+    runner.record(view.runId, view.actions[0]["stepId"], {**BUILD, "diffPath": str(diff), "proofPath": str(proof)})
+    attempt = ledgerOf(store)["work"][debtId]["attempt"]
+    probe.partial = True
+
+    deferred = runner.resume(view.runId)
+
+    doc = ledgerOf(store)
+    assert deferred.actions == [] and "attribution deferred" in deferred.nextAction
+    assert doc["work"][debtId]["state"] == "building"
+    assert doc["work"][debtId]["attempt"] == attempt
+    assert load_lane(doc["lane"], StewardPolicy.load(repo).lane).by_id(debtId).state == "dispatched"
+
+    probe.partial = False
+    retried = makeRunner(repo, store, [sensor, probe], evidence=evidence).start("verify")
+
+    assert actionTypes(retried) == ["agent.verify"]
+    assert ledgerOf(store)["work"][debtId]["attempt"] == attempt
