@@ -1,25 +1,53 @@
 {
-  "note": "Measured inputs of the Meta report figures that do not come from the registry itself. See OPERATIONS.md for how each was measured.",
+  "note": "Inputs of the Meta report figures that are not in the registry: measured numbers (OPERATIONS.md says how) and one plain line per skill.",
   "registryBefore": "0f9042949",
   "registryAfter": "fec5f8043",
-  "scanBefore": "abc282582",
-  "scanAfter": "fec5f8043",
-  "areas": [
-    ["Hidden errors", 42, 2, ""],
-    ["Unsafe ways to put text on a page", 53, 12, ""],
-    ["Trust score checks", 24, 4, "a"],
-    ["Copied code", 9, 1, ""],
-    ["Gaps in who may change what", 6, 0, ""],
-    ["Page layout", 21, 16, ""],
-    ["Automation", 29, 27, ""],
-    ["Issue tracker", 5, 4, ""],
-    ["Text shaped like a password or key", 52, 52, "b"],
-    ["Unused code", 11, 11, ""],
-    ["Waiting report updates", 6, 6, ""],
-    ["Unreliable tests", 1, 1, ""],
-    ["Weekly report pages", 0, 5, "c"]
-  ],
-  "copyButton": {"workedBefore": 5, "pagesBefore": 160, "worksAfter": 161, "pagesAfter": 161},
-  "weeks": {"first": 28, "last": 52, "year": 2026, "added": [50, 51, 52]},
-  "openPullRequests": {"morning": 32, "evening": 17}
+  "findings": {
+    "before": 259,
+    "after": 141,
+    "falseAlarms": 20
+  },
+  "copyButton": {
+    "workedBefore": 5,
+    "pagesBefore": 160,
+    "worksAfter": 161,
+    "pagesAfter": 161
+  },
+  "weeks": {
+    "year": 2026,
+    "first": 28,
+    "last": 52,
+    "added": [
+      50,
+      51,
+      52
+    ]
+  },
+  "does": {
+    "mankidev/antialgorithm": "Stops an agent from taking the safe, average idea.",
+    "fahniazz/captions": "Makes captions that follow the voice in a short video, as a green-screen clip.",
+    "scrolltide/scrolltide-ai-studio": "Builds websites whose scenes play as you scroll.",
+    "mizchi/explainer": "Explains a pull request or design to one reader, and skips what they already know.",
+    "fahniazz/minecraft-story": "Makes vertical Minecraft story videos without opening the game.",
+    "fahniazz/minecraft-shorts": "Writes and fact-checks scripts for 30 to 60 second Minecraft shorts.",
+    "fahniazz/cartoon-3d-short": "Makes cartoon shorts with 2D characters in a 3D world.",
+    "danielwh2/sprite-stacking": "Turns four pixel-art views into a sprite you can rotate.",
+    "aaryan1524/visualize": "Builds interactive models that show how something works.",
+    "garrytan/gstack": "Plans, builds and browser-tests products",
+    "safishamsi/graphify": "Turns code and documents into a map",
+    "mattpocock/skills": "One set for engineering and daily work",
+    "panniantong/agent-reach": "Access to 16 and more web platforms",
+    "nextlevelbuilder/ui-ux-pro-max": "Checks an interface against design rules",
+    "dietrichgebert/ponytail": "Finds the smallest solution that works",
+    "obra/superpowers": "A full working method for coding agents",
+    "mattpocock/misc": "Guardrails, migrations, setup helpers",
+    "mvanhorn/last30days": "Researches Reddit, X, YouTube and more",
+    "addy-osmani/code-simplification": "Makes code easier to read"
+  },
+  "capabilities": {
+    "creative-divergence": "Getting past the first, safest idea",
+    "layered-sprite-construction": "Pixel art you can turn around in 3D",
+    "mutation-based-test-adequacy": "Proof that tests would catch a mistake",
+    "verified-adaptive-explanation": "Explanations fitted to one reader, and checked"
+  }
 }
