@@ -36,6 +36,8 @@ jobs:
         with:
           fetch-depth: 0
           filter: blob:none
+          # No step runs an authenticated git command; the comment steps use the API.
+          persist-credentials: false
 
       # ── Guard A — Binary-source detector (runs BEFORE the hex scan) ──────
       # A NUL byte in a .js/.css source makes GNU grep treat the file as binary
@@ -384,5 +386,5 @@ jobs:
           set -euo pipefail
           shopt -s failglob
           python3 -m venv "$RUNNER_TEMP/page-suites"
-          "$RUNNER_TEMP/page-suites/bin/pip" install --quiet --only-binary :all: "pytest==9.2.0"
+          "$RUNNER_TEMP/page-suites/bin/pip" install --quiet --no-deps --only-binary :all: pytest==9.2.0 iniconfig==2.3.1 packaging==26.4 pluggy==1.7.0 pygments==2.21.0
           PATH="$RUNNER_TEMP/page-suites/bin:$PATH" node --test tests/*.js
