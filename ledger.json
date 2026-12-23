@@ -1,5 +1,5 @@
 {
- "generation": 2723,
+ "generation": 2724,
  "lane": {
   "entries": [
    {
@@ -215301,6 +215301,13 @@
      "debtId": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f",
      "emittedAt": "2026-12-23T04:15:42.812365Z",
      "idempotencyKey": "verify:dispatch-0f9735f941ec01c21951:1",
+     "outcome": {
+      "agentId": "verifier-sonnet-5.5-ef8d",
+      "effort": "medium",
+      "model": "sonnet",
+      "rationale": "Reproduced both flagged lines as documentation placeholders; mirror byte-identical; fingerprints, lines, patterns match sensor and FD-01 list; verifier fields empty; diff confined to security-dispositions.",
+      "verdict": "accept"
+     },
      "params": {
       "allowedModels": [
        "sonnet",
@@ -215316,7 +215323,8 @@
       ],
       "verifierPromptPath": ".gaia/steward/full/run-20261223T040729Z-a7b62601/verify-ef8d85d7d595.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-23T04:57:00.451780Z",
+     "status": "done",
      "stepId": "verify:ef8d85d7d595:1",
      "type": "agent.verify"
     },
@@ -215464,10 +215472,38 @@
      "status": "pending",
      "stepId": "integrate:1e272e3600be:1",
      "type": "lead.integrate"
+    },
+    {
+     "debtId": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f",
+     "emittedAt": "2026-12-23T04:57:00.451857Z",
+     "idempotencyKey": "integrate:dispatch-0f9735f941ec01c21951:1",
+     "params": {
+      "attempt": 1,
+      "base": "dev/steward-integration",
+      "branch": "steward/b/credential-review-ef8d85d7d595",
+      "debtId": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f",
+      "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261223T030234Z-025319ac/build-ef8d85d7d595.diff"
+     },
+     "status": "pending",
+     "stepId": "integrate:ef8d85d7d595:1",
+     "type": "lead.integrate"
     }
    ],
    "actor": "cli",
-   "agentAssignments": [],
+   "agentAssignments": [
+    {
+     "agentId": "verifier-sonnet-5.5-ef8d",
+     "at": "2026-12-23T04:57:00.451857Z",
+     "costUsd": null,
+     "debtId": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f",
+     "effort": "medium",
+     "model": "sonnet",
+     "role": "verifier",
+     "stepId": "verify:ef8d85d7d595:1",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "branches": [],
    "ciResults": [],
    "costUsd": 0.0,
@@ -215489,8 +215525,10 @@
     }
    ],
    "mode": "verify",
-   "modelIds": [],
-   "mutated": false,
+   "modelIds": [
+    "sonnet"
+   ],
+   "mutated": true,
    "nextAction": "perform 8 pending action(s) (agent.verify, lead.integrate), record each with `gaia steward full record run-20261223T040729Z-a7b62601 <stepId> --input FILE`, then `gaia steward full run --resume run-20261223T040729Z-a7b62601`",
    "options": {
     "afk": false,
@@ -215565,11 +215603,11 @@
      "stepId": "phase:recover"
     },
     {
-     "at": "2026-12-23T04:15:42.812365Z",
+     "at": "2026-12-23T04:57:00.451780Z",
      "debtId": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f",
      "idempotencyKey": "verify:dispatch-0f9735f941ec01c21951:1",
      "kind": "agent.verify",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "verify:ef8d85d7d595:1"
     },
     {
@@ -215627,9 +215665,19 @@
      "kind": "lead.integrate",
      "status": "awaiting",
      "stepId": "integrate:1e272e3600be:1"
+    },
+    {
+     "at": "2026-12-23T04:57:00.451857Z",
+     "debtId": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f",
+     "idempotencyKey": "integrate:dispatch-0f9735f941ec01c21951:1",
+     "kind": "lead.integrate",
+     "status": "awaiting",
+     "stepId": "integrate:ef8d85d7d595:1"
     }
    ],
-   "thinkingEfforts": [],
+   "thinkingEfforts": [
+    "medium"
+   ],
    "tokensIn": 0,
    "tokensOut": 0,
    "trigger": "scheduled",
@@ -215674,11 +215722,12 @@
      "previousRun": "run-20261222T140348Z-ff20a4a3",
      "state": "verified"
     }
-   ]
+   ],
+   "updatedAt": "2026-12-23T04:57:00.451780Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-23T04:54:55.010996Z",
+ "updatedAt": "2026-12-23T04:57:00.456049Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -215691,6 +215740,17 @@
      "model": "haiku",
      "role": "builder",
      "stepId": "build:ef8d85d7d595:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "verifier-sonnet-5.5-ef8d",
+     "at": "2026-12-23T04:57:00.451857Z",
+     "costUsd": null,
+     "effort": "medium",
+     "model": "sonnet",
+     "role": "verifier",
+     "stepId": "verify:ef8d85d7d595:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -215724,22 +215784,37 @@
      "from": "queued",
      "reason": "dispatched as dispatch-0f9735f941ec01c21951 (attempt 1)",
      "to": "building"
+    },
+    {
+     "at": "2026-12-23T04:57:00.451857Z",
+     "from": "building",
+     "reason": "independent verification by verifier-sonnet-5.5-ef8d (sonnet, effort medium)",
+     "to": "verified"
     }
    ],
    "kind": "credential_review",
    "notes": [],
+   "priorVerifications": [
+    {
+     "receipt": "steward-20261223T040755Z-0388892fa2a4e762",
+     "stage": "awaiting-verifier",
+     "verdict": "pending",
+     "verifierPromptPath": ".gaia/steward/full/run-20261223T040729Z-a7b62601/verify-ef8d85d7d595.prompt.md"
+    }
+   ],
    "promptPath": ".gaia/steward/full/run-20261223T030234Z-025319ac/build-ef8d85d7d595.prompt.md",
    "pullRequest": null,
    "routine": "credential-review",
    "runId": "run-20261223T030234Z-025319ac",
    "source": "secret-scan",
-   "state": "building",
-   "updatedAt": "2026-12-23T03:21:09.723768Z",
+   "state": "verified",
+   "updatedAt": "2026-12-23T04:57:00.451857Z",
    "verification": {
-    "receipt": "steward-20261223T040755Z-0388892fa2a4e762",
-    "stage": "awaiting-verifier",
-    "verdict": "pending",
-    "verifierPromptPath": ".gaia/steward/full/run-20261223T040729Z-a7b62601/verify-ef8d85d7d595.prompt.md"
+    "agentId": "verifier-sonnet-5.5-ef8d",
+    "rationale": "Reproduced both flagged lines as documentation placeholders; mirror byte-identical; fingerprints, lines, patterns match sensor and FD-01 list; verifier fields empty; diff confined to security-dispositions.",
+    "recordedAt": "2026-12-23T04:57:00.451857Z",
+    "stage": "judged",
+    "verdict": "accept"
    }
   },
   "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3": {
