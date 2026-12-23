@@ -18,8 +18,8 @@
     "Reproduction on current head: python scripts/steward_credential_disposition.py draft <debt id> returns this finding with contextSha256 a5e6346352c9c4db6571c2e44acdc8e0b2a0f5921f9b992ff9264de98183dae5, matching the FD-01 review list entry."
   ],
   "author": "builder-haiku-5.5-1451",
-  "verifiedBy": "",
-  "verifiedAt": "",
-  "verificationReceipt": "",
+  "verifiedBy": "verifier-sonnet-5.5-1451",
+  "verifiedAt": "2026-12-23T05:02:21Z",
+  "verificationReceipt": "cred-verify-14518f3874d6-20261223",
   "founderRuling": "steward-credential-reconciliation-2283"
 }
