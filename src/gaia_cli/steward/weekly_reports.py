@@ -437,10 +437,15 @@ def report_html_valid(text: str, week: str, report: dict | None = None) -> bool:
     if report is not None:
         expected_meta = [f"Generated {report['generatedAt'][:10]}", f"Salvage layer {report['salvageLayer']}",
                          f"Generator gaia-content-engine v{report['generatorVersion']}"]
-        expected_nav = [localUrl(report["urls"][key]) for key in ("previous", "archive", "json") if report["urls"][key]]
-        if meta != expected_meta or nav != expected_nav:
+        if meta != expected_meta or nav[-2:] != [localUrl(report["urls"][key]) for key in ("archive", "json")]:
+            return False
+    declared = report["urls"]["previous"] if report is not None else ""
+    if declared:
+        if nav[:-2] != [localUrl(declared)]:
             return False
     elif len(nav) > 2:
+        # A data file keeps an empty "previous" when that week was published after it. The data is history and
+        # stays, but the page may link the real previous week, and nothing else.
         if monday <= date.min + timedelta(days=6) or nav[:-2] != [f"/reports/{week_label(monday - timedelta(weeks=1))}/"]:
             return False
     sections = list(main.find("section", "report-section"))

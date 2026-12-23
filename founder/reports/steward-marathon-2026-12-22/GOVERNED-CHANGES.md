@@ -19,6 +19,9 @@ To undo a section, run its commands in the order given. Each was tried on this b
 - **What it finds today:** nothing is missing. On `main` (`3b565c07e`, 2026-12-22) it reports weeks 28 to
   51 complete and the archive healthy. It leaves out the current week by design; checked by hand, week
   52 is complete too.
+- **Correction after the merge:** on `main` it wrongly called five pages damaged (weeks 42, 45, 47, 50 and
+  51), because their repaired "Previous week" link is not in their old data files. The pages are fine. The
+  check was corrected right after the merge, and a test now runs it over every published report.
 - **A rule it adds:** the calibration guide (`trust-calibration-drift.md`) now says that no new
   calibration may merge until the missing reports are on `main`, as you ordered. They are now.
 - **What we corrected:**
