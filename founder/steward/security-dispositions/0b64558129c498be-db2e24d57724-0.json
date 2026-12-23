@@ -11,8 +11,8 @@
   "disposition": "harmless-pattern",
   "evidence": "Line 63 is `body: JSON.stringify({ token: info.token, id: args.id, type, message: args.message })` inside completeThroughServer (live-complete.mjs:53-70). The value is a runtime property read, not a string literal. info comes from readLiveServerInfo(process.cwd()) (impeccable-paths.mjs:64), which parses a local live-server JSON file and checks the pid. The token it carries is state.token = randomUUID() at live-server.mjs:2290. No static secret is in the matched line, and the file is a mirror of the canonical .agents source (byte-identical to .claude/skills copy; sha256 ada702f177432c9645bf2675b8f69ac5f6be5b63f4540eb161159a247eddd697 matches the reviewedSourceSha256 in docs/agents/security/2283-dispositions.json).",
   "author": "builder-haiku-5.5-a728",
-  "verifiedBy": "",
-  "verifiedAt": "",
-  "verificationReceipt": "",
+  "verifiedBy": "verifier-sonnet-5.5-a728",
+  "verifiedAt": "2026-12-23T05:02:21Z",
+  "verificationReceipt": "cred-verify-a728408264ac-20261223",
   "founderRuling": "steward-credential-reconciliation-2283"
 }
