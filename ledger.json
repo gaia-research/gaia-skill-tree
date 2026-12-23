@@ -1,7 +1,1001 @@
 {
- "generation": 2680,
+ "generation": 2681,
  "lane": {
   "entries": [
+   {
+    "attempts": 1,
+    "debtId": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     },
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "queued",
+      "reason": "handed out as dispatch-0f9735f941ec01c21951",
+      "to": "dispatched"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "dispatched"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:agents-skills-impeccable-scripts-detector-engine:ba1998a470fd5785",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-browser-js:e545fe38dac6fa60",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-complete-m:e58de5a2048f4b1d",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-manual-edi:2651c98569e30fb4",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-poll-mjs:afbe83b79ad337ce",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-server-mjs:ef84c5728de1dbc3",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-status-mjs:2fa80c326361feb5",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:claude-skills-firecrawl-skill-md:c3360551214391e5",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:claude-skills-gaia-steward-pr-maintenance-skill-:e81fcdc88ec5aa98",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:claude-skills-impeccable-scripts-detector-engine:42e0ed4e91050f32",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:claude-skills-impeccable-scripts-live-browser-js:e9929c4d312057aa",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:claude-skills-impeccable-scripts-live-complete-m:7e733fb6d8eb6c77",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:claude-skills-impeccable-scripts-live-manual-edi:a233a6e0c8c303f4",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:claude-skills-impeccable-scripts-live-poll-mjs:553f98992abb58c0",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:claude-skills-impeccable-scripts-live-server-mjs:abdd876bca5fb8bd",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:claude-skills-impeccable-scripts-live-status-mjs:9b0c32302fd6eea1",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:docs-samples-registry-3d-fonts-html:f40389a1e71481f0",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:founder-handovers-2026-10-21-steward-issue-hygie:3daf6824556d9ee9",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:founder-issues-json:821212cf089630b4",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:github-workflows-sync-artifacts-yml:de998d3ac28cfb79",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:scripts-jev-ci-budget-py:e208082865ddb6f4",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:scripts-upstream-watcher-live-py:7a0de1f6584c1794",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:src-gaia-cli-auth-py:7d652d7a33714ad5",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:src-gaia-cli-jev-py:9016a11add459580",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:src-gaia-cli-securityscanner-py:f7db90d11bf49677",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:src-gaia-cli-steward-prmaintenance-coordination-:f4c8cfbaa5b09ebc",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:src-gaia-cli-steward-prmaintenance-executor-py:23bc77879b10119e",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:tests-fixtures-poisoned-skill-md:f6236e0e7eb2d6bf",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b-script-py:3106d30bbe97f2e4",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b5-identity-py:fd4b2d764f014c0f",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b6-census-live-p:1843164b45c73a87",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b7-scrub-py:5207312b06965a12",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b8-census-py:8e57bfd7d499c5f3",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b8-refusal-py:d0b6b153f8934eb2",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:tests-steward-issuehygiene-test-e-steward-full-e:1ec57dbc5fd431f0",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:tests-steward-issuehygiene-test-pilot-replay-har:b69258cafaacde67",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:tests-steward-prmaintenance-test-coordination-pr:c446e238e7fcd4ce",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:tests-steward-prmaintenance-test-coordination-py:9c240960c18c272f",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:tests-steward-prmaintenance-test-readiness-safeg:02b3664a77456f9b",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:tests-steward-test-desk-py:bbe4127f5cb98ed0",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:tests-steward-test-sensors-render-py:29ea7b753c3540de",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:tests-test-auth-py:7b9720f8dca397b9",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:tests-test-badge-reconcile-py:7452cbfe6a821708",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:tests-test-curation-assessment-py:7569c1f503357845",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:tests-test-curation-environment-py:cbc6bc7fe4dd2a42",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:tests-test-curation-error-contract-py:c17a31c3ad7376de",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:tests-test-installability-py:28b541a2a1d2e650",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:tests-test-jev-py:7b037f7b572933c6",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:tests-test-security-scanner-py:60d003302b55a3d5",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
+   {
+    "attempts": 0,
+    "debtId": "debt:credential_review:tests-upstream-watcher-test-metadata-probe-py:d698ba7e9d79b4cd",
+    "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
+    "history": [
+     {
+      "at": "2026-12-23T03:07:05.823373Z",
+      "from": "none",
+      "reason": "observed by a sensor",
+      "to": "queued"
+     }
+    ],
+    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastVerdict": null,
+    "priority": 0.3375,
+    "rule": "credential-review-disposition",
+    "schemaVersion": "steward-lane-entry-v1",
+    "state": "queued"
+   },
    {
     "attempts": 0,
     "debtId": "debt:issue_suite_review:addy-osmani-agent-skills:6ff2bf572d886764",
@@ -7459,7 +8453,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-23T03:02:34.989593Z",
-   "expiresAt": "2026-12-23T03:37:00.233295Z",
+   "expiresAt": "2026-12-23T03:37:11.229881Z",
    "holder": "run-20261223T030234Z-025319ac"
   }
  },
@@ -212963,7 +213957,36 @@
    ]
   },
   "run-20261223T030234Z-025319ac": {
-   "actions": [],
+   "actions": [
+    {
+     "debtId": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f",
+     "emittedAt": "2026-12-23T03:07:05.823373Z",
+     "idempotencyKey": "dispatch-0f9735f941ec01c21951:1",
+     "params": {
+      "allowedModels": [
+       "haiku",
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "base": "dev/steward-integration",
+      "branch": "steward/b/credential-review-ef8d85d7d595",
+      "debtId": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f",
+      "dispatchId": "dispatch-0f9735f941ec01c21951",
+      "effortRequired": true,
+      "outputs": {
+       "diffPath": ".gaia/steward/full/run-20261223T030234Z-025319ac/build-ef8d85d7d595.diff",
+       "proofPath": ".gaia/steward/full/run-20261223T030234Z-025319ac/build-ef8d85d7d595.proof.json"
+      },
+      "promptPath": ".gaia/steward/full/run-20261223T030234Z-025319ac/build-ef8d85d7d595.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "build:ef8d85d7d595:1",
+     "type": "agent.build"
+    }
+   ],
    "actor": "cli",
    "agentAssignments": [],
    "branches": [],
@@ -213671,6 +214694,14 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:class_a"
+    },
+    {
+     "at": "2026-12-23T03:07:05.823373Z",
+     "debtId": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f",
+     "idempotencyKey": "dispatch-0f9735f941ec01c21951:1",
+     "kind": "agent.build",
+     "status": "awaiting",
+     "stepId": "build:ef8d85d7d595:1"
     }
    ],
    "thinkingEfforts": [],
@@ -213692,8 +214723,42 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-23T03:07:00.234819Z",
+ "updatedAt": "2026-12-23T03:07:11.238453Z",
  "work": {
+  "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
+   "assignments": [],
+   "attempt": 1,
+   "authority": "B",
+   "baseBranch": "dev/steward-integration",
+   "branch": "steward/b/credential-review-ef8d85d7d595",
+   "build": null,
+   "createdAt": "2026-12-23T03:07:05.823373Z",
+   "debtId": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f",
+   "dispatchId": "dispatch-0f9735f941ec01c21951",
+   "dispatchedAt": "2026-12-23T03:07:05.823373Z",
+   "evidence": {
+    "dispatchBundle": "cd01d314bde73656ea866c554abd0986a934955ae0e266c62433205f788b4bdd",
+    "evidenceCommit": "51ef6fdb944cc2fa0fd1922f15adc381445572c6"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T03:07:05.823373Z",
+     "from": "queued",
+     "reason": "dispatched as dispatch-0f9735f941ec01c21951 (attempt 1)",
+     "to": "building"
+    }
+   ],
+   "kind": "credential_review",
+   "notes": [],
+   "promptPath": ".gaia/steward/full/run-20261223T030234Z-025319ac/build-ef8d85d7d595.prompt.md",
+   "pullRequest": null,
+   "routine": "credential-review",
+   "runId": "run-20261223T030234Z-025319ac",
+   "source": "secret-scan",
+   "state": "building",
+   "updatedAt": "2026-12-23T03:07:05.823373Z",
+   "verification": null
+  },
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
     {
