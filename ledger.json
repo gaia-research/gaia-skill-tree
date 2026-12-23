@@ -1,5 +1,5 @@
 {
- "generation": 2708,
+ "generation": 2709,
  "lane": {
   "entries": [
    {
@@ -8480,13 +8480,7 @@
   },
   "schemaVersion": "steward-lane-v1"
  },
- "leases": {
-  "run": {
-   "acquiredAt": "2026-12-23T03:02:34.989593Z",
-   "expiresAt": "2026-12-23T04:22:00.935816Z",
-   "holder": "run-20261223T030234Z-025319ac"
-  }
- },
+ "leases": {},
  "runs": {
   "run-20261021T162622Z-2b8067d3": {
    "abandonedAt": "2026-10-21T17:04:53.527758Z",
@@ -214473,7 +214467,8 @@
     "quiet": false,
     "schemaVersion": "steward-desk-v1"
    },
-   "finishedAt": null,
+   "error": "StateError: Steward scan lock exists at /home/user/gaia-skill-tree/.gaia/steward/.scan.lock; another scan is active or a prior process crashed. Refusing to continue; remove the lock only after confirming no scan is running.",
+   "finishedAt": "2026-12-23T03:52:07.025957Z",
    "floor": {
     "branch": "dev/steward-integration",
     "ok": true,
@@ -214493,7 +214488,7 @@
     "haiku"
    ],
    "mutated": true,
-   "nextAction": "",
+   "nextAction": "run failed: StateError: Steward scan lock exists at /home/user/gaia-skill-tree/.gaia/steward/.scan.lock; another scan is active or a prior process crashed. Refusing to continue; remove the lock only after confirming no scan is running.",
    "options": {
     "afk": false,
     "agents": true,
@@ -215187,7 +215182,7 @@
    "sequence": 86,
    "sourceHead": "223b90efa83c5574c5b0c6c230164ceb48bf22e4",
    "startedAt": "2026-12-23T03:02:34.989593Z",
-   "status": "active",
+   "status": "failed",
    "steps": [
     {
      "at": "2026-12-23T03:02:34.989593Z",
@@ -215296,7 +215291,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-23T03:52:00.937689Z",
+ "updatedAt": "2026-12-23T03:52:07.587537Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "assignments": [
