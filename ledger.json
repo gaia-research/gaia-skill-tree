@@ -1,5 +1,5 @@
 {
- "generation": 2744,
+ "generation": 2745,
  "lane": {
   "entries": [
    {
@@ -111,14 +111,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-b57e0023c6bdd5b3f85c",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-12-23T05:05:06.640708Z",
+      "from": "dispatched",
+      "reason": "accepted by independent verification (integration integrate by lead-sonnet-5.5-high (scheduled steward run); verified by verifier-sonnet-5.5-1a94)",
+      "to": "closed"
      }
     ],
-    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-12-23T05:05:06.640708Z",
+    "lastVerdict": "accept",
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "closed"
    },
    {
     "attempts": 1,
@@ -215598,6 +215604,11 @@
      "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-browser-js:e545fe38dac6fa60",
      "emittedAt": "2026-12-23T04:57:23.365242Z",
      "idempotencyKey": "integrate:dispatch-b57e0023c6bdd5b3f85c:1",
+     "outcome": {
+      "by": "lead-sonnet-5.5-high (scheduled steward run)",
+      "decision": "integrate",
+      "mergedSha": "a510b930daaacbe6260c7dcf9223cc62ce4a54d3"
+     },
      "params": {
       "attempt": 1,
       "base": "dev/steward-integration",
@@ -215605,7 +215616,8 @@
       "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-browser-js:e545fe38dac6fa60",
       "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261223T030234Z-025319ac/build-1a945c6a7716.diff"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-23T05:05:06.640672Z",
+     "status": "done",
      "stepId": "integrate:1a945c6a7716:1",
      "type": "lead.integrate"
     },
@@ -215737,6 +215749,13 @@
      "at": "2026-12-23T05:04:59.396348Z",
      "by": "lead-sonnet-5.5-high (scheduled steward run)",
      "debtId": "debt:credential_review:agents-skills-impeccable-scripts-detector-engine:ba1998a470fd5785",
+     "decision": "integrate",
+     "type": "integrate"
+    },
+    {
+     "at": "2026-12-23T05:05:06.640708Z",
+     "by": "lead-sonnet-5.5-high (scheduled steward run)",
+     "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-browser-js:e545fe38dac6fa60",
      "decision": "integrate",
      "type": "integrate"
     }
@@ -216555,11 +216574,11 @@
      "stepId": "integrate:4137d116b420:1"
     },
     {
-     "at": "2026-12-23T04:57:23.365242Z",
+     "at": "2026-12-23T05:05:06.640672Z",
      "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-browser-js:e545fe38dac6fa60",
      "idempotencyKey": "integrate:dispatch-b57e0023c6bdd5b3f85c:1",
      "kind": "lead.integrate",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "integrate:1a945c6a7716:1"
     },
     {
@@ -216645,11 +216664,11 @@
      "state": "verified"
     }
    ],
-   "updatedAt": "2026-12-23T05:04:59.396313Z"
+   "updatedAt": "2026-12-23T05:05:06.640672Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-23T05:04:59.403720Z",
+ "updatedAt": "2026-12-23T05:05:06.646684Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -216997,9 +217016,16 @@
      "from": "building",
      "reason": "independent verification by verifier-sonnet-5.5-1a94 (sonnet, effort medium)",
      "to": "verified"
+    },
+    {
+     "at": "2026-12-23T05:05:06.640708Z",
+     "from": "verified",
+     "reason": "integrated by lead-sonnet-5.5-high (scheduled steward run)",
+     "to": "landed"
     }
    ],
    "kind": "credential_review",
+   "mergedSha": "a510b930daaacbe6260c7dcf9223cc62ce4a54d3",
    "notes": [],
    "priorVerifications": [
     {
@@ -217014,8 +217040,8 @@
    "routine": "credential-review",
    "runId": "run-20261223T030234Z-025319ac",
    "source": "secret-scan",
-   "state": "verified",
-   "updatedAt": "2026-12-23T04:57:23.365242Z",
+   "state": "landed",
+   "updatedAt": "2026-12-23T05:05:06.640708Z",
    "verification": {
     "agentId": "verifier-sonnet-5.5-1a94",
     "rationale": "Flagged lines are runtime reads/interpolations of an injected per-session token; mirror identical, sha matches 2283 matrix; three records match sensor findings and occurrences; verifier fields empty; diff confined.",
