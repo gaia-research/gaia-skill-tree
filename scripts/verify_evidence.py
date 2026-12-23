@@ -2,16 +2,25 @@
 """Evidence health checker — verify that all evidence source URLs are reachable.
 
 Modular design with concurrent checking across generic skills and named skills:
-  - check_url()          → HTTP HEAD/GET with status classification
-  - classify_result()    → alive / redirect / dead / timeout / error
-  - generate_report()    → JSON + markdown output
+  - check_url()          → HTTP HEAD/GET with status classification; a throttled
+                           response (429, or 503 with Retry-After) is retried with
+                           bounded backoff and never reported as dead
+  - classify_result()    → alive / redirect / dead / throttled / timeout / error
+  - HostLimiter          → caps concurrent requests per host so one host
+                           (github.com) is not hit by every worker at once
+  - generate_report()    → JSON + markdown output, with a per-host breakdown of
+                           every non-alive result
 
 Usage:
-    python3 scripts/verify_evidence.py [--scope all|generic|named] [--output DIR] [--strict] [--timeout SECS] [--concurrency N]
+    python3 scripts/verify_evidence.py [--scope all|generic|named] [--output DIR] [--strict] [--timeout SECS]
+                                       [--concurrency N] [--per-host N] [--retries N]
 
 Exit codes:
     0 — All URLs alive (or --strict not set)
     1 — Dead URLs detected (only with --strict)
+
+Throttled URLs are reported separately and are not "issues": a host that rate-limits
+the checker says nothing about whether the evidence link is alive (#2504).
 """
 
 import argparse
@@ -20,9 +29,12 @@ import glob
 import json
 import os
 import sys
+import threading
 import time
+from collections import Counter
 from dataclasses import dataclass, asdict
-from typing import Optional
+from typing import Callable, Optional
+from urllib.parse import urlparse
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 import yaml
@@ -34,6 +46,12 @@ sys.path.insert(0, os.path.join(REPO_ROOT, "src"))
 from gaia_cli.frontmatter import splitRecordFences  # noqa: E402
 DEFAULT_TIMEOUT = 6
 DEFAULT_CONCURRENCY = 20
+DEFAULT_PER_HOST = 4
+DEFAULT_RETRIES = 2
+# Upper bound on one wait between throttled attempts, whatever Retry-After asks for.
+MAX_BACKOFF_SECONDS = 30.0
+# Statuses that count as problems with the evidence link itself. "throttled" is not one.
+ISSUE_STATUSES = ("dead", "timeout", "error")
 
 
 @dataclass
@@ -42,44 +60,113 @@ class URLResult:
     skill_id: str
     evidence_index: int
     evidence_type: str
-    status: str  # alive, redirect, dead, timeout, error
+    status: str  # alive, redirect, dead, throttled, timeout, error
     http_code: Optional[int] = None
     latency_ms: Optional[int] = None
     detail: Optional[str] = None
 
 
-def check_url(url: str, timeout: int = DEFAULT_TIMEOUT) -> tuple[str, Optional[int], Optional[int], Optional[str]]:
-    """Send HTTP HEAD (fallback GET) to url. Returns (status, http_code, latency_ms, detail)."""
-    headers = {"User-Agent": "Gaia-Evidence-Checker/2.0"}
-    start = time.time()
+class HostLimiter:
+    """Cap concurrent requests per host. Thread-safe; one semaphore per netloc."""
 
+    def __init__(self, perHost: int = DEFAULT_PER_HOST):
+        self.perHost = max(1, int(perHost))
+        self.lock = threading.Lock()
+        self.semaphores: dict[str, threading.Semaphore] = {}
+
+    def forHost(self, url: str) -> threading.Semaphore:
+        host = hostOf(url)
+        with self.lock:
+            sem = self.semaphores.get(host)
+            if sem is None:
+                sem = threading.Semaphore(self.perHost)
+                self.semaphores[host] = sem
+            return sem
+
+
+def hostOf(url: str) -> str:
+    return (urlparse(url).netloc or "?").lower()
+
+
+def isThrottled(code: int, retryAfter: Optional[str]) -> bool:
+    """429 always means throttled; 503 only when the server says when to come back."""
+    return code == 429 or (code == 503 and retryAfter is not None)
+
+
+def backoffSeconds(attempt: int, retryAfter: Optional[str]) -> float:
+    """Wait before retry `attempt` (0-based): Retry-After seconds if numeric, else 2**attempt."""
+    wait = float(2 ** attempt)
+    if retryAfter is not None:
+        try:
+            wait = float(retryAfter.strip())
+        except ValueError:
+            pass  # HTTP-date form: keep the exponential default rather than parse dates
+    return max(0.0, min(wait, MAX_BACKOFF_SECONDS))
+
+
+def requestOnce(url: str, timeout: int, opener: Callable = urlopen) -> tuple[str, Optional[int], Optional[str], Optional[str]]:
+    """One HEAD (fallback GET) round. Returns (status, http_code, detail, retry_after)."""
+    headers = {"User-Agent": "Gaia-Evidence-Checker/2.0"}
     for method in ["HEAD", "GET"]:
         req = Request(url, headers=headers, method=method)
         try:
-            with urlopen(req, timeout=timeout) as resp:
-                latency = int((time.time() - start) * 1000)
+            with opener(req, timeout=timeout) as resp:
                 code = resp.getcode()
-                return classify_result(code), code, latency, None
+                return classify_result(code), code, None, None
         except HTTPError as e:
-            latency = int((time.time() - start) * 1000)
             if e.code in (403, 405) and method == "HEAD":
                 continue  # Method not allowed or blocked, try GET
-            return classify_result(e.code), e.code, latency, str(e.reason)
+            retryAfter = e.headers.get("Retry-After") if e.headers is not None else None
+            if isThrottled(e.code, retryAfter):
+                return "throttled", e.code, str(e.reason), retryAfter
+            return classify_result(e.code), e.code, str(e.reason), None
         except URLError as e:
-            latency = int((time.time() - start) * 1000)
             reason = str(e.reason)
             if "timed out" in reason.lower() or "timeout" in reason.lower():
-                return "timeout", None, latency, reason
-            return "error", None, latency, reason
+                return "timeout", None, reason, None
+            return "error", None, reason, None
         except Exception as e:
-            latency = int((time.time() - start) * 1000)
-            return "error", None, latency, str(e)
+            return "error", None, str(e), None
 
-    return "error", None, None, "All methods exhausted"
+    return "error", None, "All methods exhausted", None
+
+
+def check_url(
+    url: str,
+    timeout: int = DEFAULT_TIMEOUT,
+    *,
+    retries: int = DEFAULT_RETRIES,
+    limiter: Optional[HostLimiter] = None,
+    opener: Callable = urlopen,
+    sleep: Callable[[float], None] = time.sleep,
+) -> tuple[str, Optional[int], Optional[int], Optional[str]]:
+    """Check one URL. Returns (status, http_code, latency_ms, detail).
+
+    A throttled answer is retried up to `retries` more times, waiting per Retry-After
+    (capped). The per-host slot is released while waiting, so a throttled host does not
+    hold its slots idle. If every attempt is throttled the result stays "throttled".
+    """
+    start = time.time()
+    attempt = 0
+    while True:
+        if limiter is not None:
+            with limiter.forHost(url):
+                status, code, detail, retryAfter = requestOnce(url, timeout, opener)
+        else:
+            status, code, detail, retryAfter = requestOnce(url, timeout, opener)
+        if status != "throttled" or attempt >= retries:
+            latency = int((time.time() - start) * 1000)
+            if status == "throttled":
+                detail = f"{detail} (still throttled after {attempt + 1} attempts)"
+            return status, code, latency, detail
+        sleep(backoffSeconds(attempt, retryAfter))
+        attempt += 1
 
 
 def classify_result(http_code: int) -> str:
     """Classify HTTP status code into a health bucket."""
+    if http_code == 429:
+        return "throttled"
     if 200 <= http_code < 300:
         return "alive"
     elif 300 <= http_code < 400:
@@ -95,13 +182,16 @@ def generate_report(results: list[URLResult], output_dir: Optional[str]) -> tupl
         "alive": sum(1 for r in results if r.status == "alive"),
         "redirect": sum(1 for r in results if r.status == "redirect"),
         "dead": sum(1 for r in results if r.status == "dead"),
+        "throttled": sum(1 for r in results if r.status == "throttled"),
         "timeout": sum(1 for r in results if r.status == "timeout"),
         "error": sum(1 for r in results if r.status == "error"),
     }
 
+    byHost = hostBreakdown(results)
     report_data = {
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "summary": summary,
+        "by_host": byHost,
         "results": [asdict(r) for r in results],
     }
 
@@ -115,12 +205,22 @@ def generate_report(results: list[URLResult], output_dir: Optional[str]) -> tupl
         f"- Alive: {summary['alive']}",
         f"- Redirect: {summary['redirect']}",
         f"- Dead: {summary['dead']}",
+        f"- Throttled (host rate-limited the checker; not counted as an issue): {summary['throttled']}",
         f"- Timeout: {summary['timeout']}",
         f"- Error: {summary['error']}",
         "",
     ]
 
-    dead_or_bad = [r for r in results if r.status in ("dead", "timeout", "error")]
+    if byHost:
+        md_lines.append("## Non-alive results by host")
+        md_lines.append("")
+        md_lines.append("| Host | Status | Code | Count |")
+        md_lines.append("|---|---|---|---|")
+        for row in byHost:
+            md_lines.append(f"| {row['host']} | {row['status']} | {row['http_code'] or '-'} | {row['count']} |")
+        md_lines.append("")
+
+    dead_or_bad = [r for r in results if r.status in ISSUE_STATUSES]
     if dead_or_bad:
         md_lines.append("## Issues Found")
         md_lines.append("")
@@ -148,6 +248,19 @@ def generate_report(results: list[URLResult], output_dir: Optional[str]) -> tupl
     else:
         print(md_content)
         return "", ""
+
+
+def hostBreakdown(results: list[URLResult]) -> list[dict]:
+    """Count non-alive results by (host, status, http_code), largest first."""
+    counts = Counter(
+        (hostOf(r.url), r.status, r.http_code) for r in results if r.status != "alive"
+    )
+    rows = [
+        {"host": host, "status": status, "http_code": code, "count": n}
+        for (host, status, code), n in counts.items()
+    ]
+    rows.sort(key=lambda row: (-row["count"], row["host"], row["status"], row["http_code"] or 0))
+    return rows
 
 
 def collect_generic_urls():
@@ -201,7 +314,12 @@ def main():
     parser.add_argument("--strict", action="store_true", help="Exit 1 if any dead URLs found")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT, help="HTTP timeout in seconds")
     parser.add_argument("--concurrency", "-c", type=int, default=DEFAULT_CONCURRENCY, help="Concurrent worker threads")
+    parser.add_argument("--per-host", type=int, default=DEFAULT_PER_HOST, help=f"Max concurrent requests to one host (default: {DEFAULT_PER_HOST})")
+    parser.add_argument("--retries", type=int, default=DEFAULT_RETRIES, help=f"Retries for a throttled URL (default: {DEFAULT_RETRIES})")
     args = parser.parse_args()
+    if args.concurrency < 1 or args.per_host < 1 or args.retries < 0:
+        parser.error("--concurrency and --per-host must be >= 1 and --retries >= 0")
+    limiter = HostLimiter(args.per_host)
 
     items_to_check = []
     if args.scope in ("all", "generic"):
@@ -218,11 +336,14 @@ def main():
             seen.add(key)
             unique_items.append(item)
 
-    print(f"Checking {len(unique_items)} unique evidence URLs ({args.scope} scope) with {args.concurrency} threads...")
+    print(
+        f"Checking {len(unique_items)} unique evidence URLs ({args.scope} scope) with "
+        f"{args.concurrency} threads, at most {args.per_host} per host..."
+    )
 
     def check_worker(item):
         url, skill_id, idx, ev_type = item
-        status, code, latency, detail = check_url(url, timeout=args.timeout)
+        status, code, latency, detail = check_url(url, timeout=args.timeout, retries=args.retries, limiter=limiter)
         return URLResult(
             url=url,
             skill_id=skill_id,
@@ -238,7 +359,7 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.concurrency) as executor:
         for res in executor.map(check_worker, unique_items):
             results.append(res)
-            icon = {"alive": ".", "redirect": "~", "dead": "X", "timeout": "T", "error": "!"}
+            icon = {"alive": ".", "redirect": "~", "dead": "X", "throttled": "R", "timeout": "T", "error": "!"}
             sys.stdout.write(icon.get(res.status, "?"))
             sys.stdout.flush()
 
@@ -248,7 +369,10 @@ def main():
     if args.output:
         print(f"\nReports written to: {json_path}, {md_path}")
 
-    dead_count = sum(1 for r in results if r.status in ("dead", "timeout", "error"))
+    dead_count = sum(1 for r in results if r.status in ISSUE_STATUSES)
+    throttled_count = sum(1 for r in results if r.status == "throttled")
+    if throttled_count:
+        print(f"\n{throttled_count} URL(s) stayed throttled after retries (not counted as issues).")
     if dead_count:
         print(f"\n⚠ {dead_count} URL(s) have issues.")
         if args.strict:

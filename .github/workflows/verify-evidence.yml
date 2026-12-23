@@ -53,13 +53,35 @@ jobs:
           name: evidence-health-report
           path: reports/
 
-      - name: Open issue on failures
+      # One tracking issue, not one per week (#2504): update the open
+      # "Evidence Health:" issue if there is one, otherwise open it. Only the
+      # existing `evidence` label is used. GitHub caps an issue body at 65,536
+      # characters, so the body is truncated with a pointer to this run, whose
+      # artifact carries the full report.
+      - name: Open or update the tracking issue
         if: steps.verify.outputs.has_issues == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          BODY=$(cat reports/evidence-health.md)
-          gh issue create \
-            --title "Evidence Health: dead links detected ($(date +%Y-%m-%d))" \
-            --body "$BODY" \
-            --label "evidence"
+          python - <<'PY'
+          import os
+          limit = 60000
+          body = open("reports/evidence-health.md", encoding="utf-8").read()
+          footer = f"\n\n---\nRun: {os.environ['RUN_URL']} (full report in the `evidence-health-report` artifact)\n"
+          if len(body) + len(footer) > limit:
+              body = body[: limit - len(footer) - 80].rsplit("\n", 1)[0] + "\n\n_Truncated: the full table is in the artifact._"
+          open("reports/issue-body.md", "w", encoding="utf-8").write(body + footer)
+          PY
+          TITLE="Evidence Health: dead links detected"
+          EXISTING=$(gh api "repos/$REPO/issues?state=open&labels=evidence&per_page=100" \
+            --jq '[.[] | select(.pull_request | not) | select(.title | startswith("Evidence Health:"))] | sort_by(.number) | .[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh api -X PATCH "repos/$REPO/issues/$EXISTING" -F body=@reports/issue-body.md --silent
+            gh api -X POST "repos/$REPO/issues/$EXISTING/comments" \
+              -f body="Weekly check $(date -u +%Y-%m-%d): report refreshed in the issue body. Run: $RUN_URL" --silent
+            echo "Updated tracking issue #$EXISTING"
+          else
+            gh api -X POST "repos/$REPO/issues" -f title="$TITLE" -F body=@reports/issue-body.md -f 'labels[]=evidence' --jq '"Opened tracking issue #\(.number)"'
+          fi
