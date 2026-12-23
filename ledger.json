@@ -1,5 +1,5 @@
 {
- "generation": 2742,
+ "generation": 2743,
  "lane": {
   "entries": [
    {
@@ -49,14 +49,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-d45ee743ece4ffa32a7b",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-12-23T05:04:51.815074Z",
+      "from": "dispatched",
+      "reason": "accepted by independent verification (integration integrate by lead-sonnet-5.5-high (scheduled steward run); verified by verifier-sonnet-5.5-13b4)",
+      "to": "closed"
      }
     ],
-    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-12-23T05:04:51.815074Z",
+    "lastVerdict": "accept",
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "closed"
    },
    {
     "attempts": 1,
@@ -215544,6 +215550,11 @@
      "debtId": "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3",
      "emittedAt": "2026-12-23T04:57:08.123298Z",
      "idempotencyKey": "integrate:dispatch-d45ee743ece4ffa32a7b:1",
+     "outcome": {
+      "by": "lead-sonnet-5.5-high (scheduled steward run)",
+      "decision": "integrate",
+      "mergedSha": "8287f01b9c7ffc7e0b35d235d2e0fe479f238c50"
+     },
      "params": {
       "attempt": 1,
       "base": "dev/steward-integration",
@@ -215551,7 +215562,8 @@
       "debtId": "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3",
       "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261223T030234Z-025319ac/build-13b473c90b63.diff"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-23T05:04:51.815037Z",
+     "status": "done",
      "stepId": "integrate:13b473c90b63:1",
      "type": "lead.integrate"
     },
@@ -215699,6 +215711,13 @@
      "at": "2026-12-23T05:04:44.191455Z",
      "by": "lead-sonnet-5.5-high (scheduled steward run)",
      "debtId": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f",
+     "decision": "integrate",
+     "type": "integrate"
+    },
+    {
+     "at": "2026-12-23T05:04:51.815074Z",
+     "by": "lead-sonnet-5.5-high (scheduled steward run)",
+     "debtId": "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3",
      "decision": "integrate",
      "type": "integrate"
     }
@@ -216501,11 +216520,11 @@
      "stepId": "integrate:ef8d85d7d595:1"
     },
     {
-     "at": "2026-12-23T04:57:08.123298Z",
+     "at": "2026-12-23T05:04:51.815037Z",
      "debtId": "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3",
      "idempotencyKey": "integrate:dispatch-d45ee743ece4ffa32a7b:1",
      "kind": "lead.integrate",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "integrate:13b473c90b63:1"
     },
     {
@@ -216607,11 +216626,11 @@
      "state": "verified"
     }
    ],
-   "updatedAt": "2026-12-23T05:04:44.191417Z"
+   "updatedAt": "2026-12-23T05:04:51.815037Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-23T05:04:44.197480Z",
+ "updatedAt": "2026-12-23T05:04:51.821073Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -216769,9 +216788,16 @@
      "from": "building",
      "reason": "independent verification by verifier-sonnet-5.5-13b4 (sonnet, effort medium)",
      "to": "verified"
+    },
+    {
+     "at": "2026-12-23T05:04:51.815074Z",
+     "from": "verified",
+     "reason": "integrated by lead-sonnet-5.5-high (scheduled steward run)",
+     "to": "landed"
     }
    ],
    "kind": "credential_review",
+   "mergedSha": "8287f01b9c7ffc7e0b35d235d2e0fe479f238c50",
    "notes": [],
    "priorVerifications": [
     {
@@ -216786,8 +216812,8 @@
    "routine": "credential-review",
    "runId": "run-20261223T030234Z-025319ac",
    "source": "secret-scan",
-   "state": "verified",
-   "updatedAt": "2026-12-23T04:57:08.123298Z",
+   "state": "landed",
+   "updatedAt": "2026-12-23T05:04:51.815074Z",
    "verification": {
     "agentId": "verifier-sonnet-5.5-13b4",
     "rationale": "Line is ordinary prose where the bearer-token rule matches a dictionary word; mirror identical; record matches sensor; evidence does not re-trigger the scanner; verifier fields empty; diff confined.",
