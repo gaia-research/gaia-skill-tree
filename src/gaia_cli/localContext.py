@@ -102,7 +102,7 @@ class LocalContext:
                         for item in items:
                             if item.get('origin'):
                                 origin_ids.add(item['id'])
-            except Exception:
+            except (OSError, ValueError, KeyError, TypeError, AttributeError):
                 pass
 
         # Build named_map: local-first merge of registry, agent dirs, and manifest
@@ -156,7 +156,7 @@ class LocalContext:
                             sdata["prerequisites"] = list(set(sdata.get("prerequisites", [])) | set(sources))
                             if sdata.get("type") == "basic":
                                 sdata["type"] = "fusion"
-            except Exception:
+            except (OSError, ValueError, KeyError, TypeError, AttributeError):
                 pass
 
         # Load detected skills from last scan
@@ -203,7 +203,7 @@ class LocalContext:
                         for s in skills:
                             if s.get("id"):
                                 effective_ranks[s["id"]] = s.get("level", "0★")
-            except Exception:
+            except (OSError, ValueError, KeyError, TypeError, AttributeError):
                 pass
 
         ctx = cls(
@@ -480,7 +480,7 @@ def _build_agent_dir_map(
                             origin_skills.append(item)
                         else:
                             named_skills.append(item)
-        except Exception:
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
             pass
 
     result: dict[str, str] = {}

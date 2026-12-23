@@ -83,7 +83,7 @@ def get_approx_rss_mb() -> float:
                 for line in f:
                     if line.startswith("VmRSS:"):
                         return round(float(line.split()[1]) / 1024, 2)
-        except Exception:
+        except Exception:  # steward: best-effort: RSS probe, 0.0 means unavailable
             pass
         return 0.0
 

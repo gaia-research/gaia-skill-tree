@@ -67,7 +67,7 @@ EVIDENCE_POLICY_SURFACES = (
     "founder/steward/routines/trust-evidence-gap.md",
     "docs/en/evidence-classes.html",
     "docs/codex/trust-methodology.html",
-    "docs/trust/leaderboard/leaderboard.js",
+    "docs/js/atlas-evidence.js",
 )
 
 EVIDENCE_POLICY_CLAIM_ONLY_SURFACES = (

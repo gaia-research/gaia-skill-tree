@@ -206,7 +206,8 @@ def _build_generic_skill_map(nodes_dir: Path) -> dict[str, dict]:
     for p in nodes_dir.rglob("*.json"):
         try:
             d = _load_node(p)
-        except Exception:
+        except Exception as exc:
+            print(f"warning: skipping unreadable {p}: {exc}", file=sys.stderr)
             continue
         sid = d.get("id")
         if sid:
@@ -219,7 +220,8 @@ def _build_named_skill_map(named_dir: Path) -> dict[str, dict]:
     for p in named_dir.rglob("*.md"):
         try:
             fm, _ = _load_named_skill(p)
-        except Exception:
+        except Exception as exc:
+            print(f"warning: skipping unreadable {p}: {exc}", file=sys.stderr)
             continue
         if fm is None:
             continue
@@ -711,7 +713,8 @@ def backfill_provenance(
     for p in sorted(NODES_DIR.rglob("*.json")):
         try:
             data = _load_node(p)
-        except Exception:
+        except Exception as exc:
+            print(f"warning: skipping unreadable {p}: {exc}", file=sys.stderr)
             continue
         timeline = data.get("timeline")
         if not isinstance(timeline, list):

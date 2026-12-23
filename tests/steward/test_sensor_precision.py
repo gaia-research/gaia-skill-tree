@@ -18,6 +18,7 @@ from pathlib import Path
 import pytest
 
 from gaia_cli.main import main
+from gaia_cli.steward.clock import setClock
 from gaia_cli.steward.controller import StewardController
 from gaia_cli.steward.policy import POLICY_RELATIVE_PATH
 from gaia_cli.steward.primitives import SensorNotEvaluated, SensorUnavailable
@@ -250,13 +251,17 @@ def _driven_repo(tmp_path: Path) -> Path:
 def test_stale_or_future_input_is_not_evaluated(tmp_path: Path, name: str) -> None:
     factory, filename, failing, _ = DRIVEN[name]
     root = _driven_repo(tmp_path)
-    for when in (_at(-8 * DAY), _at(DAY)):
-        _write_inputs(root, filename, failing(when))
-        with pytest.raises(SensorNotEvaluated, match="stale input"):
-            factory().scan(root, NOW)
-    # Exactly inside the bound is still evaluated.
-    _write_inputs(root, filename, failing(_at(-6 * DAY)))
-    assert factory().scan(root, NOW)
+    previous = setClock(lambda: START)  # "the future" is judged against the clock when the input is read
+    try:
+        for when in (_at(-8 * DAY), _at(DAY)):
+            _write_inputs(root, filename, failing(when))
+            with pytest.raises(SensorNotEvaluated, match="stale input"):
+                factory().scan(root, NOW)
+        # Exactly inside the bound is still evaluated.
+        _write_inputs(root, filename, failing(_at(-6 * DAY)))
+        assert factory().scan(root, NOW)
+    finally:
+        setClock(previous)
 
 
 @pytest.mark.parametrize("name", ["dependency-advisory", "test-history"])

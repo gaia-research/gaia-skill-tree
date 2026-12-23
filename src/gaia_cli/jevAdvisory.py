@@ -91,8 +91,9 @@ def is_canonical_registry_path(path: str, repo_root: str | None = None) -> bool:
             for prefix in _PROTECTED_DIR_PREFIXES:
                 if len(parts) >= len(prefix) and tuple(parts[: len(prefix)]) == prefix:
                     return True
-    except Exception:
-        pass
+    except (OSError, ValueError, TypeError):
+        # A path that cannot be resolved cannot be proven unprotected: fail closed.
+        return True
     return False
 
 

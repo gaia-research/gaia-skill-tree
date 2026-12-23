@@ -123,8 +123,12 @@ def sync_docs_graph_assets(root: Path = ROOT) -> None:
     if _meta_path.exists():
         try:
             _gate_config = json.loads(_meta_path.read_text(encoding="utf-8")).get("evidence", {}).get("ultimateGate", {})
-        except Exception:
-            pass
+        except (OSError, ValueError, AttributeError) as exc:
+            print(
+                f"warning: could not load ultimate gate config from {_meta_path}: {exc}; "
+                "trust grade injection will use an empty gate config",
+                file=sys.stderr,
+            )
 
     for rel in required:
         src = root / rel

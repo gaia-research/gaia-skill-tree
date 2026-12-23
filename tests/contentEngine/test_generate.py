@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 import sys
 import tempfile
 from datetime import datetime
@@ -215,6 +216,112 @@ def test_contested_shape_reads_buckets_not_skills(tmp_path: Path):
     contestedPath.write_text(json.dumps({"generatedAt": "x", "skills": []}))
     with pytest.raises(ValueError, match="buckets"):
         g.loadContested(apiDir)
+
+
+@pytest.mark.parametrize("with_newer", [False, True])
+def test_archive_rebuild_preserves_existing_rows_shell_and_jsonld(tmp_path: Path, monkeypatch, with_newer):
+    """Rebuild all live rows, including newer reports, without losing historical data."""
+    sourceDocs = ROOT / "docs"
+    sourceIndex = json.loads((sourceDocs / "api/v1/reports/index.json").read_text(encoding="utf-8"))
+    historical = [row for row in sourceIndex["reports"] if row["reportId"] <= "2026-49"]
+    assert len(historical) == 22
+
+    docsRoot = tmp_path / "docs"
+    for entry in sourceIndex["reports"]:
+        label = entry["reportId"]
+        shutil.copytree(sourceDocs / "reports" / label, docsRoot / "reports" / label)
+        targetJson = docsRoot / "api/v1/reports" / f"{label}.json"
+        targetJson.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(sourceDocs / "api/v1/reports" / f"{label}.json", targetJson)
+
+    # If W50 is not yet in this checkout, synthesize it only in scratch. Never
+    # overwrite an existing W50 (or any later report) with W49's payload.
+    w50Json = docsRoot / "api/v1/reports/2026-50.json"
+    if not w50Json.exists():
+        report = json.loads((sourceDocs / "api/v1/reports/2026-49.json").read_text(encoding="utf-8"))
+        report.update(reportId="2026-50", isoYear=2026, isoWeek=50,
+                      generatedAt="2026-12-14T08:00:00Z")
+        report["urls"].update(canonical="https://gaiaskilltree.com/reports/2026-50/",
+                              json="/api/v1/reports/2026-50.json")
+        w50Json.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        g.renderHtml(report, ROOT / "scripts/contentEngine/templates", docsRoot / "reports/2026-50/index.html")
+
+    if with_newer:
+        # Model the post-W50 live tree without replacing a real later report.
+        laterJson = docsRoot / "api/v1/reports/2026-51.json"
+        if not laterJson.exists():
+            later = json.loads(w50Json.read_text(encoding="utf-8"))
+            later.update(reportId="2026-51", isoYear=2026, isoWeek=51)
+            later["urls"].update(canonical="https://gaiaskilltree.com/reports/2026-51/",
+                                 json="/api/v1/reports/2026-51.json")
+            laterJson.write_text(json.dumps(later), encoding="utf-8")
+            g.renderHtml(later, ROOT / "scripts/contentEngine/templates", docsRoot / "reports/2026-51/index.html")
+
+    before = {path: path.read_bytes() for path in docsRoot.glob("reports/*/index.html")}
+    before.update({path: path.read_bytes() for path in docsRoot.glob("api/v1/reports/*.json")})
+    # Keep the portable test independent of optional Node; a separate integration
+    # test exercises the real atlas prerender when Node is available.
+    monkeypatch.setattr(g, "_prerenderArchive", lambda _docs: None)
+    archiveJson = docsRoot / "api/v1/reports/index.json"
+    archiveHtml = docsRoot / "reports/index.html"
+    g._rebuildArchive(docsRoot, ROOT / "scripts/contentEngine/templates", archiveJson,
+                      archiveHtml, "2026-12-14T08:00:00Z", g._readVersion())
+
+    rebuilt = json.loads(archiveJson.read_text(encoding="utf-8"))
+    sourceRows = {row["reportId"]: row for row in sourceIndex["reports"]}
+    rebuiltRows = {row["reportId"]: row for row in rebuilt["reports"]}
+    expected = set(sourceRows) | {"2026-50"} | ({"2026-51"} if with_newer else set())
+    assert list(rebuiltRows) == sorted(expected, reverse=True)
+    for label, row in sourceRows.items():
+        assert rebuiltRows[label] == row
+    assert all(path.read_bytes() == data for path, data in before.items())
+    assert rebuilt["generatedAt"] == "2026-12-14T08:00:00Z"
+
+    html = archiveHtml.read_text(encoding="utf-8")
+    canonical = '<script type="application/ld+json" data-injector="gaia-json-ld">\n{\n  "@context": "https://schema.org",\n  "@type": "CollectionPage",\n  "name": "Weekly Reports",\n  "url": "https://gaiaskilltree.com/reports/"\n}\n</script>'
+    assert html.count(canonical) == 1
+    assert html.count('data-injector="gaia-json-ld"') == 1
+    assert f'../css/atlas.css?v={g._readVersion()}' in html
+    assert 'name="description" content="Every weekly report of the Gaia registry' in html
+    assert '<link rel="canonical" href="https://gaiaskilltree.com/reports/">' in html
+    assert 'data-atlas-page="reports"' in html and 'class="atlas-page"' in html
+    assert 'href="2026-50/">Week 50, 2026</a>' in html
+
+    # The injector accepts the template's canonical block unchanged and remains stable on repeat passes.
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("gaia_inject_jsonld_archive_test", ROOT / "scripts/injectJsonLd.py")
+    assert spec is not None and spec.loader is not None
+    injector = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(injector)
+    monkeypatch.setattr(injector, "DOCS_DIR", docsRoot)
+    assert injector.inject_file(archiveHtml, check=True) is False
+    assert injector.inject_file(archiveHtml, check=False) is False
+    assert archiveHtml.read_text(encoding="utf-8") == html
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="Node required for atlas prerender")
+def test_archive_real_atlas_prerender_preserves_metadata(tmp_path: Path, capsys):
+    docsRoot = tmp_path / "docs"
+    reportId = "2026-49"
+    for relative in ("meta/posts.json", "graph/gaia.json", "graph/named/index.json"):
+        source = ROOT / "docs" / relative
+        destination = docsRoot / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(source, destination)
+    shutil.copytree(ROOT / "docs/reports" / reportId, docsRoot / "reports" / reportId)
+    target = docsRoot / "api/v1/reports" / f"{reportId}.json"
+    target.parent.mkdir(parents=True)
+    shutil.copy(ROOT / "docs/api/v1/reports" / f"{reportId}.json", target)
+    g._rebuildArchive(docsRoot, ROOT / "scripts/contentEngine/templates",
+                      target.parent / "index.json", docsRoot / "reports/index.html",
+                      "2026-12-14T08:00:00Z", g._readVersion())
+    assert "atlas prerender failed" not in capsys.readouterr().err
+    html = (docsRoot / "reports/index.html").read_text(encoding="utf-8")
+    assert html.count('data-injector="gaia-json-ld"') == 1
+    assert '"@type": "CollectionPage"' in html
+    assert '"url": "https://gaiaskilltree.com/reports/"' in html
+    assert '<!-- gaia:atlas-start -->\n' in html
+    assert '2026-49' in html.split('<!-- gaia:atlas-start -->', 1)[1]
 
 
 def test_index_json_rebuilt_not_appended(tmp_path: Path):

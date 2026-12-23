@@ -42,7 +42,9 @@ code-pinned exception, and it is as narrow as the ruling:
      quoting, trailing newline) is untouched. A YAML loader calling two versions
      "equal" is never accepted as proof: `on` and `yes`, `012` and `10` are different
      to GitHub Actions. Each inserted line must match exactly
-     `^( +)timeout-minutes: (1..360)$`: no comment, quotes or trailing space.
+     `^( +)timeout-minutes: (1..360)$`: no comment, quotes or trailing space. It ends the
+     way every line of the file ends (CRLF in a CRLF file, such as `verify-evidence.yml`);
+     a file with mixed line endings takes no insertion.
   2. *Structure.* The patched file loads as a single anchor-free, alias-free,
      tag-free, duplicate-key-free YAML document; the only semantic change is that
      integer key, as the key of a top-level job in a block mapping, at that job's
@@ -75,7 +77,8 @@ the same as none.
    where `<history-dir>` is `${TMPDIR:-/tmp}/gaia-steward-history/<dispatch-id>/build`,
    **outside** the repository checkout (fetch refuses a path inside it; the rows file is
    never committed). It resolves the YAML job key to the display name(s) the jobs API
-   reports (`name:`, literal matrix legs) and refuses what it cannot resolve exactly,
+   reports (`name:`, literal matrix legs) and refuses what it cannot resolve exactly
+   (jobs that share a display name are told apart only by their literal step names),
    samples the latest 50 completed runs, reads each run's jobs for the attempt the run
    list reported, keeps rows for the job's **current** display name only (a renamed job
    contributes no rows under its old name), and prints the rows file's `sha256` and the

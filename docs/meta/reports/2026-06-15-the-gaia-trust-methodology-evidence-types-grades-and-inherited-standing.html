@@ -1086,7 +1086,18 @@
         events.slice(0, 50).forEach(ev => {
           const item = document.createElement('div');
           item.style.cssText = 'margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid #111';
-          item.innerHTML = `<div style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:#666;margin-bottom:0.3rem">${new Date(ev.timestamp).toLocaleDateString()} · ${ev.action.toUpperCase()}</div><div style="font-weight:500;font-size:0.9rem;color:#fff">${ev.skillName}</div><div style="font-size:0.8rem;color:#aaa;margin-top:0.2rem">${ev.details}</div>`;
+          const header = document.createElement('div');
+          header.style.cssText = "font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:#666;margin-bottom:0.3rem";
+          header.textContent = `${new Date(ev.timestamp).toLocaleDateString()} · ${(ev.action || '').toUpperCase()}`;
+          const title = document.createElement('div');
+          title.style.cssText = 'font-weight:500;font-size:0.9rem;color:#fff';
+          title.textContent = ev.skillName || '';
+          const details = document.createElement('div');
+          details.style.cssText = 'font-size:0.8rem;color:#aaa;margin-top:0.2rem';
+          details.textContent = ev.details || '';
+          item.appendChild(header);
+          item.appendChild(title);
+          item.appendChild(details);
           body.appendChild(item);
         });
       } catch (e) { console.error('Failed to load changelog', e); }
@@ -1110,6 +1121,7 @@
 
     /* ── Figure 1: Doughnut distribution chart ── */
     (function() {
+      if (typeof Chart === 'undefined') return;
       const ctx = document.getElementById('distChart').getContext('2d');
       new Chart(ctx, {
         type: 'doughnut',
@@ -1152,6 +1164,7 @@
 
     /* ── Figure 8: Horizontal bar chart ── */
     (function() {
+      if (typeof Chart === 'undefined') return;
       const ctx = document.getElementById('gradeBarChart').getContext('2d');
       new Chart(ctx, {
         type: 'bar',

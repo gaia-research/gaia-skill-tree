@@ -11,7 +11,36 @@
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="../css/plaque.css">
   <script src="../js/icons.js"></script>
-  <script src="../js/rank-badge.js"></script>
+  <script>
+    // The .rank-badge DOM shape documented in js/rank-badge.js, built node by
+    // node: this sampler exercises the CSS primitive.
+    function rankBadgeNode(level, variant, size) {
+      function span(className, text) {
+        var node = document.createElement('span');
+        node.className = className;
+        if (text) node.textContent = text;
+        return node;
+      }
+      var badge = span('rank-badge');
+      badge.setAttribute('data-level', level);
+      badge.setAttribute('data-variant', variant);
+      badge.setAttribute('data-size', size || 'md');
+      badge.setAttribute('role', 'img');
+      badge.setAttribute('aria-label', level + (Number(level) === 1 ? ' star' : ' stars'));
+      if (variant !== 'stars') badge.appendChild(span('rank-badge__chip', level + '★'));
+      if (variant !== 'chip') {
+        var stars = span('rank-badge__stars');
+        stars.setAttribute('aria-hidden', 'true');
+        for (var i = 1; i <= 6; i++) {
+          var star = span('rank-badge__star', '★');
+          star.setAttribute(i <= Number(level) ? 'data-on' : 'data-off', '');
+          stars.appendChild(star);
+        }
+        badge.appendChild(stars);
+      }
+      return badge;
+    }
+  </script>
   <style>
     body { padding: 4rem 1.5rem 6rem; max-width: 1200px; margin: 0 auto; }
     .sampler-h1 {
@@ -198,9 +227,8 @@
     <div class="rank-row">
       <div class="label">0★ → 6★</div>
       <script>
-        ['0','1','2','3','4','5','6'].forEach(function(n){
-          document.write(window.rankBadge(n, { variant: 'chip' }));
-        });
+        document.currentScript.after.apply(document.currentScript,
+          ['0','1','2','3','4','5','6'].map(function(n){ return rankBadgeNode(n, 'chip'); }));
       </script>
     </div>
   </section>
@@ -211,9 +239,13 @@
     <div class="rank-row">
       <div class="label">0★ → 6★</div>
       <script>
-        ['0','1','2','3','4','5','6'].forEach(function(n){
-          document.write('<span style="display:inline-block;min-width:8rem">' + window.rankBadge(n, { variant: 'stars' }) + '</span>');
-        });
+        document.currentScript.after.apply(document.currentScript,
+          ['0','1','2','3','4','5','6'].map(function(n){
+            var cell = document.createElement('span');
+            cell.setAttribute('style', 'display:inline-block;min-width:8rem');
+            cell.appendChild(rankBadgeNode(n, 'stars'));
+            return cell;
+          }));
       </script>
     </div>
   </section>
@@ -224,9 +256,13 @@
     <div class="rank-row">
       <div class="label">0★ → 6★</div>
       <script>
-        ['0','1','2','3','4','5','6'].forEach(function(n){
-          document.write('<span style="display:inline-flex;gap:.5rem;align-items:center">' + window.rankBadge(n, { variant: 'full' }) + '</span>');
-        });
+        document.currentScript.after.apply(document.currentScript,
+          ['0','1','2','3','4','5','6'].map(function(n){
+            var cell = document.createElement('span');
+            cell.setAttribute('style', 'display:inline-flex;gap:.5rem;align-items:center');
+            cell.appendChild(rankBadgeNode(n, 'full'));
+            return cell;
+          }));
       </script>
     </div>
   </section>
@@ -237,24 +273,24 @@
     <div class="pixel-row">
       <div>
         <strong>HoH plaque</strong>
-        <script>document.write(window.rankBadge(4, { variant: 'chip' }));</script>
+        <script>document.currentScript.after(rankBadgeNode(4, 'chip'));</script>
       </div>
       <div>
         <strong>Profile settled</strong>
-        <script>document.write(window.rankBadge(4, { variant: 'chip' }));</script>
+        <script>document.currentScript.after(rankBadgeNode(4, 'chip'));</script>
       </div>
       <div>
         <strong>Explorer hero</strong>
-        <script>document.write(window.rankBadge(4, { variant: 'chip' }));</script>
+        <script>document.currentScript.after(rankBadgeNode(4, 'chip'));</script>
       </div>
       <div>
         <strong>Named tile</strong>
-        <script>document.write(window.rankBadge(4, { variant: 'chip' }));</script>
+        <script>document.currentScript.after(rankBadgeNode(4, 'chip'));</script>
       </div>
       <div>
         <strong>Filter tab (inside .ns-tab)</strong>
         <button class="filter-tab-mock" aria-pressed="true" data-level="4">
-          <script>document.write(window.rankBadge(4, { variant: 'chip' }));</script>
+          <script>document.currentScript.after(rankBadgeNode(4, 'chip'));</script>
         </button>
       </div>
     </div>
@@ -265,10 +301,17 @@
     <p><code>data-pattern="journey"</code> annotates the only catalog-shaped surface that intentionally reads <em>ascending</em> (0★ → 6★).</p>
     <div class="ascension-strip" data-pattern="journey">
       <script>
+        var journey = [];
         for (var i = 0; i <= 6; i++) {
-          document.write(window.rankBadge(i, { variant: 'chip' }));
-          if (i < 6) document.write('<span class="arrow">→</span>');
+          journey.push(rankBadgeNode(i, 'chip'));
+          if (i < 6) {
+            var arrow = document.createElement('span');
+            arrow.className = 'arrow';
+            arrow.textContent = '→';
+            journey.push(arrow);
+          }
         }
+        document.currentScript.after.apply(document.currentScript, journey);
       </script>
     </div>
   </section>
@@ -280,12 +323,12 @@
       <div class="plaque-mock">
         <div class="slug">karpathy/autoresearch</div>
         <div class="title">The Scholar's Compass</div>
-        <script>document.write(window.rankBadge(6, { variant: 'stars' }));</script>
+        <script>document.currentScript.after(rankBadgeNode(6, 'stars'));</script>
       </div>
       <div class="plaque-mock">
         <div class="slug">glincker/readme-generator</div>
         <div class="title">The Document Weaver</div>
-        <script>document.write(window.rankBadge(3, { variant: 'stars' }));</script>
+        <script>document.currentScript.after(rankBadgeNode(3, 'stars'));</script>
       </div>
     </div>
   </section>
@@ -297,12 +340,12 @@
       <div class="plaque-mock">
         <div class="slug">karpathy/autoresearch</div>
         <div class="title">The Scholar's Compass</div>
-        <script>document.write(window.rankBadge(6, { variant: 'full' }));</script>
+        <script>document.currentScript.after(rankBadgeNode(6, 'full'));</script>
       </div>
       <div class="plaque-mock">
         <div class="slug">addy-osmani/test-driven-development</div>
         <div class="title">The Red-Green Oath</div>
-        <script>document.write(window.rankBadge(2, { variant: 'full' }));</script>
+        <script>document.currentScript.after(rankBadgeNode(2, 'full'));</script>
       </div>
     </div>
   </section>
@@ -315,7 +358,7 @@
         <div class="slug" style="font-family:var(--font-display);font-style:italic;font-size:1rem">/concurrency-juggle</div>
         <span class="unclaimed-label">Unclaimed</span>
       </div>
-      <script>document.write(window.rankBadge(5, { variant: 'chip' }));</script>
+      <script>document.currentScript.after(rankBadgeNode(5, 'chip'));</script>
     </div>
   </section>
 
@@ -325,9 +368,14 @@
     <div class="filter-tab-row">
       <button class="filter-tab-mock" aria-pressed="true">All</button>
       <script>
-        ['0','1','2','3','4','5','6'].forEach(function(n){
-          document.write('<button class="filter-tab-mock" data-level="' + n + '">' + window.rankBadge(n, { variant: 'chip' }) + '</button>');
-        });
+        document.currentScript.after.apply(document.currentScript,
+          ['0','1','2','3','4','5','6'].map(function(n){
+            var tab = document.createElement('button');
+            tab.className = 'filter-tab-mock';
+            tab.setAttribute('data-level', n);
+            tab.appendChild(rankBadgeNode(n, 'chip'));
+            return tab;
+          }));
       </script>
     </div>
   </section>
@@ -336,7 +384,7 @@
     <h2>OG card mock — large size, full variant</h2>
     <p>Social cards use the <code>size="lg"</code> attribute so chips read at the 1200×630 raster.</p>
     <div class="og-mock">
-      <script>document.write(window.rankBadge(6, { variant: 'full', size: 'lg' }));</script>
+      <script>document.currentScript.after(rankBadgeNode(6, 'full', 'lg'));</script>
       <div>
         <div class="og-title">karpathy / autoresearch</div>
         <div class="title" style="color:var(--honor-red);font-family:var(--font-mono);font-size:.85rem;margin-top:.25rem">@karpathy · Transcendent ★ · 6★</div>

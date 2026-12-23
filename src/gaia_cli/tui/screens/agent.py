@@ -49,7 +49,7 @@ def _load_skills(registry_path: str) -> list[dict]:
                 "detected": is_detected,
                 "owned": is_owned,
             }
-    except Exception:
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
         pass
 
     # 2. Named skills from registry (overlay meta if missing)
@@ -74,7 +74,7 @@ def _load_skills(registry_path: str) -> list[dict]:
                 }
             else:
                 skills[sid]["installed"] = skills[sid]["installed"] or (sid in installed_ids)
-    except Exception:
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
         pass
 
     # Sort: detected/local first, then installed, then by branch weight, then alphabetical

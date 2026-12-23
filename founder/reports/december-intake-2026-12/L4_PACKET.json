@@ -1,0 +1,778 @@
+[
+ {
+  "candidate": "GoogleChrome/modern-web-guidance (proposed id: modern-web-platform-guidance; upstream skill name: modern-web-guidance)",
+  "issue": 2477,
+  "upstreamUrl": "https://github.com/GoogleChrome/modern-web-guidance (published release mirror). Real source repo: https://github.com/GoogleChrome/modern-web-guidance-src",
+  "skillMdBlobUrl": "https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/SKILL.md (tag form: .../blob/v1.0.5/skills/modern-web-guidance/SKILL.md). The intake used /blob/main/..., which is mutable; the file changed 20 times in 221 commits (last on v1.0.4, 2026-12-07).",
+  "pinnedSha": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0 (GoogleChrome/modern-web-guidance HEAD = tag v1.0.5, 2026-12-14T14:54:42Z, github-actions[bot] release commit). Source repo GoogleChrome/modern-web-guidance-src HEAD observed at 473cb7037e079edfb101076a6e30c33c9d4050cd (2026-12-18).",
+  "skillMdSha256": "a7d4ef83cd43097ba2f79da609c1c608602802b1a9d53ac49d7f656e09d42b91 (skills/modern-web-guidance/SKILL.md at f86bda7; 83 lines). Sibling skills/chrome-extensions/SKILL.md = c67d9e4ba9da93ed0da8b0147235e5890aa24e659548f65b7765c5af0a470c3f (530 lines, not in scope). In the source repo the template guides/modern-web-guidance/SKILL.md (sha256 e47c452d...) differs from the mirror only on the --skill-version token (SKILL_VERSION placeholder vs 2026_12_03-43a3eefc).",
+  "author": "GoogleChrome (Chrome developer relations team; Paul Irish, Micah Jo, Rick Viscomi, Connor Clark and others commit upstream; docs/blog by Philip Walton). Intake submitted by mbtiongson1 (repo maintainer) as discovery-only.",
+  "license": "Apache-2.0 (LICENSE file and GitHub license field, both repos) for code. README states guides/ content is CC-BY-4.0 and portions are derived from MDN Web Docs, W3C, WHATWG and IETF specifications. No separate LICENSE file for the CC-BY content was found in the mirror root (only LICENSE = Apache-2.0); file-level scope of CC-BY vs Apache is unverified (submitter also flagged this).",
+  "purpose": "Skill instructs an agent to run, before any HTML/CSS/client-side JS task, `npx -y modern-web-guidance@latest search \"<2-5 word query>\" --skill-version ...`, then `retrieve <id>` to load the matching guide(s) from a corpus of 217 markdown guides (about 16 discipline folders: accessibility, css, forms, html, js, performance, privacy, security, pwa, ui-*, user-experience, wasm, built-in-ai...), then verify the implementation against the guide, apply Baseline-aware fallbacks and attribute the guidance; optional `legacy-scan` modernization flow (about 20% of guides have deterministic rules). Declared as 'MANDATORY: Execute FIRST' for UI tasks.",
+  "repoMetrics": {
+   "stars": 31314,
+   "forks": 1401,
+   "humanContributors": 3,
+   "commits": 221,
+   "createdAt": "2026-03-23",
+   "lastPush": "2026-12-14T14:55:30Z (mirror); source repo last push 2026-12-20T12:14:16Z",
+   "metricsSource": "Composio GITHUB_GET_A_REPOSITORY and GITHUB_LIST_REPOSITORY_CONTRIBUTORS for GoogleChrome/modern-web-guidance (the repo hosting the SKILL.md blob), plus git clone/rev-list; source repo GoogleChrome/modern-web-guidance-src: 13,049 stars, 785 forks, 82 human contributors, at least 1000 commits, created 2026-01-27."
+  },
+  "strongestEvidence": "Official Chrome-team publisher with real human maintenance (82 human contributors on the source repo, weekly releases since March 2026, Apache-2.0), massive adoption signals (31,314 stars on the install repo, skills.sh 120.4K installs for this skill, listings across Claude/Cursor/Copilot/Codex ecosystems), a public eval harness with open graders, and at least two independent hands-on write-ups showing it changes agent output (more native dialog/popover/switch use).",
+  "strongestCounterevidence": "All quantitative efficacy claims are first-party or vendor-published (README table, dashboard, Chrome case studies), with the MetaMask figures not reconciled across language versions and no adopter-side source. The only independent measurement found (redreamality, small free-tier models, one task) shows no gain for a stronger model and 5x slower runs with about 4x input tokens. The SKILL.md is a thin wrapper that executes unpinned `npx ...@latest`, so the pinned SHA does not pin behavior; telemetry (including agent search queries) is on by default; the mirror is a bot-generated release artifact; the host repo's popularity is brand-driven and also covers a second skill. A TM of A would rest on host stars, not on demonstrated skill quality.",
+  "dependenciesAndRuntime": "Node.js 22+ and outbound network to npm each time (`npx -y modern-web-guidance@latest ...`); approval-gated harnesses need allowlisting of that exact command; offline mode via `npx --offline` only if cached; SKILL.md says to request network approval before first run and to set NPM_CONFIG_CACHE if ~/.npm is read-only. Telemetry on by default (see facts). Uses Google-hosted npm package executed at @latest with no integrity pin in the SKILL.md. Skill body is only 83 lines; the value lives in the npm-delivered CLI and 217 guides (mirrored in-repo under skills/modern-web-guidance/guides/ for browsing).",
+  "safetyPrivacyLicensing": "No malicious content seen in SKILL.md or README. Risks to disclose: (1) unpinned `@latest` executes remote code and returns remote guide text into agent context on every task (mutable behavior behind an immutable SKILL.md SHA, prompt-injection surface if the package were compromised); (2) default-on telemetry including agent-authored search queries, opt-out via flag/.mwgrc/env var; (3) mandatory-trigger frontmatter ('Execute FIRST for all HTML/CSS and clientside JS tasks. Do NOT skip') raises tool-call and token cost and competes with other instructions; (4) licensing mixed: Apache-2.0 code, CC-BY-4.0 guide content, MDN/W3C-derived material, attribution requirement for CC-BY. A Gaia entry would link rather than redistribute, which lowers licensing risk. Co-hosted chrome-extensions skill is a separate candidate and should not ride along.",
+  "overlappingGenerics": [
+   "web-best-practices (fusion, provisional; prerequisites code-review-pipeline + performance-tuning; description only 'Web Best Practices'; sole evidence addyosmani/web-quality-skills; zero named implementations). Closest semantic fit by name; prerequisites are audit/perf oriented and do not match the retrieve-then-implement guidance workflow.",
+   "web-accessibility (fusion; browser-control + ux-audit; description 'Accessibility') - guides cover a11y but it is one of 16 disciplines.",
+   "performance-tuning (basic) and web-quality-audit (fusion: performance, a11y, SEO, best practices audit) - overlap for CWV guides; those are audit/profile capabilities, not implementation guidance.",
+   "retrieve / knowledge-query (basic) - the mechanism (search then retrieve from a corpus) matches, but the domain content is the point, so not a good primary mapping.",
+   "ui-audit / ux-audit (basic) - review-oriented, partial overlap.",
+   "design-generation (fusion) - target of addy-osmani/frontend-ui-engineering; visual/UX production rather than platform-API currency.",
+   "No existing generic states 'choose current native web-platform APIs with Baseline-aware fallbacks'."
+  ],
+  "closestNamed": [
+   "addy-osmani/frontend-ui-engineering (2\u2605, genericSkillRef design-generation)",
+   "addy-osmani/performance-optimization (genericSkillRef performance-tuning family)",
+   "addy-osmani/browser-testing-with-devtools",
+   "pbakaus/impeccable (frontend design guidance)",
+   "emilkowalski/animation-performance and related animation skills",
+   "leonxlnx/taste-skill and imagegen-frontend-web (frontend design/taste, different purpose)",
+   "Note: web-best-practices has zero named implementations; no registry text mentions modern-web-guidance or GoogleChrome."
+  ],
+  "topologyAlternatives": "(A) accept-existing-generic: map to fusion web-best-practices (semantic fit by name; precedent exists for named skills under fusion generics, e.g. design-generation; but its prereqs and vague description may not fit; mapping would make this skill the first and thus Origin-eligible named implementation if it publishes at 2 stars or higher). (B) new-generic: basic `modern-web-platform-guidance` as the submitter proposed (no prerequisites; falsifiable description: retrieves current platform implementation guidance and compatibility constraints to choose native HTML/CSS/JS features with progressive enhancement). Risk: near-duplicate of web-best-practices and a vendor-flavoured scope. (C) new-fusion: no justified prerequisites (retrieve + web-best-practices would be synthetic). (D) suite: no; skills in repo are two unrelated skills, and the chrome-extensions skill is a different bucket. (E) support: not applicable (it is a standalone SKILL.md, not a helper component). (F) duplicate/reject: only if L4 judges web-best-practices to be the same capability AND wants no named entry; rejection grounds would be first-party-only efficacy plus runtime/telemetry caveats. (G) defer-pending-evidence: reasonable if the founder wants one independent reproduction before granting a possibly 4-star rank driven by host stars.",
+  "recommendedMapping": "If approved: named skill id GoogleChrome/modern-web-guidance, genericSkillRef web-best-practices (fusion, provisional), links.github https://github.com/GoogleChrome/modern-web-guidance/blob/v1.0.5/skills/modern-web-guidance/SKILL.md, publisher GoogleChrome, attributed, no suite, no fusion prerequisites for the named skill. Alternative if new generic is chosen: basic generic modern-web-platform-guidance with prerequisites [] as in the intake.",
+  "recommendation": "accept-existing-generic",
+  "recommendationRationale": "Advisory, moderate-low confidence. The capability (apply current web-platform best practices) is already nominally covered by the existing provisional fusion generic web-best-practices, which has no named implementations, so a new basic generic would likely be a near-duplicate and the intake's own checklist left 'no existing generic subsumes this' unchecked. This candidate is a credible, official, actively maintained, Apache-2.0 skill with large verifiable adoption, so outright rejection is hard to justify; but semantic retrieval (prefill) could not run, web-best-practices is described only as 'Web Best Practices' with audit/performance prerequisites, so fit is judged by name and grep, not by embeddings. If the founder finds that mapping too loose, the next-best option is new-generic (basic modern-web-platform-guidance) rather than fusion or suite. Defer-pending-evidence is the cautious alternative given first-party-only efficacy evidence. Whatever the topology, the registry entry should use a pinned tag/commit blob URL (not /blob/main), exclude the sibling chrome-extensions skill, record the @latest/telemetry/license caveats in the node notes, and not treat host stars as proof of skill efficacy (stars would still produce a forecast TM of about 134, grade A, on the mirror).",
+  "forecast": {
+   "rowsUsed": "Rows written to <scratch>/research/modern-web-guidance/rows-mirror.json, rows-mirror-plus-src.json, rows-src-only.json. Scenario 1 (rows-mirror.json): github-stars-own https://github.com/GoogleChrome/modern-web-guidance stars 31314 sourceStartedAt 2026-03-23 grade A claimStatus verified; repo-own same URL commits 221 contributors 3 (human accounts only) sourceStartedAt 2026-03-23 grade B claimStatus verified. Scenario 2 adds repo-own https://github.com/GoogleChrome/modern-web-guidance-src commits 1000 (lower bound) contributors 82 sourceStartedAt 2026-01-27 grade B claimStatus inferred. Scenario 3 (src only): stars 13049 verified plus the same inferred repo-own. All run with --blob-verified (no verified links.github blob URL has been confirmed by a gaia verifier; the tag URL exists and returns the file in the shallow clone).",
+   "verifiedOnly": "Scenario 1 as printed: scope named-own/proposal, canonical false, verifiedOnly tm 133.814 grade A maxStars 4 limits []; Scenario 3 verifiedOnly tm 109.045 grade A maxStars 4 limits [].",
+   "withProvisional": "Scenario 1 as printed: tm 133.814 grade A maxStars 4 limits [] (no provisional rows). Scenario 2 as printed: tm 164.082 grade A maxStars 4 limits []. Scenario 3 as printed: tm 145.045 grade A maxStars 4 limits []. genericResolution 'not evaluated'; forecast is advisory only, not canonical TM. Note: stars alone (A, at least 100 TM) drive the grade; the two repositories are one lineage, so Scenario 2 likely overstates if the src repo-own row is later counted as separate-source stars."
+  },
+  "decisionRequested": "Founder L4 topology decision for #2477: (1) Choose one: map GoogleChrome/modern-web-guidance skills/modern-web-guidance/SKILL.md as a named skill under existing generic web-best-practices (agent recommendation), OR create new basic generic modern-web-platform-guidance, OR defer until an independent (non-Google) reproduction of the eval uplift exists, OR reject. (2) Confirm which repository is the canonical evidence subject (the GoogleChrome/modern-web-guidance release mirror that hosts the SKILL.md, vs modern-web-guidance-src; recommended: the mirror for the blob/stars, with the src repo recorded as lineage and not double-counted). (3) Confirm the pinned blob (tag v1.0.5, commit f86bda7, SKILL.md sha256 a7d4ef83...) replaces the /blob/main URL in the intake. (4) Confirm that chrome-extensions in the same repo is out of scope for this intake.",
+  "verifiedFacts": [
+   "Repo GoogleChrome/modern-web-guidance: created 2026-03-23, pushed 2026-12-14, 31,314 stars, 1,401 forks, 118 watchers, 1 open issue, Apache-2.0, not archived, owner org GoogleChrome (Composio GITHUB_GET_A_REPOSITORY, read 2026-12-21).",
+   "Mirror has 221 commits: 199 by github-actions[bot] (weekly 'Release vX' commits, v0.0.2 2026-03-23 to v1.0.5 2026-12-14), 19 Paul Irish, 2 Connor Clark, 1 Micah Jo. Contributors API: 3 human accounts (paulirish, connorjclark, micahjo7) plus the bot. The mirror is a generated release artifact; package.json/README point to modern-web-guidance-src as the source.",
+   "Source repo GoogleChrome/modern-web-guidance-src: created 2026-01-27, pushed 2026-12-20, 13,049 stars, 785 forks, 402 open issues, Apache-2.0; contributors API returned 85 entries = 82 human accounts + dependabot, github-actions and chrome-devrel-infra bots (top: paulirish 423, micahjo7 309, rviscomi 254). Bounded fetch --depth=1000 reached 1000 commits without hitting root, so the true count is greater than or equal to 1000 (exact count not measured). Sum of per-human contributor contributions is about 1,670 (a contribution sum, not a unique-commit count).",
+   "Source repo has GOVERNANCE.md (Contributors, Peers, Content Area Tech Leads, Owners; new guidance authored only by Peers), CODEOWNERS and CONTRIBUTING.md.",
+   "Maintenance cadence is weekly (release commits every Monday, v1.0.0 on 2026-11-10, v1.0.5 on 2026-12-14).",
+   "SKILL.md depends at runtime on `npx -y modern-web-guidance@latest` (network + npm fetch on every search/retrieve; the CLI script modern-web.mjs is NOT in the pinned repo, it ships in the npm package). The SKILL.md blob SHA therefore pins only the instructions, not the executed code or the guide text (README/blog posts say --skill-version selects a guide snapshot, but the lock behavior was reported by a reviewer as not pinning guide content).",
+   "README Telemetry & Privacy section: Google collects anonymous usage data by default (installation counts, calling agent name, retrieved guide IDs and the agent-generated search queries); opt out via --telemetry=false, `\"telemetry\": false` in .mwgrc or DISABLE_TELEMETRY=1.",
+   "README publishes an eval table: claude_code (opus-5-5) 229 tasks / about 2,025 checks, unguided 55% to guided 92% (+37pp) on Dec 9; antigravity_cli 57% to 97%; codex_cli 49 to 85% on Nov 20. Methodology: Playwright graders over 2 base apps, graders calibrated against golden solutions authored by Claude/Codex/AGY agents. These are first-party results.",
+   "Eval dashboard (googlechrome.github.io/modern-web-guidance-src) shows nightly A/B jobs for Claude Code, Codex CLI, Antigravity CLI; guides, base apps, prompts and graders are public in the src repo; runner setup and rerun instructions are not clearly documented (WebFetch summary; headline numbers were still loading).",
+   "Marketplace/listing figures observed 2026-12-21: skills.sh googlechrome/modern-web-guidance page lists modern-web-guidance 120.4K installs and chrome-extensions 25.6K (146.0K total), no audit badges; claude.com/plugins page 219 installs 'Made by Google Chrome'; also listed on awesome-copilot, Cursor marketplace, mcpservers.org and other directories.",
+   "Prefill tool could not be used: `gaia dev prefill` needs sentence-transformers (not installed) and the embeddings artifact is stale (7 missing entries). It wrote nothing; topology was assessed by grep over registry/nodes and registry/named."
+  ],
+  "reportedClaims": [
+   "Chrome v1.0 launch post (Philip Walton, 2026-11-10): public benchmark 91% vs about 51% pass unguided; partner case studies reported by Chrome: Policybazaar 92% less manual audit effort; WeTV 87% faster perf debugging and 90% of failed perf checks resolved; note inc. 61% to 94% on a 180-run production eval; MetaMask review bot about 480 PRs reviewed, 64 commented, 43 fixes (a Japanese-language version of the post gives 64 PRs / 122 findings; the figures were not reconciled). No MetaMask-side source was found.",
+   "README/claude.com listing: agents improve from roughly 50-57% to 78-88% (listing) or 85-98% (README table); numbers differ between surfaces and dates.",
+   "README: 'Stewarded by the Google Chrome, Microsoft Edge, Mozilla Firefox, and MDN teams'; launch post says Firefox and Edge 'joined' with input; scope of their contribution undocumented.",
+   "Chrome docs: install paths for Claude Code, Codex, Cursor, Antigravity, Copilot, WebStorm, Kimi Code, Grok Build and `npx skills`.",
+   "Hands-on blog (Remy / redreamality.com, 2026-11-21, OpenCode free-tier models, 1 task, 1 run per model, Chrome 156 only): skill raised check passes for two of three small models (14/16 to 16/16 and 13/16 to 16/16), left a strong model unchanged (16/16 both), but with-skill runs were slower (7m07s vs 1m25s on deepseek; two runs hit the 15 min timeout), used about 4x input tokens and returned 28-53 KB per retrieve call; also reported telemetry on by default and search queries sent to Google. Independent author, tiny sample.",
+   "dev.to (Erik Hanchett, AWS developer advocate, 2026-11-25, Kiro CLI + Claude Opus 5.5, one Vue storefront): legacy-scan found two items; agent modernized a toggle with the native switch attribute plus polyfill; author notes the scanner has rules for only 38 guides (about 20%) and calls it 'a must try' (enthusiastic, AI-assisted post, single app).",
+   "Other write-ups located but not read in full: zenn.dev (suwash, 2026-11-15), vibecoding.ae, flowtivity.ai, a Medium post and mattriley.tools; all appear to be descriptive/secondary."
+  ],
+  "inferences": [
+   "Official Chrome stewardship plausibly improves guide currency and Baseline accuracy, but it does not independently validate efficacy; every quantitative efficacy number found (README, dashboard, case studies, listing) is first-party or vendor-published.",
+   "The 31k stars on the mirror and the 13k stars on the source repo are likely driven by Google/Chrome brand, launch coverage and marketplace placement, not by evidence that this particular skill is valuable; the repo hosts two skills (modern-web-guidance and chrome-extensions) and the skills.sh install split (120.4K vs 25.6K) suggests most traffic is this skill, but installs are not usage.",
+   "The skill appears useful mainly for weaker or cheaper models; the one independent controlled-ish test showed no gain and large time/token cost for a stronger model. Value for Gaia's user base (mostly frontier-model users) is uncertain.",
+   "A forecast TM of grade A would result almost entirely from host-repo stars; it would measure popularity of the host, not skill quality.",
+   "The two repos are one project; counting stars from both would double count the same source. Treat as one lineage even though no formal repositoryLineage declaration exists."
+  ],
+  "unknowns": [
+   "True unique commit count of modern-web-guidance-src (lower bound 1000 only).",
+   "Whether the CC-BY-4.0 guide content has per-file license headers or a separate LICENSE; whether redistributing guides is permitted by Gaia's registry model (Gaia would only link the SKILL.md, not copy guides).",
+   "npm package supply chain: contents of modern-web-guidance@latest on npm, provenance attestations, whether search is local/offline (claude.com listing says 'offline search model with no API keys') or sends queries to Google (blog reviewer says queries go to Google by default); not audited.",
+   "Whether any independent organisation (not Google-published) reproduced the eval uplift; MetaMask/WeTV/Policybazaar/note inc. claims have no first-party-of-the-adopter confirmation found.",
+   "Whether the skill's 'MANDATORY first' trigger improves or degrades overall agent behavior across tasks (prompt precedence, token cost); only one small independent measurement exists.",
+   "Intake body's evidence type names (repo, ecosystem-integration) are not current Gaia evidence types; real rows would need re-authoring.",
+   "Whether L4 considers the mirror (release artifact, 3 human contributors) or the source repo (82 humans) the canonical `repo-own` subject."
+  ],
+  "sources": [
+   "https://github.com/GoogleChrome/modern-web-guidance (cloned at f86bda7; SKILL.md, README.md, LICENSE, package.json, plugin.json read)",
+   "https://github.com/GoogleChrome/modern-web-guidance-src (shallow clone at 473cb70; GOVERNANCE.md, LICENSE; metrics via Composio)",
+   "https://developer.chrome.com/docs/modern-web-guidance",
+   "https://developer.chrome.com/blog/modern-web-guidance-v1",
+   "https://developer.chrome.com/blog/metamask-modern-web-guidance",
+   "https://googlechrome.github.io/modern-web-guidance-src/",
+   "https://www.skills.sh/googlechrome/modern-web-guidance",
+   "https://claude.com/plugins/modern-web-guidance",
+   "https://redreamality.com/blog/modern-web-guidance-skill-hands-on/",
+   "https://dev.to/erikch/the-modern-web-guidance-skill-from-google-is-a-must-try-4c0i",
+   "https://github.com/gaia-research/gaia-skill-tree/issues/2477",
+   "/home/user/gaia-skill-tree/registry/nodes/fusion/web-best-practices.json",
+   "/home/user/gaia-skill-tree/registry/named/addy-osmani/frontend-ui-engineering.md",
+   "/home/user/gaia-skill-tree/docs/agents/curation-authority-map.md",
+   "<scratch>/research/modern-web-guidance/ (rows-mirror.json, rows-mirror-plus-src.json, rows-src-only.json, repo/, src/)"
+  ],
+  "review": {
+   "ref": "GoogleChrome/modern-web-guidance (modern-web-platform-guidance)",
+   "upheld": false,
+   "problems": "Core topology fact is wrong. The packet says web-best-practices has zero named implementations and that this skill would be the first named implementation and Origin-eligible. In fact registry/named/emilkowalski/mobile-native.md (status: named, level 4\u2605, genericSkillRef: web-best-practices) already maps to it, and it likely holds the bucket Origin as a 4\u2605. A new named skill at about 2-4\u2605 would be a sibling that does not take Origin unless it outranks mobile-native. web-best-practices is also a prerequisite of two other fusions (knowledge-aware-frontend, web-quality-audit), so the generic is more load-bearing than the packet implies. This makes option A (accept-existing-generic) more defensible than stated: precedent exists, and the generic's description, 'Web Best Practices', is broad enough to hold a web-platform guidance skill. The 'closest named' list also omits mobile-native, which is the closest same-generic sibling. Verified OK: the SKILL.md at tag v1.0.5 exists, tag v1.0.5 resolves to commit f86bda7, and the sha256 a7d4ef83... matches the raw file. Evidence typing is consistent with the authority map: github-stars-own and repo-own are cross-type, so both count, and repo-own commits from a contributor-contribution sum must be labelled inferred. The stars-driven grade-A forecast is plainly popularity-driven, as the packet says, and the packet disclosed that. Weaker points: (a) lineage. The mirror and the src repo are not a declared rename or successor, so the engine would treat them as separate repo-own rows. The Scenario 2 and 3 repo-own source row with 82 contributors is inferred and should not be ingested, because contributors squared gives about 13k raw before the 60 cap and would overstate. Use only the mirror, or the source repo, for repo-own. (b) Mirror contributors are 3 human accounts, but these are bot-generated release commits, so repo-own on the mirror measures the release pipeline rather than the project. The src repo is the true development repo. The canonical repo-own subject question is therefore not trivial, and links.github pointing at the mirror creates a mismatch. (c) skills.sh 120.4K installs and the claude.com 219 installs are marketplace figures, not a Gaia evidence type, and they are unverified for skill-specific attribution. They should not be treated as independent adoption signals. (d) Independent efficacy evidence is thin. Only one small blog post and one enthusiastic AI-assisted post exist, and neither is social-signal-grade without view counts of 1,000 or more.",
+   "correctedDisposition": "accept-existing-generic, with corrections. Map to web-best-practices as a sibling named skill alongside emilkowalski/mobile-native (4\u2605, the current Origin candidate), not as the first implementation. Do not claim Origin. Pin the tag/commit blob URL. Use only one repository for repo-own, and flag the mirror versus src canonical subject for the founder. Record the @latest, telemetry and CC-BY caveats. Exclude chrome-extensions. Defer-pending-evidence remains a reasonable alternative, but it is not required, because the mapping creates no Origin shift."
+  },
+  "reviewMissing": "Not examined: (1) the other named skills mapped to web-best-practices; only mobile-native was found, and the packet missed it, so the Origin holder and the level ordering should be recomputed with the build. (2) Whether the npm package modern-web-guidance@latest is published, its provenance, and whether search is offline (unverified). (3) Per-file CC-BY versus Apache licensing. (4) The view counts of the independent write-ups, which are needed before any social-signal row. (5) Whether addy-osmani/source-driven-development or knowledge-aware-frontend overlap in purpose. (6) The star counts of the mirror (31,314) and src (13,049) were not re-verified live by me; I relied on the packet. (7) Whether the mirror's star inflation relative to src stems from the install-instructions pointing users to the mirror, which would be host-level popularity attribution."
+ },
+ {
+  "candidate": "mcollina/fastify-best-practices (proposed generic id: fastify-api-development)",
+  "issue": 2476,
+  "upstreamUrl": "https://github.com/mcollina/skills (skill at skills/fastify/SKILL.md; the SKILL.md frontmatter name is fastify-best-practices). Note: github.com/mcollina/fastify-best-practices does NOT exist (git ls-remote asks for credentials; REST GET returns 404). The issue's 'mcollina/fastify-best-practices' is the skill/Tessl tile name, not a repository.",
+  "skillMdBlobUrl": "https://github.com/mcollina/skills/blob/main/skills/fastify/SKILL.md",
+  "pinnedSha": "3a0074d0e7b404a57990e9270bf4ddbe787823fb (mcollina/skills main HEAD, committed 2026-12-14)",
+  "skillMdSha256": "d1d90340de01fe4b13aadcc868e69a15f98bf03d1dd881bacbb4762b93e93733 (skills/fastify/SKILL.md at the pinned commit). Related: rules/performance.md sha256 c289c912f7b39d0c65cb7c3545dcda40767a948ce48d8d0eeccec21020410396.",
+  "author": "Matteo Collina (mcollina); intake nominated by mbtiongson1 on 2026-11-17 as a research nomination, labels needs-triage, intake, no L4 implied",
+  "license": "MIT (Copyright (c) 2026 Matteo Collina); verified from LICENSE and the REST license field; no mixed licensing of bundled assets found.",
+  "purpose": "A guidance skill for building, configuring and debugging Fastify (Node.js) backend servers and REST APIs in TypeScript or JavaScript. SKILL.md (about 70 lines) is a router with a minimal quick-start server, reading-order suggestions and core principles. It links 19 rule files under skills/fastify/rules/ (about 8,240 lines in total) covering plugins and encapsulation, routes, JSON Schema validation, serialization, hooks and lifecycle, error handling, authentication, testing with inject(), performance (including autocannon benchmarking), Pino logging, TypeScript type stripping, decorators, content-type parsing, CORS and security, WebSockets, database integration, configuration, deployment and http-proxy/reply.from(). It is a static knowledge pack with code examples. It has no scripts, no bundled binaries and no external service dependency beyond npm packages named in examples (fastify, pino, autocannon, @platformatic/flame and others).",
+  "repoMetrics": {
+   "stars": 2002,
+   "forks": 146,
+   "commits": 45,
+   "humanContributors": 8,
+   "createdAt": "2026-01-27",
+   "lastPush": "2026-12-14T13:31:47Z",
+   "metricsSource": "Composio GITHUB_GET_A_REPOSITORY for mcollina/skills (2026-12-21) for stars, forks, createdAt and pushed_at; commit count and contributor tally from a full git fetch --depth=1000 history (45 commits; 8 human authors, no bots). The Composio contributors listing was partially truncated, so the tally is git-based. The fastify skill itself: 4 commits, 3 human authors, first 2026-01-31, last 2026-08-17. All metrics describe the HOST repository mcollina/skills (11 skills), except where marked as the skill path."
+  },
+  "strongestEvidence": "VERIFIED. (1) Repository facts at the pinned commit and via REST: mcollina/skills is MIT licensed, with a single copyright holder and no mixed licensing of bundled assets. Created 2026-01-27, last push 2026-12-14. 2,002 stars, 146 forks, 45 commits on main, 8 human committers (no bots or AI co-author accounts seen). The skill folder is a real, substantial 20-file pack. (2) Author credibility: the Fastify README lists Matteo Collina under Lead Maintainers and in the Core and Plugins teams, so the author is a primary authority on the framework. (3) The skill has an installable blob URL on main. (4) Third-party static scanners on skills.sh report Pass for Gen Agent Trust Hub, Socket and Snyk. Tessl's Snyk scan also shows Passed. (5) The forecast engine gives TM 116.551, grade A, from verified host-repo rows only, with max 4 stars once the blob is verified. REPORTED, not independently audited: skills.sh install counts (81.0K on 2026-10-24 per kipt.me; 99,172 on 2026-11-15 per collectivebrain.de; 96.5K per the issue; 125.3K per a live skills.sh fetch today). Tessl's Claude-Opus-scored review gives Quality 82%, Description 100%, Validation 90%.",
+  "strongestCounterevidence": "(1) The 116.55 TM is inherited from the HOST repository (mcollina/skills, 11 skills: documentation, fastify, init, linting-neostandard-eslint9, node, nodejs-core, oauth, octocat, skill-optimizer, snipgrapher, typescript-magician). Stars and commits measure the host, not this skill. There is no skill-specific validation, no benchmark, and no independent usage evidence for this skill. (2) All adoption evidence is aggregator install telemetry. It is not independent, and it contradicts itself across dates and sources (a cached search snippet showed 8.5K, others 81K, 96.5K, 99K and 125K), with no per-agent breakdown or active-use evidence. Installs are not views, so they are not an eligible social-signal. The issue's whathetech.net source is an AI-assisted page that states the desk 'did not run it' and only relays skills.sh. kipt.me is a sponsored aggregation that states no hands-on testing. collectivebrain.de is mainly aggregation plus a pattern-matching scan. None counts as independent adoption. (3) Tessl's AI review scored Content only 57% (Conciseness 2/3, Actionability 2/3, Workflow Clarity 2/3) and observed that the skill explains concepts Claude already knows. The overall score is 65 and there are no Tessl eval results. (4) The static review by Waxell (2026-11-03) left the skill 'on hold' with one high-rated finding: rules/performance.md:382 tells the agent to run an unpinned global `npm install -g autocannon`. I confirmed that line. It is a standard benchmarking-tutorial instruction (and autocannon is a Collina project), so the practical risk is low, but it is a real hygiene item. (5) The skill is small in change history: only 4 commits touch skills/fastify, 3 human authors, and the last is a table-of-contents edit on 2026-08-17. Of the three authors, Simon Maple's commit (tile.json) was for Tessl's registry and Alan Pope's was a description rewrite. The host's own benchmark docs (docs/skill-benchmark-runs.md) test node-best-practices and nodejs-core only, with no Fastify scenario. (6) Several mirrors and republishings exist (ilteoood/harness copy at 129 installs, Tessl tiles under simon/ and tessl-labs/, fellipeutaka/leon). They must not be counted as adoption. (7) Fastify-version drift: the skill states no Fastify major version, and I did not verify its rules against current Fastify. The 2026-12-14 repo HEAD change was to the nodejs-core skill, so the repo is active but the fastify skill itself has been static since August. (8) The issue's checklist item 'confirm proposed generic ID does not overlap existing Gaia taxonomy' is open. 'Fastify' in the ID is a product name, against the issue's own 'no vendor name' checkbox, although the description is vendor-neutral.",
+  "dependenciesAndRuntime": "None beyond npm packages used in examples (fastify, pino, @fastify/* plugins, autocannon, @platformatic/flame, TypeScript type stripping on a recent Node.js). No MCP server, API key, paid service, or hosted dependency. The host repo's package.json (private, devDependencies for linting) is not part of the skill, and its repository.url is a placeholder (your-org/node-skills).",
+  "safetyPrivacyLicensing": "No secrets, credentials or personal data in the skill. The unpinned `npm install -g autocannon` at rules/performance.md:382 (flagged high by Waxell static review) is a standard dev-tool benchmarking example; low practical risk, a hygiene note for the founder rather than a blocker. Snyk, Socket and Gen Agent Trust Hub report Pass on skills.sh. The skill has no scripts, binaries or network calls. MIT license permits redistribution. Attribution is to mcollina with the upstream blob URL.",
+  "overlappingGenerics": [
+   "api-call (basic): consumer-side HTTP calling from documentation, not building servers. Low overlap.",
+   "full-stack-developer (fusion): spec-to-merged-PR delivery with generic prerequisites. Distinct (workflow, not a framework capability).",
+   "performance-tuning (basic): profiling and optimization; overlaps the performance and benchmarking rule files only.",
+   "observability-instrumentation, generate-test / automated-testing: partial overlap with the logging and inject() testing rule files.",
+   "postgres-best-practices, supabase, react-performance-optimization (basic): precedent for technology-specific generics, not overlaps.",
+   "mcp-server-creation (fusion): builds MCP servers over APIs; different target.",
+   "No generic exists for designing or building server-side HTTP/REST APIs. `gaia dev prefill` could not run semantic retrieval (sentence-transformers is not installed and the embeddings artifact is truncated), so topology was checked by grep over node descriptions and named skills."
+  ],
+  "closestNamed": [
+   "None in the registry for server-side web frameworks. Nearest by shape: registry/named/supabase/supabase-postgres-best-practices.md and registry/named/vercel-labs/vercel-react-best-practices.md (product-specific best-practice packs mapped to product-named provisional generics). No named Fastify, Node.js, Express or REST-server implementation exists."
+  ],
+  "topologyAlternatives": "(a) new-generic with a framework-neutral id, e.g. http-api-development or backend-api-development (a basic generic with no prerequisites), with this skill as its only named implementation: preferred, since future Express/NestJS/Hono skills would then slot in as implementations. (b) new-generic named fastify-api-development as the issue proposes: acceptable but narrower, and mirrors the existing product-specific generics. Its name carries a framework/product name that the issue's own 'no vendor name' checkbox discourages. (c) accept-existing-generic: no existing bucket fits (api-call is a consumer skill, performance-tuning and automated-testing are partial). (d) new-fusion: not warranted; the pack has no prerequisite composition. (e) suite: the pack is one skill with 19 reference files, not several named skills; its 10 siblings in the host repo are unrelated intakes. (f) support: it is a standalone user-invocable skill pack, so support does not apply. (g) duplicate: no duplicate found in registry or issues; mirrors on Tessl/skills.sh forks are not registry duplicates. (h) reject or defer: justified only if the founder weighs the lack of skill-specific evidence above the host-level TM.",
+  "recommendedMapping": "ADVISORY: a new basic generic (no prerequisites, no fusion) named framework-neutrally, e.g. `http-api-development` (alternatively the issue's `fastify-api-development`), with a vendor-neutral description. The named implementation would be mcollina/fastify-best-practices with links.github https://github.com/mcollina/skills/blob/main/skills/fastify/SKILL.md, origin by the automatic highest-merit rule (it would be the only eligible contender). Evidence rows to ingest only if approved: github-stars-own 2,002 and repo-own 45 commits / 8 contributors at https://github.com/mcollina/skills, both labelled as shared host-repository evidence. Do not ingest any social-signal row from the install counts.",
+  "recommendation": "defer-pending-evidence",
+  "recommendationRationale": "Advisory only. This is a genuine, MIT-licensed, expert-authored, installable skill pack with a clean topology (no existing generic covers building server-side HTTP APIs), so reject or duplicate is not warranted, and the engine forecast (TM 116.551, A, 4\u2605 ceiling with a blob) would admit it. I lean to defer rather than admit because the case rests almost wholly on shared host-repository stars and commits across 11 unrelated skills, while skill-specific evidence is thin and non-independent. Installs come from aggregators and vary between 8.5K and 125K; the only quality measures are an AI-scored Tessl review (Content 57%) and one on-hold static review. There is no benchmark, no independent usage and no Fastify scenario in the author's own benchmark docs. The proposed id also carries a product name where a framework-neutral generic would be the better bucket, and a topology decision (product-specific vs neutral) is needed first. If the founder values the author's authority and the host evidence as the Gaia engine does (as in fahniazz/captions), the mapping to take is: new basic generic, framework-neutral id (e.g. http-api-development), this skill as its sole named implementation, no fusion/suite, evidence limited to the two verified host-repo rows, calibration left to the normal gaia dev calibrate flow, and no social-signal row from install counts.",
+  "forecast": {
+   "rowsUsed": "[{\"type\":\"github-stars-own\",\"source\":\"https://github.com/mcollina/skills\",\"stars\":2002,\"sourceStartedAt\":\"2026-01-27\",\"grade\":\"A\",\"claimStatus\":\"verified\"},{\"type\":\"repo-own\",\"source\":\"https://github.com/mcollina/skills\",\"commits\":45,\"contributors\":8,\"sourceStartedAt\":\"2026-01-27\",\"grade\":\"B\",\"claimStatus\":\"verified\"}] saved at <scratch>/research/fastify-best-practices/rows-verified.json. Printed scope named-own/proposal, canonical false. A second hypothetical file (rows-provisional.json) adds a social-signal row using the 96.5K INSTALL count as 'views' (reported). It is not an eligible evidence use, because installs are not views and the source is an aggregator. It is included only to show sensitivity. Full output: <scratch>/research/fastify-best-practices/forecast-output.txt",
+   "verifiedOnly": "tm 116.551, grade A, maxStars 2 with limit 'Star Bar: 3\u2605+ needs a verified links.github blob URL'; with --blob-verified: tm 116.551, grade A, maxStars 4, limits []. rowCount verified 2, reported 0, inferred 0, unknown 0.",
+   "withProvisional": "For the 2 verified rows: tm 116.551, grade A (identical to verifiedOnly; 4\u2605 ceiling with --blob-verified). With the ineligible hypothetical social-signal row (96,500 installs treated as views, claimStatus reported): tm 156.427, grade A, maxStars 2 (4 with --blob-verified), rowCount verified 2, reported 1. I do NOT recommend counting that row. A forecast is never canonical TM."
+  },
+  "decisionRequested": "Founder L4 topology decision for #2476: (A) approve a NEW basic generic with a framework-neutral id (agent's preferred shape if admitted: http-api-development) and the named skill mcollina/fastify-best-practices (links.github https://github.com/mcollina/skills/blob/main/skills/fastify/SKILL.md) as its implementation; (B) approve the issue's product-specific generic fastify-api-development instead; (C) defer until skill-specific independent evidence exists (for example a measured with/without benchmark, or independent first- or third-party demonstrations meeting the 1,000-view floor); or (D) reject. Also confirm that, if admitted, only the two verified host-repository rows (stars 2,002; repo-own 45 commits / 8 human contributors) are ingested and labelled as shared host evidence, and that the install counts and the unpinned-autocannon hygiene note are recorded as context only. No registry change is made by this research.",
+  "verifiedFacts": [
+   "The canonical source is github.com/mcollina/skills, path skills/fastify/SKILL.md. HEAD 3a0074d0e7b404a57990e9270bf4ddbe787823fb. SKILL.md sha256 d1d90340de01fe4b13aadcc868e69a15f98bf03d1dd881bacbb4762b93e93733.",
+   "SKILL.md frontmatter: name fastify-best-practices; description 'Guides development of Fastify Node.js backend servers and REST APIs...'; tags fastify, nodejs, typescript, backend, api, server, http. There are 19 rule files (8,242 lines in total) and a tile.json (name mcollina/fastify-best-practices, v0.1.0).",
+   "The repo license is MIT (Copyright (c) 2026 Matteo Collina). It has a single license file and no mixed licensing was found.",
+   "REST metadata (Composio GITHUB_GET_A_REPOSITORY, 2026-12-21): stars 2,002; forks 146; created 2026-01-27T14:53:01Z; pushed 2026-12-14T13:31:47Z; 12 open issues; not a fork; not archived; description 'My own collection of skills for modern Node.js development'.",
+   "Git history (full, 45 commits via fetch --depth=1000): 8 human authors. Matteo Collina has about 35 commits (2 emails). Others: Simon Maple (2, Tessl), James M Snell (3, nodejs-core), Alan Pope, key10, pinza8442, Vivian Mathews and G\u00fcrg\u00fcn Day\u0131o\u011flu (1 each). No bot or AI co-author accounts found. The contributors REST listing (partly truncated in my output) shows the same people plus a login that matches Vivian's commit.",
+   "4 commits touch skills/fastify: initial 2026-01-31 (Collina), 2026-03-09 (Alan Pope, description), 2026-03-13 (Simon Maple, tile.json for Tessl), 2026-08-17 (Collina, add contents to long reference files). The last commit to the whole repo was 2026-12-14.",
+   "Matteo Collina is listed under Lead Maintainers, Core team and Plugins team in fastify/fastify README.",
+   "No runtime dependencies or external services. The only install-type instructions are in examples: `npm install -g autocannon` at rules/performance.md:382 (confirmed) and `npx @platformatic/flame`, `npx tsc --noEmit`. No binaries, scripts or credentials handling beyond advice (secrets-management rules).",
+   "Blob URL https://github.com/mcollina/skills/blob/main/skills/fastify/SKILL.md resolves to a real file at the pinned commit, so a verified links.github blob can be produced.",
+   "No Gaia node, named skill or support piece mentions fastify or mcollina. A GitHub search of the Gaia issues shows no duplicate Fastify intake. Skill-optimizer and the other mcollina/skills members are not in the registry.",
+   "skills.sh live fetch today: 125.3K installs, first seen Jan 31 2026, audits Pass/Pass/Pass."
+  ],
+  "reportedClaims": [
+   "Issue: 'Matteo Collina is a Fastify lead maintainer' (now VERIFIED against the Fastify README).",
+   "Issue: '~96.5K skills.sh installs' (reported; other sources 81.0K at 2026-10-24, 99,172 at 2026-11-15, 125.3K live today; the figure moves daily and is not an audited usage count).",
+   "Issue: 'roughly 2K repository stars' (verified: 2,002 via REST today).",
+   "Issue: 'MIT license reported by third-party reviewers' (verified: the LICENSE file and REST both show MIT, copyright 2026 Matteo Collina).",
+   "whathetech.net: score 76/100 from reading the instructions 'not from running it' (AI-assisted, did not run it).",
+   "collectivebrain.de: automated scan of 21 files found no hidden characters, no download-and-run and no credential access (pattern search only).",
+   "Tessl: Quality 82%, Description 100%, Validation 90%, scored by anthropic/claude-opus-4-6 (an AI reviewer; Tessl also published the tile via a Tessl-employee commit).",
+   "Waxell: 1 high finding (unpinned autocannon install), static analysis on 2026-11-03, review 'on hold'."
+  ],
+  "inferences": [
+   "The forecast TM >= 100 is driven entirely by host-repository stars and repo-own, the same shape that put fahniazz/captions at 4\u2605 (shared host evidence, not component-specific validation). The engine would admit this skill at 4\u2605 on those rows alone, but that does not show the fastify skill is individually valuable.",
+   "The large install numbers suggest real distribution through the skills.sh CLI (`npx skills add mcollina/skills`), but that is one aggregator's telemetry and may include automated or one-off installs. I treat it as a weak signal only.",
+   "The skill's value probably comes from the author's authority and from reasonably complete, runnable examples; the generic knowledge in it overlaps what frontier models already know (consistent with the Tessl 57% content score).",
+   "A product-specific bucket (fastify-api-development) is likely to attract sibling intakes (express, nestjs, hono) that would each need their own bucket, whereas a framework-neutral bucket would absorb them as implementations.",
+   "The unpinned autocannon instruction is low practical risk (a developer benchmarking tool, authored by the same maintainer, run only on user request)."
+  ],
+  "unknowns": [
+   "Whether the Fastify rules are accurate for the current Fastify major version (the skill states none) and whether an agent using the skill produces measurably better Fastify code. No independent benchmark exists.",
+   "True active usage: skills.sh installs are not verified and the count differs widely by source and date.",
+   "The exact current install count and its trend (the figures from different dates and sources are not reconcilable).",
+   "Whether the founder wants framework-specific generics at all (precedent exists: postgres-best-practices, supabase and react-performance-optimization are product-specific provisional generics).",
+   "The REST contributors list was truncated in my tool output, so the 8 human committers come from git history, not from a full API tally.",
+   "Whether Tessl's Simon Maple commit counts as a vendor-originated mirror/registry action or a genuine contribution. I treated Tessl and all directory pages as non-independent."
+  ],
+  "sources": [
+   "https://github.com/mcollina/skills (clone at 3a0074d0e7b404a57990e9270bf4ddbe787823fb)",
+   "https://github.com/mcollina/skills/blob/main/skills/fastify/SKILL.md",
+   "https://github.com/fastify/fastify/blob/main/README.md (Lead Maintainers)",
+   "https://skills.sh/mcollina/skills/fastify-best-practices (125.3K installs, audits Pass)",
+   "https://tessl.io/registry/mcollina/fastify-best-practices/quality (Quality 82%, Content 57%, Validation 90%, Snyk passed; AI-scored)",
+   "https://waxell.ai/skills/mcollina/skills/skills/fastify (static review, 1 high finding, 2026-11-03)",
+   "https://whathetech.net/claude-skills/fastify-best-practices-by-mcollina (AI-assisted, did not run the skill; relays skills.sh 125,280)",
+   "https://kipt.me/guides/fastify-best-practices-skill (sponsored aggregation; 81.0K on 2026-10-24)",
+   "https://collectivebrain.de/en/skills/fastify-best-practices/ (aggregation; 99,172 installs on 2026-11-15)",
+   "https://daily.dev/posts/my-personal-skills-for-ai-assisted-node-js-development-6qg5aufff (author's own announcement, not independent)",
+   "https://github.com/gaia-research/gaia-skill-tree/issues/2476",
+   "Gaia registry: registry/nodes/basic/{api-call,postgres-best-practices,supabase,react-performance-optimization,performance-tuning}.json; registry/nodes/fusion/full-stack-developer.json; docs/agents/curation-authority-map.md; registry/named/fahniazz/captions.md"
+  ],
+  "review": {
+   "ref": "mcollina/fastify-best-practices (proposed generic id: fastify-api-development), issue 2476",
+   "upheld": true,
+   "problems": "The defer-pending-evidence recommendation holds. Two parts of the strongest-evidence claim need correcting before the founder sees it.\n\n(1) The Grade A claim is weaker than the packet presents it. Under the authority-map formulas, github-stars-own at 2,002 stars gives min(175, 35*log10(200.2)), about 80.6 TM, which is below the A floor of 100. The A grade therefore depends on the repo-own row. That row's contributors-squared term is driven by 8 committers across the 11-skill host repo. Those include James Snell (nodejs-core), the Tessl employee who added tile.json, and one-off commits. Only 3 authors touched skills/fastify. repo-own is correctly repository-wide per section 5 of the map, so ingesting it is legal. But the packet should state that grade A is carried by unrelated skills' contributors, not by this skill.\n\n(2) The packet labels the TM as VERIFIED. The inputs are verified, but the 116.551 figure is an advisory forecast and not a skill-level result. It should be labelled a host-repo forecast.\n\nChecks I re-ran. The SKILL.md blob sha256 matches d1d90340... at the pinned path. git ls-remote HEAD is 3a0074d0, matching the pin. The packet's evidence-type usage is correct: github-stars-own and repo-own at the same URL are different dedup keys, so both count. No social-signal row is proposed, which is right, because installs are not views and the source is an aggregator. This is not a suite, so the 49.9 suite-component cap does not apply.\n\nTopology: grep over registry/nodes/basic shows no server-side HTTP or API-building generic. api-call, web-search and mcp-server-deployment do not overlap. A new basic generic is the right shape if admitted.\n\nMinor: the packet's fahniazz/captions precedent was not re-verified here.",
+   "correctedDisposition": "defer-pending-evidence, upheld. Add one line: the forecast grade A relies on repo-own contributors-squared from unrelated host-repo contributors, and stars alone (about 80.6 TM) would grade B. If the founder admits it: a new basic framework-neutral generic, no social-signal row from install counts, and the A grade described as host-driven."
+  },
+  "reviewMissing": "Not independently examined: (a) a live check of the skills.sh, Tessl and Waxell pages, and of the 125.3K install count; (b) whether the fastify rules are accurate for current Fastify major versions; (c) the full Composio contributors list, since I relied on the packet's git-history tally; (d) the exact engine output for the repo-own contribution, which I estimated from the formula table (the engine's weight and cap handling gives 116.55, not my naive sum); (e) any independent first- or third-party Fastify-skill walkthrough with 1,000 or more views, which would be the right evidence for a social-signal row; (f) whether skills/fastify content is duplicated in the ilteoood or Tessl mirrors, and which copy upstream treats as canonical; (g) whether the founder has already ruled on product-specific versus neutral generic naming. The postgres-best-practices and supabase generics are only precedent."
+ },
+ {
+  "candidate": "sybil-solutions/inference-optimisation",
+  "issue": 2521,
+  "upstreamUrl": "https://github.com/sybil-solutions/inference-optimisation-skill",
+  "skillMdBlobUrl": "https://github.com/sybil-solutions/inference-optimisation-skill/blob/main/skills/inference-optimisation/SKILL.md",
+  "pinnedSha": "fda968e7fc1996aa23c67139c755fe541c9d4be0 (main HEAD, git ls-remote 2026-12-21; blob URL: https://github.com/sybil-solutions/inference-optimisation-skill/blob/fda968e7fc1996aa23c67139c755fe541c9d4be0/skills/inference-optimisation/SKILL.md)",
+  "skillMdSha256": "6932c1dc8b2c588f0303333b0772d5d0c062d86180a46e26a040eb0899cb548c (skills/inference-optimisation/SKILL.md, 166 lines, at fda968e). Only one SKILL.md in the repo.",
+  "author": "Issue filed by mbtiongson1 (research nomination). Upstream publisher: sybil-solutions org (LICENSE: 'Sybil Solutions contributors'); the only human committer on main is GitHub user 0xSero (git author 69639595+0xSero), with a 'Claude Opus 5.5' co-author trailer (AI, excluded).",
+  "license": "MIT (verified: LICENSE at root says 'Copyright (c) 2026 Sybil Solutions contributors'; GitHub API license spdx MIT). No bundled non-code assets; no mixed licensing found in the 19 tracked files.",
+  "purpose": "A procedural agent skill for hill-climbing the serving speed of a local LLM server (decode tok/s, speculative decoding, prefill, KV size, TTFT, startup) on any hardware or quantization. The method is: measure baseline, compute theoretical ceilings from measured bandwidth/FLOPs, change one variable per experiment, run it between interleaved controls (median of >=6 samples, accept only if it beats both neighbouring controls and regresses nothing by >3%), keep a PLAN.md/ledger of every result including failures, enforce a memory watchdog, gate winners on long-context needle retrieval and soak tests, then pin and qualify a clean build. It ships 5 reference docs and a stdlib-Python/bash harness (bench.py, ceiling.py, queue.sh, mem.sh).",
+  "repoMetrics": {
+   "stars": 3815,
+   "forks": 350,
+   "commits": 1,
+   "humanContributors": 1,
+   "createdAt": "2026-11-16",
+   "lastPush": "2026-12-04T23:01:33Z (a docs branch; main itself has not moved since 2026-11-16)",
+   "metricsSource": "Stars, forks, created_at, pushed_at, license, contributors from the Composio GitHub REST connector (GITHUB_GET_A_REPOSITORY, GITHUB_LIST_REPOSITORY_CONTRIBUTORS) 2026-12-21. Commit count from shallow clone plus bounded fetch --depth=1000: main has exactly 1 commit. Open issues 45 and 43 pull refs seen via git ls-remote."
+  },
+  "strongestEvidence": "Verified (REST, today): 3,815 stars and 350 forks in five weeks on a standalone single-skill MIT repo from a named org, a clearly written, internally coherent procedural skill with enforceable stop/accept rules, safety-minded text (memory cap, no force-kill, no secrets), and stdlib-only scripts that I read and found free of credential access or exfiltration. skills.sh independently lists it with 442 installs and Socket/Snyk passes. It also fills a real gap: Gaia has nothing for LLM serving performance.",
+  "strongestCounterevidence": "No independent hands-on evidence at all. main is a single commit from one human; every performance number is author-reported on author-controlled repos; the only external 'experiment' (aifrontierpost, affiliate-disclosed) explicitly did not run the skill, used its own harness on a 1.7B model on a CPU VM, and its needle gate failed 0/3; the 'no wins in four levers' report is secondhand via a templated page that itself says NOT RUN; press coverage is README relays. The star-driven TM forecast (B, 3\u2605) would be driven by launch-week hype rather than by use. Unmerged fix branch changes the benchmark script's behaviour, and a Warn audit exists on skills.sh. Hardware requirements make the skill non-verifiable in standard agent environments.",
+  "dependenciesAndRuntime": "Skill itself: Python 3 standard library only plus bash, flock. Needs an already-running (or config-launchable) OpenAI-compatible model server on the user's own machine. bench.py runs 'launch' and 'stop' argv lists taken from the user's config JSON via subprocess (example uses docker run / docker stop). mem.sh calls docker top/inspect, nvidia-smi and reads /proc/<pid>/fdinfo (needs root or passwordless sudo on unified-memory Linux). Power check uses pmset (macOS) or /sys/class/power_supply. Skill text tells the agent to change power profiles, detach long jobs with setsid nohup, and optionally publish tuned recipes and evidence bundles to public repos/registries (references/publishing.md, plus a docs branch adding a 'Local AI registry' publishing path). No credentials are read by the scripts. Real use requires GPU/accelerator hardware, an engine (vLLM/SGLang/llama.cpp/TabbyAPI/MLX) and a model; effectively not exercisable in a CPU-only sandbox.",
+  "safetyPrivacyLicensing": null,
+  "overlappingGenerics": [
+   "performance-tuning (basic): 'Profiles execution hotspots, measures throughput and latency, and applies targeted optimizations' - broad parent, no derivatives, no evidence; named: addy-osmani/performance-optimization 2\u2605 (web perf), ruvnet/performance-analysis 1\u2605, ruvnet/v3-performance-optimization 1\u2605",
+   "edge-optimization (fusion): quantization/pruning/distillation for on-device inference",
+   "prompt-caching (basic): KV-cache/prefix reuse (one lever the candidate tunes)",
+   "gpu-dataframe-acceleration (basic, precedent for a narrow hardware-specific optimisation generic; nvidia/accelerated-computing-cudf 4\u2605)",
+   "skill-performance-benchmarking (fusion, agent-skill benchmarking, different object)",
+   "evaluate-output (basic, loosely: equivalence/needle checks)"
+  ],
+  "closestNamed": [
+   "addy-osmani/performance-optimization (2\u2605, performance-tuning)",
+   "ruvnet/performance-analysis (1\u2605, performance-tuning)",
+   "ruvnet/v3-performance-optimization (1\u2605, performance-tuning)",
+   "nvidia/accelerated-computing-cudf (4\u2605, gpu-dataframe-acceleration)",
+   "garrytan/benchmark-models (skill-performance-benchmarking; different object)"
+  ],
+  "topologyAlternatives": "(1) accept-existing-generic: map to performance-tuning as a named implementation. Cheapest, no new node, but performance-tuning is a generic web/code-hotspot bucket and this would be the first ML-infrastructure member; Origin would be contested by addy-osmani (2\u2605) on merit. (2) new-generic (basic, no prerequisites): 'model-serving-performance-tuning' as the intake proposes; mirrors the gpu-dataframe-acceleration precedent of a narrow hardware/ML-ops generic; would make sybil-solutions the sole eligible implementation and thus Origin holder at whatever level it earns (forecast <=3\u2605). Risk: creates a generic with a single, unproven, one-commit implementation. (3) new-fusion: not warranted, no true multi-prerequisite composition (the skill is one coherent procedure; could be argued as performance-tuning + evaluate-output but that is a stretch). (4) suite/support: single SKILL.md, no suite components; the scripts/references are bundled assets of one skill, not separate support pieces. (5) duplicate: no existing equivalent. (6) reject: defensible given the evidence, but the capability is real and distinct, so defer is preferable to reject.",
+  "recommendedMapping": "If and when admitted: new basic generic 'model-serving-performance-tuning' (no prerequisites), with named implementation sybil-solutions/inference-optimisation, links.github pinned to the blob URL at fda968e, single-skill repo (no suiteComponents), skill-count-in-repo 1. Do NOT register as accept-existing-generic under performance-tuning unless the founder prefers to avoid a new single-implementation generic. Expected level <=3\u2605 (grade B), and that is purely star-driven.",
+  "recommendation": "defer-pending-evidence",
+  "recommendationRationale": "The capability is real, distinct and Gaia has no coverage, so this is not a reject. But every item that would carry trust is either author-controlled (performance numbers, linked recipe repos) or a popularity count on a five-week-old single-commit repo with one human contributor and an unmerged fix branch. No independent party has demonstrably run the skill (the only tutorial explicitly did not; the null-result report is secondhand and from a page that says NOT RUN), press coverage relays the README, and the forecast B/3\u2605 is almost entirely stars. Creating a new generic whose only implementation is unproven also commits Gaia to a node that would give Origin to the first entrant. Defer until at least one of: (a) a verifiable third-party hands-on run or write-up that executed the skill's harness on real hardware, (b) several months of main-branch maintenance including merged fixes (e.g. the bench.py natural-completion fix) and more than one committer, (c) resolution/triage of the open ceiling-calculator issue. If the founder is willing to admit on verified stars alone, new-generic is the clean topology.",
+  "forecast": {
+   "rowsUsed": "[{type:github-stars-own, source:https://github.com/sybil-solutions/inference-optimisation-skill, stars:3815, sourceStartedAt:2026-11-16, grade:A, claimStatus:verified}, {type:repo-own, source:same repo root URL, commits:1, contributors:1, sourceStartedAt:2026-11-16, grade:B, claimStatus:verified}]. Rows file: <scratch>/research/inference-optimisation/rows.json. No social-signal row: the aifrontierpost article gives no view count (0 TM under the 1,000-view floor), did not run the skill, and is a tutorial for a harness of its own. No benchmark-result row: nothing independently reproduced. skills.sh installs have no matching evidence type.",
+   "verifiedOnly": "scope named-own/proposal, canonical false, tm 91.555, grade B, maxStars 3, limits [] (with --blob-verified). Without --blob-verified: maxStars 2, limits ['Star Bar: 3\u2605+ needs a verified links.github blob URL']. rowCount verified 2, reported 0, inferred 0, unknown 0.",
+   "withProvisional": "identical to verifiedOnly: tm 91.555, grade B, maxStars 3 (no provisional rows exist to add). A forecast is never canonical TM."
+  },
+  "decisionRequested": "Founder L4 decision on intake #2521: (A) defer-pending-evidence (recommended; leave #2521 open with a 'revisit after independent hands-on evidence / maintenance history' note, no registry change); (B) admit now as NEW basic generic model-serving-performance-tuning (no prerequisites) plus named sybil-solutions/inference-optimisation pinned to fda968e, accepting a star-driven forecast of ~91.6 TM, grade B, <=3\u2605 with Origin to this skill; (C) admit as a named implementation of the existing generic performance-tuning (no new node); (D) reject. Also confirm which repo name goes in the record: sybil-solutions/inference-optimisation-skill (actual) rather than the intake title's sybil-solutions/inference-optimisation.",
+  "verifiedFacts": [
+   "Canonical repo is sybil-solutions/inference-optimisation-skill (the intake title and named.contributor/skill_name say 'sybil-solutions/inference-optimisation', which is the skill folder name, not the repo name). SKILL.md path skills/inference-optimisation/SKILL.md matches the issue's blob URL; frontmatter name is 'inference-optimisation'.",
+   "main HEAD fda968e (2026-11-16T18:40:03Z, author 0xSero) is the ONLY commit on main. Repo created 2026-11-16. Two unmerged branches exist: docs/publish-to-local-ai-registry (0xSero, 2026-12-04) and fix/natural-stop-benchmarks (author 'seroxdesign', 2026-11-28, modifies bench.py/queue.sh/SKILL.md to 'require natural benchmark completion and surface failed runs'). So the published bench.py on main is a version its own maintainers' side has since patched, unmerged.",
+   "GitHub REST 2026-12-21: 3,815 stars, 350 forks, 45 open issues, 1 human contributor (0xSero, 1 contribution), license MIT, not archived. Star trajectory from third-party snapshots: ~1,700 (Nov 17-22 press), 2,011 (Nov 23 per issue), 3,348/2,097 (inconsistent figures on mrkeyoor page), 3,815 now; i.e. a fast but still-rising hype curve.",
+   "skills.sh lists the skill with 442 installs and mixed audits: Gen Agent Trust Hub = Warn, Socket = Pass, Snyk = Pass. (Marketplace-reported; the Warn reason was not visible.)",
+   "I read SKILL.md, README, PROMPT.md and all scripts/references. The scripts are stdlib-only; I did not execute them. Nothing in them reads credentials or phones home; bench.py only talks to the user-configured base_url and runs user-configured launch/stop commands.",
+   "Gaia has no existing named skill or generic for LLM serving/inference-engine tuning. grep of registry/named, registry/nodes and real-skills.json for inference-optimi/sybil/0xsero/vllm/llama.cpp/speculative/kv cache found no prior record; no other intake issue covers it (#2521 is the only one). gaia dev prefill could not run (sentence-transformers not installed, embeddings artifact stale), so topology was done by grep only.",
+   "Advisory TM forecast (not canonical) via gaia dev oneshot forecast: verifiedOnly tm=91.555 grade=B maxStars=3 (with --blob-verified; maxStars=2 without a verified links.github blob URL); withProvisional identical because no provisional rows exist."
+  ],
+  "reportedClaims": [
+   "README performance numbers (e.g. Intel Arc B390 decode 43.6->53 tok/s, prefill 256K 297->628 tok/s, RTX 3090 and 4x H200 results, startup 113->43 s) and that the skill was 'distilled from' hill-climbs recorded in sybil-solutions/local-ai-registry, trellis-serve and qwen-serve. These are author-reported, point at author-controlled repos, and were not reproduced by anyone I could find. Several models named (Qwen3.8-27B, Ornith-1.5-35B-A3B, DeepSeek-V4.1-Flash) are not independently checkable by me.",
+   "AlphaSignal (Nov 17) repeats the 2.1x prefill figure and a claim that the process 'generated at least $100,000 in value through consulting work' that the repo does not document; it relays the README, no testing.",
+   "mrkeyoor.com page says a tester 'prodbymarcu' (DEV post) banked no wins across four levers on dual 3090s and that issue #1 reports a concurrency-counting error in the ceiling calculator and macOS portability problems. I could not locate the DEV post or view the issue (github.com HTML is blocked), so this is secondhand. The page itself says its lab recorded the repo as NOT RUN, scores Setup N/A, and has internal inconsistencies (star counts, 'unsafe' label for a deployment-policy reason).",
+   "The skill's non-negotiable gating rules are described by the author as what produced the wins; there is no evidence they reduce false wins in practice beyond the author's say-so."
+  ],
+  "inferences": [
+   "The methodology (ceilings first, interleaved controls, median-of-6, reject unless beating both controls, mandatory failure logging, memory watchdog, needle/soak gates, never force-kill mid-batch) is concrete and non-trivial, and plausibly distinct from generic 'profile and optimise' guidance. That is a content judgement from reading SKILL.md and levers.md, not a measured outcome.",
+   "Almost all of the 91.6 TM forecast comes from github-stars-own (3,815 stars on a 5-week-old, single-commit repo). repo-own adds almost nothing (1 commit, 1 contributor). A B/3\u2605 outcome would therefore rest on a popularity spike, which Gaia's own intake text calls non-independent adoption.",
+   "The stars/press cluster (skills.sh, trendshift, hotskills, explainx, alphasignal, notionpulse, trendoday) are mostly README relays within days of launch and look correlated with a single launch push; they should not be counted as separate adoption.",
+   "Hardware assumptions are narrow in practice: the evidence base is the author's own Intel Arc / RTX 3090 / H200 projects, and the skill needs real accelerators, so ordinary agent sandboxes cannot exercise it."
+  ],
+  "unknowns": [
+   "Whether anyone other than the author has actually executed the skill end to end on real hardware and reported a result (no hands-on independent run found; the one tutorial that touched it did not run the skill).",
+   "Whether the open issues (45) and unmerged PRs (43 pull refs) indicate active maintenance or a pile-up; main has not changed since day one.",
+   "What the 'Warn' on skills.sh Gen Agent Trust Hub refers to.",
+   "The DEV 'prodbymarcu' null-result post and the contents of upstream issue #1 (could not retrieve).",
+   "Whether seroxdesign is the same person as 0xSero (not inferred).",
+   "Actual correctness of ceiling.py/bench.py: not executed; a secondhand report alleges a concurrency-counting bug, and an unmerged fix branch changes bench.py benchmark-completion handling."
+  ],
+  "sources": [
+   "https://github.com/sybil-solutions/inference-optimisation-skill (cloned at fda968e)",
+   "https://raw.githubusercontent.com/sybil-solutions/inference-optimisation-skill/main/README.md",
+   "https://skills.sh/sybil-solutions/inference-optimisation-skill/inference-optimisation (442 installs, first seen Nov 17 2026, audits: Gen Agent Trust Hub Warn, Socket Pass, Snyk Pass)",
+   "https://aifrontierpost.com/articles/inference-optimisation-skill-local-llm-speed-tutorial/",
+   "https://mrkeyoor.com/repos/inference-optimisation-skill/",
+   "https://explainx.ai/blog/inference-optimisation-skill-sybil-hill-climb-local-llm-november-2026",
+   "https://alphasignal.ai/news/sybil-solutions-releases-open-source-agent-skill-that-doubled-local-llm-speed",
+   "https://github.com/gaia-research/gaia-skill-tree/issues/2521",
+   "registry/nodes/basic/performance-tuning.json, gpu-dataframe-acceleration.json, prompt-caching.json; registry/nodes/fusion/edge-optimization.json; registry/named/addy-osmani/performance-optimization.md; registry/named/ruvnet/performance-analysis.md; registry/named/nvidia/accelerated-computing-cudf.md",
+   "docs/agents/curation-authority-map.md (evidence-type formulas)",
+   "Scratch: <scratch>/research/inference-optimisation/ (repo clone, rows.json)"
+  ],
+  "review": {
+   "ref": "sybil-solutions/inference-optimisation",
+   "upheld": true,
+   "problems": "The recommendation holds. I re-checked these points. The SKILL.md at the pinned SHA fda968e returns HTTP 200 on raw.githubusercontent.com. `git ls-remote` shows fda968e is still HEAD. The registry has no inference, serving or vLLM generic or named skill. Only performance-tuning, react-performance-optimization and gpu-dataframe-acceleration are near it. The forecast rows use github-stars-own and repo-own, which the authority map treats as different dedup keys that both count, so the rows are valid. The star-driven B/3\u2605 forecast is therefore mechanically correct, but it comes from launch-week hype and is not independent adoption.\n\nFour minor corrections:\n(1) The packet says performance-tuning has 'no derivatives'. Its derivatives field is empty, but it is a prerequisite of five fusion nodes: animation-performance, edge-optimization, platform-modernization-sprint, web-best-practices and web-quality-audit. 'Never used as a prerequisite' would be wrong, and the broad parent is in active use.\n(2) The packet omits a precedent for option B. react-performance-optimization is a narrow basic sibling generic next to performance-tuning with no prerequisites, so the new-generic topology is well supported if the founder admits it. The packet cites only gpu-dataframe-acceleration.\n(3) If admitted, record the actual repo name sybil-solutions/inference-optimisation-skill, as the packet already asks. The named contributor and slug will not match the repo name, so the links.github pin must be explicit.\n(4) The packet describes the 4-star bar as grade A with TM at or above 100. Its own 91.6 forecast therefore stays under the 4\u2605 bar, which is consistent.\n\nI could not independently check the star and fork counts because the Composio connector was not used in this pass. I could not confirm the contributor count either. I take the packet's 3,815 stars and 1 human contributor as reported.",
+   "correctedDisposition": "Keep defer-pending-evidence (option A). Add two notes to the packet. performance-tuning is a prerequisite of 5 fusion nodes, which makes accept-existing-generic riskier. react-performance-optimization is a precedent for a narrow new basic generic, so if the founder chooses to admit now, option B is the cleaner route."
+  },
+  "reviewMissing": "I did not re-fetch the GitHub REST metadata (stars, forks, contributors, license), so those figures are unverified in this pass. I did not retrieve the skills.sh Warn audit reason, upstream issue #1, the DEV 'prodbymarcu' post, or the contents of the unmerged fix/natural-stop-benchmarks branch. I did not run the Gaia forecast myself, and I did not check whether any independent hands-on run exists on the open web beyond what the packet lists. I did not check whether other skills-registry intakes (for example trendshift or hotskills listings) show organic, non-launch-correlated adoption."
+ },
+ {
+  "candidate": "cloudflare/security-audit (proposed ID adversarial-security-audit-verification)",
+  "issue": 2438,
+  "upstreamUrl": "https://github.com/cloudflare/security-audit-skill",
+  "skillMdBlobUrl": "https://github.com/cloudflare/security-audit-skill/blob/ff8913ca900023b4b50b7d0db54fb9c321d7d29f/skills/security-audit/SKILL.md (the main-branch blob in the issue also returns 200)",
+  "pinnedSha": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f (main HEAD, committed 2026-12-17, verified with git ls-remote)",
+  "skillMdSha256": "aaa50f472a339eb6ee810d9f7e6fb695f93c0c33bb426b816e2de62dc1445165 (skills/security-audit/SKILL.md at ff8913c; confirmed identical via raw.githubusercontent at the pinned SHA). A second, unrelated bench/audit-variants/lean/SKILL.md (sha256 bb41dc03...adbdc) is a benchmark variant, not a separate skill. The skill is about 288 lines of SKILL.md plus about 30 companion markdown files and Node scripts in the same directory.",
+  "author": "Cloudflare, Inc. (GitHub org cloudflare; blog post by CSO Grant Bourzikas). Repo commits are mostly by 'literally-dan' / Dan Jones (67 of 102 commits); his employer affiliation is not verified. Intake submitted by mbtiongson1.",
+  "license": "MIT (LICENSE: 'Copyright (c) 2025-2026 Cloudflare, Inc.'; GitHub API spdx MIT). No separate asset licences seen in the repo tree. The tree has no vendored third-party content that I identified, but I did not audit every file.",
+  "purpose": "A defensive, source-first security audit skill for a coding agent. At HEAD it is a router over several workflows: guidance mode (default), diff review of one change, a scripted unit review (the default full audit: one read-only reviewer per roughly 12-file unit, then a second independent check of each finding, a cross-unit pass, and optional lifecycle, dependency, entry-point and variant passes), a threat-model draft, and a six-phase sandboxed audit (hunters, coverage critics, fresh verifiers, schema-validated findings.json). Findings carry confirmed, needs_validation or rejected dispositions.",
+  "repoMetrics": {
+   "stars": 89272,
+   "forks": 6155,
+   "commits": 102,
+   "humanContributors": 28,
+   "createdAt": "2026-06-18",
+   "lastPush": "2026-12-17T12:50:39Z",
+   "metricsSource": "Composio GITHUB_GET_A_REPOSITORY and GITHUB_LIST_REPOSITORY_CONTRIBUTORS read 2026-12-21; commits counted from a full non-shallow history (git fetch --depth=1000 returned the whole 102-commit history). The 28 contributors are all type User; none is named claude or copilot, but a few handles could be automation or AI-assisted (for example kennysarnoski-jarvis), and I could not verify that. Commit trailers also show 5 'Copilot App' and 1 'Claude Opus 5.5' co-author lines, so some maintenance is AI-assisted."
+  },
+  "strongestEvidence": "Verified provenance and traction at the pinned state: Cloudflare-owned MIT repo; 89,272 stars (API, 2026-12-21); full 102-commit history with 28 contributor accounts; active (last push 2026-12-17); a coherent, safety-conscious, tested design (validators, schema, CI tests, container kit, bench) with a first-party blog describing its origin. A repo-own plus stars forecast gives Grade A.",
+  "strongestCounterevidence": "Efficacy is unproven. There is no independent benchmark or peer-reviewed review; all precision and recall figures are first-party or secondhand blog summaries; an independent write-up reports a missed dependency CVE and very high token cost (150K+ to 1M tokens); one run finds about half of known defects; default mode runs no code, so findings are source-reading leads. The skill is also in flux (47 commits on 2026-12-14, a Nov 27 rebuild that changed the architecture the intake described). Snyk Fail on skills.sh conflicts with Tessl Low. Most of the evidence is popularity of a very new repo, and the issue's own data (Sept push, 66.9K stars, six-phase description) is stale or no longer accurate.",
+  "dependenciesAndRuntime": "Node.js 18 or later, git, a coding agent with sub-agent support (README tests: OpenCode, Claude Code, Codex with caveats, Copilot, Pi). Disposable container or VM strongly recommended; target code is only to be run inside a network-isolated sandbox. The optional dependency step calls api.osv.dev and registry hosts only after user approval. A full audit typically costs first-party $17-51 and 1-2.5 h (README); 50-150 sub-agents. No bundled external service is required. Python 3 only for tests and the bench.",
+  "safetyPrivacyLicensing": "MIT, no mixed licence seen. I did not run the skill and did no offensive or vulnerability testing. Research was limited to provenance, docs, defensive applicability, published evidence and taxonomy. The skill's own documentation is defensive (source-first, explicit authorization for full audit, no live probing, no dependency install, a prompt-injection data rule for target text). Residual risks to note: it is a heavy multi-agent workflow that can run target code if the user opts in, the repo itself warns that the skill reads untrusted code, and one marketplace scanner (Snyk via skills.sh) reports Fail without a visible reason.",
+  "overlappingGenerics": [
+   "security-audit (fusion; prerequisites code-review-pipeline, evaluate-output). Near-exact capability match.",
+   "adversarial-review (basic): independent disconfirming review, covers the verification motif",
+   "code-review-pipeline (fusion) and evaluate-output (basic): the prerequisites of security-audit",
+   "skill-security-analysis (fusion derivative of security-audit): a different object (third-party skills), not a match"
+  ],
+  "closestNamed": [
+   "garrytan/cso (2 stars, TM 49.9, grade C, Origin in frontmatter)",
+   "addy-osmani/security-and-hardening (2 stars, TM 49.9, grade C)",
+   "zhaoxuya520/reverse-skill (4 stars, TM 127.37, grade A; a router across reverse-engineering and pentest skills)",
+   "intelligentcode-ai/security-engineer (1 star)",
+   "ruvnet/v3-security-overhaul (1 star)"
+  ],
+  "topologyAlternatives": "Considered: (a) new basic generic adversarial-security-audit-verification with prerequisites [] (the intake's proposal): rejected as a duplicate or fragmentation of security-audit, and the basic type is wrong because a security audit already requires code review and evaluation prerequisites. (b) new fusion generic: not needed, since security-audit already covers it. A narrower 'adversarial verification of findings' fusion could be argued only if the founder wants that motif as its own generic, but adversarial-review already carries it and no second implementation would use it. (c) suite: no, it is a single SKILL.md, not a multi-skill set. (d) support piece: no, it is a first-class user-invoked skill. (e) duplicate: no registry entry for this repo exists. (f) reject: possible given thin independent efficacy evidence and instability, but Gaia's TM framework scores provenance and popularity, not efficacy, and the first-party evidence is solid. (g) defer: reasonable if the founder wants the Dec 14-17 churn to settle first.",
+  "recommendedMapping": "Do not create the proposed basic generic adversarial-security-audit-verification. Map one named implementation cloudflare/security-audit (single skill, not a suite) to the existing fusion generic security-audit, pinned to the https://github.com/cloudflare/security-audit-skill/blob/ff8913ca900023b4b50b7d0db54fb9c321d7d29f/skills/security-audit/SKILL.md blob or the equivalent main blob for links.github, with only the verified github-stars-own and repo-own rows. Do not ingest the first-party blind-test numbers, the 90% precision claim or any social-signal row until independently verified. Level and Origin should come out of the build and the calibration verbs, not be set by hand.",
+  "recommendation": "accept-existing-generic",
+  "recommendationRationale": "The skill's capability is the existing generic security-audit, and its adversarial-verification motif is already the generic adversarial-review. A new generic would split a bucket without adding a new capability, and the issue itself raises this overlap. The provenance (Cloudflare-owned, MIT), the verified activity and the repository metrics clear an ordinary named-skill bar, and a forecast shows Grade A. Counterweights are that efficacy is unevidenced, the skill is moving fast, and the Origin consequence is significant. The recommendation is advisory and does not require a new topology, which keeps the founder decision narrow.",
+  "forecast": {
+   "rowsUsed": "2 rows, both claimStatus verified: github-stars-own (source https://github.com/cloudflare/security-audit-skill, stars 89272, sourceStartedAt 2026-06-18, grade A) and repo-own (same source, commits 102, contributors 28, sourceStartedAt 2026-06-18, grade B). Rows are in <scratch>/research/cloudflare-security-audit/rows.json. No social-signal row was included because no view counts are verified, and no benchmark or peer-review row was included because none is verified or independent. I used the skill's own repo as the scope; the host repo contains one skill so no suite-component cap applies.",
+   "verifiedOnly": "With --blob-verified: tm 174.275, grade A, maxStars 4, limits []. Without --blob-verified: tm 174.275, grade A, maxStars 2, limits ['Star Bar: 3\u2605+ needs a verified links.github blob URL'].",
+   "withProvisional": "Identical to verifiedOnly in both runs (tm 174.275, grade A; maxStars 4 with --blob-verified and 2 without), because there are no reported, inferred or unknown rows. Sensitivity: the stars row alone gives tm 138.275, grade A, maxStars 4; the repo-own row is at its 60-point cap times weight 0.6 (36), so the result does not depend on the exact contributor count (any 6 or more saturates it). The forecast is advisory and not canonical TM; the engine does not evaluate generic resolution or Origin here."
+  },
+  "decisionRequested": "Founder L4 topology decision for issue #2438: confirm or reject mapping cloudflare/security-audit as a named implementation of the existing fusion generic security-audit (recommended) instead of creating the proposed new basic generic 'adversarial-security-audit-verification'. If accepted: (1) also confirm it may be ingested now at the pinned SHA ff8913c with only the two verified rows (stars 89,272 and repo-own 102 commits / 28 contributors), with the intake's social-signal and first-party benchmark claims excluded, and that this may make it the Origin holder of the security-audit bucket by merit; or (2) choose defer-pending-evidence until the 2026-12-14 churn settles and independent benchmark evidence appears. Alternative options: new-generic or new-fusion (not recommended), reject.",
+  "verifiedFacts": [
+   "Repo cloudflare/security-audit-skill is owned by the GitHub organization cloudflare, is public, not a fork, not archived, MIT licensed, created 2026-06-18, last pushed 2026-12-17 (API values).",
+   "Stars 89,272 and forks 6,155 on 2026-12-21 (API). The issue's 'about 66.9K stars / 4.4K forks / 120 open issues' (Nov 9-10) is stale; open_issues_count is now 37.",
+   "The maintenance worry in the issue ('last pushed September 14') is out of date: HEAD is 2026-12-17, with 47 commits on 2026-12-14, 10 on 12-15, 9 on 12-16 and 2 on 12-17 (102 commits total). Cadence is bursty: only about 11 commits between 2026-06-29 and 2026-12-09.",
+   "The skill content has changed materially since the issue was filed. Commit 0af7d42 (2026-11-27) 'Rebuild the skill around a scripted unit review' and the 12-14 commits restructured it. The SKILL.md blob at the pre-rebuild commit 5693c78 has sha256 5e3e96a1... (192 lines); HEAD is aaa50f47... (288 lines). The issue's description of 'six-phase audit with separate hunter and verifier agents' now describes one of several workflows. In the unit-review default the independent check is a 'second check' agent.",
+   "SKILL.md at HEAD states guidance mode by default and says a full audit needs an explicit request. It requires a sandbox with no network, an allowlisted environment, a read-only target and resource limits before running target code. If these cannot be enforced it says not to run target code, and findings then stay needs_validation.",
+   "Runtime assumptions from README and SKILL.md: Node.js 18 or later and git; a coding agent that can start sub-agents (README says OpenCode, Claude Code, Codex, Copilot and Pi/omp are supported or tested to different degrees); a disposable container or VM is recommended (containers/ kit); the optional dependency check sends public package names and versions to api.osv.dev (and can fetch dependency source) only after user approval. The README says code goes only to the user's model provider. Python 3 is needed only for tests and the bench. No credentials are required.",
+   "First-party cost statements in the README: a full unit review of a medium repo takes about 1-2.5 h and $17-51 at effort medium; the six-phase audit is estimated at 120-150 agents and 6-9 h; the README says findings are 'strong leads from reading the code, not proof' and that a single run finds roughly half of what repeated runs find. The README's harness test is 'one small repository (5 units)'.",
+   "Cloudflare's blog post 'Build your own vulnerability harness' (author Grant Bourzikas, published 2026-06-18, modified 2026-07-15) says the skill seeded Cloudflare's internal harness, and that a single run finds about half the bugs that multiple runs would catch. It gives no precision or recall figure and states that it does not claim a recall rate.",
+   "The tree ships deterministic validators and tests (node --test *.test.cjs, a CI workflow tests.yml, a diff-review benchmark under bench/). The Independent AI reported 65/65 validator tests passing on 2026-11-04, which checks JSON record shape rather than audit accuracy.",
+   "Existing Gaia registry: the fusion generic security-audit already exists (status provisional; prerequisites code-review-pipeline and evaluate-output; description 'Systematically identify security vulnerabilities, assess attack surface, and produce actionable remediation guidance...'; derivatives skill-security-analysis and founder-mode-orchestration). Five named implementations point at it: garrytan/cso (2 stars, TM 49.9, grade C, origin true in frontmatter), addy-osmani/security-and-hardening (2 stars, TM 49.9, C), intelligentcode-ai/security-engineer (1 star, TM 6.3), ruvnet/v3-security-overhaul (1 star, TM 0.0), zhaoxuya520/reverse-skill (4 stars, TM 127.37, grade A). No existing registry or issue mention of cloudflare/security-audit-skill (grep of repo; issue search found only #2539, which is unrelated)."
+  ],
+  "reportedClaims": [
+   "Cloudflare blog (first-party): 128 repos (inconsistently 145 elsewhere in the same post), 20,799 raw candidates, about 12,057 surviving validation, 7,245 actionable; validation rejection rate fell from 40% to 11%. These describe the internal harness, which is NOT released, not this skill.",
+   "Third-party summaries (groundy.com, flaviocopes.com) attribute to Cloudflare a blind test on 10 repos that found 7 of 10 bugs for $190 total, about half of medium and low findings being noise, and two runs agreeing on about 90% of known bugs. I could not locate this in the repo or the blog post; it is unverified first-party-origin data.",
+   "andrew.ooo (published 2026-09-20 with later update stamps) cites GitHub issue #20, a third-party blind test with n=3 per arm on one seeded target, reporting 90% median precision, zero hits on decoys and 0% on a dependency CVE. I could not access issue #20 (github.com HTML is blocked), the article itself does not say the author ran the skill, and the figure is secondary.",
+   "HN discussion (211 points, token costs of 150K+ tokens on a small FastAPI project and one 1M-token run with no findings) is reported only through andrew.ooo; I found no primary HN thread.",
+   "skills.sh page for cloudflare/security-audit-skill/security-audit shows Installs 157.1K on my fetch (a search snippet showed 100.7K), first seen 2026-06-18, Gen Agent Trust Hub Pass, Socket Pass, Snyk Fail. This is host-marketplace popularity, not independent validation, and the fetch tool's summary may be imprecise.",
+   "Tessl registry gives overall score 62, Quality 78%, Validation 93%, Snyk 'Low' (LLM-scored, no absolute date, skill listed as unclaimed). Its comment that the bundle references 'four companion files that are absent' may be stale."
+  ],
+  "inferences": [
+   "Provenance is credible: org-owned repo, Cloudflare copyright, and a cloudflare.com blog post that announces the repo. Cloudflare as publisher is inferred from these signals; I did not verify the committers' employment.",
+   "The 89K stars are host popularity for a repo that contains exactly one skill, so unlike a multi-skill host the repository metrics do describe this skill. However, the speed of growth (89K stars in six months, 6,155 forks) and Snyk Fail versus Low disagreement mean the number should be treated as popularity, not demonstrated efficacy. I have no evidence of star inflation, but I did not test for it.",
+   "The issue's 'adversarial verification' framing is accurate for the six-phase workflow and the unit review's second check, but the dominant default path is now a scripted unit review whose verification step is a second agent, not an adversarial multi-agent panel. The proposed generic description is therefore narrower than the skill.",
+   "Topology: the capability (find vulnerabilities in code, classify severity, give reproduction and remediation) is exactly the existing fusion generic security-audit. The distinctive element (independent adversarial re-verification of candidates) is already the subject of the basic generic adversarial-review, which is a prerequisite-like building block and not a new capability. A new basic generic with prerequisites [] would duplicate or split security-audit and would also contradict the fact that the generic's own prerequisites are fusion-level.",
+   "The skill is one SKILL.md with many modes and companion files in one install directory. That is one named skill, not a Gaia suite (no separate installable skills with their own SKILL.md and no suiteComponents), so a suite mapping does not apply.",
+   "If ingested with the forecast evidence, this implementation would likely land above reverse-skill (TM 127.37) and the 49.9 TM skills in the security-audit bucket. Under the automatic Origin rule it would likely hold Origin there by merit (4 stars, higher TM). That consequence is derived from the build rule and is not part of the request; I am noting it so the founder is aware."
+  ],
+  "unknowns": [
+   "Whether the 7-of-10, $190, 90% precision (issue #20) and 'two runs agree on about 90%' claims are real, reproducible and attributable. No published benchmark, peer-reviewed paper or independent security-firm review of audit accuracy was found. No verified view counts exist for any social-signal row.",
+   "Independent real-world use beyond Flavio Copes's partial run (reported on 2026-12-10; he ran advise.cjs, a scoped single-unit review of 3 files and a dependency scan, judged 3 findings real by his own reading, and the report was marked INCOMPLETE). The full multi-agent audit and six-phase workflow have no independent end-to-end reproduction that I found.",
+   "Why Snyk Fail on skills.sh versus Snyk Low on Tessl. The Fail detail was not visible to me. It could be a false positive from a security skill that discusses attacks, or a real finding. Not investigated; the skill was not run.",
+   "Whether the 2026-12-14 churn (47 commits in one day) has stabilized. A hash pinned today may be superseded within days; the README itself warns against mixing versions of the skill during a run.",
+   "Cloudflare's long-term commitment and the actual team behind the repo. The author handle's employer is unverified.",
+   "Whether some contributors are bots or AI accounts (one Claude and several Copilot co-author trailers exist). The repo-own contributors input is saturated either way."
+  ],
+  "sources": [
+   "https://github.com/gaia-research/gaia-skill-tree/issues/2438 (via gh api, no comments present)",
+   "https://github.com/cloudflare/security-audit-skill (git ls-remote, shallow clone, bounded fetch of history, README.md, SKILL.md, LICENSE, CONTRIBUTING.md, SECURITY.md, bench/README.md)",
+   "https://raw.githubusercontent.com/cloudflare/security-audit-skill/ff8913ca900023b4b50b7d0db54fb9c321d7d29f/skills/security-audit/SKILL.md",
+   "GitHub REST metadata via Composio GITHUB_GET_A_REPOSITORY and GITHUB_LIST_REPOSITORY_CONTRIBUTORS (2026-12-21)",
+   "https://blog.cloudflare.com/build-your-own-vulnerability-harness",
+   "https://flaviocopes.com/cloudflare-security-audit-skill.md (2026-12-10; partial independent run)",
+   "https://andrew.ooo/posts/cloudflare-security-audit-skill-review-agent-vulnerability-hunting/",
+   "https://theindependentai.com/hype-or-fact/cloudflare-security-audit-skill-agent-auditor",
+   "https://tessl.io/registry/skills/github/cloudflare/security-audit-skill/security-audit/review",
+   "https://skills.sh/cloudflare/security-audit-skill/security-audit",
+   "https://groundy.com/articles/cloudflare-says-its-security-audit-skill-found-7-of-10-bugs-for-190/ (surfaced in search, not fetched; claim treated as secondhand)",
+   "https://tollbit.theregister.com/a/5282600 (checked; does not mention the skill)",
+   "Gaia registry: registry/nodes/fusion/security-audit.json, registry/nodes/basic/adversarial-review.json, registry/named/{garrytan/cso,addy-osmani/security-and-hardening,zhaoxuya520/reverse-skill,intelligentcode-ai/security-engineer,ruvnet/v3-security-overhaul}.md, docs/agents/curation-authority-map.md",
+   "gaia dev oneshot forecast output (<scratch>/research/cloudflare-security-audit/rows.json). gaia dev prefill could not run: the embeddings artifact is stale and sentence-transformers is not installed, so topology was done by grep."
+  ],
+  "review": {
+   "ref": "cloudflare/security-audit (adversarial-security-audit-verification), issue 2438",
+   "upheld": true,
+   "problems": "The core recommendation holds. Checked: the pinned raw SKILL.md URL returns 200. The registry fusion generic security-audit exists (provisional; prerequisites code-review-pipeline and evaluate-output) and matches the skill's capability, so a new basic generic with prerequisites [] would fragment that bucket. The forecast rows are the right types: github-stars-own and repo-own at the same URL are cross-type and both count (curation-authority-map L43), and the repo hosts one skill, so no suite cap applies. Excluding unverified social-signal and first-party benchmark claims is correct. Weaknesses to carry into the founder card: (1) The A/maxStars 4 forecast (TM 174) is almost entirely the stars row (138 of 174). It measures popularity of a roughly 6-month-old host with no independent efficacy evidence, and the packet's own inflation caveat was not tested. Stars were not independently re-verified by me; they rest on the Composio read. (2) The packet bundles two decisions, topology and ingest-now-at-4-star with likely Origin, into one option. They should be separate cards. Origin is automatic, so the founder is not choosing it, but should see it as a consequence. Defer-pending-churn is the safer default, because a hash pinned during the 47-commit day may be superseded and the SKILL.md changed materially after the issue was filed. (3) The repo contains a second SKILL.md under bench/audit-variants/lean, so 'exactly one skill' is slightly overstated. It is a benchmark variant, so it does not change the verdict. (4) The repo-own figures should be labelled as full-history commits and contributor accounts, and contributor type/bot status is unverified, though the input is saturated either way. (5) The Snyk Fail versus Tessl Low conflict is unresolved. It should be flagged as an open provenance/security question, not only a popularity caveat. (6) Because a mapping onto an existing generic needs no new topology, the founder gate is arguably narrower than presented.",
+   "correctedDisposition": "accept-existing-generic: map to the fusion generic security-audit, and do not create adversarial-security-audit-verification. Present ingest as a separate decision, defaulting to ingest only the two verified rows at a re-confirmed pinned SHA after the 2026-12-14 to 17 churn is confirmed stable. Note the automatic Origin consequence and the unresolved Snyk Fail."
+  },
+  "reviewMissing": "Not examined by me: live re-verification of stars, forks and contributors (I relied on the packet's Composio reads); star-growth anomaly or inflation check (stargazer timing, fork-to-star ratio); the Snyk Fail detail on skills.sh; whether the second SKILL.md (bench lean variant) or the roughly 30 companion files affect the installability or links.github claim; whether any named skill already carries the blind-test numbers; the Gaia registry-wide grep was limited to registry/named and registry/nodes, not issues or PRs; and the independence of Flavio Copes, andrew.ooo and the other write-ups (possible syndication of the Cloudflare blog). Counterevidence: the 6-month repo has no independent benchmark, the issue #20 blind test is secondhand, and token costs of 150K to 1M tokens were reported."
+ },
+ {
+  "candidate": "healthvietnam/nutrition-and-diet-planner",
+  "issue": 2707,
+  "upstreamUrl": "https://github.com/healthvietnam/healthvietnam.com",
+  "skillMdBlobUrl": "https://github.com/healthvietnam/healthvietnam.com/blob/cb384e8cb3a7a889f04489cb3bb5f943768b107b/skills/nutrition-and-diet-planner/SKILL.md",
+  "pinnedSha": "cb384e8cb3a7a889f04489cb3bb5f943768b107b",
+  "skillMdSha256": "8ee5bf1268f68427c2eb419d7e1bca49778027c744eaec4b1d50e7f5c2c47727",
+  "author": "Health Vietnam (GitHub org/user healthvietnam; dev.to author 'Tuan Nguyen'); intake filed by GitHub user pluginmd as 'maintainer-assisted' (relationship to upstream not verified)",
+  "license": "Repo LICENSE is a hand-written CC BY 4.0 text covering 'directory material' with a medical notice; plugin.json says CC-BY-4.0; GitHub API reports license key 'other' / NOASSERTION (not auto-detected). Attribution to Health Vietnam is required on reuse. No mixed-license assets found in skills/. The hosted MCP service and its terms are separate and not covered by the repo license.",
+  "purpose": "36-line SKILL.md that tells an agent to call the hosted healthvietnam.com MCP tools (calculate_health_metric: bmi, waist-body-fat, protein, macro; search_medical_guides) for WHO Asia-Pacific BMI/BMR/TDEE, protein and macro targets, then cite healthvietnam.com URLs. The arithmetic and the guide corpus live in the proprietary hosted service, not in the skill.",
+  "repoMetrics": {
+   "stars": 6,
+   "forks": 0,
+   "commits": 10,
+   "humanContributors": 1,
+   "createdAt": "2026-12-14",
+   "lastPush": "2026-12-14",
+   "metricsSource": "Composio GITHUB_GET_A_REPOSITORY 2026-12-21 (stars/forks/dates); git log on bounded fetch (commits, authors). GITHUB_LIST_REPOSITORY_CONTRIBUTORS returned an empty list (commit emails not linked to GitHub accounts), so contributors=1 is from git log: 1 human editorial identity 'Health Vietnam' (2 commits) plus a 'claude@healthvietnam.com' AI/bot identity (8 commits, excluded)."
+  },
+  "strongestEvidence": "The SKILL.md is a clean, specific, well-scoped workflow (input check, calculation order, WHO Asia-Pacific rationale, explicit exceptions, citation rule) under a permissive CC BY 4.0 license, with a 1.1.0 Claude Code plugin manifest and marketplace.json.",
+  "strongestCounterevidence": "Repo is 7 days old with 6 stars, 10 commits (8 by an AI account) and one human identity; zero independent adoption or validation; skill is a thin wrapper that depends entirely on an unauthenticated proprietary third-party endpoint that I did not verify; promotional spam pattern across awesome-lists; issue misdescribes related skills (see lab-result-interpreter). Verified-only TM forecast is 1.23 (ungraded, 1 star max).",
+  "dependenciesAndRuntime": "Hard dependency on the remote, third-party, unauthenticated Streamable HTTP MCP endpoint https://healthvietnam.com/mcp (rate-limited, no SLA, no version pin). The skill cannot compute anything without it. User height/weight/age/sex/goal go to that third party. I did NOT call the live endpoint (health restriction), so the 'HTTP 200 / 9 tools' claim is unverified by me; the repo README says 5 MCP tools and 37 calculators.",
+  "safetyPrivacyLicensing": "Clinical exceptions are stated (not for children, pregnancy, elite athletes; CKD patients should see a physician before raising protein). No explicit emergency escalation or in-skill medical disclaimer beyond that. Sends body measurements and goals (health data) to a third-party server with no stated privacy policy in the repo. Formulas are not independently validated in the repo; no clinical review of the skill is documented. Advice on GLP-1 protein targets is clinical-adjacent.",
+  "overlappingGenerics": [
+   "api-call (basic): remote HTTP API invocation",
+   "mcp-integration (basic): invoke tools on MCP servers",
+   "retrieve (basic)",
+   "clinical-data-retrieval (basic): clinical trial/FDA/variant databases, not nutrition calculators"
+  ],
+  "closestNamed": [
+   "No named implementation in registry/named for nutrition or health calculation. Nearest thin-wrapper-over-hosted-service analogues are firecrawl/* (installed CLI) and google-deepmind/* database skills, but none are calculators."
+  ],
+  "topologyAlternatives": "(a) accept-existing-generic: map to mcp-integration or api-call, which only describes the transport, not health value; (b) new-generic e.g. a health-metric/clinical-calculation basic skill: would be the first health-calculation generic and rests on a single unvalidated vendor; (c) suite of the 5 skills under one capstone: unwarranted, all five are one vendor pack over one endpoint and suite-component repository cap (49.9) would apply; (d) support: no reusable method content; (e) reject. A new generic should not be minted on one 7-day-old repo.",
+  "recommendedMapping": "None now. If evidence later matures, the least-bad mapping is a new basic generic for health-metric calculation (nutrition/energy-requirement planning), not a fusion or suite, with this as a 1-2\u2605 named implementation.",
+  "recommendation": "defer-pending-evidence",
+  "recommendationRationale": "Nothing here earns admission today: no independent adoption, no clinical validation, TM ~1, and the skill is an interface to a proprietary service rather than a portable method. It is not clearly worthless, so defer rather than reject; revisit only with independent evidence (external stars/usage, clinician or peer review of the calculators, a stable documented API/terms). Even if admitted it could not exceed 1\u2605 and would be redacted (no badge).",
+  "forecast": {
+   "rowsUsed": "Shared host-repo rows at https://github.com/healthvietnam/healthvietnam.com (skillCountInRepo 5): github-stars-own stars=6 grade A verified; repo-own commits=10 contributors=1 grade B verified (file <scratch>/research/healthvietnam/rows.json). Provisional variant: same stars row verified; repo-own contributors=2 claimStatus reported (rows-provisional.json). Same forecast for --blob-verified and without.",
+   "verifiedOnly": "tm 1.23, grade ungraded, maxStars 1, limits ['TM below 20: 1\u2605 (no badge)'] (the provisional file's verifiedOnly was tm 0.0 because the repo-own row was reported)",
+   "withProvisional": "tm 4.83 (provisional file, contributors=2 reported), grade ungraded, maxStars 1, limits ['TM below 20: 1\u2605 (no badge)']; for the verified rows file withProvisional was tm 1.23. canonical:false. Stars 6 are at or below the 10-star floor so github-stars-own contributes 0."
+  },
+  "decisionRequested": "Founder decision: defer #2707 candidate nutrition-and-diet-planner (no registry write, no new generic) pending independent adoption and validation evidence, or reject outright as a vendor funnel? Agent recommends defer; no admission option is recommended.",
+  "verifiedFacts": [
+   "Pinned HEAD cb384e8cb3a7a889f04489cb3bb5f943768b107b (git ls-remote HEAD equals clone HEAD)",
+   "SKILL.md SHA-256 8ee5bf1268f68427c2eb419d7e1bca49778027c744eaec4b1d50e7f5c2c47727 at that commit",
+   "Repo created 2026-12-14, last push 2026-12-14 (7 days before today), 10 commits all on 2026-12-14, 6 stars, 0 forks, 0 open issues",
+   "8 of 10 commits by an AI-identity account claude@healthvietnam.com; 2 by 'Health Vietnam' editorial",
+   "Skill body contains no formulas, thresholds or code of its own; it is an instruction wrapper around remote tool calls",
+   "skills.sh page lists 1 install for this skill (5 across the pack)",
+   "Issue stated '2 stars'; live count today is 6"
+  ],
+  "reportedClaims": [
+   "Issue: 'backed by live zero-auth MCP tools' and '9 read-only tools verified returning HTTP 200' (README says 5 tools, 37 calculators; other promo posts say 9, 11 or 12 tools)",
+   "Repo: 41 free calculators, 1,028,809 pages, 28 specialties, 15 languages (README)",
+   "Issue: 'No benchmark or eval lift is claimed' (consistent with repo; nothing is claimed)"
+  ],
+  "inferences": [
+   "The 1 install per skill on skills.sh is consistent with author self-installs; independence cannot be shown",
+   "The repo is a content-marketing/SEO funnel for healthvietnam.com (identical promotional issues filed across at least 8 awesome-lists, author-written dev.to post, Zenodo DOI, public Google Doc/Sheet mirrors), so none of the web presence counts as independent adoption",
+   "The portable part is a few sentences of workflow guidance; the value is the proprietary hosted calculator service"
+  ],
+  "unknowns": [
+   "Whether the hosted calculators are clinically validated or reviewed (the dev.to post and repo describe no validation or named reviewers)",
+   "Live behaviour, uptime and terms of the healthvietnam.com MCP endpoint (not called)",
+   "Relationship of intake filer pluginmd to the upstream",
+   "Whether any user outside the author has used the skill"
+  ],
+  "sources": null,
+  "review": {
+   "ref": "healthvietnam/nutrition-and-diet-planner",
+   "upheld": true,
+   "problems": "Pinned SKILL.md fetched from raw.githubusercontent at cb384e8: HTTP 200, SHA-256 matches the packet. Registry has no health or nutrition generic or named skill. question-answer, api-call, mcp-integration and clinical-data-retrieval exist as basic nodes. The nuance on first-party social-signal is in 'missing'. Defer is reasonable because mapping would only describe the transport."
+  },
+  "reviewMissing": "I verified only the SKILL.md bytes (all five hashes match the pins), the registry topology (the four generics exist, with no health, nutrition or lab nodes and no healthvietnam references in registry), and the lab and maternal content claims by grep. I did not call Composio for repo metrics, the live MCP endpoint, skills.sh, or the awesome-list and dev.to posts. Items I did not examine:\n\n1. First-party social-signal. Per curation-authority-map and #2473, first-party posts such as the dev.to article are eligible when they substantively demonstrate the skill and reach 1,000 views. The packet dismisses them as non-independent but never records their view counts. Even at the 80 TM cap this would not make the skill mappable, but the forecast should state that this row type was checked. A mapping to an existing generic also remains possible for medical-qa-research.\n\n2. The packet's provisional variant (contributors=2 reported gives tm 4.83) is irrelevant to the decision, since both variants stay at 1 star. It should be dropped or labelled so it does not read as inconsistent forecasting.\n\n3. The pack is five skills in one repo. The suite-component repository cap does not apply unless a suite is declared, so the packet's cap remark is only a hypothetical.\n\n4. The unverified count of tools (5 versus 9) and the unverified relationship of the intake filer pluginmd to upstream. Neither changes the recommendation."
+ },
+ {
+  "candidate": "healthvietnam/lab-result-interpreter",
+  "issue": 2707,
+  "upstreamUrl": "https://github.com/healthvietnam/healthvietnam.com",
+  "skillMdBlobUrl": "https://github.com/healthvietnam/healthvietnam.com/blob/cb384e8cb3a7a889f04489cb3bb5f943768b107b/skills/lab-result-interpreter/SKILL.md",
+  "pinnedSha": "cb384e8cb3a7a889f04489cb3bb5f943768b107b",
+  "skillMdSha256": "087e9eb1db14843f7a223b4a2230f4a241af10fbe52f1c678170fce5c6b206ef",
+  "author": "Health Vietnam (GitHub org/user healthvietnam; dev.to author 'Tuan Nguyen'); intake filed by GitHub user pluginmd as 'maintainer-assisted' (relationship to upstream not verified)",
+  "license": "Same as repo: hand-written CC BY 4.0 (GitHub API: 'other'/NOASSERTION); attribution required; no mixed-license assets in skills/. Hosted service terms are separate.",
+  "purpose": "43-line SKILL.md for interpreting routine blood-test values (HbA1c/eAG, lipids with Friedewald LDL, CKD-EPI 2021 eGFR, FIB-4, HOMA-IR/TyG, SI vs mg/dL units) by calling calculate_health_metric, get_clinical_methodology and search_medical_guides on the hosted healthvietnam.com MCP, then presenting a table, limitations and canonical citations.",
+  "repoMetrics": {
+   "stars": 6,
+   "forks": 0,
+   "commits": 10,
+   "humanContributors": 1,
+   "createdAt": "2026-12-14",
+   "lastPush": "2026-12-14",
+   "metricsSource": "Composio GITHUB_GET_A_REPOSITORY 2026-12-21; git log bounded fetch; contributors API returned empty, so 1 human editorial identity (2 commits) plus claude@healthvietnam.com AI identity (8 commits, excluded)."
+  },
+  "strongestEvidence": "Of the five, the most concrete and most pitfall-aware SKILL.md: it names specific formulas, unit traps and exclusion conditions and defers to the lab report's own reference ranges.",
+  "strongestCounterevidence": "Same host-repo weakness (7 days, 6 stars, 1 human, 8/10 AI commits, no independent use); proprietary endpoint dependency; sends patient lab values to a third party; no emergency escalation; and the intake description claims Wells, CURB-65 and CHA2DS2-VASc coverage that the skill does not contain, so the submission is inaccurate as written. TM forecast 1.23 verified-only.",
+  "dependenciesAndRuntime": "Requires the remote unauthenticated MCP endpoint https://healthvietnam.com/mcp for every calculation; the skill instructs the agent not to do arithmetic itself when the tool is available. Two of the seven tabulated tasks (unit conversion, CBC/ANC) are 'web interactive' only and have no tool call. Live endpoint not called by me.",
+  "safetyPrivacyLicensing": "Strengths: tells the agent that the lab report's own reference intervals take precedence, not to diagnose from a single snapshot, lists specific pitfalls (Friedewald invalid at TG >= 400 mg/dL, HbA1c unreliable in anemia/thalassemia/pregnancy, CKD needs >= 3 months, FIB-4 not a FibroScan substitute). Gaps: no emergency/critical-value escalation (e.g., very high potassium or glucose, very low eGFR with symptoms) and no 'see a clinician urgently' rule; no in-skill disclaimer line (only 'suggest follow-up questions for the physician'). Privacy: instructs sending users' actual lab values (health data, potentially linkable) to a third-party server with no privacy policy in the repo. Highest clinical-risk skill in the pack.",
+  "overlappingGenerics": [
+   "api-call",
+   "mcp-integration",
+   "clinical-data-retrieval (different: databases of trials/drugs/variants)",
+   "statistical-analysis (loosely, calculation)"
+  ],
+  "closestNamed": [
+   "None for lab interpretation. google-deepmind/clinical-trials-database, openfda-database and clinvar-database are database-retrieval skills with no patient-value interpretation."
+  ],
+  "topologyAlternatives": "New generic for clinical lab-value interpretation would be a new health-safety-sensitive node resting on one unvalidated vendor; existing generics (api-call, mcp-integration, clinical-data-retrieval) do not describe it and would misdescribe it; a fusion is unwarranted; support is inappropriate; reject is defensible given the privacy and safety gaps.",
+  "recommendedMapping": "None now. Do not register under the intake's proposed id/description because they misstate coverage.",
+  "recommendation": "defer-pending-evidence",
+  "recommendationRationale": "Same evidentiary shortfall as the rest of the pack plus higher harm potential: consumes real patient lab values, lacks urgent-escalation rules and has an inaccurate intake description. Deferring (not auto-rejecting) leaves room for resubmission after clinician/peer validation, a stable documented API, a privacy statement and a corrected description, but no admission path exists today.",
+  "forecast": {
+   "rowsUsed": "Same shared host-repo rows (rows.json): github-stars-own stars=6 A verified; repo-own commits=10 contributors=1 B verified; skillCountInRepo 5. Provisional variant rows-provisional.json (contributors=2 reported).",
+   "verifiedOnly": "tm 1.23, grade ungraded, maxStars 1, limits ['TM below 20: 1\u2605 (no badge)']",
+   "withProvisional": "tm 4.83 in the provisional variant (1.23 for the verified rows file), grade ungraded, maxStars 1. canonical:false."
+  },
+  "decisionRequested": "Founder decision: defer lab-result-interpreter (no registry write) pending independent clinical validation, privacy terms and a corrected description, or reject outright? Agent recommends defer; if the founder prefers a hard line on patient-data-to-third-party skills, reject is defensible.",
+  "verifiedFacts": [
+   "Pinned HEAD cb384e8cb3a7a889f04489cb3bb5f943768b107b",
+   "SKILL.md SHA-256 087e9eb1db14843f7a223b4a2230f4a241af10fbe52f1c678170fce5c6b206ef",
+   "grep of skills/ for Wells, CURB-65, CHA2DS2-VASc returns nothing: the intake description misstates the skill. SKILL.md actually covers HbA1c, lipid, eGFR, FIB-4, HOMA-IR/TyG, unit conversion and CBC",
+   "No 'clinical escalation caveats' of the kind claimed exist in the SKILL.md; only the limitations listed above",
+   "Repo age 7 days, 6 stars, 10 commits (8 by AI account), 0 forks, 0 issues; skills.sh shows 1 install"
+  ],
+  "reportedClaims": [
+   "Issue description says the skill evaluates 'CKD-EPI 2021 eGFR, ADAG eAG/HbA1c, Wells DVT/PE, CURB-65, and CHA2DS2-VASc with explicit formula citations and clinical escalation caveats'",
+   "Issue evidence note: 'paired with verified formula and methodology tools'",
+   "Repo says calculators cite peer-reviewed standards (CKD-EPI 2021, KDIGO, ADAG, FIB-4)"
+  ],
+  "inferences": [
+   "The intake YAML descriptions appear model-generated and were not checked against the SKILL.md; the registry description would be falsifiably wrong if used as submitted",
+   "Accuracy of 'verified formula' depends entirely on the unreviewed hosted calculators"
+  ],
+  "unknowns": [
+   "Whether the hosted calculator outputs match the cited standards (not tested; calling a live medical service is out of scope)",
+   "Existence of named clinician reviewers (EDITORIAL-STANDARDS.md and the site 'medical expert board' were not independently verified)",
+   "Data retention or logging of submitted values by healthvietnam.com"
+  ],
+  "sources": null,
+  "review": {
+   "ref": "healthvietnam/lab-result-interpreter",
+   "upheld": true,
+   "problems": "SKILL.md hash matches. grep finds no Wells, CURB-65 or CHA2DS2-VASc, so the intake description misstates the skill. A grep for emergency, urgent or critical in this file returned no hits, which supports the missing-escalation claim. Defer is defensible. Reject would be equally defensible given the patient-data-to-third-party risk."
+  },
+  "reviewMissing": "I verified only the SKILL.md bytes (all five hashes match the pins), the registry topology (the four generics exist, with no health, nutrition or lab nodes and no healthvietnam references in registry), and the lab and maternal content claims by grep. I did not call Composio for repo metrics, the live MCP endpoint, skills.sh, or the awesome-list and dev.to posts. Items I did not examine:\n\n1. First-party social-signal. Per curation-authority-map and #2473, first-party posts such as the dev.to article are eligible when they substantively demonstrate the skill and reach 1,000 views. The packet dismisses them as non-independent but never records their view counts. Even at the 80 TM cap this would not make the skill mappable, but the forecast should state that this row type was checked. A mapping to an existing generic also remains possible for medical-qa-research.\n\n2. The packet's provisional variant (contributors=2 reported gives tm 4.83) is irrelevant to the decision, since both variants stay at 1 star. It should be dropped or labelled so it does not read as inconsistent forecasting.\n\n3. The pack is five skills in one repo. The suite-component repository cap does not apply unless a suite is declared, so the packet's cap remark is only a hypothetical.\n\n4. The unverified count of tools (5 versus 9) and the unverified relationship of the intake filer pluginmd to upstream. Neither changes the recommendation."
+ },
+ {
+  "candidate": "healthvietnam/medical-qa-research",
+  "issue": 2707,
+  "upstreamUrl": "https://github.com/healthvietnam/healthvietnam.com",
+  "skillMdBlobUrl": "https://github.com/healthvietnam/healthvietnam.com/blob/cb384e8cb3a7a889f04489cb3bb5f943768b107b/skills/medical-qa-research/SKILL.md",
+  "pinnedSha": "cb384e8cb3a7a889f04489cb3bb5f943768b107b",
+  "skillMdSha256": "74e886a846aaf9914f59994f110655754a86a05e4da8931ec3fac4c629e22068",
+  "author": "Health Vietnam (GitHub org/user healthvietnam; dev.to author 'Tuan Nguyen'); intake filed by GitHub user pluginmd as 'maintainer-assisted' (relationship to upstream not verified)",
+  "license": "Same as repo: hand-written CC BY 4.0 (GitHub API: 'other'/NOASSERTION); attribution required. The referenced guide corpus (1M+ pages) is the vendor's own content served by its proprietary service; repo markdown mirrors are CC BY 4.0 but the live corpus terms are not verified.",
+  "purpose": "39-line SKILL.md for answering medical, symptom, drug and preventive-care questions in 8 languages by calling search_medical_guides and get_medical_knowledge_graph on the hosted MCP, with red-flag screening first, a BLUF answer format and mandatory healthvietnam.com citations.",
+  "repoMetrics": {
+   "stars": 6,
+   "forks": 0,
+   "commits": 10,
+   "humanContributors": 1,
+   "createdAt": "2026-12-14",
+   "lastPush": "2026-12-14",
+   "metricsSource": "Composio GITHUB_GET_A_REPOSITORY 2026-12-21; git log; contributors API empty; 1 human identity plus AI identity excluded."
+  },
+  "strongestEvidence": "Well-formed safety-first workflow with explicit emergency triage and anti-fabrication guardrails; maps cleanly to an existing generic (question-answer) without needing a new node.",
+  "strongestCounterevidence": "Single-vendor retrieval wrapper with mandatory self-citation, no independent adoption or review, 7-day-old repo with 6 stars and one human account, TM 1.23 verified-only; domain-specific grounding is the proprietary corpus, not the skill; medical risk if corpus quality is unverified.",
+  "dependenciesAndRuntime": "Hard dependency on the hosted MCP (search_medical_guides, get_medical_knowledge_graph) and the vendor's curated corpus; the skill adds a workflow and answer template only. Live endpoint not called.",
+  "safetyPrivacyLicensing": "Best safety scaffolding of the five: step 1 screens for emergencies (chest pain, FAST, severe dyspnea, bleeding, anaphylaxis, suicidal crisis, BP >= 180/120 with symptoms) and leads with local emergency numbers (115/911/1669); guardrails against inventing dosages, diagnosing, advising stopping medication, fabricating citations; disclaimer required. Weaknesses: the evidence base is a single vendor corpus whose clinical review is not independently documented; every user health query goes to a third-party server; it steers the user to the vendor's site by design (mandatory citation and 'interactive next step' links to healthvietnam.com on every answer, i.e., a funnel); emergency numbers list is partial (Vietnam, US, Thailand).",
+  "overlappingGenerics": [
+   "question-answer (basic): 'accurate, context-grounded answers ... handling unanswerable cases'",
+   "retrieve (basic)",
+   "literature-search (basic): academic literature databases, not consumer guides",
+   "translate (basic) partly",
+   "clinical-data-retrieval (basic)"
+  ],
+  "closestNamed": [
+   "registry/named implementations linked to question-answer/retrieve (e.g., arcmira/find-quotes, firecrawl/firecrawl-research-index for retrieve/api-call); none are medical Q&A."
+  ],
+  "topologyAlternatives": "accept-existing-generic under question-answer (most natural: a named medical-grounded Q&A implementation, no new node); or retrieve; a new generic 'medical-question-answering' is unnecessary; fusion/suite not warranted; support not appropriate because it has concrete method content.",
+  "recommendedMapping": "Only if later accepted: named implementation healthvietnam/medical-qa-research with genericSkillRef question-answer (existing generic); not before independent evidence exists. Origin would be automatic and only if published at 2\u2605+.",
+  "recommendation": "defer-pending-evidence",
+  "recommendationRationale": "The most defensible of the five on design and safety, and the only one with a natural existing-generic home, but current evidence is a 7-day-old promotional repo with no independent validation. Defer; accepting would also add a skill whose value is routing users to one vendor site. Revisit with independent adoption evidence.",
+  "forecast": {
+   "rowsUsed": "Same shared host-repo rows (rows.json): github-stars-own 6 verified; repo-own commits 10 contributors 1 verified; skillCountInRepo 5.",
+   "verifiedOnly": "tm 1.23, grade ungraded, maxStars 1, limits ['TM below 20: 1\u2605 (no badge)']",
+   "withProvisional": "tm 4.83 with contributors=2 reported (1.23 for verified rows file), grade ungraded, maxStars 1. canonical:false."
+  },
+  "decisionRequested": "Founder decision: defer medical-qa-research pending independent evidence (and, if it later qualifies, map to existing generic question-answer) or reject? Agent recommends defer; no new generic requested.",
+  "verifiedFacts": [
+   "Pinned HEAD cb384e8cb3a7a889f04489cb3bb5f943768b107b",
+   "SKILL.md SHA-256 74e886a846aaf9914f59994f110655754a86a05e4da8931ec3fac4c629e22068",
+   "Skill contains the emergency-first rule and the guardrails quoted above",
+   "No independent review, benchmark, or usage evidence found; web search returned only promotional self-submissions to awesome-lists (swaroski/reviewramble #5, ComeOnOliver/skillshub #85, tech-leads-club/agent-skills #315 and others) and mcpservers.org listing",
+   "skills.sh: 1 install"
+  ],
+  "reportedClaims": [
+   "Issue: 'Retrieves reviewed medical guides ... with transparent source attribution and non-diagnostic safety boundaries'",
+   "Repo: curated editorial governance and medical expert board (EDITORIAL-STANDARDS.md; site pages not independently verified)"
+  ],
+  "inferences": [
+   "Mandatory vendor-citation and link requirements make the skill function as a traffic funnel for a proprietary, ad-supported portal (issue notes the portal is ad-supported)",
+   "The generic behavior (retrieval-augmented answer with citations and red-flag screening) is portable in principle, but only the vendor-specific tool binding is present here"
+  ],
+  "unknowns": [
+   "Quality and clinical accuracy of the 1M-page corpus (large volume of programmatically generated multilingual pages is suggested by counts, but not verified)",
+   "Named clinical reviewers and review dates",
+   "Whether the skill works unchanged without the vendor MCP"
+  ],
+  "sources": null,
+  "review": {
+   "ref": "healthvietnam/medical-qa-research",
+   "upheld": true,
+   "problems": "Hash matches. question-answer exists as a basic node, so mapping to an existing generic holds. The independent-adoption shortfall stands. Defer is fine."
+  },
+  "reviewMissing": "I verified only the SKILL.md bytes (all five hashes match the pins), the registry topology (the four generics exist, with no health, nutrition or lab nodes and no healthvietnam references in registry), and the lab and maternal content claims by grep. I did not call Composio for repo metrics, the live MCP endpoint, skills.sh, or the awesome-list and dev.to posts. Items I did not examine:\n\n1. First-party social-signal. Per curation-authority-map and #2473, first-party posts such as the dev.to article are eligible when they substantively demonstrate the skill and reach 1,000 views. The packet dismisses them as non-independent but never records their view counts. Even at the 80 TM cap this would not make the skill mappable, but the forecast should state that this row type was checked. A mapping to an existing generic also remains possible for medical-qa-research.\n\n2. The packet's provisional variant (contributors=2 reported gives tm 4.83) is irrelevant to the decision, since both variants stay at 1 star. It should be dropped or labelled so it does not read as inconsistent forecasting.\n\n3. The pack is five skills in one repo. The suite-component repository cap does not apply unless a suite is declared, so the packet's cap remark is only a hypothetical.\n\n4. The unverified count of tools (5 versus 9) and the unverified relationship of the intake filer pluginmd to upstream. Neither changes the recommendation."
+ },
+ {
+  "candidate": "healthvietnam/maternal-and-family-wellness",
+  "issue": 2707,
+  "upstreamUrl": "https://github.com/healthvietnam/healthvietnam.com",
+  "skillMdBlobUrl": "https://github.com/healthvietnam/healthvietnam.com/blob/cb384e8cb3a7a889f04489cb3bb5f943768b107b/skills/maternal-and-family-wellness/SKILL.md",
+  "pinnedSha": "cb384e8cb3a7a889f04489cb3bb5f943768b107b",
+  "skillMdSha256": "4bc67cc2e82a25f959f442c9c71972381d7238c7cbf625664b92cb083b634bd0",
+  "author": "Health Vietnam (GitHub org/user healthvietnam; dev.to author 'Tuan Nguyen'); intake filed by GitHub user pluginmd as 'maintainer-assisted' (relationship to upstream not verified)",
+  "license": "Same as repo: hand-written CC BY 4.0 (GitHub API: 'other'/NOASSERTION); attribution required.",
+  "purpose": "33-line SKILL.md that bundles four unrelated hosted calculators (due-date, blood-pressure/MAP, sleep and hydration, exercise-calories and heart-rate zones) under a 'maternal, cardiovascular, sleep & fitness' label, plus search_medical_guides for context and safety notes.",
+  "repoMetrics": {
+   "stars": 6,
+   "forks": 0,
+   "commits": 10,
+   "humanContributors": 1,
+   "createdAt": "2026-12-14",
+   "lastPush": "2026-12-14",
+   "metricsSource": "Composio GITHUB_GET_A_REPOSITORY 2026-12-21; git log; contributors API empty; 1 human identity plus AI identity excluded."
+  },
+  "strongestEvidence": "Includes real safety caveats (BP crisis, ACOG dating guidance, contraception warning) and clear tool-to-calculator mapping.",
+  "strongestCounterevidence": "Not a single capability (four unrelated calculators), intake description claims pediatric/family coverage absent from the file, missing pregnancy red-flag escalation, depends on a proprietary endpoint, and has the same 7-day, 6-star, one-human, AI-committed provenance. Verified-only TM 1.23.",
+  "dependenciesAndRuntime": "Hard dependency on hosted MCP calculate_health_metric tools (due-date, blood-pressure, sleep, exercise-calories); no local logic. Live endpoint not called.",
+  "safetyPrivacyLicensing": "Has useful notes (BP >= 180/120 with symptoms is an emergency; first-trimester ultrasound CRL is the dating gold standard per ACOG; ovulation calendar is not contraception; fluid restriction and beta-blocker caveats). Gaps: no prenatal red-flag escalation (bleeding, reduced fetal movement, severe headache/pre-eclampsia signs), no emergency numbers, no pediatric content despite the intake title 'Maternal and Family Health Guidance' and the intake claim of 'prenatal, pediatric, and family preventive care'. Pregnancy dates and BP readings go to a third-party server.",
+  "overlappingGenerics": [
+   "api-call",
+   "mcp-integration",
+   "question-answer (via search_medical_guides)"
+  ],
+  "closestNamed": [
+   "None in registry/named for health/pregnancy/BP calculation."
+  ],
+  "topologyAlternatives": "No existing generic fits; a new generic would need splitting into distinct capabilities (obstetric dating, BP classification, etc.), none of which is warranted on current evidence; a suite or fusion is unjustified; support has no reusable content; reject is defensible because the skill is an incoherent bundle that overstates scope.",
+  "recommendedMapping": "None. Not mappable as a single falsifiable capability.",
+  "recommendation": "reject",
+  "recommendationRationale": "Fails the single-capability and accuracy tests: four unrelated calculator hooks under a label that promises prenatal, pediatric and family care that the file does not deliver, with missing pregnancy red-flag handling, all behind a proprietary endpoint and with no independent evidence. A rewrite would be a different skill.",
+  "forecast": {
+   "rowsUsed": "Same shared host-repo rows (rows.json): github-stars-own 6 verified; repo-own commits 10 contributors 1 verified; skillCountInRepo 5.",
+   "verifiedOnly": "tm 1.23, grade ungraded, maxStars 1, limits ['TM below 20: 1\u2605 (no badge)']",
+   "withProvisional": "tm 4.83 with contributors=2 reported (1.23 for verified rows file), grade ungraded, maxStars 1. canonical:false."
+  },
+  "decisionRequested": "Founder decision: reject maternal-and-family-wellness (no registry write) or defer with the others? Agent recommends reject on scope/accuracy grounds; founder may downgrade to defer for a uniform pack decision.",
+  "verifiedFacts": [
+   "Pinned HEAD cb384e8cb3a7a889f04489cb3bb5f943768b107b",
+   "SKILL.md SHA-256 4bc67cc2e82a25f959f442c9c71972381d7238c7cbf625664b92cb083b634bd0",
+   "The SKILL.md has no pediatric or child-milestone workflow (child-bmi and child-milestones calculators exist on the service but are not referenced); the intake description overstates scope",
+   "The skill's four tools are unrelated (obstetric dating, hypertension, sleep, exercise), so it is a grab-bag rather than a single capability",
+   "Repo age 7 days, 6 stars; skills.sh: 1 install"
+  ],
+  "reportedClaims": [
+   "Issue: 'Assists agents with prenatal, pediatric, and family preventive care queries by retrieving structured clinical hubs and age/stage calculator checks'"
+  ],
+  "inferences": [
+   "The skill's name and the intake description do not match its content; 'maternal' covers only the due-date tool",
+   "Multi-topic bundling prevents a falsifiable single-capability description, which Gaia's checklist requires"
+  ],
+  "unknowns": [
+   "Accuracy of hosted calculators vs ACOG/ESC/VNHA standards (not tested)",
+   "Whether any user has used it"
+  ],
+  "sources": null,
+  "review": {
+   "ref": "healthvietnam/maternal-and-family-wellness",
+   "upheld": true,
+   "problems": "Hash matches. The file has no pediatric or child content (grep count 0), so the intake description overstates scope. The only emergency language is the BP >= 180/120 flag, with no prenatal red flags. Reject on scope and accuracy is supportable. The packet itself allows downgrading to defer for a uniform pack decision, so reject is a judgment call rather than a gate failure."
+  },
+  "reviewMissing": "I verified only the SKILL.md bytes (all five hashes match the pins), the registry topology (the four generics exist, with no health, nutrition or lab nodes and no healthvietnam references in registry), and the lab and maternal content claims by grep. I did not call Composio for repo metrics, the live MCP endpoint, skills.sh, or the awesome-list and dev.to posts. Items I did not examine:\n\n1. First-party social-signal. Per curation-authority-map and #2473, first-party posts such as the dev.to article are eligible when they substantively demonstrate the skill and reach 1,000 views. The packet dismisses them as non-independent but never records their view counts. Even at the 80 TM cap this would not make the skill mappable, but the forecast should state that this row type was checked. A mapping to an existing generic also remains possible for medical-qa-research.\n\n2. The packet's provisional variant (contributors=2 reported gives tm 4.83) is irrelevant to the decision, since both variants stay at 1 star. It should be dropped or labelled so it does not read as inconsistent forecasting.\n\n3. The pack is five skills in one repo. The suite-component repository cap does not apply unless a suite is declared, so the packet's cap remark is only a hypothetical.\n\n4. The unverified count of tools (5 versus 9) and the unverified relationship of the intake filer pluginmd to upstream. Neither changes the recommendation."
+ },
+ {
+  "candidate": "healthvietnam/sea-multilingual-health-navigator",
+  "issue": 2707,
+  "upstreamUrl": "https://github.com/healthvietnam/healthvietnam.com",
+  "skillMdBlobUrl": "https://github.com/healthvietnam/healthvietnam.com/blob/cb384e8cb3a7a889f04489cb3bb5f943768b107b/skills/sea-multilingual-health-navigator/SKILL.md",
+  "pinnedSha": "cb384e8cb3a7a889f04489cb3bb5f943768b107b",
+  "skillMdSha256": "7f5f0b2307e6fa951ff902dfa539d6b9445b9b019168d74651446a5a688b2417",
+  "author": "Health Vietnam (GitHub org/user healthvietnam; dev.to author 'Tuan Nguyen'); intake filed by GitHub user pluginmd as 'maintainer-assisted' (relationship to upstream not verified)",
+  "license": "Same as repo: hand-written CC BY 4.0 (GitHub API: 'other'/NOASSERTION); attribution required.",
+  "purpose": "26-line SKILL.md that tells an agent to call list_health_topics, search_medical_guides and get_medical_knowledge_graph to map healthvietnam.com specialties and A-Z hubs in 8 languages and link users to the localized canonical pages, with a bilingual comparison table.",
+  "repoMetrics": {
+   "stars": 6,
+   "forks": 0,
+   "commits": 10,
+   "humanContributors": 1,
+   "createdAt": "2026-12-14",
+   "lastPush": "2026-12-14",
+   "metricsSource": "Composio GITHUB_GET_A_REPOSITORY 2026-12-21; git log; contributors API empty; 1 human identity plus AI identity excluded."
+  },
+  "strongestEvidence": "Clean, small, honest workflow for cross-language health-topic navigation with localized-URL discipline ('never guess localized slugs').",
+  "strongestCounterevidence": "Pure single-vendor directory router with no method of its own, intake description overstates scope (15 languages, job discovery, clinical thresholds), 7-day-old repo with 6 stars, 1 human, no independent adoption; the least portable of the five. Verified-only TM 1.23.",
+  "dependenciesAndRuntime": "Entirely a navigator of the vendor's own site structure via its hosted MCP (specialty counts '28/131/961' are the vendor's catalogue). No standalone behavior without the service.",
+  "safetyPrivacyLicensing": "Low clinical risk because it only navigates and links; includes a standard educational disclaimer in the output format. No emergency handling and none needed beyond linking. Privacy: user queries go to the vendor. Strongest funnel character: the skill's function is to enumerate and link to the vendor's pages.",
+  "overlappingGenerics": [
+   "translate (basic): language conversion, different",
+   "retrieve (basic)",
+   "api-call / mcp-integration (transport)",
+   "web-search (basic)"
+  ],
+  "closestNamed": [
+   "None. Closest in shape are site-specific retrieval wrappers, e.g., firecrawl/firecrawl-research-index (retrieve), which are generic web tooling, not a single-vendor directory."
+  ],
+  "topologyAlternatives": "No existing generic fits well (retrieve/api-call describe mechanism only); a new generic would be a generic over one site's directory, which is not a portable skill; support is inappropriate; reject is the cleanest classification as an interface/funnel to a proprietary service.",
+  "recommendedMapping": "None.",
+  "recommendation": "reject",
+  "recommendationRationale": "It is an interface to one proprietary portal's directory, with no portable method, an intake description that claims functionality (15 languages, job discovery, clinical thresholds) absent from the file, and no independent evidence. Admitting it would publish a vendor navigation shim as a Named Skill.",
+  "forecast": {
+   "rowsUsed": "Same shared host-repo rows (rows.json): github-stars-own 6 verified; repo-own commits 10 contributors 1 verified; skillCountInRepo 5.",
+   "verifiedOnly": "tm 1.23, grade ungraded, maxStars 1, limits ['TM below 20: 1\u2605 (no badge)']",
+   "withProvisional": "tm 4.83 with contributors=2 reported (1.23 for verified rows file), grade ungraded, maxStars 1. canonical:false."
+  },
+  "decisionRequested": "Founder decision: reject sea-multilingual-health-navigator (no registry write). Agent recommends reject; also confirm whether the whole #2707 pack is handled uniformly (agent recommendation: defer nutrition, lab and medical-qa; reject maternal and navigator; revisit only on independent evidence of adoption and clinical validation).",
+  "verifiedFacts": [
+   "Pinned HEAD cb384e8cb3a7a889f04489cb3bb5f943768b107b",
+   "SKILL.md SHA-256 7f5f0b2307e6fa951ff902dfa539d6b9445b9b019168d74651446a5a688b2417",
+   "SKILL.md supports 8 languages (vi, en, zh, th, id, lo, km, my), not 15; it contains no 'healthcare job discovery' and no 'regional clinical-threshold' functionality, so the intake description is inaccurate",
+   "The 7 additional 'languages' in the README are gateways that point to the English edition, not native content (README table says 'Global Gateway -> EN')",
+   "Repo age 7 days, 6 stars; skills.sh: 1 install"
+  ],
+  "reportedClaims": [
+   "Issue: 'Routes multilingual patient education, healthcare job discovery, and regional clinical-threshold questions across 15 supported languages using verified guide indexes and read-only MCP lookups'",
+   "Repo: 15 languages covered (8 live editions plus 7 English-gateway locales)"
+  ],
+  "inferences": [
+   "This is a site-directory skill: its value is exclusively routing to a single commercial portal, making it the clearest interface/funnel rather than a portable skill",
+   "Multilingual terminology mapping across languages is generic in principle, but nothing in the SKILL.md provides method beyond 'call the tool in both languages and make a table'"
+  ],
+  "unknowns": [
+   "Whether the vendor directory pages are original, reviewed content or large-scale generated pages (1.03M pages across 8 languages is suspiciously large for 7 days of existence; the repo history shows creation on 2026-12-14, but the site may predate it; not verified)",
+   "Independent traffic or usage"
+  ],
+  "sources": null,
+  "review": {
+   "ref": "healthvietnam/sea-multilingual-health-navigator",
+   "upheld": true,
+   "problems": "Hash matches. Reject as a single-vendor directory router with an overstated description holds. I did not re-verify the 8-versus-15 language claim, but it is consistent with the README gateway table as the packet describes it."
+  },
+  "reviewMissing": "I verified only the SKILL.md bytes (all five hashes match the pins), the registry topology (the four generics exist, with no health, nutrition or lab nodes and no healthvietnam references in registry), and the lab and maternal content claims by grep. I did not call Composio for repo metrics, the live MCP endpoint, skills.sh, or the awesome-list and dev.to posts. Items I did not examine:\n\n1. First-party social-signal. Per curation-authority-map and #2473, first-party posts such as the dev.to article are eligible when they substantively demonstrate the skill and reach 1,000 views. The packet dismisses them as non-independent but never records their view counts. Even at the 80 TM cap this would not make the skill mappable, but the forecast should state that this row type was checked. A mapping to an existing generic also remains possible for medical-qa-research.\n\n2. The packet's provisional variant (contributors=2 reported gives tm 4.83) is irrelevant to the decision, since both variants stay at 1 star. It should be dropped or labelled so it does not read as inconsistent forecasting.\n\n3. The pack is five skills in one repo. The suite-component repository cap does not apply unless a suite is declared, so the packet's cap remark is only a hypothetical.\n\n4. The unverified count of tools (5 versus 9) and the unverified relationship of the intake filer pluginmd to upstream. Neither changes the recommendation."
+ }
+]

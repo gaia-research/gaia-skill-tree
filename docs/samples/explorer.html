@@ -424,8 +424,13 @@
         var count = 0;
         var buckets = (state.index && state.index.buckets) || {};
         Object.values(buckets).forEach(function (a) { count += (a && a.length) || 0; });
-        el.innerHTML = 'Registry stamp — <strong>v' + v + '</strong> · generated <strong>' + g +
-          '</strong> · <strong>' + count + '</strong> named skill(s) loaded';
+        function strong(text) {
+          var node = document.createElement('strong');
+          node.textContent = text;
+          return node;
+        }
+        el.replaceChildren('Registry stamp — ', strong('v' + v), ' · generated ', strong(g),
+          ' · ', strong(count), ' named skill(s) loaded');
       }
 
       Promise.all([
@@ -478,6 +483,5 @@
       <div class="share-modal__toast" hidden role="status" data-share-toast></div>
     </div>
   </div>
-  <script src="../js/profile-share.js"></script>
 </body>
 </html>
