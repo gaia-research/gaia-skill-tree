@@ -1,0 +1,35 @@
+{
+  "bundleId": "a470ed428b7244c092b6af8d1cfff0b4a5a495d7f347e9ae614f55cef800fc04",
+  "identity": {
+    "artifacts": {
+      "verification-receipt": {
+        "name": "steward-20261223T043128Z-8a2447e490ef900b.json",
+        "sha256": "2e3a80efc2cf9ad42575659de23cbdb0db0fc6578bffa99dc6db442fcd426251",
+        "size": 3795
+      }
+    },
+    "binds": {
+      "candidateDiff": "e738b27dfa17c7f475e48618cb60c294f68d31f0372cfe76810ff21d9f04b251",
+      "diffHash": "828659814bb58e331aa1c03507e78032bd510dcf376d9f97e59a06690ba72d52",
+      "proofTranscript": "dd842c11664575a70c1c7f9f2fe8a944994f7f8303282bdac74486e8f23c1a63",
+      "transcriptHash": "8d7368f48c1da1eb817a39de149aa7458f99ff59c86a736bb93ce4484ee70847"
+    },
+    "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-browser-js:e545fe38dac6fa60",
+    "dispatchId": "dispatch-b57e0023c6bdd5b3f85c",
+    "dispatchReceiptId": "steward-20261223T030336Z-42c2d726080ea121",
+    "kind": "verdict",
+    "parent": "8d363c38cccc77bc0214bb9bba60263c117531157749167957367b3aa3d6a255",
+    "scanReceiptId": "steward-20261223T030336Z-dda5be2ede2f686b",
+    "sourceCommit": "223b90efa83c5574c5b0c6c230164ceb48bf22e4",
+    "verdict": "pending",
+    "writer": {
+      "agentId": "cli",
+      "role": "mechanical",
+      "runId": "run-20261223T040729Z-a7b62601"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-23T04:39:03Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
