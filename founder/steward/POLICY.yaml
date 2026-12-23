@@ -25,6 +25,7 @@ authority:
   trust_calibration_drift: B
   frozen_skill_drift: B
   repository_hygiene: B
+  weekly_report_gap: B
   generic_mapping: C
   unused_import: B
   orphan_module: B
@@ -151,6 +152,12 @@ priority:
     exposure: 0.6
     freshnessNeed: 0.6
     expectedCost: 0.2
+  weekly_report_gap:
+    importance: 0.9
+    decisionImpact: 1.0
+    exposure: 0.8
+    freshnessNeed: 0.8
+    expectedCost: 0.4
   generic_mapping:
     importance: 0.9
     decisionImpact: 1.0
@@ -584,6 +591,48 @@ routing:
         - show the before and after of the rendered help surface
         - state which violations are NOT fixable inside this envelope and why
         - run the packet validation commands that apply to the correction
+        - obtain independent review before integration
+    weekly-report-recovery:
+      debtKind: weekly_report_gap
+      authority: B
+      routine: weekly-report-recovery
+      promptGuide: founder/steward/routines/weekly-report-recovery.md
+      capability: Distinguish exact archival evidence from reproducible historical reconstruction and preserve the public archive contract.
+      objective: >-
+        Prepare one evidence-backed draft PR proposal for the exact missing weekly surfaces in the packet.
+        Read the routine guide before making a candidate. Reproduce on fresh main, respect an existing
+        publication or recovery PR (especially #2674 for W50), and use original Git bytes before retained
+        artifacts, then pinned historical projections only as a last resort. Preserve every pre-existing
+        report and archive entry. Return the scoped diff, replay proof and proposed PR body; no direct
+        publication, auto-merge, approved-PR rewrite or calibration change.
+      allowedPaths:
+        - docs/api/v1/reports/**
+        - docs/reports/**
+      allowedCommands:
+        - git read-only history, ref, blob, archive and diff commands for this report
+        - gh read-only PR, workflow run and artifact inspection/download for this report
+        - git worktree add --detach <scratch> <pinned_base>
+        - run only the pinned historical generator with deterministic L3 inputs in scratch (see guide)
+        - stage only the packet's exact missing surfaces in an isolated candidate branch
+        - node scripts/atlas/prerender.mjs --docs <scratch_docs> --only reports
+        - python -m pytest tests/contentEngine tests/steward/test_weekly_reports.py
+        - git diff --check
+      forbiddenPaths:
+        - .agents/skills/**
+        - .gaia/steward/**
+        - .github/**
+        - founder/**
+        - registry/**
+        - skill-trees/**
+      stopConditions:
+        - fresh canonical main does not reproduce the same gap, or any required search or source evidence is unavailable
+        - a report or recovery PR already exists; defer to its owner and do not file a competing PR
+        - any historical report must be overwritten, a different week touched, or any archive entry, link or structured metadata lost
+        - source precedence, frozen contracts, test evidence, independent reproducibility or any review gate cannot be established
+      proof:
+        - state the recovery provenance object (contract item 1 format in the routine guide), bound to this week, main and both report bytes
+        - show the fresh main gap and read-only search for an existing report PR, exact Git originals and retained artifacts as applicable
+        - capture replay or exact extraction proof and validation showing frozen contracts, preserved archive entries and JSON-LD, scoped diff and passing tests
         - obtain independent review before integration
     repository-hygiene:
       debtKind: repository_hygiene

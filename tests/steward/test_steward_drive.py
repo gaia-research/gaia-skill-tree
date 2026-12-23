@@ -694,3 +694,17 @@ def test_unattended_driver_refreshes_the_pr_census_and_never_performs_a_routine_
     settled = [payload for stepId, payload in world.recorded if stepId == action["stepId"]]
     assert settled and settled[0]["state"] == "aborted" and "gaia-steward-pr-maintenance" in settled[0]["reason"]
     assert world.ghCalls == []  # no merge, no close, no comment: the unattended driver has no write path for routine PRs
+
+
+def test_builder_blocked_outcome_is_recorded_as_blocked(tmp_path):
+    root = makeRoot(tmp_path)
+    blocked = {"stopCondition": "history unreadable", "reason": "HTTP 403"}
+    world = FakeWorld(root, [view("R1", [buildAction()]), view("R1", [], "completed")],
+                      agent=lambda argv, cwd: ok(json.dumps({"blocked": blocked, "summary": "stopped"})))
+
+    code = makeDriver(tmp_path, world).drive()
+
+    assert code == drive.EXITCOMPLETED
+    [(_, builder)] = world.recorded
+    assert builder["blocked"] == blocked and builder["summary"] == "stopped"
+    assert not {"noChange", "diffPath", "proofPath"} & set(builder)

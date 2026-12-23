@@ -1008,7 +1008,9 @@ def prefillCommand(args):
         )
     except ImportError:
         print(
-            "sentence-transformers is not installed. Run: pip install sentence-transformers",
+            "sentence-transformers is not installed. Run: pip install sentence-transformers. "
+            "On Termux (aarch64): pkg install python-torch, then see "
+            "docs/agents/curation-environment.md",
             file=sys.stderr,
         )
         return 1

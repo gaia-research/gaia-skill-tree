@@ -68,73 +68,106 @@
     try { return iso.slice(0, 10); } catch (e) { return iso; }
   }
 
+  // Builds one element. className and text are optional; text goes in through
+  // textContent, so data values are never parsed as markup.
+  function makeEl(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  // Returns a node (or a text node) for the skill cell.
   function skillLink(skillId, root) {
-    if (!skillId) return '—';
+    if (!skillId) return document.createTextNode('—');
     var parts = skillId.split('/');
-    if (parts.length !== 2) return esc(skillId);
-    var url = root + 'named/' + parts[0] + '/' + parts[1] + '.html';
-    return '<a href="' + url + '">' + esc(skillId) + '</a>';
+    if (parts.length !== 2) return document.createTextNode(String(skillId));
+    var link = makeEl('a', null, skillId);
+    link.setAttribute('href', root + 'named/' + parts[0] + '/' + parts[1] + '.html');
+    return link;
   }
 
+  // Attestor values are contributor-submitted evidence. Only an http(s)
+  // address becomes a link (same scheme rule as A.url in docs/js/atlas-core.js:
+  // control characters and spaces dropped, then http or https required);
+  // anything else, javascript: and data: included, is shown as plain text.
   function attestorLink(url) {
-    if (!url) return '—';
-    var label = url.replace(/^https?:\/\//, '').slice(0, 48);
-    return '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + label + '</a>';
-  }
-
-  function esc(s) {
-    return String(s)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+    if (!url) return document.createTextNode('—');
+    var text = String(url);
+    var label = text.replace(/^https?:\/\//, '').slice(0, 48);
+    var href = text.replace(/[\u0000-\u0020\u007f]+/g, '');
+    if (!/^https?:\/\//i.test(href)) return document.createTextNode(label);
+    var link = makeEl('a', null, label);
+    link.setAttribute('href', href);
+    link.setAttribute('target', '_blank');
+    link.setAttribute('rel', 'noopener');
+    return link;
   }
 
   /* ── Table builder ────────────────────────────────────────────── */
 
   function buildTable(rows, unit, root, showRank) {
-    if (!rows || !rows.length) return '<p class="lb-empty">No entries.</p>';
+    if (!rows || !rows.length) return makeEl('p', 'lb-empty', 'No entries.');
 
-    var html = '<div class="lb-table-wrap"><table><thead><tr>';
-    if (showRank) html += '<th class="lb-rank">Rank</th>';
-    html += '<th>Skill</th><th>Score</th><th>Model</th><th>Run</th><th>Attestor</th>';
-    html += '</tr></thead><tbody>';
+    var wrap = makeEl('div', 'lb-table-wrap');
+    var table = makeEl('table');
+    var headRow = makeEl('tr');
+    var heads = ['Skill', 'Score', 'Model', 'Run', 'Attestor'];
+    if (showRank) heads.unshift('Rank');
+    heads.forEach(function (label) {
+      headRow.appendChild(makeEl('th', label === 'Rank' ? 'lb-rank' : null, label));
+    });
+    var thead = makeEl('thead');
+    thead.appendChild(headRow);
+    table.appendChild(thead);
 
+    var tbody = makeEl('tbody');
     rows.forEach(function (row, idx) {
       var grade = scoreGrade(row.score, unit);
-      html += '<tr>';
-      if (showRank) html += '<td class="lb-rank lb-mono">' + (idx + 1) + '</td>';
-      html += '<td class="lb-skill">' + skillLink(row.skillId, root) + '</td>';
-      html += '<td class="lb-score lb-mono" style="color:' + scoreColor(row.score, unit) + '">';
-      html += '<span class="lb-badge lb-badge-' + grade + '">' + grade + '</span> ';
-      html += esc(fmtScore(row.score, unit)) + '</td>';
-      html += '<td class="lb-mono lb-dim">' + esc(row.modelRef || '—') + '</td>';
-      html += '<td class="lb-mono lb-dim">' + esc(fmtDate(row.runAt)) + '</td>';
-      html += '<td class="lb-attns">' + attestorLink(row.attestor) + '</td>';
-      html += '</tr>';
-    });
+      var tr = makeEl('tr');
+      if (showRank) tr.appendChild(makeEl('td', 'lb-rank lb-mono', String(idx + 1)));
 
-    html += '</tbody></table></div>';
-    return html;
+      var skillCell = makeEl('td', 'lb-skill');
+      skillCell.appendChild(skillLink(row.skillId, root));
+      tr.appendChild(skillCell);
+
+      var scoreCell = makeEl('td', 'lb-score lb-mono');
+      scoreCell.setAttribute('style', 'color:' + scoreColor(row.score, unit));
+      scoreCell.appendChild(makeEl('span', 'lb-badge lb-badge-' + grade, grade));
+      scoreCell.appendChild(document.createTextNode(' ' + fmtScore(row.score, unit)));
+      tr.appendChild(scoreCell);
+
+      tr.appendChild(makeEl('td', 'lb-mono lb-dim', String(row.modelRef || '—')));
+      tr.appendChild(makeEl('td', 'lb-mono lb-dim', String(fmtDate(row.runAt))));
+
+      var attestorCell = makeEl('td', 'lb-attns');
+      attestorCell.appendChild(attestorLink(row.attestor));
+      tr.appendChild(attestorCell);
+
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    return wrap;
   }
 
   /* ── Section builder ──────────────────────────────────────────── */
 
   function buildSection(title, badge, rows, unit, root, opts) {
     opts = opts || {};
-    var dimClass = opts.dim ? ' lb-section-dim' : '';
-    var noteHtml = opts.note ? '<p class="lb-note">' + opts.note + '</p>' : '';
-
-    var html = '<section class="lb-section' + dimClass + '">';
-    html += '<h2 class="lb-section-title">';
-    html += esc(title);
-    if (badge) html += ' <span class="lb-badge lb-badge-prov lb-badge-' + badge.cls + '">' + esc(badge.text) + '</span>';
-    html += ' <span class="lb-count">' + rows.length + '</span>';
-    html += '</h2>';
-    if (noteHtml) html += noteHtml;
-    html += buildTable(rows, unit, root, !opts.noRank);
-    html += '</section>';
-    return html;
+    var section = makeEl('section', 'lb-section' + (opts.dim ? ' lb-section-dim' : ''));
+    var heading = makeEl('h2', 'lb-section-title');
+    heading.appendChild(document.createTextNode(title));
+    if (badge) {
+      heading.appendChild(document.createTextNode(' '));
+      heading.appendChild(makeEl('span', 'lb-badge lb-badge-prov lb-badge-' + badge.cls, badge.text));
+    }
+    heading.appendChild(document.createTextNode(' '));
+    heading.appendChild(makeEl('span', 'lb-count', String(rows.length)));
+    section.appendChild(heading);
+    if (opts.note) section.appendChild(makeEl('p', 'lb-note', opts.note));
+    section.appendChild(buildTable(rows, unit, root, !opts.noRank));
+    return section;
   }
 
   /* ── Search + sort ─────────────────────────────────────────────── */
@@ -171,21 +204,21 @@
     // Lanes are row-level: a benchmark page shows whichever of Verified,
     // Reported, and Rejected its own rows populate. No benchmark carries a
     // single global lane.
-    var html = '';
+    var sections = [];
 
     if (verified.length) {
-      html += buildSection('Verified', { text: 'Verified · 2× TM lane', cls: 'verified' }, verified, _unit, _root);
+      sections.push(buildSection('Verified', { text: 'Verified · 2× TM lane', cls: 'verified' }, verified, _unit, _root));
     }
     if (reported.length) {
-      html += buildSection(
+      sections.push(buildSection(
         'Reported',
         { text: 'Reported · 1× TM lane', cls: 'cited' },
         reported, _unit, _root,
         { note: 'Reported rows are public claims or mirrored benchmark evidence accepted by the human gate. They count at the reported 1.0× lane and do not imply Gaia CI/verifier reproduction.' }
-      );
+      ));
     }
     if (rejected.length) {
-      html += buildSection(
+      sections.push(buildSection(
         'Rejected / no score',
         { text: '0× TM lane', cls: 'pending' },
         rejected, _unit, _root,
@@ -194,11 +227,11 @@
           noRank: true,
           note: 'Rejected, pending, unknown, candidate, and catalog-blacklisted rows score zero. They remain visible as audit history.'
         }
-      );
+      ));
     }
 
-    if (!html) html = '<p class="lb-empty">No entries match your search.</p>';
-    _mount.innerHTML = html;
+    if (!sections.length) sections.push(makeEl('p', 'lb-empty', 'No entries match your search.'));
+    _mount.replaceChildren.apply(_mount, sections);
   }
 
   function onSearch() {
@@ -217,12 +250,12 @@
       var m = window.location.pathname.match(/\/benchmarks\/([^/]+)\//);
       slug = m ? m[1] : '';
     }
-    if (!slug) { _mount.innerHTML = '<p class="lb-empty">Could not determine benchmark slug.</p>'; return; }
+    if (!slug) { _mount.replaceChildren(makeEl('p', 'lb-empty', 'Could not determine benchmark slug.')); return; }
 
     _root = getRootPath();
     var apiUrl = _root + 'api/v1/benchmarks/' + slug + '.json';
 
-    _mount.innerHTML = '<p class="lb-loading">Loading leaderboard\u2026</p>';
+    _mount.replaceChildren(makeEl('p', 'lb-loading', 'Loading leaderboard\u2026'));
 
     _searchEl = document.getElementById('lb-search');
     if (_searchEl) _searchEl.addEventListener('input', onSearch);
@@ -247,7 +280,7 @@
         render(_allRows, _searchEl ? _searchEl.value : '');
       })
       .catch(function (err) {
-        _mount.innerHTML = '<p class="lb-empty">Failed to load leaderboard data: ' + esc(String(err)) + '</p>';
+        _mount.replaceChildren(makeEl('p', 'lb-empty', 'Failed to load leaderboard data: ' + String(err)));
       });
   }
 

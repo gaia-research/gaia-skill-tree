@@ -169,3 +169,114 @@ def test_text_width_uses_measured_widths():
     # Cyrillic uppercase should fall back to DEFAULT_UPPER=10 (previously 8)
     assert mod.text_width("Я") == 10
 
+
+
+# ── stale-asset pruning (#2625) ───────────────────────────────────────────────
+
+def _skill(handle: str, slug: str, level: str = "3★") -> dict:
+    return {"id": f"{handle}/{slug}", "contributor": handle, "level": level,
+            "type": "basic", "branch": "standard", "rankWord": "Named",
+            "title": slug,
+            "catalogRef": slug}
+
+
+def _payload(*entries: dict) -> dict:
+    return {"buckets": {"bucket": list(entries)}}
+
+
+def _seed(out: Path, handle: str, *names: str) -> None:
+    d = out / "_assets" / handle
+    d.mkdir(parents=True, exist_ok=True)
+    for n in names:
+        (d / n).write_text("<svg/>", encoding="utf-8")
+
+
+def test_main_prunes_retired_skill_svgs_but_keeps_current(gb, tmp_path):
+    mod, fixture = gb
+    _write(fixture, _payload(_skill("alice", "keeper"), _skill("bob", "other")))
+    out = tmp_path / "out"
+    assert mod.main(["--out-dir", str(out)]) == 0
+    live = {p.name for p in (out / "_assets" / "alice").glob("*.svg")}
+    assert "keeper.svg" in live and "keeper-seal.svg" in live
+
+    # A skill retires: its per-skill SVGs are left behind in the tree.
+    _seed(out, "alice", "old-skill.svg", "old-skill-seal.svg")
+    assert mod.main(["--out-dir", str(out)]) == 0
+    after = {p.name for p in (out / "_assets" / "alice").glob("*.svg")}
+    assert "old-skill.svg" not in after and "old-skill-seal.svg" not in after
+    assert live <= after
+
+
+def test_main_removes_dir_of_handle_absent_from_registry(gb, tmp_path):
+    mod, fixture = gb
+    people = [_skill(f"user{i}", "s") for i in range(5)]
+    _write(fixture, _payload(*people))
+    out = tmp_path / "out"
+    _seed(out, "gone", "rank.svg", "retired-seal.svg")
+    (out / "_assets" / "gone" / "notes.txt").write_text("keep", encoding="utf-8")
+    _seed(out, "gone2", "rank.svg")
+    assert mod.main(["--out-dir", str(out)]) == 0
+    # Only SVGs go; a dir still holding a non-SVG file survives with it.
+    assert not list((out / "_assets" / "gone").glob("*.svg"))
+    assert (out / "_assets" / "gone" / "notes.txt").exists()
+    assert not (out / "_assets" / "gone2").exists()
+    # Static and sample badges and the registry are untouched.
+    assert (out / "powered-by-gaia.svg").exists()
+    assert (out / "not-found.svg").exists()
+    assert (out / "samples" / "rank-1.svg").exists()
+    assert (out / "registry.json").exists()
+
+
+def test_prenamed_handle_gets_no_assets_dir(gb, tmp_path):
+    mod, fixture = gb
+    _write(fixture, _payload(*[_skill(f"user{i}", "s") for i in range(5)],
+                             _skill("pre", "p", "1★")))
+    out = tmp_path / "out"
+    _seed(out, "pre", "rank.svg")
+    assert mod.main(["--out-dir", str(out)]) == 0
+    assert not (out / "_assets" / "pre").exists()
+    assert (out / "_assets" / "user0").is_dir()
+
+
+def test_prune_spares_redaction_exempt_handle(gb, tmp_path):
+    mod, fixture = gb
+    _write(fixture, _payload(*[_skill(f"user{i}", "s") for i in range(5)]))
+    out = tmp_path / "out"
+    _seed(out, "browserbase", "rank.svg")
+    assert mod.main(["--out-dir", str(out)]) == 0
+    assert (out / "_assets" / "browserbase" / "rank.svg").exists()
+
+
+def test_empty_input_does_not_prune(gb, tmp_path):
+    """An empty or missing snapshot must never wipe a healthy tree."""
+    mod, fixture = gb
+    out = tmp_path / "out"
+    _seed(out, "alice", "rank.svg", "keeper.svg")
+    _write(fixture, {})
+    assert mod.main(["--out-dir", str(out)]) == 0
+    assert (out / "_assets" / "alice" / "keeper.svg").exists()
+    fixture.unlink()
+    assert mod.main(["--out-dir", str(out)]) == 0
+    assert (out / "_assets" / "alice" / "keeper.svg").exists()
+
+
+def test_starved_snapshot_refuses_and_keeps_tree(gb, tmp_path):
+    """Inputs present but every contributor redacted: exit 1, nothing pruned."""
+    mod, fixture = gb
+    _write(fixture, _payload(_skill("pre", "p", "1★")))
+    out = tmp_path / "out"
+    _seed(out, "alice", "rank.svg")
+    assert mod.main(["--out-dir", str(out)]) == 1
+    assert (out / "_assets" / "alice" / "rank.svg").exists()
+
+
+def test_truncated_snapshot_refuses_mass_prune(gb, tmp_path):
+    """A snapshot that would retire most of the tree is treated as stale."""
+    mod, fixture = gb
+    _write(fixture, _payload(_skill("alice", "a")))
+    out = tmp_path / "out"
+    for i in range(6):
+        _seed(out, f"healthy{i}", "rank.svg")
+    assert mod.main(["--out-dir", str(out)]) == 1
+    for i in range(6):
+        assert (out / "_assets" / f"healthy{i}" / "rank.svg").exists()

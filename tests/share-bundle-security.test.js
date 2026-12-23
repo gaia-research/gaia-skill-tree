@@ -124,21 +124,99 @@ test('sample bundle still validates with five rows and the generated tree', () =
   assert.ok(res.bundle.install.every((e) => share.installCommand(e).startsWith('gaia install ')));
 });
 
-test('a rendering failure becomes an error state, not a thrown exception', () => {
-  const els = {};
-  const mk = (id) => (els[id] = { id, hidden: false, innerHTML: '', textContent: '',
-    setAttribute(k) { if (k === 'hidden') this.hidden = true; }, removeAttribute(k) { if (k === 'hidden') this.hidden = false; },
-    querySelector() { return null; } });
-  ['share-loading', 'share-content', 'share-validation', 'share-skill-rows', 'share-actions', 'share-tree-block', 'share-subtitle'].forEach(mk);
+const { makeDocument, inventory, FakeNode } = require('./fixtures/fakeDom.js');
+
+function loadRendered() {
+  const document = makeDocument();
+  ['share-loading', 'share-content', 'share-validation', 'share-skill-rows', 'share-actions', 'share-tree-block', 'share-subtitle',
+    'share-sharer', 'share-skill-count', 'share-copy-all-btn', 'share-footer-note'].forEach((id) => document.addElementById(id));
+  // The tree block's two inner elements, so tree rendering is exercised too.
+  const treeBlock = document.getElementById('share-tree-block');
+  const pre = treeBlock.appendChild(new FakeNode('pre'));
+  const heading = treeBlock.appendChild(new FakeNode('p'));
+  treeBlock.querySelector = (sel) => (sel.indexOf('pre') !== -1 ? pre : heading);
   const module = { exports: {} };
-  const document = { readyState: 'complete', getElementById: (id) => els[id] || null, documentElement: { getAttribute() { return null; } } };
   vm.runInNewContext(source, { module, window: { addEventListener() {} }, document, URL, console });
+  return { api: module.exports, document, el: (id) => document.getElementById(id) };
+}
+
+test('a rendering failure becomes an error state, not a thrown exception', () => {
+  const { api, el } = loadRendered();
   const b = { sharer: 'x', install: [], skillMeta: null };
   Object.defineProperty(b, 'generatedAt', { get() { throw new Error('boom'); } });
-  assert.equal(module.exports.renderBundle(b, [], 'the pasted bundle'), false);
-  assert.match(els['share-skill-rows'].innerHTML, /could not be displayed/);
-  assert.equal(els['share-validation'].hidden, true);
-  assert.equal(els['share-validation'].textContent, '');
+  assert.equal(api.renderBundle(b, [], 'the pasted bundle'), false);
+  assert.match(el('share-skill-rows').textContent, /could not be displayed/);
+  assert.equal(el('share-validation').hidden, true);
+  assert.equal(el('share-validation').textContent, '');
+});
+
+// Hostile values are in every field the renderer reads. renderBundle is called
+// directly (as the test seam allows), so this also covers values validateBundle
+// would normally have dropped.
+const HOSTILE = '<img src=x onerror=alert(1)>';
+const HOSTILE_ATTR = '"><img src=x onerror=alert(1)><b a="';
+
+test('hostile name, type, level and id never become elements or attributes', () => {
+  const { api, el } = loadRendered();
+  const hostileBundle = {
+    sharer: HOSTILE,
+    generatedAt: HOSTILE,
+    skillMeta: {
+      [HOSTILE_ATTR]: { name: HOSTILE, type: HOSTILE_ATTR, level: HOSTILE_ATTR, prereqs: ['child'] },
+      child: { name: HOSTILE, type: HOSTILE_ATTR, level: '3" onmouseover="alert(1)', prereqs: [] },
+    },
+    install: [
+      { id: 'ok/skill', name: HOSTILE, type: HOSTILE_ATTR, level: HOSTILE_ATTR },
+      { id: HOSTILE_ATTR + '/x', name: HOSTILE, type: HOSTILE, level: '3" onmouseover="alert(1)' },
+      { id: 'ok/other', github: 'https://github.com/o/r/blob/main/x"y', name: '</li><script>alert(1)</script>', type: '<b>', level: '2★' },
+    ],
+  };
+  assert.equal(api.renderBundle(hostileBundle, [], HOSTILE), true);
+  for (const id of ['share-skill-rows', 'share-tree-block', 'share-validation', 'share-sharer', 'share-footer-note']) {
+    const { tags, attrs } = inventory(el(id));
+    for (const t of tags) assert.ok(!['img', 'script', 'b'].includes(t), id + ' has a <' + t + '>');
+    for (const a of attrs) assert.doesNotMatch(a, /^on/i, id + ' has attribute ' + a);
+  }
+  // The hostile text is present, as text.
+  assert.ok(el('share-skill-rows').textContent.includes(HOSTILE));
+  assert.equal(el('share-sharer').textContent, HOSTILE);
+  // Tree lines: hostile labels are text, data-level is an integer.
+  const treeText = el('share-tree-block').textContent;
+  assert.ok(treeText.includes('"><img src=x onerror=alert(1)><b a="'));
+  const treeLevels = [];
+  el('share-tree-block').walk((n) => { if (n.attrs['data-level'] !== undefined) treeLevels.push(n.attrs['data-level']); });
+  assert.ok(treeLevels.length > 0 && treeLevels.every((v) => /^[0-6]$/.test(v)), JSON.stringify(treeLevels));
+  // data-tier carries the hostile type verbatim as an attribute VALUE only.
+  const tiers = [];
+  el('share-skill-rows').walk((n) => { if (n.attrs['data-tier'] !== undefined) tiers.push(n.attrs['data-tier']); });
+  assert.deepEqual(tiers, [HOSTILE_ATTR, HOSTILE, '<b>']);
+  // data-level is only ever an integer.
+  const levels = [];
+  el('share-skill-rows').walk((n) => { if (n.attrs['data-level'] !== undefined) levels.push(n.attrs['data-level']); });
+  assert.ok(levels.length > 0 && levels.every((v) => /^[0-6]$/.test(v)), JSON.stringify(levels));
+  let rows = 0;
+  el('share-skill-rows').walk((n) => { if (n.tag === 'li') rows++; });
+  assert.equal(rows, 3);
+});
+
+test('install buttons carry the validated command in data-cmd and never a hostile id', () => {
+  const { api, el } = loadRendered();
+  api.renderBundle({ sharer: 's', skillMeta: null, install: [
+    { id: 'ok/skill', name: 'n', type: 'basic', level: '3★' },
+    { id: HOSTILE_ATTR, name: 'n', type: 'basic', level: '3★' },
+  ] }, [], 'x');
+  const cmds = [];
+  el('share-skill-rows').walk((n) => { if (n.attrs['data-cmd'] !== undefined) cmds.push(n.attrs['data-cmd']); });
+  assert.deepEqual(cmds, ['gaia install ok/skill']);
+});
+
+test('the error state shows hostile text as text only', () => {
+  const { api, el } = loadRendered();
+  const b = { sharer: 'x', install: [], skillMeta: null };
+  Object.defineProperty(b, 'generatedAt', { get() { throw new Error(HOSTILE); } });
+  api.renderBundle(b, [], 'x');
+  assert.ok(!inventory(el('share-skill-rows')).tags.has('img'));
+  assert.ok(el('share-skill-rows').textContent.includes(HOSTILE));
 });
 
 test('github URL path traversal and malformed shapes are rejected', () => {

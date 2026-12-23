@@ -298,7 +298,7 @@ def _validate_hosted_release_fields(
         from scripts.upstream_watcher.releaseidentity import validateReleaseSource
         validateReleaseSource({"skillId": result.named_id, "sourceUrl": rel_url})
         return rel_cur, rel_ver, rel_url, rel_time
-    except Exception:
+    except Exception:  # steward: best-effort: any envelope validation failure means no accepted release (fail-closed None)
         return None
 
 

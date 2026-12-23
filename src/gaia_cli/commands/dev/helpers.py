@@ -50,7 +50,10 @@ _VERSION_FILES = {
 }
 
 
-@dataclass(frozen=True)
+# Not ``frozen=True``: Python assigns ``__traceback__`` on an exception that leaves a
+# ``with`` block, which a frozen dataclass refuses, hiding the refusal. ``eq=False``
+# keeps exceptions hashable and compared by identity.
+@dataclass(eq=False)
 class DevPreflightError(Exception):
     """A mutating `gaia dev` command would violate an invariant before writing."""
 
@@ -710,7 +713,18 @@ def _run_docs_build(registry_path) -> None:
     if registry_path:
         cmd += ["--registry", str(registry_path)]
     cmd += ["dev", "docs"]
-    subprocess.run(cmd, check=True)
+    try:
+        subprocess.run(cmd, check=True)
+    except subprocess.CalledProcessError as exc:
+        # The mutation that asked for this rebuild is already on disk. Say so
+        # and keep the non-zero status instead of surfacing a traceback; the
+        # failing steps were printed by the build above (#2498).
+        print(
+            "Error: the registry change was written, but regenerating the docs failed "
+            "(failing steps are listed above). Fix the cause, then run `gaia dev docs`.",
+            file=sys.stderr,
+        )
+        raise SystemExit(exc.returncode or 1) from exc
 
 
 def _add_restamp_flag(parser) -> None:
@@ -782,7 +796,7 @@ def _get_contributor():
             )
             if match:
                 return match.group(1)
-    except Exception:
+    except (OSError, subprocess.SubprocessError, UnicodeDecodeError):
         pass
     return "unknown"
 
@@ -801,7 +815,7 @@ def _is_verifier(username, registry_path=".") -> bool:
                     level = e.get("level", "2★")
                     if level and level[0].isdigit() and int(level[0]) >= 4:
                         return True
-    except Exception:
+    except (OSError, ValueError, TypeError, AttributeError):
         pass
     return False
 
@@ -823,16 +837,22 @@ def _confirm_destructive(message: str, args) -> None:
 
 def _parse_md(path):
     import yaml
-    content = path.read_text(encoding="utf-8")
-    if not content.startswith("---"):
-        return {}, content
-    _, frontmatter, body = content.split("---", 2)
-    return (yaml.safe_load(frontmatter) or {}), body
+    from gaia_cli.frontmatter import splitRecordFences
+
+    # utf-8-sig: a BOM record is the record it is, never an unfenced empty one.
+    frontmatter, body = splitRecordFences(path.read_text(encoding="utf-8-sig"))
+    if frontmatter is None:
+        return {}, body
+    meta = yaml.safe_load(frontmatter)
+    # Only empty frontmatter is an empty mapping; [] or false stays visibly wrong.
+    return ({} if meta is None else meta), body
 
 
 def serializeMarkdown(meta, body) -> str:
     """Shared legacy/transaction serializer; no canonical write side effects."""
     import yaml
+    if body and not body.startswith("\n"):
+        body = "\n" + body  # the closing fence must be a whole line
     return "---\n" + yaml.dump(meta, sort_keys=False, allow_unicode=True) + "---" + body
 
 
@@ -906,7 +926,7 @@ def _namedCustodyWithBodyIsolation(path: Path) -> tuple[dict, bool]:
 
     raw = path.read_bytes()
     try:
-        decoded = raw.decode("utf-8")
+        decoded = raw.decode("utf-8-sig")
     except UnicodeDecodeError:
         opening, frontmatter, body = raw.split(b"---", 2)
         # A damaged header, ambiguous delimiter, or noncanonical fence can
@@ -940,13 +960,15 @@ def namedFrozenIds(registry_path, *, prospective: dict | None = None,
                    isolateBodyFor: str | None = None) -> frozenset[str]:
     """Every frozen named skill id, by the one suite-aware frozen definition.
 
-    Frozen custody includes suite manifest edges. Only a confirmed, single
-    record provenance-link edit may supply isolateBodyFor. It still includes
-    the intact custody metadata from a damaged body and never writes that
-    record, trusts a partial header, or supplies a scoping escape for the bulk
-    or calibration paths.
+    Frozen custody includes the suite manifest edges (``registryFrozenIds``), so
+    a member frozen only through a manifest is refused here too (S1-F2). An
+    unreadable manifest refuses like an unreadable record. Only a confirmed,
+    single record provenance-link edit may supply isolateBodyFor. It still
+    includes the intact custody metadata from a damaged body and never writes
+    that record, trusts a partial header, or supplies a scoping escape for the
+    bulk or calibration paths.
     """
-    from gaia_cli.frozen import registryFrozenIds
+    from gaia_cli.frozen import FrozenCustodyError, registryFrozenIds
 
     import yaml
 
@@ -960,11 +982,16 @@ def namedFrozenIds(registry_path, *, prospective: dict | None = None,
         try:
             if isolateBodyFor is None:
                 meta, _body = _parse_md(path)
+                fenced = path.read_text(encoding="utf-8-sig").startswith("---")
                 damagedBody = False
             else:
                 meta, damagedBody = _namedCustodyWithBodyIsolation(path)
+                fenced = path.read_bytes().removeprefix(b"\xef\xbb\xbf").startswith(b"---")
         except (OSError, UnicodeDecodeError, ValueError, yaml.YAMLError) as error:
             unreadable.append(f"{path} ({type(error).__name__})")
+            continue
+        if not fenced:
+            unreadable.append(f"{path} (no frontmatter fence)")
             continue
         if not isinstance(meta, dict):
             unreadable.append(f"{path} (frontmatter is not a YAML mapping)")
@@ -999,7 +1026,10 @@ def namedFrozenIds(registry_path, *, prospective: dict | None = None,
         )
     if prospective is not None:
         metas.append(prospective)
-    frozen = frozenset(registryFrozenIds(metas, registry_path))
+    try:
+        frozen = frozenset(registryFrozenIds(metas, registry_path))
+    except FrozenCustodyError as error:
+        _fail_dev_preflight(str(error), fix=error.fix)
     if isolated:
         for recordId, path in isolated:
             print(f"Warning: skipped unreadable Markdown body for '{recordId}' ({path}); its custody was retained.",
@@ -1805,7 +1835,7 @@ def preflightLinkCommand(args) -> None:
                     try:
                         data = json.load(f)
                         targetPrereqs = data.get("prerequisites", [])
-                    except Exception:
+                    except (OSError, ValueError, AttributeError):
                         pass
                 break
         existingDups = [p for p in prereqsList if p in targetPrereqs]

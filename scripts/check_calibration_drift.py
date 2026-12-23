@@ -19,11 +19,13 @@ from introducing NEW drift relative to its base:
 * a skill whose stored level moved strictly toward the same target it already
   drifted from at the base (same direction, no overshoot) is "narrowed", not
   new: the PR reduced the gap. This covers a governed partial calibration, e.g.
-  1★ -> 3★ against a 4★ grade ceiling when another 4★ gate (e.g. the Unique
-  branch Origin requirement) fails; the remaining gap stays visible as tolerated
-  drift. The META 2.4 live-usage gate is not such a case: the sensor caps the
-  target at 3★ itself when the record has no own live-usage evidence
-  (``gaia_cli.liveUsage``, founder ruling 2026-12-01);
+  1★ -> 3★ against a 4★ grade ceiling when another 4★ gate fails; the remaining
+  gap stays visible as tolerated drift. The META 2.4 live-usage gate and the
+  Unique-branch Origin gate are not such cases: the sensor caps the target itself,
+  at 3★ when the record has no own live-usage evidence (``gaia_cli.liveUsage``,
+  founder ruling 2026-12-01), and, for a promotion only, at the highest level the
+  Origin gate allows when the skill is not its bucket's derived Origin (#2730), so
+  a new record is never told to run a calibration ``gaia dev calibrate`` refuses;
 * frozen skills (``gaia_cli.frozen``, as the sensor marks them) are skipped;
 * it fails closed (exit 2) when the base cannot be resolved to exactly one
   commit, when either scan is unavailable, or when the head leaves a named
@@ -110,12 +112,12 @@ def fast_yaml(enabled: bool) -> Iterator[None]:
 
     import yaml
 
-    loader = getattr(yaml, "CSafeLoader", None)
-    if not enabled or loader is None:
+    loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+    if not enabled or loader is yaml.SafeLoader:
         yield
         return
     original = yaml.safe_load
-    yaml.safe_load = lambda stream: yaml.load(stream, Loader=loader)  # CSafeLoader is a safe loader
+    yaml.safe_load = lambda stream: yaml.load(stream, Loader=loader)
     try:
         yield
     finally:
@@ -160,16 +162,22 @@ def scan_drift(root: Path) -> tuple[dict[tuple[str, str, str], dict[str, Any]], 
     # mistaken for an aligned, evaluated record.
     import yaml
 
+    from gaia_cli.frontmatter import splitRecordFences
+
     named_root = root / "registry/named"
     if not named_root.is_dir():
         raise GateError(f"named registry is unavailable at {root}")
     invalid = []
     for path in sorted(named_root.rglob("*.md")):
         relative = str(path.relative_to(root))
-        parts = path.read_text(encoding="utf-8").split("---", 2)
-        if len(parts) < 3:
+        try:
+            frontmatter = splitRecordFences(path.read_text(encoding="utf-8-sig"))[0]
+        except ValueError:
+            invalid.append(relative)  # a damaged fence was never evaluated
+            continue
+        if frontmatter is None:
             continue  # the sensor explicitly skips this record
-        skill = yaml.safe_load(parts[1]) or {}
+        skill = yaml.safe_load(frontmatter) or {}
         if not isinstance(skill, dict) or not skill.get("id"):
             continue  # the sensor reports these as unavailable or skipped
         timeline = skill.get("timeline", [])

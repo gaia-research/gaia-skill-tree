@@ -21,6 +21,7 @@ if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 from scripts.upstream_watcher import envelope, repository_batch, staging, weekly_journal
+from scripts.upstream_watcher.tests.offline_gh import OfflineFakeGh
 from scripts.upstream_watcher.weekly_journal import (
     JOURNAL_FORMAT,
     JOURNAL_NAMESPACE,
@@ -70,53 +71,6 @@ POLICY = {
     "shared_source_model": "repo_envelope",
     "legacy_transition": "preserve_plan",
 }
-
-
-class OfflineFakeGh:
-    """Offline read-only FakeGh for real P1 repository_batch planning; forbids all writes."""
-
-    def __init__(
-        self,
-        issues: list[dict[str, Any]] | None = None,
-        comments: dict[int, list[dict[str, Any]]] | None = None,
-    ):
-        self.issues = copy.deepcopy(issues or [])
-        self.comments = copy.deepcopy(comments or {})
-
-    def list_issues(self, state: str, since: str | None = None, labels: str | None = None) -> list[dict[str, Any]]:
-        wanted = set(filter(None, (labels or "").split(",")))
-        out = []
-        for issue in self.issues:
-            if issue.get("state") != state:
-                continue
-            if since and str(issue.get("updated_at") or "") < since:
-                continue
-            issue_labels = {
-                lbl["name"] if isinstance(lbl, dict) else lbl
-                for lbl in issue.get("labels", [])
-            }
-            if wanted and not wanted <= issue_labels:
-                continue
-            out.append(copy.deepcopy(issue))
-        return out
-
-    def list_comments(self, number: int) -> list[dict[str, Any]]:
-        return copy.deepcopy(self.comments.get(number, []))
-
-    def child_state(self, number: int) -> str:
-        return "unknown"
-
-    def create_issue(self, *args: Any, **kwargs: Any) -> Any:
-        raise AssertionError("OfflineFakeGh forbids create_issue")
-
-    def edit_issue(self, *args: Any, **kwargs: Any) -> Any:
-        raise AssertionError("OfflineFakeGh forbids edit_issue")
-
-    def edit_labels(self, *args: Any, **kwargs: Any) -> Any:
-        raise AssertionError("OfflineFakeGh forbids edit_labels")
-
-    def comment(self, *args: Any, **kwargs: Any) -> Any:
-        raise AssertionError("OfflineFakeGh forbids comment")
 
 
 def _base_authority() -> dict[str, dict[str, Any]]:
@@ -1535,3 +1489,34 @@ def test_save_commit_and_load_share_bounded_parser_without_masking_programmer_er
         commit_poll(tmp_path / "bug-commit.json", p1, authority, allow_bootstrap=True)
     with pytest.raises(AttributeError, match="simulated programmer error"):
         load_journal(save_path, authority)
+
+
+def test_shared_atomic_write_and_lock_helpers(tmp_path):
+    import fcntl
+
+    from scripts.upstream_watcher import weekly_effect as we
+
+    target = tmp_path / "ckpt.json"
+    weekly_journal._atomic_write_bytes(target, b"one")
+    weekly_journal._atomic_write_bytes(target, b"two")
+    assert target.read_bytes() == b"two"
+    assert [p.name for p in tmp_path.iterdir()] == ["ckpt.json"]
+
+    assert weekly_journal._lock_path_for(target) == tmp_path / "ckpt.json.lock"
+    # weekly_effect reuses the journal helpers rather than carrying copies.
+    assert we._atomic_write_bytes is weekly_journal._atomic_write_bytes
+    assert we._lock_path_for is weekly_journal._lock_path_for
+    assert we._exclusive_intent_lock is weekly_journal._exclusive_journal_lock
+
+    with weekly_journal._exclusive_journal_lock(target):
+        fd = os.open(str(weekly_journal._lock_path_for(target)), os.O_RDWR)
+        try:
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                held = False
+            except BlockingIOError:
+                held = True
+        finally:
+            os.close(fd)
+        assert held
+    assert (weekly_journal._lock_path_for(target).stat().st_mode & 0o777) == 0o600

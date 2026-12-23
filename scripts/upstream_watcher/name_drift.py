@@ -219,25 +219,14 @@ class HostedNameDriftResult:
 class _HostedUniqueKeySafeLoader(yaml.SafeLoader):
     """Safe YAML loader that rejects duplicate mapping keys."""
 
-
-def _construct_unique_mapping(
-    loader: _HostedUniqueKeySafeLoader,
-    node: yaml.MappingNode,
-    deep: bool = False,
-) -> dict[Any, Any]:
-    mapping: dict[Any, Any] = {}
-    for key_node, value_node in node.value:
-        key = loader.construct_object(key_node, deep=deep)
-        if not isinstance(key, str) or key in mapping:
-            raise yaml.constructor.ConstructorError("duplicate-or-nonstring-key")
-        mapping[key] = loader.construct_object(value_node, deep=deep)
-    return mapping
-
-
-_HostedUniqueKeySafeLoader.add_constructor(
-    yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG,
-    _construct_unique_mapping,
-)
+    def construct_mapping(self, node: yaml.MappingNode, deep: bool = False) -> dict[Any, Any]:
+        mapping: dict[Any, Any] = {}
+        for key_node, value_node in node.value:
+            key = self.construct_object(key_node, deep=deep)
+            if not isinstance(key, str) or key in mapping:
+                raise yaml.constructor.ConstructorError("duplicate-or-nonstring-key")
+            mapping[key] = self.construct_object(value_node, deep=deep)
+        return mapping
 
 
 def _parse_hosted_frontmatter(fm_raw: str) -> tuple[dict[str, Any] | None, str | None]:

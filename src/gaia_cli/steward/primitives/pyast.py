@@ -484,6 +484,19 @@ def used_names(tree: ast.AST) -> set[str]:
     return names
 
 
+def dotted_name(node: ast.AST) -> str:
+    """Return ``a.b.c`` for a Name/Attribute chain, else an empty string."""
+
+    parts: list[str] = []
+    while isinstance(node, ast.Attribute):
+        parts.append(node.attr)
+        node = node.value
+    if isinstance(node, ast.Name):
+        parts.append(node.id)
+        return ".".join(reversed(parts))
+    return ""
+
+
 def comment_map(text: str) -> dict[int, str]:
     """Map 1-based line number to the comment text on that line.
 

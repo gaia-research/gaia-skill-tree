@@ -1,6 +1,17 @@
 {
   "posts": [
     {
+      "id": "2026-12-22-gaia-holiday-steward-marathon-operation-pristine-gaia",
+      "type": "report",
+      "date": "2026-12-22",
+      "title": "Gaia Holiday Steward Marathon — Operation Pristine Gaia",
+      "summary": "December in pictures: ten new skills, four new capabilities, and two newcomers that took over the top spot.",
+      "label": "Meta Report",
+      "url": "meta/reports/2026-12-22-gaia-holiday-steward-marathon-operation-pristine-gaia.html",
+      "author": "Gaia Research",
+      "source": "docs/meta/2026-12-HOLIDAY-STEWARD-MARATHON.md"
+    },
+    {
       "id": "2026-12-02-november-2026-every-record-re-read-origin-earned-at-2-support-skills-unranked",
       "type": "report",
       "date": "2026-12-02",

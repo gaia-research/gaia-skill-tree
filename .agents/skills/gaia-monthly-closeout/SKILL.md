@@ -89,7 +89,7 @@ python3 scripts/build_docs.py --publication-rehearsal /tmp/gaia-closeout-rehears
 python3 scripts/check_calibration_drift.py
 ```
 
-   Note: `python3 scripts/build_docs.py --check` mutates Class P/S artifacts before comparing and is NOT read-only; it is reserved strictly for explicitly authorized `cleanup` / regeneration runs and CI parity.
+   Note: `python3 scripts/build_docs.py --check` rebuilds on a scratch copy and changes no file; in this playbook it stays reserved for explicitly authorized `cleanup` / regeneration runs and CI parity.
 
 3. **[Judgment - advisory] Reconcile monthly items across the six stages and populate `--inputs` JSON:** Classify every delta and input item strictly into `observation` -> `candidate-lead` -> `verified-finding` -> `proposed-canonical-action` -> `approved-consequence` -> `published-change`. Populate `--inputs` JSON with verified per-record `dispositions` (each carrying non-empty `proof`/`receipt`), `metaSweep` (13 dimensions + `receipt` + `independentVerifications` for every material finding), `publicSurfaceVerification` (desktop + mobile captures + `receipt`), all six explicit category lists (`upstreamUpdates`, `challengerLeads`, `metaFindings`, `intakeQueue`, `issuesAndPrs`, `stewardReceipts`), and `activitySources` per-category receipts (`checked: true`, `checkedAtUtc`, `receipt`). Only items carrying both non-empty `approvedBy` and `approvalRef` may enter `approved-consequence`; all unapproved canonical/public actions route to `humanGatedHolds` with `status: "held"`.
 4. **[Run - strict] Generate terminal `closeout-ledger.json`, `checkpoint.json`, and `closeout-report.md`:**

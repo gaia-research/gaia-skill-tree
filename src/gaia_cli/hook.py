@@ -93,7 +93,7 @@ def hook_entry(event: str = "file_edit", registry_path: str | None = None) -> No
     # Run scan pipeline
     try:
         scan_result = scan_repo_detailed()
-    except Exception:
+    except Exception:  # steward: best-effort: a failed scan must never break the host hook
         return  # Scan failure shouldn't crash the hook
 
     tokens = {t.lstrip('/') for t in scan_result.get("tokens", set())}

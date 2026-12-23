@@ -693,6 +693,11 @@ def write_user_badges(handle: str, info: dict,
 
     user_dir = out_dir / "_assets" / handle
     user_dir.mkdir(parents=True, exist_ok=True)
+    # Drop SVGs left by skills this handle no longer carries (retired, removed,
+    # or demoted to <=1★) so a regen never leaves a stale per-skill variant
+    # behind. Only *.svg are touched.
+    for stale in user_dir.glob("*.svg"):
+        stale.unlink()
 
     # Branch-forked rank word AND accent (Ygg-II E1/E2): the highest-ranked
     # named skill determines the branch for every badge below, not just
@@ -765,6 +770,54 @@ def write_user_badges(handle: str, info: dict,
                 badge_handle(badge_handle_text, sslash, srank, slabel, seal_only=True,
                              is_unique=is_sunique),
                 encoding="utf-8")
+
+
+# Largest share of the existing handle dirs a single prune may remove. A
+# snapshot that would drop more than this is almost certainly stale or
+# truncated rather than a real retirement (mirrors the 0.7 sanity guard in
+# build_docs.build_badges), so the prune refuses instead of wiping the tree.
+PRUNE_MAX_FRACTION = 0.3
+
+
+def stale_asset_handles(out_dir: Path, handles: set[str]) -> list[str]:
+    """Return ``_assets/`` handle dirs that no processed handle accounts for.
+
+    Keyed on the handles actually written this run, NOT registry.json
+    membership: a handle may legitimately have assets without an approved-repo
+    registry entry. Handles in ``REDACTION_BADGE_DIR_EXEMPTIONS`` (kept on disk
+    on purpose, see ``scripts/validate_redaction.py``) are never stale.
+    """
+    from validate_redaction import REDACTION_BADGE_DIR_EXEMPTIONS
+
+    assets = out_dir / "_assets"
+    if not assets.is_dir():
+        return []
+    return sorted(
+        d.name for d in assets.iterdir()
+        if d.is_dir() and d.name not in handles
+        and d.name not in REDACTION_BADGE_DIR_EXEMPTIONS
+    )
+
+
+def prune_stale_assets(out_dir: Path, stale: list[str]) -> int:
+    """Delete the ``*.svg`` files of each stale handle dir; return files removed.
+
+    Only SVGs are unlinked, and a dir is removed only once empty, so a stray
+    non-SVG file is never destroyed. Static badges, ``samples/``,
+    ``registry.json`` and ``index.html`` sit outside ``_assets/<handle>/`` and
+    are never reached.
+    """
+    removed = 0
+    for name in stale:
+        d = out_dir / "_assets" / name
+        for svg in d.glob("*.svg"):
+            svg.unlink()
+            removed += 1
+        try:
+            d.rmdir()
+        except OSError:
+            pass  # holds non-SVG content: leave it
+    return removed
 
 
 def write_static_badges(out_dir: Path) -> None:
@@ -1006,9 +1059,27 @@ def main(argv: list[str] | None = None) -> int:
             file=_sys.stderr,
         )
         return 1
+    # Retire badges for skills/handles that left the registry (#2625). Runs
+    # only after the starvation backstop above, and only when this run produced
+    # contributors, so an empty or stale snapshot can never wipe a healthy
+    # tree; the fraction guard covers a snapshot that is merely truncated.
+    pruned = 0
+    if contributors:
+        stale = stale_asset_handles(out_dir, set(handles))
+        existing = len(stale) + len(handles)
+        if stale and len(stale) > existing * PRUNE_MAX_FRACTION:
+            import sys as _sys
+            print(
+                f"ERROR: refusing to prune {len(stale)} of {existing} badge "
+                "dirs (stale or truncated named-skills snapshot?).",
+                file=_sys.stderr,
+            )
+            return 1
+        pruned = prune_stale_assets(out_dir, stale)
     write_registry_json(registry, out_dir)
     print(f"Wrote badges for {written} contributors to {out_dir} "
-          f"({len(registry)} with approved repos in registry.json)")
+          f"({len(registry)} with approved repos in registry.json"
+          f"{f', pruned {pruned} stale SVGs' if pruned else ''})")
     return 0
 
 

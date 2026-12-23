@@ -23,13 +23,23 @@ What it does (all read-only unless --apply):
              - forbidden leaks (.venv*, .claude/workflows, founder/handovers)
   stage    Stage ONLY the intended artifact classes, renormalized to LF:
              - registry/named, registry/nodes, registry/suites, registry/*.md
+             - registry/arbor/{profiles,runtime,edges.json}
              - docs/graph/* (Class S — Guard E)
-             - docs/badges + docs/og ONLY for contributors named via --contributor
-           Skips EOL-only churn and refuses to stage leaks.
+             - docs/api/v1/** (NOT docs/api/v1/trending/), docs/tree.md,
+               docs/about.html, docs/index.html, README.md
+             - docs/badges + docs/og, plus docs/u/<h>/ and
+               skill-trees/<h>/skill-tree.md, ONLY for contributors named via
+               --contributor
+           Skips EOL-only churn and refuses to stage leaks. The list follows
+           CLAUDE.md § "Curation PR — which artifacts to commit".
   validate Run `gaia dev validate` with PYTHONIOENCODING=utf-8 (avoids the
            Windows cp1252 crash on the ✓ glyph) and report pass/fail.
   check    Full preflight: leaks, EOL noise in the index, unresolved conflicts,
-           branch name sanity, and whether HEAD is on the expected branch.
+           branch name sanity, whether HEAD is on the expected branch, and
+           changes to the warn-only rolling artifact docs/api/v1/trending/**
+           (FAIL unless --allow-trending, for release PRs). While a merge is
+           in progress the staged set is compared with the base tip, so files
+           that merely arrive from the base are not attributed to the PR.
 
 Usage:
   python scripts/review_meta_close.py status
@@ -53,7 +63,7 @@ from pathlib import Path
 try:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
-except Exception:
+except Exception:  # steward: best-effort: console encoding tweak only; streams may lack reconfigure
     pass
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -71,6 +81,28 @@ REGISTRY_TRACKED_MD = (
     "registry/named-skills.json",
 )
 CLASS_S_GRAPH = "docs/graph/"
+# Hard-fail Class S / curation artifacts from CLAUDE.md "Commit these".
+CURATION_PREFIXES = (
+    "docs/api/v1/",
+    "registry/arbor/profiles/",
+    "registry/arbor/runtime/",
+)
+CURATION_FILES = (
+    "docs/tree.md",
+    "docs/about.html",
+    "docs/index.html",
+    "README.md",
+    "registry/arbor/edges.json",
+)
+# Warn-only rolling artifacts that must never be staged by this workflow (a
+# curation branch keeps main's copy; CLAUDE.md "Do NOT commit").
+TRENDING_PREFIX = "docs/api/v1/trending/"
+STAGE_EXCLUDE = (TRENDING_PREFIX,)
+# Other warn-only generated paths: reported as WARN by `check`. The badge
+# entries `stage` deliberately handles (registry.json, _assets/) are left out of
+# the warning so the two commands do not contradict each other.
+WARN_ONLY_PREFIXES = ("docs/okf/", "docs/badges/", "docs/experiments/ml-graph-viz/layouts_3d.json")
+WARN_ONLY_STAGED_BADGES = ("docs/badges/registry.json", "docs/badges/_assets/")
 
 
 def _git(*args: str, check: bool = True) -> str:
@@ -96,6 +128,26 @@ def _is_leak(path: str) -> bool:
     return any(p in path for p in LEAK_PATTERNS)
 
 
+def mergeInProgress() -> bool:
+    r = subprocess.run(
+        ["git", "rev-parse", "-q", "--verify", "MERGE_HEAD"], cwd=REPO_ROOT,
+        text=True, capture_output=True, check=False,
+    )
+    return r.returncode == 0
+
+
+def _stagedPaths(base: str) -> set[str]:
+    """Paths the index changes. While a merge is in progress the index holds
+    everything arriving from the other side, so compare against the base tip
+    rather than HEAD: paths that merely came in from the base are not the PR's."""
+    against = [base] if mergeInProgress() else []
+    return set(
+        f.strip() for f in _git("diff", "--cached", "--no-renames", "--name-only",
+                                *against, check=False).splitlines()
+        if f.strip()
+    )
+
+
 def _leak_severity(base: str) -> tuple[list[str], list[str]]:
     """Return (committed_or_staged_leaks, untracked_leaks). Only the first list
     is a hard failure — the second is advisory (don't `git add -A`)."""
@@ -103,10 +155,7 @@ def _leak_severity(base: str) -> tuple[list[str], list[str]]:
         f.strip() for f in _git("diff", "--name-only", f"{base}...HEAD", check=False).splitlines()
         if f.strip()
     )
-    staged = set(
-        f.strip() for f in _git("diff", "--cached", "--name-only", check=False).splitlines()
-        if f.strip()
-    )
+    staged = _stagedPaths(base)
     in_pr = {f for f in (committed | staged) if _is_leak(f)}
     untracked = set()
     for line in _git("status", "--porcelain", check=False).splitlines():
@@ -114,6 +163,36 @@ def _leak_severity(base: str) -> tuple[list[str], list[str]]:
         if f and _is_leak(f) and f not in in_pr:
             untracked.add(f)
     return sorted(in_pr), sorted(untracked)
+
+
+def trendingDrift(base: str) -> list[str]:
+    """Paths under docs/api/v1/trending/ that the branch adds, modifies or deletes
+    against `base`. Mid-merge only the index counts (it is what the merge commit
+    will contain), so restoring main's copy clears the finding."""
+    if mergeInProgress():
+        paths = _stagedPaths(base)
+    else:
+        paths = set(
+            f.strip() for f in _git("diff", "--no-renames", "--name-only",
+                                    f"{base}...HEAD", check=False).splitlines()
+            if f.strip()
+        )
+        paths |= _stagedPaths(base)
+    return sorted(f for f in paths if f.startswith(TRENDING_PREFIX))
+
+
+def warnOnlyPaths(base: str) -> list[str]:
+    """Changed paths under the other warn-only generated classes (advisory)."""
+    paths = set(
+        f.strip() for f in _git("diff", "--no-renames", "--name-only",
+                                f"{base}...HEAD", check=False).splitlines()
+        if f.strip()
+    ) | _stagedPaths(base)
+    return sorted(
+        f for f in paths
+        if any(f.startswith(w) for w in WARN_ONLY_PREFIXES)
+        and not any(f.startswith(k) for k in WARN_ONLY_STAGED_BADGES)
+    )
 
 
 def _real_change_set(base: str) -> set[str]:
@@ -179,6 +258,8 @@ def _contributor_asset_globs(contribs: list[str]) -> list[str]:
     for c in contribs:
         globs.append(f"docs/badges/_assets/{c}/")
         globs.append(f"docs/og/{c}/")
+        globs.append(f"docs/u/{c}/")
+        globs.append(f"skill-trees/{c}/skill-tree.md")
     return globs
 
 
@@ -188,10 +269,13 @@ def cmd_stage(args) -> int:
 
     allow = list(REGISTRY_PREFIXES) + [CLASS_S_GRAPH, "docs/badges/registry.json"]
     allow += list(REGISTRY_TRACKED_MD)
+    allow += list(CURATION_PREFIXES) + list(CURATION_FILES)
     allow += _contributor_asset_globs(contribs)
 
     to_stage = []
     for f in c["real"]:
+        if f.startswith(STAGE_EXCLUDE):
+            continue
         if any(f.startswith(a) or f == a for a in allow):
             to_stage.append(f)
 
@@ -256,6 +340,22 @@ def cmd_check(args) -> int:
     if untracked_leaks:
         print(f"  WARN: {len(untracked_leaks)} untracked leak file(s) present "
               f"— never `git add -A`; stage explicitly.")
+    if not args.allowTrending:
+        drift = trendingDrift(args.base)
+        if drift:
+            print(f"  FAIL: branch changes warn-only {TRENDING_PREFIX}** relative to "
+                  f"{args.base} ({len(drift)} file(s); rolling artifact — restore main's "
+                  f"copy: git restore --source={args.base} --staged --worktree -- "
+                  f"docs/api/v1/trending). Use --allow-trending for release PRs.")
+            for f in drift[:40]:
+                print(f"    {f}")
+            problems += 1
+    warned = warnOnlyPaths(args.base)
+    if warned:
+        print(f"  WARN: {len(warned)} warn-only generated file(s) changed vs {args.base} "
+              f"(keep main's copy unless intentional):")
+        for f in warned[:40]:
+            print(f"    {f}")
     # EOL noise in the *index* (already staged) is a defect; working-tree noise is fine.
     real_set = _real_change_set(args.base)
     staged = _git("diff", "--cached", "--name-only", check=False).splitlines()
@@ -287,6 +387,8 @@ def main() -> int:
     v.set_defaults(func=cmd_validate)
 
     ch = sub.add_parser("check", help="preflight: leaks, conflicts, staged EOL noise")
+    ch.add_argument("--allow-trending", dest="allowTrending", action="store_true",
+                    help="permit changes under docs/api/v1/trending/ (release PRs)")
     ch.set_defaults(func=cmd_check)
 
     args = ap.parse_args()
