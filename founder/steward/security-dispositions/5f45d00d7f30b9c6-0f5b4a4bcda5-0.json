@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "steward-credential-disposition-v3",
+  "debtId": "debt:credential_leak:agents-skills-impeccable-scripts-live-browser-js:5f45d00d7f30b9c6",
+  "path": ".agents/skills/impeccable/scripts/live-browser.js",
+  "line": 9584,
+  "pattern": "credential-assignment",
+  "fingerprint": "0f5b4a4bcda5",
+  "occurrence": 0,
+  "contextSha256": "b650f7366f8c76e24077ad1b2b6ab6e9cb7b1592261e935c00eddcb7a17afbd7",
+  "policy": "D1",
+  "disposition": "runtime-header-construction",
+  "evidence": "Line 9584 is fetch(`http://localhost:${PORT}/design-system.json?token=${TOKEN}`) inside fetchDesignSystem (line 9578, called at lines 9216, 9551, 9574). Only the runtime TOKEN is interpolated, the per-process randomUUID from live-server.mjs:2290, so no literal credential is present. Same construction as the sibling call at line 8466. Reviewed bytes match matrix sha 1e444b4e74ba.",
+  "author": "builder-haiku-5.5-1a94",
+  "verifiedBy": "",
+  "verifiedAt": "",
+  "verificationReceipt": "",
+  "founderRuling": "steward-credential-reconciliation-2283"
+}
