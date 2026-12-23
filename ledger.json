@@ -1,5 +1,5 @@
 {
- "generation": 2748,
+ "generation": 2749,
  "lane": {
   "entries": [
    {
@@ -215543,7 +215543,12 @@
     {
      "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
      "emittedAt": "2026-12-23T04:54:42.956496Z",
+     "heldOnly": true,
      "idempotencyKey": "integrate:dispatch-4923b2d1bab3e9660625:1",
+     "outcome": {
+      "by": "lead-sonnet-5.5-high (scheduled steward run)",
+      "decision": "hold"
+     },
      "params": {
       "attempt": 1,
       "base": "dev/steward-integration",
@@ -215551,7 +215556,8 @@
       "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
       "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-1e272e3600be.diff"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-23T05:05:36.006905Z",
+     "status": "held",
      "stepId": "integrate:1e272e3600be:1",
      "type": "lead.integrate"
     },
@@ -215807,6 +215813,13 @@
      "at": "2026-12-23T05:05:28.695505Z",
      "by": "lead-sonnet-5.5-high (scheduled steward run)",
      "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+     "decision": "hold",
+     "type": "integrate"
+    },
+    {
+     "at": "2026-12-23T05:05:36.006942Z",
+     "by": "lead-sonnet-5.5-high (scheduled steward run)",
+     "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
      "decision": "hold",
      "type": "integrate"
     }
@@ -216593,11 +216606,11 @@
      "stepId": "integrate:be5b23ce3a6b:1"
     },
     {
-     "at": "2026-12-23T04:54:42.956496Z",
+     "at": "2026-12-23T05:05:36.006905Z",
      "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
      "idempotencyKey": "integrate:dispatch-4923b2d1bab3e9660625:1",
      "kind": "lead.integrate",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "integrate:1e272e3600be:1"
     },
     {
@@ -216715,11 +216728,11 @@
      "state": "verified"
     }
    ],
-   "updatedAt": "2026-12-23T05:05:28.695467Z"
+   "updatedAt": "2026-12-23T05:05:36.006905Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-23T05:05:28.699758Z",
+ "updatedAt": "2026-12-23T05:05:36.010573Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -218749,6 +218762,10 @@
     {
      "at": "2026-12-22T15:49:42.299502Z",
      "note": "integration held by lead: founder rulings HOLD-007 and HOLD-008 of 2026-12-01 keep both skills at 2 stars; waiting for founder card MD-10"
+    },
+    {
+     "at": "2026-12-23T05:05:36.006942Z",
+     "note": "integration held by lead-sonnet-5.5-high (scheduled steward run)"
     }
    ],
    "priorVerifications": [
@@ -218765,7 +218782,7 @@
    "runId": "run-20261222T140348Z-ff20a4a3",
    "source": "trust-calibration-drift",
    "state": "verified",
-   "updatedAt": "2026-12-22T15:49:42.299502Z",
+   "updatedAt": "2026-12-23T05:05:36.006942Z",
    "verification": {
     "agentId": "a669ace6e4b6101a3",
     "rationale": "The build is correct and within its Class B envelope: one gaia dev calibrate write, 2 stars to 3 stars, on the subject record only. It must not be integrated until the founder says whether HOLD-008 ('stays 2 stars', 2026-12-01) also bars the 3-star calibration. Replayed on the base: TM 129.67, grade A, target 3 stars, no preflight refuses, calibrationViolations returns nothing.",
