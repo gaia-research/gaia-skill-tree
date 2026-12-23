@@ -1,5 +1,5 @@
 {
- "generation": 2667,
+ "generation": 2668,
  "lane": {
   "entries": [
    {
@@ -7456,7 +7456,13 @@
   },
   "schemaVersion": "steward-lane-v1"
  },
- "leases": {},
+ "leases": {
+  "run": {
+   "acquiredAt": "2026-12-23T03:02:34.989593Z",
+   "expiresAt": "2026-12-23T03:32:34.989593Z",
+   "holder": "run-20261223T030234Z-025319ac"
+  }
+ },
  "runs": {
   "run-20261021T162622Z-2b8067d3": {
    "abandonedAt": "2026-10-21T17:04:53.527758Z",
@@ -212955,10 +212961,78 @@
      "state": "verified"
     }
    ]
+  },
+  "run-20261223T030234Z-025319ac": {
+   "actions": [],
+   "actor": "cli",
+   "agentAssignments": [],
+   "branches": [],
+   "ciResults": [],
+   "costUsd": 0.0,
+   "decisions": [],
+   "finishedAt": null,
+   "integrationBranch": "dev/steward-integration",
+   "integrationHead": null,
+   "leases": [
+    {
+     "acquiredAt": "2026-12-23T03:02:34.989593Z",
+     "holder": "run-20261223T030234Z-025319ac",
+     "key": "run"
+    }
+   ],
+   "mode": "full",
+   "modelIds": [],
+   "mutated": false,
+   "nextAction": "",
+   "options": {
+    "afk": false,
+    "agents": true,
+    "browser": {
+     "headless": true,
+     "interactive": false
+    },
+    "debt": null,
+    "push": true,
+    "routine": null
+   },
+   "phase": "reconcile",
+   "phases": {},
+   "proofArtifacts": [],
+   "pullRequests": [],
+   "receipts": [],
+   "runId": "run-20261223T030234Z-025319ac",
+   "sequence": 86,
+   "sourceHead": null,
+   "startedAt": "2026-12-23T03:02:34.989593Z",
+   "status": "active",
+   "steps": [
+    {
+     "at": "2026-12-23T03:02:34.989593Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:recover"
+    }
+   ],
+   "thinkingEfforts": [],
+   "tokensIn": 0,
+   "tokensOut": 0,
+   "trigger": "scheduled",
+   "unresolvedWork": [
+    {
+     "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+     "previousRun": "run-20261222T140348Z-ff20a4a3",
+     "state": "verified"
+    },
+    {
+     "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
+     "previousRun": "run-20261222T140348Z-ff20a4a3",
+     "state": "verified"
+    }
+   ]
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-23T02:57:15.496176Z",
+ "updatedAt": "2026-12-23T03:02:35.536589Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
@@ -214121,7 +214195,7 @@
    }
   },
   "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1": {
-   "adoptedBy": "run-20261223T025137Z-4fabb733",
+   "adoptedBy": "run-20261223T030234Z-025319ac",
    "assignments": [
     {
      "agentId": "ad2520594697ac439",
@@ -214347,7 +214421,7 @@
    }
   },
   "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a": {
-   "adoptedBy": "run-20261223T025137Z-4fabb733",
+   "adoptedBy": "run-20261223T030234Z-025319ac",
    "assignments": [
     {
      "agentId": "a05d83f19745d71a5",
