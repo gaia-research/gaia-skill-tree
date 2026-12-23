@@ -1,5 +1,5 @@
 {
- "generation": 2688,
+ "generation": 2689,
  "lane": {
   "entries": [
    {
@@ -213992,6 +213992,15 @@
      "debtId": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f",
      "emittedAt": "2026-12-23T03:07:05.823373Z",
      "idempotencyKey": "dispatch-0f9735f941ec01c21951:1",
+     "outcome": {
+      "agentId": "builder-haiku-5.5-ef8d",
+      "diffPath": ".gaia/steward/full/run-20261223T030234Z-025319ac/build-ef8d85d7d595.diff",
+      "effort": "high",
+      "model": "haiku",
+      "noChange": false,
+      "proofPath": ".gaia/steward/full/run-20261223T030234Z-025319ac/build-ef8d85d7d595.proof.json",
+      "summary": "Two D1 mirror disposition records for .agents/skills/firecrawl/SKILL.md (documentation placeholders), verifier fields empty"
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -214012,7 +214021,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20261223T030234Z-025319ac/build-ef8d85d7d595.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-23T03:21:09.723726Z",
+     "status": "done",
      "stepId": "build:ef8d85d7d595:1",
      "type": "agent.build"
     },
@@ -214158,7 +214168,20 @@
     }
    ],
    "actor": "cli",
-   "agentAssignments": [],
+   "agentAssignments": [
+    {
+     "agentId": "builder-haiku-5.5-ef8d",
+     "at": "2026-12-23T03:21:09.723768Z",
+     "costUsd": null,
+     "debtId": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f",
+     "effort": "high",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:ef8d85d7d595:1",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "branches": [],
    "ciResults": [],
    "costUsd": 0.0,
@@ -214356,8 +214379,10 @@
     }
    ],
    "mode": "full",
-   "modelIds": [],
-   "mutated": false,
+   "modelIds": [
+    "haiku"
+   ],
+   "mutated": true,
    "nextAction": "perform 6 pending action(s) (agent.build), record each with `gaia steward full record run-20261223T030234Z-025319ac <stepId> --input FILE`, then `gaia steward full run --resume run-20261223T030234Z-025319ac`",
    "options": {
     "afk": false,
@@ -215037,7 +215062,14 @@
      ]
     }
    },
-   "proofArtifacts": [],
+   "proofArtifacts": [
+    {
+     "debtId": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f",
+     "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261223T030234Z-025319ac/build-ef8d85d7d595.diff",
+     "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261223T030234Z-025319ac/build-ef8d85d7d595.proof.json",
+     "stepId": "build:ef8d85d7d595:1"
+    }
+   ],
    "pullRequests": [],
    "receipts": [
     {
@@ -215082,11 +215114,11 @@
      "stepId": "phase:class_a"
     },
     {
-     "at": "2026-12-23T03:07:05.823373Z",
+     "at": "2026-12-23T03:21:09.723726Z",
      "debtId": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f",
      "idempotencyKey": "dispatch-0f9735f941ec01c21951:1",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:ef8d85d7d595:1"
     },
     {
@@ -215130,7 +215162,9 @@
      "stepId": "build:14518f3874d6:1"
     }
    ],
-   "thinkingEfforts": [],
+   "thinkingEfforts": [
+    "high"
+   ],
    "tokensIn": 0,
    "tokensOut": 0,
    "trigger": "scheduled",
@@ -215145,26 +215179,49 @@
      "previousRun": "run-20261222T140348Z-ff20a4a3",
      "state": "verified"
     }
-   ]
+   ],
+   "updatedAt": "2026-12-23T03:21:09.723726Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-23T03:08:21.585117Z",
+ "updatedAt": "2026-12-23T03:21:09.726182Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
-   "assignments": [],
+   "assignments": [
+    {
+     "agentId": "builder-haiku-5.5-ef8d",
+     "at": "2026-12-23T03:21:09.723768Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:ef8d85d7d595:1",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "dev/steward-integration",
    "branch": "steward/b/credential-review-ef8d85d7d595",
-   "build": null,
+   "build": {
+    "agentId": "builder-haiku-5.5-ef8d",
+    "attempt": 1,
+    "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261223T030234Z-025319ac/build-ef8d85d7d595.diff",
+    "dispatchId": "dispatch-0f9735f941ec01c21951",
+    "noChange": false,
+    "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261223T030234Z-025319ac/build-ef8d85d7d595.proof.json",
+    "recordedAt": "2026-12-23T03:21:09.723768Z",
+    "summary": "Two D1 mirror disposition records for .agents/skills/firecrawl/SKILL.md (documentation placeholders), verifier fields empty"
+   },
    "createdAt": "2026-12-23T03:07:05.823373Z",
    "debtId": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f",
    "dispatchId": "dispatch-0f9735f941ec01c21951",
    "dispatchedAt": "2026-12-23T03:07:05.823373Z",
    "evidence": {
+    "buildBundle": "e42b94e93bfe428c1e78de2f66a51d98bba204cac38e041d6744e3fb8659bb41",
     "dispatchBundle": "cd01d314bde73656ea866c554abd0986a934955ae0e266c62433205f788b4bdd",
-    "evidenceCommit": "51ef6fdb944cc2fa0fd1922f15adc381445572c6"
+    "evidenceCommit": "21f887e41b4a4594c6a0022ce7b81de9147df9d4"
    },
    "history": [
     {
@@ -215182,7 +215239,7 @@
    "runId": "run-20261223T030234Z-025319ac",
    "source": "secret-scan",
    "state": "building",
-   "updatedAt": "2026-12-23T03:07:05.823373Z",
+   "updatedAt": "2026-12-23T03:21:09.723768Z",
    "verification": null
   },
   "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3": {
