@@ -1,0 +1,37 @@
+{
+  "bundleId": "7ff4aa43e76765cea010db0076ea7e21f5b1c6376a1afb7ba2579daa89c36bef",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "462f324afb943e492b9903e8c95b9d642d43bdaf92d97e1d96e7819492c30490",
+        "size": 2118
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "704745dbc5c74d50c4f958440a828c4e4303ec920c43a5c4a8cec6902b0da0d0",
+        "size": 5659
+      }
+    },
+    "debtId": "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3",
+    "dispatchId": "dispatch-d45ee743ece4ffa32a7b",
+    "dispatchReceiptId": "steward-20261223T030336Z-9f09b92ca8a11372",
+    "kind": "build",
+    "noChange": false,
+    "parent": "ec2d93192b369e602e3127ecd87af53a3a265bed397bfb0894250565e22b8280",
+    "scanReceiptId": "steward-20261223T030336Z-dda5be2ede2f686b",
+    "sourceCommit": "223b90efa83c5574c5b0c6c230164ceb48bf22e4",
+    "summary": "D3 harmless-pattern disposition record for pr-maintenance SKILL.md prose line, verifier fields empty",
+    "writer": {
+      "agentId": "builder-haiku-5.5-13b4",
+      "effort": "high",
+      "model": "haiku",
+      "role": "builder",
+      "runId": "run-20261223T030234Z-025319ac"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-23T03:42:10Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft 'debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3' --write",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/754ea49b1c498e02-17595318d7c7-0.json"
+    },
+    {
+      "contractIndex": 1,
+      "command": "grep -n -i -E '\\bBearer\\s+[A-Za-z0-9._~+/=-]{8,}' .agents/skills/gaia-steward-pr-maintenance/SKILL.md | cut -d: -f1",
+      "exitCode": 0,
+      "output": "57"
+    },
+    {
+      "contractIndex": 1,
+      "command": "python -m gaia_cli steward scan",
+      "exitCode": 0,
+      "output": "Gaia Steward scan\nObservations       255\nOpen debt          108\nCreated            0\nUpdated            108\nResolved           0\nCoverage unknown   0\nAuthority          A 0  B 108  C 0\nModel dispatches   0\nRepairs            0\nBlocked            0\nResult             debt_reported\nReceipt            .gaia/steward/receipts/steward-20261223T033853Z-f1b05888c9dcb027.json"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --stat origin/dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": ".../754ea49b1c498e02-17595318d7c7-0.json               | 18 ++++++++++++++++++\n 1 file changed, 18 insertions(+)"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --name-only origin/dev/steward-integration...HEAD | grep -v '^founder/steward/security-dispositions/' ; test $? -eq 1 && echo 'no paths outside founder/steward/security-dispositions/'",
+      "exitCode": 0,
+      "output": "no paths outside founder/steward/security-dispositions/"
+    },
+    {
+      "contractIndex": 3,
+      "command": "cat founder/steward/security-dispositions/754ea49b1c498e02-17595318d7c7-0.json",
+      "exitCode": 0,
+      "output": "{\n  \"schemaVersion\": \"steward-credential-disposition-v3\",\n  \"debtId\": \"debt:credential_leak:agents-skills-gaia-steward-pr-maintenance-skill-:754ea49b1c498e02\",\n  \"path\": \".agents/skills/gaia-steward-pr-maintenance/SKILL.md\",\n  \"line\": 57,\n  \"pattern\": \"bearer-token\",\n  \"fingerprint\": \"17595318d7c7\",\n  \"occurrence\": 0,\n  \"contextSha256\": \"f2a7a73ccb167354490fe5d23a6669bdb11e4b6d87cb2ac369cd70813f6f1e92\",\n  \"policy\": \"D3\",\n  \"disposition\": \"harmless-pattern\",\n  \"evidence\": \"Line 57 of .agents/skills/gaia-steward-pr-maintenance/SKILL.md is prose in step 1 of the section 'Prepare, execute, reconcile'. It states that the returned operationId is not a credential of the bearer kind; the quoted sentence itself is deliberately not reproduced here. The rule bearer-token (src/gaia_cli/steward/primitives/redact.py:39, case-insensitive, the keyword, then whitespace, then at least eight token characters) fires only because the ordinary English word after that keyword in the sentence is 13 letters long. The matched text is a dictionary word, not a credential value. Reproduced from the current head: draft --write reports one finding (fingerprint 17595318d7c7, line 57, occurrence 0); the scan's observed finding count for this file is 1 with the same fingerprint; grep finds the bearer pattern only on line 57 of the subject. The .claude/skills mirror of the same file is byte-identical (cmp), so it carries the same prose and no separate secret. No code calls this line: it is agent-readable skill documentation. Policy D3 (steward-security-source-triage-2283, decided) covers documentation findings.\",\n  \"author\": \"builder-haiku-5.5-13b4\",\n  \"verifiedBy\": \"\",\n  \"verifiedAt\": \"\",\n  \"verificationReceipt\": \"\",\n  \"founderRuling\": \"steward-credential-reconciliation-2283\"\n}"
+    },
+    {
+      "contractIndex": 3,
+      "command": "cmp .agents/skills/gaia-steward-pr-maintenance/SKILL.md .claude/skills/gaia-steward-pr-maintenance/SKILL.md && echo MIRROR_IDENTICAL",
+      "exitCode": 0,
+      "output": "MIRROR_IDENTICAL"
+    },
+    {
+      "contractIndex": 3,
+      "command": "python scripts/check_security_dispositions.py",
+      "exitCode": 0,
+      "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here"
+    },
+    {
+      "contractIndex": 3,
+      "command": "python -m pytest tests/steward/test_credential_dispositions.py -q",
+      "exitCode": 0,
+      "output": "........................................................................ [ 28%]\n........................................................................ [ 56%]\n........................................................................ [ 85%]\n......................................                                   [100%]\n254 passed in 14.20s"
+    },
+    {
+      "contractIndex": 3,
+      "command": "python scripts/steward_credential_disposition.py hash founder/steward/security-dispositions/754ea49b1c498e02-17595318d7c7-0.json",
+      "exitCode": 0,
+      "output": "792f38dc2ee7b5725c929b868d4ecd86416be594b48cf8f52675088df0637fbf"
+    },
+    {
+      "contractIndex": 4,
+      "command": "python -c \"import json;d=json.load(open('founder/steward/security-dispositions/754ea49b1c498e02-17595318d7c7-0.json'));print(repr(d['verifiedBy']), repr(d['verifiedAt']), repr(d['verificationReceipt']));assert not (d['verifiedBy'] or d['verifiedAt'] or d['verificationReceipt'])\"",
+      "exitCode": 0,
+      "output": "'' '' ''"
+    },
+    {
+      "contractIndex": 4,
+      "command": "ls founder/steward/security-dispositions/receipts 2>/dev/null | wc -l | tr -d ' '",
+      "exitCode": 0,
+      "output": "0"
+    }
+  ]
+}
