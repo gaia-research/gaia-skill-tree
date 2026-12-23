@@ -1,5 +1,5 @@
 {
- "generation": 2686,
+ "generation": 2687,
  "lane": {
   "entries": [
    {
@@ -8483,7 +8483,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-23T03:02:34.989593Z",
-   "expiresAt": "2026-12-23T03:38:08.191257Z",
+   "expiresAt": "2026-12-23T03:38:14.640171Z",
    "holder": "run-20261223T030234Z-025319ac"
   }
  },
@@ -214205,6 +214205,45 @@
      "landings": [],
      "status": "ok"
     },
+    "class_b": {
+     "dispatchId": "dispatch-0f9735f941ec01c21951",
+     "dispatched": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f",
+     "dispatchedAll": [
+      {
+       "dispatchId": "dispatch-0f9735f941ec01c21951",
+       "dispatched": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f",
+       "stepId": "build:ef8d85d7d595:1"
+      },
+      {
+       "dispatchId": "dispatch-d45ee743ece4ffa32a7b",
+       "dispatched": "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3",
+       "stepId": "build:13b473c90b63:1"
+      },
+      {
+       "dispatchId": "dispatch-3f802afddcc0211e6270",
+       "dispatched": "debt:credential_review:agents-skills-impeccable-scripts-detector-engine:ba1998a470fd5785",
+       "stepId": "build:4137d116b420:1"
+      },
+      {
+       "dispatchId": "dispatch-b57e0023c6bdd5b3f85c",
+       "dispatched": "debt:credential_review:agents-skills-impeccable-scripts-live-browser-js:e545fe38dac6fa60",
+       "stepId": "build:1a945c6a7716:1"
+      },
+      {
+       "dispatchId": "dispatch-2d97213c1c328fb08675",
+       "dispatched": "debt:credential_review:agents-skills-impeccable-scripts-live-complete-m:e58de5a2048f4b1d",
+       "stepId": "build:a728408264ac:1"
+      },
+      {
+       "dispatchId": "dispatch-1f5a8325f97c58f491ab",
+       "dispatched": "debt:credential_review:agents-skills-impeccable-scripts-live-manual-edi:2651c98569e30fb4",
+       "stepId": "build:14518f3874d6:1"
+      }
+     ],
+     "status": "awaiting-build",
+     "stepId": "build:ef8d85d7d595:1",
+     "stopReason": "8 dispatch(es) are building or verified but not integrated, at the maxInFlight ceiling of 8"
+    },
     "observe": {
      "authorityCounts": {
       "A": 1,
@@ -214933,7 +214972,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-23T03:08:08.198240Z",
+ "updatedAt": "2026-12-23T03:08:14.640706Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "assignments": [],
