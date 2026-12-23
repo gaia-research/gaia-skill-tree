@@ -1,0 +1,106 @@
+{
+  "action": "verify",
+  "artifact": {
+    "attributionFailed": false,
+    "authorityStillValid": true,
+    "changeSet": {
+      "deletedGuardFiles": [],
+      "diffHash": "caf9f21710bc891d21c763dc4561aae18b014a9d65d8666aed3dd3f5c75c98fc",
+      "fileCount": 1,
+      "files": [
+        {
+          "added": 18,
+          "createdFile": true,
+          "deletedFile": false,
+          "path": "founder/steward/security-dispositions/0b64558129c498be-db2e24d57724-0.json",
+          "removed": 0
+        }
+      ],
+      "guardSignalAdded": 0,
+      "guardSignalRemoved": 0
+    },
+    "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-complete-m:e58de5a2048f4b1d",
+    "decidedBy": "pending-independent-judgment",
+    "dispatchId": "dispatch-2d97213c1c328fb08675",
+    "findingConfirmed": true,
+    "globalNewDebt": [],
+    "guardsWeakened": false,
+    "newDebt": [],
+    "proof": {
+      "entries": [
+        {
+          "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:agents-skills-impeccable-scripts-live-complete-m:e58de5a2048f4b1d",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "! git diff --name-only origin/dev/steward-integration...HEAD | grep -v '^founder/steward/security-dispositions/'",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "git diff --name-only origin/dev/steward-integration...HEAD",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m pytest tests/steward/test_credential_dispositions.py -q",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "python scripts/check_security_dispositions.py",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "cat founder/steward/security-dispositions/0b64558129c498be-db2e24d57724-0.json",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "grep -n 'state.token = randomUUID' .agents/skills/impeccable/scripts/live-server.mjs",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "python scripts/steward_credential_disposition.py hash founder/steward/security-dispositions/0b64558129c498be-db2e24d57724-0.json",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "sed -n 63p .agents/skills/impeccable/scripts/live-complete.mjs",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "sha256sum .agents/skills/impeccable/scripts/live-complete.mjs .claude/skills/impeccable/scripts/live-complete.mjs",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "python -c \"import json; d=json.load(open('founder/steward/security-dispositions/0b64558129c498be-db2e24d57724-0.json')); f=('verifiedBy','verifiedAt','verificationReceipt'); assert all(d[k]=='' for k in f), d; print('verifiedBy, verifiedAt, verificationReceipt are empty')\"",
+          "contractIndex": 4,
+          "exitCode": 0
+        }
+      ],
+      "transcriptHash": "cede92be09ac172492ea60d02abb77bb3a47d37f6810092d6dfad97a6edbd0b3"
+    },
+    "proofValid": true,
+    "reasons": [
+      "no disqualifying fact found mechanically; whether the patch resolves the finding and whether the proof is genuine require independent judgment"
+    ],
+    "schemaVersion": "steward-verification-verdict-v1",
+    "scopeValid": true,
+    "unrelatedNewDebt": [],
+    "verdict": "pending"
+  },
+  "models": [],
+  "repairs": [],
+  "result": {
+    "status": "verdict:pending"
+  },
+  "runId": "steward-20261223T043913Z-66f8bd4aa1fd83a1",
+  "scanReceiptId": "steward-20261223T043913Z-2756887eff76d846",
+  "schemaVersion": "steward-routing-receipt-v1"
+}
