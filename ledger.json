@@ -1,5 +1,5 @@
 {
- "generation": 2657,
+ "generation": 2658,
  "lane": {
   "entries": [
    {
@@ -7459,7 +7459,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-23T02:51:37.354927Z",
-   "expiresAt": "2026-12-23T03:26:11.506318Z",
+   "expiresAt": "2026-12-23T03:26:17.024401Z",
    "holder": "run-20261223T025137Z-4fabb733"
   }
  },
@@ -210735,7 +210735,7 @@
     "push": false,
     "routine": null
    },
-   "phase": "class_b",
+   "phase": "verify",
    "phases": {
     "class_a": {
      "issueClosures": {
@@ -210746,6 +210746,12 @@
      },
      "landings": [],
      "status": "ok"
+    },
+    "class_b": {
+     "detail": "no Class B action is emitted without a valid integration branch",
+     "floor": false,
+     "reason": "landing target refused: cannot fetch origin/dev/steward-integration: fatal: couldn't find remote ref refs/heads/dev/steward-integration",
+     "status": "blocked"
     },
     "observe": {
      "authorityCounts": {
@@ -211400,6 +211406,12 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:class_a"
+    },
+    {
+     "at": "2026-12-23T02:56:16.449829Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:class_b"
     }
    ],
    "thinkingEfforts": [],
@@ -211421,7 +211433,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-23T02:56:11.506683Z",
+ "updatedAt": "2026-12-23T02:56:17.024856Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
