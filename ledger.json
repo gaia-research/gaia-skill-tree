@@ -1,5 +1,5 @@
 {
- "generation": 2741,
+ "generation": 2742,
  "lane": {
   "entries": [
    {
@@ -18,14 +18,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-0f9735f941ec01c21951",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-12-23T05:04:44.191455Z",
+      "from": "dispatched",
+      "reason": "accepted by independent verification (integration integrate by lead-sonnet-5.5-high (scheduled steward run); verified by verifier-sonnet-5.5-ef8d)",
+      "to": "closed"
      }
     ],
-    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-12-23T05:04:44.191455Z",
+    "lastVerdict": "accept",
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "closed"
    },
    {
     "attempts": 1,
@@ -215517,6 +215523,11 @@
      "debtId": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f",
      "emittedAt": "2026-12-23T04:57:00.451857Z",
      "idempotencyKey": "integrate:dispatch-0f9735f941ec01c21951:1",
+     "outcome": {
+      "by": "lead-sonnet-5.5-high (scheduled steward run)",
+      "decision": "integrate",
+      "mergedSha": "35c4f2bd4433ed44da33a437e94db7d12fa7bc81"
+     },
      "params": {
       "attempt": 1,
       "base": "dev/steward-integration",
@@ -215524,7 +215535,8 @@
       "debtId": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f",
       "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261223T030234Z-025319ac/build-ef8d85d7d595.diff"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-23T05:04:44.191417Z",
+     "status": "done",
      "stepId": "integrate:ef8d85d7d595:1",
      "type": "lead.integrate"
     },
@@ -215682,7 +215694,15 @@
    "branches": [],
    "ciResults": [],
    "costUsd": 0.0,
-   "decisions": [],
+   "decisions": [
+    {
+     "at": "2026-12-23T05:04:44.191455Z",
+     "by": "lead-sonnet-5.5-high (scheduled steward run)",
+     "debtId": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f",
+     "decision": "integrate",
+     "type": "integrate"
+    }
+   ],
    "deferred": [],
    "desk": {
     "asOf": "2026-12-23T05:01:20.714013Z",
@@ -216473,11 +216493,11 @@
      "stepId": "integrate:1e272e3600be:1"
     },
     {
-     "at": "2026-12-23T04:57:00.451857Z",
+     "at": "2026-12-23T05:04:44.191417Z",
      "debtId": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f",
      "idempotencyKey": "integrate:dispatch-0f9735f941ec01c21951:1",
      "kind": "lead.integrate",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "integrate:ef8d85d7d595:1"
     },
     {
@@ -216587,11 +216607,11 @@
      "state": "verified"
     }
    ],
-   "updatedAt": "2026-12-23T04:57:39.131445Z"
+   "updatedAt": "2026-12-23T05:04:44.191417Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-23T05:01:41.128465Z",
+ "updatedAt": "2026-12-23T05:04:44.197480Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -216654,9 +216674,16 @@
      "from": "building",
      "reason": "independent verification by verifier-sonnet-5.5-ef8d (sonnet, effort medium)",
      "to": "verified"
+    },
+    {
+     "at": "2026-12-23T05:04:44.191455Z",
+     "from": "verified",
+     "reason": "integrated by lead-sonnet-5.5-high (scheduled steward run)",
+     "to": "landed"
     }
    ],
    "kind": "credential_review",
+   "mergedSha": "35c4f2bd4433ed44da33a437e94db7d12fa7bc81",
    "notes": [],
    "priorVerifications": [
     {
@@ -216671,8 +216698,8 @@
    "routine": "credential-review",
    "runId": "run-20261223T030234Z-025319ac",
    "source": "secret-scan",
-   "state": "verified",
-   "updatedAt": "2026-12-23T04:57:00.451857Z",
+   "state": "landed",
+   "updatedAt": "2026-12-23T05:04:44.191455Z",
    "verification": {
     "agentId": "verifier-sonnet-5.5-ef8d",
     "rationale": "Reproduced both flagged lines as documentation placeholders; mirror byte-identical; fingerprints, lines, patterns match sensor and FD-01 list; verifier fields empty; diff confined to security-dispositions.",
