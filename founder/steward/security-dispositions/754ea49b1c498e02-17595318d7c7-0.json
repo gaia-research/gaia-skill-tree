@@ -11,8 +11,8 @@
   "disposition": "harmless-pattern",
   "evidence": "Line 57 of .agents/skills/gaia-steward-pr-maintenance/SKILL.md is prose in step 1 of the section 'Prepare, execute, reconcile'. It states that the returned operationId is not a credential of the bearer kind; the quoted sentence itself is deliberately not reproduced here. The rule bearer-token (src/gaia_cli/steward/primitives/redact.py:39, case-insensitive, the keyword, then whitespace, then at least eight token characters) fires only because the ordinary English word after that keyword in the sentence is 13 letters long. The matched text is a dictionary word, not a credential value. Reproduced from the current head: draft --write reports one finding (fingerprint 17595318d7c7, line 57, occurrence 0); the scan's observed finding count for this file is 1 with the same fingerprint; grep finds the bearer pattern only on line 57 of the subject. The .claude/skills mirror of the same file is byte-identical (cmp), so it carries the same prose and no separate secret. No code calls this line: it is agent-readable skill documentation. Policy D3 (steward-security-source-triage-2283, decided) covers documentation findings.",
   "author": "builder-haiku-5.5-13b4",
-  "verifiedBy": "",
-  "verifiedAt": "",
-  "verificationReceipt": "",
+  "verifiedBy": "verifier-sonnet-5.5-13b4",
+  "verifiedAt": "2026-12-23T05:02:20Z",
+  "verificationReceipt": "cred-verify-13b473c90b63-20261223",
   "founderRuling": "steward-credential-reconciliation-2283"
 }
