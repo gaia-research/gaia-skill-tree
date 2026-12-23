@@ -1,0 +1,101 @@
+{
+  "action": "verify",
+  "artifact": {
+    "attributionFailed": false,
+    "authorityStillValid": true,
+    "changeSet": {
+      "deletedGuardFiles": [],
+      "diffHash": "9f8e8f425044341c00a536fee43246120468fb6ed1b28821c9f829b888e64736",
+      "fileCount": 1,
+      "files": [
+        {
+          "added": 25,
+          "createdFile": true,
+          "deletedFile": false,
+          "path": "founder/steward/security-dispositions/a972d25ee1973c95-ef9ae85da1c4-0.json",
+          "removed": 0
+        }
+      ],
+      "guardSignalAdded": 0,
+      "guardSignalRemoved": 0
+    },
+    "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-manual-edi:2651c98569e30fb4",
+    "decidedBy": "pending-independent-judgment",
+    "dispatchId": "dispatch-1f5a8325f97c58f491ab",
+    "findingConfirmed": true,
+    "globalNewDebt": [],
+    "guardsWeakened": false,
+    "newDebt": [],
+    "proof": {
+      "entries": [
+        {
+          "command": "grep -n 'payload.token' .agents/skills/impeccable/scripts/live/manual-edit-routes.mjs && grep -c 'credential-assignment' .agents/skills/impeccable/scripts/live/manual-edit-routes.mjs >/dev/null; test -f .agents/skills/impeccable/scripts/live/manual-edit-routes.mjs",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:agents-skills-impeccable-scripts-live-manual-edi:2651c98569e30fb4",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:agents-skills-impeccable-scripts-live-manual-edi:2651c98569e30fb4 --write",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "git diff --stat origin/dev/steward-integration...HEAD && ! git diff --name-only origin/dev/steward-integration...HEAD | grep -v -E '^founder/steward/security-dispositions/'",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "cmp .agents/skills/impeccable/scripts/live/manual-edit-routes.mjs .claude/skills/impeccable/scripts/live/manual-edit-routes.mjs && echo IDENTICAL",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "grep -n -E 'state.token|randomUUID' .agents/skills/impeccable/scripts/live-server.mjs | head -3",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "grep -rln 'createManualEditRoutes' .agents/skills/impeccable tests scripts src",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "sed -n '259,263p' .agents/skills/impeccable/scripts/live/manual-edit-routes.mjs",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "sha256sum .agents/skills/impeccable/scripts/live/manual-edit-routes.mjs",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "grep -c -E '\"(verifiedBy|verifiedAt|verificationReceipt)\": \"\"' founder/steward/security-dispositions/a972d25ee1973c95-ef9ae85da1c4-0.json && test ! -e founder/steward/security-dispositions/receipts && echo 'no receipts directory'",
+          "contractIndex": 4,
+          "exitCode": 0
+        }
+      ],
+      "transcriptHash": "540d5c64ed9fda1aa586979a38f4842d6c85e749cffca6c4e111274b873bce7a"
+    },
+    "proofValid": true,
+    "reasons": [
+      "no disqualifying fact found mechanically; whether the patch resolves the finding and whether the proof is genuine require independent judgment"
+    ],
+    "schemaVersion": "steward-verification-verdict-v1",
+    "scopeValid": true,
+    "unrelatedNewDebt": [],
+    "verdict": "pending"
+  },
+  "models": [],
+  "repairs": [],
+  "result": {
+    "status": "verdict:pending"
+  },
+  "runId": "steward-20261223T044700Z-d9e5e4172f05779c",
+  "scanReceiptId": "steward-20261223T044700Z-b442cabf2570c251",
+  "schemaVersion": "steward-routing-receipt-v1"
+}
