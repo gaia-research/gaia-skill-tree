@@ -6,9 +6,9 @@
   "dispatchRule": "credential-review-disposition",
   "reviewDebtId": "debt:credential_review:agents-skills-impeccable-scripts-live-complete-m:e58de5a2048f4b1d",
   "builderAgentId": "builder-haiku-5.5-a728",
-  "verifierAgentId": "verifier-sonnet-5.5-a728",
-  "recordedAt": "2026-12-23T05:02:21Z",
+  "verifierAgentId": "verifier-sonnet-5.5-rev1",
+  "recordedAt": "2026-12-23T05:17:24Z",
   "records": [
-    "aa138b7c25482aacfa584be0dcd584751066e754101677b205b743856da3b5f0"
+    "bfcd0f3ac9684262799edce7dc2f877e3367192bc7becae00d8ff3e12643e329"
   ]
 }
