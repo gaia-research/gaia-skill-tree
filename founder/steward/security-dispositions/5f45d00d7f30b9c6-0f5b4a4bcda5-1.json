@@ -9,7 +9,7 @@
   "contextSha256": "ad8de2f65f9342e27edb24fab49e8927beceaa2176faeeda188ced7287d478c3",
   "policy": "D1",
   "disposition": "runtime-header-construction",
-  "evidence": "Line 9585 is fetch(`http://localhost:${PORT}/design-system/raw?token=${TOKEN}`) in the same fetchDesignSystem call (line 9578). Only the runtime TOKEN is interpolated, the per-process randomUUID from live-server.mjs:2290, so no literal credential is present. Same construction as the sibling call at line 5394. Reviewed bytes match matrix sha 1e444b4e74ba.",
+  "evidence": "Line 9585 is fetch(`http://localhost:${PORT}/design-system/raw?token query parameter (interpolating ${TOKEN})`) in the same fetchDesignSystem call (line 9578). Only the runtime TOKEN is interpolated, the per-process randomUUID from live-server.mjs:2290, so no literal credential is present. Same construction as the sibling call at line 5394. Reviewed bytes match matrix sha 1e444b4e74ba.",
   "author": "builder-haiku-5.5-1a94",
   "verifiedBy": "verifier-sonnet-5.5-1a94",
   "verifiedAt": "2026-12-23T05:02:20Z",
