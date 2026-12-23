@@ -1,5 +1,5 @@
 {
- "generation": 2713,
+ "generation": 2714,
  "lane": {
   "entries": [
    {
@@ -8483,7 +8483,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-23T04:07:29.426265Z",
-   "expiresAt": "2026-12-23T04:37:49.132473Z",
+   "expiresAt": "2026-12-23T04:45:43.336182Z",
    "holder": "run-20261223T040729Z-a7b62601"
   }
  },
@@ -215296,7 +215296,31 @@
    "updatedAt": "2026-12-23T03:42:15.982046Z"
   },
   "run-20261223T040729Z-a7b62601": {
-   "actions": [],
+   "actions": [
+    {
+     "debtId": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f",
+     "emittedAt": "2026-12-23T04:15:42.812365Z",
+     "idempotencyKey": "verify:dispatch-0f9735f941ec01c21951:1",
+     "params": {
+      "allowedModels": [
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "debtId": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f",
+      "effortRequired": true,
+      "forbiddenAgentIds": [
+       "builder-haiku-5.5-ef8d"
+      ],
+      "verifierPromptPath": ".gaia/steward/full/run-20261223T040729Z-a7b62601/verify-ef8d85d7d595.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "verify:ef8d85d7d595:1",
+     "type": "agent.verify"
+    }
+   ],
    "actor": "cli",
    "agentAssignments": [],
    "branches": [],
@@ -215349,6 +215373,14 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:recover"
+    },
+    {
+     "at": "2026-12-23T04:15:42.812365Z",
+     "debtId": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f",
+     "idempotencyKey": "verify:dispatch-0f9735f941ec01c21951:1",
+     "kind": "agent.verify",
+     "status": "awaiting",
+     "stepId": "verify:ef8d85d7d595:1"
     }
    ],
    "thinkingEfforts": [],
@@ -215400,7 +215432,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-23T04:07:49.134580Z",
+ "updatedAt": "2026-12-23T04:15:43.336674Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -215457,7 +215489,12 @@
    "source": "secret-scan",
    "state": "building",
    "updatedAt": "2026-12-23T03:21:09.723768Z",
-   "verification": null
+   "verification": {
+    "receipt": "steward-20261223T040755Z-0388892fa2a4e762",
+    "stage": "awaiting-verifier",
+    "verdict": "pending",
+    "verifierPromptPath": ".gaia/steward/full/run-20261223T040729Z-a7b62601/verify-ef8d85d7d595.prompt.md"
+   }
   },
   "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
