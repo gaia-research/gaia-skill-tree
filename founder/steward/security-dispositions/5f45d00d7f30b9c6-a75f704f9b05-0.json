@@ -11,8 +11,8 @@
   "disposition": "runtime-header-construction",
   "evidence": "Line 22 `const TOKEN = window.__IMPECCABLE_TOKEN__;` only reads a value. live-server.mjs:2290 sets state.token = randomUUID() per process; live-server.mjs:1273 and live/browser-script-parts.mjs:37 inject it into the page as window.__IMPECCABLE_TOKEN__. The file holds no token literal, and TOKEN is only sent as a body or query value at lines 3325, 4571 and 8466. Reviewed bytes match matrix sha 1e444b4e74ba (current file prefix verified).",
   "author": "builder-haiku-5.5-1a94",
-  "verifiedBy": "",
-  "verifiedAt": "",
-  "verificationReceipt": "",
+  "verifiedBy": "verifier-sonnet-5.5-1a94",
+  "verifiedAt": "2026-12-23T05:02:20Z",
+  "verificationReceipt": "cred-verify-1a945c6a7716-20261223",
   "founderRuling": "steward-credential-reconciliation-2283"
 }
