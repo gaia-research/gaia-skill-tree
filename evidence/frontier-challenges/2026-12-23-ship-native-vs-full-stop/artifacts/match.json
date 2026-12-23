@@ -1,0 +1,194 @@
+{
+  "schemaVersion": "frontier-match-v1",
+  "advisory": true,
+  "authority": "advisory ranking only; never admission, approval, verification, rank or Trust Magnitude",
+  "leadId": "claude-code-ship-vs-full-stop-001",
+  "method": "lexical-bm25-v1",
+  "query": [
+    "11e37a74",
+    "already",
+    "also",
+    "any",
+    "auto",
+    "before",
+    "begin",
+    "but",
+    "check",
+    "claude",
+    "code",
+    "commit",
+    "complete",
+    "disable",
+    "docs",
+    "drive",
+    "enabl",
+    "enable",
+    "enter",
+    "exist",
+    "fixe",
+    "full",
+    "hand",
+    "handoff",
+    "human",
+    "includ",
+    "merg",
+    "merge",
+    "never",
+    "off",
+    "once",
+    "open",
+    "pass",
+    "pr",
+    "pull",
+    "push",
+    "queue",
+    "re",
+    "ready",
+    "remove",
+    "request",
+    "review",
+    "same",
+    "send",
+    "ship",
+    "state",
+    "steward",
+    "stop",
+    "t3dotgg",
+    "tstack",
+    "user",
+    "verdict",
+    "watch",
+    "work"
+  ],
+  "registeredElsewhere": false,
+  "registeredAs": [],
+  "ambiguousRepository": null,
+  "declaredTarget": {
+    "skillId": "t3dotgg/full-stop",
+    "kind": "named",
+    "exists": true,
+    "contentRank": 1
+  },
+  "candidates": [
+    {
+      "rank": 1,
+      "kind": "named",
+      "skillId": "t3dotgg/full-stop",
+      "genericSkillId": "merge-ready-pr-delivery",
+      "score": 0.0794,
+      "signals": [
+        {
+          "signal": "lexical-overlap",
+          "terms": [
+            "stop",
+            "t3dotgg",
+            "auto",
+            "merge",
+            "human",
+            "pr",
+            "full",
+            "review"
+          ]
+        }
+      ],
+      "rationale": "lexical overlap on stop, t3dotgg, auto, merge, human; named implementation of generic merge-ready-pr-delivery."
+    },
+    {
+      "rank": 2,
+      "kind": "named",
+      "skillId": "t3dotgg/full-send",
+      "genericSkillId": "autonomous-pr-delivery",
+      "score": 0.0737,
+      "signals": [
+        {
+          "signal": "lexical-overlap",
+          "terms": [
+            "send",
+            "merg",
+            "t3dotgg",
+            "pr",
+            "open",
+            "full",
+            "check",
+            "review"
+          ]
+        }
+      ],
+      "rationale": "lexical overlap on send, merg, t3dotgg, pr, open; named implementation of generic autonomous-pr-delivery."
+    },
+    {
+      "rank": 3,
+      "kind": "named",
+      "skillId": "t3dotgg/tstack",
+      "genericSkillId": "pr-lifecycle-orchestration",
+      "score": 0.0694,
+      "signals": [
+        {
+          "signal": "lexical-overlap",
+          "terms": [
+            "tstack",
+            "t3dotgg",
+            "merge",
+            "pull",
+            "human",
+            "pr",
+            "request",
+            "review"
+          ]
+        }
+      ],
+      "rationale": "lexical overlap on tstack, t3dotgg, merge, pull, human; named implementation of generic pr-lifecycle-orchestration."
+    },
+    {
+      "rank": 4,
+      "kind": "generic",
+      "skillId": "merge-ready-pr-delivery",
+      "genericSkillId": "merge-ready-pr-delivery",
+      "score": 0.0617,
+      "signals": [
+        {
+          "signal": "lexical-overlap",
+          "terms": [
+            "auto",
+            "ready",
+            "merge",
+            "human",
+            "pr",
+            "full",
+            "review"
+          ]
+        }
+      ],
+      "rationale": "lexical overlap on auto, ready, merge, human, pr."
+    },
+    {
+      "rank": 5,
+      "kind": "named",
+      "skillId": "t3dotgg/babysit-pr",
+      "genericSkillId": "pr-ci-monitoring",
+      "score": 0.0607,
+      "signals": [
+        {
+          "signal": "lexical-overlap",
+          "terms": [
+            "watch",
+            "t3dotgg",
+            "pull",
+            "pr",
+            "open",
+            "request",
+            "check",
+            "review"
+          ]
+        }
+      ],
+      "rationale": "lexical overlap on watch, t3dotgg, pull, pr, open; named implementation of generic pr-ci-monitoring."
+    }
+  ],
+  "rationale": "Ranked by lexical overlap between the lead's claim and registry text; a human or Meta audit must still choose any target.",
+  "registry": {
+    "digest": "sha256:2007fbc6b623d9bbcc0ca8b9152e83ae3e5db5c9a88cc42c022601ee3e571394",
+    "files": 801,
+    "readOnly": true
+  }
+}

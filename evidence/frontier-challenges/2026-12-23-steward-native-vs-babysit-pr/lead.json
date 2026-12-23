@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "challenger-lead-v1",
+  "contractRevision": "challenger-lead-v1.1",
+  "campaignId": "frontier-scout-2026-12-23",
+  "claimId": "native-steward-pr-watch-v1",
+  "leadId": "claude-code-steward-vs-babysit-pr-001",
+  "identity": {
+    "name": "Claude Code /steward (PR watch) and PR Steward agent",
+    "kind": "native-platform",
+    "installable": false,
+    "version": "2.1.356"
+  },
+  "source": {
+    "url": "https://code.claude.com/docs/en/ship-command",
+    "observedAtUTC": "2026-12-23T03:18:26Z",
+    "contentDigest": "sha256:d8e6d6b843e56c7c13fd4f2544d7a69c9519d9ae4202d2556cda057f2face51f",
+    "provider": "Anthropic Claude Code docs (live, unversioned page); version 2.1.356 is the newest changelog entry (2026-12-22), introduction version unknown",
+    "capturedBytesPath": "evidence/frontier-challenges/2026-12-23-steward-native-vs-babysit-pr/sources/claude-code-ship-command-2026-12-23.txt"
+  },
+  "capability": {
+    "claim": "Claude Code's /steward command starts a watch on the user's own open pull request that works on failing checks, merge conflicts and reviewers' comments and pushes fixes, and the org-level PR Steward agent does the same from a cloud session; neither merges for the user.",
+    "task": "Keep one open pull request moving to merge-ready by handling failing checks, merge conflicts and review feedback, then report readiness without merging.",
+    "conditions": "Claude Code 2.1.356 terminal session on the PR's checked-out branch (GitHub host); documented limits: session must stay open, drafts and fork PRs skipped by PR Steward, auto mode needed for unprompted pushes."
+  },
+  "comparison": {
+    "comparator": "t3dotgg/babysit-pr at tstack commit 11e37a74: one watcher per PR (watch_pull_request or the pr-wait script), act only on events newer than the last push, verify bot findings against source, separate repository failures from infrastructure flakes, rebase when BEHIND, never merge unless asked.",
+    "baseline": "Whether a watch on a disposable PR with seeded failures reaches merge-ready with the same defects fixed and the same false positives declined as babysit-pr, without merging; the watcher mechanics, GitHub rate-limit handling and bot-specific rules (Greptile, Macroscope, CodeRabbit) are out of scope."
+  },
+  "target": {
+    "skillId": "t3dotgg/babysit-pr",
+    "kind": "named",
+    "genericSkillId": "pr-ci-monitoring",
+    "scopeRationale": "Only the 'keep an open PR through CI and review until ready' axis plausibly overlaps; the named skill's watcher tooling, rate-limit guidance and bot rules have no documented native counterpart, so no whole-skill substitution is claimed.",
+    "revision": "223b90efa83c5574c5b0c6c230164ceb48bf22e4",
+    "contentDigest": "sha256:3237a57f0ab2a897aa1cd807ced9e6723797b21693cf42d9e70f245df675def4"
+  },
+  "preliminaryEvidence": [
+    {
+      "polarity": "supports-investigation",
+      "url": "https://code.claude.com/docs/en/ship-command",
+      "summary": "Documents /steward as starting a watch that works on failing checks, merge conflicts, reviewers' comments and review findings, pushes fixes, and tells the user when checks pass; the user merges."
+    },
+    {
+      "polarity": "supports-investigation",
+      "url": "https://code.claude.com/docs/en/pr-steward",
+      "summary": "Documents an org-level PR Steward agent that starts when a PR is opened or marked ready and fixes failing checks when the cause is in code the PR touches, merge conflicts and review feedback; designed not to approve or merge."
+    },
+    {
+      "polarity": "counterevidence",
+      "url": "https://code.claude.com/docs/en/ship-command",
+      "summary": "Both pages describe acting on failures but neither documents classifying a failure as an infrastructure flake versus a repository defect; the ship-command page only says Claude can re-run failed checks on most hosts. babysit-pr names that distinction explicitly."
+    },
+    {
+      "polarity": "counterevidence",
+      "url": "https://code.claude.com/docs/en/ship-command",
+      "summary": "The watch runs only while the session is open, the computer awake and the branch checked out, so it is a session-bound actor, not a stateful watcher with a rate-limit-aware wait tool."
+    },
+    {
+      "polarity": "counterevidence",
+      "url": "https://raw.githubusercontent.com/t3dotgg/tstack/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/babysit-pr/SKILL.md",
+      "summary": "The pinned upstream SKILL.md (sha256 fbe43ba3ab76a466a88ef8b46dca1b41fb8101347d24a396903849865173a6ac) is a monitoring and triage discipline, not a fixer; it also stays quiet when nothing changed and declines low-value fixes with a written reason, behaviours the native docs do not describe."
+    },
+    {
+      "polarity": "context-only",
+      "url": "https://code.claude.com/docs/en/pr-steward",
+      "summary": "PR Steward is Team/Enterprise only, billed to the organization, and unavailable under Zero Data Retention, so it cannot be a general substitute."
+    }
+  ],
+  "limitations": [
+    "Documentation of a feature is not evidence of its performance; no run was made.",
+    "Native /steward is model-mediated and runs under the user's credentials; repeat runs may differ and the command cannot be byte-inspected.",
+    "Source is one live, unversioned docs page plus one sibling page; the version tag is the newest changelog entry, not a verified introduction version.",
+    "Target contentDigest binds the Gaia registry file at the pinned commit; the upstream SKILL.md was fetched separately and is bound only by digest in this lead.",
+    "PR Steward and /steward are different actors (organization agent versus session command); this lead treats them as one capability family and does not compare them to each other.",
+    "No independent adoption evidence or third-party report was sampled for the native feature."
+  ],
+  "dedupe": {
+    "key": "3984cd6fd340a0ed428b7ba1a56063279356dce86faa8d935224d339384b8264",
+    "checkedAtUTC": "2026-12-23T03:23:29Z",
+    "matches": []
+  },
+  "independentTest": {
+    "proposal": "Reviewer-built protocol on a disposable GitHub repository (reviewed code only): seed one PR with a genuine failing test, one flaky check that passes on re-run, one merge conflict and one wrong bot-style review finding; run native /steward and babysit-pr separately from the same starting commit; score from raw logs whether the real defect is fixed, the flake is rerun not patched, the wrong finding is declined with a reason, the conflict is resolved, and nothing is merged.",
+    "traceability": "Would bind protocol, fixture and target digests in a frontier-verification-request-v1; not built in this lane because it needs a live authenticated GitHub PR and a Claude Code session the scout lane cannot reach."
+  },
+  "disposition": {
+    "status": "candidate",
+    "rationale": "A native command documents a watch that fixes failing checks, conflicts and review feedback on an open PR, which may substitute for the fix-and-hand-off part of babysit-pr; the claim is narrow and has a cheap seeded-PR test, while the flake-versus-defect axis has documented counterevidence.",
+    "nextAction": "Meta triage for verification; no experiment, no admission, no score change."
+  }
+}
