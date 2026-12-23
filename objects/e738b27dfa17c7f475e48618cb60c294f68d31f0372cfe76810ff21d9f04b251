@@ -1,0 +1,72 @@
+diff --git a/founder/steward/security-dispositions/5f45d00d7f30b9c6-0f5b4a4bcda5-0.json b/founder/steward/security-dispositions/5f45d00d7f30b9c6-0f5b4a4bcda5-0.json
+new file mode 100644
+index 000000000..e32719fd0
+--- /dev/null
++++ b/founder/steward/security-dispositions/5f45d00d7f30b9c6-0f5b4a4bcda5-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:agents-skills-impeccable-scripts-live-browser-js:5f45d00d7f30b9c6",
++  "path": ".agents/skills/impeccable/scripts/live-browser.js",
++  "line": 9584,
++  "pattern": "credential-assignment",
++  "fingerprint": "0f5b4a4bcda5",
++  "occurrence": 0,
++  "contextSha256": "b650f7366f8c76e24077ad1b2b6ab6e9cb7b1592261e935c00eddcb7a17afbd7",
++  "policy": "D1",
++  "disposition": "runtime-header-construction",
++  "evidence": "Line 9584 is fetch(`http://localhost:${PORT}/design-system.json?token=${TOKEN}`) inside fetchDesignSystem (line 9578, called at lines 9216, 9551, 9574). Only the runtime TOKEN is interpolated, the per-process randomUUID from live-server.mjs:2290, so no literal credential is present. Same construction as the sibling call at line 8466. Reviewed bytes match matrix sha 1e444b4e74ba.",
++  "author": "builder-haiku-5.5-1a94",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/5f45d00d7f30b9c6-0f5b4a4bcda5-1.json b/founder/steward/security-dispositions/5f45d00d7f30b9c6-0f5b4a4bcda5-1.json
+new file mode 100644
+index 000000000..35abb9870
+--- /dev/null
++++ b/founder/steward/security-dispositions/5f45d00d7f30b9c6-0f5b4a4bcda5-1.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:agents-skills-impeccable-scripts-live-browser-js:5f45d00d7f30b9c6",
++  "path": ".agents/skills/impeccable/scripts/live-browser.js",
++  "line": 9585,
++  "pattern": "credential-assignment",
++  "fingerprint": "0f5b4a4bcda5",
++  "occurrence": 1,
++  "contextSha256": "ad8de2f65f9342e27edb24fab49e8927beceaa2176faeeda188ced7287d478c3",
++  "policy": "D1",
++  "disposition": "runtime-header-construction",
++  "evidence": "Line 9585 is fetch(`http://localhost:${PORT}/design-system/raw?token=${TOKEN}`) in the same fetchDesignSystem call (line 9578). Only the runtime TOKEN is interpolated, the per-process randomUUID from live-server.mjs:2290, so no literal credential is present. Same construction as the sibling call at line 5394. Reviewed bytes match matrix sha 1e444b4e74ba.",
++  "author": "builder-haiku-5.5-1a94",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/5f45d00d7f30b9c6-a75f704f9b05-0.json b/founder/steward/security-dispositions/5f45d00d7f30b9c6-a75f704f9b05-0.json
+new file mode 100644
+index 000000000..622b812c3
+--- /dev/null
++++ b/founder/steward/security-dispositions/5f45d00d7f30b9c6-a75f704f9b05-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:agents-skills-impeccable-scripts-live-browser-js:5f45d00d7f30b9c6",
++  "path": ".agents/skills/impeccable/scripts/live-browser.js",
++  "line": 22,
++  "pattern": "credential-assignment",
++  "fingerprint": "a75f704f9b05",
++  "occurrence": 0,
++  "contextSha256": "bb3356219d2cc5bfc2e2ac2ee542f068d9703f7dc545bb34d5311a999fd07f2a",
++  "policy": "D1",
++  "disposition": "runtime-header-construction",
++  "evidence": "Line 22 `const TOKEN = window.__IMPECCABLE_TOKEN__;` only reads a value. live-server.mjs:2290 sets state.token = randomUUID() per process; live-server.mjs:1273 and live/browser-script-parts.mjs:37 inject it into the page as window.__IMPECCABLE_TOKEN__. The file holds no token literal, and TOKEN is only sent as a body or query value at lines 3325, 4571 and 8466. Reviewed bytes match matrix sha 1e444b4e74ba (current file prefix verified).",
++  "author": "builder-haiku-5.5-1a94",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}

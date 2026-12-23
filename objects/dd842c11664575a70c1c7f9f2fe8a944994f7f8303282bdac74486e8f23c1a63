@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:agents-skills-impeccable-scripts-live-browser-js:e545fe38dac6fa60 --write",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/5f45d00d7f30b9c6-a75f704f9b05-0.json\nfounder/steward/security-dispositions/5f45d00d7f30b9c6-0f5b4a4bcda5-0.json\nfounder/steward/security-dispositions/5f45d00d7f30b9c6-0f5b4a4bcda5-1.json"
+    },
+    {
+      "contractIndex": 1,
+      "command": "python -m gaia_cli steward scan",
+      "exitCode": 0,
+      "output": "Gaia Steward scan\nObservations       255\nOpen debt          108\nCreated            108\nUpdated            0\nResolved           0\nCoverage unknown   0\nAuthority          A 0  B 108  C 0\nModel dispatches   0\nRepairs            0\nBlocked            0\nResult             debt_reported\nReceipt            .gaia/steward/receipts/steward-20261223T032958Z-795a7fd49665d68d.json"
+    },
+    {
+      "contractIndex": 1,
+      "command": "grep -c e545fe38dac6fa60 .gaia/steward/receipts/steward-20261223T032958Z-795a7fd49665d68d.json",
+      "exitCode": 0,
+      "output": "2"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --stat origin/dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": " founder/steward/security-dispositions/5f45d00d7f30b9c6-0f5b4a4bcda5-0.json | 18 ++++++++++++++++++\n founder/steward/security-dispositions/5f45d00d7f30b9c6-0f5b4a4bcda5-1.json | 18 ++++++++++++++++++\n founder/steward/security-dispositions/5f45d00d7f30b9c6-a75f704f9b05-0.json | 18 ++++++++++++++++++\n 3 files changed, 54 insertions(+)"
+    },
+    {
+      "contractIndex": 2,
+      "command": "! git diff --name-only origin/dev/steward-integration...HEAD | grep -v '^founder/steward/security-dispositions/'",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "contractIndex": 3,
+      "command": "statement",
+      "exitCode": 0,
+      "output": "Subject .agents/skills/impeccable/scripts/live-browser.js, reviewed bytes sha256 prefix 1e444b4e74ba (matches docs/agents/security/2283-dispositions.json). Line 22 `const TOKEN = window.__IMPECCABLE_TOKEN__;` is a runtime read; the value is generated per process by live-server.mjs:2290 (state.token = randomUUID()) and injected by live-server.mjs:1273 and live/browser-script-parts.mjs:37; the file holds no token literal. Lines 9584 and 9585 interpolate that runtime TOKEN into localhost fetch URLs inside fetchDesignSystem (line 9578, called at 9216, 9551, 9574); same construction as sibling call sites at lines 8466 and 5394. Record policy D1, disposition runtime-header-construction, author builder-haiku-5.5-1a94, for each of the three findings (fingerprints a75f704f9b05 at occurrence 0, 0f5b4a4bcda5 at occurrences 0 and 1). No literal credential value was printed or recorded."
+    },
+    {
+      "contractIndex": 3,
+      "command": "python scripts/check_security_dispositions.py",
+      "exitCode": 0,
+      "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here"
+    },
+    {
+      "contractIndex": 3,
+      "command": "python -m pytest tests/steward/test_credential_dispositions.py",
+      "exitCode": 0,
+      "output": "254 passed in 70.96s (0:01:10)"
+    },
+    {
+      "contractIndex": 4,
+      "command": "grep -n '\"verifiedBy\"\\|\"verifiedAt\"\\|\"verificationReceipt\"' founder/steward/security-dispositions/*.json",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/5f45d00d7f30b9c6-0f5b4a4bcda5-0.json:14:  \"verifiedBy\": \"\",\nfounder/steward/security-dispositions/5f45d00d7f30b9c6-0f5b4a4bcda5-0.json:15:  \"verifiedAt\": \"\",\nfounder/steward/security-dispositions/5f45d00d7f30b9c6-0f5b4a4bcda5-0.json:16:  \"verificationReceipt\": \"\",\nfounder/steward/security-dispositions/5f45d00d7f30b9c6-0f5b4a4bcda5-1.json:14:  \"verifiedBy\": \"\",\nfounder/steward/security-dispositions/5f45d00d7f30b9c6-0f5b4a4bcda5-1.json:15:  \"verifiedAt\": \"\",\nfounder/steward/security-dispositions/5f45d00d7f30b9c6-0f5b4a4bcda5-1.json:16:  \"verificationReceipt\": \"\",\nfounder/steward/security-dispositions/5f45d00d7f30b9c6-a75f704f9b05-0.json:14:  \"verifiedBy\": \"\",\nfounder/steward/security-dispositions/5f45d00d7f30b9c6-a75f704f9b05-0.json:15:  \"verifiedAt\": \"\",\nfounder/steward/security-dispositions/5f45d00d7f30b9c6-a75f704f9b05-0.json:16:  \"verificationReceipt\": \"\""
+    },
+    {
+      "contractIndex": 4,
+      "command": "! ls -d founder/steward/security-dispositions/receipts",
+      "exitCode": 0,
+      "output": "ls: cannot access 'founder/steward/security-dispositions/receipts': No such file or directory"
+    }
+  ]
+}
