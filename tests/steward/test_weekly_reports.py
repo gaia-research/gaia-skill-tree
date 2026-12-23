@@ -119,6 +119,43 @@ def publishedPair(week):
     return (json.loads((ROOT / jpath).read_text(encoding="utf-8")), (ROOT / hpath).read_text(encoding="utf-8"))
 
 
+PUBLISHED = sorted(path.parent.name for path in (ROOT / "docs/reports").glob("*/index.html"))
+
+
+def test_every_published_report_page_passes_the_check():
+    """A change to the pages and a change to this check must not drift apart unnoticed."""
+    assert len(PUBLISHED) >= 25
+    refused = []
+    for week in PUBLISHED:
+        data, html = publishedPair(week)
+        if not weekly_reports.report_html_valid(html, week, weekly_reports.read_report(json_text(data), week)):
+            refused.append(week)
+    assert refused == []
+
+
+@pytest.mark.parametrize("link, accepted", [
+    ('<a href="/reports/2026-49/">← Previous week</a>', True),
+    ('<span class="navlink-disabled" aria-disabled="true">← Previous week</span>', True),
+    ('<a href="/reports/2026-48/">← Previous week</a>', False),
+    ('<a href="/reports/2026-50/">← Previous week</a>', False),
+    ('<a href="https://example.com/reports/2026-49/">← Previous week</a>', False),
+    ('<a href="/reports/2026-49/">← Previous week</a><a href="/reports/2026-49/">again</a>', False),
+])
+def test_page_may_link_the_real_previous_week_when_old_data_names_none(link, accepted):
+    data, html = publishedPair("2026-50")
+    current = '<a href="/reports/2026-49/">← Previous week</a>'
+    assert data["urls"]["previous"] == "" and html.count(current) == 1
+    assert weekly_reports.report_html_valid(html.replace(current, link), "2026-50", data) is accepted
+
+
+def test_page_must_link_the_previous_week_its_data_names():
+    data, html = publishedPair("2026-49")
+    assert data["urls"]["previous"] == "/reports/2026-48/"
+    removed = re.sub(r'<a href="/reports/2026-48/">[^<]*</a>', "", html)
+    assert removed != html
+    assert not weekly_reports.report_html_valid(removed, "2026-49", data)
+
+
 @pytest.mark.parametrize("replacement", ["", "<!-- report -->", '<script>const report = "Week 48";</script>'])
 def test_week48_canonical_head_cannot_mask_empty_body(replacement):
     week = "2026-48"
