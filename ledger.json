@@ -1,5 +1,5 @@
 {
- "generation": 2733,
+ "generation": 2734,
  "lane": {
   "entries": [
    {
@@ -8483,7 +8483,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-23T04:07:29.426265Z",
-   "expiresAt": "2026-12-23T05:28:17.919903Z",
+   "expiresAt": "2026-12-23T05:28:25.003271Z",
    "holder": "run-20261223T040729Z-a7b62601"
   }
  },
@@ -215716,50 +215716,13 @@
     "push": false,
     "routine": null
    },
-   "phase": "verify",
+   "phase": "reobserve",
    "phases": {
     "verify": {
      "deferred": [],
      "expired": [],
-     "results": [
-      {
-       "debtId": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f",
-       "receipt": "steward-20261223T040755Z-0388892fa2a4e762",
-       "result": "awaiting-verifier",
-       "verdict": "pending"
-      },
-      {
-       "debtId": "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3",
-       "receipt": "steward-20261223T041549Z-33c4706c18f050ba",
-       "result": "awaiting-verifier",
-       "verdict": "pending"
-      },
-      {
-       "debtId": "debt:credential_review:agents-skills-impeccable-scripts-detector-engine:ba1998a470fd5785",
-       "receipt": "steward-20261223T042343Z-737aed39da67c931",
-       "result": "awaiting-verifier",
-       "verdict": "pending"
-      },
-      {
-       "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-browser-js:e545fe38dac6fa60",
-       "receipt": "steward-20261223T043128Z-8a2447e490ef900b",
-       "result": "awaiting-verifier",
-       "verdict": "pending"
-      },
-      {
-       "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-complete-m:e58de5a2048f4b1d",
-       "receipt": "steward-20261223T043913Z-66f8bd4aa1fd83a1",
-       "result": "awaiting-verifier",
-       "verdict": "pending"
-      },
-      {
-       "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-manual-edi:2651c98569e30fb4",
-       "receipt": "steward-20261223T044700Z-d9e5e4172f05779c",
-       "result": "awaiting-verifier",
-       "verdict": "pending"
-      }
-     ],
-     "status": "awaiting-verifier"
+     "results": [],
+     "status": "ok"
     }
    },
    "proofArtifacts": [],
@@ -215888,6 +215851,12 @@
      "kind": "lead.integrate",
      "status": "awaiting",
      "stepId": "integrate:14518f3874d6:1"
+    },
+    {
+     "at": "2026-12-23T04:58:24.345701Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:verify"
     }
    ],
    "thinkingEfforts": [
@@ -215942,7 +215911,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-23T04:58:17.921811Z",
+ "updatedAt": "2026-12-23T04:58:25.003587Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
