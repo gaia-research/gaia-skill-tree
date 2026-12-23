@@ -238,6 +238,8 @@ class DriveOptions:
     stewardOwner: str | None = None
     # "external": an earlier least-privilege job collected the browser render and a validator accepted it.
     browserCollection: str = "local"
+    # Run ID of a founder-granted one-shot campaign; the runner validates it. The driver never lands on main.
+    oneshot: str | None = None
 
 
 @dataclass
@@ -336,6 +338,8 @@ class Driver:
             tail += ["--trigger", o.trigger]
         if o.afk:
             tail.append("--afk")
+        if o.oneshot:
+            tail += ["--oneshot", o.oneshot]
         if noAgents:
             tail.append("--no-agents")
         tail += ["--ledger", o.ledger]
@@ -423,9 +427,10 @@ class Driver:
             result, out = self.spawn(self.builderModelId(), self.buildEffort, promptPath)
         if out is None:
             return Handled(reason=self.failureText("builder", result))
+        blocked = out.get("blocked")
         noChange = out.get("noChange")
         summary = out.get("summary")
-        if not isinstance(noChange, bool):
+        if blocked is None and not isinstance(noChange, bool):
             return Handled(reason="builder output needs a boolean noChange")
         if not isinstance(summary, str) or not summary.strip():
             return Handled(reason="builder output needs a non-empty summary")
@@ -435,7 +440,11 @@ class Driver:
             "tokensIn": self.numberOrNone(out.get("tokensIn")),
             "tokensOut": self.numberOrNone(out.get("tokensOut")),
         }
-        if not noChange:
+        if blocked is not None:
+            # The builder stopped: pass its stop through for the runner to validate and escalate.
+            del outcome["noChange"]
+            outcome["blocked"] = blocked
+        elif not noChange:
             outputs = params.get("outputs") or {}
             diffRel = outputs.get("diffPath")
             proofRel = outputs.get("proofPath")
@@ -778,7 +787,7 @@ class Driver:
     @staticmethod
     def handledEntry(stepId: str, kind: str, outcome: Mapping[str, Any], status: str) -> dict[str, Any]:
         entry: dict[str, Any] = {"stepId": stepId, "type": kind, "recordedStatus": status}
-        for key in ("agentId", "model", "effort", "verdict", "decision", "noChange", "tokensIn", "tokensOut",
+        for key in ("agentId", "model", "effort", "verdict", "decision", "noChange", "blocked", "tokensIn", "tokensOut",
                     "outcome", "issue"):
             if key in outcome:
                 entry[key] = outcome[key]
@@ -880,7 +889,8 @@ class Driver:
             "census": self.censusReport or {"state": "skipped", "detail": "census refresh disabled for this run"},
             "prCensus": self.prCensusReport or {"state": "skipped", "detail": "census refresh disabled for this run"},
             "options": {"integrationBranch": self.options.integrationBranch,
-                        "ledger": self.options.ledger, "push": self.options.push},
+                        "ledger": self.options.ledger, "push": self.options.push,
+                        **({"oneshot": self.options.oneshot} if self.options.oneshot else {})},
             "handled": self.handled,
             "refused": self.refused,
             "skipped": self.skipped,
@@ -944,6 +954,8 @@ def buildParser() -> argparse.ArgumentParser:
     parser.add_argument("--no-push", action="store_true", help="Do not push Class A landing branches")
     parser.add_argument("--trigger", choices=("manual", "scheduled"), default="scheduled")
     parser.add_argument("--afk", action="store_true", help="Queue founder decisions instead of prompting")
+    parser.add_argument("--oneshot", metavar="RUN_ID", default=None,
+                        help="One-shot campaign this drive works for (implies --afk; needs its own integration branch)")
     parser.add_argument("--no-agents", action="store_true", help="Never dispatch Class B agent work")
     parser.add_argument("--report", default=DEFAULTREPORT, metavar="PATH",
                         help=f"Machine-readable summary (default: {DEFAULTREPORT})")
@@ -973,6 +985,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if refusal:
             print(f"steward drive refused: {refusal}", file=sys.stderr)
             return EXITREFUSEDINPUT
+    options.oneshot = args.oneshot
     options.browserCollection = args.browser_collection
     options.census = not args.no_census
     options.stewardOwner = args.steward_owner

@@ -27,10 +27,12 @@ from typing import Optional
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_REPO_ROOT / "src"))
 
+from gaia_cli.frontmatter import splitRecordFences  # noqa: E402
 from gaia_cli.trustMagnitude import (  # noqa: E402
     APEX_AGRADED_ORIGINS_MIN,
     APEX_TENURE_DAYS_MIN,
     GRADE_S_FLOOR,
+    _parseIso,
     computeTrustMagnitude,
     isSuiteApex,
     passesSuiteApexGate,
@@ -43,16 +45,17 @@ from gaia_cli.trustMagnitude import (  # noqa: E402
 
 
 def parseFrontmatter(path: Path) -> dict:
-    """Parse YAML frontmatter from a Markdown file."""
+    """Parse YAML frontmatter from a Markdown file; an error names the file."""
     import yaml
 
-    content = path.read_text(encoding="utf-8")
-    if not content.startswith("---"):
+    content = path.read_text(encoding="utf-8-sig")
+    frontmatter, _body = splitRecordFences(content, path)
+    if frontmatter is None:
         return {}
-    parts = content.split("---", 2)
-    if len(parts) < 3:
-        return {}
-    return yaml.safe_load(parts[1]) or {}
+    try:
+        return yaml.safe_load(frontmatter) or {}
+    except yaml.YAMLError as exc:
+        raise ValueError(f"{path}: {exc}") from exc
 
 
 def loadSkillById(skillId: str, repoRoot: Path) -> Optional[dict]:
@@ -99,18 +102,16 @@ def buildRegistryState(repoRoot: Path) -> dict:
     for jsonFile in nodesDir.rglob("*.json"):
         try:
             data = json.loads(jsonFile.read_text(encoding="utf-8"))
-        except (json.JSONDecodeError, OSError):
-            continue
+        except (ValueError, OSError) as exc:
+            raise ValueError(f"{jsonFile}: the node cannot be read ({type(exc).__name__})") from exc
         sid = data.get("id")
         if sid:
             genericSkillMap[sid] = data
 
     namedSkillMap: dict[str, dict] = {}
     for mdFile in namedDir.rglob("*.md"):
-        try:
-            meta = parseFrontmatter(mdFile)
-        except Exception:
-            continue
+        # No skip on error: an unread 6★ record would raise the free apex slots.
+        meta = parseFrontmatter(mdFile)
         sid = meta.get("id")
         if sid:
             namedSkillMap[sid] = meta
@@ -154,7 +155,7 @@ def findPromotedApexSkillIds(prNumber: int, repoRoot: Path) -> list[str]:
             capture_output=True,
             cwd=str(repoRoot),
         )
-    except Exception:
+    except Exception:  # steward: best-effort: fetch is an optimisation; merge-base below handles stale/missing refs
         pass
 
     try:
@@ -262,27 +263,6 @@ def formatPredicateDetail(predicate: str, passed: Optional[bool], skill: dict, r
     return ""
 
 
-def _parseIsoDate(value: object) -> Optional[datetime.datetime]:
-    """Parse a sourceStartedAt value into UTC, returning None when absent/invalid."""
-    if not value:
-        return None
-    raw = str(value).strip()
-    if not raw:
-        return None
-    if raw.endswith("Z"):
-        raw = raw[:-1] + "+00:00"
-    try:
-        parsed = datetime.datetime.fromisoformat(raw)
-    except ValueError:
-        try:
-            parsed = datetime.datetime.strptime(raw[:10], "%Y-%m-%d")
-        except ValueError:
-            return None
-    if parsed.tzinfo is None:
-        parsed = parsed.replace(tzinfo=datetime.timezone.utc)
-    return parsed.astimezone(datetime.timezone.utc)
-
-
 def _evidenceGrade(row: dict) -> Optional[str]:
     grade = row.get("grade") or row.get("class")
     return grade if grade in {"S", "A", "B", "C"} else None
@@ -302,7 +282,7 @@ def _formatSourceTenureDetail(skill: dict, passed: Optional[bool]) -> str:
     invalidRows = 0
     for row in aOrSRows:
         rawStartedAt = row.get("sourceStartedAt")
-        parsed = _parseIsoDate(rawStartedAt)
+        parsed = _parseIso(rawStartedAt)
         if parsed is None:
             if rawStartedAt:
                 invalidRows += 1

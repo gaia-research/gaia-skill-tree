@@ -77,7 +77,7 @@ def find_model_weight_size(
     try:
         from gaia_cli.curation.retrieval import getModelCacheDir
         base_dirs.append(getModelCacheDir())
-    except Exception:
+    except (ImportError, OSError, RuntimeError):
         pass
     base_dirs.append(Path.home() / ".gaia" / "models")
     base_dirs.append(Path.home() / ".cache" / "huggingface" / "hub")
@@ -210,7 +210,7 @@ def _load_cached_catalog_vectors(
         if not np.isfinite(arr).all():
             return None
         return arr
-    except Exception:
+    except Exception:  # steward: best-effort: unreadable or malformed cached vector is a cache miss
         return None
 
 

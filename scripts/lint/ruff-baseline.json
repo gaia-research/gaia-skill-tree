@@ -1,9 +1,8 @@
 {
   "counts_by_code": {
-    "E722": 1,
-    "F401": 252,
-    "S110": 70,
-    "S112": 14
+    "F401": 251,
+    "S110": 32,
+    "S112": 3
   },
   "file_counts": {
     ".agents/skills/pi-cost/scripts/pi_cost.py": {
@@ -49,8 +48,7 @@
       "S112": 2
     },
     "scripts/auditApexAtG7.py": {
-      "S110": 1,
-      "S112": 1
+      "S110": 1
     },
     "scripts/backfill_timeline.py": {
       "S110": 1
@@ -70,18 +68,12 @@
     "scripts/contentEngine/synthesizer.py": {
       "S110": 2
     },
-    "scripts/crawlers/npm/crawler.py": {
-      "S110": 1
-    },
     "scripts/environment/doctor.py": {
       "S110": 5,
       "S112": 1
     },
     "scripts/environment/smoke.py": {
       "S110": 1
-    },
-    "scripts/generateLeaderboardData.py": {
-      "S112": 1
     },
     "scripts/generateNamedIndex.py": {
       "F401": 1
@@ -98,9 +90,6 @@
     "scripts/merge_gate_check.py": {
       "F401": 3
     },
-    "scripts/migrate_taxonomy_v6.py": {
-      "S112": 3
-    },
     "scripts/publication_parity.py": {
       "F401": 1
     },
@@ -116,27 +105,14 @@
     "scripts/run_meta_sweep.py": {
       "F401": 3
     },
-    "scripts/syncDocsGraphAssets.py": {
-      "S110": 1
-    },
     "scripts/trust_appraise.py": {
-      "F401": 1,
-      "S110": 2
+      "F401": 1
     },
     "scripts/upstream_watcher/batch.py": {
       "F401": 2
     },
-    "scripts/upstream_watcher/challenge_watch.py": {
-      "S112": 1
-    },
     "scripts/upstream_watcher/records.py": {
       "F401": 1
-    },
-    "scripts/validate.py": {
-      "S110": 1
-    },
-    "scripts/validate_skills.py": {
-      "S110": 1
     },
     "scripts/verify_review_findings.py": {
       "F401": 1
@@ -147,60 +123,24 @@
     "src/gaia_cli/commands/dev/__init__.py": {
       "F401": 37
     },
-    "src/gaia_cli/commands/dev/calibrate.py": {
-      "S110": 1,
-      "S112": 3
-    },
-    "src/gaia_cli/commands/dev/helpers.py": {
-      "S110": 3
-    },
-    "src/gaia_cli/commands/dev/timeline.py": {
-      "S112": 1
-    },
-    "src/gaia_cli/commands/progression.py": {
-      "S110": 1
-    },
-    "src/gaia_cli/curation/evaluation.py": {
-      "S110": 1
-    },
     "src/gaia_cli/curation/retrieval.py": {
-      "S110": 3
+      "S110": 2
     },
     "src/gaia_cli/embeddings.py": {
       "F401": 9
     },
     "src/gaia_cli/graph.py": {
-      "S110": 4
+      "S110": 3
     },
     "src/gaia_cli/impl.py": {
-      "E722": 1,
       "F401": 1,
-      "S110": 8
-    },
-    "src/gaia_cli/install.py": {
-      "S110": 2
+      "S110": 1
     },
     "src/gaia_cli/jev.py": {
       "S110": 2
     },
-    "src/gaia_cli/jevAdvisory.py": {
-      "S110": 1
-    },
-    "src/gaia_cli/localContext.py": {
-      "S110": 4
-    },
-    "src/gaia_cli/main.py": {
-      "S110": 1
-    },
     "src/gaia_cli/push.py": {
-      "F401": 1,
-      "S110": 1
-    },
-    "src/gaia_cli/resolver.py": {
-      "S110": 1
-    },
-    "src/gaia_cli/scanner.py": {
-      "S110": 1
+      "F401": 1
     },
     "src/gaia_cli/selector.py": {
       "F401": 1
@@ -213,14 +153,7 @@
     },
     "src/gaia_cli/treeManager.py": {
       "F401": 2,
-      "S110": 2
-    },
-    "src/gaia_cli/trustFreshness.py": {
-      "S110": 3,
-      "S112": 1
-    },
-    "src/gaia_cli/tui/screens/agent.py": {
-      "S110": 2
+      "S110": 1
     },
     "tests/benchmarks/test_mmlu_ingest.py": {
       "F401": 3
@@ -298,9 +231,6 @@
       "F401": 2
     },
     "tests/test_benchmark_projection.py": {
-      "F401": 1
-    },
-    "tests/test_calibrate_evidence_grades.py": {
       "F401": 1
     },
     "tests/test_calibrate_trust_magnitude.py": {
@@ -485,7 +415,7 @@
       "F401": 2
     }
   },
-  "total_ratchet_violations": 337,
+  "total_ratchet_violations": 286,
   "version": 1,
   "violations": [
     {
@@ -615,17 +545,10 @@
       "message": "`try`-`except`-`continue` detected, consider logging the exception"
     },
     {
-      "code": "S112",
-      "column": 9,
-      "file": "scripts/auditApexAtG7.py",
-      "line": 112,
-      "message": "`try`-`except`-`continue` detected, consider logging the exception"
-    },
-    {
       "code": "S110",
       "column": 5,
       "file": "scripts/auditApexAtG7.py",
-      "line": 157,
+      "line": 159,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
@@ -729,13 +652,6 @@
     {
       "code": "S110",
       "column": 13,
-      "file": "scripts/crawlers/npm/crawler.py",
-      "line": 60,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 13,
       "file": "scripts/environment/doctor.py",
       "line": 46,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
@@ -783,13 +699,6 @@
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
-      "code": "S112",
-      "column": 9,
-      "file": "scripts/generateLeaderboardData.py",
-      "line": 80,
-      "message": "`try`-`except`-`continue` detected, consider logging the exception"
-    },
-    {
       "code": "F401",
       "column": 32,
       "file": "scripts/generateNamedIndex.py",
@@ -800,7 +709,7 @@
       "code": "F401",
       "column": 8,
       "file": "scripts/jev_advisory.py",
-      "line": 15,
+      "line": 21,
       "message": "`os` imported but unused"
     },
     {
@@ -839,27 +748,6 @@
       "message": "`gaia_cli.curation.errors.CATEGORY_AUTHORIZATION` imported but unused"
     },
     {
-      "code": "S112",
-      "column": 9,
-      "file": "scripts/migrate_taxonomy_v6.py",
-      "line": 209,
-      "message": "`try`-`except`-`continue` detected, consider logging the exception"
-    },
-    {
-      "code": "S112",
-      "column": 9,
-      "file": "scripts/migrate_taxonomy_v6.py",
-      "line": 222,
-      "message": "`try`-`except`-`continue` detected, consider logging the exception"
-    },
-    {
-      "code": "S112",
-      "column": 9,
-      "file": "scripts/migrate_taxonomy_v6.py",
-      "line": 714,
-      "message": "`try`-`except`-`continue` detected, consider logging the exception"
-    },
-    {
       "code": "F401",
       "column": 30,
       "file": "scripts/publication_parity.py",
@@ -884,7 +772,7 @@
       "code": "S110",
       "column": 1,
       "file": "scripts/review_meta_close.py",
-      "line": 56,
+      "line": 66,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
@@ -909,32 +797,11 @@
       "message": "`re` imported but unused"
     },
     {
-      "code": "S110",
-      "column": 9,
-      "file": "scripts/syncDocsGraphAssets.py",
-      "line": 126,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
       "code": "F401",
       "column": 35,
       "file": "scripts/trust_appraise.py",
       "line": 38,
       "message": "`gaia_cli.registryMaps.buildMergedSkillMap` imported but unused"
-    },
-    {
-      "code": "S110",
-      "column": 13,
-      "file": "scripts/trust_appraise.py",
-      "line": 236,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 13,
-      "file": "scripts/trust_appraise.py",
-      "line": 250,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
       "code": "F401",
@@ -951,32 +818,11 @@
       "message": "`scripts.upstream_watcher.approval` imported but unused"
     },
     {
-      "code": "S112",
-      "column": 17,
-      "file": "scripts/upstream_watcher/challenge_watch.py",
-      "line": 1224,
-      "message": "`try`-`except`-`continue` detected, consider logging the exception"
-    },
-    {
       "code": "F401",
       "column": 46,
       "file": "scripts/upstream_watcher/records.py",
       "line": 42,
       "message": "`scripts.upstream_watcher.markers.PAYLOAD_RE` imported but unused"
-    },
-    {
-      "code": "S110",
-      "column": 9,
-      "file": "scripts/validate.py",
-      "line": 733,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 21,
-      "file": "scripts/validate_skills.py",
-      "line": 138,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
       "code": "F401",
@@ -1252,76 +1098,6 @@
       "message": "`gaia_cli.commands.dev.build.meta_reclassify_command` imported but unused; consider removing, adding to `__all__`, or using a redundant alias"
     },
     {
-      "code": "S112",
-      "column": 13,
-      "file": "src/gaia_cli/commands/dev/calibrate.py",
-      "line": 114,
-      "message": "`try`-`except`-`continue` detected, consider logging the exception"
-    },
-    {
-      "code": "S112",
-      "column": 17,
-      "file": "src/gaia_cli/commands/dev/calibrate.py",
-      "line": 123,
-      "message": "`try`-`except`-`continue` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 13,
-      "file": "src/gaia_cli/commands/dev/calibrate.py",
-      "line": 162,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S112",
-      "column": 13,
-      "file": "src/gaia_cli/commands/dev/calibrate.py",
-      "line": 174,
-      "message": "`try`-`except`-`continue` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 5,
-      "file": "src/gaia_cli/commands/dev/helpers.py",
-      "line": 785,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 5,
-      "file": "src/gaia_cli/commands/dev/helpers.py",
-      "line": 804,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 21,
-      "file": "src/gaia_cli/commands/dev/helpers.py",
-      "line": 1671,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S112",
-      "column": 9,
-      "file": "src/gaia_cli/commands/dev/timeline.py",
-      "line": 21,
-      "message": "`try`-`except`-`continue` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 9,
-      "file": "src/gaia_cli/commands/progression.py",
-      "line": 41,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 5,
-      "file": "src/gaia_cli/curation/evaluation.py",
-      "line": 80,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
       "code": "S110",
       "column": 17,
       "file": "src/gaia_cli/curation/retrieval.py",
@@ -1333,13 +1109,6 @@
       "column": 17,
       "file": "src/gaia_cli/curation/retrieval.py",
       "line": 117,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 5,
-      "file": "src/gaia_cli/curation/retrieval.py",
-      "line": 241,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
@@ -1407,13 +1176,6 @@
     },
     {
       "code": "S110",
-      "column": 13,
-      "file": "src/gaia_cli/graph.py",
-      "line": 402,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
       "column": 9,
       "file": "src/gaia_cli/graph.py",
       "line": 564,
@@ -1444,133 +1206,21 @@
       "code": "S110",
       "column": 5,
       "file": "src/gaia_cli/impl.py",
-      "line": 316,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 5,
-      "file": "src/gaia_cli/impl.py",
-      "line": 329,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 5,
-      "file": "src/gaia_cli/impl.py",
-      "line": 342,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "E722",
-      "column": 13,
-      "file": "src/gaia_cli/impl.py",
-      "line": 1026,
-      "message": "Do not use bare `except`"
-    },
-    {
-      "code": "S110",
-      "column": 13,
-      "file": "src/gaia_cli/impl.py",
-      "line": 1026,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 5,
-      "file": "src/gaia_cli/impl.py",
-      "line": 1674,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 9,
-      "file": "src/gaia_cli/impl.py",
-      "line": 1692,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 21,
-      "file": "src/gaia_cli/impl.py",
-      "line": 1817,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 21,
-      "file": "src/gaia_cli/impl.py",
-      "line": 1858,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 9,
-      "file": "src/gaia_cli/install.py",
-      "line": 70,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 9,
-      "file": "src/gaia_cli/install.py",
-      "line": 1014,
+      "line": 1676,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
       "code": "S110",
       "column": 9,
       "file": "src/gaia_cli/jev.py",
-      "line": 584,
+      "line": 595,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
       "code": "S110",
       "column": 9,
       "file": "src/gaia_cli/jev.py",
-      "line": 838,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 5,
-      "file": "src/gaia_cli/jevAdvisory.py",
-      "line": 92,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 13,
-      "file": "src/gaia_cli/localContext.py",
-      "line": 105,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 13,
-      "file": "src/gaia_cli/localContext.py",
-      "line": 159,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 13,
-      "file": "src/gaia_cli/localContext.py",
-      "line": 206,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 9,
-      "file": "src/gaia_cli/localContext.py",
-      "line": 483,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 13,
-      "file": "src/gaia_cli/main.py",
-      "line": 14,
+      "line": 859,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
@@ -1579,27 +1229,6 @@
       "file": "src/gaia_cli/push.py",
       "line": 12,
       "message": "`gaia_cli.resolver.load_canonical_skills` imported but unused; consider using `importlib.util.find_spec` to test for availability"
-    },
-    {
-      "code": "S110",
-      "column": 9,
-      "file": "src/gaia_cli/push.py",
-      "line": 277,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 5,
-      "file": "src/gaia_cli/resolver.py",
-      "line": 19,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 5,
-      "file": "src/gaia_cli/scanner.py",
-      "line": 81,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
       "code": "F401",
@@ -1707,55 +1336,6 @@
       "message": "`gaia_cli.cardRenderer.TIER_COLORS` imported but unused"
     },
     {
-      "code": "S110",
-      "column": 9,
-      "file": "src/gaia_cli/treeManager.py",
-      "line": 616,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 5,
-      "file": "src/gaia_cli/trustFreshness.py",
-      "line": 233,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S112",
-      "column": 9,
-      "file": "src/gaia_cli/trustFreshness.py",
-      "line": 259,
-      "message": "`try`-`except`-`continue` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 17,
-      "file": "src/gaia_cli/trustFreshness.py",
-      "line": 389,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 9,
-      "file": "src/gaia_cli/trustFreshness.py",
-      "line": 416,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 5,
-      "file": "src/gaia_cli/tui/screens/agent.py",
-      "line": 52,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 5,
-      "file": "src/gaia_cli/tui/screens/agent.py",
-      "line": 77,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
       "code": "F401",
       "column": 8,
       "file": "tests/benchmarks/test_mmlu_ingest.py",
@@ -1780,14 +1360,14 @@
       "code": "F401",
       "column": 8,
       "file": "tests/contentEngine/test_generate.py",
-      "line": 7,
+      "line": 8,
       "message": "`tempfile` imported but unused"
     },
     {
       "code": "F401",
       "column": 25,
       "file": "tests/contentEngine/test_generate.py",
-      "line": 21,
+      "line": 22,
       "message": "`synthesizer.synthesize` imported but unused"
     },
     {
@@ -2100,13 +1680,6 @@
     },
     {
       "code": "F401",
-      "column": 21,
-      "file": "tests/test_calibrate_evidence_grades.py",
-      "line": 16,
-      "message": "`pathlib.Path` imported but unused"
-    },
-    {
-      "code": "F401",
       "column": 8,
       "file": "tests/test_calibrate_trust_magnitude.py",
       "line": 11,
@@ -2172,42 +1745,42 @@
       "code": "F401",
       "column": 33,
       "file": "tests/test_cli_core.py",
-      "line": 463,
+      "line": 481,
       "message": "`gaia_cli.main` imported but unused"
     },
     {
       "code": "F401",
       "column": 33,
       "file": "tests/test_cli_core.py",
-      "line": 526,
+      "line": 544,
       "message": "`gaia_cli.main` imported but unused"
     },
     {
       "code": "F401",
       "column": 33,
       "file": "tests/test_cli_core.py",
-      "line": 537,
+      "line": 555,
       "message": "`gaia_cli.main` imported but unused"
     },
     {
       "code": "F401",
       "column": 12,
       "file": "tests/test_cli_core.py",
-      "line": 645,
+      "line": 663,
       "message": "`io` imported but unused"
     },
     {
       "code": "S110",
       "column": 9,
       "file": "tests/test_cli_core.py",
-      "line": 1081,
+      "line": 1099,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
       "code": "S110",
       "column": 13,
       "file": "tests/test_cli_core.py",
-      "line": 1092,
+      "line": 1110,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
@@ -2508,28 +2081,28 @@
       "code": "F401",
       "column": 5,
       "file": "tests/test_jev.py",
-      "line": 18,
+      "line": 17,
       "message": "`gaia_cli.jev.MAX_QUESTIONS` imported but unused"
     },
     {
       "code": "F401",
       "column": 5,
       "file": "tests/test_jev_advisory.py",
-      "line": 34,
+      "line": 36,
       "message": "`gaia_cli.jevAdvisory.CONFIDENCE_THRESHOLD` imported but unused"
     },
     {
       "code": "F401",
       "column": 5,
       "file": "tests/test_jev_advisory.py",
-      "line": 44,
+      "line": 46,
       "message": "`gaia_cli.jevAdvisory.handle_evaluation_result` imported but unused"
     },
     {
       "code": "F401",
       "column": 5,
       "file": "tests/test_jev_advisory.py",
-      "line": 47,
+      "line": 49,
       "message": "`gaia_cli.jevAdvisory.load_generic_nodes` imported but unused"
     },
     {

@@ -394,6 +394,16 @@
         "contributor": "heygen-com"
       }
     ],
+    "creative-divergence": [
+      {
+        "origin": true,
+        "level": "4★",
+        "status": "named",
+        "redacted": false,
+        "id": "mankidev/antialgorithm",
+        "contributor": "mankidev"
+      }
+    ],
     "decision-ticket-planning": [
       {
         "origin": true,
@@ -1106,6 +1116,16 @@
         "contributor": "garrytan"
       }
     ],
+    "layered-sprite-construction": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "danielwh2/sprite-stacking",
+        "contributor": "danielwh2"
+      }
+    ],
     "literature-search": [
       {
         "origin": true,
@@ -1688,8 +1708,8 @@
         "level": "3★",
         "status": "named",
         "redacted": false,
-        "id": "oso95/scroll-world",
-        "contributor": "oso95"
+        "id": "scrolltide/scrolltide-ai-studio",
+        "contributor": "scrolltide"
       }
     ],
     "security-audit": [
@@ -2036,6 +2056,16 @@
         "contributor": "obra"
       }
     ],
+    "verified-adaptive-explanation": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "mizchi/explainer",
+        "contributor": "mizchi"
+      }
+    ],
     "vertical-slice-planning": [
       {
         "origin": true,
@@ -2049,11 +2079,11 @@
     "video-captions": [
       {
         "origin": true,
-        "level": "3★",
+        "level": "4★",
         "status": "named",
         "redacted": false,
-        "id": "heygen-com/embedded-captions",
-        "contributor": "heygen-com"
+        "id": "fahniazz/captions",
+        "contributor": "fahniazz"
       }
     ],
     "video-composition": [
@@ -2215,17 +2245,16 @@
       }
     ]
   },
-  "version": "10.0.1",
-  "generatedAt": "2026-12-07T14:38:08Z",
+  "generatedAt": "2026-12-21T10:15:07Z",
   "summary": {
-    "total": 351,
+    "total": 360,
     "S": 3,
-    "A": 54,
-    "B": 57,
+    "A": 59,
+    "B": 61,
     "C": 235,
     "ungraded": 2,
     "floor": 0,
-    "up": 5
+    "up": 8
   },
   "rows": [
     {
@@ -3174,6 +3203,24 @@
       "branch": "unique"
     },
     {
+      "skillId": "mankidev/antialgorithm",
+      "tm": 115.68,
+      "grade": "A",
+      "currentStars": "4★",
+      "storedStars": "4★",
+      "mayStars": "4★",
+      "juneStars": "4★",
+      "g7Stars": "4★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "github-stars-own": 79.68,
+        "repo-own": 36.0
+      },
+      "origin": true,
+      "branch": "unique"
+    },
+    {
       "skillId": "k-dense-ai/deepchem",
       "tm": 111.0,
       "grade": "A",
@@ -3264,6 +3311,78 @@
         "social-signal": 60.02,
         "repo-own": 24.66,
         "github-stars-own": 25.24
+      },
+      "origin": true,
+      "branch": "unique"
+    },
+    {
+      "skillId": "fahniazz/cartoon-3d-short",
+      "tm": 105.8,
+      "grade": "A",
+      "currentStars": "3★",
+      "storedStars": "3★",
+      "mayStars": "3★",
+      "juneStars": "3★",
+      "g7Stars": "4★",
+      "flag": "[up]",
+      "apexResults": null,
+      "typeBreakdown": {
+        "github-stars-own": 69.8,
+        "repo-own": 36.0
+      },
+      "origin": false,
+      "branch": "standard"
+    },
+    {
+      "skillId": "fahniazz/minecraft-shorts",
+      "tm": 105.8,
+      "grade": "A",
+      "currentStars": "3★",
+      "storedStars": "3★",
+      "mayStars": "3★",
+      "juneStars": "3★",
+      "g7Stars": "4★",
+      "flag": "[up]",
+      "apexResults": null,
+      "typeBreakdown": {
+        "github-stars-own": 69.8,
+        "repo-own": 36.0
+      },
+      "origin": false,
+      "branch": "standard"
+    },
+    {
+      "skillId": "fahniazz/minecraft-story",
+      "tm": 105.8,
+      "grade": "A",
+      "currentStars": "3★",
+      "storedStars": "3★",
+      "mayStars": "3★",
+      "juneStars": "3★",
+      "g7Stars": "4★",
+      "flag": "[up]",
+      "apexResults": null,
+      "typeBreakdown": {
+        "github-stars-own": 69.8,
+        "repo-own": 36.0
+      },
+      "origin": false,
+      "branch": "standard"
+    },
+    {
+      "skillId": "fahniazz/captions",
+      "tm": 104.98,
+      "grade": "A",
+      "currentStars": "4★",
+      "storedStars": "4★",
+      "mayStars": "4★",
+      "juneStars": "4★",
+      "g7Stars": "4★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "github-stars-own": 68.98,
+        "repo-own": 36.0
       },
       "origin": true,
       "branch": "unique"
@@ -3608,6 +3727,42 @@
       "branch": "suite"
     },
     {
+      "skillId": "danielwh2/sprite-stacking",
+      "tm": 87.45,
+      "grade": "B",
+      "currentStars": "3★",
+      "storedStars": "3★",
+      "mayStars": "3★",
+      "juneStars": "3★",
+      "g7Stars": "3★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "github-stars-own": 86.09,
+        "repo-own": 1.36
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
+      "skillId": "aaryan1524/visualize",
+      "tm": 84.85,
+      "grade": "B",
+      "currentStars": "3★",
+      "storedStars": "3★",
+      "mayStars": "3★",
+      "juneStars": "3★",
+      "g7Stars": "3★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "github-stars-own": 82.87,
+        "repo-own": 1.98
+      },
+      "origin": false,
+      "branch": "standard"
+    },
+    {
       "skillId": "t3dotgg/modernize",
       "tm": 83.83,
       "grade": "B",
@@ -3720,6 +3875,24 @@
       "branch": "standard"
     },
     {
+      "skillId": "scrolltide/scrolltide-ai-studio",
+      "tm": 78.75,
+      "grade": "B",
+      "currentStars": "3★",
+      "storedStars": "3★",
+      "mayStars": "3★",
+      "juneStars": "3★",
+      "g7Stars": "3★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "github-stars-own": 77.54,
+        "repo-own": 1.21
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
       "skillId": "firecrawl/firecrawl-skills",
       "tm": 72.86,
       "grade": "B",
@@ -3810,6 +3983,24 @@
       "branch": "standard"
     },
     {
+      "skillId": "mizchi/explainer",
+      "tm": 63.85,
+      "grade": "B",
+      "currentStars": "3★",
+      "storedStars": "3★",
+      "mayStars": "3★",
+      "juneStars": "3★",
+      "g7Stars": "3★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "github-stars-own": 58.75,
+        "repo-own": 5.1
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
       "skillId": "mattpocock/grill-me",
       "tm": 63.71,
       "grade": "B",
@@ -3895,7 +4086,7 @@
       "typeBreakdown": {
         "social-signal": 60.98
       },
-      "origin": true,
+      "origin": false,
       "branch": "standard"
     },
     {
@@ -4059,7 +4250,7 @@
         "github-stars-own": 39.14,
         "repo-own": 10.76
       },
-      "origin": true,
+      "origin": false,
       "branch": "standard"
     },
     {

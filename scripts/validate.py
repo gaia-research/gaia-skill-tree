@@ -57,6 +57,7 @@ _SRC = _REPO_ROOT / "src"
 if str(_SRC) not in sys.path:
     sys.path.insert(0, str(_SRC))
 
+from gaia_cli.frontmatter import splitRecordFences
 from gaia_cli.validate import check_proxy_containment_policy
 
 if sys.platform == "win32":
@@ -527,13 +528,11 @@ def _parse_named_frontmatter(text):
     """
     import yaml
 
-    if not text.startswith("---"):
+    frontmatter, _body = splitRecordFences(text)
+    if frontmatter is None:
         raise ValueError("File does not begin with '---' frontmatter delimiter.")
-    parts = text.split("---", 2)
-    if len(parts) < 3:
-        raise ValueError("Frontmatter closing '---' not found.")
     try:
-        data = yaml.safe_load(parts[1]) or {}
+        data = yaml.safe_load(frontmatter) or {}
     except yaml.YAMLError as exc:
         raise ValueError(f"Invalid YAML frontmatter: {exc}")
     if not isinstance(data, dict):
@@ -730,7 +729,9 @@ def validate_suites(graph, suites_dir=None, named_dir=None, schema_dir=None):
             skill_id = fm.get("id")
             if skill_id:
                 named_ids.add(skill_id)
-        except Exception:
+        except (OSError, ValueError):
+            # Unreadable/unparseable named files are already reported as errors
+            # by validate_named_skills; here the id is simply left out.
             pass
 
     # Load skillSuite schema if jsonschema is available

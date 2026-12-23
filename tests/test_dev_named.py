@@ -355,6 +355,30 @@ def test_update_named_docs_link_sets_links_docs_and_logs_timeline(tmp_path, monk
     assert path.read_bytes() == snapshot
 
 
+def test_update_named_github_link_event_carries_notes(tmp_path, monkeypatch):
+    from gaia_cli.commands.dev.helpers import _parse_md
+
+    root = _make_registry(tmp_path)
+    _real_timeline(monkeypatch)
+    meta_update_named_command(_args(root, github_link=GITHUB_URL, notes="Pinned after upstream rename."))
+    meta_update_named_command(_args(root, github_link="", notes="Link went dead."))
+    meta, _ = _parse_md(_named_path(root))
+    assert [event["details"] for event in meta["timeline"]] == [
+        f"Updated GitHub link to {GITHUB_URL} Pinned after upstream rename.",
+        "Cleared GitHub link. Link went dead.",
+    ]
+
+
+def test_update_named_github_link_event_without_notes_unchanged(tmp_path, monkeypatch):
+    from gaia_cli.commands.dev.helpers import _parse_md
+
+    root = _make_registry(tmp_path)
+    _real_timeline(monkeypatch)
+    meta_update_named_command(_args(root, github_link=GITHUB_URL))
+    meta, _ = _parse_md(_named_path(root))
+    assert [event["details"] for event in meta["timeline"]] == [f"Updated GitHub link to {GITHUB_URL}"]
+
+
 @pytest.mark.parametrize("badLink", [
     "http://huggingface.co/spaces/hf-skills/llm-trainer",
     "ftp://example.com/skill.md",

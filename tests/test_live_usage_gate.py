@@ -378,7 +378,7 @@ def test_add_refuses_to_create_a_manifest_held_record(tmp_path, capsys):
     root, _ = _registry(tmp_path, "bob/other", "level: 2★\nfrozen: true\n")
     suites = tmp_path / "registry/suites/bob"
     suites.mkdir(parents=True)
-    (suites / "other.json").write_text('{"standalones":["alice/new-skill"]}')
+    (suites / "other.json").write_text('{"id":"bob/other","standalones":["alice/new-skill"]}')
     with pytest.raises(SystemExit):
         meta_add_command(_addArgs(root, "2★"))
     assert not (tmp_path / "registry/named/alice").exists()
@@ -422,7 +422,21 @@ def _drift(repo: Path) -> dict[str, dict]:
     }
 
 
-def test_sensor_targets_3_stars_for_grade_a_without_live_usage(tmp_path, sensorGradeA):
+@pytest.fixture
+def originHeld(monkeypatch):
+    """Every record holds its bucket's Origin (#2730). sensorGradeA fakes grade A in
+    the sensor only; the real Origin predicate would score these records near 0 TM
+    and refuse 4★, which the sensor now honours. These tests are about live usage."""
+
+    import gaia_cli.origin as originModule
+    import gaia_cli.promotion as promotionModule
+
+    monkeypatch.setattr(promotionModule, "checkUniqueBranchGate",
+                        lambda *a, **kw: {"originPresent": True, "tmThresholdMet": True, "passed": True, "branch": "unique"})
+    monkeypatch.setattr(originModule, "contenderPool", lambda *a, **kw: {})
+
+
+def test_sensor_targets_3_stars_for_grade_a_without_live_usage(tmp_path, sensorGradeA, originHeld):
     gaiaRow = {"type": "github-stars-own", "source": "https://github.com/gaia-research/gaia-skill-tree", "stars": 5}
     repo = _sensorRepo(
         tmp_path,

@@ -167,7 +167,7 @@ def _iter_manifest_refs(registry_path):
             ref = fm.get("genericSkillRef")
             if ref:
                 yield ref, entry
-        except Exception:
+        except Exception:  # steward: best-effort: a malformed named-skill frontmatter (io or yaml error) skips that entry
             pass
 
 
@@ -613,7 +613,7 @@ def show_tree(tree_data, graph_data=None, registry_path=".", mode="default", can
                     if target not in unlocked_ids:
                         unlocked.append({"skillId": target})
                         unlocked_ids.add(target)
-        except Exception:
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
             pass
 
     if custom:

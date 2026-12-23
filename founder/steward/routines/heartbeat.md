@@ -63,7 +63,7 @@ Report NOTHING and stop if all of the following hold:
   - the scan reports no coverage-unknown sensors
   - the lane has nothing escalated
   - no dispatch has been in flight for more than two days
-  - the founder queue is empty
+  - the founder queue is empty and not marked incomplete
 
 That is the expected outcome. A silent heartbeat is the system working.
 
@@ -86,6 +86,10 @@ Report, briefly, if any of these hold:
 
   FOUNDER QUEUE NON-EMPTY — one or more Class C decisions are waiting. Give the
   decision id, the question, and how many debts each one unblocks. Nothing else.
+
+  FOUNDER QUEUE INCOMPLETE — the command exits 2 and lists Class C kinds that
+  have no founder rule. Name each kind and its open count. Do not turn one into
+  a question of your own.
 
 Rules:
   - Do not run `gaia steward run`, `gaia steward lane next`, or `gaia steward

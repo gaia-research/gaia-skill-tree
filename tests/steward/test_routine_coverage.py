@@ -45,7 +45,7 @@ def test_catalog_is_static_and_has_expected_routine_distribution() -> None:
     # Every routine has at least one registered detector, and a static catalog
     # never claims full coverage.
     assert result["statusCounts"] == {"absent": 0, "partially-covered": 19}
-    assert result["registeredSensorCount"] == result["accountedSensorCount"] == 33
+    assert result["registeredSensorCount"] == result["accountedSensorCount"] == 34
     assert result["unaccountedSensors"] == []
 
 

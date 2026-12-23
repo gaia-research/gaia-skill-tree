@@ -445,7 +445,9 @@ def _check_detector(
     expected_trigger = "every-scan-with-driver-input" if driver else "every-scan"
     if detector["trigger"] != expected_trigger:
         errors.append(f"{label}: trigger must be {expected_trigger!r}")
-    expected_freshness = "driver-input" if driver else "checkout-head"
+    expected_freshness = (
+        "driver-input" if driver else "publication-ref" if getattr(sensor, "publication_ref", None) else "checkout-head"
+    )
     if detector["freshness"] != expected_freshness:
         errors.append(f"{label}: freshness must be {expected_freshness!r}")
     failure = detector["failureBehavior"]

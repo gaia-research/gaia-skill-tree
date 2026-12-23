@@ -1,0 +1,238 @@
+{
+  "run": "G17 mid-month meta sweep",
+  "date": "2026-12-16",
+  "base": "origin/main f4884fbe",
+  "mode": "read-only",
+  "coverage": {
+    "namedSkills": 468,
+    "genericNodes": 318,
+    "evidenceRows": 781,
+    "frozen": 28,
+    "dimensions": 13,
+    "jevLiveCalls": 0,
+    "blobLinksChecked": 364,
+    "blobLinksLive": 362
+  },
+  "deterministicDimensionCounts": {
+    "star-bar": 6,
+    "unbacked-star": 1,
+    "brand-coupled": 4,
+    "placeholder-bodies": 180,
+    "testuser-timelines": 1,
+    "product-attribution": 10
+  },
+  "rankDeltasNonFrozen": [
+    {
+      "id": "emilkowalski/apple-design",
+      "level": "2★",
+      "tm": 129.67,
+      "grade": "A",
+      "target": "4★",
+      "liveCapped": false,
+      "gatesUnmet": [
+        "star-gate"
+      ]
+    },
+    {
+      "id": "emilkowalski/emil-design-eng",
+      "level": "2★",
+      "tm": 129.67,
+      "grade": "A",
+      "target": "4★",
+      "liveCapped": false,
+      "gatesUnmet": [
+        "star-gate"
+      ]
+    },
+    {
+      "id": "jpoutrin/create-plugin",
+      "level": "2★",
+      "tm": 7.14,
+      "grade": "ungraded",
+      "target": "1★",
+      "liveCapped": false,
+      "gatesUnmet": []
+    },
+    {
+      "id": "pexp13/sentiment-analysis",
+      "level": "1★",
+      "tm": 126.07,
+      "grade": "A",
+      "target": "3★",
+      "liveCapped": true,
+      "gatesUnmet": [
+        "star-bar-blob-link",
+        "calibrate-status"
+      ]
+    }
+  ],
+  "frozenLockedVsEngine": [
+    {
+      "id": "garrytan/investigate",
+      "storedLevel": "3★",
+      "lockedTm": 50.0,
+      "lockedGrade": "B",
+      "engineTm": 49.9,
+      "engineGrade": "C"
+    },
+    {
+      "id": "heygen-com/embedded-captions",
+      "storedLevel": "3★",
+      "lockedTm": 50.0,
+      "lockedGrade": "B",
+      "engineTm": 49.9,
+      "engineGrade": "C"
+    },
+    {
+      "id": "heygen-com/faceless-explainer",
+      "storedLevel": "3★",
+      "lockedTm": 50.0,
+      "lockedGrade": "B",
+      "engineTm": 49.9,
+      "engineGrade": "C"
+    },
+    {
+      "id": "heygen-com/general-video",
+      "storedLevel": "2★",
+      "lockedTm": 0.0,
+      "lockedGrade": "ungraded",
+      "engineTm": 0.0,
+      "engineGrade": "ungraded"
+    },
+    {
+      "id": "heygen-com/hyperframes-animation",
+      "storedLevel": "3★",
+      "lockedTm": 50.0,
+      "lockedGrade": "B",
+      "engineTm": 49.9,
+      "engineGrade": "C"
+    },
+    {
+      "id": "heygen-com/hyperframes-audio",
+      "storedLevel": "3★",
+      "lockedTm": 50.0,
+      "lockedGrade": "B",
+      "engineTm": 49.9,
+      "engineGrade": "C"
+    },
+    {
+      "id": "heygen-com/hyperframes-core",
+      "storedLevel": "3★",
+      "lockedTm": 50.0,
+      "lockedGrade": "B",
+      "engineTm": 49.9,
+      "engineGrade": "C"
+    },
+    {
+      "id": "heygen-com/hyperframes-creative",
+      "storedLevel": "3★",
+      "lockedTm": 50.0,
+      "lockedGrade": "B",
+      "engineTm": 49.9,
+      "engineGrade": "C"
+    },
+    {
+      "id": "heygen-com/hyperframes-keyframes",
+      "storedLevel": "3★",
+      "lockedTm": 50.0,
+      "lockedGrade": "B",
+      "engineTm": 49.9,
+      "engineGrade": "C"
+    },
+    {
+      "id": "heygen-com/motion-graphics",
+      "storedLevel": "3★",
+      "lockedTm": 50.0,
+      "lockedGrade": "B",
+      "engineTm": 49.9,
+      "engineGrade": "C"
+    },
+    {
+      "id": "heygen-com/music-to-video",
+      "storedLevel": "3★",
+      "lockedTm": 50.0,
+      "lockedGrade": "B",
+      "engineTm": 49.9,
+      "engineGrade": "C"
+    },
+    {
+      "id": "heygen-com/pr-to-video",
+      "storedLevel": "3★",
+      "lockedTm": 50.0,
+      "lockedGrade": "B",
+      "engineTm": 49.9,
+      "engineGrade": "C"
+    },
+    {
+      "id": "heygen-com/product-launch-video",
+      "storedLevel": "3★",
+      "lockedTm": 50.0,
+      "lockedGrade": "B",
+      "engineTm": 49.9,
+      "engineGrade": "C"
+    },
+    {
+      "id": "heygen-com/talking-head-recut",
+      "storedLevel": "3★",
+      "lockedTm": 50.0,
+      "lockedGrade": "B",
+      "engineTm": 49.9,
+      "engineGrade": "C"
+    },
+    {
+      "id": "leonxlnx/output-skill",
+      "storedLevel": "3★",
+      "lockedTm": 50.0,
+      "lockedGrade": "B",
+      "engineTm": 49.9,
+      "engineGrade": "C"
+    },
+    {
+      "id": "mattpocock/personal",
+      "storedLevel": "3★",
+      "lockedTm": 0.0,
+      "lockedGrade": "ungraded",
+      "engineTm": 0.0,
+      "engineGrade": "ungraded"
+    }
+  ],
+  "deadInstallLinks": [
+    {
+      "id": "mattpocock/setup-pre-commit",
+      "url": "https://github.com/mattpocock/skills/blob/main/skills/misc/setup-pre-commit/SKILL.md",
+      "http": 404
+    },
+    {
+      "id": "yonatangross/rag-retrieval",
+      "url": "https://github.com/yonatangross/orchestkit/blob/main/plugins/ork-extras/skills/rag-retrieval/SKILL.md",
+      "http": 404
+    }
+  ],
+  "gradeAffectingEvidenceRows": [
+    {
+      "id": "firecrawl/firecrawl-build-scrape",
+      "row": "repo-own https://github.com/firecrawl/firecrawl",
+      "tm": "109.92 A",
+      "withoutRow": "96.87 B"
+    },
+    {
+      "id": "safishamsi/graphify",
+      "row": "arxiv https://arxiv.org/abs/2607.15516 (citations 500)",
+      "tm": "318.14 S",
+      "withoutRow": "218.14 A"
+    },
+    {
+      "id": "mattpocock/tdd",
+      "row": "self-attestation https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd",
+      "tm": "50.00 B",
+      "withoutRow": "45.00 C"
+    }
+  ],
+  "timelineSupersessionCandidates": [
+    "ruvnet/dual-mode (3 placeholders, HOLD-084)"
+  ],
+  "issuesFiled": [
+    2700,
+    2701
+  ]
+}

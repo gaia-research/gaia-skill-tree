@@ -15,8 +15,6 @@
   <script src="../js/atlas-helpers.js"></script>
   <script src="../js/skill-semantics.js"></script>
   <script src="../js/plaque.js"></script>
-  <script src="../js/profile-filter.js" defer></script>
-  <script src="../js/profile-share.js" defer></script>
   <style>
     /* ── Sampler page chrome only — component CSS lives in plaque.css ── */
     body {
@@ -478,7 +476,7 @@
       if (wraps[0]) {
         var settled1 = wraps[0].querySelector('.plaque--settled') || wraps[0];
         settled1.style.position = 'relative';
-        settled1.insertAdjacentHTML('beforeend', actions1);
+        settled1.append(actions1);
       }
 
       // Second card: claimed
@@ -486,27 +484,39 @@
       if (wraps[1]) {
         var settled2 = wraps[1].querySelector('.plaque--settled') || wraps[1];
         settled2.style.position = 'relative';
-        settled2.insertAdjacentHTML('beforeend', actions2);
+        settled2.append(actions2);
       }
     }
 
+    function makeElement(tag, attrs, text) {
+      var node = document.createElement(tag);
+      Object.keys(attrs).forEach(function (name) { node.setAttribute(name, attrs[name]); });
+      if (text) node.textContent = text;
+      return node;
+    }
+
     function _buildActions(skillId, skillName, handle, ogPath, claimState) {
-      return '<div class="plaque__actions">' +
-        '<button class="plaque__share-btn" type="button"' +
-        ' data-skill-id="' + skillId + '"' +
-        ' data-skill-name="' + skillName + '"' +
-        ' data-handle="' + handle + '"' +
-        ' data-og="' + ogPath + '"' +
-        ' aria-label="Share">' +
-        '<svg class="ico" width="14" height="14"><use href="../assets/icons.svg#share"></use></svg>' +
-        '</button>' +
-        '<button class="plaque__claim-btn" type="button"' +
-        ' data-claim="' + claimState + '"' +
-        ' aria-disabled="true"' +
-        ' title="Badge claim coming soon">' +
-        (claimState === 'claimed' ? 'Claimed' : 'Claim') +
-        '</button>' +
-        '</div>';
+      var svgNs = 'http://www.w3.org/2000/svg';
+      var actions = makeElement('div', { 'class': 'plaque__actions' });
+      var share = makeElement('button', {
+        'class': 'plaque__share-btn', type: 'button',
+        'data-skill-id': skillId, 'data-skill-name': skillName,
+        'data-handle': handle, 'data-og': ogPath, 'aria-label': 'Share'
+      });
+      var icon = document.createElementNS(svgNs, 'svg');
+      icon.setAttribute('class', 'ico');
+      icon.setAttribute('width', '14');
+      icon.setAttribute('height', '14');
+      var use = document.createElementNS(svgNs, 'use');
+      use.setAttribute('href', '../assets/icons.svg#share');
+      icon.appendChild(use);
+      share.appendChild(icon);
+      var claim = makeElement('button', {
+        'class': 'plaque__claim-btn', type: 'button', 'data-claim': claimState,
+        'aria-disabled': 'true', title: 'Badge claim coming soon'
+      }, claimState === 'claimed' ? 'Claimed' : 'Claim');
+      actions.append(share, claim);
+      return actions;
     }
 
     /* ── 4. Share modal — "Open modal" button ── */
@@ -566,22 +576,23 @@
     var events = (window.PROFILE_TIMELINE && window.PROFILE_TIMELINE.events) || [];
     var sorted = events.slice().sort(function (a, b) { return b.timestamp.localeCompare(a.timestamp); });
     var MONTH_NAMES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    var activityHtml = '';
-    sorted.forEach(function (ev) {
+    var items = sorted.map(function (ev) {
       var d = new Date(ev.timestamp);
       var label = MONTH_NAMES[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
       var change = '';
       if (ev.previousValue && ev.newValue) change = ev.previousValue + ' → ' + ev.newValue;
       else if (ev.newValue)              change = '→ ' + ev.newValue;
-      activityHtml +=
-        '<li class="profile-activity-item">' +
-        '<time class="profile-activity-time" datetime="' + ev.timestamp + '">' + label + '</time>' +
-        '<span class="profile-activity-action" data-action="' + ev.action + '">' + ev.action.toUpperCase().replace('_', ' ') + '</span>' +
-        '<span class="profile-activity-skill">/' + ev.skillId + '</span>' +
-        (change ? '<span class="profile-activity-change">' + change + '</span>' : '<span class="profile-activity-change"></span>') +
-        '</li>';
+      var item = makeElement('li', { 'class': 'profile-activity-item' });
+      item.append(
+        makeElement('time', { 'class': 'profile-activity-time', datetime: ev.timestamp }, label),
+        makeElement('span', { 'class': 'profile-activity-action', 'data-action': ev.action }, ev.action.toUpperCase().replace('_', ' ')),
+        makeElement('span', { 'class': 'profile-activity-skill' }, '/' + ev.skillId),
+        makeElement('span', { 'class': 'profile-activity-change' }, change)
+      );
+      return item;
     });
-    if (activityList) activityList.innerHTML = activityHtml || '<li style="color:var(--muted)">No events.</li>';
+    if (!items.length) items = [makeElement('li', { style: 'color:var(--muted)' }, 'No events.')];
+    if (activityList) activityList.replaceChildren.apply(activityList, items);
 
   })();
   </script>

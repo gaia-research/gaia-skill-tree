@@ -296,6 +296,33 @@
       }
     }
 
+    // ── DOM building ──
+    // The calculator is built as nodes: a string child is a text node, and a
+    // null attribute or an empty or null child is left out.
+    var SVG_NS = 'http://www.w3.org/2000/svg';
+
+    function build(node, attrs, children) {
+      Object.keys(attrs).forEach(function (name) {
+        if (attrs[name] !== null) node.setAttribute(name, attrs[name]);
+      });
+      children.forEach(function (child) {
+        if (Array.isArray(child)) {
+          child.forEach(function (c) { node.appendChild(c); });
+        } else if (child !== null && child !== '') {
+          node.append(child);
+        }
+      });
+      return node;
+    }
+
+    function el(tag, attrs) {
+      return build(document.createElement(tag), attrs || {}, Array.prototype.slice.call(arguments, 2));
+    }
+
+    function svgEl(tag, attrs) {
+      return build(document.createElementNS(SVG_NS, tag), attrs, Array.prototype.slice.call(arguments, 2));
+    }
+
     function renderCurveSvg(currentStars) {
       var w = 500;
       var h = 170;
@@ -344,287 +371,245 @@
         { stars: 250000, label: '250k: 154' }
       ];
 
-      var landmarkElements = landmarks.map(function (lm) {
+      var landmarkElements = [];
+      landmarks.forEach(function (lm) {
         var x = mapX(lm.stars);
         var y = mapY(calculateStarTm(lm.stars));
-        return '<line x1="' + x + '" y1="' + (padTop + plotH) + '" x2="' + x + '" y2="' + y + '" stroke="var(--border)" stroke-dasharray="2,2" />' +
-               '<circle cx="' + x + '" cy="' + y + '" r="3" fill="var(--muted)" />' +
-               '<text x="' + x + '" y="' + (padTop + plotH + 14) + '" font-size="9" fill="var(--muted)" text-anchor="middle" font-family="var(--font-mono)">' + (lm.stars >= 1000 ? (lm.stars / 1000) + 'k' : lm.stars) + '</text>';
-      }).join('');
+        landmarkElements.push(
+          svgEl('line', { x1: x, y1: padTop + plotH, x2: x, y2: y, stroke: 'var(--border)', 'stroke-dasharray': '2,2' }),
+          svgEl('circle', { cx: x, cy: y, r: '3', fill: 'var(--muted)' }),
+          svgEl('text', { x: x, y: padTop + plotH + 14, 'font-size': '9', fill: 'var(--muted)', 'text-anchor': 'middle', 'font-family': 'var(--font-mono)' },
+            String(lm.stars >= 1000 ? (lm.stars / 1000) + 'k' : lm.stars)));
+      });
 
       // Current marker
       var curX = mapX(currentStars);
       var curTm = calculateStarTm(currentStars);
       var curY = mapY(curTm);
 
-      var curMarker =
-        '<line x1="' + curX + '" y1="' + (padTop + plotH) + '" x2="' + curX + '" y2="' + curY + '" stroke="var(--tier-basic)" stroke-width="1.5" />' +
-        '<circle cx="' + curX + '" cy="' + curY + '" r="5" fill="var(--tier-basic)" stroke="var(--surface)" stroke-width="2" />' +
-        '<rect x="' + Math.max(padLeft, Math.min(w - 110, curX - 45)) + '" y="' + Math.max(padTop, curY - 24) + '" width="90" height="18" rx="4" fill="var(--surface)" stroke="var(--border)" />' +
-        '<text x="' + (Math.max(padLeft, Math.min(w - 110, curX - 45)) + 45) + '" y="' + (Math.max(padTop, curY - 24) + 12) + '" font-size="10" font-weight="bold" fill="var(--tier-basic)" text-anchor="middle" font-family="var(--font-mono)">' + curTm.toFixed(1) + ' TM</text>';
+      var curMarker = [
+        svgEl('line', { x1: curX, y1: padTop + plotH, x2: curX, y2: curY, stroke: 'var(--tier-basic)', 'stroke-width': '1.5' }),
+        svgEl('circle', { cx: curX, cy: curY, r: '5', fill: 'var(--tier-basic)', stroke: 'var(--surface)', 'stroke-width': '2' }),
+        svgEl('rect', { x: Math.max(padLeft, Math.min(w - 110, curX - 45)), y: Math.max(padTop, curY - 24), width: '90', height: '18', rx: '4', fill: 'var(--surface)', stroke: 'var(--border)' }),
+        svgEl('text', { x: Math.max(padLeft, Math.min(w - 110, curX - 45)) + 45, y: Math.max(padTop, curY - 24) + 12, 'font-size': '10', 'font-weight': 'bold', fill: 'var(--tier-basic)', 'text-anchor': 'middle', 'font-family': 'var(--font-mono)' },
+          curTm.toFixed(1) + ' TM')
+      ];
 
-      return '<svg viewBox="0 0 ' + w + ' ' + h + '" class="tm-calc-svg" style="width:100%; height:auto; display:block;">' +
-             '<rect width="' + w + '" height="' + h + '" fill="var(--surface)" rx="8" />' +
-             // Y grid lines
-             '<line x1="' + padLeft + '" y1="' + mapY(0) + '" x2="' + (w - padRight) + '" y2="' + mapY(0) + '" stroke="var(--border)" stroke-width="1" />' +
-             '<text x="' + (padLeft - 8) + '" y="' + (mapY(0) + 3) + '" font-size="9" fill="var(--muted)" text-anchor="end" font-family="var(--font-mono)">0</text>' +
-             '<line x1="' + padLeft + '" y1="' + mapY(70) + '" x2="' + (w - padRight) + '" y2="' + mapY(70) + '" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="2,2" />' +
-             '<text x="' + (padLeft - 8) + '" y="' + (mapY(70) + 3) + '" font-size="9" fill="var(--muted)" text-anchor="end" font-family="var(--font-mono)">70</text>' +
-             '<line x1="' + padLeft + '" y1="' + mapY(105) + '" x2="' + (w - padRight) + '" y2="' + mapY(105) + '" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="2,2" />' +
-             '<text x="' + (padLeft - 8) + '" y="' + (mapY(105) + 3) + '" font-size="9" fill="var(--muted)" text-anchor="end" font-family="var(--font-mono)">105</text>' +
-             '<line x1="' + padLeft + '" y1="' + mapY(140) + '" x2="' + (w - padRight) + '" y2="' + mapY(140) + '" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="2,2" />' +
-             '<text x="' + (padLeft - 8) + '" y="' + (mapY(140) + 3) + '" font-size="9" fill="var(--muted)" text-anchor="end" font-family="var(--font-mono)">140</text>' +
-             '<line x1="' + padLeft + '" y1="' + mapY(175) + '" x2="' + (w - padRight) + '" y2="' + mapY(175) + '" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="4,2" />' +
-             '<text x="' + (padLeft - 8) + '" y="' + (mapY(175) + 3) + '" font-size="9" fill="var(--tier-fusion)" text-anchor="end" font-family="var(--font-mono)">175 Cap</text>' +
-             // Landmarks
-             landmarkElements +
-             // The Curve
-             '<path d="' + pathD + '" fill="none" stroke="var(--tier-basic)" stroke-width="2.5" stroke-linecap="round" />' +
-             // Current Marker
-             curMarker +
-             '</svg>';
+      function gridLine(tm, extra) {
+        return svgEl('line', Object.assign({ x1: padLeft, y1: mapY(tm), x2: w - padRight, y2: mapY(tm), stroke: 'var(--border)' }, extra));
+      }
+
+      function gridLabel(tm, text, fill) {
+        return svgEl('text', { x: padLeft - 8, y: mapY(tm) + 3, 'font-size': '9', fill: fill || 'var(--muted)', 'text-anchor': 'end', 'font-family': 'var(--font-mono)' }, text);
+      }
+
+      var minor = { 'stroke-width': '0.5', 'stroke-dasharray': '2,2' };
+
+      return svgEl('svg', { viewBox: '0 0 ' + w + ' ' + h, 'class': 'tm-calc-svg', style: 'width:100%; height:auto; display:block;' },
+        svgEl('rect', { width: w, height: h, fill: 'var(--surface)', rx: '8' }),
+        // Y grid lines
+        gridLine(0, { 'stroke-width': '1' }),
+        gridLabel(0, '0'),
+        gridLine(70, minor),
+        gridLabel(70, '70'),
+        gridLine(105, minor),
+        gridLabel(105, '105'),
+        gridLine(140, minor),
+        gridLabel(140, '140'),
+        gridLine(175, { 'stroke-width': '0.5', 'stroke-dasharray': '4,2' }),
+        gridLabel(175, '175 Cap', 'var(--tier-fusion)'),
+        // Landmarks
+        landmarkElements,
+        // The Curve
+        svgEl('path', { d: pathD, fill: 'none', stroke: 'var(--tier-basic)', 'stroke-width': '2.5', 'stroke-linecap': 'round' }),
+        // Current Marker
+        curMarker);
     }
 
     function render() {
       var calc = computeStateScores();
       var bInfo = getGradeBadgeInfo(calc.grade);
 
-      var html = '';
+      var cardStyle = 'background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem;';
+      var cardTitleStyle = 'margin: 0 0 0.5rem 0; font-size: 0.95rem; font-weight: 600; color: var(--text);';
+      var cardNoteStyle = 'margin: 0 0 1rem 0; font-size: 0.76rem; color: var(--muted); line-height: 1.4;';
+      var codeStyle = 'font-family: var(--font-mono); font-size: 0.74rem;';
+      var channelStyle = 'padding: 0.6rem; border: 1px solid var(--border); border-radius: 6px; background: rgba(0,0,0,0.02);';
+      var channelHeadStyle = 'display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;';
+      var channelLabelStyle = 'display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; font-weight: 600; color: var(--text); cursor: pointer;';
+      var channelTmStyle = 'font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted);';
+      var channelBodyStyle = 'display: flex; gap: 0.75rem; align-items: center; font-size: 0.76rem;';
+      var basicTagStyle = 'font-size: 0.68rem; padding: 0.1rem 0.4rem; border-radius: 4px; background: var(--tier-basic-bg); color: var(--tier-basic); font-weight: 600;';
+      var smallLabelStyle = 'display: flex; align-items: center; gap: 0.4rem; cursor: pointer; padding: 0.35rem 0.5rem; border: 1px solid var(--border); border-radius: 4px;';
+
+      function checkbox(id, enabled) {
+        return el('input', { type: 'checkbox', id: id, checked: enabled ? '' : null });
+      }
+
+      function channel(id, settings, name, tagStyle, tag, tm, body) {
+        return el('div', { style: channelStyle },
+          el('div', { style: channelHeadStyle },
+            el('label', { style: channelLabelStyle },
+              checkbox(id, settings.enabled), ' ' + name,
+              el('span', { style: tagStyle }, tag)),
+            el('span', { style: channelTmStyle }, settings.enabled ? tm().toFixed(1) + ' TM' : 'off')),
+          settings.enabled ? body() : null);
+      }
+
+      function smallChannel(id, settings, text, extraStyle) {
+        return el('label', { style: smallLabelStyle + (extraStyle || '') }, checkbox(id, settings.enabled), ' ' + text);
+      }
 
       // Presets Bar
-      html += '<div class="tm-calc-presets" style="margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">';
-      html += '<span style="font-size: 0.8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-right: 0.25rem;">Preset Scenarios:</span>';
-      Object.keys(PRESETS).forEach(function (key) {
-        var p = PRESETS[key];
-        html += '<button type="button" class="tm-calc-preset-btn" data-preset="' + key + '" style="background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.4rem 0.75rem; font-size: 0.78rem; font-weight: 500; color: var(--text); cursor: pointer; transition: all 0.15s ease;" title="' + p.desc + '">' + p.label + '</button>';
-      });
-      html += '</div>';
-
-      // Layout Grid (2 Columns on Desktop)
-      html += '<div class="tm-calc-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">';
-
-      // ── Left Column: Controls & Visualizer ──
-      html += '<div class="tm-calc-left" style="display: flex; flex-direction: column; gap: 1.25rem;">';
+      var presets = el('div', { 'class': 'tm-calc-presets', style: 'margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;' },
+        el('span', { style: 'font-size: 0.8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-right: 0.25rem;' }, 'Preset Scenarios:'),
+        Object.keys(PRESETS).map(function (key) {
+          var p = PRESETS[key];
+          return el('button', { type: 'button', 'class': 'tm-calc-preset-btn', 'data-preset': key, style: 'background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.4rem 0.75rem; font-size: 0.78rem; font-weight: 500; color: var(--text); cursor: pointer; transition: all 0.15s ease;', title: p.desc }, p.label);
+        }));
 
       // Card 1: GitHub Stars Adoption Curve
-      html += '<div style="background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem;">';
-      html += '<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem;">';
-      html += '<h3 style="margin: 0; font-size: 0.95rem; font-weight: 600; color: var(--text);">GitHub Stars (Adoption Signal)</h3>';
-      html += '<span style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--tier-basic); font-weight: 600;">' + calculateStarTm(state.stars).toFixed(1) + ' TM</span>';
-      html += '</div>';
-      html += '<p style="margin: 0 0 1rem 0; font-size: 0.76rem; color: var(--muted); line-height: 1.4;">Logarithmic diminishing returns: <code style="font-family: var(--font-mono); font-size: 0.74rem;">min(175, 35 × log₁₀(stars / 10))</code>. Capped at 175 TM (below the 250 Grade S floor).</p>';
-
-      // SVG Curve
-      html += renderCurveSvg(state.stars);
-
-      // Slider & Number Input
-      html += '<div style="display: flex; align-items: center; gap: 1rem; margin-top: 1rem;">';
-      html += '<input type="range" id="tm-input-stars" min="0" max="300000" step="250" value="' + state.stars + '" style="flex: 1; accent-color: var(--tier-basic); cursor: pointer;" />';
-      html += '<input type="number" id="tm-input-stars-num" min="0" max="1000000" step="100" value="' + state.stars + '" style="width: 100px; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 0.35rem 0.5rem; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text); text-align: right;" />';
-      html += '</div>';
-      html += '</div>';
+      var starsCard = el('div', { style: cardStyle },
+        el('div', { style: 'display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem;' },
+          el('h3', { style: 'margin: 0; font-size: 0.95rem; font-weight: 600; color: var(--text);' }, 'GitHub Stars (Adoption Signal)'),
+          el('span', { style: 'font-family: var(--font-mono); font-size: 0.85rem; color: var(--tier-basic); font-weight: 600;' }, calculateStarTm(state.stars).toFixed(1) + ' TM')),
+        el('p', { style: cardNoteStyle }, 'Logarithmic diminishing returns: ',
+          el('code', { style: codeStyle }, 'min(175, 35 × log₁₀(stars / 10))'),
+          '. Capped at 175 TM (below the 250 Grade S floor).'),
+        // SVG Curve
+        renderCurveSvg(state.stars),
+        // Slider & Number Input
+        el('div', { style: 'display: flex; align-items: center; gap: 1rem; margin-top: 1rem;' },
+          el('input', { type: 'range', id: 'tm-input-stars', min: '0', max: '300000', step: '250', value: state.stars, style: 'flex: 1; accent-color: var(--tier-basic); cursor: pointer;' }),
+          el('input', { type: 'number', id: 'tm-input-stars-num', min: '0', max: '1000000', step: '100', value: state.stars, style: 'width: 100px; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 0.35rem 0.5rem; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text); text-align: right;' })));
 
       // Card 2: Independent Corroboration & Non-Star Evidence
-      html += '<div style="background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem;">';
-      html += '<h3 style="margin: 0 0 0.5rem 0; font-size: 0.95rem; font-weight: 600; color: var(--text);">Independent Corroboration & Evidence</h3>';
-      html += '<p style="margin: 0 0 1rem 0; font-size: 0.76rem; color: var(--muted); line-height: 1.4;">Configure additional evidence channels to test multi-channel diversity and Grade S witness eligibility.</p>';
-
-      html += '<div style="display: flex; flex-direction: column; gap: 0.9rem;">';
-
-      // Benchmark Result
-      html += '<div style="padding: 0.6rem; border: 1px solid var(--border); border-radius: 6px; background: rgba(0,0,0,0.02);">';
-      html += '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">';
-      html += '<label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; font-weight: 600; color: var(--text); cursor: pointer;">';
-      html += '<input type="checkbox" id="tm-check-benchmark" ' + (state.benchmark.enabled ? 'checked' : '') + ' /> Benchmark Result';
-      html += '<span style="font-size: 0.68rem; padding: 0.1rem 0.4rem; border-radius: 4px; background: var(--tier-basic-bg); color: var(--tier-basic); font-weight: 600;">S Witness</span>';
-      html += '</label>';
-      html += '<span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted);">' + (state.benchmark.enabled ? (Math.min(100, state.benchmark.score * (state.benchmark.lane === 'verified' ? 2 : 1)) * 1.4).toFixed(1) + ' TM' : 'off') + '</span>';
-      html += '</div>';
-      if (state.benchmark.enabled) {
-        html += '<div style="display: flex; gap: 0.75rem; align-items: center; font-size: 0.76rem;">';
-        html += '<span>Score/Percentile: <strong>' + state.benchmark.score + '</strong></span>';
-        html += '<input type="range" id="tm-input-bm-score" min="1" max="100" value="' + state.benchmark.score + '" style="flex: 1; accent-color: var(--tier-basic);" />';
-        html += '<select id="tm-select-bm-lane" style="background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 0.2rem 0.4rem; font-size: 0.75rem; color: var(--text);">';
-        html += '<option value="verified" ' + (state.benchmark.lane === 'verified' ? 'selected' : '') + '>Verified (2× lane)</option>';
-        html += '<option value="reported" ' + (state.benchmark.lane === 'reported' ? 'selected' : '') + '>Reported (1× lane)</option>';
-        html += '</select>';
-        html += '</div>';
-      }
-      html += '</div>';
-
-      // Verifier Attestation
-      html += '<div style="padding: 0.6rem; border: 1px solid var(--border); border-radius: 6px; background: rgba(0,0,0,0.02);">';
-      html += '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">';
-      html += '<label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; font-weight: 600; color: var(--text); cursor: pointer;">';
-      html += '<input type="checkbox" id="tm-check-verifier" ' + (state.verifier.enabled ? 'checked' : '') + ' /> Verifier Attestation';
-      html += '<span style="font-size: 0.68rem; padding: 0.1rem 0.4rem; border-radius: 4px; background: var(--tier-basic-bg); color: var(--tier-basic); font-weight: 600;">S Witness</span>';
-      html += '</label>';
-      html += '<span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted);">' + (state.verifier.enabled ? (30 * state.verifier.count * 1.5).toFixed(1) + ' TM' : 'off') + '</span>';
-      html += '</div>';
-      if (state.verifier.enabled) {
-        html += '<div style="display: flex; gap: 0.75rem; align-items: center; font-size: 0.76rem;">';
-        html += '<span>4★+ Verifiers: <strong>' + state.verifier.count + '</strong> (30 base × 1.5 weight = 45 TM each)</span>';
-        html += '<input type="range" id="tm-input-verifier" min="1" max="5" value="' + state.verifier.count + '" style="flex: 1; accent-color: var(--tier-basic);" />';
-        html += '</div>';
-      }
-      html += '</div>';
-
-      // Peer Review
-      html += '<div style="padding: 0.6rem; border: 1px solid var(--border); border-radius: 6px; background: rgba(0,0,0,0.02);">';
-      html += '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">';
-      html += '<label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; font-weight: 600; color: var(--text); cursor: pointer;">';
-      html += '<input type="checkbox" id="tm-check-peer" ' + (state.peerReview.enabled ? 'checked' : '') + ' /> Peer Review';
-      html += '<span style="font-size: 0.68rem; padding: 0.1rem 0.4rem; border-radius: 4px; background: rgba(167,139,250,0.15); color: var(--rank-3); font-weight: 600;">S Witness (Grade A)</span>';
-      html += '</label>';
-      html += '<span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted);">' + (state.peerReview.enabled ? (25 * state.peerReview.count * 1.2).toFixed(1) + ' TM' : 'off') + '</span>';
-      html += '</div>';
-      if (state.peerReview.enabled) {
-        html += '<div style="display: flex; gap: 0.75rem; align-items: center; font-size: 0.76rem;">';
-        html += '<span>4★+ Reviewers: <strong>' + state.peerReview.count + '</strong> (25 base × 1.2 = 30 TM each)</span>';
-        html += '<input type="range" id="tm-input-peer" min="1" max="3" value="' + state.peerReview.count + '" style="flex: 1; accent-color: var(--rank-3);" />';
-        html += '</div>';
-      }
-      html += '</div>';
-
-      // Secondary Channels Row
-      html += '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; font-size: 0.78rem;">';
-
-      // arXiv
-      html += '<label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer; padding: 0.35rem 0.5rem; border: 1px solid var(--border); border-radius: 4px;">';
-      html += '<input type="checkbox" id="tm-check-arxiv" ' + (state.arxiv.enabled ? 'checked' : '') + ' /> arXiv (250 cite)';
-      html += '</label>';
-
-      // Proxy Containment
-      html += '<label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer; padding: 0.35rem 0.5rem; border: 1px solid var(--border); border-radius: 4px;">';
-      html += '<input type="checkbox" id="tm-check-proxy" ' + (state.proxy.enabled ? 'checked' : '') + ' /> Proxy (50k ext)';
-      html += '</label>';
-
-      // Repo Maintenance
-      html += '<label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer; padding: 0.35rem 0.5rem; border: 1px solid var(--border); border-radius: 4px;">';
-      html += '<input type="checkbox" id="tm-check-repo" ' + (state.repoOwn.enabled ? 'checked' : '') + ' /> Repo (commits/contrib)';
-      html += '</label>';
-
-      // Social Signal
-      html += '<label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer; padding: 0.35rem 0.5rem; border: 1px solid var(--border); border-radius: 4px;">';
-      html += '<input type="checkbox" id="tm-check-social" ' + (state.social.enabled ? 'checked' : '') + ' /> Social (25k views)';
-      html += '</label>';
-
-      // Self-Attestation
-      html += '<label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer; padding: 0.35rem 0.5rem; border: 1px solid var(--border); border-radius: 4px; grid-column: span 2;">';
-      html += '<input type="checkbox" id="tm-check-self" ' + (state.selfAttestation.enabled ? 'checked' : '') + ' /> Self-Attestation (Flat baseline +5 TM)';
-      html += '</label>';
-
-      html += '</div>';
-
-      html += '</div>';
-      html += '</div>';
-
-      html += '</div>'; // End Left Column
+      var channelsCard = el('div', { style: cardStyle },
+        el('h3', { style: cardTitleStyle }, 'Independent Corroboration & Evidence'),
+        el('p', { style: cardNoteStyle }, 'Configure additional evidence channels to test multi-channel diversity and Grade S witness eligibility.'),
+        el('div', { style: 'display: flex; flex-direction: column; gap: 0.9rem;' },
+          // Benchmark Result
+          channel('tm-check-benchmark', state.benchmark, 'Benchmark Result', basicTagStyle, 'S Witness',
+            function () { return Math.min(100, state.benchmark.score * (state.benchmark.lane === 'verified' ? 2 : 1)) * 1.4; },
+            function () {
+              return el('div', { style: channelBodyStyle },
+                el('span', null, 'Score/Percentile: ', el('strong', null, String(state.benchmark.score))),
+                el('input', { type: 'range', id: 'tm-input-bm-score', min: '1', max: '100', value: state.benchmark.score, style: 'flex: 1; accent-color: var(--tier-basic);' }),
+                el('select', { id: 'tm-select-bm-lane', style: 'background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 0.2rem 0.4rem; font-size: 0.75rem; color: var(--text);' },
+                  el('option', { value: 'verified', selected: state.benchmark.lane === 'verified' ? '' : null }, 'Verified (2× lane)'),
+                  el('option', { value: 'reported', selected: state.benchmark.lane === 'reported' ? '' : null }, 'Reported (1× lane)')));
+            }),
+          // Verifier Attestation
+          channel('tm-check-verifier', state.verifier, 'Verifier Attestation', basicTagStyle, 'S Witness',
+            function () { return 30 * state.verifier.count * 1.5; },
+            function () {
+              return el('div', { style: channelBodyStyle },
+                el('span', null, '4★+ Verifiers: ', el('strong', null, String(state.verifier.count)), ' (30 base × 1.5 weight = 45 TM each)'),
+                el('input', { type: 'range', id: 'tm-input-verifier', min: '1', max: '5', value: state.verifier.count, style: 'flex: 1; accent-color: var(--tier-basic);' }));
+            }),
+          // Peer Review
+          channel('tm-check-peer', state.peerReview, 'Peer Review', 'font-size: 0.68rem; padding: 0.1rem 0.4rem; border-radius: 4px; background: rgba(167,139,250,0.15); color: var(--rank-3); font-weight: 600;', 'S Witness (Grade A)',
+            function () { return 25 * state.peerReview.count * 1.2; },
+            function () {
+              return el('div', { style: channelBodyStyle },
+                el('span', null, '4★+ Reviewers: ', el('strong', null, String(state.peerReview.count)), ' (25 base × 1.2 = 30 TM each)'),
+                el('input', { type: 'range', id: 'tm-input-peer', min: '1', max: '3', value: state.peerReview.count, style: 'flex: 1; accent-color: var(--rank-3);' }));
+            }),
+          // Secondary Channels Row
+          el('div', { style: 'display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; font-size: 0.78rem;' },
+            smallChannel('tm-check-arxiv', state.arxiv, 'arXiv (250 cite)'),
+            smallChannel('tm-check-proxy', state.proxy, 'Proxy (50k ext)'),
+            smallChannel('tm-check-repo', state.repoOwn, 'Repo (commits/contrib)'),
+            smallChannel('tm-check-social', state.social, 'Social (25k views)'),
+            smallChannel('tm-check-self', state.selfAttestation, 'Self-Attestation (Flat baseline +5 TM)', ' grid-column: span 2;'))));
 
       // ── Right Column: Progressive Calculation & Grade Gates ──
-      html += '<div class="tm-calc-right" style="display: flex; flex-direction: column; gap: 1.25rem;">';
 
       // Card 3: Evidence Row Breakdown (Additive Stack)
-      html += '<div style="background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem;">';
-      html += '<h3 style="margin: 0 0 0.5rem 0; font-size: 0.95rem; font-weight: 600; color: var(--text);">1. Evidence Stack (Additive Accumulation)</h3>';
-      html += '<p style="margin: 0 0 1rem 0; font-size: 0.76rem; color: var(--muted); line-height: 1.4;">Evidence rows score independently. No hidden cross-channel multiplication: <code style="font-family: var(--font-mono); font-size: 0.74rem;">TM = Σ artifact scores</code>.</p>';
+      var evidenceRows = calc.rows.length === 0
+        ? el('p', { style: 'color: var(--muted); font-size: 0.8rem; font-style: italic;' }, 'No active evidence rows. Trust Magnitude is 0.0.')
+        : el('div', { style: 'display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem;' },
+          calc.rows.map(function (r) {
+            return el('div', { style: 'display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0.6rem; border-radius: 4px; background: var(--bg); border: 1px solid var(--border); font-size: 0.78rem;' },
+              el('div', null,
+                el('div', { style: 'font-weight: 600; color: var(--text);' }, r.label + ' ',
+                  r.isWitness ? el('span', { style: 'font-size: 0.65rem; color: var(--tier-basic); font-weight: 700;' }, '[Witness]') : null),
+                el('div', { style: 'font-size: 0.7rem; color: var(--muted); font-family: var(--font-mono);' }, r.formula)),
+              el('div', { style: 'font-family: var(--font-mono); font-weight: 700; color: var(--text); font-size: 0.82rem;' }, '+' + r.score.toFixed(1)));
+          }));
 
-      if (calc.rows.length === 0) {
-        html += '<p style="color: var(--muted); font-size: 0.8rem; font-style: italic;">No active evidence rows. Trust Magnitude is 0.0.</p>';
-      } else {
-        html += '<div style="display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem;">';
-        calc.rows.forEach(function (r) {
-          html += '<div style="display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0.6rem; border-radius: 4px; background: var(--bg); border: 1px solid var(--border); font-size: 0.78rem;">';
-          html += '<div>';
-          html += '<div style="font-weight: 600; color: var(--text);">' + r.label + ' ' + (r.isWitness ? '<span style="font-size: 0.65rem; color: var(--tier-basic); font-weight: 700;">[Witness]</span>' : '') + '</div>';
-          html += '<div style="font-size: 0.7rem; color: var(--muted); font-family: var(--font-mono);">' + r.formula + '</div>';
-          html += '</div>';
-          html += '<div style="font-family: var(--font-mono); font-weight: 700; color: var(--text); font-size: 0.82rem;">+' + r.score.toFixed(1) + '</div>';
-          html += '</div>';
-        });
-        html += '</div>';
-      }
-
-      // Total TM Display
-      html += '<div style="display: flex; justify-content: space-between; align-items: center; padding-top: 0.75rem; border-top: 2px solid var(--border);">';
-      html += '<span style="font-size: 0.9rem; font-weight: 700; color: var(--text); text-transform: uppercase; letter-spacing: 0.05em;">Total Trust Magnitude:</span>';
-      html += '<span style="font-size: 1.35rem; font-weight: 800; font-family: var(--font-mono); color: ' + bInfo.color + ';">' + calc.totalTm.toFixed(2) + ' TM</span>';
-      html += '</div>';
-      html += '</div>';
+      var stackCard = el('div', { style: cardStyle },
+        el('h3', { style: cardTitleStyle }, '1. Evidence Stack (Additive Accumulation)'),
+        el('p', { style: cardNoteStyle }, 'Evidence rows score independently. No hidden cross-channel multiplication: ',
+          el('code', { style: codeStyle }, 'TM = Σ artifact scores'), '.'),
+        evidenceRows,
+        // Total TM Display
+        el('div', { style: 'display: flex; justify-content: space-between; align-items: center; padding-top: 0.75rem; border-top: 2px solid var(--border);' },
+          el('span', { style: 'font-size: 0.9rem; font-weight: 700; color: var(--text); text-transform: uppercase; letter-spacing: 0.05em;' }, 'Total Trust Magnitude:'),
+          el('span', { style: 'font-size: 1.35rem; font-weight: 800; font-family: var(--font-mono); color: ' + bInfo.color + ';' }, calc.totalTm.toFixed(2) + ' TM')));
 
       // Card 4: S-Admission Gate Checklist
-      html += '<div style="background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem;">';
-      html += '<h3 style="margin: 0 0 0.5rem 0; font-size: 0.95rem; font-weight: 600; color: var(--text);">2. Grade S Admission Gate</h3>';
-      html += '<p style="margin: 0 0 1rem 0; font-size: 0.76rem; color: var(--muted); line-height: 1.4;">Grade S (Platinum) represents proven institutional excellence. It cannot be earned through repository stars alone:</p>';
+      function gate(passed, title, detail) {
+        return el('div', { style: 'display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0.6rem; border-radius: 4px; border-left: 3px solid ' + (passed ? 'var(--tier-basic)' : 'var(--border)') + '; background: var(--bg);' },
+          el('div', null,
+            el('div', { style: 'font-weight: 600; color: var(--text);' }, title),
+            el('div', { style: 'font-size: 0.7rem; color: var(--muted);' }, detail)),
+          el('span', { style: 'font-weight: 700; font-family: var(--font-mono); color: ' + (passed ? 'var(--tier-basic)' : 'var(--muted)') + ';' }, passed ? 'PASS ✓' : 'FAIL ✗'));
+      }
 
-      html += '<div style="display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.8rem;">';
-
-      // Gate Criterion 1: TM >= 250
-      html += '<div style="display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0.6rem; border-radius: 4px; border-left: 3px solid ' + (calc.sFloorPassed ? 'var(--tier-basic)' : 'var(--border)') + '; background: var(--bg);">';
-      html += '<div>';
-      html += '<div style="font-weight: 600; color: var(--text);">Trust Magnitude Floor (≥ 250.0)</div>';
-      html += '<div style="font-size: 0.7rem; color: var(--muted);">Current score: ' + calc.totalTm.toFixed(1) + ' TM</div>';
-      html += '</div>';
-      html += '<span style="font-weight: 700; font-family: var(--font-mono); color: ' + (calc.sFloorPassed ? 'var(--tier-basic)' : 'var(--muted)') + ';">' + (calc.sFloorPassed ? 'PASS ✓' : 'FAIL ✗') + '</span>';
-      html += '</div>';
-
-      // Gate Criterion 2: Distinct Types >= 3
-      html += '<div style="display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0.6rem; border-radius: 4px; border-left: 3px solid ' + (calc.sDiversityPassed ? 'var(--tier-basic)' : 'var(--border)') + '; background: var(--bg);">';
-      html += '<div>';
-      html += '<div style="font-weight: 600; color: var(--text);">Diversity: Positive Evidence Types (≥ 3)</div>';
-      html += '<div style="font-size: 0.7rem; color: var(--muted);">Active scoring types: ' + calc.typeCount + '</div>';
-      html += '</div>';
-      html += '<span style="font-weight: 700; font-family: var(--font-mono); color: ' + (calc.sDiversityPassed ? 'var(--tier-basic)' : 'var(--muted)') + ';">' + (calc.sDiversityPassed ? 'PASS ✓' : 'FAIL ✗') + '</span>';
-      html += '</div>';
-
-      // Gate Criterion 3: Strong Independent Witness
-      html += '<div style="display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0.6rem; border-radius: 4px; border-left: 3px solid ' + (calc.sWitnessPassed ? 'var(--tier-basic)' : 'var(--border)') + '; background: var(--bg);">';
-      html += '<div>';
-      html += '<div style="font-weight: 600; color: var(--text);">Strong Independent Witness</div>';
-      html += '<div style="font-size: 0.7rem; color: var(--muted);">' + (calc.witnesses.length > 0 ? calc.witnesses.join(', ') : 'None present (requires benchmark, verifier, or Grade A peer review)') + '</div>';
-      html += '</div>';
-      html += '<span style="font-weight: 700; font-family: var(--font-mono); color: ' + (calc.sWitnessPassed ? 'var(--tier-basic)' : 'var(--muted)') + ';">' + (calc.sWitnessPassed ? 'PASS ✓' : 'FAIL ✗') + '</span>';
-      html += '</div>';
-
-      html += '</div>';
-      html += '</div>';
+      var gateCard = el('div', { style: cardStyle },
+        el('h3', { style: cardTitleStyle }, '2. Grade S Admission Gate'),
+        el('p', { style: cardNoteStyle }, 'Grade S (Platinum) represents proven institutional excellence. It cannot be earned through repository stars alone:'),
+        el('div', { style: 'display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.8rem;' },
+          // Gate Criterion 1: TM >= 250
+          gate(calc.sFloorPassed, 'Trust Magnitude Floor (≥ 250.0)', 'Current score: ' + calc.totalTm.toFixed(1) + ' TM'),
+          // Gate Criterion 2: Distinct Types >= 3
+          gate(calc.sDiversityPassed, 'Diversity: Positive Evidence Types (≥ 3)', 'Active scoring types: ' + calc.typeCount),
+          // Gate Criterion 3: Strong Independent Witness
+          gate(calc.sWitnessPassed, 'Strong Independent Witness', calc.witnesses.length > 0 ? calc.witnesses.join(', ') : 'None present (requires benchmark, verifier, or Grade A peer review)')));
 
       // Card 5: Final Overall Standing Plaque
-      html += '<div style="background: ' + bInfo.bg + '; border: 1.5px solid ' + bInfo.color + '; border-radius: 8px; padding: 1.25rem;">';
-      html += '<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.4rem;">';
-      html += '<span style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);">Overall Trust Grade</span>';
-      html += '<span style="font-size: 0.8rem; font-weight: 600; color: ' + bInfo.color + ';">' + bInfo.star + '</span>';
-      html += '</div>';
-      html += '<div style="display: flex; align-items: baseline; gap: 0.75rem; margin-bottom: 0.75rem;">';
-      html += '<span style="font-size: 2.2rem; font-weight: 800; font-family: var(--font-mono); color: ' + bInfo.color + '; line-height: 1;">Grade ' + calc.grade + '</span>';
-      html += '<span style="font-size: 1.05rem; font-weight: 600; color: var(--text);">' + bInfo.name + ' Standing</span>';
-      html += '</div>';
+      var messageStyle = 'margin: 0; font-size: 0.82rem; color: var(--text); line-height: 1.5;';
+      function message(heading, body, style) {
+        return el('p', { style: style || messageStyle }, el('strong', null, heading), ' ' + body);
+      }
 
       // Explanatory Message
+      var explanation;
       if (calc.grade === 'S') {
-        html += '<p style="margin: 0; font-size: 0.82rem; color: var(--text); line-height: 1.5;"><strong>Grade S Achieved.</strong> The skill clears the 250.0 TM threshold with high multi-channel diversity (' + calc.typeCount + ' types) and verified independent corroboration (' + calc.witnesses.join(', ') + '). Qualified for 5★ Ultimate promotion.</p>';
+        explanation = message('Grade S Achieved.', 'The skill clears the 250.0 TM threshold with high multi-channel diversity (' + calc.typeCount + ' types) and verified independent corroboration (' + calc.witnesses.join(', ') + '). Qualified for 5★ Ultimate promotion.');
       } else if (calc.totalTm >= 250.0 && !calc.sAdmitted) {
         var reasons = [];
         if (!calc.sDiversityPassed) reasons.push('requires ≥3 distinct positive scoring types (currently ' + calc.typeCount + ')');
         if (!calc.sWitnessPassed) reasons.push('requires an independent witness row (verified benchmark, verifier attestation, or Grade A peer review)');
-        html += '<p style="margin: 0; font-size: 0.82rem; color: var(--text); line-height: 1.5;"><strong>Grade S Blocked (Resolved to Grade A).</strong> Total TM (' + calc.totalTm.toFixed(1) + ') exceeds 250.0, but Grade S is held at Grade A because ' + reasons.join(' and ') + '. Public adoption alone cannot satisfy Grade S.</p>';
+        explanation = message('Grade S Blocked (Resolved to Grade A).', 'Total TM (' + calc.totalTm.toFixed(1) + ') exceeds 250.0, but Grade S is held at Grade A because ' + reasons.join(' and ') + '. Public adoption alone cannot satisfy Grade S.');
       } else if (calc.grade === 'A') {
-        html += '<p style="margin: 0; font-size: 0.82rem; color: var(--text); line-height: 1.5;"><strong>Grade A (Gold).</strong> TM exceeds the 100.0 threshold. Solid multi-source demonstration qualifying for 4★ Extra status.</p>';
+        explanation = message('Grade A (Gold).', 'TM exceeds the 100.0 threshold. Solid multi-source demonstration qualifying for 4★ Extra status.');
       } else if (calc.grade === 'B') {
-        html += '<p style="margin: 0; font-size: 0.82rem; color: var(--text); line-height: 1.5;"><strong>Grade B (Silver).</strong> TM clears the 50.0 floor. Sufficient evidence for 3★ Evolved status.</p>';
+        explanation = message('Grade B (Silver).', 'TM clears the 50.0 floor. Sufficient evidence for 3★ Evolved status.');
       } else if (calc.grade === 'C') {
-        html += '<p style="margin: 0; font-size: 0.82rem; color: var(--text); line-height: 1.5;"><strong>Grade C (Bronze).</strong> TM clears the 20.0 floor. Qualifies for 2★ Named status.</p>';
+        explanation = message('Grade C (Bronze).', 'TM clears the 20.0 floor. Qualifies for 2★ Named status.');
       } else {
-        html += '<p style="margin: 0; font-size: 0.82rem; color: var(--muted); line-height: 1.5;"><strong>Ungraded (1★ Awakened).</strong> TM is below 20.0. Needs additional documented repository or usage evidence.</p>';
+        explanation = message('Ungraded (1★ Awakened).', 'TM is below 20.0. Needs additional documented repository or usage evidence.',
+          'margin: 0; font-size: 0.82rem; color: var(--muted); line-height: 1.5;');
       }
 
-      html += '</div>';
+      var standingCard = el('div', { style: 'background: ' + bInfo.bg + '; border: 1.5px solid ' + bInfo.color + '; border-radius: 8px; padding: 1.25rem;' },
+        el('div', { style: 'display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.4rem;' },
+          el('span', { style: 'font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);' }, 'Overall Trust Grade'),
+          el('span', { style: 'font-size: 0.8rem; font-weight: 600; color: ' + bInfo.color + ';' }, bInfo.star)),
+        el('div', { style: 'display: flex; align-items: baseline; gap: 0.75rem; margin-bottom: 0.75rem;' },
+          el('span', { style: 'font-size: 2.2rem; font-weight: 800; font-family: var(--font-mono); color: ' + bInfo.color + '; line-height: 1;' }, 'Grade ' + calc.grade),
+          el('span', { style: 'font-size: 1.05rem; font-weight: 600; color: var(--text);' }, bInfo.name + ' Standing')),
+        explanation);
 
-      html += '</div>'; // End Right Column
+      // Layout Grid (2 Columns on Desktop)
+      var grid = el('div', { 'class': 'tm-calc-grid', style: 'display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;' },
+        // ── Left Column: Controls & Visualizer ──
+        el('div', { 'class': 'tm-calc-left', style: 'display: flex; flex-direction: column; gap: 1.25rem;' }, starsCard, channelsCard),
+        el('div', { 'class': 'tm-calc-right', style: 'display: flex; flex-direction: column; gap: 1.25rem;' }, stackCard, gateCard, standingCard));
 
-      html += '</div>'; // End Layout Grid
-
-      mount.innerHTML = html;
+      mount.replaceChildren(presets, grid);
       bindEvents();
     }
 

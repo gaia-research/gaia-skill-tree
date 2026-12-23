@@ -76,6 +76,10 @@ Registry development commands (requires Verifier authorization):
   gaia dev rename <old_id> <new_id> [--notes TEXT] [--keep-name] [--with-suite]
   gaia dev lineage <skill_id> --repo <owner/repo> --predecessor <owner/repo> \\
            --reachable-at YYYY-MM-DD --reachability-ref <receipt> --approval-ref <ruling>
+  gaia dev oneshot plan <sources...> [--candidates FILE] [--apply]   # issue-first run (RFC #2723)
+  gaia dev oneshot steward-plan --campaign SLUG [--issue N] [--apply]  # Steward campaign (ADR-0001)
+  gaia dev oneshot decide|forecast|grant|branch|step|trailers|review-marker|design-marker|merge-check|status ...
+  gaia dev oneshot land <PR> [--apply]                     # merge a PR the main-branch gate authorizes
   gaia dev calibrate <skill_id> <level>
   gaia dev rm <skill_id> [--with-support] [--yes]
   gaia dev link <target> <prereqs> [--reset]
@@ -140,6 +144,9 @@ class DevCommand(Command):
 
         from gaia_cli.commands.dev.lineageCmd import configureLineage
         configureLineage(dev_sub.add_parser("lineage", help="Declare or withdraw a founder-approved repository lineage (rename/successor) on a named skill or suite"))
+
+        from gaia_cli.commands.dev.oneshotCmd import configureOneshot
+        configureOneshot(dev_sub.add_parser("oneshot", help="Issue-first one-shot run: plan, steward-plan, grant, merge-check, land (RFC #2723)"))
 
         dev_list = dev_sub.add_parser(
             "list", help="List skills in the registry with filtering"
@@ -1311,6 +1318,7 @@ class DevCommand(Command):
             "provenance",
             "evidence-seed",
             "lineage",
+            "challenge",
         }
         # `embed --check` only reads the embeddings artifact and reports freshness: it
         # writes nothing, so it is never gated and takes no canonical writer lock.
@@ -1343,15 +1351,33 @@ class DevCommand(Command):
             # This command takes its own lock only on apply; dry runs must not
             # create the canonical lock state on the selected checkout.
             if dev_cmd in {"add-nested-suite-members", "remove-nested-suite-members"}:
-                return self._dispatch(args)
+                return self._guardedDispatch(args)
             from gaia_cli.canonicalTransaction import canonicalTransactionLock, TransactionError
             try:
                 with canonicalTransactionLock(args.registry):
-                    return self._dispatch(args)
+                    return self._guardedDispatch(args)
             except TransactionError as exc:
                 print(f"Canonical writer refused: {exc}", file=__import__("sys").stderr)
                 return 1
-        return self._dispatch(args)
+        return self._guardedDispatch(args)
+
+    def _guardedDispatch(self, args):
+        """Report a pre-flight refusal raised outside ``_run_dev_preflights`` cleanly.
+
+        Most verbs run their checks through ``_run_dev_preflights``; a check
+        reached directly (for example frozen custody, #2608) would otherwise
+        surface as a traceback instead of the standard Error/Fix refusal.
+        """
+        from gaia_cli.commands.dev.helpers import DevPreflightError, _format_dev_preflight_error
+        from gaia_cli.frozen import FrozenCustodyError
+
+        try:
+            return self._dispatch(args)
+        except (DevPreflightError, FrozenCustodyError) as error:
+            if isinstance(error, FrozenCustodyError):
+                error = DevPreflightError(str(error), error.fix)
+            print(_format_dev_preflight_error(error), file=__import__("sys").stderr)
+            return 1
 
     def _dispatch(self, args):
         dev_cmd = getattr(args, "dev_command", None)
@@ -1367,6 +1393,9 @@ class DevCommand(Command):
         if dev_cmd == "lineage":
             from gaia_cli.commands.dev.lineageCmd import lineageCommand
             return lineageCommand(args)
+        if dev_cmd == "oneshot":
+            from gaia_cli.commands.dev.oneshotCmd import oneshotCommand
+            return oneshotCommand(args)
         if dev_cmd == "list":
             from gaia_cli.commands.dev.list import meta_list_command
             meta_list_command(args)

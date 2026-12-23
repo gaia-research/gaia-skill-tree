@@ -1,6 +1,23 @@
 {
   "skills": [
     {
+      "id": "mankidev/antialgorithm",
+      "name": "Antialgorithm",
+      "level": "4★",
+      "trustMagnitude": 115.68,
+      "overallTrustGrade": "A",
+      "fusionScore": 0.0,
+      "contributor": "mankidev",
+      "type": "basic",
+      "branch": "unique",
+      "rankWord": "Unique",
+      "medallion": "◉",
+      "_links": {
+        "self": "/api/v1/skills/mankidev/antialgorithm.json"
+      },
+      "genericSkillRef": "creative-divergence"
+    },
+    {
       "id": "k-dense-ai/deepchem",
       "name": "DeepChem Prompt Wrapper",
       "level": "3★",
@@ -84,6 +101,74 @@
         "self": "/api/v1/skills/firecrawl/firecrawl-build-scrape.json"
       },
       "genericSkillRef": "web-scrape"
+    },
+    {
+      "id": "fahniazz/cartoon-3d-short",
+      "name": "Cartoon 3D Short",
+      "level": "3★",
+      "trustMagnitude": 105.8,
+      "overallTrustGrade": "A",
+      "fusionScore": 160.0,
+      "contributor": "fahniazz",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/fahniazz/cartoon-3d-short.json"
+      },
+      "genericSkillRef": "video-composition"
+    },
+    {
+      "id": "fahniazz/minecraft-shorts",
+      "name": "Minecraft Shorts",
+      "level": "3★",
+      "trustMagnitude": 105.8,
+      "overallTrustGrade": "A",
+      "fusionScore": 160.0,
+      "contributor": "fahniazz",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/fahniazz/minecraft-shorts.json"
+      },
+      "genericSkillRef": "video-composition"
+    },
+    {
+      "id": "fahniazz/minecraft-story",
+      "name": "Minecraft Story",
+      "level": "3★",
+      "trustMagnitude": 105.8,
+      "overallTrustGrade": "A",
+      "fusionScore": 160.0,
+      "contributor": "fahniazz",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/fahniazz/minecraft-story.json"
+      },
+      "genericSkillRef": "video-composition"
+    },
+    {
+      "id": "fahniazz/captions",
+      "name": "Captions",
+      "level": "4★",
+      "trustMagnitude": 104.98,
+      "overallTrustGrade": "A",
+      "fusionScore": 0.0,
+      "contributor": "fahniazz",
+      "type": "basic",
+      "branch": "unique",
+      "rankWord": "Unique",
+      "medallion": "◉",
+      "_links": {
+        "self": "/api/v1/skills/fahniazz/captions.json"
+      },
+      "genericSkillRef": "video-captions"
     },
     {
       "id": "mattpocock/engineering",
@@ -428,6 +513,40 @@
       ]
     },
     {
+      "id": "danielwh2/sprite-stacking",
+      "name": "Sprite Stacking",
+      "level": "3★",
+      "trustMagnitude": 87.45,
+      "overallTrustGrade": "B",
+      "fusionScore": 0.0,
+      "contributor": "danielwh2",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/danielwh2/sprite-stacking.json"
+      },
+      "genericSkillRef": "layered-sprite-construction"
+    },
+    {
+      "id": "aaryan1524/visualize",
+      "name": "Visualize",
+      "level": "3★",
+      "trustMagnitude": 84.85,
+      "overallTrustGrade": "B",
+      "fusionScore": 0.0,
+      "contributor": "aaryan1524",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/aaryan1524/visualize.json"
+      },
+      "genericSkillRef": "interactive-mechanism-illustration"
+    },
+    {
       "id": "t3dotgg/modernize",
       "name": "modernize",
       "level": "3★",
@@ -537,6 +656,23 @@
       "genericSkillRef": "prd-generation"
     },
     {
+      "id": "scrolltide/scrolltide-ai-studio",
+      "name": "Scrolltide AI Studio",
+      "level": "3★",
+      "trustMagnitude": 78.75,
+      "overallTrustGrade": "B",
+      "fusionScore": 0.0,
+      "contributor": "scrolltide",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/scrolltide/scrolltide-ai-studio.json"
+      },
+      "genericSkillRef": "scroll-world"
+    },
+    {
       "id": "firecrawl/firecrawl-skills",
       "name": "Firecrawl Skills",
       "level": "3★",
@@ -626,6 +762,23 @@
         "self": "/api/v1/skills/obra/systematic-debugging.json"
       },
       "genericSkillRef": "systematic-debugging"
+    },
+    {
+      "id": "mizchi/explainer",
+      "name": "Explainer",
+      "level": "3★",
+      "trustMagnitude": 63.85,
+      "overallTrustGrade": "B",
+      "fusionScore": 40.0,
+      "contributor": "mizchi",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/mizchi/explainer.json"
+      },
+      "genericSkillRef": "verified-adaptive-explanation"
     },
     {
       "id": "mattpocock/grill-me",
@@ -745,164 +898,11 @@
         "self": "/api/v1/skills/google-deepmind/workflow-skill-creator.json"
       },
       "genericSkillRef": "skill-authoring"
-    },
-    {
-      "id": "obra/test-driven-development",
-      "name": "test-driven-development",
-      "level": "3★",
-      "trustMagnitude": 58.9,
-      "overallTrustGrade": "B",
-      "fusionScore": 0.0,
-      "contributor": "obra",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/obra/test-driven-development.json"
-      },
-      "genericSkillRef": "test-driven-development"
-    },
-    {
-      "id": "mattpocock/triage",
-      "name": "Triage",
-      "level": "3★",
-      "trustMagnitude": 56.21,
-      "overallTrustGrade": "B",
-      "fusionScore": 0.0,
-      "contributor": "mattpocock",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/mattpocock/triage.json"
-      },
-      "genericSkillRef": "issue-triage"
-    },
-    {
-      "id": "garrytan/db-repair",
-      "name": "db-repair",
-      "level": "3★",
-      "trustMagnitude": 54.9,
-      "overallTrustGrade": "B",
-      "fusionScore": 0.0,
-      "contributor": "garrytan",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/garrytan/db-repair.json"
-      },
-      "genericSkillRef": "postgres-best-practices"
-    },
-    {
-      "id": "garrytan/postgres-adopt",
-      "name": "postgres-adopt",
-      "level": "3★",
-      "trustMagnitude": 54.9,
-      "overallTrustGrade": "B",
-      "fusionScore": 0.0,
-      "contributor": "garrytan",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/garrytan/postgres-adopt.json"
-      },
-      "genericSkillRef": "postgres-best-practices"
-    },
-    {
-      "id": "open-gsd/gsd-verify-work",
-      "name": "GSD Verify Work",
-      "level": "3★",
-      "trustMagnitude": 52.56,
-      "overallTrustGrade": "B",
-      "fusionScore": 40.0,
-      "contributor": "open-gsd",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/open-gsd/gsd-verify-work.json"
-      },
-      "genericSkillRef": "verification-before-completion"
-    },
-    {
-      "id": "garrytan/investigate",
-      "name": "Investigate",
-      "level": "3★",
-      "trustMagnitude": 50.0,
-      "overallTrustGrade": "B",
-      "fusionScore": 40.0,
-      "contributor": "garrytan",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/garrytan/investigate.json"
-      },
-      "genericSkillRef": "systematic-debugging"
-    },
-    {
-      "id": "heygen-com/embedded-captions",
-      "name": "Embedded Captions",
-      "level": "3★",
-      "trustMagnitude": 50.0,
-      "overallTrustGrade": "B",
-      "fusionScore": 0.0,
-      "contributor": "heygen-com",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/heygen-com/embedded-captions.json"
-      },
-      "genericSkillRef": "video-captions"
-    },
-    {
-      "id": "heygen-com/faceless-explainer",
-      "name": "Faceless Explainer",
-      "level": "3★",
-      "trustMagnitude": 50.0,
-      "overallTrustGrade": "B",
-      "fusionScore": 160.0,
-      "contributor": "heygen-com",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/heygen-com/faceless-explainer.json"
-      },
-      "genericSkillRef": "video-composition"
-    },
-    {
-      "id": "heygen-com/hyperframes-animation",
-      "name": "HyperFrames Animation",
-      "level": "3★",
-      "trustMagnitude": 50.0,
-      "overallTrustGrade": "B",
-      "fusionScore": 0.0,
-      "contributor": "heygen-com",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/heygen-com/hyperframes-animation.json"
-      },
-      "genericSkillRef": "timeline-animation"
     }
   ],
   "page": 2,
   "totalPages": 8,
-  "totalSkills": 351,
+  "totalSkills": 360,
   "_links": {
     "self": "/api/v1/skills/page-2.json",
     "prev": "/api/v1/skills/index.json",

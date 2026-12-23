@@ -69,7 +69,7 @@
 <script>
 (function(){
 var D=JSON.parse(document.getElementById('ygg-data').textContent);
-function $(t,a){var e=document.createElement(t);a=a||{};for(var k in a){if(k==='class')e.className=a[k];else if(k==='html')e.innerHTML=a[k];else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),a[k]);else e.setAttribute(k,a[k]);}
+function $(t,a){var e=document.createElement(t);a=a||{};for(var k in a){if(k==='class')e.className=a[k];else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),a[k]);else e.setAttribute(k,a[k]);}
  for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c==null)continue;if(Array.isArray(c))c.forEach(function(x){e.append(x)});else e.append(c.nodeType?c:String(c));}return e;}
 var C={S:'var(--y-gold)',A:'var(--y-good)',B:'var(--y-blue)',C:'var(--y-grey)',ungraded:'var(--y-grey)'};
 function gchip(g){var k=g==='ungraded'||!g?'U':g;return $('span',{class:'g g'+k},g==='ungraded'||!g?'–':g);}

@@ -14,6 +14,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Mapping
 
+from gaia_cli.steward.clock import utcNow
 from gaia_cli.steward.primitives.files import SensorNotEvaluated, SensorUnavailable
 from gaia_cli.steward.primitives.redact import describe_value
 
@@ -80,6 +81,8 @@ def require_fresh(
 ) -> dict[str, str]:
     """Raise ``SensorNotEvaluated`` unless the input is within a week and not from the future.
 
+    The week is measured from ``observed_at``. "The future" is judged against the
+    clock at read time, so an input refreshed while a scan runs stays usable.
     The age comes from the document's ``collectedAt`` (or ``generatedAt``) when
     it carries one, else from the file's modification time: ``pip-audit`` output
     has no timestamp of its own. Returns provenance saying which was used.
@@ -96,7 +99,7 @@ def require_fresh(
         except OSError as exc:
             raise SensorUnavailable(f"cannot stat {path.name}: {exc}") from exc
         source = "file-mtime"
-    if collected > now + FUTURE_TOLERANCE:
+    if collected > utcNow() + FUTURE_TOLERANCE:
         raise SensorNotEvaluated(f"stale input: {label} is dated in the future ({source})")
     if now - collected > MAX_INPUT_AGE:
         raise SensorNotEvaluated(
