@@ -12,6 +12,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
+from gaia_cli.steward.clock import setClock
 from gaia_cli.steward.issuehygiene.closure import _executeProvenClosure as executeClosure, _executeProvenClosures as executeClosures, planClosures, storeDonePairs
 from gaia_cli.steward.issuehygiene.executor import RECEIPTDIR, ActionRefused, gateClosure
 from gaia_cli.steward.issuehygiene.reconcile import reconcile
@@ -112,7 +113,11 @@ def test_the_sensor_reports_a_reopened_issue_as_a_founder_note_and_never_as_a_cl
     firstRun(root, document, forge, store)
     (root / CENSUS_INPUT).write_text(json.dumps(reopenedCopy(document)), encoding="utf-8")
 
-    scan = IssueHygieneSensor().scan_detailed(root, LATER.strftime("%Y-%m-%dT%H:%M:%SZ"))
+    previous = setClock(lambda: LATER)  # the next run happens later, so its census is not ahead of the clock
+    try:
+        scan = IssueHygieneSensor().scan_detailed(root, LATER.strftime("%Y-%m-%dT%H:%M:%SZ"))
+    finally:
+        setClock(previous)
     closures = [obs for obs in scan.observations if obs.kind == "issue_closure_ready"]
     planned = [plan["issue"] for obs in closures for plan in obs.observed_state.get("plans", [])]
     assert 10 not in planned

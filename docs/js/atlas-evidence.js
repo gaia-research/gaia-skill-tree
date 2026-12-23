@@ -1,3 +1,4 @@
+// Evidence policy authority: docs/agents/curation-authority-map.md
 /**
  * atlas-evidence.js — Evidence and trust. Ported from the prototype board Evidence.dc.html.
  *

@@ -114,13 +114,14 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: steward-receipts
-          if-no-files-found: ignore
+          include-hidden-files: true
+          if-no-files-found: warn
           retention-days: 30
           path: |
             steward-scan.json
             steward-run.json
             steward-repair.patch
-            .gaia/steward/receipts/
+            .gaia/steward/receipts/steward-*.json
 
   # Browser rendering runs here and nowhere else. This job has a read-only token, no persisted git credentials
   # and no secrets, installs its single dependency with `npm ci --ignore-scripts` (no package lifecycle script
@@ -440,7 +441,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: steward-test-history
-          if-no-files-found: ignore
+          include-hidden-files: true
+          if-no-files-found: warn
           retention-days: 90
           path: .gaia/steward/inputs/test-history.json
 
@@ -484,9 +486,11 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: steward-full
-          if-no-files-found: ignore
+          include-hidden-files: true
+          if-no-files-found: warn
           retention-days: 30
+          # The full directory can also contain agent prompts, patches and raw proofs.
           path: |
             steward-full.json
-            .gaia/steward/receipts/
-            .gaia/steward/full/
+            .gaia/steward/receipts/steward-*.json
+            .gaia/steward/full/ledger.json

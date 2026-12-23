@@ -89,7 +89,9 @@ often broken:
    so and stop; that is a successful dispatch.
 
 A dispatch that concludes "the finding does not reproduce" is also successful.
-Do not manufacture a change to justify the run.
+Do not manufacture a change to justify the run. Under `gaia steward full`, a stop
+condition that fired is not that claim: report the `blocked` outcome described in
+the prompt's hand-off section.
 
 ## Handing it back
 

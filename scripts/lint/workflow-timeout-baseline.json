@@ -132,20 +132,8 @@
       "job": "watcher"
     },
     {
-      "workflow": ".github/workflows/validate.yml",
-      "job": "skill-quality"
-    },
-    {
-      "workflow": ".github/workflows/validate.yml",
-      "job": "validate"
-    },
-    {
       "workflow": ".github/workflows/verify-evidence.yml",
       "job": "verify"
-    },
-    {
-      "workflow": ".github/workflows/weekly-content-engine.yml",
-      "job": "generate"
     }
   ]
 }

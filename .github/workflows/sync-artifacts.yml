@@ -64,13 +64,23 @@ jobs:
           RELEASE_PAT: ${{ secrets.RELEASE_PAT }}
         run: |
           # Former direct push URL: git push "https://x-access-token:${RELEASE_PAT}@github.com/${GITHUB_REPOSITORY}.git" "${TAG}"
-          if [[ -n "$RELEASE_PAT" ]] && USER=$(GH_TOKEN="$RELEASE_PAT" gh api user --jq .login 2>/dev/null); then
+          set -euo pipefail
+          if [[ -z "${RELEASE_PAT:-}" ]]; then
+            LEVEL=warning
+            REASON="RELEASE_PAT is unset"
+          elif GH_TOKEN="$RELEASE_PAT" gh api user >/dev/null 2>&1; then
             echo "AUTH_TOKEN_NAME=RELEASE_PAT" >> "$GITHUB_ENV"
-            echo "Validated RELEASE_PAT (authenticated as $USER)."
+            echo "Release proposal credential: validated RELEASE_PAT." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
           else
-            echo "AUTH_TOKEN_NAME=GITHUB_TOKEN" >> "$GITHUB_ENV"
-            echo "::warning::RELEASE_PAT is not set or invalid; falling back to GITHUB_TOKEN."
+            # Report only the CLI exit status; its response may contain sensitive details.
+            REASON="RELEASE_PAT is set but validation failed (gh exit $?)"
+            LEVEL=error
           fi
+          echo "AUTH_TOKEN_NAME=GITHUB_TOKEN" >> "$GITHUB_ENV"
+          MESSAGE="$REASON; using GITHUB_TOKEN for the release proposal. PR checks may need maintainer approval."
+          echo "::$LEVEL title=Release credential fallback::$MESSAGE"
+          echo "**Release credential fallback:** $MESSAGE" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Set up Python
         if: steps.proposal_gate.outputs.proceed == 'true'
@@ -89,18 +99,34 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
 
-      - name: Auto-Versioning and Regeneration
+      - name: Classify the unreleased commit range
         if: steps.proposal_gate.outputs.proceed == 'true'
-        env:
-          # Fresh runners have no gitignored Class P named index; this step's
-          # gated release must bootstrap the artifact regeneration pipeline.
-          GAIA_OPERATOR_OVERRIDE: "1"
         run: |
-          # Preserve the established classifier and release-channel mapping.
-          MSG=$(git log -1 --format=%B)
-          BUMP="patch"
-          if echo "$MSG" | grep -Eq 'BREAKING CHANGE|^[a-zA-Z]+(\([^)]*\))?!:'; then BUMP="major"; fi
-          if echo "$MSG" | grep -Eq '^feat(\([^)]*\))?:'; then BUMP="minor"; fi
+          set -euo pipefail
+          VERSION=$(sed -n 's/^version = "\([0-9]*\.[0-9]*\.[0-9]*\)"$/\1/p' pyproject.toml)
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Cannot determine the release base from pyproject.toml."
+            exit 1
+          fi
+          # Use the tag for the checked-out manifest, including prereleases.
+          # If that version has not been finalized yet, don't count its changes twice.
+          BASE="refs/tags/v$VERSION"
+          if ! git rev-parse --verify -q "$BASE^{commit}" >/dev/null ||
+             ! git merge-base --is-ancestor "$BASE" HEAD; then
+            echo "::error::Expected release tag v$VERSION is missing or not an ancestor of HEAD; refusing to guess the range."
+            exit 1
+          fi
+          if [[ "$(git rev-parse "$BASE^{commit}")" == "$(git rev-parse HEAD)" ]]; then
+            echo "::error::No unreleased commits after v$VERSION."
+            exit 1
+          fi
+          MSG=$(git log --format=%B "$BASE..HEAD")
+          BUMP=patch
+          if grep -Eq '^BREAKING[ -]CHANGE:|^[a-zA-Z]+(\([^)]*\))?!:' <<< "$MSG"; then
+            BUMP=major
+          elif grep -Eq '^feat(\([^)]*\))?:' <<< "$MSG"; then
+            BUMP=minor
+          fi
           case "$BUMP" in
             major) CHANNEL="production" ;;
             minor) CHANNEL="beta" ;;
@@ -109,10 +135,22 @@ jobs:
           echo "GAIA_BUMP=$BUMP" >> "$GITHUB_ENV"
           echo "GAIA_CHANNEL=$CHANNEL" >> "$GITHUB_ENV"
           echo "Bump: $BUMP → channel: $CHANNEL"
+          {
+            printf 'Release range `v%s..HEAD`: **%s (%s)**\n\n```text\n' "$VERSION" "$BUMP" "$CHANNEL"
+            git log --format='%h %s' "$BASE..HEAD"
+            printf '```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Auto-Versioning and Regeneration
+        if: steps.proposal_gate.outputs.proceed == 'true'
+        env:
+          # Fresh runners have no gitignored Class P named index; this step's
+          # gated release must bootstrap the artifact regeneration pipeline.
+          GAIA_OPERATOR_OVERRIDE: "1"
+        run: |
           # --no-push keeps the release commit local until this job publishes the
           # deterministic version branch. The PR must pass Main Ruleset checks.
-          gaia dev release "$BUMP" --sync --no-push
+          gaia dev release "$GAIA_BUMP" --sync --no-push
           gaia dev docs
 
       - name: Restore badges from HEAD (auto-sync must NOT touch docs/badges/)
@@ -132,6 +170,10 @@ jobs:
             git status --porcelain docs/badges/
           fi
 
+      - name: Stage release artifacts
+        if: steps.proposal_gate.outputs.proceed == 'true'
+        run: python scripts/stage_release_artifacts.py
+
       - name: Push version branch and create or update PR
         if: steps.proposal_gate.outputs.proceed == 'true'
         env:
@@ -140,8 +182,7 @@ jobs:
         run: |
           set -euo pipefail
           VERSION=$(grep '^version = ' pyproject.toml | sed 's/version = "\(.*\)"/\1/')
-          if [[ -n "$(git status --porcelain)" ]]; then
-            git add .
+          if ! git diff --cached --quiet; then
             LAST_MSG=$(git log -1 --format=%B)
             if [[ "$LAST_MSG" == chore:\ release\ v* ]]; then
               git commit --amend -m "chore(auto): release v${VERSION} [skip-gen]"

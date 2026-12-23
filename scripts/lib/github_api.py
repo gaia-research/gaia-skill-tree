@@ -296,7 +296,7 @@ def head_check(url: str, timeout: int = 10) -> int | None:
     except urllib.error.HTTPError as exc:
         # HTTPError is raised for 4xx/5xx — we still have a status code
         return exc.code
-    except Exception:  # noqa: BLE001
+    except Exception:  # noqa: BLE001 - liveness probe; any transport failure means status unknown (None)
         return None
 
 

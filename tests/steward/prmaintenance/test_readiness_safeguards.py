@@ -160,8 +160,26 @@ class LoopbackTls:
                         if not chunk:
                             break
                         data += chunk
+                    # Drain the declared body before replying: closing with request bytes unread makes the kernel send
+                    # RST, and the client can lose the response to it (issue #2510).
+                    head, _, body = data.partition(b"\r\n\r\n")
+                    wanted = 0
+                    for line in head.split(b"\r\n")[1:]:
+                        name, _, value = line.partition(b":")
+                        if name.strip().lower() == b"content-length" and value.strip().isdigit():
+                            wanted = int(value.strip())
+                    while len(body) < wanted:
+                        chunk = tls.recv(65536)
+                        if not chunk:
+                            break
+                        body += chunk
+                        data += chunk
                     self.requests.append(data)
                     tls.sendall(self.reply)
+                    try:
+                        tls.unwrap()  # orderly close_notify, so the client sees EOF rather than a reset
+                    except (ssl.SSLError, OSError):
+                        pass
             except (ssl.SSLError, OSError):
                 self.handshakeFailures += 1
             finally:
@@ -234,6 +252,21 @@ def test_trusted_certificate_sends_one_bearer_request_and_ignores_proxy_environm
     assert head.startswith("PUT /repos/example/pulls/1/merge HTTP/1.1")
     assert "authorization: bearer synthetic-credential" in head.lower()
     assert "synthetic-credential" not in repr(reply_)
+
+
+def test_loopback_server_drains_a_large_request_body_before_replying(certificate):
+    """Regression for #2510: an unread request body made the server close with RST and the client lost the reply."""
+    server = serve(certificate, b'{"merged": true}')
+    payload = {"pad": "x" * (1024 * 1024)}
+    try:
+        for _ in range(20):
+            reply_ = ex.HttpsTransport(f"https://127.0.0.1:{server.port}", "synthetic", context=trust(certificate)).request(
+                "PUT", "/repos/example/pulls/1/merge", payload)
+            assert reply_.status == 200 and reply_.body == {"merged": True}
+    finally:
+        server.close()
+    assert len(server.requests) == 20
+    assert all(len(request) > 1024 * 1024 for request in server.requests)
 
 
 def test_redirect_is_returned_not_followed_and_hostname_mismatch_is_rejected(certificate, monkeypatch):

@@ -161,6 +161,15 @@ No namespace/clock is provisioned or activated by source acceptance. See the [Ro
 for authority, closure/reopen and uncertain-response boundaries, bounded full-record capacity and deployment prerequisites.
 C1/L4, C2/C3 deferrals, C4 source/compiler/engine/security holds and issue-hygiene write disablement remain unchanged.
 
+## One-shot landing on `main` (founder ruling 2026-12-22)
+
+`/gaia-steward-full --oneshot` lets one Steward run land its own verified, non-design Class A and Class B work on `main`.
+It adds no authority to the runner or to any dispatch: envelopes, attempts, cooldowns, the independent verifier and the rule
+that the machine may never accept are unchanged. The merge is decided by the shared one-shot gate under one founder grant for the
+run. Class C, design decisions, Steward's own authority (`POLICY.yaml`, `decisions/`, the code that pins them) and the gate itself stay
+with the founder. Contract: [ADR-0001](../../docs/adr/0001-steward-one-shot.md); procedure:
+[`ONESHOT.md`](../../.agents/skills/gaia-steward-full/ONESHOT.md).
+
 ## Class C — the founder digest
 
 ```bash
@@ -170,6 +179,11 @@ gaia steward founder --json     # the queue as data, unchanged
 
 The digest *is* the human surface. A terse list of decision ids was machine
 output wearing a person's clothes.
+
+A Class C kind with no rule in `routing.founderRules` is listed once, with its
+open count, apart from the decisions: nothing is asked and nothing is decided
+about it. The routed decisions still render, the queue says it is incomplete
+(`complete: false` in `--json`) and the command exits 2.
 
 Three rules shape it, and each is easy to lose by "improving" it:
 

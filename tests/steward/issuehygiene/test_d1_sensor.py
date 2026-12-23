@@ -331,3 +331,16 @@ def test_end_to_end_stale_clock_is_coverage_unknown_not_a_partial_result(repo: P
     copyRegistry(repo)
     with pytest.raises(SensorUnavailable, match="stale"):
         scanOf(repo, "2026-10-29T20:00:00Z")
+
+
+@pytest.mark.parametrize("total, capped", [(2, False), (3, False), (7, True)])
+def test_suite_review_row_reports_the_true_not_proven_total(repo: Path, monkeypatch, total: int, capped: bool) -> None:
+    writeCensus(repo, makeCensus([makeRow(11, "[intake] beta")]))
+    reasons = [f"reason-{index}" for index in range(total)]
+    items = [makeItem(11, "upstream-candidate:o/r:beta", "B", suite="o/r", state="actionable", notProven=reasons)]
+    stubReconcile(monkeypatch, makeManifest(items))
+    [observation] = byKind(scanOf(repo).observations, "issue_suite_review")
+    [row] = observation.observed_state["items"]
+    assert row["notProven"] == reasons[:3]
+    assert row["notProvenTotal"] == total
+    assert row["notProvenCapped"] is capped
