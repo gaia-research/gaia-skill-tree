@@ -4,11 +4,15 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
 import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+from gaia_cli.frontmatter import splitRecordFences  # noqa: E402
 
 from .schema import (
     CANONICAL_EVIDENCE_TYPES,
@@ -63,20 +67,20 @@ def _parse_star_count(level: Any) -> int | None:
 
 def _parse_named_frontmatter(path: Path) -> tuple[dict[str, Any] | None, str, str | None]:
     try:
-        content = path.read_text(encoding="utf-8")
+        content = path.read_text(encoding="utf-8-sig")
     except (OSError, UnicodeError) as exc:
         return None, "", f"unreadable file: {exc}"
 
-    if not content.startswith("---"):
+    try:
+        frontmatter, body = splitRecordFences(content)
+    except ValueError as exc:
+        return None, content.strip(), str(exc)
+    if frontmatter is None:
         return None, content.strip(), "missing opening YAML frontmatter delimiter '---'"
 
-    parts = content.split("---", 2)
-    if len(parts) < 3:
-        return None, content.strip(), "missing closing YAML frontmatter delimiter '---'"
-
-    body = parts[2].strip()
+    body = body.strip()
     try:
-        data = yaml.safe_load(parts[1])
+        data = yaml.safe_load(frontmatter)
     except yaml.YAMLError as exc:
         return None, body, f"malformed YAML frontmatter: {exc}"
 

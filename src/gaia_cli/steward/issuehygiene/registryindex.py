@@ -22,6 +22,8 @@ from typing import Any
 import yaml
 
 from gaia_cli.frontmatter import split_frontmatter
+from gaia_cli.steward.issuehygiene.census import parseTimestamp
+from gaia_cli.steward.models import content_hash
 
 NAMED_DIR = "registry/named"
 WHOLE_TREE = "*"
@@ -113,6 +115,8 @@ class NamedRecord:
     # True when the record declares an upstream repo that is not a non-empty string (L3). Never A.
     upstreamRepoInvalid: bool = False
     suiteComponents: tuple[str, ...] = ()
+    upstreamSourceUrl: str | None = None
+    upstreamSyncSha256: str | None = None
 
 
 @dataclass(frozen=True)
@@ -186,6 +190,32 @@ def relParts(relPath: str) -> tuple[str, ...]:
     return tuple(relPath.split("/"))
 
 
+def currentUpstreamSyncDigest(timeline: Any, syncedAt: Any) -> str | None:
+    """Hash the latest upstream sync event only if it corresponds to the current upstream block."""
+    synced = parseTimestamp(syncedAt)
+    if synced is None or not isinstance(timeline, list):
+        return None
+    event = None
+    for row in timeline:
+        if not isinstance(row, dict):
+            return None
+        if row.get("action") != "upstream_synced":
+            continue
+        at = parseTimestamp(row.get("timestamp"))
+        if at is None or at > synced:
+            return None
+        if at == synced:
+            if event is not None or row["timestamp"] != syncedAt:
+                return None
+            event = row
+    if event is None:
+        return None
+    try:
+        return content_hash(event)
+    except (TypeError, ValueError, RecursionError):
+        return None
+
+
 def readNamed(path: Path, relPath: str) -> tuple[NamedRecord | None, Unreadable | None]:
     below = relPath[len(NAMED_DIR) + 1:] if relPath.startswith(NAMED_DIR + "/") else ""
     parts = below.split("/") if below else []
@@ -223,6 +253,8 @@ def readNamed(path: Path, relPath: str) -> tuple[NamedRecord | None, Unreadable 
     upstreamRepo = None
     upstreamVersion = None
     upstreamRepoInvalid = False
+    upstreamSourceUrl = None
+    upstreamSyncSha256 = None
     if upstream is not None:
         if not isinstance(upstream, dict):
             return None, Unreadable(relPath, "upstream-malformed", pathId, slug)
@@ -233,6 +265,9 @@ def readNamed(path: Path, relPath: str) -> tuple[NamedRecord | None, Unreadable 
                 upstreamRepoInvalid = True
         if isinstance(upstream.get("version"), str):
             upstreamVersion = upstream["version"]
+        if isinstance(upstream.get("sourceUrl"), str):
+            upstreamSourceUrl = upstream["sourceUrl"]
+        upstreamSyncSha256 = currentUpstreamSyncDigest(data.get("timeline"), upstream.get("syncedAt"))
     status = data.get("status") if isinstance(data.get("status"), str) else None
     installable = data["installable"] if isinstance(data.get("installable"), bool) else None
     raw_components = data.get("suiteComponents")
@@ -244,7 +279,7 @@ def readNamed(path: Path, relPath: str) -> tuple[NamedRecord | None, Unreadable 
         id=identifier, contributor=contributor, slug=slug, path=relPath, sha256=sha256(raw),
         status=status, installable=installable, github=github,
         upstreamRepo=upstreamRepo, upstreamVersion=upstreamVersion, upstreamRepoInvalid=upstreamRepoInvalid,
-        suiteComponents=suiteComponents,
+        suiteComponents=suiteComponents, upstreamSourceUrl=upstreamSourceUrl, upstreamSyncSha256=upstreamSyncSha256,
     )
     return record, None
 

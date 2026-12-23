@@ -53,6 +53,34 @@ def split_frontmatter(text: str) -> tuple[str, str, str]:
     return ("---\n", fm_raw, body)
 
 
+_FENCE_LINE = re.compile(r"^---[^\n]*$", re.MULTILINE)
+_LOOSE_OR_EXACT_FENCE = re.compile(r"^---[ \t\r]*$", re.MULTILINE)
+
+
+def splitRecordFences(text: str, record: object = None) -> tuple[str | None, str]:
+    """Split a record into ``(frontmatter, body)``; a fence is a whole line ``---``.
+
+    For readers that decide custody or rewrite a record, so it never guesses:
+    ``---`` inside a value is not a fence, and a loose or missing fence raises
+    ``ValueError``. Returns ``(None, text)`` when *text* does not start with
+    ``---``. ``body`` starts right after the closing dashes. Pass text read with
+    universal newlines and ``utf-8-sig``. Pass *record* (usually the path) to
+    have the error name it.
+    """
+    if not text.startswith("---"):
+        return None, text
+    where = "" if record is None else f"{record}: "
+    opening = _FENCE_LINE.match(text)
+    if opening.group() != "---":
+        raise ValueError(f"{where}the opening frontmatter fence is not a whole '---' line")
+    closing = _LOOSE_OR_EXACT_FENCE.search(text, opening.end() + 1)
+    if closing is None:
+        raise ValueError(f"{where}the closing frontmatter fence is missing")
+    if closing.group() != "---":
+        raise ValueError(f"{where}the closing frontmatter fence is not a whole '---' line")
+    return text[opening.end():closing.start()], text[closing.end():]
+
+
 def load_yaml_simple(text: str) -> dict:
     """Parse *text* as YAML and return a dict (empty dict on blank/None input)."""
     import yaml  # pyyaml — always available in this project

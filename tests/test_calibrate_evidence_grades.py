@@ -19,6 +19,7 @@ from types import SimpleNamespace
 import pytest
 
 from gaia_cli.commands.dev import calibrate_evidence_grades_command
+from gaia_cli.commands.dev.helpers import DevPreflightError
 
 
 # ── Fixtures ─────────────────────────────────────────────────────────────────
@@ -307,3 +308,35 @@ def test_missing_skill_filter_exits_before_write(tmp_path, capsys):
     assert exc.value.code != 0
     assert _load_node(root) == before
     assert "--skill target 'missing-skill' was not found" in capsys.readouterr().err
+
+
+# ── Frozen custody fails closed ───────────────────────────────────────────────
+
+def test_unreadable_frozen_suite_refuses_before_any_write(tmp_path):
+    """An unparseable record may be a frozen suite: nothing may be re-graded."""
+    root = _build_registry(tmp_path, [
+        {"type": "arxiv", "source": "https://arxiv.org/abs/2005.14165", "citations": 500},
+    ])
+    namedDir = Path(root) / "registry" / "named" / "owner"
+    namedDir.mkdir(parents=True)
+    member = namedDir / "member.md"
+    member.write_text(
+        "---\nid: owner/member\nstatus: named\nevidence:\n"
+        "- type: arxiv\n  source: https://arxiv.org/abs/2310.03714\n  citations: 500\n---\nbody\n",
+        encoding="utf-8",
+    )
+    # A frozen suite holding the member, with one broken YAML line.
+    (namedDir / "suite.md").write_text(
+        "---\nid: owner/suite\nfrozen: true\nsuiteComponents: [owner/member]\nbroken: [\n---\nbody\n",
+        encoding="utf-8",
+    )
+    memberBefore = member.read_bytes()
+    nodeBefore = _load_node(root)
+
+    with pytest.raises(DevPreflightError) as refusal:
+        calibrate_evidence_grades_command(_args(root))
+
+    assert "Frozen custody cannot be checked" in refusal.value.message
+
+    assert member.read_bytes() == memberBefore
+    assert _load_node(root) == nodeBefore

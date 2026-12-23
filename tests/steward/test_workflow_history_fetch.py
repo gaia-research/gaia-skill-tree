@@ -1122,3 +1122,167 @@ def test_historical_reusable_workflow_sibling_with_colliding_called_job_row_is_r
     assert not out.exists()
     assert _fetch(checkout, out, gh, "--run-ids", "10:1,30:1", job="flagged") == 2
     assert not out.exists()
+
+
+# --- twin jobs that share a display name ---------------------------------------------
+#
+# The jobs API reports no YAML job key. A job that ran lists its step names, so a row
+# is attributed only when those are exactly one twin's declared steps.
+
+SHARED = "Handle events"
+TWINS = f"""name: Close children
+on: workflow_dispatch
+jobs:
+  close:
+    name: {SHARED}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout trusted main
+        uses: actions/checkout@v4
+      - name: Re-fire
+        run: echo hi
+  legacy-close:
+    name: {SHARED}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Re-fire
+        run: echo hi
+"""
+NEW = ("Checkout trusted main", "Re-fire")
+LEGACY = ("Checkout", "Re-fire")
+
+
+def _ran(steps: tuple[str, ...], conclusion: str = "success", minute: int = 1) -> dict[str, Any]:
+    names = ["Set up job", *steps, f"Post {steps[0]}", "Complete job"]
+    numbers = [1, *range(2, 2 + len(steps)), 2 * len(steps) + 2, 2 * len(steps) + 3]
+    return {
+        "name": SHARED, "conclusion": conclusion,
+        "started_at": "2026-11-01T00:00:00Z", "completed_at": f"2026-11-01T00:{minute:02d}:00Z",
+        "steps": [{"name": n, "number": k} for n, k in zip(names, numbers)],
+    }
+
+
+def _idle(conclusion: str = "skipped", second: int = 0) -> dict[str, Any]:
+    return {
+        "name": SHARED, "conclusion": conclusion,
+        "started_at": f"2026-11-01T00:00:{second:02d}Z", "completed_at": f"2026-11-01T00:00:{second:02d}Z",
+        "steps": [],
+    }
+
+
+def _runTwins(checkout: Path, tmp_path: Path, jobs: dict[int, list], job: str = "close",
+         workflow: str = TWINS, **extra: Any) -> tuple[int, Path]:
+    (checkout / WF).write_text(workflow, encoding="utf-8")
+    gh = FakeGh([(run, 1) for run in jobs], jobs, default_workflow=workflow, **extra)
+    out = tmp_path / "hist" / f"{job}.json"
+    return _fetch(checkout, out, gh, job=job), out
+
+
+def _twinRows(out: Path) -> list[dict[str, Any]]:
+    return json.loads(out.read_text(encoding="utf-8"))["jobs"]
+
+
+@pytest.mark.parametrize(("job", "minute"), [("close", 2), ("legacy-close", 7)])
+def test_each_twin_gets_only_the_rows_its_steps_identify(checkout, tmp_path, job, minute, capsys) -> None:
+    jobs = {
+        30: [_ran(NEW, minute=2), _idle()],
+        20: [_idle(), _ran(LEGACY, minute=7)],
+    }
+    code, out = _runTwins(checkout, tmp_path, jobs, job)
+    assert code == 0, capsys.readouterr().out
+    ran = [row for row in _twinRows(out) if row["conclusion"] == "success"]
+    assert [row["completed_at"] for row in ran] == [f"2026-11-01T00:{minute:02d}:00Z"]
+    # The other run's row is this job's by elimination: the twin is identified, one row is left.
+    assert [row["conclusion"] for row in _twinRows(out)].count("skipped") == 1
+    assert proof_main(["history", "--history", str(out)]) == 0
+
+
+def test_a_run_where_both_twins_were_skipped_records_a_skip_without_choosing_a_row(checkout, tmp_path) -> None:
+    code, out = _runTwins(checkout, tmp_path, {30: [_idle(second=5), _idle(second=9)]})
+    assert code == 0
+    [row] = _twinRows(out)
+    assert (row["conclusion"], row["started_at"], row["completed_at"]) == ("skipped", None, None)
+
+
+def test_row_order_does_not_change_the_document(checkout, tmp_path) -> None:
+    first = _runTwins(checkout, tmp_path, {30: [_ran(NEW), _idle()], 20: [_idle(second=3), _idle(second=4)]})[1].read_bytes()
+    again = _runTwins(checkout, tmp_path, {30: [_idle(), _ran(NEW)], 20: [_idle(second=4), _idle(second=3)]})[1].read_bytes()
+    assert first == again
+
+
+@pytest.mark.parametrize(
+    "rows",
+    [
+        # steps that are neither twin's
+        [_ran(("Checkout trusted main", "Something else")), _idle()],
+        # a partial step list is not a match
+        [_ran(("Checkout trusted main",)), _idle()],
+        # two rows claim the same job
+        [_ran(NEW), _ran(NEW, minute=3)],
+        # no steps on either and one of them was not skipped
+        [_idle("cancelled"), _idle()],
+        # one unidentifiable row: it could be either job
+        [_idle()],
+        # more rows than jobs with that name
+        [_ran(NEW), _idle(), _idle()],
+    ],
+    ids=["foreign-steps", "partial-steps", "same-twin-twice", "no-steps-cancelled", "lone-row", "extra-row"],
+)
+def test_uncertain_rows_are_refused_and_nothing_is_written(checkout, tmp_path, rows, capsys) -> None:
+    code, out = _runTwins(checkout, tmp_path, {30: rows})
+    assert code == 2
+    printed = capsys.readouterr().out
+    assert "run 30" in printed and "legacy-close" in printed
+    assert not out.exists()
+
+
+@pytest.mark.parametrize(
+    "workflow",
+    [
+        TWINS.replace("      - name: Checkout\n", "      - name: Checkout trusted main\n"),
+        TWINS.replace("      - name: Checkout\n        uses:", "      - uses:"),
+        TWINS.replace("      - name: Checkout\n", "      - name: Checkout ${{ github.ref }}\n"),
+        TWINS.replace("      - name: Checkout\n", "      - name: Post results\n"),
+    ],
+    ids=["identical-steps", "unnamed-step", "expression-step", "reserved-step-name"],
+)
+def test_twins_without_distinct_literal_steps_are_refused_with_the_remedy(
+    checkout, tmp_path, workflow, capsys
+) -> None:
+    code, out = _runTwins(checkout, tmp_path, {30: [_ran(NEW), _idle()]}, workflow=workflow)
+    printed = capsys.readouterr().out
+    assert code == 2 and not out.exists()
+    assert "legacy-close" in printed and "name:" in printed and "step names" in printed
+
+
+def test_twins_whose_steps_are_a_prefix_of_the_others_are_refused(checkout, tmp_path, capsys) -> None:
+    # ``legacy-close`` declares ``close``'s steps plus one more, so its row cut off before
+    # the last step would be read as ``close``'s.
+    longer = TWINS.replace("      - name: Checkout\n", "      - name: Checkout trusted main\n")
+    longer += "      - name: Report\n        run: echo done\n"
+    truncated = _ran(NEW, "cancelled")
+    truncated["steps"] = truncated["steps"][:3]
+    code, out = _runTwins(checkout, tmp_path, {30: [truncated, _idle()]}, workflow=longer)
+    printed = capsys.readouterr().out
+    assert code == 2 and not out.exists()
+    assert "legacy-close" in printed and "name:" in printed and "step names" in printed
+
+
+def test_twins_are_attributed_by_the_steps_of_the_revision_that_ran(checkout, tmp_path, capsys) -> None:
+    old = TWINS.replace("Re-fire", "Fire again")
+    (checkout / WF).write_text(TWINS, encoding="utf-8")
+    gh = FakeGh(
+        [(10, 1)], {10: [_ran(("Checkout trusted main", "Fire again")), _idle()]},
+        run_shas={10: "sha_old"}, workflows={"sha_old": old}, default_workflow=TWINS,
+    )
+    out = tmp_path / "hist" / "close.json"
+    assert _fetch(checkout, out, gh, job="close") == 0, capsys.readouterr().out
+    assert len(_twinRows(out)) == 1
+
+
+def test_resolving_a_shared_display_name_still_needs_the_job_key(checkout, tmp_path) -> None:
+    with pytest.raises(wh.HistoryRefused, match="matches 2"):
+        wh.resolve_job(TWINS, SHARED)
+    assert wh.resolve_job(TWINS, "close") == ("close", (SHARED,))

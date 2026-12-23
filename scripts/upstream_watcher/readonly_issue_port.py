@@ -1166,7 +1166,7 @@ class HostedUpstreamClient:
             if 300 <= code < 400:
                 return None
             return code
-        except Exception:
+        except Exception:  # steward: best-effort: tokenless probe; any transport failure is reported as unknown (None)
             return None
 
     def fetch_text(self, url: str) -> str | None:
@@ -1185,5 +1185,5 @@ class HostedUpstreamClient:
         except HTTPError as exc:
             exc.close()
             return None
-        except Exception:
+        except Exception:  # steward: best-effort: tokenless probe; any transport failure is reported as unknown (None)
             return None

@@ -2459,7 +2459,7 @@
           const namedId = (state.namedMap && state.namedMap[id]) || null;
           const cmd = namedId ? `gaia install ${namedId}` : `gaia propose /${id}`;
           const shareLink = namedId
-            ? `<button class="graph-collection-share" data-nid="${namedId}" title="Open in Explorer" aria-label="Open in Explorer">` +
+            ? `<button class="graph-collection-share" data-nid="${esc(namedId)}" title="Open in Explorer" aria-label="Open in Explorer">` +
             `<svg class="gst-btn-ico" width="12" height="12" aria-hidden="true"><use href="assets/icons.svg#external-link"/></svg></button>`
             : '';
           const ghostAttr = namedId ? '' : ' data-ghost="true"';
@@ -2468,7 +2468,7 @@
             const parts = namedId.split('/');
             if (parts.length === 2) {
               const rm = state.meta && state.meta.levelColors ? state.meta.levelColors[skill.level || 0] : null;
-              formattedNamedId = `<div class="graph-collection-card-named"><span class="gst-honor">@${esc(parts[0])}</span><span style="color:${rm ? rm.hex : `rgba(${col.rgb},1)`}">/${esc(parts[1])}</span></div>`;
+              formattedNamedId = `<div class="graph-collection-card-named"><span class="gst-honor">@${esc(parts[0])}</span><span style="color:${rm ? esc(rm.hex) : `rgba(${col.rgb},1)`}">/${esc(parts[1])}</span></div>`;
             } else {
               formattedNamedId = `<div class="graph-collection-card-named">${esc(namedId)}</div>`;
             }
@@ -2478,13 +2478,13 @@
             `<div class="graph-collection-card-top">` +
             `<span class="graph-collection-card-name" style="color:rgba(${col.rgb},1)">${esc(skill.name)}</span>` +
             `<div class="graph-collection-card-btns">${shareLink}` +
-            `<button class="graph-collection-remove" data-cid="${id}" title="Remove" aria-label="Remove from collection">` +
+            `<button class="graph-collection-remove" data-cid="${esc(id)}" title="Remove" aria-label="Remove from collection">` +
             `<svg class="gst-btn-ico" width="12" height="12" aria-hidden="true"><use href="assets/icons.svg#close-x"/></svg>` +
             `</button>` +
             `</div>` +
             `</div>` +
             formattedNamedId +
-            `<code class="graph-collection-cmd" data-cmd="${cmd}">$ ${cmd}</code>` +
+            `<code class="graph-collection-cmd" data-cmd="${esc(cmd)}">$ ${esc(cmd)}</code>` +
             `</div>`;
         });
         list.innerHTML = html;
@@ -3285,7 +3285,7 @@
         if (title && !seen.has(title)) { seen.add(title); opts.push(title); }
       });
       opts.sort((a, b) => a.localeCompare(b));
-      state.searchDatalist.innerHTML = opts.map(v => `<option value="${v.replace(/"/g, '&quot;')}"></option>`).join('');
+      state.searchDatalist.innerHTML = opts.map(v => `<option value="${esc(v)}"></option>`).join('');
     }
     function setNamedMap(map) {
       wake();

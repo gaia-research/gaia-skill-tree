@@ -30,8 +30,10 @@ from typing import Any
 from gaia_cli.commands.dev.helpers import (
     _find_named_file,
     _get_contributor,
+    _parse_md,
     _run_dev_preflights,
     _fail_dev_preflight,
+    namedFrozenIds,
 )
 from gaia_cli.registry import named_skills_dir
 from gaia_cli.frontmatter import (
@@ -104,16 +106,9 @@ def _pf_reason_non_empty(reason: str) -> None:
 
 
 def _all_named_metas(named_dir: Path) -> list[dict]:
-    metas = []
-    for path in named_dir.rglob("*.md"):
-        try:
-            _f, fm_text, _b = split_frontmatter(path.read_text(encoding="utf-8"))
-            meta = load_yaml_simple(fm_text)
-        except (OSError, ValueError):
-            continue
-        if isinstance(meta, dict) and meta.get("id"):
-            metas.append(meta)
-    return metas
+    """Every named record with an id. Call only after ``namedFrozenIds`` has passed."""
+    metas = [_parse_md(path)[0] for path in named_dir.rglob("*.md")]
+    return [meta for meta in metas if meta.get("id")]
 
 
 def _pf_not_already_frozen(skill_id: str, meta: dict, all_metas: list[dict], registryPath=None) -> None:
@@ -170,6 +165,9 @@ def freeze_command(args) -> None:
     dry_run: bool = getattr(args, "dry_run", False)
     user: str | None = getattr(args, "user", None)
 
+    # --- Fail closed: an unreadable record may be a frozen suite (#2608) ---
+    _run_dev_preflights([lambda: namedFrozenIds(registry_path)])
+
     # --- Locate the named skill file ---
     named_dir = Path(named_skills_dir(registry_path))
     named_file = _find_named_file(named_dir, skill_id)
@@ -180,7 +178,7 @@ def freeze_command(args) -> None:
         )
         sys.exit(1)
 
-    raw_text = named_file.read_text(encoding="utf-8")
+    raw_text = named_file.read_text(encoding="utf-8-sig")  # a BOM would hide the fence
     _fence, fm_text, _body = split_frontmatter(raw_text)
     meta: dict = load_yaml_simple(fm_text)
 

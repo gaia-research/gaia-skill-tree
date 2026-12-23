@@ -303,3 +303,12 @@ def test_fast_yaml_is_restored(pair) -> None:
     with gate.fast_yaml(True):
         assert yaml.safe_load("a: 1") == {"a": 1}
     assert yaml.safe_load is original
+
+
+def test_fast_yaml_disabled_leaves_safe_load_untouched() -> None:
+    import yaml
+
+    original = yaml.safe_load
+    with gate.fast_yaml(False):
+        assert yaml.safe_load is original
+    assert yaml.safe_load is original

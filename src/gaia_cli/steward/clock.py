@@ -2,8 +2,8 @@
 
 Production reads the real clock, and no environment variable can change it. The clock is a module-level seam:
 ``setClock`` installs a replacement source and returns the previous one, and ``setClock(None)`` restores the real
-clock. Only tests call it. ``tests/steward/issuehygiene/conftest.py`` installs a fixed instant inside the fixture
-window for every issue-hygiene test, so the suite does not depend on the wall-clock date.
+clock. Only tests call it. ``tests/steward/conftest.py`` installs a fixed instant inside the fixture
+window for every issue-hygiene and PR-maintenance test, so the suite does not depend on the wall-clock date.
 """
 
 from __future__ import annotations

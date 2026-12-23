@@ -34,7 +34,7 @@ from typing import Any, Mapping, Sequence
 
 from gaia_cli.steward.controller import ScanResult
 from gaia_cli.steward.lane import Lane
-from gaia_cli.steward.models import AuthorityClass, Debt, FounderDecision, FounderQueue
+from gaia_cli.steward.models import UNROUTEDNOTE, AuthorityClass, Debt, FounderDecision, FounderQueue
 from gaia_cli.steward.prmaintenance import advice
 
 
@@ -187,7 +187,9 @@ def backlogHealthLine(scan: ScanResult) -> str | None:
             f"(bot {stats.get('botOpen')}, upstream children {stats.get('upstreamChildOpen')})")
 
 
-def _health(scan: ScanResult, lane: Lane, decisions: int, awaiting: int = 0) -> list[str]:
+def _health(
+    scan: ScanResult, lane: Lane, decisions: int, awaiting: int = 0, unrouted: tuple = ()
+) -> list[str]:
     """The compact health view from the operating model, § 14."""
 
     open_debts = scan.open_debts
@@ -211,6 +213,8 @@ def _health(scan: ScanResult, lane: Lane, decisions: int, awaiting: int = 0) -> 
         f"{lane_counts['dispatched']} in flight, {lane_counts['escalated']} escalated",
         f"  Decisions for you        {decisions}",
     ]
+    if unrouted:
+        lines.append(f"  Without a founder rule   {sum(count for _kind, count in unrouted)}   (queue incomplete)")
     if awaiting:
         lines.append(f"  Approved, not yet landed {awaiting}")
     backlog = backlogHealthLine(scan)
@@ -281,6 +285,17 @@ def _record_sections(records: Any) -> list[str]:
     return sections
 
 
+def _unrouted_sections(queue: FounderQueue) -> list[str]:
+    """Class C kinds no founder rule covers: listed, never turned into a question."""
+
+    if not queue.unrouted:
+        return []
+    sections = ["─" * 68, f"NO FOUNDER RULE - THIS QUEUE IS INCOMPLETE ({len(queue.unrouted)} kind(s))", ""]
+    for kind, count in queue.unrouted:
+        sections.extend([f"  {kind}  ({count} open item(s))", *_wrap(UNROUTEDNOTE), ""])
+    return sections
+
+
 def render_founder_digest(scan: ScanResult, queue: FounderQueue, lane: Lane, records: Any = None) -> str:
     """Render the whole founder-facing digest for one fresh scan.
 
@@ -300,12 +315,12 @@ def render_founder_digest(scan: ScanResult, queue: FounderQueue, lane: Lane, rec
         f"  as of {scan.receipt.finished_at}",
         "",
         "Health",
-        *_health(scan, lane, pending, len(records.awaiting)),
+        *_health(scan, lane, pending, len(records.awaiting), queue.unrouted),
         "",
     ]
 
     if not decisions and not records.pending:
-        if not records.actionable():
+        if not records.actionable() and not queue.unrouted:
             sections.extend([
                 "Nothing requires a decision.",
                 "",
@@ -315,13 +330,13 @@ def render_founder_digest(scan: ScanResult, queue: FounderQueue, lane: Lane, rec
                 "",
             ])
             return "\n".join(sections)
-        sections.extend([
-            "No decision is pending.",
-            "",
-            "Actionable decision records remain; they are listed below.",
-            "",
-        ])
+        sections.extend(["No decision is pending.", ""])
+        if queue.unrouted:
+            sections.extend(["This queue is incomplete: see the kinds listed below.", ""])
+        if records.actionable():
+            sections.extend(["Actionable decision records remain; they are listed below.", ""])
         sections.extend(_record_sections(records))
+        sections.extend(_unrouted_sections(queue))
         return "\n".join(sections)
 
     sections.append(
@@ -359,6 +374,7 @@ def render_founder_digest(scan: ScanResult, queue: FounderQueue, lane: Lane, rec
         sections.extend(["", f"Identity  {decision.decision_id}", ""])
 
     sections.extend(_record_sections(records))
+    sections.extend(_unrouted_sections(queue))
     sections.extend([
         "─" * 68,
         "",
@@ -407,6 +423,7 @@ def digest_payload(scan: ScanResult, queue: FounderQueue, lane: Lane) -> dict[st
             }
             for decision in queue.decisions
         ],
+        **queue.incompleteness(),
     }
 
 

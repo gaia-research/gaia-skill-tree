@@ -44,6 +44,14 @@ The line number is deliberately not part of identity: an unrelated insertion
 above a reviewed token must not undo a review.
 
 Records are written by humans and verifiers, never by this code or the sensor.
+
+Separately, founder card FD-01 (2026-12-14) sends the findings listed in the
+decision record ``REVIEWLISTID`` to that review instead of the founder desk. The
+list decides nothing: a listed finding stays open, as Class B
+``credential_review``, until its own verified record exists. It matches on path,
+pattern, fingerprint, occurrence and ``contextSha256``, so a new, changed or
+moved finding is not on it and stays Class C. The whole record is pinned by
+``REVIEWLISTSHA256``: an edited, undecided or unreadable record lists nothing.
 """
 
 from __future__ import annotations
@@ -57,7 +65,7 @@ from pathlib import Path
 from typing import Any, Iterable, Mapping
 
 from gaia_cli.steward.desk import _check_record as deskCheckRecord
-from gaia_cli.steward.models import Observation, Subject
+from gaia_cli.steward.models import Observation, Subject, content_hash
 from gaia_cli.steward.primitives import tracked_files
 
 RECORDSCHEMA = "steward-credential-disposition-v3"
@@ -67,6 +75,9 @@ RECEIPTSCHEMA = "steward-credential-verification-receipt-v1"
 DISPATCHRULE = "credential-review-disposition"
 DECISIONSDIR = "founder/steward/decisions"
 RULINGID = "steward-credential-reconciliation-2283"
+REVIEWLISTID = "steward-credential-review-list-fd-01"
+# content_hash of the approved record without ``landedIn``. Changing the list takes a new ruling and a new pin.
+REVIEWLISTSHA256 = "591bb9d2b2b5b40bef2892fe28099f6c35d3ed03a521795a8ac8c3a856241707"
 POLICYDECISIONS = {
     "D1": "steward-security-mirrors-2283",
     "D2": "steward-security-fixtures-2283",
@@ -89,6 +100,7 @@ _MAXBYTES = 256 * 1024
 
 LooseKey = tuple[str, str, str, str]
 Key = tuple[str, str, str, str, int]
+ReviewKey = tuple[str, str, str, int, str]
 
 
 def normalizeLine(text: str) -> str:
@@ -292,24 +304,46 @@ def validateRecord(body: Any) -> str | None:
     return None
 
 
-def _decided(root: Path, tracked: set[str], identifier: str) -> bool:
-    """True only when the desk's own validator accepts the record and it is decided."""
+def _decidedBody(root: Path, tracked: set[str], identifier: str) -> Mapping[str, Any] | None:
+    """The record, only when the desk's own validator accepts it and it is decided."""
 
     rel = f"{DECISIONSDIR}/{identifier}.json"
     if rel not in tracked:
-        return False
+        return None
     full = root / rel
     try:
         if full.is_symlink():
-            return False
+            return None
         record = json.loads(full.read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        return False
+        return None
     if not isinstance(record, dict):
-        return False
+        return None
     if deskCheckRecord({**record, "_source": rel}) is not None:
-        return False
-    return record.get("id") == identifier and record.get("status") == "decided"
+        return None
+    return record if record.get("id") == identifier and record.get("status") == "decided" else None
+
+
+def _decided(root: Path, tracked: set[str], identifier: str) -> bool:
+    return _decidedBody(root, tracked, identifier) is not None
+
+
+def reviewListSha256(record: Mapping[str, Any]) -> str:
+    """The pin of a review-list record; ``landedIn`` is stamped after landing and is not part of it."""
+
+    return content_hash({key: value for key, value in record.items() if key != "landedIn"})
+
+
+def _loadReviewList(root: Path, tracked: set[str]) -> frozenset[ReviewKey]:
+    """The findings FD-01 sends to review, or nothing at all when the record is not exactly the approved one."""
+
+    record = _decidedBody(root, tracked, REVIEWLISTID)
+    if record is None or not _decided(root, tracked, RULINGID) or reviewListSha256(record) != REVIEWLISTSHA256:
+        return frozenset()
+    return frozenset(
+        (item["path"], item["pattern"], item["fingerprint"], item["occurrence"], item["contextSha256"])
+        for item in record.get("credentialFindings", ())
+    )
 
 
 @dataclass(frozen=True)
@@ -342,6 +376,11 @@ class Registry:
     # Unusable records that still name a finding. A None occurrence claims every one.
     invalidClaims: dict[tuple[LooseKey, int | None], int] = field(default_factory=dict)
     rejected: list[tuple[str, str]] = field(default_factory=list)
+    # Findings the founder sent to review (FD-01). Listing one never decides it.
+    reviewList: frozenset[ReviewKey] = frozenset()
+
+    def listed(self, path: str, finding: Mapping[str, Any], occurrence: int, context: str) -> bool:
+        return (path, str(finding["pattern"]), str(finding["fingerprint"]), occurrence, context) in self.reviewList
 
     def match(
         self, debtId: str, path: str, finding: Mapping[str, Any], occurrence: int, context: str
@@ -395,6 +434,7 @@ def loadRegistry(root: Path) -> Registry:
     tracked = set(
         tracked_files(root, [RECORDDIR, DECISIONSDIR], suffixes=(".json",), max_files=_MAXRECORDS, require_any=False)
     )
+    registry.reviewList = _loadReviewList(root, tracked)
     paths = sorted(
         item for item in tracked if item.startswith(RECORDDIR + "/") and not item.startswith(RECEIPTDIR + "/")
     )
