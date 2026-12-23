@@ -1,5 +1,5 @@
 {
- "generation": 2747,
+ "generation": 2748,
  "lane": {
   "entries": [
    {
@@ -215522,7 +215522,12 @@
     {
      "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
      "emittedAt": "2026-12-23T04:54:37.624799Z",
+     "heldOnly": true,
      "idempotencyKey": "integrate:dispatch-fec35ca0c56afc7c6f2e:1",
+     "outcome": {
+      "by": "lead-sonnet-5.5-high (scheduled steward run)",
+      "decision": "hold"
+     },
      "params": {
       "attempt": 1,
       "base": "dev/steward-integration",
@@ -215530,7 +215535,8 @@
       "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
       "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-be5b23ce3a6b.diff"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-23T05:05:28.695467Z",
+     "status": "held",
      "stepId": "integrate:be5b23ce3a6b:1",
      "type": "lead.integrate"
     },
@@ -215795,6 +215801,13 @@
      "by": "lead-sonnet-5.5-high (scheduled steward run)",
      "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-manual-edi:2651c98569e30fb4",
      "decision": "integrate",
+     "type": "integrate"
+    },
+    {
+     "at": "2026-12-23T05:05:28.695505Z",
+     "by": "lead-sonnet-5.5-high (scheduled steward run)",
+     "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+     "decision": "hold",
      "type": "integrate"
     }
    ],
@@ -216572,11 +216585,11 @@
      "stepId": "verify:14518f3874d6:1"
     },
     {
-     "at": "2026-12-23T04:54:37.624799Z",
+     "at": "2026-12-23T05:05:28.695467Z",
      "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
      "idempotencyKey": "integrate:dispatch-fec35ca0c56afc7c6f2e:1",
      "kind": "lead.integrate",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "integrate:be5b23ce3a6b:1"
     },
     {
@@ -216702,11 +216715,11 @@
      "state": "verified"
     }
    ],
-   "updatedAt": "2026-12-23T05:05:21.159716Z"
+   "updatedAt": "2026-12-23T05:05:28.695467Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-23T05:05:21.166997Z",
+ "updatedAt": "2026-12-23T05:05:28.699758Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -218506,6 +218519,10 @@
     {
      "at": "2026-12-22T15:49:34.795256Z",
      "note": "integration held by lead: founder rulings HOLD-007 and HOLD-008 of 2026-12-01 keep both skills at 2 stars; waiting for founder card MD-10"
+    },
+    {
+     "at": "2026-12-23T05:05:28.695505Z",
+     "note": "integration held by lead-sonnet-5.5-high (scheduled steward run)"
     }
    ],
    "priorVerifications": [
@@ -218522,7 +218539,7 @@
    "runId": "run-20261222T140348Z-ff20a4a3",
    "source": "trust-calibration-drift",
    "state": "verified",
-   "updatedAt": "2026-12-22T15:49:34.795256Z",
+   "updatedAt": "2026-12-23T05:05:28.695505Z",
    "verification": {
     "agentId": "ac06a27be43d7d74d",
     "rationale": "The finding is real and reproduces on base 4728266ed: stored 2 stars, TM 129.67, grade A, target 3 stars because the Unique-branch Origin gate refuses 4 stars. Every gate allows 3 stars. The diff is what `gaia dev calibrate emilkowalski/apple-design 3 stars --no-build` writes (replayed, only the timestamp differs), and calibrationViolations returns no violations. An earlier founder ruling, HOLD-007 (2026-12-01, 'retain' 2 stars), is not in the dispatch or the prompt. I read it as superseded for 3 stars by FD-03 and e-2736. That is my inference, not an express revocation, so the lead must disclose it in the landing.",
