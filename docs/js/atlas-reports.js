@@ -87,7 +87,7 @@
     }
     return html`<div>
       <div class="feat">
-        <div class="stack gap-2"><span class="hud">${state.span === '30d' ? 'Thirty days' : 'Seven days'} · read ${A.fmtDate(state.window.generatedAt)}${state.window.comparedWith ? ' · compared with ' + A.fmtDate(state.window.comparedWith) : ''}</span><h2 class="feat-title">${rows.length ? rows.length + (rows.length === 1 ? ' skill moved' : ' skills moved') : 'Nothing moved in this window'}</h2></div>
+        <div class="stack gap-2"><span class="hud">${state.span === '30d' ? 'Thirty days' : 'Seven days'} · read ${A.fmtDate(state.window.generatedAt)}</span><h2 class="feat-title">${rows.length ? rows.length + (rows.length === 1 ? ' skill moved' : ' skills moved') : 'Nothing moved in this window'}</h2></div>
         <div class="stack gap-2"><p class="small">Each row pairs a named skill with its change in Trust Magnitude over the window. It is movement on the record, never a popularity score.</p><div class="seg" role="group" aria-label="Window"><button type="button" data-act="span" data-span="7d" aria-pressed="${state.span === '7d'}">Seven days</button><button type="button" data-act="span" data-span="30d" aria-pressed="${state.span === '30d'}">Thirty days</button></div></div>
       </div>
       <div class="list">${rows.map(function (r) {
@@ -107,7 +107,7 @@
       const rows = (data.skills || []).filter(function (s) { return A.levelNum(s.level) >= 2 && typeof s.id === 'string' && s.id.indexOf('/') > 0; }).map(function (s) {
         return { id: s.id, slug: s.id.split('/').slice(1).join('/'), c: s.id.split('/')[0], delta: Number(s.tmDelta) || 0, tm: Number(s.trustMagnitude) || 0, grade: s.overallTrustGrade || '-', isNew: s.new === true };
       });
-      api.set({ window: { rows: rows, generatedAt: data.generatedAt || '', comparedWith: data.comparedWith || '' }, span: span, windowFailed: false });
+      api.set({ window: { rows: rows, generatedAt: data.generatedAt || '' }, span: span, windowFailed: false });
     }).catch(function () { api.set({ windowFailed: true }); });
   }
 
