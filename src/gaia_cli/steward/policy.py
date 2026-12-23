@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path, PurePosixPath
 import re
 from typing import Any, Mapping
@@ -139,6 +140,15 @@ _WORKFLOW_ROUTE_DEBT_KIND = "workflow_hygiene"
 _WORKFLOW_ROUTE_RULE_ID = "workflow-timeout-repair"
 WORKFLOW_ROUTE_DEBT_KIND = _WORKFLOW_ROUTE_DEBT_KIND
 WORKFLOW_ROUTE_RULE_ID = _WORKFLOW_ROUTE_RULE_ID
+# The weekly report recovery route (#2680, FD-07): what it is and the only places
+# it may write. Pinned here, where only the founder may change it.
+WEEKLYDEBTKIND = "weekly_report_gap"
+WEEKLYRULE = "weekly-report-recovery"
+WEEKLYPATHS = ("docs/api/v1/reports/**", "docs/reports/**")
+# What may be missing without a finding: anything before the first published week, and
+# exact ``YYYY-WW`` weeks a recorded founder decision skips.
+WEEKLYFIRSTWEEK = date.fromisocalendar(2026, 28, 1)
+WEEKLYSKIPS: dict[str, str] = {}
 _WORKFLOW_ROUTE_ALLOWED = (".github/workflows/*.yml",)
 _WORKFLOW_ROUTE_REQUIRED_FORBIDDEN = (
     ".github/workflows/*.lock.yml",
@@ -678,6 +688,12 @@ class StewardPolicy:
                     f"routing.dispatchRules.{rule_id}.allowedPaths may not reach registry/named/**; "
                     f"canonical records are written only by the {_CALIBRATION_ROUTE_RULE_ID} route"
                 )
+            if (debt_kind == WEEKLYDEBTKIND) != (rule_id == WEEKLYRULE):
+                raise PolicyError("weekly report debt must use its pinned recovery rule")
+            if rule_id == WEEKLYRULE and (
+                allowed_paths != WEEKLYPATHS or not any(_glob_covers(path, "registry/**") for path in forbidden_paths)
+            ):
+                raise PolicyError("weekly report recovery must be confined to report surfaces and forbid registry writes")
             if set(allowed_paths) & set(forbidden_paths):
                 raise PolicyError(f"routing dispatch rule {rule_id} path scopes overlap")
             dispatch_rules[rule_id] = DispatchRulePolicy(

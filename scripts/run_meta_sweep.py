@@ -40,6 +40,8 @@ import yaml
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO_ROOT, "src"))
 
+from gaia_cli.frontmatter import splitRecordFences  # noqa: E402
+
 try:
     from gaia_cli.trustMagnitude import calculateTrustMagnitude, deriveTrustGrade
 except ImportError:
@@ -76,20 +78,17 @@ def load_registry():
 
     named = {}
     for path in glob.glob(os.path.join(REPO_ROOT, "registry", "named", "**", "*.md"), recursive=True):
-        with open(path, "r", encoding="utf-8") as f:
+        with open(path, "r", encoding="utf-8-sig") as f:
             content = f.read()
-        if not content.startswith("---"):
+        frontmatter, body = splitRecordFences(content, path)
+        if frontmatter is None:
             continue
-        parts = content.split("---", 2)
-        if len(parts) < 3:
-            continue
-        data = yaml.safe_load(parts[1])
+        data = yaml.safe_load(frontmatter)
         if not isinstance(data, dict) or "id" not in data:
             continue
-        body = parts[2].strip()
         named[data["id"]] = {
             "meta": data,
-            "body": body,
+            "body": body.strip(),
             "path": os.path.relpath(path, REPO_ROOT),
         }
     return nodes, named
@@ -268,54 +267,6 @@ def filterFrozenMutationFindings(findings, protected):
     }
 
 
-def componentBlobLink(component, named):
-    """True when a suite component resolves in the named map with a blob/ link."""
-    meta = (named.get(component) or {}).get("meta", {})
-    links = meta.get("links", {})
-    gh = links.get("github", "") if isinstance(links, dict) else ""
-    return isinstance(gh, str) and "blob/" in gh
-
-
-def starBarFindings(skillId, item, named, stars):
-    """Star-bar findings for one 3★+ named skill (META.md section 2.4).
-
-    A suite root needs no links.github of its own: each component carries its
-    own blob/branch/subpath link, so the check moves to the components.
-    """
-    data = item["meta"]
-    links = data.get("links", {})
-    gh = links.get("github", "") if isinstance(links, dict) else ""
-    components = data.get("suiteComponents") or []
-    if components and not gh:
-        missing = [str(c) for c in components if not componentBlobLink(c, named)]
-        if not missing:
-            return []
-        return [{
-            "target": skillId,
-            "priority": "P1",
-            "reason": f"{stars}★ suite components lack a links.github blob/ URL: {', '.join(missing)}",
-            "suggestedAction": "Add canonical SKILL.md blob URL to each listed component or demote the suite to 1★",
-            "sources": [item["path"]],
-        }]
-    if not gh:
-        return [{
-            "target": skillId,
-            "priority": "P1",
-            "reason": f"{stars}★ skill has no links.github",
-            "suggestedAction": "Add canonical SKILL.md blob URL or demote to 1★",
-            "sources": [item["path"]],
-        }]
-    if not components and "blob/" not in gh:
-        return [{
-            "target": skillId,
-            "priority": "P1",
-            "reason": f"{stars}★ non-suite component links.github does not point to a concrete blob/ path: {gh}",
-            "suggestedAction": "Update link to point to concrete SKILL.md blob URL",
-            "sources": [item["path"]],
-        }]
-    return []
-
-
 def run_meta_sweep():
     print("=== Gaia Meta Sweep Audit ===")
     nodes, named = load_registry()
@@ -334,7 +285,25 @@ def run_meta_sweep():
             continue
         stars = parse_star(data.get("level", ""))
         if stars >= 3:
-            findings["star-bar"].extend(starBarFindings(skill_id, item, named, stars))
+            links = data.get("links", {})
+            gh = links.get("github", "") if isinstance(links, dict) else ""
+            is_suite_capstone = bool(data.get("suiteComponents"))
+            if not gh:
+                findings["star-bar"].append({
+                    "target": skill_id,
+                    "priority": "P1",
+                    "reason": f"{stars}★ skill has no links.github",
+                    "suggestedAction": "Add canonical SKILL.md blob URL or demote to 1★",
+                    "sources": [item["path"]],
+                })
+            elif not is_suite_capstone and "blob/" not in gh:
+                findings["star-bar"].append({
+                    "target": skill_id,
+                    "priority": "P1",
+                    "reason": f"{stars}★ non-suite component links.github does not point to a concrete blob/ path: {gh}",
+                    "suggestedAction": "Update link to point to concrete SKILL.md blob URL",
+                    "sources": [item["path"]],
+                })
 
     # 2. Liveness
     print("Dimension 2: Evidence & Source Liveness...")

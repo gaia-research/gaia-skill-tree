@@ -79,8 +79,7 @@ class TrustCommand(Command):
     def execute(self, args: argparse.Namespace) -> int | None:
         from gaia_cli.main import trust_explain_command, get_parser
         if getattr(args, "trust_command", None) == "explain":
-            trust_explain_command(args)
-            return 0
+            return trust_explain_command(args)
         else:
             parser, _ = get_parser()
             # Find the trust parser choice to print help

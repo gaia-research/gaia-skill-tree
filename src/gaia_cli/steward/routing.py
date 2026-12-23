@@ -52,7 +52,7 @@ from gaia_cli.steward.calibrationroute import (
     CALIBRATION_ROUTE_RULE_ID,
     ineligibilityReason,
 )
-from gaia_cli.steward.policy import WORKFLOW_ROUTE_DEBT_KIND, WORKFLOW_ROUTE_RULE_ID, StewardPolicy
+from gaia_cli.steward.policy import WEEKLYPATHS, WORKFLOW_ROUTE_DEBT_KIND, WORKFLOW_ROUTE_RULE_ID, StewardPolicy
 from gaia_cli.steward.receipts import (
     ensure_local_state_path,
     exclusive_scan_lock,
@@ -65,6 +65,7 @@ from gaia_cli.steward.verification import (
     MAX_TRANSCRIPT_BYTES,
     VerificationError,
     VerificationVerdict,
+    _in_scope,
     calibration_structure_violations,
     workflow_history_check,
     evaluate,
@@ -75,12 +76,18 @@ from gaia_cli.steward.verification import (
     read_text_input,
 )
 from gaia_cli.steward.primitives.inputs import parse_instant, SensorUnavailable
+from gaia_cli.steward import weekly_recovery
+from gaia_cli.steward.weekly_reports import WeeklyReportSensor, published_commit
 
 LOGGER = logging.getLogger(__name__)
 
 
 class RoutingError(RuntimeError):
     """A routing precondition was not proven; no report is rendered."""
+
+
+class CoverageDeferred(RoutingError):
+    """Sensor input coverage is incomplete, so nothing was judged; verify again once it is restored."""
 
 
 class LaneEmpty(RoutingError):
@@ -149,7 +156,7 @@ class RoutingResult:
 
 def _assert_known_fresh_scan(scan: ScanResult) -> None:
     if scan.receipt.coverage_unknown:
-        raise RoutingError(
+        raise CoverageDeferred(
             "sensor coverage is unknown; refusing routing: "
             + ", ".join(scan.receipt.coverage_unknown)
         )
@@ -248,6 +255,26 @@ def _assert_calibration_eligible(rule: Any, debt: Debt) -> None:
         reason = ineligibilityReason(debt.observed_state, debt.current_state.get("level"))
     if reason is not None:
         raise RoutingError(f"debt {debt.id} is not eligible for rule {rule.id}: {reason}")
+
+
+def _packet_paths(root: Path, rule: Any, debt: Debt) -> tuple[str, ...]:
+    if rule.id != weekly_recovery.RULE and debt.kind != weekly_recovery.KIND:
+        return rule.allowed_paths
+    scoped = weekly_recovery.paths_for(debt.subject.id, debt.observed_state)
+    if (rule.id != weekly_recovery.RULE or debt.kind != weekly_recovery.KIND
+            or debt.source != WeeklyReportSensor.id or not scoped):
+        reason = debt.observed_state.get("laneIneligibleReason") or "not a proven additive one-week recovery"
+        raise RoutingError(f"debt {debt.id} is not eligible for weekly recovery: {reason}")
+    try:
+        current = published_commit(root)
+    except SensorUnavailable as exc:
+        raise RoutingError(str(exc)) from exc
+    if debt.observed_state.get("mainCommit") != current:
+        raise RoutingError("weekly publication ref changed; rescan before dispatching")
+    # The recovery module narrows the founder-gated limit to one week; it can never widen it.
+    if any(not any(_in_scope(path, pattern) for pattern in WEEKLYPATHS) for path in scoped):
+        raise RoutingError("weekly recovery asked for a path outside the report archive")
+    return scoped
 
 
 def _routing_evidence(debt: Debt) -> dict[str, Any]:
@@ -503,6 +530,14 @@ def _is_scan_fresh(
                     != _input_status_at(ts, now_dt, max_age, future_tol)
                 ):
                     return False
+    # HEAD cleanliness alone cannot authenticate a cached publication observation.
+    publication = next((obs for obs in scan.observations if obs.source == WeeklyReportSensor.id), None)
+    if publication is not None:
+        try:
+            if published_commit(root) != publication.provenance.get("mainCommit") or started_dt.date() != now_dt.date():
+                return False
+        except SensorUnavailable:
+            return False
     # Ensure time-sensitive sensor inputs have not transitioned status
     max_census_age = getattr(getattr(policy, "issue_hygiene", None), "maxCensusAgeSeconds", 6 * 3600)
     for observation in scan.observations:
@@ -724,7 +759,7 @@ def render_lane_next(
         packet = DispatchPacket.create(
             head_commit=head_commit, debt=debt.to_dict(), evidence=_routing_evidence(debt), authority=debt.authority,
             rule=rule.id, routine=rule.routine, objective=rule.objective,
-            allowed_paths=rule.allowed_paths, allowed_commands=rule.allowed_commands,
+            allowed_paths=_packet_paths(root, rule, debt), allowed_commands=rule.allowed_commands,
             forbidden_paths=rule.forbidden_paths, stop_conditions=rule.stop_conditions,
             proof=rule.proof, budget=policy.routing_budget, capability=rule.capability,
         )
@@ -829,7 +864,7 @@ def render_dispatch(
         return DispatchPacket.create(
             head_commit=head_commit, debt=debt.to_dict(), evidence=_routing_evidence(debt), authority=debt.authority,
             rule=rule.id, routine=rule.routine, objective=rule.objective,
-            allowed_paths=rule.allowed_paths, allowed_commands=rule.allowed_commands,
+            allowed_paths=_packet_paths(root, rule, debt), allowed_commands=rule.allowed_commands,
             forbidden_paths=rule.forbidden_paths, stop_conditions=rule.stop_conditions,
             proof=rule.proof, budget=policy.routing_budget, capability=rule.capability,
         )
@@ -1127,12 +1162,39 @@ def _not_evaluated_key(receipt: Any) -> frozenset[tuple[str, bool]]:
     )
 
 
+def _coverageGaps(scan: ScanResult, tree: Path) -> tuple[frozenset[tuple[str, str, str]], frozenset[str]]:
+    """What a scratch scan could not see: (unknown sensors with why, partial-coverage entries).
+
+    The scratch tree's own path and every number are blanked, so the same gap reads the same
+    in both trees even when its message carries an age that grows between the two scans.
+    """
+
+    def stable(text: str) -> str:
+        return re.sub(r"\d+", "N", text.replace(str(tree), "<tree>"))
+
+    why = {
+        observation.subject.id: observation.observed_state
+        for observation in scan.observations
+        if observation.kind == "sensor_coverage_unknown" and observation.status == "drift"
+    }
+    unknown = frozenset(
+        (sensor, str(why.get(sensor, {}).get("errorType", "")), stable(str(why.get(sensor, {}).get("error", ""))))
+        for sensor in scan.receipt.coverage_unknown
+    )
+    partial = frozenset(
+        json.dumps(item, sort_keys=True, default=str).replace(str(tree), "<tree>")
+        for item in scan.receipt.partial_coverage
+    )
+    return unknown, partial
+
+
 def compute_patch_attribution(
     repo_root: Path,
     diff_text: str,
     target_debt_id: str,
     controller: StewardController,
     base_commit: str | None = None,
+    deferReasons: list[str] | None = None,
 ) -> Sequence[str] | None:
     """Compute which debts were introduced specifically by a candidate patch.
 
@@ -1146,6 +1208,11 @@ def compute_patch_attribution(
     scratch directory exists: a diff naming an absolute, ``..``, ``.git`` or
     otherwise unsafe path is refused without touching the filesystem, and the
     apply never uses ``--unsafe-paths``.
+
+    None has one cause that is not the patch's doing: the unpatched tree has the
+    same sensor coverage gap as the patched one, and no debt the patch introduced
+    was seen. Only then is a reason appended to ``deferReasons``, so the caller can
+    defer the verification instead of judging the patch.
     """
     if not _diff_paths_safe(diff_text):
         return None
@@ -1221,25 +1288,42 @@ def compute_patch_attribution(
         # Scan patched directory with controller
         patched_scan = controller.scan(patched_dir)
 
-        # Fail closed on unknown or partial coverage, or when the two scans were
-        # blind in different places. A sensor that is not evaluated in BOTH scans
-        # (identically, e.g. an optional input that is absent) is a symmetric blind
-        # spot: it can neither add nor hide a difference between base and patch.
-        if any(
-            receipt.coverage_unknown or receipt.partial_coverage
-            for receipt in (base_scan.receipt, patched_scan.receipt)
-        ):
+        baseGaps = _coverageGaps(base_scan, base_dir)
+        patchedGaps = _coverageGaps(patched_scan, patched_dir)
+        base_debts = {debt.id for debt in base_scan.open_debts}
+        if patchedGaps[0] - baseGaps[0]:
+            # An input can expire between the two scans. Scan the unpatched tree again:
+            # only a gap it shows too is the input's; otherwise the patch stays the suspect.
+            base_scan = controller.scan(base_dir)
+            baseGaps = _coverageGaps(base_scan, base_dir)
+            base_debts |= {debt.id for debt in base_scan.open_debts}
+
+        # Fail closed when the two scans were blind in different places. A sensor
+        # that is not evaluated in BOTH scans (identically, e.g. an optional input
+        # that is absent) is a symmetric blind spot: it can neither add nor hide a
+        # difference between base and patch.
+        if baseGaps != patchedGaps:
             return None
         if _not_evaluated_key(base_scan.receipt) != _not_evaluated_key(patched_scan.receipt):
             return None
 
-        base_debts = {debt.id for debt in base_scan.open_debts}
         patched_debts = {debt.id for debt in patched_scan.open_debts}
 
         # Extract introduced debts
         introduced_debts = tuple(
             sorted(set(patched_debts) - set(base_debts) - {target_debt_id})
         )
+        unknown, partial = patchedGaps
+        if (unknown or partial) and not introduced_debts:
+            # Unknown is not healthy: nothing was seen to be wrong with the patch, but
+            # a blind or partial sensor cannot say so either.
+            if deferReasons is not None:
+                named = sorted({item[0] for item in unknown} | {str(json.loads(i).get("sensor")) for i in partial})
+                deferReasons.append(
+                    "attribution deferred: sensor input coverage is incomplete with and without the patch "
+                    f"({', '.join(named)}); restore the sensor input and verify again"
+                )
+            return None
         return introduced_debts
     except Exception:  # steward: best-effort: any scan or patch failure yields None (unknown), never an empty tuple
         return None
@@ -1507,6 +1591,9 @@ def render_verification(
             "workflow_baseline": workflow_baseline,
             "calibration_violations": calibration_structure_violations(root, packet, change_set),
             "history_check": workflow_history_check(packet, transcript_text),
+            "weekly_recovery_violations": weekly_recovery.recovery_violations(
+                root, packet, change_set, diff_text, transcript, resolved_base_commit, scan.receipt.finished_at
+            ),
         }
         # Scope is a pure function of the diff and the envelope, so it is decided
         # before anything is applied. An out-of-scope change set is never handed to
@@ -1518,13 +1605,26 @@ def render_verification(
                 reasons=unattributed.reasons
                 + ("patch attribution not run: the change set is out of scope",),
             )
+        inputGaps: list[str] = []
         patch_introduced_debt = compute_patch_attribution(
             repo_root=root,
             diff_text=diff_text,
             target_debt_id=str(packet.debt.get("id")),
             controller=active_controller,
             base_commit=resolved_base_commit,
+            deferReasons=inputGaps,
         )
+        # Deferred like an unknown root scan: raising rolls back, so no receipt, lane
+        # move or attempt is recorded. A disqualifying fact that needs no attribution
+        # is still judged now.
+        if (
+            inputGaps
+            and unattributed.proof_valid
+            and unattributed.finding_confirmed
+            and unattributed.authority_still_valid
+            and not unattributed.guards_weakened
+        ):
+            raise CoverageDeferred(inputGaps[0])
         attribution_failed = patch_introduced_debt is None
         verdict = evaluate(
             **common, patch_introduced_debt=patch_introduced_debt, attribution_failed=attribution_failed
@@ -1620,6 +1720,7 @@ def render_founder_queue(repo_root: Path, *, controller: StewardController | Non
     def build(scan: ScanResult) -> FounderQueue:
         _assert_known_fresh_scan(scan)
         groups: dict[tuple[str, str], list[Debt]] = {}
+        unrouted: dict[str, int] = {}
         # Debt the rolling lane gave up on belongs here. Exhausting the attempt
         # ceiling is exactly the permitted B → C downgrade: bounded repair kept
         # failing, so the envelope — not the attempt — is the likelier defect,
@@ -1647,7 +1748,10 @@ def render_founder_queue(repo_root: Path, *, controller: StewardController | Non
                 continue
             rule = policy.founder_rule_for(debt.kind)
             if rule is None:
-                raise RoutingError(f"unsupported Class C routing debt: {debt.id}")
+                # No rule, so no question: count it and keep the rest of the
+                # queue. The count marks the queue incomplete (#2733).
+                unrouted[debt.kind] = unrouted.get(debt.kind, 0) + 1
+                continue
             if rule.authority is not AuthorityClass.C:
                 raise RoutingError(f"authority mismatch for founder debt: {debt.id}")
             raw_target = debt.observed_state.get(rule.decision_target_field)
@@ -1669,7 +1773,7 @@ def render_founder_queue(repo_root: Path, *, controller: StewardController | Non
                 debt_ids=tuple(item.id for item in ordered),
                 evidence=tuple(_routing_evidence(item) for item in ordered),
             ))
-        return FounderQueue.create(tuple(decisions))
+        return FounderQueue.create(tuple(decisions), unrouted)
 
     return _scan_and_persist_routing(root, policy, "founder", controller or StewardController(), build)
 

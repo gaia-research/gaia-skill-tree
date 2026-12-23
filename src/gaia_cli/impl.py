@@ -313,7 +313,7 @@ def _detect_github_username():
             m = re.search(r"github\.com[:/]([^/]+?)(?:\.git)?(?:/|$)", r.stdout.strip())
             if m:
                 return m.group(1)
-    except (OSError, subprocess.SubprocessError):
+    except (OSError, subprocess.SubprocessError, UnicodeDecodeError):
         pass
     # Fallback: noreply GitHub email (e.g. 12345+username@users.noreply.github.com)
     try:
@@ -326,7 +326,7 @@ def _detect_github_username():
             )
             if m:
                 return m.group(1)
-    except (OSError, subprocess.SubprocessError):
+    except (OSError, subprocess.SubprocessError, UnicodeDecodeError):
         pass
     # Fallback: git display name → slug
     try:
@@ -339,7 +339,7 @@ def _detect_github_username():
             )
             if slug:
                 return slug
-    except (OSError, subprocess.SubprocessError):
+    except (OSError, subprocess.SubprocessError, UnicodeDecodeError):
         pass
     return None
 
@@ -2525,17 +2525,11 @@ def _load_skill_record_for_info(skill_id: str, registry_path: str) -> dict | Non
         _find_named_file,
         _parse_md,
     )
-    from gaia_cli.commands.dev.helpers import DevPreflightError
     from gaia_cli.registry import named_skills_dir, registry_nodes_dir
 
     if "/" in skill_id:
         named_dir = Path(named_skills_dir(registry_path))
-        try:
-            target = _find_named_file(named_dir, skill_id)
-        except DevPreflightError:
-            # An unreadable named record makes the lookup ambiguous; this display
-            # path stays silent rather than aborting `gaia skills info`.
-            return None
+        target = _find_named_file(named_dir, skill_id)
         if not target:
             return None
         meta, _ = _parse_md(target)
@@ -4144,7 +4138,7 @@ def get_parser():
     dev_docs.add_argument(
         "--check",
         action="store_true",
-        help="Fail (exit 1) if generated docs drift from source. NOTE: not read-only — it regenerates Class P/S artifacts, then compares; commit any docs/graph/* (Class S) changes it produces.",
+        help="Fail (exit 1) if generated docs drift from source. It works on a scratch copy and changes no file; run `gaia dev docs` to apply.",
     )
 
     dev_mcp = dev_sub.add_parser(
@@ -4441,7 +4435,7 @@ def main():
         path_command(args)
     elif args.command == "trust":
         if getattr(args, "trust_command", None) == "explain":
-            trust_explain_command(args)
+            sys.exit(trust_explain_command(args))
         else:
             _, subparsers = get_parser()
             subparsers.choices["trust"].print_help()
@@ -4458,29 +4452,77 @@ def main():
         parser.print_help()
 
 
+def readNamedRecord(registryPath, skillId):
+    """Return the frontmatter of ``registry/named/<contributor>/<slug>.md``, or None."""
+    from gaia_cli.frontmatter import load_yaml_simple, split_frontmatter
+    from gaia_cli.registry import named_skills_dir
+
+    contributor, slug = skillId.split("/", 1)
+    path = Path(named_skills_dir(registryPath)) / contributor / f"{slug}.md"
+    try:
+        _, fmText, _ = split_frontmatter(path.read_text(encoding="utf-8"))
+    except OSError:
+        return None
+    fm = load_yaml_simple(fmText)
+    return fm if isinstance(fm, dict) and fm.get("id") == skillId else None
+
+
 def trust_explain_command(args):
-    """Implement `gaia trust explain <skillId>`."""
-    from gaia_cli.trustMagnitude import explainTrustMagnitude
+    """Implement `gaia trust explain <skillId>`.
+
+    Reads the same merged generic + named map `scripts/trust_appraise.py`
+    builds (`gaia_cli.registryMaps.buildMergedSkillMap`), from the registry
+    the CLI resolved, so the explanation and the appraisal cannot drift.
+    Returns the process exit code: 0 on success, 1 when the id is unknown.
+    """
+    from gaia_cli.frozen import FrozenCustodyError, frozenLock, registryFrozenIds
     from gaia_cli.fusionScore import explainFusionScore
     from gaia_cli.registryMaps import buildMergedSkillMap
+    from gaia_cli.trustMagnitude import explainTrustMagnitude
 
     skillId = args.skillId
-    # main() already resolves args.registry; resolving again keeps direct
-    # callers (and the bundled-snapshot fallback) on the same path.
-    registryPath = resolve_registry_path(getattr(args, "registry", None))
-
-    # Merged generic + named map keyed by full id. Pass it whole so
-    # suite-component origin IDs resolve in _gradedOriginCount (named skill
-    # IDs miss a generic-only map).
+    registryPath = getattr(args, "registry", None) or "."
     mergedMap = buildMergedSkillMap(registryPath)
-    genericSkillMap = mergedMap
+    # Named skills carry a genericSkillRef; everything else is a generic node.
+    # The merged map already resolves suite-component origins by named id
+    # (_gradedOriginCount), which is why it is passed as the generic map.
     namedSkillMap = {k: v for k, v in mergedMap.items() if v.get("genericSkillRef")}
 
-    # Try named first, then generic
-    skill = namedSkillMap.get(skillId) or genericSkillMap.get(skillId)
+    skill = mergedMap.get(skillId)
+    if skill is None and "/" in skillId:
+        # The merged map keeps only `status: named` records (the bucket
+        # filter). An awakened or redacted record is still a named skill
+        # with evidence; read it directly, as trust_appraise does.
+        skill = readNamedRecord(registryPath, skillId)
     if skill is None:
-        print(f"Skill '{skillId}' not found in registry.")
+        print(f"Skill '{skillId}' not found in registry.", file=sys.stderr)
+        if not mergedMap:
+            print(
+                f"The registry at {registryPath} has no skills. Run `gaia pull`, "
+                "or pass --registry <checkout>.",
+                file=sys.stderr,
+            )
         return 1
+
+    try:
+        frozen = registryFrozenIds([*namedSkillMap.values(), skill], registryPath)
+    except FrozenCustodyError as error:
+        print(f"Error: {error}\nFix: {error.fix}", file=sys.stderr)
+        return 1
+    if skillId in frozen:
+        lock = frozenLock(skill)
+        if lock is None:
+            print(
+                f"Frozen skill '{skillId}' lacks a valid trustMagnitude/overallTrustGrade lock.",
+                file=sys.stderr,
+            )
+            return 1
+        lockedTm, lockedGrade = lock
+        print(
+            f"Frozen: the published standing is the locked Trust Magnitude {lockedTm:g} "
+            f"(grade {lockedGrade}). The breakdown below is a fresh recomputation, not its standing."
+        )
+        print()
 
     output = explainTrustMagnitude(skill, genericSkillMap=mergedMap, namedSkillMap=namedSkillMap)
     print(output)

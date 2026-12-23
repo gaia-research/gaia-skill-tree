@@ -275,7 +275,31 @@ def test_stamp_finding_does_not_alter_calibration_findings(tmp_path: Path) -> No
     assert calibration.to_dict() == plain[0].to_dict()
 
 
-def test_upstream_deprecated_skill_keeps_its_rank_and_stale_stamp_is_excluded(tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    "freeze",
+    [
+        {"timeline": [{"action": "upstream_deprecated", "timestamp": "2026-01-01T00:00:00Z"}]},
+        {"frozen": True},
+        {"frozenAt": "2026-01-01T00:00:00Z"},
+    ],
+    ids=["upstream-deprecated", "frozen-flag", "frozen-at"],
+)
+def test_frozen_skill_stamp_is_its_lock_not_a_stale_finding(tmp_path: Path, freeze: dict) -> None:
+    """#2700: a frozen record keeps its locked TM/grade (gaia_cli.frozen), and
+    ``calibrate-trust-magnitude`` refuses to restamp it, so a locked stamp that
+    differs from today's engine is not ``trust_stamp_stale`` debt."""
+
+    repo = _fixture(tmp_path / "frozen", level="3★", trustMagnitude=10.0, overallTrustGrade="C", **freeze)
+    live = _fixture(tmp_path / "live", level="3★", trustMagnitude=10.0, overallTrustGrade="C")
+
+    assert [item.kind for item in TrustCalibrationDriftSensor().scan(repo, NOW)] == []
+    # Guard the guard: the same stamp on an unfrozen record is stale.
+    (stale,) = TrustCalibrationDriftSensor().scan(live, NOW)
+    assert stale.kind == "trust_stamp_stale"
+    assert stale.observed_state["staleFields"] == ["trustMagnitude", "overallTrustGrade"]
+
+
+def test_frozen_skill_keeps_its_rank_and_its_locked_stamp(tmp_path: Path) -> None:
     repo = _fixture(
         tmp_path,
         level="5★",
@@ -283,47 +307,26 @@ def test_upstream_deprecated_skill_keeps_its_rank_and_stale_stamp_is_excluded(tm
         timeline=[{"action": "upstream_deprecated", "timestamp": "2026-01-01T00:00:00Z"}],
     )
 
-    assert [item.kind for item in TrustCalibrationDriftSensor().scan(repo, NOW)] == []
+    assert TrustCalibrationDriftSensor().scan(repo, NOW) == []
 
 
-@pytest.mark.parametrize(
-    ("stamp", "fields"),
-    [
-        ({"overallTrustGrade": "A"}, ["overallTrustGrade"]),
-        ({"trustMagnitudeInputHash": "stale"}, ["trustMagnitudeInputHash"]),
-        ({"trustMagnitude": 10.0}, ["trustMagnitude"]),
-        ({"trustMagnitude": 10.0, "overallTrustGrade": "A", "trustMagnitudeInputHash": "stale"},
-         ["trustMagnitude", "overallTrustGrade", "trustMagnitudeInputHash"]),
-    ],
-    ids=["grade", "hash", "tm", "mixed"],
-)
-@pytest.mark.parametrize("frozen", [False, True], ids=["nonfrozen", "frozen"])
-def test_frozen_excludes_only_stale_stamp_emission(
-    tmp_path: Path, stamp: dict, fields: list[str], frozen: bool
-) -> None:
-    repo = _fixture(tmp_path, level="3★", frozen=frozen, **stamp)
-    before = tree_digest(repo)
-    observations = TrustCalibrationDriftSensor().scan(repo, NOW)
-    stamps = [item for item in observations if item.kind == "trust_stamp_stale"]
-    if frozen:
-        assert stamps == []
-    else:
-        assert len(stamps) == 1
-        assert stamps[0].observed_state["staleFields"] == fields
-    assert tree_digest(repo) == before
+def test_component_of_a_frozen_suite_keeps_its_locked_stamp(tmp_path: Path) -> None:
+    """#2700: suite-inherited freezing counts, through the canonical frozen set."""
 
+    capstone = yaml.safe_load(_named("owner/suite", level="3★").split("---", 2)[1])
+    capstone.update({"frozen": True, "suiteComponents": ["owner/child"], "trustMagnitude": round(EFFECTIVE_TM, 2)})
+    capstoneText = "---\n" + yaml.safe_dump(capstone, sort_keys=False, allow_unicode=True) + "---\n"
+    files = {
+        "registry/nodes/fusion/parent-platform.json": json.dumps(PARENT),
+        "registry/named/owner/child.md": _named("owner/child", level="3★", trustMagnitude=10.0),
+    }
+    unfrozen = make_repo(tmp_path / "alone", dict(files))
+    frozen = make_repo(tmp_path / "suite", {**files, "registry/named/owner/suite.md": capstoneText})
 
-def test_frozen_stale_record_still_reports_calibration_and_validates_parent(tmp_path: Path) -> None:
-    repo = _fixture(tmp_path, level="5★", frozen=True, trustMagnitude=10.0, overallTrustGrade="A")
-    (observation,) = TrustCalibrationDriftSensor().scan(repo, NOW)
-    assert observation.kind == "trust_calibration_drift"
-    assert observation.observed_state["frozen"] is True
-    assert observation.observed_state["commandWouldBeRefused"] is True
-    assert observation.observed_state["laneEligible"] is False
-
-    (repo / "registry/nodes/fusion/parent-platform.json").unlink()
-    with pytest.raises(SensorUnavailable, match="genericSkillRef"):
-        TrustCalibrationDriftSensor().scan(repo, NOW)
+    assert [(o.kind, o.subject.id) for o in TrustCalibrationDriftSensor().scan(unfrozen, NOW)] == [
+        ("trust_stamp_stale", "owner/child")
+    ]
+    assert [o for o in TrustCalibrationDriftSensor().scan(frozen, NOW) if o.kind == "trust_stamp_stale"] == []
 
 
 def test_stamp_findings_resolve_through_the_controller_when_restamped(tmp_path: Path) -> None:

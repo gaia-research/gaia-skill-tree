@@ -69,13 +69,13 @@ def test_ledger_and_leaderboard_preserve_same_origin_snapshot(tmp_path, monkeypa
     monkeypatch.setattr(ledger, "NAMED_DIR", tmp_path / "registry/named")
     monkeypatch.setattr(ledger, "DEFAULT_OUT", tmp_path / "docs/graph/ledger/data.json")
     monkeypatch.setattr(ledger, "buildRows", lambda: [])
-    monkeypatch.setattr(ledger, "readGaiaVersion", lambda: "8.29.1")
     monkeypatch.setattr(sys, "argv", ["generateLeaderboardData.py", "--out", str(output)])
     assert ledger.main() == 0
     expected = publicOriginStandings(named["buckets"])
     assert set(expected) == {"shared"}
     data = json.loads(output.read_text())
     assert data["originStandings"] == expected
+    assert "version" not in data
     assert data["rows"] == []  # no invented named row/rank to expose the holder
     build_leaderboard(tmp_path / "api", output, {"a/tool"}, expected)
     api = json.loads((tmp_path / "api/leaderboard.json").read_text())

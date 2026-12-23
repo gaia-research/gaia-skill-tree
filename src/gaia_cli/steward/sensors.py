@@ -20,6 +20,7 @@ from gaia_cli.steward.mirrors import (
     MirrorSpec,
     is_ignored as _is_ignored,
 )
+from gaia_cli.frontmatter import splitRecordFences
 from gaia_cli.registryMaps import buildMergedSkillMap
 from gaia_cli.steward.models import Observation, SensorScan, Subject, stable_json
 from gaia_cli.steward.primitives.files import SensorUnavailable, SkipLog, tracked_files
@@ -1659,7 +1660,9 @@ class TrustCalibrationDriftSensor:
     recomputation-only stamp is refreshed inside the PR that changes the
     evidence (``gaia dev evidence`` / ``rm-evidence``) and this sensor is the
     periodic backstop that reports whatever escaped it; anything that is not a
-    pure recomputation keeps its governed authority. A would-be demotion whose
+    pure recomputation keeps its governed authority. Frozen skills are not
+    judged for stale stamps: their stamp is the locked TM/grade (#2700). A
+    would-be demotion whose
     effective evidence pool is empty is reported as its own Class C
     ``trust_evidence_gap`` (#2201, ruling 2026-11-06, 11A), never as drift.
     """
@@ -1700,6 +1703,40 @@ class TrustCalibrationDriftSensor:
         if liveUsageRequired(target) and not frozen and not passesLiveUsageGate(skill):
             return "3★", True
         return target, False
+
+    @classmethod
+    def _uniqueOriginCapFor(
+        cls, target: str, current_level: str, skill: dict, frozen: bool, gates: "_CalibrationGateProbe",
+    ) -> tuple[str, bool]:
+        """Cap a promotion target the Unique-branch Origin gate would refuse (#2730).
+
+        META.md 4.1 / founder ruling 2026-10-30: on the Unique branch (no
+        ``suiteComponents``) 4★ Unique and 5★ Unique Ultimate require the skill to be
+        its own bucket's derived Origin, and ``gaia dev calibrate`` refuses a raise to
+        either when it is not. Proposing that raise would demand a promotion the
+        canonical command refuses, so the target becomes the highest level the gate
+        allows: 4★ when a refused 5★ target would still hold Origin at 4★, else the
+        stored level when it is already 3★ or above, else 3★ (no Origin requirement
+        below 4★).
+
+        Promotions only. A target at or below the stored level is unchanged: lowering
+        a level is always permitted and re-calibrating at the same level is not gated,
+        so an existing 4★ that no longer holds Origin gains no new demotion finding
+        here (moving Origin is governed by merit, META.md 4.1, not by this sensor).
+        Frozen records and the Suite branch are never capped.
+        """
+
+        order = cls._LEVEL_ORDER
+        current = order.get(current_level, 0)
+        if frozen or order[target] < 4 or order[target] <= current:
+            return target, False
+        if not gates.uniqueOriginRefuses(skill, target):
+            return target, False
+        # A 5★ target refused at 5★ may still hold Origin at 4★ (grade S clears A).
+        if target == "5★" and current < 4 and not gates.uniqueOriginRefuses(skill, "4★"):
+            return "4★", True
+        capped = current_level if current >= 3 else "3★"
+        return capped, True
 
     @staticmethod
     def _evidenceGap(skill: dict, context: dict, catalog: dict | None = None) -> dict[str, Any] | None:
@@ -1761,6 +1798,7 @@ class TrustCalibrationDriftSensor:
         catalog: dict | None = None,
         *,
         liveUsageCapped: bool = False,
+        uniqueOriginCapped: bool = False,
     ) -> dict[str, Any]:
         """The observed state of one ``trust_calibration_drift`` finding."""
 
@@ -1796,6 +1834,10 @@ class TrustCalibrationDriftSensor:
             # The grade alone would publish 4★+, but the record has no own live-usage
             # evidence (META.md 2.4, founder ruling 2026-12-01), so the target is 3★.
             state["liveUsageCapped"] = True
+        if uniqueOriginCapped:
+            # The grade alone would publish 4★+, but the skill is not its bucket's
+            # derived Origin, so the Unique-branch gate refuses that raise (#2730).
+            state["uniqueOriginCapped"] = True
         # Founder ruling F1 makes below-ceiling promotions an executable route;
         # every finding that route may never carry is marked here, stays open
         # and visible, and never holds a lane slot (calibrationroute).
@@ -1819,10 +1861,10 @@ class TrustCalibrationDriftSensor:
         from gaia_cli.steward.calibrationroute import subjectPath
 
         path = repo_root / subjectPath(skill_id)
-        parts = path.read_text(encoding="utf-8").split("---", 2)
-        if len(parts) < 3:
+        frontmatter = _recordFrontmatter(path)
+        if frontmatter is None:
             raise ValueError("no closed frontmatter fence")
-        skill = yaml.safe_load(parts[1]) or {}
+        skill = yaml.safe_load(frontmatter) or {}
         if not isinstance(skill, dict) or skill.get("id") != skill_id:
             raise ValueError("the record does not declare this skill id")
         context = buildMergedSkillMap(repo_root)
@@ -1845,6 +1887,9 @@ class TrustCalibrationDriftSensor:
             return current_level, None
         gates = _CalibrationGateProbe(repo_root, context, None)
         target_level, capped = cls._targetFor(grade, skill, gates.frozen(skill_id))
+        target_level, originCapped = cls._uniqueOriginCapFor(
+            target_level, current_level, skill, gates.frozen(skill_id), gates,
+        )
         if current_level == target_level:
             return current_level, None
         gap = cls._evidenceGap(skill, context, catalog)
@@ -1852,7 +1897,7 @@ class TrustCalibrationDriftSensor:
             return current_level, None
         return current_level, sensor._driftState(
             skill_id, skill, current_level, target_level, tm, grade, timeline, gates, context, catalog,
-            liveUsageCapped=capped,
+            liveUsageCapped=capped, uniqueOriginCapped=originCapped,
         )
 
     def scan(self, repo_root: Path, observed_at: str) -> list[Observation]:
@@ -1882,11 +1927,11 @@ class TrustCalibrationDriftSensor:
         for path in sorted(named_root.rglob("*.md")):
             relative = str(path.relative_to(repo_root))
             try:
-                parts = path.read_text(encoding="utf-8").split("---", 2)
-                if len(parts) < 3:
+                frontmatter = _recordFrontmatter(path)
+                if frontmatter is None:
                     skips.add("named-skill-record", relative, "no closed frontmatter fence")
                     continue
-                skill = yaml.safe_load(parts[1]) or {}
+                skill = yaml.safe_load(frontmatter) or {}
             except (OSError, ValueError, yaml.YAMLError):
                 unreadable.append(relative)
                 continue
@@ -1897,10 +1942,6 @@ class TrustCalibrationDriftSensor:
             if not skill_id:
                 skips.add("named-skill-record", relative, "frontmatter declares no skill id")
                 continue
-            # FD-02: frozen records retain intentionally locked trust stamps.
-            # Exclude only the stale-stamp finding; keep evaluating calibration
-            # drift so its frozen/preflight annotations remain visible.
-            frozen = gates.frozen(skill_id)
             parent = skill.get("genericSkillRef")
             if parent and parent not in context:
                 # Inherited evidence would silently be dropped: an own-only
@@ -1924,6 +1965,14 @@ class TrustCalibrationDriftSensor:
             # disagrees with the computed grade, or an own-input hash that no
             # longer matches, is stale even when TM did not move (evidence-type
             # diversity and the independent witness move the grade with TM fixed).
+            #
+            # Frozen skills (self-frozen or inside a frozen suite, the canonical
+            # ``namedFrozenIds`` set) are not judged here (#2700): their stamp IS
+            # the locked TM/grade (``gaia_cli.frozen``, founder ruling
+            # 2026-11-03), so a difference from today's engine is expected, and
+            # ``calibrate-trust-magnitude`` refuses to restamp them anyway.
+            # Post-freeze mutation of a frozen record is FrozenSkillIntegritySensor's
+            # ``frozen_skill_drift``.
             stored_tm = skill.get("trustMagnitude")
             stored_grade = skill.get("overallTrustGrade")
             stored_hash = skill.get("trustMagnitudeInputHash")
@@ -1938,7 +1987,7 @@ class TrustCalibrationDriftSensor:
                 stale_fields.append("overallTrustGrade")
             if stored_hash is not None and stored_hash != computeTrustMagnitudeInputHash(skill):
                 stale_fields.append("trustMagnitudeInputHash")
-            if stale_fields and not frozen:
+            if stale_fields and not gates.frozen(skill_id):
                 has_tm = isinstance(stored_tm, (int, float)) and not isinstance(stored_tm, bool)
                 hold_reasons = holdReasons(skill.get("level"), grade, stored_grade)
                 current_stamp: dict[str, Any] = {}
@@ -2003,6 +2052,9 @@ class TrustCalibrationDriftSensor:
             if current_level not in self._TARGET_LEVEL.values():
                 continue
             target_level, capped = self._targetFor(grade, skill, gates.frozen(skill_id))
+            target_level, originCapped = self._uniqueOriginCapFor(
+                target_level, current_level, skill, gates.frozen(skill_id), gates,
+            )
             if current_level == target_level:
                 continue
             gap = self._evidenceGap(skill, context, catalog)
@@ -2041,7 +2093,7 @@ class TrustCalibrationDriftSensor:
                 current_state={"level": current_level},
                 observed_state=self._driftState(
                     skill_id, skill, current_level, target_level, tm, grade, timeline, gates, context, catalog,
-                    liveUsageCapped=capped,
+                    liveUsageCapped=capped, uniqueOriginCapped=originCapped,
                 ),
                 confidence=1.0,
                 provenance={"path": relative},
@@ -2114,13 +2166,54 @@ class _CalibrationGateProbe:
         self._skips = skips
         self._pool: Any = None
         self._frozen: frozenset[str] | None = None
+        self._frozenUnprovable = False
 
     def frozen(self, skill_id: str) -> bool:
         if self._frozen is None:
-            from gaia_cli.commands.dev.helpers import namedFrozenIds
+            from gaia_cli.commands.dev.helpers import DevPreflightError, namedFrozenIds
 
-            self._frozen = namedFrozenIds(str(self._root))
+            try:
+                self._frozen = namedFrozenIds(str(self._root))
+            except DevPreflightError:
+                # Unreadable named records make custody unprovable (#2608):
+                # treat every skill as frozen so nothing is proposed for change.
+                self._frozenUnprovable = True
+                self._frozen = frozenset()
+                if self._skips is not None:
+                    self._skips.add("calibration-gate", "named-records", "frozen custody unprovable: unreadable named record")
+        if self._frozenUnprovable:
+            return True
         return skill_id in self._frozen
+
+    def _originPool(self) -> Any:
+        if self._pool is None:
+            from gaia_cli.origin import contenderPool
+
+            self._pool = contenderPool(str(self._root), self._context)
+        return self._pool
+
+    def uniqueOriginRefuses(self, skill: dict, level: str) -> bool:
+        """True when the Unique-branch Origin requirement refuses ``level`` (#2730).
+
+        The same predicate and inputs as ``_preflight_star_gate`` (the canonical
+        ``gaia dev calibrate`` star gate): ``promotion.checkUniqueBranchGate`` with
+        the scan's merged context and the shared Origin contender pool. Only the
+        Origin clause is read here; the grade and live-usage clauses are already
+        reflected in the target. Suite-branch skills (``suiteComponents``) and levels
+        below 4★ have no bucket-Origin requirement. A predicate that raises caps
+        nothing: the finding keeps its grade target, and ``unmet`` still records
+        the error on it.
+        """
+
+        if skill.get("suiteComponents") or level not in ("4★", "5★"):
+            return False
+        try:
+            from gaia_cli.promotion import checkUniqueBranchGate
+
+            result = checkUniqueBranchGate(skill, level, self._context, self._context, originPool=self._originPool())
+        except Exception:  # noqa: BLE001 - never cap on an error; unmet() records it on the finding
+            return False
+        return not result.get("originPresent")
 
     def unmet(self, skill_id: str, skill: dict, level: str) -> list[dict[str, str]]:
         from gaia_cli.commands.dev.helpers import (
@@ -2134,14 +2227,14 @@ class _CalibrationGateProbe:
         root = str(self._root)
 
         def star_gate() -> None:
-            if level in ("4★", "5★", "6★") and self._pool is None:
-                from gaia_cli.origin import contenderPool
-
-                self._pool = contenderPool(root, self._context)
+            if level in ("4★", "5★", "6★"):
+                self._originPool()
             _preflight_star_gate(skill_id, skill, level, root, mergedMap=self._context, originPool=self._pool)
 
         def mutable() -> None:
             self.frozen(skill_id)  # computes the canonical frozen set once per scan
+            if self._frozenUnprovable:
+                raise DevPreflightError(message="frozen custody unprovable: a named record could not be parsed")
             preflightNamedSkillMutable(root, skill_id, knownFrozen=self._frozen)
 
         # The same predicates, in the same order, as meta_calibrate_command.
@@ -2287,11 +2380,11 @@ class FrozenSkillIntegritySensor:
         for path in sorted(named_root.rglob("*.md")):
             relative = str(path.relative_to(repo_root))
             try:
-                parts = path.read_text(encoding="utf-8").split("---", 2)
-                if len(parts) < 3:
+                frontmatter = _recordFrontmatter(path)
+                if frontmatter is None:
                     skips.add("named-skill-record", relative, "no closed frontmatter fence")
                     continue
-                skill = yaml.safe_load(parts[1]) or {}
+                skill = yaml.safe_load(frontmatter) or {}
                 if not isinstance(skill, dict):
                     skips.add("named-skill-record", relative, "frontmatter is not a mapping")
                     continue
@@ -2978,6 +3071,7 @@ def default_sensors() -> tuple[Sensor, ...]:
     )
     from gaia_cli.steward.issuehygiene.sensor import IssueHygieneSensor
     from gaia_cli.steward.prmaintenance.sensor import PrMaintenanceSensor
+    from gaia_cli.steward.weekly_reports import WeeklyReportSensor
     from gaia_cli.steward.sensors_tests import (
         TestHistorySensor,
         TestIsolationSensor,
@@ -2999,6 +3093,7 @@ def default_sensors() -> tuple[Sensor, ...]:
         TrustCalibrationDriftSensor(),
         FrozenSkillIntegritySensor(),
         RepositoryHygieneSensor(),
+        WeeklyReportSensor(),
         DeadCodeSensor(),
         CodeStructureSensor(),
         ErrorHandlingSensor(),
@@ -3023,6 +3118,19 @@ def default_sensors() -> tuple[Sensor, ...]:
 
 # The controller emits this kind itself when a sensor cannot observe.
 CONTROLLER_DEBT_KINDS = ("sensor_coverage_unknown",)
+
+
+def _recordFrontmatter(path: Path) -> str | None:
+    """A named record's frontmatter; None when it has no closed whole-line fence.
+
+    Callers report None as a visible skip, so a damaged fence never reads as clean.
+    """
+
+    text = path.read_text(encoding="utf-8-sig")
+    try:
+        return splitRecordFences(text)[0]
+    except ValueError:
+        return None
 
 
 def _require_named_records(repo_root: Path, named_root: str) -> Path:

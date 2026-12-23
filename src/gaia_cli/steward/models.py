@@ -319,26 +319,50 @@ class FounderDecision:
         }
 
 
+# Said once per Class C kind that no founder rule covers.
+UNROUTEDNOTE = "No founder rule exists for this kind yet, so nothing is asked and nothing is decided."
+
+
 @dataclass(frozen=True)
 class FounderQueue:
     """Stable, sorted Class C queue rendered from one fresh scan."""
 
     queue_id: str
     decisions: tuple[FounderDecision, ...]
+    # (debt kind, open items) for Class C debt no founder rule covers. Any entry
+    # makes the queue incomplete.
+    unrouted: tuple[tuple[str, int], ...] = ()
 
     @classmethod
-    def create(cls, decisions: tuple[FounderDecision, ...]) -> "FounderQueue":
+    def create(
+        cls, decisions: tuple[FounderDecision, ...], unrouted: Mapping[str, int] | None = None
+    ) -> "FounderQueue":
         ordered = tuple(
             sorted(decisions, key=lambda item: (item.rule, item.decision_target, item.decision_id))
         )
         # This is one queue surface; its content hash records membership.
-        return cls(queue_id="founder-queue-v1", decisions=ordered)
+        return cls(
+            queue_id="founder-queue-v1", decisions=ordered, unrouted=tuple(sorted((unrouted or {}).items()))
+        )
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        payload: dict[str, Any] = {
             "schemaVersion": FOUNDER_QUEUE_SCHEMA,
             "queueId": self.queue_id,
             "decisions": [item.to_dict() for item in self.decisions],
+        }
+        payload.update(self.incompleteness())
+        return payload
+
+    def incompleteness(self) -> dict[str, Any]:
+        """The fields that mark an incomplete queue; empty when every kind is routed."""
+        if not self.unrouted:
+            return {}
+        return {
+            "complete": False,
+            "unrouted": [
+                {"kind": kind, "openDebts": count, "note": UNROUTEDNOTE} for kind, count in self.unrouted
+            ],
         }
 
     @property

@@ -2,7 +2,7 @@
 
 ```
 ══════════════════════════════════════════════════════════════════════
-GAIA SKILL TREE  ·  generated 2026-12-07
+GAIA SKILL TREE  ·  generated 2026-12-21
 ══════════════════════════════════════════════════════════════════════
 ◆ Suite (4★ Extra · 5★ Ultimate · 6★ Apex) · ◉ Unique (4★ · 5★ Unique Ultimate · 6★ Unique Impossible) · ○ Basic   ·   · = fusion (requires component skills)   ·   [N★] = top named-variant stars (blank = no named implementation yet) · (↑ see above) = shared prerequisite
 Shared prerequisites marked (↑ see above) on second occurrence.
@@ -245,11 +245,12 @@ Shared prerequisites marked (↑ see above) on second occurrence.
   ├─ ○ ████████/remotion-maps
   ├─ ○ ████████/remotion-saas
   ├─ ○ ████████/remotion-interactivity
-  └─ ○ heygen-com/embedded-captions  [3★]
+  └─ ○ fahniazz/captions  [4★]
 
 ◆ leonxlnx/taste-skill  [4★]
 ─────────────────────────────────────────────────────────────────
   ├─ ○ emilkowalski/write-swift  [4★]
+  ├─ ○ mankidev/antialgorithm  [4★]
   ├─ ○ emilkowalski/find-animation-opportunities  [4★]
   └─ ○ leonxlnx/image-to-code-skill  [2★]
 
@@ -474,6 +475,7 @@ Uniques — Basic Skills that reached elite mastery (4★+) through depth alone,
     ├─ ○ arcmira/find-quotes  [2★]
     └─ ○ garrytan/context-audit  [2★]
   ◉ mksglu/context-mode  [4★]
+  ◉ mankidev/antialgorithm  [4★]
   ◉ emilkowalski/prototype  [4★]
     ├─ ○ garrytan/benchmark  [2★]
     └─ ○ /plan-decompose
@@ -518,7 +520,7 @@ Uniques — Basic Skills that reached elite mastery (4★+) through depth alone,
        ├─ ○ ████████/remotion-maps
        ├─ ○ ████████/remotion-saas
        ├─ ○ ████████/remotion-interactivity
-       └─ ○ heygen-com/embedded-captions  [3★]
+       └─ ○ fahniazz/captions  [4★]
   ◉ vercel-labs/vercel-react-best-practices  [4★]
   ◉ addy-osmani/code-simplification  [4★]
   ◉ leonxlnx/cook  [4★]
@@ -590,6 +592,7 @@ Basics — basic-tier skills with no prerequisites, listed vertically (not as a 
   ○ leonxlnx/imagegen-frontend-mobile  [2★]
   ○ heygen-com/slideshow  [2★]
   ○ garrytan/enrich  [2★]
+  ○ danielwh2/sprite-stacking  [3★]
   ○ garrytan/remote-mcp  [2★]
   ○ heygen-com/media-use  [2★]
   ○ ████████/huggingface-vision-trainer
@@ -599,7 +602,7 @@ Basics — basic-tier skills with no prerequisites, listed vertically (not as a 
   ○ /prompt-caching
   ○ k-dense-ai/qiskit  [2★]
   ○ nateherkai/scroll-craft  [3★]
-  ○ oso95/scroll-world  [3★]
+  ○ scrolltide/scrolltide-ai-studio  [3★]
   ○ /self-consistency
   ○ /semantic-cache
   ○ ruvnet/stream-chain  [2★]
@@ -615,4 +618,4 @@ Basics — basic-tier skills with no prerequisites, listed vertically (not as a 
   ○ ████████/resend-conference-emails-carefully-with-smtp
 ```
 
-*Generated from gaia.json on 2026-12-07. Do not edit directly.*
+*Generated from gaia.json on 2026-12-21. Do not edit directly.*

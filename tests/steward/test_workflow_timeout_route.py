@@ -847,14 +847,81 @@ def test_insertion_at_the_end_of_a_job_before_the_next_job_is_accepted() -> None
     assert _structural(before, final).scope_valid  # the last job, at end of file
 
 
-def test_crlf_baseline_takes_an_lf_inserted_line_and_keeps_every_existing_byte() -> None:
-    """The diff is split on LF only, so the CR of CRLF context survives and applies exactly."""
+CRLF_BEFORE = REF_BEFORE.replace("\n", "\r\n")
+CRLF_ANCHOR = "    runs-on: ubuntu-latest\r\n    env:"
 
-    before = REF_BEFORE.replace("\n", "\r\n")
-    after = before.replace("    runs-on: ubuntu-latest\r\n    env:", "    runs-on: ubuntu-latest\r\n    timeout-minutes: 15\n    env:", 1)
-    assert after.count("timeout-minutes: 15\n") == 1
-    verdict = _structural(before, after)
+
+def _lfPatch(before: str, after: str) -> str:
+    """A diff split on LF only, as git does; ``_patch`` would also split a lone CR."""
+
+    def records(text: str) -> list[str]:
+        return [part + "\n" for part in text.split("\n")[:-1]]
+
+    return "".join(difflib.unified_diff(records(before), records(after), fromfile=f"a/{CI}", tofile=f"b/{CI}", n=3))
+
+
+def _crlfVerdict(before: str, after: str):
+    return _verdict(_lfPatch(before, after), baseline={CI: before})
+
+
+def _crlfInsert(line: str, before: str = CRLF_BEFORE) -> str:
+    assert before.count(CRLF_ANCHOR) == 1
+    return before.replace(CRLF_ANCHOR, f"    runs-on: ubuntu-latest\r\n{line}    env:", 1)
+
+
+def test_crlf_baseline_takes_a_crlf_inserted_line_and_keeps_every_existing_byte() -> None:
+    """The diff is split on LF only, so the CR of context and inserted lines survives and applies exactly."""
+
+    from gaia_cli.steward.workflowproof import apply_patch
+
+    after = _crlfInsert("    timeout-minutes: 15\r\n")
+    assert after.count("\n") == after.count("\r\n")
+    verdict = _crlfVerdict(CRLF_BEFORE, after)
     assert verdict.scope_valid, verdict.reasons
+    assert apply_patch(CRLF_BEFORE, parse_unified_diff(_lfPatch(CRLF_BEFORE, after)).workflow_patches[0][1]) == after
+
+
+@pytest.mark.parametrize(
+    ("label", "line"),
+    [
+        ("an LF line in a CRLF file", "    timeout-minutes: 15\n"),
+        ("two carriage returns", "    timeout-minutes: 15\r\r\n"),
+        ("a space before the CR", "    timeout-minutes: 15 \r\n"),
+        ("a comment before the CR", "    timeout-minutes: 15 # why\r\n"),
+        ("another key", "    continue-on-error: true\r\n"),
+        ("an out-of-range value", "    timeout-minutes: 361\r\n"),
+        ("an extra blank CRLF line", "    timeout-minutes: 15\r\n\r\n"),
+        ("a CR inside the line", "    timeout-minutes: 15\r    x: 1\r\n"),
+    ],
+)
+def test_a_crlf_baseline_refuses_any_other_insertion(label: str, line: str) -> None:
+    verdict = _crlfVerdict(CRLF_BEFORE, _crlfInsert(line))
+    assert not verdict.scope_valid, label
+    assert verdict.verdict == "reject", label
+
+
+def test_a_crlf_inserted_line_is_refused_in_an_lf_file() -> None:
+    after = _insert_after(REF_BEFORE, BUILD_RUNS_ON, "    timeout-minutes: 15\r")
+    assert not _structural(REF_BEFORE, after).scope_valid
+
+
+@pytest.mark.parametrize("line", ["    timeout-minutes: 15\r\n", "    timeout-minutes: 15\n"])
+def test_a_baseline_with_mixed_line_endings_takes_no_insertion(line: str) -> None:
+    before = CRLF_BEFORE.replace("\r\n", "\n", 1)
+    assert not _crlfVerdict(before, _crlfInsert(line, before)).scope_valid
+
+
+def test_a_changed_existing_line_ending_is_still_refused_beside_a_crlf_timeout() -> None:
+    after = _crlfInsert("    timeout-minutes: 15\r\n").replace("\r\n", "\n", 1)
+    assert not _crlfVerdict(CRLF_BEFORE, after).scope_valid
+
+
+def test_the_byte_gate_without_the_baseline_accepts_no_carriage_return() -> None:
+    from gaia_cli.steward.workflowproof import byte_gate_problems
+
+    patch = parse_unified_diff(_lfPatch(CRLF_BEFORE, _crlfInsert("    timeout-minutes: 15\r\n")))
+    assert byte_gate_problems(patch.workflow_patches[0][1])
+    assert byte_gate_problems(patch.workflow_patches[0][1], CRLF_BEFORE) == []
 
 
 def test_a_bom_in_the_baseline_is_preserved_not_rewritten() -> None:

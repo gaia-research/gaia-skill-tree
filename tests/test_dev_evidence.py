@@ -181,49 +181,6 @@ def test_index_updates_trust(tmp_path):
     assert len(_load_node(root)["evidence"]) == 1
 
 
-STARS_URL = "https://github.com/acme/demo"
-
-
-def _stars_row(**extra) -> dict:
-    return {"type": "github-stars-own", "source": STARS_URL, "stars": 10, **extra}
-
-
-def test_index_in_place_refresh_does_not_warn_as_duplicate(tmp_path, capsys):
-    """#2594: re-stamping a row at its own (type, url) is not a same-source duplicate."""
-    root = _make_registry(tmp_path, [_stars_row()])
-    meta_evidence_command(
-        _args(root, source=STARS_URL, evidence_type="github-stars-own", index=0, stars=42, date="2026-12-01")
-    )
-    assert "already has" not in capsys.readouterr().err
-    assert _load_node(root)["evidence"][0]["stars"] == 42
-
-
-def test_append_same_type_and_url_still_warns(tmp_path, capsys):
-    root = _make_registry(tmp_path, [_stars_row()])
-    meta_evidence_command(
-        _args(root, source=STARS_URL, evidence_type="github-stars-own", stars=42, date="2026-12-01")
-    )
-    assert "already has 1 evidence entry at " + STARS_URL in capsys.readouterr().err
-
-
-def test_index_in_place_still_warns_when_another_row_shares_type_and_url(tmp_path, capsys):
-    root = _make_registry(tmp_path, [_stars_row(), _stars_row(stars=11)])
-    meta_evidence_command(
-        _args(root, source=STARS_URL, evidence_type="github-stars-own", index=0, stars=42, date="2026-12-01")
-    )
-    assert "already has 1 evidence entry at " + STARS_URL in capsys.readouterr().err
-
-
-def test_duplicate_preflight_excludeindex_unit(capsys):
-    from gaia_cli.commands.dev.helpers import _preflight_duplicate_evidence_source
-
-    rows = [_stars_row()]
-    _preflight_duplicate_evidence_source("demo", rows, STARS_URL, "github-stars-own", excludeIndex=0)
-    assert capsys.readouterr().err == ""
-    _preflight_duplicate_evidence_source("demo", rows, STARS_URL, "github-stars-own")
-    assert "already has" in capsys.readouterr().err
-
-
 def test_index_source_started_at_emits_audit_event_without_trust(tmp_path, monkeypatch):
     root = _make_registry(tmp_path, [{"source": "https://example.com/ev"}])
     events = []

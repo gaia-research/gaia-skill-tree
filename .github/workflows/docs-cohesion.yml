@@ -36,6 +36,8 @@ jobs:
         with:
           fetch-depth: 0
           filter: blob:none
+          # No step runs an authenticated git command; the comment steps use the API.
+          persist-credentials: false
 
       # ── Guard A — Binary-source detector (runs BEFORE the hex scan) ──────
       # A NUL byte in a .js/.css source makes GNU grep treat the file as binary
@@ -370,3 +372,19 @@ jobs:
             exit 1
           fi
           echo "All cohesion guards passed."
+
+      # ── Guard F — Page-script suites ─────────────────────────────────────
+      # Every Node suite sits at the top of tests/ and its helpers in
+      # tests/fixtures/, so the pattern picks up a new suite without a list. It
+      # uses the runner's own Node. Two suites build their fixtures with a Python
+      # helper that imports pytest, hence the small venv. Runs even when an
+      # earlier guard failed, so one push reports both.
+      - name: Guard F — Run the page-script Node suites
+        if: ${{ !cancelled() }}
+        timeout-minutes: 2
+        run: |
+          set -euo pipefail
+          shopt -s failglob
+          python3 -m venv "$RUNNER_TEMP/page-suites"
+          "$RUNNER_TEMP/page-suites/bin/pip" install --quiet --no-deps --only-binary :all: pytest==9.2.0 iniconfig==2.3.1 packaging==26.4 pluggy==1.7.0 pygments==2.21.0
+          PATH="$RUNNER_TEMP/page-suites/bin:$PATH" node --test tests/*.js

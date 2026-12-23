@@ -172,7 +172,7 @@ def test_leaderboard_sorted_by_tm_desc_with_stable_tiebreak(leaderboard):
 
 
 def test_leaderboard_carries_generated_at_the_page_reads(leaderboard, ledger):
-    # docs/trust/leaderboard/leaderboard.js stamps its "Updated" tag from this.
+    # docs/js/atlas-leaderboard.js stamps its "updated" date from this.
     # Every `gaia dev docs` bumps the ledger's generatedAt while the drift check
     # masks it, so leaderboard.json may legitimately lag the ledger: require a
     # valid ISO-8601 stamp that is not newer than the ledger's.

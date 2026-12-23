@@ -37,9 +37,7 @@ target**, and never:
 - **a demotion** (`direction: ceiling-exceeded`). F1 covers promotions only; the
   stored level above the ceiling is already clamped on display, and lowering it
   keeps its governed authority (Yggdrasil IV).
-- **a frozen skill** (canonical `gaia_cli.frozen`), nor one the sensor treats as
-  frozen. Its calibration finding remains visible and annotated with the frozen
-  preflight refusal; it is not a lane target.
+- **a frozen skill** (canonical `gaia_cli.frozen`), nor one the sensor treats as frozen.
 - **a skill whose last rank event is a recorded demotion** (`priorGovernedDemotion`).
   Founder ruling F3 (verbatim note): "As LONG as evidence points correctly and
   gives the correct trust magnitude, proposals are valid. The reason for demotion
@@ -76,6 +74,14 @@ target**, and never:
   the packet, and the canonical preflights pass.
 
 No other skill can change, because no other path may be in the diff.
+
+## Publication sequencing (#2680, FD-03)
+
+Do not merge a new calibration into `main` until the historical weekly-report
+repairs and Week 50 have landed, eligible newer reports have been reconciled,
+and the archive has been verified on refreshed `main`. This is an independent
+review/merge dependency, not a hard gate added to the calibration CLI. See
+[weekly report recovery](weekly-report-recovery.md).
 
 ## Class S artifacts: once per wave, by the lead
 
@@ -141,10 +147,14 @@ routine in `trust-evidence-gap.md`.
 
 Frozen records retain their intentionally locked trust stamps: the sensor does not
 emit `trust_stamp_stale` for them. This exclusion applies only to stale-stamp
-emission. Frozen records remain in calibration-drift evaluation, so any calibration
-finding stays visible with the canonical `frozen` annotation and refused-preflight
-details; unresolved-parent skips and frozen-integrity validation are unchanged.
-The calibration route still refuses frozen records.
+emission. A frozen record with no `upstream_deprecated` timeline event remains in
+calibration-drift evaluation, so its calibration finding stays visible with the
+canonical `frozen` annotation and refused-preflight details (a record that has
+that event is skipped by the drift evaluation). Unresolved-parent skips and
+frozen-integrity validation are unchanged. If a named record cannot be parsed,
+frozen custody is unprovable: the sensor treats every record as frozen, emits no
+`trust_stamp_stale` and records the skip. The calibration route still refuses
+frozen records.
 
 ## Stale stamps: event-driven restamp, periodic backstop (founder ruling 2026-11-06, #1642, option 8A)
 

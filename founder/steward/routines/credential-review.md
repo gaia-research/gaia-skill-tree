@@ -7,24 +7,28 @@
 | **Debt kind** | `credential_review` |
 | **Authority** | Class B — draft a record, an independent verifier signs |
 | **Cadence** | Every scan |
-| **Decision** | `steward-credential-reconciliation-2283` (founder rulings 2026-11-06 and its follow-up) |
+| **Decision** | `steward-credential-reconciliation-2283` (founder rulings 2026-11-06 and its follow-up), extended by `steward-credential-review-list-fd-01` (FD-01, 2026-12-14) |
 
 ---
 
 ## What it is for
 
-Routing defaults to the founder desk (Class C). A file lands here only when
-EVERY undecided finding's ENTIRE matched value is, by syntax, a variable or
-environment reference (`${NAME}`, `$NAME`, `process.env.NAME`, `secrets.NAME`,
-`{{ template }}`, `<slot>`), such a reference followed by a hostname tail
-(`${NAME}@host.tld/...`), an identifier path the source then calls or indexes,
-a documented placeholder made only of placeholder words (`YOUR_API_KEY`,
-`FAKE-TOKEN`, `xxxx`), or a short common placeholder word. A marker, `env` or
-`getenv` merely appearing inside a longer value proves nothing and stays Class C,
-as do opaque values, passphrases, truncated tokens, issuer-format tokens, valid
-JWTs and private keys, whatever their entropy. The sensor decides from the
-matched value, never from the path, and there is no `tests/` or mirror skip: an
-issuer-shaped match under `tests/` is Class C until a per-finding record decides it.
+Routing defaults to the founder desk (Class C). The scanner never moves a finding
+here because of how its value looks: a reference, a placeholder or a file under
+`tests/` is Class C like anything else.
+
+A finding lands here only when the founder sent it here by name. The decided
+record `founder/steward/decisions/steward-credential-review-list-fd-01.json`
+(card FD-01, 2026-12-14) lists each one by path, pattern, fingerprint, occurrence
+and context hash, never by value. The list settles nothing: every finding on it
+stays open until its own disposition record is independently verified.
+
+A new, changed or moved finding, an extra copy of a listed one and any finding in
+an unlisted file stay Class C. A file can therefore have both a Class B debt for
+its listed findings and a Class C debt for the rest; this route covers only the
+first. The scanner pins the record's content, so if the record is edited,
+reopened, unreadable or untracked, everything returns to Class C. Extending
+the list takes a new founder ruling.
 
 The work is a disposition record per finding, nothing else.
 

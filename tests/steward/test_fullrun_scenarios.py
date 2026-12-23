@@ -19,6 +19,7 @@ import gaia_cli.steward.fullrun as fullrun
 from gaia_cli.steward.fullrun import RecordRefused
 from gaia_cli.steward.ledger import GitRefLedgerStore
 from gaia_cli.steward.lane import load_lane
+from gaia_cli.steward.models import SensorScan
 from gaia_cli.steward.policy import StewardPolicy
 from gaia_cli.steward.sensors import AgentSkillMirrorSensor, TrustCalibrationDriftSensor
 from gaia_cli.steward.primitives import SensorUnavailable
@@ -1631,3 +1632,158 @@ def test_campaign_scoped_cap_10_and_hydrogen_roster_2026_11_23_end_to_end(
     ).start("full")
     assert "agent.build" not in actionTypes(second)
     assert "maxInFlight ceiling of 10" in second.summary["class_b"]["reason"]
+
+
+class PartialProbe(StubSensor):
+    """Reports nothing; while ``partial`` is set it also could not evaluate one input subject."""
+
+    def __init__(self) -> None:
+        super().__init__("coverage-probe", "stale_generated_artifact")
+        self.partial = False
+
+    def scan(self, repo_root: Path, observed_at: str):
+        skipped = ({"subjectType": "advisory-input", "subjectId": "advisories", "reason": "wrong environment"},)
+        return SensorScan(observations=(), skipped=skipped if self.partial else ())
+
+
+@pytest.mark.parametrize("evidence", ["off", "git"])
+def test_scenario_d4_input_coverage_gap_defers_verification_without_costing_an_attempt(
+    tmp_path: Path, evidence: str
+) -> None:
+    repo, _bare, sensor, store, _runner = hygieneRunner(tmp_path)
+    if evidence == "git":
+        store = GitRefLedgerStore(repo)  # custody needs the shared git-ref ledger
+    probe = PartialProbe()
+    runner = makeRunner(repo, store, [sensor, probe], evidence=evidence)
+    view = runner.start("full")
+    debtId = view.actions[0]["params"]["debtId"]
+    diff, proof = writeBuildArtifacts(repo, "d4")
+    runner.record(view.runId, view.actions[0]["stepId"], {**BUILD, "diffPath": str(diff), "proofPath": str(proof)})
+    attempt = ledgerOf(store)["work"][debtId]["attempt"]
+    probe.partial = True
+
+    deferred = runner.resume(view.runId)
+
+    doc = ledgerOf(store)
+    assert deferred.actions == [] and "attribution deferred" in deferred.nextAction
+    assert "provenance" not in deferred.nextAction, "a coverage gap is not lost provenance"
+    assert "attribution deferred" in doc["work"][debtId]["lastDeferral"]
+    assert "restore the missing inputs or coverage" in deferred.nextAction
+    desk = str(doc["runs"][view.runId]["desk"])
+    assert "coverage-probe" in desk and "verification deferred: BLOCKED: verification deferred" not in desk
+    assert doc["work"][debtId]["state"] == "building"
+    assert doc["work"][debtId]["attempt"] == attempt
+    assert load_lane(doc["lane"], StewardPolicy.load(repo).lane).by_id(debtId).state == "dispatched"
+
+    probe.partial = False
+    retried = makeRunner(repo, store, [sensor, probe], evidence=evidence).start("verify")
+
+    assert actionTypes(retried) == ["agent.verify"]
+    assert ledgerOf(store)["work"][debtId]["attempt"] == attempt
+    assert "lastDeferral" not in ledgerOf(store)["work"][debtId], "a verified item is no longer deferred"
+
+
+@pytest.mark.parametrize("evidence", ["off", "git"])
+def test_scenario_d4_expiry_names_the_cause_of_the_last_deferral(tmp_path: Path, evidence: str) -> None:
+    repo, _bare, sensor, store, _runner = hygieneRunner(tmp_path)
+    if evidence == "git":
+        store = GitRefLedgerStore(repo)
+    probe = PartialProbe()
+    runner = makeRunner(repo, store, [sensor, probe], evidence=evidence)
+    view = runner.start("full")
+    debtId = view.actions[0]["params"]["debtId"]
+    diff, proof = writeBuildArtifacts(repo, "d4")
+    runner.record(view.runId, view.actions[0]["stepId"], {**BUILD, "diffPath": str(diff), "proofPath": str(proof)})
+    probe.partial = True
+    runner.resume(view.runId)
+    editLedger(store, lambda doc: doc["work"][debtId].update(dispatchedAt="2020-01-01T00:00:00Z"))
+
+    makeRunner(repo, store, [sensor, probe], evidence=evidence).start("verify")
+
+    work = ledgerOf(store)["work"][debtId]
+    assert work["state"] == "escalated"
+    reason = work["history"][-1]["reason"]
+    assert "without a verified outcome" in reason and "coverage-probe" in reason
+    assert "lastDeferral" not in work
+
+
+# --- a builder that stops at a stop condition reports `blocked`, not "no change" ---------------
+
+STOP = {"stopCondition": "history unreadable", "reason": "`gh run list` returned HTTP 403 for every job"}
+BLOCKEDBUILD = {"agentId": "builder-1", "model": "haiku", "effort": "high", "summary": "stopped", "blocked": STOP}
+
+
+@pytest.mark.parametrize("evidence", ["off", "git"])
+def test_scenario_c_blocked_build_goes_straight_to_the_founder_desk(tmp_path: Path, evidence: str) -> None:
+    repo, _bare, sensor, store, _runner = hygieneRunner(tmp_path)
+    if evidence == "git":
+        store = GitRefLedgerStore(repo)
+    runner = makeRunner(repo, store, [sensor], evidence=evidence)
+    view = runner.start("full")
+    debtId = view.actions[0]["params"]["debtId"]
+    runner.record(view.runId, view.actions[0]["stepId"], BLOCKEDBUILD)
+
+    done = runner.resume(view.runId)
+
+    assert done.actions == [], "no verifier and no integration"
+    doc = ledgerOf(store)
+    work = doc["work"][debtId]
+    assert work["state"] == "escalated" and work["build"] is None
+    assert STOP["reason"] in work["history"][-1]["reason"]
+    entry = load_lane(doc["lane"], StewardPolicy.load(repo).lane).by_id(debtId)
+    assert entry.state == "escalated" and entry.attempts == 1
+    [block] = [op for op in done.desk["operations"] if op["kind"] == "builder_blocked"]
+    assert block["subject"] == debtId
+    assert STOP["stopCondition"] in block["detail"] and STOP["reason"] in block["detail"]
+    assert any(debtId in decision["debtIds"] for decision in done.desk["decisions"])
+    assert not done.desk["quiet"]
+
+    again = makeRunner(repo, store, [sensor], evidence=evidence).start("full")
+
+    assert again.actions == [], "no second attempt"
+    assert ledgerOf(store)["work"][debtId]["state"] == "escalated"
+
+
+@pytest.mark.parametrize("change,message", [
+    ({"blocked": {"reason": "r"}}, "stopCondition"),
+    ({"blocked": {"stopCondition": "s", "reason": "  "}}, "reason"),
+    ({"blocked": {"stopCondition": "s", "reason": "r", "verdict": "accept"}}, "only stopCondition and reason"),
+    ({"blocked": True}, "object"),
+    ({"noChange": True}, "noChange"),
+    ({"diffPath": "d.diff"}, "diffPath"),
+    ({"proofPath": "p.json"}, "proofPath"),
+    ({"effort": "default"}, "effort"),
+    ({"summary": ""}, "summary"),
+])
+def test_scenario_c_malformed_blocked_outcome_is_refused_without_moving_work(
+    tmp_path: Path, change: dict[str, Any], message: str
+) -> None:
+    _repo, _bare, _sensor, store, runner = hygieneRunner(tmp_path)
+    view = runner.start("full")
+    debtId = view.actions[0]["params"]["debtId"]
+
+    with pytest.raises(RecordRefused, match=message):
+        runner.record(view.runId, view.actions[0]["stepId"], {**BLOCKEDBUILD, **change})
+
+    assert ledgerOf(store)["work"][debtId]["state"] == "building"
+
+
+def test_scenario_c_blocked_is_a_builder_outcome_only(tmp_path: Path) -> None:
+    repo, _bare, _sensor, store, runner = hygieneRunner(tmp_path)
+    view = runner.start("full")
+    debtId = view.actions[0]["params"]["debtId"]
+    diff, proof = writeBuildArtifacts(repo, "c-blocked")
+    runner.record(view.runId, view.actions[0]["stepId"], {**BUILD, "diffPath": str(diff), "proofPath": str(proof)})
+    verifying = runner.resume(view.runId)
+
+    with pytest.raises(RecordRefused, match="verdict"):
+        runner.record(view.runId, verifying.actions[0]["stepId"], {**VERIFY, "verdict": "blocked"})
+
+    assert ledgerOf(store)["work"][debtId]["state"] == "building"
+
+
+def test_scenario_c_the_handoff_names_the_blocked_outcome(tmp_path: Path) -> None:
+    repo, _bare, _sensor, _store, runner = hygieneRunner(tmp_path)
+    view = runner.start("full")
+    handoff = (repo / view.actions[0]["params"]["promptPath"]).read_text().split("## Steward hand-off", 1)[1]
+    assert '"blocked": {"stopCondition":' in handoff

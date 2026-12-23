@@ -50,7 +50,10 @@ _VERSION_FILES = {
 }
 
 
-@dataclass(frozen=True)
+# Not ``frozen=True``: Python assigns ``__traceback__`` on an exception that leaves a
+# ``with`` block, which a frozen dataclass refuses, hiding the refusal. ``eq=False``
+# keeps exceptions hashable and compared by identity.
+@dataclass(eq=False)
 class DevPreflightError(Exception):
     """A mutating `gaia dev` command would violate an invariant before writing."""
 
@@ -654,17 +657,9 @@ def _preflight_evidence_index_bounds(skill_id: str, ev_list: list, index: int | 
 
 
 def _preflight_duplicate_evidence_source(
-    skill_id: str,
-    ev_list: list,
-    source: str | None,
-    evidence_type: str | None = None,
-    excludeIndex: int | None = None,
+    skill_id: str, ev_list: list, source: str | None, evidence_type: str | None = None
 ) -> None:
     """Warn when the new entry's (type, url) key already exists.
-
-    ``excludeIndex`` is the zero-based row an in-place ``--index`` update rewrites:
-    that row is the entry being replaced, so it never counts as its own duplicate.
-    A different row at the same (type, url) still warns.
 
     Same-source dedup (trustMagnitude.py::_dedupeSameSource) is (type, url)-keyed —
     cross-type rows at the same URL never collapse into each other, only two rows
@@ -674,11 +669,7 @@ def _preflight_duplicate_evidence_source(
     """
     if not source:
         return
-    rows = [
-        entry for position, entry in enumerate(ev_list or [])
-        if excludeIndex is None or position != excludeIndex
-    ]
-    sameUrl = [entry for entry in rows if entry.get("source") == source]
+    sameUrl = [entry for entry in (ev_list or []) if entry.get("source") == source]
     if evidence_type is not None:
         duplicates = [entry for entry in sameUrl if entry.get("type") == evidence_type]
     else:
@@ -722,7 +713,18 @@ def _run_docs_build(registry_path) -> None:
     if registry_path:
         cmd += ["--registry", str(registry_path)]
     cmd += ["dev", "docs"]
-    subprocess.run(cmd, check=True)
+    try:
+        subprocess.run(cmd, check=True)
+    except subprocess.CalledProcessError as exc:
+        # The mutation that asked for this rebuild is already on disk. Say so
+        # and keep the non-zero status instead of surfacing a traceback; the
+        # failing steps were printed by the build above (#2498).
+        print(
+            "Error: the registry change was written, but regenerating the docs failed "
+            "(failing steps are listed above). Fix the cause, then run `gaia dev docs`.",
+            file=sys.stderr,
+        )
+        raise SystemExit(exc.returncode or 1) from exc
 
 
 def _add_restamp_flag(parser) -> None:
@@ -794,7 +796,7 @@ def _get_contributor():
             )
             if match:
                 return match.group(1)
-    except (OSError, subprocess.SubprocessError):
+    except (OSError, subprocess.SubprocessError, UnicodeDecodeError):
         pass
     return "unknown"
 
@@ -835,16 +837,22 @@ def _confirm_destructive(message: str, args) -> None:
 
 def _parse_md(path):
     import yaml
-    content = path.read_text(encoding="utf-8")
-    if not content.startswith("---"):
-        return {}, content
-    _, frontmatter, body = content.split("---", 2)
-    return (yaml.safe_load(frontmatter) or {}), body
+    from gaia_cli.frontmatter import splitRecordFences
+
+    # utf-8-sig: a BOM record is the record it is, never an unfenced empty one.
+    frontmatter, body = splitRecordFences(path.read_text(encoding="utf-8-sig"))
+    if frontmatter is None:
+        return {}, body
+    meta = yaml.safe_load(frontmatter)
+    # Only empty frontmatter is an empty mapping; [] or false stays visibly wrong.
+    return ({} if meta is None else meta), body
 
 
 def serializeMarkdown(meta, body) -> str:
     """Shared legacy/transaction serializer; no canonical write side effects."""
     import yaml
+    if body and not body.startswith("\n"):
+        body = "\n" + body  # the closing fence must be a whole line
     return "---\n" + yaml.dump(meta, sort_keys=False, allow_unicode=True) + "---" + body
 
 
@@ -854,32 +862,60 @@ def _write_md(path, meta, body) -> None:
         path.write_text(serializeMarkdown(meta, body), encoding="utf-8")
 
 
-def _find_named_file(named_dir, skill_id):
-    """Return the named record whose frontmatter ``id`` is ``skill_id``, else None.
-
-    An unreadable record (malformed YAML frontmatter, undecodable bytes) never
-    stops the lookup of another id: it is skipped. Only when nothing matched and
-    some record could not be read is the miss ambiguous, so that case is refused
-    with a pre-flight error naming the unreadable file(s) instead of returning None.
-    """
+def readNamedId(path):
+    """Return a named record's ``id``, or raise ``ValueError`` when unreadable."""
     import yaml
 
+    try:
+        meta, _ = _parse_md(path)
+    except (OSError, UnicodeDecodeError, ValueError, yaml.YAMLError) as error:
+        raise ValueError(f"{type(error).__name__}: {error}".splitlines()[0]) from error
+    if not isinstance(meta, dict):
+        raise ValueError("frontmatter is not a YAML mapping")
+    return meta.get("id")
+
+
+def _find_named_file(named_dir, skill_id):
+    """Locate the named record whose frontmatter ``id`` is ``skill_id``.
+
+    One malformed record must not stop lookups of other ids (#2608). The
+    conventional ``<owner>/<slug>.md`` path is tried first, and unreadable
+    records are skipped during the scan. The lookup never exits: it returns
+    ``None`` when the id is not among the readable records, so existence probes
+    (rename to a new id, timeline, fuse) keep working. When records were
+    skipped, a stderr warning names each one, because the target may be among
+    them and the caller's own "not found" message would otherwise mislead.
+    """
+    named_dir = Path(named_dir)
+    if not isinstance(skill_id, str) or not skill_id:
+        return None
+    root = named_dir.resolve()
+    conventional = named_dir / f"{skill_id}.md"
+    if conventional.resolve().is_relative_to(root) and conventional.is_file():
+        try:
+            if readNamedId(conventional) == skill_id:
+                return conventional
+        except ValueError:
+            pass  # the scan below records it as unreadable
     unreadable = []
     for p in sorted(named_dir.glob("**/*.md")):
         try:
-            meta, _ = _parse_md(p)
-        except (yaml.YAMLError, ValueError, OSError):
-            unreadable.append(p)
-            continue
-        if isinstance(meta, dict) and meta.get("id") == skill_id:
-            return p
+            if readNamedId(p) == skill_id:
+                return p
+        except ValueError as error:
+            unreadable.append((p, str(error)))
     if unreadable:
-        listed = ", ".join(path.relative_to(named_dir).as_posix() for path in unreadable[:5])
-        extra = f" (+{len(unreadable) - 5} more)" if len(unreadable) > 5 else ""
-        _fail_dev_preflight(
-            f"Named skill '{skill_id}' was not found and {len(unreadable)} named record(s) "
-            f"could not be read, so it may be among them: {listed}{extra}.",
-            fix="Repair or restore the frontmatter of the listed record(s), then re-run.",
+        print(
+            f"Warning: {len(unreadable)} named record(s) could not be parsed and were "
+            f"skipped while looking up '{skill_id}':",
+            file=sys.stderr,
+        )
+        for path, reason in unreadable:
+            print(f"  {path}: {reason}", file=sys.stderr)
+        print(
+            "Fix: restore the listed file(s) from git (`git restore <path>`) or repair "
+            "the YAML frontmatter (a mapping between '---' fences), then rerun the command.",
+            file=sys.stderr,
         )
     return None
 
@@ -888,24 +924,50 @@ def namedFrozenIds(registry_path, *, prospective: dict | None = None) -> frozens
     """Every frozen named skill id, by the one suite-aware frozen definition.
 
     Frozen custody includes the suite manifest edges (``registryFrozenIds``), so
-    a member frozen only through a manifest is refused here too (S1-F2).
+    a member frozen only through a manifest is refused here too (S1-F2). An
+    unreadable manifest refuses like an unreadable record.
     """
-    from gaia_cli.frozen import registryFrozenIds
+    from gaia_cli.frozen import FrozenCustodyError, registryFrozenIds
 
     import yaml
 
     named_dir = Path(named_skills_dir(registry_path))
     metas = []
-    for path in named_dir.rglob("*.md"):
+    unreadable = []
+    for path in sorted(named_dir.rglob("*.md")):
         try:
             meta, _body = _parse_md(path)
-        except (OSError, ValueError, yaml.YAMLError):
+            fenced = path.read_text(encoding="utf-8-sig").startswith("---")
+        except (OSError, UnicodeDecodeError, ValueError, yaml.YAMLError) as error:
+            unreadable.append(f"{path} ({type(error).__name__})")
             continue
-        if isinstance(meta, dict) and meta.get("id"):
+        if not fenced:
+            unreadable.append(f"{path} (no frontmatter fence)")
+            continue
+        if not isinstance(meta, dict):
+            unreadable.append(f"{path} (frontmatter is not a YAML mapping)")
+            continue
+        if meta.get("id"):
             metas.append(meta)
+    if unreadable:
+        # Fail closed (#2608): an unreadable record may be a frozen suite whose
+        # members must stay immutable, so custody cannot be proven without it.
+        _fail_dev_preflight(
+            f"Frozen custody cannot be checked: {len(unreadable)} named record(s) "
+            f"could not be parsed: {'; '.join(unreadable)}.",
+            fix=(
+                "Every mutating `gaia dev` verb refuses until this is fixed. No verb can "
+                "parse these files, so restore them from git (`git restore <path>`) or "
+                "repair the YAML frontmatter (a mapping between '---' fences), then rerun "
+                "the command."
+            ),
+        )
     if prospective is not None:
         metas.append(prospective)
-    return frozenset(registryFrozenIds(metas, registry_path))
+    try:
+        return frozenset(registryFrozenIds(metas, registry_path))
+    except FrozenCustodyError as error:
+        _fail_dev_preflight(str(error), fix=error.fix)
 
 
 def preflightNamedSkillMutable(registry_path, skill_id: str, *, knownFrozen: frozenset[str] | None = None) -> None:

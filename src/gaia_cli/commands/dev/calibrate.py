@@ -19,6 +19,7 @@ from gaia_cli.commands.dev.helpers import (
     _preflight_star_gate,
     _fail_dev_preflight,
     preflightNamedSkillMutable,
+    namedFrozenIds,
 )
 
 
@@ -163,20 +164,8 @@ def calibrate_evidence_grades_command(args):
             except (OSError, ValueError, AttributeError):
                 pass
 
-    frozen_named_ids: set[str] = set()
     named_dir = Path(named_skills_dir(registry_path))
-    if named_dir.exists():
-        from gaia_cli.frozen import registryFrozenIds
-
-        named_metas = []
-        for md_file in named_dir.rglob("*.md"):
-            try:
-                meta_fm, _body = _parse_md(md_file)
-            except (OSError, ValueError, yaml.YAMLError):
-                continue
-            if isinstance(meta_fm, dict) and meta_fm.get("id"):
-                named_metas.append(meta_fm)
-        frozen_named_ids = registryFrozenIds(named_metas, registry_path)
+    frozen_named_ids = namedFrozenIds(registry_path)
 
     total_updated = 0
     total_skipped = 0
@@ -348,13 +337,14 @@ def _calibrateTrustMagnitudeLocked(args):
             sys.exit(1)
 
         named_dir = Path(named_skills_dir(registry_path))
+        # Refuses on any unreadable record, before anything is read or written.
+        frozen_ids: set[str] = set()
+        _run_dev_preflights([lambda: frozen_ids.update(namedFrozenIds(registry_path))])
         all_metas = []
         for md_file in sorted(named_dir.rglob("*.md")):
             meta, _ = _parse_md(md_file)
-            if isinstance(meta, dict) and meta.get("id"):
+            if meta.get("id"):
                 all_metas.append(meta)
-        from gaia_cli.frozen import registryFrozenIds
-        frozen_ids = registryFrozenIds(all_metas, registry_path)
 
         if refresh_all:
             skill_ids = []

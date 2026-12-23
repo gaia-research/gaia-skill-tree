@@ -2,6 +2,11 @@
 
 from __future__ import annotations
 
+import re
+import shutil
+import subprocess
+import sys
+
 import pytest
 
 from gaia_cli.steward.prmaintenance import proofs, reconcile
@@ -161,67 +166,74 @@ def test_refresh_refuses_a_dirty_worktree_a_missing_tip_and_a_bad_label(tmp_path
     assert made.commit
 
 
-# --- the archive page is prerendered by the atlas, so the index-rebuild proof must reproduce that step ---------------
-
-def states(fx, head, label, base=None):
-    return {proof.name: proof for proof in proofs.contentEngineProofs(fx.root, base or fx.base, head, label)}
-
-
-def test_a_head_whose_archive_page_was_prerendered_equals_the_rebuild_when_the_base_prerenders(tmp_path):
-    fx = h.makeRepo(tmp_path / "w", atlas=True)
-    head = fx.head("2026-44")
-    assert "weekly reports" in proofs.blob(fx.root, head, "docs/reports/index.html").decode()  # the atlas view, not the plain list
-    result = states(fx, head, "2026-44")
-    assert result["index-rebuild"].state == "pass", result["index-rebuild"]
-    assert result["rendered-html"].state == "pass", result["rendered-html"]
-
-
-def test_a_plain_archive_page_still_fails_when_the_base_prerenders(tmp_path, monkeypatch):
-    fx = h.makeRepo(tmp_path / "w", atlas=True)
-    monkeypatch.setattr(h.gen, "_prerenderArchive", lambda docsRoot: None)  # a producer that skipped the prerender
-    head = fx.head("2026-44")
-    monkeypatch.undo()
-    assert "weekly reports" not in proofs.blob(fx.root, head, "docs/reports/index.html").decode()
-    result = states(fx, head, "2026-44")["index-rebuild"]
-    assert result.state == "fail" and "index.html differs from the rebuild" in result.detail
-
-
-def test_a_prerendered_page_that_differs_from_the_rebuild_still_fails(tmp_path):
-    fx = h.makeRepo(tmp_path / "w", atlas=True)
-    head = fx.head("2026-44")
-    fx.detach(head)
-    page = fx.root / "docs/reports/index.html"
-    page.write_text(page.read_text(encoding="utf-8").replace("weekly reports", "weekly reports <!-- injected -->"), encoding="utf-8")
-    tampered = fx.commit("tampered archive page")
-    assert states(fx, tampered, "2026-44")["index-rebuild"].state == "fail"
+def withPublishedArchive(fx):
+    # Use the actual destination renderers and synthetic static inputs. Only
+    # existing report fixture rows and their publication chrome are relevant.
+    for path in (*proofs.ARCHIVE_ATLAS_BASE_PATHS[:3], proofs.ARCHIVE_JSON_LD_BASE_PATH):
+        target = fx.root / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(h.SOURCE / path, target)
+    for path, contents in {
+        "docs/meta/posts.json": '{"posts":[]}',
+        "docs/graph/gaia.json": '{"skills":[]}',
+        "docs/graph/named/index.json": '{"buckets":{}}',
+    }.items():
+        target = fx.root / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(contents, encoding="utf-8")
+    finish = proofs.ARCHIVE_FINISH + """
+from pathlib import Path
+import sys
+repo = Path(sys.argv[1])
+docs = repo / "docs"
+sys.path.insert(0, str(repo / "scripts"))
+import subprocess
+subprocess.run(["node", str(repo / "scripts/atlas/prerender.mjs"), "--docs", str(docs),
+                "--only", "reports", "--data", str(docs)], check=True)
+finishArchive(repo, docs, ("atlas", "json-ld"))
+"""
+    subprocess.run([sys.executable, "-c", finish, str(fx.root)], check=True, env=reconcile.NOBYTECODE)
+    fx.base = fx.commit("publish the archive with its Atlas view and CollectionPage")
+    assert proofs.archivePublicationFeatures(fx.root, fx.base) == ("atlas", "json-ld")
+    return fx
 
 
-def test_the_proof_is_unknown_never_pass_when_the_base_prerenders_but_node_is_missing(tmp_path, monkeypatch):
-    fx = h.makeRepo(tmp_path / "w", atlas=True)
-    head = fx.head("2026-44")
-    monkeypatch.setattr(proofs.shutil, "which", lambda name, *args, **kwargs: None)
-    result = states(fx, head, "2026-44")
-    assert result["index-rebuild"].state == "unknown" and "Node.js" in result["index-rebuild"].detail
-    assert result["rendered-html"].state == "pass"  # the report page itself does not need the atlas
+@pytest.mark.skipif(not shutil.which("node"), reason="the canonical Atlas prerender requires Node")
+def test_exact_proof_preserves_published_atlas_and_collection_page(tmp_path):
+    fx = withPublishedArchive(h.makeRepo(tmp_path / "w"))
+    original = fx.head("2026-44")
+    made = reconcile.buildReplacement(fx.root, h.REPO, 2157, original, "2026-44", fx.base, tmp_path / "wt")
+    archive_path = "docs/reports/index.html"
+    before = proofs.blob(fx.root, fx.base, archive_path)
+    after = proofs.blob(fx.root, made.commit, archive_path)
+    json_ld = rb'<script[^>]+data-injector="gaia-json-ld"[^>]*>.*?</script>'
+    assert re.findall(json_ld, after, flags=re.DOTALL) == re.findall(json_ld, before, flags=re.DOTALL)
+    assert b'"@type": "CollectionPage"' in after
+    assert b'data-snapshot=""' in after
+    for label in fx.labels + ("2026-44",):
+        assert after.count(f'href="../reports/{label}/"'.encode()) == 1
+    assert all(p.state == proofs.PASS for p in proofs.contentEngineProofs(fx.root, fx.base, made.commit, "2026-44"))
+
+    # Removing either publication artifact must not pass an exact-head check.
+    for name, changed in (
+        ("json-ld", re.sub(json_ld, b"", after, count=1, flags=re.DOTALL)),
+        ("atlas", re.sub(rb'<!-- gaia:atlas-start -->.*?<!-- gaia:atlas-end -->',
+                         b'<!-- gaia:atlas-start --><!-- gaia:atlas-end -->', after, count=1, flags=re.DOTALL)),
+    ):
+        assert changed != after
+        fx.branch(f"tampered-{name}", made.commit)
+        (fx.root / archive_path).write_bytes(changed)
+        tampered = fx.commit(f"remove {name} from the published archive")
+        observed = {p.name: p.state for p in proofs.contentEngineProofs(fx.root, fx.base, tampered, "2026-44")}
+        assert observed == {"rendered-html": proofs.PASS, "index-rebuild": proofs.FAIL}
 
 
-def test_the_proof_is_unknown_when_the_prerender_reports_failure_or_an_atlas_input_is_missing(tmp_path):
-    fx = h.makeRepo(tmp_path / "w", atlas=True)
-    head = fx.head("2026-44")
-    h.run(fx.root, "checkout", "-q", "main")
-    (fx.root / "scripts/atlas/prerender.mjs").write_text("console.error('boom'); process.exit(2);\n", encoding="utf-8")
-    broken = fx.commit("a prerender that fails")
-    failed = states(fx, head, "2026-44", broken)["index-rebuild"]
-    assert failed.state == "unknown" and "did not complete" in failed.detail
-    (fx.root / "scripts/atlas/prerender.mjs").write_text((h.SOURCE / "scripts/atlas/prerender.mjs").read_text(encoding="utf-8"), encoding="utf-8")
+@pytest.mark.skipif(not shutil.which("node"), reason="the canonical Atlas prerender requires Node")
+def test_published_atlas_does_not_fall_back_when_a_destination_input_is_missing(tmp_path):
+    fx = withPublishedArchive(h.makeRepo(tmp_path / "w"))
+    original = fx.head("2026-44")
+    fx.branch("missing-atlas-input")
     (fx.root / "docs/meta/posts.json").unlink()
-    gone = fx.commit("posts data removed")
-    missing = states(fx, head, "2026-44", gone)["index-rebuild"]
-    assert missing.state == "unknown" and "could not be exported" in missing.detail
-
-
-def test_a_base_without_the_atlas_keeps_the_plain_path(tmp_path):
-    fx = h.makeRepo(tmp_path / "w")
-    assert proofs.blob(fx.root, fx.base, "scripts/atlas/prerender.mjs") is None
-    result = states(fx, fx.head("2026-44"), "2026-44")
-    assert result["index-rebuild"].state == "pass" and result["rendered-html"].state == "pass"
+    missing = fx.commit("missing one committed Atlas input")
+    observed = {p.name: p.state for p in proofs.contentEngineProofs(fx.root, missing, original, "2026-44")}
+    assert observed["index-rebuild"] == proofs.UNKNOWN

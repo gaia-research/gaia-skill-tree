@@ -14,7 +14,6 @@ import json
 import os
 import re
 import selectors
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -306,32 +305,73 @@ def exportBase(root: Path, baseSha: str, paths: list[str], target: Path) -> bool
         return False
 
 
-RENDER = """
+ARCHIVE_ATLAS_BASE_PATHS = (
+    "scripts/atlas/prerender.mjs",
+    "docs/js/atlas-core.js",
+    "docs/js/atlas-reports.js",
+    "docs/meta/posts.json",
+    "docs/graph/gaia.json",
+    "docs/graph/named/index.json",
+)
+ARCHIVE_JSON_LD_BASE_PATH = "scripts/injectJsonLd.py"
+
+
+def archivePublicationFeatures(root: Path, baseSha: str) -> tuple[str, ...]:
+    """Keep the archive publication features already present on the destination, never inferred from the PR."""
+    archive = blob(root, baseSha, "docs/reports/index.html")
+    if archive is None:
+        raise ValueError("the destination archive is not available locally")
+    features = []
+    if re.search(rb'<main\b[^>]*\bdata-atlas-page="reports"[^>]*\bdata-snapshot="', archive):
+        features.append("atlas")
+    if b'data-injector="gaia-json-ld"' in archive:
+        features.append("json-ld")
+    return tuple(features)
+
+
+# Shared by the proof and the reconciler, in their isolated subprocesses. All
+# code and publication data come from the destination; no PR script is run.
+# The content generator makes Atlas best-effort. A previously published Atlas
+# page must pass the real prerender's freshness check, not silently regress to
+# the fallback list if Node or a required input is missing.
+ARCHIVE_FINISH = """
+def finishArchive(repo, docs, features):
+    if "atlas" in features:
+        import subprocess
+        subprocess.run(
+            ["node", str(repo / "scripts/atlas/prerender.mjs"), "--docs", str(docs),
+             "--only", "reports", "--data", str(docs), "--check"],
+            check=True, timeout=90,
+        )
+    if "json-ld" in features:
+        import injectJsonLd
+        archive = docs / "reports/index.html"
+        injectJsonLd.inject_file(archive, check=False)
+        if b'data-injector="gaia-json-ld"' not in archive.read_bytes():
+            raise ValueError("archive CollectionPage JSON-LD was not generated")
+"""
+
+
+RENDER = ARCHIVE_FINISH + """
 import json, sys
 from pathlib import Path
 work = Path(sys.argv[1])
-sys.path.insert(0, str(work / "base" / "scripts"))
+repo = work / "base"
+sys.path.insert(0, str(repo / "scripts"))
 from contentEngine import generate_weekly_report as gen
-templates = work / "base" / "scripts" / "contentEngine" / "templates"
+templates = repo / "scripts" / "contentEngine" / "templates"
 report = json.loads((work / "report.json").read_text(encoding="utf-8"))
 gen.renderHtml(report, templates, work / "rendered.html")
-docs = work / "docs"
+docs = repo / "docs"
 (docs / "reports" / report["reportId"]).mkdir(parents=True, exist_ok=True)
 (docs / "reports" / report["reportId"] / "index.html").write_text((work / "rendered.html").read_text(encoding="utf-8"), encoding="utf-8")
 (docs / "api" / "v1" / "reports").mkdir(parents=True, exist_ok=True)
 (docs / "api" / "v1" / "reports" / (report["reportId"] + ".json")).write_text((work / "report.json").read_text(encoding="utf-8"), encoding="utf-8")
 head = json.loads((work / "index.json").read_text(encoding="utf-8"))
-# The archive is rebuilt in place, as the producer does: the generator's atlas prerender step only applies to
-# docs/reports/index.html and reads docs/api/v1/reports/index.json beside it.
-gen._rebuildArchive(docs, templates, docs / "api" / "v1" / "reports" / "index.json", docs / "reports" / "index.html", head.get("generatedAt"), "0.0.0")
+gen._rebuildArchive(docs, templates, docs / "api/v1/reports/index.json", docs / "reports/index.html",
+                    head.get("generatedAt"), "0.0.0")
+finishArchive(repo, docs, sys.argv[2:])
 """
-
-# The base files the generator's atlas prerender needs: the prerender script and the page views it runs, and the
-# registry and post data the page reads. Present only on bases whose generator prerenders the archive.
-ATLASPROBE = "scripts/atlas/prerender.mjs"
-ATLASCODE = ["scripts/atlas", "docs/js"]
-ATLASDATA = ["docs/graph/gaia.json", "docs/graph/named/index.json", "docs/meta/posts.json"]
-ATLASMARKERS = ("atlas prerender skipped", "atlas prerender failed")
 
 
 def contentEngineProofs(root: Path, baseSha: str, headSha: str, label: str) -> list[Proof]:
@@ -348,33 +388,31 @@ def contentEngineProofs(root: Path, baseSha: str, headSha: str, label: str) -> l
     if any(value is None for value in needed.values()) or not hasCommit(root, baseSha):
         return [Proof("rendered-html", UNKNOWN, "head or base objects are not available locally"),
                 Proof("index-rebuild", UNKNOWN, "head or base objects are not available locally")]
-    atlas = blob(root, baseSha, ATLASPROBE) is not None
+    try:
+        features = archivePublicationFeatures(root, baseSha)
+    except ValueError:
+        return [Proof("rendered-html", UNKNOWN, "destination archive is unavailable"),
+                Proof("index-rebuild", UNKNOWN, "destination archive is unavailable")]
+    basePaths = ["scripts/contentEngine", "scripts/publication_context.py"]
+    if "atlas" in features:
+        basePaths.extend(ARCHIVE_ATLAS_BASE_PATHS)
+    if "json-ld" in features:
+        basePaths.append(ARCHIVE_JSON_LD_BASE_PATH)
     with tempfile.TemporaryDirectory(prefix="steward-ce-") as tmp:
         # Resolve the private directory once: exportBase refuses any target whose resolved path differs from its
         # literal path, and macOS temp roots (/var -> /private/var) are symlinked. The check itself is unchanged.
         work = Path(tmp).resolve()
         (work / "base").mkdir()
-        if not exportBase(root, baseSha, ["scripts/contentEngine", "scripts/publication_context.py"], work / "base") \
+        if not exportBase(root, baseSha, basePaths, work / "base") \
                 or not exportBase(root, baseSha, ["docs/reports", "docs/api/v1/reports"], work / "docs-base"):
             return [Proof("rendered-html", UNKNOWN, "base export failed"), Proof("index-rebuild", UNKNOWN, "base export failed")]
         # The base's own reports are the history the rebuilt indexes must preserve.
-        (work / "docs").mkdir()
-        atlasProblem = ""
-        if atlas:
-            # The base renders its archive page through the atlas prerender, so the proof must too, or an honest page never
-            # matches. If any input is missing the rebuild cannot be reproduced: that is unknown, never pass and never fail.
-            if shutil.which("node") is None:
-                atlasProblem = "the base prerenders the archive page but Node.js is not available"
-            elif not exportBase(root, baseSha, ATLASCODE, work / "base") \
-                    or not exportBase(root, baseSha, ATLASDATA, work / "data-base"):
-                atlasProblem = "the base prerenders the archive page but its atlas inputs could not be exported"
-            else:
-                for sub in ("graph", "meta"):
-                    shutil.copytree(work / "data-base" / "docs" / sub, work / "docs" / sub)
+        docs = work / "base" / "docs"
+        docs.mkdir(exist_ok=True)
         for sub in ("reports", "api/v1/reports"):
             source = work / "docs-base" / "docs" / sub
             if source.is_dir():
-                target = work / "docs" / sub
+                target = docs / sub
                 target.mkdir(parents=True, exist_ok=True)
                 for item in source.rglob("*"):
                     if item.is_file() and item.name != "index.json" and not (item.parent == source and item.name == "index.html"):
@@ -384,7 +422,7 @@ def contentEngineProofs(root: Path, baseSha: str, headSha: str, label: str) -> l
         (work / "report.json").write_bytes(needed["report"])
         (work / "index.json").write_bytes(needed["indexJson"])
         try:
-            run = subprocess.run([sys.executable, "-c", RENDER, str(work)], capture_output=True, text=True,
+            run = subprocess.run([sys.executable, "-c", RENDER, str(work), *features], capture_output=True, text=True,
                                  timeout=120, cwd=work, check=False)
         except (OSError, subprocess.TimeoutExpired) as exc:
             return [Proof("rendered-html", UNKNOWN, f"renderer did not run: {type(exc).__name__}")] * 1 + \
@@ -393,8 +431,6 @@ def contentEngineProofs(root: Path, baseSha: str, headSha: str, label: str) -> l
             tail = (run.stderr.strip().splitlines() or ["no output"])[-1][:160]
             return [Proof("rendered-html", UNKNOWN, f"renderer failed: {tail}"), Proof("index-rebuild", UNKNOWN, "renderer failed")]
         proofs = []
-        if not atlasProblem and atlas and any(marker in run.stderr for marker in ATLASMARKERS):
-            atlasProblem = "the atlas prerender of the archive page did not complete: " + (run.stderr.strip().splitlines() or ["no output"])[0][:120]
         rendered = normalizeStamps((work / "rendered.html").read_text(encoding="utf-8"))
         committed = normalizeStamps(needed["html"].decode("utf-8", "replace"))
         surface = surfaceProblems(committed)
@@ -404,13 +440,10 @@ def contentEngineProofs(root: Path, baseSha: str, headSha: str, label: str) -> l
                              if same and not surface else
                              "HTML differs from the base-template render of its canonical JSON" if not same
                              else "rendered page breaks the attribute or host allow-list: " + "; ".join(surface))))
-        if atlasProblem:
-            proofs.append(Proof("index-rebuild", UNKNOWN, atlasProblem))
-            return proofs
-        rebuiltJson = json.loads((work / "docs/api/v1/reports/index.json").read_text(encoding="utf-8"))
+        rebuiltJson = json.loads((docs / "api/v1/reports/index.json").read_text(encoding="utf-8"))
         committedJson = json.loads(needed["indexJson"].decode("utf-8"))
         sameRows = rebuiltJson.get("reports") == committedJson.get("reports")
-        rebuiltHtml = normalizeStamps((work / "docs/reports/index.html").read_text(encoding="utf-8"))
+        rebuiltHtml = normalizeStamps((docs / "reports/index.html").read_text(encoding="utf-8"))
         committedHtml = normalizeStamps(needed["indexHtml"].decode("utf-8", "replace"))
         ids = [row.get("reportId") for row in committedJson.get("reports", [])]
         ordered = ids == sorted(ids, reverse=True) and len(set(ids)) == len(ids)
