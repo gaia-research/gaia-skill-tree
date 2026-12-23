@@ -16,8 +16,8 @@
     "Scope: this record decides only the exact original match (path, pattern, fingerprint, occurrence 0, context hash). It does not assert whole-file or runtime safety, and it does not rotate or revoke anything."
   ],
   "author": "builder-haiku-5.5-4137",
-  "verifiedBy": "",
-  "verifiedAt": "",
-  "verificationReceipt": "",
+  "verifiedBy": "verifier-sonnet-5.5-4137",
+  "verifiedAt": "2026-12-23T05:02:20Z",
+  "verificationReceipt": "cred-verify-4137d116b420-20261223",
   "founderRuling": "steward-credential-reconciliation-2283"
 }
