@@ -52,10 +52,12 @@ before the agent that produced them exits, and read back from the remote.
   refused rather than trusted.
 - A lost builder prompt is restored from the original dispatch by custody; never
   run `dispatch` again to recover one.
-- Any "BLOCKED: provenance unavailable" (exit 4) is a final outcome for that item:
-  report it verbatim in the completion email, name the missing record, keep the
-  item blocked, and move on. No retroactive receipts, no silent local fallback,
-  no new dispatch to legitimize an existing patch, no "verified" claim.
+- Any "BLOCKED: provenance unavailable" or "BLOCKED: verification deferred" (exit 4)
+  is a final outcome for that item in this run: report it verbatim in the completion
+  email, name the missing record or input, leave the item as it is, and move on. No
+  retroactive receipts, no silent local fallback, no new dispatch to legitimize an
+  existing patch, no "verified" claim. A deferred item is verified again once the
+  missing input is back.
 - A mechanical verdict of pending is not acceptance; the independent Sonnet 5.5
   Medium verdict is still required. A quiet day (nothing eligible, nothing
   dispatched) publishes nothing and is reported as a genuine no-op.

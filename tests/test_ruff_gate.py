@@ -935,3 +935,63 @@ def test_malformed_location_in_committed_and_working_baseline_fails_closed(tmp_p
                             "--stale", "ignore"])
     assert code == 2
     assert "line must be a non-negative integer" in capsys.readouterr().err
+
+
+def _traversal_tar(path: Path) -> None:
+    import io
+    import tarfile
+
+    with tarfile.open(path, "w") as bundle:
+        for name, data in (("ok/file.txt", b"fine"), ("../escape.txt", b"bad")):
+            info = tarfile.TarInfo(name)
+            info.size = len(data)
+            bundle.addfile(info, io.BytesIO(data))
+
+
+def test_extract_tar_fallback_without_data_filter_refuses_traversal(tmp_path, monkeypatch):
+    import tarfile
+
+    from scripts.check_ruff import _extractTar
+
+    monkeypatch.delattr(tarfile, "data_filter", raising=False)
+    archive = tmp_path / "t.tar"
+    _traversal_tar(archive)
+    tree = tmp_path / "tree"
+    tree.mkdir()
+    with tarfile.open(archive) as bundle, pytest.raises(RuntimeError):
+        _extractTar(bundle, tree)
+    assert not (tmp_path / "escape.txt").exists()
+
+
+def test_extract_tar_fallback_extracts_normal_members(tmp_path, monkeypatch):
+    import io
+    import tarfile
+
+    from scripts.check_ruff import _extractTar
+
+    monkeypatch.delattr(tarfile, "data_filter", raising=False)
+    archive = tmp_path / "t.tar"
+    with tarfile.open(archive, "w") as bundle:
+        info = tarfile.TarInfo("ok/file.txt")
+        info.size = 4
+        bundle.addfile(info, io.BytesIO(b"fine"))
+    tree = tmp_path / "tree"
+    tree.mkdir()
+    with tarfile.open(archive) as bundle:
+        _extractTar(bundle, tree)
+    assert (tree / "ok" / "file.txt").read_bytes() == b"fine"
+
+
+def test_extract_tar_with_data_filter_refuses_traversal(tmp_path):
+    import tarfile
+
+    from scripts.check_ruff import _extractTar
+
+    if not hasattr(tarfile, "data_filter"):
+        pytest.skip("interpreter lacks tarfile.data_filter")
+    archive = tmp_path / "t.tar"
+    _traversal_tar(archive)
+    tree = tmp_path / "tree"
+    tree.mkdir()
+    with tarfile.open(archive) as bundle, pytest.raises(Exception):
+        _extractTar(bundle, tree)

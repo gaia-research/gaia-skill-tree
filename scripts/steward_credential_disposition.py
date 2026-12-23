@@ -34,6 +34,7 @@ if str(REPOROOT / "src") not in sys.path:
     sys.path.insert(0, str(REPOROOT / "src"))
 
 from gaia_cli.steward import credentialDispositions as records  # noqa: E402
+from gaia_cli.steward.models import Subject, debtIdFor  # noqa: E402
 from gaia_cli.steward.sensors_security import SecretScanSensor, _SecretTally  # noqa: E402
 
 
@@ -49,19 +50,22 @@ def draftRecords(root: Path, debtId: str, observedAt: str = "1970-01-01T00:00:00
         ),
         None,
     )
-    leak = next(
-        (item for item in scan.observations if item.subject.id == subject and item.kind == "credential_leak"),
-        None,
-    )
-    if subject is None or leak is None:
+    if subject is None:
         raise LookupError(f"no credential finding currently produces {debtId}")
     data = (root / subject).read_bytes()
     located = SecretScanSensor._locate(subject, data.decode("utf-8", errors="replace"), _SecretTally())
     findings = [item.finding for item in located]
+    numbered = list(zip(located, records.occurrences(findings)))
+    if debtId == records.reviewDebtId(subject):
+        # A review dispatch covers the findings the founder sent to review; anything else in the file stays Class C.
+        registry = records.loadRegistry(root)
+        listed = [(item, index) for item, index in numbered
+                  if registry.listed(subject, item.finding, index, item.contextHash)]
+        numbered = listed or numbered
     return [
         {
             "schemaVersion": records.RECORDSCHEMA,
-            "debtId": leak.debt_id,
+            "debtId": debtIdFor("credential_leak", Subject(type="source-file", id=subject)),
             "path": subject,
             "line": item.finding["line"],
             "pattern": item.finding["pattern"],
@@ -77,7 +81,7 @@ def draftRecords(root: Path, debtId: str, observedAt: str = "1970-01-01T00:00:00
             "verificationReceipt": "",
             "founderRuling": records.RULINGID,
         }
-        for item, index in zip(located, records.occurrences(findings))
+        for item, index in numbered
     ]
 
 

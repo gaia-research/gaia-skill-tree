@@ -627,13 +627,18 @@
           item.style.marginBottom = '1rem';
           item.style.paddingBottom = '1rem';
           item.style.borderBottom = '1px solid #111';
-          item.innerHTML = `
-            <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: #666; margin-bottom: 0.3rem;">
-              ${new Date(ev.timestamp).toLocaleDateString()} · ${ev.action.toUpperCase()}
-            </div>
-            <div style="font-weight: 500; font-size: 0.9rem; color: #fff;">${ev.skillName}</div>
-            <div style="font-size: 0.8rem; color: #aaa; margin-top: 0.2rem;">${ev.details}</div>
-          `;
+          const header = document.createElement('div');
+          header.style.cssText = "font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: #666; margin-bottom: 0.3rem;";
+          header.textContent = `${new Date(ev.timestamp).toLocaleDateString()} · ${(ev.action || '').toUpperCase()}`;
+          const title = document.createElement('div');
+          title.style.cssText = 'font-weight: 500; font-size: 0.9rem; color: #fff;';
+          title.textContent = ev.skillName || '';
+          const details = document.createElement('div');
+          details.style.cssText = 'font-size: 0.8rem; color: #aaa; margin-top: 0.2rem;';
+          details.textContent = ev.details || '';
+          item.appendChild(header);
+          item.appendChild(title);
+          item.appendChild(details);
           body.appendChild(item);
         });
       } catch (e) {
@@ -643,6 +648,7 @@
     loadChangelog();
 
     async function initChart() {
+      if (typeof Chart === 'undefined') return;
       const response = await fetch('may-2026-timeline.json');
       const data = await response.json();
 

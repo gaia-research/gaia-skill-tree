@@ -32,19 +32,22 @@ def _load():
     return module
 
 
-def _recordedStages(monkeypatch, argv):
+def _recordedStages(monkeypatch, argv, root):
     bd = _load()
     calls: list[str] = []
     for name in [n for n in dir(bd) if n.startswith("build_") and callable(getattr(bd, n))]:
         monkeypatch.setattr(bd, name, lambda check, _name=name: calls.append(_name) or False)
-    monkeypatch.setattr(bd, "ROOT", REPO_ROOT)
+    # --check stops early without the gitignored named index.
+    (root / "registry").mkdir()
+    (root / "registry" / "named-skills.json").write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(bd, "ROOT", root)
     bd.main(argv)
     return calls
 
 
 @pytest.mark.parametrize("argv", [[], ["--check"]])
-def test_installability_runs_after_docs_named_index(monkeypatch, argv):
-    calls = _recordedStages(monkeypatch, argv)
+def test_installability_runs_after_docs_named_index(monkeypatch, argv, tmp_path):
+    calls = _recordedStages(monkeypatch, argv, tmp_path)
     assert "build_installability_projection" in calls
     assert calls.index("build_docs_named_index") < calls.index("build_installability_projection")
 

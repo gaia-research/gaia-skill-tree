@@ -350,6 +350,19 @@
     });
   }
 
+  function element(tag, attributes, text) {
+    const node = document.createElement(tag);
+    Object.keys(attributes).forEach(function (name) { node.setAttribute(name, attributes[name]); });
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function svgElement(tag, attributes) {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.keys(attributes).forEach(function (name) { node.setAttribute(name, attributes[name]); });
+    return node;
+  }
+
   /**
    * The live data could not be read: the built page stays, and says so. The build stamps
    * the registry snapshot date on <main data-snapshot>, so the fallback names its date.
@@ -359,13 +372,21 @@
     const snapshot = el.getAttribute('data-snapshot');
     const note = document.createElement('div');
     note.className = 'wrap';
-    note.innerHTML = html`<div class="stale" role="status">
-        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L22 20H2Z" fill="none" stroke="currentColor" stroke-width="1.5"></path><path d="M12 9v5M12 16.5v.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
-        <div class="stale-body"><b>The live registry did not load</b>
-          <span class="small">Showing ${snapshot ? 'the registry snapshot from ' + fmtDate(snapshot) : 'this page as it was built'}. Ranks and evidence may be out of date.</span></div>
-        <button type="button" class="btn btn-ghost">Try again</button>
-      </div>`.text;
-    note.querySelector('button').addEventListener('click', function () { window.location.reload(); });
+    // Built as nodes: the snapshot date only ever reaches the page as text. The text
+    // nodes between elements keep the spacing the built pages have.
+    const stale = element('div', { 'class': 'stale', role: 'status' });
+    const icon = svgElement('svg', { width: '20', height: '20', viewBox: '0 0 24 24', 'aria-hidden': 'true' });
+    icon.appendChild(svgElement('path', { d: 'M12 3L22 20H2Z', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.5' }));
+    icon.appendChild(svgElement('path', { d: 'M12 9v5M12 16.5v.5', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round' }));
+    const body = element('div', { 'class': 'stale-body' });
+    body.append(
+      element('b', {}, 'The live registry did not load'),
+      '\n          ',
+      element('span', { 'class': 'small' }, 'Showing ' + (snapshot ? 'the registry snapshot from ' + fmtDate(snapshot) : 'this page as it was built') + '. Ranks and evidence may be out of date.'));
+    const retry = element('button', { type: 'button', 'class': 'btn btn-ghost' }, 'Try again');
+    retry.addEventListener('click', function () { window.location.reload(); });
+    stale.append('\n        ', icon, '\n        ', body, '\n        ', retry, '\n      ');
+    note.appendChild(stale);
     el.insertBefore(note, el.firstChild);
   }
 

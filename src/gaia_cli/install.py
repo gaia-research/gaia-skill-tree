@@ -67,7 +67,7 @@ def load_manifest():
         try:
             with open(path, "r", encoding="utf-8") as f:
                 return json.load(f)
-        except Exception:
+        except (OSError, ValueError):
             pass
     return {"installed": []}
 
@@ -1011,7 +1011,7 @@ def list_available(registry_path):
             # Sort by ID
             skills.sort(key=lambda x: x[0])
             return skills
-        except Exception:
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
             pass  # Fallback to scanning if index is malformed or read fails
 
     # 2. Scanning fallback (slow path)

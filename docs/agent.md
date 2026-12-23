@@ -56,7 +56,6 @@ gaia update               # Pull latest registry and reinstall CLI/tools
 gaia scan                 # Detect which skills your local workspace demonstrates
 gaia tree                 # Print your local or global Gaia skill tree
 gaia appraise <skillId>   # Inspect a skill's details, card, and prerequisites
-gaia promote <skillId>    # Promote a skill eligible for leveling up
 gaia push                 # Prepare detected skills and open a review PR automatically
 gaia propose <skillId>    # Propose a single canonical skill as a named PR
 gaia stats                # Show registry health, skills, and named implementations count

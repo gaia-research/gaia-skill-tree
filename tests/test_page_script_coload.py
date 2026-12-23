@@ -98,7 +98,7 @@ def test_every_challenge_surface_page_loads_its_dependencies_in_order() -> None:
             problems.append(f"{rel}: missing trust-lifecycle.js")
         elif lifecycle > surfaces:
             problems.append(f"{rel}: trust-lifecycle.js must load before challenge-surfaces.js")
-        for host in ("leaderboard.js", "ledger.js", "challenges.js"):
+        for host in ("atlas-leaderboard.js", "atlas-evidence.js"):
             position = indexOfScript(sources, host)
             if position >= 0 and position < surfaces:
                 problems.append(f"{rel}: {host} must load after challenge-surfaces.js")

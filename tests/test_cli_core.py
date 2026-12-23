@@ -348,6 +348,24 @@ class TestScan:
         assert "customSkills" in state, "customSkills key must be present"
         # customFusions may or may not be written by scan, but key is preserved from init
 
+    @pytest.mark.parametrize("raw", ["null", "5", "true", "{not json"])
+    def test_scan_rewrites_unusable_prior_custom_state(
+        self, project: Path, monkeypatch: pytest.MonkeyPatch, raw: str
+    ):
+        """Non-container or corrupt prior custom_state.json must not crash scan; it is rewritten."""
+        import gaia_cli.main as gaia_main
+        monkeypatch.setattr(gaia_main, "render_user_tree_outputs", lambda *a, **kw: None)
+        from gaia_cli import prWriter
+        monkeypatch.setattr(prWriter, "open_pr", lambda *a, **kw: None)
+
+        state_path = project / ".gaia" / "custom_state.json"
+        state_path.write_text(raw, encoding="utf-8")
+
+        run_cli(monkeypatch, ["--registry", str(project), "scan", "--quiet"])
+
+        state = json.loads(state_path.read_text(encoding="utf-8"))
+        assert "customSkills" in state
+
     def test_custom_state_skill_keys(self, project: Path, monkeypatch: pytest.MonkeyPatch):
         """Each entry in customSkills must have id, mapped_to, match_type, prerequisites keys."""
         import gaia_cli.main as gaia_main

@@ -185,9 +185,11 @@ def _read_named_generic(path: Path) -> str:
 
 def _read_named_generic_bytes(raw: bytes, identity_path: str) -> str:
     import yaml
+
+    from gaia_cli.frontmatter import splitRecordFences
     text = raw.decode("utf-8")
     if not text.startswith("---\n"): raise ValueError("named target has no frontmatter")
-    meta = yaml.safe_load(text.split("---", 2)[1])
+    meta = yaml.safe_load(splitRecordFences(text)[0])
     expected_id = identity_path.removeprefix("registry/named/").removesuffix(".md")
     if not isinstance(meta, dict) or not meta.get("id") or not meta.get("genericSkillRef"):
         raise ValueError("named target lacks canonical identity/reference")

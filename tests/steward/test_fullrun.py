@@ -1588,7 +1588,7 @@ def test_retro_never_counts_an_unexecuted_sensor_as_healthy(tmp_path: Path) -> N
 
 def test_old_terminal_runs_are_preserved_with_their_full_evidence() -> None:
     document = {"runs": {}}
-    for index in range(fullrun.RETAINEDRUNS + 3):
+    for index in range(28):
         document["runs"][f"run-{index:03d}"] = {
             "runId": f"run-{index:03d}", "status": "completed", "startedAt": f"2026-10-{index % 28 + 1:02d}T00:00:00Z",
             "steps": [{"stepId": "x"}], "actions": [], "phases": {"observe": {"openDebt": 1}}, "mode": "full",
@@ -1702,7 +1702,7 @@ def test_handoff_is_replaced_not_stacked_when_a_build_is_re_emitted() -> None:
 
 def test_retained_runs_beyond_the_newest_preserve_their_full_evidence() -> None:
     document = {"runs": {}}
-    for index in range(fullrun.DETAILEDRUNS + 2):
+    for index in range(7):
         document["runs"][f"run-{index:03d}"] = {
             "runId": f"run-{index:03d}", "status": "completed", "startedAt": f"2026-10-{index + 1:02d}T00:00:00Z",
             "steps": [{"stepId": "x"}], "actions": [], "mode": "full", "desk": {"quiet": True},
