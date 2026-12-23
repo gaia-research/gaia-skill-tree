@@ -1,5 +1,5 @@
 {
- "generation": 2720,
+ "generation": 2721,
  "lane": {
   "entries": [
    {
@@ -8483,7 +8483,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-23T04:07:29.426265Z",
-   "expiresAt": "2026-12-23T05:24:37.624725Z",
+   "expiresAt": "2026-12-23T05:24:42.956434Z",
    "holder": "run-20261223T040729Z-a7b62601"
   }
  },
@@ -215449,6 +215449,21 @@
      "status": "pending",
      "stepId": "integrate:be5b23ce3a6b:1",
      "type": "lead.integrate"
+    },
+    {
+     "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
+     "emittedAt": "2026-12-23T04:54:42.956496Z",
+     "idempotencyKey": "integrate:dispatch-4923b2d1bab3e9660625:1",
+     "params": {
+      "attempt": 1,
+      "base": "dev/steward-integration",
+      "branch": "steward/b/trust-calibration-drift-1e272e3600be",
+      "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
+      "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-1e272e3600be.diff"
+     },
+     "status": "pending",
+     "stepId": "integrate:1e272e3600be:1",
+     "type": "lead.integrate"
     }
    ],
    "actor": "cli",
@@ -215559,6 +215574,14 @@
      "kind": "lead.integrate",
      "status": "awaiting",
      "stepId": "integrate:be5b23ce3a6b:1"
+    },
+    {
+     "at": "2026-12-23T04:54:42.956496Z",
+     "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
+     "idempotencyKey": "integrate:dispatch-4923b2d1bab3e9660625:1",
+     "kind": "lead.integrate",
+     "status": "awaiting",
+     "stepId": "integrate:1e272e3600be:1"
     }
    ],
    "thinkingEfforts": [],
@@ -215610,7 +215633,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-23T04:54:37.625289Z",
+ "updatedAt": "2026-12-23T04:54:42.956876Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
