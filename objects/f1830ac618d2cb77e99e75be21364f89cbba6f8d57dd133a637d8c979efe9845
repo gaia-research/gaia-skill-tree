@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:agents-skills-impeccable-scripts-detector-engine:ba1998a470fd5785",
+      "exitCode": 0,
+      "output": "[\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:agents-skills-impeccable-scripts-detector-engine:7c8824c086679135\",\n    \"path\": \".agents/skills/impeccable/scripts/detector/engines/visual/screenshot-contrast.mjs\",\n    \"line\": 117,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"799f18baed47\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"3bffac4e05516f8a7056cb7d77bd889336dfbf8904d3d5f718168ce111df86c6\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  }\n]"
+    },
+    {
+      "contractIndex": 1,
+      "command": "python scripts/check_security_dispositions.py",
+      "exitCode": 0,
+      "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --name-only origin/dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/7c8824c086679135-799f18baed47-0.json"
+    },
+    {
+      "contractIndex": 2,
+      "command": "! git diff --name-only origin/dev/steward-integration...HEAD | grep -v '^founder/steward/security-dispositions/'",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --stat origin/dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": ".../7c8824c086679135-799f18baed47-0.json           | 23 ++++++++++++++++++++++\n 1 file changed, 23 insertions(+)"
+    },
+    {
+      "contractIndex": 3,
+      "command": "statement",
+      "exitCode": 0,
+      "output": "Evidence for the one record 7c8824c086679135-799f18baed47-0.json (policy D1, disposition mirror). (a) Line 117 assigns token from a template string: a 20-character static code prefix, then Date.now(), a dash, then Math.random().toString(36).slice(2). No literal secret; the value exists only at runtime. (b) Callers: captureVisualContrastCandidate (same file, lines 108-183) passes token into page.evaluate, where it is only written by el.setAttribute('data-impeccable-visual-contrast-target', token) at line 142 as a DOM annotation for before/after screenshot clipping. The only caller is .agents/skills/impeccable/scripts/detector/engines/browser/detect-url.mjs line 75, which supplies a Playwright page and a candidate selector. The token is never sent to an authorization endpoint or persisted. (c) Source of the value: the canonical .agents copy and the .claude mirror are byte-identical, sha256 b4520b3f001079bd175bf20d46c5197b1b8ec5fb98fdf72c50a24c0b6598ee99, equal to reviewedSourceSha256 for this file in docs/agents/security/2283-dispositions.json (group D1, status harmless, fingerprint 799f18baed47, line 117). (d) The file is unchanged since observation: fingerprint 799f18baed47 and contextSha256 3bffac4e05516f8a7056cb7d77bd889336dfbf8904d3d5f718168ce111df86c6 reproduce from the current head. This decides only the exact original match. It asserts no whole-file or runtime safety and rotates or revokes nothing. No secret value appears in this transcript."
+    },
+    {
+      "contractIndex": 4,
+      "command": "python3 -c 'import json; d=json.load(open(\"founder/steward/security-dispositions/7c8824c086679135-799f18baed47-0.json\")); print({k: d[k] for k in (\"verifiedBy\",\"verifiedAt\",\"verificationReceipt\")}); assert all(d[k] == \"\" for k in (\"verifiedBy\",\"verifiedAt\",\"verificationReceipt\"))'",
+      "exitCode": 0,
+      "output": "{'verifiedBy': '', 'verifiedAt': '', 'verificationReceipt': ''}"
+    },
+    {
+      "contractIndex": 4,
+      "command": "test ! -e founder/steward/security-dispositions/receipts && echo 'no receipts directory exists; no receipt written'",
+      "exitCode": 0,
+      "output": "no receipts directory exists; no receipt written"
+    }
+  ]
+}
