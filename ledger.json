@@ -1,5 +1,5 @@
 {
- "generation": 2697,
+ "generation": 2698,
  "lane": {
   "entries": [
    {
@@ -214030,6 +214030,15 @@
      "debtId": "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3",
      "emittedAt": "2026-12-23T03:07:05.823373Z",
      "idempotencyKey": "dispatch-d45ee743ece4ffa32a7b:1",
+     "outcome": {
+      "agentId": "builder-haiku-5.5-13b4",
+      "diffPath": ".gaia/steward/full/run-20261223T030234Z-025319ac/build-13b473c90b63.diff",
+      "effort": "high",
+      "model": "haiku",
+      "noChange": false,
+      "proofPath": ".gaia/steward/full/run-20261223T030234Z-025319ac/build-13b473c90b63.proof.json",
+      "summary": "D3 harmless-pattern disposition record for pr-maintenance SKILL.md prose line, verifier fields empty"
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -214050,7 +214059,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20261223T030234Z-025319ac/build-13b473c90b63.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-23T03:42:15.982046Z",
+     "status": "done",
      "stepId": "build:13b473c90b63:1",
      "type": "agent.build"
     },
@@ -214266,6 +214276,18 @@
      "model": "haiku",
      "role": "builder",
      "stepId": "build:4137d116b420:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "builder-haiku-5.5-13b4",
+     "at": "2026-12-23T03:42:15.982095Z",
+     "costUsd": null,
+     "debtId": "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3",
+     "effort": "high",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:13b473c90b63:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -215180,6 +215202,12 @@
      "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261223T030234Z-025319ac/build-4137d116b420.diff",
      "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261223T030234Z-025319ac/build-4137d116b420.proof.json",
      "stepId": "build:4137d116b420:1"
+    },
+    {
+     "debtId": "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3",
+     "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261223T030234Z-025319ac/build-13b473c90b63.diff",
+     "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261223T030234Z-025319ac/build-13b473c90b63.proof.json",
+     "stepId": "build:13b473c90b63:1"
     }
    ],
    "pullRequests": [],
@@ -215234,11 +215262,11 @@
      "stepId": "build:ef8d85d7d595:1"
     },
     {
-     "at": "2026-12-23T03:07:05.823373Z",
+     "at": "2026-12-23T03:42:15.982046Z",
      "debtId": "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3",
      "idempotencyKey": "dispatch-d45ee743ece4ffa32a7b:1",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:13b473c90b63:1"
     },
     {
@@ -215292,11 +215320,11 @@
      "state": "verified"
     }
    ],
-   "updatedAt": "2026-12-23T03:38:18.527231Z"
+   "updatedAt": "2026-12-23T03:42:15.982046Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-23T03:38:18.529926Z",
+ "updatedAt": "2026-12-23T03:42:15.984768Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "assignments": [
@@ -215355,19 +215383,41 @@
    "verification": null
   },
   "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3": {
-   "assignments": [],
+   "assignments": [
+    {
+     "agentId": "builder-haiku-5.5-13b4",
+     "at": "2026-12-23T03:42:15.982095Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:13b473c90b63:1",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "dev/steward-integration",
    "branch": "steward/b/credential-review-13b473c90b63",
-   "build": null,
+   "build": {
+    "agentId": "builder-haiku-5.5-13b4",
+    "attempt": 1,
+    "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261223T030234Z-025319ac/build-13b473c90b63.diff",
+    "dispatchId": "dispatch-d45ee743ece4ffa32a7b",
+    "noChange": false,
+    "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261223T030234Z-025319ac/build-13b473c90b63.proof.json",
+    "recordedAt": "2026-12-23T03:42:15.982095Z",
+    "summary": "D3 harmless-pattern disposition record for pr-maintenance SKILL.md prose line, verifier fields empty"
+   },
    "createdAt": "2026-12-23T03:07:05.823373Z",
    "debtId": "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3",
    "dispatchId": "dispatch-d45ee743ece4ffa32a7b",
    "dispatchedAt": "2026-12-23T03:07:05.823373Z",
    "evidence": {
+    "buildBundle": "7ff4aa43e76765cea010db0076ea7e21f5b1c6376a1afb7ba2579daa89c36bef",
     "dispatchBundle": "ec2d93192b369e602e3127ecd87af53a3a265bed397bfb0894250565e22b8280",
-    "evidenceCommit": "830e604551297f18bac16e479732cceebaf26af0"
+    "evidenceCommit": "642bdc535385c899e8e5f073dc2e11d16a67fbc9"
    },
    "history": [
     {
@@ -215385,7 +215435,7 @@
    "runId": "run-20261223T030234Z-025319ac",
    "source": "secret-scan",
    "state": "building",
-   "updatedAt": "2026-12-23T03:07:05.823373Z",
+   "updatedAt": "2026-12-23T03:42:15.982095Z",
    "verification": null
   },
   "debt:credential_review:agents-skills-impeccable-scripts-detector-engine:ba1998a470fd5785": {
