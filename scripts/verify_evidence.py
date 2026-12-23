@@ -13,7 +13,7 @@ Modular design with concurrent checking across generic skills and named skills:
 
 Usage:
     python3 scripts/verify_evidence.py [--scope all|generic|named] [--output DIR] [--strict] [--timeout SECS]
-                                       [--concurrency N] [--per-host N] [--retries N]
+                                       [--concurrency N] [--per-host N] [--retries N] [--retry-budget SECS]
 
 Exit codes:
     0 — All URLs alive (or --strict not set)
@@ -47,9 +47,19 @@ from gaia_cli.frontmatter import splitRecordFences  # noqa: E402
 DEFAULT_TIMEOUT = 6
 DEFAULT_CONCURRENCY = 20
 DEFAULT_PER_HOST = 4
-DEFAULT_RETRIES = 2
+DEFAULT_RETRIES = 3
+# Wait before the first retry when the server gives no usable Retry-After; doubles
+# per attempt (5, 10, 20 s ...).
+BASE_BACKOFF_SECONDS = 5.0
 # Upper bound on one wait between throttled attempts, whatever Retry-After asks for.
-MAX_BACKOFF_SECONDS = 30.0
+MAX_BACKOFF_SECONDS = 60.0
+# If more than this share of URLs is still throttled after retries, the run could not
+# check the evidence and says so: the workflow treats it like an issue (#2504 review).
+THROTTLED_SHARE_LIMIT = 0.10
+# Seconds after the run starts during which throttled URLs may still be retried. After
+# that a throttled answer is final, so a host that never stops throttling cannot stretch
+# the run for hours; the leftovers show up as throttled and the run reads incomplete.
+DEFAULT_RETRY_BUDGET = 1200
 # Statuses that count as problems with the evidence link itself. "throttled" is not one.
 ISSUE_STATUSES = ("dead", "timeout", "error")
 
@@ -67,12 +77,37 @@ class URLResult:
 
 
 class HostLimiter:
-    """Cap concurrent requests per host. Thread-safe; one semaphore per netloc."""
+    """Cap concurrent requests per host and share a cooldown per host.
 
-    def __init__(self, perHost: int = DEFAULT_PER_HOST):
+    Thread-safe; one semaphore and one cooldown deadline per netloc. When any worker
+    is throttled by a host, every worker waits out that host's cooldown before its
+    next request there, so the checker stops hammering a host that asked it to slow
+    down instead of retrying into it from every thread.
+    """
+
+    def __init__(self, perHost: int = DEFAULT_PER_HOST, clock: Callable[[], float] = time.monotonic):
         self.perHost = max(1, int(perHost))
+        self.clock = clock
         self.lock = threading.Lock()
         self.semaphores: dict[str, threading.Semaphore] = {}
+        self.cooldownUntil: dict[str, float] = {}
+
+    def noteThrottle(self, url: str, seconds: float) -> None:
+        host = hostOf(url)
+        with self.lock:
+            until = self.clock() + seconds
+            if until > self.cooldownUntil.get(host, 0.0):
+                self.cooldownUntil[host] = until
+
+    def cooldownRemaining(self, url: str) -> float:
+        with self.lock:
+            return max(0.0, self.cooldownUntil.get(hostOf(url), 0.0) - self.clock())
+
+    def waitCooldown(self, url: str, sleep: Callable[[float], None]) -> None:
+        remaining = self.cooldownRemaining(url)
+        while remaining > 0:
+            sleep(remaining)
+            remaining = self.cooldownRemaining(url)
 
     def forHost(self, url: str) -> threading.Semaphore:
         host = hostOf(url)
@@ -94,8 +129,9 @@ def isThrottled(code: int, retryAfter: Optional[str]) -> bool:
 
 
 def backoffSeconds(attempt: int, retryAfter: Optional[str]) -> float:
-    """Wait before retry `attempt` (0-based): Retry-After seconds if numeric, else 2**attempt."""
-    wait = float(2 ** attempt)
+    """Wait before retry `attempt` (0-based): Retry-After seconds if numeric, else
+    BASE_BACKOFF_SECONDS * 2**attempt. Always capped at MAX_BACKOFF_SECONDS."""
+    wait = BASE_BACKOFF_SECONDS * float(2 ** attempt)
     if retryAfter is not None:
         try:
             wait = float(retryAfter.strip())
@@ -139,27 +175,39 @@ def check_url(
     limiter: Optional[HostLimiter] = None,
     opener: Callable = urlopen,
     sleep: Callable[[float], None] = time.sleep,
+    retryDeadline: Optional[float] = None,
 ) -> tuple[str, Optional[int], Optional[int], Optional[str]]:
     """Check one URL. Returns (status, http_code, latency_ms, detail).
 
     A throttled answer is retried up to `retries` more times, waiting per Retry-After
-    (capped). The per-host slot is released while waiting, so a throttled host does not
-    hold its slots idle. If every attempt is throttled the result stays "throttled".
+    (capped). With a limiter the wait becomes a cooldown shared by every worker on that
+    host, and the per-host slot is released while waiting. If every attempt is
+    throttled the result stays "throttled". No retry starts after `retryDeadline`
+    (a time.monotonic() value). `latency_ms` times the last request only, not time
+    spent queued for a slot or backing off.
     """
-    start = time.time()
     attempt = 0
     while True:
         if limiter is not None:
+            limiter.waitCooldown(url, sleep)
             with limiter.forHost(url):
+                start = time.time()
                 status, code, detail, retryAfter = requestOnce(url, timeout, opener)
+                latency = int((time.time() - start) * 1000)
         else:
+            start = time.time()
             status, code, detail, retryAfter = requestOnce(url, timeout, opener)
-        if status != "throttled" or attempt >= retries:
             latency = int((time.time() - start) * 1000)
+        outOfBudget = retryDeadline is not None and time.monotonic() >= retryDeadline
+        if status != "throttled" or attempt >= retries or outOfBudget:
             if status == "throttled":
                 detail = f"{detail} (still throttled after {attempt + 1} attempts)"
             return status, code, latency, detail
-        sleep(backoffSeconds(attempt, retryAfter))
+        wait = backoffSeconds(attempt, retryAfter)
+        if limiter is not None:
+            limiter.noteThrottle(url, wait)
+        else:
+            sleep(wait)
         attempt += 1
 
 
@@ -186,6 +234,8 @@ def generate_report(results: list[URLResult], output_dir: Optional[str]) -> tupl
         "timeout": sum(1 for r in results if r.status == "timeout"),
         "error": sum(1 for r in results if r.status == "error"),
     }
+    summary["throttled_share"] = round(summary["throttled"] / summary["total"], 4) if summary["total"] else 0.0
+    summary["throttled_over_limit"] = summary["throttled_share"] > THROTTLED_SHARE_LIMIT
 
     byHost = hostBreakdown(results)
     report_data = {
@@ -210,6 +260,13 @@ def generate_report(results: list[URLResult], output_dir: Optional[str]) -> tupl
         f"- Error: {summary['error']}",
         "",
     ]
+
+    if summary["throttled_over_limit"]:
+        md_lines.append(
+            f"> **Incomplete check:** {summary['throttled_share']:.0%} of URLs stayed throttled after "
+            f"retries (limit {THROTTLED_SHARE_LIMIT:.0%}). Those links were not checked; see the host table."
+        )
+        md_lines.append("")
 
     if byHost:
         md_lines.append("## Non-alive results by host")
@@ -316,10 +373,15 @@ def main():
     parser.add_argument("--concurrency", "-c", type=int, default=DEFAULT_CONCURRENCY, help="Concurrent worker threads")
     parser.add_argument("--per-host", type=int, default=DEFAULT_PER_HOST, help=f"Max concurrent requests to one host (default: {DEFAULT_PER_HOST})")
     parser.add_argument("--retries", type=int, default=DEFAULT_RETRIES, help=f"Retries for a throttled URL (default: {DEFAULT_RETRIES})")
+    parser.add_argument(
+        "--retry-budget", type=int, default=DEFAULT_RETRY_BUDGET,
+        help=f"Seconds into the run after which throttled URLs are no longer retried (default: {DEFAULT_RETRY_BUDGET})",
+    )
     args = parser.parse_args()
-    if args.concurrency < 1 or args.per_host < 1 or args.retries < 0:
-        parser.error("--concurrency and --per-host must be >= 1 and --retries >= 0")
+    if args.concurrency < 1 or args.per_host < 1 or args.retries < 0 or args.retry_budget < 0:
+        parser.error("--concurrency and --per-host must be >= 1; --retries and --retry-budget >= 0")
     limiter = HostLimiter(args.per_host)
+    retryDeadline = time.monotonic() + args.retry_budget
 
     items_to_check = []
     if args.scope in ("all", "generic"):
@@ -343,7 +405,9 @@ def main():
 
     def check_worker(item):
         url, skill_id, idx, ev_type = item
-        status, code, latency, detail = check_url(url, timeout=args.timeout, retries=args.retries, limiter=limiter)
+        status, code, latency, detail = check_url(
+            url, timeout=args.timeout, retries=args.retries, limiter=limiter, retryDeadline=retryDeadline
+        )
         return URLResult(
             url=url,
             skill_id=skill_id,
@@ -370,9 +434,9 @@ def main():
         print(f"\nReports written to: {json_path}, {md_path}")
 
     dead_count = sum(1 for r in results if r.status in ISSUE_STATUSES)
-    throttled_count = sum(1 for r in results if r.status == "throttled")
-    if throttled_count:
-        print(f"\n{throttled_count} URL(s) stayed throttled after retries (not counted as issues).")
+    throttledCount = sum(1 for r in results if r.status == "throttled")
+    if throttledCount:
+        print(f"\n{throttledCount} URL(s) stayed throttled after retries (not counted as dead).")
     if dead_count:
         print(f"\n⚠ {dead_count} URL(s) have issues.")
         if args.strict:

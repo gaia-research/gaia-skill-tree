@@ -45,7 +45,7 @@ jobs:
         run: |
           mkdir -p reports
           python scripts/verify_evidence.py --output reports/ --timeout 20
-          echo "has_issues=$(python -c "import json; d=json.load(open('reports/evidence-health.json')); print('true' if d['summary']['dead']+d['summary']['timeout']+d['summary']['error']>0 else 'false')")" >> $GITHUB_OUTPUT
+          echo "has_issues=$(python -c "import json; d=json.load(open('reports/evidence-health.json')); s=d['summary']; print('true' if s['dead']+s['timeout']+s['error']>0 or s.get('throttled_over_limit') else 'false')")" >> $GITHUB_OUTPUT
 
       - name: Upload report artifact
         uses: actions/upload-artifact@v4
@@ -53,6 +53,8 @@ jobs:
           name: evidence-health-report
           path: reports/
 
+      # Runs when links are dead/timing out/erroring, or when more than 10% of
+      # URLs stayed throttled (the check was incomplete).
       # One tracking issue, not one per week (#2504): update the open
       # "Evidence Health:" issue if there is one, otherwise open it. Only the
       # existing `evidence` label is used. GitHub caps an issue body at 65,536
@@ -75,8 +77,8 @@ jobs:
           open("reports/issue-body.md", "w", encoding="utf-8").write(body + footer)
           PY
           TITLE="Evidence Health: dead links detected"
-          EXISTING=$(gh api "repos/$REPO/issues?state=open&labels=evidence&per_page=100" \
-            --jq '[.[] | select(.pull_request | not) | select(.title | startswith("Evidence Health:"))] | sort_by(.number) | .[0].number // empty')
+          EXISTING=$(gh api --paginate "repos/$REPO/issues?state=open&labels=evidence&per_page=100" \
+            --jq '.[] | select(.pull_request | not) | select(.title | startswith("Evidence Health:")) | .number' | sort -n | head -1)
           if [ -n "$EXISTING" ]; then
             gh api -X PATCH "repos/$REPO/issues/$EXISTING" -F body=@reports/issue-body.md --silent
             gh api -X POST "repos/$REPO/issues/$EXISTING/comments" \
