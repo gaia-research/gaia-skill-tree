@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "steward-credential-disposition-v3",
+  "debtId": "debt:credential_leak:agents-skills-impeccable-scripts-detector-engine:7c8824c086679135",
+  "path": ".agents/skills/impeccable/scripts/detector/engines/visual/screenshot-contrast.mjs",
+  "line": 117,
+  "pattern": "credential-assignment",
+  "fingerprint": "799f18baed47",
+  "occurrence": 0,
+  "contextSha256": "3bffac4e05516f8a7056cb7d77bd889336dfbf8904d3d5f718168ce111df86c6",
+  "policy": "D1",
+  "disposition": "mirror",
+  "evidence": [
+    "Line 117 of the flagged file assigns the token variable from a template string: a 20-character static code prefix, then Date.now(), a dash, then Math.random().toString(36).slice(2). It contains no literal secret; the matched value only exists at runtime.",
+    "Caller chain: captureVisualContrastCandidate (same file, lines 108-183) passes token into page.evaluate (lines 118-148), where it is written only with el.setAttribute('data-impeccable-visual-contrast-target', token) (line 142) as a DOM annotation for before/after screenshot clipping. The only caller is .agents/skills/impeccable/scripts/detector/engines/browser/detect-url.mjs line 75, which supplies a Playwright page and a candidate selector. The token is never sent to an authorization endpoint or persisted.",
+    "Mirror provenance: .agents/skills/impeccable/scripts/detector/engines/visual/screenshot-contrast.mjs and its .claude/skills copy are byte-identical, both sha256 b4520b3f001079bd175bf20d46c5197b1b8ec5fb98fdf72c50a24c0b6598ee99, which equals reviewedSourceSha256 for this file in docs/agents/security/2283-dispositions.json (group D1, status harmless, fingerprint 799f18baed47, line 117, pattern credential-assignment). The file is unchanged since the debt was observed (fingerprint and contextSha256 3bffac4e05516f8a7056cb7d77bd889336dfbf8904d3d5f718168ce111df86c6 reproduce from the current head).",
+    "Scope: this record decides only the exact original match (path, pattern, fingerprint, occurrence 0, context hash). It does not assert whole-file or runtime safety, and it does not rotate or revoke anything."
+  ],
+  "author": "builder-haiku-5.5-4137",
+  "verifiedBy": "",
+  "verifiedAt": "",
+  "verificationReceipt": "",
+  "founderRuling": "steward-credential-reconciliation-2283"
+}
