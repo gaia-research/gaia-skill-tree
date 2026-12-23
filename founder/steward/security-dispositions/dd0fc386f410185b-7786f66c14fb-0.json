@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "steward-credential-disposition-v3",
+  "debtId": "debt:credential_leak:agents-skills-firecrawl-skill-md:dd0fc386f410185b",
+  "path": ".agents/skills/firecrawl/SKILL.md",
+  "line": 286,
+  "pattern": "bearer-token",
+  "fingerprint": "7786f66c14fb",
+  "occurrence": 0,
+  "contextSha256": "9fadcdc7b3b26620e6e025f633f103ced6cdcf5ce255ac0f37d17b4edadf23ac",
+  "policy": "D1",
+  "disposition": "mirror",
+  "evidence": "Mirror of a reviewed Firecrawl source: .agents/skills/firecrawl/SKILL.md is byte-identical (cmp) to .claude/skills/firecrawl/SKILL.md, which carries the same two findings with the same fingerprints and context hashes (FD-01 list, lines 25-26 and 41-42). Both copies are the Firecrawl skill documentation, covered by policy D1 (steward-security-mirrors-2283). Line 286 is the auth header template '**Auth header:** `Authorization: Bearer fc-YOUR_API_KEY`'. The token is the literal placeholder 'fc-YOUR_API_KEY' (explicit YOUR_API_KEY marker), not a key. Lines 275-282 are prose describing where a human obtains a key; line 284 gives the base URL. The file has no callers. Verified from the current head: scripts/steward_credential_disposition.py draft reproduced this finding at the same line, fingerprint and contextSha256 as debt observed 2026-12-23T03:03:36Z.",
+  "author": "builder-haiku-5.5",
+  "verifiedBy": "",
+  "verifiedAt": "",
+  "verificationReceipt": "",
+  "founderRuling": "steward-credential-reconciliation-2283"
+}
