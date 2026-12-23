@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:agents-skills-impeccable-scripts-live-manual-edi:2651c98569e30fb4 --write",
+      "exitCode": 0,
+      "output": "EXIT=0\nfounder/steward/security-dispositions/a972d25ee1973c95-ef9ae85da1c4-0.json"
+    },
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:agents-skills-impeccable-scripts-live-manual-edi:2651c98569e30fb4",
+      "exitCode": 0,
+      "output": "[\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:agents-skills-impeccable-scripts-live-manual-edi:a972d25ee1973c95\",\n    \"path\": \".agents/skills/impeccable/scripts/live/manual-edit-routes.mjs\",\n    \"line\": 261,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"ef9ae85da1c4\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"a5e6346352c9c4db6571c2e44acdc8e0b2a0f5921f9b992ff9264de98183dae5\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  }\n]"
+    },
+    {
+      "contractIndex": 1,
+      "command": "grep -n 'payload.token' .agents/skills/impeccable/scripts/live/manual-edit-routes.mjs && grep -c 'credential-assignment' .agents/skills/impeccable/scripts/live/manual-edit-routes.mjs >/dev/null; test -f .agents/skills/impeccable/scripts/live/manual-edit-routes.mjs",
+      "exitCode": 0,
+      "output": "261:        const token = payload.token || url.searchParams.get('token');"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --stat origin/dev/steward-integration...HEAD && ! git diff --name-only origin/dev/steward-integration...HEAD | grep -v -E '^founder/steward/security-dispositions/'",
+      "exitCode": 0,
+      "output": ".../a972d25ee1973c95-ef9ae85da1c4-0.json           | 25 ++++++++++++++++++++++\n 1 file changed, 25 insertions(+)"
+    },
+    {
+      "contractIndex": 3,
+      "command": "sed -n '259,263p' .agents/skills/impeccable/scripts/live/manual-edit-routes.mjs",
+      "exitCode": 0,
+      "output": "return;\n        }\n        const token = payload.token || url.searchParams.get('token');\n        if (token !== getToken()) { res.writeHead(401); res.end('Unauthorized'); return; }\n        const pageUrl = payload.pageUrl || url.searchParams.get('pageUrl') || null;"
+    },
+    {
+      "contractIndex": 3,
+      "command": "sha256sum .agents/skills/impeccable/scripts/live/manual-edit-routes.mjs",
+      "exitCode": 0,
+      "output": "5517c40db7c91a5b24b134f79cb0f87c90e307b2f7831b1de670d60e529557c0  .agents/skills/impeccable/scripts/live/manual-edit-routes.mjs"
+    },
+    {
+      "contractIndex": 3,
+      "command": "grep -n -E 'state.token|randomUUID' .agents/skills/impeccable/scripts/live-server.mjs | head -3",
+      "exitCode": 0,
+      "output": "17:import { randomUUID } from 'node:crypto';\n144:  const eventId = randomUUID().replace(/-/g, '').slice(0, 8);\n734:    id: randomUUID().replace(/-/g, '').slice(0, 8),"
+    },
+    {
+      "contractIndex": 3,
+      "command": "grep -rln 'createManualEditRoutes' .agents/skills/impeccable tests scripts src",
+      "exitCode": 0,
+      "output": ".agents/skills/impeccable/scripts/live/manual-edit-routes.mjs\ntests/steward/impeccable_compatibility.test.mjs"
+    },
+    {
+      "contractIndex": 3,
+      "command": "cmp .agents/skills/impeccable/scripts/live/manual-edit-routes.mjs .claude/skills/impeccable/scripts/live/manual-edit-routes.mjs && echo IDENTICAL",
+      "exitCode": 0,
+      "output": "IDENTICAL"
+    },
+    {
+      "contractIndex": 4,
+      "command": "grep -c -E '\"(verifiedBy|verifiedAt|verificationReceipt)\": \"\"' founder/steward/security-dispositions/a972d25ee1973c95-ef9ae85da1c4-0.json && test ! -e founder/steward/security-dispositions/receipts && echo 'no receipts directory'",
+      "exitCode": 0,
+      "output": "3\nno receipts directory"
+    }
+  ]
+}
