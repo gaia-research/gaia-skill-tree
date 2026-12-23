@@ -401,3 +401,70 @@ def test_redacted_excluded(tmp_path):
     ids = [s["id"] for s in result["skills"]]
     assert "alice/visible" in ids
     assert "bob/hidden" not in ids
+
+
+# ---------------------------------------------------------------------------
+# Test: a gap in the history never turns the whole catalogue into "new" (#2772)
+# ---------------------------------------------------------------------------
+
+
+def _writeHistory(historyDir: Path, ages: dict[int, float], now: datetime) -> None:
+    historyDir.mkdir(parents=True, exist_ok=True)
+    for age, tm in ages.items():
+        day = (now - timedelta(days=age)).strftime("%Y-%m-%d")
+        (historyDir / f"{day}.json").write_text(json.dumps({"date": day, "skills": {"alice/foo": {"tm": tm}}}))
+
+
+@pytest.mark.parametrize(
+    ("ages", "expected"),
+    [
+        ({8: 1.0, 15: 2.0}, 8),  # inside the tolerance
+        ({5: 1.0, 15: 2.0}, 5),  # inside the tolerance on the newer side
+        ({1: 1.0, 15: 2.0, 28: 3.0}, 15),  # gap: the closest older one, not the closest one
+        ({1: 1.0, 3: 2.0}, 3),  # nothing older: the oldest available
+    ],
+)
+def test_baseline_choice(tmp_path, ages, expected):
+    now = datetime(2026, 12, 22)
+    _writeHistory(tmp_path, ages, now)
+    skills, comparedWith = btp._find_history_snapshot(tmp_path, now - timedelta(days=7))
+    assert comparedWith == (now - timedelta(days=expected)).strftime("%Y-%m-%d")
+    assert skills["alice/foo"]["tm"] == ages[expected]
+
+
+def test_unreadable_baseline_falls_through_to_the_next(tmp_path):
+    now = datetime(2026, 12, 22)
+    _writeHistory(tmp_path, {15: 2.0}, now)
+    (tmp_path / "2026-12-15.json").write_text("{broken")
+    assert btp._find_history_snapshot(tmp_path, now - timedelta(days=7))[1] == "2026-12-07"
+    assert btp._find_history_snapshot(tmp_path / "empty", now) == ({}, None)
+
+
+@pytest.mark.parametrize("withHistory", [True, False])
+def test_run_with_a_history_gap_lists_only_real_movement(tmp_path, monkeypatch, withHistory):
+    now = datetime(2026, 12, 22, 16)
+    skills = [_skill("alice/foo", tm=60.0), _skill("bob/same", tm=300.0), _skill("cy/new", tm=20.0)]
+    apiRoot = tmp_path / "docs" / "api" / "v1"
+    written = _write_api(tmp_path, skills)
+    if written != apiRoot:
+        apiRoot.parent.mkdir(parents=True, exist_ok=True)
+        written.rename(apiRoot)
+    monkeypatch.setattr(btp, "ROOT", tmp_path)
+    monkeypatch.setattr(btp, "_utcnow", lambda: now)
+    monkeypatch.setattr(btp, "_write_rss", lambda *a, **k: None)
+    prior = {"alice/foo": {"tm": 50.0}, "bob/same": {"tm": 300.0}}
+    trending = tmp_path / "out" / "trending"
+    (trending / "history").mkdir(parents=True)
+    (trending / "snapshot.json").write_text(json.dumps({"generatedAt": "2026-12-07T14:38:15Z", "skills": prior}))
+    if withHistory:
+        (trending / "history" / "2026-12-07.json").write_text(json.dumps({"skills": prior}))
+
+    assert btp.run(tmp_path / "out") == 0
+
+    for window in ("7d", "30d"):
+        result = json.loads((trending / f"{window}.json").read_text())
+        assert result["comparedWith"] == "2026-12-07"
+        assert {s["id"]: (s["tmDelta"], s["new"]) for s in result["skills"]} == {
+            "alice/foo": (10.0, False),
+            "cy/new": (20.0, True),
+        }
