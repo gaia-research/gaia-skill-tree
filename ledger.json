@@ -1,5 +1,5 @@
 {
- "generation": 2714,
+ "generation": 2715,
  "lane": {
   "entries": [
    {
@@ -8483,7 +8483,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-23T04:07:29.426265Z",
-   "expiresAt": "2026-12-23T04:45:43.336182Z",
+   "expiresAt": "2026-12-23T04:53:38.111943Z",
    "holder": "run-20261223T040729Z-a7b62601"
   }
  },
@@ -215319,6 +215319,29 @@
      "status": "pending",
      "stepId": "verify:ef8d85d7d595:1",
      "type": "agent.verify"
+    },
+    {
+     "debtId": "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3",
+     "emittedAt": "2026-12-23T04:23:37.554057Z",
+     "idempotencyKey": "verify:dispatch-d45ee743ece4ffa32a7b:1",
+     "params": {
+      "allowedModels": [
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "debtId": "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3",
+      "effortRequired": true,
+      "forbiddenAgentIds": [
+       "builder-haiku-5.5-13b4"
+      ],
+      "verifierPromptPath": ".gaia/steward/full/run-20261223T040729Z-a7b62601/verify-13b473c90b63.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "verify:13b473c90b63:1",
+     "type": "agent.verify"
     }
    ],
    "actor": "cli",
@@ -215381,6 +215404,14 @@
      "kind": "agent.verify",
      "status": "awaiting",
      "stepId": "verify:ef8d85d7d595:1"
+    },
+    {
+     "at": "2026-12-23T04:23:37.554057Z",
+     "debtId": "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3",
+     "idempotencyKey": "verify:dispatch-d45ee743ece4ffa32a7b:1",
+     "kind": "agent.verify",
+     "status": "awaiting",
+     "stepId": "verify:13b473c90b63:1"
     }
    ],
    "thinkingEfforts": [],
@@ -215432,7 +215463,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-23T04:15:43.336674Z",
+ "updatedAt": "2026-12-23T04:23:38.112462Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -215551,7 +215582,12 @@
    "source": "secret-scan",
    "state": "building",
    "updatedAt": "2026-12-23T03:42:15.982095Z",
-   "verification": null
+   "verification": {
+    "receipt": "steward-20261223T041549Z-33c4706c18f050ba",
+    "stage": "awaiting-verifier",
+    "verdict": "pending",
+    "verifierPromptPath": ".gaia/steward/full/run-20261223T040729Z-a7b62601/verify-13b473c90b63.prompt.md"
+   }
   },
   "debt:credential_review:agents-skills-impeccable-scripts-detector-engine:ba1998a470fd5785": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
