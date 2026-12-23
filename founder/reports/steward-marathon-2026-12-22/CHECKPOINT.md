@@ -71,8 +71,17 @@ had no founder answer. #2757 did them as routine engineering under the 22 Decemb
 | Governance bootstrap, #2754 | `e271db916` | `b1174e6fd` | `/gaia-steward-full --oneshot`, ADR-0001 |
 | First Steward landing, #2757 | `3b565c07e` | `b3976a992` | twelve adopted pull requests, weekly reports 50 to 52, runner and detector repairs |
 | Second Steward landing, #2758 | `af76c11be` | `57ddbd890` | fresh weekly data, safer page scripts, a docs check that changes nothing, the founder queue |
-| Last landing | see its pull request | | the Meta report, "Copy page for agents" on all 161 footer pages (it worked on 5), two test clean-ups; this file travels with it |
-| Founder pull request, #2759 | open, founder merge only | | sixteen changes to policy, decision records and workflows |
+| Third Steward landing, #2760 | `fd5502646` | `855fa7f6a` | the Meta report, "Copy page for agents" on all 161 footer pages (it worked on 5), two test clean-ups |
+| Founder pull request, #2759 | `fec5f8043` | `ff23e8578` | sixteen changes to policy, decision records and workflows; adopts #2683, #2686 and #2692; closes #2338, #2497, #2501 and #2680 |
+| After the run | see its pull request | | the revised Meta report and the weekly page check repair; this file travels with it. The run grant has ended, so it needs its own founder order |
+
+**Founder order, 2026-12-22, shortly before 17:37 UTC, in the Steward session, word for word:** "merge. Ill answer the other cards ina. follow up. Meta report about what you landed."
+It answered a summary that recommended merging #2759 first and #2761 second. It was applied to #2759 (card MD-07) and to the report. #2761 belongs to another session, was not reviewed here and
+was not up to date, so it was left alone. No other card is answered.
+
+**Founder order on the report, same session, word for word:** "ok you HAVE to make sure our meta report is USER FACING and focuses on meta and has DIAGRAMS, graphs and whatnot. show dont tell."
+The report now shows the state of the tree and what changed for readers in figures drawn from the registry (`build_report_figures.py`, `figures-data.json`). The detailed account moved to
+`OPERATIONS.md` in this folder.
 
 **Issues closed after the landings:** #2733 by #2758; #2498, #2516, #2608, #2618 and #2700 by keyword; #2499, #2508, #2510 and #2625 with proof under founder card FD-23. #2680 was closed by keyword
 and reopened, because its detector waits in the founder's pull request.
@@ -96,12 +105,17 @@ and reopened, because its detector waits in the founder's pull request.
 **Why both calibrations are held:** the founder ruled on 2026-12-01 (HOLD-007 and HOLD-008) that both skills stay at 2 stars. FD-03 and e-2736 came later and are general.
 Neither takes that ruling back, so the founder decides (card MD-10). Do not land either before then.
 
+- `run-20261222T165648Z-a7409053`: observe-only on `main` `fd5502646`. 33 of 33 detectors, 137 open debts (A 1, B 79, C 57). `run-20261222T170058Z-0a1b9ef3`: retrospective, all 19 routines observed.
+- `run-20261222T173951Z-23582d44`: observe-only on `main` `fec5f8043`, after the founder's merge. 34 of 34 detectors, 141 open debts (A 1, B 136, C 4). 52 of them changed kind from
+  `credential_leak` (C) to `credential_review` (B). Five `weekly_report_gap` debts are a false alarm: #2758 linked the real previous week on pages whose data names none, and the check
+  from #2759 refused that. The repair is in the pull request that carries this file.
+
 ## Resume here
 
 1. `gaia dev oneshot status oneshot-1983df93c951`, then this file, then the shared ledger (`GAIA_STEWARD_LEDGER_MAX_BYTES=67108864`, `--ledger git --evidence git`).
-2. All three landings are done once this file is on `main`. What is left waits for the founder: the decision page
+2. All landings are done. What is left waits for the founder: the decision page
    (https://claude.ai/artifact/Jxy2Zr1QERxRpmFJ5QjTsY, private, cards MD-01 to MD-10). Copy each choice word for word into this folder before acting on it.
-3. The founder's pull request #2759 carries what the gate refuses. Never move those files into a landing. After its merge: rescan, then review the 52 credential findings one by one.
+3. #2759 is merged. The next Steward run can dispatch the 52 credential findings for independent review, one by one.
 4. Card MD-08 has its change ready on a local branch only (`docs/css/paper-shell.css`, `scripts/render_tui_preview.py`); rebuild it from the card if the container is gone.
 5. Card MD-10: both calibrations can be rebuilt with `gaia dev calibrate <skill> 3★`; their verified diffs are in Steward custody.
 
