@@ -22,6 +22,21 @@ def test_challenge_is_a_canonical_mutating_dev_command():
     assert "challenge" in MUTATING_DEV_COMMANDS
 
 
+def test_challenge_is_in_the_live_dev_dispatch_gating_literal():
+    import ast
+
+    source = (Path(__file__).resolve().parent.parent / "src/gaia_cli/commands/dev/__init__.py").read_text(encoding="utf-8")
+    live = set()
+    for node in ast.walk(ast.parse(source)):
+        if (
+            isinstance(node, ast.Assign)
+            and any(isinstance(t, ast.Name) and t.id == "MUTATING_DEV_COMMANDS" for t in node.targets)
+            and isinstance(node.value, ast.Set)
+        ):
+            live = {e.value for e in node.value.elts if isinstance(e, ast.Constant)}
+    assert "challenge" in live
+
+
 # ── Fixtures ─────────────────────────────────────────────────────────────────
 
 def _write_named_index(registry_path: Path, entries: list[dict]) -> None:

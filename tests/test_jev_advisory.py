@@ -187,6 +187,17 @@ def test_path_validation_canonical_registry_paths():
     validate_paths("some_input.json", safe_output, repo_root)
 
 
+def test_canonical_path_check_fails_closed_on_resolution_error(tmp_path: Path, monkeypatch):
+    """A path that cannot be resolved is reported protected, never silently unprotected."""
+
+    def broken_realpath(path):
+        raise OSError("cannot resolve")
+
+    monkeypatch.setattr(os.path, "realpath", broken_realpath)
+    safe_looking = os.path.join(str(_REPO_ROOT), "generated-output", "jev", "report.json")
+    assert is_canonical_registry_path(safe_looking, str(_REPO_ROOT)) is True
+
+
 # ===========================================================================
 # 2. Lexical shortlist tests
 # ===========================================================================

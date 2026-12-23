@@ -1,0 +1,25 @@
+{
+  "id": "verified-adaptive-explanation",
+  "name": "Verified Adaptive Explanation",
+  "type": "fusion",
+  "description": "Explains technical material at the depth a specific reader needs by modelling that reader's prior knowledge and reading mode, then verifying every cited output, diagram and quotation against the source artifact before delivery.",
+  "prerequisites": [
+    "audience-model",
+    "code-explain"
+  ],
+  "derivatives": [],
+  "evidence": [],
+  "knownAgents": [],
+  "status": "provisional",
+  "createdAt": "2026-12-21",
+  "updatedAt": "2026-12-21",
+  "version": "0.1.0",
+  "timeline": [
+    {
+      "timestamp": "2026-12-21T08:54:19Z",
+      "action": "add",
+      "contributor": "mbtiongson1",
+      "details": "Added generic skill verified-adaptive-explanation"
+    }
+  ]
+}

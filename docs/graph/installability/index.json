@@ -1303,6 +1303,66 @@
       "resolvedRevision": null,
       "deliveredContentSha256": null
     },
+    "fahniazz/cartoon-3d-short": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/cartoon-3d-short/SKILL.md",
+        "owner": "fahniazz",
+        "repo": "claude-shorts-skills",
+        "ref": "main",
+        "subpath": "skills/cartoon-3d-short",
+        "entrypoint": "skills/cartoon-3d-short/SKILL.md",
+        "installSubpath": "skills/cartoon-3d-short"
+      },
+      "currentSkillContentSha256": "859240e71108c688490d05ec2667889a6e32d4baa1d3110809fd1a13e8f267c5",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "fahniazz/minecraft-shorts": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-shorts/SKILL.md",
+        "owner": "fahniazz",
+        "repo": "claude-shorts-skills",
+        "ref": "main",
+        "subpath": "skills/minecraft-shorts",
+        "entrypoint": "skills/minecraft-shorts/SKILL.md",
+        "installSubpath": "skills/minecraft-shorts"
+      },
+      "currentSkillContentSha256": "cf9e0741bd0c01a216ff85d20fb09017c695d6ef13918e7bd9483f2ceec3fff9",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "fahniazz/minecraft-story": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-story/SKILL.md",
+        "owner": "fahniazz",
+        "repo": "claude-shorts-skills",
+        "ref": "main",
+        "subpath": "skills/minecraft-story",
+        "entrypoint": "skills/minecraft-story/SKILL.md",
+        "installSubpath": "skills/minecraft-story"
+      },
+      "currentSkillContentSha256": "9c5466b02374aa74e10a45e53be6c163ca7473f3fe924a66dd846f798651be0e",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
     "favorchurch/attendees": {
       "state": "unknown",
       "reason": "not-observed",
@@ -6967,6 +7027,26 @@
       "resolvedRevision": null,
       "deliveredContentSha256": null
     },
+    "mizchi/explainer": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/mizchi/explainer/blob/main/skills/explainer/SKILL.md",
+        "owner": "mizchi",
+        "repo": "explainer",
+        "ref": "main",
+        "subpath": "skills/explainer",
+        "entrypoint": "skills/explainer/SKILL.md",
+        "installSubpath": "skills/explainer"
+      },
+      "currentSkillContentSha256": "ed3786f90b64c206358675c5209e1f5f65be1f8eff77d20e3b272b259e1383e5",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
     "mksglu/context-mode": {
       "state": "unknown",
       "reason": "not-observed",
@@ -9042,6 +9122,26 @@
         "installSubpath": "skills/qt-qml-review"
       },
       "currentSkillContentSha256": "1115925b7d84122b61bc32a2d530ae39ab13253155d1a8be47d7cd69eacebe51",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "timini/verify": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/timini/agentic-verification/blob/main/plugin/skills/verify/SKILL.md",
+        "owner": "timini",
+        "repo": "agentic-verification",
+        "ref": "main",
+        "subpath": "plugin/skills/verify",
+        "entrypoint": "plugin/skills/verify/SKILL.md",
+        "installSubpath": "plugin/skills/verify"
+      },
+      "currentSkillContentSha256": "13732a0a72369111dabfcfc89bcbe6f82e05c389ad46903e0f062e4d73e2bba0",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,

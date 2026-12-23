@@ -140,6 +140,7 @@ def makeRepo(tmp: Path, labels: tuple[str, ...] = ("2026-42", "2026-43"), versio
     run(root, "init", "-q", "-b", "main")
     shutil.copytree(SOURCE / "scripts/contentEngine", root / "scripts/contentEngine", ignore=shutil.ignore_patterns("__pycache__"))
     shutil.copy(SOURCE / "scripts/publication_context.py", root / "scripts/publication_context.py")
+    shutil.copy(SOURCE / "scripts/injectJsonLd.py", root / "scripts/injectJsonLd.py")
     (root / ".gitignore").write_text(".gaia/\n", encoding="utf-8")
     (root / "pyproject.toml").write_text(f'[project]\nname = "x"\nversion = "{version}"\n', encoding="utf-8")
     for relative in ("founder/steward/POLICY.yaml", "founder/steward/pr-producers.json",

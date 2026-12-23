@@ -160,8 +160,11 @@ python scripts/review_meta_close.py check               # must be CLEAN
 ```
 
 The script stages ONLY: `registry/{named,nodes,suites}`, tracked `registry/*.md`,
-`docs/graph/*` (Class S — Guard E), `docs/badges/registry.json`, and
-`docs/badges/_assets/<h>/` + `docs/og/<h>/` for the handles you pass. It
+`registry/arbor/{profiles,runtime,edges.json}`, `docs/graph/*` (Class S — Guard E),
+`docs/api/v1/*` (never `docs/api/v1/trending/`), `docs/tree.md`, `docs/about.html`,
+`docs/index.html`, `README.md`, `docs/badges/registry.json`, and
+`docs/badges/_assets/<h>/` + `docs/og/<h>/` + `docs/u/<h>/` +
+`skill-trees/<h>/skill-tree.md` for the handles you pass. It
 renormalizes to LF (killing CRLF churn) and never stages a leak. Badges are only
 2★+ (1★ carry none). Everything else the build touched (version-bump churn on
 unrelated profiles, other contributors' badges) is intentionally left out —
@@ -176,8 +179,16 @@ git commit -m "..."   # conventional; note calibrations, renames, suite in body
 git push
 ```
 
-Merge conflicts land only in generated `docs/graph/*` — take `--ours`, complete
-the merge, re-run the single build, re-stage `docs/graph/*`. Never hand-merge them.
+When merging `origin/main` into the branch, conflicts land only in generated
+`docs/graph/*` — take `--ours` for those only, then restore the warn-only paths
+from main so the merge does not roll back what main published
+(`git restore --source=origin/main --staged --worktree -- docs/api/v1/trending docs/okf docs/experiments/ml-graph-viz/layouts_3d.json`;
+leave `docs/badges` alone, it is governed by the staging step above), complete the
+merge, re-run the single build, re-stage `docs/graph/*`. Never hand-merge them.
+`review_meta_close.py check` fails if the branch changes `docs/api/v1/trending/**`
+against its base (`--allow-trending` only for release PRs) and warns on the other
+warn-only paths; mid-merge it compares the index with the base tip, so files that
+merely arrive from main are not reported as leaks.
 
 ### 9. PR
 

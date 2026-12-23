@@ -303,7 +303,9 @@ def stubEveryStep(buildDocs, monkeypatch):
     for name in buildDocs.main.__code__.co_names:
         if name.startswith("build_"):
             monkeypatch.setattr(buildDocs, name, lambda check: False)
-    buildDocs.ROOT.mkdir(exist_ok=True)
+    index = buildDocs.ROOT / "registry" / "named-skills.json"
+    index.parent.mkdir(parents=True, exist_ok=True)
+    index.write_text("{}", encoding="utf-8")  # --check stops without it
 
 
 @pytest.mark.parametrize("failing", ["arbor-skill-index", "arbor-projection"])
@@ -324,8 +326,9 @@ def test_docs_pipeline_runs_both_arbor_steps_even_when_one_fails(tmp_path, monke
 
     monkeypatch.setattr(buildDocs, "build_arbor_projection", step("arbor-projection"))
     monkeypatch.setattr(buildDocs, "build_arbor_skill_index", step("arbor-skill-index"))
-    # Write mode: the real orchestration keeps going and reports the failure by step name.
-    assert buildDocs.main([]) == 0
+    # Write mode: the real orchestration keeps going, reports the failure by
+    # step name, and exits non-zero so a caller cannot commit a partial run (#2498).
+    assert buildDocs.main([]) == 1
     assert ran == ["arbor-projection", "arbor-skill-index"]
     assert f"{failing}: {failing} exploded" in capsys.readouterr().err
     # Check mode: fails, still after having run both.

@@ -1214,10 +1214,11 @@ def test_default_sensors_contains_knowledge_contradiction_sensor() -> None:
     assert len(matching) == 1
 
 
-def test_default_sensor_fleet_has_thirty_three_unique_ids_and_repository_hygiene_once() -> None:
+def test_default_sensor_fleet_has_thirty_four_unique_ids_and_repository_hygiene_once() -> None:
     sensors = default_sensors()
-    assert len(sensors) == 33
-    assert len({sensor.id for sensor in sensors}) == 33
+    assert len(sensors) == 34
+    assert len({sensor.id for sensor in sensors}) == 34
+    assert sum(sensor.id == "weekly-report-archive" for sensor in sensors) == 1
     assert sum(isinstance(sensor, RepositoryHygieneSensor) for sensor in sensors) == 1
     assert sum(sensor.id == "browser-render" for sensor in sensors) == 1
     assert sum(sensor.id == "issue-hygiene" for sensor in sensors) == 1

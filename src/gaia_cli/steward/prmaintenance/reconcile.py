@@ -26,7 +26,7 @@ BOT = "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.co
 NOBYTECODE = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
 STAMPS = (re.compile(r"\?v=[0-9]+\.[0-9]+\.[0-9]+"), re.compile(r'GAIA_VERSION = "[0-9.]+"'))
 
-BUILD = """
+BUILD = proofs.ARCHIVE_FINISH + """
 import json, sys
 from pathlib import Path
 work = Path(sys.argv[1]); label = sys.argv[2]; generatedAt = sys.argv[3]; version = sys.argv[4]
@@ -37,6 +37,7 @@ report = json.loads((work / "docs" / "api" / "v1" / "reports" / (label + ".json"
 gen.renderHtml(report, templates, work / "docs" / "reports" / label / "index.html")
 gen._rebuildArchive(work / "docs", templates, work / "docs" / "api" / "v1" / "reports" / "index.json",
                     work / "docs" / "reports" / "index.html", generatedAt, version)
+finishArchive(work, work / "docs", sys.argv[5:])
 """
 
 CACHEBUST = """
@@ -82,6 +83,13 @@ def need(result: subprocess.CompletedProcess, what: str) -> str:
     return result.stdout.strip()
 
 
+def archiveFeatures(root: Path, baseSha: str) -> tuple[str, ...]:
+    try:
+        return proofs.archivePublicationFeatures(root, baseSha)
+    except ValueError as exc:
+        raise ReconcileError(str(exc)) from exc
+
+
 def stampAll(text: str, version: str) -> str:
     return STAMPS[1].sub(f'GAIA_VERSION = "{version}"', STAMPS[0].sub(f"?v={version}", text))
 
@@ -123,6 +131,7 @@ def buildReplacement(root: Path, repo: str, number: int, originalHead: str, labe
     version = proofs.baseVersion(root, baseSha)
     if version is None:
         raise ReconcileError("the destination version could not be read")
+    features = archiveFeatures(root, baseSha)
     if worktree.exists():
         raise ReconcileError(f"{worktree} already exists; refusing to reuse a worktree")
     need(git(root, "worktree", "add", "-q", "-b", branch, str(worktree), baseSha), "git worktree add")
@@ -137,7 +146,8 @@ def buildReplacement(root: Path, repo: str, number: int, originalHead: str, labe
             stamp = json.loads(originalIndex.decode("utf-8")).get("generatedAt") or ""
         if not stamp:
             raise ReconcileError("the producer's index carries no generatedAt to reuse")
-        run = subprocess.run([sys.executable, "-c", BUILD, str(worktree), label, stamp, version], capture_output=True, text=True,
+        run = subprocess.run([sys.executable, "-c", BUILD, str(worktree), label, stamp, version,
+                              *features], capture_output=True, text=True,
                              timeout=180, cwd=worktree, check=False, env=NOBYTECODE)
         if run.returncode != 0:
             raise ReconcileError(f"regeneration failed: {(run.stderr.strip().splitlines() or ['no output'])[-1][:200]}")
@@ -197,6 +207,7 @@ def refreshReplacement(root: Path, label: str, worktree: Path, baseSha: str, *, 
     version = proofs.baseVersion(root, baseSha)
     if version is None:
         raise ReconcileError("the destination version could not be read")
+    features = archiveFeatures(root, baseSha)
     import json
 
     indexBytes = (worktree / "docs" / "api" / "v1" / "reports" / "index.json").read_bytes()
@@ -209,7 +220,8 @@ def refreshReplacement(root: Path, label: str, worktree: Path, baseSha: str, *, 
     if merged.returncode != 0:
         git(worktree, "merge", "--abort")
         raise ReconcileError(f"merging the destination tip failed: {merged.stderr.strip()[:200]}")
-    run = subprocess.run([sys.executable, "-c", BUILD, str(worktree), label, stamp, version], capture_output=True, text=True,
+    run = subprocess.run([sys.executable, "-c", BUILD, str(worktree), label, stamp, version,
+                          *features], capture_output=True, text=True,
                          timeout=180, cwd=worktree, check=False, env=NOBYTECODE)
     if run.returncode != 0:
         raise ReconcileError(f"regeneration failed: {(run.stderr.strip().splitlines() or ['no output'])[-1][:200]}")

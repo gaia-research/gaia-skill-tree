@@ -1342,16 +1342,18 @@
         if (db !== 0) return db;
         return String(a.slash || a.file).localeCompare(String(b.slash || b.file));
       });
-      const escAttr = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       // Disable already-picked options (except this row's current value) so each row stays unique
       return ordered.map((s) => {
         const stars = "★".repeat(s.rank);
         const label = `${s.slash} · ${stars}${s.branch === "unique" ? " · unique" : ""}`;
         const taken = currentState.pickedFiles.includes(s.file) && s.file !== currentValue;
-        const sel = s.file === currentValue ? " selected" : "";
-        const dis = taken ? " disabled" : "";
-        return `<option value="${escAttr(s.file)}"${sel}${dis}>${escAttr(label)}${taken ? " (already added)" : ""}</option>`;
-      }).join("");
+        const opt = document.createElement("option");
+        opt.value = s.file == null ? "" : String(s.file);
+        opt.defaultSelected = s.file === currentValue;
+        opt.disabled = taken;
+        opt.textContent = label + (taken ? " (already added)" : "");
+        return opt;
+      });
     }
 
     function addSkillRow(initialFile) {
@@ -1377,7 +1379,7 @@
       const sel = document.createElement("select");
       sel.className = "bd-skill-picker";
       sel.value = startFile;
-      sel.innerHTML = buildSkillOptions(startFile);
+      sel.replaceChildren(...buildSkillOptions(startFile));
       sel.value = startFile;
       row.appendChild(sel);
 
@@ -1405,7 +1407,7 @@
         // Refresh disabled options on every other row
         skillRowsEl.querySelectorAll(".bd-skill-row select").forEach((s) => {
           const cur = s.value;
-          s.innerHTML = buildSkillOptions(cur);
+          s.replaceChildren(...buildSkillOptions(cur));
           s.value = cur;
         });
         updatePickerActions();

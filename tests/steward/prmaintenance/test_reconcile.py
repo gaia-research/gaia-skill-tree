@@ -2,6 +2,11 @@
 
 from __future__ import annotations
 
+import re
+import shutil
+import subprocess
+import sys
+
 import pytest
 
 from gaia_cli.steward.prmaintenance import proofs, reconcile
@@ -159,3 +164,76 @@ def test_refresh_refuses_a_dirty_worktree_a_missing_tip_and_a_bad_label(tmp_path
     with pytest.raises(reconcile.ReconcileError, match="ISO week"):
         reconcile.refreshReplacement(fx.root, "../x", tmp_path / "wt", tip, number=2157, originalHead=original)
     assert made.commit
+
+
+def withPublishedArchive(fx):
+    # Use the actual destination renderers and synthetic static inputs. Only
+    # existing report fixture rows and their publication chrome are relevant.
+    for path in (*proofs.ARCHIVE_ATLAS_BASE_PATHS[:3], proofs.ARCHIVE_JSON_LD_BASE_PATH):
+        target = fx.root / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(h.SOURCE / path, target)
+    for path, contents in {
+        "docs/meta/posts.json": '{"posts":[]}',
+        "docs/graph/gaia.json": '{"skills":[]}',
+        "docs/graph/named/index.json": '{"buckets":{}}',
+    }.items():
+        target = fx.root / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(contents, encoding="utf-8")
+    finish = proofs.ARCHIVE_FINISH + """
+from pathlib import Path
+import sys
+repo = Path(sys.argv[1])
+docs = repo / "docs"
+sys.path.insert(0, str(repo / "scripts"))
+import subprocess
+subprocess.run(["node", str(repo / "scripts/atlas/prerender.mjs"), "--docs", str(docs),
+                "--only", "reports", "--data", str(docs)], check=True)
+finishArchive(repo, docs, ("atlas", "json-ld"))
+"""
+    subprocess.run([sys.executable, "-c", finish, str(fx.root)], check=True, env=reconcile.NOBYTECODE)
+    fx.base = fx.commit("publish the archive with its Atlas view and CollectionPage")
+    assert proofs.archivePublicationFeatures(fx.root, fx.base) == ("atlas", "json-ld")
+    return fx
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="the canonical Atlas prerender requires Node")
+def test_exact_proof_preserves_published_atlas_and_collection_page(tmp_path):
+    fx = withPublishedArchive(h.makeRepo(tmp_path / "w"))
+    original = fx.head("2026-44")
+    made = reconcile.buildReplacement(fx.root, h.REPO, 2157, original, "2026-44", fx.base, tmp_path / "wt")
+    archive_path = "docs/reports/index.html"
+    before = proofs.blob(fx.root, fx.base, archive_path)
+    after = proofs.blob(fx.root, made.commit, archive_path)
+    json_ld = rb'<script[^>]+data-injector="gaia-json-ld"[^>]*>.*?</script>'
+    assert re.findall(json_ld, after, flags=re.DOTALL) == re.findall(json_ld, before, flags=re.DOTALL)
+    assert b'"@type": "CollectionPage"' in after
+    assert b'data-snapshot=""' in after
+    for label in fx.labels + ("2026-44",):
+        assert after.count(f'href="../reports/{label}/"'.encode()) == 1
+    assert all(p.state == proofs.PASS for p in proofs.contentEngineProofs(fx.root, fx.base, made.commit, "2026-44"))
+
+    # Removing either publication artifact must not pass an exact-head check.
+    for name, changed in (
+        ("json-ld", re.sub(json_ld, b"", after, count=1, flags=re.DOTALL)),
+        ("atlas", re.sub(rb'<!-- gaia:atlas-start -->.*?<!-- gaia:atlas-end -->',
+                         b'<!-- gaia:atlas-start --><!-- gaia:atlas-end -->', after, count=1, flags=re.DOTALL)),
+    ):
+        assert changed != after
+        fx.branch(f"tampered-{name}", made.commit)
+        (fx.root / archive_path).write_bytes(changed)
+        tampered = fx.commit(f"remove {name} from the published archive")
+        observed = {p.name: p.state for p in proofs.contentEngineProofs(fx.root, fx.base, tampered, "2026-44")}
+        assert observed == {"rendered-html": proofs.PASS, "index-rebuild": proofs.FAIL}
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="the canonical Atlas prerender requires Node")
+def test_published_atlas_does_not_fall_back_when_a_destination_input_is_missing(tmp_path):
+    fx = withPublishedArchive(h.makeRepo(tmp_path / "w"))
+    original = fx.head("2026-44")
+    fx.branch("missing-atlas-input")
+    (fx.root / "docs/meta/posts.json").unlink()
+    missing = fx.commit("missing one committed Atlas input")
+    observed = {p.name: p.state for p in proofs.contentEngineProofs(fx.root, missing, original, "2026-44")}
+    assert observed["index-rebuild"] == proofs.UNKNOWN

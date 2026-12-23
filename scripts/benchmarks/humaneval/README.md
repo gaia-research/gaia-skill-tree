@@ -24,7 +24,8 @@ call. It IS reproducible in CI — this is the mode used for the initial
 `ci-reproduced` promotion.
 
 **Model runner (opt-in).** Set `HUMANEVAL_MODEL_RUNNER=<cmd>` in the env.
-`run.py` will shell out to the command with the problem prompt on stdin and
+`run.py` splits the command shell-style (`shlex`) and runs it without a shell
+(no pipes or redirects; wrap them in a script if needed), with the problem prompt on stdin and
 expect the completion on stdout. The command must be deterministic for the
 CI reproduction gate to pass.
 

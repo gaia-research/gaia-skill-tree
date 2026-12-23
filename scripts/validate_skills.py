@@ -135,8 +135,10 @@ def validate_skill(skill_dir):
                 if file.endswith(".md"):
                     try:
                         md_contents.append((Path(root) / file).read_text(encoding="utf-8"))
-                    except Exception:
-                        pass
+                    except (OSError, UnicodeDecodeError) as exc:
+                        warnings.append(
+                            f"Could not read markdown '{Path(root) / file}' for the orphan-reference search: {exc}"
+                        )
         
         combined_md_content = "\n".join(md_contents)
 

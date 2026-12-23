@@ -530,6 +530,16 @@ def test_legacy_and_configured_capacity_boundaries(monkeypatch):
         ledgerModule.serialize(document)
 
 
+def test_default_ledger_limit_is_64_mib(monkeypatch):
+    monkeypatch.delenv("GAIA_STEWARD_LEDGER_MAX_BYTES", raising=False)
+    assert ledgerModule.ledgerByteLimit() == 64 * 1024 * 1024
+    monkeypatch.setenv("GAIA_STEWARD_LEDGER_MAX_BYTES", str(1024 * 1024))
+    assert ledgerModule.ledgerByteLimit() == 1024 * 1024
+    monkeypatch.setenv("GAIA_STEWARD_LEDGER_MAX_BYTES", str(64 * 1024 * 1024 + 1))
+    with pytest.raises(LedgerUnavailable):
+        ledgerModule.ledgerByteLimit()
+
+
 def test_oversized_write_is_refused_not_pruned(machines, monkeypatch):
     remote, storeA, _ = machines
     _, tip = update(storeA, appendMarker("one"))

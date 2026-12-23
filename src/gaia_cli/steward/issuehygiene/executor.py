@@ -338,7 +338,7 @@ def pilotSpecDigest(pilotDecision: str) -> str:
 def validateDecisionRecordFile(root: Path, decisionId: str) -> dict[str, Any]:
     """Validate a founder decision JSON file: no symlinks, valid schema via ``_check_record``, decided and approved."""
 
-    from gaia_cli.steward.desk import _check_record
+    from gaia_cli.steward.decisionrecords import _check_record
 
     decisionRel = Path("founder/steward/decisions") / f"{decisionId}.json"
     walked = root
@@ -944,10 +944,10 @@ def gateClosure(root: Path, action: Mapping[str, Any], receipt: Path, runId: str
     censusRepo = (census.document or {}).get("repo")
     if not sameRepo(censusRepo, action["repo"]) or (repo is not None and not sameRepo(censusRepo, repo)):
         raise ActionRefused("the census, the action and the target repository do not name the same repository", code="repo-mismatch")
-    from gaia_cli.steward.issuehygiene.questions import loadIssueDecisions
+    from gaia_cli.steward.issuehygiene.questions import loadIssueDecisions, loadRepointDecisions
 
     manifest = reconcile(census, buildRegistryIndex(root), policy, now, workflowDisabled=workflowProbesFor(census, policy),
-                         decisionRecords=loadIssueDecisions(root))
+                         decisionRecords=loadIssueDecisions(root), repointRecords=loadRepointDecisions(root))
     everything = replace(policy, writesEnabled=True, maxClosuresPerRun=PLAN_CEILING)
     matching = [plan for plan in planClosures(manifest, everything, done=recorded)
                 if plan["key"] == action["key"] and plan["issue"] == action["issue"] and plan["ruleId"] == action["ruleId"]]
