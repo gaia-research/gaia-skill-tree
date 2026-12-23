@@ -11,7 +11,7 @@ level: 1★
 description: Systematic 5-phase AI development methodology (Specification, Pseudocode,
   Architecture, Refinement, Completion) with 17 agent modes.
 links:
-  github: https://github.com/ruvnet/ruflo
+  github: https://github.com/ruvnet/ruflo/blob/main/.claude/skills/sparc-methodology/SKILL.md
 tags:
 - sparc
 - methodology
@@ -19,7 +19,7 @@ tags:
 - multi-agent
 - tdd
 createdAt: '2026-05-19'
-updatedAt: '2026-08-30'
+updatedAt: '2026-12-22'
 suiteRef: ruvnet/ruflo
 timeline:
 - timestamp: '2026-06-02T23:48:22Z'
@@ -40,6 +40,10 @@ timeline:
   contributor: mbtiongson1
   details: 'TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
+- timestamp: '2026-12-22T02:41:21Z'
+  action: note
+  contributor: unknown
+  details: Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/sparc-methodology/SKILL.md
 trustMagnitude: 0.0
 overallTrustGrade: ungraded
 apexGateStatus:
