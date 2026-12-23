@@ -182,31 +182,41 @@ def check_url(
     A throttled answer is retried up to `retries` more times, waiting per Retry-After
     (capped). With a limiter the wait becomes a cooldown shared by every worker on that
     host, and the per-host slot is released while waiting. If every attempt is
-    throttled the result stays "throttled". No retry starts after `retryDeadline`
-    (a time.monotonic() value). `latency_ms` times the last request only, not time
+    throttled the result stays "throttled". No retry is scheduled once `retryDeadline`
+    (a time.monotonic() value) has passed; a retry scheduled just before it still runs. `latency_ms` times the last request only, not time
     spent queued for a slot or backing off.
     """
     attempt = 0
     while True:
         if limiter is not None:
-            limiter.waitCooldown(url, sleep)
-            with limiter.forHost(url):
+            sem = limiter.forHost(url)
+            while True:
+                limiter.waitCooldown(url, sleep)
+                sem.acquire()
+                # A peer may have been throttled while this worker queued for the slot.
+                if limiter.cooldownRemaining(url) <= 0:
+                    break
+                sem.release()
+            try:
                 start = time.time()
                 status, code, detail, retryAfter = requestOnce(url, timeout, opener)
                 latency = int((time.time() - start) * 1000)
+            finally:
+                sem.release()
         else:
             start = time.time()
             status, code, detail, retryAfter = requestOnce(url, timeout, opener)
             latency = int((time.time() - start) * 1000)
         outOfBudget = retryDeadline is not None and time.monotonic() >= retryDeadline
+        wait = backoffSeconds(attempt, retryAfter) if status == "throttled" else 0.0
+        if status == "throttled" and limiter is not None and not outOfBudget:
+            # Peers on this host cool down even when this URL has no retries left.
+            limiter.noteThrottle(url, wait)
         if status != "throttled" or attempt >= retries or outOfBudget:
             if status == "throttled":
                 detail = f"{detail} (still throttled after {attempt + 1} attempts)"
             return status, code, latency, detail
-        wait = backoffSeconds(attempt, retryAfter)
-        if limiter is not None:
-            limiter.noteThrottle(url, wait)
-        else:
+        if limiter is None:
             sleep(wait)
         attempt += 1
 

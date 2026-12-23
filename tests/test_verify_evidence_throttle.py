@@ -254,3 +254,41 @@ def test_no_retry_after_the_retry_deadline():
     assert (status, code) == ("throttled", 429)
     assert waits == []
     assert "1 attempts" in detail
+
+
+def test_worker_that_got_the_slot_rechecks_a_fresh_cooldown():
+    clock = FakeClock()
+    limiter = ve.HostLimiter(perHost=1, clock=clock)
+    url = "https://github.com/a"
+    sem = limiter.forHost(url)
+    real = sem.acquire
+
+    def acquireThenPeerThrottles(*args, **kwargs):
+        got = real(*args, **kwargs)
+        if not acquireThenPeerThrottles.fired:
+            acquireThenPeerThrottles.fired = True
+            limiter.noteThrottle(url, 15.0)  # a peer was throttled while we queued
+        return got
+
+    acquireThenPeerThrottles.fired = False
+    sem.acquire = acquireThenPeerThrottles
+    waits = []
+
+    def sleep(seconds):
+        waits.append(seconds)
+        clock.advance(seconds)
+
+    status, _code, _latency, _detail = ve.check_url(url, limiter=limiter, opener=scriptedOpener([200]), sleep=sleep)
+    assert status == "alive"
+    assert waits == [15.0]
+    assert sem.acquire(blocking=False)  # slot was released after the request
+
+
+def test_final_throttled_attempt_still_cools_down_peers():
+    clock = FakeClock()
+    limiter = ve.HostLimiter(perHost=2, clock=clock)
+    status, _code, _latency, _detail = ve.check_url(
+        "https://github.com/a", retries=0, limiter=limiter, opener=scriptedOpener([(429, "12")]), sleep=lambda s: None
+    )
+    assert status == "throttled"
+    assert limiter.cooldownRemaining("https://github.com/b") == 12.0
