@@ -1,0 +1,53 @@
+{
+ "schemaVersion": "steward-proof-transcript-v1",
+ "entries": [
+  {
+   "contractIndex": 1,
+   "command": "source ~/gaia-venv/bin/activate && gaia steward scan",
+   "exitCode": 0,
+   "output": "Gaia Steward scan\nObservations       295\nOpen debt          139\nCreated            2\nUpdated            137\nResolved           0\nCoverage unknown   0\nAuthority          A 1  B 132  C 6\nModel dispatches   0\nRepairs            0\nBlocked            0\nResult             debt_reported\nReceipt            .gaia/steward/receipts/steward-20261223T031705Z-723f3ced4e952522.json\n"
+  },
+  {
+   "contractIndex": 1,
+   "command": "python3 - <<'PYEOF'\nimport json\nd = json.load(open('.gaia/steward/debt.json'))\nfor it in d['debts']:\n    if it.get('id', '') == 'debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f':\n        print('debt', it['id'], 'status', it.get('status'), 'kind', it.get('kind'), 'class', (it.get('class') or it.get('authority') or {}).get('class'))\n        obs = it.get('observedState') or it.get('observed', {}).get('state') or {}\n        for f in (obs.get('findings') or []):\n            print('finding line', f.get('line'), 'pattern', f.get('pattern'), 'fingerprint', f.get('fingerprint'))\nPYEOF",
+   "exitCode": 0,
+   "output": "debt debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f status open kind credential_review class B\nfinding line 256 pattern credential-assignment fingerprint 764a6efd41a6\nfinding line 286 pattern bearer-token fingerprint 7786f66c14fb\n"
+  },
+  {
+   "contractIndex": 2,
+   "command": "git diff --name-only origin/dev/steward-integration...HEAD | tee /dev/stderr | awk '!/^founder\\/steward\\/security-dispositions\\//{bad=1} END{exit bad}' && echo CONFINED_TO_security-dispositions",
+   "exitCode": 0,
+   "output": "CONFINED_TO_security-dispositions\nfounder/steward/security-dispositions/dd0fc386f410185b-764a6efd41a6-0.json\nfounder/steward/security-dispositions/dd0fc386f410185b-7786f66c14fb-0.json\n"
+  },
+  {
+   "contractIndex": 3,
+   "command": "python3 - <<'PYEOF'\nimport json, glob\nfor p in sorted(glob.glob('founder/steward/security-dispositions/*.json')):\n    r = json.load(open(p))\n    print(p, 'line', r['line'], 'pattern', r['pattern'], 'fingerprint', r['fingerprint'], 'occurrence', r['occurrence'], 'policy', r['policy'], 'disposition', r['disposition'], 'author', r['author'])\nPYEOF",
+   "exitCode": 0,
+   "output": "founder/steward/security-dispositions/dd0fc386f410185b-764a6efd41a6-0.json line 256 pattern credential-assignment fingerprint 764a6efd41a6 occurrence 0 policy D1 disposition mirror author builder-haiku-5.5\nfounder/steward/security-dispositions/dd0fc386f410185b-7786f66c14fb-0.json line 286 pattern bearer-token fingerprint 7786f66c14fb occurrence 0 policy D1 disposition mirror author builder-haiku-5.5\n"
+  },
+  {
+   "contractIndex": 3,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "Record 764a6efd41a6 (line 256, credential-assignment): the line is the polling-response example in .agents/skills/firecrawl/SKILL.md, a JSON sample whose apiKey value is the literal placeholder 'fc-...'. The file has no callers; it is agent-read documentation. Source of value: documentation text, not a credential. Record 7786f66c14fb (line 286, bearer-token): the auth header template 'Authorization: Bearer fc-YOUR_API_KEY' with an explicit YOUR_API_KEY placeholder; no callers. Both lines are byte-identical in the mirror .claude/skills/firecrawl/SKILL.md (cmp identical), with identical fingerprints and contextSha256 values recorded in founder/steward/decisions/steward-credential-review-list-fd-01.json (lines 25-26 and 41-42). Policy D1 (steward-security-mirrors-2283) applies; disposition 'mirror'. No live value was found, so nothing is escalated."
+  },
+  {
+   "contractIndex": 4,
+   "command": "python3 - <<'PYEOF'\nimport json, glob\nok = True\nfor p in sorted(glob.glob('founder/steward/security-dispositions/*.json')):\n    r = json.load(open(p))\n    for k in ('verifiedBy', 'verifiedAt', 'verificationReceipt'):\n        if r.get(k) != '':\n            ok = False\n            print('NOT EMPTY', p, k)\n    print('empty ok', p)\nassert ok\nprint('VERIFIER_FIELDS_EMPTY')\nPYEOF",
+   "exitCode": 0,
+   "output": "empty ok founder/steward/security-dispositions/dd0fc386f410185b-764a6efd41a6-0.json\nempty ok founder/steward/security-dispositions/dd0fc386f410185b-7786f66c14fb-0.json\nVERIFIER_FIELDS_EMPTY\n"
+  },
+  {
+   "contractIndex": 4,
+   "command": "source ~/gaia-venv/bin/activate && python scripts/check_security_dispositions.py",
+   "exitCode": 0,
+   "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here\n"
+  },
+  {
+   "contractIndex": 4,
+   "command": "source ~/gaia-venv/bin/activate && python -m pytest tests/steward/test_credential_dispositions.py -q",
+   "exitCode": 0,
+   "output": "........................................................................ [ 28%]\n........................................................................ [ 56%]\n........................................................................ [ 85%]\n......................................                                   [100%]\n254 passed in 11.49s\n"
+  }
+ ]
+}

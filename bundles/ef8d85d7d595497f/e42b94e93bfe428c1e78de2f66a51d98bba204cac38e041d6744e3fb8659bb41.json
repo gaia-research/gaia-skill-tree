@@ -1,0 +1,37 @@
+{
+  "bundleId": "e42b94e93bfe428c1e78de2f66a51d98bba204cac38e041d6744e3fb8659bb41",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "7b330e4f95f0232c3056f35042cdbbc8f2994afbc16e68b71507866435762c6b",
+        "size": 3775
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "375cf2191438bba4e36420e04686df5a85ecf063e25fed50fec756d8cf8980e7",
+        "size": 5287
+      }
+    },
+    "debtId": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f",
+    "dispatchId": "dispatch-0f9735f941ec01c21951",
+    "dispatchReceiptId": "steward-20261223T030336Z-94d3d6a8f8900036",
+    "kind": "build",
+    "noChange": false,
+    "parent": "cd01d314bde73656ea866c554abd0986a934955ae0e266c62433205f788b4bdd",
+    "scanReceiptId": "steward-20261223T030336Z-dda5be2ede2f686b",
+    "sourceCommit": "223b90efa83c5574c5b0c6c230164ceb48bf22e4",
+    "summary": "Two D1 mirror disposition records for .agents/skills/firecrawl/SKILL.md (documentation placeholders), verifier fields empty",
+    "writer": {
+      "agentId": "builder-haiku-5.5-ef8d",
+      "effort": "high",
+      "model": "haiku",
+      "role": "builder",
+      "runId": "run-20261223T030234Z-025319ac"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-23T03:21:05Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
