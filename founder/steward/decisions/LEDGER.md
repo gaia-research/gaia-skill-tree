@@ -41,3 +41,10 @@ Throughput (`maxDispatchesPerRun` 1, `maxInFlight` 2, `maxAttempts` 2, `maxRepai
 
 The route is live only after the implementation lands: the decided record AND `prMaintenance.writesEnabled` AND an unrevoked kill switch are all required, and no ceiling in `POLICY.yaml` can exceed the code's pinned maximum.
 
+## Ruling of 2026-12-22 (Steward one-shot)
+
+| # | Decision | Approved | Implemented | Verified | Landed | Record status |
+|---|---|---|---|---|---|---|
+| 17 | The Steward lands verified, non-design Class A and Class B maintenance on `main` through the one-shot gate, under one founder grant per run (profile `steward-maintenance@1`, `/gaia-steward-full --oneshot`) | yes (founder directive, 2026-12-22) | gate, policy profile, CLI, runner flag, skill and ADR-0001 in the bootstrap pull request | regression tests in the bootstrap pull request; independent review recorded on it | with the bootstrap pull request | decided (`steward-oneshot-2026-12-22`) |
+
+Not covered: design decisions, Class C decisions, changes to merge or Steward authority, schemas, the trust engine and releases.

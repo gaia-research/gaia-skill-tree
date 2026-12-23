@@ -223,7 +223,9 @@ def test_evidence_on_the_generic_restamps_only_the_affected_pure_recomputations(
     assert "acme/pure" not in stale
     assert stale["acme/governed"]["recomputationOnly"] is False
     assert "acme/unaffected" in stale
-    assert "acme/frozen" in stale  # frozen: untouched, still measured, never restamped
+    # Frozen: untouched and never restamped; its stamp is the locked TM/grade,
+    # so the sensor does not report it as stale either (#2700).
+    assert "acme/frozen" not in stale
 
 
 def test_a_removed_row_restamps_back_down_through_the_same_path(registry) -> None:

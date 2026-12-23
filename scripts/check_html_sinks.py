@@ -124,6 +124,20 @@ DOC_WRITE = re.compile(
     r"document\.write(?:ln)?\s*\(\s*(?:`[^`]*\$\{|['\"][^'\"]*['\"]\s*\+|[A-Za-z_$][\w$.]*\s*\+)"
 )
 
+# Calls that parse a string as HTML. Unlike the sinks above, ANY argument other
+# than one static literal is flagged: nothing legitimate here uses them, and they
+# are where a sink "fix" can otherwise move markup unseen. The steward's
+# browser-sink sensor watches the same list (tests compare the two).
+# DOMParser.parseFromString is absent on purpose: its document is inert.
+CALL_SINK_APIS = {
+    "createContextualFragment": "contextual-fragment-dynamic",
+    "setHTMLUnsafe": "set-html-unsafe-dynamic",
+    "parseHTMLUnsafe": "parse-html-unsafe-dynamic",
+}
+STATIC_ARGUMENT = (
+    r"""(?:'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`(?:[^`\\$]|\\.|\$(?!\{))*`)?"""
+)
+
 SINK_PATTERNS = [
     (TPL_INTERP, "innerhtml-template",
      "template-literal interpolation into innerHTML/outerHTML — build via DOM "
@@ -136,6 +150,11 @@ SINK_PATTERNS = [
     (DOC_WRITE, "document-write-dynamic",
      "dynamic value passed to document.write — avoid document.write; build via "
      "DOM API"),
+] + [
+    (re.compile(rf"\.{api}\s*(?:\?\.)?\((?!\s*{STATIC_ARGUMENT}\s*[,)])"), label,
+     f"dynamic value passed to {api} — it parses HTML like innerHTML; build "
+     "via DOM API or escape")
+    for api, label in CALL_SINK_APIS.items()
 ]
 
 
@@ -397,6 +416,8 @@ def selftest():
         "// el.innerHTML = `${x}`",  # comment
         "el.innerHTML = `<i>${x}</i>`;  // gaia-html-sink-ok: x is a fixed enum",
         "el.innerHTML = `<i>${x}</i>`;  /* gaia-html-sink-ok: fixed enum */",
+        "el.setHTMLUnsafe('<hr>');",
+        "new DOMParser().parseFromString(source, 'text/html');",
     ]
     unsafe = [
         "el.innerHTML = `<b>${name}</b>`;",
@@ -408,6 +429,9 @@ def selftest():
         "el.innerHTML = `<b>${x}</b>`;  // gaia-html-sink-ok:",  # bare marker, no reason
         "el.innerHTML = `<b>${x}</b>`;  /* gaia-html-sink-ok: */",
         'const x = "gaia-html-sink-ok: foo"; el.innerHTML = `${x}`;',
+        "range.createContextualFragment(markup);",
+        "el.setHTMLUnsafe(markup);",
+        "Document.parseHTMLUnsafe(markup);",
     ]
     bad = 0
     for line in safe:
@@ -673,6 +697,7 @@ def main(argv=None):
     print("=== HTML-Sink Guard  (pre-CodeQL, DOM-XSS pattern) ===")
     print(f"Repo root : {repoRoot}")
     print("Flags     : interpolated/concatenated innerHTML/outerHTML/insertAdjacentHTML/document.write")
+    print(f"            and any non-literal {'/'.join(CALL_SINK_APIS)}")
     print("Fix       : build via DOM API (createElement/textContent) or escape each dynamic value")
     print(f"Mode      : {'HARD-FAIL' if HARD_FAIL else 'WARN-ONLY'} (new sinks)")
     print(f"Baseline  : {args.baseline} ({'empty — zero budget' if is_baseline_empty else 'counted debt'})")

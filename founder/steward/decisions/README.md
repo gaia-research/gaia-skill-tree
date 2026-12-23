@@ -4,9 +4,9 @@ One JSON file per open founder decision that is **not** produced by a sensor:
 a product, ontology, or policy question someone has to answer. The Steward
 founder desk (`src/gaia_cli/steward/desk.py`) reads every `*.json` file in this
 directory; each record whose `status` is `open` appears under
-`NEEDS YOUR DECISION`. The scoped issue-family lock consumer also reads the four
-`issue-question-q-*.json` records described below; the existing #2283 marker document
-is an explicit prerequisite, not a decision record.
+`NEEDS YOUR DECISION`. Issue reconciliation also reads the four `issue-question-q-*.json`
+records and the scoped #1796 repoint decision described below. The existing #2283
+marker document is an explicit prerequisite for the four locks, not a decision record.
 
 Records are for questions a person raises on purpose. Questions Steward
 discovers itself (Class C debt, escalated lane entries) reach the desk
@@ -95,6 +95,16 @@ These records do **not** decide `steward-issue-closure-authority.json`, change
 `writesEnabled`, activate workflows or update a live ledger. Old persisted debt
 requires a separate authorized re-observation before its queue state can change.
 
+## Closed issue #1796 — intentional repoint (FD-05)
+
+`steward-issue-1796-intentional-repoint.json` records only the founder's #1796
+ruling. Issue hygiene omits the version-discrepancy reason for that exact closed
+Ruflo v3.41.2 umbrella only if the AgentDB record still matches the repoint and
+its latest upstream sync event matches the pinned digest. Missing or mismatched
+proof leaves version detection unchanged. This does not decide any proposal or
+question, cover other children, or authorize writes. #1996 is separate: the founder closed it on
+2026-12-21 (follow-up #2740).
+
 ## Frozen post-freeze history acknowledgements (#2283 S7)
 
 A frozen skill's timeline is append-only, so rank events recorded after its
@@ -122,6 +132,16 @@ malformed, open or differently resolved record acknowledges nothing. A stored
 level that differs from the frozen level is never acknowledged this way; it stays
 a founder decision. Steward never writes these records.
 
+## Credential findings sent to review (FD-01)
+
+`steward-credential-review-list-fd-01.json` uses the optional `credentialFindings`
+field: a list of findings, each with exactly `path`, `pattern`, `fingerprint`,
+`occurrence` and `contextSha256`, never a value. The secret scan reports those
+findings as Class B `credential_review` instead of Class C `credential_leak`. They
+stay open and each still needs an independently verified disposition record. The
+record's content is pinned in `credentialDispositions.py`; an edit other than
+adding `landedIn` empties the list until a new ruling changes the pin.
+
 ## Scoped unsafe-execution exceptions (#2283 F6)
 
 `unsafe_execution` findings the founder ruled a scoped exception are pinned in
@@ -144,6 +164,8 @@ or not `decided`. Current entry: `steward-humaneval-exec-benchmark-exception`
 - **Cannot be read**: malformed records, never dropped silently.
 
 The command prints "Nothing requires a decision." only when all three groups and the Class C queue are empty.
+A Class C kind that has no founder rule also keeps the queue incomplete: it is listed with its open count, nothing is
+asked about it, and the command exits 2.
 `--json` carries the same grouping under `decisionRecords`.
 
 ## Malformed records

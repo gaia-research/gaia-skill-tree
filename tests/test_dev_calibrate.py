@@ -31,7 +31,8 @@ def _write_named_skill(named_dir: Path, slug: str = "alice/test-skill", level: s
     path.write_text(
         f"---\nid: {slug}\nname: Test Skill\ncontributor: {contributor}\n"
         f"origin: true\ngenericSkillRef: test-skill\nstatus: named\nlevel: {level}\n"
-        f"description: A test named skill for calibrate tests.{links_block}{evidence}---\n",
+        f"description: A test named skill for calibrate tests.{links_block}{evidence}".rstrip("\n")
+        + "\n---\n",
         encoding="utf-8",
     )
     return path

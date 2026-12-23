@@ -273,7 +273,8 @@ def validateCensus(raw: Any, now: Any, maxAgeSeconds: int) -> CensusStatus:
         if nowAt.tzinfo is None:
             nowAt = nowAt.replace(tzinfo=timezone.utc)
         age = (nowAt - fetchedAt).total_seconds()
-        if age < 0:
+        # ``now`` is when the scan started; a census refreshed since then is not from the future.
+        if fetchedAt > utcNow():
             reasons.append("fetchedAt-in-future")
             level = INCOMPLETE
         elif age > maxAgeSeconds:

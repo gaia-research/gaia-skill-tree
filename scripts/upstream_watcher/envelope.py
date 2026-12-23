@@ -23,6 +23,17 @@ IDENTIFIER = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*\
 SHA = re.compile(r"[0-9a-f]{64}\Z")
 
 
+def is_valid_component_root(value):
+    if not isinstance(value, str) or not value:
+        return False
+    if value.startswith("/") or value.endswith("/") or "\\" in value:
+        return False
+    if any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in value):
+        return False
+    segments = value.split("/")
+    return not any(not seg or seg in (".", "..") for seg in segments)
+
+
 def repository(value):
     if not isinstance(value, str) or not IDENTIFIER.fullmatch(value):
         raise PayloadError("invalid repository identity")

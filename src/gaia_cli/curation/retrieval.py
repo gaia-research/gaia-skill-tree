@@ -93,7 +93,7 @@ def extract_model_pooling(model: Any) -> Optional[str]:
                     cd = mod.get_config_dict()
                     if isinstance(cd, dict) and isinstance(cd.get("pooling_mode"), str):
                         return normalize_pooling_mode(cd["pooling_mode"])
-                except Exception:
+                except Exception:  # steward: best-effort: third-party pooling config is optional; fall through to other signals
                     pass
             if getattr(mod, "pooling_mode_cls_token", False) is True:
                 return "cls"
@@ -114,7 +114,7 @@ def extract_model_pooling(model: Any) -> Optional[str]:
                     cd = mod.get_config_dict()
                     if isinstance(cd, dict) and isinstance(cd.get("pooling_mode"), str):
                         return normalize_pooling_mode(cd["pooling_mode"])
-                except Exception:
+                except Exception:  # steward: best-effort: third-party pooling config is optional; fall through to other signals
                     pass
 
     return None
@@ -194,7 +194,9 @@ def getSentenceTransformer(
     except ImportError as exc:
         raise ImportError(
             "sentence-transformers is not installed. "
-            "Install with: pip install sentence-transformers"
+            "Install with: pip install sentence-transformers. "
+            "On Termux (aarch64): pkg install python-torch, then see "
+            "docs/agents/curation-environment.md"
         ) from exc
 
     cache_folder = str(getModelCacheDir())
@@ -238,7 +240,7 @@ def _findRetrievalJsonPath(registryPath: str | Path = ".") -> Optional[Path]:
 
         res_path = Path(str(pkg_resources.files("gaia_cli").joinpath("data", "curation", "retrieval.json")))
         candidates.append(res_path)
-    except Exception:
+    except (ImportError, OSError, TypeError, ValueError):
         pass
 
     for p in candidates:

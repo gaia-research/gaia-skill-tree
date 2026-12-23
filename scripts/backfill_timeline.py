@@ -56,7 +56,7 @@ def get_git_file_content(commit_hash, file_path, skill_id=None):
                         show_cmd = ["git", "show", f"{commit_hash}:{path}"]
                         show_res = subprocess.run(show_cmd, capture_output=True, text=True, check=True)
                         return show_res.stdout
-            except Exception:
+            except Exception:  # steward: best-effort: historical-commit lookup is a probe; fall through to None when absent
                 pass
     return None
 

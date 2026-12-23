@@ -107,7 +107,7 @@ def synthesize(report: dict) -> tuple[dict, str]:
         result = synthesizeL1(report)
         if result is not None:
             return result, "L1"
-    except Exception:  # pragma: no cover — future LLM path
+    except Exception:  # steward: best-effort: L1 is an optional layer, fall through to L2  # pragma: no cover
         # Silent fall-through per WORKFLOW_PATTERNS.md §2 L1 catch block.
         pass
 
@@ -116,7 +116,7 @@ def synthesize(report: dict) -> tuple[dict, str]:
         result = synthesizeL2(report)
         if result is not None:
             return result, "L2"
-    except Exception:  # pragma: no cover
+    except Exception:  # steward: best-effort: L2 is an optional layer, fall through to the L3 mechanical floor  # pragma: no cover
         pass
 
     # L3 — mechanical, no network, can only fail with ValueError on empty input.

@@ -49,6 +49,8 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 from gaia_cli.frontmatter import load_yaml_simple, split_frontmatter
 
 # Materiality threshold: routine drift below this threshold is warn-only;
@@ -230,7 +232,7 @@ def verify_skill_file_delta_is_volatile(
         )
         if proc.returncode == 0 and proc.stdout.strip():
             baseline_commit = proc.stdout.strip()
-    except Exception:
+    except (OSError, subprocess.SubprocessError, ValueError):
         pass
 
     old_text = None
@@ -256,7 +258,7 @@ def verify_skill_file_delta_is_volatile(
                 if cand_sha == committed_sha:
                     old_text = cand_text
                     break
-        except Exception:
+        except (OSError, subprocess.SubprocessError, ValueError):
             continue
 
     if old_text is None:
@@ -376,7 +378,7 @@ def evaluateTrustLedgerFreshness(
                 try:
                     _, fm_text, _ = split_frontmatter(md_path.read_text(encoding="utf-8"))
                     fm = load_yaml_simple(fm_text) or {}
-                    for ev in fm.get("timeline", []):
+                    for ev in fm.get("timeline") or []:
                         if not isinstance(ev, dict) or ev.get("action") not in EXPLICIT_REVIEW_ACTIONS:
                             continue
                         ev_ts = str(ev.get("timestamp", ""))
@@ -386,8 +388,13 @@ def evaluateTrustLedgerFreshness(
                                 f"recorded at {ev_ts} (after {generated_at}) requires fresh projection"
                             )
                             break
-                except Exception:
-                    pass
+                except (OSError, ValueError, AttributeError, TypeError, yaml.YAMLError) as exc:
+                    # An unreadable or malformed skill file means the review-event
+                    # check could not run; fail closed instead of passing silently.
+                    blocking.append(
+                        f"{sid}: could not evaluate explicit review events in {md_path.name} "
+                        f"({type(exc).__name__}); fresh projection required"
+                    )
 
     # 7. Check if Trust scoring methodology or schema rules changed relative to merge-base
     if repo_root is not None:
@@ -413,7 +420,7 @@ def evaluateTrustLedgerFreshness(
                     f"Trust Magnitude scoring code or schema rules changed relative to {base_ref[:8]}: "
                     f"{proc.stdout.strip().splitlines()}"
                 )
-        except Exception:
+        except (OSError, subprocess.SubprocessError, ValueError):
             pass
 
     return bool(blocking), blocking, routine
@@ -861,7 +868,7 @@ def skillsPageCollection(root: Path) -> tuple[list[Any], list[str]] | None:
             return None
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
-        except Exception:
+        except (OSError, ValueError):
             return None
         if not isinstance(data, dict) or not isinstance(data.get("skills"), list):
             return None

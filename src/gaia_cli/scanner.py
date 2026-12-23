@@ -78,7 +78,7 @@ def scan_file_for_skills(filepath):
             content = f.read()
             for match in _SKILL_PATTERN.finditer(content):
                 found_skills.add(match.group(0))
-    except Exception:
+    except (OSError, UnicodeDecodeError):
         pass
     return found_skills
 
@@ -168,7 +168,7 @@ def _read_skill_md(filepath):
     try:
         with open(filepath, "r", encoding="utf-8") as f:
             content = f.read()
-    except Exception:
+    except (OSError, UnicodeDecodeError):
         return None
     fm = {}
     if content.startswith("---\n"):

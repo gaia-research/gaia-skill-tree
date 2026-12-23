@@ -447,6 +447,34 @@ def resolve_base_ref(repo_root: Path, base_arg: str | None = None) -> tuple[str 
     return res.stdout.strip(), source
 
 
+def _extractTar(bundle: tarfile.TarFile, tree: Path) -> None:
+    """Extract *bundle* under *tree*, refusing members that would escape it.
+
+    Python with ``tarfile.data_filter`` uses it; older 3.10 builds validate each
+    member (no absolute or parent-relative paths, links resolving inside the
+    tree, no device or fifo members) before extracting it.
+    """
+    if hasattr(tarfile, "data_filter"):
+        bundle.extractall(tree, filter="data")
+        return
+    root = tree.resolve()
+    for member in bundle.getmembers():
+        target = (root / member.name).resolve()
+        if not target.is_relative_to(root):
+            raise RuntimeError(f"unsafe tar member path: {member.name!r}")
+        if member.isdev():
+            raise RuntimeError(f"unsafe tar device member: {member.name!r}")
+        if member.issym():
+            linked = (target.parent / member.linkname).resolve()
+        elif member.islnk():
+            linked = (root / member.linkname).resolve()
+        else:
+            linked = None
+        if linked is not None and not linked.is_relative_to(root):
+            raise RuntimeError(f"unsafe tar link member: {member.name!r}")
+        bundle.extract(member, root)
+
+
 def scan_ref_findings(
     repo_root: Path, ref: str, ruff_bin: str | None = None
 ) -> list[dict[str, Any]]:
@@ -469,10 +497,7 @@ def scan_ref_findings(
         tree = scratch / "tree"
         tree.mkdir()
         with tarfile.open(archive) as bundle:
-            if hasattr(tarfile, "data_filter"):
-                bundle.extractall(tree, filter="data")
-            else:  # pragma: no cover - Python < 3.10.12
-                bundle.extractall(tree)
+            _extractTar(bundle, tree)
         shutil.copyfile(repo_root / "pyproject.toml", tree / "pyproject.toml")
         findings = run_ruff(paths=None, repo_root=tree, ruff_bin=ruff_bin)
         return [

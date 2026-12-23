@@ -65,7 +65,7 @@ from gaia_cli.steward.issuehygiene.executor import (  # noqa: E402
     sameRepo,
 )
 from gaia_cli.steward.issuehygiene.outcomes import OutcomeStoreError, donePairs  # noqa: E402
-from gaia_cli.steward.issuehygiene.questions import loadIssueDecisions  # noqa: E402
+from gaia_cli.steward.issuehygiene.questions import loadIssueDecisions, loadRepointDecisions  # noqa: E402
 from gaia_cli.steward.issuehygiene.reconcile import reconcile, workflowProbesFor  # noqa: E402
 from gaia_cli.steward.issuehygiene.registryindex import buildRegistryIndex  # noqa: E402
 from gaia_cli.steward.issuehygiene.sensor import CENSUS_INPUT, observedDigest  # noqa: E402
@@ -141,7 +141,7 @@ def main(argv: list[str] | None = None) -> int:
         if evidence:
             return refuse("the census lacks the complete collector evidence a pilot closure needs: " + ", ".join(evidence))
     manifest = reconcile(census, buildRegistryIndex(root), policy, now, workflowDisabled=workflowProbesFor(census, policy),
-                         decisionRecords=loadIssueDecisions(root))
+                         decisionRecords=loadIssueDecisions(root), repointRecords=loadRepointDecisions(root))
     try:
         recorded = donePairs(root)
     except OutcomeStoreError as exc:

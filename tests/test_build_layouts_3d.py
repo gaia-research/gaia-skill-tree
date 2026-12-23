@@ -115,6 +115,26 @@ def test_spectral_layout_stays_4d_for_fewer_than_five_nodes(tmp_path, monkeypatc
     assert all(len(vector) == 4 for vector in spectral.values())
 
 
+def test_experimental_site_layout_does_not_copy_the_registry_version(tmp_path, monkeypatch):
+    path = SCRIPT.parents[1] / "docs/experiments/ml-graph-viz/build_layouts_3d.py"
+    spec = importlib.util.spec_from_file_location("experiment_layout", path)
+    layout = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(layout)
+    registry = tmp_path / "fixture.json"
+    registry.write_text(json.dumps({"version": "3.4.5", "skills": SKILLS}), encoding="utf-8")
+    output = tmp_path / "layouts_3d.json"
+    monkeypatch.setattr(layout, "REGISTRY", registry)
+    monkeypatch.setattr(layout, "EMBEDDINGS", tmp_path / "absent.json")
+    monkeypatch.setattr(layout, "OUT", output)
+    layout.main()
+    public = json.loads(output.read_text(encoding="utf-8"))
+    assert "version" not in public
+    assert [node["id"] for node in public["nodes"]] == [skill["id"] for skill in SKILLS]
+    assert {(edge["source"], edge["target"]) for edge in public["edges"]} == {
+        (parent, skill["id"]) for skill in SKILLS for parent in skill["prerequisites"]
+    }
+
+
 def test_spectral_layout_is_repeatable_and_independent_of_registry_order(tmp_path, monkeypatch):
     # No matching prior artifact: exercise canonical sorted-ID computation.
     first = _generate(tmp_path, monkeypatch, SKILLS)

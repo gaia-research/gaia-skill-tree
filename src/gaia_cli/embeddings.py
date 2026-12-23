@@ -338,7 +338,9 @@ def generate_embeddings(
     except ImportError:
         print(
             "Error: sentence-transformers is not installed.\n"
-            "Install it with:  pip install sentence-transformers"
+            "Install it with:  pip install sentence-transformers\n"
+            "On Termux (aarch64): pkg install python-torch, then see "
+            "docs/agents/curation-environment.md"
         )
         return None
 

@@ -59,16 +59,13 @@ Later-Slice Requirements (Not Implemented Here)
 from __future__ import annotations
 
 import copy
-import fcntl
 import hashlib
 import json
 import math
 import os
-import tempfile
-from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Iterator, Mapping, Sequence
+from typing import Any, Mapping, Sequence
 
 from scripts.upstream_watcher import (
     batch,
@@ -86,6 +83,9 @@ from scripts.upstream_watcher.weekly_journal import (
     DEFAULT_MAX_JOURNAL_BYTES,
     STATUS_STALE,
     JournalPin,
+    _atomic_write_bytes,
+    _exclusive_journal_lock,
+    _lock_path_for,
     load_journal,
 )
 from scripts.upstream_watcher.weekly_reducer import (
@@ -909,45 +909,13 @@ def _compute_attempt_identity(
     return attempt_id, correlation_id
 
 
-def _lock_path_for(target: Path) -> Path:
-    return target.with_name(f"{target.name}.lock")
-
-
 def _paths_or_locks_collide(first: Path, second: Path) -> bool:
     first_paths = {first.resolve(), _lock_path_for(first).resolve()}
     second_paths = {second.resolve(), _lock_path_for(second).resolve()}
     return bool(first_paths & second_paths)
 
 
-@contextmanager
-def _exclusive_intent_lock(target: Path) -> Iterator[None]:
-    """Acquire an advisory POSIX flock on ``<checkpoint>.lock`` for cooperating local callers."""
-    lock_path = _lock_path_for(target)
-    fd = os.open(str(lock_path), os.O_CREAT | os.O_RDWR, 0o600)
-    try:
-        fcntl.flock(fd, fcntl.LOCK_EX)
-        try:
-            yield
-        finally:
-            fcntl.flock(fd, fcntl.LOCK_UN)
-    finally:
-        os.close(fd)
-
-
-def _atomic_write_bytes(target: Path, encoded_bytes: bytes) -> None:
-    fd, temp_name = tempfile.mkstemp(dir=str(target.parent), prefix=f".{target.name}.", suffix=".tmp")
-    try:
-        with os.fdopen(fd, "wb") as stream:
-            stream.write(encoded_bytes)
-            stream.flush()
-            os.fsync(stream.fileno())
-        os.replace(temp_name, target)
-    except BaseException:
-        try:
-            os.unlink(temp_name)
-        except OSError:
-            pass
-        raise
+_exclusive_intent_lock = _exclusive_journal_lock
 
 
 # ---------------------------------------------------------------------------

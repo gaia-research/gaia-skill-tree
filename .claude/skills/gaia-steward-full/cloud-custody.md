@@ -40,7 +40,8 @@ repository configuration, verified only by `scripts/check_steward_evidence_prote
 Non-negotiable: never re-dispatch, re-render or write a receipt to recreate lost
 authority; a missing or altered original means `BLOCKED: provenance unavailable`
 (exit 4), reported verbatim, with no silent local fallback and no founder item
-disguised as success. A mechanical verdict stays `pending`: the independent
+disguised as success. `BLOCKED: verification deferred` (also exit 4) is
+different: the originals are safe, but a sensor input was missing. Leave the item, restore the input and verify it again. A mechanical verdict stays `pending`: the independent
 verifier still decides, and a recorded founder disposition of one candidate (e.g.
 #2445) is not a pass of `gaia steward verify` and authorizes no future bypass.
 Without `--evidence git`, `full run --verify` refuses to re-dispatch when the
