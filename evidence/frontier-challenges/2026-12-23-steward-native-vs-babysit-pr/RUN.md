@@ -10,3 +10,10 @@
 - Match: advisory lexical, top hit is the declared target (driven by the lead's own wording). Dedupe: `isDuplicate=false` against the 5 leads committed on this checkout; the two leads on open PR #2699 (`/code-review`, `/goal`) are not on main, differ in candidate and target, and were checked by hand.
 - Not done: no experiment, no verification request, no admission, no score, star, Origin or ledger change.
 - Result: lead `claude-code-steward-vs-babysit-pr-001` validated, disposition `candidate`. Counterevidence recorded in the lead: no documented flake-versus-defect classification, session-bound watch, and the named skill is a triage discipline with quiet-when-idle behaviour.
+
+## Triage (separate session, declared-unauthenticated independence)
+- `meta-verification.json`: `deferred_at_triage` (action `hold`), recorded 2026-12-23T03:25:10Z. Digests and quoted native statements check out; the narrow axis is testable on a seeded disposable PR. Deferred because the lead mischaracterises the comparator and understates the native side (errata below). Reopen only after the lead is rewritten, and the protocol must not compare different harnesses (babysit-pr's `watch_pull_request` path is T3 Code specific; only `pr-wait` runs in Claude Code).
+- Errata (each re-checked by the orchestrator against the captured bytes; `lead.json` is unchanged because its digest is bound in the triage record):
+  1. The lead says babysit-pr is "a monitoring and triage discipline, not a fixer". Wrong: `sources/t3dotgg-tstack-11e37a74-babysit-pr-SKILL.md` says "Fix real findings and CI failures, distinguish repository failures from infrastructure flakes".
+  2. The lead says the native docs document no repository-versus-flake distinction. Overstated: the PR Steward page says it "attempts a fix when the cause is in code that the pull request touches", an implicit split. No explicit flake handling is documented.
+  3. "Neither merges for the user" omits the ship-command caveat that the watch uses the user's sign-ins and "could still merge a pull request that your repository's branch rules let you merge without another person's approval".
