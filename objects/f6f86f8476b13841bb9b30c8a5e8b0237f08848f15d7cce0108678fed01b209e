@@ -1,0 +1,111 @@
+{
+  "action": "verify",
+  "artifact": {
+    "attributionFailed": false,
+    "authorityStillValid": true,
+    "changeSet": {
+      "deletedGuardFiles": [],
+      "diffHash": "9f6d0ad628660fc0efa971c75ace5a788a8926a3c3a1e76f45a2e0d4625cec15",
+      "fileCount": 1,
+      "files": [
+        {
+          "added": 18,
+          "createdFile": true,
+          "deletedFile": false,
+          "path": "founder/steward/security-dispositions/754ea49b1c498e02-17595318d7c7-0.json",
+          "removed": 0
+        }
+      ],
+      "guardSignalAdded": 0,
+      "guardSignalRemoved": 0
+    },
+    "debtId": "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3",
+    "decidedBy": "pending-independent-judgment",
+    "dispatchId": "dispatch-d45ee743ece4ffa32a7b",
+    "findingConfirmed": true,
+    "globalNewDebt": [],
+    "guardsWeakened": false,
+    "newDebt": [],
+    "proof": {
+      "entries": [
+        {
+          "command": "grep -n -i -E '\\bBearer\\s+[A-Za-z0-9._~+/=-]{8,}' .agents/skills/gaia-steward-pr-maintenance/SKILL.md | cut -d: -f1",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m gaia_cli steward scan",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "python scripts/steward_credential_disposition.py draft 'debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3' --write",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "git diff --name-only origin/dev/steward-integration...HEAD | grep -v '^founder/steward/security-dispositions/' ; test $? -eq 1 && echo 'no paths outside founder/steward/security-dispositions/'",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "git diff --stat origin/dev/steward-integration...HEAD",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "cat founder/steward/security-dispositions/754ea49b1c498e02-17595318d7c7-0.json",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "cmp .agents/skills/gaia-steward-pr-maintenance/SKILL.md .claude/skills/gaia-steward-pr-maintenance/SKILL.md && echo MIRROR_IDENTICAL",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m pytest tests/steward/test_credential_dispositions.py -q",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "python scripts/check_security_dispositions.py",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "python scripts/steward_credential_disposition.py hash founder/steward/security-dispositions/754ea49b1c498e02-17595318d7c7-0.json",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "ls founder/steward/security-dispositions/receipts 2>/dev/null | wc -l | tr -d ' '",
+          "contractIndex": 4,
+          "exitCode": 0
+        },
+        {
+          "command": "python -c \"import json;d=json.load(open('founder/steward/security-dispositions/754ea49b1c498e02-17595318d7c7-0.json'));print(repr(d['verifiedBy']), repr(d['verifiedAt']), repr(d['verificationReceipt']));assert not (d['verifiedBy'] or d['verifiedAt'] or d['verificationReceipt'])\"",
+          "contractIndex": 4,
+          "exitCode": 0
+        }
+      ],
+      "transcriptHash": "8394e802bcb6197a3b896e64627a56aeacfed8f540746ee5b8c923c760e4f8fb"
+    },
+    "proofValid": true,
+    "reasons": [
+      "no disqualifying fact found mechanically; whether the patch resolves the finding and whether the proof is genuine require independent judgment"
+    ],
+    "schemaVersion": "steward-verification-verdict-v1",
+    "scopeValid": true,
+    "unrelatedNewDebt": [],
+    "verdict": "pending"
+  },
+  "models": [],
+  "repairs": [],
+  "result": {
+    "status": "verdict:pending"
+  },
+  "runId": "steward-20261223T041549Z-33c4706c18f050ba",
+  "scanReceiptId": "steward-20261223T041549Z-6d1e75be2678a381",
+  "schemaVersion": "steward-routing-receipt-v1"
+}

@@ -1,0 +1,35 @@
+{
+  "bundleId": "8b78572145d4799fc8dc2b13c527a4918aefd6733c6a212b83838ac097c86d7e",
+  "identity": {
+    "artifacts": {
+      "verification-receipt": {
+        "name": "steward-20261223T041549Z-33c4706c18f050ba.json",
+        "sha256": "f6f86f8476b13841bb9b30c8a5e8b0237f08848f15d7cce0108678fed01b209e",
+        "size": 4176
+      }
+    },
+    "binds": {
+      "candidateDiff": "462f324afb943e492b9903e8c95b9d642d43bdaf92d97e1d96e7819492c30490",
+      "diffHash": "9f6d0ad628660fc0efa971c75ace5a788a8926a3c3a1e76f45a2e0d4625cec15",
+      "proofTranscript": "704745dbc5c74d50c4f958440a828c4e4303ec920c43a5c4a8cec6902b0da0d0",
+      "transcriptHash": "8394e802bcb6197a3b896e64627a56aeacfed8f540746ee5b8c923c760e4f8fb"
+    },
+    "debtId": "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3",
+    "dispatchId": "dispatch-d45ee743ece4ffa32a7b",
+    "dispatchReceiptId": "steward-20261223T030336Z-9f09b92ca8a11372",
+    "kind": "verdict",
+    "parent": "7ff4aa43e76765cea010db0076ea7e21f5b1c6376a1afb7ba2579daa89c36bef",
+    "scanReceiptId": "steward-20261223T030336Z-dda5be2ede2f686b",
+    "sourceCommit": "223b90efa83c5574c5b0c6c230164ceb48bf22e4",
+    "verdict": "pending",
+    "writer": {
+      "agentId": "cli",
+      "role": "mechanical",
+      "runId": "run-20261223T040729Z-a7b62601"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-23T04:23:33Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
