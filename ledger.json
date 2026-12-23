@@ -1,5 +1,5 @@
 {
- "generation": 2656,
+ "generation": 2657,
  "lane": {
   "entries": [
    {
@@ -7459,7 +7459,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-23T02:51:37.354927Z",
-   "expiresAt": "2026-12-23T03:26:02.958481Z",
+   "expiresAt": "2026-12-23T03:26:11.506318Z",
    "holder": "run-20261223T025137Z-4fabb733"
   }
  },
@@ -210698,7 +210698,13 @@
    "branches": [],
    "ciResults": [],
    "costUsd": 0.0,
-   "decisions": [],
+   "decisions": [
+    {
+     "question": "Choose the integration branch Steward work lands on (--integration-branch or GAIA_STEWARD_INTEGRATION_BRANCH).",
+     "reason": "landing target refused: cannot fetch origin/dev/steward-integration: fatal: couldn't find remote ref refs/heads/dev/steward-integration",
+     "type": "landing-target"
+    }
+   ],
    "finishedAt": null,
    "floor": {
     "branch": "dev/steward-integration",
@@ -211415,7 +211421,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-23T02:56:02.958881Z",
+ "updatedAt": "2026-12-23T02:56:11.506683Z",
  "work": {
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
