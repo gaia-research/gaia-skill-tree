@@ -41,24 +41,29 @@ jobs:
       - name: Clean local build artifacts
         run: rm -rf build dist *.egg-info src/*.egg-info
 
-      - name: Bundle fresh registry snapshot (minor/major only)
-        # Refresh the bundled data/ snapshot from the latest GitHub Release asset.
-        # Only runs on vX.Y.0 tags (minor or major bumps); patch releases skip this
-        # so the wheel inherits the snapshot from the most recent minor/major.
+      - name: Bundle registry snapshot
+        # Inject the bundled data/ snapshot from a GitHub Release asset.
+        # The snapshot under src/gaia_cli/data/registry/ is gitignored, so a
+        # clean checkout has none: every build must inject it (#2710).
+        #   • vX.Y.0 (minor/major): use this release's own gaia-artifacts.tar.gz.
+        #   • vX.Y.Z (patch): inherit the snapshot of the vX.Y.0 release, as
+        #     CLAUDE.md § Bundled registry snapshot documents.
         # publish-pypi.yml is the correct place (not sync-artifacts.yml) because:
         #   • sync-artifacts.yml creates the release and tarball first;
         #   • publish-pypi.yml builds the PyPI wheel from a clean checkout, so the
         #     bundled data/ files must be injected HERE before python -m build runs.
         run: |
+          set -euo pipefail
           VERSION=$(grep '^version = ' pyproject.toml | sed 's/version = "\(.*\)"/\1/')
-          # Only refresh on vX.Y.0 (minor or major: patch part is 0)
+          MAJOR=$(echo "$VERSION" | cut -d. -f1)
+          MINOR=$(echo "$VERSION" | cut -d. -f2)
           PATCH=$(echo "$VERSION" | cut -d. -f3)
-          if [ "$PATCH" != "0" ]; then
-            echo "Patch release v${VERSION} — skipping snapshot refresh (patch=${PATCH})."
-            exit 0
+          TAG="v${MAJOR}.${MINOR}.0"
+          if [ "$PATCH" = "0" ]; then
+            echo "Minor/major release v${VERSION}: using its own snapshot (${TAG})."
+          else
+            echo "Patch release v${VERSION}: inheriting the snapshot from ${TAG}."
           fi
-          TAG="v${VERSION}"
-          echo "Minor/major release ${TAG} — downloading gaia-artifacts.tar.gz..."
           gh release download "${TAG}" --pattern "gaia-artifacts.tar.gz" --dir /tmp/gaia-snap
           echo "Unpacking and refreshing bundled snapshot..."
           tar -xzf /tmp/gaia-snap/gaia-artifacts.tar.gz -C /tmp/gaia-snap
@@ -78,6 +83,22 @@ jobs:
 
       - name: Build sdist and wheel
         run: python -m build
+
+      - name: Check wheel carries the registry snapshot
+        # Refuse to publish a wheel with an empty local catalogue (#2710).
+        run: |
+          set -euo pipefail
+          WHEEL=$(ls dist/*.whl | head -n 1)
+          python - "$WHEEL" <<'PY'
+          import sys, zipfile
+          names = set(zipfile.ZipFile(sys.argv[1]).namelist())
+          need = ["gaia_cli/data/registry/gaia.json", "gaia_cli/data/registry/named-skills.json"]
+          missing = [n for n in need if n not in names]
+          if missing:
+              print(f"::error::{sys.argv[1]} is missing {', '.join(missing)}")
+              sys.exit(1)
+          PY
+          echo "Wheel snapshot check passed: ${WHEEL}"
 
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1

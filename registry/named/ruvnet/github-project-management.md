@@ -12,7 +12,7 @@ level: 1★
 description: Manages GitHub Projects boards, milestones, issue tracking, and sprint
   planning through automated workflow integration.
 links:
-  github: https://github.com/ruvnet/ruflo
+  github: https://github.com/ruvnet/ruflo/blob/main/.claude/skills/github-project-management/SKILL.md
 tags:
 - github
 - project-management
@@ -20,7 +20,7 @@ tags:
 - milestones
 - sprints
 createdAt: '2026-05-19'
-updatedAt: '2026-09-05'
+updatedAt: '2026-12-22'
 trustMagnitude: 0.0
 overallTrustGrade: ungraded
 apexGateStatus:
@@ -56,6 +56,10 @@ timeline:
   contributor: unknown
   details: 'TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
+- timestamp: '2026-12-22T02:40:38Z'
+  action: note
+  contributor: unknown
+  details: Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/github-project-management/SKILL.md
 trustMagnitudeInputHash: 44e5fb454935c09198f7bb06aeeb6737e0a374bdec8c7c347741a8bc956914a7
 suiteRef: ruvnet/ruflo
 ---
