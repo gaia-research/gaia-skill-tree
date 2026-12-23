@@ -1,0 +1,24 @@
+diff --git a/founder/steward/security-dispositions/0b64558129c498be-db2e24d57724-0.json b/founder/steward/security-dispositions/0b64558129c498be-db2e24d57724-0.json
+new file mode 100644
+index 000000000..fcf06a2d8
+--- /dev/null
++++ b/founder/steward/security-dispositions/0b64558129c498be-db2e24d57724-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:agents-skills-impeccable-scripts-live-complete-m:0b64558129c498be",
++  "path": ".agents/skills/impeccable/scripts/live-complete.mjs",
++  "line": 63,
++  "pattern": "credential-assignment",
++  "fingerprint": "db2e24d57724",
++  "occurrence": 0,
++  "contextSha256": "7e4a3358eb16e18f8358ff2441970d0a5ee9ea65bd93b36ab9993b07be248d1a",
++  "policy": "D1",
++  "disposition": "harmless-pattern",
++  "evidence": "Line 63 is `body: JSON.stringify({ token: info.token, id: args.id, type, message: args.message })` inside completeThroughServer (live-complete.mjs:53-70). The value is a runtime property read, not a string literal. info comes from readLiveServerInfo(process.cwd()) (impeccable-paths.mjs:64), which parses a local live-server JSON file and checks the pid. The token it carries is state.token = randomUUID() at live-server.mjs:2290. No static secret is in the matched line, and the file is a mirror of the canonical .agents source (byte-identical to .claude/skills copy; sha256 ada702f177432c9645bf2675b8f69ac5f6be5b63f4540eb161159a247eddd697 matches the reviewedSourceSha256 in docs/agents/security/2283-dispositions.json).",
++  "author": "builder-haiku-5.5-a728",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}

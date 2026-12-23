@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:agents-skills-impeccable-scripts-live-complete-m:e58de5a2048f4b1d",
+      "exitCode": 0,
+      "output": "[\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:agents-skills-impeccable-scripts-live-complete-m:0b64558129c498be\",\n    \"path\": \".agents/skills/impeccable/scripts/live-complete.mjs\",\n    \"line\": 63,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"db2e24d57724\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"7e4a3358eb16e18f8358ff2441970d0a5ee9ea65bd93b36ab9993b07be248d1a\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  }\n]"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --name-only origin/dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/0b64558129c498be-db2e24d57724-0.json"
+    },
+    {
+      "contractIndex": 2,
+      "command": "! git diff --name-only origin/dev/steward-integration...HEAD | grep -v '^founder/steward/security-dispositions/'",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "contractIndex": 2,
+      "command": "python scripts/check_security_dispositions.py",
+      "exitCode": 0,
+      "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here"
+    },
+    {
+      "contractIndex": 2,
+      "command": "python -m pytest tests/steward/test_credential_dispositions.py -q",
+      "exitCode": 0,
+      "output": "........................................................................ [ 28%]\n........................................................................ [ 56%]\n........................................................................ [ 85%]\n......................................                                   [100%]\n254 passed in 14.13s"
+    },
+    {
+      "contractIndex": 3,
+      "command": "sed -n 63p .agents/skills/impeccable/scripts/live-complete.mjs",
+      "exitCode": 0,
+      "output": "body: JSON.stringify({ token: info.token, id: args.id, type, message: args.message }),"
+    },
+    {
+      "contractIndex": 3,
+      "command": "grep -n 'state.token = randomUUID' .agents/skills/impeccable/scripts/live-server.mjs",
+      "exitCode": 0,
+      "output": "2290:state.token = randomUUID();"
+    },
+    {
+      "contractIndex": 3,
+      "command": "sha256sum .agents/skills/impeccable/scripts/live-complete.mjs .claude/skills/impeccable/scripts/live-complete.mjs",
+      "exitCode": 0,
+      "output": "ada702f177432c9645bf2675b8f69ac5f6be5b63f4540eb161159a247eddd697  .agents/skills/impeccable/scripts/live-complete.mjs\nada702f177432c9645bf2675b8f69ac5f6be5b63f4540eb161159a247eddd697  .claude/skills/impeccable/scripts/live-complete.mjs"
+    },
+    {
+      "contractIndex": 3,
+      "command": "python scripts/steward_credential_disposition.py hash founder/steward/security-dispositions/0b64558129c498be-db2e24d57724-0.json",
+      "exitCode": 0,
+      "output": "aa138b7c25482aacfa584be0dcd584751066e754101677b205b743856da3b5f0"
+    },
+    {
+      "contractIndex": 3,
+      "command": "cat founder/steward/security-dispositions/0b64558129c498be-db2e24d57724-0.json",
+      "exitCode": 0,
+      "output": "{\n  \"schemaVersion\": \"steward-credential-disposition-v3\",\n  \"debtId\": \"debt:credential_leak:agents-skills-impeccable-scripts-live-complete-m:0b64558129c498be\",\n  \"path\": \".agents/skills/impeccable/scripts/live-complete.mjs\",\n  \"line\": 63,\n  \"pattern\": \"credential-assignment\",\n  \"fingerprint\": \"db2e24d57724\",\n  \"occurrence\": 0,\n  \"contextSha256\": \"7e4a3358eb16e18f8358ff2441970d0a5ee9ea65bd93b36ab9993b07be248d1a\",\n  \"policy\": \"D1\",\n  \"disposition\": \"harmless-pattern\",\n  \"evidence\": \"Line 63 is `body: JSON.stringify({ token: info.token, id: args.id, type, message: args.message })` inside completeThroughServer (live-complete.mjs:53-70). The value is a runtime property read, not a string literal. info comes from readLiveServerInfo(process.cwd()) (impeccable-paths.mjs:64), which parses a local live-server JSON file and checks the pid. The token it carries is state.token = randomUUID() at live-server.mjs:2290. No static secret is in the matched line, and the file is a mirror of the canonical .agents source (byte-identical to .claude/skills copy; sha256 ada702f177432c9645bf2675b8f69ac5f6be5b63f4540eb161159a247eddd697 matches the reviewedSourceSha256 in docs/agents/security/2283-dispositions.json).\",\n  \"author\": \"builder-haiku-5.5-a728\",\n  \"verifiedBy\": \"\",\n  \"verifiedAt\": \"\",\n  \"verificationReceipt\": \"\",\n  \"founderRuling\": \"steward-credential-reconciliation-2283\"\n}"
+    },
+    {
+      "contractIndex": 4,
+      "command": "python -c \"import json; d=json.load(open('founder/steward/security-dispositions/0b64558129c498be-db2e24d57724-0.json')); f=('verifiedBy','verifiedAt','verificationReceipt'); assert all(d[k]=='' for k in f), d; print('verifiedBy, verifiedAt, verificationReceipt are empty')\"",
+      "exitCode": 0,
+      "output": "verifiedBy, verifiedAt, verificationReceipt are empty"
+    }
+  ]
+}

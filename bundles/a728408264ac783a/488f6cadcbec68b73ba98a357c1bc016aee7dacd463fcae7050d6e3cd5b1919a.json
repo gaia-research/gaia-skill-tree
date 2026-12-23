@@ -1,0 +1,37 @@
+{
+  "bundleId": "488f6cadcbec68b73ba98a357c1bc016aee7dacd463fcae7050d6e3cd5b1919a",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "422d744307dabe86fe1d82005be8a57912de489da30d8d9490b2701cf8adceef",
+        "size": 1723
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "d7785273df4e9593348dd44e7f6d8de49b155e6fc8889b714a088a94861a405f",
+        "size": 5539
+      }
+    },
+    "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-complete-m:e58de5a2048f4b1d",
+    "dispatchId": "dispatch-2d97213c1c328fb08675",
+    "dispatchReceiptId": "steward-20261223T030336Z-4b326d345e81ca11",
+    "kind": "build",
+    "noChange": false,
+    "parent": "7997160a42257425ca5c87071064a746e61565a18bd60c4f9de05c2a85016380",
+    "scanReceiptId": "steward-20261223T030336Z-dda5be2ede2f686b",
+    "sourceCommit": "223b90efa83c5574c5b0c6c230164ceb48bf22e4",
+    "summary": "Credential disposition record(s) for one subject file, D1, verifier fields empty",
+    "writer": {
+      "agentId": "builder-haiku-5.5-a728",
+      "effort": "high",
+      "model": "haiku",
+      "role": "builder",
+      "runId": "run-20261223T030234Z-025319ac"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-23T03:37:47Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
