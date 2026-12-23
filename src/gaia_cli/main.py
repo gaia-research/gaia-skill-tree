@@ -9,10 +9,7 @@ class MainModule(types.ModuleType):
         super().__setattr__(name, value)
         impl_mod = sys.modules.get("gaia_cli.impl")
         if impl_mod and name != "__class__":
-            try:
-                impl_mod.__dict__[name] = value
-            except Exception:
-                pass
+            impl_mod.__dict__[name] = value
 
 if __name__ != "__main__":
     sys.modules[__name__].__class__ = MainModule

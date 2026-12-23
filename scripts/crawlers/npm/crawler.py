@@ -57,8 +57,9 @@ def search_npm(keyword: str, size: int = 30) -> list[dict]:
                 )
                 if dl_res.status_code == 200:
                     downloads = dl_res.json().get("downloads", 0)
-            except Exception:
-                pass
+            except (requests.RequestException, ValueError) as exc:
+                # Fetch failure leaves downloads=0 (package skipped); say so.
+                print(f"Warning: npm download count unavailable for {name}: {exc}", file=sys.stderr)
 
             if downloads < 100:
                 continue

@@ -18,7 +18,7 @@ def _registry_timeline_target_exists(skill_id: str, registry_path: str) -> bool:
         try:
             import json
             data = json.loads(node_file.read_text(encoding="utf-8"))
-        except Exception:
+        except (OSError, ValueError):
             continue
         if data.get("id") == skill_id:
             return True
@@ -40,7 +40,7 @@ def _valid_timeline_actions(registry_path):
         return None
     try:
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
-    except Exception:
+    except (OSError, ValueError):
         return None
     try:
         enum = schema["definitions"]["timelineEvent"]["properties"]["action"]["enum"]

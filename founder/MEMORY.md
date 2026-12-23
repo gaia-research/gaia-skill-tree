@@ -15,6 +15,23 @@ Maintained by the Orchestrator agent. Newest entries first within each section.
 > [Frontier ruling](GAIA_FRONTIER_RULING_2026-10-26.md), and the orchestrator rules.
 > **New pause/resume/recovery documents go in `founder/handovers/<initiative>/`.**
 
+## State Snapshot (2026-12-22 UTC, Holiday Steward Marathon)
+
+### TLDR
+- **Steward one-shot is live** (ADR-0001, #2754): `/gaia-steward-full --oneshot` may land verified, non-design maintenance. Policy, governance, schemas, the trust engine, releases and design stay with the founder.
+- **Open Steward findings 259 to 141**, all 34 detectors evaluated; 4 wait for the founder instead of 73. No star, Trust Magnitude or Origin changed. Landings #2757, #2758 and #2760, founder merge #2759; Meta report 2026-12-22.
+- **Founder actions left:** nine cards on the private decision page named in `reports/steward-marathon-2026-12-22/CHECKPOINT.md` (the tenth, MD-07, is done: #2759 is merged), and the repository setting behind #2732.
+- **Do not land** `emilkowalski/apple-design` or `emil-design-eng` at 3★ before the founder answers: HOLD-007 and HOLD-008 of 2026-12-01 keep both at 2★.
+- **Next orchestrator:** read that checkpoint first. `integration/holiday-2026` belongs to another session.
+- **Next Steward run:** review the 52 credential findings one by one (`credential_review`, Class B).
+
+### Hazards learned
+- Test changes together, not only one by one: #2758 and #2759 each passed alone and raised a false alarm once both were on `main`.
+- `gaia dev docs --check` changes no file since #2758. Older notes below that call it "not read-only" are out of date.
+- Shared Steward ledger: set `GAIA_STEWARD_LEDGER_MAX_BYTES=67108864` on checkouts older than #2757. A full run with verification needs well over 25 minutes; do not cut it off.
+- The pull request census is valid for one hour. Refresh it right before `gaia steward full run --verify`.
+- `pull_request_target` workflows have failed at startup since early December (#2732), so land with `gaia dev oneshot land`, not the auto-merge workflow.
+
 ## State Snapshot (2026-12-18, G12 weekly documentation run — guidance caught up with the week of 12-11 to 12-18)
 
 ### TLDR

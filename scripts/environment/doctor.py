@@ -43,14 +43,14 @@ def check_source_import(repo_root: Path) -> Dict[str, Any]:
                     if line.startswith("version = "):
                         ver = line.split("=", 1)[1].strip().strip('"').strip("'")
                         break
-            except Exception:
+            except Exception:  # steward: best-effort: pyproject version read is a probe; falls back to metadata or default version
                 pass
         if not ver:
             for pkg in ("gaia-cli", "gaia_cli"):
                 try:
                     ver = str(importlib.metadata.version(pkg))
                     break
-                except Exception:
+                except Exception:  # steward: best-effort: importlib.metadata lookup per candidate package name; loop tries the next name
                     pass
         ver = ver or getattr(gaia_cli, "__version__", None) or "0.1.0"
         return {
@@ -228,7 +228,7 @@ def check_curation_eval_receipt(repo_root: Path, active_retrieval: Dict[str, Any
         catalog_sha = hashlib.sha256(
             json.dumps(catalog, sort_keys=True, separators=(",", ":")).encode("utf-8")
         ).hexdigest()
-    except Exception:
+    except Exception:  # steward: best-effort: catalog hash unavailable leaves catalog_sha None, which skips catalog freshness comparison
         pass
 
     candidate_dirs = [repo_root / "generated-output" / "curation", repo_root / "generated-output"]
@@ -243,7 +243,7 @@ def check_curation_eval_receipt(repo_root: Path, active_retrieval: Dict[str, Any
                 data = json.loads(p.read_text(encoding="utf-8"))
                 if is_curation_eval_receipt(data):
                     all_receipts.append((p, data))
-            except Exception:
+            except Exception:  # steward: best-effort: unreadable or non-JSON receipt file is skipped; remaining receipts are still scanned
                 continue
 
     if not all_receipts:
@@ -513,7 +513,7 @@ def is_real_android() -> bool:
             lvl = sys.getandroidapilevel()
             if isinstance(lvl, int) and lvl > 0:
                 return True
-        except Exception:
+        except Exception:  # steward: best-effort: sys.getandroidapilevel probe; falls through to filesystem markers below
             pass
 
     # 2. Real /system Android filesystem markers
@@ -627,7 +627,7 @@ def scan_changed_tracked_paths(
                         cmd, cwd=str(repo_root), text=True, stderr=subprocess.DEVNULL
                     ).splitlines()
                 )
-            except Exception:
+            except Exception:  # steward: best-effort: git diff file listing is a probe; falls back to the directory walk below
                 pass
         skip_exts = {".png", ".jpg", ".jpeg", ".gif", ".ico", ".woff", ".woff2", ".pyc"}
         targets = [

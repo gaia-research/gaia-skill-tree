@@ -17,6 +17,7 @@ from typing import Optional, List
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 from gaia_cli.canonicalTransaction import guardCanonicalPath  # noqa: E402  pending-transaction guard
+from gaia_cli.frontmatter import splitRecordFences  # noqa: E402
 
 # Config for "Super Repos" or special suites
 UPSTREAM_CONFIG = {
@@ -253,20 +254,18 @@ def standardize_markdown(content: str) -> str:
 def surgical_update(file_path: str, new_install_body: str):
     """Update only the ## Installation section of a file."""
     if not os.path.exists(file_path):
+        print(f"Skipped {file_path}: no such file")
         return
 
-    with open(file_path, 'r', encoding='utf-8') as f:
+    with open(file_path, 'r', encoding='utf-8-sig') as f:
         text = f.read()
 
-    if "---" not in text:
+    frontmatter, body = splitRecordFences(text, file_path)
+    if frontmatter is None:
+        print(f"Skipped {file_path}: it has no frontmatter")
         return
 
-    parts = text.split("---", 2)
-    if len(parts) < 3:
-        return
-
-    header = parts[0] + "---" + parts[1] + "---"
-    body = parts[2]
+    header = "---" + frontmatter + "---"
 
     # Look for ## Installation or ## Install or ## Quick Start to replace
     # We replace until the next ## header at the SAME level (level 2)

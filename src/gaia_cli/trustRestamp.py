@@ -219,6 +219,7 @@ def _recordDigests(registryPath: str) -> dict[str, str]:
 
     import yaml
 
+    from gaia_cli.frontmatter import splitRecordFences
     from gaia_cli.registry import named_skills_dir
 
     digests: dict[str, str] = {}
@@ -228,9 +229,9 @@ def _recordDigests(registryPath: str) -> dict[str, str]:
     for path in sorted(root.rglob("*.md")):
         raw = path.read_bytes()
         try:
-            parts = raw.decode("utf-8").split("---", 2)
-            meta = yaml.safe_load(parts[1]) if len(parts) >= 3 else None
-        except (UnicodeDecodeError, yaml.YAMLError):
+            frontmatter = splitRecordFences(path.read_text(encoding="utf-8-sig"))[0]
+            meta = None if frontmatter is None else yaml.safe_load(frontmatter)
+        except (ValueError, yaml.YAMLError):  # a damaged fence or undecodable bytes
             meta = None
         key = meta.get("id") if isinstance(meta, dict) and meta.get("id") else f"path:{path.name}"
         digests[str(key)] = hashlib.sha256(raw).hexdigest()

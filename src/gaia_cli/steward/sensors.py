@@ -20,6 +20,7 @@ from gaia_cli.steward.mirrors import (
     MirrorSpec,
     is_ignored as _is_ignored,
 )
+from gaia_cli.frontmatter import splitRecordFences
 from gaia_cli.registryMaps import buildMergedSkillMap
 from gaia_cli.steward.models import Observation, SensorScan, Subject, stable_json
 from gaia_cli.steward.primitives.files import SensorUnavailable, SkipLog, tracked_files
@@ -47,6 +48,23 @@ def schemaViolation(error: Any) -> str:
     parts = [str(part).replace("~", "~0").replace("/", "~1") for part in error.absolute_path]
     pointer = scrub("/" + "/".join(parts))[:160] if parts else "/"
     return f"schema {pointer}: {keyword} violation"
+
+def readNamedMarkdown(path: Path, repo_root: Path, max_bytes: int) -> dict[str, object]:
+    """Read a named skill's frontmatter object, bounded by ``max_bytes``."""
+    content = path.read_bytes()
+    if len(content) > max_bytes:
+        raise ValueError(f"named skill exceeds safety limit: {path.relative_to(repo_root)}")
+    try:
+        text = content.decode("utf-8")
+        from gaia_cli.frontmatter import load_yaml_simple, split_frontmatter
+        _fence, frontmatter, _body = split_frontmatter(text)
+        raw = load_yaml_simple(frontmatter)
+    except Exception as exc:
+        raise ValueError(f"invalid named skill: {path.relative_to(repo_root)}") from exc
+    if not isinstance(raw, dict):
+        raise ValueError(f"named skill frontmatter must be an object: {path.relative_to(repo_root)}")
+    return raw
+
 
 class Sensor(Protocol):
     id: str
@@ -314,19 +332,7 @@ class DiscoveryGenericMappingSensor:
         mapped.add(candidate["candidateId"])
 
     def _read_named_markdown(self, path: Path, repo_root: Path) -> dict[str, object]:
-        content = path.read_bytes()
-        if len(content) > self._MAX_PACKET_BYTES:
-            raise ValueError(f"named skill exceeds safety limit: {path.relative_to(repo_root)}")
-        try:
-            text = content.decode("utf-8")
-            from gaia_cli.frontmatter import load_yaml_simple, split_frontmatter
-            _fence, frontmatter, _body = split_frontmatter(text)
-            raw = load_yaml_simple(frontmatter)
-        except Exception as exc:
-            raise ValueError(f"invalid named skill: {path.relative_to(repo_root)}") from exc
-        if not isinstance(raw, dict):
-            raise ValueError(f"named skill frontmatter must be an object: {path.relative_to(repo_root)}")
-        return raw
+        return readNamedMarkdown(path, repo_root, self._MAX_PACKET_BYTES)
 
     def _read_object(self, path: Path, repo_root: Path, label: str) -> tuple[dict[str, object], bytes]:
         content = path.read_bytes()
@@ -1153,19 +1159,7 @@ class UpstreamWatcherSensor:
         return (owner, repo)
 
     def _read_named_markdown(self, path: Path, repo_root: Path) -> dict[str, object]:
-        content = path.read_bytes()
-        if len(content) > self._MAX_PACKET_BYTES:
-            raise ValueError(f"named skill exceeds safety limit: {path.relative_to(repo_root)}")
-        try:
-            text = content.decode("utf-8")
-            from gaia_cli.frontmatter import load_yaml_simple, split_frontmatter
-            _fence, frontmatter, _body = split_frontmatter(text)
-            raw = load_yaml_simple(frontmatter)
-        except Exception as exc:
-            raise ValueError(f"invalid named skill: {path.relative_to(repo_root)}") from exc
-        if not isinstance(raw, dict):
-            raise ValueError(f"named skill frontmatter must be an object: {path.relative_to(repo_root)}")
-        return raw
+        return readNamedMarkdown(path, repo_root, self._MAX_PACKET_BYTES)
 
     def _read_object(self, path: Path, repo_root: Path, label: str) -> tuple[dict[str, object] | list[object], bytes]:
         content = path.read_bytes()
@@ -1666,7 +1660,9 @@ class TrustCalibrationDriftSensor:
     recomputation-only stamp is refreshed inside the PR that changes the
     evidence (``gaia dev evidence`` / ``rm-evidence``) and this sensor is the
     periodic backstop that reports whatever escaped it; anything that is not a
-    pure recomputation keeps its governed authority. A would-be demotion whose
+    pure recomputation keeps its governed authority. Frozen skills are not
+    judged for stale stamps: their stamp is the locked TM/grade (#2700). A
+    would-be demotion whose
     effective evidence pool is empty is reported as its own Class C
     ``trust_evidence_gap`` (#2201, ruling 2026-11-06, 11A), never as drift.
     """
@@ -1865,10 +1861,10 @@ class TrustCalibrationDriftSensor:
         from gaia_cli.steward.calibrationroute import subjectPath
 
         path = repo_root / subjectPath(skill_id)
-        parts = path.read_text(encoding="utf-8").split("---", 2)
-        if len(parts) < 3:
+        frontmatter = _recordFrontmatter(path)
+        if frontmatter is None:
             raise ValueError("no closed frontmatter fence")
-        skill = yaml.safe_load(parts[1]) or {}
+        skill = yaml.safe_load(frontmatter) or {}
         if not isinstance(skill, dict) or skill.get("id") != skill_id:
             raise ValueError("the record does not declare this skill id")
         context = buildMergedSkillMap(repo_root)
@@ -1931,11 +1927,11 @@ class TrustCalibrationDriftSensor:
         for path in sorted(named_root.rglob("*.md")):
             relative = str(path.relative_to(repo_root))
             try:
-                parts = path.read_text(encoding="utf-8").split("---", 2)
-                if len(parts) < 3:
+                frontmatter = _recordFrontmatter(path)
+                if frontmatter is None:
                     skips.add("named-skill-record", relative, "no closed frontmatter fence")
                     continue
-                skill = yaml.safe_load(parts[1]) or {}
+                skill = yaml.safe_load(frontmatter) or {}
             except (OSError, ValueError, yaml.YAMLError):
                 unreadable.append(relative)
                 continue
@@ -1969,6 +1965,14 @@ class TrustCalibrationDriftSensor:
             # disagrees with the computed grade, or an own-input hash that no
             # longer matches, is stale even when TM did not move (evidence-type
             # diversity and the independent witness move the grade with TM fixed).
+            #
+            # Frozen skills (self-frozen or inside a frozen suite, the canonical
+            # ``namedFrozenIds`` set) are not judged here (#2700): their stamp IS
+            # the locked TM/grade (``gaia_cli.frozen``, founder ruling
+            # 2026-11-03), so a difference from today's engine is expected, and
+            # ``calibrate-trust-magnitude`` refuses to restamp them anyway.
+            # Post-freeze mutation of a frozen record is FrozenSkillIntegritySensor's
+            # ``frozen_skill_drift``.
             stored_tm = skill.get("trustMagnitude")
             stored_grade = skill.get("overallTrustGrade")
             stored_hash = skill.get("trustMagnitudeInputHash")
@@ -1983,7 +1987,7 @@ class TrustCalibrationDriftSensor:
                 stale_fields.append("overallTrustGrade")
             if stored_hash is not None and stored_hash != computeTrustMagnitudeInputHash(skill):
                 stale_fields.append("trustMagnitudeInputHash")
-            if stale_fields:
+            if stale_fields and not gates.frozen(skill_id):
                 has_tm = isinstance(stored_tm, (int, float)) and not isinstance(stored_tm, bool)
                 hold_reasons = holdReasons(skill.get("level"), grade, stored_grade)
                 current_stamp: dict[str, Any] = {}
@@ -2162,12 +2166,23 @@ class _CalibrationGateProbe:
         self._skips = skips
         self._pool: Any = None
         self._frozen: frozenset[str] | None = None
+        self._frozenUnprovable = False
 
     def frozen(self, skill_id: str) -> bool:
         if self._frozen is None:
-            from gaia_cli.commands.dev.helpers import namedFrozenIds
+            from gaia_cli.commands.dev.helpers import DevPreflightError, namedFrozenIds
 
-            self._frozen = namedFrozenIds(str(self._root))
+            try:
+                self._frozen = namedFrozenIds(str(self._root))
+            except DevPreflightError:
+                # Unreadable named records make custody unprovable (#2608):
+                # treat every skill as frozen so nothing is proposed for change.
+                self._frozenUnprovable = True
+                self._frozen = frozenset()
+                if self._skips is not None:
+                    self._skips.add("calibration-gate", "named-records", "frozen custody unprovable: unreadable named record")
+        if self._frozenUnprovable:
+            return True
         return skill_id in self._frozen
 
     def _originPool(self) -> Any:
@@ -2218,6 +2233,8 @@ class _CalibrationGateProbe:
 
         def mutable() -> None:
             self.frozen(skill_id)  # computes the canonical frozen set once per scan
+            if self._frozenUnprovable:
+                raise DevPreflightError(message="frozen custody unprovable: a named record could not be parsed")
             preflightNamedSkillMutable(root, skill_id, knownFrozen=self._frozen)
 
         # The same predicates, in the same order, as meta_calibrate_command.
@@ -2363,11 +2380,11 @@ class FrozenSkillIntegritySensor:
         for path in sorted(named_root.rglob("*.md")):
             relative = str(path.relative_to(repo_root))
             try:
-                parts = path.read_text(encoding="utf-8").split("---", 2)
-                if len(parts) < 3:
+                frontmatter = _recordFrontmatter(path)
+                if frontmatter is None:
                     skips.add("named-skill-record", relative, "no closed frontmatter fence")
                     continue
-                skill = yaml.safe_load(parts[1]) or {}
+                skill = yaml.safe_load(frontmatter) or {}
                 if not isinstance(skill, dict):
                     skips.add("named-skill-record", relative, "frontmatter is not a mapping")
                     continue
@@ -2730,19 +2747,7 @@ class GeneratedProjectionsSensor:
         return indexed
 
     def _read_named_markdown(self, path: Path, repo_root: Path) -> dict[str, object]:
-        content = path.read_bytes()
-        if len(content) > self._MAX_FILE_BYTES:
-            raise ValueError(f"named skill exceeds safety limit: {path.relative_to(repo_root)}")
-        try:
-            text = content.decode("utf-8")
-            from gaia_cli.frontmatter import load_yaml_simple, split_frontmatter
-            _fence, frontmatter, _body = split_frontmatter(text)
-            raw = load_yaml_simple(frontmatter)
-        except Exception as exc:
-            raise ValueError(f"invalid named skill: {path.relative_to(repo_root)}") from exc
-        if not isinstance(raw, dict):
-            raise ValueError(f"named skill frontmatter must be an object: {path.relative_to(repo_root)}")
-        return raw
+        return readNamedMarkdown(path, repo_root, self._MAX_FILE_BYTES)
 
 
 class BenchmarkFreshnessSensor:
@@ -3023,19 +3028,7 @@ class BenchmarkFreshnessSensor:
         return count
 
     def _read_named_markdown(self, path: Path, repo_root: Path) -> dict[str, object]:
-        content = path.read_bytes()
-        if len(content) > self._MAX_FILE_BYTES:
-            raise ValueError(f"named skill exceeds safety limit: {path.relative_to(repo_root)}")
-        try:
-            text = content.decode("utf-8")
-            from gaia_cli.frontmatter import load_yaml_simple, split_frontmatter
-            _fence, frontmatter, _body = split_frontmatter(text)
-            raw = load_yaml_simple(frontmatter)
-        except Exception as exc:
-            raise ValueError(f"invalid named skill: {path.relative_to(repo_root)}") from exc
-        if not isinstance(raw, dict):
-            raise ValueError(f"named skill frontmatter must be an object: {path.relative_to(repo_root)}")
-        return raw
+        return readNamedMarkdown(path, repo_root, self._MAX_FILE_BYTES)
 
     def _read_object(self, path: Path, repo_root: Path, label: str) -> tuple[dict[str, object] | list[object], bytes]:
         content = path.read_bytes()
@@ -3078,6 +3071,7 @@ def default_sensors() -> tuple[Sensor, ...]:
     )
     from gaia_cli.steward.issuehygiene.sensor import IssueHygieneSensor
     from gaia_cli.steward.prmaintenance.sensor import PrMaintenanceSensor
+    from gaia_cli.steward.weekly_reports import WeeklyReportSensor
     from gaia_cli.steward.sensors_tests import (
         TestHistorySensor,
         TestIsolationSensor,
@@ -3099,6 +3093,7 @@ def default_sensors() -> tuple[Sensor, ...]:
         TrustCalibrationDriftSensor(),
         FrozenSkillIntegritySensor(),
         RepositoryHygieneSensor(),
+        WeeklyReportSensor(),
         DeadCodeSensor(),
         CodeStructureSensor(),
         ErrorHandlingSensor(),
@@ -3123,6 +3118,19 @@ def default_sensors() -> tuple[Sensor, ...]:
 
 # The controller emits this kind itself when a sensor cannot observe.
 CONTROLLER_DEBT_KINDS = ("sensor_coverage_unknown",)
+
+
+def _recordFrontmatter(path: Path) -> str | None:
+    """A named record's frontmatter; None when it has no closed whole-line fence.
+
+    Callers report None as a visible skip, so a damaged fence never reads as clean.
+    """
+
+    text = path.read_text(encoding="utf-8-sig")
+    try:
+        return splitRecordFences(text)[0]
+    except ValueError:
+        return None
 
 
 def _require_named_records(repo_root: Path, named_root: str) -> Path:

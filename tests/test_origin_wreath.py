@@ -9,8 +9,6 @@ from scripts.generateProfilePages import _field_avatar
 
 ROOT = Path(__file__).resolve().parents[1]
 WREATH = "plaque__avatar-wreath"
-HEROES_JS = (ROOT / "docs" / "heroes" / "heroes.js").read_text(encoding="utf-8")
-LEADERBOARD_JS = (ROOT / "docs" / "trust" / "leaderboard" / "leaderboard.js").read_text(encoding="utf-8")
 
 
 def _js_avatar(skill: dict) -> str:
@@ -50,16 +48,58 @@ def test_profile_avatar_wreath_requires_origin_true():
     assert WREATH in _field_avatar(_skill(True))
 
 
-def test_hero_and_leaderboard_wreaths_require_origin():
-    assert "var wreathHtml = isOrigin" in HEROES_JS
-    assert "function appendAvatarWreath(parent, cx, cy, r, isOrigin)" in LEADERBOARD_JS
-    assert "if (!isOrigin) return;" in LEADERBOARD_JS
-    assert "appendAvatarWreath(barGroup, avatarCx, avatarCy, avatarR, !!ult.origin);" in LEADERBOARD_JS
-    assert "appendAvatarWreath(barGroup, avatarCx, avatarCy, avatarR, !!suite.origin);" in LEADERBOARD_JS
-    assert "appendAvatarWreath(barGroup, avatarCx, avatarCy, avatarR, !!skill.origin);" in LEADERBOARD_JS
-    # #1435 perf refactor: origin membership is now cached per-contributor
-    # option in buildContributorOptions() rather than recomputed inline.
-    # The invariant is preserved: hasOrigin is only set true when a skill
-    # carries origin, and renderList() gates the wreath on opt.hasOrigin.
-    assert "if (s.origin === true) byContributor[c].hasOrigin = true;" in LEADERBOARD_JS
-    assert "(opt.hasOrigin ? '<img class=\"lb-ms-avatar-wreath\"" in LEADERBOARD_JS
+# Renders the live Hall of Heroes and Leaderboard views the way the build does:
+# bare context, no DOM, the registry and projection served from a fixture.
+ATLAS_PROGRAM = """
+const fs = require('fs');
+const vm = require('vm');
+const origin = process.argv[1] === 'true';
+const files = {
+  'graph/gaia.json': { skills: [{ id: 'one', name: 'One' }] },
+  'graph/named/index.json': { buckets: { one: [{ id: 'alice/example', contributor: 'alice', level: '4★',
+    branch: 'unique', genericSkillRef: 'one', overallTrustGrade: 'A', trustMagnitude: 120, origin: origin }] } },
+  'api/v1/leaderboard.json': { rows: [{ id: 'alice/example', trustMagnitude: 120, grade: 'A', level: '4★',
+    origin: origin, branch: 'unique', typeBreakdown: {} }] },
+  'meta/posts.json': { posts: [] },
+};
+const sandbox = { console, URL, URLSearchParams, Promise, Math, JSON, Date, setTimeout };
+sandbox.window = sandbox;
+sandbox.fetch = (resource) => {
+  const clean = String(resource).split('?')[0].replace(/^(\\.\\.\\/)+/, '');
+  const found = Object.prototype.hasOwnProperty.call(files, clean);
+  return Promise.resolve({ ok: found, status: found ? 200 : 404, json: () => Promise.resolve(files[clean]) });
+};
+vm.createContext(sandbox);
+for (const name of ['atlas-core.js', 'atlas-leaderboard.js', 'atlas-heroes.js']) {
+  vm.runInContext(fs.readFileSync('docs/js/' + name, 'utf8'), sandbox, { filename: name });
+}
+const A = sandbox.GaiaAtlas;
+Promise.all([A.renderStatic('leaderboard', ''), A.renderStatic('heroes', '')])
+  .then(([leaderboard, heroes]) => process.stdout.write(JSON.stringify({ leaderboard, heroes })));
+"""
+
+
+def _atlas_pages(origin: bool) -> dict:
+    result = subprocess.run(
+        ["node", "-e", ATLAS_PROGRAM, "true" if origin else "false"],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )
+    return json.loads(result.stdout)
+
+
+def test_leaderboard_wreaths_require_origin():
+    # One on the bar and one in the ranked list. The contributor picker draws no
+    # avatar, so it has no wreath to gate.
+    assert _atlas_pages(True)["leaderboard"].count('class="wr"') == 2
+    plain = _atlas_pages(False)["leaderboard"]
+    assert "alice/example" in plain and 'class="wr"' not in plain
+
+
+def test_hero_wreaths_require_origin():
+    assert _atlas_pages(True)["heroes"].count('class="av-wreath"') == 1
+    plain = _atlas_pages(False)["heroes"]
+    assert "/example" in plain and 'class="av-wreath"' not in plain

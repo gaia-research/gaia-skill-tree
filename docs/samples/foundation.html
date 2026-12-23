@@ -461,18 +461,35 @@ ABCDEFGHIJ
       'tier-glyph-basic', 'tier-glyph-extra', 'tier-glyph-unique', 'tier-glyph-ultimate'
     ];
     var grid = document.getElementById('iconGrid');
-    if (grid && typeof window.gaiaIcon === 'function') {
-      grid.innerHTML = ICON_IDS.map(function(id){
-        return '<div class="icon-cell">' +
-          window.gaiaIcon(id, { size: 24, title: id }) +
-          '<span class="icon-label">' + id + '</span>' +
-        '</div>';
-      }).join('');
-    } else if (grid) {
-      // Fallback if gaiaIcon helper failed to register — use <use> directly.
-      grid.innerHTML = ICON_IDS.map(function(id){
-        return '<div class="icon-cell"><svg class="ico" width="24" height="24" aria-hidden="true"><use href="../assets/icons.svg#' + id + '"/></svg><span class="icon-label">' + id + '</span></div>';
-      }).join('');
+    if (grid) {
+      var svgNs = 'http://www.w3.org/2000/svg';
+      // With the icons.js helper each icon carries a <title>; without it, a bare
+      // <use> against the sprite.
+      var titled = typeof window.gaiaIcon === 'function';
+      var base = titled ? window.gaiaIconBase() : '../assets/icons.svg';
+      grid.replaceChildren.apply(grid, ICON_IDS.map(function(id){
+        var cell = document.createElement('div');
+        cell.className = 'icon-cell';
+        var svg = document.createElementNS(svgNs, 'svg');
+        svg.setAttribute('class', 'ico');
+        svg.setAttribute('aria-hidden', titled ? 'false' : 'true');
+        if (titled) svg.setAttribute('role', 'img');
+        svg.setAttribute('width', '24');
+        svg.setAttribute('height', '24');
+        if (titled) {
+          var title = document.createElementNS(svgNs, 'title');
+          title.textContent = id;
+          svg.appendChild(title);
+        }
+        var use = document.createElementNS(svgNs, 'use');
+        use.setAttribute('href', base + '#' + id);
+        svg.appendChild(use);
+        var label = document.createElement('span');
+        label.className = 'icon-label';
+        label.textContent = id;
+        cell.append(svg, label);
+        return cell;
+      }));
     }
   </script>
 </body>

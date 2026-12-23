@@ -14,8 +14,8 @@ Two run modes:
 - **Stubbed** (default, no external state): a deterministic pseudo-random
   pass/fail is derived from `(datasetHash, taskId)`. This is what the CI
   workflow reproduces — it exercises the whole pipeline without a live model.
-- **Model runner** (`HUMANEVAL_MODEL_RUNNER` env var): shells out to a
-  subprocess for each problem, feeding the rendered prompt on stdin and
+- **Model runner** (`HUMANEVAL_MODEL_RUNNER` env var): runs a subprocess
+  (command split shell-style, no shell: no pipes or redirects) for each problem, feeding the rendered prompt on stdin and
   reading the completion from stdout. The command must be deterministic;
   otherwise CI reproduction fails and the row stays `pending`.
 
@@ -33,6 +33,7 @@ import datetime as _dt
 import hashlib
 import json
 import os
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -104,13 +105,19 @@ def _runSolution(problem: dict, renderedPrompt: str, datasetHash: str) -> bool:
 def _runViaModel(runnerCmd: str, renderedPrompt: str) -> str | None:
     """Invoke the external model runner and return the raw completion."""
     try:
+        argv = shlex.split(runnerCmd)
+    except ValueError:
+        return None
+    if not argv:
+        return None
+    try:
         proc = subprocess.run(
-            runnerCmd,
+            argv,
             input=renderedPrompt,
             capture_output=True,
             text=True,
             timeout=120,
-            shell=True,
+            shell=False,
             check=False,
         )
     except (subprocess.TimeoutExpired, OSError):

@@ -274,7 +274,7 @@ def build_skill_batch(raw_tokens, config, registry_root, now=None, source_repo=N
                         "levelFloor": level,
                         "type": stype
                     })
-        except Exception:
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
             pass
 
     return {

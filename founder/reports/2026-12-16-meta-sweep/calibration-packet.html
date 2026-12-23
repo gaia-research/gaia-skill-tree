@@ -1,0 +1,224 @@
+<title>December calibration packet</title>
+<meta name="claude:search" content="A founder review packet for the Gaia skill tree's mid-December meta sweep. Each card is one proposed change, grouped by generic skill, with stored level, computed trust grade, the evidence rows behind it, the Origin effect, a recommendation and choices to save. Resembles a newspaper decision brief with a card per item.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e8eef1);--mute:light-dark(#4a5560,#a9b7bf);--red:light-dark(#c40f09,#ff6a5f);--slate:light-dark(#2e6f8e,#7fb9d6);--panel:light-dark(#e3ecf0,#18252c);--rule:light-dark(#c9d6dc,#2a3b44);--ok:light-dark(#1d6b45,#7fd3a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}h3{font-size:21px}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:4px 10px;margin-bottom:14px}
+.lede{font-size:18px;max-width:70ch;margin:14px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0;margin-top:26px;border-top:2px solid var(--ink)}
+.grid>div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.big{font-family:"Source Serif 4",Georgia,serif;font-size:40px;line-height:1}
+.small{font-size:14px;color:var(--mute)}
+.gate{background:var(--panel);padding:18px;margin-top:22px}
+.gate p{margin:6px 0}
+.group{border-top:2px solid var(--ink);padding-top:14px;margin-top:34px}
+.gen{color:var(--slate);font-weight:600;font-size:14px}
+.card{background:var(--panel);padding:20px;margin-top:16px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:14px 0}
+.facts b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.facts span{font-size:18px;font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--mute)}
+code{font-size:13px;overflow-wrap:anywhere;background:var(--bg);padding:1px 4px}
+.rec{border-left:3px solid var(--red);padding-left:12px;margin:14px 0}
+fieldset{border:0;padding:0;margin:12px 0}
+legend{font-weight:600;margin-bottom:6px}
+label.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin:6px 0;background:var(--bg);cursor:pointer;min-height:44px}
+label.opt input{margin-top:4px;width:18px;height:18px;flex:none}
+.cmd{display:block;font-size:12.5px;margin-top:4px}
+textarea{width:100%;font:16px/1.4 Inter,system-ui,sans-serif;padding:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);min-height:64px}
+button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:10px 18px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.status{font-size:14px;color:var(--mute);margin-left:10px}
+.saved{color:var(--ok)}
+.note{font-size:14px;color:var(--mute)}
+ul.plain{padding-left:18px}
+ul.plain li{margin:6px 0}
+#json{margin-top:12px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<header class="band"><div class="wrap">
+<span class="tab">Founder review · G17 meta sweep · 16 Dec 2026</span>
+<h1>No star level needs to move; three evidence rows and two upstream removals need your ruling</h1>
+<p class="lede">A read-only sweep of the whole tree found four stored levels that disagree with their computed grade. All four are already covered by your November rulings (HOLD-003, HOLD-007/008) or are blocked by a gate. The sweep also found six items no ruling covers yet. Each one is a card below. Nothing is calibrated, and nothing changes until you choose.</p>
+<div class="grid">
+<div><div class="big">468</div><div class="small">named skills appraised with the Yggdrasil III engine (28 frozen, untouched)</div></div>
+<div><div class="big">781</div><div class="small">evidence rows recomputed; 362 of 364 non-frozen install links live</div></div>
+<div><div class="big">6</div><div class="small">decisions for you: 3 evidence reviews, 2 upstream removals, 1 timeline dossier</div></div>
+</div>
+<div class="gate">
+<p><strong>Why this review exists.</strong> Under Yggdrasil IV, published trust numbers, star levels and changes to evidence or audit trails pass through your gate. This page is that gate for the December mid-month sweep.</p>
+<p><strong>What happens after you choose.</strong> Your choice is saved here. The next run reads it, records it verbatim under <code>founder/reports/2026-12-16-meta-sweep/</code>, then runs only the command printed under the option you picked, on a <code>review/meta/</code> branch, with <code>gaia dev docs</code> and <code>build_docs.py --check</code>. "Hold" and "Keep" write nothing. Origin is never set by hand. It follows merit at build time, and the Origin line on each card shows the result.</p>
+</div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap" id="cards"></div>
+
+<section class="wrap group">
+<h2>Already ruled, so no card</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Skill</th><th>Sweep finding</th><th>Standing ruling</th></tr></thead><tbody>
+<tr><td><code>emilkowalski/apple-design</code>, <code>emilkowalski/emil-design-eng</code></td><td>Stored 2★, TM 129.67 A. 4★ is refused (Unique needs bucket Origin, held by leonxlnx/taste-skill 4★, TM 174.68). 3★ would pass the preflights.</td><td>HOLD-007/008: your 2026-12-01 clarification, which the Lead read as no change, with both staying 2★ standalone (CAMPAIGN.md). The evidence has not changed since.</td></tr>
+<tr><td><code>jpoutrin/create-plugin</code></td><td>Stored 2★, TM 7.14 ungraded. Published 1★ by the grade ceiling.</td><td>HOLD-003, 2026-11-30: retain stored 2★. The published 1★ projection is unchanged.</td></tr>
+<tr><td><code>trailhq/trail-code</code></td><td>The install link is a test fixture in the renamed repo. The stars note (6,927) disagrees with the stored value (9,464), which is below your 30 Nov reading of ★11,532, so the rank is not at risk.</td><td>HOLD-049, 2026-12-01: "Keep fixture link". The stale note can be corrected the next time the evidence is refreshed.</td></tr>
+<tr><td><code>pexp13/sentiment-analysis</code></td><td>1★ awakened. TM 126.07 A comes entirely from inherited generic arXiv rows. No install link.</td><td>Any raise is refused (Star Bar blob link, awakened status). Prior governed demotion 4★→1★ on 2026-08-01. No change.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="wrap group">
+<h2>Coverage and what could not be checked</h2>
+<ul class="plain">
+<li>All 13 audit dimensions ran (<code>scripts/run_meta_sweep.py</code>, output kept outside the repo). The full appraisal compared stored level with engine TM and grade for every named skill (Steward <code>trust-calibration-drift</code> sensor logic). Whole-tree checks found 0 <code>tree/</code> links, 0 installable flags that contradict the evidence, 0 non-suite 3★+ skills without a link, and 0 timeline gaps (<code>validate_timelines.py</code> passes on 232 owned skills).</li>
+<li>Benchmark verification: 1 benchmark row, scoring-eligible, 0 blockers. The adversarial evidence pass flagged 76 rows. Only the rows in the cards below change a grade; the rest are 0-TM social rows under 1,000 views or declared repo renames.</li>
+<li>An independent auditor that did not run the sweep re-checked five skills and agreed with the deterministic numbers. It raised the graphify arXiv citation count, which is now card 2.</li>
+<li><strong>Not verified this run:</strong> live star counts and arXiv citations. This session cannot reach the GitHub API for repositories outside Gaia, or arxiv.org. Liveness was checked through public raw file URLs. No Jev live calls were made (no live advice is provisioned).</li>
+<li>Tooling issues filed: <a href="https://github.com/gaia-research/gaia-skill-tree/issues/2700">#2700</a> (the stale-stamp sensor flags all 20 frozen skills) and <a href="https://github.com/gaia-research/gaia-skill-tree/issues/2701">#2701</a> (<code>run_meta_sweep.py</code> overwrites the September report and reports a fabricated precision figure).</li>
+</ul>
+</section>
+
+<section class="wrap group">
+<h2>Save or copy your choices</h2>
+<p class="note" id="dbnote">Choices save to this page's store as you click Save on each card. Only the owner can write.</p>
+<button class="ghost" id="copy" type="button">Copy all choices as JSON</button><span class="status" id="copystatus"></span>
+<textarea id="json" readonly hidden aria-label="Choices as JSON"></textarea>
+</section>
+</main>
+
+<script>
+{
+const CARDS=[
+{id:"firecrawl-build-scrape",group:"web-scrape",skill:"firecrawl/firecrawl-build-scrape",kind:"Evidence review",
+level:"4★ (Origin of web-scrape)",tm:"109.92",grade:"A",without:"96.87 B",
+rows:[["repo-own","github.com/firecrawl/firecrawl (5,714 commits, 155 contributors)","24.66","This is the product repository, not firecrawl/skills where the skill file lives"],["github-stars-own","github.com/firecrawl/skills (113 stars)","25.24",""],["social-signal","YouTube tBtPSV_gU6o (8,511 views)","16.81","General Firecrawl tutorial; the auditor notes it predates the skill"],["social-signal","YouTube 7GeFt8suV8E (3,988 views)","43.21","Same"]],
+origin:"No change. At 3★ it is still the bucket's top implementation (next is garrytan/scrape at 2★), so it keeps Origin.",
+why:"4★ stands only because a repo-own row measures the product repository. The authority map (§5) says repo-own measures the skill's own repository. Without that row the grade is B, which caps the skill at 3★. Its siblings carry the same row but stay in their current grade.",
+rec:"Hold until you rule whether a product repository's metrics may count as repo-own for a skill hosted in a separate skills repository. Under Yggdrasil IV, a rule question is not counterevidence, so demoting before the ruling would be premature.",
+opts:[["keep","Keep 4★ and the row as they are (rule the row eligible)",""],["rule-out","Rule the row ineligible, remove it and lower to 3★","GAIA_OPERATOR_OVERRIDE=1 gaia dev rm-evidence firecrawl/firecrawl-build-scrape --source https://github.com/firecrawl/firecrawl && gaia dev calibrate firecrawl/firecrawl-build-scrape 3★   (rm-evidence --source removes every row at that URL on this skill)"],["hold","Hold, and I will rule on the repo-own question separately",""]]},
+{id:"graphify",group:"knowledge-graph-build",skill:"safishamsi/graphify",kind:"Evidence review",
+level:"5★ (Origin of knowledge-graph-build)",tm:"318.14",grade:"S",without:"218.14 A without the arXiv row",
+rows:[["github-stars-own","github.com/safishamsi/graphify (122,926 stars; the repo now lives at Graphify-Labs/graphify)","143.14","Notes say 68,766 stars on 2026-06-19. Even at 68,766 the TM is 309.3, still S"],["arxiv","arxiv.org/abs/2607.15516 (500 citations, recorded 2026-09-04)","100.00","500 citations two months after a July 2026 preprint is implausible. Not reachable from this session"],["peer-review","tinix84/glassgraph comparison doc","60.00","Independent"],["peer-review","github.com/safishamsi/graphify (own repo)","15.00","Not independent; already down-weighted"],["social-signal","YouTube q6t8xTjV5rM","0.00","No view count recorded"]],
+origin:"No change. The only sibling is garrytan/citation-graph-ingest at 2★, so graphify keeps Origin at 4★ or 5★.",
+why:"5★ needs TM ≥ 250. The arXiv row is capped at 100 TM because it records 500 citations. At a realistic count (under 50 citations, which scores under 10 TM) the total falls to about 228, grade A, which supports 4★. The stars row also has a note that contradicts its value, but it does not change the grade.",
+rec:"Hold. Have someone with arXiv and Scholar access re-verify the citation count and the live stars, then refresh both rows through the evidence CLI. Only verified counterevidence justifies a demotion under Yggdrasil IV.",
+opts:[["hold","Hold until citations and stars are re-verified (no write)",""],["keep","Keep 5★; I accept the recorded citation count",""],["lower","I have checked it: lower to 4★ now","GAIA_OPERATOR_OVERRIDE=1 gaia dev calibrate safishamsi/graphify 4★"]]},
+{id:"tdd",group:"test-driven-development",skill:"mattpocock/tdd",kind:"Evidence review",
+level:"3★ (suite component of mattpocock/skills)",tm:"50.00",grade:"B",without:"45.00 C",
+rows:[["repo-own","github.com/mattpocock/skills (525 commits, 7 contributors)","suite-capped","Shared suite-root evidence"],["repo-own","…/skills/engineering/tdd/SKILL.md","suite-capped","2026-06-20 backfill"],["self-attestation","…/skills/engineering/tdd (directory)","5.00","2026-06-20 \"I13 classify\" backfill"]],
+origin:"No change. obra/test-driven-development (3★, TM 58.9) holds Origin either way.",
+why:"The grade sits exactly on the B floor because of a 5-point self-attestation row. The authority map bans adding self-attestation to clear the suite-component cap. This row predates that rule and was not added for that purpose, and the engine scores it. Ten other mattpocock components carry the same row, but none of them changes grade.",
+rec:"Keep 3★. The row is legacy, it was not added to clear the cap, and Yggdrasil IV does not treat a rule question as counterevidence. Choose \"rule out\" only if you want the ban applied to existing rows.",
+opts:[["keep","Keep 3★ and the row",""],["rule-out","Apply the ban to this row: remove it and lower to 2★","GAIA_OPERATOR_OVERRIDE=1 gaia dev rm-evidence mattpocock/tdd --source https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd && gaia dev calibrate mattpocock/tdd 2★"],["hold","Hold",""]]},
+{id:"setup-pre-commit",group:"guardrails",skill:"mattpocock/setup-pre-commit",kind:"Upstream removal",
+level:"2★",tm:"41.00",grade:"C",without:"n/a",
+rows:[["links.github","mattpocock/skills/blob/main/skills/misc/setup-pre-commit/SKILL.md","—","HTTP 404 on 2026-12-16. Not listed in the upstream README. Seven other paths also return 404"]],
+origin:"No change. garrytan/careful (3★) holds Origin. A frozen skill keeps its stored level, so freezing moves nothing.",
+why:"The upstream file appears to be gone, not moved. Under Yggdrasil IV a dead URL is an observation, never a penalty. Freezing at the last known version is the lifecycle tool for an upstream deprecation.",
+rec:"Hold for the t0/+24h/+72h probes, then freeze if it is still gone. Choose \"freeze now\" to skip the wait.",
+opts:[["hold","Hold for the bounded probes (no write)",""],["freeze","Freeze now as upstream-deprecated","GAIA_OPERATOR_OVERRIDE=1 gaia dev freeze mattpocock/setup-pre-commit --reason \"Upstream removed skills/misc/setup-pre-commit (404 since 2026-12-16; not in upstream README). Frozen at last known version per founder ruling.\""],["keep","Keep live; no action",""]]},
+{id:"rag-retrieval",group:"rag-pipeline",skill:"yonatangross/rag-retrieval",kind:"Upstream removal",
+level:"1★",tm:"0.00",grade:"ungraded",without:"n/a",
+rows:[["links.github","yonatangross/orchestkit/blob/main/plugins/ork-extras/skills/rag-retrieval/SKILL.md","—","HTTP 404 on 2026-12-16. Six other plugin paths also return 404"]],
+origin:"No change. The bucket has no Origin: a 1★ record is not eligible.",
+why:"Same situation as setup-pre-commit, on a 1★ record.",
+rec:"Hold for the bounded probes, then freeze.",
+opts:[["hold","Hold for the bounded probes (no write)",""],["freeze","Freeze now as upstream-deprecated","GAIA_OPERATOR_OVERRIDE=1 gaia dev freeze yonatangross/rag-retrieval --reason \"Upstream removed plugins/ork-extras/skills/rag-retrieval (404 since 2026-12-16). Frozen at last known version per founder ruling.\""],["keep","Keep live; no action",""]]},
+{id:"dual-mode",group:"user-tree timeline",skill:"ruvnet/dual-mode",kind:"Timeline dossier (HOLD-084)",
+level:"2★",tm:"36.00",grade:"C",without:"n/a",
+rows:[["user tree","2026-07-16 demote 4★→3★ (reconciled placeholder)","—","Duplicates the registry's 2026-09-02 demote 4★→3★"],["user tree","2026-07-20 rank_up 3★→4★ (reconciled placeholder)","—","Duplicates the registry's 2026-06-20 rank_up. Charts a July dip that never happened"],["user tree","2026-09-02 demote 3★→2★ (reconciled placeholder)","—","The registry's real event is 2026-09-09 demote 3★→2★"]],
+origin:"None. Timeline only; no level, TM or Origin input changes.",
+why:"You asked for this case dossier (HOLD-084, research_case). Applying the supersede removes the three labelled placeholders and appends the real 2026-09-09 event. The chart then reads 3★ → 4★ (06-20) → 3★ (09-02) → 2★ (09-09), which matches the registry exactly. The dry run shows 4 events changed.",
+rec:"Supersede. The placeholders were synthetic reconciliations, and real registry events now explain every step.",
+opts:[["supersede","Supersede the three placeholders","GAIA_OPERATOR_OVERRIDE=1 python scripts/trace_timeline.py --supersede ruvnet/dual-mode --apply && GAIA_OPERATOR_OVERRIDE=1 gaia dev docs"],["keep","Keep the placeholders",""],["hold","Hold",""]]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const state={};
+let groups=[];
+const html=[];
+let n=0;
+for(const c of CARDS){
+ if(!groups.includes(c.group)){groups.push(c.group)}
+}
+for(const g of groups){
+ html.push(`<section class="group"><div class="gen">Generic: ${esc(g)}</div>`);
+ for(const c of CARDS.filter(x=>x.group===g)){
+  n++;
+  html.push(`<article class="card" id="card-${c.id}"><h3>${n}. ${esc(c.skill)} — ${esc(c.kind)}</h3>
+  <div class="facts"><div><b>Stored level</b><span>${esc(c.level)}</span></div><div><b>Computed TM / grade</b><span>${esc(c.tm)} ${esc(c.grade)}</span></div><div><b>If the questioned row goes</b><span>${esc(c.without)}</span></div></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Evidence</th><th>Source</th><th>TM</th><th>Note</th></tr></thead><tbody>${c.rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <p><strong>Origin effect.</strong> ${esc(c.origin)}</p>
+  <p>${esc(c.why)}</p>
+  <p class="rec"><strong>Recommendation.</strong> ${esc(c.rec)}</p>
+  <form data-id="${c.id}"><fieldset><legend>Your choice</legend>
+  ${c.opts.map(o=>`<label class="opt"><input type="radio" name="opt-${c.id}" id="opt-${c.id}-${o[0]}" value="${o[0]}"><span>${esc(o[1])}${o[2]?`<code class="cmd">${esc(o[2])}</code>`:''}</span></label>`).join('')}
+  </fieldset><label for="note-${c.id}" class="note">Note (optional)</label><textarea id="note-${c.id}"></textarea>
+  <p><button type="submit">Save</button><span class="status" id="st-${c.id}"></span></p></form></article>`);
+ }
+ html.push(`</section>`);
+}
+document.getElementById('cards').innerHTML=html.join('');
+
+function collect(){
+ const out={};
+ for(const c of CARDS){
+  const v=document.querySelector(`input[name="opt-${c.id}"]:checked`);
+  out[c.id]={skill:c.skill,choice:v?v.value:null,note:document.getElementById('note-'+c.id).value};
+ }
+ return out;
+}
+document.getElementById('copy').addEventListener('click',async()=>{
+ const t=JSON.stringify(collect(),null,2);
+ const ta=document.getElementById('json');ta.value=t;ta.hidden=false;
+ try{await navigator.clipboard.writeText(t);document.getElementById('copystatus').textContent='Copied.'}
+ catch(e){ta.select();document.getElementById('copystatus').textContent='Select the text below and copy it.'}
+});
+
+let db=null;
+const note=document.getElementById('dbnote');
+for(const f of document.querySelectorAll('form[data-id]')){
+ f.addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const id=f.dataset.id;const st=document.getElementById('st-'+id);
+  const v=f.querySelector('input[type=radio]:checked');
+  if(!v){st.textContent='Pick an option first.';return}
+  if(!db){st.textContent='Saving is unavailable here; use Copy as JSON below.';return}
+  st.textContent='Saving…';st.className='status';
+  try{
+   await db.doc('decisions/'+id).set({choice:v.value,note:document.getElementById('note-'+id).value,savedAt:new Date().toISOString()});
+   st.textContent='Saved.';st.className='status saved';
+  }catch(e){st.textContent=(e&&e.code==='permission_denied')?'Only the owner can save; use Copy as JSON.':'Not saved: '+((e&&e.message)||'error');}
+ });
+}
+(async()=>{
+ try{
+  db=await window.claude?.use?.('db');
+  if(!db){note.textContent='Saving is unavailable in this view. Use Copy as JSON and paste it back to the session.';return}
+  const timer=setTimeout(()=>{note.textContent='Saved choices are taking a while to load. You can still choose and save.'},10000);
+  db.collection('decisions').onSnapshot(snap=>{
+   clearTimeout(timer);
+   for(const d of snap.docs){
+    const data=d.data()||{};const id=d.id;
+    if(!CARDS.some(c=>c.id===id))continue;
+    const r=document.getElementById(`opt-${id}-${data.choice}`);
+    if(r&&!r.matches(':focus'))r.checked=true;
+    const ta=document.getElementById('note-'+id);
+    if(ta&&document.activeElement!==ta&&typeof data.note==='string')ta.value=data.note;
+    const st=document.getElementById('st-'+id);if(st&&data.savedAt){st.textContent='Saved '+String(data.savedAt).slice(0,16).replace('T',' ')+' UTC';st.className='status saved'}
+   }
+  },err=>{clearTimeout(timer);note.textContent='Could not load saved choices; Copy as JSON still works.'});
+ }catch(e){note.textContent='Saving is unavailable in this view. Use Copy as JSON.'}
+})();
+}
+</script>

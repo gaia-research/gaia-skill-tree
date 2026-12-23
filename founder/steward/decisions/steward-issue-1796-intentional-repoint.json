@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "steward-decision-v1",
+  "id": "steward-issue-1796-intentional-repoint",
+  "status": "decided",
+  "resolution": "intentional-repoint",
+  "decision": "Resolve only the registry version discrepancy for closed issue #1796 as an intentional repository repoint.",
+  "whyItMatters": "The umbrella's v3.41.2 is a Ruflo release, but its AgentDB registry record now tracks a different repository. Those versions do not measure the same work.",
+  "evidence": [
+    "2026-12-14 FD-05 record-1796-intentional-rule-proposals: Resolve the #1796 discrepancy as an intentional repository repointing.",
+    "#1796 is closed (completed); its title names ruvnet/ruflo v3.41.2 and its payload names ruvnet/agentdb v3.41.2.",
+    "registry/named/ruvnet/agentdb.md: the 2026-11-15T18:09:39Z upstream_synced event records ruvnet/ruflo@v3.67.0 to ruvnet/agentdb@v3.10.0.",
+    "upstreamSyncEventSha256:b91b00b917828e445281c21518321e8db07867e390eba2a7eb62c6d127c7fbab"
+  ],
+  "recommended": "Omit only the version comparison between these two repositories for this exact closed umbrella and proven registry state.",
+  "alternative": "Keep reporting the discrepancy if the decision, issue identity, or repoint proof no longer matches.",
+  "unblocks": "Removes the false version discrepancy only. Does not resolve open children, #1996, or any other disposition proposal or question; grants no write authority.",
+  "links": [
+    "https://github.com/gaia-research/gaia-skill-tree/issues/1796",
+    "https://github.com/gaia-research/gaia-skill-tree/blob/7c9c13ff1918751d462a97409a503d92573fb0c2/founder/reports/steward-ultra-2026-12-13/FOUNDER-CHOICES.md",
+    "https://github.com/gaia-research/gaia-skill-tree/commit/da255f0ee136226be434fe486e1d07e3d547616b"
+  ]
+}

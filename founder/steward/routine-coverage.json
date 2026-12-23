@@ -543,7 +543,8 @@
       "detectorIds": [
         "agent-skill-mirror",
         "generated-projections",
-        "repository-hygiene"
+        "repository-hygiene",
+        "weekly-report-archive"
       ],
       "bindings": [
         {
@@ -572,18 +573,30 @@
           "repairExecutor": null,
           "founderRule": null,
           "bindingStatus": "route-bound"
+        },
+        {
+          "sensorId": "weekly-report-archive",
+          "debtKind": "weekly_report_gap",
+          "authority": "B",
+          "dispatchRule": "weekly-report-recovery",
+          "repairExecutor": null,
+          "founderRule": null,
+          "bindingStatus": "route-bound"
         }
       ],
-      "predicate": "Repository hygiene, mirror parity, and selected generated projection drift are mapped to existing sensors and policy bindings.",
+      "predicate": "Repository hygiene, mirror parity, selected generated projection drift and completed weekly report archive gaps are observed.",
       "remainingGaps": [
-        "Stale remote branches and large-artifact growth are not observed."
+        "Stale remote branches and large-artifact growth are not observed.",
+        "Weekly reports are observed at a local publication ref, not the live site, open PRs, or retained Actions artifacts."
       ],
       "owners": [
         2001,
-        2042
+        2042,
+        2680
       ],
       "tests": [
-        "tests/steward/test_sensors.py"
+        "tests/steward/test_sensors.py",
+        "tests/steward/test_weekly_reports.py"
       ]
     },
     {
@@ -1691,6 +1704,30 @@
       "proof": [
         "tests/steward/test_repository_hygiene.py"
       ],
+      "failureBehavior": {
+        "unavailable": "sensor_coverage_unknown: run blocked for Class A, existing debt retained",
+        "notEvaluated": null
+      }
+    },
+    {
+      "id": "weekly-report-archive",
+      "routineIds": [12],
+      "debtKinds": ["weekly_report_gap"],
+      "trigger": "every-scan",
+      "inputs": [
+        {"path": "docs/api/v1/reports", "required": true},
+        {"path": "docs/reports", "required": true}
+      ],
+      "sourceOfTruth": "the committed archive at the local refs/remotes/origin/main snapshot and the documented weekly cadence",
+      "evidence": "complete ISO week census with canonical JSON, permanent HTML, archive row and archive link; diagnoses unreadable indexes without claiming missing membership",
+      "freshness": "publication-ref",
+      "coverageStatus": {"static": ["registered", "executable"], "live": "requires-receipt"},
+      "authority": {"weekly_report_gap": "B"},
+      "dedupeKey": "debt:{kind}:{slug(subject.id)}:{sha256(semanticKey)[:16]}",
+      "resolutionScope": "observed-only",
+      "owningSkill": "gaia-steward-observe",
+      "dispositionSkills": {"weekly_report_gap": "gaia-steward-lane"},
+      "proof": ["tests/steward/test_weekly_reports.py"],
       "failureBehavior": {
         "unavailable": "sensor_coverage_unknown: run blocked for Class A, existing debt retained",
         "notEvaluated": null

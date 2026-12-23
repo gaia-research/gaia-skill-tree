@@ -27,6 +27,7 @@ import datetime
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 from gaia_cli.canonicalTransaction import guardCanonicalPath  # noqa: E402
+from gaia_cli.frontmatter import splitRecordFences  # noqa: E402
 from gaia_cli.frozen import frozenIds  # noqa: E402
 from gaia_cli.origin import STAMP_TM_DECIMALS  # noqa: E402
 from gaia_cli.redaction import is_redacted, level_num  # noqa: E402  single source of truth
@@ -128,12 +129,9 @@ def parse_frontmatter(text):
     """
     import yaml
 
-    if not text.startswith("---"):
+    fm_text, body = splitRecordFences(text)
+    if fm_text is None:
         raise ValueError("File does not start with '---' frontmatter delimiter.")
-    parts = text.split("---", 2)
-    if len(parts) < 3:
-        raise ValueError("Frontmatter closing '---' not found.")
-    _, fm_text, body = parts
     try:
         data = yaml.safe_load(fm_text) or {}
     except yaml.YAMLError as exc:
@@ -235,12 +233,9 @@ def _write_frontmatter_updates(filepath, updates):
     with open(filepath, "r", encoding="utf-8") as f:
         content = f.read()
 
-    parts = content.split("---", 2)
-    if len(parts) < 3:
+    fm_block, body = splitRecordFences(content)
+    if fm_block is None:
         return
-
-    fm_block = parts[1]
-    body = parts[2]
 
     lines = fm_block.splitlines()
     new_lines = []
@@ -871,6 +866,15 @@ def main():
     # Filter out index.json if accidentally included
     named_skills = [(fp, fm) for fp, fm in named_skills
                     if not fp.endswith("index.json")]
+
+    # Before anything is written: a damaged record may be the frozen suite that
+    # protects one of the records the sync below would rewrite.
+    damaged = [f"{os.path.relpath(fp)}: {fm['_parse_error']}" for fp, fm in named_skills if "_parse_error" in fm]
+    if damaged:
+        print(f"\n{len(damaged)} named skill record(s) cannot be read. Nothing was written:")
+        for line in damaged:
+            print(f"  {line}")
+        sys.exit(1)
 
     print(f"Loading skill IDs from: {graph_path}")
     valid_ids = {s["id"] for s in graph_data.get("skills", [])}

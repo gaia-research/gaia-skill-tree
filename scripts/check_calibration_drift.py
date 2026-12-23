@@ -112,12 +112,12 @@ def fast_yaml(enabled: bool) -> Iterator[None]:
 
     import yaml
 
-    loader = getattr(yaml, "CSafeLoader", None)
-    if not enabled or loader is None:
+    loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+    if not enabled or loader is yaml.SafeLoader:
         yield
         return
     original = yaml.safe_load
-    yaml.safe_load = lambda stream: yaml.load(stream, Loader=loader)  # CSafeLoader is a safe loader
+    yaml.safe_load = lambda stream: yaml.load(stream, Loader=loader)
     try:
         yield
     finally:
@@ -162,16 +162,22 @@ def scan_drift(root: Path) -> tuple[dict[tuple[str, str, str], dict[str, Any]], 
     # mistaken for an aligned, evaluated record.
     import yaml
 
+    from gaia_cli.frontmatter import splitRecordFences
+
     named_root = root / "registry/named"
     if not named_root.is_dir():
         raise GateError(f"named registry is unavailable at {root}")
     invalid = []
     for path in sorted(named_root.rglob("*.md")):
         relative = str(path.relative_to(root))
-        parts = path.read_text(encoding="utf-8").split("---", 2)
-        if len(parts) < 3:
+        try:
+            frontmatter = splitRecordFences(path.read_text(encoding="utf-8-sig"))[0]
+        except ValueError:
+            invalid.append(relative)  # a damaged fence was never evaluated
+            continue
+        if frontmatter is None:
             continue  # the sensor explicitly skips this record
-        skill = yaml.safe_load(parts[1]) or {}
+        skill = yaml.safe_load(frontmatter) or {}
         if not isinstance(skill, dict) or not skill.get("id"):
             continue  # the sensor reports these as unavailable or skipped
         timeline = skill.get("timeline", [])

@@ -56,8 +56,8 @@ Both profiles require an independent review of the exact head and green `Schema 
 
 | Candidate | Why not now |
 |---|---|
-| Steward Class A repair (`gaia-steward-land`) | Already lands without the founder on `dev/*`; the integration → `main` merge mixes classes and inherits the strictest gate |
-| Steward Class B dispatch | Edits code and skills (floor); Class C is never delegated |
+| Steward Class A repair (`gaia-steward-land`) | **Superseded 2026-12-22, see §XIV.** Was: already lands without the founder on `dev/*`; the integration → `main` merge mixes classes and inherits the strictest gate |
+| Steward Class B dispatch | **Superseded 2026-12-22, see §XIV.** Was: edits code and skills (floor). Class C is still never delegated |
 | Monthly closeout, epic close | Writes `founder/**` records (floor) |
 | Release (`gaia-release`) | Publishes to PyPI/npm: poorly reversible |
 | Badge provisioning | Opens PRs in third-party repositories: external and irreversible |
@@ -163,3 +163,28 @@ first-time-contributor) has ended in `startup_failure` since at least 2026-12-07
 Actions setting, which agents cannot read or change. Until the founder restores it, the unattended workflow does not
 run, and the executor uses the equivalent route: `gaia dev oneshot merge-check <PR> --final` (gate code and policy from
 `main`), then a merge commit pinned to the evaluated head, only when it prints `"authorized": true`.
+
+## XIV. Amendment: Steward one-shot (founder ruling 2026-12-22)
+
+The founder extended this framework to Gaia Steward. The contract, the verbatim ruling and the rollback are in
+[ADR-0001](../docs/adr/0001-steward-one-shot.md); the decision record is
+[`steward-oneshot-2026-12-22`](steward/decisions/steward-oneshot-2026-12-22.json). What changes here:
+
+- **§III** gains one profile, `steward-maintenance@1`, conducted by `/gaia-steward-full --oneshot`, for a Steward run's
+  integration branch `dev/steward-oneshot-<grant issue>` (or `-<topic>` after it).
+- **§IV** now has two layers. The **absolute floor** is pinned in the gate and nothing lifts it: merge and Steward
+  authority, governance and rubric text, schemas, the trust engine, supply chain, releases and design surfaces. The
+  **default floor** is the list in §IV; it still binds every profile, except where a profile names `floorExceptions`.
+  Only the Steward profile does.
+- **§V** gains four controls that apply where the profile asks for them: a second independent reviewer when the diff touches
+  code or the tests that judge it, a design attestation when it touches a page or the code that writes one, a content guard on workflow files, and
+  the rule that every check run on the head must have finished.
+- **§VII** is unchanged. Class C matters, design decisions and floor paths stop for the founder.
+
+The paths and checks of the two §III profiles are unchanged. Four rules now reach every one-shot profile: closing the grant
+issue ends the grant; a malformed review marker for the exact head refuses instead of being ignored; any admin comment line that
+starts with the revoke marker revokes, whatever its case or formatting, unless it names only another run; and bodies with
+Windows line ends are read on every route, so trailers written that way now count. A pull request that declares the one-shot
+route is judged only on it. The unattended test-only route now also refuses absolute-floor paths, such as the gate's own tests,
+and the tests that judge Steward, authorization and trust. The bootstrap pull request that carries this amendment was
+merged on the founder's explicit instruction, not on the route it creates.

@@ -23,6 +23,7 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     environment: content-engine-live
     env:
       # Precedence: workflow_dispatch input > repo variable > default '0'.
