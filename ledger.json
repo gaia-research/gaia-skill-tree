@@ -1,5 +1,5 @@
 {
- "generation": 2770,
+ "generation": 2771,
  "lane": {
   "entries": [
    {
@@ -216810,6 +216810,15 @@
      "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-poll-mjs:afbe83b79ad337ce",
      "emittedAt": "2026-12-24T02:56:58.518472Z",
      "idempotencyKey": "dispatch-8603468d52202d1bf309:1",
+     "outcome": {
+      "agentId": "haiku-5-5-builder-1776bfd9ec12",
+      "diffPath": "/home/user/steward-wt/1776bfd9ec12/.gaia/steward/full/run-20261224T025228Z-a4c70db1/build-1776bfd9ec12.diff",
+      "effort": "high",
+      "model": "haiku",
+      "noChange": false,
+      "proofPath": "/home/user/steward-wt/1776bfd9ec12/.gaia/steward/full/run-20261224T025228Z-a4c70db1/build-1776bfd9ec12.proof.json",
+      "summary": "Two disposition records (D1 mirror) for live-poll.mjs credential-assignment findings at lines 121 and 160; evidence already published to custody by the builder."
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -216830,7 +216839,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20261224T025228Z-a4c70db1/build-1776bfd9ec12.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-24T03:27:09.833579Z",
+     "status": "done",
      "stepId": "build:1776bfd9ec12:1",
      "type": "agent.build"
     },
@@ -216976,7 +216986,20 @@
     }
    ],
    "actor": "cli",
-   "agentAssignments": [],
+   "agentAssignments": [
+    {
+     "agentId": "haiku-5-5-builder-1776bfd9ec12",
+     "at": "2026-12-24T03:27:09.833623Z",
+     "costUsd": null,
+     "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-poll-mjs:afbe83b79ad337ce",
+     "effort": "high",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:1776bfd9ec12:1",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "branches": [],
    "ciResults": [],
    "costUsd": 0.0,
@@ -217174,8 +217197,10 @@
     }
    ],
    "mode": "full",
-   "modelIds": [],
-   "mutated": false,
+   "modelIds": [
+    "haiku"
+   ],
+   "mutated": true,
    "nextAction": "perform 6 pending action(s) (agent.build), record each with `gaia steward full record run-20261224T025228Z-a4c70db1 <stepId> --input FILE`, then `gaia steward full run --resume run-20261224T025228Z-a4c70db1`",
    "options": {
     "afk": true,
@@ -217854,7 +217879,14 @@
      ]
     }
    },
-   "proofArtifacts": [],
+   "proofArtifacts": [
+    {
+     "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-poll-mjs:afbe83b79ad337ce",
+     "diffPath": "/home/user/steward-wt/1776bfd9ec12/.gaia/steward/full/run-20261224T025228Z-a4c70db1/build-1776bfd9ec12.diff",
+     "proofPath": "/home/user/steward-wt/1776bfd9ec12/.gaia/steward/full/run-20261224T025228Z-a4c70db1/build-1776bfd9ec12.proof.json",
+     "stepId": "build:1776bfd9ec12:1"
+    }
+   ],
    "pullRequests": [],
    "receipts": [
     {
@@ -217899,11 +217931,11 @@
      "stepId": "phase:class_a"
     },
     {
-     "at": "2026-12-24T02:56:58.518472Z",
+     "at": "2026-12-24T03:27:09.833579Z",
      "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-poll-mjs:afbe83b79ad337ce",
      "idempotencyKey": "dispatch-8603468d52202d1bf309:1",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:1776bfd9ec12:1"
     },
     {
@@ -217947,7 +217979,9 @@
      "stepId": "build:38208865ae71:1"
     }
    ],
-   "thinkingEfforts": [],
+   "thinkingEfforts": [
+    "high"
+   ],
    "tokensIn": 0,
    "tokensOut": 0,
    "trigger": "scheduled",
@@ -217962,11 +217996,12 @@
      "previousRun": "run-20261222T140348Z-ff20a4a3",
      "state": "verified"
     }
-   ]
+   ],
+   "updatedAt": "2026-12-24T03:27:09.833579Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-24T03:13:08.197536Z",
+ "updatedAt": "2026-12-24T03:27:09.836093Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -218539,19 +218574,41 @@
    }
   },
   "debt:credential_review:agents-skills-impeccable-scripts-live-poll-mjs:afbe83b79ad337ce": {
-   "assignments": [],
+   "assignments": [
+    {
+     "agentId": "haiku-5-5-builder-1776bfd9ec12",
+     "at": "2026-12-24T03:27:09.833623Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:1776bfd9ec12:1",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "dev/steward-integration",
    "branch": "steward/b/credential-review-1776bfd9ec12",
-   "build": null,
+   "build": {
+    "agentId": "haiku-5-5-builder-1776bfd9ec12",
+    "attempt": 1,
+    "diffPath": "/home/user/steward-wt/1776bfd9ec12/.gaia/steward/full/run-20261224T025228Z-a4c70db1/build-1776bfd9ec12.diff",
+    "dispatchId": "dispatch-8603468d52202d1bf309",
+    "noChange": false,
+    "proofPath": "/home/user/steward-wt/1776bfd9ec12/.gaia/steward/full/run-20261224T025228Z-a4c70db1/build-1776bfd9ec12.proof.json",
+    "recordedAt": "2026-12-24T03:27:09.833623Z",
+    "summary": "Two disposition records (D1 mirror) for live-poll.mjs credential-assignment findings at lines 121 and 160; evidence already published to custody by the builder."
+   },
    "createdAt": "2026-12-24T02:56:58.518472Z",
    "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-poll-mjs:afbe83b79ad337ce",
    "dispatchId": "dispatch-8603468d52202d1bf309",
    "dispatchedAt": "2026-12-24T02:56:58.518472Z",
    "evidence": {
+    "buildBundle": "fa0dc59e545f273977bba2038c79bd238d6e9fa04a6eda171e8e5256c2a6e66b",
     "dispatchBundle": "a7a9e482ce6549595d52ef2477de8467a49864092c741d64049d4a08fa175bf3",
-    "evidenceCommit": "fe2c9957b6137d3c63ba471be5d8c8f7f91baf72"
+    "evidenceCommit": "8d0b468c30ad1aae225325eaee5a0efbff673fa8"
    },
    "history": [
     {
@@ -218569,7 +218626,7 @@
    "runId": "run-20261224T025228Z-a4c70db1",
    "source": "secret-scan",
    "state": "building",
-   "updatedAt": "2026-12-24T02:56:58.518472Z",
+   "updatedAt": "2026-12-24T03:27:09.833623Z",
    "verification": null
   },
   "debt:credential_review:agents-skills-impeccable-scripts-live-server-mjs:ef84c5728de1dbc3": {
