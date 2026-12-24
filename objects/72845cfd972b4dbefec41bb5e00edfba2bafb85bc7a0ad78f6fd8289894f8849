@@ -1,0 +1,120 @@
+diff --git a/founder/steward/security-dispositions/a671be5f79c2a3ff-d82b1fd22cbe-0.json b/founder/steward/security-dispositions/a671be5f79c2a3ff-d82b1fd22cbe-0.json
+new file mode 100644
+index 000000000..266d2dfa9
+--- /dev/null
++++ b/founder/steward/security-dispositions/a671be5f79c2a3ff-d82b1fd22cbe-0.json
+@@ -0,0 +1,24 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:agents-skills-impeccable-scripts-live-server-mjs:a671be5f79c2a3ff",
++  "path": ".agents/skills/impeccable/scripts/live-server.mjs",
++  "line": 2315,
++  "pattern": "credential-assignment",
++  "fingerprint": "d82b1fd22cbe",
++  "occurrence": 0,
++  "contextSha256": "f70d6dec9a93c2734b1f8404f636643249a235fd5044b13b549a2ca5eb8039d0",
++  "policy": "D1",
++  "disposition": "harmless-pattern",
++  "evidence": [
++    "Line 2315 (fingerprint d82b1fd22cbe, pattern credential-assignment) is a console.log template, printed directly after the running-on line (2314) inside the httpServer.listen callback. It interpolates the runtime token field into local startup output. The matched text is an interpolation of a runtime variable; the file holds no string literal value.",
++    "state.token is initialised to null at line 78 and assigned only at line 2290, where it receives a random UUID generated at process start. Grep of this file finds no other assignment to state.token.",
++    "Scope limit: this record covers only the static-literal finding in repository bytes. Whether printing a per-process runtime value to the operator's console is acceptable is a runtime-output question outside this record. The 2283 matrix row says the same, and this record does not certify it safe. The listener binds 127.0.0.1 (line 2311).",
++    "Provenance: docs/agents/security/2283-dispositions.json row for debt a671be5f79c2a3ff records reviewedSourceSha256 2acf0fa98523c51cd81934f79d8536e5daccb2aaa415e45581832280e41e1e5f, equal to sha256sum of the current file in this checkout.",
++    "Reproduction on current head: python scripts/steward_credential_disposition.py draft <debt id> returns this finding with contextSha256 f70d6dec9a93c2734b1f8404f636643249a235fd5044b13b549a2ca5eb8039d0, matching the FD-01 review list entry for this path and fingerprint."
++  ],
++  "author": "haiku-5-5-builder",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/a671be5f79c2a3ff-e24e481c36cb-0.json b/founder/steward/security-dispositions/a671be5f79c2a3ff-e24e481c36cb-0.json
+new file mode 100644
+index 000000000..4685cd86e
+--- /dev/null
++++ b/founder/steward/security-dispositions/a671be5f79c2a3ff-e24e481c36cb-0.json
+@@ -0,0 +1,24 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:agents-skills-impeccable-scripts-live-server-mjs:a671be5f79c2a3ff",
++  "path": ".agents/skills/impeccable/scripts/live-server.mjs",
++  "line": 2213,
++  "pattern": "credential-assignment",
++  "fingerprint": "e24e481c36cb",
++  "occurrence": 0,
++  "contextSha256": "95ded5d44bd98533e6aa42546613e51cd13091734b1d99a66610876d9d767e42",
++  "policy": "D1",
++  "disposition": "runtime-header-construction",
++  "evidence": [
++    "Line 2213 (fingerprint e24e481c36cb, pattern credential-assignment) is inside the try block of the stop command (request path /stop, lines 2211-2215). It builds a localhost request URL by interpolating the port and the token query value from the info record that readLiveServerInfo returns. The matched text is a template interpolation of a runtime field; the file holds no literal value.",
++    "readLiveServerInfo is defined in impeccable-paths.mjs at line 64 and reads the server state file under the project live directory. That file is written by this same source at line 2312 through writeLiveServerInfo (impeccable-paths.mjs line 91). Its token field is the random UUID assigned at line 2290, which is never stored as a literal in repository bytes.",
++    "Same construction as the runtime token query in live-browser.js (record for debt 5f45d00d7f30b9c6, line 9584), which is dispositioned runtime-header-construction under D1 for the same reason.",
++    "Provenance: docs/agents/security/2283-dispositions.json row for debt a671be5f79c2a3ff records reviewedSourceSha256 2acf0fa98523c51cd81934f79d8536e5daccb2aaa415e45581832280e41e1e5f, equal to sha256sum of the current file in this checkout.",
++    "Reproduction on current head: python scripts/steward_credential_disposition.py draft <debt id> returns this finding with contextSha256 95ded5d44bd98533e6aa42546613e51cd13091734b1d99a66610876d9d767e42, matching the FD-01 review list entry for this path and fingerprint."
++  ],
++  "author": "haiku-5-5-builder",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/a671be5f79c2a3ff-e91023eb493e-0.json b/founder/steward/security-dispositions/a671be5f79c2a3ff-e91023eb493e-0.json
+new file mode 100644
+index 000000000..ba9bfea54
+--- /dev/null
++++ b/founder/steward/security-dispositions/a671be5f79c2a3ff-e91023eb493e-0.json
+@@ -0,0 +1,24 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:agents-skills-impeccable-scripts-live-server-mjs:a671be5f79c2a3ff",
++  "path": ".agents/skills/impeccable/scripts/live-server.mjs",
++  "line": 2312,
++  "pattern": "credential-assignment",
++  "fingerprint": "e91023eb493e",
++  "occurrence": 0,
++  "contextSha256": "67aba0c3a81b5a8d42c8b3ca576cbf1759e02e53ae46d6fb5fbff3978ce461c6",
++  "policy": "D1",
++  "disposition": "harmless-pattern",
++  "evidence": [
++    "Line 2312 (fingerprint e91023eb493e, pattern credential-assignment) is inside the httpServer.listen callback, after the listener binds 127.0.0.1 (line 2311). It passes an object with the process id, the port and the runtime token field to writeLiveServerInfo. The matched text is a property assignment from a runtime variable; the file holds no string literal at this point.",
++    "writeLiveServerInfo (impeccable-paths.mjs line 91) serialises that object as JSON to the server state file in the project live directory. The value written is the random UUID assigned at line 2290 (state.token initialised to null at line 78).",
++    "Scope limit: this record classifies only the repository bytes at line 2312. It does not certify runtime exposure of the state file. The state file path (.impeccable/live/server.json) is not matched by .gitignore (git check-ignore reports no rule), which is noted as new debt rather than decided here.",
++    "Provenance: docs/agents/security/2283-dispositions.json row for debt a671be5f79c2a3ff records reviewedSourceSha256 2acf0fa98523c51cd81934f79d8536e5daccb2aaa415e45581832280e41e1e5f, equal to sha256sum of the current file in this checkout.",
++    "Reproduction on current head: python scripts/steward_credential_disposition.py draft <debt id> returns this finding with contextSha256 67aba0c3a81b5a8d42c8b3ca576cbf1759e02e53ae46d6fb5fbff3978ce461c6, matching the FD-01 review list entry for this path and fingerprint."
++  ],
++  "author": "haiku-5-5-builder",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/a671be5f79c2a3ff-ef9ae85da1c4-0.json b/founder/steward/security-dispositions/a671be5f79c2a3ff-ef9ae85da1c4-0.json
+new file mode 100644
+index 000000000..31ead2473
+--- /dev/null
++++ b/founder/steward/security-dispositions/a671be5f79c2a3ff-ef9ae85da1c4-0.json
+@@ -0,0 +1,24 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:agents-skills-impeccable-scripts-live-server-mjs:a671be5f79c2a3ff",
++  "path": ".agents/skills/impeccable/scripts/live-server.mjs",
++  "line": 1758,
++  "pattern": "credential-assignment",
++  "fingerprint": "ef9ae85da1c4",
++  "occurrence": 0,
++  "contextSha256": "0367b7e8d2a1fef79bfbc06c204cc87f1432902cb8b50db71e0d49e4a94c9de8",
++  "policy": "D1",
++  "disposition": "harmless-pattern",
++  "evidence": [
++    "Line 1758 (fingerprint ef9ae85da1c4, pattern credential-assignment) is inside the POST /manual-edit-repair-decision branch of the request listener (route check at line 1748). It sets the local name from the parsed request body field, falling back to the URL query parameter of the same name. No string literal is assigned; the matched text reads a property of request input.",
++    "Line 1759 compares that request-supplied value against state.token and returns 401 before any repair decision is applied. The comparison target is runtime state, not repository bytes.",
++    "state.token is initialised to null in the state object at line 78 and assigned only at line 2290, where it receives a random UUID generated at process start. Grep of this file finds no other assignment to state.token, so no stored value exists in the file for the comparison to match.",
++    "Provenance: docs/agents/security/2283-dispositions.json row for debt a671be5f79c2a3ff (group D1, status harmless) records reviewedSourceSha256 2acf0fa98523c51cd81934f79d8536e5daccb2aaa415e45581832280e41e1e5f. sha256sum of the current file in this checkout gives the same value, so the reviewed bytes are unchanged.",
++    "Reproduction on current head: python scripts/steward_credential_disposition.py draft <debt id> returns this finding with contextSha256 0367b7e8d2a1fef79bfbc06c204cc87f1432902cb8b50db71e0d49e4a94c9de8, matching the FD-01 review list entry for this path and fingerprint."
++  ],
++  "author": "haiku-5-5-builder",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}

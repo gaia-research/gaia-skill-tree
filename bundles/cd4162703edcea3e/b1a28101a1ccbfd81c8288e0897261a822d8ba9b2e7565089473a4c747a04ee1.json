@@ -1,0 +1,35 @@
+{
+  "bundleId": "b1a28101a1ccbfd81c8288e0897261a822d8ba9b2e7565089473a4c747a04ee1",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "72845cfd972b4dbefec41bb5e00edfba2bafb85bc7a0ad78f6fd8289894f8849",
+        "size": 9863
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "c613e7554991d437a99c9008927560a2689cae2d2705018d49dda01d9183f7bd",
+        "size": 8825
+      }
+    },
+    "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-server-mjs:ef84c5728de1dbc3",
+    "dispatchId": "dispatch-713a50f7e64381f58bfd",
+    "dispatchReceiptId": "steward-20261224T025939Z-230a058f367c92f9",
+    "kind": "build",
+    "noChange": false,
+    "parent": "0764bc19fcdd006c142d41c40ae4308dcc601dd3f6e82490fe4457bc3bb732f7",
+    "scanReceiptId": "steward-20261224T025939Z-a1664e970ffbcef7",
+    "sourceCommit": "9f220f57e0a3ec52bc06a4b62105dab012672b4e",
+    "summary": "Credential disposition records (D1) for live-server.mjs: four findings drafted, evidenced and left unverified for independent review",
+    "writer": {
+      "effort": "high",
+      "model": "claude-haiku-5-5",
+      "role": "builder"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-24T03:25:43Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
