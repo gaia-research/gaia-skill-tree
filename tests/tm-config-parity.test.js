@@ -26,7 +26,10 @@ const typeIds = Object.keys(TM.TYPES);
 const PYTHON = `
 import datetime, json, sys
 from gaia_cli import trustMagnitude as tm
+from gaia_cli.benchmarkCatalog import loadBenchmarkCatalog
 job = json.load(sys.stdin)
+# validate=False: the CI job that runs this has no jsonschema package.
+catalog = loadBenchmarkCatalog(".", validate=False)
 now = datetime.datetime.fromisoformat(job["now"].replace("Z", "+00:00"))
 yearAgo = {"lastVerified": (now - datetime.timedelta(days=365.25)).isoformat()}
 types = {
@@ -48,7 +51,7 @@ print(json.dumps({
     "witnesses": sorted(tm.INDEPENDENT_S_WITNESS_TYPES),
     "suiteCap": tm.SUITE_COMPONENT_REPOSITORY_CAP,
     "grades": {"S": tm.GRADE_S_FLOOR, "A": tm.GRADE_A_FLOOR, "B": tm.GRADE_B_FLOOR, "C": tm.GRADE_C_FLOOR},
-    "scores": [tm._finalRowScore(row, skill, None, evaluationAtUTC=now) for row in job["rows"]],
+    "scores": [tm._finalRowScore(row, skill, None, evaluationAtUTC=now, benchmarkCatalog=catalog) for row in job["rows"]],
 }))
 `;
 
