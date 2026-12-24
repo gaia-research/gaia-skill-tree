@@ -1,0 +1,37 @@
+{
+  "bundleId": "cd8f05c283f5f88544d839285181c5c84ae2cb4c565e64683a27c200b612b382",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "933af1ee17a59ce62b823ddbd32cf82631bdba1d5af32e59f97b54cc269f5110",
+        "size": 4232
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "16e903ab7c56693c35ebc404ff46fd24c0d341b9016c68a9e43dffab83c116db",
+        "size": 6058
+      }
+    },
+    "debtId": "debt:credential_review:claude-skills-firecrawl-skill-md:c3360551214391e5",
+    "dispatchId": "dispatch-31279ab7e5a6c9a30f92",
+    "dispatchReceiptId": "steward-20261224T030500Z-f26bd98d561c6092",
+    "kind": "build",
+    "noChange": false,
+    "parent": "ddac53999e3968976f0ae9e8c5479e2ac8b57fce5f2e7eba4f6b508b767485da",
+    "scanReceiptId": "steward-20261224T030500Z-462c997baf85efae",
+    "sourceCommit": "9f220f57e0a3ec52bc06a4b62105dab012672b4e",
+    "summary": "Two D1 mirror records for .claude firecrawl SKILL.md (lines 256, 286); evidence already published by the builder.",
+    "writer": {
+      "agentId": "haiku-5-5-builder-2229a2bc3d30",
+      "effort": "high",
+      "model": "haiku",
+      "role": "builder",
+      "runId": "run-20261224T025228Z-a4c70db1"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-24T03:27:36Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
