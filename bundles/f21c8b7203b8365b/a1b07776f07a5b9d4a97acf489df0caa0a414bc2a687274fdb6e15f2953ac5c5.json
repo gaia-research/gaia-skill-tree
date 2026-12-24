@@ -1,0 +1,38 @@
+{
+  "bundleId": "a1b07776f07a5b9d4a97acf489df0caa0a414bc2a687274fdb6e15f2953ac5c5",
+  "identity": {
+    "artifacts": {
+      "builder-prompt": {
+        "name": "builder-prompt.md",
+        "sha256": "bc972e5172e7a0d21141299a87522a8bca0a77867ec459d47f00df23ea340c79",
+        "size": 6419
+      },
+      "dispatch-receipt": {
+        "name": "steward-20261224T030739Z-4d146636634735d7.json",
+        "sha256": "49ac98412fb41b45e9668975565a15649e46acfd983aaa8dbe3b934497a0d238",
+        "size": 5274
+      },
+      "scan-receipt": {
+        "name": "steward-20261224T030739Z-5e596732d9181059.json",
+        "sha256": "ae1e24b5d1764979cda42f54f1b201f93c4234e1b814a305eb4637a9a46389d8",
+        "size": 24822
+      }
+    },
+    "debtId": "debt:credential_review:claude-skills-gaia-steward-pr-maintenance-skill-:e81fcdc88ec5aa98",
+    "dispatchId": "dispatch-2be2dcf39ba660242963",
+    "dispatchReceiptId": "steward-20261224T030739Z-4d146636634735d7",
+    "kind": "dispatch",
+    "parent": null,
+    "scanReceiptId": "steward-20261224T030739Z-5e596732d9181059",
+    "sourceCommit": "9f220f57e0a3ec52bc06a4b62105dab012672b4e",
+    "writer": {
+      "agentId": "cli",
+      "role": "lead",
+      "runId": "run-20261224T025228Z-a4c70db1"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-24T03:10:08Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
