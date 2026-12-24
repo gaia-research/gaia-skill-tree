@@ -187,10 +187,12 @@ test('grouping uses the exact score shown, never a rounded one', async () => {
 
 // ── Founder pass 3 ──────────────────────────────────────────────────────────
 test('the Trust Methodology page reads its numbers from the live scoring configuration', async () => {
-  // The registry's published type list names one type the site configuration lacks.
+  // The published type list names one type that the site configuration is made to lack here.
   const published = { types: [{ id: 'arxiv', magnitude: 'ignored: the configuration has it', weight: 9 }, { id: 'engagement', magnitude: 'min(60.0, 15.0 * log10(likes))', weight: 0.7, cap: 60, gradeCeiling: 'B', freshness: 'declared decay', plateau: [1, 0.5, 0.25], maxEntriesPerSkill: 3 }] };
   const sandbox = fixture(['tm-config.js', 'evidence-provenance.js', 'atlas-core.js', 'atlas-evidence.js'], Object.assign({}, FILES, { 'api/v1/evidence-types.json': published }));
   const TM = sandbox.TM_CONFIG;
+  const engagement = TM.TYPES.engagement;
+  delete TM.TYPES.engagement;
   const page = await sandbox.GaiaAtlas.renderStatic('method', '');
   for (const key of Object.keys(TM.TYPES)) assert.ok(page.includes('>' + key + '<'), key + ' has a row');
   assert.ok(page.includes(TM.TYPES['github-stars-own'].formula.replace(/&/g, '&amp;')));
@@ -215,11 +217,12 @@ test('the Trust Methodology page reads its numbers from the live scoring configu
   assert.ok(page.includes('>engagement<') && page.includes('engine only') && page.includes('min(60.0, 15.0 * log10(likes))') && page.includes('none applied by the engine. The published contract declares: declared decay'));
   assert.ok(page.includes('Not yet in the site configuration') && page.includes('issues/2549'));
   assert.ok(!page.includes('ignored: the configuration has it') && !page.includes('×9'));
-  // Once the configuration carries the type, the note and the mark go away by themselves.
-  TM.TYPES.engagement = Object.assign({}, TM.TYPES['social-signal'], { formula: 'now in the configuration' });
+  // Once the configuration carries the type, the note and the mark go away by themselves. The
+  // decay that the engine and the published list disagree on is still stated.
+  TM.TYPES.engagement = Object.assign({}, engagement, { formula: 'now in the configuration' });
   const closed = await sandbox.GaiaAtlas.renderStatic('method', '');
   assert.ok(!closed.includes('engine only') && !closed.includes('Not yet in the site configuration') && closed.includes('now in the configuration'));
-  delete TM.TYPES.engagement;
+  assert.ok(closed.includes('none applied by the engine. The published contract declares: declared decay'));
   assert.ok(page.includes(TM.OVERALL_GRADES.filter((g) => g.grade === 'S')[0].note.replace(/&/g, '&amp;').replace(/≥/g, '≥')), 'the S gate is quoted from the configuration');
 });
 

@@ -257,53 +257,9 @@
     var TM = window.TM_CONFIG;
     if (!TM) return null;
 
-    var t = TM.canonicalType(ev.type || '');
-    var eligibility = TM.scoreEligibility ? TM.scoreEligibility(ev) : { eligible: true };
-    if (!eligibility.eligible) return eligibility.structuralOnly ? 0 : null;
-    var cfg = TM.TYPES[t];
-    if (!cfg) return null;
-
-    // Get base (capped) magnitude — prefer live formula over stored trustNumber
-    var d = cfg.describe(ev);
-    var base = null;
-    if (d != null && d.value != null) {
-      base = TM.applyCap(t, d.value);
-    } else {
-      // No metric drivers: don't fabricate a score. The row is honestly missing data.
-      return null;
-    }
-
-    // × weight
-    var score = base * cfg.weight;
-
-    // × freshness
-    if (cfg.freshness && cfg.freshness.decayPerYear) {
-      var lv = ev.lastVerified || ev.date || null;
-      if (lv) {
-        var ageYrs = (Date.now() - new Date(lv).getTime()) / (1000 * 365.25 * 24 * 3600);
-        var ff = Math.max(0, 1 - cfg.freshness.decayPerYear * ageYrs);
-        score *= ff;
-      }
-    }
-
-    // × creator + engagement (social-signal)
-    if (t === 'social-signal') {
-      var cm = ev.creatorMultiplier != null ? Number(ev.creatorMultiplier) : 1.0;
-      var er = ev.engagementRatio   != null ? Number(ev.engagementRatio)   : 1.0;
-      score *= cm * er;
-    }
-
-    // × inheritMultiplier (generic-layer rows)
-    if (ev._layer === 'generic') {
-      var iContracts = {
-        'arxiv': 0.70, 'peer-review': 0.30, 'social-signal': 0.35,
-        'proxy-containment': 0.25, 'benchmark-result': 0.15
-      };
-      var im = iContracts[t];
-      if (im != null) score *= im;
-    }
-
-    var finalScore = Math.round(TM.applyContributionCap(t, score) * 10) / 10;
+    var score = TM.rowScore(ev);
+    if (score == null) return null;
+    var finalScore = Math.round(score * 10) / 10;
     if (baselineContext && TM.applySuiteRepositoryBaseline) {
       return TM.applySuiteRepositoryBaseline(finalScore, ev, baselineContext);
     }
@@ -370,14 +326,9 @@
 
       // × freshness
       if (cfg.freshness && cfg.freshness.decayPerYear) {
-        var lv = ev.lastVerified || ev.date || null;
-        if (lv) {
-          var ageYrs2 = (Date.now() - new Date(lv).getTime()) / (1000 * 365.25 * 24 * 3600);
-          var ff = Math.max(0, 1 - cfg.freshness.decayPerYear * ageYrs2);
-          lines.push('× freshness:   ' + ff.toFixed(3) + '  (−' + Math.round(cfg.freshness.decayPerYear * 100) + '%/yr; age ' + ageYrs2.toFixed(1) + ' yrs)');
-        } else {
-          lines.push('× freshness:   1.00  (assumed — no lastVerified date)');
-        }
+        lines.push(ev.lastVerified
+          ? '× freshness:   ' + TM.freshnessFactor(ev).toFixed(3) + '  (−' + Math.round(cfg.freshness.decayPerYear * 100) + '%/yr since last verified)'
+          : '× freshness:   1.00  (no lastVerified date)');
       } else {
         lines.push('× freshness:   1.00  (no decay)');
       }
@@ -387,22 +338,14 @@
 
       // × creator + × engagement (social-signal only)
       if (t === 'social-signal') {
-        var cm = ev.creatorMultiplier != null ? Number(ev.creatorMultiplier) : 1.0;
-        var er = ev.engagementRatio   != null ? Number(ev.engagementRatio)   : 1.0;
-        lines.push('× creator:     ' + cm.toFixed(2));
-        lines.push('× engagement:  ' + er.toFixed(2));
+        var factors = TM.socialFactors(ev);
+        lines.push('× creator:     ' + factors.creator.toFixed(2));
+        lines.push('× engagement:  ' + factors.engagement.toFixed(2));
       }
 
       // × inheritMultiplier (generic-layer rows only)
-      if (ev._layer === 'generic') {
-        var iContracts = {
-          'arxiv': 0.70, 'peer-review': 0.30, 'social-signal': 0.35,
-          'proxy-containment': 0.25, 'benchmark-result': 0.15
-        };
-        var im = iContracts[t];
-        if (im != null) {
-          lines.push('× inheritMult: ' + im + '  (inherited from generic layer)');
-        }
+      if (TM.inheritFactor(ev) !== 1) {
+        lines.push('× inheritMult: ' + TM.inheritFactor(ev) + '  (inherited from generic layer)');
       }
 
       // × plateau
@@ -416,11 +359,8 @@
 
       // Final weighted score that the MAG bar displays
       lines.push('');
-      var weighted = Math.round(capped * cfg.weight * 10) / 10;
-      if (baselineContext && TM.applySuiteRepositoryBaseline) {
-        weighted = TM.applySuiteRepositoryBaseline(weighted, ev, baselineContext);
-      }
-      lines.push('= MAG ' + weighted.toFixed(1) + '  (displayed on card; pre-plateau approximation)');
+      var weighted = _deriveWeightedScore(ev, baselineContext);
+      lines.push('= MAG ' + (weighted != null ? weighted.toFixed(1) : '—') + '  (displayed on card; pre-plateau approximation)');
       if (TM.suiteRepositoryBaselineNote && TM.isSuiteRepositoryBaselineRow(ev, baselineContext)) {
         var baselineNote = TM.suiteRepositoryBaselineNote(baselineContext);
         if (baselineNote) lines.push(baselineNote);

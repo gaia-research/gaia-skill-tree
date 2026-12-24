@@ -63,7 +63,7 @@
           <div class="formula"><span class="ln">row_score = min(magnitude, cap) × weight × freshness</span><span class="ln">            × inherit × repeat</span><span class="ln c">magnitude: the type's formula in the table below</span><span class="ln c">freshness: 1 − decay × years since last verified, never below 0</span><span class="ln c">inherit:   1 for own rows, less for inherited rows</span><span class="ln c">repeat:    by rank among rows of one type, best first</span></div>
           <p class="body">A social signal is the one exception to that order, and its table formula already shows it: the cap applies to the view term alone, and the creator and engagement multipliers apply after the cap. They are not applied a second time. Its repeat factors are ranked per creator.</p>
           <h2 class="h2" id="types">Evidence types</h2>
-          <p class="body">The 10 evidence types in the site's scoring configuration, with each one's magnitude formula and parameters, followed by 2 more that only the registry engine scores today. A per-row grade is read from the row's own score against that type's floors, and never rises above the type's ceiling.</p>
+          <p class="body">The 12 evidence types in the site's scoring configuration, with each one's magnitude formula and parameters. A per-row grade is read from the row's own score against that type's floors, and never rises above the type's ceiling.</p>
           <div class="tm-scroll" tabindex="0" role="region" aria-label="Evidence type parameters">
             <table class="tm-types">
               <thead><tr><th scope="col">Type</th><th scope="col">Magnitude</th><th scope="col">Weight</th><th scope="col">Cap</th><th scope="col">Repeat rows</th><th scope="col">Freshness decay</th><th scope="col">Per-row grade floors</th><th scope="col">Ceiling</th></tr></thead>
@@ -74,7 +74,7 @@
         <td class="num">175</td>
         <td>best row only</td>
         <td>none</td>
-        <td class="num"><span class="tm-floor">A 100</span><span class="tm-floor">B 50</span><span class="tm-floor">C 20</span></td>
+        <td class="num"><span class="tm-floor">A 60</span><span class="tm-floor">B 35</span><span class="tm-floor">C 20</span></td>
         <td class="num">A</td>
       </tr><tr>
         <th scope="row"><span class="tm-type">Proxy containment</span><span class="hud">proxy-containment</span></th>
@@ -101,7 +101,7 @@
         <td class="num">100</td>
         <td>best row only</td>
         <td>−50% a year</td>
-        <td class="num"><span class="tm-floor">S 95</span><span class="tm-floor">A 70</span><span class="tm-floor">B 40</span><span class="tm-floor">C 20</span></td>
+        <td class="num"><span class="tm-floor">S 90</span><span class="tm-floor">A 70</span><span class="tm-floor">B 40</span><span class="tm-floor">C 20</span></td>
         <td class="num">S</td>
       </tr><tr>
         <th scope="row"><span class="tm-type">arXiv paper</span><span class="hud">arxiv</span></th>
@@ -141,7 +141,7 @@
         <td class="num">C</td>
       </tr><tr>
         <th scope="row"><span class="tm-type">Social signal</span><span class="hud">social-signal</span></th>
-        <td class="tm-formula">log₁₀(views) × 8 × creator_mult × engagement_ratio</td>
+        <td class="tm-formula">min(80, log₁₀(views) × 8) × creator_mult × engagement_ratio</td>
         <td class="num">×1</td>
         <td class="num">80</td>
         <td>up to 3 rows: ×1, ×0.5, ×0.25</td>
@@ -157,28 +157,28 @@
         <td>none</td>
         <td class="num">ungraded</td>
         <td class="num">n/a</td>
-      </tr><tr class="tm-published">
-        <th scope="row"><span class="tm-type">npm downloads</span><span class="hud">npm-downloads</span><span class="hud tm-flag">engine only</span></th>
-        <td class="tm-formula">min(150.0, 30.0 * log10(max(1.0, downloads / 100.0)))</td>
+      </tr><tr>
+        <th scope="row"><span class="tm-type">npm downloads</span><span class="hud">npm-downloads</span></th>
+        <td class="tm-formula">min(150, 30 × log₁₀(max(1, weekly downloads/100)))</td>
         <td class="num">×0.9</td>
         <td class="num">150</td>
         <td>best row only</td>
-        <td>re-fetch quarterly; no time decay</td>
-        <td>not in the site configuration</td>
+        <td>none</td>
+        <td class="num">ungraded</td>
         <td class="num">A</td>
-      </tr><tr class="tm-published">
-        <th scope="row"><span class="tm-type">Engagement, without views</span><span class="hud">engagement</span><span class="hud tm-flag">engine only</span></th>
-        <td class="tm-formula">min(60.0, 15.0 * log10(max(1.0, likes + comments * 3)))</td>
+      </tr><tr>
+        <th scope="row"><span class="tm-type">Engagement, without views</span><span class="hud">engagement</span></th>
+        <td class="tm-formula">min(60, 15 × log₁₀(max(1, likes + 3 × comments)))</td>
         <td class="num">×0.7</td>
         <td class="num">60</td>
         <td>up to 3 rows: ×1, ×0.5, ×0.25</td>
         <td>none applied by the engine. The published contract declares: 50%/year decay (half-life ≈ 1 year) (<a class="link" href="https://github.com/gaia-research/gaia-skill-tree/issues/2549">#2549</a>)</td>
-        <td>not in the site configuration</td>
+        <td class="num">ungraded</td>
         <td class="num">B</td>
       </tr></tbody>
             </table>
           </div>
-          <p class="body tm-gap"><b class="rule-mark">Not yet in the site configuration.</b> The registry engine also scores <span class="hud">npm-downloads</span> and <span class="hud">engagement</span>. A row of those types counts toward Trust Magnitude in the registry, but the site's scoring configuration does not describe them, so the site cannot show their per-row arithmetic or per-row grade. The rows marked engine only are read from the registry's published type list, as declared there, not from the configuration. Tracked as <a class="link" href="https://github.com/gaia-research/gaia-skill-tree/issues/2549">issue #2549</a>.</p>
+          
           <p class="fine">Benchmark lanes: verified, ci-reproduced, verifier-attested score as verified; reported, mirrored score as reported; rejected, pending, candidate, retired, unknown score nothing.</p>
           <h2 class="h2" id="m2">Trust Magnitude</h2>
           <p class="body">A skill's Trust Magnitude is the sum of its row scores over its own and inherited rows, deduplicated by source URL, with the social-signal rows capped as a group.</p>
