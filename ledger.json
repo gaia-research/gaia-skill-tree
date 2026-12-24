@@ -1,5 +1,5 @@
 {
- "generation": 2767,
+ "generation": 2768,
  "lane": {
   "entries": [
    {
@@ -350,7 +350,7 @@
     "state": "dispatched"
    },
    {
-    "attempts": 0,
+    "attempts": 1,
     "debtId": "debt:credential_review:claude-skills-impeccable-scripts-detector-engine:42e0ed4e91050f32",
     "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
     "history": [
@@ -359,14 +359,20 @@
       "from": "none",
       "reason": "observed by a sensor",
       "to": "queued"
+     },
+     {
+      "at": "2026-12-24T02:56:58.518472Z",
+      "from": "queued",
+      "reason": "handed out as dispatch-2eba8dfa41cedc1ba490",
+      "to": "dispatched"
      }
     ],
-    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastTransitionAt": "2026-12-24T02:56:58.518472Z",
     "lastVerdict": null,
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "queued"
+    "state": "dispatched"
    },
    {
     "attempts": 0,
@@ -8585,7 +8591,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-24T02:52:28.343376Z",
-   "expiresAt": "2026-12-24T03:40:14.035101Z",
+   "expiresAt": "2026-12-24T03:42:55.096485Z",
    "holder": "run-20261224T025228Z-a4c70db1"
   }
  },
@@ -216939,6 +216945,34 @@
      "status": "pending",
      "stepId": "build:f21c8b7203b8:1",
      "type": "agent.build"
+    },
+    {
+     "debtId": "debt:credential_review:claude-skills-impeccable-scripts-detector-engine:42e0ed4e91050f32",
+     "emittedAt": "2026-12-24T02:56:58.518472Z",
+     "idempotencyKey": "dispatch-2eba8dfa41cedc1ba490:1",
+     "params": {
+      "allowedModels": [
+       "haiku",
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "base": "dev/steward-integration",
+      "branch": "steward/b/credential-review-38208865ae71",
+      "debtId": "debt:credential_review:claude-skills-impeccable-scripts-detector-engine:42e0ed4e91050f32",
+      "dispatchId": "dispatch-2eba8dfa41cedc1ba490",
+      "effortRequired": true,
+      "outputs": {
+       "diffPath": ".gaia/steward/full/run-20261224T025228Z-a4c70db1/build-38208865ae71.diff",
+       "proofPath": ".gaia/steward/full/run-20261224T025228Z-a4c70db1/build-38208865ae71.proof.json"
+      },
+      "promptPath": ".gaia/steward/full/run-20261224T025228Z-a4c70db1/build-38208865ae71.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "build:38208865ae71:1",
+     "type": "agent.build"
     }
    ],
    "actor": "cli",
@@ -217687,6 +217721,14 @@
      "kind": "agent.build",
      "status": "awaiting",
      "stepId": "build:f21c8b7203b8:1"
+    },
+    {
+     "at": "2026-12-24T02:56:58.518472Z",
+     "debtId": "debt:credential_review:claude-skills-impeccable-scripts-detector-engine:42e0ed4e91050f32",
+     "idempotencyKey": "dispatch-2eba8dfa41cedc1ba490:1",
+     "kind": "agent.build",
+     "status": "awaiting",
+     "stepId": "build:38208865ae71:1"
     }
    ],
    "thinkingEfforts": [],
@@ -217708,7 +217750,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-24T03:10:14.087449Z",
+ "updatedAt": "2026-12-24T03:12:55.103818Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -218442,6 +218484,40 @@
    "kind": "credential_review",
    "notes": [],
    "promptPath": ".gaia/steward/full/run-20261224T025228Z-a4c70db1/build-f21c8b7203b8.prompt.md",
+   "pullRequest": null,
+   "routine": "credential-review",
+   "runId": "run-20261224T025228Z-a4c70db1",
+   "source": "secret-scan",
+   "state": "building",
+   "updatedAt": "2026-12-24T02:56:58.518472Z",
+   "verification": null
+  },
+  "debt:credential_review:claude-skills-impeccable-scripts-detector-engine:42e0ed4e91050f32": {
+   "assignments": [],
+   "attempt": 1,
+   "authority": "B",
+   "baseBranch": "dev/steward-integration",
+   "branch": "steward/b/credential-review-38208865ae71",
+   "build": null,
+   "createdAt": "2026-12-24T02:56:58.518472Z",
+   "debtId": "debt:credential_review:claude-skills-impeccable-scripts-detector-engine:42e0ed4e91050f32",
+   "dispatchId": "dispatch-2eba8dfa41cedc1ba490",
+   "dispatchedAt": "2026-12-24T02:56:58.518472Z",
+   "evidence": {
+    "dispatchBundle": "20b10063979a86c27ed9d728df9e54ea91eacc0ca71340d0e24a2fa25987685a",
+    "evidenceCommit": "f8388fbfe722c3ae21b3cc5bb9edc7d45fded76a"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T02:56:58.518472Z",
+     "from": "queued",
+     "reason": "dispatched as dispatch-2eba8dfa41cedc1ba490 (attempt 1)",
+     "to": "building"
+    }
+   ],
+   "kind": "credential_review",
+   "notes": [],
+   "promptPath": ".gaia/steward/full/run-20261224T025228Z-a4c70db1/build-38208865ae71.prompt.md",
    "pullRequest": null,
    "routine": "credential-review",
    "runId": "run-20261224T025228Z-a4c70db1",
