@@ -1,0 +1,48 @@
+diff --git a/founder/steward/security-dispositions/bd8dca1fcdf7945b-0fdcab4106d5-0.json b/founder/steward/security-dispositions/bd8dca1fcdf7945b-0fdcab4106d5-0.json
+new file mode 100644
+index 000000000..bc4c2776b
+--- /dev/null
++++ b/founder/steward/security-dispositions/bd8dca1fcdf7945b-0fdcab4106d5-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:agents-skills-impeccable-scripts-live-poll-mjs:bd8dca1fcdf7945b",
++  "path": ".agents/skills/impeccable/scripts/live-poll.mjs",
++  "line": 160,
++  "pattern": "credential-assignment",
++  "fingerprint": "0fdcab4106d5",
++  "occurrence": 0,
++  "contextSha256": "53491ed23029a7fde3f250c4767244ad7ab0e662f74d07818408974e7a02c9ae",
++  "policy": "D1",
++  "disposition": "mirror",
++  "evidence": "Line 160 is a template literal inside fetchNextEvent(base, token, options) that builds the long-poll URL by interpolating the same argument, together with the timeout and lease values. The matched text is only the interpolation placeholder, not a secret value. Mirror of reviewed Impeccable source under policy D1 (steward-security-mirrors-2283). .agents/skills/impeccable/scripts/live-poll.mjs is byte-identical (cmp) to .claude/skills/impeccable/scripts/live-poll.mjs. Both hash to d99745348b5aef842cbf0a5c46522b95df3635d0baa31f36246251808e5bc1af, which equals reviewedSourceSha256 for this path in docs/agents/security/2283-dispositions.json (D1 row bd8dca1fcdf7945b, status harmless). Callers: runPollOnce, runPollStream, waitForEventAck, augmentEventWithAcceptHandling and the main entry point pass info.token, which readLiveServerInfo (scripts/impeccable-paths.mjs, line 64) reads at runtime from the local live-server record. The live server creates that value with randomUUID at startup (live-server.mjs line 2290) and compares it on each request. No literal value is assigned anywhere in live-poll.mjs. Reproduce: sed -n '121p;160p' on the file, then cmp against the .claude copy and sha256sum against the hash above.",
++  "author": "haiku-5-5-builder",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/bd8dca1fcdf7945b-7b132df01592-0.json b/founder/steward/security-dispositions/bd8dca1fcdf7945b-7b132df01592-0.json
+new file mode 100644
+index 000000000..ca7a79f3b
+--- /dev/null
++++ b/founder/steward/security-dispositions/bd8dca1fcdf7945b-7b132df01592-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:agents-skills-impeccable-scripts-live-poll-mjs:bd8dca1fcdf7945b",
++  "path": ".agents/skills/impeccable/scripts/live-poll.mjs",
++  "line": 121,
++  "pattern": "credential-assignment",
++  "fingerprint": "7b132df01592",
++  "occurrence": 0,
++  "contextSha256": "70fe92ef22722c68aed8531904ed197244100ed4033428cfad479025603602f8",
++  "policy": "D1",
++  "disposition": "mirror",
++  "evidence": "Line 121 is a template literal inside fetchServerStatus(base, token) that builds the status URL by interpolating the function argument into the query path. The matched text is only the interpolation placeholder, not a secret value. Mirror of reviewed Impeccable source under policy D1 (steward-security-mirrors-2283). .agents/skills/impeccable/scripts/live-poll.mjs is byte-identical (cmp) to .claude/skills/impeccable/scripts/live-poll.mjs. Both hash to d99745348b5aef842cbf0a5c46522b95df3635d0baa31f36246251808e5bc1af, which equals reviewedSourceSha256 for this path in docs/agents/security/2283-dispositions.json (D1 row bd8dca1fcdf7945b, status harmless). Callers: runPollOnce, runPollStream, waitForEventAck, augmentEventWithAcceptHandling and the main entry point pass info.token, which readLiveServerInfo (scripts/impeccable-paths.mjs, line 64) reads at runtime from the local live-server record. The live server creates that value with randomUUID at startup (live-server.mjs line 2290) and compares it on each request. No literal value is assigned anywhere in live-poll.mjs. Reproduce: sed -n '121p;160p' on the file, then cmp against the .claude copy and sha256sum against the hash above.",
++  "author": "haiku-5-5-builder",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}

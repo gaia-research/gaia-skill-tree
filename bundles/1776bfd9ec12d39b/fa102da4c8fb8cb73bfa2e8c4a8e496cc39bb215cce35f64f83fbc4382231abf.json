@@ -1,0 +1,35 @@
+{
+  "bundleId": "fa102da4c8fb8cb73bfa2e8c4a8e496cc39bb215cce35f64f83fbc4382231abf",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "6dcf3e07b7a6aff358e510b82611502ff218da6f8f70afd1f3d4eda0a9144101",
+        "size": 4385
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "8abfd4da1b8b22731005d6415b2a7c32ab08a7f0cb6de29bdab9abeae3aaf6f6",
+        "size": 7211
+      }
+    },
+    "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-poll-mjs:afbe83b79ad337ce",
+    "dispatchId": "dispatch-8603468d52202d1bf309",
+    "dispatchReceiptId": "steward-20261224T025659Z-b358c42996a45d89",
+    "kind": "build",
+    "noChange": false,
+    "parent": "a7a9e482ce6549595d52ef2477de8467a49864092c741d64049d4a08fa175bf3",
+    "scanReceiptId": "steward-20261224T025659Z-57a65e9e35ae025a",
+    "sourceCommit": "9f220f57e0a3ec52bc06a4b62105dab012672b4e",
+    "summary": "Credential dispositions D1/mirror for live-poll.mjs lines 121 and 160 (runtime URL interpolation, mirror of reviewed source); verification fields empty",
+    "writer": {
+      "effort": "high",
+      "model": "claude-haiku-5-5",
+      "role": "builder"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-24T03:21:55Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}

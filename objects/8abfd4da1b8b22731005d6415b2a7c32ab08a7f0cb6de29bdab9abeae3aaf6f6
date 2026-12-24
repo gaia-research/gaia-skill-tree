@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:agents-skills-impeccable-scripts-live-poll-mjs:afbe83b79ad337ce",
+      "exitCode": 0,
+      "output": "[\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:agents-skills-impeccable-scripts-live-poll-mjs:bd8dca1fcdf7945b\",\n    \"path\": \".agents/skills/impeccable/scripts/live-poll.mjs\",\n    \"line\": 121,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"7b132df01592\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"70fe92ef22722c68aed8531904ed197244100ed4033428cfad479025603602f8\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  },\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:agents-skills-impeccable-scripts-live-poll-mjs:bd8dca1fcdf7945b\",\n    \"path\": \".agents/skills/impeccable/scripts/live-poll.mjs\",\n    \"line\": 160,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"0fdcab4106d5\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"53491ed23029a7fde3f250c4767244ad7ab0e662f74d07818408974e7a02c9ae\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  }\n]"
+    },
+    {
+      "contractIndex": 1,
+      "command": "awk 'NR==121 || NR==160 {print NR\": length \"length($0)\" starts \"substr($0,1,36)}' .agents/skills/impeccable/scripts/live-poll.mjs",
+      "exitCode": 0,
+      "output": "121: length 59 starts   const res = await fetch(`${base}/s\n160: length 110 starts     const res = await fetch(`${base}"
+    },
+    {
+      "contractIndex": 1,
+      "command": "grep -n -o 'base}/[a-z]*' .agents/skills/impeccable/scripts/live-poll.mjs",
+      "exitCode": 0,
+      "output": "108:base}/poll\n121:base}/status\n160:base}/poll"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --name-only origin/dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/bd8dca1fcdf7945b-0fdcab4106d5-0.json\nfounder/steward/security-dispositions/bd8dca1fcdf7945b-7b132df01592-0.json"
+    },
+    {
+      "contractIndex": 2,
+      "command": "! git diff --name-only origin/dev/steward-integration...HEAD | grep -v '^founder/steward/security-dispositions/'",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --stat origin/dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": ".../bd8dca1fcdf7945b-0fdcab4106d5-0.json               | 18 ++++++++++++++++++\n .../bd8dca1fcdf7945b-7b132df01592-0.json               | 18 ++++++++++++++++++\n 2 files changed, 36 insertions(+)"
+    },
+    {
+      "contractIndex": 3,
+      "command": "cmp .agents/skills/impeccable/scripts/live-poll.mjs .claude/skills/impeccable/scripts/live-poll.mjs && echo IDENTICAL",
+      "exitCode": 0,
+      "output": "IDENTICAL"
+    },
+    {
+      "contractIndex": 3,
+      "command": "sha256sum .agents/skills/impeccable/scripts/live-poll.mjs",
+      "exitCode": 0,
+      "output": "d99745348b5aef842cbf0a5c46522b95df3635d0baa31f36246251808e5bc1af  .agents/skills/impeccable/scripts/live-poll.mjs"
+    },
+    {
+      "contractIndex": 3,
+      "command": "awk 'NR==64 {print NR\": readLiveServerInfo defined here=\"(index($0,\"readLiveServerInfo\")>0)}' .agents/skills/impeccable/scripts/impeccable-paths.mjs",
+      "exitCode": 0,
+      "output": "64: readLiveServerInfo defined here=1"
+    },
+    {
+      "contractIndex": 3,
+      "command": "awk 'NR==2290 {print NR\": randomUUID call present=\"(index($0,\"randomUUID()\")>0)}' .agents/skills/impeccable/scripts/live-server.mjs",
+      "exitCode": 0,
+      "output": "2290: randomUUID call present=1"
+    },
+    {
+      "contractIndex": 3,
+      "command": "grep -n 'info.token' .agents/skills/impeccable/scripts/live-poll.mjs",
+      "exitCode": 0,
+      "output": "345:      await postReply(base, info.token, reply);\n363:      await runPollStream(base, info.token, { ackTimeoutMs });\n369:    await runPollOnce(base, info.token, { totalTimeout });"
+    },
+    {
+      "contractIndex": 3,
+      "command": "grep -n 'function fetchServerStatus\\|function fetchNextEvent' .agents/skills/impeccable/scripts/live-poll.mjs",
+      "exitCode": 0,
+      "output": "120:export async function fetchServerStatus(base, token) {\n150:export async function fetchNextEvent(base, token, { totalDeadline } = {}) {"
+    },
+    {
+      "contractIndex": 3,
+      "command": "grep -c 'D1' docs/agents/security/2283-dispositions.json >/dev/null && python3 -c \"import json; [print(r['debtId'], r['group'], r['status'], r['reviewedSourceSha256'][:16]) for r in json.load(open('docs/agents/security/2283-dispositions.json'))['rows'] if r['debtId'].endswith('bd8dca1fcdf7945b')]\"",
+      "exitCode": 0,
+      "output": "debt:credential_leak:agents-skills-impeccable-scripts-live-poll-mjs:bd8dca1fcdf7945b D1 harmless d99745348b5aef84"
+    },
+    {
+      "contractIndex": 4,
+      "command": "python3 -c \"import json,glob; fs=sorted(glob.glob('founder/steward/security-dispositions/bd8dca1fcdf7945b-*.json')); [print(f, json.load(open(f))['verifiedBy'], json.load(open(f))['verifiedAt'], json.load(open(f))['verificationReceipt'], json.load(open(f))['policy'], json.load(open(f))['disposition'], json.load(open(f))['author']) for f in fs]; assert all(json.load(open(f))[k]=='' for f in fs for k in ('verifiedBy','verifiedAt','verificationReceipt')) and len(fs)==2\"",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/bd8dca1fcdf7945b-0fdcab4106d5-0.json    D1 mirror haiku-5-5-builder\nfounder/steward/security-dispositions/bd8dca1fcdf7945b-7b132df01592-0.json    D1 mirror haiku-5-5-builder"
+    },
+    {
+      "contractIndex": 4,
+      "command": "git show HEAD --stat --format= | tail -1",
+      "exitCode": 0,
+      "output": "2 files changed, 36 insertions(+)"
+    },
+    {
+      "contractIndex": 2,
+      "command": "python scripts/check_security_dispositions.py",
+      "exitCode": 0,
+      "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here"
+    },
+    {
+      "contractIndex": 2,
+      "command": "python -m pytest tests/steward/test_credential_dispositions.py -q",
+      "exitCode": 0,
+      "output": "........................................................................ [ 28%]\n........................................................................ [ 56%]\n........................................................................ [ 85%]\n......................................                                   [100%]\n254 passed in 33.07s"
+    }
+  ]
+}
