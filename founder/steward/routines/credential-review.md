@@ -50,7 +50,9 @@ The `POLICY.yaml` rule is authoritative; this guide cannot widen it.
    Firecrawl/Impeccable source, D2 test/fixture value, D3 code/workflow/docs.
 3. Fill in `policy`, `disposition`, `evidence` (specific, reproducible) and
    `author` (your agent id). Leave `verifiedBy`, `verifiedAt` and
-   `verificationReceipt` empty.
+   `verificationReceipt` empty. Describe a flagged line, never quote it: evidence
+   that the secret scanner itself matches is refused by the draft helper and by
+   `check_security_dispositions.py`, because it would open a new finding.
 4. Stop and escalate rather than guess if the value could be live.
 
 ## Stop conditions
