@@ -1,5 +1,5 @@
 {
- "generation": 2780,
+ "generation": 2781,
  "lane": {
   "entries": [
    {
@@ -8591,7 +8591,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-24T02:52:28.343376Z",
-   "expiresAt": "2026-12-24T04:02:59.980888Z",
+   "expiresAt": "2026-12-24T04:03:04.810812Z",
    "holder": "run-20261224T025228Z-a4c70db1"
   }
  },
@@ -217323,7 +217323,7 @@
     "push": false,
     "routine": null
    },
-   "phase": "class_b",
+   "phase": "verify",
    "phases": {
     "class_a": {
      "issueClosures": {
@@ -217336,43 +217336,9 @@
      "status": "ok"
     },
     "class_b": {
-     "dispatchId": "dispatch-8603468d52202d1bf309",
-     "dispatched": "debt:credential_review:agents-skills-impeccable-scripts-live-poll-mjs:afbe83b79ad337ce",
-     "dispatchedAll": [
-      {
-       "dispatchId": "dispatch-8603468d52202d1bf309",
-       "dispatched": "debt:credential_review:agents-skills-impeccable-scripts-live-poll-mjs:afbe83b79ad337ce",
-       "stepId": "build:1776bfd9ec12:1"
-      },
-      {
-       "dispatchId": "dispatch-713a50f7e64381f58bfd",
-       "dispatched": "debt:credential_review:agents-skills-impeccable-scripts-live-server-mjs:ef84c5728de1dbc3",
-       "stepId": "build:cd4162703edc:1"
-      },
-      {
-       "dispatchId": "dispatch-c9f5dc9b0af5dc48fe89",
-       "dispatched": "debt:credential_review:agents-skills-impeccable-scripts-live-status-mjs:2fa80c326361feb5",
-       "stepId": "build:590cb0b29911:1"
-      },
-      {
-       "dispatchId": "dispatch-31279ab7e5a6c9a30f92",
-       "dispatched": "debt:credential_review:claude-skills-firecrawl-skill-md:c3360551214391e5",
-       "stepId": "build:2229a2bc3d30:1"
-      },
-      {
-       "dispatchId": "dispatch-2be2dcf39ba660242963",
-       "dispatched": "debt:credential_review:claude-skills-gaia-steward-pr-maintenance-skill-:e81fcdc88ec5aa98",
-       "stepId": "build:f21c8b7203b8:1"
-      },
-      {
-       "dispatchId": "dispatch-2eba8dfa41cedc1ba490",
-       "dispatched": "debt:credential_review:claude-skills-impeccable-scripts-detector-engine:42e0ed4e91050f32",
-       "stepId": "build:38208865ae71:1"
-      }
-     ],
-     "status": "awaiting-build",
-     "stepId": "build:1776bfd9ec12:1",
-     "stopReason": "8 dispatch(es) are building or verified but not integrated, at the maxInFlight ceiling of 8"
+     "dispatched": null,
+     "reason": "this run already dispatched 6 (maxDispatchesPerRun 8)",
+     "status": "ok"
     },
     "observe": {
      "authorityCounts": {
@@ -218117,6 +218083,12 @@
      "kind": "agent.build",
      "status": "done",
      "stepId": "build:38208865ae71:1"
+    },
+    {
+     "at": "2026-12-24T03:33:04.256429Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:class_b"
     }
    ],
    "thinkingEfforts": [
@@ -218141,7 +218113,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-24T03:32:59.982982Z",
+ "updatedAt": "2026-12-24T03:33:04.811254Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
