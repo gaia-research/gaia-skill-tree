@@ -1,0 +1,30 @@
+diff --git a/founder/steward/security-dispositions/1deecfb89c8de90c-799f18baed47-0.json b/founder/steward/security-dispositions/1deecfb89c8de90c-799f18baed47-0.json
+new file mode 100644
+index 000000000..db40d3b50
+--- /dev/null
++++ b/founder/steward/security-dispositions/1deecfb89c8de90c-799f18baed47-0.json
+@@ -0,0 +1,24 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:claude-skills-impeccable-scripts-detector-engine:1deecfb89c8de90c",
++  "path": ".claude/skills/impeccable/scripts/detector/engines/visual/screenshot-contrast.mjs",
++  "line": 117,
++  "pattern": "credential-assignment",
++  "fingerprint": "799f18baed47",
++  "occurrence": 0,
++  "contextSha256": "3bffac4e05516f8a7056cb7d77bd889336dfbf8904d3d5f718168ce111df86c6",
++  "policy": "D1",
++  "disposition": "mirror",
++  "evidence": [
++    "Line 117 (fingerprint 799f18baed47, pattern credential-assignment, occurrence 0) assigns a variable named token from a template literal: a 20-character static code prefix, then Date.now(), a dash, then Math.random().toString(36).slice(2). The file holds no secret literal; the value exists only at runtime and is generated fresh for each capture.",
++    "Mirror provenance: .claude/skills/impeccable/scripts/detector/engines/visual/screenshot-contrast.mjs and its canonical .agents/skills/impeccable/scripts/detector/engines/visual/screenshot-contrast.mjs are byte-identical (cmp), both sha256 b4520b3f001079bd175bf20d46c5197b1b8ec5fb98fdf72c50a24c0b6598ee99. That digest equals reviewedSourceSha256 for both paths in docs/agents/security/2283-dispositions.json (group D1, status harmless, fingerprint 799f18baed47, line 117, pattern credential-assignment; the .claude row is debt:credential_leak:claude-skills-impeccable-scripts-detector-engine:1deecfb89c8de90c). The file is unchanged since the debt was observed: the fingerprint and contextSha256 3bffac4e05516f8a7056cb7d77bd889336dfbf8904d3d5f718168ce111df86c6 reproduce from the current head.",
++    "Caller chain: captureVisualContrastCandidate (same file, lines 108-183) uses the token only as the value of the data attribute data-impeccable-visual-contrast-target, written with el.setAttribute in page.evaluate (line 142) and removed in the finally block (line 164). The token is not sent to any network endpoint, not compared with any authorization value, and not persisted. The only caller is .claude/skills/impeccable/scripts/detector/engines/browser/detect-url.mjs line 75, which is byte-identical to the .agents copy and supplies a Playwright page and a candidate selector.",
++    "Reproduction: python scripts/steward_credential_disposition.py draft debt:credential_review:claude-skills-impeccable-scripts-detector-engine:42e0ed4e91050f32 on the current head returns this single finding (fingerprint 799f18baed47, occurrence 0, contextSha256 3bffac4e05516f8a7056cb7d77bd889336dfbf8904d3d5f718168ce111df86c6), matching the FD-01 review-list entry for this path in founder/steward/decisions/steward-credential-review-list-fd-01.json.",
++    "Scope: this record decides only the exact original match (path, pattern, fingerprint, occurrence 0, context hash). It does not assert whole-file or runtime safety, and it does not rotate or revoke anything."
++  ],
++  "author": "haiku-5-5-builder",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}

@@ -1,0 +1,35 @@
+{
+  "bundleId": "6e856fee7714bdecfda6c0fd1892cc749476a52053f99d8ff9ed97186602195f",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "6fea3534ba66a90d51933ae144e6ca7cb741a279036bf4225aa0ca9e3d16fefe",
+        "size": 3439
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "a954a39fa68588498d1df8cac4c01db5f96e6f259ba0c0407c522701fdf02f7f",
+        "size": 5268
+      }
+    },
+    "debtId": "debt:credential_review:claude-skills-impeccable-scripts-detector-engine:42e0ed4e91050f32",
+    "dispatchId": "dispatch-2eba8dfa41cedc1ba490",
+    "dispatchReceiptId": "steward-20261224T031020Z-d7fe0e7d8a735235",
+    "kind": "build",
+    "noChange": false,
+    "parent": "20b10063979a86c27ed9d728df9e54ea91eacc0ca71340d0e24a2fa25987685a",
+    "scanReceiptId": "steward-20261224T031020Z-9db34c5b396b49b6",
+    "sourceCommit": "9f220f57e0a3ec52bc06a4b62105dab012672b4e",
+    "summary": "Credential disposition record (D1 mirror) for the .claude copy of the screenshot-contrast engine, finding 799f18baed47",
+    "writer": {
+      "effort": "high",
+      "model": "claude-haiku-5-5",
+      "role": "builder"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-24T03:22:45Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
