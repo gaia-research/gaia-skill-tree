@@ -1,5 +1,5 @@
 {
- "generation": 2749,
+ "generation": 2750,
  "lane": {
   "entries": [
    {
@@ -8518,9 +8518,9 @@
  },
  "leases": {
   "run": {
-   "acquiredAt": "2026-12-23T04:07:29.426265Z",
-   "expiresAt": "2026-12-23T05:31:41.128075Z",
-   "holder": "run-20261223T040729Z-a7b62601"
+   "acquiredAt": "2026-12-24T02:52:28.343376Z",
+   "expiresAt": "2026-12-24T03:22:28.343376Z",
+   "holder": "run-20261224T025228Z-a4c70db1"
   }
  },
  "runs": {
@@ -215332,6 +215332,8 @@
    "updatedAt": "2026-12-23T03:42:15.982046Z"
   },
   "run-20261223T040729Z-a7b62601": {
+   "abandonedAt": "2026-12-24T02:52:28.343376Z",
+   "abandonedBy": "run-20261224T025228Z-a4c70db1",
    "actions": [
     {
      "debtId": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f",
@@ -216030,7 +216032,7 @@
     "sonnet"
    ],
    "mutated": true,
-   "nextAction": "perform 8 pending action(s) (lead.integrate), record each with `gaia steward full record run-20261223T040729Z-a7b62601 <stepId> --input FILE`, then `gaia steward full run --resume run-20261223T040729Z-a7b62601`",
+   "nextAction": "abandoned: lease expired; its unfinished work was adopted",
    "options": {
     "afk": false,
     "agents": true,
@@ -216541,7 +216543,7 @@
    "sequence": 87,
    "sourceHead": null,
    "startedAt": "2026-12-23T04:07:29.426265Z",
-   "status": "awaiting-action",
+   "status": "abandoned",
    "steps": [
     {
      "at": "2026-12-23T04:07:29.426265Z",
@@ -216729,10 +216731,78 @@
     }
    ],
    "updatedAt": "2026-12-23T05:05:36.006905Z"
+  },
+  "run-20261224T025228Z-a4c70db1": {
+   "actions": [],
+   "actor": "cli",
+   "agentAssignments": [],
+   "branches": [],
+   "ciResults": [],
+   "costUsd": 0.0,
+   "decisions": [],
+   "finishedAt": null,
+   "integrationBranch": "dev/steward-integration",
+   "integrationHead": null,
+   "leases": [
+    {
+     "acquiredAt": "2026-12-24T02:52:28.343376Z",
+     "holder": "run-20261224T025228Z-a4c70db1",
+     "key": "run"
+    }
+   ],
+   "mode": "full",
+   "modelIds": [],
+   "mutated": false,
+   "nextAction": "",
+   "options": {
+    "afk": true,
+    "agents": true,
+    "browser": {
+     "headless": true,
+     "interactive": false
+    },
+    "debt": null,
+    "push": false,
+    "routine": null
+   },
+   "phase": "reconcile",
+   "phases": {},
+   "proofArtifacts": [],
+   "pullRequests": [],
+   "receipts": [],
+   "runId": "run-20261224T025228Z-a4c70db1",
+   "sequence": 88,
+   "sourceHead": null,
+   "startedAt": "2026-12-24T02:52:28.343376Z",
+   "status": "active",
+   "steps": [
+    {
+     "at": "2026-12-24T02:52:28.343376Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:recover"
+    }
+   ],
+   "thinkingEfforts": [],
+   "tokensIn": 0,
+   "tokensOut": 0,
+   "trigger": "scheduled",
+   "unresolvedWork": [
+    {
+     "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+     "previousRun": "run-20261222T140348Z-ff20a4a3",
+     "state": "verified"
+    },
+    {
+     "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
+     "previousRun": "run-20261222T140348Z-ff20a4a3",
+     "state": "verified"
+    }
+   ]
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-23T05:05:36.010573Z",
+ "updatedAt": "2026-12-24T02:52:29.110194Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -218465,7 +218535,7 @@
    }
   },
   "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1": {
-   "adoptedBy": "run-20261223T040729Z-a7b62601",
+   "adoptedBy": "run-20261224T025228Z-a4c70db1",
    "assignments": [
     {
      "agentId": "ad2520594697ac439",
@@ -218695,7 +218765,7 @@
    }
   },
   "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a": {
-   "adoptedBy": "run-20261223T040729Z-a7b62601",
+   "adoptedBy": "run-20261224T025228Z-a4c70db1",
    "assignments": [
     {
      "agentId": "a05d83f19745d71a5",
