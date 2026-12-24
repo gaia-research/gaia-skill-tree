@@ -1,0 +1,38 @@
+{
+  "bundleId": "a7a9e482ce6549595d52ef2477de8467a49864092c741d64049d4a08fa175bf3",
+  "identity": {
+    "artifacts": {
+      "builder-prompt": {
+        "name": "builder-prompt.md",
+        "sha256": "8b2c29536f70244307f1d4dd514d5a303100eb40e27b97bdbe06b1cda659c25f",
+        "size": 6546
+      },
+      "dispatch-receipt": {
+        "name": "steward-20261224T025659Z-b358c42996a45d89.json",
+        "sha256": "f5e5ef26ef87dd3a7d23e9385f08e618ff32dfced275d0cb828810a33a73a716",
+        "size": 5580
+      },
+      "scan-receipt": {
+        "name": "steward-20261224T025659Z-57a65e9e35ae025a.json",
+        "sha256": "230314f5fd5a61dce307761073d1f19165be13127d0703a51e619f4aefe8fcd7",
+        "size": 24822
+      }
+    },
+    "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-poll-mjs:afbe83b79ad337ce",
+    "dispatchId": "dispatch-8603468d52202d1bf309",
+    "dispatchReceiptId": "steward-20261224T025659Z-b358c42996a45d89",
+    "kind": "dispatch",
+    "parent": null,
+    "scanReceiptId": "steward-20261224T025659Z-57a65e9e35ae025a",
+    "sourceCommit": "9f220f57e0a3ec52bc06a4b62105dab012672b4e",
+    "writer": {
+      "agentId": "cli",
+      "role": "lead",
+      "runId": "run-20261224T025228Z-a4c70db1"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-24T02:59:26Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
