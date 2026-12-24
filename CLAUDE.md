@@ -419,10 +419,10 @@ Before #807 the version stamp on these files was the dominant source of cross-PR
 
 ### Bundled registry snapshot — refresh cadence
 
-`src/gaia_cli/data/registry/gaia.json`, `named-skills.json`, and `named/` are **gitignored**, injected into the PyPI wheel at build time by the "Bundle fresh registry snapshot" step in `.github/workflows/publish-pypi.yml`:
+`src/gaia_cli/data/registry/gaia.json`, `named-skills.json`, and `named/` are **gitignored**, injected into the PyPI wheel at build time by the "Bundle registry snapshot" step in `.github/workflows/publish-pypi.yml`:
 
-- **vX.Y.0 releases** (minor/major, patch = 0): CI downloads `gaia-artifacts.tar.gz` from the matching GitHub Release and copies the fresh snapshot into `src/gaia_cli/data/registry/` before `python -m build`.
-- **Patch releases** (vX.Y.Z, Z ≠ 0): snapshot NOT refreshed; wheel inherits from the most recent minor/major release.
+- **Every PyPI release** (major, minor or patch): CI downloads `gaia-artifacts.tar.gz` from the matching GitHub Release, takes `gaia.json` and `named-skills.json` from it, and copies `named/` from the checkout, before `python -m build`.
+- `scripts/check_wheel_snapshot.py` then refuses to publish a wheel whose snapshot is missing or empty, or whose index and records list different skills (#2710). Publish from the release tag, not from a later `main`.
 - `registry/schema/*.json` are **tracked** (hand-authored) and always present.
 
 Users needing the latest registry between wheels run `gaia pull` (downloads `gaia-artifacts.tar.gz` from the latest Release). On fallback the CLI prints a one-time stderr warning: `Warning: Using bundled registry snapshot from <DATE>. Run \`gaia pull\` for the latest.`
