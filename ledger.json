@@ -1,5 +1,5 @@
 {
- "generation": 2775,
+ "generation": 2776,
  "lane": {
   "entries": [
    {
@@ -216886,6 +216886,15 @@
      "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-status-mjs:2fa80c326361feb5",
      "emittedAt": "2026-12-24T02:56:58.518472Z",
      "idempotencyKey": "dispatch-c9f5dc9b0af5dc48fe89:1",
+     "outcome": {
+      "agentId": "haiku-5-5-builder-590cb0b29911",
+      "diffPath": "/home/user/steward-wt/590cb0b29911/.gaia/steward/full/run-20261224T025228Z-a4c70db1/build-590cb0b29911.diff",
+      "effort": "high",
+      "model": "haiku",
+      "noChange": false,
+      "proofPath": "/home/user/steward-wt/590cb0b29911/.gaia/steward/full/run-20261224T025228Z-a4c70db1/build-590cb0b29911.proof.json",
+      "summary": "One D1 harmless-pattern record for live-status.mjs line 17 URL template; evidence already published by the builder."
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -216906,7 +216915,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20261224T025228Z-a4c70db1/build-590cb0b29911.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-24T03:30:03.053543Z",
+     "status": "done",
      "stepId": "build:590cb0b29911:1",
      "type": "agent.build"
     },
@@ -217084,6 +217094,18 @@
      "model": "haiku",
      "role": "builder",
      "stepId": "build:38208865ae71:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "haiku-5-5-builder-590cb0b29911",
+     "at": "2026-12-24T03:30:03.053584Z",
+     "costUsd": null,
+     "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-status-mjs:2fa80c326361feb5",
+     "effort": "high",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:590cb0b29911:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -217997,6 +218019,12 @@
      "diffPath": "/home/user/steward-wt/38208865ae71/.gaia/steward/full/run-20261224T025228Z-a4c70db1/build-38208865ae71.diff",
      "proofPath": "/home/user/steward-wt/38208865ae71/.gaia/steward/full/run-20261224T025228Z-a4c70db1/build-38208865ae71.proof.json",
      "stepId": "build:38208865ae71:1"
+    },
+    {
+     "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-status-mjs:2fa80c326361feb5",
+     "diffPath": "/home/user/steward-wt/590cb0b29911/.gaia/steward/full/run-20261224T025228Z-a4c70db1/build-590cb0b29911.diff",
+     "proofPath": "/home/user/steward-wt/590cb0b29911/.gaia/steward/full/run-20261224T025228Z-a4c70db1/build-590cb0b29911.proof.json",
+     "stepId": "build:590cb0b29911:1"
     }
    ],
    "pullRequests": [],
@@ -218059,11 +218087,11 @@
      "stepId": "build:cd4162703edc:1"
     },
     {
-     "at": "2026-12-24T02:56:58.518472Z",
+     "at": "2026-12-24T03:30:03.053543Z",
      "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-status-mjs:2fa80c326361feb5",
      "idempotencyKey": "dispatch-c9f5dc9b0af5dc48fe89:1",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:590cb0b29911:1"
     },
     {
@@ -218109,11 +218137,11 @@
      "state": "verified"
     }
    ],
-   "updatedAt": "2026-12-24T03:28:07.228990Z"
+   "updatedAt": "2026-12-24T03:30:03.053543Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-24T03:28:07.231625Z",
+ "updatedAt": "2026-12-24T03:30:03.056133Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -218798,19 +218826,41 @@
    "verification": null
   },
   "debt:credential_review:agents-skills-impeccable-scripts-live-status-mjs:2fa80c326361feb5": {
-   "assignments": [],
+   "assignments": [
+    {
+     "agentId": "haiku-5-5-builder-590cb0b29911",
+     "at": "2026-12-24T03:30:03.053584Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:590cb0b29911:1",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "dev/steward-integration",
    "branch": "steward/b/credential-review-590cb0b29911",
-   "build": null,
+   "build": {
+    "agentId": "haiku-5-5-builder-590cb0b29911",
+    "attempt": 1,
+    "diffPath": "/home/user/steward-wt/590cb0b29911/.gaia/steward/full/run-20261224T025228Z-a4c70db1/build-590cb0b29911.diff",
+    "dispatchId": "dispatch-c9f5dc9b0af5dc48fe89",
+    "noChange": false,
+    "proofPath": "/home/user/steward-wt/590cb0b29911/.gaia/steward/full/run-20261224T025228Z-a4c70db1/build-590cb0b29911.proof.json",
+    "recordedAt": "2026-12-24T03:30:03.053584Z",
+    "summary": "One D1 harmless-pattern record for live-status.mjs line 17 URL template; evidence already published by the builder."
+   },
    "createdAt": "2026-12-24T02:56:58.518472Z",
    "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-status-mjs:2fa80c326361feb5",
    "dispatchId": "dispatch-c9f5dc9b0af5dc48fe89",
    "dispatchedAt": "2026-12-24T02:56:58.518472Z",
    "evidence": {
+    "buildBundle": "8b9464146099f9781b3f49238da7bddce56f864f72646d1501572871f8b2788a",
     "dispatchBundle": "a19813c845b686f886df02f7316e3630060b38c61bcbf02d33d768de6701e5ad",
-    "evidenceCommit": "c751efb61d7709e0a4c48a152511058924d7524b"
+    "evidenceCommit": "d6d6aab72d5d273df0e4f22f86aedf2c4ba6529d"
    },
    "history": [
     {
@@ -218828,7 +218878,7 @@
    "runId": "run-20261224T025228Z-a4c70db1",
    "source": "secret-scan",
    "state": "building",
-   "updatedAt": "2026-12-24T02:56:58.518472Z",
+   "updatedAt": "2026-12-24T03:30:03.053584Z",
    "verification": null
   },
   "debt:credential_review:claude-skills-firecrawl-skill-md:c3360551214391e5": {
