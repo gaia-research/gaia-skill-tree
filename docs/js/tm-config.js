@@ -6,6 +6,7 @@
  *   3. docs/codex/trust-methodology.html       ← canonical public RFC
  *   4. registry/schema/meta.json               ← perRowGradeThresholds fixture
  *   5. tests/test_row_grading.py               ← bump hardcoded expected values
+ *      (tests/tm-config-parity.test.js fails while 1, 2 and 4 disagree)
  *   6. Regenerate only docs/api/v1/evidence-types.json from the schema
  *
  * Everything else in docs/js/ reads from window.TM_CONFIG — no other
@@ -93,6 +94,8 @@
   //   freshness     { decayPerYear: 0…1 } | null  (half-life for benchmark: 0.5)
   //   gradeFloors   { S?, A?, B?, C? }  — per-row grade thresholds from meta.json
   //   gradeCeiling  'S'|'A'|'B'|'C' | null
+  //   inheritMultiplier  Factor for a row inherited from the generic skill;
+  //                 absent on types that only a named skill can hold
   //   anchor        Key of RFC.* for the "Full methodology" link in tooltips
   var TYPES = {
 
@@ -110,7 +113,7 @@
       cap: 175,
       plateau: { factors: [1.0], maxRows: 1 },
       freshness: null,
-      gradeFloors: { A: 100, B: 50, C: 20 },
+      gradeFloors: { A: 60, B: 35, C: 20 },
       gradeCeiling: 'A',
       anchor: 'types',
     },
@@ -130,6 +133,7 @@
       freshness: null,
       gradeFloors: { S: 112, A: 64, B: 32, C: 16 },
       gradeCeiling: null,
+      inheritMultiplier: 0.25,
       anchor: 'types',
     },
 
@@ -182,8 +186,9 @@
       cap: 100,
       plateau: { factors: [1.0], maxRows: 1 },
       freshness: { decayPerYear: 0.5 },
-      gradeFloors: { S: 95, A: 70, B: 40, C: 20 },
+      gradeFloors: { S: 90, A: 70, B: 40, C: 20 },
       gradeCeiling: null,
+      inheritMultiplier: 0.15,
       anchor: 'types',
     },
 
@@ -201,6 +206,7 @@
       freshness: null,
       gradeFloors: { S: 95, A: 70, B: 40, C: 15 },
       gradeCeiling: 'S',
+      inheritMultiplier: 0.70,
       anchor: 'types',
     },
 
@@ -223,6 +229,7 @@
       freshness: { decayPerYear: 0.125 },
       gradeFloors: { S: 88, A: 60, B: 35, C: 14 },
       gradeCeiling: 'S',
+      inheritMultiplier: 0.30,
       anchor: 'types',
     },
 
@@ -262,7 +269,9 @@
 
     'social-signal': {
       label: 'social',
-      formula: 'log₁₀(views) × 8 × creator_mult × engagement_ratio',
+      formula: 'min(80, log₁₀(views) × 8) × creator_mult × engagement_ratio',
+      // The view term only. The cap applies to it alone; socialMultiplier(row)
+      // applies after the cap, once, as in trustMagnitude.py.
       describe: function (row) {
         var v = row.views != null ? Number(row.views) : null;
         if (v == null || v < 1000) {
@@ -270,13 +279,7 @@
             ? { value: 0, expr: 'views ' + v + ' < 1000 → score 0' }
             : null;
         }
-        var cm = row.creatorMultiplier != null ? Number(row.creatorMultiplier) : 1.0;
-        var er = row.engagementRatio   != null ? Number(row.engagementRatio)   : 1.0;
-        var raw = Math.log10(v) * 8 * cm * er;
-        var expr = 'log₁₀(' + v + ') × 8';
-        if (cm !== 1.0) expr += ' × ' + cm + ' creator';
-        if (er !== 1.0) expr += ' × ' + er + ' eng';
-        return { value: raw, expr: expr };
+        return { value: Math.log10(v) * 8, expr: 'log₁₀(' + v + ') × 8' };
       },
       weight: 1.0,
       cap: 80,
@@ -284,6 +287,7 @@
       freshness: { decayPerYear: 0.5 },
       gradeFloors: { A: 60, B: 28, C: 12 },
       gradeCeiling: 'A',
+      inheritMultiplier: 0.35,
       anchor: 'types',
     },
 
@@ -301,6 +305,50 @@
       gradeFloors: {},
       gradeCeiling: null,
       anchor: 'suiteVsFusion',
+    },
+
+    'npm-downloads': {
+      label: 'npm',
+      formula: 'min(150, 30 × log₁₀(max(1, weekly downloads/100)))',
+      describe: function (row) {
+        var n = row.downloads != null ? Number(row.downloads) : null;
+        if (n == null) return null;
+        if (n <= 100) return { value: 0, expr: 'downloads ' + n + ' ≤ 100 → score 0' };
+        return { value: Math.min(150, 30 * Math.log10(n / 100)),
+                 expr:  'min(150, 30 × log₁₀(' + n + '/100))' };
+      },
+      weight: 0.9,
+      cap: 150,
+      plateau: { factors: [1.0], maxRows: 1 },
+      freshness: null,
+      // The registry sets no per-row floors for this type, so its rows are ungraded.
+      gradeFloors: {},
+      gradeCeiling: 'A',
+      anchor: 'types',
+    },
+
+    'engagement': {
+      label: 'engagement',
+      formula: 'min(60, 15 × log₁₀(max(1, likes + 3 × comments)))',
+      describe: function (row) {
+        if (row.likes == null && row.comments == null) return null;
+        var likes    = Math.max(0, Number(row.likes)    || 0);
+        var comments = Math.max(0, Number(row.comments) || 0);
+        var combined = likes + comments * 3;
+        if (combined <= 1) return { value: 0, expr: 'likes + 3 × comments = ' + combined + ' ≤ 1 → score 0' };
+        return { value: Math.min(60, 15 * Math.log10(combined)),
+                 expr:  'min(60, 15 × log₁₀(' + likes + ' + 3 × ' + comments + '))' };
+      },
+      weight: 0.7,
+      cap: 60,
+      plateau: { factors: [1.0, 0.5, 0.25], maxRows: 3 },
+      // The published contract declares 50% a year, but the engine applies none.
+      // The site follows the engine (#2549).
+      freshness: null,
+      gradeFloors: {},
+      gradeCeiling: 'B',
+      inheritMultiplier: 0.25,
+      anchor: 'types',
     },
 
   };
@@ -393,6 +441,56 @@
       '; component-specific evidence remains fully eligible.';
   }
 
+  // Creator and engagement factors of a social-signal row, applied after the cap.
+  // A stored engagementRatio wins; otherwise likes and comments give it.
+  function socialFactors(row) {
+    var creator = row.creatorMultiplier != null ? Number(row.creatorMultiplier) : 1;
+    var engagement = 1;
+    if (row.engagementRatio != null) {
+      engagement = Number(row.engagementRatio);
+    } else if (row.likes != null || row.comments != null) {
+      var views = Number(row.views) || 0;
+      if (views > 0) {
+        engagement = Math.min(1.5, ((Number(row.likes) || 0) + (Number(row.comments) || 0) * 5) / views * 50);
+      }
+    }
+    return { creator: creator, engagement: engagement };
+  }
+
+  // Age decay. Like the engine, it counts from lastVerified only: a row that was
+  // never re-verified does not decay from its evidence date.
+  function freshnessFactor(row, now) {
+    var cfg = TYPES[canonicalType(row && row.type || '')];
+    var rate = cfg && cfg.freshness && cfg.freshness.decayPerYear;
+    if (!rate || !row.lastVerified) return 1;
+    var then = new Date(row.lastVerified).getTime();
+    if (isNaN(then)) return 1;
+    var days = Math.floor(((now == null ? Date.now() : now) - then) / 86400000);
+    return Math.max(0, 1 - rate * days / 365.25);
+  }
+
+  function inheritFactor(row) {
+    var cfg = TYPES[canonicalType(row && row.type || '')];
+    var inherited = row && (row.layer === 'generic' || row._layer === 'generic');
+    return inherited && cfg && cfg.inheritMultiplier != null ? cfg.inheritMultiplier : 1;
+  }
+
+  // One row's score before repeat factors and the suite cap, unrounded. Mirrors
+  // trustMagnitude._finalRowScore. null means the row has no score to show.
+  function rowScore(row, now) {
+    var eligibility = scoreEligibility(row);
+    if (!eligibility.eligible) return eligibility.structuralOnly ? 0 : null;
+    var type = canonicalType(row.type || '');
+    var described = TYPES[type].describe(row);
+    if (!described || described.value == null) return null;
+    var score = applyCap(type, described.value) * TYPES[type].weight * freshnessFactor(row, now);
+    if (type === 'social-signal') {
+      var factors = socialFactors(row);
+      score *= factors.creator * factors.engagement;
+    }
+    return applyContributionCap(type, score * inheritFactor(row));
+  }
+
   function applyCap(typeKey, raw) {
     var cfg = TYPES[typeKey];
     if (!cfg || cfg.cap == null) return raw;
@@ -481,6 +579,10 @@
     createSuiteRepositoryBaselineContext: createSuiteRepositoryBaselineContext,
     applySuiteRepositoryBaseline: applySuiteRepositoryBaseline,
     suiteRepositoryBaselineNote: suiteRepositoryBaselineNote,
+    socialFactors: socialFactors,
+    freshnessFactor: freshnessFactor,
+    inheritFactor: inheritFactor,
+    rowScore: rowScore,
     applyCap: applyCap,
     applyContributionCap: applyContributionCap,
     gradeFloor: gradeFloor,
