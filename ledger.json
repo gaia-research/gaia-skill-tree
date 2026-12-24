@@ -1,5 +1,5 @@
 {
- "generation": 2773,
+ "generation": 2774,
  "lane": {
   "entries": [
    {
@@ -216952,6 +216952,15 @@
      "debtId": "debt:credential_review:claude-skills-gaia-steward-pr-maintenance-skill-:e81fcdc88ec5aa98",
      "emittedAt": "2026-12-24T02:56:58.518472Z",
      "idempotencyKey": "dispatch-2be2dcf39ba660242963:1",
+     "outcome": {
+      "agentId": "haiku-5-5-builder-f21c8b7203b8",
+      "diffPath": "/home/user/steward-wt/f21c8b7203b8/.gaia/steward/full/run-20261224T025228Z-a4c70db1/build-f21c8b7203b8.diff",
+      "effort": "high",
+      "model": "haiku",
+      "noChange": false,
+      "proofPath": "/home/user/steward-wt/f21c8b7203b8/.gaia/steward/full/run-20261224T025228Z-a4c70db1/build-f21c8b7203b8.proof.json",
+      "summary": "One D3 record for .claude pr-maintenance SKILL.md line 57; evidence already published by the builder."
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -216972,7 +216981,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20261224T025228Z-a4c70db1/build-f21c8b7203b8.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-24T03:27:53.785744Z",
+     "status": "done",
      "stepId": "build:f21c8b7203b8:1",
      "type": "agent.build"
     },
@@ -217040,6 +217050,18 @@
      "model": "haiku",
      "role": "builder",
      "stepId": "build:2229a2bc3d30:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "haiku-5-5-builder-f21c8b7203b8",
+     "at": "2026-12-24T03:27:53.785784Z",
+     "costUsd": null,
+     "debtId": "debt:credential_review:claude-skills-gaia-steward-pr-maintenance-skill-:e81fcdc88ec5aa98",
+     "effort": "high",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:f21c8b7203b8:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -217941,6 +217963,12 @@
      "diffPath": "/home/user/steward-wt/2229a2bc3d30/.gaia/steward/full/run-20261224T025228Z-a4c70db1/build-2229a2bc3d30.diff",
      "proofPath": "/home/user/steward-wt/2229a2bc3d30/.gaia/steward/full/run-20261224T025228Z-a4c70db1/build-2229a2bc3d30.proof.json",
      "stepId": "build:2229a2bc3d30:1"
+    },
+    {
+     "debtId": "debt:credential_review:claude-skills-gaia-steward-pr-maintenance-skill-:e81fcdc88ec5aa98",
+     "diffPath": "/home/user/steward-wt/f21c8b7203b8/.gaia/steward/full/run-20261224T025228Z-a4c70db1/build-f21c8b7203b8.diff",
+     "proofPath": "/home/user/steward-wt/f21c8b7203b8/.gaia/steward/full/run-20261224T025228Z-a4c70db1/build-f21c8b7203b8.proof.json",
+     "stepId": "build:f21c8b7203b8:1"
     }
    ],
    "pullRequests": [],
@@ -218019,11 +218047,11 @@
      "stepId": "build:2229a2bc3d30:1"
     },
     {
-     "at": "2026-12-24T02:56:58.518472Z",
+     "at": "2026-12-24T03:27:53.785744Z",
      "debtId": "debt:credential_review:claude-skills-gaia-steward-pr-maintenance-skill-:e81fcdc88ec5aa98",
      "idempotencyKey": "dispatch-2be2dcf39ba660242963:1",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:f21c8b7203b8:1"
     },
     {
@@ -218053,11 +218081,11 @@
      "state": "verified"
     }
    ],
-   "updatedAt": "2026-12-24T03:27:41.308461Z"
+   "updatedAt": "2026-12-24T03:27:53.785744Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-24T03:27:41.311167Z",
+ "updatedAt": "2026-12-24T03:27:53.788411Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -218832,19 +218860,41 @@
    "verification": null
   },
   "debt:credential_review:claude-skills-gaia-steward-pr-maintenance-skill-:e81fcdc88ec5aa98": {
-   "assignments": [],
+   "assignments": [
+    {
+     "agentId": "haiku-5-5-builder-f21c8b7203b8",
+     "at": "2026-12-24T03:27:53.785784Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:f21c8b7203b8:1",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "dev/steward-integration",
    "branch": "steward/b/credential-review-f21c8b7203b8",
-   "build": null,
+   "build": {
+    "agentId": "haiku-5-5-builder-f21c8b7203b8",
+    "attempt": 1,
+    "diffPath": "/home/user/steward-wt/f21c8b7203b8/.gaia/steward/full/run-20261224T025228Z-a4c70db1/build-f21c8b7203b8.diff",
+    "dispatchId": "dispatch-2be2dcf39ba660242963",
+    "noChange": false,
+    "proofPath": "/home/user/steward-wt/f21c8b7203b8/.gaia/steward/full/run-20261224T025228Z-a4c70db1/build-f21c8b7203b8.proof.json",
+    "recordedAt": "2026-12-24T03:27:53.785784Z",
+    "summary": "One D3 record for .claude pr-maintenance SKILL.md line 57; evidence already published by the builder."
+   },
    "createdAt": "2026-12-24T02:56:58.518472Z",
    "debtId": "debt:credential_review:claude-skills-gaia-steward-pr-maintenance-skill-:e81fcdc88ec5aa98",
    "dispatchId": "dispatch-2be2dcf39ba660242963",
    "dispatchedAt": "2026-12-24T02:56:58.518472Z",
    "evidence": {
+    "buildBundle": "24df1883625c5f23148ec112e2a2e06fd994ac9fbaa6391d1d1567f9d40d6846",
     "dispatchBundle": "a1b07776f07a5b9d4a97acf489df0caa0a414bc2a687274fdb6e15f2953ac5c5",
-    "evidenceCommit": "bb109aa3e10f11ad90532dff02d3b0d0d21f8f2c"
+    "evidenceCommit": "7b712eb53a139f0c624a95dd618ad4e0327797a8"
    },
    "history": [
     {
@@ -218862,7 +218912,7 @@
    "runId": "run-20261224T025228Z-a4c70db1",
    "source": "secret-scan",
    "state": "building",
-   "updatedAt": "2026-12-24T02:56:58.518472Z",
+   "updatedAt": "2026-12-24T03:27:53.785784Z",
    "verification": null
   },
   "debt:credential_review:claude-skills-impeccable-scripts-detector-engine:42e0ed4e91050f32": {
