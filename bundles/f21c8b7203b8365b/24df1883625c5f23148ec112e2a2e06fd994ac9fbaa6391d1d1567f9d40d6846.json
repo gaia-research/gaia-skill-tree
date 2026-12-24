@@ -1,0 +1,37 @@
+{
+  "bundleId": "24df1883625c5f23148ec112e2a2e06fd994ac9fbaa6391d1d1567f9d40d6846",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "f61465e6d1b35da3b8e649c87442d48ef52bcbdea42e6a4f1a0099dd130bae6e",
+        "size": 2707
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "00fef44ddfc6d98878207884d9d3f2efaab19e620cc96301e23635b0ced24d4b",
+        "size": 4298
+      }
+    },
+    "debtId": "debt:credential_review:claude-skills-gaia-steward-pr-maintenance-skill-:e81fcdc88ec5aa98",
+    "dispatchId": "dispatch-2be2dcf39ba660242963",
+    "dispatchReceiptId": "steward-20261224T030739Z-4d146636634735d7",
+    "kind": "build",
+    "noChange": false,
+    "parent": "a1b07776f07a5b9d4a97acf489df0caa0a414bc2a687274fdb6e15f2953ac5c5",
+    "scanReceiptId": "steward-20261224T030739Z-5e596732d9181059",
+    "sourceCommit": "9f220f57e0a3ec52bc06a4b62105dab012672b4e",
+    "summary": "One D3 record for .claude pr-maintenance SKILL.md line 57; evidence already published by the builder.",
+    "writer": {
+      "agentId": "haiku-5-5-builder-f21c8b7203b8",
+      "effort": "high",
+      "model": "haiku",
+      "role": "builder",
+      "runId": "run-20261224T025228Z-a4c70db1"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-24T03:27:49Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
