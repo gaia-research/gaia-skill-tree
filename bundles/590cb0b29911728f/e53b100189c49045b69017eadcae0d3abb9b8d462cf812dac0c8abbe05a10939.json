@@ -1,0 +1,35 @@
+{
+  "bundleId": "e53b100189c49045b69017eadcae0d3abb9b8d462cf812dac0c8abbe05a10939",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "6e7a86cc091274fdb6eff5993df41ea8b7dead064053debe2bf37834d2dcd262",
+        "size": 3248
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "796a390ce0a76b39215786dc46e3b2537cd7ca9fe7f676182dc080b2c4c57219",
+        "size": 6556
+      }
+    },
+    "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-status-mjs:2fa80c326361feb5",
+    "dispatchId": "dispatch-c9f5dc9b0af5dc48fe89",
+    "dispatchReceiptId": "steward-20261224T030218Z-d99e0de3ee2b39de",
+    "kind": "build",
+    "noChange": false,
+    "parent": "a19813c845b686f886df02f7316e3630060b38c61bcbf02d33d768de6701e5ad",
+    "scanReceiptId": "steward-20261224T030218Z-20ce5a6e1c90d462",
+    "sourceCommit": "9f220f57e0a3ec52bc06a4b62105dab012672b4e",
+    "summary": "Credential disposition record for live-status.mjs line 17 (D1 harmless-pattern, evidence cited, verifier fields empty)",
+    "writer": {
+      "effort": "high",
+      "model": "claude-haiku-5-5",
+      "role": "builder"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-24T03:29:26Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}

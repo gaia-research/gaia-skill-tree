@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "gaia steward scan",
+      "exitCode": 0,
+      "output": "Gaia Steward scan\nObservations       255\nOpen debt          102\nCreated            0\nUpdated            102\nResolved           0\nCoverage unknown   0\nAuthority          A 0  B 102  C 0\nModel dispatches   0\nRepairs            0\nBlocked            0\nResult             debt_reported\nReceipt            .gaia/steward/receipts/steward-20261224T032643Z-154d888f0f2cdaa0.json"
+    },
+    {
+      "contractIndex": 1,
+      "command": "grep -c 'agents-skills-impeccable-scripts-live-status-mjs:2fa80c326361feb5' .gaia/steward/receipts/steward-20261224T032643Z-154d888f0f2cdaa0.json",
+      "exitCode": 0,
+      "output": "2"
+    },
+    {
+      "contractIndex": 1,
+      "command": "sed -n 17p .agents/skills/impeccable/scripts/live-status.mjs",
+      "exitCode": 0,
+      "output": "    const res = await fetch(`http://localhost:${info.port}/status?token=${info.token}`);"
+    },
+    {
+      "contractIndex": 1,
+      "command": "python3 -c \"import json; r=json.load(open('founder/steward/security-dispositions/f32377b5380cfa3e-e24e481c36cb-0.json')); print(r['path'], 'line', r['line'], r['fingerprint'], 'occurrence', r['occurrence'], r['contextSha256'])\"",
+      "exitCode": 0,
+      "output": ".agents/skills/impeccable/scripts/live-status.mjs line 17 e24e481c36cb occurrence 0 22ea02a5ba1ff1f147fc77f36a7d1c3a88078274db2b4acbcfdcb4bb8bac9724"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --stat origin/dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": " .../f32377b5380cfa3e-e24e481c36cb-0.json           | 25 ++++++++++++++++++++++\n 1 file changed, 25 insertions(+)"
+    },
+    {
+      "contractIndex": 2,
+      "command": "! git diff --name-only origin/dev/steward-integration...HEAD | grep -v -q '^founder/steward/security-dispositions/'",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "contractIndex": 3,
+      "command": "python3 -c \"import json; r=json.load(open('founder/steward/security-dispositions/f32377b5380cfa3e-e24e481c36cb-0.json')); print('policy', r['policy'], 'disposition', r['disposition'], 'author', r['author']); [print('EVIDENCE', i, '::', e) for i, e in enumerate(r['evidence'])]\"",
+      "exitCode": 0,
+      "output": "policy D1 disposition harmless-pattern author haiku-5-5-builder\nEVIDENCE 0 :: Line 17 (fingerprint e24e481c36cb, pattern credential-assignment) is a fetch call whose URL is a template literal. The template interpolates two runtime properties of the info object, the port property and the token property. The matched text is a template expression, not a string literal, so no credential value is written in the line.\nEVIDENCE 1 :: Source of info: readServerInfo() at lines 10-12 returns readLiveServerInfo(process.cwd()).info. readLiveServerInfo is at impeccable-paths.mjs lines 64-78 and parses the local live server state file that getLiveServerPath (impeccable-paths.mjs lines 56-58) points to. live-server.mjs line 2312 writes that file at runtime with the process id, the port and state.token.\nEVIDENCE 2 :: state.token is assigned randomUUID() at live-server.mjs line 2290, at process start. The value is generated per run and is not stored in repository bytes. git ls-files lists only .impeccable/live/config.json under .impeccable/live, and that file contains no token-named key.\nEVIDENCE 3 :: Callers and consumers: the only entry point in live-status.mjs is statusCli() (lines 25-47), run when the file is executed directly (lines 58-61). The documented operator invocation is node .agents/skills/impeccable/scripts/live-status.mjs, in reference/live.md line 80. The server side is the /status handler at live-server.mjs lines 1370-1372, which answers 401 unless the query value equals state.token.\nEVIDENCE 4 :: Provenance: docs/agents/security/2283-dispositions.json has a row for this finding (group D1, status harmless) with reviewedSourceSha256 e873af24df51f32885d32df260a9a58bbc30f41e30891a26883e846371d8b7d0. sha256sum of the current file gives that same value, and cmp shows the .claude/skills mirror is byte-identical. The FD-01 review list entry matches path, pattern, fingerprint, occurrence 0 and contextSha256.\nEVIDENCE 5 :: Reproduction on current head: python scripts/steward_credential_disposition.py draft <debt id> returns this finding with fingerprint e24e481c36cb, occurrence 0 and contextSha256 22ea02a5ba1ff1f147fc77f36a7d1c3a88078274db2b4acbcfdcb4bb8bac9724. Scope limit: this covers only this exact original match. It does not assert runtime safety of the per-run value outside this line, and no rotation is asserted."
+    },
+    {
+      "contractIndex": 3,
+      "command": "sha256sum .agents/skills/impeccable/scripts/live-status.mjs .claude/skills/impeccable/scripts/live-status.mjs && cmp .agents/skills/impeccable/scripts/live-status.mjs .claude/skills/impeccable/scripts/live-status.mjs && echo MIRROR_IDENTICAL",
+      "exitCode": 0,
+      "output": "e873af24df51f32885d32df260a9a58bbc30f41e30891a26883e846371d8b7d0  .agents/skills/impeccable/scripts/live-status.mjs\ne873af24df51f32885d32df260a9a58bbc30f41e30891a26883e846371d8b7d0  .claude/skills/impeccable/scripts/live-status.mjs\nMIRROR_IDENTICAL"
+    },
+    {
+      "contractIndex": 3,
+      "command": "python scripts/check_security_dispositions.py",
+      "exitCode": 0,
+      "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here"
+    },
+    {
+      "contractIndex": 3,
+      "command": "python -m pytest tests/steward/test_credential_dispositions.py -q",
+      "exitCode": 0,
+      "output": "........................................................................ [ 28%]\n........................................................................ [ 56%]\n........................................................................ [ 85%]\n......................................                                   [100%]\n254 passed in 13.31s"
+    },
+    {
+      "contractIndex": 4,
+      "command": "python3 -c \"import json; r=json.load(open('founder/steward/security-dispositions/f32377b5380cfa3e-e24e481c36cb-0.json')); f=('verifiedBy','verifiedAt','verificationReceipt'); print({k: r[k] for k in f}); assert all(r[k]=='' for k in f); print('EMPTY_OK')\"",
+      "exitCode": 0,
+      "output": "{'verifiedBy': '', 'verifiedAt': '', 'verificationReceipt': ''}\nEMPTY_OK"
+    }
+  ]
+}
