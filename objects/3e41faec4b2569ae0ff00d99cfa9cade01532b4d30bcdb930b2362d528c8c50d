@@ -1,0 +1,95 @@
+{
+ "schemaVersion": "steward-proof-transcript-v1",
+ "entries": [
+  {
+   "contractIndex": 1,
+   "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:agents-skills-impeccable-scripts-live-server-mjs:ef84c5728de1dbc3",
+   "exitCode": 0,
+   "output": "[\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:agents-skills-impeccable-scripts-live-server-mjs:a671be5f79c2a3ff\",\n    \"path\": \".agents/skills/impeccable/scripts/live-server.mjs\",\n    \"line\": 1758,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"ef9ae85da1c4\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"0367b7e8d2a1fef79bfbc06c204cc87f1432902cb8b50db71e0d49e4a94c9de8\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  },\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:agents-skills-impeccable-scripts-live-server-mjs:a671be5f79c2a3ff\",\n    \"path\": \".agents/skills/impeccable/scripts/live-server.mjs\",\n    \"line\": 2213,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"e24e481c36cb\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"95ded5d44bd98533e6aa42546613e51cd13091734b1d99a66610876d9d767e42\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  },\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:agents-skills-impeccable-scripts-live-server-mjs:a671be5f79c2a3ff\",\n    \"path\": \".agents/skills/impeccable/scripts/live-server.mjs\",\n    \"line\": 2312,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"e91023eb493e\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"67aba0c3a81b5a8d42c8b3ca576cbf1759e02e53ae46d6fb5fbff3978ce461c6\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  },\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:agents-skills-impeccable-scripts-live-server-mjs:a671be5f79c2a3ff\",\n    \"path\": \".agents/skills/impeccable/scripts/live-server.mjs\",\n    \"line\": 2315,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"d82b1fd22cbe\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"f70d6dec9a93c2734b1f8404f636643249a235fd5044b13b549a2ca5eb8039d0\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  }\n]"
+  },
+  {
+   "contractIndex": 1,
+   "command": "sha256sum .agents/skills/impeccable/scripts/live-server.mjs",
+   "exitCode": 0,
+   "output": "2acf0fa98523c51cd81934f79d8536e5daccb2aaa415e45581832280e41e1e5f  .agents/skills/impeccable/scripts/live-server.mjs"
+  },
+  {
+   "contractIndex": 1,
+   "command": "grep -n randomUUID .agents/skills/impeccable/scripts/live-server.mjs",
+   "exitCode": 0,
+   "output": "17:import { randomUUID } from 'node:crypto';\n144:  const eventId = randomUUID().replace(/-/g, '').slice(0, 8);\n734:    id: randomUUID().replace(/-/g, '').slice(0, 8),\n2290:state.token = randomUUID();"
+  },
+  {
+   "contractIndex": 2,
+   "command": "git diff --name-only origin/dev/steward-integration...HEAD",
+   "exitCode": 0,
+   "output": "founder/steward/security-dispositions/a671be5f79c2a3ff-d82b1fd22cbe-0.json\nfounder/steward/security-dispositions/a671be5f79c2a3ff-e24e481c36cb-0.json\nfounder/steward/security-dispositions/a671be5f79c2a3ff-e91023eb493e-0.json\nfounder/steward/security-dispositions/a671be5f79c2a3ff-ef9ae85da1c4-0.json"
+  },
+  {
+   "contractIndex": 2,
+   "command": "git diff --stat origin/dev/steward-integration...HEAD",
+   "exitCode": 0,
+   "output": " .../a671be5f79c2a3ff-d82b1fd22cbe-0.json           | 24 ++++++++++++++++++++++\n .../a671be5f79c2a3ff-e24e481c36cb-0.json           | 24 ++++++++++++++++++++++\n .../a671be5f79c2a3ff-e91023eb493e-0.json           | 24 ++++++++++++++++++++++\n .../a671be5f79c2a3ff-ef9ae85da1c4-0.json           | 24 ++++++++++++++++++++++\n 4 files changed, 96 insertions(+)"
+  },
+  {
+   "contractIndex": 2,
+   "command": "! git diff --name-only origin/dev/steward-integration...HEAD | grep -v '^founder/steward/security-dispositions/'",
+   "exitCode": 0,
+   "output": ""
+  },
+  {
+   "contractIndex": 3,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "Record ef9ae85da1c4 (line 1758, contextSha256 0367b7e8...): line sits in the POST /manual-edit-repair-decision branch, route check at line 1748. It takes the value from the parsed request body with fallback to the same-named URL query parameter; no string literal is assigned. Line 1759 compares it with runtime state.token and returns 401 before any decision is applied. Disposition harmless-pattern."
+  },
+  {
+   "contractIndex": 3,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "Record e24e481c36cb (line 2213, contextSha256 95ded5d4...): inside the try block of the /stop request (lines 2211-2215). Builds a localhost URL from port and token fields of the info record from readLiveServerInfo (impeccable-paths.mjs line 64). That record is written at line 2312 by writeLiveServerInfo (impeccable-paths.mjs line 91) from state.token, assigned at line 2290 with randomUUID. Same construction as live-browser.js line 9584 (record 5f45d00d7f30b9c6). Disposition runtime-header-construction."
+  },
+  {
+   "contractIndex": 3,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "Record e91023eb493e (line 2312, contextSha256 67aba0c3...): inside the httpServer.listen callback after bind to 127.0.0.1 (line 2311). Passes pid, port and the runtime token field to writeLiveServerInfo. Scope limit recorded: runtime exposure of the state file under .impeccable/live is not certified and is noted as new debt. Disposition harmless-pattern."
+  },
+  {
+   "contractIndex": 3,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "Record d82b1fd22cbe (line 2315, contextSha256 f70d6dec...): console.log template printing the runtime token field after the running-on line (2314). state.token is null at line 78 and set only at line 2290. Scope limit recorded: printing a per-process runtime value is not certified safe by this record. Disposition harmless-pattern."
+  },
+  {
+   "contractIndex": 3,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "All four records: reviewedSourceSha256 of the file in docs/agents/security/2283-dispositions.json row a671be5f79c2a3ff equals the sha256sum output above, and all four contextSha256 values equal the FD-01 review list entries for this path and fingerprint (founder/steward/decisions/steward-credential-review-list-fd-01.json)."
+  },
+  {
+   "contractIndex": 3,
+   "command": "python scripts/check_security_dispositions.py",
+   "exitCode": 0,
+   "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here"
+  },
+  {
+   "contractIndex": 3,
+   "command": "python -m pytest tests/steward/test_credential_dispositions.py -q",
+   "exitCode": 0,
+   "output": "........................................................................ [ 28%]\n........................................................................ [ 56%]\n........................................................................ [ 85%]\n......................................                                   [100%]\n=============================== warnings summary ===============================\n../../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1464\n  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1464: PytestConfigWarning: Unknown config option: timeout\n  \n    self._warn_or_fail_if_strict(f\"Unknown config option: {key}\\n\")\n\n../../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1464\n  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1464: PytestConfigWarning: Unknown config option: timeout_method\n  \n    self._warn_or_fail_if_strict(f\"Unknown config option: {key}\\n\")\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n254 passed, 2 warnings in 13.45s"
+  },
+  {
+   "contractIndex": 4,
+   "command": "python -c import glob,json,sys\nfiles=sorted(glob.glob('founder/steward/security-dispositions/a671be5f79c2a3ff-*.json'))\nassert len(files)==4, files\nfor f in files:\n    d=json.load(open(f))\n    for k in ('verifiedBy','verifiedAt','verificationReceipt'):\n        assert d[k]=='', (f,k)\nprint('4 records: verifiedBy, verifiedAt, verificationReceipt all empty')\n",
+   "exitCode": 0,
+   "output": "4 records: verifiedBy, verifiedAt, verificationReceipt all empty"
+  },
+  {
+   "contractIndex": 4,
+   "command": "git show --name-only --format= HEAD -- founder/steward/security-dispositions/ | wc -l && git status --short | wc -l",
+   "exitCode": 0,
+   "output": "4\n0"
+  }
+ ]
+}

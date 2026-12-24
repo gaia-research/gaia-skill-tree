@@ -1,0 +1,37 @@
+{
+  "bundleId": "dbeb97be24a53fdfd9f6811a3ecef0f6d13e071e7a2bba936dc6e3cef151b1b2",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "72845cfd972b4dbefec41bb5e00edfba2bafb85bc7a0ad78f6fd8289894f8849",
+        "size": 9863
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "3e41faec4b2569ae0ff00d99cfa9cade01532b4d30bcdb930b2362d528c8c50d",
+        "size": 9579
+      }
+    },
+    "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-server-mjs:ef84c5728de1dbc3",
+    "dispatchId": "dispatch-713a50f7e64381f58bfd",
+    "dispatchReceiptId": "steward-20261224T025939Z-230a058f367c92f9",
+    "kind": "build",
+    "noChange": false,
+    "parent": "0764bc19fcdd006c142d41c40ae4308dcc601dd3f6e82490fe4457bc3bb732f7",
+    "scanReceiptId": "steward-20261224T025939Z-a1664e970ffbcef7",
+    "sourceCommit": "9f220f57e0a3ec52bc06a4b62105dab012672b4e",
+    "summary": "Four D1 disposition records for live-server.mjs findings (lines 1758, 2213, 2312, 2315); evidence already published by the builder.",
+    "writer": {
+      "agentId": "haiku-5-5-builder-cd4162703edc",
+      "effort": "high",
+      "model": "haiku",
+      "role": "builder",
+      "runId": "run-20261224T025228Z-a4c70db1"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-24T03:27:23Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
