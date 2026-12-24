@@ -1,0 +1,48 @@
+diff --git a/founder/steward/security-dispositions/54ae5604e12e2a9b-764a6efd41a6-0.json b/founder/steward/security-dispositions/54ae5604e12e2a9b-764a6efd41a6-0.json
+new file mode 100644
+index 000000000..82d636e4f
+--- /dev/null
++++ b/founder/steward/security-dispositions/54ae5604e12e2a9b-764a6efd41a6-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:claude-skills-firecrawl-skill-md:54ae5604e12e2a9b",
++  "path": ".claude/skills/firecrawl/SKILL.md",
++  "line": 256,
++  "pattern": "credential-assignment",
++  "fingerprint": "764a6efd41a6",
++  "occurrence": 0,
++  "contextSha256": "d274c141278a9496dbf72e677f1dc5719bc14c805e6e8a2059c171d81c8f61c9",
++  "policy": "D1",
++  "disposition": "mirror",
++  "evidence": "Mirror of a reviewed Firecrawl source. The .claude/skills/firecrawl/SKILL.md file is byte-identical (cmp) to .agents/skills/firecrawl/SKILL.md. The .agents copy carries the same two findings, which were independently verified under receipt cred-verify-ef8d85d7d595-20261223 (review debt for agents-skills-firecrawl-skill-md) and recorded in dispositions dd0fc386f410185b-764a6efd41a6-0 and dd0fc386f410185b-7786f66c14fb-0. The same fingerprints and contextSha256 values appear on the FD-01 review list (entries for .agents at lines 26 and 25, and for .claude at lines 42 and 41). Line 256 is one bullet in the documented polling-response example of the Firecrawl key flow. It is a JSON object literal with status complete, a key-name member whose value is the three-character prefix fc followed by a literal three-dot ellipsis, and a team-name member whose value is an ellipsis. The value is a documentation placeholder, not a credential. The file has no callers: no source, script or test reads it, and agents consume it as an instruction document. Reproduce: cmp the two SKILL.md copies, run sed -n 256p on the .claude copy, and run python scripts/steward_credential_disposition.py draft on the debt id, which reproduces line 256, fingerprint 764a6efd41a6 and the contextSha256 recorded here.",
++  "author": "haiku-5-5-builder",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/54ae5604e12e2a9b-7786f66c14fb-0.json b/founder/steward/security-dispositions/54ae5604e12e2a9b-7786f66c14fb-0.json
+new file mode 100644
+index 000000000..fa7ed50d3
+--- /dev/null
++++ b/founder/steward/security-dispositions/54ae5604e12e2a9b-7786f66c14fb-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:claude-skills-firecrawl-skill-md:54ae5604e12e2a9b",
++  "path": ".claude/skills/firecrawl/SKILL.md",
++  "line": 286,
++  "pattern": "bearer-token",
++  "fingerprint": "7786f66c14fb",
++  "occurrence": 0,
++  "contextSha256": "9fadcdc7b3b26620e6e025f633f103ced6cdcf5ce255ac0f37d17b4edadf23ac",
++  "policy": "D1",
++  "disposition": "mirror",
++  "evidence": "Mirror of a reviewed Firecrawl source, with the same provenance as the line 256 record. The .claude copy is byte-identical (cmp) to the .agents copy, whose findings were independently verified under receipt cred-verify-ef8d85d7d595-20261223. The fingerprint and contextSha256 are on the FD-01 review list (.agents entry at line 25, .claude entry at line 41). Line 286 is the authorization header template in the documentation. It names the header as Authorization and says requests use the bearer scheme, and the credential slot is filled with the literal placeholder text fc-YOUR_API_KEY, an explicit placeholder marker, not a key. Lines 275 to 284 are prose on how a person obtains a key, plus the base URL line. The file has no callers: no source, script or test reads it, and agents consume it as an instruction document. Reproduce: run sed -n 286p on the .claude copy, and run python scripts/steward_credential_disposition.py draft on the debt id, which reproduces line 286, fingerprint 7786f66c14fb and the contextSha256 recorded here.",
++  "author": "haiku-5-5-builder",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:claude-skills-firecrawl-skill-md:c3360551214391e5",
+      "exitCode": 0,
+      "output": "[\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:claude-skills-firecrawl-skill-md:54ae5604e12e2a9b\",\n    \"path\": \".claude/skills/firecrawl/SKILL.md\",\n    \"line\": 256,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"764a6efd41a6\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"d274c141278a9496dbf72e677f1dc5719bc14c805e6e8a2059c171d81c8f61c9\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  },\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:claude-skills-firecrawl-skill-md:54ae5604e12e2a9b\",\n    \"path\": \".claude/skills/firecrawl/SKILL.md\",\n    \"line\": 286,\n    \"pattern\": \"bearer-token\",\n    \"fingerprint\": \"7786f66c14fb\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"9fadcdc7b3b26620e6e025f633f103ced6cdcf5ce255ac0f37d17b4edadf23ac\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  }\n]"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --name-only origin/dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/54ae5604e12e2a9b-764a6efd41a6-0.json\nfounder/steward/security-dispositions/54ae5604e12e2a9b-7786f66c14fb-0.json"
+    },
+    {
+      "contractIndex": 2,
+      "command": "! git diff --name-only origin/dev/steward-integration...HEAD | grep -v '^founder/steward/security-dispositions/'",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "contractIndex": 3,
+      "command": "cmp .claude/skills/firecrawl/SKILL.md .agents/skills/firecrawl/SKILL.md",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "contractIndex": 3,
+      "command": "sed -n 256p .claude/skills/firecrawl/SKILL.md",
+      "exitCode": 0,
+      "output": "- `{\"status\": \"complete\", \"apiKey\": \"fc-...\", \"teamName\": \"...\"}` — done"
+    },
+    {
+      "contractIndex": 3,
+      "command": "sed -n 286p .claude/skills/firecrawl/SKILL.md",
+      "exitCode": 0,
+      "output": "**Auth header:** `Authorization: Bearer fc-YOUR_API_KEY`"
+    },
+    {
+      "contractIndex": 3,
+      "command": "git grep -n firecrawl/SKILL.md -- src scripts tests",
+      "exitCode": 0,
+      "output": "tests/steward/test_credential_dispositions.py:1196:            \".agents/skills/firecrawl/SKILL.md\","
+    },
+    {
+      "contractIndex": 3,
+      "command": "statement",
+      "exitCode": 0,
+      "output": "Callers and source of the flagged values: .claude/skills/firecrawl/SKILL.md is a SKILL.md instruction document, not code. Line 256 is a documentation polling-response example whose key member holds the prefix fc followed by a literal three-dot ellipsis (a placeholder). Line 286 is the authorization header template whose credential slot holds the literal placeholder fc-YOUR_API_KEY. Neither value is assigned, read or sent by any code path. The git grep entry above shows the only references to the path in src, scripts and tests (a fixture string in tests/steward/test_credential_dispositions.py for the .agents copy). The file is byte-identical to the .agents copy whose findings were verified under receipt cred-verify-ef8d85d7d595-20261223."
+    },
+    {
+      "contractIndex": 4,
+      "command": "/root/gaia-venv/bin/python /tmp/claude-0/-home-user-gaia-skill-tree/e2797751-f97f-51d4-91b5-b763bef3f8b9/scratchpad/check_empty.py",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/54ae5604e12e2a9b-764a6efd41a6-0.json verifiedBy/verifiedAt/verificationReceipt are empty; policy D1 disposition mirror author haiku-5-5-builder\nfounder/steward/security-dispositions/54ae5604e12e2a9b-7786f66c14fb-0.json verifiedBy/verifiedAt/verificationReceipt are empty; policy D1 disposition mirror author haiku-5-5-builder\nALL EMPTY"
+    },
+    {
+      "contractIndex": 4,
+      "command": "python scripts/check_security_dispositions.py",
+      "exitCode": 0,
+      "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here"
+    },
+    {
+      "contractIndex": 4,
+      "command": "python -m pytest tests/steward/test_credential_dispositions.py -q",
+      "exitCode": 0,
+      "output": "........................................................................ [ 28%]\n........................................................................ [ 56%]\n........................................................................ [ 85%]\n......................................                                   [100%]\n=============================== warnings summary ===============================\n../../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1464\n  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1464: PytestConfigWarning: Unknown config option: timeout\n  \n    self._warn_or_fail_if_strict(f\"Unknown config option: {key}\\n\")\n\n../../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1464\n  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1464: PytestConfigWarning: Unknown config option: timeout_method\n  \n    self._warn_or_fail_if_strict(f\"Unknown config option: {key}\\n\")\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n254 passed, 2 warnings in 12.25s"
+    }
+  ]
+}

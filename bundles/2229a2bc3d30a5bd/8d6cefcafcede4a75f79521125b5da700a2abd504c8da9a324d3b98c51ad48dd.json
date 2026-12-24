@@ -1,0 +1,35 @@
+{
+  "bundleId": "8d6cefcafcede4a75f79521125b5da700a2abd504c8da9a324d3b98c51ad48dd",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "933af1ee17a59ce62b823ddbd32cf82631bdba1d5af32e59f97b54cc269f5110",
+        "size": 4232
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "16e903ab7c56693c35ebc404ff46fd24c0d341b9016c68a9e43dffab83c116db",
+        "size": 6058
+      }
+    },
+    "debtId": "debt:credential_review:claude-skills-firecrawl-skill-md:c3360551214391e5",
+    "dispatchId": "dispatch-31279ab7e5a6c9a30f92",
+    "dispatchReceiptId": "steward-20261224T030500Z-f26bd98d561c6092",
+    "kind": "build",
+    "noChange": false,
+    "parent": "ddac53999e3968976f0ae9e8c5479e2ac8b57fce5f2e7eba4f6b508b767485da",
+    "scanReceiptId": "steward-20261224T030500Z-462c997baf85efae",
+    "sourceCommit": "9f220f57e0a3ec52bc06a4b62105dab012672b4e",
+    "summary": "Two D1 mirror dispositions for .claude firecrawl SKILL.md flagged lines 256 and 286; verification fields left empty",
+    "writer": {
+      "effort": "high",
+      "model": "claude-haiku-5-5",
+      "role": "builder"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-24T03:22:59Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
