@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "/root/gaia-venv/bin/python scripts/steward_credential_disposition.py draft debt:credential_review:claude-skills-gaia-steward-pr-maintenance-skill-:e81fcdc88ec5aa98",
+      "exitCode": 0,
+      "output": "[\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:claude-skills-gaia-steward-pr-maintenance-skill-:471044354a9a98fd\",\n    \"path\": \".claude/skills/gaia-steward-pr-maintenance/SKILL.md\",\n    \"line\": 57,\n    \"pattern\": \"bearer-token\",\n    \"fingerprint\": \"17595318d7c7\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"f2a7a73ccb167354490fe5d23a6669bdb11e4b6d87cb2ac369cd70813f6f1e92\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  }\n]"
+    },
+    {
+      "contractIndex": 1,
+      "command": "/root/gaia-venv/bin/python scripts/check_security_dispositions.py",
+      "exitCode": 0,
+      "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here"
+    },
+    {
+      "contractIndex": 1,
+      "command": "/root/gaia-venv/bin/python -m pytest tests/steward/test_credential_dispositions.py -q",
+      "exitCode": 0,
+      "output": "........................................................................ [ 28%]\n........................................................................ [ 56%]\n........................................................................ [ 85%]\n......................................                                   [100%]\n254 passed in 12.49s"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --name-only origin/dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/471044354a9a98fd-17595318d7c7-0.json"
+    },
+    {
+      "contractIndex": 2,
+      "command": "! git diff --name-only origin/dev/steward-integration...HEAD | grep -v -q '^founder/steward/security-dispositions/'",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "contractIndex": 3,
+      "command": "cmp .claude/skills/gaia-steward-pr-maintenance/SKILL.md .agents/skills/gaia-steward-pr-maintenance/SKILL.md",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "contractIndex": 3,
+      "command": "sha256sum .claude/skills/gaia-steward-pr-maintenance/SKILL.md .agents/skills/gaia-steward-pr-maintenance/SKILL.md",
+      "exitCode": 0,
+      "output": "ab3732606a4952eb43924d986df0bda63a9aa23dc0b625911767b18ace672f94  .claude/skills/gaia-steward-pr-maintenance/SKILL.md\nab3732606a4952eb43924d986df0bda63a9aa23dc0b625911767b18ace672f94  .agents/skills/gaia-steward-pr-maintenance/SKILL.md"
+    },
+    {
+      "contractIndex": 3,
+      "command": "grep -c -i -E 'bearer[[:space:]]+[A-Za-z0-9._~+/=-]{8,}' .claude/skills/gaia-steward-pr-maintenance/SKILL.md",
+      "exitCode": 0,
+      "output": "1"
+    },
+    {
+      "contractIndex": 3,
+      "command": "grep -rl 'gaia-steward-pr-maintenance' scripts src tests | sort",
+      "exitCode": 0,
+      "output": "scripts/check_steward_coverage.py\nscripts/steward_drive.py\ntests/steward/test_steward_drive.py"
+    },
+    {
+      "contractIndex": 3,
+      "command": "python3 -c \"import json;r=json.load(open('founder/steward/security-dispositions/471044354a9a98fd-17595318d7c7-0.json'));print(r['policy'],r['disposition'],r['author'],r['line'],r['fingerprint'],r['occurrence'],r['contextSha256'])\"",
+      "exitCode": 0,
+      "output": "D3 harmless-pattern haiku-5-5-builder 57 17595318d7c7 0 f2a7a73ccb167354490fe5d23a6669bdb11e4b6d87cb2ac369cd70813f6f1e92"
+    },
+    {
+      "contractIndex": 4,
+      "command": "python3 -c \"import json;r=json.load(open('founder/steward/security-dispositions/471044354a9a98fd-17595318d7c7-0.json'));print(repr(r['verifiedBy']),repr(r['verifiedAt']),repr(r['verificationReceipt']));assert r['verifiedBy']=='' and r['verifiedAt']=='' and r['verificationReceipt']==''\"",
+      "exitCode": 0,
+      "output": "'' '' ''"
+    }
+  ]
+}

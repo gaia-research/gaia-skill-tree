@@ -1,0 +1,24 @@
+diff --git a/founder/steward/security-dispositions/471044354a9a98fd-17595318d7c7-0.json b/founder/steward/security-dispositions/471044354a9a98fd-17595318d7c7-0.json
+new file mode 100644
+index 000000000..6c9aa94f5
+--- /dev/null
++++ b/founder/steward/security-dispositions/471044354a9a98fd-17595318d7c7-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:claude-skills-gaia-steward-pr-maintenance-skill-:471044354a9a98fd",
++  "path": ".claude/skills/gaia-steward-pr-maintenance/SKILL.md",
++  "line": 57,
++  "pattern": "bearer-token",
++  "fingerprint": "17595318d7c7",
++  "occurrence": 0,
++  "contextSha256": "f2a7a73ccb167354490fe5d23a6669bdb11e4b6d87cb2ac369cd70813f6f1e92",
++  "policy": "D3",
++  "disposition": "harmless-pattern",
++  "evidence": "Line 57 of .claude/skills/gaia-steward-pr-maintenance/SKILL.md is a markdown list item (step 1) under the heading 'Prepare, execute, reconcile' at line 54. It is agent-readable skill prose: it states that the returned operationId is not a credential of the bearer style, by a negated phrase. The matched text is an ordinary English word, not a credential value. The bearer-token rule (src/gaia_cli/steward/primitives/redact.py line 39, case-insensitive, keyword then whitespace then at least eight characters from the token class) fires only because the keyword is followed by whitespace and a 13-letter English word. Reproduced from the current head: draft --write reports one finding (fingerprint 17595318d7c7, line 57, occurrence 0, contextSha256 f2a7a73ccb167354490fe5d23a6669bdb11e4b6d87cb2ac369cd70813f6f1e92); a case-insensitive count of the rule over this file returns exactly one matching line, line 57. No code reads this line: the only code references to this skill are routing maps and tests that name the skill, none parses its prose. The .claude/skills copy is byte-identical to the reviewed .agents/skills copy (cmp; both sha256 ab3732606a4952eb43924d986df0bda63a9aa23dc0b625911767b18ace672f94). That .agents copy has its own disposition record 754ea49b1c498e02-17595318d7c7-0.json with the same fingerprint and context hash, independently verified under receipt cred-verify-13b473c90b63-20261223. This subject is the review-list entry at line 43 of founder/steward/decisions/steward-credential-review-list-fd-01.json. Policy D3 (steward-security-source-triage-2283, decided) covers documentation findings. The record decides only this exact match and does not assert whole-file safety or rotate anything.",
++  "author": "haiku-5-5-builder",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
