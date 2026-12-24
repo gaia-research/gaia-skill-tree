@@ -36,6 +36,11 @@ from gaia_cli.steward.verification import (
     parse_proof_transcript,
     parse_unified_diff,
 )
+from gaia_cli.trustMagnitude import (
+    computeOverallTrustGradeFromSkill,
+    computeTrustMagnitude,
+    computeTrustMagnitudeInputHash,
+)
 from tests.steward.sensor_fixtures import make_repo
 from tests.steward.test_trust_calibration_regression import PARENT
 
@@ -55,6 +60,14 @@ def _record(skill_id: str = "owner/child", **fields: object) -> str:
         "evidence": [{"type": "github-stars-own", "source": f"https://github.com/{skill_id}", "stars": 100}],
         **fields,
     }
+    # Every published Named record carries a stamp (`gaia dev validate` requires it). Without
+    # one the verb would also write the first stamp (#2744), which this route does not accept.
+    stamp = {
+        "trustMagnitude": round(computeTrustMagnitude(skill, {}), 2),
+        "overallTrustGrade": computeOverallTrustGradeFromSkill(skill, {}),
+        "trustMagnitudeInputHash": computeTrustMagnitudeInputHash(skill),
+    }
+    skill = {**stamp, **skill}
     return "---\n" + yaml.safe_dump(skill, sort_keys=False, allow_unicode=True) + "---\n\nBody text.\n"
 
 
@@ -371,3 +384,19 @@ def test_the_structural_proof_rejects_a_second_event_and_a_demote(tmp_path: Path
     demote = "---\n" + yaml.safe_dump(meta, sort_keys=False, allow_unicode=True) + "---\n\nBody text.\n"
     assert any("not 'rank_up'" in item for item in proveCalibrationEdit(
         skill_id="owner/child", current_level="2★", target_level="3★", base_text=base, post_text=demote))
+
+
+def test_a_first_stamp_write_is_not_accepted_by_the_route(tmp_path: Path, monkeypatch) -> None:
+    """An unstamped record also gets its first stamp (#2744): outside this route's envelope."""
+    monkeypatch.setenv("GAIA_OPERATOR_OVERRIDE", "1")
+    unstamped = {"trustMagnitude": None, "overallTrustGrade": None, "trustMagnitudeInputHash": None}
+    root = _repo(tmp_path, **{"owner/child": {"level": "2★", **unstamped}})
+    before = (root / SUBJECT).read_text(encoding="utf-8")
+    from gaia_cli.commands.dev.calibrate import meta_calibrate_command
+
+    meta_calibrate_command(SimpleNamespace(registry=str(root), skill_id="owner/child", level="3★", no_build=True))
+    problems = proveCalibrationEdit(
+        skill_id="owner/child", current_level="2★", target_level="3★",
+        base_text=before, post_text=(root / SUBJECT).read_text(encoding="utf-8"),
+    )
+    assert any("trustMagnitude" in problem for problem in problems)

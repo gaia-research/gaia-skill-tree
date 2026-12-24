@@ -50,7 +50,7 @@ steps:
       grade is not a real signal to act on until evidence is sourced.
   - id: calibrate
     run: gaia dev calibrate {skill_id} {target_level} --no-build
-    proves: level frontmatter updated and a rank_up or demote timeline event appended automatically by the CLI — never hand-write this event
+    proves: level frontmatter updated and a rank_up or demote timeline event (a note when a never-published record first goes below its placeholder level) appended automatically by the CLI — never hand-write this event
   - id: verify-landed
     run: python3 scripts/inspectTrustMagnitude.py --skill {skill_id}
     proves: re-inspected stored level equals decide's target_level — confirmed against live state, not trusted from calibrate's own stdout
@@ -74,7 +74,7 @@ stopConditions:
   - verify-landed shows the stored level still does not equal target_level after calibrate ran clean — escalate to the founder queue, do not re-run blindly
 proof:
   - snapshot-target and verify-landed both ran, and verify-landed's stored level equals decide's target_level
-  - the skill's frontmatter timeline carries a rank_up or demote event for this change, logged by the CLI, never hand-written
+  - the skill's frontmatter timeline carries a rank_up or demote event for this change (a note for a never-published record set below its placeholder level), logged by the CLI, never hand-written
   - build_docs.py --check exits 0 after rebuild-docs
 done: >-
   skill_id's stored level matches its computed Trust Magnitude grade under the

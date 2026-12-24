@@ -8,7 +8,7 @@ Welcome to the agent-readable Open Knowledge Format (OKF) bundle of the Gaia Ski
 
 ## Registry Index
 
-### Basic Skills (157)
+### Basic Skills (159)
 
 * [API Call](/skills/basic/api-call.md) - A fundamental skill that enables agents to interact with external services via HTTP API calls.
 * [Adaptive Pattern Learning](/skills/basic/adaptive-pattern-learning.md) - Implements adaptive learning through pattern recognition and strategy optimization.
@@ -37,6 +37,7 @@ Welcome to the agent-readable Open Knowledge Format (OKF) bundle of the Gaia Ski
 * [Context Safe Execution](/skills/basic/context-safe-execution.md) - Routes agent data processing and retrieval through context-safe tools to avoid loading large raw outputs into the active context.
 * [Core Platform Implementation](/skills/basic/core-platform-implementation.md) - Implements foundational platform architecture including plugin discovery, server lifecycle management, and API contracts.
 * [Creative Direction](/skills/basic/creative-direction.md) - Define the visual concept, tone, structure, and design decisions that guide a coherent creative production.
+* [Creative Divergence](/skills/basic/creative-divergence.md) - Deliberately generates context-grounded alternatives to predictable creative choices through structured divergence, novelty constraints and originality evaluation.
 * [Cultural Localization](/skills/basic/cultural-localization.md) - Adapts content for regional audiences beyond translation: idioms, cultural nuance, tone, trust conventions, and regional compliance for culturally faithful output.
 * [Data Visualize](/skills/basic/data-visualize.md) - Generates charts, graphs, and visual summaries from datasets by selecting appropriate visualization types and mapping data dimensions.
 * [Decision Ticket Planning](/skills/basic/decision-ticket-planning.md) - Plan work too large for one session as a shared map of decision tickets on an issue tracker, resolving them one at a time until the path forward is clear.
@@ -78,6 +79,7 @@ Welcome to the agent-readable Open Knowledge Format (OKF) bundle of the Gaia Ski
 * [Issue Triage](/skills/basic/issue-triage.md) - Classifies incoming issue reports through a structured state machine, assigns triage roles (bug/enhancement, needs-info/ready-for-agent/wontfix), reproduces bugs, requests missing detail, and produces structured resolution briefs for agent or human handoff.
 * [Knowledge Enrichment](/skills/basic/knowledge-enrichment.md) - Enriches existing knowledge records with structured context, relationships, and useful metadata while preserving their source meaning.
 * [Knowledge Query](/skills/basic/knowledge-query.md) - Performs focused lookup and retrieval over a knowledge base, returning directly relevant information without broader synthesis or authoring.
+* [Layered Sprite Construction](/skills/basic/layered-sprite-construction.md) - Constructs and renders rotatable 2.5D visual assets by compositing spatially ordered two-dimensional slices, optionally reconstructing the slice volume from orthographic reference views.
 * [Literature Search](/skills/basic/literature-search.md) - Queries and searches academic literature databases (e.g. PubMed, arXiv, bioRxiv, OpenAlex) to locate papers, retrieve abstracts, resolve citations, and fetch full-text documents.
 * [Logical Inference](/skills/basic/logical-inference.md) - Applies deductive, inductive, or abductive reasoning to derive valid conclusions from premises and structured knowledge.
 * [MCP Integration](/skills/basic/mcp-integration.md) - Connect to and invoke tools exposed by Model Context Protocol (MCP) servers — enumerate available tools, execute calls, and handle responses across any MCP-compatible backend.

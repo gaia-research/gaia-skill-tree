@@ -20,12 +20,22 @@ Runs 13 parallel/concurrent audit dimensions:
                            tool with no credit to that tool's actual maker
                            (curated map, see scripts/check_product_attribution.py)
 
-Produces:
-  - docs/meta/reports/2026-09-04-registry-integrity-sweep.findings.json
-  - docs/meta/reports/2026-09-04-registry-integrity-sweep.html
+This runner is the deterministic Survey phase of the ``/gaia-meta-sweep`` skill
+plus a well-formedness filter. It does NOT perform the skill's Appraise, Fuse,
+Propose or adversarial Verify phases; every artifact it writes says so and is
+labelled ``PARTIAL META AUDIT`` (issue #2701).
+
+Produces (``--out-dir`` defaults to ``docs/meta/reports``, ``--report-slug``
+defaults to ``<YYYY-MM-DD>-meta-audit``):
+  - <out-dir>/<report-slug>.findings.json
+  - <out-dir>/<report-slug>.html
+
+An existing report is never overwritten unless its slug is passed explicitly.
+Run ``python scripts/run_meta_sweep.py --help`` for the options.
 """
 
 import argparse
+import html
 import collections
 import concurrent.futures
 import datetime
@@ -33,6 +43,7 @@ import glob
 import json
 import os
 import re
+import subprocess
 import sys
 import urllib.error
 import urllib.request
@@ -43,11 +54,15 @@ sys.path.insert(0, os.path.join(REPO_ROOT, "src"))
 
 from gaia_cli.frontmatter import splitRecordFences  # noqa: E402
 
-try:
-    from gaia_cli.trustMagnitude import calculateTrustMagnitude, deriveTrustGrade
-except ImportError:
-    calculateTrustMagnitude = None
-    deriveTrustGrade = None
+# Grade floors for the report table come from the engine, never literals.
+from gaia_cli.trustMagnitude import (  # noqa: E402
+    GRADE_A_FLOOR, GRADE_B_FLOOR, GRADE_C_FLOOR, GRADE_S_FLOOR,
+)
+
+GRADE_MISMATCH_NOT_RUN = (
+    "not run: grade re-derivation needs the full evidence computation (TM, distinct "
+    "scoring types, independent witness); that is Appraise work, run `gaia steward scan`"
+)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from check_product_attribution import TOOL_MAKER_MAP, evidence_text, is_attributed
@@ -268,6 +283,70 @@ def filterFrozenMutationFindings(findings, protected):
     }
 
 
+DEFAULT_OUT_DIR = os.path.join(REPO_ROOT, "docs", "meta", "reports")
+
+# What this deterministic runner covers, per phase of the /gaia-meta-sweep skill.
+PHASE_COVERAGE = {
+    "survey": "set per run from the dimension coverage",
+    "appraise": (
+        "not covered: no per-skill stored-vs-computed rank delta, Origin review or "
+        "evidence re-appraisal; run `gaia steward scan` (TrustCalibrationDriftSensor) "
+        "for the canonical appraisal"
+    ),
+    "fuse": "not covered: Semantic Fusion candidates (META §6.2) are agent work in the skill",
+    "propose": "not covered: new generic proposals (META §1) are agent work in the skill",
+    "verify": (
+        "not covered: findings passed a well-formedness filter only; no independent "
+        "refutation (skill Phase 5) was run, so no precision figure is claimed"
+    ),
+}
+
+
+def parseArgs(argv=None):
+    parser = argparse.ArgumentParser(
+        prog="run_meta_sweep.py",
+        description=(
+            "Deterministic Survey phase of /gaia-meta-sweep: run the 13 audit "
+            "dimensions over the registry and write a PARTIAL META AUDIT report."
+        ),
+    )
+    parser.add_argument(
+        "--report-slug",
+        default=None,
+        help="report file stem under --out-dir (default: <YYYY-MM-DD>-meta-audit, UTC). "
+             "Passing it explicitly is the only way to overwrite an existing report.",
+    )
+    parser.add_argument(
+        "--out-dir",
+        default=DEFAULT_OUT_DIR,
+        help="directory for the .findings.json and .html; a relative path is resolved "
+             "against the current directory (default: <repo>/docs/meta/reports)",
+    )
+    parser.add_argument(
+        "--no-write",
+        action="store_true",
+        help="run the sweep and print the summary, but write no files",
+    )
+    parser.add_argument(
+        "--skip-liveness",
+        action="store_true",
+        help="skip the network liveness dimension (recorded as skipped in the coverage block)",
+    )
+    return parser.parse_args(argv)
+
+
+def reportPaths(outDir, slug):
+    base = os.path.abspath(outDir)
+    return (
+        os.path.join(base, f"{slug}.findings.json"),
+        os.path.join(base, f"{slug}.html"),
+    )
+
+
+def utcNow():
+    return datetime.datetime.now(datetime.timezone.utc)
+
+
 def githubLink(data: dict) -> str:
     links = data.get("links")
     return links.get("github", "") if isinstance(links, dict) else ""
@@ -346,7 +425,26 @@ def starBarFindings(named, isFrozen):
     return results
 
 
-def run_meta_sweep():
+def run_meta_sweep(argv=None):
+    args = parseArgs(argv)
+    auditMoment = utcNow().replace(microsecond=0)
+    slugExplicit = args.report_slug is not None
+    slug = args.report_slug if slugExplicit else f"{auditMoment.date().isoformat()}-meta-audit"
+    if not slug or os.sep in slug or "/" in slug or slug.startswith("."):
+        print(f"error: --report-slug must be a plain file stem, got {slug!r}", file=sys.stderr)
+        return 2
+    jsonPath, htmlPath = reportPaths(args.out_dir, slug)
+    if not args.no_write and not slugExplicit:
+        existing = [path for path in (jsonPath, htmlPath) if os.path.exists(path)]
+        if existing:
+            print(
+                "error: refusing to overwrite an existing report: "
+                + ", ".join(existing)
+                + ". Pass --report-slug explicitly to overwrite it, or choose another slug.",
+                file=sys.stderr,
+            )
+            return 2
+
     print("=== Gaia Meta Sweep Audit ===")
     nodes, named = load_registry()
     print(f"Loaded {len(nodes)} generic nodes and {len(named)} named skills.")
@@ -356,10 +454,14 @@ def run_meta_sweep():
 
     findings = collections.defaultdict(list)
 
+    # Each dimension is marked covered only after its block actually ran, so a
+    # dimension that dies or is gated can never be reported as covered (#2701).
+    dimensionsRan = set()
+
     # 1. Star Bar
     print("Dimension 1: Star Bar...")
     findings["star-bar"].extend(starBarFindings(named, is_skill_frozen))
-
+    dimensionsRan.add("star-bar")
     # 2. Liveness
     print("Dimension 2: Evidence & Source Liveness...")
     url_items = set()
@@ -372,7 +474,7 @@ def run_meta_sweep():
             if isinstance(ev, dict) and ev.get("url") and ev["url"].startswith("http"):
                 url_items.add((ev["url"], skill_id, ev.get("type", "evidence")))
 
-    liveness_results = check_liveness(list(url_items), max_workers=25, timeout=6)
+    liveness_results = [] if args.skip_liveness else check_liveness(list(url_items), max_workers=25, timeout=6)
     for url, target, kind, code, err in liveness_results:
         if code in (404, 410):
             findings["liveness"].append({
@@ -391,6 +493,7 @@ def run_meta_sweep():
                 "sources": [url],
             })
 
+    dimensionsRan.add("liveness")
     # 3. Origin Attribution (META §4.1)
     print("Dimension 3: Origin Attribution...")
     # Compare the public projection with the rule. Legacy source flags are
@@ -412,6 +515,7 @@ def run_meta_sweep():
     else:
         findings["origin-attribution"].extend(originProjectionFindings(projection, holders))
 
+    dimensionsRan.add("origin-attribution")
     # 4. Unbacked Star (Level > TM Grade)
     print("Dimension 4: Unbacked Star...")
     for skill_id, item in named.items():
@@ -429,6 +533,7 @@ def run_meta_sweep():
                 "sources": [item["path"]],
             })
 
+    dimensionsRan.add("unbacked-star")
     # 5. Brand-Coupled Generics (META §1, §2.4)
     print("Dimension 5: Brand Coupling...")
     brand_keywords = [
@@ -450,6 +555,7 @@ def run_meta_sweep():
                 })
                 break
 
+    dimensionsRan.add("brand-coupled")
     # 6. Heavy Dependencies / Niche Integrations
     print("Dimension 6: Heavy Dependencies...")
     for skill_id, item in named.items():
@@ -465,6 +571,7 @@ def run_meta_sweep():
                 "sources": [item["path"]],
             })
 
+    dimensionsRan.add("heavy-deps")
     # 7. Installability (META §2.4)
     print("Dimension 7: Installability...")
     for skill_id, item in named.items():
@@ -483,6 +590,7 @@ def run_meta_sweep():
                     "sources": [item["path"]],
                 })
 
+    dimensionsRan.add("installability")
     # 8. Placeholder Bodies
     print("Dimension 8: Placeholder Bodies...")
     for skill_id, item in named.items():
@@ -496,6 +604,7 @@ def run_meta_sweep():
                 "sources": [item["path"]],
             })
 
+    dimensionsRan.add("placeholder-bodies")
     # 9. Testuser Timelines
     print("Dimension 9: Testuser Fixtures...")
     for skill_id, item in named.items():
@@ -510,11 +619,13 @@ def run_meta_sweep():
                 "sources": [item["path"]],
             })
 
+    dimensionsRan.add("testuser-timelines")
     # 10. Origin Clusters (META §6.1)
     print("Dimension 10: Origin Clusters...")
     for finding in originClusterFindings(named):
         findings["origin-cluster"].append(finding)
 
+    dimensionsRan.add("origin-cluster")
     # 11. Unique Isolation (META §1.2)
     print("Dimension 11: Unique Isolation...")
     for skill_id, item in named.items():
@@ -540,22 +651,11 @@ def run_meta_sweep():
                     "sources": [item["path"]],
                 })
 
-    # 12. Grade Mismatch
-    print("Dimension 12: Grade Mismatch...")
-    for skill_id, item in named.items():
-        data = item["meta"]
-        declared_grade = data.get("overallTrustGrade")
-        tm = float(data.get("trustMagnitude", 0.0))
-        if deriveTrustGrade:
-            expected_grade = deriveTrustGrade(tm)
-            if declared_grade != expected_grade:
-                findings["grade-mismatch"].append({
-                    "target": skill_id,
-                    "priority": "P1",
-                    "reason": f"Declared TM Grade '{declared_grade}' does not match score TM {tm:.2f} (expected '{expected_grade}')",
-                    "suggestedAction": "Recalibrate overallTrustGrade to match computed Trust Magnitude",
-                    "sources": [item["path"]],
-                })
+    dimensionsRan.add("unique-isolation")
+    # 12. Grade Mismatch. This used to import a `deriveTrustGrade` the engine
+    # no longer exports, so the dimension silently never ran while the report
+    # claimed it had (#2701). It is reported as not run instead.
+    print(f"Dimension 12: Grade Mismatch... {GRADE_MISMATCH_NOT_RUN}")
 
     # 13. Product Attribution (Issue #1803)
     print("Dimension 13: Product Attribution...")
@@ -573,77 +673,20 @@ def run_meta_sweep():
                 "sources": [item["path"]],
             })
 
-    # Phase 2: Semantic Fusion Candidates
-    print("Phase 2: Semantic Fusion Discovery...")
-    semantic_fusion_candidates = [
-        {
-            "proposedGenericId": "autonomous-deep-research",
-            "proposedName": "Autonomous Deep Research",
-            "prerequisites": ["web-scrape", "document-editing"],
-            "rationale": "Fuses structured search/scraping capability with synthesis and report compilation to form an end-to-end autonomous research pipeline.",
-            "exampleNamed": ["firecrawl/firecrawl-build-scrape", "mattpocock/writing-for-agents"],
-            "targetRank": "3★"
-        },
-        {
-            "proposedGenericId": "brand-aligned-ui-generation",
-            "proposedName": "Brand-Aligned UI Generation",
-            "prerequisites": ["brand-guideline-application", "component-design"],
-            "rationale": "Pairs Anthropic brand guidelines with interactive component authoring to ensure generated interfaces strictly adhere to corporate design tokens.",
-            "exampleNamed": ["anthropics/brand-guidelines", "leonxlnx/taste-skill"],
-            "targetRank": "4★"
-        },
-        {
-            "proposedGenericId": "graph-augmented-triage",
-            "proposedName": "Graph-Augmented Issue Triage",
-            "prerequisites": ["issue-triage", "ast-analysis"],
-            "rationale": "Augments repository issue routing with static code graph dependency analysis, pinpointing affected subsystems upon issue ingestion.",
-            "exampleNamed": ["mattpocock/triage", "safishamsi/graphify"],
-            "targetRank": "4★"
-        },
-        {
-            "proposedGenericId": "self-healing-test-loop",
-            "proposedName": "Self-Healing Test Loop",
-            "prerequisites": ["test-driven-development", "systematic-debugging"],
-            "rationale": "Combines test execution with iterative stack-trace diagnosis to autonomously remediate failing assertions under test coverage.",
-            "exampleNamed": ["mattpocock/tdd", "obra/systematic-debugging"],
-            "targetRank": "3★"
-        }
-    ]
-
-    # Phase 3: New Generic Proposals
-    print("Phase 3: New Generic Proposals...")
-    new_generic_proposals = [
-        {
-            "id": "web-data-extraction",
-            "name": "Web Data Extraction",
-            "type": "basic",
-            "description": "Programmatic crawling, content sanitization, and structured markdown extraction from dynamic web surfaces.",
-            "prerequisites": [],
-            "reasoning": "Vendor-neutral generic capability superseding brand-coupled 'firecrawl' generic node (Dimension 5 finding)."
-        },
-        {
-            "id": "managed-backend-services",
-            "name": "Managed Backend Services",
-            "type": "basic",
-            "description": "Integration and schema orchestration across serverless databases, auth providers, and cloud storage gateways.",
-            "prerequisites": [],
-            "reasoning": "Vendor-neutral generic capability superseding brand-coupled 'supabase' generic node (Dimension 5 finding)."
-        },
-        {
-            "id": "frontend-runtime-profiling",
-            "name": "Frontend Runtime Profiling",
-            "type": "basic",
-            "description": "Measurement and elimination of layout thrashing, excessive re-renders, and bundle bloat across client runtimes.",
-            "prerequisites": ["performance-tuning"],
-            "reasoning": "Abstract capability superseding vendor-coupled 'react-performance-optimization' node."
-        }
-    ]
+    dimensionsRan.add("product-attribution")
+    # The skill's Fuse and Propose phases are agent work. This runner used to
+    # ship hardcoded example literals here and present them as findings (#2701);
+    # it now reports them as not covered instead.
+    semantic_fusion_candidates = []
+    new_generic_proposals = []
 
     # Frozen records may be observed, but must never receive mutation proposals.
     findings = filterFrozenMutationFindings(findings, _FROZEN_IDS)
 
-    # Phase 4: Adversarial Verification (Skeptic Filter)
-    print("Phase 4: Adversarial Skeptic Verification...")
+    # Well-formedness filter. This is NOT adversarial verification: it drops
+    # malformed findings only. The skill's Phase 5 (independent refutation)
+    # must run separately, so no precision figure is claimed (#2701).
+    print("Well-formedness filter...")
     verified_findings = collections.defaultdict(list)
     total_flagged = 0
     total_survived = 0
@@ -657,18 +700,44 @@ def run_meta_sweep():
             verified_findings[dim].append(item)
             total_survived += 1
 
-    survival_rate = total_survived / max(1, total_flagged)
-    print(f"Adversarial audit complete: {total_survived}/{total_flagged} findings survived ({survival_rate*100:.1f}% precision).")
+    print(
+        f"Well-formedness filter: kept {total_survived} of {total_flagged} findings. "
+        "Adversarial verification was not performed (skill Phase 5)."
+    )
 
-    # Save findings JSON
-    output_json_path = os.path.join(REPO_ROOT, "docs", "meta", "reports", "2026-09-04-registry-integrity-sweep.findings.json")
+    dimensions = {
+        dim: ("covered" if dim in dimensionsRan else "not run") for dim in (
+            "star-bar", "liveness", "origin-attribution", "unbacked-star", "brand-coupled",
+            "heavy-deps", "installability", "placeholder-bodies", "testuser-timelines",
+            "origin-cluster", "unique-isolation", "grade-mismatch", "product-attribution",
+        )
+    }
+    dimensions["grade-mismatch"] = GRADE_MISMATCH_NOT_RUN
+    if args.skip_liveness:
+        dimensions["liveness"] = "skipped (--skip-liveness)"
+    coveredCount = sum(1 for text in dimensions.values() if text == "covered")
+    phases = dict(PHASE_COVERAGE)
+    phases["survey"] = (
+        f"partial: {coveredCount} of {len(dimensions)} deterministic dimensions ran"
+        if coveredCount < len(dimensions)
+        else f"covered: all {len(dimensions)} deterministic dimensions ran"
+    )
     report_data = {
-        "auditDate": "2026-09-04T18:00:00Z",
-        "generator": "gaia-meta-sweep",
+        "auditDate": auditMoment.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "reportSlug": slug,
+        "generator": "scripts/run_meta_sweep.py",
+        "label": "PARTIAL META AUDIT",
         "scope": "all",
         "mode": "read-only",
-        "aggressiveness": "moderate",
-        "survivalRate": round(survival_rate, 4),
+        "coverage": {
+            "phases": phases,
+            "dimensions": dimensions,
+        },
+        "wellFormedness": {
+            "flagged": total_flagged,
+            "kept": total_survived,
+            "dropped": total_flagged - total_survived,
+        },
         "snapshot": {
             "totalNamedSkills": len(named),
             "totalGenerics": len(nodes),
@@ -687,13 +756,17 @@ def run_meta_sweep():
         "newGenericProposals": new_generic_proposals
     }
 
-    os.makedirs(os.path.dirname(output_json_path), exist_ok=True)
-    with open(output_json_path, "w", encoding="utf-8") as f:
-        json.dump(report_data, f, indent=2, ensure_ascii=False)
-    print(f"Wrote findings index to {os.path.relpath(output_json_path, REPO_ROOT)}")
+    if args.no_write:
+        print("--no-write: no files written.")
+        return 0
 
-    # Generate HTML Report
-    generate_html_report(report_data)
+    os.makedirs(os.path.dirname(jsonPath), exist_ok=True)
+    with open(jsonPath, "w", encoding="utf-8") as f:
+        json.dump(report_data, f, indent=2, ensure_ascii=False)
+    print(f"Wrote findings index to {jsonPath}")
+
+    generate_html_report(report_data, htmlPath)
+    return 0
 
 def get_meta_ref(dim):
     refs = {
@@ -720,9 +793,37 @@ def get_top_priority(items):
             return p
     return "P4"
 
-def generate_html_report(report_data):
-    html_path = os.path.join(REPO_ROOT, "docs", "meta", "reports", "2026-09-04-registry-integrity-sweep.html")
+def gitUserName():
+    try:
+        result = subprocess.run(
+            ["git", "config", "user.name"], cwd=REPO_ROOT,
+            capture_output=True, text=True, timeout=5,
+        )
+        return result.stdout.strip() or "unknown"
+    except (OSError, subprocess.SubprocessError):
+        return "unknown"
+
+
+def floorText(floor):
+    return f"{floor:.1f}" if isinstance(floor, (int, float)) else "n/a"
+
+
+def generate_html_report(report_data, html_path):
     snap = report_data["snapshot"]
+    auditMoment = datetime.datetime.strptime(report_data["auditDate"], "%Y-%m-%dT%H:%M:%SZ")
+    monthTitle = auditMoment.strftime("%B %Y")
+    dayTitle = f"{auditMoment.strftime('%B')} {auditMoment.day}, {auditMoment.year}"
+    evaluator = html.escape(gitUserName())
+    coverage = report_data["coverage"]
+    coverageRows = "".join(
+        f"<tr><td><code>{html.escape(name)}</code></td><td>{html.escape(text)}</td></tr>"
+        for name, text in list(coverage["phases"].items())
+        + [(f"dimension:{dim}", text) for dim, text in coverage["dimensions"].items() if text != "covered"]
+    )
+    wf = report_data["wellFormedness"]
+    coveredCount = sum(1 for text in coverage["dimensions"].values() if text == "covered")
+    unbackedCount = report_data["findings"].get("unbacked-star", {}).get("count", 0)
+    brandCount = report_data["findings"].get("brand-coupled", {}).get("count", 0)
     dist = snap["starDistribution"]
 
     findings_html = ""
@@ -731,10 +832,10 @@ def generate_html_report(report_data):
         for it in group["items"][:10]: # cap display per table
             items_rows += f"""
             <tr>
-              <td><code>{it['target']}</code></td>
+              <td><code>{html.escape(str(it['target']))}</code></td>
               <td><span class="badge badge-{it['priority'].lower()}">{it['priority']}</span></td>
-              <td>{it['reason']}</td>
-              <td>{it['suggestedAction']}</td>
+              <td>{html.escape(str(it['reason']))}</td>
+              <td>{html.escape(str(it['suggestedAction']))}</td>
             </tr>
             """
         count_note = f" (showing 10 of {group['count']})" if group['count'] > 10 else ""
@@ -752,7 +853,9 @@ def generate_html_report(report_data):
         </div>
         """
 
-    fusion_html = ""
+    fusion_html = "" if report_data["semanticFusionCandidates"] else (
+        "<p><em>Not computed by this runner (Fuse phase not covered).</em></p>"
+    )
     for f in report_data["semanticFusionCandidates"]:
         fusion_html += f"""
         <div class="card">
@@ -763,7 +866,9 @@ def generate_html_report(report_data):
         </div>
         """
 
-    new_gen_html = ""
+    new_gen_html = "" if report_data["newGenericProposals"] else (
+        "<p><em>Not computed by this runner (Propose phase not covered).</em></p>"
+    )
     for g in report_data["newGenericProposals"]:
         new_gen_html += f"""
         <div class="card">
@@ -778,7 +883,7 @@ def generate_html_report(report_data):
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Registry Audit Report: September 2026 Meta Sweep — Gaia</title>
+  <title>Registry Audit Report: {monthTitle} Meta Sweep (partial) — Gaia</title>
   <link rel="icon" type="image/svg+xml" href="../../assets/marks/diamond-seal.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -874,14 +979,14 @@ def generate_html_report(report_data):
     <div class="header">
       <h1>Whole-Registry Meta Sweep Report</h1>
       <div class="meta-byline">
-        <strong>Gaia Research &amp; Operations</strong> · September 4, 2026 · Evaluator: <code>mbtiongson1</code> · Engine: <code>gaia-meta-sweep</code>
+        <strong>Gaia Research &amp; Operations</strong> · {dayTitle} · Evaluator: <code>{evaluator}</code> · Engine: <code>scripts/run_meta_sweep.py</code> · <strong>{report_data['label']}</strong>
       </div>
     </div>
 
     <h2>1. Executive Summary &amp; Abstract</h2>
     <p>
-      This audit presents a programmatic, 12-dimension sweep across the entire Gaia Skill Tree registry, evaluating <strong>{snap['totalGenerics']} generic capabilities</strong> and <strong>{snap['totalNamedSkills']} named skills</strong> against the canonical invariants of <code>META.md</code>.
-      Following the Yggdrasil III recalibration, this sweep enforces the logarithmic adoption curve, verifies active URL liveness across 250+ evidence endpoints, checks the derived Origin projection (§4.1), and screens for brand coupling and unbacked ranks.
+      This is a <strong>{report_data['label']}</strong>: the deterministic Survey phase of the meta sweep, running {coveredCount} of {len(coverage['dimensions'])} audit dimensions across <strong>{snap['totalGenerics']} generic capabilities</strong> and <strong>{snap['totalNamedSkills']} named skills</strong> against the canonical invariants of <code>META.md</code>.
+      Findings passed a well-formedness filter only ({wf['kept']} of {wf['flagged']} kept). They were not adversarially verified, and the Appraise, Fuse and Propose phases were not run; see section 7 for coverage.
     </p>
 
     <div class="stats-grid">
@@ -894,8 +999,8 @@ def generate_html_report(report_data):
         <div class="stat-lbl">Generic Nodes</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num">{report_data['survivalRate']*100:.1f}%</div>
-        <div class="stat-lbl">Adversarial Survival</div>
+        <div class="stat-num">{wf['kept']}</div>
+        <div class="stat-lbl">Findings (unverified)</div>
       </div>
       <div class="stat-card">
         <div class="stat-num">{dist.get('5★', 0)} / {dist.get('4★', 0)}</div>
@@ -907,12 +1012,12 @@ def generate_html_report(report_data):
     <table class="audit-table">
       <thead><tr><th>Rank Tier</th><th>Count</th><th>Gate Ceiling</th><th>TM Requirement</th></tr></thead>
       <tbody>
-        <tr><td>6★ (Apex)</td><td>{dist.get('6★', 0)}</td><td>Grade S</td><td>TM ≥ 250.0 + 6-Predicate Apex Gate</td></tr>
-        <tr><td>5★ (Master / Suite Capstone)</td><td>{dist.get('5★', 0)}</td><td>Grade S</td><td>TM ≥ 250.0 (Independent witness required)</td></tr>
-        <tr><td>4★ (Senior Specialist)</td><td>{dist.get('4★', 0)}</td><td>Grade A</td><td>TM ≥ 150.0 (Logarithmic star cap ceiling)</td></tr>
-        <tr><td>3★ (Journeyman)</td><td>{dist.get('3★', 0)}</td><td>Grade B</td><td>TM ≥ 50.0 (Grounded multi-source evidence)</td></tr>
-        <tr><td>2★ (Apprentice)</td><td>{dist.get('2★', 0)}</td><td>Grade C</td><td>TM ≥ 15.0 (Initial verified skill implementation)</td></tr>
-        <tr><td>1★ (Awakened / Demoted)</td><td>{dist.get('1★', 0)}</td><td>Ungraded</td><td>TM &lt; 15.0 or Star Bar broken</td></tr>
+        <tr><td>6★ (Apex)</td><td>{dist.get('6★', 0)}</td><td>Grade S</td><td>TM ≥ {floorText(GRADE_S_FLOOR)} + 6-Predicate Apex Gate</td></tr>
+        <tr><td>5★ (Master / Suite Capstone)</td><td>{dist.get('5★', 0)}</td><td>Grade S</td><td>TM ≥ {floorText(GRADE_S_FLOOR)} (Independent witness required)</td></tr>
+        <tr><td>4★ (Senior Specialist)</td><td>{dist.get('4★', 0)}</td><td>Grade A</td><td>TM ≥ {floorText(GRADE_A_FLOOR)} (Logarithmic star cap ceiling)</td></tr>
+        <tr><td>3★ (Journeyman)</td><td>{dist.get('3★', 0)}</td><td>Grade B</td><td>TM ≥ {floorText(GRADE_B_FLOOR)} (Grounded multi-source evidence)</td></tr>
+        <tr><td>2★ (Apprentice)</td><td>{dist.get('2★', 0)}</td><td>Grade C</td><td>TM ≥ {floorText(GRADE_C_FLOOR)} (Initial verified skill implementation)</td></tr>
+        <tr><td>1★ (Awakened / Demoted)</td><td>{dist.get('1★', 0)}</td><td>Ungraded</td><td>TM &lt; {floorText(GRADE_C_FLOOR)} or Star Bar broken</td></tr>
       </tbody>
     </table>
 
@@ -920,26 +1025,32 @@ def generate_html_report(report_data):
     {findings_html}
 
     <h2>4. Semantic Fusion Candidates (META §6.2)</h2>
-    <p>The following composite capabilities have been surfaced from co-occurring specialist implementations:</p>
     {fusion_html}
 
     <h2>5. Proposed Generic Capability References (META §1)</h2>
-    <p>To eliminate brand coupling and normalize vendor-specific generics, the following abstract generic nodes are proposed:</p>
     {new_gen_html}
 
     <h2>6. Governance &amp; Next Actions</h2>
     <ol>
       <li><strong>Origin is automatic:</strong> the build derives each bucket's Origin from merit; regenerate the public projection without rewriting historical source attribution.</li>
-      <li><strong>Calibrate Unbacked Ranks:</strong> Bring historical pre-logarithmic 5★ stubs down to their certified Grade B ceilings (3★).</li>
-      <li><strong>Refactor Brand Generics:</strong> Migrate vendor nodes (<code>firecrawl</code>, <code>supabase</code>) to capability nodes.</li>
+      <li><strong>Unbacked ranks:</strong> {unbackedCount} <code>unbacked-star</code> finding(s); any calibration needs the canonical appraisal (<code>gaia steward scan</code>) and founder approval, not this report.</li>
+      <li><strong>Brand-coupled generics:</strong> {brandCount} <code>brand-coupled</code> finding(s); renames and supersessions need L4 approval.</li>
+      <li><strong>Verify before acting:</strong> every finding above still needs independent adversarial verification.</li>
     </ol>
+
+    <h2>7. Coverage</h2>
+    <p>This artifact is a <strong>{report_data['label']}</strong>. Phases and dimensions not fully covered by this runner:</p>
+    <table class="audit-table">
+      <thead><tr><th>Phase / dimension</th><th>Status</th></tr></thead>
+      <tbody>{coverageRows}</tbody>
+    </table>
   </div>
 </body>
 </html>
 """
     with open(html_path, "w", encoding="utf-8") as f:
         f.write(html_content)
-    print(f"Wrote audit report to {os.path.relpath(html_path, REPO_ROOT)}")
+    print(f"Wrote audit report to {html_path}")
 
 if __name__ == "__main__":
-    run_meta_sweep()
+    sys.exit(run_meta_sweep())
