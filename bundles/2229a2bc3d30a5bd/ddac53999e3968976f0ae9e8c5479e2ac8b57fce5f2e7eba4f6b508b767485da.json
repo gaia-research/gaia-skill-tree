@@ -1,0 +1,38 @@
+{
+  "bundleId": "ddac53999e3968976f0ae9e8c5479e2ac8b57fce5f2e7eba4f6b508b767485da",
+  "identity": {
+    "artifacts": {
+      "builder-prompt": {
+        "name": "builder-prompt.md",
+        "sha256": "693989afcde6b30e21078e24428fc7e10f504baa3dab5287e29f739cb853cdf1",
+        "size": 6506
+      },
+      "dispatch-receipt": {
+        "name": "steward-20261224T030500Z-f26bd98d561c6092.json",
+        "sha256": "cd4037e27185f27fda4c2ac896edf9147d9f5b18da352dfeadd79076d4bf1e01",
+        "size": 5564
+      },
+      "scan-receipt": {
+        "name": "steward-20261224T030500Z-462c997baf85efae.json",
+        "sha256": "81ec8bc3303442f575e4631e721238d96e0a53df69fd82ca2b431c3e1afeaaf7",
+        "size": 24822
+      }
+    },
+    "debtId": "debt:credential_review:claude-skills-firecrawl-skill-md:c3360551214391e5",
+    "dispatchId": "dispatch-31279ab7e5a6c9a30f92",
+    "dispatchReceiptId": "steward-20261224T030500Z-f26bd98d561c6092",
+    "kind": "dispatch",
+    "parent": null,
+    "scanReceiptId": "steward-20261224T030500Z-462c997baf85efae",
+    "sourceCommit": "9f220f57e0a3ec52bc06a4b62105dab012672b4e",
+    "writer": {
+      "agentId": "cli",
+      "role": "lead",
+      "runId": "run-20261224T025228Z-a4c70db1"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-24T03:07:28Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
