@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T16:28:45Z",
+  "generatedAt": "2026-12-25T03:00:15Z",
   "distribution": {
     "total": 360,
     "S": 3,
@@ -440,8 +440,8 @@
       "id": "emilkowalski/apple-design",
       "trustMagnitude": 129.67,
       "grade": "A",
-      "level": "2★",
-      "storedStars": "2★",
+      "level": "3★",
+      "storedStars": "3★",
       "typeBreakdown": {
         "github-stars-own": 129.67
       },
@@ -464,8 +464,8 @@
       "id": "emilkowalski/emil-design-eng",
       "trustMagnitude": 129.67,
       "grade": "A",
-      "level": "2★",
-      "storedStars": "2★",
+      "level": "3★",
+      "storedStars": "3★",
       "typeBreakdown": {
         "github-stars-own": 129.67
       },
