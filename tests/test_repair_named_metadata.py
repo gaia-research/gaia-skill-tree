@@ -133,6 +133,8 @@ BLOB = "https://github.com/alice/example/blob/main/skills/example/SKILL.md"
 @pytest.mark.parametrize("legacy,expected", [
     (BLOB, BLOB),
     (BLOB.replace("/blob/", "/tree/"), BLOB),
+    (BLOB + "#usage", BLOB),
+    (BLOB + "?plain=1", BLOB),
 ])
 def test_origin_url_moves_to_an_unset_github_link(tmp_path, named, legacy, expected):
     writeRecord(named, {**META, "createdAt": "2026-01-01", "origin": legacy})
@@ -161,6 +163,24 @@ def test_origin_url_keeps_an_existing_github_link_and_quotes_the_url(tmp_path, n
     assert legacy in meta["timeline"][-1]["details"] and "kept unchanged" in meta["timeline"][-1]["details"]
 
 
+@pytest.mark.parametrize("legacy", [BLOB, "https://github.com/alice/example"])
+def test_origin_url_on_a_registry_only_record_adds_no_installer_link(tmp_path, named, legacy):
+    writeRecord(named, {**META, "createdAt": "2026-01-01", "origin": legacy, "installable": False,
+                        "links": {"docs": "https://example.org/docs"}})
+    assert repair.repairNamedMetadataCommand(args(tmp_path, origin=True)) == 0
+    meta, _ = _parse_md(named)
+    assert meta["origin"] is False and meta["installable"] is False
+    assert meta["links"] == {"docs": "https://example.org/docs"}
+    assert legacy in meta["timeline"][-1]["details"] and "registry-only" in meta["timeline"][-1]["details"]
+
+
+def test_origin_url_with_an_empty_links_key_moves_the_url(tmp_path, named):
+    writeRecord(named, {**META, "createdAt": "2026-01-01", "origin": BLOB, "links": None})
+    assert repair.repairNamedMetadataCommand(args(tmp_path, origin=True)) == 0
+    meta, _ = _parse_md(named)
+    assert meta["origin"] is False and meta["links"] == {"github": BLOB}
+
+
 def test_origin_url_dry_run_writes_nothing(tmp_path, named, capsys):
     writeRecord(named, {**META, "createdAt": "2026-01-01", "origin": BLOB})
     original = named.read_bytes()
@@ -174,6 +194,9 @@ def test_origin_url_dry_run_writes_nothing(tmp_path, named, capsys):
     ({"origin": False}, "never sets Origin"),
     ({"origin": "karpathy"}, "no URL-valued origin"),
     ({"origin": "https://github.com/alice/example"}, "cannot become links.github"),
+    # A later "tree" path segment is never rewritten; the installer-link guard refuses it.
+    ({"origin": "https://github.com/alice/example/blob/main/tree/SKILL.md"}, "cannot become links.github"),
+    ({"origin": "https://github.com/alice/tree/blob/main/SKILL.md"}, "cannot become links.github"),
     ({"origin": BLOB, "frozen": True}, "is frozen"),
     ({"origin": BLOB, "links": ["not", "a", "map"]}, "malformed links"),
 ])
