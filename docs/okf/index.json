@@ -4,7 +4,7 @@
   "families": [
     {
       "id": "basic",
-      "count": 158,
+      "count": 160,
       "skills": [
         {
           "id": "adaptive-pattern-learning",
@@ -140,6 +140,11 @@
           "id": "creative-direction",
           "name": "Creative Direction",
           "summary": "Define the visual concept, tone, structure, and design decisions that guide a coherent creative production."
+        },
+        {
+          "id": "creative-divergence",
+          "name": "Creative Divergence",
+          "summary": "Deliberately generates context-grounded alternatives to predictable creative choices through structured divergence, novelty constraints and originality evaluation."
         },
         {
           "id": "crm-data-cleanup",
@@ -360,6 +365,11 @@
           "id": "knowledge-query",
           "name": "Knowledge Query",
           "summary": "Performs focused lookup and retrieval over a knowledge base, returning directly relevant information without broader synthesis or authoring."
+        },
+        {
+          "id": "layered-sprite-construction",
+          "name": "Layered Sprite Construction",
+          "summary": "Constructs and renders rotatable 2.5D visual assets by compositing spatially ordered two-dimensional slices, optionally reconstructing the slice volume from orthographic reference views."
         },
         {
           "id": "literature-search",

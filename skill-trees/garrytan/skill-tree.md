@@ -58,7 +58,7 @@
 ## Upgrade Path
 
 ```
-GAIA SKILL TREE — garrytan  ·  generated 2026-12-07
+GAIA SKILL TREE — garrytan  ·  generated 2026-12-22
 ══════════════════════════════════════════════════════════════════════
 ✓ = owned   · = unowned   ◆ Suite (4★ Extra · 5★ Ultimate · 6★ Apex) · ◉ Unique (4★ · 5★ Unique Ultimate · 6★ Unique Impossible) · ○ Basic   ·   · = fusion (requires component skills)   ·   [N★] = top named-variant stars (blank = no named implementation yet) · (↑ see above) = shared prerequisite
 Shared prerequisites marked (↑ see above) on second occurrence.
@@ -291,6 +291,7 @@ Shared prerequisites marked (↑ see above) on second occurrence.
 
 · ◆ leonxlnx/taste-skill  [4★]
   ├─ ✓ ○ emilkowalski/write-swift  [4★]
+  ├─ · ○ mankidev/antialgorithm  [4★]
   ├─ ✓ ○ emilkowalski/find-animation-opportunities  [4★]
   └─ · ○ leonxlnx/image-to-code-skill  [2★]
 

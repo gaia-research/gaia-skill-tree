@@ -12,14 +12,14 @@ level: 1★
 description: Designs and manages GitHub Actions workflows for CI/CD automation, scheduled
   tasks, and event-driven agent triggers.
 links:
-  github: https://github.com/ruvnet/ruflo
+  github: https://github.com/ruvnet/ruflo/blob/main/.claude/skills/github-workflow-automation/SKILL.md
 tags:
 - github-actions
 - ci-cd
 - workflow-automation
 - event-driven
 createdAt: '2026-05-19'
-updatedAt: '2026-09-05'
+updatedAt: '2026-12-22'
 timeline:
 - timestamp: '2026-06-02T23:48:21Z'
   action: demote
@@ -44,6 +44,10 @@ timeline:
   contributor: unknown
   details: 'TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
+- timestamp: '2026-12-22T02:40:47Z'
+  action: note
+  contributor: unknown
+  details: Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/github-workflow-automation/SKILL.md
 trustMagnitude: 0.0
 overallTrustGrade: ungraded
 apexGateStatus:
