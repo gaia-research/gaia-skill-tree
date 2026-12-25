@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Automation fleet · Gaia</title>
+<style>
+:root{color-scheme:light dark;--paper:#f3f5f0;--card:#fbfcf9;--ink:#17231d;--muted:#506158;--line:#ccd6cd;--accent:#186343;--hold:#8c4811;--tint:#e2eee6;--mono:ui-monospace,Menlo,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{--paper:#111815;--card:#18211d;--ink:#e6ede8;--muted:#afc1b7;--line:#37463e;--accent:#87dcb4;--hold:#ffc594;--tint:#20382e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:1260px;padding:24px clamp(16px,4vw,64px) 56px;margin:auto}
+nav,.mast,.tabs,.line,.links{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 20px}
+nav{border-bottom:1px solid var(--line);padding-bottom:16px}
+nav b{margin-right:auto}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;letter-spacing:-.04em}
+h1{font-size:clamp(34px,5vw,60px);margin:0}
+.mast{margin:38px 0 12px;justify-content:space-between}
+p{max-width:80ch;margin:8px 0}
+#summary{font-weight:600}
+small,.sub,label,dt,time{color:var(--muted);font-size:14px}
+.filters{display:grid;grid-template-columns:1.5fr repeat(5,minmax(0,1fr));gap:12px;margin:30px 0 16px}
+input,select,button{font:inherit;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:9px 10px;min-height:44px}
+input,select{display:block;width:100%;margin-top:4px;font-size:16px;color:var(--ink)}
+button,summary,select{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.tabs{gap:4px;align-items:center}
+button{border-color:transparent;background:transparent;font-size:15px}
+button[aria-pressed=true],button:hover,summary:hover{background:var(--tint)}
+button[aria-pressed=true]{font-weight:bold;color:var(--accent)}
+#count{margin-left:auto;font:14px var(--mono)}
+#list{margin:14px 0 36px;border-top:2px solid var(--ink)}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+details{border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:48px 2fr 1.03fr 1.2fr 1.12fr 18px;align-items:center;gap:12px;padding:15px 10px}
+.grid:after{content:"+";color:var(--accent);font-size:21px}
+details[open]>.grid:after{content:"−"}
+details[open]{background:var(--card)}
+.grid small{display:block}
+.code{font:600 15px var(--mono);color:var(--accent)}
+.state{color:var(--hold);font-weight:600}
+.info{padding:0 26px 24px 70px;overflow-wrap:anywhere}
+dl{display:grid;grid-template-columns:135px 1fr;gap:8px;margin:18px 0}
+dd{margin:0}
+code{font:14px var(--mono);overflow-wrap:anywhere}
+aside{padding:16px 0;border-top:1px solid var(--line)}
+aside summary{font-weight:650;color:var(--accent);padding:12px 4px}
+aside summary:before{content:"+ ";font-family:var(--mono)}
+aside [open] summary:before{content:"− "}
+aside p{padding:0 4px 12px}
+@media(max-width:990px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters label:first-child{grid-column:1/-1}.grid{grid-template-columns:40px 1fr 1fr 16px;gap:6px 10px}.grid b{grid-column:2/4}.grid:after{grid-area:1/4}.schedule{grid-area:2/2}.owner{grid-area:2/3}.observed{grid-area:3/2/4/4}.observed small{display:inline;margin-left:8px}.info{padding:4px 12px 20px}dl{grid-template-columns:1fr;gap:3px}dd{margin-bottom:9px}}
+@media(max-width:480px){nav b{width:100%}.grid{padding:14px 0;grid-template-columns:34px 1fr 1fr 14px;font-size:15px}.tabs button{padding:8px}.mast{margin-top:24px}#count{width:100%;padding:6px 0 0}.line{gap:8px}.info{padding-left:4px}.filters{gap:8px}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Operator resources"><b>Gaia / Founder operations</b><a href="#runbook">Runbook</a><a href="../automation/registry.yaml">Registry</a><a href="../automation/CAPABILITIES.md">Evidence</a></nav>
+<div class="mast"><h1>Automation fleet</h1><time datetime="2026-12-16">Snapshot · 16 Dec 2026</time></div>
+<p id="summary"></p>
+<p>Manila time (UTC+8). Each row shows the target schedule and owner, then the last observed state. Open a row for limits and evidence. Enabled is not execution proof. G14 covers maintenance only. Use provider dashboards to change schedules.</p>
+<form id="filters" class="filters" role="search">
+<label>Find a routine<input type="search" id="query" placeholder="ID, name or dependency"></label>
+<label>Provider<select id="provider"></select></label>
+<label>Account<select id="account"></select></label>
+<label>Repository<select id="repositories"></select></label>
+<label>Observed state<select id="observed"></select></label>
+<label>Verification<select id="level"></select></label>
+</form>
+<div class="tabs" role="group" aria-label="Cadence">
+<button aria-pressed="true">All</button><button aria-pressed="false">Daily</button><button aria-pressed="false">Weekly</button><button aria-pressed="false">Monthly</button>
+<button id="reset">Reset</button><span id="count" role="status"></span>
+</div>
+<noscript>Enable JavaScript to filter the directory or read the linked registry.</noscript>
+<section id="list" aria-label="Routine directory"></section>
+<aside id="runbook"><h2>Operate the fleet</h2>
+<div class="links"><a href="https://claude.ai/code/routines">Claude Code schedules</a><a href="https://chatgpt.com/scheduled">ChatGPT Scheduled</a><a href="https://antigravity.google.com/">Antigravity → Automations</a></div>
+<p>Verify the account and workspace first. A browser profile or account slot is not identity proof. Use Remote, not Remote Control. Never paste the bold grant from the older prompt page.</p>
+<details><summary>Pause, edit or resume</summary><p>Find the exact ID in the provider. Snapshot the settings privately. Pause and check for work in flight. Edit while paused. Do not resume a provisioning hold: first prove scoped permissions, dependencies, independent review, write path and custody. Verify the next Manila time after resuming; reconcile both registry states.</p></details>
+<details><summary>Diagnose a missing or failed run</summary><p>Check timezone, enabled state and history, then quota, identity, repository attachment, credentials and unattended permissions. Compare the checkout and toolchain to the last good run. Check durable receipts separately. No history means unknown, not success. Stop at the repair cap; never widen access to make a canary pass.</p></details>
+<details><summary>Migrate, roll back or retire</summary><p>Keep the old configuration. Stage the replacement disabled, validate with a non-writing probe, pause and drain the old writer, then activate and verify the new one. If disabled creation is unavailable, never stage a live replacement writer. Roll back by pausing the replacement first. Record the successor or reason before retirement.</p></details>
+<p><a href="../automation/OPERATIONS.md">Full operating procedure and verification levels</a></p>
+</aside>
+</main>
+<script type="application/json" id="snapshot">{"revision":"f4884fbe43b2136494bc43104236a49f74647fb8","doctrine":"standard","routines":[{"id":"G01","name":"Gaia Steward Daily","provider":"Claude","account":"primary","runtime":"Claude Code Cloud","environment":"gaia-engineering","repositories":["gaia-skill-tree"],"tier":"Steward lead","cadence":"Daily","manila":"Daily 10:45","cron":"45 10 * * *","timezone":"Asia/Manila","monthlyRuns":30.44,"desired":"enabled","observed":"enabled","observedCron":"45 10 * * *","verifiedOn":"2026-12-16","level":"V1","evidence":"CAPABILITIES.md#engineering","authority":"Observe; A mirrors; gated B; C to founder","dependencies":"Steward coverage, shared ledger, registered producers","budget":"One full scan; stop repairs on unknown coverage; policy lane caps","requiredSecrets":[],"fallback":"None verified; fail closed","limitations":"Custody addendum installed in the task. Class B remains conditional on live protection, durable proof and independent review.","prompt":"../CLOUD_ROUTINES.md#1-gaia-steward-daily","anchor":"steward-daily","sha256":"14e57c5e2a56588c35c89379d9a2f1ea1d05a882b729f72b664601378479f3c3","nextAtCheck":"2026-12-16T10:45:00+08:00","effort":"High","coverage":"unverified end to end","scheduledEvidence":"AWAITING_FIRST_SCHEDULED_RUN"},{"id":"G02","name":"PR Shepherd","provider":"Claude","account":"primary","runtime":"Claude Code Cloud","environment":"gaia-engineering","repositories":["gaia-skill-tree","gaia-research","gaia-skill-heaven","gaia-security","restricted","agent-playbook"],"tier":"engineering","cadence":"Daily","manila":"Daily 17:20","cron":"20 17 * * *","timezone":"Asia/Manila","monthlyRuns":30.44,"desired":"enabled","observed":"enabled","observedCron":"20 17 * * *","verifiedOn":"2026-12-16","level":"V2","evidence":"CAPABILITIES.md#engineering","authority":"PR repair and policy-only integration","dependencies":"CI, all open PRs, Steward producer routing","budget":"One pass; at most three fixes per PR","requiredSecrets":[],"fallback":"None verified; fail closed","limitations":"Use REST for PR operations. Registered producers remain with Steward. Restricted material stays private.","prompt":"../CLOUD_ROUTINES.md#2-pr-shepherd","anchor":"pr-shepherd","sha256":"90b58fa9db7fbf6e489b42e9f8adae34106e3358fa483ea83c6b55e66b414685","nextAtCheck":"2026-12-16T17:20:00+08:00","effort":"High","coverage":"unverified end to end","scheduledEvidence":"AWAITING_FIRST_SCHEDULED_RUN"},{"id":"G03","name":"Issue Resolver","provider":"Claude","account":"primary","runtime":"Claude Code Cloud","environment":"gaia-engineering","repositories":["gaia-skill-tree","gaia-skill-heaven","gaia-research"],"tier":"advanced","cadence":"Daily","manila":"Weekdays 13:35","cron":"35 13 * * 1-5","timezone":"Asia/Manila","monthlyRuns":21.74,"desired":"enabled","observed":"enabled","observedCron":"35 13 * * 1-5","verifiedOn":"2026-12-16","level":"V1","evidence":"CAPABILITIES.md#engineering","authority":"Issue to reviewed PR","dependencies":"Backlog triage, kill criteria, tests and CI","budget":"One issue per repo; stop at a ruling","requiredSecrets":[],"fallback":"None verified; fail closed","limitations":"No automated ruling. Skip already owned work; actual resolution not yet exercised.","prompt":"../CLOUD_ROUTINES.md#3-issue-resolver","anchor":"issue-resolver","sha256":"50e223ddc90912977995bb8a1295199656e7ae7d63d6345df388660c81a8e06e","nextAtCheck":"2026-12-16T13:35:00+08:00","effort":"High","coverage":"unverified end to end","scheduledEvidence":"AWAITING_FIRST_SCHEDULED_RUN"},{"id":"G04","name":"Upstream and Evidence Pickup","provider":"Claude","account":"primary","runtime":"Claude Code Cloud","environment":"gaia-engineering","repositories":["gaia-skill-tree"],"tier":"engineering","cadence":"Weekly","manila":"Mon 17:50","cron":"50 17 * * 1","timezone":"Asia/Manila","monthlyRuns":4.35,"desired":"enabled","observed":"enabled","observedCron":"50 17 * * 1","verifiedOn":"2026-12-16","level":"V2","evidence":"CAPABILITIES.md#engineering","authority":"Approved upstream and evidence repairs","dependencies":"Watcher, evidence, Arbor, content, advisory and stale jobs","budget":"One pass over six feeds; retry each dead link once","requiredSecrets":[],"fallback":"None verified; fail closed","limitations":"Consume Actions outputs only. Generated index and authority checks precede repairs.","prompt":"../CLOUD_ROUTINES.md#4-upstream-and-evidence-pickup","anchor":"automation-pickup","sha256":"b027867028ae64d9cc7f04fbcd25f398610c14aa5086181f6be7409294b1ec2e","nextAtCheck":"2026-12-21T17:50:00+08:00","effort":"Medium","coverage":"unverified end to end","scheduledEvidence":"AWAITING_FIRST_SCHEDULED_RUN"},{"id":"G05","name":"Harness Drift Re-probe","provider":"Claude","account":"primary","runtime":"Claude Code Cloud","environment":"gaia-engineering","repositories":["gaia-skill-heaven","gaia-research","gaia-skill-tree"],"tier":"engineering","cadence":"Weekly","manila":"Mon 16:40","cron":"40 16 * * 1","timezone":"Asia/Manila","monthlyRuns":4.35,"desired":"enabled","observed":"enabled","observedCron":"40 16 * * 1","verifiedOn":"2026-12-16","level":"V1","evidence":"CAPABILITIES.md#engineering","authority":"Measured compatibility repairs","dependencies":"Harness compatibility and retrieval freshness","budget":"One re-probe per changed pin; unmeasured cells stay unprobed","requiredSecrets":[],"fallback":"None verified; fail closed","limitations":"Only change measured pins; mark unavailable cells unprobed.","prompt":"../CLOUD_ROUTINES.md#5-harness-drift-re-probe","anchor":"harness-drift","sha256":"32a71c18ddadc3bed24740f15a8f2f73830bcdd540fae4425504a218cda1922d","nextAtCheck":"2026-12-21T16:40:00+08:00","effort":"High","coverage":"unverified end to end","scheduledEvidence":"AWAITING_FIRST_SCHEDULED_RUN"},{"id":"G06","name":"Model and Harness Watch","provider":"Claude","account":"primary","runtime":"Claude Code Cloud","environment":"gaia-discovery","repositories":["agent-playbook","gaia-research","gaia-skill-heaven"],"tier":"engineering","cadence":"Weekly","manila":"Tue 11:25","cron":"25 11 * * 2","timezone":"Asia/Manila","monthlyRuns":4.35,"desired":"enabled","observed":"enabled","observedCron":"25 11 * * 2","verifiedOn":"2026-12-16","level":"V1","evidence":"CAPABILITIES.md#engineering","authority":"Evidence-backed reference PRs","dependencies":"Official release notes, public repo reads, branch and PR writes","budget":"One ten-day window; material changes only","requiredSecrets":[],"fallback":"Antigravity agy held; require scoped permissions, reviewer and verified cutover","limitations":"Authorized sources only. Distinguish vendor evidence from measured results; no runtime reconfiguration.","prompt":"../CLOUD_ROUTINES.md#6-model-and-harness-watch","anchor":"model-watch","sha256":"6ff2e3785243d720e4eb93c755dfcdae86ec1711b4686b4c393dcb144a003ddd","nextAtCheck":"2026-12-22T11:25:00+08:00","effort":"Medium","coverage":"unverified end to end","scheduledEvidence":"AWAITING_FIRST_SCHEDULED_RUN"},{"id":"G07","name":"Gaia Frontier Scout","provider":"Claude","account":"primary","runtime":"Claude Code Cloud","environment":"gaia-discovery","repositories":["gaia-skill-tree"],"tier":"engineering","cadence":"Weekly","manila":"Wed 11:15","cron":"15 11 * * 3","timezone":"Asia/Manila","monthlyRuns":4.35,"desired":"enabled","observed":"enabled","observedCron":"15 11 * * 3","verifiedOn":"2026-12-16","level":"V2","evidence":"CAPABILITIES.md#engineering","authority":"Unverified packets and Meta handoff","dependencies":"Public source fetch, packet validators and dedupe","budget":"Two hosts, five pages, ten leads, one target; hand off at most two","requiredSecrets":[],"fallback":"Antigravity agy held; require scoped permissions, reviewer and verified cutover","limitations":"Fixture passed; no nested agents during Frontier. Independent review after handoff; intake issues stay with Scout.","prompt":"../CLOUD_ROUTINES.md#7-gaia-frontier-scout","anchor":"frontier-scout","sha256":"0b811e929e3938c965fe6e2f224350b5ed072e08f9756f7ca61896c58b838454","nextAtCheck":"2026-12-16T11:15:00+08:00","effort":"High","coverage":"unverified end to end","scheduledEvidence":"AWAITING_FIRST_SCHEDULED_RUN"},{"id":"G08","name":"Engineering Health Rotation","provider":"Claude","account":"primary","runtime":"Claude Code Cloud","environment":"gaia-engineering","repositories":["gaia-skill-tree","gaia-skill-heaven","gaia-research"],"tier":"engineering","cadence":"Weekly","manila":"Wed 15:45","cron":"45 15 * * 3","timezone":"Asia/Manila","monthlyRuns":4.35,"desired":"enabled","observed":"enabled","observedCron":"45 15 * * 3","verifiedOn":"2026-12-16","level":"V1","evidence":"CAPABILITIES.md#engineering","authority":"Measured engineering PRs","dependencies":"CI logs, reverts and churn baseline","budget":"One triggered fix per repo; 14 days of evidence","requiredSecrets":[],"fallback":"None verified; fail closed","limitations":"One measured fix per affected repository. Full test path not yet exercised.","prompt":"../CLOUD_ROUTINES.md#8-engineering-health-rotation","anchor":"eng-health","sha256":"2cf8a86c061fda67053d9166c55c717f1ec612254cd9e0feac7d7ed7db7b82d9","nextAtCheck":"2026-12-16T15:45:00+08:00","effort":"High","coverage":"unverified end to end","scheduledEvidence":"AWAITING_FIRST_SCHEDULED_RUN"},{"id":"G09","name":"Trending Curation Scout","provider":"Claude","account":"primary","runtime":"Claude Code Cloud","environment":"gaia-discovery","repositories":["gaia-skill-tree"],"tier":"engineering","cadence":"Weekly","manila":"Thu 11:10","cron":"10 11 * * 4","timezone":"Asia/Manila","monthlyRuns":4.35,"desired":"enabled","observed":"enabled","observedCron":"10 11 * * 4","verifiedOn":"2026-12-16","level":"V1","evidence":"CAPABILITIES.md#engineering","authority":"Discovery, catalog route and L4 proposals","dependencies":"Bot backlog, manifest, retrieval prefill, human intake queue","budget":"One manifest pass; scout top five; stop at L4","requiredSecrets":[],"fallback":"Antigravity agy held; require scoped permissions, reviewer and verified cutover","limitations":"CLI help passed; real prefill, catalog writes and cleanup not proven. Human L4 required.","prompt":"../CLOUD_ROUTINES.md#9-trending-curation-scout","anchor":"curation-scout","sha256":"fd25c4461be96cdd2190f6144e7b49e9290f3d7e42f6ccc364c21f6fa53ea6cd","nextAtCheck":"2026-12-17T11:10:00+08:00","effort":"High","coverage":"unverified end to end","scheduledEvidence":"AWAITING_FIRST_SCHEDULED_RUN"},{"id":"G10","name":"Skill Heaven Product Push","provider":"Claude","account":"primary","runtime":"Claude Code Cloud","environment":"gaia-engineering","repositories":["gaia-skill-heaven","gaia-research"],"tier":"engineering","cadence":"Weekly","manila":"Thu 15:35","cron":"35 15 * * 4","timezone":"Asia/Manila","monthlyRuns":4.35,"desired":"enabled","observed":"enabled","observedCron":"35 15 * * 4","verifiedOn":"2026-12-16","level":"V1","evidence":"CAPABILITIES.md#engineering","authority":"Product PR, not marketplace publication","dependencies":"Active campaign, isolated plugin tests and ratification records","budget":"One unblocked item; build and acceptance checks","requiredSecrets":[],"fallback":"None verified; fail closed","limitations":"Use disposable plugin fixtures only. No live install or publishing.","prompt":"../CLOUD_ROUTINES.md#10-skill-heaven-product-push","anchor":"heaven-push","sha256":"505a80634b8b6b7c0998ca69b70f94c985ce63a37ddf7c025f07b8e4bcfb1b26","nextAtCheck":"2026-12-17T15:35:00+08:00","effort":"High","coverage":"unverified end to end","scheduledEvidence":"AWAITING_FIRST_SCHEDULED_RUN"},{"id":"G11","name":"Research Site Keeper","provider":"Claude","account":"primary","runtime":"Claude Code Cloud","environment":"gaia-engineering","repositories":["gaia-research","gaia-skill-tree"],"tier":"engineering","cadence":"Weekly","manila":"Tue 15:40","cron":"40 15 * * 2","timezone":"Asia/Manila","monthlyRuns":4.35,"desired":"enabled","observed":"enabled","observedCron":"40 15 * * 2","verifiedOn":"2026-12-16","level":"V1","evidence":"CAPABILITIES.md#engineering","authority":"Repairs and drafts; visual gate","dependencies":"Craft resync, audit browser, ledger and public claims","budget":"One audit; at most one draft on first Tuesday","requiredSecrets":[],"fallback":"None verified; fail closed","limitations":"Browser available. Full rendering untested; public changes need founder approval.","prompt":"../CLOUD_ROUTINES.md#11-research-site-keeper","anchor":"research-keeper","sha256":"f1bf2fc5ec88d3d92402dfffab816840077964c8055a03d7d74da2e85ce3d269","nextAtCheck":"2026-12-22T15:40:00+08:00","effort":"Medium","coverage":"unverified end to end","scheduledEvidence":"AWAITING_FIRST_SCHEDULED_RUN"},{"id":"G12","name":"Self-Learning Documentation","provider":"Claude","account":"primary","runtime":"Claude Code Cloud","environment":"gaia-engineering","repositories":["gaia-skill-tree","gaia-research","gaia-skill-heaven","gaia-security","restricted","agent-playbook"],"tier":"engineering","cadence":"Weekly","manila":"Fri 14:30","cron":"30 14 * * 5","timezone":"Asia/Manila","monthlyRuns":4.35,"desired":"enabled","observed":"enabled","observedCron":"30 14 * * 5","verifiedOn":"2026-12-16","level":"V1","evidence":"CAPABILITIES.md#engineering","authority":"Evidence-led guidance PRs","dependencies":"Seven days of PRs, incidents, skill mirrors and Steward findings","budget":"One lesson pass and at most one focused PR per repo","requiredSecrets":[],"fallback":"None verified; fail closed","limitations":"Use existing Steward findings for retired checks; no duplicate documentation schedule.","prompt":"../CLOUD_ROUTINES.md#12-self-learning-documentation","anchor":"self-learning","sha256":"6e50340e11c9410eba56e68f1c9a576c000a7a0014f0842d2badea07751c93f5","nextAtCheck":"2026-12-18T14:30:00+08:00","effort":"High","coverage":"unverified end to end","scheduledEvidence":"AWAITING_FIRST_SCHEDULED_RUN"},{"id":"G13","name":"Release Train","provider":"Claude","account":"primary","runtime":"Claude Code Cloud","environment":"gaia-engineering","repositories":["gaia-skill-tree","gaia-skill-heaven"],"tier":"engineering","cadence":"Weekly","manila":"Fri 15:20","cron":"20 15 * * 5","timezone":"Asia/Manila","monthlyRuns":4.35,"desired":"enabled","observed":"enabled","observedCron":"20 15 * * 5","verifiedOn":"2026-12-16","level":"V1","evidence":"CAPABILITIES.md#engineering","authority":"Release preparation only","dependencies":"Merged changes, lockstep, wheel and plugin acceptance","budget":"One candidate per changed product; no tags or publish","requiredSecrets":[],"fallback":"None verified; fail closed","limitations":"No publication, marketplace changes or duplicate release PRs.","prompt":"../CLOUD_ROUTINES.md#13-release-train","anchor":"release-train","sha256":"1f5a4a36eb2ce5bb69e9e3de733f2ecf7349133b2c9860d8ce4dfd53c679b274","nextAtCheck":"2026-12-18T15:20:00+08:00","effort":"High","coverage":"unverified end to end","scheduledEvidence":"AWAITING_FIRST_SCHEDULED_RUN"},{"id":"G14","name":"Security and Supply Chain Sweep","provider":"Claude","account":"primary","runtime":"Claude Code Cloud","environment":"gaia-engineering","repositories":["gaia-security","gaia-skill-tree","gaia-skill-heaven","gaia-research"],"tier":"engineering","cadence":"Weekly","manila":"Sat 10:20","cron":"20 10 * * 6","timezone":"Asia/Manila","monthlyRuns":4.35,"desired":"enabled","observed":"enabled","observedCron":"20 10 * * 6","verifiedOn":"2026-12-16","level":"V1","evidence":"CAPABILITIES.md#engineering","authority":"Maintenance proposals from existing reports only","dependencies":"Approved maintenance evidence, lockfiles and package tests","budget":"One pass over existing reports; no fresh scans","requiredSecrets":[],"fallback":"None verified; fail closed","limitations":"Maintenance subset only: existing reports and reviewed updates, not new scans. Full sweep not covered.","prompt":"../CLOUD_ROUTINES.md#14-security-and-supply-chain-sweep","anchor":"security-sweep","sha256":"55f66ef2c2283b095b40dd92b5eb7fd4b30b688e6c49dacc364bc53619ce0023","nextAtCheck":"2026-12-19T10:20:00+08:00","effort":"High","coverage":"maintenance subset","scheduledEvidence":"AWAITING_FIRST_SCHEDULED_RUN"},{"id":"G15","name":"Founder Weekly Brief","provider":"Claude","account":"primary","runtime":"Claude Code Cloud","environment":"gaia-engineering","repositories":["gaia-skill-tree","gaia-research","gaia-skill-heaven","gaia-security","restricted","agent-playbook"],"tier":"engineering","cadence":"Weekly","manila":"Sun 18:30","cron":"30 18 * * 0","timezone":"Asia/Manila","monthlyRuns":4.35,"desired":"enabled","observed":"enabled","observedCron":"30 18 * * 0","verifiedOn":"2026-12-16","level":"V1","evidence":"CAPABILITIES.md#engineering","authority":"Private synthesis and sanitized record PR","dependencies":"Steward scan, lane status, founder output, CI and fleet receipts","budget":"Seven days; one brief and one record; no guessed sensor results","requiredSecrets":[],"fallback":"None verified; fail closed","limitations":"Real Steward outputs required. Unavailable provider history is unknown; no private material in public reports.","prompt":"../CLOUD_ROUTINES.md#15-founder-weekly-brief","anchor":"founder-brief","sha256":"47505e51f82478f44903c44327c10f73aaa9d0d8e6b98ea25e34058fcd814ffa","nextAtCheck":"2026-12-20T18:30:00+08:00","effort":"High","coverage":"unverified end to end","scheduledEvidence":"AWAITING_FIRST_SCHEDULED_RUN"},{"id":"G16","name":"Monthly Closeout","provider":"Claude","account":"primary","runtime":"Claude Code Cloud","environment":"gaia-engineering","repositories":["gaia-skill-tree"],"tier":"advanced","cadence":"Monthly","manila":"Day 2 11:15","cron":"15 11 2 * *","timezone":"Asia/Manila","monthlyRuns":1,"desired":"enabled","observed":"enabled","observedCron":"15 11 2 * *","verifiedOn":"2026-12-16","level":"V1","evidence":"CAPABILITIES.md#engineering","authority":"Closeout proposal","dependencies":"Monthly ledger, prior checkpoint and independent verification","budget":"One completed month, 13 checks, desktop and phone preview","requiredSecrets":[],"fallback":"None verified; fail closed","limitations":"Durable checkpoints and independent review required. Rendering not yet exercised.","prompt":"../CLOUD_ROUTINES.md#16-monthly-closeout","anchor":"monthly-closeout","sha256":"24e4553cecb6b89f0a06792b3e47d3decea9fad0cc229523b2abca88c47ac226","nextAtCheck":"2027-01-02T11:15:00+08:00","effort":"High","coverage":"unverified end to end","scheduledEvidence":"AWAITING_FIRST_SCHEDULED_RUN"},{"id":"G17","name":"Meta Sweep and Calibration","provider":"Claude","account":"primary","runtime":"Claude Code Cloud","environment":"gaia-engineering","repositories":["gaia-skill-tree"],"tier":"advanced","cadence":"Monthly","manila":"Day 16 11:15","cron":"15 11 16 * *","timezone":"Asia/Manila","monthlyRuns":1,"desired":"enabled","observed":"enabled","observedCron":"15 11 16 * *","verifiedOn":"2026-12-16","level":"V1","evidence":"CAPABILITIES.md#engineering","authority":"Evidence repair and calibration proposals","dependencies":"Audit queue, sweep, evidence pipeline and generated docs","budget":"One 13-dimension sweep; flagged items only","requiredSecrets":[],"fallback":"None verified; fail closed","limitations":"No calibration or ratification. Independent audit required before proposals.","prompt":"../CLOUD_ROUTINES.md#17-meta-sweep-and-calibration","anchor":"meta-sweep","sha256":"1175f094a70d657b8f84937785669b6c04f3facbe2231d0197a0ac64c6a34322","nextAtCheck":"2026-12-16T11:15:00+08:00","effort":"High","coverage":"unverified end to end","scheduledEvidence":"AWAITING_FIRST_SCHEDULED_RUN"},{"id":"G18","name":"Right-to-Ship Audit","provider":"Claude","account":"primary","runtime":"Claude Code Cloud","environment":"gaia-engineering","repositories":["gaia-skill-tree","gaia-research","gaia-skill-heaven","gaia-security","restricted","agent-playbook"],"tier":"advanced","cadence":"Monthly","manila":"Day 9 11:25","cron":"25 11 9 * *","timezone":"Asia/Manila","monthlyRuns":1,"desired":"enabled","observed":"enabled","observedCron":"25 11 9 * *","verifiedOn":"2026-12-16","level":"V1","evidence":"CAPABILITIES.md#engineering","authority":"Process proposals only for protected rails","dependencies":"Review history, rules and CI","budget":"One 30-day review; three repair rounds maximum","requiredSecrets":[],"fallback":"None verified; fail closed","limitations":"Proposal only for rails. Never widen authority, permissions or remove checks.","prompt":"../CLOUD_ROUTINES.md#18-right-to-ship-audit","anchor":"ship-audit","sha256":"4393fb2483e23a626b41ed4b9c45056f1e7cef59e48e6ab90b6a3563e3fdd969","nextAtCheck":"2027-01-09T11:25:00+08:00","effort":"High","coverage":"unverified end to end","scheduledEvidence":"AWAITING_FIRST_SCHEDULED_RUN"},{"id":"G19","name":"Lore Continuity Check","provider":"Claude","account":"primary","runtime":"Claude Code Cloud","environment":"gaia-private","repositories":["restricted","gaia-research"],"tier":"engineering","cadence":"Monthly","manila":"Day 1 & 15 14:10","cron":"10 14 1,15 * *","timezone":"Asia/Manila","monthlyRuns":2,"desired":"enabled","observed":"enabled","observedCron":"10 14 1,15 * *","verifiedOn":"2026-12-16","level":"V1","evidence":"CAPABILITIES.md#engineering","authority":"Private working material only","dependencies":"Private continuity records and public product references","budget":"One continuity pass, one working piece, one private issue and PR","requiredSecrets":[],"fallback":"None verified; fail closed","limitations":"Private receipts and working material only; public references read-only. No canon decisions or publishing.","prompt":"../CLOUD_ROUTINES.md#19-lore-continuity-check","anchor":"lore-continuity","sha256":"382c56ef5e77f72c2f2bf95ccbf79206089c77f2595f9bc4350c4973b0cfd693","nextAtCheck":"2027-01-01T14:10:00+08:00","effort":"High","coverage":"unverified end to end","scheduledEvidence":"AWAITING_FIRST_SCHEDULED_RUN"}]}</script>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const {routines,revision} = JSON.parse(byId('snapshot').textContent);
+const fields = ['provider','account','repositories','observed','level'];
+const destinations = {Claude:'https://claude.ai/code/routines',Antigravity:'https://antigravity.google.com/',ChatGPT:'https://chatgpt.com/scheduled'};
+const tabs = [...document.querySelectorAll('.tabs button[aria-pressed]')];
+const node = (tag, text, cls) => {
+  const item = document.createElement(tag);
+  if (text) item.textContent = text;
+  if (cls) item.className = cls;
+  return item;
+};
+function link(text, href) {
+  const item = node('a',text);
+  item.href = href;
+  return item;
+}
+function line(top, bottom, cls) {
+  const box = node('span',null,cls);
+  box.append(node('span',top),node('small',bottom));
+  return box;
+}
+function row(r) {
+  const item = node('details');
+  const head = node('summary',null,'grid');
+  const actual = line(r.observed,r.level+(r.coverage==='maintenance subset'?' · limited':''),'observed');
+  actual.firstChild.className = 'state';
+  head.append(node('span',r.id,'code'),node('b',r.name),line(r.manila,'Target · Manila','schedule'),line(r.provider,r.account,'owner'),actual);
+  const body = node('div',null,'info');
+  const info = node('dl');
+  const facts = [
+    ['Desired',r.desired+' · '+r.cron+' · '+r.timezone],
+    ['Observed',r.verifiedOn+' · '+r.observed+(r.observedCron?' · '+r.observedCron+' Manila':'')],
+    ['Next at check',r.nextAtCheck.replace('T',' ').slice(0,16)+' Manila'],
+    ['Evidence',r.scheduledEvidence.replaceAll('_',' ').toLowerCase()+' · '+r.coverage],
+    ['Runtime',r.runtime+' / '+r.environment+' · '+r.tier+' · '+r.effort],
+    ['Repositories',r.repositories.join(', ')],
+    ['Required',r.dependencies],['Authority',r.authority],
+    ['Budget',r.budget+' · about '+r.monthlyRuns+' runs/month'],
+    ['Standby',r.fallback],['Standard SHA-256',r.sha256]
+  ];
+  for (const [key,value] of facts) {
+    const dd = node('dd');
+    dd.append(node(key==='Standard SHA-256'?'code':'span',value));
+    info.append(node('dt',key),dd);
+  }
+  const actions = node('div',null,'links');
+  actions.append(link('Canonical prompt','https://github.com/gaia-research/gaia-skill-tree/blob/'+revision+'/founder/'+r.prompt.slice(3)),link(r.provider+' dashboard',destinations[r.provider]),link('Evidence and gaps','../automation/'+r.evidence));
+  body.append(node('p',r.limitations),info,actions);
+  item.append(head,body);
+  return item;
+}
+for (const key of fields) {
+  byId(key).add(new Option('All',''));
+  for (const v of [...new Set(routines.flatMap(r=>r[key]))].sort()) byId(key).add(new Option(v,v));
+}
+function render() {
+  const cadence = tabs.find(t=>t.ariaPressed==='true').textContent;
+  const q = byId('query').value.toLowerCase().trim();
+  const hits = routines.filter(r=>(cadence==='All'||r.cadence===cadence) &&
+    fields.every(k=>!byId(k).value||[r[k]].flat().includes(byId(k).value)) &&
+    [r.id,r.name,r.dependencies,r.environment,r.provider,r.account,r.observed,...r.repositories].join(' ').toLowerCase().includes(q));
+  byId('count').textContent = hits.length+' of '+routines.length;
+  byId('list').replaceChildren(...hits.map(row));
+  if (!hits.length) byId('list').append(node('p','No matches. Reset the filters or try another ID.'));
+}
+for (const tab of tabs) tab.onclick = () => {
+  for (const t of tabs) t.ariaPressed = String(t===tab);
+  render();
+};
+byId('filters').oninput = render;
+byId('filters').onsubmit = event => event.preventDefault();
+byId('reset').onclick = () => { byId('filters').reset(); tabs[0].click(); };
+byId('summary').textContent = routines.length+' routines · '+routines.filter(r=>r.observed==='enabled').length+' enabled · '+routines.filter(r=>r.observed==='paused').length+' paused · '+routines.filter(r=>r.observed==='missing').length+' missing from target · '+routines.filter(r=>r.scheduledEvidence==='AWAITING_FIRST_SCHEDULED_RUN').length+' awaiting first scheduled run';
+render();
+</script>
+</body>
+</html>
