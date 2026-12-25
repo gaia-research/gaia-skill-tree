@@ -110,15 +110,25 @@ def _archive_history(history_dir: Path, state: dict, generated_at: str) -> None:
         "skills": state,
     })
 
-    # Prune history files older than 30 days
-    cutoff = _utcnow() - timedelta(days=30)
-    for f in sorted(history_dir.glob("*.json")):
+    # Prune history files older than 30 days. Until a snapshot at least a week old
+    # exists, keep the newest expired one: it is still the baseline (#2772).
+    now = _utcnow()
+    expired: list[tuple[datetime, Path]] = []
+    hasWeekOldBaseline = False
+    for f in history_dir.glob("*.json"):
         try:
             file_date = datetime.strptime(f.stem, "%Y-%m-%d")
-            if file_date < cutoff:
-                f.unlink()
         except ValueError:
-            pass  # skip files that don't match date pattern
+            continue  # skip files that don't match date pattern
+        if file_date < now - timedelta(days=30):
+            expired.append((file_date, f))
+        elif file_date <= now - timedelta(days=7):
+            hasWeekOldBaseline = True
+    expired.sort()
+    if expired and not hasWeekOldBaseline:
+        expired.pop()
+    for _, f in expired:
+        f.unlink()
 
 
 def _find_history_snapshot(
@@ -147,7 +157,7 @@ def _find_history_snapshot(
     for _, f in sorted(snapshots, key=preference):
         try:
             skills = json.loads(f.read_text(encoding="utf-8")).get("skills")
-        except (AttributeError, json.JSONDecodeError, OSError):
+        except (AttributeError, ValueError, OSError):  # ValueError: bad JSON or encoding
             continue
         if isinstance(skills, dict) and skills:
             return skills, f.stem
@@ -414,6 +424,7 @@ def _write_rss(
     trending_7d: list[dict],
     generated_at: str,
     latest_report: dict | None = None,
+    compared_with: str | None = None,
 ) -> None:
     """Write valid RSS 2.0 feed.xml for the top 20 trending skills.
 
@@ -525,13 +536,14 @@ def _write_rss(
         )
 
     items_block = "\n".join(items_xml)
+    period = f"since {compared_with}" if compared_with else "this week"
     rss = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
         '  <channel>\n'
         '    <title>Gaia Trending Skills</title>\n'
         '    <link>https://gaiaskilltree.com/trending/</link>\n'
-        '    <description>Skills gaining trust this week — ranked by evidence velocity, not hype.</description>\n'
+        f'    <description>Skills gaining trust {period} — ranked by evidence velocity, not hype.</description>\n'
         '    <language>en-us</language>\n'
         f'    <lastBuildDate>{last_build}</lastBuildDate>\n'
         '    <atom:link href="https://gaiaskilltree.com/api/v1/trending/feed.xml"'
@@ -696,6 +708,7 @@ def run(out_dir: Path) -> int:
         trending_7d_data.get("skills", []),
         generated_at,
         latest_report=_load_latest_report(trending_dir),
+        compared_with=compared_7d,
     )
 
     print(f"Trending projection written to {trending_dir}/")

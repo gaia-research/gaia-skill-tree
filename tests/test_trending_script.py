@@ -435,7 +435,7 @@ def test_baseline_choice(tmp_path, ages, expected):
 def test_unreadable_baseline_falls_through_to_the_next(tmp_path):
     now = datetime(2026, 12, 22)
     _writeHistory(tmp_path, {15: 2.0}, now)
-    (tmp_path / "2026-12-15.json").write_text("{broken")
+    (tmp_path / "2026-12-15.json").write_bytes(b"\xff\xfe{broken")
     assert btp._find_history_snapshot(tmp_path, now - timedelta(days=7))[1] == "2026-12-07"
     assert btp._find_history_snapshot(tmp_path / "empty", now) == ({}, None)
 
@@ -451,7 +451,6 @@ def test_run_with_a_history_gap_lists_only_real_movement(tmp_path, monkeypatch, 
         written.rename(apiRoot)
     monkeypatch.setattr(btp, "ROOT", tmp_path)
     monkeypatch.setattr(btp, "_utcnow", lambda: now)
-    monkeypatch.setattr(btp, "_write_rss", lambda *a, **k: None)
     prior = {"alice/foo": {"tm": 50.0}, "bob/same": {"tm": 300.0}}
     trending = tmp_path / "out" / "trending"
     (trending / "history").mkdir(parents=True)
@@ -468,3 +467,17 @@ def test_run_with_a_history_gap_lists_only_real_movement(tmp_path, monkeypatch, 
             "alice/foo": (10.0, False),
             "cy/new": (20.0, True),
         }
+    assert "Skills gaining trust since 2026-12-07" in (trending / "feed.xml").read_text(encoding="utf-8")
+
+
+def test_prune_keeps_the_only_baseline_until_a_week_old_one_exists(tmp_path, monkeypatch):
+    now = datetime(2026, 12, 22, 16)
+    monkeypatch.setattr(btp, "_utcnow", lambda: now)
+    _writeHistory(tmp_path, {50: 1.0, 34: 2.0}, now)
+    for _ in range(2):  # a same-day rerun must find the same baseline
+        assert btp._find_history_snapshot(tmp_path, now - timedelta(days=7))[1] == "2026-11-18"
+        btp._archive_history(tmp_path, {"alice/foo": {"tm": 3.0}}, "2026-12-22T16:00:00Z")
+        assert sorted(f.stem for f in tmp_path.glob("*.json")) == ["2026-11-18", "2026-12-22"]
+    _writeHistory(tmp_path, {8: 2.5}, now)
+    btp._archive_history(tmp_path, {"alice/foo": {"tm": 3.0}}, "2026-12-22T16:00:00Z")
+    assert sorted(f.stem for f in tmp_path.glob("*.json")) == ["2026-12-14", "2026-12-22"]
