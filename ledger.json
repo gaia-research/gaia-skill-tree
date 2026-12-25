@@ -1,5 +1,5 @@
 {
- "generation": 2854,
+ "generation": 2855,
  "lane": {
   "entries": [
    {
@@ -8723,7 +8723,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-25T03:12:42.536984Z",
-   "expiresAt": "2026-12-25T04:06:43.297738Z",
+   "expiresAt": "2026-12-25T04:06:50.088035Z",
    "holder": "run-20261225T031242Z-2c691686"
   }
  },
@@ -221808,6 +221808,54 @@
      "landings": [],
      "status": "ok"
     },
+    "class_b": {
+     "dispatchId": "dispatch-ee2f594cf1095c655d2a",
+     "dispatched": "debt:credential_review:claude-skills-impeccable-scripts-live-browser-js:e9929c4d312057aa",
+     "dispatchedAll": [
+      {
+       "dispatchId": "dispatch-ee2f594cf1095c655d2a",
+       "dispatched": "debt:credential_review:claude-skills-impeccable-scripts-live-browser-js:e9929c4d312057aa",
+       "stepId": "build:e923058be809:1"
+      },
+      {
+       "dispatchId": "dispatch-07a287ecd7ec539027dc",
+       "dispatched": "debt:credential_review:claude-skills-impeccable-scripts-live-complete-m:7e733fb6d8eb6c77",
+       "stepId": "build:a1fa6e8470b1:1"
+      },
+      {
+       "dispatchId": "dispatch-20494d4add06f8eb6acf",
+       "dispatched": "debt:credential_review:claude-skills-impeccable-scripts-live-manual-edi:a233a6e0c8c303f4",
+       "stepId": "build:35b92d1031b0:1"
+      },
+      {
+       "dispatchId": "dispatch-a62a5e0e2c2bf04739ac",
+       "dispatched": "debt:credential_review:claude-skills-impeccable-scripts-live-poll-mjs:553f98992abb58c0",
+       "stepId": "build:f771e6df3dec:1"
+      },
+      {
+       "dispatchId": "dispatch-dddec4927e072b72278b",
+       "dispatched": "debt:credential_review:claude-skills-impeccable-scripts-live-server-mjs:abdd876bca5fb8bd",
+       "stepId": "build:8ce133efef68:1"
+      },
+      {
+       "dispatchId": "dispatch-055efd4666f3c9bd222b",
+       "dispatched": "debt:credential_review:claude-skills-impeccable-scripts-live-status-mjs:9b0c32302fd6eea1",
+       "stepId": "build:94e2424bcd28:1"
+      },
+      {
+       "dispatchId": "dispatch-7b3b512c8e011977c273",
+       "dispatched": "debt:credential_review:docs-samples-registry-3d-fonts-html:f40389a1e71481f0",
+       "stepId": "build:f2d770105405:1"
+      },
+      {
+       "dispatchId": "dispatch-be864f418e902b6f31f8",
+       "dispatched": "debt:credential_review:founder-handovers-2026-10-21-steward-issue-hygie:3daf6824556d9ee9",
+       "stepId": "build:4485197223a3:1"
+      }
+     ],
+     "status": "awaiting-build",
+     "stepId": "build:e923058be809:1"
+    },
     "observe": {
      "authorityCounts": {
       "A": 1,
@@ -222521,7 +222569,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-25T03:36:43.304929Z",
+ "updatedAt": "2026-12-25T03:36:50.088707Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
