@@ -1,0 +1,38 @@
+{
+  "bundleId": "d00a8a5c05bc4b93fff3918e4ffbfc80cd9b2c3e0ce912e8bd7aba65d5a8690d",
+  "identity": {
+    "artifacts": {
+      "builder-prompt": {
+        "name": "builder-prompt.md",
+        "sha256": "37b1f89bd6496203e537f56c30fbb19f9c76a68d4bdd4d4e6ac249a12d5ad4bf",
+        "size": 6546
+      },
+      "dispatch-receipt": {
+        "name": "steward-20261225T032418Z-e1459282c557b69f.json",
+        "sha256": "cc81a13d239601a0b10637d34607bbc11894203435aa30f473ebf05799500214",
+        "size": 5580
+      },
+      "scan-receipt": {
+        "name": "steward-20261225T032418Z-e04dd0d0b58a79bd.json",
+        "sha256": "f59795eb7634a1ba216ab50754f27b7845a97623f66eadd0b4e760d611d4229a",
+        "size": 23380
+      }
+    },
+    "debtId": "debt:credential_review:claude-skills-impeccable-scripts-live-poll-mjs:553f98992abb58c0",
+    "dispatchId": "dispatch-a62a5e0e2c2bf04739ac",
+    "dispatchReceiptId": "steward-20261225T032418Z-e1459282c557b69f",
+    "kind": "dispatch",
+    "parent": null,
+    "scanReceiptId": "steward-20261225T032418Z-e04dd0d0b58a79bd",
+    "sourceCommit": "2dd0cfc37edd11ab30dd789c236a8cdffaaf68f6",
+    "writer": {
+      "agentId": "cli",
+      "role": "lead",
+      "runId": "run-20261225T031242Z-2c691686"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-25T03:26:33Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
