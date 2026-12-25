@@ -1,5 +1,5 @@
 {
- "generation": 2803,
+ "generation": 2804,
  "lane": {
   "entries": [
    {
@@ -8591,7 +8591,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-25T02:52:18.600987Z",
-   "expiresAt": "2026-12-25T03:26:46.812791Z",
+   "expiresAt": "2026-12-25T03:26:51.821308Z",
    "holder": "run-20261225T025218Z-9b7b0be3"
   }
  },
@@ -218212,7 +218212,7 @@
     "push": true,
     "routine": null
    },
-   "phase": "class_b",
+   "phase": "verify",
    "phases": {
     "class_a": {
      "issueClosures": {
@@ -218222,6 +218222,11 @@
       "skipped": []
      },
      "landings": [],
+     "status": "ok"
+    },
+    "class_b": {
+     "dispatched": null,
+     "reason": "8 dispatch(es) are building or verified but not integrated, at the maxInFlight ceiling of 8",
      "status": "ok"
     },
     "observe": {
@@ -218888,6 +218893,12 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:class_a"
+    },
+    {
+     "at": "2026-12-25T02:56:51.266242Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:class_b"
     }
    ],
    "thinkingEfforts": [],
@@ -218939,7 +218950,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-25T02:56:46.819339Z",
+ "updatedAt": "2026-12-25T02:56:51.821811Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
