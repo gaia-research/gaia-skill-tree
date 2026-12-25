@@ -11,7 +11,7 @@ level: 2★
 description: Maps trigger events to optimal agent combinations for background task
   execution with performance tracking and adaptive feedback.
 links:
-  github: https://github.com/ruvnet/ruflo
+  github: https://github.com/ruvnet/ruflo/blob/main/.claude/skills/worker-integration/SKILL.md
 tags:
 - worker
 - dispatch
@@ -19,7 +19,7 @@ tags:
 - event-driven
 - performance-tracking
 createdAt: '2026-05-19'
-updatedAt: '2026-08-30'
+updatedAt: '2026-12-22'
 suiteRef: ruvnet/ruflo
 evidence:
 - class: B
@@ -56,6 +56,10 @@ timeline:
   contributor: mbtiongson1
   details: 'TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
     #1600)'
+- timestamp: '2026-12-22T02:42:33Z'
+  action: note
+  contributor: unknown
+  details: Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/worker-integration/SKILL.md
 trustMagnitude: 36.0
 overallTrustGrade: C
 apexGateStatus:

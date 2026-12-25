@@ -1,0 +1,104 @@
+name: PyPI install smoke test
+
+# After each PyPI publish, install the released gaia-cli from PyPI into a clean
+# venv (outside the repo) and check that it works for a user: the bundled
+# registry snapshot is present and `gaia skills search` finds a known skill.
+# Catches empty or broken wheels like #2710 on the release that shipped them.
+#
+# Read-only: it publishes nothing and writes nothing to the repo.
+# Run by hand: Actions tab -> "PyPI install smoke test" -> Run workflow, with an
+# optional version (blank = latest on PyPI).
+
+on:
+  workflow_run:
+    workflows: ["Publish gaia-cli to PyPI"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "gaia-cli version to test (blank = latest on PyPI)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Install gaia-cli from PyPI and smoke test
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+
+      - name: Resolve version
+        id: ver
+        env:
+          INPUT_VERSION: ${{ github.event.inputs.version }}
+          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          VERSION="${INPUT_VERSION:-}"
+          if [ -z "$VERSION" ] && [ -n "${RUN_SHA:-}" ]; then
+            # The version that was just published is the one in pyproject.toml
+            # at the commit the publish run built.
+            VERSION=$(curl -fsSL "https://raw.githubusercontent.com/${REPO}/${RUN_SHA}/pyproject.toml" \
+              | grep '^version = ' | sed 's/version = "\(.*\)"/\1/')
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "Testing gaia-cli ${VERSION:-latest}"
+
+      - name: Install from PyPI into a clean venv
+        env:
+          VERSION: ${{ steps.ver.outputs.version }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          python -m venv smoke-venv
+          . smoke-venv/bin/activate
+          python -m pip install --upgrade pip
+          SPEC="gaia-cli"
+          [ -n "$VERSION" ] && SPEC="gaia-cli==${VERSION}"
+          # PyPI can take a few minutes to serve a fresh upload.
+          for i in 1 2 3 4 5 6; do
+            if python -m pip install --no-cache-dir "$SPEC"; then break; fi
+            [ "$i" = 6 ] && { echo "::error::could not install ${SPEC} from PyPI"; exit 1; }
+            echo "Not available yet, retrying in 30s ($i/6)"; sleep 30
+          done
+          python -m pip show gaia-cli
+
+      - name: Check bundled registry snapshot
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          . smoke-venv/bin/activate
+          python - <<'PY'
+          import sys
+          from importlib.resources import files
+          reg = files("gaia_cli") / "data" / "registry"
+          missing = [n for n in ("gaia.json", "named-skills.json") if not (reg / n).is_file()]
+          if missing:
+              print(f"::error::installed gaia-cli is missing bundled {', '.join(missing)} (see #2710)")
+              sys.exit(1)
+          print("Bundled registry snapshot present.")
+          PY
+
+      - name: Smoke test the CLI
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          . smoke-venv/bin/activate
+          gaia --help > /dev/null
+          OUT=$(gaia skills search grill 2>&1 || true)
+          echo "$OUT"
+          if echo "$OUT" | grep -qi "no skills found"; then
+            echo "::error::gaia skills search returned no skills from the bundled catalogue"
+            exit 1
+          fi
+          echo "$OUT" | grep -qi "grill" || { echo "::error::expected a grill skill in search results"; exit 1; }
+          echo "Smoke test passed."
