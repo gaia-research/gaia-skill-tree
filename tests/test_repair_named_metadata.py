@@ -174,6 +174,16 @@ def test_origin_url_on_a_registry_only_record_adds_no_installer_link(tmp_path, n
     assert legacy in meta["timeline"][-1]["details"] and "registry-only" in meta["timeline"][-1]["details"]
 
 
+@pytest.mark.parametrize("legacy", [BLOB, "https://example.org/suite-home"])
+def test_origin_url_on_a_suite_capstone_adds_no_installer_link(tmp_path, named, legacy):
+    writeRecord(named, {**META, "createdAt": "2026-01-01", "origin": legacy,
+                        "suiteComponents": ["alice/one", "alice/two"]})
+    assert repair.repairNamedMetadataCommand(args(tmp_path, origin=True)) == 0
+    meta, _ = _parse_md(named)
+    assert meta["origin"] is False and "links" not in meta and "installable" not in meta
+    assert legacy in meta["timeline"][-1]["details"] and "suite capstone" in meta["timeline"][-1]["details"]
+
+
 def test_origin_url_with_an_empty_links_key_moves_the_url(tmp_path, named):
     writeRecord(named, {**META, "createdAt": "2026-01-01", "origin": BLOB, "links": None})
     assert repair.repairNamedMetadataCommand(args(tmp_path, origin=True)) == 0

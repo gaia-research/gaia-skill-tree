@@ -79,9 +79,9 @@ def normalizeOriginUrl(sid: str, meta: dict) -> str:
     """Retire a legacy URL in ``origin`` without assigning or erasing provenance.
 
     ``origin`` is a historical boolean; a URL there is source attribution in the
-    wrong key. The URL moves to ``links.github`` only when the record is
-    installable and has no installer link; otherwise the existing links are
-    kept. The URL is always quoted in the timeline note, so the record never
+    wrong key. The URL moves to ``links.github`` only when the record is an
+    installable non-suite skill with no installer link; otherwise the existing
+    links are kept. The URL is always quoted in the timeline note, so the record never
     loses it.
     """
     legacy = meta.get("origin")
@@ -105,6 +105,10 @@ def normalizeOriginUrl(sid: str, meta: dict) -> str:
         # Registry-only records carry no installer link (CONTRIBUTING.md §12).
         detail = (f"Retired legacy URL-valued origin {legacy}; origin set to false. "
                   "The record is registry-only, so no links.github was added.")
+    elif meta.get("suiteComponents"):
+        # A suite capstone installs through its components and needs no link of its own.
+        detail = (f"Retired legacy URL-valued origin {legacy}; origin set to false. "
+                  "The record is a suite capstone, so no links.github was added.")
     else:
         candidate = installerLink(legacy)
         if candidate is None:
