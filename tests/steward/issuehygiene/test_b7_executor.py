@@ -331,7 +331,8 @@ def test_a_compact_action_is_re_derived_and_posts_the_full_preserved_payload(tmp
     import shutil
     from tests.steward.issuehygiene.e_fakes import REPO_ROOT
     shutil.copy(REPO_ROOT / "founder" / "steward" / "POLICY.yaml", root / "founder" / "steward" / "POLICY.yaml")
-    editPolicy(root, {"writesEnabled": True})
+    from gaia_cli.steward.issuehygiene.hygienepolicy import KNOWN_RULE_IDS
+    editPolicy(root, {"writesEnabled": True, "enabledRules": list(KNOWN_RULE_IDS)})
     from tests.steward.issuehygiene.e_fakes import approveClosureFixture
     approveClosureFixture(root)
     plan = planClosures(manifest, policyFor())[0]

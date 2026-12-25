@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import json
 import re
 from pathlib import Path
 
@@ -216,7 +217,11 @@ def test_amended_resolution_requires_campaign_authority_link_and_writes_stay_dis
         decidedBindings(records)
 
     policy = yaml.safe_load((ROOT / "founder/steward/POLICY.yaml").read_text())
-    assert policy["issueHygiene"]["writesEnabled"] is False
+    hygiene = policy["issueHygiene"]
+    if hygiene["writesEnabled"] is not False:
+        batch = json.loads((ROOT / "founder/steward/decisions/steward-issue-hygiene-batch-2026-12-21.json").read_text())
+        assert (batch["status"], batch["resolution"]) == ("decided", "approved")
+        assert hygiene["enabledRules"] == ["A1-child-curated"]
     assert set(BINDINGS) == {"q-08ecd62d", "q-2568173e", "q-bfd37238", "q-6720aecf"}
 
 

@@ -2,8 +2,8 @@
 
 Closures carry receipts naming both the Steward owner and the worker, the ratified authority record, the exact
 closure proof, and the issue's state before and after. A reopened issue is respected and never re-closed. A closure
-with no attributable owner or worker is not performed. Nothing here switches writes on: the shipped policy keeps
-``writesEnabled: false`` and the kill switch is untouched.
+with no attributable owner or worker is not performed. Nothing here switches writes on by itself: the shipped policy writes only
+under the approved bounded-batch record, and the kill switch is untouched.
 """
 
 from __future__ import annotations
@@ -68,15 +68,18 @@ def test_the_decision_record_separates_current_status_from_history() -> None:
     assert not any("remains an unratified" in item or "claimed founder authorization" in item for item in current)
 
 
-def test_ratification_does_not_switch_writes_on() -> None:
+def test_ratification_alone_does_not_switch_writes_on() -> None:
+    """The ratification never turns writes on by itself: only the bounded-batch record does, and only for A1."""
     raw = yaml.safe_load((REPO_ROOT / "founder/steward/POLICY.yaml").read_text(encoding="utf-8"))["issueHygiene"]
 
     policy = loadHygienePolicy(raw)
 
-    assert raw["writesEnabled"] is False and policy.writesEnabled is False
-    assert policy.enabledRules == (
-        "A1-child-curated", "A2-umbrella-synced", "A3-umbrella-superseded", "A4-duplicate-child", "A5-botreport-superseded",
-    )
+    if raw["writesEnabled"] is False:
+        assert policy.writesEnabled is False
+    else:
+        batch = json.loads((REPO_ROOT / "founder/steward/decisions/steward-issue-hygiene-batch-2026-12-21.json").read_text(encoding="utf-8"))
+        assert (batch["status"], batch["resolution"]) == ("decided", "approved")
+        assert policy.writesEnabled is True and policy.enabledRules == ("A1-child-curated",)
     assert raw["a5Disabled"] == []  # A5 stays unprovable until a workflow is listed
     assert raw["maxClosuresPerRun"] == 10
 

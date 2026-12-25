@@ -382,6 +382,26 @@ def editPolicy(root: Path, overrides: Mapping[str, Any]) -> None:
     target.write_text(yaml.safe_dump(raw, sort_keys=False), encoding="utf-8")
 
 
+def pinnedPolicyText(writes: bool, rules: Any = None) -> str:
+    """The live POLICY.yaml with ``issueHygiene.writesEnabled`` and ``enabledRules`` pinned explicitly.
+
+    Fixtures must not inherit the live switch (the shipped policy changes with each bounded batch): a fixture that
+    needs writes on, or the full A1-A5 allowlist, or a dry-run, states it here. ``rules`` defaults to all five rules.
+    """
+    raw = yaml.safe_load((REPO_ROOT / "founder" / "steward" / "POLICY.yaml").read_text(encoding="utf-8"))
+    raw["issueHygiene"] = {**raw["issueHygiene"], "writesEnabled": writes,
+                           "enabledRules": list(KNOWN_RULE_IDS if rules is None else rules)}
+    return yaml.safe_dump(raw, sort_keys=False)
+
+
+def pinPolicyFile(path: Path, writes: bool, rules: Any = None) -> None:
+    """Rewrite a checkout's POLICY.yaml with the switch pinned (see ``pinnedPolicyText``), keeping every other key."""
+    raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+    raw["issueHygiene"] = {**raw["issueHygiene"], "writesEnabled": writes,
+                           "enabledRules": list(raw["issueHygiene"]["enabledRules"] if rules is None else rules)}
+    path.write_text(yaml.safe_dump(raw, sort_keys=False), encoding="utf-8")
+
+
 def approveClosureFixture(root: Path) -> None:
     """Synthetic founder ruling in a temporary test checkout, never the repository."""
     from gaia_cli.steward.issuehygiene.authority import DECISION_PATH, DECISION_ID
@@ -402,7 +422,7 @@ def makeCheckout(
     """A temporary git checkout with the real POLICY.yaml and the given census and registry.
 
     A test checkout is a writable fixture by default: ``writesEnabled`` is set to true, because the
-    shipped policy is dry-run (B5). Pass ``policy={"writesEnabled": False}`` to test the dry-run.
+    live policy state is never inherited; all five rules are enabled unless overridden. Pass ``policy={"writesEnabled": False}`` to test the dry-run.
     ``census`` may be a document (written as JSON) or a raw string (written verbatim, for truncated or
     corrupt files). ``named`` maps ``contributor/slug`` to file text. ``registry/named`` always exists,
     as it does in a real checkout.
@@ -415,7 +435,7 @@ def makeCheckout(
     shutil.copy(REPO_ROOT / "founder" / "steward" / "POLICY.yaml", root / "founder" / "steward" / "POLICY.yaml")
     approveClosureFixture(root)
     copySchema(root)
-    editPolicy(root, {"writesEnabled": True, **(policy or {})})
+    editPolicy(root, {"writesEnabled": True, "enabledRules": list(KNOWN_RULE_IDS), **(policy or {})})
     (root / "registry" / "named").mkdir(parents=True, exist_ok=True)
     if census is not None:
         target = root / CENSUS_INPUT

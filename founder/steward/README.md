@@ -278,9 +278,12 @@ item needs at least one entry; every entry must have exited zero.
 `resolution: "approved"`. The effective policy honors that record only: a rejected or merely
 decided question grants no authority, and changing `writesEnabled` alone cannot emit plans or
 actions, or authorize either script or public library executor. The ratification is not a
-rollout: `issueHygiene.writesEnabled` stays `false` and the kill switch is unchanged until the
-lead has independently verified the path with the existing write switches and gates explicitly
-satisfied. No live closure dry run, pilot or burn-down is authorized by the ratification itself.
+rollout, and no live closure dry run, pilot or burn-down is authorized by the ratification itself.
+**Bounded batch (founder decision 2026-12-21):** `issueHygiene.writesEnabled` is `true` with
+`enabledRules` limited to `A1-child-curated` for the batch that
+`decisions/steward-issue-hygiene-batch-2026-12-21.json` names (43 exact-source GBrain and Addy
+child intakes), at most `maxClosuresPerRun` per run. Re-run the reconcile before each run, and
+set the switch back to `false` with the full A1–A5 list once the batch is done.
 The Oct 21–22 handovers describe historical procedures, not present permission.
 
 Closure receipts are attributable. Each receipt in `.gaia/steward/issue-hygiene/receipts/` names the
@@ -333,7 +336,7 @@ crash), so a stale file cannot pass as current. An exit 3 file is kept so the se
 
 A closure (`forge.close_issue`) is emitted only under an enabled rule A1 to A5, a
 complete census, an unchanged manifest snapshot, and `issueHygiene.writesEnabled: true`.
-The shipped policy has `writesEnabled: false`. With the authority record open, no
+Outside an approved bounded batch the shipped policy has `writesEnabled: false`. With the authority record open, no
 closure plan or action is emitted. In an explicitly approved fixture, disabling
 writes reports proven items as `ready (writes disabled)`; neither case can close.
 

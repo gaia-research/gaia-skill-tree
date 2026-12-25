@@ -100,12 +100,11 @@ def outcomeFor(action: dict, result: str = "closed", **extra) -> dict:
 
 def runnerFor(tmp_path: Path, *extra_sensors, agents: bool = False):
     repo, _bare = makeFixture(tmp_path)
-    # The shipped policy is dry-run (B5). These runner tests exercise the writable path explicitly.
+    # Pinned explicitly, independent of the live switch. These runner tests exercise the writable path explicitly.
     from .e_fakes import approveClosureFixture
     approveClosureFixture(repo)
-    policyFile = repo / "founder/steward/POLICY.yaml"
-    policyFile.write_text(policyFile.read_text(encoding="utf-8").replace("writesEnabled: false", "writesEnabled: true", 1),
-                          encoding="utf-8")
+    from .e_fakes import pinnedPolicyText
+    (repo / "founder/steward/POLICY.yaml").write_text(pinnedPolicyText(True), encoding="utf-8")
     store = fileStore(tmp_path)
     sensors = [IssueHygieneSensor(), *extra_sensors]
     return repo, store, makeRunner(repo, store, sensors, agents=agents)
@@ -247,9 +246,8 @@ def test_a_malformed_outcome_store_is_an_error_never_an_empty_store(tmp_path) ->
 
 def test_policy_writes_disabled_emits_nothing_and_leaves_the_debt_report_only(tmp_path, monkeypatch) -> None:
     repo, store, runner = runnerFor(tmp_path)
-    policy = repo / "founder/steward/POLICY.yaml"
-    policy.write_text(policy.read_text(encoding="utf-8").replace("writesEnabled: true", "writesEnabled: false", 1),
-                      encoding="utf-8")
+    from .e_fakes import pinPolicyFile
+    pinPolicyFile(repo / "founder/steward/POLICY.yaml", False)
     rows = closureRows(2)
     writeCensus(repo, makeCensus(rows))
     stubReconcile(monkeypatch, makeManifest(closureItems(rows)))
