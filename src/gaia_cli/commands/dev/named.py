@@ -3,7 +3,7 @@ import datetime
 from pathlib import Path
 
 from gaia_cli.registry import named_skills_dir
-from gaia_cli.timeline import append_skill_event
+from gaia_cli.timeline import append_skill_event, get_utc_now_iso
 from gaia_cli.commands.dev.helpers import (
     _find_named_file,
     _parse_md,
@@ -69,8 +69,15 @@ def meta_update_named_command(args):
                 fix="Provide a fuller description or omit --description.",
             )
 
+    # An explicitly no-build provenance-only edit never recalculates trust,
+    # changes suite/status fields, or rewrites any other named record.
+    docsLinkOnly = (getattr(args, "docs_link", None) is not None and getattr(args, "no_build", False)
+                    and all(getattr(args, attr, None) is None for attr in (
+                        "status", "description", "name", "title", "catalog_ref", "generic_ref",
+                        "suite_components", "suite_ref", "installation_file", "origin", "github_link", "installable",
+                    )))
     _run_dev_preflights([
-        lambda: preflightNamedSkillMutable(registry_path, skill_id),
+        lambda: preflightNamedSkillMutable(registry_path, skill_id, isolateUnrelatedBodies=docsLinkOnly),
         lambda: _preflight_no_manual_origin(args),
         lambda: _preflight_named_status_identity(skill_id, meta, args),
         check_description,
@@ -185,6 +192,17 @@ def meta_update_named_command(args):
 
     if changed:
         meta["updatedAt"] = datetime.date.today().isoformat()
+        docsDetail = ("Cleared documentation link (links.docs)." if docsLink == ""
+                      else f"Set documentation link (links.docs) to {docsLink}.")
+        if docsChanged and docsLinkOnly:
+            # This record is already locked and proven mutable. Keep the link
+            # and its audit note in one write. The general timeline helper
+            # intentionally rechecks the whole registry and may need a lookup.
+            event = {"timestamp": get_utc_now_iso(), "action": "note", "details": docsDetail + notesSuffix}
+            actor = _get_contributor()
+            if actor:
+                event["contributor"] = actor
+            meta.setdefault("timeline", []).append(event)
         _write_md(target_file, meta, body)
         print(f"Updated named skill frontmatter: {target_file}")
 
@@ -241,11 +259,7 @@ def meta_update_named_command(args):
                     f"Updated GitHub link to {args.github_link}" + notesSuffix,
                     registry_path=registry_path,
                 )
-        if docsChanged:
-            if docsLink == "":
-                docsDetail = "Cleared documentation link (links.docs)."
-            else:
-                docsDetail = f"Set documentation link (links.docs) to {docsLink}."
+        if docsChanged and not docsLinkOnly:
             append_skill_event(
                 skill_id,
                 "note",

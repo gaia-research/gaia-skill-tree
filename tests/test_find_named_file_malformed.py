@@ -115,7 +115,7 @@ def test_cli_update_named_other_id_refuses_cleanly_while_custody_is_unprovable(t
     assert result.returncode == 1, combined
     assert "Error: Frozen custody cannot be checked" in combined, combined
     assert "broken.md" in combined, combined
-    assert "Fix: Every mutating `gaia dev` verb refuses until this is fixed" in combined, combined
+    assert "Bulk and calibration checks still require every named record to be readable" in combined, combined
     assert (named / "acme" / "alpha.md").read_text(encoding="utf-8") == before
 
 
@@ -153,3 +153,83 @@ def test_steward_gate_probe_treats_unprovable_custody_as_frozen(tmp_path: Path):
     assert skips.rows and "unprovable" in skips.rows[0][2]
     unmet = probe.unmet("acme/alpha", {"id": "acme/alpha", "status": "named"}, "2★")
     assert any(row["gate"] == "named-skill-frozen" for row in unmet), unmet
+
+
+
+def damagedBody(named: Path, owner: str, slug: str, header: str = "") -> Path:
+    path = writeRecord(named, owner, slug, good(f"{owner}/{slug}"))
+    path.write_bytes(
+        f"---\nid: {owner}/{slug}\nstatus: named\n{header}---\n".encode() + b"\xff\n"
+    )
+    return path
+
+
+def test_docs_link_isolates_unrelated_body_without_writing_it(tmp_path: Path):
+    named = tmp_path / "registry" / "named"
+    target = writeRecord(named, "acme", "alpha", good("acme/alpha"))
+    bad = damagedBody(named, "zeta", "body")
+    original = bad.read_bytes()
+    run = runCli(tmp_path, "update-named", "acme/alpha", "--docs-link", "https://example.com", "--no-build")
+    assert run.returncode == 0, run.stdout + run.stderr
+    assert "skipped unreadable Markdown body for 'zeta/body'" in run.stderr
+    meta, _ = helpers._parse_md(target)
+    assert meta["links"]["docs"] == "https://example.com"
+    assert [(event["action"], event["details"]) for event in meta["timeline"]] == [
+        ("note", "Set documentation link (links.docs) to https://example.com."),
+    ]
+    assert bad.read_bytes() == original
+
+
+def test_body_isolation_keeps_cross_record_frozen_suite_custody(tmp_path: Path):
+    named = tmp_path / "registry" / "named"
+    target = writeRecord(named, "acme", "alpha", good("acme/alpha"))
+    damagedBody(named, "zeta", "suite", "frozen: true\nsuiteComponents:\n  - acme/alpha\n")
+    original = target.read_bytes()
+    run = runCli(tmp_path, "update-named", "acme/alpha", "--docs-link", "https://example.com", "--no-build")
+    assert run.returncode == 1, run.stdout + run.stderr
+    assert "frozen (directly or through a frozen suite)" in run.stdout + run.stderr
+    assert target.read_bytes() == original
+
+
+def test_body_isolation_holds_ambiguous_or_unreadable_target_and_names_skip(tmp_path: Path):
+    named = tmp_path / "registry" / "named"
+    target = writeRecord(named, "acme", "alpha", good("acme/alpha"))
+    damagedBody(named, "zeta", "duplicate").write_bytes(b"---\nid: acme/alpha\n---\n\xff\n")
+    original = target.read_bytes()
+    run = runCli(tmp_path, "update-named", "acme/alpha", "--docs-link", "https://example.com", "--no-build")
+    assert run.returncode == 1, run.stdout + run.stderr
+    assert "duplicate.md" in run.stdout + run.stderr
+    assert target.read_bytes() == original
+
+    target.unlink()
+    run = runCli(tmp_path, "update-named", "acme/alpha", "--docs-link", "https://example.com", "--no-build")
+    assert run.returncode == 1, run.stdout + run.stderr
+    assert "duplicate.md" in run.stderr and "Traceback" not in run.stderr
+
+
+def test_custody_header_or_bulk_calibration_cannot_use_body_isolation(tmp_path: Path):
+    from gaia_cli.steward.sensors import _CalibrationGateProbe
+
+    class Skips:
+        def __init__(self):
+            self.rows = []
+
+        def add(self, *row):
+            self.rows.append(row)
+
+    named = tmp_path / "registry" / "named"
+    target = writeRecord(named, "acme", "alpha", good("acme/alpha"))
+    bad = damagedBody(named, "zeta", "incomplete-custody")
+    original = target.read_bytes()
+    run = runCli(tmp_path, "update-named", "acme/alpha", "--title", "New title", "--no-build")
+    assert run.returncode == 1, run.stdout + run.stderr
+    assert target.read_bytes() == original
+    skips = Skips()
+    assert _CalibrationGateProbe(tmp_path, {}, skips).frozen("acme/alpha")
+    assert any("incomplete-custody.md" in row[2] for row in skips.rows)
+
+    bad.write_bytes(b"---\nid: \"zeta/incomplete-custody\n---\n\xff\n")
+    run = runCli(tmp_path, "update-named", "acme/alpha", "--docs-link", "https://example.com", "--no-build")
+    assert run.returncode == 1, run.stdout + run.stderr
+    assert "incomplete-custody.md" in run.stdout + run.stderr
+    assert target.read_bytes() == original
