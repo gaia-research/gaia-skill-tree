@@ -11,7 +11,7 @@ level: 1★
 description: Benchmarks Ruflo background worker performance across latency, throughput,
   memory usage, and quality score dimensions.
 links:
-  github: https://github.com/ruvnet/ruflo
+  github: https://github.com/ruvnet/ruflo/blob/main/.claude/skills/worker-benchmarks/SKILL.md
 tags:
 - benchmarking
 - workers
@@ -19,7 +19,7 @@ tags:
 - throughput
 - quality-scoring
 createdAt: '2026-05-19'
-updatedAt: '2026-08-30'
+updatedAt: '2026-12-22'
 suiteRef: ruvnet/ruflo
 trustMagnitude: 0.0
 overallTrustGrade: ungraded
@@ -51,6 +51,10 @@ timeline:
   contributor: mbtiongson1
   details: 'TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
+- timestamp: '2026-12-22T02:42:28Z'
+  action: note
+  contributor: unknown
+  details: Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/worker-benchmarks/SKILL.md
 trustMagnitudeInputHash: 515ddf97aa467fe54075c2d00ae74796e99fbbb145938786dc6c40ccdc9f55e6
 ---
 
