@@ -25,9 +25,9 @@ toolchain documented below.
   - Current rule (updated 2026-11-23 in `gaia-research` `SKILL.md` living
     authorization registry, superseding the 2026-11-05 `gaia-research`
     `CLAUDE.md` rule): only **GPT Image 2.6** (`gpt-image-2.6`, preferred
-    production choice) and **Nano Banana Pro** (via AGY only, with the resolved
+    production choice) and **Nano Banana 3 (`gemini-nano-banana-3`)** (via AGY only, with the resolved
     model identifier confirmed before generation) are authorized; do not
-    silently fall back to `nano-banana-2`, `nano-banana` v1, `gpt-image-2`, or
+    silently fall back to Nano Banana Pro, `nano-banana-2` or Nano Banana 2.1, `nano-banana` v1, `gpt-image-2`, or
     other models.
 - Preserve every supplied or generated master outside Git. Never overwrite an
   incoming master.
