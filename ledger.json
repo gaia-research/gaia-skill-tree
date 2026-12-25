@@ -1,5 +1,5 @@
 {
- "generation": 2823,
+ "generation": 2824,
  "lane": {
   "entries": [
    {
@@ -8636,13 +8636,7 @@
   },
   "schemaVersion": "steward-lane-v1"
  },
- "leases": {
-  "run": {
-   "acquiredAt": "2026-12-25T02:52:18.600987Z",
-   "expiresAt": "2026-12-25T03:36:09.090934Z",
-   "holder": "run-20261225T025218Z-9b7b0be3"
-  }
- },
+ "leases": {},
  "runs": {
   "run-20261021T162622Z-2b8067d3": {
    "abandonedAt": "2026-10-21T17:04:53.527758Z",
@@ -218290,7 +218284,7 @@
    ],
    "deferred": [],
    "desk": {
-    "asOf": "2026-12-25T02:58:05.405118Z",
+    "asOf": "2026-12-25T03:06:08.393121Z",
     "decisions": [
      {
       "alternative": "Take the finding yourself as a direct Class C ruling, or retire the routine instead of widening its envelope.",
@@ -218495,7 +218489,7 @@
     "quiet": false,
     "schemaVersion": "steward-desk-v1"
    },
-   "finishedAt": "2026-12-25T02:58:05.405118Z",
+   "finishedAt": "2026-12-25T03:06:08.393121Z",
    "floor": {
     "branch": "dev/steward-integration",
     "ok": true,
@@ -218521,7 +218515,7 @@
    "mode": "full",
    "modelIds": [],
    "mutated": true,
-   "nextAction": "perform 2 pending action(s) (lead.integrate), record each with `gaia steward full record run-20261225T025218Z-9b7b0be3 <stepId> --input FILE`, then `gaia steward full run --resume run-20261225T025218Z-9b7b0be3`",
+   "nextAction": "nothing further for this run",
    "options": {
     "afk": true,
     "agents": true,
@@ -220533,7 +220527,7 @@
    "sequence": 89,
    "sourceHead": "9f220f57e0a3ec52bc06a4b62105dab012672b4e",
    "startedAt": "2026-12-25T02:52:18.600987Z",
-   "status": "awaiting-action",
+   "status": "completed",
    "steps": [
     {
      "at": "2026-12-25T02:52:18.600987Z",
@@ -220662,7 +220656,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-25T03:06:09.091627Z",
+ "updatedAt": "2026-12-25T03:08:49.957434Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
