@@ -1,5 +1,5 @@
 {
- "generation": 2806,
+ "generation": 2807,
  "lane": {
   "entries": [
    {
@@ -8627,7 +8627,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-25T02:52:18.600987Z",
-   "expiresAt": "2026-12-25T03:27:04.263271Z",
+   "expiresAt": "2026-12-25T03:27:10.167562Z",
    "holder": "run-20261225T025218Z-9b7b0be3"
   }
  },
@@ -218211,7 +218211,23 @@
    "updatedAt": "2026-12-24T03:30:03.053543Z"
   },
   "run-20261225T025218Z-9b7b0be3": {
-   "actions": [],
+   "actions": [
+    {
+     "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+     "emittedAt": "2026-12-25T02:57:10.167657Z",
+     "idempotencyKey": "integrate:dispatch-fec35ca0c56afc7c6f2e:1",
+     "params": {
+      "attempt": 1,
+      "base": "dev/steward-integration",
+      "branch": "steward/b/trust-calibration-drift-be5b23ce3a6b",
+      "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+      "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-be5b23ce3a6b.diff"
+     },
+     "status": "pending",
+     "stepId": "integrate:be5b23ce3a6b:1",
+     "type": "lead.integrate"
+    }
+   ],
    "actor": "cli",
    "agentAssignments": [],
    "branches": [],
@@ -218935,6 +218951,14 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:class_b"
+    },
+    {
+     "at": "2026-12-25T02:57:10.167657Z",
+     "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+     "idempotencyKey": "integrate:dispatch-fec35ca0c56afc7c6f2e:1",
+     "kind": "lead.integrate",
+     "status": "awaiting",
+     "stepId": "integrate:be5b23ce3a6b:1"
     }
    ],
    "thinkingEfforts": [],
@@ -218986,7 +219010,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-25T02:57:04.269077Z",
+ "updatedAt": "2026-12-25T02:57:10.167996Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
