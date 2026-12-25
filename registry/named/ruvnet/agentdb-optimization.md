@@ -11,14 +11,14 @@ level: 2★
 description: Tunes AgentDB vector indices, implements database sharding, and monitors
   production performance for large-scale distributed agent memory.
 links:
-  github: https://github.com/ruvnet/ruflo
+  github: https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-optimization/SKILL.md
 tags:
 - vector-optimization
 - sharding
 - performance
 - production
 createdAt: '2026-05-19'
-updatedAt: '2026-09-05'
+updatedAt: '2026-12-22'
 evidence:
 - class: B
   source: https://github.com/ruvnet/ruflo
@@ -59,6 +59,10 @@ timeline:
   contributor: unknown
   details: 'TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
     #1600)'
+- timestamp: '2026-12-22T02:39:52Z'
+  action: note
+  contributor: unknown
+  details: Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-optimization/SKILL.md
 trustMagnitude: 36.0
 overallTrustGrade: C
 apexGateStatus:

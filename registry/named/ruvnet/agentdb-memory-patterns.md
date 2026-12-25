@@ -11,14 +11,14 @@ level: 2★
 description: Designs recurring memory storage patterns for AI agents with LRU caching,
   SQLite persistence, and associative retrieval across multiple memory types.
 links:
-  github: https://github.com/ruvnet/ruflo
+  github: https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-memory-patterns/SKILL.md
 tags:
 - memory-patterns
 - lru-cache
 - sqlite
 - associative-retrieval
 createdAt: '2026-05-19'
-updatedAt: '2026-09-05'
+updatedAt: '2026-12-22'
 evidence:
 - class: B
   source: https://github.com/ruvnet/ruflo
@@ -59,6 +59,10 @@ timeline:
   contributor: unknown
   details: 'TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
     #1600)'
+- timestamp: '2026-12-22T02:39:48Z'
+  action: note
+  contributor: unknown
+  details: Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-memory-patterns/SKILL.md
 trustMagnitude: 36.0
 overallTrustGrade: C
 apexGateStatus:
