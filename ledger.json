@@ -1,5 +1,5 @@
 {
- "generation": 2789,
+ "generation": 2790,
  "lane": {
   "entries": [
    {
@@ -8588,7 +8588,13 @@
   },
   "schemaVersion": "steward-lane-v1"
  },
- "leases": {},
+ "leases": {
+  "run": {
+   "acquiredAt": "2026-12-25T02:52:18.600987Z",
+   "expiresAt": "2026-12-25T03:22:18.600987Z",
+   "holder": "run-20261225T025218Z-9b7b0be3"
+  }
+ },
  "runs": {
   "run-20261021T162622Z-2b8067d3": {
    "abandonedAt": "2026-10-21T17:04:53.527758Z",
@@ -218167,10 +218173,108 @@
     }
    ],
    "updatedAt": "2026-12-24T03:30:03.053543Z"
+  },
+  "run-20261225T025218Z-9b7b0be3": {
+   "actions": [],
+   "actor": "cli",
+   "agentAssignments": [],
+   "branches": [],
+   "ciResults": [],
+   "costUsd": 0.0,
+   "decisions": [],
+   "finishedAt": null,
+   "integrationBranch": "dev/steward-integration",
+   "integrationHead": null,
+   "leases": [
+    {
+     "acquiredAt": "2026-12-25T02:52:18.600987Z",
+     "holder": "run-20261225T025218Z-9b7b0be3",
+     "key": "run"
+    }
+   ],
+   "mode": "full",
+   "modelIds": [],
+   "mutated": false,
+   "nextAction": "",
+   "options": {
+    "afk": true,
+    "agents": true,
+    "browser": {
+     "headless": true,
+     "interactive": false
+    },
+    "debt": null,
+    "push": true,
+    "routine": null
+   },
+   "phase": "reconcile",
+   "phases": {},
+   "proofArtifacts": [],
+   "pullRequests": [],
+   "receipts": [],
+   "runId": "run-20261225T025218Z-9b7b0be3",
+   "sequence": 89,
+   "sourceHead": null,
+   "startedAt": "2026-12-25T02:52:18.600987Z",
+   "status": "active",
+   "steps": [
+    {
+     "at": "2026-12-25T02:52:18.600987Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:recover"
+    }
+   ],
+   "thinkingEfforts": [],
+   "tokensIn": 0,
+   "tokensOut": 0,
+   "trigger": "scheduled",
+   "unresolvedWork": [
+    {
+     "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-poll-mjs:afbe83b79ad337ce",
+     "previousRun": "run-20261224T025228Z-a4c70db1",
+     "state": "building"
+    },
+    {
+     "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-server-mjs:ef84c5728de1dbc3",
+     "previousRun": "run-20261224T025228Z-a4c70db1",
+     "state": "building"
+    },
+    {
+     "debtId": "debt:credential_review:agents-skills-impeccable-scripts-live-status-mjs:2fa80c326361feb5",
+     "previousRun": "run-20261224T025228Z-a4c70db1",
+     "state": "building"
+    },
+    {
+     "debtId": "debt:credential_review:claude-skills-firecrawl-skill-md:c3360551214391e5",
+     "previousRun": "run-20261224T025228Z-a4c70db1",
+     "state": "building"
+    },
+    {
+     "debtId": "debt:credential_review:claude-skills-gaia-steward-pr-maintenance-skill-:e81fcdc88ec5aa98",
+     "previousRun": "run-20261224T025228Z-a4c70db1",
+     "state": "building"
+    },
+    {
+     "debtId": "debt:credential_review:claude-skills-impeccable-scripts-detector-engine:42e0ed4e91050f32",
+     "previousRun": "run-20261224T025228Z-a4c70db1",
+     "state": "building"
+    },
+    {
+     "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+     "previousRun": "run-20261222T140348Z-ff20a4a3",
+     "state": "verified"
+    },
+    {
+     "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
+     "previousRun": "run-20261222T140348Z-ff20a4a3",
+     "state": "verified"
+    }
+   ]
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-24T04:00:54.912295Z",
+ "updatedAt": "2026-12-25T02:52:19.386606Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -218743,6 +218847,7 @@
    }
   },
   "debt:credential_review:agents-skills-impeccable-scripts-live-poll-mjs:afbe83b79ad337ce": {
+   "adoptedBy": "run-20261225T025218Z-9b7b0be3",
    "assignments": [
     {
      "agentId": "haiku-5-5-builder-1776bfd9ec12",
@@ -218804,6 +218909,7 @@
    }
   },
   "debt:credential_review:agents-skills-impeccable-scripts-live-server-mjs:ef84c5728de1dbc3": {
+   "adoptedBy": "run-20261225T025218Z-9b7b0be3",
    "assignments": [
     {
      "agentId": "haiku-5-5-builder-cd4162703edc",
@@ -218865,6 +218971,7 @@
    }
   },
   "debt:credential_review:agents-skills-impeccable-scripts-live-status-mjs:2fa80c326361feb5": {
+   "adoptedBy": "run-20261225T025218Z-9b7b0be3",
    "assignments": [
     {
      "agentId": "haiku-5-5-builder-590cb0b29911",
@@ -218921,6 +219028,7 @@
    "verification": null
   },
   "debt:credential_review:claude-skills-firecrawl-skill-md:c3360551214391e5": {
+   "adoptedBy": "run-20261225T025218Z-9b7b0be3",
    "assignments": [
     {
      "agentId": "haiku-5-5-builder-2229a2bc3d30",
@@ -218977,6 +219085,7 @@
    "verification": null
   },
   "debt:credential_review:claude-skills-gaia-steward-pr-maintenance-skill-:e81fcdc88ec5aa98": {
+   "adoptedBy": "run-20261225T025218Z-9b7b0be3",
    "assignments": [
     {
      "agentId": "haiku-5-5-builder-f21c8b7203b8",
@@ -219033,6 +219142,7 @@
    "verification": null
   },
   "debt:credential_review:claude-skills-impeccable-scripts-detector-engine:42e0ed4e91050f32": {
+   "adoptedBy": "run-20261225T025218Z-9b7b0be3",
    "assignments": [
     {
      "agentId": "haiku-5-5-builder-38208865ae71",
@@ -220249,7 +220359,7 @@
    }
   },
   "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1": {
-   "adoptedBy": "run-20261224T025228Z-a4c70db1",
+   "adoptedBy": "run-20261225T025218Z-9b7b0be3",
    "assignments": [
     {
      "agentId": "ad2520594697ac439",
@@ -220479,7 +220589,7 @@
    }
   },
   "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a": {
-   "adoptedBy": "run-20261224T025228Z-a4c70db1",
+   "adoptedBy": "run-20261225T025218Z-9b7b0be3",
    "assignments": [
     {
      "agentId": "a05d83f19745d71a5",
