@@ -255,7 +255,7 @@ Taxonomy definitions, Trust Magnitude gates, and ranking rules have been consoli
 
 Named skills now read evidence `grade` (S/A/B/C, S strongest) as the primary quality signal feeding Trust Magnitude, per the G7 Trust Taxonomy RFC (`founder/handovers/G7_TRUST_TAXONOMY_RFC.md`), with fallback to the deprecated `class` field for existing rows during the migration window. Grade A is not Class A — never conflate the two axes. See [META.md §2](META.md#2-evidence-methodology-the-trust-stack) for the full dual-axis spec.
 
-The skill-level **Trust Magnitude** (the set-bonus aggregate — fusion-recipe contributes 0 TM under Yggdrasil III; suite and fusion structure is reported separately as the informational Fusion Score — that derives the Overall Trust Grade) is computed live from each skill's evidence inventory. Browse the public ranking at [`docs/trust/leaderboard/`](../docs/trust/leaderboard/) (deployed at <https://gaiaskilltree.com/trust/leaderboard/>) to see current S/A/B/C tier counts and the top-scoring skills before opening a calibration PR.
+The skill-level **Trust Magnitude** (the set-bonus aggregate — fusion-recipe contributes 0 TM under Yggdrasil III; suite and fusion structure is reported separately as the informational Fusion Score — that derives the Overall Trust Grade) is computed live from each skill's evidence inventory. Browse the public ranking at [`docs/trust/leaderboard/`](docs/trust/leaderboard/) (deployed at <https://gaiaskilltree.com/trust/leaderboard/>) to see current S/A/B/C tier counts and the top-scoring skills before opening a calibration PR.
 
 ### Fusion capstone (`fusion`) requirements
 
@@ -298,7 +298,7 @@ In the [Wiki](https://github.com/gaia-research/gaia-skill-tree/wiki) (review sta
 
 ## 7) Helpful links
 
-- [README](../README.md)
+- [README](README.md)
 - [Docs site](docs/index.html)
 - [Governance](GOVERNANCE.md)
 - [Wiki](https://github.com/gaia-research/gaia-skill-tree/wiki) · [Wiki git repo](https://github.com/gaia-research/gaia-skill-tree.wiki.git)
