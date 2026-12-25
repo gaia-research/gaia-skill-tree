@@ -10,7 +10,8 @@ Runs 13 parallel/concurrent audit dimensions:
   5. brand-coupled      — generic IDs containing brand/vendor names
   6. heavy-deps         — 3★+ named skills with heavyweight deps
   7. installability     — 3★+ non-suite skills with installable: false or missing install
-  8. placeholder-bodies — named skills with stub ## Installation only
+  8. placeholder-bodies — named skills whose body is empty, or still holds the
+                          `gaia dev add` template's placeholder line (#2636)
   9. testuser-timelines — testuser mock fixtures in timelines/evaluators
  10. origin-cluster     — the bucket's first entry (Origin, rank, id; META §6.1) has lower
                            Trust Magnitude than another implementation of the same generic
@@ -74,6 +75,38 @@ GRADE_MAX_STARS = {
     "C": 2,
     "ungraded": 1,
 }
+
+# The line `gaia dev add` writes under ## Installation (commands/dev/build.py).
+PLACEHOLDER_LINE = "Add installation instructions here."
+
+
+def placeholderBodyFindings(named):
+    """Dimension 8: bodies that are empty or still hold the template's placeholder line.
+
+    Only a line that is the placeholder and nothing else counts, so prose that
+    quotes it is not flagged. Report only: the finding is P3 and changes nothing.
+    """
+    found = []
+    for skillId, item in named.items():
+        lines = [line.strip() for line in item["body"].splitlines() if line.strip()]
+        rest = [line for line in lines if line != PLACEHOLDER_LINE]
+        if rest in ([], ["## Installation"]):
+            reason = "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)"
+            action = "Author concrete usage documentation and operational guidance"
+        elif len(rest) < len(lines):
+            reason = f"Skill documentation body still holds the template placeholder line '{PLACEHOLDER_LINE}'"
+            action = "Replace the placeholder with real instructions (`gaia dev update-named <id> --installation-file <path>`)"
+        else:
+            continue
+        found.append({
+            "target": skillId,
+            "priority": "P3",
+            "reason": reason,
+            "suggestedAction": action,
+            "sources": [item["path"]],
+        })
+    return found
+
 
 def parse_star(level_str):
     if not level_str:
@@ -593,16 +626,7 @@ def run_meta_sweep(argv=None):
     dimensionsRan.add("installability")
     # 8. Placeholder Bodies
     print("Dimension 8: Placeholder Bodies...")
-    for skill_id, item in named.items():
-        body = item["body"].strip()
-        if body in ["## Installation\nAdd installation instructions here.", "## Installation\n\nAdd installation instructions here.", ""]:
-            findings["placeholder-bodies"].append({
-                "target": skill_id,
-                "priority": "P3",
-                "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
-                "suggestedAction": "Author concrete usage documentation and operational guidance",
-                "sources": [item["path"]],
-            })
+    findings["placeholder-bodies"].extend(placeholderBodyFindings(named))
 
     dimensionsRan.add("placeholder-bodies")
     # 9. Testuser Timelines

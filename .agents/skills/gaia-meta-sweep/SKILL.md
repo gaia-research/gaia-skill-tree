@@ -101,7 +101,7 @@ Dimensions:
 5. `brand-coupled` — generic IDs containing brand/product names (META §1, §2.4)
 6. `heavy-deps` — 3★+ named skills with known heavyweight deps / niche integrations (generic demerits are removed from the schema)
 7. `installability` — 3★+ non-suite skills with `installable: false` or no GitHub link (META §2.4 Star Bar)
-8. `placeholder-bodies` — named markdown with stub `## Installation` only (no `## Overview`)
+8. `placeholder-bodies` — named markdown whose body is empty or a stub `## Installation` only (no `## Overview`), or that still holds the template line `Add installation instructions here.` beside other text (#2636). Report only
 9. `testuser-timelines` — `contributor: testuser` survivors that were never cleaned up
 10. `origin-cluster` — generics with 2+ named implementations whose **derived** first-listed implementation (Origin first, then rank desc, id — `originFirstSortKey` in `scripts/generateNamedIndex.py`) has lower Trust Magnitude than a sibling implementation (META §6.1). The featured implementation is never a stored field, so "none designated" is not a defect and `registry/nodes/**` must never gain an ordering key; a finding is a rank / Origin ordering review item (ADJ-180)
 11. `unique-isolation` — named skills on the Unique branch (no `suiteComponents`, rank ≥ 4★) that fail a Unique-branch gate — e.g. top named star below 4★ despite Unique labeling, or a Unique skill carrying `suiteComponents` (which would make it Suite branch) (META §1.2 — Unique branch = no suiteComponents AND rank ≥ 4; NOT a prerequisite-count rule)
