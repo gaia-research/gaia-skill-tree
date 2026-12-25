@@ -11,7 +11,7 @@ level: 1★
 description: 'Comprehensive Ruflo v3 security overhaul: zero-trust federation, PII
   detection, mTLS/ed25519 authentication, and CVE scanning.'
 links:
-  github: https://github.com/ruvnet/ruflo
+  github: https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-security-overhaul/SKILL.md
 tags:
 - security
 - zero-trust
@@ -19,7 +19,7 @@ tags:
 - pii-detection
 - v3-sprint
 createdAt: '2026-05-19'
-updatedAt: '2026-09-05'
+updatedAt: '2026-12-22'
 trustMagnitude: 0.0
 overallTrustGrade: ungraded
 apexGateStatus:
@@ -55,6 +55,10 @@ timeline:
   contributor: unknown
   details: 'TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
+- timestamp: '2026-12-22T02:42:13Z'
+  action: note
+  contributor: unknown
+  details: Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-security-overhaul/SKILL.md
 trustMagnitudeInputHash: 9e7d1587fa06492983a21279da8728be108f77ef91f2f14837a807473b738773
 suiteRef: ruvnet/ruflo
 ---

@@ -110,36 +110,59 @@ def _archive_history(history_dir: Path, state: dict, generated_at: str) -> None:
         "skills": state,
     })
 
-    # Prune history files older than 30 days
-    cutoff = _utcnow() - timedelta(days=30)
-    for f in sorted(history_dir.glob("*.json")):
+    # Prune history files older than 30 days. Until a snapshot at least a week old
+    # exists, keep the newest expired one: it is still the baseline (#2772).
+    now = _utcnow()
+    expired: list[tuple[datetime, Path]] = []
+    hasWeekOldBaseline = False
+    for f in history_dir.glob("*.json"):
         try:
             file_date = datetime.strptime(f.stem, "%Y-%m-%d")
-            if file_date < cutoff:
-                f.unlink()
         except ValueError:
-            pass  # skip files that don't match date pattern
+            continue  # skip files that don't match date pattern
+        if file_date < now - timedelta(days=30):
+            expired.append((file_date, f))
+        elif file_date <= now - timedelta(days=7):
+            hasWeekOldBaseline = True
+    expired.sort()
+    if expired and not hasWeekOldBaseline:
+        expired.pop()
+    for _, f in expired:
+        f.unlink()
 
 
 def _find_history_snapshot(
     history_dir: Path, target_date: datetime, tolerance_days: int = 2
-) -> dict:
-    """Find the history snapshot nearest to target_date within ±tolerance_days."""
-    best: dict = {}
-    best_delta = timedelta(days=tolerance_days + 1)
+) -> tuple[dict, str | None]:
+    """Return the baseline skills for target_date, and the baseline's date.
 
+    The nearest snapshot within ±tolerance_days wins. History is only written when
+    docs are built and committed, so it has gaps: when nothing is that close, use the
+    newest older snapshot, else the oldest newer one. An empty baseline would report
+    every skill as new with its whole Trust Magnitude as movement (#2772).
+    """
+    snapshots: list[tuple[datetime, Path]] = []
     for f in history_dir.glob("*.json"):
         try:
-            file_date = datetime.strptime(f.stem, "%Y-%m-%d")
-            delta = abs(file_date - target_date)
-            if delta <= timedelta(days=tolerance_days) and delta < best_delta:
-                data = json.loads(f.read_text(encoding="utf-8"))
-                best = data.get("skills", {})
-                best_delta = delta
-        except (ValueError, json.JSONDecodeError, OSError):
-            pass
+            snapshots.append((datetime.strptime(f.stem, "%Y-%m-%d"), f))
+        except ValueError:
+            pass  # skip files that don't match date pattern
 
-    return best
+    def preference(item: tuple[datetime, Path]) -> tuple[int, timedelta]:
+        distance = abs(item[0] - target_date)
+        if distance <= timedelta(days=tolerance_days):
+            return 0, distance
+        return (1 if item[0] < target_date else 2), distance
+
+    for _, f in sorted(snapshots, key=preference):
+        try:
+            skills = json.loads(f.read_text(encoding="utf-8")).get("skills")
+        except (AttributeError, ValueError, OSError):  # ValueError: bad JSON or encoding
+            continue
+        if isinstance(skills, dict) and skills:
+            return skills, f.stem
+
+    return {}, None
 
 
 # ---------------------------------------------------------------------------
@@ -235,8 +258,13 @@ def build_trending_window(
     prior_snapshot: dict,
     first_run: bool,
     generated_at: str,
+    compared_with: str | None = None,
 ) -> None:
-    """Build 7d.json or 30d.json trending list."""
+    """Build 7d.json or 30d.json trending list.
+
+    compared_with is the date of the baseline snapshot. It can be further back than
+    the window when the history has a gap, so readers can show the real period.
+    """
     entries = []
 
     for skill in current_skills:
@@ -294,6 +322,7 @@ def build_trending_window(
         "window": window,
         "generatedAt": generated_at,
         "firstRun": first_run,
+        "comparedWith": compared_with,
         "skills": entries,
         "totalTrending": len(entries),
         "_links": {"self": f"/api/v1/trending/{window}.json"},
@@ -395,6 +424,7 @@ def _write_rss(
     trending_7d: list[dict],
     generated_at: str,
     latest_report: dict | None = None,
+    compared_with: str | None = None,
 ) -> None:
     """Write valid RSS 2.0 feed.xml for the top 20 trending skills.
 
@@ -506,13 +536,14 @@ def _write_rss(
         )
 
     items_block = "\n".join(items_xml)
+    period = f"since {compared_with}" if compared_with else "this week"
     rss = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
         '  <channel>\n'
         '    <title>Gaia Trending Skills</title>\n'
         '    <link>https://gaiaskilltree.com/trending/</link>\n'
-        '    <description>Skills gaining trust this week — ranked by evidence velocity, not hype.</description>\n'
+        f'    <description>Skills gaining trust {period} — ranked by evidence velocity, not hype.</description>\n'
         '    <language>en-us</language>\n'
         f'    <lastBuildDate>{last_build}</lastBuildDate>\n'
         '    <atom:link href="https://gaiaskilltree.com/api/v1/trending/feed.xml"'
@@ -640,13 +671,19 @@ def run(out_dir: Path) -> int:
     target_7d = now_dt - timedelta(days=7)
     target_30d = now_dt - timedelta(days=30)
 
-    prior_7d = _find_history_snapshot(history_dir, target_7d)
-    prior_30d = _find_history_snapshot(history_dir, target_30d)
+    prior_7d, compared_7d = _find_history_snapshot(history_dir, target_7d)
+    prior_30d, compared_30d = _find_history_snapshot(history_dir, target_30d)
 
     # On first run, use current state as the prior (delta = 0)
     if first_run:
         prior_7d = current_state
         prior_30d = current_state
+        compared_7d = compared_30d = None
+
+    # No readable history at all: compare with the last run, never with nothing
+    if not prior_7d:
+        prior_7d = prior_30d = prior_skills_state
+        compared_7d = compared_30d = str(snapshot_data.get("generatedAt") or "")[:10] or None
 
     # Save snapshot and archive history BEFORE building trending files
     _save_snapshot(snapshot_path, current_state, generated_at)
@@ -655,11 +692,11 @@ def run(out_dir: Path) -> int:
     # Build output files
     build_trending_window(
         trending_dir, "7d", 7, current_skills, api_dir,
-        prior_7d, first_run, generated_at,
+        prior_7d, first_run, generated_at, compared_7d,
     )
     build_trending_window(
         trending_dir, "30d", 30, current_skills, api_dir,
-        prior_30d, first_run, generated_at,
+        prior_30d, first_run, generated_at, compared_30d,
     )
     build_ascended(trending_dir, current_skills, api_dir, generated_at)
     build_contested(trending_dir, current_skills, api_dir, generated_at)
@@ -671,6 +708,7 @@ def run(out_dir: Path) -> int:
         trending_7d_data.get("skills", []),
         generated_at,
         latest_report=_load_latest_report(trending_dir),
+        compared_with=compared_7d,
     )
 
     print(f"Trending projection written to {trending_dir}/")

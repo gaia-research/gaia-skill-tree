@@ -12,7 +12,7 @@ level: 1★
 description: Profiles and optimizes Ruflo v3 platform performance across startup time,
   request latency, memory footprint, and throughput.
 links:
-  github: https://github.com/ruvnet/ruflo
+  github: https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-performance-optimization/SKILL.md
 tags:
 - performance
 - profiling
@@ -21,7 +21,7 @@ tags:
 - throughput
 - v3-sprint
 createdAt: '2026-05-19'
-updatedAt: '2026-09-05'
+updatedAt: '2026-12-22'
 trustMagnitude: 0.0
 overallTrustGrade: ungraded
 apexGateStatus:
@@ -57,6 +57,10 @@ timeline:
   contributor: unknown
   details: 'TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
+- timestamp: '2026-12-22T02:42:09Z'
+  action: note
+  contributor: unknown
+  details: Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-performance-optimization/SKILL.md
 trustMagnitudeInputHash: 560a2db40d347a2a3352df88285b3dc4905ed3dda4cd4d364c74cd9b4a60b379
 suiteRef: ruvnet/ruflo
 ---

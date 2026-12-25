@@ -1,9 +1,9 @@
 {
   "schema": "gaia.skill-index/v2",
-  "generatedAt": "2026-12-21T00:00:00.000Z",
+  "generatedAt": "2026-12-22T00:00:00.000Z",
   "source": "https://gaiaskilltree.com",
-  "sourceDigest": "sha256:c7aadc6312430b5071810c4c2941b719a30dbf289569c61821e1f0f1861656d4",
-  "sourceRevision": "sha256:c7aadc6312430b5071810c4c2941b719a30dbf289569c61821e1f0f1861656d4",
+  "sourceDigest": "sha256:fb59e45c9a70b71d1cb3cfc219de6e1761feff91c302723c3021ffb4cb69fb0c",
+  "sourceRevision": "sha256:fb59e45c9a70b71d1cb3cfc219de6e1761feff91c302723c3021ffb4cb69fb0c",
   "sourceWorkflow": "gaia-skill-tree/scripts/generateNamedIndex.py -> registry/named-skills.json",
   "builder": {
     "version": "skill-index-builder/0.2.0",
@@ -12,7 +12,7 @@
   "stats": {
     "docs": 478,
     "awaitingClassification": 44,
-    "unreachable": 93,
+    "unreachable": 56,
     "missingTags": 315,
     "expandedDocs": 385,
     "staleExpansions": 1,
@@ -36099,9 +36099,9 @@
         "mmr"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-advanced/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -36219,9 +36219,9 @@
         "adaptation"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-learning/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -36321,9 +36321,9 @@
         "associative-retrieval"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-memory-patterns/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -36405,9 +36405,9 @@
         "production"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-optimization/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -36493,9 +36493,9 @@
         "embeddings"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-vector-search/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -36587,9 +36587,9 @@
         "churn"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentic-jujutsu/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -36691,9 +36691,9 @@
         "e2e-testing"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/browser/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -37355,9 +37355,9 @@
         "model-marketplace"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/flow-nexus-neural/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -37446,9 +37446,9 @@
         "ai-assistant"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/flow-nexus-platform/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -37525,9 +37525,9 @@
         "workflow"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/flow-nexus-swarm/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -37620,9 +37620,9 @@
         "automation"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/github-code-review/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -37708,9 +37708,9 @@
         "bulk-operations"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/github-multi-repo/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -37805,9 +37805,9 @@
         "sprints"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/github-project-management/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -37908,9 +37908,9 @@
         "automation"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/github-release-management/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -38086,9 +38086,9 @@
         "event-driven"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/github-workflow-automation/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -38287,9 +38287,9 @@
         "quality-gates"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/hooks-automation/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -38395,9 +38395,9 @@
         "feedback-loops"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/pair-programming/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -38481,9 +38481,9 @@
         "benchmarking"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/performance-analysis/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -38672,9 +38672,9 @@
         "self-improvement"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/reasoningbank-agentdb/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -38769,9 +38769,9 @@
         "strategy-optimization"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/reasoningbank-intelligence/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -39188,9 +39188,9 @@
         "testing"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/skill-builder/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -39277,9 +39277,9 @@
         "tdd"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/sparc-methodology/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -39404,9 +39404,9 @@
         "data-transformation"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/stream-chain/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -39499,9 +39499,9 @@
         "state-persistence"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/swarm-advanced/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -39598,9 +39598,9 @@
         "fault-tolerance"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/swarm-orchestration/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -39714,9 +39714,9 @@
         "v3-sprint"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-cli-modernization/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -39788,9 +39788,9 @@
         "v3-sprint"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-core-implementation/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -39866,9 +39866,9 @@
         "v3-sprint"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-ddd-architecture/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -39946,9 +39946,9 @@
         "v3-sprint"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-integration-deep/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -40048,9 +40048,9 @@
         "v3-sprint"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-mcp-optimization/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -40146,9 +40146,9 @@
         "v3-sprint"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-memory-unification/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -40265,9 +40265,9 @@
         "v3-sprint"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-performance-optimization/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -40358,9 +40358,9 @@
         "v3-sprint"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-security-overhaul/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -40451,9 +40451,9 @@
         "v3-sprint"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-swarm-coordination/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -40559,9 +40559,9 @@
         "completion"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/verification-quality/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -40642,9 +40642,9 @@
         "quality-scoring"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/worker-benchmarks/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -40717,9 +40717,9 @@
         "performance-tracking"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/worker-integration/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,

@@ -11,7 +11,7 @@ level: 2★
 description: Domain-specific swarm orchestration patterns for research, development,
   testing, and analysis workflows with neural learning and cross-session state persistence.
 links:
-  github: https://github.com/ruvnet/ruflo
+  github: https://github.com/ruvnet/ruflo/blob/main/.claude/skills/swarm-advanced/SKILL.md
 tags:
 - advanced-swarm
 - neural-learning
@@ -19,7 +19,7 @@ tags:
 - dev-swarm
 - state-persistence
 createdAt: '2026-05-19'
-updatedAt: '2026-09-05'
+updatedAt: '2026-12-22'
 evidence:
 - class: B
   source: https://github.com/ruvnet/ruflo
@@ -68,6 +68,10 @@ timeline:
   contributor: unknown
   details: 'TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
     #1600)'
+- timestamp: '2026-12-22T02:41:30Z'
+  action: note
+  contributor: unknown
+  details: Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/swarm-advanced/SKILL.md
 trustMagnitude: 36.0
 overallTrustGrade: C
 apexGateStatus:
