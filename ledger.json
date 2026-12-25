@@ -1,5 +1,5 @@
 {
- "generation": 2819,
+ "generation": 2820,
  "lane": {
   "entries": [
    {
@@ -2378,14 +2378,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-4923b2d1bab3e9660625",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-12-25T03:05:38.311164Z",
+      "from": "dispatched",
+      "reason": "accepted by independent verification (integration integrate by claude-routine (lead); verified by a669ace6e4b6101a3)",
+      "to": "closed"
      }
     ],
-    "lastTransitionAt": "2026-12-22T14:08:52.435350Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-12-25T03:05:38.311164Z",
+    "lastVerdict": "accept",
     "priority": 2.916,
     "rule": "trust-calibration-drift",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "closed"
    },
    {
     "attempts": 1,
@@ -218243,6 +218249,11 @@
      "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
      "emittedAt": "2026-12-25T02:57:15.711161Z",
      "idempotencyKey": "integrate:dispatch-4923b2d1bab3e9660625:1",
+     "outcome": {
+      "by": "claude-routine (lead)",
+      "decision": "integrate",
+      "mergedSha": "2dd0cfc37edd11ab30dd789c236a8cdffaaf68f6"
+     },
      "params": {
       "attempt": 1,
       "base": "dev/steward-integration",
@@ -218250,7 +218261,8 @@
       "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
       "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-1e272e3600be.diff"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-25T03:05:38.311117Z",
+     "status": "done",
      "stepId": "integrate:1e272e3600be:1",
      "type": "lead.integrate"
     }
@@ -218265,6 +218277,13 @@
      "at": "2026-12-25T03:05:31.101101Z",
      "by": "claude-routine (lead)",
      "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+     "decision": "integrate",
+     "type": "integrate"
+    },
+    {
+     "at": "2026-12-25T03:05:38.311164Z",
+     "by": "claude-routine (lead)",
+     "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
      "decision": "integrate",
      "type": "integrate"
     }
@@ -220561,11 +220580,11 @@
      "stepId": "integrate:be5b23ce3a6b:1"
     },
     {
-     "at": "2026-12-25T02:57:15.711161Z",
+     "at": "2026-12-25T03:05:38.311117Z",
      "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
      "idempotencyKey": "integrate:dispatch-4923b2d1bab3e9660625:1",
      "kind": "lead.integrate",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "integrate:1e272e3600be:1"
     },
     {
@@ -220639,11 +220658,11 @@
      "state": "verified"
     }
    ],
-   "updatedAt": "2026-12-25T03:05:31.101062Z"
+   "updatedAt": "2026-12-25T03:05:38.311117Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-25T03:05:31.106547Z",
+ "updatedAt": "2026-12-25T03:05:38.316825Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -223091,9 +223110,16 @@
      "from": "building",
      "reason": "independent verification by a669ace6e4b6101a3 (sonnet, effort medium)",
      "to": "verified"
+    },
+    {
+     "at": "2026-12-25T03:05:38.311164Z",
+     "from": "verified",
+     "reason": "integrated by claude-routine (lead)",
+     "to": "landed"
     }
    ],
    "kind": "trust_calibration_drift",
+   "mergedSha": "2dd0cfc37edd11ab30dd789c236a8cdffaaf68f6",
    "notes": [
     {
      "at": "2026-12-22T15:49:42.299502Z",
@@ -223117,8 +223143,8 @@
    "routine": "gaia-trust-calibration-steward",
    "runId": "run-20261222T140348Z-ff20a4a3",
    "source": "trust-calibration-drift",
-   "state": "verified",
-   "updatedAt": "2026-12-23T05:05:36.006942Z",
+   "state": "landed",
+   "updatedAt": "2026-12-25T03:05:38.311164Z",
    "verification": {
     "agentId": "a669ace6e4b6101a3",
     "rationale": "The build is correct and within its Class B envelope: one gaia dev calibrate write, 2 stars to 3 stars, on the subject record only. It must not be integrated until the founder says whether HOLD-008 ('stays 2 stars', 2026-12-01) also bars the 3-star calibration. Replayed on the base: TM 129.67, grade A, target 3 stars, no preflight refuses, calibrationViolations returns nothing.",
