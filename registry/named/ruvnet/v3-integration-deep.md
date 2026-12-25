@@ -11,7 +11,7 @@ level: 2★
 description: Connects Ruflo v3 subsystems via shared contracts, event buses, and compatibility
   layers for coherent cross-component operation.
 links:
-  github: https://github.com/ruvnet/ruflo
+  github: https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-integration-deep/SKILL.md
 tags:
 - system-integration
 - compatibility
@@ -19,7 +19,7 @@ tags:
 - contracts
 - v3-sprint
 createdAt: '2026-05-19'
-updatedAt: '2026-09-05'
+updatedAt: '2026-12-22'
 evidence:
 - class: B
   source: https://github.com/ruvnet/ruflo
@@ -60,6 +60,10 @@ timeline:
   contributor: unknown
   details: 'TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
     #1600)'
+- timestamp: '2026-12-22T02:41:55Z'
+  action: note
+  contributor: unknown
+  details: Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-integration-deep/SKILL.md
 trustMagnitude: 36.0
 overallTrustGrade: C
 apexGateStatus:
