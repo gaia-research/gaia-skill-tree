@@ -11,14 +11,14 @@ level: 1★
 description: Builds self-improving agent memory by analyzing task success patterns
   and adapting retrieval strategies with AgentDB-backed vector persistence.
 links:
-  github: https://github.com/ruvnet/ruflo
+  github: https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-learning/SKILL.md
 tags:
 - self-learning
 - vector-memory
 - pattern-recognition
 - adaptation
 createdAt: '2026-05-19'
-updatedAt: '2026-09-05'
+updatedAt: '2026-12-22'
 timeline:
 - timestamp: '2026-06-02T23:48:20Z'
   action: demote
@@ -43,6 +43,10 @@ timeline:
   contributor: unknown
   details: 'TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
+- timestamp: '2026-12-22T02:39:43Z'
+  action: note
+  contributor: unknown
+  details: Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-learning/SKILL.md
 trustMagnitude: 0.0
 overallTrustGrade: ungraded
 apexGateStatus:

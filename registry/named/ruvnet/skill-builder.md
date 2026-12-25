@@ -11,7 +11,7 @@ level: 1★
 description: Guides creation of new Ruflo skills through templating, testing, and
   publishing workflows.
 links:
-  github: https://github.com/ruvnet/ruflo
+  github: https://github.com/ruvnet/ruflo/blob/main/.claude/skills/skill-builder/SKILL.md
 tags:
 - skill-authoring
 - templating
@@ -19,7 +19,7 @@ tags:
 - skill-development
 - testing
 createdAt: '2026-05-19'
-updatedAt: '2026-08-30'
+updatedAt: '2026-12-22'
 suiteRef: ruvnet/ruflo
 trustMagnitude: 0.0
 overallTrustGrade: ungraded
@@ -51,6 +51,10 @@ timeline:
   contributor: mbtiongson1
   details: 'TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
+- timestamp: '2026-12-22T02:41:17Z'
+  action: note
+  contributor: unknown
+  details: Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/skill-builder/SKILL.md
 trustMagnitudeInputHash: 98822c4bf2fc7a027d4dca7f6ab2a8b2c81f7f31573ee183d28ffbde59070031
 ---
 

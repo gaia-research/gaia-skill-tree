@@ -11,7 +11,7 @@ level: 2★
 description: Performs semantic similarity search over high-dimensional embeddings
   using cosine, Euclidean, dot-product, or custom distance metrics with HNSW indexing.
 links:
-  github: https://github.com/ruvnet/ruflo
+  github: https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-vector-search/SKILL.md
 tags:
 - vector-search
 - cosine-similarity
@@ -19,7 +19,7 @@ tags:
 - semantic-search
 - embeddings
 createdAt: '2026-05-19'
-updatedAt: '2026-09-05'
+updatedAt: '2026-12-22'
 evidence:
 - class: B
   source: https://github.com/ruvnet/ruflo
@@ -60,6 +60,10 @@ timeline:
   contributor: unknown
   details: 'TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
     #1600)'
+- timestamp: '2026-12-22T02:39:57Z'
+  action: note
+  contributor: unknown
+  details: Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-vector-search/SKILL.md
 trustMagnitude: 36.0
 overallTrustGrade: C
 apexGateStatus:

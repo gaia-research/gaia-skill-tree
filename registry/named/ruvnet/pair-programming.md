@@ -11,7 +11,7 @@ level: 2★
 description: Structures collaborative coding sessions between a primary implementation
   agent and a review subagent with continuous feedback loops.
 links:
-  github: https://github.com/ruvnet/ruflo
+  github: https://github.com/ruvnet/ruflo/blob/main/.claude/skills/pair-programming/SKILL.md
 tags:
 - pair-programming
 - subagent
@@ -19,7 +19,7 @@ tags:
 - collaborative
 - feedback-loops
 createdAt: '2026-05-19'
-updatedAt: '2026-08-30'
+updatedAt: '2026-12-22'
 suiteRef: ruvnet/ruflo
 evidence:
 - class: B
@@ -60,6 +60,10 @@ timeline:
   contributor: mbtiongson1
   details: 'TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
     #1600)'
+- timestamp: '2026-12-22T02:40:57Z'
+  action: note
+  contributor: unknown
+  details: Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/pair-programming/SKILL.md
 trustMagnitude: 36.0
 overallTrustGrade: C
 apexGateStatus:

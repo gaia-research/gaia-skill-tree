@@ -11,14 +11,14 @@ level: 1★
 description: Persists agent reasoning patterns in AgentDB vector memory and retrieves
   them semantically for continuous self-improvement across sessions.
 links:
-  github: https://github.com/ruvnet/ruflo
+  github: https://github.com/ruvnet/ruflo/blob/main/.claude/skills/reasoningbank-agentdb/SKILL.md
 tags:
 - reasoning-persistence
 - vector-memory
 - agentdb
 - self-improvement
 createdAt: '2026-05-19'
-updatedAt: '2026-09-05'
+updatedAt: '2026-12-22'
 trustMagnitude: 0.0
 overallTrustGrade: ungraded
 apexGateStatus:
@@ -54,6 +54,10 @@ timeline:
   contributor: unknown
   details: 'TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
+- timestamp: '2026-12-22T02:41:08Z'
+  action: note
+  contributor: unknown
+  details: Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/reasoningbank-agentdb/SKILL.md
 trustMagnitudeInputHash: c93c4b66638d2a738664a49c2e5598eb35b871b945ad195fb534411e0d2dd660
 suiteRef: ruvnet/ruflo
 ---

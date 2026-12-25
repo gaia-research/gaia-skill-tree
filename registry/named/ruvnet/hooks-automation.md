@@ -11,7 +11,7 @@ level: 1★
 description: Designs agent lifecycle hooks and timer-based background tasks for automated
   quality gates and scheduled workflows.
 links:
-  github: https://github.com/ruvnet/ruflo
+  github: https://github.com/ruvnet/ruflo/blob/main/.claude/skills/hooks-automation/SKILL.md
 tags:
 - hooks
 - automation
@@ -19,7 +19,7 @@ tags:
 - background-workers
 - quality-gates
 createdAt: '2026-05-19'
-updatedAt: '2026-08-30'
+updatedAt: '2026-12-22'
 suiteRef: ruvnet/ruflo
 trustMagnitude: 0.0
 overallTrustGrade: ungraded
@@ -51,6 +51,10 @@ timeline:
   contributor: mbtiongson1
   details: 'TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
+- timestamp: '2026-12-22T02:40:52Z'
+  action: note
+  contributor: unknown
+  details: Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/hooks-automation/SKILL.md
 trustMagnitudeInputHash: 725689d15fa1fdd9844fde67351753e5b3e75d5b0bc08fb6410ace7c33936a2d
 ---
 
