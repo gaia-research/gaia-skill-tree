@@ -1,5 +1,5 @@
 {
- "generation": 2846,
+ "generation": 2847,
  "lane": {
   "entries": [
    {
@@ -447,7 +447,7 @@
     "state": "escalated"
    },
    {
-    "attempts": 0,
+    "attempts": 1,
     "debtId": "debt:credential_review:claude-skills-impeccable-scripts-live-browser-js:e9929c4d312057aa",
     "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
     "history": [
@@ -456,14 +456,20 @@
       "from": "none",
       "reason": "observed by a sensor",
       "to": "queued"
+     },
+     {
+      "at": "2026-12-25T03:17:07.276647Z",
+      "from": "queued",
+      "reason": "handed out as dispatch-ee2f594cf1095c655d2a",
+      "to": "dispatched"
      }
     ],
-    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastTransitionAt": "2026-12-25T03:17:07.276647Z",
     "lastVerdict": null,
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "queued"
+    "state": "dispatched"
    },
    {
     "attempts": 0,
@@ -8675,7 +8681,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-25T03:12:42.536984Z",
-   "expiresAt": "2026-12-25T03:47:02.009187Z",
+   "expiresAt": "2026-12-25T03:49:25.220507Z",
    "holder": "run-20261225T031242Z-2c691686"
   }
  },
@@ -221486,7 +221492,36 @@
    "unresolvedWork": []
   },
   "run-20261225T031242Z-2c691686": {
-   "actions": [],
+   "actions": [
+    {
+     "debtId": "debt:credential_review:claude-skills-impeccable-scripts-live-browser-js:e9929c4d312057aa",
+     "emittedAt": "2026-12-25T03:17:07.276647Z",
+     "idempotencyKey": "dispatch-ee2f594cf1095c655d2a:1",
+     "params": {
+      "allowedModels": [
+       "haiku",
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "base": "dev/steward-integration",
+      "branch": "steward/b/credential-review-e923058be809",
+      "debtId": "debt:credential_review:claude-skills-impeccable-scripts-live-browser-js:e9929c4d312057aa",
+      "dispatchId": "dispatch-ee2f594cf1095c655d2a",
+      "effortRequired": true,
+      "outputs": {
+       "diffPath": ".gaia/steward/full/run-20261225T031242Z-2c691686/build-e923058be809.diff",
+       "proofPath": ".gaia/steward/full/run-20261225T031242Z-2c691686/build-e923058be809.proof.json"
+      },
+      "promptPath": ".gaia/steward/full/run-20261225T031242Z-2c691686/build-e923058be809.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "build:e923058be809:1",
+     "type": "agent.build"
+    }
+   ],
    "actor": "cli",
    "agentAssignments": [],
    "branches": [],
@@ -222174,6 +222209,14 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:class_a"
+    },
+    {
+     "at": "2026-12-25T03:17:07.276647Z",
+     "debtId": "debt:credential_review:claude-skills-impeccable-scripts-live-browser-js:e9929c4d312057aa",
+     "idempotencyKey": "dispatch-ee2f594cf1095c655d2a:1",
+     "kind": "agent.build",
+     "status": "awaiting",
+     "stepId": "build:e923058be809:1"
     }
    ],
    "thinkingEfforts": [],
@@ -222184,7 +222227,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-25T03:17:02.010808Z",
+ "updatedAt": "2026-12-25T03:19:25.227459Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -223250,6 +223293,40 @@
    "source": "secret-scan",
    "state": "escalated",
    "updatedAt": "2026-12-25T02:57:03.683446Z",
+   "verification": null
+  },
+  "debt:credential_review:claude-skills-impeccable-scripts-live-browser-js:e9929c4d312057aa": {
+   "assignments": [],
+   "attempt": 1,
+   "authority": "B",
+   "baseBranch": "dev/steward-integration",
+   "branch": "steward/b/credential-review-e923058be809",
+   "build": null,
+   "createdAt": "2026-12-25T03:17:07.276647Z",
+   "debtId": "debt:credential_review:claude-skills-impeccable-scripts-live-browser-js:e9929c4d312057aa",
+   "dispatchId": "dispatch-ee2f594cf1095c655d2a",
+   "dispatchedAt": "2026-12-25T03:17:07.276647Z",
+   "evidence": {
+    "dispatchBundle": "2b2ada29b1d62521a21778433a3eafd6007e0f03047922b0cb51a7bd9da626ab",
+    "evidenceCommit": "1ba50fabdfe7eb96573e9d139805956b43316e3b"
+   },
+   "history": [
+    {
+     "at": "2026-12-25T03:17:07.276647Z",
+     "from": "queued",
+     "reason": "dispatched as dispatch-ee2f594cf1095c655d2a (attempt 1)",
+     "to": "building"
+    }
+   ],
+   "kind": "credential_review",
+   "notes": [],
+   "promptPath": ".gaia/steward/full/run-20261225T031242Z-2c691686/build-e923058be809.prompt.md",
+   "pullRequest": null,
+   "routine": "credential-review",
+   "runId": "run-20261225T031242Z-2c691686",
+   "source": "secret-scan",
+   "state": "building",
+   "updatedAt": "2026-12-25T03:17:07.276647Z",
    "verification": null
   },
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
