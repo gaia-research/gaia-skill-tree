@@ -1,0 +1,38 @@
+{
+  "bundleId": "2b2ada29b1d62521a21778433a3eafd6007e0f03047922b0cb51a7bd9da626ab",
+  "identity": {
+    "artifacts": {
+      "builder-prompt": {
+        "name": "builder-prompt.md",
+        "sha256": "f91eac4f878a5d2f566cee9558b182bde427b022a562e88753955e586ea2e33b",
+        "size": 6675
+      },
+      "dispatch-receipt": {
+        "name": "steward-20261225T031707Z-5cb473f533c8b774.json",
+        "sha256": "cd6d0104edf807d7fca39f019ef72207db8690914b3ff2821d809da5145ee438",
+        "size": 5870
+      },
+      "scan-receipt": {
+        "name": "steward-20261225T031707Z-38c368f11797d8f2.json",
+        "sha256": "d838cb9debf57aca8b9c4f76dab63baeca9e889ffdf87b7beaaa346149f7a6ae",
+        "size": 23380
+      }
+    },
+    "debtId": "debt:credential_review:claude-skills-impeccable-scripts-live-browser-js:e9929c4d312057aa",
+    "dispatchId": "dispatch-ee2f594cf1095c655d2a",
+    "dispatchReceiptId": "steward-20261225T031707Z-5cb473f533c8b774",
+    "kind": "dispatch",
+    "parent": null,
+    "scanReceiptId": "steward-20261225T031707Z-38c368f11797d8f2",
+    "sourceCommit": "2dd0cfc37edd11ab30dd789c236a8cdffaaf68f6",
+    "writer": {
+      "agentId": "cli",
+      "role": "lead",
+      "runId": "run-20261225T031242Z-2c691686"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-25T03:19:20Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
