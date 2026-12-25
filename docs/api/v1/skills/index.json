@@ -733,14 +733,14 @@
     {
       "id": "emilkowalski/apple-design",
       "name": "apple-design",
-      "level": "2★",
+      "level": "3★",
       "trustMagnitude": 129.67,
       "overallTrustGrade": "A",
       "fusionScore": 80.0,
       "contributor": "emilkowalski",
       "type": "fusion",
       "branch": "standard",
-      "rankWord": "Named",
+      "rankWord": "Evolved",
       "medallion": "◇",
       "_links": {
         "self": "/api/v1/skills/emilkowalski/apple-design.json"
@@ -767,14 +767,14 @@
     {
       "id": "emilkowalski/emil-design-eng",
       "name": "emil-design-eng",
-      "level": "2★",
+      "level": "3★",
       "trustMagnitude": 129.67,
       "overallTrustGrade": "A",
       "fusionScore": 80.0,
       "contributor": "emilkowalski",
       "type": "fusion",
       "branch": "standard",
-      "rankWord": "Named",
+      "rankWord": "Evolved",
       "medallion": "◇",
       "_links": {
         "self": "/api/v1/skills/emilkowalski/emil-design-eng.json"
