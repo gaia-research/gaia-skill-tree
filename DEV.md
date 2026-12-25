@@ -202,6 +202,9 @@ cd packages/cli-npm && npm test
 cd ../mcp && npm run build && npm test
 ```
 
+### Node suites run inside the Python unit gate
+`tests/test_node_suites.py` runs the `node --test` suites under `tests/` (atlas pages, safety, share bundle and the others it lists), so a JavaScript failure fails the Fast tests (unit gate) with a TAP dump. A new `*.test.js` file must be added to its `SUITES` tuple, or have a pytest wrapper of its own; the wrapper fails when a JavaScript file under `tests/` is run by neither (helpers go in `tests/fixtures/`). To run one locally: `node --test tests/atlas-pages.test.js`.
+
 ### Run the PR guards before pushing
 The vocabulary, lexicon, taxonomy-authority, version-stamp, HTML-sink, and license guards run in
 CI as one job (`.github/workflows/pr-guards.yml`). The same runner works locally and picks the
@@ -312,10 +315,11 @@ pytest -m "not packaging and not tui"
 
 ## 4. Common CI Failures & Troubleshooting Reference
 
-Refer to [CLAUDE.md](file:///Users/marcotiongson/Documents/gaia-skill-tree/CLAUDE.md) and [GEMINI.md](file:///Users/marcotiongson/Documents/gaia-skill-tree/GEMINI.md) for full context.
+Refer to [CLAUDE.md](CLAUDE.md) and [AGENTS.md](AGENTS.md) for full context.
 
 ### A. Stale Documentation Crash (`gaia dev docs --check` fails)
 * **Symptom:** Modifying `registry/named/` or `registry/nodes/` triggers a CI failure on the docs check.
+* **Symptom on a PR that touched no registry data:** a generated file under `docs/api/v1/skills/` differs by one value. Some projected fields are derived from today's date, not from the registry (example: `sourceTenureDaysGte180AorS` in `docs/api/v1/skills/latent-spaces/brag.json` flipped on 2026-12-13, 180 days after its `sourceStartedAt`, and failed an unrelated PR, #2682). The change is not yours. Run `gaia dev docs`, commit only the regenerated file, and say in the PR body that it is a date rollover.
 * **`--check` changes no file:** it copies the tree to a temporary directory, runs the whole build there and fails if the committed Class S output drifts. To apply the changes, run the build in write mode (below). See CLAUDE.md § "Class P vs Class S".
 * **Fix (Local):** Run the documentation build locally and commit the regenerated assets with a `[skip-gen]` commit tag so the auto-sync workflow does not double-regenerate:
   ```bash
@@ -430,6 +434,15 @@ python3 scripts/check_workflow_hygiene.py --prune-baseline  # drop entries whose
   base ref). It fails closed.
 * The same job runs **zizmor** (`--min-severity high --min-confidence high`) as advisory output
   only. Its measured precision and the proposed ratchet criteria are in `scripts/lint/zizmor-triage.md`.
+
+### H. Unit gate fails in `tests/steward/test_security_reconciliation.py` (`changed sourcePath: ...; classification requires re-review`)
+The 39 reviewed credential-scan dispositions in `docs/agents/security/2283-dispositions.json` pin the exact SHA-256 of each source file they cover, including `.github/workflows/sync-artifacts.yml` (`scripts/check_security_dispositions.py`). Any edit to one of those files fails the Fast tests (unit gate), even a comment. Do **not** refresh `reviewedSourceSha256` to get green: the hash records that a human re-reviewed the bytes. Split the edit out of your PR, or leave the PR for human security re-review and say so in its body (done for #2686 on 2026-12-14). See `docs/agents/security/2283-reconciliation.md`.
+
+### I. Unit gate fails in `atlas-pages.test.js` ("the committed pages match a fresh build")
+The prerendered Atlas pages (for example `docs/changelog/index.html`, between the `gaia:atlas-start` and `gaia:atlas-end` markers) are built from the data under `docs/`. They go stale when the data changes underneath them, typically after merging `main` into a long-lived `dev/*` branch (the #2761 holiday landing failed this way on 2026-12-22, together with the generated-docs check). Run `gaia dev docs` (or `node scripts/atlas/prerender.mjs`, which writes; add `--check` to only list stale pages) and commit the regenerated `docs/` files. Do not edit the markers' contents by hand.
+
+### J. `startup_failure` on Auto-merge, auto-triage or first-time-contributor checks
+Every `pull_request_target` workflow ends in `startup_failure` on this repository (#2732, open since 2026-12-07). It is a repository or organization Actions setting, not your change, and no push fixes it: do not re-run or re-push to clear it. Nothing auto-merges and nothing is auto-labelled meanwhile, so land by the repository's own route (`gaia dev oneshot land <pr>`, which merges with `--apply` only when the final evaluation authorizes it) or leave the PR ready for the founder.
 
 ## 5. Safe Merging & Conflict Resolution
 
