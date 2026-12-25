@@ -64,7 +64,8 @@ Every step checkpoints in `generated-output/oneshot/<run>/ledger.json` (chained 
    `intake:evidence-ready`, then `intake:evidence-approved` (or dispatch `transition=evidence` with the
    same `base_ref`) only after the adversarial audit and link validation pass. The workflow opens the
    single promotion PR `review/meta/intake-<N>` **into `dev/oneshot-<N>`**. On it: `/gaia-ingest-batch`,
-   `gaia dev build`, appraisal, `dev-calibrate` to the computed grade ceiling (never above),
+   `gaia dev build`, appraisal, `dev-calibrate` to the computed grade ceiling (never above; the first calibrate also
+   writes the record's Trust Magnitude stamp, so run it even when the level is unchanged),
    suite/support detours, `gaia dev docs`, commit only the deterministic artifact set
    (CLAUDE.md § Curation PR), `python scripts/build_docs.py --check`. Merge it into the integration
    branch with a merge commit (integration merges are not CI-gated, CLAUDE.md § Multi-PR work).

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21",
+  "generatedAt": "2026-12-22",
   "originStandings": {
     "adaptive-pattern-learning": [
       {
@@ -6232,10 +6232,10 @@
           "automation"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/github-code-review/SKILL.md"
         },
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "timestamp": "2026-06-02T23:48:17Z",
@@ -6269,6 +6269,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:40:27Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/github-code-review/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -13599,10 +13605,10 @@
           "benchmarking"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/performance-analysis/SKILL.md"
         },
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-08-30",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "timestamp": "2026-06-02T01:43:00Z",
@@ -13636,6 +13642,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:41:03Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/performance-analysis/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -13689,10 +13701,10 @@
           "v3-sprint"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-performance-optimization/SKILL.md"
         },
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "action": "migrate_trust_magnitude",
@@ -13726,6 +13738,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:42:09Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-performance-optimization/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -14927,10 +14945,10 @@
           "v3-sprint"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-security-overhaul/SKILL.md"
         },
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "action": "migrate_trust_magnitude",
@@ -14964,6 +14982,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:42:13Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-security-overhaul/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -20121,10 +20145,10 @@
           "e2e-testing"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/browser/SKILL.md"
         },
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-08-30",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "action": "migrate_trust_magnitude",
@@ -20152,6 +20176,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:40:07Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/browser/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -28699,10 +28729,10 @@
           "quality-scoring"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/worker-benchmarks/SKILL.md"
         },
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-08-30",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "action": "migrate_trust_magnitude",
@@ -28730,6 +28760,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:42:28Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/worker-benchmarks/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -31139,10 +31175,10 @@
           "v3-sprint"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-mcp-optimization/SKILL.md"
         },
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "action": "migrate_trust_magnitude",
@@ -31176,6 +31212,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:42:00Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-mcp-optimization/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -33109,10 +33151,10 @@
           "event-driven"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/github-workflow-automation/SKILL.md"
         },
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "timestamp": "2026-06-02T23:48:21Z",
@@ -33146,6 +33188,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:40:47Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/github-workflow-automation/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -33197,10 +33245,10 @@
           "quality-gates"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/hooks-automation/SKILL.md"
         },
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-08-30",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "action": "migrate_trust_magnitude",
@@ -33228,6 +33276,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:40:52Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/hooks-automation/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -33697,10 +33751,10 @@
           "sprints"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/github-project-management/SKILL.md"
         },
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "action": "migrate_trust_magnitude",
@@ -33734,6 +33788,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:40:38Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/github-project-management/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -36903,10 +36963,10 @@
           "v3-sprint"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-memory-unification/SKILL.md"
         },
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "action": "migrate_trust_magnitude",
@@ -36940,6 +37000,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:42:05Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-memory-unification/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -37114,10 +37180,10 @@
           "workflow"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/flow-nexus-swarm/SKILL.md"
         },
         "createdAt": "2026-04-30",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "timestamp": "2026-06-02T23:48:21Z",
@@ -37151,6 +37217,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:40:22Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/flow-nexus-swarm/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -37202,10 +37274,10 @@
           "v3-sprint"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-swarm-coordination/SKILL.md"
         },
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "timestamp": "2026-06-02T23:48:21Z",
@@ -37239,6 +37311,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:42:18Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-swarm-coordination/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -39875,10 +39953,10 @@
           "testing"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/skill-builder/SKILL.md"
         },
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-08-30",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "action": "migrate_trust_magnitude",
@@ -39906,6 +39984,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:41:17Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/skill-builder/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -42092,7 +42176,7 @@
           "completion"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/verification-quality/SKILL.md"
         },
         "evidence": [
           {
@@ -42109,7 +42193,7 @@
           }
         ],
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-10-09",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "timestamp": "2026-06-10T05:38:18Z",
@@ -42154,6 +42238,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 36.0 -> 38.66, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:42:23Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/verification-quality/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -43007,10 +43097,10 @@
           "automation"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/github-release-management/SKILL.md"
         },
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "timestamp": "2026-06-02T23:48:18Z",
@@ -43044,6 +43134,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:40:43Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/github-release-management/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -48219,7 +48315,7 @@
           "v3-sprint"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-ddd-architecture/SKILL.md"
         },
         "evidence": [
           {
@@ -48236,7 +48332,7 @@
           }
         ],
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "timestamp": "2026-06-10T05:38:18Z",
@@ -48281,6 +48377,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:41:50Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-ddd-architecture/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -51072,7 +51174,7 @@
           "feedback-loops"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/pair-programming/SKILL.md"
         },
         "evidence": [
           {
@@ -51089,7 +51191,7 @@
           }
         ],
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-08-30",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "timestamp": "2026-06-10T05:38:18Z",
@@ -51128,6 +51230,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:40:57Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/pair-programming/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -53176,7 +53284,7 @@
           "mmr"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-advanced/SKILL.md"
         },
         "evidence": [
           {
@@ -53193,7 +53301,7 @@
           }
         ],
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "timestamp": "2026-06-02T23:48:19Z",
@@ -53244,6 +53352,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:39:38Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-advanced/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -53296,10 +53410,10 @@
           "adaptation"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-learning/SKILL.md"
         },
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "timestamp": "2026-06-02T23:48:20Z",
@@ -53333,6 +53447,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:39:43Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-learning/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -53383,10 +53503,10 @@
           "self-improvement"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/reasoningbank-agentdb/SKILL.md"
         },
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "action": "migrate_trust_magnitude",
@@ -53420,6 +53540,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:41:08Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/reasoningbank-agentdb/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -53472,7 +53598,7 @@
           "associative-retrieval"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-memory-patterns/SKILL.md"
         },
         "evidence": [
           {
@@ -53489,7 +53615,7 @@
           }
         ],
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:32:50Z",
@@ -53528,6 +53654,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:39:48Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-memory-patterns/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -53580,7 +53712,7 @@
           "production"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-optimization/SKILL.md"
         },
         "evidence": [
           {
@@ -53597,7 +53729,7 @@
           }
         ],
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:32:51Z",
@@ -53636,6 +53768,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:39:52Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-optimization/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -53689,7 +53827,7 @@
           "embeddings"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-vector-search/SKILL.md"
         },
         "evidence": [
           {
@@ -53706,7 +53844,7 @@
           }
         ],
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:32:51Z",
@@ -53745,6 +53883,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:39:57Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-vector-search/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -54022,7 +54166,7 @@
           "churn"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentic-jujutsu/SKILL.md"
         },
         "evidence": [
           {
@@ -54039,7 +54183,7 @@
           }
         ],
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-08-30",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:32:52Z",
@@ -54072,6 +54216,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:40:03Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentic-jujutsu/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -54624,7 +54774,7 @@
           "model-marketplace"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/flow-nexus-neural/SKILL.md"
         },
         "evidence": [
           {
@@ -54641,7 +54791,7 @@
           }
         ],
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "timestamp": "2026-06-02T23:48:20Z",
@@ -54692,6 +54842,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:40:12Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/flow-nexus-neural/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -54745,7 +54901,7 @@
           "ai-assistant"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/flow-nexus-platform/SKILL.md"
         },
         "evidence": [
           {
@@ -54762,7 +54918,7 @@
           }
         ],
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "timestamp": "2026-06-02T23:48:20Z",
@@ -54813,6 +54969,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:40:17Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/flow-nexus-platform/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -55024,7 +55186,7 @@
           "bulk-operations"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/github-multi-repo/SKILL.md"
         },
         "evidence": [
           {
@@ -55041,7 +55203,7 @@
           }
         ],
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:32:56Z",
@@ -55080,6 +55242,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:40:32Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/github-multi-repo/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -55383,7 +55551,7 @@
           "strategy-optimization"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/reasoningbank-intelligence/SKILL.md"
         },
         "evidence": [
           {
@@ -55400,7 +55568,7 @@
           }
         ],
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "timestamp": "2026-06-02T23:48:22Z",
@@ -55451,6 +55619,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:41:12Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/reasoningbank-intelligence/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -56250,10 +56424,10 @@
           "tdd"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/sparc-methodology/SKILL.md"
         },
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-08-30",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "timestamp": "2026-06-02T23:48:22Z",
@@ -56281,6 +56455,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:41:21Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/sparc-methodology/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -56335,7 +56515,7 @@
           "data-transformation"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/stream-chain/SKILL.md"
         },
         "evidence": [
           {
@@ -56352,7 +56532,7 @@
           }
         ],
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-08-30",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:32:59Z",
@@ -56385,6 +56565,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:41:26Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/stream-chain/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -56439,7 +56625,7 @@
           "state-persistence"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/swarm-advanced/SKILL.md"
         },
         "evidence": [
           {
@@ -56456,7 +56642,7 @@
           }
         ],
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "timestamp": "2026-06-02T23:48:23Z",
@@ -56507,6 +56693,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:41:30Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/swarm-advanced/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -56561,7 +56753,7 @@
           "fault-tolerance"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/swarm-orchestration/SKILL.md"
         },
         "evidence": [
           {
@@ -56578,7 +56770,7 @@
           }
         ],
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "timestamp": "2026-06-02T23:48:23Z",
@@ -56629,6 +56821,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:41:35Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/swarm-orchestration/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -56683,7 +56881,7 @@
           "v3-sprint"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-cli-modernization/SKILL.md"
         },
         "evidence": [
           {
@@ -56700,7 +56898,7 @@
           }
         ],
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:33:00Z",
@@ -56739,6 +56937,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:41:40Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-cli-modernization/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -56793,7 +56997,7 @@
           "v3-sprint"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-core-implementation/SKILL.md"
         },
         "evidence": [
           {
@@ -56810,7 +57014,7 @@
           }
         ],
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:33:01Z",
@@ -56849,6 +57053,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:41:45Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-core-implementation/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -56903,7 +57113,7 @@
           "v3-sprint"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-integration-deep/SKILL.md"
         },
         "evidence": [
           {
@@ -56920,7 +57130,7 @@
           }
         ],
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:33:01Z",
@@ -56959,6 +57169,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:41:55Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-integration-deep/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",
@@ -57013,7 +57229,7 @@
           "performance-tracking"
         ],
         "links": {
-          "github": "https://github.com/ruvnet/ruflo"
+          "github": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/worker-integration/SKILL.md"
         },
         "evidence": [
           {
@@ -57030,7 +57246,7 @@
           }
         ],
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-08-30",
+        "updatedAt": "2026-12-22",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:33:02Z",
@@ -57063,6 +57279,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-22T02:42:33Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/worker-integration/SKILL.md"
           }
         ],
         "suiteRef": "ruvnet/ruflo",

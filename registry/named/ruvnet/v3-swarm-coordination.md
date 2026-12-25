@@ -11,7 +11,7 @@ level: 1★
 description: Implements Ruflo v3 hierarchical-mesh hybrid swarm topology with anti-drift
   mechanisms and SONA neural pattern learning.
 links:
-  github: https://github.com/ruvnet/ruflo
+  github: https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-swarm-coordination/SKILL.md
 tags:
 - swarm
 - multi-agent
@@ -19,7 +19,7 @@ tags:
 - anti-drift
 - v3-sprint
 createdAt: '2026-05-19'
-updatedAt: '2026-09-05'
+updatedAt: '2026-12-22'
 timeline:
 - timestamp: '2026-06-02T23:48:21Z'
   action: demote
@@ -44,6 +44,10 @@ timeline:
   contributor: unknown
   details: 'TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
+- timestamp: '2026-12-22T02:42:18Z'
+  action: note
+  contributor: unknown
+  details: Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-swarm-coordination/SKILL.md
 trustMagnitude: 0.0
 overallTrustGrade: ungraded
 apexGateStatus:
