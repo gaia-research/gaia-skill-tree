@@ -844,7 +844,7 @@ links:
             <tr><td>links.repo</td><td>Rename to <code>links.github</code></td></tr>
             <tr><td>links.docs</td><td>If it holds the install source, rename it to <code>links.github</code> (strip any <code>#fragment</code>). A real documentation or landing page stays in <code>links.docs</code>, set with <code>gaia dev update-named &lt;id&gt; --docs-link &lt;url&gt;</code>; the installer never reads it</td></tr>
             <tr><td>links.arxiv</td><td>Add <code>links.github</code> alongside — keep arxiv</td></tr>
-            <tr><td>origin: https://…</td><td>Move the URL to <code>links.github</code> with <code>gaia dev update-named &lt;id&gt; --github-link &lt;url&gt;</code>. <code>origin</code> must be a boolean and must become <code>false</code>, but no CLI verb does that yet (tracked in issue #2513). Do not hand-edit it; flag the skill in your PR</td></tr>
+            <tr><td>origin: https://…</td><td>Run <code>gaia dev repair-named-metadata &lt;id&gt; --normalize-origin-url</code>. It sets <code>origin</code> to <code>false</code> and moves the URL to <code>links.github</code> when that link is unset, or keeps an existing <code>links.github</code>; the old URL is recorded in the timeline either way. If the URL is not a GitHub <code>blob/&lt;branch&gt;/&lt;subpath&gt;</code> link and <code>links.github</code> is unset, set the link first with <code>gaia dev update-named &lt;id&gt; --github-link &lt;url&gt;</code>. Do not hand-edit it</td></tr>
           </tbody>
         </table>
 

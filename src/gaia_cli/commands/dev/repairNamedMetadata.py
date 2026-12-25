@@ -30,6 +30,9 @@ def configureRepairNamedMetadata(devSub) -> None:
                         help="Backfill missing createdAt from the verified Git introduction of this record")
     repair.add_argument("--normalize-evidence-tenure-key", action="store_true",
                         help="Rename a stored source_started_at key to sourceStartedAt without changing its value")
+    repair.add_argument("--normalize-origin-url", action="store_true",
+                        help="Set a legacy URL-valued origin to false, moving the URL to links.github when "
+                             "that link is unset (Origin itself is derived by the build, META.md §4.1)")
     parser.add_argument("--dry-run", action="store_true", help="Verify and print the repair without writing the record")
     _add_build_flags(parser, "repairing")
 
@@ -54,6 +57,51 @@ def creationDate(path: Path, expectedCommit: str) -> str:
     return date.fromisoformat(authoredAt[:10]).isoformat()
 
 
+GITHUB_SKILL_LINK = re.compile(r"^https://github\.com/[^/]+/[^/]+/blob/[^/]+/.+$")
+
+
+def normalizeOriginUrl(sid: str, meta: dict) -> str:
+    """Retire a legacy URL in ``origin`` without assigning or erasing provenance.
+
+    ``origin`` is a historical boolean; a URL there is source attribution in the
+    wrong key. The URL moves to ``links.github`` when no installer link exists,
+    otherwise the existing link is kept. The URL is always quoted in the
+    timeline note, so the record never loses it.
+    """
+    legacy = meta.get("origin")
+    if isinstance(legacy, bool):
+        _fail_dev_preflight(
+            f"{sid} already has a boolean origin; this repair never sets Origin.",
+            fix="Origin is automatic (META.md §4.1): change merit with `gaia dev evidence` or "
+                "`gaia dev calibrate`, then run `gaia dev docs`.",
+        )
+    if not isinstance(legacy, str) or not re.match(r"^https?://\S+$", legacy.strip()):
+        _fail_dev_preflight(f"{sid} has no URL-valued origin to normalize (found {legacy!r}).")
+    legacy = legacy.strip()
+    links = meta.get("links")
+    if links is not None and not isinstance(links, dict):
+        _fail_dev_preflight(f"{sid} has a malformed links block; refusing to choose provenance.")
+    current = (links or {}).get("github")
+    if current:
+        detail = (f"Retired legacy URL-valued origin {legacy}; origin set to false. "
+                  f"links.github {current} kept unchanged.")
+    else:
+        candidate = legacy.replace("/tree/", "/blob/", 1)
+        if not GITHUB_SKILL_LINK.match(candidate):
+            _fail_dev_preflight(
+                f"{sid} origin URL {legacy!r} is not a GitHub blob/<branch>/<subpath> link, so it "
+                "cannot become links.github.",
+                fix=f"Set the installer link first with `gaia dev update-named {sid} --github-link "
+                    "<https://github.com/<owner>/<repo>/blob/<branch>/<subpath>>` (or mark the record "
+                    "registry-only), then rerun this repair; the origin URL is kept in the timeline.",
+            )
+        meta.setdefault("links", {})["github"] = candidate
+        detail = (f"Moved legacy URL-valued origin {legacy} to links.github {candidate}; "
+                  "origin set to false.")
+    meta["origin"] = False
+    return detail + " Current Origin is derived by the build (META.md §4.1)."
+
+
 def repairNamedMetadataCommand(args) -> int:
     import jsonschema
 
@@ -66,7 +114,9 @@ def repairNamedMetadataCommand(args) -> int:
         if target is None or target != namedDir / f"{sid}.md" or not target.is_relative_to(namedDir) or target.resolve() != target:
             _fail_dev_preflight(f"No regular canonical named record for {sid!r}.")
         meta, body = _parse_md(target)
-        if args.created_at_from is not None:
+        if getattr(args, "normalize_origin_url", False):
+            detail = normalizeOriginUrl(sid, meta)
+        elif args.created_at_from is not None:
             if "createdAt" in meta:
                 _fail_dev_preflight(f"{sid} already has createdAt; this command never overwrites it.")
             try:
