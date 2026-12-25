@@ -15,6 +15,33 @@ Maintained by the Orchestrator agent. Newest entries first within each section.
 > [Frontier ruling](GAIA_FRONTIER_RULING_2026-10-26.md), and the orchestrator rules.
 > **New pause/resume/recovery documents go in `founder/handovers/<initiative>/`.**
 
+## State Snapshot (2026-12-25, G12 weekly documentation run — stale `gaia promote` and Node-suite, prerender and startup_failure guidance fixed; #2709 carried forward)
+
+### TLDR
+- The week was the Steward Holiday Marathon (#2754 to #2761), one-shot curation landings (#2729, #2739, #2743), and Skill Heaven releases 0.1.4 to 0.1.14. The CI failures that repeated were intake branches missing a first Trust Magnitude stamp (fixed in code by #2753 and #2755; the `dev-ingest-named` playbook already says so) and the holiday landing's stale changelog prerender.
+- Four guidance gaps were real and are fixed in this run's PR: `CONTRIBUTING.md` and `AGENTS.md` still taught the retired `gaia promote`; `DEV.md` did not say the Node suites now run inside the unit gate (`tests/test_node_suites.py`, since ebfe10b95), how to clear a stale atlas prerender, or that `startup_failure` on `pull_request_target` checks is #2732, not the PR.
+- Last week's #2709 had gone stale (conflict in `CLAUDE.md`, whose `relink` line landed as #2716). Its other five files are merged forward here and #2709 is superseded.
+- `founder/ISSUE_BACKLOG_NEXT.md` was re-checked against 247 open issues: every PR it called ready on 12-18 has merged, and the closed issues are dropped.
+
+### What changed this session
+| Layer | State |
+|---|---|
+| `CONTRIBUTING.md` § 9, `AGENTS.md` | ✅ no `gaia promote` (the CLI rejects it); Unique branch described by `suiteComponents`, level by `gaia dev calibrate` |
+| `DEV.md` § 3, § 4.I, § 4.J | ✅ Node suites in the unit gate; stale atlas prerender; #2732 `startup_failure` |
+| `founder/ISSUE_BACKLOG_NEXT.md` | ✅ counts, PR states and new issues of 12-18 to 12-25 |
+| `CLAUDE.md` | no change (own-PR rule; nothing this week justified a line) |
+| Skills | no change; `dev-ingest-named` already carries the stamp lesson |
+
+### Issues + PRs touched
+- Superseded: #2709. Waiting on the founder: #2732 (Actions setting), #2740, #2710/#2775.
+
+### Lessons / hazards preserved
+- A test wrapper that newly runs old suites turns latent staleness into red unit gates; regenerate with `gaia dev docs` after merging `main` into a long-lived `dev/*` branch.
+- `gaia-research` #378/#379 (CLAUDE.md says "no build, no test suite, no lint") is already in an open PR; this run did not duplicate it.
+
+### Open questions for next orchestrator
+- #2732 is the only thing keeping auto-merge and auto-triage dark; it needs someone who can read repo and org Actions settings.
+
 ## State Snapshot (2026-12-22 UTC, Holiday Steward Marathon)
 
 ### TLDR

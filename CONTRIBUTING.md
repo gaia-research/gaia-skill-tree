@@ -332,11 +332,7 @@ Reviewer workflow:
 
 ## 9) Unique Skill Promotion
 
-See [META.md](META.md#12-skill-types) for eligibility criteria. Use the CLI to promote:
-
-```bash
-gaia promote <skill-id> --unique
-```
+See [META.md](META.md#12-skill-types) for eligibility criteria. There is no `gaia promote`: a skill is on the Unique branch when it carries no `suiteComponents`, and its level is assigned only by curation (`gaia dev calibrate`, Verifier-gated). 4★ Unique and 5★ Unique Ultimate need Overall Trust Grade A or better and Origin of the skill's own bucket, which the build derives from merit.
 
 ---
 
