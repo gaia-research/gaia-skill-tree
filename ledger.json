@@ -1,5 +1,5 @@
 {
- "generation": 2832,
+ "generation": 2833,
  "lane": {
   "entries": [
    {
@@ -8672,13 +8672,7 @@
   },
   "schemaVersion": "steward-lane-v1"
  },
- "leases": {
-  "run": {
-   "acquiredAt": "2026-12-25T03:09:02.471958Z",
-   "expiresAt": "2026-12-25T03:42:04.910075Z",
-   "holder": "run-20261225T030902Z-18536614"
-  }
- },
+ "leases": {},
  "runs": {
   "run-20261021T162622Z-2b8067d3": {
    "abandonedAt": "2026-10-21T17:04:53.527758Z",
@@ -220705,7 +220699,213 @@
    "costUsd": 0.0,
    "decisions": [],
    "deferred": [],
-   "finishedAt": null,
+   "desk": {
+    "asOf": "2026-12-25T03:12:11.511498Z",
+    "decisions": [
+     {
+      "alternative": "Take the finding yourself as a direct Class C ruling, or retire the routine instead of widening its envelope.",
+      "debtIds": [
+       "debt:unused_import:scripts-archive-add-hermes-batch-py:d44c8312efe0535a",
+       "debt:unused_import:scripts-check-rank-vocabulary-py:4919ab54251419b9",
+       "debt:unused_import:scripts-jev-advisory-py:2e2799e7eedfcd5a",
+       "debt:unused_import:scripts-lib-tests-test-heartbeat-regression-py:119965096d096663",
+       "debt:unused_import:scripts-lib-tests-test-lib-py:937bb006737be2e0",
+       "debt:unused_import:scripts-merge-gate-check-py:1cff37f84d221787",
+       "debt:unused_import:scripts-quick-validate-skill-py:e5ff1aea8c1acbe0",
+       "debt:unused_import:scripts-run-meta-sweep-py:3e8242f71d3c1aa0",
+       "debt:unused_import:scripts-upstream-watcher-batch-py:429ce6b217f478fe",
+       "debt:unused_import:src-gaia-cli-embeddings-py:d86386eea761c182",
+       "debt:unused_import:src-gaia-cli-semantic-search-py:86a6c96d2bae641f"
+      ],
+      "decision": "Bounded repair exhausted its attempt ceiling on this routine. Decide whether the authority envelope is wrong, whether the finding is a Class C question in disguise, or whether the routine should be retired. Another attempt under the same envelope is not one of the options — that is what the ceiling already ruled out.",
+      "decisionId": "decision-4f3c9a95f2ce381c975c",
+      "evidence": [
+       "debt:unused_import:scripts-archive-add-hermes-batch-py:d44c8312efe0535a - attempts: 2; reason: rejected on attempt 2 of a 2-attempt ceiling; the envelope is the likelier defect (independent …",
+       "debt:unused_import:scripts-check-rank-vocabulary-py:4919ab54251419b9 - attempts: 2; reason: rejected on attempt 2 of a 2-attempt ceiling; the envelope is the likelier defect (independent …",
+       "debt:unused_import:scripts-jev-advisory-py:2e2799e7eedfcd5a - attempts: 2; reason: verification escalated (mechanical verification (steward-20261107T085637Z-4dcbe98e9611b581))",
+       "debt:unused_import:scripts-lib-tests-test-heartbeat-regression-py:119965096d096663 - attempts: 1; reason: verification escalated (mechanical verification (steward-20261107T090113Z-6f3921e053a58cf5))",
+       "debt:unused_import:scripts-lib-tests-test-lib-py:937bb006737be2e0 - attempts: 1; reason: verification escalated (mechanical verification (steward-20261107T090308Z-90fe2724ff62dc77))",
+       "debt:unused_import:scripts-merge-gate-check-py:1cff37f84d221787 - attempts: 1; reason: verification escalated (mechanical verification (steward-20261107T090459Z-40a552168e574c70))",
+       "debt:unused_import:scripts-quick-validate-skill-py:e5ff1aea8c1acbe0 - attempts: 2; reason: verification escalated (mechanical verification (steward-20261107T090655Z-414491deb4b5dbb4))",
+       "debt:unused_import:scripts-run-meta-sweep-py:3e8242f71d3c1aa0 - attempts: 1; reason: verification escalated (mechanical verification (steward-20261107T090926Z-7586ec74d12ad072))",
+       "debt:unused_import:scripts-upstream-watcher-batch-py:429ce6b217f478fe - attempts: 2; reason: verification escalated (independent verification by pi-herdr-batch7-verifier-01bdcf8a1d9c (pi, …",
+       "debt:unused_import:src-gaia-cli-embeddings-py:d86386eea761c182 - attempts: 2; reason: rejected on attempt 2 of a 2-attempt ceiling; the envelope is the likelier defect (independent …",
+       "debt:unused_import:src-gaia-cli-semantic-search-py:86a6c96d2bae641f - attempts: 2; reason: rejected on attempt 2 of a 2-attempt ceiling; the envelope is the likelier defect (independent …"
+      ],
+      "links": [
+       "founder/steward/POLICY.yaml"
+      ],
+      "priority": 10,
+      "recommended": "Bounded repair under `unused-import-cleanup` reached its attempt ceiling. The envelope is the likelier defect, not the attempt — the ceiling has already ruled out trying again under the same terms. The three answers worth weighing are: widen the envelope in `POLICY.yaml`, accept that this finding is a Class C question in disguise and rule on it directly, or retire the routine.",
+      "source": "escalated-lane",
+      "unblocks": "11 open Class C debt item(s) under lane-escalation/unused-import-cleanup.",
+      "whyItMatters": "Bounded repair stopped: the attempt ceiling was reached, a verifier escalated, or a builder stopped. The envelope, not the attempt, is the likelier defect, and nothing retries until you rule."
+     },
+     {
+      "alternative": "Take the finding yourself as a direct Class C ruling, or retire the routine instead of widening its envelope.",
+      "debtIds": [
+       "debt:credential_review:agents-skills-impeccable-scripts-live-poll-mjs:afbe83b79ad337ce",
+       "debt:credential_review:agents-skills-impeccable-scripts-live-server-mjs:ef84c5728de1dbc3",
+       "debt:credential_review:agents-skills-impeccable-scripts-live-status-mjs:2fa80c326361feb5",
+       "debt:credential_review:claude-skills-firecrawl-skill-md:c3360551214391e5",
+       "debt:credential_review:claude-skills-gaia-steward-pr-maintenance-skill-:e81fcdc88ec5aa98",
+       "debt:credential_review:claude-skills-impeccable-scripts-detector-engine:42e0ed4e91050f32"
+      ],
+      "decision": "Bounded repair exhausted its attempt ceiling on this routine. Decide whether the authority envelope is wrong, whether the finding is a Class C question in disguise, or whether the routine should be retired. Another attempt under the same envelope is not one of the options — that is what the ceiling already ruled out.",
+      "decisionId": "decision-6b836bd488df08ddce52",
+      "evidence": [
+       "debt:credential_review:agents-skills-impeccable-scripts-live-poll-mjs:afbe83b79ad337ce - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:agents-skills-impeccable-scripts-live-server-mjs:ef84c5728de1dbc3 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:agents-skills-impeccable-scripts-live-status-mjs:2fa80c326361feb5 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:claude-skills-firecrawl-skill-md:c3360551214391e5 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:claude-skills-gaia-steward-pr-maintenance-skill-:e81fcdc88ec5aa98 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:claude-skills-impeccable-scripts-detector-engine:42e0ed4e91050f32 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)"
+      ],
+      "links": [
+       "founder/steward/POLICY.yaml"
+      ],
+      "priority": 10,
+      "recommended": "Bounded repair under `credential-review-disposition` reached its attempt ceiling. The envelope is the likelier defect, not the attempt — the ceiling has already ruled out trying again under the same terms. The three answers worth weighing are: widen the envelope in `POLICY.yaml`, accept that this finding is a Class C question in disguise and rule on it directly, or retire the routine.",
+      "source": "escalated-lane",
+      "unblocks": "6 open Class C debt item(s) under lane-escalation/credential-review-disposition.",
+      "whyItMatters": "Bounded repair stopped: the attempt ceiling was reached, a verifier escalated, or a builder stopped. The envelope, not the attempt, is the likelier defect, and nothing retries until you rule."
+     },
+     {
+      "alternative": "Take the finding yourself as a direct Class C ruling, or retire the routine instead of widening its envelope.",
+      "debtIds": [
+       "debt:workflow_hygiene:github-workflows-auto-merge-small-prs-yml:b901a0390bd1f3a0",
+       "debt:workflow_hygiene:github-workflows-auto-triage-yml:036f036cc637d53f",
+       "debt:workflow_hygiene:github-workflows-backfill-releases-yml:97f55a7daa70a92d",
+       "debt:workflow_hygiene:github-workflows-cf-pr-preview-yml:f7a1a1098f7b0977",
+       "debt:workflow_hygiene:github-workflows-challenge-receipt-issuer-yml:9fb7fc06d4778db7",
+       "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2",
+       "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b",
+       "debt:workflow_hygiene:github-workflows-pr-guards-yml:faa60e755df62f9f",
+       "debt:workflow_hygiene:github-workflows-python-package-yml:a679ed0ef81e803c",
+       "debt:workflow_hygiene:github-workflows-sdk-tests-yml:978c15bb23bc6ef3",
+       "debt:workflow_hygiene:github-workflows-stale-bot-yml:530f8a30332df424",
+       "debt:workflow_hygiene:github-workflows-stargazer-heartbeat-yml:dd4c9efa2faf5ee1",
+       "debt:workflow_hygiene:github-workflows-upstream-approve-yml:98a1885bb302ca66",
+       "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5",
+       "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac",
+       "debt:workflow_hygiene:github-workflows-upstream-watcher-yml:1c35d150efb14249",
+       "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a"
+      ],
+      "decision": "Bounded repair exhausted its attempt ceiling on this routine. Decide whether the authority envelope is wrong, whether the finding is a Class C question in disguise, or whether the routine should be retired. Another attempt under the same envelope is not one of the options — that is what the ceiling already ruled out.",
+      "decisionId": "decision-a55558e591031f88c1dc",
+      "evidence": [
+       "debt:workflow_hygiene:github-workflows-auto-merge-small-prs-yml:b901a0390bd1f3a0 - attempts: 2; reason: rejected on attempt 2 of a 2-attempt ceiling; the envelope is the likelier defect (independent …",
+       "debt:workflow_hygiene:github-workflows-auto-triage-yml:036f036cc637d53f - attempts: 2; reason: verification escalated (independent verification by pi-herdr-batch11-verifier-55b938d79131 (pi,…",
+       "debt:workflow_hygiene:github-workflows-backfill-releases-yml:97f55a7daa70a92d - attempts: 2; reason: rejected on attempt 2 of a 2-attempt ceiling; the envelope is the likelier defect (independent …",
+       "debt:workflow_hygiene:github-workflows-cf-pr-preview-yml:f7a1a1098f7b0977 - attempts: 2; reason: verification escalated (independent verification by pi-herdr-batch11-verifier-52236ab2419b (pi,…",
+       "debt:workflow_hygiene:github-workflows-challenge-receipt-issuer-yml:9fb7fc06d4778db7 - attempts: 2; reason: verification escalated (independent verification by agy-hydrogen-verifier-7e42a9299170-a2 (gemi…",
+       "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2 - attempts: 2; reason: verification escalated (independent verification by pi:reviewer-shared (pi, effort high))",
+       "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b - attempts: 2; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:workflow_hygiene:github-workflows-pr-guards-yml:faa60e755df62f9f - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:workflow_hygiene:github-workflows-python-package-yml:a679ed0ef81e803c - attempts: 2; reason: verification escalated (mechanical verification (steward-20261212T165722Z-8620ceea219fb86b))",
+       "debt:workflow_hygiene:github-workflows-sdk-tests-yml:978c15bb23bc6ef3 - attempts: 1; reason: verification escalated (mechanical verification (steward-20261212T170503Z-094714898bc2be82))",
+       "debt:workflow_hygiene:github-workflows-stale-bot-yml:530f8a30332df424 - attempts: 1; reason: verification escalated (mechanical verification (steward-20261212T171432Z-c3c8d4bcb683351f))",
+       "debt:workflow_hygiene:github-workflows-stargazer-heartbeat-yml:dd4c9efa2faf5ee1 - attempts: 1; reason: verification escalated (mechanical verification (steward-20261212T172356Z-12d2cb42e9dd293a))",
+       "debt:workflow_hygiene:github-workflows-upstream-approve-yml:98a1885bb302ca66 - attempts: 2; reason: rejected on attempt 2 of a 2-attempt ceiling; the envelope is the likelier defect (independent …",
+       "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5 - attempts: 2; reason: rejected on attempt 2 of a 2-attempt ceiling; the envelope is the likelier defect (independent …",
+       "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac - attempts: 2; reason: rejected on attempt 2 of a 2-attempt ceiling; the envelope is the likelier defect (independent …",
+       "debt:workflow_hygiene:github-workflows-upstream-watcher-yml:1c35d150efb14249 - attempts: 1; reason: verification escalated (mechanical verification (steward-20261212T173514Z-464909c6993336a9))",
+       "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a - attempts: 2; reason: rejected on attempt 2 of a 2-attempt ceiling; the envelope is the likelier defect (mechanical v…"
+      ],
+      "links": [
+       "founder/steward/POLICY.yaml"
+      ],
+      "priority": 10,
+      "recommended": "Bounded repair under `workflow-timeout-repair` reached its attempt ceiling. The envelope is the likelier defect, not the attempt — the ceiling has already ruled out trying again under the same terms. The three answers worth weighing are: widen the envelope in `POLICY.yaml`, accept that this finding is a Class C question in disguise and rule on it directly, or retire the routine.",
+      "source": "escalated-lane",
+      "unblocks": "17 open Class C debt item(s) under lane-escalation/workflow-timeout-repair.",
+      "whyItMatters": "Bounded repair stopped: the attempt ceiling was reached, a verifier escalated, or a builder stopped. The envelope, not the attempt, is the likelier defect, and nothing retries until you rule."
+     },
+     {
+      "alternative": "Defer; the pull request stays open exactly as it is, and Steward takes no merge or closure action on it.",
+      "debtIds": [
+       "debt:routine_pr_founder_decision:gaia-research-gaia-skill-tree-2746:f6879fc636798425"
+      ],
+      "decision": "Steward will not merge or close this routine pull request (rendered surface is not proven to be an instance of the base template). Merge, hold or close it? Pull request: gaia-research/gaia-skill-tree#2746 at head 33541c310373.",
+      "decisionId": "decision-0baf5d87cb364cf598b9",
+      "evidence": [
+       "gaia-research/gaia-skill-tree#2746 - affected: 1 item(s); authority: C; baseRef: main; baseSha: abc2825829cc572fd13392337ade55b44e02c961; basis: producer weekly-content-engine; head 33541c310373; gates: ci:Schema + DAG + Integrity Checks=un…"
+      ],
+      "links": [],
+      "priority": 30,
+      "recommended": "Procedural recommendation (Steward's own action): Retain the hold. Steward leaves the pull request open and untouched and takes no merge or closure action until you rule. This is a statement about what Steward will do, not a judgment of the content. Substantive decision (yours): whether the visible copy and design changes should ship. Steward has no basis to hold an opinion on this and offers none.",
+      "source": "class-c-debt",
+      "unblocks": "1 open Class C debt item(s) under routine-pr/gaia-research/gaia-skill-tree/2746.",
+      "whyItMatters": "Steward found this routine pull request ineligible for its own disposition: a founder hold, a draft, a missing required approval or a design gate. It is neither merged nor closed until you rule."
+     },
+     {
+      "alternative": "Defer; the pull request stays open exactly as it is, and Steward takes no merge or closure action on it.",
+      "debtIds": [
+       "debt:routine_pr_founder_decision:gaia-research-gaia-skill-tree-2713:f53cbc259e0817f9"
+      ],
+      "decision": "Steward will not merge or close this routine pull request (draft pull request; rendered surface is not proven to be an instance of the base template). Merge, hold or close it? Pull request: gaia-research/gaia-skill-tree#2713 at head 017aed5f00fc.",
+      "decisionId": "decision-c551f7929300167cace7",
+      "evidence": [
+       "gaia-research/gaia-skill-tree#2713 - affected: 1 item(s); authority: C; baseRef: main; baseSha: f4884fbe43b2136494bc43104236a49f74647fb8; basis: producer content-engine-replacement; head 017aed5f00fc; gates: draft=fail, base-currency=fail, …"
+      ],
+      "links": [],
+      "priority": 30,
+      "recommended": "Procedural recommendation (Steward's own action): Retain the hold. Steward leaves the pull request open and untouched and takes no merge or closure action until you rule. This is a statement about what Steward will do, not a judgment of the content. Substantive decision (yours): whether the visible copy and design changes should ship. Steward has no basis to hold an opinion on this and offers none.",
+      "source": "class-c-debt",
+      "unblocks": "1 open Class C debt item(s) under routine-pr/gaia-research/gaia-skill-tree/2713.",
+      "whyItMatters": "Steward found this routine pull request ineligible for its own disposition: a founder hold, a draft, a missing required approval or a design gate. It is neither merged nor closed until you rule."
+     },
+     {
+      "alternative": "Defer; the pull request stays open exactly as it is, and Steward takes no merge or closure action on it.",
+      "debtIds": [
+       "debt:routine_pr_founder_decision:gaia-research-gaia-skill-tree-2694:02bcff1c1f7ffe4a"
+      ],
+      "decision": "Steward will not merge or close this routine pull request (rendered surface is not proven to be an instance of the base template). Merge, hold or close it? Pull request: gaia-research/gaia-skill-tree#2694 at head de945b189359.",
+      "decisionId": "decision-c62a45ad35a8a704e49e",
+      "evidence": [
+       "gaia-research/gaia-skill-tree#2694 - affected: 1 item(s); authority: C; baseRef: main; baseSha: 8f73e9c8368468da179537aeca9132df7328b609; basis: producer weekly-content-engine; head de945b189359; gates: ci:Schema + DAG + Integrity Checks=un…"
+      ],
+      "links": [],
+      "priority": 30,
+      "recommended": "Procedural recommendation (Steward's own action): Retain the hold. Steward leaves the pull request open and untouched and takes no merge or closure action until you rule. This is a statement about what Steward will do, not a judgment of the content. Substantive decision (yours): whether the visible copy and design changes should ship. Steward has no basis to hold an opinion on this and offers none.",
+      "source": "class-c-debt",
+      "unblocks": "1 open Class C debt item(s) under routine-pr/gaia-research/gaia-skill-tree/2694.",
+      "whyItMatters": "Steward found this routine pull request ineligible for its own disposition: a founder hold, a draft, a missing required approval or a design gate. It is neither merged nor closed until you rule."
+     },
+     {
+      "alternative": "Defer; the pull request stays open exactly as it is, and Steward takes no merge or closure action on it.",
+      "debtIds": [
+       "debt:routine_pr_founder_decision:gaia-research-gaia-skill-tree-2674:ca18ac31aae10e2b"
+      ],
+      "decision": "Steward will not merge or close this routine pull request (rendered surface is not proven to be an instance of the base template). Merge, hold or close it? Pull request: gaia-research/gaia-skill-tree#2674 at head 05c79d7f4fde.",
+      "decisionId": "decision-f6f3f97c2c959f00f02f",
+      "evidence": [
+       "gaia-research/gaia-skill-tree#2674 - affected: 1 item(s); authority: C; baseRef: main; baseSha: aafcc7452f73ab03624fac8f1f91421b095eb7f1; basis: producer weekly-content-engine; head 05c79d7f4fde; gates: ci:Schema + DAG + Integrity Checks=un…"
+      ],
+      "links": [],
+      "priority": 30,
+      "recommended": "Procedural recommendation (Steward's own action): Retain the hold. Steward leaves the pull request open and untouched and takes no merge or closure action until you rule. This is a statement about what Steward will do, not a judgment of the content. Substantive decision (yours): whether the visible copy and design changes should ship. Steward has no basis to hold an opinion on this and offers none.",
+      "source": "class-c-debt",
+      "unblocks": "1 open Class C debt item(s) under routine-pr/gaia-research/gaia-skill-tree/2674.",
+      "whyItMatters": "Steward found this routine pull request ineligible for its own disposition: a founder hold, a draft, a missing required approval or a design gate. It is neither merged nor closed until you rule."
+     }
+    ],
+    "operations": [
+     {
+      "detail": "independent verification by a37c3d44b0fa44254 (sonnet, effort medium): rejected - The census and registry facts hold, but the founder question is incomplete. It omits the recorded decision in #2564 to leave the registry pin as it is on purpos",
+      "kind": "failed_dispatch",
+      "subject": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac"
+     },
+     {
+      "detail": "open issues 247 (bot 2, upstream children 66); closed this run 0 of 0 total; net change +0 since the previous run; ready (writes disabled): 43 proven closures",
+      "kind": "issue_backlog",
+      "subject": "issue backlog"
+     }
+    ],
+    "quiet": false,
+    "schemaVersion": "steward-desk-v1"
+   },
+   "finishedAt": "2026-12-25T03:12:11.511498Z",
    "floor": {
     "branch": "dev/steward-integration",
     "ok": true,
@@ -220713,6 +220913,14 @@
    },
    "integrationBranch": "dev/steward-integration",
    "integrationHead": null,
+   "issueBacklog": {
+    "botOpen": 2,
+    "closedThisRun": 0,
+    "closedTotal": 0,
+    "openIssues": 247,
+    "readyWritesDisabled": 43,
+    "upstreamChildOpen": 66
+   },
    "leases": [
     {
      "acquiredAt": "2026-12-25T03:09:02.471958Z",
@@ -220723,7 +220931,7 @@
    "mode": "verify",
    "modelIds": [],
    "mutated": false,
-   "nextAction": "",
+   "nextAction": "nothing further for this run",
    "options": {
     "afk": true,
     "agents": true,
@@ -220735,7 +220943,7 @@
     "push": true,
     "routine": null
    },
-   "phase": "report",
+   "phase": "done",
    "phases": {
     "reobserve": {
      "authorityCounts": {
@@ -221238,7 +221446,7 @@
    "sequence": 90,
    "sourceHead": null,
    "startedAt": "2026-12-25T03:09:02.471958Z",
-   "status": "active",
+   "status": "completed",
    "steps": [
     {
      "at": "2026-12-25T03:09:02.471958Z",
@@ -221257,6 +221465,12 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:reobserve"
+    },
+    {
+     "at": "2026-12-25T03:12:11.511498Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:report"
     }
    ],
    "thinkingEfforts": [],
@@ -221267,7 +221481,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-25T03:12:04.910611Z",
+ "updatedAt": "2026-12-25T03:12:12.693269Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
