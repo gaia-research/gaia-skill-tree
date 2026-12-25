@@ -1,0 +1,38 @@
+{
+  "bundleId": "1a561d7e30c36f85fcbbfa3e4b44a6119e0315653841e975ac5ce41c8d4a82b4",
+  "identity": {
+    "artifacts": {
+      "builder-prompt": {
+        "name": "builder-prompt.md",
+        "sha256": "cd59d10c5423c2215d94b6e7cc3f46bfd790a6637c2c28ac8723e0299095de1e",
+        "size": 6458
+      },
+      "dispatch-receipt": {
+        "name": "steward-20261225T032155Z-859dc5e1df853533.json",
+        "sha256": "3dbc2e27fbd49cae4e7fb4191933e670dbeb124a27f6f36339dfee8e875c4ea4",
+        "size": 5332
+      },
+      "scan-receipt": {
+        "name": "steward-20261225T032155Z-eb0d802ae147d1fe.json",
+        "sha256": "2e4d6d11954617854191bcced33bd41f58e40e6a535faa5be181429b4fb10e0e",
+        "size": 23380
+      }
+    },
+    "debtId": "debt:credential_review:claude-skills-impeccable-scripts-live-manual-edi:a233a6e0c8c303f4",
+    "dispatchId": "dispatch-20494d4add06f8eb6acf",
+    "dispatchReceiptId": "steward-20261225T032155Z-859dc5e1df853533",
+    "kind": "dispatch",
+    "parent": null,
+    "scanReceiptId": "steward-20261225T032155Z-eb0d802ae147d1fe",
+    "sourceCommit": "2dd0cfc37edd11ab30dd789c236a8cdffaaf68f6",
+    "writer": {
+      "agentId": "cli",
+      "role": "lead",
+      "runId": "run-20261225T031242Z-2c691686"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-25T03:24:06Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
