@@ -305,3 +305,45 @@ def test_checkFailsClosedWithoutTheBase(repo, capsys):
     root, module = repo
     code, out = runCheck(module, capsys, base="origin/gone")
     assert code == 1 and "cannot check generated files against origin/gone" in out
+
+
+def test_restoringMainsTrendingOnABranchBehindMainPasses(repo, capsys):
+    """The printed fix, committed on its own, without merging main."""
+    root, module = repo
+    write(root, "docs/api/v1/trending/snapshot.json", "branch-copy\n")
+    commit(root, "trending")
+    advanceMain(root, {"docs/api/v1/trending/snapshot.json": "main-v2\n"})
+    code, out = runCheck(module, capsys)
+    assert code == 1, out
+    git(root, "restore", "--source=origin/main", "--staged", "--worktree", "--", "docs/api/v1/trending")
+    assert runCheck(module, capsys)[0] == 0
+    git(root, "commit", "-q", "-m", "restore")
+    code, out = runCheck(module, capsys)
+    assert code == 0, out
+
+
+def test_mainsTrendingIsFineOnAnOlderIntegrationBase(repo, capsys):
+    root, module = repo
+    git(root, "update-ref", "refs/remotes/origin/dev", "main")
+    advanceMain(root, {"docs/api/v1/trending/snapshot.json": "main-v2\n"})
+    git(root, "merge", "--no-ff", "-m", "merge", "origin/main")
+    code, out = runCheck(module, capsys, base="origin/dev")
+    assert code == 0, out
+    write(root, "docs/api/v1/trending/snapshot.json", "own build\n")
+    commit(root, "trending")
+    code, out = runCheck(module, capsys, base="origin/dev")
+    assert code == 1 and "snapshot.json" in out, out
+
+
+def test_apiFileLeftToTheDocsCheckIsNotedNotFailed(repo, capsys):
+    """The branch changed registry/, so `gaia dev docs --check` judges the Origin flag."""
+    root, module = repo
+    rel = "docs/api/v1/skills/x/a.json"
+    advanceMain(root, {rel: '{"origin": false, "trustMagnitude": 5}\n'})
+    advanceMain(root, {rel: '{"origin": true, "trustMagnitude": 5}\n'})
+    git(root, "merge", "--no-ff", "-m", "merge", "origin/main")
+    write(root, rel, '{"origin": false, "trustMagnitude": 5}\n')
+    git(root, "add", rel)
+    code, out = runCheck(module, capsys)
+    assert code == 0, out
+    assert "NOTE: 1 API file(s) go back to an old state" in out and rel in out

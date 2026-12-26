@@ -214,36 +214,218 @@ def test_removingAFileAfterACleanMergePasses(repo):
     assert code == 0, out
 
 
+# ---- a merge that kept the branch's side is judged by content -------------------
+
 HEALTH = "docs/api/v1/health.json"
+LEDGER = "docs/graph/ledger/data.json"
+GRAPH = "docs/graph/gaia.json"
+SKILL = "docs/api/v1/skills/h/a.json"
+
+
+def asJson(value):
+    return json.dumps(value, indent=2, ensure_ascii=False)
 
 
 def health(version, day, count):
-    lines = [f'"version": "{version}"', '"a": 0', '"b": 0', f'"day": "{day}"', '"c": 0', '"d": 0', f'"count": {count}']
-    return "{\n" + ",\n".join(lines) + "\n}\n"
+    return asJson({"ok": True, "version": version, "registryGeneratedAt": day, "namedSkillsCount": count})
 
 
-def test_rebuildThatReturnsToTheBranchBytesPasses(repo):
-    """Both sides moved the date and the branch added a skill, so rebuilding after
-    the merge gives the branch's bytes again. Seen on #2455 in health.json."""
-    repo.commit({HEALTH: health("1.0", "11-08", 5)}, "seed health", branch="main")
+def ledger(version, built, **trust):
+    rows = [{"skillId": f"h/{name}", "trustMagnitude": tm, "grade": "B"} for name, tm in trust.items()]
+    return asJson({"generatedAt": built, "version": version, "rows": rows})
+
+
+def keptAfterBothChanged(repo, path, start, onMain, onBranch, result=None):
+    """Both sides change `path`; the merge ends with the branch's copy, or with `result`."""
+    repo.commit({path: start}, "start", branch="main")
     repo.merge("main")
-    repo.commit({HEALTH: health("1.0", "11-14", 6)}, "ingest")
-    repo.commit({HEALTH: health("1.0", "11-14", 5)}, "main moves the date", branch="main")
-    repo.merge("main", keep={HEALTH: health("1.0", "11-14", 6)})
+    repo.commit({path: onBranch}, "branch build")
+    repo.commit({path: onMain}, "main build", branch="main")
+    repo.merge("main", keep={path: result or onBranch})
+    return repo.check()
+
+
+OKF = "docs/okf/skills/basic/index.md"
+CORRECT = {
+    # Main only moved the date and the branch added a skill. Seen on #2455.
+    "health": (HEALTH, health("9.5.0", "2026-11-08", 330), health("9.5.0", "2026-11-14", 330),
+               health("9.5.0", "2026-11-14", 331)),
+    "later build": (LEDGER, ledger("9.5.0", "2026-11-08T01:00:00Z", a=10), ledger("9.5.1", "2026-11-14T01:00:00Z", a=11),
+                    ledger("9.5.1", "2026-11-14T02:00:00Z", a=11, b=5)),
+    "okf list": (OKF, "- a\n- b\n- c\n", "- a\n- b2\n- c\n", "- a\n- b2\n- c\n- d\n"),
+}
+OUTDATED = {
+    # Main released a version that the kept copy does not have.
+    "health without the release": (HEALTH, health("9.5.0", "2026-11-08", 330), health("9.5.1", "2026-11-14", 330),
+                                   health("9.5.0", "2026-11-14", 331)),
+    # Both sides moved the same number: `git merge-file --ours` calls that merged.
+    "same trust number": (LEDGER, ledger("9.5.0", "2026-11-08T01:00:00Z", a=10),
+                          ledger("9.5.0", "2026-11-14T01:00:00Z", a=11), ledger("9.5.0", "2026-11-14T02:00:00Z", a=12)),
+    # The shapes of 63722cc71 (8.21.0 back to 8.20.2) and 608843f9c (8.14.1 back to 8.13.0).
+    "older release, all else newer": (LEDGER, ledger("8.20.0", "2026-10-07T01:00:00Z", a=10),
+                                      ledger("8.21.0", "2026-10-09T01:00:00Z", a=10),
+                                      ledger("8.20.2", "2026-10-09T02:00:00Z", a=10)),
+    "older release, same date": (LEDGER, ledger("8.13.0", "2026-09-18T01:00:00Z", a=10),
+                                 ledger("8.14.1", "2026-09-23T01:00:00Z", a=10),
+                                 ledger("8.13.0", "2026-09-23T02:00:00Z", a=10, b=5)),
+    "older build date": (LEDGER, ledger("9.5.0", "2026-11-08T01:00:00Z", a=10),
+                         ledger("9.5.0", "2026-11-14T02:00:00Z", a=10), ledger("9.5.0", "2026-11-14T01:00:00Z", a=10)),
+    "missing row": (LEDGER, ledger("9.5.0", "2026-11-08T01:00:00Z", a=10),
+                    ledger("9.5.0", "2026-11-14T01:00:00Z", a=10, c=7), ledger("9.5.0", "2026-11-14T02:00:00Z", a=10, b=5)),
+    "missing okf line": (OKF, "- a\n- b\n- c\n", "- a\n- b2\n- c\n", "- a\n- b\n- c\n- d\n"),
+    "broken json": (LEDGER, ledger("1.0.0", "2026-11-08", a=1), ledger("1.0.0", "2026-11-09", a=1), "{"),
+}
+
+
+@pytest.mark.parametrize("name", CORRECT)
+def test_rebuildThatReturnsToTheBranchBytesPasses(repo, name):
+    """Building after the merge gives the bytes the branch had before it."""
+    code, out = keptAfterBothChanged(repo, *CORRECT[name])
+    assert code == 0, out
+
+
+@pytest.mark.parametrize("name", OUTDATED)
+def test_branchCopyThatLacksAChangeOfTheBaseFails(repo, name):
+    code, out = keptAfterBothChanged(repo, *OUTDATED[name])
+    assert code == 1 and f"{OUTDATED[name][0]}: a merge kept the branch's side" in out, out
+
+
+def test_partOfTheBranchSideKeptInAMergeFails(repo):
+    """The result equals neither side: the new row of the branch, and its old number."""
+    start = ledger("9.5.0", "2026-11-08", a=10, b=20)
+    onMain = ledger("9.5.0", "2026-11-08", a=11, b=21)
+    onBranch = ledger("9.5.0", "2026-11-08", a=10, b=20, c=5)
+    code, out = keptAfterBothChanged(repo, LEDGER, start, onMain, onBranch,
+                                     result=ledger("9.5.0", "2026-11-08", a=11, b=20, c=5))
+    assert code == 1 and "a merge kept part of the branch's side" in out, out
+    repo.commit({LEDGER: ledger("9.5.0", "2026-11-08", a=11, b=21, c=5)}, "rebuild")
     code, out = repo.check()
     assert code == 0, out
 
 
-def test_ownBuildThatLacksTheReleaseFails(repo):
-    """Same shape, but main also released a version the kept copy does not have."""
-    repo.commit({HEALTH: health("1.0", "11-08", 5)}, "seed health", branch="main")
-    repo.merge("main")
-    repo.commit({HEALTH: health("1.0", "11-14", 6)}, "ingest")
-    repo.commit({HEALTH: health("1.1", "11-14", 5)}, "release", branch="main")
-    repo.merge("main", keep={HEALTH: health("1.0", "11-14", 6)})
+def test_mergeResultWithBothSidesOrARebuildPasses(repo):
+    start = ledger("9.5.0", "2026-11-08", a=10, b=20)
+    onMain = ledger("9.5.0", "2026-11-08", a=11, b=20)
+    onBranch = ledger("9.5.0", "2026-11-08", a=10, b=22)
+    both = ledger("9.5.0", "2026-11-08", a=11, b=22)
+    code, out = keptAfterBothChanged(repo, LEDGER, start, onMain, onBranch, result=both)
+    assert code == 0, out
+    repo.commit({LEDGER: ledger("9.5.0", "2026-11-08", a=13, b=22)}, "main again", branch="main")
+    repo.commit({LEDGER: ledger("9.5.0", "2026-11-08", a=12, b=22)}, "branch again")
+    repo.merge("main", keep={LEDGER: ledger("9.5.0", "2026-11-08", a=14, b=22)})
     code, out = repo.check()
-    assert code == 1 and HEALTH in out, out
+    assert code == 0, out
 
+
+# ---- API files that only --check can judge ----------------------------------------
+
+def skillFile(origin=True, tm=60.98, grade="B", stars=5700):
+    row = {"type": "github-stars-own", "source": "https://github.com/h/a", "stars": stars, "notes": f"{stars} stars"}
+    return asJson({"id": "h/a", "trustMagnitude": tm, "overallTrustGrade": grade, "origin": origin, "evidence": [row]})
+
+
+def goesBack(repo, path, first, second, source):
+    """Main published `first`, then `second` (None = removed). A branch has `first` again."""
+    repo.commit({path: first}, "first", branch="main")
+    repo.commit({path: second}, "second", branch="main")
+    repo.git("checkout", "-q", "-b", "later", "main")
+    repo.commit({path: first, source: "x\n"}, "rebuild")
+    return repo.check(head="later")
+
+
+@pytest.mark.parametrize("first,second", [
+    (skillFile(origin=False), skillFile(origin=True)),  # 3de328f84 and 80fb535bb
+    (skillFile(), None),  # f8f88e1cd published a removed file again
+])
+def test_wordsInAnApiFileAreLeftToTheCheck(repo, first, second):
+    code, out = goesBack(repo, SKILL, first, second, "registry/named/h/b.md")
+    assert code == 0, out
+    assert "1 API file(s) go back to an old state" in out and f"{SKILL}: same bytes as" in out
+    assert "No other generated file goes back" in out
+
+
+@pytest.mark.parametrize("path,first,second,source", [
+    # CI runs --check only when the branch changed the sources.
+    (SKILL, skillFile(origin=False), skillFile(origin=True), "docs/en/a.md"),
+    (SKILL, skillFile(), None, "docs/en/a.md"),
+    # --check forgives numbers, counters, notes and dates.
+    (SKILL, skillFile(tm=60.98), skillFile(tm=61.5), "registry/a.md"),
+    (SKILL, skillFile(stars=5700), skillFile(stars=5900), "registry/a.md"),
+    (SKILL, skillFile(origin=False, tm=60.98), skillFile(origin=True, tm=61.5), "registry/a.md"),
+    (HEALTH, health("9.5.0", "2026-11-08", 330), health("9.5.1", "2026-11-14", 330), "registry/a.md"),
+    # CI copies a fresh named index over the committed one before --check.
+    ("docs/graph/named/index.json", skillFile(origin=False), skillFile(origin=True), "registry/a.md"),
+    ("docs/api/v1/skills/page-2.json", asJson({"skills": [{"id": "h/a"}]}), asJson({"skills": [{"id": "h/b"}]}),
+     "registry/a.md"),
+])
+def test_whatTheCheckWouldNotCatchFails(repo, path, first, second, source):
+    code, out = goesBack(repo, path, first, second, source)
+    assert code == 1 and path in out, out
+
+
+def test_keptApiFileWithAnOldNumberFailsEvenIfTheWordsAreTheBranchs(repo):
+    code, out = keptAfterBothChanged(repo, SKILL, skillFile(origin=True, tm=60), skillFile(origin=True, tm=61),
+                                     skillFile(origin=False, tm=60))
+    assert code == 1 and SKILL in out, out
+
+
+def loadFreshness():
+    sys.path.insert(0, str(ROOT / "src"))
+    try:
+        from gaia_cli import trustFreshness
+    finally:
+        sys.path.pop(0)
+    return trustFreshness
+
+
+def test_forgivenKeysAreExactlyWhatTheCheckForgives():
+    fresh = loadFreshness()
+    assert guard.FORGIVEN_KEYS == (
+        fresh.VOLATILE_FIELDS | fresh.API_TRUST_DERIVED_NUMERIC_KEYS | fresh.API_TRUST_DERIVED_NUMERIC_SUBTREES
+        | fresh.API_HEALTH_VOLATILE_KEYS | {"topSkill", "generatedAt"})
+
+
+@pytest.mark.parametrize("name", ["health.json", "leaderboard.json", "search-index.json", "evidence-types.json",
+                                  "contributors/index.json", "contributors/mattpocock.json",
+                                  "skills/mattpocock/tdd.json"])
+def test_theCheckReallyFailsOnWhatIsLeftToIt(name):
+    """Change one value at a time in the published file and ask the real classifier."""
+    fresh = loadFreshness()
+    published = json.loads((ROOT / guard.API_PREFIX / name).read_text(encoding="utf-8"))
+    before = guard.facts(name, json.dumps(published).encode())
+    seen = set()
+
+    def visit(node):
+        for key, value in list(node.items() if isinstance(node, dict) else enumerate(node)):
+            if isinstance(value, (dict, list)):
+                visit(value)
+                continue
+            if isinstance(key, str) and key in seen and key not in ("id", "level"):
+                continue
+            seen.add(key)
+            node[key] = not value if isinstance(value, bool) else value + 1 if isinstance(value, (int, float)) else "zz"
+            lost = guard.differing(before, guard.facts(name, json.dumps(published).encode()))
+            if guard.checkFails(guard.API_PREFIX + name, lost):
+                routine, _ = fresh.verify_api_file_drift(name, json.loads(json.dumps(published)), original)
+                assert not routine, (name, key, value)
+                judged.append(key)
+            node[key] = value
+
+    original, judged = json.loads(json.dumps(published)), []
+    rows = published if isinstance(published, list) else published.get("contributors") or published.get("rows")
+    del (rows or [])[6:]
+    before = guard.facts(name, json.dumps(published).encode())
+    original = json.loads(json.dumps(published))
+    visit(published)
+    assert judged
+
+
+def test_ciRunsTheCheckWhenApiSourcesChange():
+    doc = yaml.load((ROOT / ".github/workflows/validate.yml").read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+    assert {f"{source}/**" for source in guard.API_SOURCES} <= set(doc["on"]["push"]["paths"])
+
+
+# ---- which files are guarded ---------------------------------------------------
 
 @pytest.mark.parametrize("path,guarded", [
     (SNAPSHOT, True), (CARD, True), (PAGE, True),
@@ -252,12 +434,15 @@ def test_ownBuildThatLacksTheReleaseFails(repo):
     ("docs/graph/named/index.json", True), ("docs/graph/ledger/data.json", True),
     ("docs/graph/installability/index.json", True), ("docs/graph/arbor/skill-index.json", True),
     ("docs/api/v1/skills/h/a.json", True),
+    ("docs/api/v1/reports/r.json", True), ("docs/reports/index.html", True), ("docs/reports/2026-w50/index.html", True),
+    (GRAPH, True), ("docs/graph/gaia.gexf", True), ("docs/graph/gaia.svg", True), ("docs/tree.md", True),
     ("docs/badges/index.html", False), ("docs/api/v1/openapi.json", False),
-    ("docs/api/v1/reports/r.json", False), ("docs/graph/gaia.json", False),
+    ("docs/api/v1/benchmarks/b.json", False), ("docs/api/v1/challenges/index.json", False),
     ("docs/index.html", False), ("registry/named/h/a.md", False),
 ])
 def test_guardedPaths(repo, path, guarded):
-    """Hand-written files may go back to earlier bytes; hard-fail files have --check."""
+    """Hand-written files may go back to earlier bytes, and files that --check compares
+    byte for byte are its business."""
     repo.commit({path: "one\n"}, "one", branch="main")
     repo.commit({path: "two\n"}, "two", branch="main")
     repo.git("checkout", "-q", "-b", "later", "main")
@@ -277,8 +462,10 @@ def test_guardedPathsFollowBuildDocs():
              "trending-projection": TRENDING + "x"}
     assert values["WARNONLYSTEPS"] == where.keys()
     assert all(guard.isGuarded(p) for p in where.values())
-    byHand = {p.removeprefix("docs/api/v1/").rstrip("/") for p in guard.HAND_AUTHORED if "/api/" in p}
-    assert byHand == values["_API_HAND_AUTHORED"] - {"trending"}
+    # Not projected by the API step: compared by a step of its own, or guarded here.
+    ownStep = {p.removeprefix("docs/api/v1/").rstrip("/") for p in guard.NOT_GUARDED if "/api/" in p}
+    assert ownStep == values["_API_HAND_AUTHORED"] - {"trending", "reports"}
+    assert guard.isGuarded("docs/api/v1/reports/x")
 
 
 # ---- the label and release branches ------------------------------------------
@@ -330,6 +517,25 @@ def test_reviewMetaMayNotChangeTrending(repo):
         assert "git restore --source=main --staged --worktree --" in out
 
 
+@pytest.mark.parametrize("asMerge", [True, False])
+def test_thePrintedTrendingCommandClearsRuleTwo(repo, asMerge):
+    """Main has published newer data since the branch started. Following the message must
+    be enough, whether or not the branch merges main as well."""
+    repo.commit({SNAPSHOT: "own build\n", TRENDING + "history/2026-10-08.json": "own day\n"}, "regenerate")
+    repo.commit(RELEASE, "release", branch="main")
+    code, out = repo.check(branch="review/meta/x")
+    assert code == 1, out
+    command = out.split("fix: ", 1)[1].split("\nRun ", 1)[0]
+    assert command.split() == "git restore --source=main --staged --worktree -- \\ docs/api/v1/trending".split()
+    if asMerge:
+        repo.git("merge", "-q", "--no-commit", "--no-ff", "main", check=False)
+    subprocess.run(["bash", "-c", command], cwd=repo.root, check=True, capture_output=True)
+    repo.git("commit", "-q", "-m", "restore")
+    assert repo.git("diff", "--name-only", "main", "HEAD", "--", TRENDING) == ""
+    code, out = repo.check(branch="review/meta/x")
+    assert code == 0, out
+
+
 def test_reviewMetaMayBeBehindOrRemoveOtherPages(repo):
     repo.commit({PAGE: None}, "curation")
     repo.commit(RELEASE, "release", branch="main")
@@ -369,6 +575,20 @@ def test_shallowHistoryFailsClosed(repo, tmp_path):
     assert "git fetch --unshallow" in out
 
 
+def test_aTagCannotStandInForARemoteBranch(repo, tmp_path):
+    """git prefers refs/tags/origin/main over refs/remotes/origin/main."""
+    old = repo.git("rev-parse", "main")
+    repo.commit({CARD: "card 2\n"}, "second", branch="main")
+    repo.git("checkout", "-q", "-b", "later", "main")
+    repo.commit({CARD: SEED[CARD]}, "stale rebuild")
+    copy = clone(repo, tmp_path / "copy")
+    copy.git("tag", "origin/main", old)
+    assert copy.git("rev-parse", "origin/main") == old
+    for base in ("origin/main", "refs/remotes/origin/main"):
+        code, out = copy.check(base=base, head="refs/remotes/origin/later", main=base)
+        assert code == 1 and "git restore --source=origin/main --staged" in out, out
+
+
 def test_missingBaseAndUnrelatedHistoryFailClosed(repo):
     keptOld(repo)
     assert repo.check(base="origin/gone")[0] == 2
@@ -378,7 +598,7 @@ def test_missingBaseAndUnrelatedHistoryFailClosed(repo):
     assert code == 2 and "no common history" in out, out
 
 
-def test_worksWithoutAnyFileContents(repo, tmp_path):
+def test_trendingRollbackIsFoundWithoutAnyFileContents(repo, tmp_path):
     """CI fetches commits and trees only. With the remote gone, reading a blob would fail."""
     keptOld(repo)
     bare = clone(repo, tmp_path / "bare", "--bare", "--filter=blob:none")
@@ -390,19 +610,29 @@ def test_worksWithoutAnyFileContents(repo, tmp_path):
     assert "3 generated file(s)" in out
 
 
-def test_unreadableContentFailsClosed(repo, tmp_path):
-    """The one comparison that needs contents must not pass when they are missing."""
-    repo.commit({HEALTH: health("1.0", "11-08", 5)}, "seed health", branch="main")
-    repo.merge("main")
-    repo.commit({HEALTH: health("1.0", "11-14", 6)}, "ingest")
-    repo.commit({HEALTH: health("1.0", "11-14", 5)}, "main moves the date", branch="main")
-    repo.merge("main", keep={HEALTH: health("1.0", "11-14", 6)})
-    bare = clone(repo, tmp_path / "bare", "--bare", "--filter=blob:none")
-    assert bare.check()[0] == 0  # the clone fetches the three versions on demand
-    bare = clone(repo, tmp_path / "bare2", "--bare", "--filter=blob:none")
-    shutil.rmtree(repo.root)
+def packs(copy):
+    return len(list((copy.root / "objects/pack").glob("*.pack")))
+
+
+def test_contentsAreFetchedTogetherAndFailClosed(repo, tmp_path):
+    """A partial clone asks for all file versions in one request, not one by one, and
+    the check does not pass when it cannot get them."""
+    paths = [HEALTH, *(f"docs/graph/arbor/skill-index.json/{n}.json" for n in range(4))]
+    for text, message, branch in ((health("9.5.0", "2026-11-08", 5), "start", "main"),
+                                  (health("9.5.0", "2026-11-14", 6), "branch build", None),
+                                  (health("9.5.0", "2026-11-14", 5), "main build", "main")):
+        repo.commit(dict.fromkeys(paths, text.replace("true", f'"{message}"')), message, branch=branch)
+    repo.merge("main", keep={p: repo.git("show", f"work:{p}") for p in paths})
+    options = ("--bare", "--filter=blob:none")
+    bare, cut = clone(repo, tmp_path / "bare", *options), clone(repo, tmp_path / "cut", *options)
+    before = packs(bare)
     code, out = bare.check()
-    assert code == 2 and "cat-file blob failed" in out, out
+    assert code == 1 and all(p in out for p in paths), out
+    assert packs(bare) == before + 1
+    assert bare.check()[0] == 1 and packs(bare) == before + 1  # nothing left to ask for
+    shutil.rmtree(repo.root)
+    code, out = cut.check()
+    assert code == 2 and "git cat-file --batch failed" in out, out
 
 
 def test_hostileFileNamesStayOnOneQuotedLine(repo):

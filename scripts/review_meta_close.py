@@ -308,13 +308,22 @@ def cmd_validate(args) -> int:
     return 0 if passed else 1
 
 
+def publishedMain() -> str | None:
+    """origin/main, or None in a clone that does not have it."""
+    try:
+        return staleArtifacts.resolveCommit(REPO_ROOT, "origin/main")
+    except staleArtifacts.CannotCheck:
+        return None
+
+
 def checkGenerated(args) -> int:
     """Run the CI rules on what the next commit would contain; count the problems."""
     try:
         base = staleArtifacts.resolveCommit(REPO_ROOT, args.base)
-        tips, state = staleArtifacts.pendingCommit(REPO_ROOT)
-        drift = [] if args.allowTrending else staleArtifacts.trendingFindings(REPO_ROOT, base, tips, state)
-        stale = staleArtifacts.staleFindings(REPO_ROOT, base, tips, state)
+        proposal = staleArtifacts.pendingCommit(REPO_ROOT)
+        drift = [] if args.allowTrending else staleArtifacts.trendingFindings(
+            REPO_ROOT, base, proposal, publishedMain())
+        stale = staleArtifacts.staleFindings(REPO_ROOT, base, proposal)
     except staleArtifacts.CannotCheck as exc:
         print(f"  FAIL: cannot check generated files against {args.base}: {exc}")
         return 1
@@ -327,7 +336,13 @@ def checkGenerated(args) -> int:
         for f in drift[:40]:
             print(f"    {f}")
         problems += 1
-    stale = [f for f in stale if f.path not in drift]
+    leftToCheck = [f for f in stale if f.kind == staleArtifacts.LEFT_TO_CHECK]
+    if leftToCheck:
+        print(f"  NOTE: {len(leftToCheck)} API file(s) go back to an old state, but this branch changed "
+              f"their sources. `gaia dev docs --check` decides if they are right:")
+        for f in leftToCheck:
+            print(f"    {f.path}: {f.reason}")
+    stale = [f for f in stale if f.path not in drift and f not in leftToCheck]
     if stale:
         level = "WARN" if args.allowRollback else "FAIL"
         print(f"  {level}: {len(stale)} generated file(s) go back to a state {args.base} already replaced:")
