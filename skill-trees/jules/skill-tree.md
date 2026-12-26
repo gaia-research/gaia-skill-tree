@@ -10,12 +10,12 @@
 
 | Skill | Type | Rank | Tier name | Source | Date |
 |---|---|---|---|---|---|
-| · Autonomous Debug | Fusion | 2★ | Named | jules/gaia-skill-tree | 2026-05-18T09:04:22Z |
-| · Ghostwrite | Fusion | 1★ | Awakened | jules/gaia-skill-tree | 2026-05-18T09:04:22Z |
-| · Knowledge Harvest | Fusion | 1★ | Awakened | jules/gaia-skill-tree | 2026-05-18T09:04:22Z |
-| · Multi-Agent Orchestration | Fusion | 2★ | Named | jules/gaia-skill-tree | 2026-05-18T09:04:22Z |
-| · Plan and Execute | Fusion | 2★ | Named | jules/gaia-skill-tree | 2026-05-18T09:04:22Z |
-| · Recursive Self-Improvement | Fusion | 1★ | Awakened | jules/gaia-skill-tree | 2026-05-18T09:04:22Z |
+| ◇ Autonomous Debug | Fusion | 2★ | Named | jules/gaia-skill-tree | 2026-05-18T09:04:22Z |
+| ◇ Ghostwrite | Fusion | 1★ | Awakened | jules/gaia-skill-tree | 2026-05-18T09:04:22Z |
+| ◇ Knowledge Harvest | Fusion | 1★ | Awakened | jules/gaia-skill-tree | 2026-05-18T09:04:22Z |
+| ◇ Multi-Agent Orchestration | Fusion | 2★ | Named | jules/gaia-skill-tree | 2026-05-18T09:04:22Z |
+| ◇ Plan and Execute | Fusion | 2★ | Named | jules/gaia-skill-tree | 2026-05-18T09:04:22Z |
+| ◇ Recursive Self-Improvement | Fusion | 1★ | Awakened | jules/gaia-skill-tree | 2026-05-18T09:04:22Z |
 
 ---
 
