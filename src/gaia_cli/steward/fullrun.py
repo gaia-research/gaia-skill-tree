@@ -95,6 +95,7 @@ from gaia_cli.steward.lane import (
 from gaia_cli.steward.models import AuthorityClass, Debt, stable_json
 from gaia_cli.steward.policy import PolicyError, StewardPolicy
 from gaia_cli.steward.receipts import ensure_local_state_path
+from gaia_cli.steward.scanlock import LOCKNAME, MESSAGEPREFIX, LockState, ScanLockHeld, lockState, refusal
 from gaia_cli.steward.issuehygiene.census import loadCensus
 from gaia_cli.steward.issuehygiene.hygienepolicy import HygienePolicy
 from gaia_cli.steward.issuehygiene.closure import closureAction, closureProven, receiptProblem
@@ -155,8 +156,12 @@ STUCKBUILDINGSECONDS = 24 * 3600
 # anywhere else can never ride the grant.
 ONESHOTRUNID = re.compile(r"oneshot-[0-9a-f]{12}")
 ONESHOTBRANCH = re.compile(r"dev/steward-oneshot-([1-9][0-9]*)(?:-[a-z0-9][a-z0-9-]*)?")
-ONESHOTACTINGMODES = ("full", "verify")
+# The modes that dispatch, verify or land work. The others only observe and report.
+ACTINGMODES = ("full", "verify")
 MERGEPOLICYPATH = Path(".github/merge-authorization.json")
+
+# The one failure a resume may look at again: the scan lock refused, so the failed step did nothing (#2770).
+SCANLOCKFAILURE = "scan-lock"
 
 RUNLEASE = "run"
 # No run-retention constants live here: terminal runs are retained in full (founder
@@ -642,7 +647,7 @@ class FullRunner:
         if not isinstance(profile, dict) or profile.get("version") != version:
             raise OneShotRefused(f"{MERGEPOLICYPATH} has no one-shot profile {name}@{version}")
         match = ONESHOTBRANCH.fullmatch(branch or "")
-        if match is None and mode in ONESHOTACTINGMODES:
+        if match is None and mode in ACTINGMODES:
             raise OneShotRefused(
                 f"a one-shot {mode} run works on dev/steward-oneshot-<grant issue> or "
                 f"dev/steward-oneshot-<grant issue>-<topic>, not {branch!r}; "
@@ -656,7 +661,7 @@ class FullRunner:
         """What is left once a run completed. A one-shot run still has to land."""
 
         oneShot = run.get("oneShot")
-        if not oneShot or run.get("mode") not in ONESHOTACTINGMODES:
+        if not oneShot or run.get("mode") not in ACTINGMODES:
             return "nothing further for this run"
         return (
             f"the run is complete but nothing is on main yet, and this run grants no merge authority. Open the pull "
@@ -760,8 +765,41 @@ class FullRunner:
             )
         return self.advance(runId)
 
+    def _scanLock(self) -> tuple[Path, LockState]:
+        lock = self.root / self._policyLoaded().state_directory / LOCKNAME
+        return lock, lockState(lock)
+
+    @staticmethod
+    def _stoppedByScanLock(run: Mapping[str, Any]) -> bool:
+        """Whether a failed run failed on the scan lock and on nothing else.
+
+        New runs record the cause. A run that failed before the cause was recorded
+        is recognised only by the exact text the lock itself raised.
+        """
+
+        if run["status"] != "failed":
+            return False
+        failure = run.get("failure")
+        if failure is not None:
+            return isinstance(failure, dict) and failure.get("kind") == SCANLOCKFAILURE
+        return str(run.get("error") or "").startswith(f"StateError: {MESSAGEPREFIX}")
+
+    @staticmethod
+    def _reopen(run: dict[str, Any], now: str) -> None:
+        """Continue a run the scan lock stopped. The failure is kept beside the recovery, never erased."""
+
+        run.setdefault("recoveries", []).append({
+            "cause": SCANLOCKFAILURE, "phase": run["phase"], "error": run.get("error"),
+            "failedAt": run.get("finishedAt"), "resumedAt": now,
+        })
+        run.pop("failure", None)
+        # A run that had already reported was waiting for its driver; every other phase is simply run again.
+        run.update(status="awaiting-action" if run["phase"] == "done" else "active",
+                   error=None, finishedAt=None, nextAction="")
+
     def resume(self, runId: str) -> RunView:
         now = self._now()
+        lockPath, lock = self._scanLock()
 
         def mutate(doc: dict[str, Any]) -> dict[str, Any]:
             run = doc["runs"].get(runId)
@@ -773,8 +811,19 @@ class FullRunner:
                     f"run {runId} was started with --oneshot {(recorded or {}).get('runId')!r}; "
                     f"refusing to resume it with {self.config.oneshot!r}"
                 )
-            if run["status"] not in OPENRUNSTATES:
+            reopening = self._stoppedByScanLock(run)
+            if run["status"] not in OPENRUNSTATES and not reopening:
                 return {"state": run["status"]}
+            if reopening:
+                newer = [other["runId"] for other in doc["runs"].values()
+                         if other["mode"] in ACTINGMODES and int(other.get("sequence", 0)) > int(run.get("sequence", 0))]
+                if newer:
+                    # A newer run adopted whatever this one left open. Two runs must never drive the same work.
+                    return {"state": "failed", "nextAction": (
+                        f"run {runId} stopped on the scan lock and a newer run ({sorted(newer)[-1]}) has started since "
+                        "and owns the open work; resume that one or start a new run")}
+                if lock.present and not lock.reclaimable:
+                    return {"state": "failed", "nextAction": refusal(lockPath, lock)}
             if recorded is not None:
                 self._oneShotRecord(recorded["runId"], run["mode"], run["integrationBranch"])
             requested = self.config.integration_branch
@@ -789,6 +838,8 @@ class FullRunner:
             if held is not None and held != runId:
                 other = doc["runs"].get(held, {})
                 return {"state": "other", "holder": held, "phase": other.get("phase")}
+            if reopening:
+                self._reopen(run, now)
             acquire_lease(doc, RUNLEASE, runId, now, self.config.lease_ttl_seconds)
             return {"state": "acquired"}
 
@@ -802,7 +853,9 @@ class FullRunner:
                 nextAction=f"run {outcome['holder']} holds the run lease; {runId} cannot be resumed until it ends",
                 ledger=self._ledgerInfo(),
             )
-        return self._view(self._load(), runId)
+        view = self._view(self._load(), runId)
+        view.nextAction = outcome.get("nextAction", view.nextAction)
+        return view
 
     def advance(self, runId: str) -> RunView:
         """Run phases from the recorded phase until done or a driver is needed."""
@@ -840,7 +893,8 @@ class FullRunner:
             except (LedgerConflict, LedgerUnavailable, CampaignAuthorizationError):
                 raise
             except Exception as exc:  # noqa: BLE001 - a failing phase fails the run, loudly
-                self._failRun(runId, f"{type(exc).__name__}: {exc}")
+                self._failRun(runId, f"{type(exc).__name__}: {exc}",
+                              kind=SCANLOCKFAILURE if isinstance(exc, ScanLockHeld) else None)
                 break
         return self._view(self._load(), runId)
 
@@ -2086,14 +2140,17 @@ class FullRunner:
         # ledger guard; retain history rather than silently losing provenance.
         return
 
-    def _failRun(self, runId: str, reason: str) -> None:
+    def _failRun(self, runId: str, reason: str, *, kind: str | None = None) -> None:
         now = self._now()
 
         def apply(doc: dict[str, Any], run: dict[str, Any]) -> None:
             run["status"] = "failed"
             run["error"] = reason
+            run["failure"] = {"kind": kind or "other"}
             run["finishedAt"] = now
             run["nextAction"] = f"run failed: {reason}"
+            if kind == SCANLOCKFAILURE:
+                run["nextAction"] += f" To continue this run: `gaia steward full run --resume {runId}`."
             release_lease(doc, RUNLEASE, runId)
 
         try:

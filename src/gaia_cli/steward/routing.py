@@ -55,11 +55,11 @@ from gaia_cli.steward.calibrationroute import (
 from gaia_cli.steward.policy import WEEKLYPATHS, WORKFLOW_ROUTE_DEBT_KIND, WORKFLOW_ROUTE_RULE_ID, StewardPolicy
 from gaia_cli.steward.receipts import (
     ensure_local_state_path,
-    exclusive_scan_lock,
     make_run_id,
     run_id_matches,
     write_immutable_receipt,
 )
+from gaia_cli.steward.scanlock import LOCKNAME, exclusive_scan_lock
 from gaia_cli.steward.verification import (
     MAX_DIFF_BYTES,
     MAX_TRANSCRIPT_BYTES,
@@ -583,7 +583,7 @@ def _scan_and_persist_routing(
     ledger_path = state_directory / "debt.json"
     lane_path = state_directory / LANE_STATE_FILE
     receipts_directory = state_directory / policy.receipts_directory
-    lock_directory = state_directory / ".scan.lock"
+    lock_directory = state_directory / LOCKNAME
     for path in (state_directory, ledger_path, lane_path, receipts_directory, lock_directory):
         ensure_local_state_path(root, state_directory, path)
     with exclusive_scan_lock(lock_directory, repo_root=root, state_root=state_directory):
@@ -1266,8 +1266,8 @@ def compute_patch_attribution(
         else:
             # NOT a git repo (e.g. mock test tmp_path)
             def _ignore_patterns(path: str, names: list[str]) -> set[str]:
-                ignored = {".git", ".scan.lock", ".pytest_cache", "__pycache__"}
-                return {name for name in names if name in ignored}
+                ignored = {".git", ".pytest_cache", "__pycache__"}
+                return {name for name in names if name in ignored or name.startswith(LOCKNAME)}
 
             shutil.copytree(repo_root, base_dir, symlinks=True, ignore=_ignore_patterns)
             shutil.copytree(base_dir, patched_dir, symlinks=True)

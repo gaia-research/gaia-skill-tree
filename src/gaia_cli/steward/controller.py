@@ -16,13 +16,13 @@ from gaia_cli.steward.primitives.files import SKIP_CAP, SensorNotEvaluated, Sens
 from gaia_cli.steward.policy import StewardPolicy
 from gaia_cli.steward.receipts import (
     ensure_local_state_path,
-    exclusive_scan_lock,
     load_debts,
     make_run_id,
     remove_uncommitted_receipt,
     write_current_state,
     write_immutable_receipt,
 )
+from gaia_cli.steward.scanlock import LOCKNAME, exclusive_scan_lock
 from gaia_cli.steward.sensors import Sensor, default_sensors
 from gaia_cli.steward.repairs import MirrorTransaction, RepairError, prepare_mirror_repair
 from gaia_cli.steward.clock import utcNow
@@ -134,6 +134,12 @@ def _hash_file_bounded(path: Path, h: Any, visited_symlinks: set[str] | None = N
         return False
 
 
+def _isRuntimeState(name: str) -> bool:
+    """State the Steward writes about itself. It is not a sensor input, so it must not change the inputs' identity."""
+
+    return name in {"receipts", "full"} or name.startswith(LOCKNAME)
+
+
 def local_inputs_fingerprint(state_dir: Path, repo_root: Path | None = None) -> str | None:
     h = hashlib.sha256()
 
@@ -150,13 +156,13 @@ def local_inputs_fingerprint(state_dir: Path, repo_root: Path | None = None) -> 
                     if (root_path / d).is_symlink():
                         return None
                 rel_root = root_path.relative_to(state_dir)
-                if rel_root.parts and rel_root.parts[0] in {"receipts", "full", ".scan.lock"}:
+                if rel_root.parts and _isRuntimeState(rel_root.parts[0]):
                     continue
                 if rel_root != Path("."):
                     h.update(f"d:{rel_root}".encode("utf-8"))
                 dirs[:] = [
                     d for d in sorted(dirs)
-                    if not (rel_root == Path(".") and d in {"receipts", "full", ".scan.lock"})
+                    if not (rel_root == Path(".") and _isRuntimeState(d))
                     and d != ".git"
                 ]
                 for filename in sorted(files):
@@ -426,7 +432,7 @@ class StewardController:
         state_directory = root / policy.state_directory
         debt_state_path = state_directory / "debt.json"
         receipts_directory = state_directory / policy.receipts_directory
-        lock_directory = state_directory / ".scan.lock"
+        lock_directory = state_directory / LOCKNAME
         # Preflight every directory that this run could touch before reading or
         # writing state. In particular, a symlinked receipts directory must not
         # allow the earlier debt write to escape or partially commit.
@@ -489,7 +495,7 @@ class StewardController:
         policy = StewardPolicy.load(root)
         state_directory = root / policy.state_directory
         receipts_directory = state_directory / policy.receipts_directory
-        lock_directory = state_directory / ".scan.lock"
+        lock_directory = state_directory / LOCKNAME
         ensure_local_state_path(root, state_directory, state_directory)
         ensure_local_state_path(root, state_directory, receipts_directory)
         ensure_local_state_path(root, state_directory, lock_directory)
