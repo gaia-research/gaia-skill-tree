@@ -4,7 +4,7 @@ Scope of this run: the bounded defensive subset of `founder/CLOUD_ROUTINES.md` s
 
 ## Verdict
 
-No dependency or action-pin change is safe to ship from this session. Nothing here needs a code fix today. Four items need a founder decision (below).
+No dependency or action-pin change could be shipped from this session within its scope and the approved pins (reasons below). Nothing here needs a code fix today. Four items need a founder decision (below).
 
 ## What was checked
 
@@ -12,7 +12,7 @@ No dependency or action-pin change is safe to ship from this session. Nothing he
 |---|---|
 | Open maintenance PRs, all four repos | No Dependabot or dependency PRs are open. Open bot PRs are release (#2764, #2696) and content-engine reports (#2746, #2694, #2674) in gaia-skill-tree and the craft resync (#355) in gaia-research. Release PRs are founder-gated; #2696 (v10.0.2) is dirty against main and appears superseded by #2764 (v10.1.0). |
 | CI at default-branch head | gaia-skill-tree 28 success, 17 skipped, 0 failed. gaia-research 7 of 7 success. gaia-security Foundation checks success (head unchanged since 2026-12-06). gaia-skill-heaven 24 success, 1 cancelled (see below). |
-| gaia-skill-heaven `Harness compat` run 51791132691 | The `real harnesses (macos-latest, pinned, blocking)` job was cancelled after about 15 minutes with no step recorded; every other job passed, and the earlier runs on other commits passed; it is the newest run, so no later run exists yet. Treated as a runner-side cancellation. Not re-run. |
+| gaia-skill-heaven `Harness compat` run 51791132691 | The `real harnesses (macos-latest, pinned, blocking)` job was cancelled after about 15 minutes with no step recorded; every other job passed, and the earlier runs on other commits passed; it is the newest run, so no later run exists yet. The workflow run itself is red because that macOS job is blocking. Cause is inferred, not confirmed, to be runner-side. Not re-run; a re-run is the founder's call. |
 | gaia-security local gates | 54 unit tests pass (1 skipped), `validate-configs` reports `all_valid`, `selftest` passes. |
 | Lockfile consistency | `npm ci --dry-run` succeeds for gaia-research, gaia-skill-heaven, gaia-skill-tree (root, `packages/cli-npm`, `scripts/steward-browser`). gaia-research still pins `esbuild ^0.28.1`. gaia-security has no lockfile. |
 | Dependabot alert feeds | Disabled on gaia-security, gaia-skill-tree, gaia-research (HTTP 403); enabling is already in `GITHUB_SETTINGS_APPROVAL_QUEUE.md`. gaia-skill-heaven has two open medium alerts, #165 and #166 (GHSA-rr9w-vmjp-9cg9, Pillow `<= 13.0.0`, ImageMath). The advisory lists no patched version, and `Pillow==13.0.0` in `scripts/assets/requirements-lucy-*.txt` is already the latest PyPI release, so there is nothing to bump. |
