@@ -1,0 +1,72 @@
+diff --git a/founder/steward/security-dispositions/412fc74a40db779e-13e1b3d950fb-0.json b/founder/steward/security-dispositions/412fc74a40db779e-13e1b3d950fb-0.json
+new file mode 100644
+index 000000000..d669aff59
+--- /dev/null
++++ b/founder/steward/security-dispositions/412fc74a40db779e-13e1b3d950fb-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:docs-samples-registry-3d-fonts-html:412fc74a40db779e",
++  "path": "docs/samples/registry-3d-fonts.html",
++  "line": 161,
++  "pattern": "credential-assignment",
++  "fingerprint": "13e1b3d950fb",
++  "occurrence": 0,
++  "contextSha256": "cea56fb4ccb2bd96e06208dded8e9b4455fc3df7b808de53fe0ac25c5b4a7082",
++  "policy": "D3",
++  "disposition": "harmless-pattern",
++  "evidence": "Line 161 is the handle entry of the ROLE_DESC object literal declared at line 159 in the page's inline script. The matched construction is a key named token on that entry; its value is the CSS custom-property name --font-mono, a design-token name for the monospace font stack, not a secret. The key is never read: the only ROLE_DESC read in the file is line 249, ROLE_DESC[role].face. The monospace stack is resolved at line 146 by readVar (defined at line 142, which calls getComputedStyle(document.documentElement).getPropertyValue), so the value comes from the page stylesheet (line 25 and neighbours, plus the tokens.css link at line 11), not from a literal. The script has no network, storage or cookie access (grep for fetch, XMLHttpRequest, localStorage, sessionStorage, cookie, WebSocket and dynamic import returns nothing). Reproduced from the current head: draft --write on debt f40389a1e71481f0 returned three findings at lines 160, 161 and 162; this record is the one at line 161, fingerprint 13e1b3d950fb, matching the debt observed 2026-12-25T03:31:46Z. Policy D3 (steward-security-source-triage-2283) covers documentation and sample source triage.",
++  "author": "builder-haiku-5.5-f2d7",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/412fc74a40db779e-3751653efd6c-0.json b/founder/steward/security-dispositions/412fc74a40db779e-3751653efd6c-0.json
+new file mode 100644
+index 000000000..3099df8ab
+--- /dev/null
++++ b/founder/steward/security-dispositions/412fc74a40db779e-3751653efd6c-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:docs-samples-registry-3d-fonts-html:412fc74a40db779e",
++  "path": "docs/samples/registry-3d-fonts.html",
++  "line": 160,
++  "pattern": "credential-assignment",
++  "fingerprint": "3751653efd6c",
++  "occurrence": 0,
++  "contextSha256": "e7f3a7737ea671b211f7bf623786588c5b0ff8258e75c56e67662c8579997be3",
++  "policy": "D3",
++  "disposition": "harmless-pattern",
++  "evidence": "Line 160 is the body entry of the ROLE_DESC object literal declared at line 159 in the page's inline script (the same script block as renderCell at line 165 and canvasFont near line 140). The matched construction is a key named token on that entry; its value is the CSS custom-property name --font-body, a design-token name for a font stack, not a secret. The key is never read: the only ROLE_DESC read in the file is line 249, ROLE_DESC[role].face, which writes the face label into innerHTML. The font stacks the sampler uses are resolved at lines 145-147 by readVar (line 142), which calls getComputedStyle(document.documentElement).getPropertyValue on the custom-property names, so the value comes from the page stylesheet (line 20 and neighbours, plus the tokens.css link at line 11), not from any literal. The script has no network, storage or cookie access (grep for fetch, XMLHttpRequest, localStorage, sessionStorage, cookie, WebSocket and dynamic import returns nothing). Reproduced from the current head: draft --write on debt f40389a1e71481f0 returned three findings at lines 160, 161 and 162 with fingerprints 3751653efd6c, 13e1b3d950fb and 493df6923d8a, matching the debt observed 2026-12-25T03:31:46Z. Policy D3 (steward-security-source-triage-2283) covers documentation and sample source triage.",
++  "author": "builder-haiku-5.5-f2d7",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/412fc74a40db779e-493df6923d8a-0.json b/founder/steward/security-dispositions/412fc74a40db779e-493df6923d8a-0.json
+new file mode 100644
+index 000000000..e119c541d
+--- /dev/null
++++ b/founder/steward/security-dispositions/412fc74a40db779e-493df6923d8a-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:docs-samples-registry-3d-fonts-html:412fc74a40db779e",
++  "path": "docs/samples/registry-3d-fonts.html",
++  "line": 162,
++  "pattern": "credential-assignment",
++  "fingerprint": "493df6923d8a",
++  "occurrence": 0,
++  "contextSha256": "2829661d61fb57e6815b574affe1471ceee078e47a47e2b2b0b86ba663601ac9",
++  "policy": "D3",
++  "disposition": "harmless-pattern",
++  "evidence": "Line 162 is the display entry of the ROLE_DESC object literal declared at line 159 in the page's inline script. The matched construction is a key named token on that entry; its value is the CSS custom-property name --font-display, a design-token name for the display font stack, not a secret. The key is never read: the only ROLE_DESC read in the file is line 249, ROLE_DESC[role].face. The display stack is resolved at line 147 by readVar (defined at line 142, which calls getComputedStyle(document.documentElement).getPropertyValue), so the value comes from the page stylesheet (line 22 and neighbours, plus the tokens.css link at line 11), not from a literal. The script has no network, storage or cookie access (grep for fetch, XMLHttpRequest, localStorage, sessionStorage, cookie, WebSocket and dynamic import returns nothing). Reproduced from the current head: draft --write on debt f40389a1e71481f0 returned three findings at lines 160, 161 and 162; this record is the one at line 162, fingerprint 493df6923d8a, matching the debt observed 2026-12-25T03:31:46Z. Policy D3 (steward-security-source-triage-2283) covers documentation and sample source triage.",
++  "author": "builder-haiku-5.5-f2d7",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}

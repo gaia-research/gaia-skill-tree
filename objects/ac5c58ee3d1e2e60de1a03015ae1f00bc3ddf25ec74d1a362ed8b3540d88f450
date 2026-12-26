@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:docs-samples-registry-3d-fonts-html:f40389a1e71481f0",
+      "exitCode": 0,
+      "output": "[\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:docs-samples-registry-3d-fonts-html:412fc74a40db779e\",\n    \"path\": \"docs/samples/registry-3d-fonts.html\",\n    \"line\": 160,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"3751653efd6c\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"e7f3a7737ea671b211f7bf623786588c5b0ff8258e75c56e67662c8579997be3\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  },\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:docs-samples-registry-3d-fonts-html:412fc74a40db779e\",\n    \"path\": \"docs/samples/registry-3d-fonts.html\",\n    \"line\": 161,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"13e1b3d950fb\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"cea56fb4ccb2bd96e06208dded8e9b4455fc3df7b808de53fe0ac25c5b4a7082\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  },\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:docs-samples-registry-3d-fonts-html:412fc74a40db779e\",\n    \"path\": \"docs/samples/registry-3d-fonts.html\",\n    \"line\": 162,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"493df6923d8a\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"2829661d61fb57e6815b574affe1471ceee078e47a47e2b2b0b86ba663601ac9\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  }\n]\n"
+    },
+    {
+      "contractIndex": 1,
+      "command": "grep -n -E 'ROLE_DESC|readVar' docs/samples/registry-3d-fonts.html",
+      "exitCode": 0,
+      "output": "141:    function readVar(name) {\n145:      var fontBody    = readVar('--font-body');\n146:      var fontMono    = readVar('--font-mono');\n147:      var fontDisplay = readVar('--font-display');\n159:    var ROLE_DESC = {\n199:        ctx.fillStyle = readVar('--honor-red');\n202:        ctx.fillStyle = readVar('--rank-5'); // mock rank color\n214:        ctx.strokeStyle = readVar('--apex-gold');\n230:        if (role === 'display')      fill = readVar('--apex-gold');\n231:        else                          fill = readVar('--text');\n249:        label.innerHTML = role + '<small>' + ROLE_DESC[role].face + '</small>';\n"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --name-only origin/dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/412fc74a40db779e-13e1b3d950fb-0.json\nfounder/steward/security-dispositions/412fc74a40db779e-3751653efd6c-0.json\nfounder/steward/security-dispositions/412fc74a40db779e-493df6923d8a-0.json\n"
+    },
+    {
+      "contractIndex": 2,
+      "command": "! git diff --name-only origin/dev/steward-integration...HEAD | grep -v '^founder/steward/security-dispositions/'",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "contractIndex": 3,
+      "command": "sed -n 159,162p docs/samples/registry-3d-fonts.html",
+      "exitCode": 0,
+      "output": "    var ROLE_DESC = {\n      body:    { face: 'Bricolage', token: '--font-body' },\n      handle:  { face: 'Departure', token: '--font-mono' },\n      display: { face: 'EB Garamond', token: '--font-display' },\n"
+    },
+    {
+      "contractIndex": 3,
+      "command": "! grep -n -i -E 'fetch\\(|XMLHttpRequest|localStorage|sessionStorage|document\\.cookie|WebSocket' docs/samples/registry-3d-fonts.html",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "contractIndex": 3,
+      "command": "python scripts/check_security_dispositions.py",
+      "exitCode": 0,
+      "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here\n"
+    },
+    {
+      "contractIndex": 3,
+      "command": "python -m pytest tests/steward/test_credential_dispositions.py -q",
+      "exitCode": 0,
+      "output": "........................................................................ [ 28%]\n........................................................................ [ 56%]\n........................................................................ [ 85%]\n......................................                                   [100%]\n254 passed in 11.78s\n"
+    },
+    {
+      "contractIndex": 4,
+      "command": "grep -H -E '\"(verifiedBy|verifiedAt|verificationReceipt)\"' founder/steward/security-dispositions/412fc74a40db779e-*.json",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/412fc74a40db779e-13e1b3d950fb-0.json:  \"verifiedBy\": \"\",\nfounder/steward/security-dispositions/412fc74a40db779e-13e1b3d950fb-0.json:  \"verifiedAt\": \"\",\nfounder/steward/security-dispositions/412fc74a40db779e-13e1b3d950fb-0.json:  \"verificationReceipt\": \"\",\nfounder/steward/security-dispositions/412fc74a40db779e-3751653efd6c-0.json:  \"verifiedBy\": \"\",\nfounder/steward/security-dispositions/412fc74a40db779e-3751653efd6c-0.json:  \"verifiedAt\": \"\",\nfounder/steward/security-dispositions/412fc74a40db779e-3751653efd6c-0.json:  \"verificationReceipt\": \"\",\nfounder/steward/security-dispositions/412fc74a40db779e-493df6923d8a-0.json:  \"verifiedBy\": \"\",\nfounder/steward/security-dispositions/412fc74a40db779e-493df6923d8a-0.json:  \"verifiedAt\": \"\",\nfounder/steward/security-dispositions/412fc74a40db779e-493df6923d8a-0.json:  \"verificationReceipt\": \"\",\n"
+    },
+    {
+      "contractIndex": 4,
+      "command": "! grep -l -E '\"(verifiedBy|verifiedAt|verificationReceipt)\": \"[^\"]' founder/steward/security-dispositions/412fc74a40db779e-*.json",
+      "exitCode": 0,
+      "output": ""
+    }
+  ]
+}

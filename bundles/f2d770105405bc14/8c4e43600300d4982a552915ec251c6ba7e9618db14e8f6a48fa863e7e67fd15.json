@@ -1,0 +1,37 @@
+{
+  "bundleId": "8c4e43600300d4982a552915ec251c6ba7e9618db14e8f6a48fa863e7e67fd15",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "2c68577fbab1834fae0ee0227ef83e92269ac4046970488eb0419bd0a3160168",
+        "size": 6553
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "ac5c58ee3d1e2e60de1a03015ae1f00bc3ddf25ec74d1a362ed8b3540d88f450",
+        "size": 6571
+      }
+    },
+    "debtId": "debt:credential_review:docs-samples-registry-3d-fonts-html:f40389a1e71481f0",
+    "dispatchId": "dispatch-7b3b512c8e011977c273",
+    "dispatchReceiptId": "steward-20261225T033146Z-d4bd959f451818cc",
+    "kind": "build",
+    "noChange": false,
+    "parent": "94f2c42e01bdfbc6280cc8e70662bb719bd1f59798e0c3b1df85b2f596a9decf",
+    "scanReceiptId": "steward-20261225T033146Z-cef6aa89d69e584a",
+    "sourceCommit": "2dd0cfc37edd11ab30dd789c236a8cdffaaf68f6",
+    "summary": "credential disposition records for 3d-fonts.html",
+    "writer": {
+      "agentId": "builder-haiku-5.5-f2d7",
+      "effort": "high",
+      "model": "haiku",
+      "role": "builder",
+      "runId": "run-20261226T025331Z-26292e21"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-26T03:38:05Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
