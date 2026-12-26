@@ -434,9 +434,12 @@ python3 scripts/check_workflow_hygiene.py --prune-baseline  # drop entries whose
 
 ### H. Stale Artifact Guard fails (generated files go back to an old state)
 `.github/workflows/stale-artifact-guard.yml` stops a PR from putting back an old copy of a generated
-file that `build_docs.py --check` lets through: trending data, badges, OG cards, OKF, the graph files,
-the 3D layout, weekly reports, and routine API, index and ledger drift (#2500). It usually means a
-merge of `main` kept the branch's copy.
+file (#2500). It usually means a merge of `main` kept the branch's copy. It covers the files that
+`gaia dev docs` writes: under `docs/` the API and trending data, graph files, badges, OG cards, OKF,
+contributor pages, schemas, design tokens, sitemap, tree, weekly reports and the 3D layout, and
+outside it `registry/registry.md`, `registry/combinations.md`, `registry/real-skills.md` and `.html`,
+and the `skill-tree.md` pages. Pages written by hand that hold generated parts, such as
+`docs/index.html`, are not covered.
 ```bash
 python3 scripts/check_stale_artifacts.py        # same check as CI: HEAD against origin/main
 python3 scripts/review_meta_close.py check      # the same rules on the staged result, also mid-merge
@@ -445,9 +448,9 @@ python3 scripts/review_meta_close.py check      # the same rules on the staged r
   commit. If the branch changes registry sources, run `gaia dev docs` after it and commit the rebuilt
   files. Each file is listed with the reason: a merge kept the branch's side, or part of it, or the
   bytes equal an earlier version.
-* **`API file(s) go back to an old state, but the branch changed their sources`**: only a note. What
-  goes back is something `gaia dev docs --check` never forgives, such as the Origin flag, so that
-  check fails unless the file is a correct build.
+* **`file(s) go back to an old state, but the branch changed their sources`**: only a note. What goes
+  back is something `gaia dev docs --check` never forgives, such as the Origin flag in an API file or
+  anything in a contributor page, so that check fails unless the file is a correct build.
 * **`review/meta/* branches must keep main's copy`**: a curation branch never changes
   `docs/api/v1/trending/**`. Restore it the same way. No label lifts this rule.
 * **The old state is right** (for example a badge after a rank correction is undone, or a deliberate

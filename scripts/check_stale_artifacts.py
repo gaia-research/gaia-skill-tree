@@ -2,11 +2,13 @@
 """Fail a branch that would put back an old copy of a generated file (#2500).
 
 `build_docs.py --check` does not fail on every generated file. For badges, share
-cards, the OKF bundle and trending it only warns. The graph files, the 3D layout
-and the weekly reports it does not compare at all. In the named index, the ledger
-and the API files it forgives routine drift. So a merge that keeps the branch's
-old copy can pass CI and roll the published site back. This guard compares git
-history and never rebuilds anything.
+cards, the OKF bundle and trending it only warns. The graph files, the 3D layout,
+the weekly reports, the published schemas, the design tokens and the registry and
+skill-tree pages it does not compare at all. In the named index, the ledger and the
+API files it forgives routine drift. And CI does not run it for most pull requests
+that change only docs/. So a merge that keeps the branch's old copy can pass CI and
+roll the published site back. This guard compares git history and never rebuilds
+anything.
 
 Two rules, used by CI (.github/workflows/stale-artifact-guard.yml) and by
 `scripts/review_meta_close.py check`:
@@ -30,12 +32,14 @@ value and other text line by line. Everything the base changed must be in the ke
 copy; only a build date or release version may be newer instead. Trending, the 3D
 layout and images cannot be judged that way, so there the kept copy always fails.
 
-One case is only reported and left to `--check`: a docs/api/v1 file where everything
-that goes back is something `--check` never forgives, such as the Origin flag, or the
-file itself. It then fails unless that is a correct build of the branch's own sources,
-for example when a new skill takes Origin and another skill's file returns to earlier
-bytes. Trust numbers, counters, notes and dates are not left to it. This applies only
-if the branch changed the sources, because otherwise CI does not run `--check`.
+One case is only reported and left to `--check`: a file where everything that goes
+back is something `--check` never forgives. That is any part of a contributor page,
+the sitemap, or an Arbor or challenge file, and in docs/api/v1 for example the Origin
+flag, or the file itself. It then fails unless that is a correct build of the
+branch's own sources, for example when a new skill takes Origin and another skill's
+file returns to earlier bytes. Trust numbers, counters, notes and dates in
+docs/api/v1 are not left to it. This applies only if the branch changed the sources,
+because otherwise CI may not run `--check`.
 
 Limits. When both sides changed the same value and the branch's value is right, the
 guard cannot tell and fails. A maintainer then adds the `allow-artifact-rollback`
@@ -43,7 +47,10 @@ label, which turns rule 1 findings into warnings; the same label covers an old s
 that is intended, for example a badge after a rank correction is undone. Rule 2 has
 no such switch in CI. A merge that combined both sides of one file is judged only
 while the file is still the merge's own result and has no value that neither side had,
-because anything else is a rebuild.
+because anything else is a rebuild. Two kinds of output are not covered: pages written
+by hand that hold generated parts, such as docs/index.html, because going back to an
+earlier page can be an edit; and registry/arbor/, because `--check` compares it and
+always runs in CI when it changes.
 
 Automated release branches (chore/auto-release-* in this repository, never in a fork)
 rebuild every file from the base's own sources, so an earlier version is a warning
@@ -81,11 +88,16 @@ RELEASE_BRANCH_PREFIX = "chore/auto-release-"
 ROLLBACK_LABEL = "allow-artifact-rollback"
 
 # Generated paths that build_docs.py --check never fails on: the steps in
-# WARNONLYSTEPS, and outputs it does not compare (graph files, 3D layout, reports).
+# WARNONLYSTEPS, and outputs it does not compare. Two are easy to miss: the graph asset
+# step rewrites docs/css/tokens.css before the step that would compare it, and the
+# benchmark step skips files that no current evidence row produces. SKILL_TREE_PAGE
+# below belongs here too.
 WARN_ONLY = (
+    "docs/api/v1/benchmarks/",
     "docs/api/v1/reports/",
     "docs/api/v1/trending/",
     "docs/badges/",
+    "docs/css/tokens.css",
     "docs/experiments/ml-graph-viz/layouts_3d.json",
     "docs/graph/gaia.gexf",
     "docs/graph/gaia.json",
@@ -93,7 +105,15 @@ WARN_ONLY = (
     "docs/og/",
     "docs/okf/",
     "docs/reports/",
+    "docs/schema/",
+    "registry/combinations.md",
+    "registry/real-skills.html",
+    "registry/real-skills.md",
+    "registry/registry.md",
 )
+# The page beside each contributor's skill-tree.json, which is source data.
+SKILL_TREES = "skill-trees/"
+SKILL_TREE_PAGE = re.compile(rf"{SKILL_TREES}[^/]+/skill-tree\.md")
 # A warning or nothing for routine drift (dates, trust numbers, version stamps), an
 # error otherwise.
 ROUTINE_DRIFT = (
@@ -104,20 +124,25 @@ ROUTINE_DRIFT = (
     "docs/graph/named/index.json",
     "docs/tree.md",
 )
-# Written by hand or compared byte for byte by their own --check step.
-NOT_GUARDED = (
-    "docs/badges/index.html",
-    "docs/api/v1/openapi.json",
-    "docs/api/v1/benchmarks/",
+# Any difference is an error, but only where CI runs --check: see API_SOURCES.
+COMPARED = (
     "docs/api/v1/challenges/",
+    "docs/graph/arbor/edges.json",
+    "docs/graph/arbor/runtime/",
+    "docs/graph/challenges/",
+    "docs/sitemap.xml",
+    "docs/u/",
 )
+GUARDED = WARN_ONLY + ROUTINE_DRIFT + COMPARED
+# Written by hand.
+NOT_GUARDED = ("docs/badges/index.html", "docs/api/v1/openapi.json")
 # A rolling window, a layout that differs on every run, and images: the content does
 # not show whether the base's change is in there.
 NOT_COMPARABLE = (TRENDING_PREFIX, "docs/experiments/ml-graph-viz/layouts_3d.json")
 IMAGES = (".png", ".jpg", ".webp")
 
-# Sources of docs/api/v1. validate.yml runs --check on every pull request that
-# changes one of them.
+# Sources of docs/api/v1 and COMPARED. validate.yml runs --check on every pull request
+# that changes one of them.
 API_SOURCES = ("registry", "scripts", "src/gaia_cli")
 # Everything --check can forgive in an API file (gaia_cli/trustFreshness.py). It fails
 # on any other difference between the file and a fresh build.
@@ -135,7 +160,8 @@ BUILD_DATE = r"\d{4}-\d{2}-\d{2}(?:T[\d:.]+Z)?"
 RELEASE = r"\d+\.\d+\.\d+"
 STAMP = re.compile(rf"{BUILD_DATE}|{RELEASE}")
 TEXT_STAMP = re.compile(
-    rf'(?:(?<=lastmodifieddate=")|(?<=data-snapshot=")|(?<=generated )|(?<=gaia\.json on )){BUILD_DATE}'
+    rf'(?:(?<=lastmodifieddate=")|(?<=data-snapshot=")|(?<=generated )|(?<=gaia\.json on )'
+    rf'|(?<=\*\*Last Updated:\*\* )){BUILD_DATE}'
     rf'|(?:(?<=\?v=)|(?<=GAIA_VERSION = ")){RELEASE}')
 
 # Where something stands in a file: the keys that lead to a JSON value, or a line with
@@ -185,11 +211,13 @@ def git(repo: Path, *args: str) -> str:
 
 
 def isGuarded(path: str) -> bool:
-    return path.startswith(WARN_ONLY + ROUTINE_DRIFT) and not path.startswith(NOT_GUARDED)
+    if path.startswith(SKILL_TREES):
+        return SKILL_TREE_PAGE.fullmatch(path) is not None
+    return path.startswith(GUARDED) and not path.startswith(NOT_GUARDED)
 
 
 def pathspecs() -> list[str]:
-    return [p.rstrip("/") for p in WARN_ONLY + ROUTINE_DRIFT]
+    return [p.rstrip("/") for p in (*GUARDED, SKILL_TREES)]
 
 
 def resolveCommit(repo: Path, ref: str) -> str:
@@ -460,7 +488,9 @@ def contradicted(path: str, onBase: bytes | None, now: bytes) -> set[Place]:
 
 
 def checkFails(path: str, lost: set[Place]) -> bool:
-    """True when --check fails if any of these places is wrong in an API file."""
+    """True when --check fails if any of these places is wrong in the file."""
+    if path.startswith(COMPARED):
+        return True
     if not path.startswith(API_PREFIX) or path.startswith(WARN_ONLY):
         return False
     if WHOLE_FILE in lost:
@@ -590,7 +620,7 @@ def report(repo: Path, baseRef: str, headRef: str, mainRef: str, branch: str,
         trending = [p for p in trendingFindings(repo, base, proposal, main) if p not in listed]
 
     if leftToCheck:
-        print(f"{len(leftToCheck)} API file(s) go back to an old state, but the branch changed their sources. "
+        print(f"{len(leftToCheck)} file(s) go back to an old state, but the branch changed their sources. "
               "`gaia dev docs --check` decides if they are right:")
         for f in leftToCheck:
             print(f"  {quoted(f.path)}: {f.reason}")

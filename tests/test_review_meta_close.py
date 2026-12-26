@@ -346,4 +346,4 @@ def test_apiFileLeftToTheDocsCheckIsNotedNotFailed(repo, capsys):
     git(root, "add", rel)
     code, out = runCheck(module, capsys)
     assert code == 0, out
-    assert "NOTE: 1 API file(s) go back to an old state" in out and rel in out
+    assert "NOTE: 1 file(s) go back to an old state" in out and rel in out

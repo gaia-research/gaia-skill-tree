@@ -338,7 +338,7 @@ def checkGenerated(args) -> int:
         problems += 1
     leftToCheck = [f for f in stale if f.kind == staleArtifacts.LEFT_TO_CHECK]
     if leftToCheck:
-        print(f"  NOTE: {len(leftToCheck)} API file(s) go back to an old state, but this branch changed "
+        print(f"  NOTE: {len(leftToCheck)} file(s) go back to an old state, but this branch changed "
               f"their sources. `gaia dev docs --check` decides if they are right:")
         for f in leftToCheck:
             print(f"    {f.path}: {f.reason}")

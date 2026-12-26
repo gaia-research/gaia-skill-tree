@@ -1,9 +1,9 @@
 name: Stale Artifact Guard
 
-# Fails a pull request that would put back an old copy of a generated file that
-# `build_docs.py --check` lets through: trending data, badges, share cards, OKF, the
-# graph files, the 3D layout, weekly reports, and routine API/index/ledger drift
-# (#2500). The rules live in scripts/check_stale_artifacts.py;
+# Fails a pull request that would put back an old copy of a generated file (#2500).
+# `build_docs.py --check` does not catch that: it only warns on some of these files,
+# never compares others, and does not run for most pull requests that change only docs/.
+# The rules and the list of files live in scripts/check_stale_artifacts.py;
 # `scripts/review_meta_close.py check` runs the same ones locally.
 #
 # It runs for every base branch. A pull request into dev/* is compared with that

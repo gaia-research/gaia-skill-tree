@@ -246,6 +246,15 @@ def keptAfterBothChanged(repo, path, start, onMain, onBranch, result=None):
 
 
 OKF = "docs/okf/skills/basic/index.md"
+TREEPAGE = "skill-trees/h/skill-tree.md"
+SCHEMA = "docs/schema/evidence/result.schema.json"
+
+
+def treePage(updated, built, *skills):
+    rows = "".join(f"| {name} | Basic | 2★ |\n" for name in skills)
+    return f"# Skill Tree — h\n**Last Updated:** {updated}\n\n{rows}\nSKILL TREE — h  ·  generated {built}\n"
+
+
 CORRECT = {
     # Main only moved the date and the branch added a skill. Seen on #2455.
     "health": (HEALTH, health("9.5.0", "2026-11-08", 330), health("9.5.0", "2026-11-14", 330),
@@ -253,6 +262,10 @@ CORRECT = {
     "later build": (LEDGER, ledger("9.5.0", "2026-11-08T01:00:00Z", a=10), ledger("9.5.1", "2026-11-14T01:00:00Z", a=11),
                     ledger("9.5.1", "2026-11-14T02:00:00Z", a=11, b=5)),
     "okf list": (OKF, "- a\n- b\n- c\n", "- a\n- b2\n- c\n", "- a\n- b2\n- c\n- d\n"),
+    "skill-tree page": (TREEPAGE, treePage("2026-05-25", "2026-11-08", "a"), treePage("2026-11-14", "2026-11-14", "a", "b"),
+                        treePage("2026-11-15", "2026-11-15", "a", "b", "c")),
+    "schema": (SCHEMA, asJson({"enum": ["a"]}), asJson({"enum": ["a"], "title": "T"}),
+               asJson({"enum": ["a"], "title": "T", "type": "string"})),
 }
 OUTDATED = {
     # Main released a version that the kept copy does not have.
@@ -273,6 +286,11 @@ OUTDATED = {
     "missing row": (LEDGER, ledger("9.5.0", "2026-11-08T01:00:00Z", a=10),
                     ledger("9.5.0", "2026-11-14T01:00:00Z", a=10, c=7), ledger("9.5.0", "2026-11-14T02:00:00Z", a=10, b=5)),
     "missing okf line": (OKF, "- a\n- b\n- c\n", "- a\n- b2\n- c\n", "- a\n- b\n- c\n- d\n"),
+    "missing skill-tree row": (TREEPAGE, treePage("2026-05-25", "2026-11-08", "a"),
+                               treePage("2026-11-14", "2026-11-14", "a", "b"),
+                               treePage("2026-11-15", "2026-11-15", "a", "c")),
+    "missing schema value": (SCHEMA, asJson({"enum": ["a"]}), asJson({"enum": ["a", "b"]}), asJson({"enum": ["a", "c"]})),
+    "missing registry row": ("registry/registry.md", "| a | 2★ |\n", "| a | 3★ |\n", "| a | 2★ |\n| b | 2★ |\n"),
     "broken json": (LEDGER, ledger("1.0.0", "2026-11-08", a=1), ledger("1.0.0", "2026-11-09", a=1), "{"),
 }
 
@@ -303,6 +321,23 @@ def test_partOfTheBranchSideKeptInAMergeFails(repo):
     assert code == 0, out
 
 
+def test_mergeThatRollsBackFilesTheCheckNeverComparesFails(repo):
+    """A long-running branch keeps its own copies of all of them. skill-tree.json is source data."""
+    source = "skill-trees/h/skill-tree.json"
+    old = {"docs/schema/meta.json": "{}", "registry/registry.md": "| a | 2★ |\n",
+           "registry/combinations.md": "| a | b |\n", TREEPAGE: treePage("2026-05-25", "2026-05-25", "a"),
+           "docs/css/tokens.css": ":root {\n  --rank-4: a;\n}\n", source: "{}\n"}
+    new = {path: text.replace("a", "aa").replace("{}", '{"b": 1}') for path, text in old.items()}
+    repo.commit(old, "published", branch="main")
+    repo.merge("main")
+    repo.commit({**new, SCHEMA: "{}\n"}, "release", branch="main")
+    repo.merge("main", keep={**old, SCHEMA: None})
+    code, out = repo.check()
+    assert code == 1, out
+    listed = {line.split(":")[0].strip() for line in out.splitlines() if ": a merge kept" in line}
+    assert listed == {*old, SCHEMA} - {source}
+
+
 def test_mergeResultWithBothSidesOrARebuildPasses(repo):
     start = ledger("9.5.0", "2026-11-08", a=10, b=20)
     onMain = ledger("9.5.0", "2026-11-08", a=11, b=20)
@@ -317,7 +352,7 @@ def test_mergeResultWithBothSidesOrARebuildPasses(repo):
     assert code == 0, out
 
 
-# ---- API files that only --check can judge ----------------------------------------
+# ---- files that only --check can judge ----------------------------------------------
 
 def skillFile(origin=True, tm=60.98, grade="B", stars=5700):
     row = {"type": "github-stars-own", "source": "https://github.com/h/a", "stars": stars, "notes": f"{stars} stars"}
@@ -340,7 +375,7 @@ def goesBack(repo, path, first, second, source):
 def test_wordsInAnApiFileAreLeftToTheCheck(repo, first, second):
     code, out = goesBack(repo, SKILL, first, second, "registry/named/h/b.md")
     assert code == 0, out
-    assert "1 API file(s) go back to an old state" in out and f"{SKILL}: same bytes as" in out
+    assert "1 file(s) go back to an old state" in out and f"{SKILL}: same bytes as" in out
     assert "No other generated file goes back" in out
 
 
@@ -355,12 +390,27 @@ def test_wordsInAnApiFileAreLeftToTheCheck(repo, first, second):
     (HEALTH, health("9.5.0", "2026-11-08", 330), health("9.5.1", "2026-11-14", 330), "registry/a.md"),
     # CI copies a fresh named index over the committed one before --check.
     ("docs/graph/named/index.json", skillFile(origin=False), skillFile(origin=True), "registry/a.md"),
+    # --check skips a benchmark file that no evidence row produces.
+    ("docs/api/v1/benchmarks/b.json", asJson({"rows": []}), asJson({"rows": ["h/a"]}), "registry/a.md"),
     ("docs/api/v1/skills/page-2.json", asJson({"skills": [{"id": "h/a"}]}), asJson({"skills": [{"id": "h/b"}]}),
      "registry/a.md"),
 ])
 def test_whatTheCheckWouldNotCatchFails(repo, path, first, second, source):
     code, out = goesBack(repo, path, first, second, source)
     assert code == 1 and path in out, out
+
+
+@pytest.mark.parametrize("path", [
+    "docs/u/h/index.html", "docs/sitemap.xml", "docs/graph/arbor/edges.json", "docs/graph/arbor/runtime/index.json",
+    "docs/graph/challenges/index.json", "docs/api/v1/challenges/index.json",
+])
+@pytest.mark.parametrize("source,code", [("registry/a.md", 0), ("docs/en/a.md", 1)])
+def test_comparedFilesAreLeftToTheCheckOnlyWhereItRuns(repo, path, source, code):
+    """A branch that changes nothing but docs/ does not start --check in CI."""
+    assert path.startswith(guard.COMPARED)
+    got, out = goesBack(repo, path, '{"generatedAt": "2026-11-08"}\n', '{"generatedAt": "2026-11-14"}\n', source)
+    assert got == code and f"{path}: same bytes as an earlier version" in out, out
+    assert ("1 file(s) go back to an old state" in out) == (code == 0)
 
 
 def test_keptApiFileWithAnOldNumberFailsEvenIfTheWordsAreTheBranchs(repo):
@@ -436,13 +486,18 @@ def test_ciRunsTheCheckWhenApiSourcesChange():
     ("docs/api/v1/skills/h/a.json", True),
     ("docs/api/v1/reports/r.json", True), ("docs/reports/index.html", True), ("docs/reports/2026-w50/index.html", True),
     (GRAPH, True), ("docs/graph/gaia.gexf", True), ("docs/graph/gaia.svg", True), ("docs/tree.md", True),
+    ("docs/schema/meta.json", True), (SCHEMA, True), ("docs/css/tokens.css", True),
+    ("registry/registry.md", True), ("registry/combinations.md", True),
+    ("registry/real-skills.md", True), ("registry/real-skills.html", True), (TREEPAGE, True),
+    ("docs/u/index.html", True), ("docs/u/h/index.html", True), ("docs/sitemap.xml", True),
+    ("docs/api/v1/benchmarks/b.json", True), ("docs/api/v1/challenges/index.json", True),
     ("docs/badges/index.html", False), ("docs/api/v1/openapi.json", False),
-    ("docs/api/v1/benchmarks/b.json", False), ("docs/api/v1/challenges/index.json", False),
-    ("docs/index.html", False), ("registry/named/h/a.md", False),
+    ("docs/index.html", False), ("docs/css/site.css", False), ("registry/named/h/a.md", False),
+    ("registry/schema/meta.json", False), ("registry/real-skills.json", False),
+    ("skill-trees/h/skill-tree.json", False), ("skill-trees/README.md", False),
 ])
 def test_guardedPaths(repo, path, guarded):
-    """Hand-written files may go back to earlier bytes, and files that --check compares
-    byte for byte are its business."""
+    """Files written by hand and source data may go back to earlier bytes."""
     repo.commit({path: "one\n"}, "one", branch="main")
     repo.commit({path: "two\n"}, "two", branch="main")
     repo.git("checkout", "-q", "-b", "later", "main")
@@ -462,10 +517,38 @@ def test_guardedPathsFollowBuildDocs():
              "trending-projection": TRENDING + "x"}
     assert values["WARNONLYSTEPS"] == where.keys()
     assert all(guard.isGuarded(p) for p in where.values())
-    # Not projected by the API step: compared by a step of its own, or guarded here.
-    ownStep = {p.removeprefix("docs/api/v1/").rstrip("/") for p in guard.NOT_GUARDED if "/api/" in p}
-    assert ownStep == values["_API_HAND_AUTHORED"] - {"trending", "reports"}
-    assert guard.isGuarded("docs/api/v1/reports/x")
+    # The API step does not compare these, so its rule must not apply to them.
+    ownRule = {p.removeprefix(guard.API_PREFIX).rstrip("/")
+               for p in guard.WARN_ONLY + guard.COMPARED + guard.NOT_GUARDED if p.startswith(guard.API_PREFIX)}
+    assert ownRule == values["_API_HAND_AUTHORED"]
+
+
+def trackedFiles(*specs):
+    out = subprocess.run(["git", "ls-files", "-z", "--", *specs], cwd=ROOT, capture_output=True, text=True, check=True)
+    return {path for path in out.stdout.split("\0") if path}
+
+
+def test_everyPublishedOutputOfTheDocsBuildIsGuarded(monkeypatch):
+    """The lists that releases and rehearsals use name every output. A new one must be
+    guarded, or be added here with the reason why not."""
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    import publication_context as rehearsal
+    import stage_release_artifacts as release
+
+    stages = {**rehearsal.STAGE_SPECS, **rehearsal.AUXILIARY_SPECS}
+    del stages["json-ld"]  # edits parts of pages written by hand
+    outputs = trackedFiles(*release.ARTIFACTS, *(path for _, paths in stages.values() for path in paths))
+    byHand = {"README.md", "docs/about.html", "docs/index.html", *guard.NOT_GUARDED}  # some hold generated parts
+    missed = {path for path in outputs - byHand if not guard.isGuarded(path)}
+    # Any change to these starts --check in CI, and it compares them.
+    assert {path for path in missed if not path.startswith("registry/arbor/")} == set()
+    assert len(outputs) > 500
+
+
+def test_everyGuardedPathExists():
+    """A renamed output must not leave a list entry that matches nothing."""
+    for spec in guard.pathspecs():
+        assert any(map(guard.isGuarded, trackedFiles(spec))), spec
 
 
 # ---- the label and release branches ------------------------------------------
