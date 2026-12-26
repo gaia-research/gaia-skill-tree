@@ -74,11 +74,8 @@
   // §6 node-radius re-axis: radius is keyed to EFFECTIVE RANK (bigger = more
   // proven), not type. NODE_RADII.get(rankOrLabel, type) accepts either an
   // integer effective rank or an "N★" glyph string and returns the rank-curve
-  // radius. The per-type numeric constants below (ultimate/unique/extra/basic)
-  // are LEGACY — retained only for the unique-void redraw pass (NODE_RADII.unique)
-  // and any host still reading them; new call sites pass effectiveRank.
+  // radius.
   const NODE_RADII = {
-    ultimate: 12.5, unique: 9.5, extra: 6.9, basic: 3.5,  // legacy type-keyed
     get: function (rank, branch) {
       // Accept an int effective rank directly, else parse a leading "N★" int.
       const n = (typeof rank === 'number' && Number.isFinite(rank))

@@ -16,11 +16,11 @@ REPO = Path(__file__).resolve().parent.parent
 SCRIPTS = REPO / "scripts"
 
 
-def load_generator():
+def load_script(name):
+    """Load ``scripts/<name>.py`` as its own module, siblings importable while it loads."""
     sys.path.insert(0, str(SCRIPTS))
     try:
-        spec = importlib.util.spec_from_file_location(
-            "generateProjections_1230", SCRIPTS / "generateProjections.py")
+        spec = importlib.util.spec_from_file_location(f"{name}_1230", SCRIPTS / f"{name}.py")
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         return module
@@ -50,7 +50,7 @@ GRAPH = {
 @pytest.fixture
 def generated(tmp_path, monkeypatch):
     """Run the real generator over a three-skill registry in a scratch folder."""
-    module = load_generator()
+    module = load_script("generateProjections")
     (tmp_path / "registry").mkdir()
     (tmp_path / "docs").mkdir()
     (tmp_path / "generated-output").mkdir()
@@ -83,11 +83,11 @@ def test_skill_pages_cover_fusions_and_state_their_condition(generated):
 
 def test_tree_drawing_keeps_the_dot_its_legend_defines():
     """The legend on docs/tree.md says "· = fusion"; the drawing must match it."""
-    module = load_generator()
-    from _tree_renderer import _LEGEND
+    module = load_script("generateProjections")
+    legend = load_script("_tree_renderer")._LEGEND
     skill_map = {s["id"]: s for s in GRAPH["skills"]}
     [first, *_] = module._render_subtree("combo", skill_map, {}, "", True, set())
-    assert f"{module.TREE_FUSION_GLYPH} = fusion" in _LEGEND
+    assert f"{module.TREE_FUSION_GLYPH} = fusion" in legend
     assert first == f"└─ {module.TREE_FUSION_GLYPH} /combo"
 
 

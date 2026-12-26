@@ -342,7 +342,6 @@ def appraise_skill(
     for p in [
         REPO_ROOT / "registry" / "nodes" / "basic" / f"{node_id}.json",
         REPO_ROOT / "registry" / "nodes" / "fusion" / f"{node_id}.json",
-        REPO_ROOT / "registry" / "nodes" / "extra" / f"{node_id}.json",
     ]:
         if p.exists():
             node_path = p
