@@ -183,8 +183,11 @@ When merging `origin/main` into the branch, conflicts land only in generated
 `docs/graph/*` — take `--ours` for those only, then restore the warn-only paths
 from main so the merge does not roll back what main published
 (`git restore --source=origin/main --staged --worktree -- docs/api/v1/trending docs/okf docs/experiments/ml-graph-viz/layouts_3d.json`;
-leave `docs/badges` alone, it is governed by the staging step above), complete the
-merge, re-run the single build, re-stage `docs/graph/*`. Never hand-merge them.
+leave `docs/badges` alone, it is governed by the staging step above; in `docs/og`
+keep main's cards plus this batch's new-contributor ones). Never reset these paths
+to the branch's copy because they are listed as "do NOT commit": the merge commit
+in #2455 kept the branch's trending data and would have rolled main back. Complete
+the merge, re-run the single build, re-stage `docs/graph/*`. Never hand-merge them.
 `review_meta_close.py check` fails if the branch changes `docs/api/v1/trending/**`
 against its base (`--allow-trending` only for release PRs) and warns on the other
 warn-only paths; mid-merge it compares the index with the base tip, so files that

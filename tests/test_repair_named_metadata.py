@@ -34,9 +34,10 @@ def named(tmp_path, monkeypatch):
     return tmp_path / "registry/named/alice/example.md"
 
 
-def args(root, *, sha=None, dry=False):
+def args(root, *, sha=None, dry=False, origin=False):
     return SimpleNamespace(registry=root, skill_id="alice/example", created_at_from=sha,
-                           normalize_evidence_tenure_key=sha is None, dry_run=dry, no_build=True)
+                           normalize_evidence_tenure_key=sha is None and not origin,
+                           normalize_origin_url=origin, dry_run=dry, no_build=True)
 
 
 def git(root, *argv):
@@ -124,3 +125,107 @@ def test_refuses_frozen_conflicting_or_invalid_evidence_before_write(tmp_path, n
         repair.repairNamedMetadataCommand(args(tmp_path))
     assert error in capsys.readouterr().err
     assert named.read_bytes() == original
+
+
+BLOB = "https://github.com/alice/example/blob/main/skills/example/SKILL.md"
+
+
+@pytest.mark.parametrize("legacy,expected", [
+    (BLOB, BLOB),
+    (BLOB.replace("/blob/", "/tree/"), BLOB),
+    (BLOB + "#usage", BLOB),
+    (BLOB + "?plain=1", BLOB),
+])
+def test_origin_url_moves_to_an_unset_github_link(tmp_path, named, legacy, expected):
+    writeRecord(named, {**META, "createdAt": "2026-01-01", "origin": legacy})
+    assert repair.repairNamedMetadataCommand(args(tmp_path, origin=True)) == 0
+    meta, body = _parse_md(named)
+    assert meta["origin"] is False
+    assert meta["links"] == {"github": expected}
+    event = meta["timeline"][-1]
+    assert event["action"] == "note" and legacy in event["details"] and "META.md §4.1" in event["details"]
+    assert body.strip() == "Example text."
+    repaired = named.read_bytes()
+    with pytest.raises(SystemExit):
+        repair.repairNamedMetadataCommand(args(tmp_path, origin=True))
+    assert named.read_bytes() == repaired
+
+
+def test_origin_url_keeps_an_existing_github_link_and_quotes_the_url(tmp_path, named):
+    current = "https://github.com/alice/example/blob/main/SKILL.md"
+    legacy = "https://example.org/old-home"
+    writeRecord(named, {**META, "createdAt": "2026-01-01", "origin": legacy,
+                        "links": {"github": current, "docs": "https://example.org/docs"}})
+    assert repair.repairNamedMetadataCommand(args(tmp_path, origin=True)) == 0
+    meta, _ = _parse_md(named)
+    assert meta["origin"] is False
+    assert meta["links"] == {"github": current, "docs": "https://example.org/docs"}
+    assert legacy in meta["timeline"][-1]["details"] and "kept unchanged" in meta["timeline"][-1]["details"]
+
+
+@pytest.mark.parametrize("legacy", [BLOB, "https://github.com/alice/example"])
+def test_origin_url_on_a_registry_only_record_adds_no_installer_link(tmp_path, named, legacy):
+    writeRecord(named, {**META, "createdAt": "2026-01-01", "origin": legacy, "installable": False,
+                        "links": {"docs": "https://example.org/docs"}})
+    assert repair.repairNamedMetadataCommand(args(tmp_path, origin=True)) == 0
+    meta, _ = _parse_md(named)
+    assert meta["origin"] is False and meta["installable"] is False
+    assert meta["links"] == {"docs": "https://example.org/docs"}
+    assert legacy in meta["timeline"][-1]["details"] and "registry-only" in meta["timeline"][-1]["details"]
+
+
+@pytest.mark.parametrize("legacy", [BLOB, "https://example.org/suite-home"])
+def test_origin_url_on_a_suite_capstone_adds_no_installer_link(tmp_path, named, legacy):
+    writeRecord(named, {**META, "createdAt": "2026-01-01", "origin": legacy,
+                        "suiteComponents": ["alice/one", "alice/two"]})
+    assert repair.repairNamedMetadataCommand(args(tmp_path, origin=True)) == 0
+    meta, _ = _parse_md(named)
+    assert meta["origin"] is False and "links" not in meta and "installable" not in meta
+    assert legacy in meta["timeline"][-1]["details"] and "suite capstone" in meta["timeline"][-1]["details"]
+
+
+def test_origin_url_with_an_empty_links_key_moves_the_url(tmp_path, named):
+    writeRecord(named, {**META, "createdAt": "2026-01-01", "origin": BLOB, "links": None})
+    assert repair.repairNamedMetadataCommand(args(tmp_path, origin=True)) == 0
+    meta, _ = _parse_md(named)
+    assert meta["origin"] is False and meta["links"] == {"github": BLOB}
+
+
+def test_origin_url_dry_run_writes_nothing(tmp_path, named, capsys):
+    writeRecord(named, {**META, "createdAt": "2026-01-01", "origin": BLOB})
+    original = named.read_bytes()
+    assert repair.repairNamedMetadataCommand(args(tmp_path, origin=True, dry=True)) == 0
+    assert "Would repair alice/example" in capsys.readouterr().out
+    assert named.read_bytes() == original
+
+
+@pytest.mark.parametrize("extra,error", [
+    ({"origin": True}, "never sets Origin"),
+    ({"origin": False}, "never sets Origin"),
+    ({"origin": "karpathy"}, "no URL-valued origin"),
+    ({"origin": "https://github.com/alice/example"}, "cannot become links.github"),
+    # A later "tree" path segment is never rewritten; the installer-link guard refuses it.
+    ({"origin": "https://github.com/alice/example/blob/main/tree/SKILL.md"}, "cannot become links.github"),
+    ({"origin": "https://github.com/alice/tree/blob/main/SKILL.md"}, "cannot become links.github"),
+    ({"origin": BLOB, "frozen": True}, "is frozen"),
+    ({"origin": BLOB, "links": ["not", "a", "map"]}, "malformed links"),
+])
+def test_origin_url_refusals_write_nothing(tmp_path, named, capsys, extra, error):
+    writeRecord(named, {**META, "createdAt": "2026-01-01", **extra})
+    original = named.read_bytes()
+    with pytest.raises(SystemExit):
+        repair.repairNamedMetadataCommand(args(tmp_path, origin=True))
+    assert error in capsys.readouterr().err
+    assert named.read_bytes() == original
+
+
+def test_origin_url_flag_is_exclusive_with_other_repairs():
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    repair.configureRepairNamedMetadata(parser.add_subparsers(dest="dev_command"))
+    parsed = parser.parse_args(["repair-named-metadata", "alice/example", "--normalize-origin-url"])
+    assert parsed.normalize_origin_url is True and parsed.created_at_from is None
+    with pytest.raises(SystemExit):
+        parser.parse_args(["repair-named-metadata", "alice/example", "--normalize-origin-url",
+                           "--normalize-evidence-tenure-key"])
