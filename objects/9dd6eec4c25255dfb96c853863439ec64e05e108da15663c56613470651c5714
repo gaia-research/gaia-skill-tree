@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft \"debt:credential_review:claude-skills-impeccable-scripts-live-browser-js:e9929c4d312057aa\"",
+      "exitCode": 0,
+      "output": "[\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:claude-skills-impeccable-scripts-live-browser-js:4560dad03a613faa\",\n    \"path\": \".claude/skills/impeccable/scripts/live-browser.js\",\n    \"line\": 22,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"a75f704f9b05\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"bb3356219d2cc5bfc2e2ac2ee542f068d9703f7dc545bb34d5311a999fd07f2a\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  },\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:claude-skills-impeccable-scripts-live-browser-js:4560dad03a613faa\",\n    \"path\": \".claude/skills/impeccable/scripts/live-browser.js\",\n    \"line\": 9584,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"0f5b4a4bcda5\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"b650f7366f8c76e24077ad1b2b6ab6e9cb7b1592261e935c00eddcb7a17afbd7\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  },\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:claude-skills-impeccable-scripts-live-browser-js:4560dad03a613faa\",\n    \"path\": \".claude/skills/impeccable/scripts/live-browser.js\",\n    \"line\": 9585,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"0f5b4a4bcda5\",\n    \"occurrence\": 1,\n    \"contextSha256\": \"ad8de2f65f9342e27edb24fab49e8927beceaa2176faeeda188ced7287d478c3\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  }\n]"
+    },
+    {
+      "contractIndex": 1,
+      "command": "sed -n '22p;9584,9585p' .claude/skills/impeccable/scripts/live-browser.js | cut -c1-160",
+      "exitCode": 0,
+      "output": "  const TOKEN = window.__IMPECCABLE_TOKEN__;\n        fetch(`http://localhost:${PORT}/design-system.json?token=${TOKEN}`, { cache: 'no-store' }),\n        fetch(`http://localhost:${PORT}/design-system/raw?token=${TOKEN}`, { cache: 'no-store' }),"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --name-only origin/dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/4560dad03a613faa-0f5b4a4bcda5-0.json\nfounder/steward/security-dispositions/4560dad03a613faa-0f5b4a4bcda5-1.json\nfounder/steward/security-dispositions/4560dad03a613faa-a75f704f9b05-0.json"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --stat origin/dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": " .../4560dad03a613faa-0f5b4a4bcda5-0.json               | 18 ++++++++++++++++++\n .../4560dad03a613faa-0f5b4a4bcda5-1.json               | 18 ++++++++++++++++++\n .../4560dad03a613faa-a75f704f9b05-0.json               | 18 ++++++++++++++++++\n 3 files changed, 54 insertions(+)"
+    },
+    {
+      "contractIndex": 2,
+      "command": "! git diff --name-only origin/dev/steward-integration...HEAD | grep -v '^founder/steward/security-dispositions/'",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "contractIndex": 3,
+      "command": "sha256sum .claude/skills/impeccable/scripts/live-browser.js .agents/skills/impeccable/scripts/live-browser.js",
+      "exitCode": 0,
+      "output": "1e444b4e74ba2644899aa52dc8d73c29898ca6e9b5e3340835075447fa61d13f  .claude/skills/impeccable/scripts/live-browser.js\n1e444b4e74ba2644899aa52dc8d73c29898ca6e9b5e3340835075447fa61d13f  .agents/skills/impeccable/scripts/live-browser.js"
+    },
+    {
+      "contractIndex": 3,
+      "command": "grep -n '__IMPECCABLE_TOKEN__\\|fetchDesignSystem' .claude/skills/impeccable/scripts/live-browser.js | cut -c1-160",
+      "exitCode": 0,
+      "output": "5: * The server prepends window.__IMPECCABLE_TOKEN__ and window.__IMPECCABLE_PORT__\n22:  const TOKEN = window.__IMPECCABLE_TOKEN__;\n9216:      fetchDesignSystem();\n9551:          fetchDesignSystem(); // raw is part of the same fetch pair\n9574:      fetchDesignSystem();\n9578:  async function fetchDesignSystem() {"
+    },
+    {
+      "contractIndex": 3,
+      "command": "sed -n '2290p' .claude/skills/impeccable/scripts/live-server.mjs",
+      "exitCode": 0,
+      "output": "state.token = randomUUID();"
+    },
+    {
+      "contractIndex": 3,
+      "command": "for f in founder/steward/security-dispositions/4560dad03a613faa-*.json; do python -m json.tool \"$f\"; done",
+      "exitCode": 0,
+      "output": "{\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:claude-skills-impeccable-scripts-live-browser-js:4560dad03a613faa\",\n    \"path\": \".claude/skills/impeccable/scripts/live-browser.js\",\n    \"line\": 9584,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"0f5b4a4bcda5\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"b650f7366f8c76e24077ad1b2b6ab6e9cb7b1592261e935c00eddcb7a17afbd7\",\n    \"policy\": \"D1\",\n    \"disposition\": \"runtime-header-construction\",\n    \"evidence\": \"Line 9584 is a template-literal fetch URL for the design-system.json path with a token query parameter whose value is the runtime TOKEN, interpolated by template substitution. The enclosing function is fetchDesignSystem (declared at line 9578) and it is called from lines 9216, 9551 and 9574. The interpolated value is the runtime TOKEN read at line 22, which is set per process by randomUUID at live-server.mjs:2290 and injected as a window property at live-server.mjs:1273. No quoted credential value appears on the line. Same token-query construction as the concatenated fetch at line 8466. Reviewed bytes match the reviewed sha 1e444b4e74ba. Same finding as the already-reviewed .agents record (fingerprint 0f5b4a4bcda5, occurrence 0, context sha b650f736).\",\n    \"author\": \"builder-haiku-5.5-e923\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n}\n{\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:claude-skills-impeccable-scripts-live-browser-js:4560dad03a613faa\",\n    \"path\": \".claude/skills/impeccable/scripts/live-browser.js\",\n    \"line\": 9585,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"0f5b4a4bcda5\",\n    \"occurrence\": 1,\n    \"contextSha256\": \"ad8de2f65f9342e27edb24fab49e8927beceaa2176faeeda188ced7287d478c3\",\n    \"policy\": \"D1\",\n    \"disposition\": \"runtime-header-construction\",\n    \"evidence\": \"Line 9585 is a template-literal fetch URL for the design-system/raw path with a token query parameter whose value is the runtime TOKEN, interpolated by template substitution. It sits in the same fetchDesignSystem call (declared at line 9578, called from lines 9216, 9551 and 9574) as the paired fetch at line 9584. The interpolated value is the runtime TOKEN read at line 22, set per process by randomUUID at live-server.mjs:2290 and injected as a window property at live-server.mjs:1273. No quoted credential value appears on the line. Reviewed bytes match the reviewed sha 1e444b4e74ba. Same finding as the already-reviewed .agents record (fingerprint 0f5b4a4bcda5, occurrence 1, context sha ad8de2f6).\",\n    \"author\": \"builder-haiku-5.5-e923\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n}\n{\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:claude-skills-impeccable-scripts-live-browser-js:4560dad03a613faa\",\n    \"path\": \".claude/skills/impeccable/scripts/live-browser.js\",\n    \"line\": 22,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"a75f704f9b05\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"bb3356219d2cc5bfc2e2ac2ee542f068d9703f7dc545bb34d5311a999fd07f2a\",\n    \"policy\": \"D1\",\n    \"disposition\": \"runtime-header-construction\",\n    \"evidence\": \"Line 22 is the statement that initialises the constant TOKEN from a read of the window property __IMPECCABLE_TOKEN__. It is a runtime property read, not a string literal, and the file contains no quoted token value. Enclosing scope: the browser IIFE opened at line 12; the read sits in its init guard (lines 18-26). The value is set per process by randomUUID at live-server.mjs:2290 and injected into the page as a window property at live-server.mjs:1273 and live/browser-script-parts.mjs:37. Callers of TOKEN in this file are lines 3325, 3414, 3636, 3656, 3700, 3749, 3768, 3772, 4571, 4703, 4889, 5394, 5536, 6371, 8466 and 9584-9585, all as body or query values. Reviewed bytes match the reviewed sha 1e444b4e74ba (sha256 of this copy and of the .agents copy both verified equal). Same finding as the already-reviewed .agents record (fingerprint a75f704f9b05, context sha bb335621).\",\n    \"author\": \"builder-haiku-5.5-e923\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n}"
+    },
+    {
+      "contractIndex": 3,
+      "command": "python scripts/check_security_dispositions.py",
+      "exitCode": 0,
+      "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here"
+    },
+    {
+      "contractIndex": 3,
+      "command": "python -m pytest tests/steward/test_credential_dispositions.py -q",
+      "exitCode": 0,
+      "output": "........................................................................ [ 28%]\n........................................................................ [ 56%]\n........................................................................ [ 85%]\n......................................                                   [100%]\n254 passed in 12.62s"
+    },
+    {
+      "contractIndex": 4,
+      "command": "set -e; for f in founder/steward/security-dispositions/4560dad03a613faa-*.json; do python -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d[\"verifiedBy\"]==\"\" and d[\"verifiedAt\"]==\"\" and d[\"verificationReceipt\"]==\"\"; print(sys.argv[1], \"verifiedBy, verifiedAt, verificationReceipt empty\")' \"$f\"; done",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/4560dad03a613faa-0f5b4a4bcda5-0.json verifiedBy, verifiedAt, verificationReceipt empty\nfounder/steward/security-dispositions/4560dad03a613faa-0f5b4a4bcda5-1.json verifiedBy, verifiedAt, verificationReceipt empty\nfounder/steward/security-dispositions/4560dad03a613faa-a75f704f9b05-0.json verifiedBy, verifiedAt, verificationReceipt empty"
+    }
+  ]
+}

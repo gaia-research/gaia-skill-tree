@@ -1,0 +1,72 @@
+diff --git a/founder/steward/security-dispositions/4560dad03a613faa-0f5b4a4bcda5-0.json b/founder/steward/security-dispositions/4560dad03a613faa-0f5b4a4bcda5-0.json
+new file mode 100644
+index 000000000..35aa634d9
+--- /dev/null
++++ b/founder/steward/security-dispositions/4560dad03a613faa-0f5b4a4bcda5-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:claude-skills-impeccable-scripts-live-browser-js:4560dad03a613faa",
++  "path": ".claude/skills/impeccable/scripts/live-browser.js",
++  "line": 9584,
++  "pattern": "credential-assignment",
++  "fingerprint": "0f5b4a4bcda5",
++  "occurrence": 0,
++  "contextSha256": "b650f7366f8c76e24077ad1b2b6ab6e9cb7b1592261e935c00eddcb7a17afbd7",
++  "policy": "D1",
++  "disposition": "runtime-header-construction",
++  "evidence": "Line 9584 is a template-literal fetch URL for the design-system.json path with a token query parameter whose value is the runtime TOKEN, interpolated by template substitution. The enclosing function is fetchDesignSystem (declared at line 9578) and it is called from lines 9216, 9551 and 9574. The interpolated value is the runtime TOKEN read at line 22, which is set per process by randomUUID at live-server.mjs:2290 and injected as a window property at live-server.mjs:1273. No quoted credential value appears on the line. Same token-query construction as the concatenated fetch at line 8466. Reviewed bytes match the reviewed sha 1e444b4e74ba. Same finding as the already-reviewed .agents record (fingerprint 0f5b4a4bcda5, occurrence 0, context sha b650f736).",
++  "author": "builder-haiku-5.5-e923",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/4560dad03a613faa-0f5b4a4bcda5-1.json b/founder/steward/security-dispositions/4560dad03a613faa-0f5b4a4bcda5-1.json
+new file mode 100644
+index 000000000..3dd165537
+--- /dev/null
++++ b/founder/steward/security-dispositions/4560dad03a613faa-0f5b4a4bcda5-1.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:claude-skills-impeccable-scripts-live-browser-js:4560dad03a613faa",
++  "path": ".claude/skills/impeccable/scripts/live-browser.js",
++  "line": 9585,
++  "pattern": "credential-assignment",
++  "fingerprint": "0f5b4a4bcda5",
++  "occurrence": 1,
++  "contextSha256": "ad8de2f65f9342e27edb24fab49e8927beceaa2176faeeda188ced7287d478c3",
++  "policy": "D1",
++  "disposition": "runtime-header-construction",
++  "evidence": "Line 9585 is a template-literal fetch URL for the design-system/raw path with a token query parameter whose value is the runtime TOKEN, interpolated by template substitution. It sits in the same fetchDesignSystem call (declared at line 9578, called from lines 9216, 9551 and 9574) as the paired fetch at line 9584. The interpolated value is the runtime TOKEN read at line 22, set per process by randomUUID at live-server.mjs:2290 and injected as a window property at live-server.mjs:1273. No quoted credential value appears on the line. Reviewed bytes match the reviewed sha 1e444b4e74ba. Same finding as the already-reviewed .agents record (fingerprint 0f5b4a4bcda5, occurrence 1, context sha ad8de2f6).",
++  "author": "builder-haiku-5.5-e923",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/4560dad03a613faa-a75f704f9b05-0.json b/founder/steward/security-dispositions/4560dad03a613faa-a75f704f9b05-0.json
+new file mode 100644
+index 000000000..37da3daaf
+--- /dev/null
++++ b/founder/steward/security-dispositions/4560dad03a613faa-a75f704f9b05-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:claude-skills-impeccable-scripts-live-browser-js:4560dad03a613faa",
++  "path": ".claude/skills/impeccable/scripts/live-browser.js",
++  "line": 22,
++  "pattern": "credential-assignment",
++  "fingerprint": "a75f704f9b05",
++  "occurrence": 0,
++  "contextSha256": "bb3356219d2cc5bfc2e2ac2ee542f068d9703f7dc545bb34d5311a999fd07f2a",
++  "policy": "D1",
++  "disposition": "runtime-header-construction",
++  "evidence": "Line 22 is the statement that initialises the constant TOKEN from a read of the window property __IMPECCABLE_TOKEN__. It is a runtime property read, not a string literal, and the file contains no quoted token value. Enclosing scope: the browser IIFE opened at line 12; the read sits in its init guard (lines 18-26). The value is set per process by randomUUID at live-server.mjs:2290 and injected into the page as a window property at live-server.mjs:1273 and live/browser-script-parts.mjs:37. Callers of TOKEN in this file are lines 3325, 3414, 3636, 3656, 3700, 3749, 3768, 3772, 4571, 4703, 4889, 5394, 5536, 6371, 8466 and 9584-9585, all as body or query values. Reviewed bytes match the reviewed sha 1e444b4e74ba (sha256 of this copy and of the .agents copy both verified equal). Same finding as the already-reviewed .agents record (fingerprint a75f704f9b05, context sha bb335621).",
++  "author": "builder-haiku-5.5-e923",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}

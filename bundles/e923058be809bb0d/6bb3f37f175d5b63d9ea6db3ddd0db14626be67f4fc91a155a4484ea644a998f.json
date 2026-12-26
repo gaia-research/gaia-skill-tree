@@ -1,0 +1,37 @@
+{
+  "bundleId": "6bb3f37f175d5b63d9ea6db3ddd0db14626be67f4fc91a155a4484ea644a998f",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "20359e6ea06bb3469f08a865bb6f529a0b0b38b62389c35cbc13924aecb63911",
+        "size": 5384
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "9dd6eec4c25255dfb96c853863439ec64e05e108da15663c56613470651c5714",
+        "size": 11611
+      }
+    },
+    "debtId": "debt:credential_review:claude-skills-impeccable-scripts-live-browser-js:e9929c4d312057aa",
+    "dispatchId": "dispatch-ee2f594cf1095c655d2a",
+    "dispatchReceiptId": "steward-20261225T031707Z-5cb473f533c8b774",
+    "kind": "build",
+    "noChange": false,
+    "parent": "2b2ada29b1d62521a21778433a3eafd6007e0f03047922b0cb51a7bd9da626ab",
+    "scanReceiptId": "steward-20261225T031707Z-38c368f11797d8f2",
+    "sourceCommit": "2dd0cfc37edd11ab30dd789c236a8cdffaaf68f6",
+    "summary": "credential disposition records for live-browser.js",
+    "writer": {
+      "agentId": "builder-haiku-5.5-e923",
+      "effort": "high",
+      "model": "haiku",
+      "role": "builder",
+      "runId": "run-20261226T025331Z-26292e21"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-26T03:37:03Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
