@@ -944,7 +944,11 @@ def _find_named_file(named_dir, skill_id):
     return None
 
 
-def _namedCustodyWithBodyIsolation(path: Path) -> tuple[dict, bool]:
+# The freeze stamps gaia_cli.frozen reads although the named schema does not declare them.
+freezeStampRules = {"frozen": {"type": "boolean"}, "frozenAt": {"type": "string", "pattern": r"\S"}}
+
+
+def _namedCustodyWithBodyIsolation(path: Path, registryPath) -> tuple[dict, bool]:
     """Read one record's custody metadata; ``True`` means only its Markdown body is damaged.
 
     A readable record goes through the canonical reader, so ``---`` inside a
@@ -952,9 +956,13 @@ def _namedCustodyWithBodyIsolation(path: Path) -> tuple[dict, bool]:
     only when the same fence splitter finds one plain, intact header above the
     damage. A damaged byte or ``---`` in the header, a line below it that is or
     may have been another fence, a byte order mark, YAML that the strict loader
-    refuses (a repeated key, an anchor, a tag), or a freeze key of the wrong type
-    raises ``ValueError``: a suite edge could be hidden.
+    refuses (a repeated key, an anchor, a tag), or a header that breaks the named
+    schema (a key it does not know, a null, a malformed skill id) raises
+    ``ValueError``: a freeze or a suite edge could be hidden.
     """
+    from jsonschema import Draft7Validator
+
+    from gaia_cli.commands.dev.renamePlan import loadSchema
     from gaia_cli.frontmatter import splitRecordFences
     from gaia_cli.steward.workflowproof import strict_load
 
@@ -973,24 +981,17 @@ def _namedCustodyWithBodyIsolation(path: Path) -> tuple[dict, bool]:
     frontmatter.encode("utf-8")  # UnicodeEncodeError is a ValueError
     try:
         meta = strict_load(frontmatter)
-    except Exception as error:  # noqa: BLE001 - whatever the loader raises, the header is unproven
+        schema = loadSchema(registryPath, "namedSkill.schema.json")
+        rules = {**schema, "additionalProperties": False,
+                 "properties": {**schema["properties"], **freezeStampRules}}
+        # Through JSON, so an unquoted YAML date is the string the schema expects.
+        Draft7Validator(rules).validate(json.loads(json.dumps(meta, default=str)))
+        # "$" in a schema pattern also matches before a final line break.
+        skillIds = [meta["id"], meta.get("suiteRef", ""), *meta.get("suiteComponents", [])]
+        if any(skillId.endswith("\n") for skillId in skillIds):
+            raise ValueError("a skill id ends in a line break")
+    except Exception as error:  # noqa: BLE001 - whatever is raised here, the header is unproven
         raise ValueError("a record with a damaged body has no provable header") from error
-    if not isinstance(meta, dict) or not isinstance(meta.get("id"), str) or not meta["id"]:
-        raise ValueError("a record with a damaged body has no usable id")
-    # Every key gaia_cli.frozen reads. Null reads as absent there, so it does here.
-    expected: dict[str, Callable[[object], bool]] = {
-        "frozen": lambda value: isinstance(value, bool),
-        "frozenAt": lambda value: isinstance(value, datetime.date) or (isinstance(value, str) and bool(value.strip())),
-        "installable": lambda value: isinstance(value, bool),
-        "suiteRef": lambda value: isinstance(value, str),
-        "suiteComponents": lambda value: isinstance(value, list) and all(isinstance(item, str) for item in value),
-        "timeline": lambda value: isinstance(value, list) and all(
-            isinstance(event, dict) and isinstance(event.get("action"), str) for event in value
-        ),
-    }
-    for key, isProvable in expected.items():
-        if meta.get(key) is not None and not isProvable(meta[key]):
-            raise ValueError(f"a record with a damaged body has an unprovable {key}")
     return meta, True
 
 
@@ -1021,7 +1022,7 @@ def namedFrozenIds(registry_path, *, prospective: dict | None = None,
             if isolateBodyFor is None:
                 meta, damagedBody = _parse_md(path)[0], False
             else:
-                meta, damagedBody = _namedCustodyWithBodyIsolation(path)
+                meta, damagedBody = _namedCustodyWithBodyIsolation(path, registry_path)
             fenced = damagedBody or path.read_text(encoding="utf-8-sig").startswith("---")
         except (OSError, UnicodeDecodeError, ValueError, yaml.YAMLError) as error:
             unreadable.append(f"{path} ({type(error).__name__})")

@@ -1,5 +1,6 @@
 """Regression tests for #2608: one malformed named record must not crash lookups."""
 
+import json
 import os
 import subprocess
 import sys
@@ -157,11 +158,24 @@ def test_steward_gate_probe_treats_unprovable_custody_as_frozen(tmp_path: Path):
     assert any(row["gate"] == "named-skill-frozen" for row in unmet), unmet
 
 
+# Every key the named schema requires beside the id, so that a damaged record is
+# refused for the one defect a test gives it and never for a missing key.
+REQUIRED = """\
+name: Other
+contributor: zeta
+origin: false
+genericSkillRef: other
+status: named
+level: 2★
+description: A record with a complete header.
+createdAt: 2026-01-01
+updatedAt: '2026-01-01'
+""".encode()
+
+
 def damagedBody(named: Path, owner: str, slug: str, header: str = "") -> Path:
     path = writeRecord(named, owner, slug, good(f"{owner}/{slug}"))
-    path.write_bytes(
-        f"---\nid: {owner}/{slug}\nstatus: named\n{header}---\n".encode() + b"\xff\n"
-    )
+    path.write_bytes(f"---\nid: {owner}/{slug}\n".encode() + REQUIRED + header.encode() + b"---\n\xff\n")
     return path
 
 
@@ -195,7 +209,8 @@ def test_body_isolation_keeps_cross_record_frozen_suite_custody(tmp_path: Path):
 def test_body_isolation_holds_ambiguous_or_unreadable_target_and_names_skip(tmp_path: Path):
     named = tmp_path / "registry" / "named"
     target = writeRecord(named, "acme", "alpha", good("acme/alpha"))
-    damagedBody(named, "zeta", "duplicate").write_bytes(b"---\nid: acme/alpha\n---\n\xff\n")
+    twin = damagedBody(named, "zeta", "duplicate")
+    twin.write_bytes(twin.read_bytes().replace(b"id: zeta/duplicate", b"id: acme/alpha"))
     original = target.read_bytes()
     run = runCli(tmp_path, "update-named", "acme/alpha", "--docs-link", "https://example.com", "--no-build")
     assert run.returncode == 1, run.stdout + run.stderr
@@ -229,7 +244,7 @@ def test_custody_header_or_bulk_calibration_cannot_use_body_isolation(tmp_path: 
     assert _CalibrationGateProbe(tmp_path, {}, skips).frozen("acme/alpha")
     assert any("incomplete-custody.md" in row[2] for row in skips.rows)
 
-    bad.write_bytes(b"---\nid: \"zeta/incomplete-custody\n---\n\xff\n")
+    bad.write_bytes(bad.read_bytes().replace(b"id: zeta", b'id: "zeta'))
     run = runCli(tmp_path, "update-named", "acme/alpha", "--docs-link", "https://example.com", "--no-build")
     assert run.returncode == 1, run.stdout + run.stderr
     assert "incomplete-custody.md" in run.stdout + run.stderr
@@ -273,7 +288,9 @@ def assertRefused(root: Path, alpha: Path, capsys, *argv: str, expect: str = "Fr
     return error
 
 
-DAMAGED = b"---\nid: zeta/other\nstatus: named\n%s---\n# Body \xff\n"
+HEADER = b"id: zeta/other\n" + REQUIRED
+DAMAGED = b"---\n" + HEADER + b"%s---\n# Body \xff\n"
+FROZEN_SUITE = b"frozen: true\nsuiteComponents: [acme/alpha]\n"
 EDIT = ("--docs-link", DOCS, "--no-build")
 
 
@@ -376,33 +393,58 @@ def test_docs_link_with_any_other_change_refuses(tmp_path: Path, alpha: Path, ca
 
 # The header is damaged, or cannot be told apart from the body.
 UNPROVABLE = {
-    "damaged-byte-in-header": b"---\nid: zeta/other\nnote: \xff\n---\nbody\n",
-    "damaged-yaml-and-body": b"---\nid: 'zeta/other\n---\n\xff\n",
+    "damaged-byte-in-header": b"---\n" + HEADER + b"title: \xff\n---\nbody\n",
+    "damaged-yaml-and-body": (DAMAGED % b"").replace(b"id: zeta", b"id: 'zeta"),
     "dashes-in-value": DAMAGED % b"title: a --- b\n",
-    "dashes-in-damaged-value": b"---\nid: zeta/other\nnote: a --- b \xff\nfrozen: true\n---\nbody\n",
-    "fence-inside-damaged-header": b"---\nid: zeta/other\n---\nfrozen: true\nnote: \xff\n---\nbody\n",
-    "damaged-closing-fence": b"---\nid: zeta/other\n---\xff\nbody\n",
-    "damaged-second-fence": b"---\nid: zeta/other\n---\nfrozen: true\n--\xff\nbody\n",
-    "damaged-break-before-second-fence": b"---\nid: zeta/other\n---\nfrozen: true\xff---\nbody\n",
-    "loose-closing-fence": b"---\nid: zeta/other\n--- \n\xff\n",
-    "loose-opening-fence": b"--- \nid: zeta/other\n---\n\xff\n",
-    "no-closing-fence": b"---\nid: zeta/other\n\xff\n",
-    "no-fence": b"id: zeta/other\n\xff\n",
+    "dashes-in-damaged-value": b"---\n" + HEADER + b"title: a --- b \xff\nfrozen: true\n---\nbody\n",
+    "fence-inside-damaged-header": b"---\n" + HEADER + b"---\nfrozen: true\ntitle: \xff\n---\nbody\n",
+    "damaged-closing-fence": b"---\n" + HEADER + b"---\xff\nbody\n",
+    "damaged-second-fence": b"---\n" + HEADER + b"---\nfrozen: true\n--\xff\nbody\n",
+    "damaged-break-before-second-fence": b"---\n" + HEADER + b"---\nfrozen: true\xff---\nbody\n",
+    "loose-closing-fence": b"---\n" + HEADER + b"--- \n\xff\n",
+    "loose-opening-fence": b"--- \n" + HEADER + b"---\n\xff\n",
+    "no-closing-fence": b"---\n" + HEADER + b"\xff\n",
+    "no-fence": HEADER + b"\xff\n",
     "not-a-mapping": b"---\n- id: zeta/other\n---\n\xff\n",
-    "no-id": b"---\nstatus: named\n---\n\xff\n",
-    "id-not-a-string": b"---\nid: [zeta/other]\n---\n\xff\n",
     # PyYAML keeps the last value of a repeated key without a warning.
     "repeated-id": DAMAGED % b"id: zeta/again\n",
-    "repeated-frozen": DAMAGED % b"frozen: true\nsuiteComponents: [acme/alpha]\nfrozen: false\n",
-    "repeated-suite-components": DAMAGED % b"frozen: true\nsuiteComponents: [acme/alpha]\nsuiteComponents:\n",
-    "repeated-timeline-action": DAMAGED % b"timeline:\n- action: upstream_deprecated\n  action: note\n",
+    "repeated-frozen": DAMAGED % (FROZEN_SUITE + b"frozen: false\n"),
+    "repeated-suite-components": DAMAGED % (FROZEN_SUITE + b"suiteComponents:\n"),
+    "repeated-timeline-action": DAMAGED % (
+        b"timeline:\n- timestamp: '2026-01-01T00:00:00Z'\n  action: upstream_deprecated\n  action: note\n"
+    ),
     # PyYAML fails on these two with KeyError and RecursionError, not YAMLError.
     "invalid-tagged-value": DAMAGED % b"frozen: !!bool maybe\n",
-    "nested-too-deeply": DAMAGED % (b"note: " + b"[" * 3000 + b"]" * 3000 + b"\n"),
+    "nested-too-deeply": DAMAGED % (b"title: " + b"[" * 3000 + b"]" * 3000 + b"\n"),
     "utf-16": good("zeta/other").encode("utf-16"),
     # The BOM keeps the refusal: only a plain header earns the exception.
     "bom": b"\xef\xbb\xbf" + DAMAGED % b"",
-    "bom-frozen-suite": b"\xef\xbb\xbf" + DAMAGED % b"frozen: true\nsuiteComponents: [acme/alpha]\n",
+    "bom-frozen-suite": b"\xef\xbb\xbf" + DAMAGED % FROZEN_SUITE,
+    # Decodable damage: the named schema is closed, so a key it does not know is suspect.
+    "misspelt-freeze-key": DAMAGED % FROZEN_SUITE.replace(b"frozen", b"frozdn"),
+    "misspelt-freeze-key-not-ascii": DAMAGED % FROZEN_SUITE.replace(b"frozen", "fro\u00c0en".encode()),
+    "misspelt-timeline-action": DAMAGED % (
+        b"timeline:\n- timestamp: '2026-01-01T00:00:00Z'\n  action: upstream_deprecatad\n"
+    ),
+    "required-key-lost": (DAMAGED % b"").replace(b"status: named\n", b""),
+    "no-id": (DAMAGED % FROZEN_SUITE).replace(b"id: zeta/other\n", b""),
+    # An id or suite edge of another shape names no record, so its custody would reach nothing.
+    **{
+        f"id-{name}": (DAMAGED % FROZEN_SUITE).replace(b"id: zeta/other", b"id: " + value)
+        for name, value in {
+            "empty": b"''", "null": b"", "list": b"[zeta/other]", "trailing-space": b"'zeta/other '",
+            "leading-slash": b"/zeta/other", "trailing-line-break": b'"zeta/other\\n"',
+        }.items()
+    },
+    **{
+        f"suite-component-{name}": DAMAGED % FROZEN_SUITE.replace(b"acme/alpha", value)
+        for name, value in {
+            "empty": b"''", "trailing-space": b"'acme/alpha '", "leading-slash": b"/acme/alpha",
+            "trailing-line-break": b'"acme/alpha\\n"',
+        }.items()
+    },
+    "suite-ref-trailing-space": DAMAGED % b"suiteRef: 'zeta/top '\nsuiteComponents: [acme/alpha]\n",
+    "suite-ref-trailing-line-break": DAMAGED % b'suiteRef: "zeta/top\\n"\nsuiteComponents: [acme/alpha]\n',
 }
 
 
@@ -430,7 +472,8 @@ CUSTODY = {
     "frozen": b"frozen: true\nsuiteComponents: [acme/alpha]\n",
     "frozenAt-string": b"frozenAt: '2026-01-01T00:00:00Z'\nsuiteComponents: [acme/alpha]\n",
     "frozenAt-yaml-date": b"frozenAt: 2026-01-01\nsuiteComponents: [acme/alpha]\n",
-    "timeline": b"installable: false\ntimeline:\n- action: upstream_deprecated\nsuiteComponents: [acme/alpha]\n",
+    "timeline": b"installable: false\ntimeline:\n- action: upstream_deprecated\n"
+                b"  timestamp: '2026-01-01T00:00:00Z'\nsuiteComponents: [acme/alpha]\n",
     "suiteRef": b"suiteRef: zeta/top\nsuiteComponents: [acme/alpha]\n",
 }
 
@@ -448,21 +491,23 @@ def test_target_suite_ref_to_a_damaged_frozen_suite_refuses(tmp_path: Path, alph
     assertRefused(tmp_path, alpha, capsys, *EDIT, expect="Named skill 'acme/alpha' is frozen")
 
 
-# Values gaia_cli.frozen would read as "not frozen", or as no suite edge.
+# Values gaia_cli.frozen would read as "not frozen", or as no suite edge. The test
+# adds a null for every key: a present key without a value proves nothing.
 MISTYPED = {
     "frozen": [b"'true'", b"1", b"[true]"],
     "frozenAt": [b"''", b"' '", b"false", b"0", b"20260101", b"[]"],
     "installable": [b"'false'", b"0"],
     "suiteRef": [b"[zeta/top]", b"1"],
     "suiteComponents": [b"acme/alpha", b"{acme/alpha: 1}", b"[1]", b"[[acme/alpha]]"],
-    "timeline": [b"{action: upstream_deprecated}", b"[upstream_deprecated]", b"[{action: [upstream_deprecated]}]",
-                 b"[{details: x}]"],
+    "timeline": [b"{action: upstream_deprecated}", b"[upstream_deprecated]",
+                 b"[{timestamp: '2026-01-01T00:00:00Z', action: [upstream_deprecated]}]",
+                 b"[{timestamp: '2026-01-01T00:00:00Z', details: x}]"],
 }
 
 
 @pytest.mark.parametrize("key", MISTYPED)
 def test_mistyped_custody_in_a_damaged_record_refuses(tmp_path: Path, alpha: Path, capsys, key: str):
-    for value in MISTYPED[key]:
+    for value in (*MISTYPED[key], b"", b"null"):
         writeOther(alpha, DAMAGED % (key.encode() + b": " + value + b"\n"))
         assert "other.md" in assertRefused(tmp_path, alpha, capsys, *EDIT)
 
@@ -483,6 +528,21 @@ def test_every_key_frozen_custody_reads_is_type_checked():
         Recorder(id="a/member", suiteRef="a/suite"),
     ])
     assert seen == {"id", *MISTYPED}
+    # The named schema types these keys; helpers.freezeStampRules only the ones it does not declare.
+    schema = json.loads((REPO / "registry" / "schema" / "namedSkill.schema.json").read_text(encoding="utf-8"))
+    assert seen - set(schema["properties"]) <= set(helpers.freezeStampRules) <= seen
+
+
+@pytest.mark.parametrize("schema", ["{}", '{"properties": {}}', "[]", "not json"])
+def test_a_registry_schema_that_cannot_vouch_for_the_header_refuses(tmp_path: Path, alpha: Path, schema: str):
+    bad = writeOther(alpha, DAMAGED % b"")
+    assert helpers.namedFrozenIds(str(tmp_path), isolateBodyFor="acme/alpha") == frozenset()
+    path = tmp_path / "registry" / "schema" / "namedSkill.schema.json"
+    path.parent.mkdir()
+    path.write_text(schema, encoding="utf-8")
+    with pytest.raises(helpers.DevPreflightError) as refusal:
+        helpers.namedFrozenIds(str(tmp_path), isolateBodyFor="acme/alpha")
+    assert str(bad) in refusal.value.message
 
 
 def test_a_readable_suite_with_dashes_in_a_value_keeps_its_custody(tmp_path: Path, alpha: Path, capsys):
