@@ -307,6 +307,17 @@ def test_neither_an_outside_account_nor_a_carried_row_can_make_an_unfinished_cre
     assert (number == 10) is (state == "open") and expanded(gh, number)["repository"] == "owner/repo"
 
 
+def test_a_half_created_umbrella_is_not_an_approval_target(monkeypatch):
+    """The event saw the complete umbrella, but the live issue is a placeholder. No mode may accept it."""
+    whole = {**issue(wire.build("owner/repo", payloads(), authority())), "user": dict(BOT)}
+    gh = FakeGh([placeholder(labels=["upstream:release", "upstream:approved"])])
+    monkeypatch.setattr("scripts.upstream_watcher.live.LiveGh", lambda repo=None: gh)
+    monkeypatch.setattr(approval, "named_authority", authority)
+    for selection in (True, False):
+        with pytest.raises(approval.PayloadError, match="no complete repository envelope"):
+            approval.verify_repository_target(whole, require_selection=selection)
+
+
 def test_unfinished_create_with_a_complete_duplicate_is_refused():
     gh = FakeGh([placeholder(), issue(wire.build("owner/repo", payloads(), authority()), number=11)])
     report, code = run(gh, apply=True)
