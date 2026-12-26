@@ -1,5 +1,5 @@
 {
- "generation": 2879,
+ "generation": 2880,
  "lane": {
   "entries": [
    {
@@ -222797,6 +222797,15 @@
      "debtId": "debt:credential_review:claude-skills-impeccable-scripts-live-browser-js:e9929c4d312057aa",
      "emittedAt": "2026-12-26T03:01:31.590089Z",
      "idempotencyKey": "dispatch-ee2f594cf1095c655d2a:1",
+     "outcome": {
+      "agentId": "builder-haiku-5.5-e923",
+      "diffPath": ".gaia/steward/full/run-20261226T025331Z-26292e21/build-e923058be809.diff",
+      "effort": "high",
+      "model": "haiku",
+      "noChange": false,
+      "proofPath": ".gaia/steward/full/run-20261226T025331Z-26292e21/build-e923058be809.proof.json",
+      "summary": "credential disposition records for live-browser.js"
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -222817,7 +222826,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20261226T025331Z-26292e21/build-e923058be809.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-26T03:37:08.440443Z",
+     "status": "done",
      "stepId": "build:e923058be809:1",
      "type": "agent.build"
     },
@@ -223039,6 +223049,18 @@
      "model": "haiku",
      "role": "builder",
      "stepId": "build:a1fa6e8470b1:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "builder-haiku-5.5-e923",
+     "at": "2026-12-26T03:37:08.440484Z",
+     "costUsd": null,
+     "debtId": "debt:credential_review:claude-skills-impeccable-scripts-live-browser-js:e9929c4d312057aa",
+     "effort": "high",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:e923058be809:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -223947,6 +223969,12 @@
      "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261226T025331Z-26292e21/build-a1fa6e8470b1.diff",
      "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261226T025331Z-26292e21/build-a1fa6e8470b1.proof.json",
      "stepId": "build:a1fa6e8470b1:1"
+    },
+    {
+     "debtId": "debt:credential_review:claude-skills-impeccable-scripts-live-browser-js:e9929c4d312057aa",
+     "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261226T025331Z-26292e21/build-e923058be809.diff",
+     "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261226T025331Z-26292e21/build-e923058be809.proof.json",
+     "stepId": "build:e923058be809:1"
     }
    ],
    "pullRequests": [],
@@ -223993,11 +224021,11 @@
      "stepId": "phase:class_a"
     },
     {
-     "at": "2026-12-26T03:01:31.590089Z",
+     "at": "2026-12-26T03:37:08.440443Z",
      "debtId": "debt:credential_review:claude-skills-impeccable-scripts-live-browser-js:e9929c4d312057aa",
      "idempotencyKey": "dispatch-ee2f594cf1095c655d2a:1",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:e923058be809:1"
     },
     {
@@ -224105,11 +224133,11 @@
      "state": "building"
     }
    ],
-   "updatedAt": "2026-12-26T03:36:50.738915Z"
+   "updatedAt": "2026-12-26T03:37:08.440443Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-26T03:36:50.741327Z",
+ "updatedAt": "2026-12-26T03:37:08.442760Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -225179,19 +225207,41 @@
   },
   "debt:credential_review:claude-skills-impeccable-scripts-live-browser-js:e9929c4d312057aa": {
    "adoptedBy": "run-20261226T025331Z-26292e21",
-   "assignments": [],
+   "assignments": [
+    {
+     "agentId": "builder-haiku-5.5-e923",
+     "at": "2026-12-26T03:37:08.440484Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:e923058be809:1",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "dev/steward-integration",
    "branch": "steward/b/credential-review-e923058be809",
-   "build": null,
+   "build": {
+    "agentId": "builder-haiku-5.5-e923",
+    "attempt": 1,
+    "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261226T025331Z-26292e21/build-e923058be809.diff",
+    "dispatchId": "dispatch-ee2f594cf1095c655d2a",
+    "noChange": false,
+    "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261226T025331Z-26292e21/build-e923058be809.proof.json",
+    "recordedAt": "2026-12-26T03:37:08.440484Z",
+    "summary": "credential disposition records for live-browser.js"
+   },
    "createdAt": "2026-12-25T03:17:07.276647Z",
    "debtId": "debt:credential_review:claude-skills-impeccable-scripts-live-browser-js:e9929c4d312057aa",
    "dispatchId": "dispatch-ee2f594cf1095c655d2a",
    "dispatchedAt": "2026-12-25T03:17:07.276647Z",
    "evidence": {
+    "buildBundle": "6bb3f37f175d5b63d9ea6db3ddd0db14626be67f4fc91a155a4484ea644a998f",
     "dispatchBundle": "2b2ada29b1d62521a21778433a3eafd6007e0f03047922b0cb51a7bd9da626ab",
-    "evidenceCommit": "1ba50fabdfe7eb96573e9d139805956b43316e3b"
+    "evidenceCommit": "5b959a5bfc0c305fb412e9b2d9d9e3d9d6351962"
    },
    "history": [
     {
@@ -225209,7 +225259,7 @@
    "runId": "run-20261226T025331Z-26292e21",
    "source": "secret-scan",
    "state": "building",
-   "updatedAt": "2026-12-25T03:17:07.276647Z",
+   "updatedAt": "2026-12-26T03:37:08.440484Z",
    "verification": null
   },
   "debt:credential_review:claude-skills-impeccable-scripts-live-complete-m:7e733fb6d8eb6c77": {
