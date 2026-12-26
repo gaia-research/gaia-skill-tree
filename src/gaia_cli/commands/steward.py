@@ -189,7 +189,7 @@ class StewardCommand(Command):
                 "--refresh-census", dest="refreshCensus", metavar="OWNER/NAME", nargs="?", const="", default=None,
                 help=(
                     "Collect the pull-request and issue censuses again before each phase and each verification when one is "
-                    "missing or about to expire (network, read-only; default: off, the run stays offline). Without a name "
+                    "missing or about to expire (network, read-only; default: off, no census is collected). Without a name "
                     "the checkout's origin is used. A collection that fails or is incomplete is never treated as fresh."
                 ),
             )

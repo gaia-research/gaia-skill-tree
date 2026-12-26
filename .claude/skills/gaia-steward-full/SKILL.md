@@ -50,20 +50,19 @@ owner and worker on every receipt; changing the kill switch alone grants no auth
 
 ## Step 0: refresh the censuses
 
-Before the first `run` of any mode that observes or triages, refresh the GitHub issue
-census that routine 18 reads:
+Routines 18 and 19 read a census of the open GitHub issues and pull requests. Pass `--refresh-census` to every
+`run`, `run --resume` and `reverify`: the runner collects a census (read-only GETs) before a phase or a
+verification when it is missing or would expire during it, and lists each attempt under `censusRefreshes`.
+Without the flag it never collects one. `scripts/steward_drive.py` passes it; `--no-census` turns it off. By hand:
 
 ```bash
 python scripts/steward_issue_census.py --repo gaia-research/gaia-skill-tree --out .gaia/steward/inputs/github-issues.json
+python scripts/steward_pr_census.py
 ```
 
-Exit 0 is complete. Exit 3 is incomplete: the file is written with its completeness
-flags false, and routine 18 reports not evaluated. Any other exit: delete the file, so
-the sensor reports its input missing. The unattended driver `python scripts/steward_drive.py`
-runs this step itself; `--no-census` skips it. A census older than the policy's
-`maxCensusAgeSeconds` is never used.
-
-Routine 19 reads its own census the same way: `python scripts/steward_pr_census.py` (read-only GETs; exit 3 means incomplete, so the sensor reports coverage unknown).
+Exit 0 is complete. Exit 3 is incomplete: the file is written with its completeness flags false, and the
+sensor reports its coverage unknown. Any other exit: delete the file, so the sensor reports its input missing.
+A census older than the policy's `maxCensusAgeSeconds` is never used.
 
 ## The driver loop
 
