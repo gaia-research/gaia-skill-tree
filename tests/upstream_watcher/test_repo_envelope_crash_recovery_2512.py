@@ -3,12 +3,13 @@
 A create that needs record comments has three stages: a placeholder issue, the record
 comments, then the real body. These tests stop the writer after every stage and run it again.
 The rerun must finish the same umbrella: never a second one, and never a run that stays stuck.
+Closing the half-created issue is the other way out. It must work too, and lose nothing.
 """
 import copy
 
 import pytest
 
-from scripts.upstream_watcher import batch, envelope as wire, records
+from scripts.upstream_watcher import approval, batch, envelope as wire, records
 from scripts.upstream_watcher.live import GhError
 from upstream_fakes import FakeGh
 from test_repository_envelope import authority, finding, issue, legacy_issue, no_network, payloads, run  # noqa: F401
@@ -146,14 +147,164 @@ def test_unfinished_create_never_keeps_a_label_only_approval():
     {"body": batch.PLACEHOLDER_BODY.replace("batch", "Batch")},
     {"body": ""},
     {"body": None},
-    {"state": "closed"},
-], ids=["human", "spoofed-login", "no-author", "extra-newline", "edited", "empty", "null", "closed"])
-def test_anything_but_our_own_open_placeholder_still_stops_the_run(change):
-    gh = FakeGh([placeholder(**change)])
+], ids=["human", "spoofed-login", "no-author", "extra-newline", "edited", "empty", "null"])
+@pytest.mark.parametrize("state", ["open", "closed"])
+def test_anything_but_our_own_placeholder_still_stops_the_run_and_names_the_issue(change, state):
+    gh = FakeGh([placeholder(state=state, **change)])
     saved = copy.deepcopy(gh.issues)
     report, code = run(gh, apply=True)
     assert code == 3 and report["unknownEvidence"][0]["source"] == "repository-plan"
+    assert report["unknownEvidence"][0]["detail"].startswith("issue #10: ")
     assert gh.writes == [] and gh.issues == saved
+
+
+# -- closing the half-created issue -------------------------------------------
+
+def openUmbrellas(gh):
+    return [number for number, row in gh.issues.items()
+            if row["state"] == "open" and "upstream:release" in batch.label_names(row)]
+
+
+def assertSettled(gh, wanted, findings=None):
+    """One complete open umbrella, and a further run that writes nothing."""
+    [number] = openUmbrellas(gh)
+    assert expanded(gh, number) == wanted
+    gh.writes.clear()
+    report, code = run(gh, findings or large_findings(), apply=True)
+    assert code == 0 and report["repositories"][0]["outcome"] == "noop" and gh.writes == []
+
+
+@pytest.mark.parametrize("stage", range(2, 8))
+def test_after_a_person_closes_the_half_created_issue_the_next_run_opens_one_new_umbrella(stage):
+    wanted, _chunks = cleanRun()
+    gh = CrashingGh(stage)
+    assert run(gh, large_findings(), apply=True)[1] == 3
+    [stuck] = gh.issues
+    gh.issues[stuck]["state"] = "closed"
+    kept, notes = copy.deepcopy(gh.issues[stuck]), copy.deepcopy(gh.list_comments(stuck))
+    gh.restart()
+    report, code = run(gh, large_findings(), apply=True)
+    assert code == 0, report["unknownEvidence"]
+    assert report["repositories"][0]["outcome"] == "created" and len(gh.issues) == 2
+    assert gh.issues[stuck] == kept and gh.list_comments(stuck) == notes
+    assertSettled(gh, wanted)
+
+
+@pytest.mark.parametrize("completing", [False, True], ids=["first-create", "completion"])
+def test_closing_the_issue_while_its_records_are_written_replans_a_new_umbrella_in_the_same_run(completing):
+    class ClosesMidway(CrashingGh):
+        chunks = None
+
+        def comment(self, number, body):
+            super().comment(number, body)
+            if self.chunks is not None:
+                self.chunks += 1
+                if self.chunks == 2:
+                    self.issues[number]["state"] = "closed"
+
+    wanted, _chunks = cleanRun()
+    gh = ClosesMidway(3 if completing else 0)
+    if completing:
+        assert run(gh, large_findings(), apply=True)[1] == 3
+        gh.restart()
+    gh.chunks = 0
+    report, code = run(gh, large_findings(), apply=True)
+    assert code == 0, report["unknownEvidence"]
+    assert report["repositories"][0]["outcome"] == "created"
+    assert sorted(row["state"] for row in gh.issues.values()) == ["closed", "open"]
+    assertSettled(gh, wanted)
+
+
+@pytest.mark.parametrize("read", [1, 2, 3])
+def test_closing_the_issue_right_before_it_is_completed_replans_a_new_umbrella(read):
+    """Read 1 re-checks the plan, read 2 opens the write, and read 3 guards the first change."""
+    class ClosesOnRead(FakeGh):
+        reads = 0
+
+        def get_issue(self, number):
+            self.reads += 1
+            if self.reads == read:
+                self.issues[number].update(state="closed", updated_at=self.stamp())
+            return super().get_issue(number)
+
+    wanted, _chunks = cleanRun()
+    gh = ClosesOnRead([placeholder()])
+    report, code = run(gh, large_findings(), apply=True)
+    assert code == 0, report["unknownEvidence"]
+    assert gh.issues[10]["state"] == "closed" and gh.issues[10]["body"] == batch.PLACEHOLDER_BODY
+    assert gh.list_comments(10) == [] and openUmbrellas(gh) != [10]
+    assertSettled(gh, wanted)
+
+
+@pytest.mark.parametrize("complete", [9, 11], ids=["leftover-above", "leftover-below"])
+def test_closing_a_leftover_placeholder_beside_the_complete_umbrella_is_safe(complete):
+    payload = wire.build("owner/repo", payloads(), authority())
+    gh = FakeGh([issue(payload, number=complete), placeholder()])
+    gh.issues[10]["state"] = "closed"
+    report, code = run(gh, apply=True)
+    assert code == 0, report["unknownEvidence"]
+    assert report["repositories"][0]["outcome"] == "noop" and gh.writes == []
+    assert report["repositories"][0]["umbrella"] == complete and report["duplicateOpenUmbrellas"] == []
+
+
+def test_a_closed_placeholder_never_hides_unresolved_rows_of_the_older_closed_umbrella():
+    """It is the newest closed umbrella by number, so a careless reader would carry its (missing) rows instead."""
+    old = issue(wire.build("owner/repo", payloads(), authority()), number=4, state="closed")
+    gh = FakeGh([old, placeholder(state="closed")])
+    report, code = run(gh, [finding("owner/a", "v2", ["fresh"])], apply=True)
+    assert code == 0, report["unknownEvidence"]
+    [number] = openUmbrellas(gh)
+    rows = {f["skillId"]: {r["slug"] for r in f["candidates"]} for f in expanded(gh, number)["findings"]}
+    assert rows == {"owner/a": {"same", "fresh"}, "owner/b": {"same"}}
+
+
+# -- a finished umbrella is never taken for an unfinished one -----------------
+
+def recordComment(name="owner/a", **change):
+    row = {"id": wire.scope_key(name, "owner/repo:old"), "namedSkillId": name, "candidateId": "owner/repo:old",
+           "slug": "old", "suggestedId": "owner/old", "status": "escalated", "child": 4321, **change}
+    return records.render_chunk(records.rows_digest([row]), 1, 1, [row])
+
+
+def intakeIssue(**change):
+    return {"number": 4321, "state": "closed", "title": "[intake] owner/old", "body": "> Umbrella: #10\n",
+            "labels": ["upstream:child"], "user": dict(BOT), **change}
+
+
+def replaced(state, proof):
+    """Umbrella #10 was complete, and somebody then replaced its body with the exact placeholder."""
+    gh = FakeGh([placeholder(state=state)] + ([intakeIssue()] if proof == "intake" else []))
+    text = {"intake": None, "approval": approval.approval_marker("a" * 64),
+            "reset": f"Approval reset.\n\n{approval.reset_marker('a' * 64)}", "escalated": recordComment()}[proof]
+    if text:
+        gh.comments[10] = [{"id": 1, "body": text, "user": dict(BOT)}]
+    return gh
+
+
+@pytest.mark.parametrize("proof", ["intake", "approval", "reset", "escalated"])
+@pytest.mark.parametrize("state", ["open", "closed"])
+def test_a_finished_umbrella_whose_body_was_replaced_stops_the_run_and_loses_nothing(state, proof):
+    gh = replaced(state, proof)
+    issues, comments = copy.deepcopy(gh.issues), copy.deepcopy(gh.comments)
+    report, code = run(gh, large_findings(), apply=True)
+    detail = report["unknownEvidence"][0]["detail"]
+    assert code == 3 and detail.startswith("issue #10: ") and "after the umbrella was complete" in detail
+    assert gh.writes == [] and gh.issues == issues and gh.comments == comments
+
+
+@pytest.mark.parametrize("state", ["open", "closed"])
+def test_neither_an_outside_account_nor_a_carried_row_can_make_an_unfinished_create_look_finished(state):
+    outsider = {"login": "someone", "type": "User"}
+    gh = FakeGh([placeholder(state=state), intakeIssue(state="open", labels=[], user=outsider),
+                 intakeIssue(number=4322, body="> Umbrella: #100\n")])
+    gh.comments[10] = [
+        {"id": 1, "body": approval.approval_marker("a" * 64), "user": outsider},
+        {"id": 2, "body": recordComment(), "user": outsider},
+        {"id": 3, "body": recordComment(carriedFrom="#4"), "user": dict(BOT)}]
+    report, code = run(gh, large_findings(), apply=True)
+    assert code == 0, report["unknownEvidence"]
+    [number] = openUmbrellas(gh)
+    assert (number == 10) is (state == "open") and expanded(gh, number)["repository"] == "owner/repo"
 
 
 def test_unfinished_create_with_a_complete_duplicate_is_refused():
@@ -191,6 +342,11 @@ def test_unfinished_create_never_deletes_records_it_cannot_prove_are_its_own(kin
     report, code = run(gh, apply=True)
     assert code == 3 and report["unknownEvidence"][0]["source"] == "repository-plan"
     assert gh.writes == [] and len(gh.comments[10]) == 1
+    if kind == "older-writer":  # the refusal says to close it, so closing it must be enough
+        assert "close it" in report["unknownEvidence"][0]["detail"]
+        gh.issues[10]["state"] = "closed"
+        report, code = run(gh, apply=True)
+        assert code == 0 and report["repositories"][0]["outcome"] == "created" and len(gh.comments[10]) == 1
 
 
 def test_body_changed_between_plan_and_completion_is_not_overwritten():

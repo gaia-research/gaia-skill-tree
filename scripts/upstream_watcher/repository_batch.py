@@ -8,12 +8,13 @@ named finding. No policy record can enable execution of a legacy migration.
 from __future__ import annotations
 
 import copy
+from contextlib import contextmanager
 import json
 from pathlib import Path
 import subprocess
 
 from scripts.upstream_watcher import batch, envelope, prechecks, records
-from scripts.upstream_watcher.approval import PayloadError, extract_payload
+from scripts.upstream_watcher.approval import APPROVAL_RE, APPROVAL_RESET_MARKER, PayloadError, extract_payload
 from scripts.upstream_watcher.live import GhError, canonical_umbrellas, read_live, umbrella_suite
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -105,26 +106,59 @@ def _safe_authority_repo(identifier, authority):
         raise
 
 
-def unfinishedCreate(issue):
-    """True for an OPEN umbrella that a records-mode create opened and never finished.
+def isPlaceholder(issue):
+    """True for an umbrella the watcher itself opened whose body is still exactly the creation placeholder.
 
     ``write_repository`` creates a large umbrella with ``batch.PLACEHOLDER_BODY``, attaches the
     record comments, then writes the real body. A run that dies in between leaves the placeholder.
-    It holds no payload, no approval and no named scope, so the next run may complete it in place.
-    Only the exact placeholder text on an open release issue the watcher itself opened counts.
-    Every other body without a payload is unknown evidence and still stops the run.
+    It holds no payload, no approval and no named scope. The next run completes an open one in
+    place and leaves a closed one alone. Only the exact placeholder text on a release issue the
+    watcher itself opened counts. Every other body without a payload is unknown evidence and still
+    stops the run.
     """
-    return (issue.get("state") == "open" and not issue.get("pull_request")
-            and issue.get("body") == batch.PLACEHOLDER_BODY
+    return (not issue.get("pull_request") and issue.get("body") == batch.PLACEHOLDER_BODY
             and "upstream:release" in batch.label_names(issue)
             and records.is_watcher_comment(issue))
+
+
+def refuseOnceFinished(issue, live, gh):
+    """Raise when a placeholder body sits on an umbrella that was complete before.
+
+    Then somebody replaced the body, and completing or skipping the issue would lose what was
+    recorded on it. The proofs are things that only a complete umbrella can get: an intake issue
+    under it, an approval marker, or a row that was escalated here (a carried row keeps
+    ``carriedFrom``). Only labelled intake issues and the watcher's own comments are read, so an
+    outside account cannot stop a run this way.
+    """
+    proof = [f"#{row['number']} is its intake issue" for row in live["issues"]
+             if "upstream:child" in batch.label_names(row)
+             and prechecks.umbrella_number_of(row.get("body")) == issue["number"]]
+    for comment in records.trusted_comments(gh.list_comments(issue["number"])):
+        text = comment.get("body") or ""
+        if APPROVAL_RE.search(text) or f"<!-- {APPROVAL_RESET_MARKER} " in text:
+            proof.append("it carries an approval marker")
+        parsed = records.parse_chunk(text)
+        if parsed and any(row.get("status") == "escalated" and not row.get("carriedFrom") for row in parsed[4]):
+            proof.append("it records an escalated row")
+    if proof:
+        raise PayloadError("the body was replaced by the creation placeholder after the umbrella was complete "
+                           f"({proof[0]}); restore the body from its edit history")
+
+
+@contextmanager
+def namingIssue(number):
+    """Put the issue number in front of a refusal, so a person knows which issue to look at."""
+    try:
+        yield
+    except (PayloadError, records.RecordError) as exc:
+        raise type(exc)(f"issue #{number}: {exc}") from exc
 
 
 def inspect_history(repo, live, gh, authority, policy, historical_loader):
     """Validate every claimed OPEN target and closed repository history before writes.
 
-    An unfinished create has nothing to validate. It appears in neither the holds nor the
-    envelopes, so a caller that needs a stored payload for it finds none.
+    An unfinished create, open or closed, has nothing to validate. It appears in neither the holds
+    nor the envelopes, so a caller that needs a stored payload for it finds none.
     """
     found = canonical_umbrellas(live["issues"], repo)
     if found.ambiguous:
@@ -169,14 +203,16 @@ def inspect_history(repo, live, gh, authority, policy, historical_loader):
             matching[issue["number"]] = issue
     holds, envelopes = [], {}
     for number, issue in sorted(matching.items()):
-        if unfinishedCreate(issue):
-            continue
-        payload, _ = extract_payload(issue.get("body"))
-        if envelope.is_envelope(payload):
-            comments = gh.list_comments(number) if "candidateRecords" in payload else None
-            envelopes[number] = envelope.read(issue.get("body"), authority,
-                                               title_text=issue.get("title"), comments=comments)
-        else:
+        with namingIssue(number):
+            if isPlaceholder(issue):
+                refuseOnceFinished(issue, live, gh)
+                continue
+            payload, _ = extract_payload(issue.get("body"))
+            if envelope.is_envelope(payload):
+                comments = gh.list_comments(number) if "candidateRecords" in payload else None
+                envelopes[number] = envelope.read(issue.get("body"), authority,
+                                                  title_text=issue.get("title"), comments=comments)
+                continue
             try:
                 plan = envelope.migration_plan(issue, payload, authority, {}, policy)
             except PayloadError:
@@ -301,16 +337,18 @@ def unfinishedComments(issue, gh):
     for comment in records.trusted_comments(comments):
         parsed = records.parse_chunk(comment.get("body"))
         if parsed is not None and not all(isinstance(row.get("namedSkillId"), str) for row in parsed[4]):
-            raise PayloadError(f"unfinished umbrella #{issue['number']} carries records of another writer")
+            raise PayloadError(f"unfinished umbrella #{issue['number']} carries records of another writer; "
+                               "close it and the next run opens a new one")
     return comments
 
 
 def plan_repository(repo, findings, gh, index, live, authority, policy, historical_loader=historical_authority):
     found, holds, stored = inspect_history(repo, live, gh, authority, policy, historical_loader)
-    unfinished = found.canonical is not None and unfinishedCreate(found.canonical)
+    unfinished = found.canonical is not None and isPlaceholder(found.canonical)
     if unfinished and any(issue["number"] in stored for issue in found.duplicates):
         # Completing the lower number would strand the rows and approvals of the higher one.
-        raise PayloadError(f"unfinished umbrella #{found.canonical['number']} has a complete open duplicate")
+        raise PayloadError(f"unfinished umbrella #{found.canonical['number']} has a complete open duplicate; "
+                           "close the unfinished one and the next run continues with the complete one")
     members = {}
     if found.canonical is not None and found.canonical["number"] in stored:
         members = {f["skillId"]: copy.deepcopy(f) for f in stored[found.canonical["number"]]["findings"]}
@@ -399,7 +437,7 @@ def write_repository(plan, gh):
         return "created"
     number = plan["umbrella"]
     current = gh.get_issue(number)
-    if not unfinishedCreate(current):
+    if not isPlaceholder(current):  # closed or not: a closed one must reach the UmbrellaClosed re-plan below
         existing, _ = extract_payload(current.get("body"))
         if not envelope.is_envelope(existing):
             raise GhError("legacy migration hold appeared before write")
