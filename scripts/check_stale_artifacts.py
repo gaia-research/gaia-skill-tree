@@ -400,13 +400,15 @@ def readBlobs(repo: Path, blobs: set[str]) -> dict[str, bytes]:
         return {}
     fetchMissing(repo, blobs)
     out, contents = run(repo, "cat-file", "--batch", stdin=oneALine(blobs)), {}
-    while out:
-        header, _, rest = out.partition(b"\n")
-        fields = header.decode().split()
+    at = 0
+    while at < len(out):
+        start = out.index(b"\n", at) + 1
+        header = out[at:start].decode()
+        fields = header.split()
         if len(fields) != 3 or fields[1] != "blob":
-            raise CannotCheck(f"cannot read file version {header.decode()}")
-        size = int(fields[2])
-        contents[fields[0]], out = rest[:size], rest[size + 1:]
+            raise CannotCheck(f"cannot read file version {header.strip()}")
+        end = start + int(fields[2])
+        contents[fields[0]], at = out[start:end], end + 1
     return contents
 
 
