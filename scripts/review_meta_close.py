@@ -35,11 +35,14 @@ What it does (all read-only unless --apply):
   validate Run `gaia dev validate` with PYTHONIOENCODING=utf-8 (avoids the
            Windows cp1252 crash on the ✓ glyph) and report pass/fail.
   check    Full preflight: leaks, EOL noise in the index, unresolved conflicts,
-           branch name sanity, whether HEAD is on the expected branch, and
-           changes to the warn-only rolling artifact docs/api/v1/trending/**
-           (FAIL unless --allow-trending, for release PRs). While a merge is
-           in progress the staged set is compared with the base tip, so files
-           that merely arrive from the base are not attributed to the PR.
+           branch name sanity, whether HEAD is on the expected branch, and the
+           two rules of scripts/check_stale_artifacts.py, which CI runs as well:
+           changes to the rolling artifact docs/api/v1/trending/** (FAIL unless
+           --allow-trending, for release PRs), and any generated file that goes
+           back to a state the base already replaced (FAIL unless
+           --allow-rollback). While a merge is in progress the staged set is
+           compared with the base tip, so files that merely arrive from the base
+           are not attributed to the PR.
 
 Usage:
   python scripts/review_meta_close.py status
@@ -67,6 +70,9 @@ except Exception:  # steward: best-effort: console encoding tweak only; streams 
     pass
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import check_stale_artifacts as staleArtifacts  # noqa: E402
 
 # Paths that must NEVER enter a review/meta PR.
 LEAK_PATTERNS = (".venv", ".claude/workflows/", "founder/handovers/")
@@ -96,7 +102,7 @@ CURATION_FILES = (
 )
 # Warn-only rolling artifacts that must never be staged by this workflow (a
 # curation branch keeps main's copy; CLAUDE.md "Do NOT commit").
-TRENDING_PREFIX = "docs/api/v1/trending/"
+TRENDING_PREFIX = staleArtifacts.TRENDING_PREFIX
 STAGE_EXCLUDE = (TRENDING_PREFIX,)
 # Other warn-only generated paths: reported as WARN by `check`. The badge
 # entries `stage` deliberately handles (registry.json, _assets/) are left out of
@@ -163,22 +169,6 @@ def _leak_severity(base: str) -> tuple[list[str], list[str]]:
         if f and _is_leak(f) and f not in in_pr:
             untracked.add(f)
     return sorted(in_pr), sorted(untracked)
-
-
-def trendingDrift(base: str) -> list[str]:
-    """Paths under docs/api/v1/trending/ that the branch adds, modifies or deletes
-    against `base`. Mid-merge only the index counts (it is what the merge commit
-    will contain), so restoring main's copy clears the finding."""
-    if mergeInProgress():
-        paths = _stagedPaths(base)
-    else:
-        paths = set(
-            f.strip() for f in _git("diff", "--no-renames", "--name-only",
-                                    f"{base}...HEAD", check=False).splitlines()
-            if f.strip()
-        )
-        paths |= _stagedPaths(base)
-    return sorted(f for f in paths if f.startswith(TRENDING_PREFIX))
 
 
 def warnOnlyPaths(base: str) -> list[str]:
@@ -318,6 +308,39 @@ def cmd_validate(args) -> int:
     return 0 if passed else 1
 
 
+def checkGenerated(args) -> int:
+    """Run the CI rules on what the next commit would contain; count the problems."""
+    try:
+        base = staleArtifacts.resolveCommit(REPO_ROOT, args.base)
+        tips, state = staleArtifacts.pendingCommit(REPO_ROOT)
+        drift = [] if args.allowTrending else staleArtifacts.trendingFindings(REPO_ROOT, base, tips, state)
+        stale = staleArtifacts.staleFindings(REPO_ROOT, base, tips, state)
+    except staleArtifacts.CannotCheck as exc:
+        print(f"  FAIL: cannot check generated files against {args.base}: {exc}")
+        return 1
+    problems = 0
+    if drift:
+        print(f"  FAIL: branch changes warn-only {TRENDING_PREFIX}** relative to "
+              f"{args.base} ({len(drift)} file(s); rolling artifact — restore main's "
+              f"copy: git restore --source={args.base} --staged --worktree -- "
+              f"docs/api/v1/trending). Use --allow-trending for release PRs.")
+        for f in drift[:40]:
+            print(f"    {f}")
+        problems += 1
+    stale = [f for f in stale if f.path not in drift]
+    if stale:
+        level = "WARN" if args.allowRollback else "FAIL"
+        print(f"  {level}: {len(stale)} generated file(s) go back to a state {args.base} already replaced:")
+        for f in stale:
+            print(f"    {f.path}: {f.reason}")
+        if not args.allowRollback:
+            print(f"    fix: {staleArtifacts.restoreCommand(args.base, [f.path for f in stale])}")
+            print(f"    If the old state is intended, use --allow-rollback here and ask a "
+                  f"maintainer for the {staleArtifacts.ROLLBACK_LABEL} label on the PR.")
+            problems += 1
+    return problems
+
+
 def cmd_check(args) -> int:
     problems = 0
     branch = _git("rev-parse", "--abbrev-ref", "HEAD", check=False).strip()
@@ -340,16 +363,8 @@ def cmd_check(args) -> int:
     if untracked_leaks:
         print(f"  WARN: {len(untracked_leaks)} untracked leak file(s) present "
               f"— never `git add -A`; stage explicitly.")
-    if not args.allowTrending:
-        drift = trendingDrift(args.base)
-        if drift:
-            print(f"  FAIL: branch changes warn-only {TRENDING_PREFIX}** relative to "
-                  f"{args.base} ({len(drift)} file(s); rolling artifact — restore main's "
-                  f"copy: git restore --source={args.base} --staged --worktree -- "
-                  f"docs/api/v1/trending). Use --allow-trending for release PRs.")
-            for f in drift[:40]:
-                print(f"    {f}")
-            problems += 1
+    if not conflicts:
+        problems += checkGenerated(args)
     warned = warnOnlyPaths(args.base)
     if warned:
         print(f"  WARN: {len(warned)} warn-only generated file(s) changed vs {args.base} "
@@ -389,6 +404,8 @@ def main() -> int:
     ch = sub.add_parser("check", help="preflight: leaks, conflicts, staged EOL noise")
     ch.add_argument("--allow-trending", dest="allowTrending", action="store_true",
                     help="permit changes under docs/api/v1/trending/ (release PRs)")
+    ch.add_argument("--allow-rollback", dest="allowRollback", action="store_true",
+                    help="report generated files that go back to an old state as WARN")
     ch.set_defaults(func=cmd_check)
 
     args = ap.parse_args()

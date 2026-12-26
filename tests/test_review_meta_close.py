@@ -88,8 +88,8 @@ def advanceMain(root, files, message="main moves"):
     git(root, "checkout", "-q", "review/meta/demo")
 
 
-def checkArgs(base="origin/main", allowTrending=False):
-    return argparse.Namespace(base=base, allowTrending=allowTrending)
+def checkArgs(base="origin/main", allowTrending=False, allowRollback=False):
+    return argparse.Namespace(base=base, allowTrending=allowTrending, allowRollback=allowRollback)
 
 
 def stageArgs(contributor=None, base="origin/main", apply=False):
@@ -267,3 +267,41 @@ def test_otherWarnOnlyPathsWarnWithoutFailing(repo, capsys):
     assert code == 0, out
     assert "WARN" in out and "docs/okf/index.json" in out
     assert "docs/badges/registry.json" not in out
+
+
+# ---- #2500 step 2: the CI rules run locally, also before the merge is committed ---
+
+CARD = "docs/og/h/card.svg"
+
+
+def test_midMergeStaleCardIsCaughtThenRepaired(repo, capsys):
+    root, module = repo
+    advanceMain(root, {CARD: "main's new card\n", "docs/og/new/card.svg": "added by main\n"})
+    git(root, "merge", "--no-commit", "--no-ff", "origin/main")
+    git(root, "restore", "--source=HEAD", "--staged", "--worktree", "--", "docs/og")
+    code, out = runCheck(module, capsys)
+    assert code == 1, out
+    assert CARD in out and "docs/og/new/card.svg" in out
+    assert "fix: git restore --source=origin/main --staged --worktree --" in out
+    assert runCheck(module, capsys, allowRollback=True)[0] == 0
+    git(root, "restore", "--source=origin/main", "--staged", "--worktree", "--", "docs/og")
+    assert runCheck(module, capsys)[0] == 0
+    git(root, "commit", "-q", "-m", "merge")
+    assert runCheck(module, capsys)[0] == 0
+
+
+def test_allowTrendingStillRefusesAStaleSnapshot(repo, capsys):
+    """--allow-trending is for new release data, not for putting an old copy back."""
+    root, module = repo
+    advanceMain(root, {"docs/api/v1/trending/snapshot.json": "main-v2\n"})
+    git(root, "merge", "--no-ff", "-m", "merge", "origin/main")
+    write(root, "docs/api/v1/trending/snapshot.json", "main-v1\n")
+    commit(root, "stale")
+    code, out = runCheck(module, capsys, allowTrending=True)
+    assert code == 1 and "snapshot.json" in out, out
+
+
+def test_checkFailsClosedWithoutTheBase(repo, capsys):
+    root, module = repo
+    code, out = runCheck(module, capsys, base="origin/gone")
+    assert code == 1 and "cannot check generated files against origin/gone" in out
