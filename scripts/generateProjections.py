@@ -124,7 +124,7 @@ TREE_FUSION_GLYPH = "·"
 
 
 def get_tier_symbol(skill_type):
-    return {"basic": "○", "fusion": "◇", "extra": "◇", "unique": "◉", "ultimate": "◆"}.get(skill_type, "·")
+    return {"basic": "○", "fusion": "◇"}.get(skill_type, "·")
 
 
 def _link_named_id(named_id, handle_rel=None):

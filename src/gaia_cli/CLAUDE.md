@@ -57,7 +57,7 @@ gaia scan
     │   • Prints "Installed custom skills" section with match arrows
     │
     ├─ Phase 6: Fusion detection  (combinator.get_combinations)
-    │   • Finds fusion recipes where owned + detected → new extra/unique skill
+    │   • Finds fusion recipes where owned + detected → new fusion skill
     │   • Prints `gaia fuse <skill>` prompts
     │
     ├─ Phase 7: Path engine  (pathEngine.compute_paths / save_paths)
@@ -185,11 +185,14 @@ Warning: Using bundled registry snapshot from <DATE>. Run `gaia pull` for the la
 
 The `gaia tree` command uses specific colors to denote skill origins and ranks:
 
+### Type Glyphs
+- `○` basic (no prerequisites), `◇` fusion (one or more). These are the only two types. Old state files may still say `extra` or `ultimate`; `taxonomy.typeFor()` reads both as fusion.
+
 ### Origin Colors
 - **Slate Blue/Grey** `(148, 163, 184)`: Starless Generic Skills (unranked nodes in the taxonomy).
 - **Bold Red** `(239, 68, 68)`: Named Contributor Skills (e.g., `contributor/skill-name`).
 - **Bright Green** `(134, 239, 172)`: Local/Custom User Skills (manually added or locally scanned).
-- **Purple** `(192, 132, 252)`: Fused Skills (extra skills resulting from custom fusions).
+- **Purple** `(192, 132, 252)`: Fused Skills (your local custom fusions).
 
 ### Rank Colors
 Ranks `1★` through `6★` use colors defined in the registry palette (see `RANK_COLORS` in `gaia.json`).

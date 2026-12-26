@@ -72,12 +72,6 @@ def _get_tier_label(meta: dict, level) -> str:
     return meta.get("levelLabels", {}).get(str(level), str(level))
 
 
-def _get_tier_symbol(skill_type: str) -> str:
-    return {"basic": "○", "extra": "◇", "unique": "◉", "ultimate": "◆"}.get(
-        skill_type, "·"
-    )
-
-
 def _inline_rank_pill(meta: dict, level) -> str:
     """Return the inline rank pill, using [N★ · Pure] for 0★ skills."""
     label = _get_level_label(meta, level)
