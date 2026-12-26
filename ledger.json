@@ -1,5 +1,5 @@
 {
- "generation": 2873,
+ "generation": 2874,
  "lane": {
   "entries": [
    {
@@ -8723,7 +8723,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-26T02:53:31.947914Z",
-   "expiresAt": "2026-12-26T03:40:39.960939Z",
+   "expiresAt": "2026-12-26T03:43:37.757770Z",
    "holder": "run-20261226T025331Z-26292e21"
   }
  },
@@ -222904,6 +222904,34 @@
      "status": "pending",
      "stepId": "build:f771e6df3dec:1",
      "type": "agent.build"
+    },
+    {
+     "debtId": "debt:credential_review:claude-skills-impeccable-scripts-live-server-mjs:abdd876bca5fb8bd",
+     "emittedAt": "2026-12-26T03:13:36.102825Z",
+     "idempotencyKey": "dispatch-dddec4927e072b72278b:1",
+     "params": {
+      "allowedModels": [
+       "haiku",
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "base": "dev/steward-integration",
+      "branch": "steward/b/credential-review-8ce133efef68",
+      "debtId": "debt:credential_review:claude-skills-impeccable-scripts-live-server-mjs:abdd876bca5fb8bd",
+      "dispatchId": "dispatch-dddec4927e072b72278b",
+      "effortRequired": true,
+      "outputs": {
+       "diffPath": ".gaia/steward/full/run-20261226T025331Z-26292e21/build-8ce133efef68.diff",
+       "proofPath": ".gaia/steward/full/run-20261226T025331Z-26292e21/build-8ce133efef68.proof.json"
+      },
+      "promptPath": ".gaia/steward/full/run-20261226T025331Z-26292e21/build-8ce133efef68.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "build:8ce133efef68:1",
+     "type": "agent.build"
     }
    ],
    "actor": "cli",
@@ -222960,7 +222988,8 @@
       "debt:credential_review:claude-skills-impeccable-scripts-live-browser-js:e9929c4d312057aa",
       "debt:credential_review:claude-skills-impeccable-scripts-live-complete-m:7e733fb6d8eb6c77",
       "debt:credential_review:claude-skills-impeccable-scripts-live-manual-edi:a233a6e0c8c303f4",
-      "debt:credential_review:claude-skills-impeccable-scripts-live-poll-mjs:553f98992abb58c0"
+      "debt:credential_review:claude-skills-impeccable-scripts-live-poll-mjs:553f98992abb58c0",
+      "debt:credential_review:claude-skills-impeccable-scripts-live-server-mjs:abdd876bca5fb8bd"
      ],
      "dispatched": "debt:credential_review:claude-skills-impeccable-scripts-live-browser-js:e9929c4d312057aa",
      "status": "awaiting-build"
@@ -223669,6 +223698,14 @@
      "kind": "agent.build",
      "status": "awaiting",
      "stepId": "build:f771e6df3dec:1"
+    },
+    {
+     "at": "2026-12-26T03:13:36.102825Z",
+     "debtId": "debt:credential_review:claude-skills-impeccable-scripts-live-server-mjs:abdd876bca5fb8bd",
+     "idempotencyKey": "dispatch-dddec4927e072b72278b:1",
+     "kind": "agent.build",
+     "status": "awaiting",
+     "stepId": "build:8ce133efef68:1"
     }
    ],
    "thinkingEfforts": [],
@@ -223720,7 +223757,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-26T03:10:39.961259Z",
+ "updatedAt": "2026-12-26T03:13:37.758135Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -224957,7 +224994,7 @@
    "promptPath": ".gaia/steward/full/run-20261225T031242Z-2c691686/build-8ce133efef68.prompt.md",
    "pullRequest": null,
    "routine": "credential-review",
-   "runId": "run-20261225T031242Z-2c691686",
+   "runId": "run-20261226T025331Z-26292e21",
    "source": "secret-scan",
    "state": "building",
    "updatedAt": "2026-12-25T03:17:07.276647Z",
