@@ -292,6 +292,63 @@ def test_a_finished_umbrella_whose_body_was_replaced_stops_the_run_and_loses_not
     assert gh.writes == [] and gh.issues == issues and gh.comments == comments
 
 
+def damaged(how, **row):
+    """An edited record comment. Its header is whole, so the watcher still knows it as a record."""
+    text = recordComment(**row)
+    return {"edited": text.replace("owner/old", "owner/new"), "cut": text[:text.index("<!-- gaia-upstream-rows")],
+            "emptied": text.splitlines()[0], "header": text.replace(" -->\n###", " --> ###", 1)}[how]
+
+
+HOW = pytest.mark.parametrize("how", ["edited", "cut", "emptied", "header"])
+
+
+@HOW
+def test_a_damaged_record_on_a_closed_half_created_issue_stops_no_repository(how, capsys):
+    gh = FakeGh([placeholder(state="closed")])
+    gh.comments[10] = [{"id": 1, "body": damaged(how, status="tracked"), "user": dict(BOT)}]
+    kept, notes = copy.deepcopy(gh.issues[10]), copy.deepcopy(gh.comments[10])
+    report, code = run(gh, [finding("owner/nested", repo="owner/nested"), *large_findings()], apply=True)
+    assert code == 0, report["unknownEvidence"]
+    assert {row["repository"]: row["outcome"] for row in report["repositories"]} == {
+        "owner/nested": "created", "owner/repo": "created"}
+    assert gh.issues[10] == kept and gh.comments[10] == notes
+    assert "::notice::closed half-created umbrella #10 skipped" in capsys.readouterr().err
+
+
+@HOW
+def test_a_damaged_record_on_an_open_half_created_issue_still_stops_the_run(how):
+    gh = FakeGh([placeholder()])
+    gh.comments[10] = [{"id": 1, "body": damaged(how, status="tracked"), "user": dict(BOT)}]
+    report, code = run(gh, large_findings(), apply=True)
+    assert code == 3 and report["unknownEvidence"][0]["detail"].startswith("issue #10: record chunk 1")
+    assert gh.writes == []
+
+
+@pytest.mark.parametrize("how", ["edited", "cut", "header"])
+@pytest.mark.parametrize("row", [{}, {"carriedFrom": "#4"}], ids=["escalated-here", "carried"])
+def test_a_damaged_record_that_names_an_escalated_row_stops_the_run_on_a_closed_issue_too(how, row):
+    """Damaged text cannot prove that the row was only carried here, so both cases stop."""
+    gh = FakeGh([placeholder(state="closed")])
+    gh.comments[10] = [{"id": 1, "body": damaged(how, **row), "user": dict(BOT)}]
+    issues, comments = copy.deepcopy(gh.issues), copy.deepcopy(gh.comments)
+    report, code = run(gh, large_findings(), apply=True)
+    detail = report["unknownEvidence"][0]["detail"]
+    assert code == 3 and detail.startswith("issue #10: ") and "restore the comment from its edit history" in detail
+    assert gh.writes == [] and gh.issues == issues and gh.comments == comments
+
+
+@pytest.mark.parametrize("order", [1, -1], ids=["damage-first", "damage-last"])
+@pytest.mark.parametrize("proof", ["intake", "approval", "reset", "escalated"])
+def test_damage_never_hides_another_proof_that_the_umbrella_was_complete(proof, order):
+    """The intake case is an escalated row whose record lost the word: its intake issue still names #10."""
+    gh = replaced("closed", proof)
+    gh.comments[10] = [*gh.comments.get(10, []),
+                       {"id": 2, "body": damaged("emptied"), "user": dict(BOT)}][::-order]
+    report, code = run(gh, large_findings(), apply=True)
+    assert code == 3 and "after the umbrella was complete" in report["unknownEvidence"][0]["detail"]
+    assert gh.writes == []
+
+
 @pytest.mark.parametrize("state", ["open", "closed"])
 def test_neither_an_outside_account_nor_a_carried_row_can_make_an_unfinished_create_look_finished(state):
     outsider = {"login": "someone", "type": "User"}
@@ -353,11 +410,11 @@ def test_unfinished_create_never_deletes_records_it_cannot_prove_are_its_own(kin
     report, code = run(gh, apply=True)
     assert code == 3 and report["unknownEvidence"][0]["source"] == "repository-plan"
     assert gh.writes == [] and len(gh.comments[10]) == 1
-    if kind == "older-writer":  # the refusal says to close it, so closing it must be enough
+    if kind == "older-writer":
         assert "close it" in report["unknownEvidence"][0]["detail"]
-        gh.issues[10]["state"] = "closed"
-        report, code = run(gh, apply=True)
-        assert code == 0 and report["repositories"][0]["outcome"] == "created" and len(gh.comments[10]) == 1
+    gh.issues[10]["state"] = "closed"  # closing it must be enough
+    report, code = run(gh, apply=True)
+    assert code == 0 and report["repositories"][0]["outcome"] == "created" and len(gh.comments[10]) == 1
 
 
 def test_body_changed_between_plan_and_completion_is_not_overwritten():
