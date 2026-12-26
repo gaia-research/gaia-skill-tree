@@ -1,122 +1,137 @@
 {
   "window": "7d",
-  "generatedAt": "2026-12-07T14:38:15Z",
+  "generatedAt": "2026-12-26T11:14:13Z",
   "firstRun": false,
+  "comparedWith": "2026-12-07",
   "skills": [
     {
-      "id": "k-dense-ai/pymc",
-      "name": "PyMC Prompt Wrapper",
-      "level": "3★",
-      "contributor": "k-dense-ai",
-      "trustMagnitude": 120.0,
+      "id": "mankidev/antialgorithm",
+      "name": "Antialgorithm",
+      "level": "4★",
+      "contributor": "mankidev",
+      "trustMagnitude": 115.68,
       "overallTrustGrade": "A",
-      "trendingScore": 50.0,
-      "tmDelta": 0.0,
-      "new": false,
+      "trendingScore": 57.84,
+      "tmDelta": 115.68,
+      "new": true,
       "_links": {
-        "self": "/api/v1/skills/k-dense-ai/pymc.json"
+        "self": "/api/v1/skills/mankidev/antialgorithm.json"
       }
     },
     {
-      "id": "k-dense-ai/deepchem",
-      "name": "DeepChem Prompt Wrapper",
+      "id": "fahniazz/cartoon-3d-short",
+      "name": "Cartoon 3D Short",
       "level": "3★",
-      "contributor": "k-dense-ai",
-      "trustMagnitude": 111.0,
+      "contributor": "fahniazz",
+      "trustMagnitude": 105.8,
       "overallTrustGrade": "A",
-      "trendingScore": 50.0,
-      "tmDelta": 0.0,
-      "new": false,
+      "trendingScore": 52.9,
+      "tmDelta": 105.8,
+      "new": true,
       "_links": {
-        "self": "/api/v1/skills/k-dense-ai/deepchem.json"
+        "self": "/api/v1/skills/fahniazz/cartoon-3d-short.json"
       }
     },
     {
-      "id": "k-dense-ai/torch-geometric",
-      "name": "Torch Geometric Prompt Wrapper",
+      "id": "fahniazz/minecraft-shorts",
+      "name": "Minecraft Shorts",
       "level": "3★",
-      "contributor": "k-dense-ai",
-      "trustMagnitude": 111.0,
+      "contributor": "fahniazz",
+      "trustMagnitude": 105.8,
       "overallTrustGrade": "A",
-      "trendingScore": 50.0,
-      "tmDelta": 0.0,
-      "new": false,
+      "trendingScore": 52.9,
+      "tmDelta": 105.8,
+      "new": true,
       "_links": {
-        "self": "/api/v1/skills/k-dense-ai/torch-geometric.json"
+        "self": "/api/v1/skills/fahniazz/minecraft-shorts.json"
       }
     },
     {
-      "id": "k-dense-ai/scanpy",
-      "name": "Scanpy Prompt Wrapper",
+      "id": "fahniazz/minecraft-story",
+      "name": "Minecraft Story",
       "level": "3★",
-      "contributor": "k-dense-ai",
-      "trustMagnitude": 50.0,
-      "overallTrustGrade": "B",
-      "trendingScore": 50.0,
-      "tmDelta": 0.0,
-      "new": false,
+      "contributor": "fahniazz",
+      "trustMagnitude": 105.8,
+      "overallTrustGrade": "A",
+      "trendingScore": 52.9,
+      "tmDelta": 105.8,
+      "new": true,
       "_links": {
-        "self": "/api/v1/skills/k-dense-ai/scanpy.json"
+        "self": "/api/v1/skills/fahniazz/minecraft-story.json"
       }
     },
     {
-      "id": "k-dense-ai/stable-baselines3",
-      "name": "Stable Baselines3 Prompt Wrapper",
+      "id": "fahniazz/captions",
+      "name": "Captions",
+      "level": "4★",
+      "contributor": "fahniazz",
+      "trustMagnitude": 104.98,
+      "overallTrustGrade": "A",
+      "trendingScore": 52.49,
+      "tmDelta": 104.98,
+      "new": true,
+      "_links": {
+        "self": "/api/v1/skills/fahniazz/captions.json"
+      }
+    },
+    {
+      "id": "danielwh2/sprite-stacking",
+      "name": "Sprite Stacking",
       "level": "3★",
-      "contributor": "k-dense-ai",
-      "trustMagnitude": 50.0,
+      "contributor": "danielwh2",
+      "trustMagnitude": 87.45,
       "overallTrustGrade": "B",
-      "trendingScore": 50.0,
-      "tmDelta": 0.0,
-      "new": false,
+      "trendingScore": 43.73,
+      "tmDelta": 87.45,
+      "new": true,
       "_links": {
-        "self": "/api/v1/skills/k-dense-ai/stable-baselines3.json"
+        "self": "/api/v1/skills/danielwh2/sprite-stacking.json"
       }
     },
     {
-      "id": "k-dense-ai/transformers",
-      "name": "Transformers Prompt Wrapper",
+      "id": "aaryan1524/visualize",
+      "name": "Visualize",
       "level": "3★",
-      "contributor": "k-dense-ai",
-      "trustMagnitude": 50.0,
+      "contributor": "aaryan1524",
+      "trustMagnitude": 84.85,
       "overallTrustGrade": "B",
-      "trendingScore": 50.0,
-      "tmDelta": 0.0,
-      "new": false,
+      "trendingScore": 42.42,
+      "tmDelta": 84.85,
+      "new": true,
       "_links": {
-        "self": "/api/v1/skills/k-dense-ai/transformers.json"
+        "self": "/api/v1/skills/aaryan1524/visualize.json"
       }
     },
     {
-      "id": "k-dense-ai/qiskit",
-      "name": "Qiskit Prompt Wrapper",
-      "level": "2★",
-      "contributor": "k-dense-ai",
-      "trustMagnitude": 48.96,
-      "overallTrustGrade": "C",
-      "trendingScore": 50.0,
-      "tmDelta": 0.0,
-      "new": false,
+      "id": "scrolltide/scrolltide-ai-studio",
+      "name": "Scrolltide AI Studio",
+      "level": "3★",
+      "contributor": "scrolltide",
+      "trustMagnitude": 78.75,
+      "overallTrustGrade": "B",
+      "trendingScore": 39.38,
+      "tmDelta": 78.75,
+      "new": true,
       "_links": {
-        "self": "/api/v1/skills/k-dense-ai/qiskit.json"
+        "self": "/api/v1/skills/scrolltide/scrolltide-ai-studio.json"
       }
     },
     {
-      "id": "k-dense-ai/pytorch-lightning",
-      "name": "PyTorch Lightning Prompt Wrapper",
-      "level": "2★",
-      "contributor": "k-dense-ai",
-      "trustMagnitude": 41.0,
-      "overallTrustGrade": "C",
-      "trendingScore": 50.0,
-      "tmDelta": 0.0,
-      "new": false,
+      "id": "mizchi/explainer",
+      "name": "Explainer",
+      "level": "3★",
+      "contributor": "mizchi",
+      "trustMagnitude": 63.85,
+      "overallTrustGrade": "B",
+      "trendingScore": 31.93,
+      "tmDelta": 63.85,
+      "new": true,
       "_links": {
-        "self": "/api/v1/skills/k-dense-ai/pytorch-lightning.json"
+        "self": "/api/v1/skills/mizchi/explainer.json"
       }
     }
   ],
-  "totalTrending": 8,
+  "totalTrending": 9,
   "_links": {
     "self": "/api/v1/trending/7d.json"
   }

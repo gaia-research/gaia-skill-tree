@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T14:38:15Z",
+  "generatedAt": "2026-12-26T11:14:13Z",
   "buckets": [
     {
       "genericSkillRef": "knowledge-graph-build",
@@ -234,7 +234,7 @@
     },
     {
       "genericSkillRef": "video-composition",
-      "implementations": 7,
+      "implementations": 10,
       "topTM": 171.92,
       "skills": [
         {
@@ -243,6 +243,27 @@
           "level": "4★",
           "overallTrustGrade": "A",
           "origin": true
+        },
+        {
+          "id": "fahniazz/cartoon-3d-short",
+          "trustMagnitude": 105.8,
+          "level": "3★",
+          "overallTrustGrade": "A",
+          "origin": false
+        },
+        {
+          "id": "fahniazz/minecraft-shorts",
+          "trustMagnitude": 105.8,
+          "level": "3★",
+          "overallTrustGrade": "A",
+          "origin": false
+        },
+        {
+          "id": "fahniazz/minecraft-story",
+          "trustMagnitude": 105.8,
+          "level": "3★",
+          "overallTrustGrade": "A",
+          "origin": false
         },
         {
           "id": "heygen-com/faceless-explainer",
@@ -284,6 +305,27 @@
           "trustMagnitude": 0.0,
           "level": "2★",
           "overallTrustGrade": "ungraded",
+          "origin": false
+        }
+      ]
+    },
+    {
+      "genericSkillRef": "interactive-mechanism-illustration",
+      "implementations": 2,
+      "topTM": 157.48,
+      "skills": [
+        {
+          "id": "wheresryan22/anatomy",
+          "trustMagnitude": 157.48,
+          "level": "4★",
+          "overallTrustGrade": "A",
+          "origin": true
+        },
+        {
+          "id": "aaryan1524/visualize",
+          "trustMagnitude": 84.85,
+          "level": "3★",
+          "overallTrustGrade": "B",
           "origin": false
         }
       ]
@@ -631,27 +673,6 @@
         },
         {
           "id": "open-gsd/gsd-discuss-phase",
-          "trustMagnitude": 49.9,
-          "level": "2★",
-          "overallTrustGrade": "C",
-          "origin": false
-        }
-      ]
-    },
-    {
-      "genericSkillRef": "writing-plans",
-      "implementations": 2,
-      "topTM": 110.15,
-      "skills": [
-        {
-          "id": "obra/writing-plans",
-          "trustMagnitude": 110.15,
-          "level": "4★",
-          "overallTrustGrade": "A",
-          "origin": true
-        },
-        {
-          "id": "open-gsd/gsd-plan-phase",
           "trustMagnitude": 49.9,
           "level": "2★",
           "overallTrustGrade": "C",
