@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 import sys
 from collections.abc import Iterator
 from datetime import timedelta
@@ -15,13 +16,17 @@ from gaia_cli.steward import censusrefresh, fullrun
 from gaia_cli.steward.censusrefresh import CensusConfigError, CensusRefresher, repositoryFor
 from gaia_cli.steward.clock import setClock
 from gaia_cli.steward.controller import StewardController
+from gaia_cli.steward.issuehygiene import census as issueCensus
 from gaia_cli.steward.ledger import formatTime
 from gaia_cli.steward.policy import StewardPolicy
 from gaia_cli.steward.primitives import SensorNotEvaluated, SensorUnavailable
+from gaia_cli.steward.prmaintenance import collect
 from gaia_cli.steward.prmaintenance.census import loadPrCensus
+from gaia_cli.steward.prmaintenance.producers import REGISTRY_PATH
 
 from tests.steward.test_fullrun import (
     BUILD,
+    REPO_ROOT,
     Clock,
     StubSensor,
     actionTypes,
@@ -85,7 +90,9 @@ class Collector:
     def __call__(self, argv: Any, root: Path) -> int | None:
         assert root == self.repo and argv[argv.index("--repo") + 1] == "owner/name"
         source = ISSUES if argv[1].endswith("steward_issue_census.py") else PULLS
-        assert argv[argv.index("--out") + 1] == str(self.repo / source.path)
+        out = Path(argv[argv.index("--out") + 1])
+        # Beside the live file and never on it: the issue collector finds its closed-issue baseline next to ``--out``.
+        assert out.parent == (self.repo / source.path).parent and out.name != source.path.name
         self.calls.append(source.name)
         if self.mode == "crash":
             return 1
@@ -95,7 +102,12 @@ class Collector:
         if self.mode == "incomplete":
             for section in document["completeness"].values():
                 section["complete"] = False
-        place(self.repo, source, document)
+        if self.mode == "open-only":
+            document["completeness"].update(open={"complete": True}, closed={"complete": False})
+            for section in issueCensus.SECTIONS:
+                document["completeness"][section]["complete"] = False
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text("{" if self.mode == "garbage" else json.dumps(document), encoding="utf-8")
         return 0 if self.mode == "complete" else 3
 
 
@@ -163,6 +175,78 @@ def test_exit_code_zero_without_a_new_census_is_a_failure(tmp_path: Path, clock:
     clock.advance(minutes=50)
     entry = CensusRefresher(repo, "owner/name", run=lambda _argv, _root: 0).ensure(PULLS, policy, clock)
     assert entry["state"] == "failed" and entry["now"] == "complete", "the old one stays valid until it expires, no longer"
+
+
+def inputNames(repo: Path) -> list[str]:
+    return sorted(path.name for path in (repo / PULLS.path).parent.iterdir())
+
+
+@pytest.mark.parametrize("mode,state", [("incomplete", "incomplete"), ("garbage", "failed"), ("crash", "failed"), ("hang", "failed")])
+def test_a_valid_census_is_not_given_up_for_a_worse_one_and_still_expires(
+    tmp_path: Path, clock: Clock, mode: str, state: str,
+) -> None:
+    repo, refresher, collector, policy = refresherOn(tmp_path, clock)
+    place(repo, PULLS, pulls(formatTime(clock())))
+    held = (repo / PULLS.path).read_bytes()
+    clock.advance(minutes=46)
+    collector.mode = mode
+    entry = refresher.ensure(PULLS, policy, clock)
+    assert (entry["was"], entry["now"], entry["state"]) == ("complete", "complete", state)
+    assert (repo / PULLS.path).read_bytes() == held and inputNames(repo) == ["github-prs.json"]
+    clock.advance(minutes=15)  # 61 minutes old: keeping it bought no extra life
+    assert PULLS.read(repo, policy, clock())[0] == "stale"
+    assert refresher.ensure(PULLS, policy, clock)["now"] == ("incomplete" if mode == "incomplete" else "stale")
+    assert inputNames(repo) == ["github-prs.json"]
+
+
+def test_a_complete_issue_census_is_not_given_up_for_one_without_closed_history(tmp_path: Path, clock: Clock) -> None:
+    """Without closed history the sensor covers less, which defers every verification. After expiry it is better than nothing."""
+
+    repo, refresher, collector, policy = refresherOn(tmp_path, clock)
+    place(repo, ISSUES, issues(formatTime(clock())))
+    clock.advance(hours=5, minutes=50)
+    collector.mode = "open-only"
+    entry = refresher.ensure(ISSUES, policy, clock)
+    assert (entry["was"], entry["now"], entry["state"]) == ("complete", "complete", "incomplete")
+    clock.advance(minutes=11)
+    entry = refresher.ensure(ISSUES, policy, clock)
+    assert (entry["was"], entry["now"], entry["state"]) == ("stale", censusrefresh.DEGRADED, "refreshed")
+
+
+def test_the_real_collector_does_not_overwrite_a_valid_census_when_one_read_fails(
+    tmp_path: Path, clock: Clock, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """One HTTP 502 on one open pull request makes the whole census incomplete (exit 3)."""
+
+    from scripts import steward_pr_census
+
+    repo, _refresher, _collector, policy = refresherOn(tmp_path, clock)
+    name = "gaia-research/gaia-skill-tree"
+    shutil.copyfile(REPO_ROOT / REGISTRY_PATH, repo / REGISTRY_PATH)
+
+    def api(path: str, params: Any = None) -> tuple[Any, str]:
+        if path.endswith("/pulls/7"):
+            raise collect.CollectError(f"{path}: HTTP 502")
+        if path.endswith("/pulls"):
+            return ([{"number": 7}] if (params or {}).get("state") == "open" else []), ""
+        if "/branches/" in path:
+            return {"commit": {"sha": "a" * 40}}, ""
+        return ([] if "/rules" in path else {"default_branch": "main"}), ""
+
+    monkeypatch.setattr(steward_pr_census, "ghApi", api)
+    monkeypatch.setattr(collect, "isoNow", lambda: formatTime(clock()))
+    codes: list[int] = []
+
+    def run(argv: Any, _root: Path) -> int:
+        codes.append(steward_pr_census.main(list(argv[2:])))
+        return codes[-1]
+
+    place(repo, PULLS, pulls(formatTime(clock())))
+    held = (repo / PULLS.path).read_bytes()
+    clock.advance(minutes=46)
+    entry = CensusRefresher(repo, name, run=run).ensure(PULLS, policy, clock)
+    assert codes == [3] and (entry["now"], entry["state"]) == ("complete", "incomplete")
+    assert (repo / PULLS.path).read_bytes() == held and inputNames(repo) == ["github-prs.json"]
 
 
 def test_a_checkout_without_the_collector_runs_nothing(tmp_path: Path, clock: Clock) -> None:
@@ -258,6 +342,20 @@ def test_a_failed_collection_defers_the_verification_and_never_judges_on_the_old
     assert "agent.verify" not in actionTypes(view) and view.status == "blocked"
     assert collector.calls == ["pull-requests"], "one failed attempt is not repeated before every item"
     assert all(item["state"] == "building" and item["verification"] is None for item in store.load()[0]["work"].values())
+
+
+@pytest.mark.parametrize("mode", ["incomplete", "crash", "hang"])
+def test_a_failed_early_collection_does_not_stop_work_the_old_census_still_covers(
+    tmp_path: Path, clock: Clock, mode: str,
+) -> None:
+    repo, store, sensors, probe, refresher, collector, runId = built(tmp_path, clock, ["one", "two"])
+    held = (repo / PULLS.path).read_bytes()
+    clock.advance(minutes=46)
+    collector.mode = mode
+    view = runnerOn(repo, store, clock, sensors, refresher).resume(runId)
+    assert actionTypes(view) == ["agent.verify"] * 2 and view.status == "awaiting-action", view.to_dict()
+    assert collector.calls == ["pull-requests"] and set(probe.ages) == {"complete"}
+    assert (repo / PULLS.path).read_bytes() == held
 
 
 def test_a_queue_of_verifications_never_outlives_its_census(tmp_path: Path, clock: Clock) -> None:

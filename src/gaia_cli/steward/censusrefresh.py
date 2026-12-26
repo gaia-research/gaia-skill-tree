@@ -12,10 +12,16 @@ Fail closed. The file is judged by the same loaders the sensors use, never by th
 collector's exit code alone, and a collection that did not work changes nothing
 about how the file is read: a stale or incomplete census stays exactly that, and
 the work that needs it is deferred by the sensors.
+
+A collection starts before the held census expires, so it must not cost the run the
+time that census has left. The collector writes beside the held file, and the result
+takes its place only when it is worth at least as much right now. A census that was
+kept still expires at its own time.
 """
 
 from __future__ import annotations
 
+import contextlib
 import os
 import re
 import subprocess
@@ -37,6 +43,8 @@ RETRYAFTER = timedelta(seconds=300)
 MAXMARGIN = 900
 USABLE = "complete"
 DEGRADED = "closed-history-incomplete"
+# What a census is worth to its sensor. Every other state is worth nothing: the sensor cannot evaluate at all.
+WORTH = {USABLE: 2, DEGRADED: 1}
 REPOSITORY = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9_.][A-Za-z0-9_.-]*\Z")
 
 
@@ -52,10 +60,10 @@ class CensusSource:
     load: Callable[..., Any]
     maxAge: Callable[[StewardPolicy], int]
 
-    def read(self, root: Path, policy: StewardPolicy, now: datetime) -> tuple[str, str | None]:
-        """(state, fetchedAt) of the census file as its sensor would judge it at ``now``."""
+    def read(self, root: Path, policy: StewardPolicy, now: datetime, *, path: Path | None = None) -> tuple[str, str | None]:
+        """(state, fetchedAt) of the census file, or of the one at ``path``, as its sensor would judge it at ``now``."""
 
-        census = self.load(root / self.path, now=now, maxAgeSeconds=self.maxAge(policy))
+        census = self.load(root / (path or self.path), now=now, maxAgeSeconds=self.maxAge(policy))
         document = census.document if isinstance(census.document, Mapping) else {}
         fetchedAt = document.get("fetchedAt")
         state = census.status.status
@@ -120,20 +128,47 @@ class CensusRefresher:
         if failedAt is not None and timedelta(0) <= now - failedAt < RETRYAFTER:
             return None
         before = source.read(self.root, policy, now)
-        script = self.root / source.script
-        code = self.run([self.python, str(script), "--repo", self.repository, "--root", str(self.root),
-                         "--out", str(self.root / source.path)], self.root) if script.is_file() else None
+        offered = source.path.with_name(f"{source.path.stem}.collected{source.path.suffix}")
+        code, renewed, adopted = None, False, False
+        try:
+            (self.root / offered).unlink(missing_ok=True)
+            code = self._collect(source, offered)
+            renewed, adopted = self._adopt(source, offered, policy, clock())
+        except OSError:
+            pass  # the inputs directory cannot be written: a failed collection, reported as one below
+        finally:
+            with contextlib.suppress(OSError):
+                (self.root / offered).unlink(missing_ok=True)
         now = clock()
         after = source.read(self.root, policy, now)
-        renewed = after[1] is not None and after != before
-        if renewed and after[0] in (USABLE, DEGRADED) and source.staysFresh(self.root, policy, now):
+        if adopted and after[0] in WORTH and source.staysFresh(self.root, policy, now):
             self._failedAt.pop(source.name, None)
             state = "refreshed"
         else:
             self._failedAt[source.name] = now
             state = "incomplete" if renewed else "failed"
         how = "the collector did not run or did not finish" if code is None else f"the collector exited {code}"
+        if not adopted and after[0] in WORTH:
+            how += "; the census already held was kept until it expires"
         return {"census": source.name, "was": before[0], "now": after[0], "state": state, "detail": how}
+
+    def _collect(self, source: CensusSource, offered: Path) -> int | None:
+        script = self.root / source.script
+        if not script.is_file():
+            return None
+        return self.run([self.python, str(script), "--repo", self.repository, "--root", str(self.root),
+                         "--out", str(self.root / offered)], self.root)
+
+    def _adopt(self, source: CensusSource, offered: Path, policy: StewardPolicy, now: datetime) -> tuple[bool, bool]:
+        """(the collector wrote a census, it is now the one the sensors read)."""
+
+        state, fetchedAt = source.read(self.root, policy, now, path=offered)
+        if fetchedAt is None:
+            return False, False
+        if WORTH.get(state, 0) < WORTH.get(source.read(self.root, policy, now)[0], 0):
+            return True, False
+        os.replace(self.root / offered, self.root / source.path)
+        return True, True
 
 
 def repositoryFor(root: Path, given: str | None) -> str:
