@@ -137,7 +137,8 @@ def _hash_file_bounded(path: Path, h: Any, visited_symlinks: set[str] | None = N
 def _isRuntimeState(name: str) -> bool:
     """State the Steward writes about itself. It is not a sensor input, so it must not change the inputs' identity."""
 
-    return name in {"receipts", "full"} or name.startswith(LOCKNAME)
+    # `evidence` holds the patches and proofs custody restored for the verifier; no sensor reads it.
+    return name in {"receipts", "full", "evidence"} or name.startswith(LOCKNAME)
 
 
 def local_inputs_fingerprint(state_dir: Path, repo_root: Path | None = None) -> str | None:

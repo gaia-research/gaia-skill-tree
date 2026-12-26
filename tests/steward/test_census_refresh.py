@@ -262,8 +262,9 @@ def test_a_failed_collection_defers_the_verification_and_never_judges_on_the_old
 
 def test_a_queue_of_verifications_never_outlives_its_census(tmp_path: Path, clock: Clock) -> None:
     subjects = ["one", "two", "three"]
-    # Every scan takes seven minutes, so the queue takes longer than the hour a census is valid.
-    repo, store, sensors, probe, refresher, collector, runId = built(tmp_path, clock, subjects, takes=7)
+    # Every scan takes twelve minutes, so the queue takes longer than the hour a census is valid, even though the items
+    # share the scans that a new census does not invalidate.
+    repo, store, sensors, probe, refresher, collector, runId = built(tmp_path, clock, subjects, takes=12)
     started = clock()
     view = runnerOn(repo, store, clock, sensors, refresher, lease_ttl_seconds=7200).resume(runId)
     assert clock() - started > timedelta(minutes=45), "the queue is long enough to need a second census"

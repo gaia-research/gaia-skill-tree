@@ -60,6 +60,7 @@ from gaia_cli.steward.receipts import (
     write_immutable_receipt,
 )
 from gaia_cli.steward.scanlock import LOCKNAME, exclusive_scan_lock
+from gaia_cli.steward.sharedscan import SharedBase, SharedObservation, treeInputs
 from gaia_cli.steward.verification import (
     MAX_DIFF_BYTES,
     MAX_TRANSCRIPT_BYTES,
@@ -1195,6 +1196,7 @@ def compute_patch_attribution(
     controller: StewardController,
     base_commit: str | None = None,
     deferReasons: list[str] | None = None,
+    shared: SharedObservation | None = None,
 ) -> Sequence[str] | None:
     """Compute which debts were introduced specifically by a candidate patch.
 
@@ -1213,6 +1215,10 @@ def compute_patch_attribution(
     same sensor coverage gap as the patched one, and no debt the patch introduced
     was seen. Only then is a reason appended to ``deferReasons``, so the caller can
     defer the verification instead of judging the patch.
+
+    ``shared`` lets the verifications of one pass use one unpatched tree and its scan
+    (see `sharedscan`). A shared scan can clear a patch but never convict it: when the
+    two trees differ in any way, everything is done again without sharing.
     """
     if not _diff_paths_safe(diff_text):
         return None
@@ -1220,6 +1226,8 @@ def compute_patch_attribution(
     base_dir = scratch_dir / "base"
     patched_dir = scratch_dir / "patched"
     worktrees_to_cleanup: list[Path] = []
+    held: SharedBase | None = None
+    inputs = ""
 
     is_git = False
     try:
@@ -1238,16 +1246,6 @@ def compute_patch_attribution(
                 return None
             target_commit = proc.stdout.strip()
 
-            wt_base = subprocess.run(
-                ["git", "worktree", "add", "--quiet", "--detach", str(base_dir), target_commit],
-                cwd=repo_root,
-                capture_output=True,
-                check=False,
-            )
-            if wt_base.returncode != 0:
-                return None
-            worktrees_to_cleanup.append(base_dir)
-
             wt_patch = subprocess.run(
                 ["git", "worktree", "add", "--quiet", "--detach", str(patched_dir), target_commit],
                 cwd=repo_root,
@@ -1260,9 +1258,29 @@ def compute_patch_attribution(
             # Detached worktrees lack the ignored sensor inputs, so give both
             # trees the same read-only copy: base and patched then see identical
             # inputs, and their coverage matches the main scan's.
-            for tree in (base_dir, patched_dir):
-                if not _mirror_sensor_inputs(repo_root, tree):
+            if not _mirror_sensor_inputs(repo_root, patched_dir):
+                return None
+            if shared is not None:
+                inputs = treeInputs(patched_dir / SENSOR_INPUTS_RELATIVE)
+                held = shared.base(target_commit, inputs, StewardPolicy.load(repo_root))
+            if held is not None:
+                base_dir = held.tree
+            else:
+                if shared is not None:
+                    base_dir = shared.place()
+                wt_base = subprocess.run(
+                    ["git", "worktree", "add", "--quiet", "--detach", str(base_dir), target_commit],
+                    cwd=repo_root,
+                    capture_output=True,
+                    check=False,
+                )
+                if wt_base.returncode != 0:
                     return None
+                worktrees_to_cleanup.append(base_dir)
+                if not _mirror_sensor_inputs(repo_root, base_dir):
+                    return None
+                if shared is not None and treeInputs(base_dir / SENSOR_INPUTS_RELATIVE) != inputs:
+                    return None  # an input changed between the two copies: the trees are not comparable
         else:
             # NOT a git repo (e.g. mock test tmp_path)
             def _ignore_patterns(path: str, names: list[str]) -> set[str]:
@@ -1284,19 +1302,32 @@ def compute_patch_attribution(
             return None
 
         # Scan base directory with controller
-        base_scan = controller.scan(base_dir)
+        base_scan = held.scan if held is not None else controller.scan(base_dir)
         # Scan patched directory with controller
         patched_scan = controller.scan(patched_dir)
 
         baseGaps = _coverageGaps(base_scan, base_dir)
         patchedGaps = _coverageGaps(patched_scan, patched_dir)
         base_debts = {debt.id for debt in base_scan.open_debts}
+        patched_debts = {debt.id for debt in patched_scan.open_debts}
+        if shared is not None and held is not None and (
+            baseGaps != patchedGaps
+            or _not_evaluated_key(base_scan.receipt) != _not_evaluated_key(patched_scan.receipt)
+            or patched_debts - base_debts - {target_debt_id}
+        ):
+            shared.distrust(target_commit)
+            return compute_patch_attribution(
+                repo_root, diff_text, target_debt_id, controller, base_commit=base_commit, deferReasons=deferReasons
+            )
         if patchedGaps[0] - baseGaps[0]:
             # An input can expire between the two scans. Scan the unpatched tree again:
             # only a gap it shows too is the input's; otherwise the patch stays the suspect.
             base_scan = controller.scan(base_dir)
             baseGaps = _coverageGaps(base_scan, base_dir)
             base_debts |= {debt.id for debt in base_scan.open_debts}
+        elif shared is not None and is_git and held is None:
+            if shared.keepBase(target_commit, base_dir, inputs, base_scan):
+                worktrees_to_cleanup.remove(base_dir)
 
         # Fail closed when the two scans were blind in different places. A sensor
         # that is not evaluated in BOTH scans (identically, e.g. an optional input
@@ -1306,8 +1337,6 @@ def compute_patch_attribution(
             return None
         if _not_evaluated_key(base_scan.receipt) != _not_evaluated_key(patched_scan.receipt):
             return None
-
-        patched_debts = {debt.id for debt in patched_scan.open_debts}
 
         # Extract introduced debts
         introduced_debts = tuple(
@@ -1483,6 +1512,7 @@ def render_verification(
     base_commit: str | None = None,
     dispatch_id: str | None = None,
     runner_baseline: Mapping[str, str | None] | None = None,
+    shared: SharedObservation | None = None,
 ) -> tuple[RoutingResult, str, Mapping[int, tuple[str, ...]]]:
     """Verify one dispatched Class B patch against the envelope that authorized it.
 
@@ -1613,6 +1643,7 @@ def render_verification(
             controller=active_controller,
             base_commit=resolved_base_commit,
             deferReasons=inputGaps,
+            shared=shared,
         )
         # Deferred like an unknown root scan: raising rolls back, so no receipt, lane
         # move or attempt is recorded. A disqualifying fact that needs no attribution
@@ -1654,9 +1685,16 @@ def render_verification(
             ),
         )
 
-    result = _scan_and_persist_routing(
-        root, policy, "verify", active_controller, build, commit
-    )
+    if shared is None:
+        result = _scan_and_persist_routing(root, policy, "verify", active_controller, build, commit)
+    else:
+        if shared.controller is not active_controller or shared.root != root:
+            raise RoutingError("a shared observation belongs to one checkout and one controller")
+        result = _scan_and_persist_routing(
+            root, policy, "verify", active_controller, build, commit,
+            scan=shared.rootScan(policy), max_age_seconds=shared.maxAge(policy),
+        )
+        shared.keepRoot(result.scan)
     return result, diff_text, transcript.outputs
 
 
@@ -1669,6 +1707,7 @@ def render_verifier_prompt_for(
     controller: StewardController | None = None,
     base_commit: str | None = None,
     dispatch_id: str | None = None,
+    shared: SharedObservation | None = None,
 ) -> tuple[RoutingResult, str]:
     """Verify mechanically, then render a judgment prompt only if one is needed."""
 
@@ -1684,6 +1723,7 @@ def render_verifier_prompt_for(
         controller=controller,
         base_commit=base_commit,
         dispatch_id=dispatch_id,
+        shared=shared,
     )
     verdict = result.artifact
     if not isinstance(verdict, VerificationVerdict):

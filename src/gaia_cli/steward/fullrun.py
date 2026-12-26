@@ -83,6 +83,7 @@ from gaia_cli.steward.ledger import (
 )
 from gaia_cli.steward.censusrefresh import CensusRefresher, censusStates
 from gaia_cli.steward.ledgertelemetry import LedgerTelemetry, operationOf
+from gaia_cli.steward.sharedscan import SharedObservation
 from gaia_cli.steward.lane import (
     Lane,
     LaneError,
@@ -1460,68 +1461,70 @@ class FullRunner:
 
         judged = {debt_id: item.get("build") for debt_id, item, _diff, _proof in resolved_targets}
         verifications: list[dict[str, Any]] = []
-        for debt_id, item, diff_path, proof_path in resolved_targets:
-            self._refreshCensuses(runId, "reverify", holdsLease=False)
-            try:
-                result, diff_text, outputs = render_verification(
-                    self.root,
-                    debt_id,
-                    diff_path=diff_path,
-                    proof_path=proof_path,
-                    controller=controller,
-                    dispatch_id=item.get("dispatchId") or item.get("build", {}).get("dispatchId"),
-                    runner_baseline=runner_baseline(item),
-                )
-            except CoverageDeferred as exc:
-                # Nothing was judged, so the item keeps its state and the ruling; the rest still run.
-                verifications.append({"debtId": debt_id, "status": "deferred", "reason": str(exc)})
-                continue
-            except Exception as exc:
-                raise FullRunError(f"verification failed for {debt_id}: {exc}") from exc
-
-            verdict = result.artifact
-            slug = _hash12(debt_id)
-            if verdict.verdict == "pending":
-                dispatch_id = item.get("dispatchId") or item.get("build", {}).get("dispatchId")
-                packet = DispatchPacket.from_dict(_dispatch_receipt_for(receipts, debt_id, dispatch_id)["artifact"])
-                rule = policy.dispatch_rules[packet.rule]
-                prompt = render_verifier_prompt(
-                    packet,
-                    verdict,
-                    prompt_guide=rule.prompt_guide,
-                    diff_text=diff_text,
-                    proof_outputs=outputs,
-                    receipt=result.receipt.to_dict(),
-                )
-                if slug == "01bdcf8a1d9c" or debt_id == "debt:unused_import:scripts-upstream-watcher-batch-py:429ce6b217f478fe":
-                    prompt += (
-                        "\n\n## Founder Ruling 1 Mandate: Module API & Consumer Contract Compatibility Check\n\n"
-                        "For `scripts/upstream_watcher/batch.py`, independently verify whether removing `re` breaks a genuine module API or consumer contract.\n"
-                        "- Check whether any external script, test, or consumer accesses `batch.re` or expects `re` in `scripts.upstream_watcher.batch`.\n"
-                        "- Retain `re` if compatibility requires it; otherwise permit the bounded repair.\n"
-                        "- Stop on any remaining uncertainty.\n"
+        with SharedObservation(self.root, controller) as shared:
+            for debt_id, item, diff_path, proof_path in resolved_targets:
+                self._refreshCensuses(runId, "reverify", holdsLease=False)
+                try:
+                    result, diff_text, outputs = render_verification(
+                        self.root,
+                        debt_id,
+                        diff_path=diff_path,
+                        proof_path=proof_path,
+                        controller=controller,
+                        dispatch_id=item.get("dispatchId") or item.get("build", {}).get("dispatchId"),
+                        runner_baseline=runner_baseline(item),
+                        shared=shared,
                     )
-                reverify_seq = len(item.get("priorVerifications") or ()) + 1
-                prompt_file = self._runDirectory(runId) / f"verify-{slug}-reverify-{item.get('attempt', 1)}-{reverify_seq}.prompt.md"
-                prompt_file.write_text(prompt, encoding="utf-8")
-                prompt_path = self._relative(prompt_file)
-                verifications.append({
-                    "debtId": debt_id,
-                    "slug": slug,
-                    "verdict": verdict,
-                    "result_receipt": result.receipt.run_id,
-                    "prompt_path": prompt_path,
-                    "status": "awaiting-verifier",
-                })
-            else:
-                verifications.append({
-                    "debtId": debt_id,
-                    "slug": slug,
-                    "verdict": verdict,
-                    "result_receipt": result.receipt.run_id,
-                    "prompt_path": None,
-                    "status": f"mechanical-{verdict.verdict}",
-                })
+                except CoverageDeferred as exc:
+                    # Nothing was judged, so the item keeps its state and the ruling; the rest still run.
+                    verifications.append({"debtId": debt_id, "status": "deferred", "reason": str(exc)})
+                    continue
+                except Exception as exc:
+                    raise FullRunError(f"verification failed for {debt_id}: {exc}") from exc
+
+                verdict = result.artifact
+                slug = _hash12(debt_id)
+                if verdict.verdict == "pending":
+                    dispatch_id = item.get("dispatchId") or item.get("build", {}).get("dispatchId")
+                    packet = DispatchPacket.from_dict(_dispatch_receipt_for(receipts, debt_id, dispatch_id)["artifact"])
+                    rule = policy.dispatch_rules[packet.rule]
+                    prompt = render_verifier_prompt(
+                        packet,
+                        verdict,
+                        prompt_guide=rule.prompt_guide,
+                        diff_text=diff_text,
+                        proof_outputs=outputs,
+                        receipt=result.receipt.to_dict(),
+                    )
+                    if slug == "01bdcf8a1d9c" or debt_id == "debt:unused_import:scripts-upstream-watcher-batch-py:429ce6b217f478fe":
+                        prompt += (
+                            "\n\n## Founder Ruling 1 Mandate: Module API & Consumer Contract Compatibility Check\n\n"
+                            "For `scripts/upstream_watcher/batch.py`, independently verify whether removing `re` breaks a genuine module API or consumer contract.\n"
+                            "- Check whether any external script, test, or consumer accesses `batch.re` or expects `re` in `scripts.upstream_watcher.batch`.\n"
+                            "- Retain `re` if compatibility requires it; otherwise permit the bounded repair.\n"
+                            "- Stop on any remaining uncertainty.\n"
+                        )
+                    reverify_seq = len(item.get("priorVerifications") or ()) + 1
+                    prompt_file = self._runDirectory(runId) / f"verify-{slug}-reverify-{item.get('attempt', 1)}-{reverify_seq}.prompt.md"
+                    prompt_file.write_text(prompt, encoding="utf-8")
+                    prompt_path = self._relative(prompt_file)
+                    verifications.append({
+                        "debtId": debt_id,
+                        "slug": slug,
+                        "verdict": verdict,
+                        "result_receipt": result.receipt.run_id,
+                        "prompt_path": prompt_path,
+                        "status": "awaiting-verifier",
+                    })
+                else:
+                    verifications.append({
+                        "debtId": debt_id,
+                        "slug": slug,
+                        "verdict": verdict,
+                        "result_receipt": result.receipt.run_id,
+                        "prompt_path": None,
+                        "status": f"mechanical-{verdict.verdict}",
+                    })
 
         reopened_debt_ids: list[str] = []
         action_results: list[dict[str, Any]] = []
@@ -3552,25 +3555,26 @@ class FullRunner:
         policy = self._policyLoaded()
         deferred: list[dict[str, Any]] = []
         results: list[dict[str, Any]] = []
-        for debtId in sorted(self._load()["work"]):
-            # Each item is its own decision: the work item and the run come from one snapshot, read after the last write.
-            doc, run = self._runIn(runId)
-            item = doc["work"].get(debtId)
-            if item is None or item.get("authority") != "B":
-                continue
-            if item["state"] == "verified":
-                held = any(a["debtId"] == debtId and a["type"] == "lead.integrate" for a in run["actions"])
-                if not held:
-                    self._emitIntegrateFor(runId, debtId)
-                continue
-            if item["state"] != "building" or not item.get("build"):
-                continue
-            if any(a["debtId"] == debtId and a["type"] == "agent.verify" and a["status"] == "pending" for a in run["actions"]):
-                continue
-            # A queue of verifications can outlive a census, so each one starts on a census that will outlast it. The
-            # result is applied only if the ledger still holds this build (`_sameBuild`).
-            self._refreshCensuses(runId, "verify")
-            results.append(self._verifyOne(runId, item, deferred, policy))
+        with SharedObservation(self.root, self._controllerInstance()) as shared:
+            for debtId in sorted(self._load()["work"]):
+                # Each item is its own decision: the work item and the run come from one snapshot, read after the last write.
+                doc, run = self._runIn(runId)
+                item = doc["work"].get(debtId)
+                if item is None or item.get("authority") != "B":
+                    continue
+                if item["state"] == "verified":
+                    held = any(a["debtId"] == debtId and a["type"] == "lead.integrate" for a in run["actions"])
+                    if not held:
+                        self._emitIntegrateFor(runId, debtId)
+                    continue
+                if item["state"] != "building" or not item.get("build"):
+                    continue
+                if any(a["debtId"] == debtId and a["type"] == "agent.verify" and a["status"] == "pending" for a in run["actions"]):
+                    continue
+                # A queue of verifications can outlive a census, so each one starts on a census that will outlast it. The
+                # result is applied only if the ledger still holds this build (`_sameBuild`).
+                self._refreshCensuses(runId, "verify")
+                results.append(self._verifyOne(runId, item, deferred, policy, shared))
 
         def store(doc: dict[str, Any], record: dict[str, Any]) -> None:
             record["deferred"] = deferred
@@ -3583,6 +3587,9 @@ class FullRunner:
                     work.pop("lastDeferral", None)
 
         summary = {"results": results, "deferred": deferred, "expired": expired}
+        if shared.rootReused or shared.baseReused:
+            # How many full scans of an identical checkout and unpatched tree this pass did not repeat.
+            summary["scansShared"] = {"checkout": shared.rootReused, "unpatched": shared.baseReused}
         run = self._loadRun(runId)
         if self._pending(run, "agent.verify"):
             def awaiting(d: dict[str, Any], record: dict[str, Any]) -> None:
@@ -3615,7 +3622,8 @@ class FullRunner:
         return {"debtId": debtId, "result": "superseded",
                 "reason": "the work item changed in the ledger while its build was being verified; this result was dropped"}
 
-    def _verifyOne(self, runId: str, item: dict[str, Any], deferred: list[dict[str, Any]], policy: StewardPolicy) -> dict[str, Any]:
+    def _verifyOne(self, runId: str, item: dict[str, Any], deferred: list[dict[str, Any]], policy: StewardPolicy,
+                   shared: SharedObservation) -> dict[str, Any]:
         from gaia_cli.steward.routing import RoutingError, _dispatch_receipt_for, _latest_dispatch_receipt, render_verification
         from gaia_cli.steward.models import DispatchPacket
         from gaia_cli.steward.prompt import render_verifier_prompt
@@ -3635,7 +3643,7 @@ class FullRunner:
             return self._emitVerify(runId, item, prompt, slug, {"verdict": "pending", "mode": "no-change"})
         custody = self._custody() if self.config.evidence == "git" else None
         if custody is not None:
-            return self._verifyFromCustody(runId, item, deferred, policy, custody, slug)
+            return self._verifyFromCustody(runId, item, deferred, policy, custody, slug, shared)
         diff, proof = Path(build["diffPath"]), Path(build["proofPath"])
         if not diff.is_file() or not proof.is_file():
             deferred.append({"debtId": debtId, "reason": "diff or proof file is not present on this machine"})
@@ -3648,7 +3656,7 @@ class FullRunner:
             # to prevent (issue #2448).
             result, diffText, outputs = render_verification(
                 self.root, debtId, diff_path=diff, proof_path=proof, controller=controller,
-                dispatch_id=item.get("dispatchId"))
+                dispatch_id=item.get("dispatchId"), shared=shared)
         except RoutingError as exc:
             reason = str(exc)
             if "no dispatch receipt" in reason:
@@ -3673,7 +3681,7 @@ class FullRunner:
         return self._emitVerify(runId, item, prompt, slug, {"verdict": "pending", "receipt": result.receipt.run_id})
 
     def _verifyFromCustody(self, runId: str, item: dict[str, Any], deferred: list[dict[str, Any]],
-                           policy: StewardPolicy, custody: Any, slug: str) -> dict[str, Any]:
+                           policy: StewardPolicy, custody: Any, slug: str, shared: SharedObservation) -> dict[str, Any]:
         """Boundaries 4-5 on a possibly different host: retrieve the original evidence, verify, make the verdict durable."""
 
         import json as _json
@@ -3695,7 +3703,7 @@ class FullRunner:
             verified = verifyFromCustody(
                 self.root, custody, debtId, bundleId=pointer["buildBundle"], controller=self._controllerInstance(),
                 pinBundle=pointer["buildBundle"], expectDispatchBundle=pointer.get("dispatchBundle"),
-                expectDispatchId=item.get("dispatchId"),
+                expectDispatchId=item.get("dispatchId"), shared=shared,
             )
             result = verified.result
             publishVerdict(
