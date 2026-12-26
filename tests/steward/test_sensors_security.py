@@ -24,6 +24,7 @@ from gaia_cli.steward.sensors_security import (
 from tests.steward.sensor_fixtures import commit_all, make_repo, tree_digest, write_files
 
 NOW = "2026-10-20T00:00:00Z"
+REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
 def _seeded(seed: str, length: int) -> str:
@@ -701,6 +702,30 @@ class TestSecretScan:
     def test_clean_repository_produces_nothing(self, tmp_path: Path) -> None:
         _, observations = _secrets(tmp_path, {"src/a.py": "TOKEN = os.environ['TOKEN']\n"})
         assert observations == []
+
+    def test_own_sources_open_no_credential_leak(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        """Ordinary code can read like a credential assignment, which would open a false founder decision on main."""
+
+        sources = (
+            "src/gaia_cli/steward",
+            "src/gaia_cli/commands/dev",
+            "scripts/upstream_watcher",
+            "scripts/check_stale_artifacts.py",
+            ".github/workflows/stale-artifact-guard.yml",
+        )
+        inventory = sensors_security.tracked_files
+        assert "src/gaia_cli/steward/scanlock.py" in inventory(REPO_ROOT, sources)
+        monkeypatch.setattr(
+            sensors_security, "tracked_files", lambda root, _prefixes, **options: inventory(root, sources, **options)
+        )
+        observations = SecretScanSensor().scan(REPO_ROOT, NOW)
+        leaks = [
+            (item.subject.id, finding["line"], finding["pattern"])
+            for item in observations
+            if item.kind == "credential_leak" and item.status == "drift"
+            for finding in item.observed_state["findings"]
+        ]
+        assert leaks == []
 
     @pytest.mark.parametrize(
         "pattern, token",
