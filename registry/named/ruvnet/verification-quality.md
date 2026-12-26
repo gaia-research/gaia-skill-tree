@@ -11,7 +11,7 @@ level: 2★
 description: Implements structured pre-completion verification checklists ensuring
   quality gates are met before task finalization.
 links:
-  github: https://github.com/ruvnet/ruflo
+  github: https://github.com/ruvnet/ruflo/blob/main/.claude/skills/verification-quality/SKILL.md
 tags:
 - verification
 - quality
@@ -19,7 +19,7 @@ tags:
 - quality-gates
 - completion
 createdAt: '2026-05-19'
-updatedAt: '2026-10-09'
+updatedAt: '2026-12-22'
 suiteRef: ruvnet/ruflo
 evidence:
 - class: B
@@ -65,6 +65,10 @@ timeline:
   contributor: unknown
   details: 'TM 36.0 -> 38.66, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
     #1600)'
+- timestamp: '2026-12-22T02:42:23Z'
+  action: note
+  contributor: unknown
+  details: Updated GitHub link to https://github.com/ruvnet/ruflo/blob/main/.claude/skills/verification-quality/SKILL.md
 trustMagnitude: 38.66
 overallTrustGrade: C
 apexGateStatus:

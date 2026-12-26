@@ -213,13 +213,14 @@ def _validateStamps(records: list[dict], paths: dict[str, Path], registryPath: s
         if meta.get("status") != GATED_STATUS or meta["id"] in frozen:
             continue
         path = paths[meta["id"]]
+        fix = f"Run `gaia dev calibrate-trust-magnitude --skill {meta['id']}`."
         if not _finiteNumber(meta.get("trustMagnitude")):
             raise InputError(
-                f"{path}: field 'trustMagnitude' is missing or not a finite number (got {meta.get('trustMagnitude')!r})"
+                f"{path}: field 'trustMagnitude' is missing or not a finite number (got {meta.get('trustMagnitude')!r}). {fix}"
             )
         digest = meta.get("trustMagnitudeInputHash")
         if not isinstance(digest, str) or not digest.strip():
-            raise InputError(f"{path}: field 'trustMagnitudeInputHash' is missing or not a non-empty string (got {digest!r})")
+            raise InputError(f"{path}: field 'trustMagnitudeInputHash' is missing or not a non-empty string (got {digest!r}). {fix}")
 
 
 def _loadNamedSkills(registryPath: str) -> list[dict]:
