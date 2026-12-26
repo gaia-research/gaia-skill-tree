@@ -1,12 +1,12 @@
 {
   "schema": "gaia.arbor-identity/v1",
-  "sourceRevision": "sha256:cce572425f318a058642ab0bfb6e85f520ac3eb36ebe15095dbe2927758d7af7",
-  "sourceDigest": "sha256:9058f455d0594ab352b52757ffb1e5005b87f536918538ee10b01110b0498f34",
-  "generatedAt": "2026-12-19T00:00:00.000Z",
+  "sourceRevision": "sha256:fb59e45c9a70b71d1cb3cfc219de6e1761feff91c302723c3021ffb4cb69fb0c",
+  "sourceDigest": "sha256:e267f5b3c6a148dc81f67e1565c6de384b5c3e8b20dcd011edf566106b5f54db",
+  "generatedAt": "2026-12-22T00:00:00.000Z",
   "corpus": "https://gaiaskilltree.com",
   "derivation": "contentSha256 = sha256 of the bytes of registry/named/<id>.md at sourceRevision",
   "counts": {
-    "skills": 473
+    "skills": 478
   },
   "skills": {
     "0xdarkmatter/pytest-patterns": {
@@ -398,6 +398,24 @@
       "behavioralSha256": "93bf87d53f038542a954cc073ed59fd4f9744cab86c079132728080a8f309dfa",
       "canonicalPath": "registry/named/fahniazz/captions.md",
       "sourceUrl": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/captions/SKILL.md"
+    },
+    "fahniazz/cartoon-3d-short": {
+      "contentSha256": "859240e71108c688490d05ec2667889a6e32d4baa1d3110809fd1a13e8f267c5",
+      "behavioralSha256": "93eabf5690d9450426218a2afc15ba805a1209ca6ab5f6b121e0011bd629cca8",
+      "canonicalPath": "registry/named/fahniazz/cartoon-3d-short.md",
+      "sourceUrl": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/cartoon-3d-short/SKILL.md"
+    },
+    "fahniazz/minecraft-shorts": {
+      "contentSha256": "cf9e0741bd0c01a216ff85d20fb09017c695d6ef13918e7bd9483f2ceec3fff9",
+      "behavioralSha256": "ecedc25182dfdbf23f09f63ba4871b354b44089d2a0a6a2c9b9d5be70c11e88b",
+      "canonicalPath": "registry/named/fahniazz/minecraft-shorts.md",
+      "sourceUrl": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-shorts/SKILL.md"
+    },
+    "fahniazz/minecraft-story": {
+      "contentSha256": "9c5466b02374aa74e10a45e53be6c163ca7473f3fe924a66dd846f798651be0e",
+      "behavioralSha256": "2c76ca0e611f640a3c07866b3cd929ca574e481c682a5c42765cb9f53245aee8",
+      "canonicalPath": "registry/named/fahniazz/minecraft-story.md",
+      "sourceUrl": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-story/SKILL.md"
     },
     "favorchurch/attendees": {
       "contentSha256": "e9f5e701962dac7fa50486ba2abe09e9342ecc4414cc5c3c62d66470c7f42f87",
@@ -2115,6 +2133,12 @@
       "canonicalPath": "registry/named/mbtiongson1/graphify-triage.md",
       "sourceUrl": "https://github.com/gaia-research/gaia-skill-tree/blob/main/.agents/skills/graphify-triage/SKILL.md"
     },
+    "mizchi/explainer": {
+      "contentSha256": "ed3786f90b64c206358675c5209e1f5f65be1f8eff77d20e3b272b259e1383e5",
+      "behavioralSha256": "4457d87028e1e19013c31088b040b32dfc845bb69d52e92ba355efbffb697bc7",
+      "canonicalPath": "registry/named/mizchi/explainer.md",
+      "sourceUrl": "https://github.com/mizchi/explainer/blob/main/skills/explainer/SKILL.md"
+    },
     "mksglu/context-mode": {
       "contentSha256": "0782e900e1e339007f07ca3b4a09301c7aad0af9bad97b919e50359ca68fffa8",
       "behavioralSha256": "522074f4805e806ac8a3fbd799c668a21cc98620249f4860b21be01b314d9642",
@@ -2386,46 +2410,46 @@
       "sourceUrl": "https://github.com/ruvnet/agentdb/blob/2a8115de9ddbc672df4d725069b77228b43af53d/README.md"
     },
     "ruvnet/agentdb-advanced": {
-      "contentSha256": "6305baba4249713c1183f18a5cdb5f8eaedec3482d6017d2345a946d74ea2540",
-      "behavioralSha256": "dffa990619f169e8d528a8a615140796340f06ea517820cac9be8dc45c534878",
+      "contentSha256": "e84932454414c3191efd365275bf0b1c9822c7617a0f85f99cd8fc9235fe6010",
+      "behavioralSha256": "da18976156cf3c0a886e9455bb2c2463146016006319c3c8486a05b0c9f1a55d",
       "canonicalPath": "registry/named/ruvnet/agentdb-advanced.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-advanced/SKILL.md"
     },
     "ruvnet/agentdb-learning": {
-      "contentSha256": "8dd61191f549b983b65be41d42d9e78f9b1ca5e22ff863411e0121b7454c825f",
-      "behavioralSha256": "793a6d75583f0ead334c5d542585a5e2394b84e77a849910c3d54561880539d5",
+      "contentSha256": "20297eb628f4225ad2c824879df5a92f5a155b97f1037352c40800b6c78ee819",
+      "behavioralSha256": "5bbcb50f66c5a64006b6a5d9af7ccaf4657a1ceeb030d1ad0d2a53168150ca14",
       "canonicalPath": "registry/named/ruvnet/agentdb-learning.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-learning/SKILL.md"
     },
     "ruvnet/agentdb-memory-patterns": {
-      "contentSha256": "b8e50ac5513b96dade95ee5572561b6c45910d0ce695800e6cafd221dcdab171",
-      "behavioralSha256": "807fb9a8b6620f19df2b92765de9204382f8ba02c5a03989d3e51fe4394ce508",
+      "contentSha256": "6e03c632f4819293cdba24c6d1c08063d1e3df61029fcf7e5979201e64843fd1",
+      "behavioralSha256": "6e26d84e9aa295b633fa3068bb071a7aa896841276d46c96c4db28f046e1a3ee",
       "canonicalPath": "registry/named/ruvnet/agentdb-memory-patterns.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-memory-patterns/SKILL.md"
     },
     "ruvnet/agentdb-optimization": {
-      "contentSha256": "5f470851fc8b06d1d9faa74323c175c440abafdd2e9895e276d29ccbb3239720",
-      "behavioralSha256": "a39c9c5f9bc8576a9459ae233bd6b6fff79f26a40ada2119a67b291567a83d1f",
+      "contentSha256": "d20bcd054cc64cfc5913fa75651f96da3966bd27212341b2e27fd49e32364a48",
+      "behavioralSha256": "d5cf294f198c4dcf8525d7b05dcf8226edcfa8f8e99e6da4f939c468a56ed660",
       "canonicalPath": "registry/named/ruvnet/agentdb-optimization.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-optimization/SKILL.md"
     },
     "ruvnet/agentdb-vector-search": {
-      "contentSha256": "be0d3318bbd4c5b4e5474fc4a8c209ad3d8fd69405770db8cb7f0e04c0427e7f",
-      "behavioralSha256": "d6a2cd55358890ade18b1af91540d393712459ed1e98a7df3515ca1e8c0596dd",
+      "contentSha256": "88b8e231c1220736f27658a8d5fd7002e414290b909784317adab0383412881f",
+      "behavioralSha256": "2dbaee46e98d241aa045ab6f63dbe4546305f000d87b46b31cec1facd6efefca",
       "canonicalPath": "registry/named/ruvnet/agentdb-vector-search.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-vector-search/SKILL.md"
     },
     "ruvnet/agentic-jujutsu": {
-      "contentSha256": "5da048e3dfc35672e286faeb2b90ec9e6edcf8ee0e82ab2f095ff54596cd5140",
-      "behavioralSha256": "9bf768d14a56aba55d196ce05e2adbc469100b5e78bf45ef0494dc92fd4f6c53",
+      "contentSha256": "54049610aaa1cebce16ddc381b5d81fe3bc7f1e7e4d36298669229ec0250c248",
+      "behavioralSha256": "9e395ca00789881e599d769ac6f0a730fc5fea15fbf35d79fa7b22d23fa63a1c",
       "canonicalPath": "registry/named/ruvnet/agentic-jujutsu.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentic-jujutsu/SKILL.md"
     },
     "ruvnet/browser": {
-      "contentSha256": "d5566dd07080f9a962b9cf16473e33102505612444a033afb697c80ef77557cc",
-      "behavioralSha256": "d437921872aee2a767db4c18ff5680269958b6b44635377273aca6bfce759d08",
+      "contentSha256": "1fe8aa14e5751e39e485232b13bee1a968d621d2a2b02f9a3e6cd4eb9297b0a2",
+      "behavioralSha256": "105e3725b488ba6aba31502627c91a79d1a663732acc9bc6ae16ff8105b53c74",
       "canonicalPath": "registry/named/ruvnet/browser.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/browser/SKILL.md"
     },
     "ruvnet/dual-collect": {
       "contentSha256": "3585d317aa322816705e07362425c04f1de72faeb55a7d24e6b36de380a23be5",
@@ -2458,46 +2482,46 @@
       "sourceUrl": "https://github.com/ruvnet/ruflo"
     },
     "ruvnet/flow-nexus-neural": {
-      "contentSha256": "da7af28f18b20ce0d521f8ef198688fac0dd6ace4611ba4df86a2fde81eccf2c",
-      "behavioralSha256": "5a9d4f0ef29372e010da09e84885fe44189968df5a0596f51230c7dd7f951505",
+      "contentSha256": "fe1be8fad6a097a846ed737994cb732e6480ca0f1b12b48693c8cdae32bc8958",
+      "behavioralSha256": "ecadb4403b8797f3ea8d198558796f170a11e246c8a3d895d303de304ed17e91",
       "canonicalPath": "registry/named/ruvnet/flow-nexus-neural.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/flow-nexus-neural/SKILL.md"
     },
     "ruvnet/flow-nexus-platform": {
-      "contentSha256": "09346bd9085b0af07ac545377e03d0d95ad8e70ca69bc058a7381df9338ff6c9",
-      "behavioralSha256": "db22821fa783888b28e0e1260f7eabc908aa4b1f49cc95f01efd101707583928",
+      "contentSha256": "02bdfc6d6ee4f7173754ec1d7727e1ede704fec455f0655fd5a3e75c544f8a95",
+      "behavioralSha256": "bc322a50f958f705e0e49e0eab438f7f7e79307b8bf5fbc444bef7d1d34514d3",
       "canonicalPath": "registry/named/ruvnet/flow-nexus-platform.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/flow-nexus-platform/SKILL.md"
     },
     "ruvnet/flow-nexus-swarm": {
-      "contentSha256": "0c45f4257c2c9f8d04ed3e0e4286a4a87df927a60b2bf81ea826604bd2c5cf9a",
-      "behavioralSha256": "1ae23ec93c84c3b4b739aa532d308b9433c4648dfdd9a22ea32457a77e2fa981",
+      "contentSha256": "cd32e0a97e2349f520a2f792f66d2f0d675acea17e64c00512288599cb3b4d60",
+      "behavioralSha256": "2e6cbf9ecbafdceb8d0dca42eb2fe2ddfc8f8fd92d7ac4b1e1cf1b6121eaa132",
       "canonicalPath": "registry/named/ruvnet/flow-nexus-swarm.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/flow-nexus-swarm/SKILL.md"
     },
     "ruvnet/github-code-review": {
-      "contentSha256": "b6b939b3e9269c988a65aa1495e6d1bec15e134bbc1c1a15398d65b837dac953",
-      "behavioralSha256": "5d6f23fb95c5239ec1d3b7845b6e331d2ab99da412e07c6e9abc1b947c2445b8",
+      "contentSha256": "6e1911b4aa1a491fa42f7f4a8bb3ea4a492eeae798b22a75076634139f20356d",
+      "behavioralSha256": "5ab270d6669d40335a122a651c49e4d58e67b251c9cea61aa0f76ed09fee04f0",
       "canonicalPath": "registry/named/ruvnet/github-code-review.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/github-code-review/SKILL.md"
     },
     "ruvnet/github-multi-repo": {
-      "contentSha256": "e8abae74203d178165eacf4f135e43298f8908b508cff6a4a146a57fe6feafe8",
-      "behavioralSha256": "f4446e5e4685e69c803b54c252ab1b419a0f9d3aa29cc58e57b4f38d99beff8c",
+      "contentSha256": "7702ba4450e6f171f5dbe5d38be9c8e4995d0e8b0228b42ae9be900710332c82",
+      "behavioralSha256": "63d899238f25e06d46294646f7a4cc7fe9763eddad5fb4bccac84defb49e76bf",
       "canonicalPath": "registry/named/ruvnet/github-multi-repo.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/github-multi-repo/SKILL.md"
     },
     "ruvnet/github-project-management": {
-      "contentSha256": "e92ea0ae50a3874075b249869c52719bf5d5aeb3fe902f9133ed4cb7c1099c4f",
-      "behavioralSha256": "3e1864b5ebd057f7589405732dcf18144728643a538de6316170dcf0c1c7da3a",
+      "contentSha256": "5131f0d3244e15d536cef2b0d49eec786441e7c42e2bd3d0d74aacb03e0a0dfb",
+      "behavioralSha256": "ddf146dbaf9a85ba65e57fb7e3a955efa151bc23e04dab7fa79ec1d67ebc5ba9",
       "canonicalPath": "registry/named/ruvnet/github-project-management.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/github-project-management/SKILL.md"
     },
     "ruvnet/github-release-management": {
-      "contentSha256": "c6368acf697245ab45f328cdbadeaed431aedd356ff7069c5dfd3e3c523d160c",
-      "behavioralSha256": "3c3fdcbf81d8913484d48cfa98c4729344c439d84acb526b4510c10eb59b70b9",
+      "contentSha256": "78f16dc5423f8a109fb1c95396d6b1fcbd2fb9aa9639c045ddc445a52111b2a7",
+      "behavioralSha256": "eb3ec89ba0a01d74fa2b7d0539c85cbf2f18df63d2f5e9d4f6fa5bda675ee8d0",
       "canonicalPath": "registry/named/ruvnet/github-release-management.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/github-release-management/SKILL.md"
     },
     "ruvnet/github-suite": {
       "contentSha256": "0ca6d27c5f4a37b9dc2827fdefb90b27c6076598f80fb624a11f116b7573a334",
@@ -2506,10 +2530,10 @@
       "sourceUrl": "https://github.com/ruvnet/ruflo"
     },
     "ruvnet/github-workflow-automation": {
-      "contentSha256": "275c2768eb3a393421cf25037ca285328d532410d6f6419196d07ebfbe85a1c3",
-      "behavioralSha256": "432027b5c0674a3b65563cec317af5a2bded608457e0c699b651e5f07559c4bf",
+      "contentSha256": "28cfe35c648e6bf1a54a62806b02202ebd1feefc3bde791b82b621ef1d9dd26b",
+      "behavioralSha256": "453c79f148749a6a6312f869880c615337fc3fb8d435fef034e4540bbdfedfcb",
       "canonicalPath": "registry/named/ruvnet/github-workflow-automation.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/github-workflow-automation/SKILL.md"
     },
     "ruvnet/hive-mind": {
       "contentSha256": "9ba1c4a102d48b5a30cb365208645afeadb5a6f856f3fea120b11d924ab3d416",
@@ -2518,22 +2542,22 @@
       "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/hive-mind/SKILL.md"
     },
     "ruvnet/hooks-automation": {
-      "contentSha256": "906a3a356793a233ee564adc654de105fd79f60a86da2ac0b3f5e433deed20bb",
-      "behavioralSha256": "8916c1d8232fd0d011b949c29aaa7f82f42d82364c45a28a739cf7815e872cf5",
+      "contentSha256": "a9e78cf3edd973a27469e3d6190096242c2f8b1e0d374ab70996fb03192473c3",
+      "behavioralSha256": "3f9e0e06f426f161c6cb3d4b7c025b178aebd34735055c3b920304702ab8ed20",
       "canonicalPath": "registry/named/ruvnet/hooks-automation.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/hooks-automation/SKILL.md"
     },
     "ruvnet/pair-programming": {
-      "contentSha256": "c9613e96d398e28005f40f1f2a912400d5212438e67d4e33278dd2d045993f81",
-      "behavioralSha256": "e1d0fdbaca1489a79743a4807c76e210cc7416aae5fa198b16d27015bad7c85d",
+      "contentSha256": "da91926187cb539b7e1a6ad27a2f32015477a3e7985a703ac70efbbd5d9d7504",
+      "behavioralSha256": "5a2c6aa05a638717b0df190b7950f2e549563af35152666ebdca15f6500a42b8",
       "canonicalPath": "registry/named/ruvnet/pair-programming.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/pair-programming/SKILL.md"
     },
     "ruvnet/performance-analysis": {
-      "contentSha256": "0bca0856bd1cebbb8cac8028dfae6aa8670932dbb1c9c3fba77fb3b4faf2f1fb",
-      "behavioralSha256": "ff6faea02ee8613cd1458043bdb7b64766bef411fee720f4d48fcd7720c5f650",
+      "contentSha256": "0d64633a3d2dbbdfd666597446555d87ac54e4d211d3dd2f276714ec66149186",
+      "behavioralSha256": "35280df50cddb21161b0c34dd53a0e5590aed88cadb566fc500a39b50b0e6ae3",
       "canonicalPath": "registry/named/ruvnet/performance-analysis.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/performance-analysis/SKILL.md"
     },
     "ruvnet/reasoningbank": {
       "contentSha256": "0b73f348ebd934f438eeb7ced13aac2193d38358081076b35d879a3a9dc4680c",
@@ -2542,16 +2566,16 @@
       "sourceUrl": "https://github.com/ruvnet/ruflo"
     },
     "ruvnet/reasoningbank-agentdb": {
-      "contentSha256": "0f5041510fcf06d8b6417ae7a89fa97fe74e559e78a8347fc1df3af9e49f4d0a",
-      "behavioralSha256": "2ba4056ee53042a6726fa1649665c0b47c02afd5debdf9a96994f56430a9f0bc",
+      "contentSha256": "e88157633aa7a7c6a30e14e9006f11e4d8a7de0f1c156d132bb43c37bd8399a5",
+      "behavioralSha256": "939997bd7c6a05b784b07fff334cee195e4f4508ed67a14d8d8e79141e925e6a",
       "canonicalPath": "registry/named/ruvnet/reasoningbank-agentdb.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/reasoningbank-agentdb/SKILL.md"
     },
     "ruvnet/reasoningbank-intelligence": {
-      "contentSha256": "97e0be8554729165245dfbe6d04d6243203a02feca06698e6e7ac103901fc51a",
-      "behavioralSha256": "d09a72aa405fca369c84ea17a2e539d427b42e0ba05d125e161c4c9d9050dac8",
+      "contentSha256": "1a0d503adb6fc3604ad220771e704f4828585d86f5c4ad235a12e52bf26319c4",
+      "behavioralSha256": "bfe7aef0dce037bfe0d210768661f82d55c3b12703e9109e6a1f8ff8e6f5ec56",
       "canonicalPath": "registry/named/ruvnet/reasoningbank-intelligence.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/reasoningbank-intelligence/SKILL.md"
     },
     "ruvnet/ruflo": {
       "contentSha256": "99e4e549be24b0fc3fb8e80fada7014e58c3e044f2b1608181a0f4196f4be62e",
@@ -2566,106 +2590,106 @@
       "sourceUrl": "https://github.com/ruvnet/ruflo"
     },
     "ruvnet/skill-builder": {
-      "contentSha256": "693d44f6c779a736c756f477ab888ee909c1a6241f3ab861e7fbbbc5eccce071",
-      "behavioralSha256": "6d27567885fc1cc7e6f6515ce56988c07380d4fed8a8ba887c733ec7edb0ca35",
+      "contentSha256": "279e65fd02e3cf405b3fa990f6e24433717e8c428884132242e9784d2acbc662",
+      "behavioralSha256": "4fda5856256312f612565602622a63b67312528e6a661388ba376053afb877d6",
       "canonicalPath": "registry/named/ruvnet/skill-builder.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/skill-builder/SKILL.md"
     },
     "ruvnet/sparc-methodology": {
-      "contentSha256": "79cdda8171c61913d9caf9b26a2b5300668b7665a707d993b64b937d7abf067e",
-      "behavioralSha256": "b384043833532e8ba4e95a434ec744a35cd5a565321f2a351a4320996881cb8b",
+      "contentSha256": "4c2a997a740169d6f6ccc1d941509d7438899ed1cf3f1226eb1bfd95d09d452c",
+      "behavioralSha256": "460f88f5546cf27e29ae6477fdafd0fa4648ba5c3c07d21a0cbc5d04e574bde0",
       "canonicalPath": "registry/named/ruvnet/sparc-methodology.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/sparc-methodology/SKILL.md"
     },
     "ruvnet/stream-chain": {
-      "contentSha256": "4f09bf1764e2e1133cb3ae747677a4701d36fbb2c598c415217680f0cb10d1e7",
-      "behavioralSha256": "5964d653e4f550fd5b97f408150ef480a4d40842af0e7692e835cd2c2fbb8b85",
+      "contentSha256": "c7e37987d828d92fa7b8463b2a65402fdcf19a20cbc300aa7bdc199a93d863a0",
+      "behavioralSha256": "092eaf6c333a88c76ac30bc2751db2324c36197fdeb15898f70ec1c645302508",
       "canonicalPath": "registry/named/ruvnet/stream-chain.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/stream-chain/SKILL.md"
     },
     "ruvnet/swarm-advanced": {
-      "contentSha256": "8863dcfc506b1303a3cabc894063fb515006d0df6b1666b3277fd0b19590b6fe",
-      "behavioralSha256": "ee1097408f950622e2324c2a09c2642fb870a0cd277e612b42b53ecba800ca2a",
+      "contentSha256": "2cf386b011392ddf6ee919504ce85de5113820fa17fc08c4f5a6256f80b51587",
+      "behavioralSha256": "b65eeac6e40dfbef19cf3ccedc559e74780cab76c97c2fd2395d5a59d55c8076",
       "canonicalPath": "registry/named/ruvnet/swarm-advanced.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/swarm-advanced/SKILL.md"
     },
     "ruvnet/swarm-orchestration": {
-      "contentSha256": "d2952acd28b7b3b581ca806b471162fbe5352a51e9b267d83d3fe911fb0d4f2b",
-      "behavioralSha256": "f0a651395ac687bf8a5d7f744f3a433069b3b4c485ae879b21e363c431033969",
+      "contentSha256": "e8b5fe873f14ff4ed1d47833823bc2587ed8c2ae52834f8a3f11df4e83352c2a",
+      "behavioralSha256": "906fec5f1eb0f2d185c2153a9e329ab2c85501de755e8f7bd6cb2dccd7b55dda",
       "canonicalPath": "registry/named/ruvnet/swarm-orchestration.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/swarm-orchestration/SKILL.md"
     },
     "ruvnet/v3-cli-modernization": {
-      "contentSha256": "d0f43fd5a98c9841174977fe042e0beb189d79c39dc430d11a4611ded4db6441",
-      "behavioralSha256": "f71546649be649d2adb7b419ab406aa7dea53de86dd4c1b4721781570a182c1a",
+      "contentSha256": "0af836dcd8c3e0a7d30a7217300549d1144bf22ca88fcbab546e7f5bad56af6c",
+      "behavioralSha256": "61bb1bc0d1da376659d048cf79d7b0572e76faeb42c8e8a5d663e1c02a4fe620",
       "canonicalPath": "registry/named/ruvnet/v3-cli-modernization.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-cli-modernization/SKILL.md"
     },
     "ruvnet/v3-core-implementation": {
-      "contentSha256": "2ec43d3fd349118d7ed2bf099fdf3b3a15912b45f49dac166304cc885d97057f",
-      "behavioralSha256": "c8caf7ab2fcc5a69d3bdba872619a7a09c0e5ebb61b43e7247033483ff3921e7",
+      "contentSha256": "c9a3719fdaec2cd928de0d79411645220496ca14e9410888d9dbb2fc6781758d",
+      "behavioralSha256": "ebeb50b282c301db8a0bf2467f8ca48e6603764ca0e94f2fee8423e23d9d38f5",
       "canonicalPath": "registry/named/ruvnet/v3-core-implementation.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-core-implementation/SKILL.md"
     },
     "ruvnet/v3-ddd-architecture": {
-      "contentSha256": "f78a250b272a3095e250cab673215c97e73ab7b9939e79b541b3127a4c0f654d",
-      "behavioralSha256": "647c506cf722f10a1780215823a34750af93e067f997587424b26cee2fd5aaf8",
+      "contentSha256": "3b792f31c131f49c8242ec282b7a16980f6698f6fda8a93651a15bf74c333186",
+      "behavioralSha256": "bdbafae3b4ad7d09ae5c9050e0e545390cd07045e2b95f1f16ad71bfd298e973",
       "canonicalPath": "registry/named/ruvnet/v3-ddd-architecture.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-ddd-architecture/SKILL.md"
     },
     "ruvnet/v3-integration-deep": {
-      "contentSha256": "9a5980d80a612e72dfcf6a40b57d4efd616713afcf4210b5dee30d9aacbad3de",
-      "behavioralSha256": "6fe0b6b714e3da9ebbc66e81f5548b666f678e2aec50104d0565d1b25d9206c1",
+      "contentSha256": "47adee125ec598e6e9e2cb50f54e99ca839d7a03977dc28ba6fd933b83c7e9b1",
+      "behavioralSha256": "e552336977ffe63d5ad9649a886073d125c8be4c82e150fee395540630254b7c",
       "canonicalPath": "registry/named/ruvnet/v3-integration-deep.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-integration-deep/SKILL.md"
     },
     "ruvnet/v3-mcp-optimization": {
-      "contentSha256": "b3ce87da01ddbd01e009b17ed71869d3ad7a07c04b4a002ba0753240d4912552",
-      "behavioralSha256": "490e66316052737c40aa046fc8fd87d1cf600a4961b09cd02bb066d5a99dfd1b",
+      "contentSha256": "6e8da5dca1ddeb9c6ce5c086c1dbf4e26ed83ed55c8fbb4fa8822cdab6aa8e44",
+      "behavioralSha256": "dcd48da1d983f6e0df7da62b87dbb4f91ced85abce071a54f9639d96510ddc8c",
       "canonicalPath": "registry/named/ruvnet/v3-mcp-optimization.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-mcp-optimization/SKILL.md"
     },
     "ruvnet/v3-memory-unification": {
-      "contentSha256": "f4f65e9da40a40efddb88afd5f98583cb114e7b8e91bc7170c6e88918d5d49eb",
-      "behavioralSha256": "4745484cebb3bcf83796c55eb8014ddc30da0bc46cf1de9841b3617a4869e50e",
+      "contentSha256": "635e41c2610c24590a4c2753932685b2c0577048974a01679d70be80f490b0a6",
+      "behavioralSha256": "69e8b2156f87975f72de21a5ba7d55c8d81c011a200787ff70e560a5210582f3",
       "canonicalPath": "registry/named/ruvnet/v3-memory-unification.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-memory-unification/SKILL.md"
     },
     "ruvnet/v3-performance-optimization": {
-      "contentSha256": "e03954eef3055f161c6f96365dddb83f413891f04badf20bd7bcfc68a7e87e88",
-      "behavioralSha256": "f6b04fefa3907d58ef52d00ab3e0be5dc69b6faf2c1092d771563ba73ff2c5bd",
+      "contentSha256": "4cc53b673cdb67d083a116fd86a7b43c1109fce1c77eb112127beadc124b209b",
+      "behavioralSha256": "43ae3d1c39de8af1736c0c51b6d0d29d8e57de8eb34df94ec21a669810450f0e",
       "canonicalPath": "registry/named/ruvnet/v3-performance-optimization.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-performance-optimization/SKILL.md"
     },
     "ruvnet/v3-security-overhaul": {
-      "contentSha256": "3372c3b98e41da349fe7bc41000378412ed5fd6570c01cb9b54033c77f26983c",
-      "behavioralSha256": "8ac2ff49934c377f1020e7810faa3923bc830fffeeba66cf92ac3ce6abff5fa7",
+      "contentSha256": "afcc795ff4a10fb608447116f5f6cd024fc70e55f859ead59be569d2abfa76ad",
+      "behavioralSha256": "36ad8702c083747b127c35c7162bfb67e2475bf564da2444e08b9801d10ec1f1",
       "canonicalPath": "registry/named/ruvnet/v3-security-overhaul.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-security-overhaul/SKILL.md"
     },
     "ruvnet/v3-swarm-coordination": {
-      "contentSha256": "203c3eabad5cefd7ab459aaa978d0cc1398752f3ca77a5036cd2aa2825a80109",
-      "behavioralSha256": "4ba2d8deec64683fa80df5af35d8a1f1807e465c69255f176c6b48c7ad57dda2",
+      "contentSha256": "5b5c55f679db90a9bfafe94674ecbb2f72a3a46d8ee60084bfeb766e049ebd76",
+      "behavioralSha256": "584a21c8be42c4497998d51837ec385d35af267f98fa362080020dea99211a26",
       "canonicalPath": "registry/named/ruvnet/v3-swarm-coordination.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-swarm-coordination/SKILL.md"
     },
     "ruvnet/verification-quality": {
-      "contentSha256": "0ffbc2d4b4545302fa1d55dee6a6dbc0d1fdbb0aa07307edefb71ed247f9f70f",
-      "behavioralSha256": "ff5d129025801b9ed7dd28f0e75a731be55cadcd34b04e429a70a69da0b02eed",
+      "contentSha256": "d1dad3dd89662a61ccfced0e53a028c56d6def462faf022cd5df1d14dae4224c",
+      "behavioralSha256": "1e8b2556f3d5995b535a3b81237e7a255e429c745c765cb784962c4fdfd6e9a9",
       "canonicalPath": "registry/named/ruvnet/verification-quality.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/verification-quality/SKILL.md"
     },
     "ruvnet/worker-benchmarks": {
-      "contentSha256": "3e06251616f7ed5ac190f59ad9dedaa1b992f20c27e0abbd6115fda10c406e68",
-      "behavioralSha256": "676290b9574bb258eb16c433012bf8f43111cdf3d77e0204ee6a7183671ae999",
+      "contentSha256": "416021b648627f584320f75ba84acabb38607324a078bc84612f1989b79cb320",
+      "behavioralSha256": "edfeff1ebd5a13491dfe51fb47d0d68129919cfb244fc41c7b48660e83d773ae",
       "canonicalPath": "registry/named/ruvnet/worker-benchmarks.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/worker-benchmarks/SKILL.md"
     },
     "ruvnet/worker-integration": {
-      "contentSha256": "a20451b3e9a4be0260628e30ed35f016b10fab470831790ef232c0221b3282bc",
-      "behavioralSha256": "02e9971b0454d3469b68f7f44140ffc72c4ed785e1067f125d9f400f9c57f2e4",
+      "contentSha256": "48b42bd71b84c2cdb00802afda5a336e6bb75a66994144a4a67d9ac8cdc4a696",
+      "behavioralSha256": "f051eb0b6a3f77d17c7bab7200b2085491635a6324b73f63ff694c12ad209aab",
       "canonicalPath": "registry/named/ruvnet/worker-integration.md",
-      "sourceUrl": "https://github.com/ruvnet/ruflo"
+      "sourceUrl": "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/worker-integration/SKILL.md"
     },
     "safishamsi/graphify": {
       "contentSha256": "f53e1b4049f89e5081fc96f3889f0c60f79f3dffb66f401a1f99f75f289d59bc",
@@ -2786,6 +2810,12 @@
       "behavioralSha256": "7a5281102e94ee014ddb8b056be60ac0d35027d83bce53a6b5689ab888f173f1",
       "canonicalPath": "registry/named/theqtcompanyrnd/qt-qml-review.md",
       "sourceUrl": "https://github.com/TheQtCompanyRnD/agent-skills/blob/main/skills/qt-qml-review/SKILL.md"
+    },
+    "timini/verify": {
+      "contentSha256": "13732a0a72369111dabfcfc89bcbe6f82e05c389ad46903e0f062e4d73e2bba0",
+      "behavioralSha256": "16453ba1d75302f2ab07d2947d98c6e19a3134fbd8c143fe3e0801ea7e11dcca",
+      "canonicalPath": "registry/named/timini/verify.md",
+      "sourceUrl": "https://github.com/timini/agentic-verification/blob/main/plugin/skills/verify/SKILL.md"
     },
     "trailhq/trail-code": {
       "contentSha256": "3b5eb51b84ec98f6017019a8638c09ba67de173c182ef399b532a9db7feb0c3b",
