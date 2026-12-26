@@ -431,6 +431,29 @@ python3 scripts/check_workflow_hygiene.py --prune-baseline  # drop entries whose
 * The same job runs **zizmor** (`--min-severity high --min-confidence high`) as advisory output
   only. Its measured precision and the proposed ratchet criteria are in `scripts/lint/zizmor-triage.md`.
 
+### H. Stale Artifact Guard fails (generated files go back to an old state)
+`.github/workflows/stale-artifact-guard.yml` stops a PR from putting back an old copy of a generated
+file whose drift `build_docs.py --check` only warns about: trending data, badges, OG cards, OKF, the
+3D layout, and routine API, index and ledger drift (#2500). It usually means a merge of `main` kept
+the branch's copy.
+```bash
+python3 scripts/check_stale_artifacts.py        # same check as CI: HEAD against origin/main
+python3 scripts/review_meta_close.py check      # the same rules on the staged result, also mid-merge
+```
+* **`would undo what origin/main already published`**: run the printed `git restore` command, then
+  commit. Each file is listed with the reason: a merge kept the branch's side, or the bytes equal an
+  earlier version.
+* **`review/meta/* branches must keep main's copy`**: a curation branch never changes
+  `docs/api/v1/trending/**`. Restore it the same way. No label lifts this rule.
+* **The old state is right** (for example a badge after a rank correction is undone, or a deliberate
+  revert): a maintainer adds the label `allow-artifact-rollback`. The files are then listed as a
+  warning. Locally, use `review_meta_close.py check --allow-rollback`.
+* **Exit 2**: the history needed for the answer is missing. In a shallow clone run
+  `git fetch --unshallow --filter=blob:none origin`. The guard fails closed.
+* New regenerations pass, and so does removing a page that was already published. Automated release
+  branches in this repository may rebuild a file to earlier bytes; a merge that kept an old copy
+  still fails there.
+
 ## 5. Safe Merging & Conflict Resolution
 
 * **Class P vs Class S generated artifacts** (codified in PR #800): two distinct classes of generated files live in this repo, and confusing them caused a 12-hour site outage in June 2026 (see `founder/handovers/EPIC780_OPTION_A_DECISION.md`).
