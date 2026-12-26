@@ -1689,8 +1689,8 @@
                   <td>—</td>
                 </tr>
                 <tr data-summary="Run or resume. Never merges or pushes to main.">
-                  <td><code>full run [--observe | --triage | --verify | --retro] [--routine N] [--debt ID] [--resume RUN] [--afk] [--trigger {manual,scheduled}] [--no-agents] [--integration-branch B] [--push] [--ledger {auto,git,local}] [--json]</code></td>
-                  <td style="max-width: 420px;">Run or resume the deterministic pipeline. Observation, triage, verification, and retro modes narrow the phases; <code>--no-agents</code> never dispatches Class B work. Actions needing a model or forge are emitted for a driver. Never merges or pushes to <code>main</code>.</td>
+                  <td><code>full run [--observe | --triage | --verify | --retro] [--routine N] [--debt ID] [--resume RUN] [--afk] [--trigger {manual,scheduled}] [--browser-collection {local,external}] [--no-agents] [--integration-branch B] [--push] [--ledger {auto,git,local}] [--json] [--refresh-census [OWNER/NAME]]</code></td>
+                  <td style="max-width: 420px;">Run or resume the deterministic pipeline. Observation, triage, verification, and retro modes narrow the phases; <code>--no-agents</code> never dispatches Class B work. <code>--browser-collection external</code> starts no browser collector and reads only the validated artifact of an earlier job. <code>--refresh-census</code> collects the pull-request and issue censuses again when one is missing or about to expire; without a name it uses the checkout's origin. Actions needing a model or forge are emitted for a driver. Never merges or pushes to <code>main</code>.</td>
                   <td>—</td>
                 </tr>
                 <tr data-summary="Record a driver action result.">
