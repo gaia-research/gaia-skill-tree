@@ -7,6 +7,7 @@ Covers:
   - docs/okf/index.json is deterministic (same inputs → same JSON)
   - robots.txt allows /skills/ and /benchmarks/
 """
+import importlib.util
 import json
 import re
 import subprocess
@@ -156,12 +157,55 @@ def test_okf_index_shape():
     assert data.get("generatedAt") is None, "generatedAt should be null (frozen)"
     assert isinstance(data.get("families"), list), "families should be a list"
     family_ids = [f["id"] for f in data["families"]]
-    for required_id in ["basic", "extra", "ultimate"]:
+    # extra/ultimate are retired types, kept as empty entries for outside readers.
+    for required_id in ["basic", "extra", "ultimate", "fusion"]:
         assert required_id in family_ids, f"Expected family '{required_id}' in index.json"
     for family in data["families"]:
         assert "count" in family
         assert "skills" in family
         assert family["count"] == len(family["skills"])
+
+
+def test_okf_index_lists_fusion_skills():
+    """The index used to know only the retired types, so it listed no fusions (#1230, slice 2).
+
+    It is compared with the committed pages, not with the registry: a curation PR
+    leaves docs/okf/ alone, so the bundle may lag behind registry/nodes/."""
+    fusions = [
+        path for path in (REPO_ROOT / "registry" / "nodes").rglob("*.json")
+        if json.loads(path.read_text(encoding="utf-8"))["type"] == "fusion"
+    ]
+    assert fusions, "no fusions in registry/nodes; this test no longer checks anything"
+
+    okf = DOCS_DIR / "okf"
+    data = json.loads((okf / "index.json").read_text(encoding="utf-8"))
+    listed = {s["id"] for f in data["families"] if f["id"] == "fusion" for s in f["skills"]}
+    assert listed, f"registry has {len(fusions)} fusions but docs/okf/index.json lists none"
+    pages = {p.stem for p in (okf / "skills" / "fusion").glob("*.md")} - {"index"}
+    assert listed == pages
+
+
+def test_okf_index_reads_escaped_frontmatter(tmp_path):
+    """Page values are JSON strings: escapes are decoded and inner quotes don't cut the text."""
+    spec = importlib.util.spec_from_file_location(
+        "buildSkillsIndex_1230", SCRIPTS_DIR / "buildSkillsIndex.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    page = tmp_path / "combo.md"
+    page.write_text(
+        '---\ntitle: "The \\"Combo\\" skill"\ndescription: "Build \\u2014 then test."\n---\n\n# Combo\n',
+        encoding="utf-8")
+    assert module._parse_skill(page) == {
+        "id": "combo", "name": 'The "Combo" skill', "summary": "Build \u2014 then test."}
+
+
+def test_okf_index_pages_link_fusions_to_real_pages():
+    """The bundle's root and folder index pages list fusions, and each link resolves."""
+    okf = DOCS_DIR / "okf"
+    for index in (okf / "index.md", okf / "skills" / "fusion" / "index.md"):
+        links = re.findall(r"\]\((/skills/[^)]+)\)", index.read_text(encoding="utf-8"))
+        assert any(link.startswith("/skills/fusion/") for link in links), index
+        assert [link for link in links if not (okf / link.lstrip("/")).is_file()] == [], index
 
 
 # ── robots.txt tests ──────────────────────────────────────────────────────────

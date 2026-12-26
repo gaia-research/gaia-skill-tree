@@ -2,8 +2,9 @@
 """
 buildSkillsIndex.py — generate docs/okf/index.json from existing OKF markdown files.
 
-Reads docs/okf/skills/{basic,extra,ultimate}/*.md and emits docs/okf/index.json
-with a machine-readable summary consumed by docs/skills/index.js.
+Reads docs/okf/skills/<family>/*.md and emits docs/okf/index.json, a public
+machine-readable summary of the generic skills. The site page that read it
+(docs/skills/) was removed in 59ee5a960, so any reader is outside this repo.
 
 Deterministic: generatedAt is null (avoids timestamp drift on unrelated PRs).
 
@@ -22,10 +23,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OKF_DIR = ROOT / "docs" / "okf"
-FAMILIES = ["basic", "extra", "ultimate"]
+# "basic" and "fusion" are the live types. "extra" and "ultimate" were folded
+# into "fusion" (#997); they stay as empty families, in their old positions, so
+# an outside reader of the file that looks them up doesn't break.
+FAMILIES = ["basic", "extra", "ultimate", "fusion"]
 
-_RE_FM_TITLE = re.compile(r'^title:\s*"?([^"\n]+)"?', re.MULTILINE)
-_RE_FM_DESC = re.compile(r'^description:\s*"?([^"\n]*)"?', re.MULTILINE)
+
+
+def _frontmatter_value(fm: str, key: str) -> str:
+    """Return one frontmatter value. build_okf_bundle.py writes them as JSON strings."""
+    match = re.search(rf"^{key}:[ \t]*(.*)$", fm, re.MULTILINE)
+    raw = match.group(1).strip() if match else ""
+    return json.loads(raw).strip() if raw.startswith('"') else raw
 
 
 def _parse_skill(md_path: Path) -> dict:
@@ -37,11 +46,8 @@ def _parse_skill(md_path: Path) -> dict:
     fm_match = re.match(r'^---\n(.*?)\n---', text, re.DOTALL)
     fm = fm_match.group(1) if fm_match else ""
 
-    title_m = _RE_FM_TITLE.search(fm)
-    name = title_m.group(1).strip() if title_m else skill_id.replace("-", " ").title()
-
-    desc_m = _RE_FM_DESC.search(fm)
-    summary = desc_m.group(1).strip() if desc_m else ""
+    name = _frontmatter_value(fm, "title") or skill_id.replace("-", " ").title()
+    summary = _frontmatter_value(fm, "description")
 
     return {"id": skill_id, "name": name, "summary": summary}
 

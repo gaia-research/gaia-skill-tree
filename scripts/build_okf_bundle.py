@@ -5,6 +5,8 @@ import re
 import sys
 from pathlib import Path
 
+from buildSkillsIndex import FAMILIES
+
 ROOT = Path(__file__).resolve().parents[1]
 GAIA_JSON_PATH = ROOT / "registry" / "gaia.json"
 OKF_DIR = Path(sys.argv[1]) if len(sys.argv) > 1 else (ROOT / "docs" / "okf")
@@ -102,8 +104,8 @@ timestamp: "{timestamp}"
         with open(file_path, "w", encoding="utf-8") as f_out:
             f_out.write(frontmatter + "\n" + body)
 
-    # Generate folder indexes for subdirectories (skills/basic/, skills/extra/, etc.)
-    for stype in ["basic", "extra", "ultimate", "unique"]:
+    # Generate folder indexes for subdirectories (skills/basic/, skills/fusion/)
+    for stype in ["basic", "fusion"]:
         type_skills = [s for s in skills if s.get("type") == stype]
         if type_skills:
             sub_index_md = f"""# {stype.capitalize()} Skills
@@ -114,7 +116,7 @@ timestamp: "{timestamp}"
                 name = s.get("name", sid)
                 desc = s.get("summary", s.get("description", ""))
                 desc_clean = re.sub(r'\s+', ' ', desc).strip()
-                sub_index_md += f"* [{name}](/{sid}.md) - {desc_clean}\n"
+                sub_index_md += f"* [{name}](/skills/{stype}/{sid}.md) - {desc_clean}\n"
                 
             with open(OKF_DIR / "skills" / stype / "index.md", "w", encoding="utf-8") as f_sub_index:
                 f_sub_index.write(sub_index_md)
@@ -131,7 +133,7 @@ Welcome to the agent-readable Open Knowledge Format (OKF) bundle of the Gaia Ski
 ## Registry Index
 
 """
-    for stype in ["ultimate", "extra", "basic"]:
+    for stype in ["fusion", "basic"]:
         type_skills = [s for s in skills if s.get("type") == stype]
         if type_skills:
             index_md += f"### {stype.capitalize()} Skills ({len(type_skills)})\n\n"
@@ -146,14 +148,17 @@ Welcome to the agent-readable Open Knowledge Format (OKF) bundle of the Gaia Ski
     with open(OKF_DIR / "index.md", "w", encoding="utf-8") as f_index:
         f_index.write(index_md)
 
-    # ── emit index.json for the /skills/ aggregated index page (W5) ──────────
+    # ── emit index.json (buildSkillsIndex.py rewrites it afterwards) ─────────
     _build_okf_index(skills, OKF_DIR)
 
     print("[OK] OKF Bundle generated successfully in docs/okf/!")
 
 
 def _build_okf_index(skills: list, okf_dir):
-    """Emit docs/okf/index.json — machine-readable index consumed by docs/skills/index.js.
+    """Emit docs/okf/index.json — the public machine-readable index.
+
+    buildSkillsIndex.py runs after this in `gaia dev docs` and writes the committed
+    copy; both use its family list.
 
     Shape::
         {
@@ -162,7 +167,8 @@ def _build_okf_index(skills: list, okf_dir):
           "families": [
             {"id": "basic",    "count": N, "skills": [{"id": "...", "name": "...", "summary": "..."}, ...]},
             {"id": "extra",    ...},
-            {"id": "ultimate", ...}
+            {"id": "ultimate", ...},
+            {"id": "fusion",   ...}
           ]
         }
     """
@@ -170,7 +176,7 @@ def _build_okf_index(skills: list, okf_dir):
     import json as _json
 
     families = []
-    for stype in ["basic", "extra", "ultimate"]:
+    for stype in FAMILIES:
         type_skills = sorted(
             [s for s in skills if s.get("type") == stype],
             key=lambda x: x.get("name", ""),
