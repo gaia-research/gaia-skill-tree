@@ -14,10 +14,13 @@ Owners
   lead.integrate   gh: merge commit into a dev/* integration branch, never main
   forge.close_issue  scripts/steward_issue_close.py: one proven closure (#2130)
 
-Before the first run the driver refreshes the GitHub issue census that the
-issue-hygiene sensor reads (scripts/steward_issue_census.py, REST, fail closed).
-A census that cannot be trusted is removed, so the sensor reports its input
-missing rather than reconciling against stale rows. `--no-census` skips this.
+Before the first run the driver collects the two GitHub censuses the sensors
+read (scripts/steward_issue_census.py and scripts/steward_pr_census.py, fail
+closed). A census that cannot be trusted is removed, so the sensor reports its
+input missing rather than reconciling against stale rows. A pull-request census
+is valid for one hour and a run can take longer, so every run and resume also
+gets `--refresh-census`: the runner collects a census again before a phase or a
+verification that would outlive it. `--no-census` skips both.
 
 Anything else is reported and not executed. Nothing is faked: an agent that
 produces no usable outcome is not recorded.
@@ -301,6 +304,7 @@ class Driver:
         self.lastStatus: str | None = None
         self.censusReport: dict[str, Any] | None = None
         self.prCensusReport: dict[str, Any] | None = None
+        self.censusRefreshes: list[dict[str, Any]] = []
         self.startedAt = self.clock()
 
     # -- configuration -----------------------------------------------
@@ -342,6 +346,8 @@ class Driver:
             tail += ["--oneshot", o.oneshot]
         if noAgents:
             tail.append("--no-agents")
+        if o.census:
+            tail += ["--refresh-census", o.repo]
         tail += ["--ledger", o.ledger]
         if o.integrationBranch:
             tail += ["--integration-branch", o.integrationBranch]
@@ -827,6 +833,8 @@ class Driver:
                 self.runIds.append(runId)
             status = view.get("status")
             self.lastStatus = status
+            if view.get("censusRefreshes"):
+                self.censusRefreshes = list(view["censusRefreshes"])
             if code == EXITREFUSEDINPUT:
                 return self.stop(EXITREFUSEDINPUT, f"runner refused input: {err.strip()[-300:]}")
             if code == EXITBLOCKED or status == "blocked":
@@ -888,6 +896,7 @@ class Driver:
             },
             "census": self.censusReport or {"state": "skipped", "detail": "census refresh disabled for this run"},
             "prCensus": self.prCensusReport or {"state": "skipped", "detail": "census refresh disabled for this run"},
+            "censusRefreshes": self.censusRefreshes,
             "options": {"integrationBranch": self.options.integrationBranch,
                         "ledger": self.options.ledger, "push": self.options.push,
                         **({"oneshot": self.options.oneshot} if self.options.oneshot else {})},
@@ -922,6 +931,8 @@ def renderMarkdown(report: Mapping[str, Any]) -> str:
         f"- Issue census: {report['census']['state']} ({report['census']['detail']})",
         f"- Pull-request census: {report['prCensus']['state']} ({report['prCensus']['detail']})",
     ]
+    lines += [f"- Census collected again during the run: {entry['census']} before {entry['phase']}: {entry['state']} "
+              f"({entry['detail']})" for entry in report["censusRefreshes"]]
     if report["stopReason"]:
         lines.append(f"- Stopped: {report['stopReason']}")
     lines += ["", "### Handled", ""]

@@ -81,6 +81,7 @@ from gaia_cli.steward.ledger import (
     update,
     upsert_work,
 )
+from gaia_cli.steward.censusrefresh import CensusRefresher, censusStates
 from gaia_cli.steward.ledgertelemetry import LedgerTelemetry, operationOf
 from gaia_cli.steward.lane import (
     Lane,
@@ -125,6 +126,10 @@ MERGEACTION = "forge.merge_pr"
 CLOSEPRACTION = "forge.close_pr"
 RECEIPTDIRECTORY = Path(".gaia/steward/issue-hygiene/receipts")
 REASONCODE = re.compile(r"[a-z][a-z0-9-]{0,39}")
+
+# Phases that act on an observation, and so on the censuses behind it.
+OBSERVINGPHASES = frozenset({"observe", "triage", "class_a", "class_b", "verify", "reobserve", "retro", "report"})
+MAXCENSUSREFRESHES = 20
 
 PHASES = (
     "recover", "reconcile", "observe", "triage", "class_a", "class_b",
@@ -310,6 +315,9 @@ class FullRunConfig:
     clock: Callable[[], datetime] = _utcNow
     controller_factory: Callable[[], StewardController] | None = None
     prCoordinatorFactory: Callable[[], Any] | None = None
+    # Collects a census again when it is missing or about to expire (`--refresh-census`, #2770). None: the run stays
+    # offline and only judges the census files it was given.
+    censusRefresher: CensusRefresher | None = None
     # Durable cross-host evidence custody (issue #2448). "git" makes every Class B boundary fail closed
     # with `BLOCKED: provenance unavailable` unless the original receipts, diff, proof and verdict are
     # durable on the shared steward/evidence ref and read back. None resolves GAIA_STEWARD_EVIDENCE.
@@ -388,6 +396,7 @@ class RunView:
     error: str | None = None
     browser: dict[str, bool] | None = None
     oneShot: dict[str, Any] | None = None
+    censusRefreshes: list[dict[str, Any]] = field(default_factory=list)
 
     @property
     def exitCode(self) -> int:
@@ -418,6 +427,8 @@ class RunView:
             data["browser"] = self.browser
         if self.oneShot is not None:
             data["oneShot"] = self.oneShot
+        if self.censusRefreshes:
+            data["censusRefreshes"] = self.censusRefreshes
         if self.holder is not None:
             data["holder"] = self.holder
             data["holderPhase"] = self.holderPhase
@@ -504,6 +515,7 @@ class FullRunner:
         self._policy: StewardPolicy | None = None
         self._controller: StewardController | None = None
         self._scans: dict[str, ScanResult] = {}
+        self._censusesRead: dict[str, dict[str, Any]] = {}
         self._snapshot: dict[str, Any] | None = None
         self._telemetry = LedgerTelemetry(self.root, transport=config.store.transport, clock=config.clock)
         self._handlers: dict[str, Callable[[str], bool]] = {
@@ -898,6 +910,8 @@ class FullRunner:
             self._validateRunCampaignDecisions(run)
             try:
                 self._supersede(runId)
+                if run["phase"] in OBSERVINGPHASES:
+                    self._refreshCensuses(runId, run["phase"])
                 self._recoverLostPackets(runId)
                 run = self._loadRun(runId)
                 if run["phase"] == "done" and run["status"] == "awaiting-action":
@@ -953,17 +967,17 @@ class FullRunner:
         policy = self._policyLoaded()
         controller = self._controllerInstance()
         active_scan = controller.scan(self.root)
-        self._scans[runId] = active_scan
+        self._hold(runId, active_scan)
         for action in lost:
             if not _is_scan_fresh(active_scan, self.root, policy=policy, controller=controller):
                 active_scan = controller.scan(self.root)
-                self._scans[runId] = active_scan
+                self._hold(runId, active_scan)
             try:
                 result, text = render_dispatch_prompt(
                     self.root, action["debtId"], controller=controller, policy=policy, scan=active_scan
                 )
                 active_scan = result.scan
-                self._scans[runId] = active_scan
+                self._hold(runId, active_scan)
             except RoutingError:
                 text = None
             rendered[action["stepId"]] = text
@@ -1444,8 +1458,10 @@ class FullRunner:
         controller = self._controllerInstance()
         receipts = self.root / policy.state_directory / policy.receipts_directory
 
+        judged = {debt_id: item.get("build") for debt_id, item, _diff, _proof in resolved_targets}
         verifications: list[dict[str, Any]] = []
         for debt_id, item, diff_path, proof_path in resolved_targets:
+            self._refreshCensuses(runId, "reverify", holdsLease=False)
             try:
                 result, diff_text, outputs = render_verification(
                     self.root,
@@ -1531,6 +1547,9 @@ class FullRunner:
                     raise FullRunError(
                         f"work item {debt_id} concurrently modified: runId is {work.get('runId')!r}"
                     )
+
+                if work.get("build") != judged[debt_id]:
+                    raise FullRunError(f"work item {debt_id} concurrently modified: it holds another build now")
 
                 if v["status"] == "deferred":
                     work["lastDeferral"] = v["reason"]
@@ -2214,6 +2233,7 @@ class FullRunner:
             error=run.get("error"),
             browser=copy.deepcopy(run.get("options", {}).get("browser")),
             oneShot=copy.deepcopy(run.get("oneShot")),
+            censusRefreshes=copy.deepcopy(run.get("censusRefreshes") or []),
         )
 
     # ------------------------------------------------------------------
@@ -2242,11 +2262,57 @@ class FullRunner:
         self._mutateRun(runId, apply, message=f"steward full {phase}")
         return True
 
+    def _hold(self, runId: str, scan: ScanResult) -> ScanResult:
+        """Keep the scan this run acts on, with what the censuses said when it started."""
+
+        if self._scans.get(runId) is not scan:
+            self._scans[runId] = scan
+            self._censusesRead[runId] = self._censuses(parseTime(scan.receipt.started_at))
+        return scan
+
+    def _censuses(self, at: datetime | None = None) -> dict[str, Any]:
+        return censusStates(self.root, self._policyLoaded(), at or self._controllerInstance().clock())
+
     def _scanFor(self, runId: str) -> ScanResult:
-        if runId not in self._scans:
-            self._scans[runId] = self._controllerInstance().scan(self.root)
-            self._forget()  # a scan takes minutes; the next decision starts from the ledger as it is now
-        return self._scans[runId]
+        """The scan this run acts on. A census that was replaced or has expired since then forces a new scan."""
+
+        held = self._scans.get(runId)
+        if held is None or self._censusesRead[runId] != self._censuses():
+            held = self._newScan(runId)
+        return held
+
+    def _newScan(self, runId: str) -> ScanResult:
+        scan = self._hold(runId, self._controllerInstance().scan(self.root))
+        self._forget()  # a scan takes minutes; the next decision starts from the ledger as it is now
+        return scan
+
+    def _heldScan(self, runId: str) -> ScanResult:
+        """The scan the last phase acted on. Never scans again while one is held, so it is safe inside a write."""
+
+        held = self._scans.get(runId)
+        return self._scanFor(runId) if held is None else held
+
+    def _refreshCensuses(self, runId: str, phase: str, *, holdsLease: bool = True) -> None:
+        """Collect a census again when it is missing or will not outlast the next step. Off unless the run asked for it.
+
+        Nothing here decides anything. A collection that failed leaves a file the sensors report as stale, missing or
+        incomplete, and the work that needs it is deferred. Each attempt is recorded, which also renews the run lease.
+        """
+
+        refresher = self.config.censusRefresher
+        if refresher is None:
+            return
+        policy = self._policyLoaded()
+        for source in refresher.sources:
+            entry = refresher.ensure(source, policy, self._controllerInstance().clock)
+            if entry is None:
+                continue
+            row = {"at": self._now(), "phase": phase, **entry}
+
+            def apply(_doc: dict[str, Any], run: dict[str, Any], row: dict[str, str] = row) -> None:
+                run["censusRefreshes"] = [*(run.get("censusRefreshes") or []), row][-MAXCENSUSREFRESHES:]
+
+            self._mutateRun(runId, apply, holdsLease=holdsLease, message="steward full census")
 
     # ------------------------------------------------------------------
     # phases
@@ -2330,6 +2396,7 @@ class FullRunner:
         debtStatus = {d.id: d.status for d in scan.debts if d.id in wanted}
         return {
             "debtStatus": debtStatus,
+            "censuses": self._censuses(parseTime(receipt.started_at)),
             "scanReceiptId": receipt.run_id,
             "observations": receipt.observations_collected,
             "openDebt": len(receipt.open_debt),
@@ -2365,8 +2432,7 @@ class FullRunner:
 
     def _phaseObserve(self, runId: str) -> bool:
         browser = self._collectBrowser()
-        scan = self._controllerInstance().scan(self.root)
-        self._scans[runId] = scan
+        scan = self._newScan(runId)
         summary = self._observationSummary(scan, self._load()["work"])
         if browser is not None:
             summary["browserCollection"] = browser
@@ -3188,11 +3254,11 @@ class FullRunner:
             if item["state"] == "building" and not item.get("build") and item.get("authority") == "B" and item.get("dispatchId"):
                 if not _is_scan_fresh(active_scan, self.root, policy=policy, controller=self._controllerInstance()):
                     active_scan = self._controllerInstance().scan(self.root)
-                    self._scans[runId] = active_scan
+                    self._hold(runId, active_scan)
                 ok, active_scan = self._reemitBuild(runId, item, scan=active_scan)
                 if active_scan is not scan:
                     scan = active_scan
-                    self._scans[runId] = scan
+                    self._hold(runId, scan)
                 if ok:
                     adopted += 1
         if adopted:
@@ -3221,7 +3287,7 @@ class FullRunner:
             outcome, stop, active_scan = self._dispatchCandidate(runId, scan, eligible, sets["debts"][candidate.debt_id], candidate, now)
             if active_scan is not scan:
                 scan = active_scan
-                self._scans[runId] = scan
+                self._hold(runId, scan)
                 doc, run = self._runIn(runId)
                 sets = self._triageSets(scan, run, doc["work"])
                 eligible = set(sets["classB"])
@@ -3272,7 +3338,7 @@ class FullRunner:
         except RoutingError as exc:
             return {"dispatched": None}, f"dispatch not rendered: {exc}", scan
         if result.scan is not scan:
-            self._scans[runId] = result.scan
+            self._hold(runId, result.scan)
         packet = result.artifact
         rule = policy.dispatch_rule_for(debt.kind)
         assert rule is not None
@@ -3501,6 +3567,9 @@ class FullRunner:
                 continue
             if any(a["debtId"] == debtId and a["type"] == "agent.verify" and a["status"] == "pending" for a in run["actions"]):
                 continue
+            # A queue of verifications can outlive a census, so each one starts on a census that will outlast it. The
+            # result is applied only if the ledger still holds this build (`_sameBuild`).
+            self._refreshCensuses(runId, "verify")
             results.append(self._verifyOne(runId, item, deferred, policy))
 
         def store(doc: dict[str, Any], record: dict[str, Any]) -> None:
@@ -3714,12 +3783,14 @@ class FullRunner:
     def _phaseReobserve(self, runId: str) -> bool:
         run = self._loadRun(runId)
         observed = run["phases"].get("observe")
-        if observed is not None and not run.get("mutated") and "debtStatus" in observed:
+        # An observation made on a census that has expired or been replaced since is not a re-observation.
+        current = self._censuses()
+        if (observed is not None and not run.get("mutated") and "debtStatus" in observed
+                and observed.get("censuses", current) == current):
             summary = dict(observed)
             summary["reused"] = "no state-changing step ran this run; the observe scan is the re-observation"
         else:
-            scan = self._controllerInstance().scan(self.root)
-            self._scans[runId] = scan
+            scan = self._newScan(runId)
             summary = self._observationSummary(scan, self._load()["work"])
         openIds = set(summary["openDebtIds"])
         debtStatus = summary["debtStatus"]
@@ -3814,8 +3885,7 @@ class FullRunner:
         run = self._loadRun(runId)
         observed = run["phases"].get("observe") or run["phases"].get("reobserve")
         if observed is None:
-            scan = self._controllerInstance().scan(self.root)
-            self._scans[runId] = scan
+            scan = self._newScan(runId)
             observed = self._observationSummary(scan)
         executed = True
         unknown = set(observed["coverageUnknown"])
@@ -3965,7 +4035,7 @@ class FullRunner:
     def _issueBacklog(self, runId: str, doc: dict[str, Any], run: dict[str, Any]) -> dict[str, Any] | None:
         """Backlog numbers for the desk: open issues, closures this run and in total, and the change since the last run."""
 
-        scan = self._scanFor(runId)
+        scan = self._heldScan(runId)
         stats = next((o.provenance.get("stats") for o in scan.observations
                       if o.source == "issue-hygiene" and isinstance(o.provenance.get("stats"), Mapping)), None)
         if stats is None or "openIssues" not in stats:
@@ -4008,7 +4078,7 @@ class FullRunner:
 
         scheduled = [r["startedAt"] for r in doc["runs"].values()
                      if r.get("trigger") == "scheduled" and r.get("status") != "abandoned"]
-        scan = self._scanFor(runId)
+        scan = self._heldScan(runId)
         policy = self._policyLoaded()
         observed = self._observationOf(run)
         records = list(load_decision_records(self.root))

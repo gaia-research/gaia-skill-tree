@@ -708,3 +708,25 @@ def test_builder_blocked_outcome_is_recorded_as_blocked(tmp_path):
     [(_, builder)] = world.recorded
     assert builder["blocked"] == blocked and builder["summary"] == "stopped"
     assert not {"noChange", "diffPath", "proofPath"} & set(builder)
+
+
+@pytest.mark.parametrize("census", [True, False])
+def test_every_run_and_resume_may_collect_an_expiring_census_again(tmp_path, census):
+    root = makeRoot(tmp_path)
+    row = {"at": "2026-12-26T10:00:00Z", "phase": "verify", "census": "pull-requests", "was": "stale", "now": "complete",
+           "state": "refreshed", "detail": "the collector exited 0"}
+    code, last = view("R1", [], "completed")
+    runs = [view("R1", [buildAction()]), view("R1", [verifyAction()]), (code, {**last, "censusRefreshes": [row]})]
+    world = FakeWorld(root, runs)
+    driver = makeDriver(tmp_path, world, census=census, repo="owner/name")
+
+    assert driver.drive() == drive.EXITCOMPLETED
+
+    started = [argv for argv in world.calls if argv[3:6] == ["steward", "full", "run"]]
+    assert len(started) == 3
+    for argv in started:
+        assert ("--refresh-census" in argv) is census
+        assert not census or argv[argv.index("--refresh-census") + 1] == "owner/name"
+    report = json.loads((tmp_path / "report.json").read_text())
+    assert report["censusRefreshes"] == [row]
+    assert "pull-requests before verify: refreshed" in drive.renderMarkdown(report)
