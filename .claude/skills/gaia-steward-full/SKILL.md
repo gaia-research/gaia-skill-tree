@@ -83,9 +83,8 @@ as a pending action. Drive it like this, and nothing else:
    | `lead.integrate` | the orchestrator, merging into the integration branch only |
 
 3. Record each outcome: `gaia steward full record RUN STEP --input outcome.json`.
-4. Resume: `gaia steward full run --resume RUN --refresh-census --json`. Repeat until the run is
-   `completed` or `blocked`. If it is `awaiting-action` with no actions, it is not finished: do what
-   `nextAction` says.
+4. Resume: `gaia steward full run --resume RUN --refresh-census --json`. Repeat until the run is `completed` or
+   `blocked`. A run that is `awaiting-action` without actions is not finished: do what `nextAction` says.
 5. Render the desk (`gaia-steward-desk`) and stop.
 
 The runner tracks every step in a durable ledger (`refs/heads/steward/ledger`, or a
