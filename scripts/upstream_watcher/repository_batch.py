@@ -122,6 +122,20 @@ def isPlaceholder(issue):
             and records.is_watcher_comment(issue))
 
 
+def parseUnfinishedRecord(text):
+    """``records.parse_chunk`` for one of the watcher's own comments on a half-created umbrella.
+
+    Everywhere else the umbrella body names the records it needs, so a comment that does not open
+    with a record header can be passed over as an ordinary one. Here no body names them. A comment
+    that still carries a record marker but has lost its header is therefore damaged, not ordinary.
+    Only record comments carry these markers.
+    """
+    parsed = records.parse_chunk(text)
+    if parsed is None and any(marker in text for marker in ("gaia-upstream-record", "gaia-upstream-rows")):
+        raise records.RecordError("a record comment has no readable header at its start (edited?)")
+    return parsed
+
+
 def refuseOnceFinished(issue, live, gh):
     """Raise when a placeholder body sits on an umbrella that was complete before.
 
@@ -143,7 +157,7 @@ def refuseOnceFinished(issue, live, gh):
         if APPROVAL_RE.search(text) or f"<!-- {APPROVAL_RESET_MARKER} " in text:
             proof.append("it carries an approval marker")
         try:
-            parsed = records.parse_chunk(text)
+            parsed = parseUnfinishedRecord(text)
         except records.RecordError as exc:
             if issue.get("state") != "closed":
                 raise
@@ -350,7 +364,7 @@ def unfinishedComments(issue, gh):
     """
     comments = gh.list_comments(issue["number"])
     for comment in records.trusted_comments(comments):
-        parsed = records.parse_chunk(comment.get("body"))
+        parsed = parseUnfinishedRecord(comment.get("body") or "")
         if parsed is not None and not all(isinstance(row.get("namedSkillId"), str) for row in parsed[4]):
             raise PayloadError(f"unfinished umbrella #{issue['number']} carries records of another writer; "
                                "close it and the next run opens a new one")
