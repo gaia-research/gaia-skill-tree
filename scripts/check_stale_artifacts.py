@@ -3,12 +3,11 @@
 
 `build_docs.py --check` does not fail on every generated file. For badges, share
 cards, the OKF bundle and trending it only warns. The graph files, the 3D layout,
-the weekly reports, the published schemas, the design tokens and the registry and
-skill-tree pages it does not compare at all. In the named index, the ledger and the
-API files it forgives routine drift. And CI does not run it for most pull requests
-that change only docs/. So a merge that keeps the branch's old copy can pass CI and
-roll the published site back. This guard compares git history and never rebuilds
-anything.
+the weekly reports, the published schemas and the registry and skill-tree pages it
+does not compare at all. In the named index, the ledger and the API files it forgives
+routine drift. And CI does not run it for most pull requests that change only docs/.
+So a merge that keeps the branch's old copy can pass CI and roll the published site
+back. This guard compares git history and never rebuilds anything.
 
 Two rules, used by CI (.github/workflows/stale-artifact-guard.yml) and by
 `scripts/review_meta_close.py check`:
@@ -38,8 +37,8 @@ the sitemap, or an Arbor or challenge file, and in docs/api/v1 for example the O
 flag, or the file itself. It then fails unless that is a correct build of the
 branch's own sources, for example when a new skill takes Origin and another skill's
 file returns to earlier bytes. Trust numbers, counters, notes and dates in
-docs/api/v1 are not left to it. This applies only if the branch changed the sources,
-because otherwise CI may not run `--check`.
+docs/api/v1 are not left to it, and neither are the design tokens. This applies only
+if the branch changed the sources, because otherwise CI may not run `--check`.
 
 Limits. When both sides changed the same value and the branch's value is right, the
 guard cannot tell and fails. A maintainer then adds the `allow-artifact-rollback`
@@ -47,10 +46,12 @@ label, which turns rule 1 findings into warnings; the same label covers an old s
 that is intended, for example a badge after a rank correction is undone. Rule 2 has
 no such switch in CI. A merge that combined both sides of one file is judged only
 while the file is still the merge's own result and has no value that neither side had,
-because anything else is a rebuild. Two kinds of output are not covered: pages written
-by hand that hold generated parts, such as docs/index.html, because going back to an
-earlier page can be an edit; and registry/arbor/, because `--check` compares it and
-always runs in CI when it changes.
+because anything else is a rebuild. A rebase, a squash or a plain commit can put the
+branch's own regeneration, never published before, over a newer copy from the base.
+Without a merge that had both copies this looks like a new build, so it passes. Two
+kinds of output are not covered: pages written by hand that hold generated parts, such
+as docs/index.html, because going back to an earlier page can be an edit; and
+registry/arbor/, because `--check` compares it and always runs in CI when it changes.
 
 Automated release branches (chore/auto-release-* in this repository, never in a fork)
 rebuild every file from the base's own sources, so an earlier version is a warning
@@ -88,10 +89,10 @@ RELEASE_BRANCH_PREFIX = "chore/auto-release-"
 ROLLBACK_LABEL = "allow-artifact-rollback"
 
 # Generated paths that build_docs.py --check never fails on: the steps in
-# WARNONLYSTEPS, and outputs it does not compare. Two are easy to miss: the graph asset
-# step rewrites docs/css/tokens.css before the step that would compare it, and the
-# benchmark step skips files that no current evidence row produces. SKILL_TREE_PAGE
-# below belongs here too.
+# WARNONLYSTEPS, and outputs it does not compare. One is easy to miss: the benchmark step
+# skips files that no current evidence row produces. SKILL_TREE_PAGE below belongs here
+# too. docs/css/tokens.css is the exception: --check compares it, but it stays here so
+# that an old copy is never left to that check.
 WARN_ONLY = (
     "docs/api/v1/benchmarks/",
     "docs/api/v1/reports/",
