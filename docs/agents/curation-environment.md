@@ -96,6 +96,18 @@ Bootstraps an isolated virtual environment with required dependencies, warms the
 
 ---
 
+### Registry catalogs
+
+`gaia dev ratify` compares `registry/nodes` with `registry/gaia.json`, and Verifier authorization reads `registry/named-skills.json`. Both are gitignored, so a pull or a branch switch leaves the old copies in place. Refresh them without touching a tracked file:
+
+```bash
+gaia dev build --registry-only
+```
+
+If either generator fails, both old files stay and the command exits 1. `docs/graph/gaia.json` is tracked and served by the site; when `ratify` names that file, run `gaia dev docs`.
+
+---
+
 ### 3. Environment Doctor (`doctor.py`)
 
 Provides lightweight, non-heavy diagnostic visibility into the local curation runtime.

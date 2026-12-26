@@ -3211,6 +3211,7 @@
               <li>The L4 human-review step for a discovery packet. It records who approved a candidate and why.</li>
               <li>Writes a <code>l4Resolution</code> block to the packet and sets it to review-ready. The packet then goes to <code>gaia push --from-file</code>.</li>
               <li>Pre-flight checks run before any write. One failed check writes nothing.</li>
+              <li>If it says <code>registry/gaia.json</code> is out of date, run <a href="#dev-build"><code>dev build --registry-only</code></a> and try again. If it names <code>docs/graph/gaia.json</code>, run <code>gaia dev docs</code>.</li>
               <li><code>--assessment</code> takes the principles receipt from the prefill step. The receipt proves it is fresh, not that its semantics are right.</li>
               <li><code>--contributor</code> must be lowercase. Mixed-case input is rejected.</li>
               <li><code>--generic-name</code>, <code>--generic-description</code>, <code>--generic-type</code>, and <code>--prereqs</code> are optional for <code>MAP</code>, which reads them from the live node. <code>NEW_GENERIC</code> requires the name, description, and type. It requires <code>--prereqs</code> only for a <code>fusion</code> generic; a <code>basic</code> generic must have none.</li>
@@ -3589,7 +3590,7 @@
         <div class="cmd-card" id="dev-build">
           <div class="cmd-card-header">
             <span class="cmd-name">gaia dev build</span>
-            <span class="cmd-signature"></span>
+            <span class="cmd-signature">[--registry-only]</span>
             <span class="gate-badge verifier">◇ verifier</span>
           </div>
           <div class="cmd-body">
@@ -3597,10 +3598,14 @@
               <li>Compiles all Class S site-served artifacts, visual graphs, and registry indexes across the repository.</li>
               <li>Regenerates <code>docs/graph/gaia.json</code>, <code>docs/graph/gaia.gexf</code>, <code>docs/graph/gaia.svg</code>, <code>docs/graph/named/index.json</code>, and <code>registry/named-skills.json</code>.</li>
               <li>Essential step after running batched <code>gaia dev</code> operations without individual rebuilds.</li>
+              <li><code>--registry-only</code> refreshes only <code>registry/gaia.json</code> and <code>registry/named-skills.json</code>, which git ignores. It changes no tracked file. If a step fails, the old files stay and the exit code is 1.</li>
             </ul>
             <div class="example-block">
               <div class="example-label">examples</div>
-              <pre><span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev build</span></pre>
+              <pre><span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev build</span>
+
+<span class="c"># Refresh only the local registry catalogs</span>
+<span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev build</span> <span class="arg">--registry-only</span></pre>
             </div>
           </div>
         </div>

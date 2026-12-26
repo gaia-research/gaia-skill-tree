@@ -349,6 +349,10 @@
   color: "e04e25"
   description: "Bypass the child-intake resolution gate on an upstream:approved umbrella"
 
+- name: allow-artifact-rollback
+  color: "e04e25"
+  description: "Maintainer accepts generated files going back to an older state (stale-artifact-guard)"
+
 # ── wayfinder:* — decision-ticket cartography (see .agents/skills/wayfinder) ──
 #
 # These labels were in LIVE USE on the tracker before they were declared here
