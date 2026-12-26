@@ -23,17 +23,21 @@ WHAT IT FLAGS
 WHAT IT LEAVES ALONE
   The same words on their live axes: the `unique` branch next to `standard` and
   `suite`, the rank words Extra / Ultimate / Unique, `args.extra`, CSS tokens,
-  comments and docstrings. A list of words is a type table only if it holds two
-  or more type words, one of them retired, and no branch or rank word.
+  comments and docstrings. A list of words is a type table if it holds two or
+  more type words, one of them retired. A list with a branch or rank word in it
+  is about that axis instead, unless it also names `basic` or `fusion`.
 
 HOW
   Python is parsed with `ast`. JavaScript, TypeScript and inline <script> blocks
   go through a small lexer that separates comments and strings from code first.
+  A file the lexer cannot follow to the end is reported, not skipped. Workflows
+  are checked line by line for comparisons, writes, patterns and paths.
 
 EXCEPTIONS
-  EXCLUDE_GLOBS skips whole files that are not live code. ALLOWED names single
-  lines, each with its reason. An ALLOWED entry that matches nothing fails the
-  run, so the list cannot outlive the code it describes.
+  EXCLUDE_GLOBS skips whole files that are not live code. Each ALLOWED entry
+  excuses one finding, named by its file, its label and its exact lines, and says
+  why. An entry that matches nothing, or more than one place, fails the run. So
+  the list cannot outlive the code it describes, and cannot cover new code.
 
 Usage: python scripts/check_taxonomy_authority.py
 """
@@ -58,8 +62,9 @@ if sys.stderr.encoding and sys.stderr.encoding.lower() not in ("utf-8", "utf8"):
 # ---------------------------------------------------------------------------
 
 RETIRED = frozenset({"extra", "ultimate", "unique"})
-TYPE_WORDS = RETIRED | {"basic", "fusion"}
-# A collection that also names one of these is about branches or ranks.
+LIVE = frozenset({"basic", "fusion"})
+TYPE_WORDS = RETIRED | LIVE
+# Words of the branch and rank axes, which also use the retired type words.
 OTHER_AXES = frozenset({"standard", "suite", "unawakened", "awakened", "named", "evolved", "apex"})
 
 RATIONALE = {
@@ -75,7 +80,10 @@ RATIONALE = {
 def isTypeTable(words) -> bool:
     """True iff a collection of words lists skill types and includes a retired one."""
     found = set(words)
-    return not found & OTHER_AXES and len(found & TYPE_WORDS) >= 2 and bool(found & RETIRED)
+    if not found & RETIRED or len(found & TYPE_WORDS) < 2:
+        return False
+    # Only the type axis has `basic` and `fusion`, so either one settles it.
+    return bool(found & LIVE) or not found & OTHER_AXES
 
 
 def isTypeMap(keys, values) -> bool:
@@ -108,6 +116,7 @@ SCAN_GLOBS = [
     "src/**/*.py",
     "scripts/**/*.py",
     "scripts/**/*.js",
+    "scripts/**/*.mjs",
     "scripts/**/*.ts",
     "packages/**/*.py",
     "packages/**/*.js",
@@ -115,6 +124,7 @@ SCAN_GLOBS = [
     "packages/**/*.ts",
     "worker/**/*.js",
     ".agents/skills/**/*.py",
+    ".github/workflows/*.yml",
 ]
 
 EXCLUDE_GLOBS = [
@@ -133,35 +143,55 @@ EXCLUDE_GLOBS = [
     "docs/assets/**",
 ]
 
-Allowed = namedtuple("Allowed", "path snippet reason")
+# `lines` is the code itself: whole lines, from the finding down, without their
+# indentation. One line is enough if no other place in the file reads the same.
+Allowed = namedtuple("Allowed", "path label lines reason")
 
 OLDGRAPH = ("draws graph files from older CLI versions, whose nodes still carry the old types; "
             "the live types use the basic entry, and changing that changes what people see")
+OLDTREE = "reached only for Yggdrasil I graph files, which carry the branch in the type"
 
 ALLOWED = [
-    Allowed("src/gaia_cli/taxonomy.py", "RETIRED_TYPES = {",
+    Allowed("src/gaia_cli/taxonomy.py", "type-table",
+            'RETIRED_TYPES = {"extra": "fusion", "ultimate": "fusion", "unique": "basic"}',
             "the one place that folds retired types from old user files onto the live ones"),
-    Allowed("src/gaia_cli/taxonomy.py", 'if kind in ("ultimate", "extra"):',
+    Allowed("src/gaia_cli/taxonomy.py", "type-write",
+            'RETIRED_TYPES = {"extra": "fusion", "ultimate": "fusion", "unique": "basic"}',
+            "the one place that folds retired types from old user files onto the live ones"),
+    Allowed("src/gaia_cli/taxonomy.py", "type-table", "kind = RETIRED_TYPES.get(kind, kind)",
+            "typeFor() reads that fold; every caller gets a live type back"),
+    Allowed("src/gaia_cli/taxonomy.py", "type-branch", 'if kind in ("ultimate", "extra"):',
             "normalize() folds Yggdrasil I data into the current shape"),
-    Allowed("src/gaia_cli/steward/sensors.py", "(?:unique|ultimate|extra)",
+    Allowed("src/gaia_cli/taxonomy.py", "type-table", 'if kind in ("ultimate", "extra"):',
+            "normalize() folds Yggdrasil I data into the current shape"),
+    Allowed("src/gaia_cli/steward/sensors.py", "type-table",
+            r"""r"(?<![\w'\"])type['\"]?\]?\s*[=!]={1,2}\s*['\"](?:unique|ultimate|extra)['\"]",""",
             "the Steward drift sensor's own search pattern for retired types"),
-    Allowed("scripts/buildSkillsIndex.py", 'FAMILIES = ["basic", "extra", "ultimate", "fusion"]',
+    Allowed("scripts/buildSkillsIndex.py", "type-table", 'FAMILIES = ["basic", "extra", "ultimate", "fusion"]',
             "docs/okf/index.json is public; the two empty families stay so old readers do not break"),
-    Allowed("docs/js/world-tree-layout.js", "isUnique = type === 'unique';",
-            "reached only for Yggdrasil I graph files, which carry the branch in the type"),
-    Allowed("docs/js/world-tree-layout.js", "isSuite = type === 'ultimate';",
-            "reached only for Yggdrasil I graph files, which carry the branch in the type"),
-    Allowed("docs/js/skill-graph.js", "const SPHERE_RADII = {", OLDGRAPH),
-    Allowed("docs/js/skill-graph.js", "tier: {", OLDGRAPH),
-    Allowed("docs/js/skill-graph.js", "extra: tier('extra'),", OLDGRAPH),
-    Allowed("docs/js/skill-graph.js", "ultimate: tier('ultimate'),", OLDGRAPH),
-    Allowed("docs/js/skill-graph.js", "return {", OLDGRAPH),
-    Allowed("docs/js/skill-graph.js", "const TYPE_ALIASES = {", OLDGRAPH),
-    Allowed("docs/js/skill-graph.js", "const groups = {", OLDGRAPH),
-    Allowed("docs/js/skill-graph.js", "const radii = {", OLDGRAPH),
-    Allowed("docs/js/skill-graph.js", "const _typeLabel = {", OLDGRAPH),
-    Allowed("docs/share/share.js", "var TIER_SYMBOL = {",
+    Allowed("docs/js/world-tree-layout.js", "type-branch", "isUnique = type === 'unique';", OLDTREE),
+    Allowed("docs/js/world-tree-layout.js", "type-branch", "isSuite = type === 'ultimate';", OLDTREE),
+    Allowed("docs/js/skill-graph.js", "type-table",
+            "const SPHERE_RADII = { basic: 250, extra: 145, ultimate: 44 };", OLDGRAPH),
+    Allowed("docs/js/skill-graph.js", "type-table", "tier: {\nbasic: tier('basic'),", OLDGRAPH),
+    Allowed("docs/js/skill-graph.js", "type-table", "extra: tier('extra'),", OLDGRAPH),
+    Allowed("docs/js/skill-graph.js", "type-table", "ultimate: tier('ultimate'),", OLDGRAPH),
+    Allowed("docs/js/skill-graph.js", "type-table",
+            "return {\nbasic: { rgb: t.basic.rgb, hex: t.basic.hex },", OLDGRAPH),
+    Allowed("docs/js/skill-graph.js", "type-table",
+            "const TYPE_ALIASES = { atomic: 'basic', composite: 'extra', legendary: 'ultimate' };", OLDGRAPH),
+    Allowed("docs/js/skill-graph.js", "type-table",
+            "const groups = { basic: [], extra: [], ultimate: [] };", OLDGRAPH),
+    Allowed("docs/js/skill-graph.js", "type-table",
+            "const radii = {\nbasic: SPHERE_RADII.basic * scale,", OLDGRAPH),
+    Allowed("docs/js/skill-graph.js", "type-table",
+            "const _typeLabel = { basic: 'BASIC', extra: 'FUSION', ultimate: 'SUITE', unique: 'UNIQUE' }"
+            "[skill.type] || skill.type.toUpperCase();", OLDGRAPH),
+    Allowed("docs/share/share.js", "type-table", "var TIER_SYMBOL = {\nbasic:    '○',",
             "share links made by older CLI versions still carry the old types"),
+    Allowed(".github/workflows/auto-triage.yml", "type-write",
+            """if echo "$CONTENT" | grep -q '"type": "ultimate"'; then""",
+            "decides who reviews a proposal, which only the founder may change; no valid proposal matches it"),
 ]
 
 
@@ -179,8 +209,11 @@ ALTERNATION = re.compile(r"(?<![\w|-])[\w-]+(?:\|[\w-]+)+")
 
 TYPE_ID = r"[\w$]*(?:[tT]ype|TYPE|[tT]ier|TIER)s?(?![\w$])"
 RETIRED_LITERAL = r"(?i:(?P<q>['\"`])(?:extra|ultimate|unique)(?P=q))"
-# `type`, `node.type`, `node["type"]`, `node.get("type", ...)`
-TYPE_READ = rf"(?:(?<![\w$]){TYPE_ID}|\[\s*['\"]{TYPE_ID}['\"]\s*\]|\.get\(\s*['\"]{TYPE_ID}['\"][^()\n]*\))"
+# `type`, `node.type`, `skillType(node)`, `node["type"]`, `node.get("type", ...)`
+TYPE_READ = (
+    rf"(?:(?<![\w$]){TYPE_ID}(?:\([^()\n]*\))?"
+    rf"|\[\s*['\"]{TYPE_ID}['\"]\s*\]|\.get\(\s*['\"]{TYPE_ID}['\"][^()\n]*\))"
+)
 # `|| 'basic'`, `.toLowerCase()`, closing parentheses
 READ_TAIL = r"(?:\s*(?:\|\||\?\?)\s*['\"][\w-]*['\"])?(?:\s*\))*(?:\.\w+\(\))*"
 JS_COMPARE = [
@@ -199,6 +232,7 @@ JS_ALIAS = re.compile(
     rf"\b(?:var|let|const)\s+([\w$]+)\s*=\s*(?:[\w$]+\??\.)+{TYPE_ID}"
     r"(?:\s*(?:\|\||\?\?)\s*['\"][\w-]*['\"])?\s*(?=[;,\n])"
 )
+JS_DECLARED = re.compile(r"\b(?:var|let|const)\s+([\w$]+)\s*=\s*\Z")
 TS_UNION = re.compile(r"['\"][\w-]+['\"](?:\s*\|(?!\|)\s*['\"][\w-]+['\"])+")
 QUOTED = re.compile(r"['\"]([\w-]+)['\"]")
 
@@ -244,6 +278,9 @@ class PythonScan(ast.NodeVisitor):
         if isinstance(node, ast.NamedExpr):
             return self.holdsType(node.value)
         if isinstance(node, ast.Call):
+            called = baseName(node.func)
+            if isTypeName(called) or called == "typeFor":   # ctx.skill_type(sid)
+                return True
             if isinstance(node.func, ast.Attribute):
                 if node.func.attr in ("get", "pop", "setdefault"):
                     return bool(node.args) and isTypeName(text(node.args[0]))
@@ -295,11 +332,11 @@ class PythonScan(ast.NodeVisitor):
                 targets = [node.target]
             else:
                 continue
-            for target in targets:
+            for target, value in (pair for item in targets for pair in bindings(item, node.value)):
                 if isinstance(target, ast.Name):
-                    if self.holdsType(node.value):
+                    if self.holdsType(value):
                         self.aliases[-1].add(target.id)
-                    literal = self.words(node.value)
+                    literal = self.words(value)
                     if literal:
                         self.constants[-1].setdefault(target.id, set()).update(literal)
 
@@ -344,7 +381,8 @@ class PythonScan(ast.NodeVisitor):
     # -- writes ---------------------------------------------------------------
 
     def visit_Assign(self, node):
-        if any(self.namesType(target) for target in node.targets) and self.retired(node.value):
+        pairs = (pair for target in node.targets for pair in bindings(target, node.value))
+        if any(self.namesType(target) and self.retired(value) for target, value in pairs):
             self.flag(node, "type-write")
         self.generic_visit(node)
 
@@ -369,6 +407,8 @@ class PythonScan(ast.NodeVisitor):
             if isTypeName(key) and len(node.args) > 1 and self.retired(node.args[1]):
                 self.flag(node, "type-write")
             if key in RETIRED and isTypeTableName(baseName(node.func.value)):
+                self.flag(node, "type-table")
+            if self.holdsType(node.args[0]) and self.retired(node.func.value):
                 self.flag(node, "type-table")
         elif isTypeTableName(name) and any(text(arg) in RETIRED for arg in node.args):
             self.flag(node, "type-table")
@@ -404,6 +444,8 @@ class PythonScan(ast.NodeVisitor):
     def visit_Subscript(self, node):
         if text(node.slice) in RETIRED and isTypeTableName(baseName(node.value)):
             self.flag(node, "type-table")
+        if self.holdsType(node.slice) and self.retired(node.value):   # {"unique": 1}[skill["type"]]
+            self.flag(node, "type-table")
         self.generic_visit(node)
 
     def visit_BinOp(self, node):
@@ -422,6 +464,16 @@ class PythonScan(ast.NodeVisitor):
 def text(node) -> str:
     """The value of a string literal node, else an empty string."""
     return node.value if isinstance(node, ast.Constant) and isinstance(node.value, str) else ""
+
+
+def bindings(target, value):
+    """Yield (target, value) for an assignment, pair by pair for `a, b = x, y`."""
+    unpacks = isinstance(target, (ast.Tuple, ast.List)) and isinstance(value, (ast.Tuple, ast.List))
+    if unpacks and len(target.elts) == len(value.elts):
+        for pair in zip(target.elts, value.elts):
+            yield from bindings(*pair)
+    else:
+        yield target, value
 
 
 def baseName(node) -> str:
@@ -470,24 +522,32 @@ def scanPython(source: str):
 # JavaScript and TypeScript
 # ---------------------------------------------------------------------------
 
-JS_TOKEN = re.compile(r"//|/\*|[/'\"`{}]")
+JS_TOKEN = re.compile(r"//|/\*|[/'\"`{}()]")
 JS_STRING = {quote: re.compile(rf"{quote}(?:\\.|[^{quote}\\\n])*{quote}?", re.DOTALL) for quote in "'\""}
 JS_REGEX = re.compile(r"/(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\n\[])+/")
 JS_TEMPLATE = re.compile(r"\\.|`|\$\{", re.DOTALL)
-REGEX_AFTER = re.compile(r"(?:^|[(,=:\[!&|?{};+\-*%~^<>]|\b(?:return|typeof|case|in|of|delete|void|throw))\s*\Z")
+# What may stand before a `/` that opens a regular expression. After a value it divides.
+REGEX_AFTER = re.compile(
+    r"(?:^|[(,=:\[!&|?{};*%~^<>]|(?<!\+)\+|(?<!-)-"
+    r"|(?<![\w$.])(?:return|typeof|case|in|of|delete|void|throw|else|do|await|yield|new|instanceof|default))\Z"
+)
+# `if (...) /x/` opens one too, although `f(...) / x` divides.
+CONTROL_WORD = re.compile(r"(?<![\w$.])(?:if|while|with|for(?:\s+await)?)\s*\Z")
 
 
 def lexJs(source: str):
-    """Return (code, masked, strings).
+    """Return (code, masked, strings, unclosed).
 
     `code` is the source with comments blanked. `masked` also blanks what is
     inside strings, templates and regular expressions, so its brackets are real.
     `strings` maps the offset of a quoted string to (end offset, value). Offsets
-    are the same in all three. A string that is never closed ends at its line,
-    so a mistake here cannot hide the rest of a file.
+    are the same in all three. A string that is never closed ends at its line. A
+    comment or template that is never closed hides the rest of the file, so
+    `unclosed` lists where each one starts.
     """
-    comments, literals, strings = [], [], {}
+    comments, literals, strings, unclosed = [], [], {}, []
     pos, depth, templates = 0, 0, []   # templates: brace depth outside each open `${`
+    parens, afterControl = [], False   # for each open `(`, and the last closed one: does it follow `if`, `while`, ...
     while True:
         match = JS_TOKEN.search(source, pos)
         if not match:
@@ -500,17 +560,26 @@ def lexJs(source: str):
             comments.append((start, pos))
         elif token == "/*":
             end = source.find("*/", pos)
+            if end < 0:
+                unclosed.append(start)
             pos = len(source) if end < 0 else end + 2
             comments.append((start, pos))
         elif token == "/":
             literal = JS_REGEX.match(source, start)
-            if literal and REGEX_AFTER.search(source, max(0, start - 40), start):
+            before = codeBefore(source, comments, start)
+            opens = afterControl if source[before - 1:before] == ")" else (
+                REGEX_AFTER.search(source, max(0, before - 20), before))
+            if literal and opens:
                 pos = literal.end()
                 literals.append((start + 1, pos - 1))
         elif token in "'\"":
             pos = JS_STRING[token].match(source, start).end()
             literals.append((start + 1, pos - 1))
             strings[start] = (pos, source[start + 1:pos - 1])
+        elif token == "(":
+            parens.append(bool(CONTROL_WORD.search(source, max(0, start - 20), start)))
+        elif token == ")":
+            afterControl = parens.pop() if parens else False
         elif token == "{":
             depth += 1
         elif token == "}" and not (templates and templates[-1] == depth):
@@ -524,13 +593,27 @@ def lexJs(source: str):
                     break
                 literals.append((pos, part.end()))
                 pos = part.end()
+            if not part:
+                unclosed.append(start)
             end = part.start() if part else len(source)
             literals.append((pos, end))
             pos = part.end() if part else end
             if part and part.group() == "${":
                 templates.append(depth)
     code = blank(source, comments)
-    return code, blank(code, literals), strings
+    return code, blank(code, literals), strings, unclosed
+
+
+def codeBefore(source: str, comments, start: int) -> int:
+    """The offset where the code before `start` ends, past any space and comments."""
+    count = len(comments)
+    while True:
+        while start and source[start - 1].isspace():
+            start -= 1
+        if not count or not comments[count - 1][0] < start <= comments[count - 1][1]:
+            return start
+        count -= 1
+        start = comments[count][0]
 
 
 def blank(source: str, spans) -> str:
@@ -544,14 +627,21 @@ def blank(source: str, spans) -> str:
 
 
 def brackets(masked: str):
-    """Map the offset of every opening bracket to the offset of its closing one."""
-    pairs, stack = {}, []
+    """Return (pairs, unpaired).
+
+    `pairs` maps the offset of every opening bracket to that of its closing one.
+    `unpaired` lists brackets without a partner, which working code does not
+    have: the lexer took some text for code, or some code for text.
+    """
+    pairs, stack, unpaired = {}, [], []
     for match in re.finditer(r"[{}\[\]()]", masked):
         if match.group() in "{[(":
             stack.append(match.start())
-        elif stack:
+        elif stack and masked[stack[-1]] + match.group() in ("{}", "[]", "()"):
             pairs[stack.pop()] = match.start()
-    return pairs
+        else:
+            unpaired.append(match.start())
+    return pairs, unpaired + stack
 
 
 FRAME_TOKEN = re.compile(r"[\w$]+|[^\s]")
@@ -593,9 +683,9 @@ def scanJs(source: str):
     if not mentionsRetired(source):
         return []
     lowered = source.lower()
-    code, masked, strings = lexJs(source)
-    pairs = brackets(masked)
-    found = []
+    code, masked, strings, unclosed = lexJs(source)
+    pairs, unpaired = brackets(masked)
+    found = [(offset, "unreadable") for offset in (unclosed + unpaired)[:1]]
 
     compares = list(JS_COMPARE)
     for name in {match.group(1) for match in JS_ALIAS.finditer(code)}:
@@ -620,12 +710,25 @@ def scanJs(source: str):
             continue
         keys, values = frameWords(masked, strings, pairs, start)
         after = code[pairs[start] + 1:pairs[start] + 120]
+        lookup = rf"\s*(?:\?\.)?\[[^\]\n]*?{TYPE_READ}"
+        declared = JS_DECLARED.search(code, max(0, start - 120), start)
         if isTypeMap(keys, values):
             found.append((start, "type-table"))
         if RETIRED & set(values) and re.match(rf"\s*\)?\s*\.(?:includes|indexOf|has)\([^)\n]*?{TYPE_READ}", after):
             found.append((start, "type-branch"))
-        elif RETIRED & set(keys) and re.match(rf"\s*\)?\s*\[[^\]\n]*?{TYPE_READ}", after):
+        elif RETIRED & set(keys) and (
+            re.match(rf"\s*\)?{lookup}", after)
+            or declared and re.search(rf"(?<![\w$.]){re.escape(declared[1])}{lookup}", code)
+        ):
             found.append((start, "type-table"))
+    return found
+
+
+def scanWorkflow(source: str):
+    """Return (offset, label) for retired types in a workflow file's shell and script lines."""
+    text = re.sub(r"(?m)^[ \t]*(?:#|//).*$", lambda match: " " * len(match.group()), source)
+    found = list(scanString(text))
+    found += [(match.start(), "type-write") for pattern in JS_WRITE for match in pattern.finditer(text)]
     return found
 
 
@@ -656,7 +759,7 @@ def collectFiles(repoRoot: Path):
 
 def scanText(source: str, relPath: str):
     """Return sorted, de-duplicated (lineno, snippet, label) for one file."""
-    lines = source.splitlines()
+    lines = source.split("\n")
     if relPath.endswith(".py"):
         found = scanPython(source)
         found += [(lineno, "deleted-shim") for lineno, line in enumerate(lines, start=1)
@@ -668,7 +771,7 @@ def scanText(source: str, relPath: str):
         newlines = [match.start() for match in re.finditer("\n", source)]
         found = []
         for base, block in blocks:
-            hits = scanJs(block)
+            hits = scanWorkflow(block) if relPath.endswith(".yml") else scanJs(block)
             if SHIM_CALL.search(block):
                 hits += [(match.start(), "deleted-shim") for match in SHIM_CALL.finditer(lexJs(block)[0])]
             found += [(bisect.bisect_left(newlines, base + offset) + 1, label) for offset, label in hits]
@@ -676,30 +779,45 @@ def scanText(source: str, relPath: str):
             for lineno, label in sorted(set(found))]
 
 
+class Finding(namedtuple("Finding", "path lineno snippet label lines")):
+    """One hit. `lines` is the code from the hit down, as an ALLOWED entry quotes it."""
+
+
 def scan(repoRoot: Path):
-    """Return every hit as (rel, lineno, snippet, label), allowed ones included."""
+    """Return every Finding, allowed ones included."""
     findings = []
     for filePath, rel in collectFiles(repoRoot):
         try:
             source = filePath.read_text(encoding="utf-8", errors="replace")
         except OSError as exc:
-            findings.append((rel, 1, str(exc), "unreadable"))
+            findings.append(Finding(rel, 1, str(exc), "unreadable", ""))
             continue
-        findings += [(rel, *hit) for hit in scanText(source, rel)]
+        findings += findingsIn(source, rel)
     return findings
 
 
+def findingsIn(source: str, rel: str):
+    lines = [line.strip() for line in source.split("\n")]
+    return [Finding(rel, lineno, snippet, label, "\n".join(lines[lineno - 1:lineno + 2]) + "\n")
+            for lineno, snippet, label in scanText(source, rel)]
+
+
 def applyAllowed(findings, allowed):
-    """Split findings into those to report and the ALLOWED entries that matched none."""
-    used, reported = set(), []
-    for finding in findings:
-        rel, _lineno, snippet, _label = finding
-        entry = next((item for item in allowed if item.path == rel and item.snippet in snippet), None)
-        if entry:
-            used.add(entry)
-        else:
-            reported.append(finding)
-    return reported, [entry for entry in allowed if entry not in used]
+    """Return (findings to report, what is wrong with the ALLOWED list).
+
+    An entry excuses exactly one finding. When its lines turn up twice it excuses
+    neither: a copy of an old table is new code.
+    """
+    excused, problems = set(), []
+    for entry in allowed:
+        hits = [finding for finding in findings if (finding.path, finding.label) == (entry.path, entry.label)
+                and finding.lines.startswith(entry.lines + "\n")]
+        if len(hits) == 1:
+            excused.add(hits[0])
+            continue
+        problem = f"matches {len(hits)} places, it may excuse one" if hits else "matches nothing, remove it"
+        problems.append(f"ALLOWED entry {problem}: {entry.path} [{entry.label}] {entry.lines.splitlines()[0]}")
+    return [finding for finding in findings if finding not in excused], problems
 
 
 def main(repoRoot: Path | None = None) -> int:
@@ -710,18 +828,18 @@ def main(repoRoot: Path | None = None) -> int:
     print("Authority : src/gaia_cli/taxonomy.py")
     print()
 
-    reported, stale = applyAllowed(scan(repoRoot), ALLOWED)
-    for rel, lineno, snippet, label in reported:
-        print(f"  [FAIL] {rel}:{lineno} [{label}] {snippet}")
-        print(f"         -> {RATIONALE[label]}")
-    for entry in stale:
-        print(f"  [FAIL] ALLOWED entry matches nothing, remove it: {entry.path}: {entry.snippet}")
+    reported, problems = applyAllowed(scan(repoRoot), ALLOWED)
+    for finding in reported:
+        print(f"  [FAIL] {finding.path}:{finding.lineno} [{finding.label}] {finding.snippet}")
+        print(f"         -> {RATIONALE[finding.label]}")
+    for problem in problems:
+        print(f"  [FAIL] {problem}")
 
-    if reported or stale:
+    if reported or problems:
         print()
-        print(f"RESULT: FAIL — {len(reported)} retired-type use(s), {len(stale)} stale exception(s).")
+        print(f"RESULT: FAIL — {len(reported)} retired-type use(s), {len(problems)} problem(s) in ALLOWED.")
         return 1
-    print(f"RESULT: PASS — no retired-type use ({len(ALLOWED)} allowed line(s)).")
+    print(f"RESULT: PASS — no retired-type use ({len(ALLOWED)} allowed).")
     return 0
 
 

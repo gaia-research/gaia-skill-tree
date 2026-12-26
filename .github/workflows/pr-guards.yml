@@ -30,6 +30,7 @@ on:
       - 'src/**/*.py'
       - 'scripts/**/*.py'
       - 'scripts/**/*.js'
+      - 'scripts/**/*.mjs'
       - 'scripts/**/*.ts'
       - 'packages/**/*.py'
       - 'packages/**/*.js'
@@ -37,6 +38,7 @@ on:
       - 'packages/**/*.ts'
       - 'worker/**/*.js'
       - '.agents/skills/**/*.py'
+      - '.github/workflows/*.yml'
       - 'scripts/check_taxonomy_authority.py'
       # rank-vocabulary
       - 'registry/**'
@@ -102,6 +104,7 @@ on:
       - 'src/**/*.py'
       - 'scripts/**/*.py'
       - 'scripts/**/*.js'
+      - 'scripts/**/*.mjs'
       - 'scripts/**/*.ts'
       - 'packages/**/*.py'
       - 'packages/**/*.js'
@@ -109,6 +112,7 @@ on:
       - 'packages/**/*.ts'
       - 'worker/**/*.js'
       - '.agents/skills/**/*.py'
+      - '.github/workflows/*.yml'
       - 'scripts/check_taxonomy_authority.py'
       # rank-vocabulary
       - 'registry/**'

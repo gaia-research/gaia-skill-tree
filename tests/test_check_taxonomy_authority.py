@@ -51,8 +51,14 @@ def labels(source, path):
     ('def check(skill):\n    kind = skill.get("type")\n    return kind == "unique"', "type-branch"),
     ('if (kind := skill["type"]) == "unique":\n    pass', "type-branch"),
     ('match skill["type"]:\n    case "basic":\n        pass\n    case "extra" | "ultimate":\n        pass', "type-branch"),
+    # through a tuple, a method, a function, the canonical derivation
+    ('sid, kind = skill["id"], skill["type"]\nok = kind == "extra"', "type-branch"),
+    ('ok = context.skill_type(sid) == "unique"', "type-branch"),
+    ('ok = skillType(skill) in ("ultimate",)', "type-branch"),
+    ('ok = typeFor(skill) == "extra"', "type-branch"),
     # writes
     ('stype = "extra"', "type-write"),
+    ('sid, stype = "x", "extra"', "type-write"),
     ('skill["type"] = "ultimate"', "type-write"),
     ('skill.type = "unique"', "type-write"),
     ('node = {"id": "x", "type": "extra"}', "type-write"),
@@ -74,6 +80,13 @@ def labels(source, path):
     ('color = TIER_COLORS["unique"]', "type-table"),
     ('color = meta["typeColors"]["ultimate"]', "type-table"),
     ('color = load_tier_color("unique")', "type-table"),
+    # a table with one key, looked up by a type
+    ('mark = {"extra": "d"}.get(skill["type"], "o")', "type-table"),
+    ('mark = {"unique": "U"}[skill["type"]]', "type-table"),
+    ('MARK = {"unique": "U"}\ndef mark(skill):\n    return MARK.get(skill.get("type"))', "type-table"),
+    # a type table stays one when it also counts branches or ranks
+    ('COUNTS = {"basic": 0, "extra": 0, "ultimate": 0, "named": 0}', "type-table"),
+    ('ORDER = ["fusion", "unique", "suite"]', "type-table"),
     # folders
     ('path = root / "registry" / "nodes" / "extra" / name', "type-path"),
     ('path = NODES_DIR / "ultimate"', "type-path"),
@@ -97,9 +110,12 @@ def test_python_retired_type_is_found(source, label):
     'branch = "suite" if skill.get("suiteComponents") else "unique"',
     'counts["unique"] += 1',
     'color = BRANCH_ACCENT["unique"]',
+    'color = {"unique": violet}[skill["branch"]]',
+    'sid, branch = skill["id"], skill["branch"]\nok = branch == "unique"',
     'row = {"type": "fusion", "branch": "unique"}',
     # rank words
     'WORDS = {4: "Extra", 5: "Ultimate", 6: "Apex"}',
+    'LADDER = ["awakened", "named", "evolved", "extra", "ultimate", "apex"]',
     'UNIQUE_WORDS = ["Unique", "Unique Ultimate", "Unique Impossible"]',
     'if rankWord(level, branch) == "Ultimate":\n    pass',
     # live types
@@ -173,6 +189,9 @@ def test_python_that_does_not_parse_is_reported():
     ("const color = TIER_COLORS['unique'];", "type-table"),
     ("const color = tier('ultimate');", "type-table"),
     ("const mark = { unique: 'U' }[skill.type];", "type-table"),
+    ("const MARK = { unique: 'U' };\nconst mark = MARK[skill.type];", "type-table"),
+    ("const COUNTS = { basic: 0, extra: 0, ultimate: 0, suite: 0 };", "type-table"),
+    ("if (skillType(skill) === 'extra') {}", "type-branch"),
     ("const known = /^(basic|extra|ultimate)$/;", "type-table"),
     ("fetch('registry/nodes/extra/index.json');", "type-path"),
     ("const branch = trustMagnitude.computeBranch(skill);", "deleted-shim"),
@@ -192,6 +211,7 @@ def test_typescript_union_is_found():
     "if (['suite', 'unique'].includes(entry.branch)) {}",
     "const ORDER = { unique: 0, suite: 1, standard: 2 };",
     "const color = tokens.tier.unique;",
+    "const ACCENT = { unique: violet };\nconst color = ACCENT[entry.branch];",
     "const node = { type: 'fusion', branch: 'unique' };",
     "const WORDS = { 4: 'Extra', 5: 'Ultimate', 6: 'Apex' };",
     "if (rankWord(level, branch) === 'Ultimate') {}",
@@ -215,10 +235,43 @@ def test_javascript_live_vocabulary_is_left_alone(source):
     "const nested = `a ${list.map((x) => `<i>${x}</i>`).join('')} b`;",
     "const half = width / 2; // it's half",
     "const text = 'it\\'s // fine';",
+    "if (ok) /[/*]/.test(url);",
+    "while (next(a, (b))) /[/*]/.exec(url);",
+    "if (ok) go(); else /[/*]/.test(url);",
+    "const found = await /[/*]/.exec(url);",
+    "return /* why */ /[/*]/.test(url);",
+    "const match = pick(\n                                                  /[/*]/, url);",
+    "const third = size(a) / 3; const glob = 'docs/*';",
+    "const ratio = i++ / 2 + (j / 3); const glob = \"a/*\";",
 ])
 def test_javascript_after_tricky_text_is_still_checked(before):
     """A comment marker inside a string, regex or template must not hide code after it."""
     assert labels(f"{before}\nif (skill.type === 'unique') {{}}", "docs/js/sample.js") == {"type-branch"}
+
+
+@pytest.mark.parametrize("before", [
+    "const open = 1; /* never closed",
+    "const open = `never closed",
+    "const open = [1, 2;",
+])
+def test_javascript_the_lexer_cannot_follow_is_reported(before):
+    """Text that hides the code after it must fail the run, not pass it."""
+    assert "unreadable" in labels(f"{before}\nif (skill.type === 'unique') {{}}", "docs/js/sample.js")
+
+
+def test_workflow_lines_are_checked_and_comments_are_not():
+    source = (
+        "\n"
+        "  # grep '\"type\": \"extra\"' was retired\n"
+        "      - run: |\n"
+        "          if grep -q '\"type\": \"ultimate\"' \"$FILE\"; then exit 1; fi\n"
+        "          gh pr edit --add-label \"ultimate\" --add-label \"needs-review\"\n"
+        "      - uses: actions/github-script@v7\n"
+        "        with:\n"
+        "          script: if (skill.type === 'unique') return;\n"
+    )
+    found = [(lineno, label) for lineno, _snippet, label in guard.scanText(source, ".github/workflows/a.yml")]
+    assert found == [(4, "type-write"), (8, "type-branch")]
 
 
 def test_html_checks_scripts_and_not_the_page_text():
@@ -255,6 +308,8 @@ def repo(tmp_path, monkeypatch):
     ("src/gaia_cli/new.py", 'stype = "extra"\n'),
     ("scripts/new.py", 'stype = "extra"\n'),
     ("scripts/deep/new.ts", 'const stype = "extra";\n'),
+    ("scripts/atlas/new.mjs", 'const stype = "extra";\n'),
+    (".github/workflows/new.yml", 'type: "extra"\n'),
     ("packages/api-client-py/src/models.py", 'stype = "extra"\n'),
     ("packages/api-client-ts/src/types.ts", 'const stype = "extra";\n'),
     ("worker/index.js", 'const stype = "extra";\n'),
@@ -275,9 +330,13 @@ def test_retired_tools_and_samples_are_skipped(repo, rel):
     assert guard.main(repo(rel, source)) == 0
 
 
+def allow(path, label, lines):
+    return guard.Allowed(path, label, lines, "a reason for the exception")
+
+
 def test_an_allowed_line_passes_but_its_neighbour_does_not(repo, monkeypatch, capsys):
     root = repo("src/old.py", 'stype = "extra"  # from old files\n')
-    monkeypatch.setattr(guard, "ALLOWED", [guard.Allowed("src/old.py", 'stype = "extra"', "reason")])
+    monkeypatch.setattr(guard, "ALLOWED", [allow("src/old.py", "type-write", 'stype = "extra"  # from old files')])
     assert guard.main(root) == 0
     repo("src/old.py", 'stype = "extra"  # from old files\nstype = "ultimate"\n')
     assert guard.main(root) == 1
@@ -285,10 +344,54 @@ def test_an_allowed_line_passes_but_its_neighbour_does_not(repo, monkeypatch, ca
     assert "src/old.py:2" in out and "src/old.py:1 " not in out
 
 
-def test_a_stale_exception_fails_the_run(repo, monkeypatch, capsys):
-    monkeypatch.setattr(guard, "ALLOWED", [guard.Allowed("src/gone.py", "stype", "reason")])
-    assert guard.main(repo("src/other.py", "")) == 1
-    assert "matches nothing" in capsys.readouterr().out
+@pytest.mark.parametrize("entry, why", [
+    (("src/gone.py", "type-write", 'stype = "extra"'), "matches nothing"),
+    (("src/old.py", "type-table", 'stype = "extra"'), "matches nothing"),           # another label
+    (("src/old.py", "type-write", 'stype = "ext'), "matches nothing"),              # part of a line
+    (("src/old.py", "type-write", 'stype = "extra"\nkeep()'), "matches nothing"),   # another next line
+    (("src/old.py", "type-write", 'stype = "extra"'), "matches 2 places"),
+])
+def test_an_exception_that_does_not_name_one_finding_fails_the_run(repo, monkeypatch, capsys, entry, why):
+    monkeypatch.setattr(guard, "ALLOWED", [allow(*entry)])
+    source = 'stype = "extra"\n' * (2 if "2 places" in why else 1)
+    assert guard.main(repo("src/old.py", source)) == 1
+    out = capsys.readouterr().out
+    assert why in out
+    assert f"{source.count('stype')} retired-type use(s)" in out  # nothing is excused
+
+
+SKILL_GRAPH = "docs/js/skill-graph.js"
+
+
+@pytest.mark.parametrize("added", [
+    "return { basic: 'o', extra: 'd', unique: 'u', ultimate: 's' };",
+    "return {\n  basic: 'o',\n  extra: 'd',\n};",
+    "return { big: s.type === 'ultimate' };",
+    "return { id, type: 'extra' };",
+    "const groups = { basic: 1, extra: 2 };",
+    "const radii = { extra: 1, ultimate: 2 };",
+    "const look = { tier: { basic: 1, extra: 2 } };",
+    "const TIER_SYMBOL = { basic: 'o', ultimate: 's' };",
+])
+def test_the_exceptions_for_the_old_graph_do_not_cover_new_code(added):
+    """The real ALLOWED list, on the real file with most of its entries (#1230)."""
+    source = (ROOT / SKILL_GRAPH).read_text(encoding="utf-8")
+    allowed = [entry for entry in guard.ALLOWED if entry.path == SKILL_GRAPH]
+    assert guard.applyAllowed(guard.findingsIn(source, SKILL_GRAPH), allowed) == ([], [])
+    more = guard.findingsIn(f"{source}\nfunction probe(s) {{\n  {added}\n}}\n", SKILL_GRAPH)
+    reported, _problems = guard.applyAllowed(more, allowed)
+    assert [finding.lineno for finding in reported if finding.lineno > source.count("\n")]
+
+
+def test_a_copy_of_any_allowed_line_fails_the_run():
+    findings = guard.scan(ROOT)
+    for entry in guard.ALLOWED:
+        [hit] = [item for item in findings if item.path == entry.path and item.label == entry.label
+                 and item.lines.startswith(entry.lines + "\n")]
+        copy = hit._replace(lineno=hit.lineno + 100000)
+        reported, problems = guard.applyAllowed(findings + [copy], guard.ALLOWED)
+        assert set(reported) == {hit, copy}
+        assert len(problems) == 1 and "matches 2 places" in problems[0]
 
 
 def test_every_exception_carries_a_reason():

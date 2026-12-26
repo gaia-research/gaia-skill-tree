@@ -79,9 +79,9 @@ GUARDS = [
         [[PY, "scripts/check_taxonomy_authority.py"]],
         # tests/test_check_taxonomy_authority.py keeps these equal to the guard's SCAN_GLOBS.
         [
-            "docs/**/*.js", "docs/**/*.html", "src/**/*.py", "scripts/**/*.py", "scripts/**/*.js", "scripts/**/*.ts",
-            "packages/**/*.py", "packages/**/*.js", "packages/**/*.mjs", "packages/**/*.ts", "worker/**/*.js",
-            ".agents/skills/**/*.py", "scripts/check_taxonomy_authority.py",
+            "docs/**/*.js", "docs/**/*.html", "src/**/*.py", "scripts/**/*.py", "scripts/**/*.js", "scripts/**/*.mjs",
+            "scripts/**/*.ts", "packages/**/*.py", "packages/**/*.js", "packages/**/*.mjs", "packages/**/*.ts",
+            "worker/**/*.js", ".agents/skills/**/*.py", ".github/workflows/*.yml", "scripts/check_taxonomy_authority.py",
         ],
     ),
     Guard(
