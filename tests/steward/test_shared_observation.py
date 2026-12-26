@@ -181,7 +181,10 @@ def moveARemoteRef(repo: Path, _clock: Clock) -> None:
 
 
 def crossMidnight(_repo: Path, clock: Clock) -> None:
-    clock.advance(hours=24 - clock().hour, minutes=1)
+    """Twenty minutes, well inside the census lifetime: the date is the only thing that changes."""
+
+    assert clock().strftime("%H:%M") == "23:50"
+    clock.advance(minutes=20)
 
 
 def outliveACensus(_repo: Path, clock: Clock) -> None:
@@ -204,6 +207,8 @@ def outliveACensus(_repo: Path, clock: Clock) -> None:
 def test_a_changed_tree_or_input_forces_a_new_scan(
     tmp_path: Path, clock: Clock, change: Callable[[Path, Clock], None], checkout: int, unpatched: int,
 ) -> None:
+    if change is crossMidnight:
+        clock.advance(hours=23, minutes=50)
     repo, runner, sensor, runId, _items = queue(tmp_path, clock, 2)
     runner.config.lease_ttl_seconds = 3 * 86400
     trees = duringVerify(runner, sensor)
