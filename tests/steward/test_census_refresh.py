@@ -170,6 +170,65 @@ def test_a_collection_that_did_not_work_is_never_fresh_and_is_not_hammered(
     assert refresher.ensure(PULLS, policy, clock)["state"] == "refreshed"
 
 
+@pytest.mark.parametrize("age,takes,wait,left", [(58, 0, 3, "complete"), (46, 15, 0, "stale")],
+                         ids=["expires-after-the-attempt", "expires-during-the-attempt"])
+def test_a_failed_early_attempt_does_not_hold_back_the_collection_of_an_expired_census(
+    tmp_path: Path, clock: Clock, age: int, takes: int, wait: int, left: str,
+) -> None:
+    """The back-off spares a census that is still good. Once it has expired, the next phase needs a new one."""
+
+    repo, refresher, collector, policy = refresherOn(tmp_path, clock)
+    place(repo, PULLS, pulls(formatTime(clock())))
+    clock.advance(minutes=age)
+    collector.mode = "crash"
+
+    def slow(argv: Any, root: Path) -> int | None:
+        clock.advance(minutes=takes)
+        return collector(argv, root)
+
+    refresher.run = slow
+    entry = refresher.ensure(PULLS, policy, clock)
+    assert (entry["was"], entry["now"], entry["state"]) == ("complete", left, "failed")
+    if left == "complete":
+        clock.advance(minutes=1)
+        assert refresher.ensure(PULLS, policy, clock) is None, "59 minutes old: still good, so not tried again yet"
+    clock.advance(minutes=wait)
+    refresher.run, collector.mode = collector, "complete"
+    entry = refresher.ensure(PULLS, policy, clock)
+    assert entry is not None and (entry["was"], entry["now"], entry["state"]) == ("stale", "complete", "refreshed")
+
+
+def test_a_census_that_went_missing_after_a_failed_early_attempt_is_collected_again(tmp_path: Path, clock: Clock) -> None:
+    repo, refresher, collector, policy = refresherOn(tmp_path, clock)
+    place(repo, PULLS, pulls(formatTime(clock())))
+    clock.advance(minutes=46)
+    collector.mode = "crash"
+    assert refresher.ensure(PULLS, policy, clock)["now"] == "complete"
+    (repo / PULLS.path).unlink()
+    collector.mode = "complete"
+    entry = refresher.ensure(PULLS, policy, clock)
+    assert entry is not None and (entry["now"], entry["state"]) == ("complete", "refreshed")
+
+
+@pytest.mark.parametrize("mode", ["incomplete", "garbage", "crash", "hang"])
+def test_a_dead_collector_gets_one_attempt_when_the_census_expires_and_then_backs_off(
+    tmp_path: Path, clock: Clock, mode: str,
+) -> None:
+    repo, refresher, collector, policy = refresherOn(tmp_path, clock)
+    place(repo, PULLS, pulls(formatTime(clock())))
+    clock.advance(minutes=58)
+    collector.mode = mode
+    attempts = []
+    for _ in range(14):  # 58:00 to 64:30, the way a queue of verifications asks before every item
+        if refresher.ensure(PULLS, policy, clock) is not None:
+            attempts.append(clock())
+        clock.advance(seconds=30)
+    assert len(collector.calls) == len(attempts) == 2, "the early attempt, then one for the expired census"
+    assert attempts[1] - attempts[0] < censusrefresh.RETRYAFTER
+    clock.advance(minutes=2)
+    assert refresher.ensure(PULLS, policy, clock) is not None and len(collector.calls) == 3, "the back-off ends by itself"
+
+
 def test_exit_code_zero_without_a_new_census_is_a_failure(tmp_path: Path, clock: Clock) -> None:
     repo, _refresher, _collector, policy = refresherOn(tmp_path, clock)
     place(repo, PULLS, pulls(formatTime(clock())))
