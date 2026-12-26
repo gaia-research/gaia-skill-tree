@@ -259,7 +259,7 @@ def cell(value) -> str:
 def renderPacket(packet: dict) -> str:
     """Markdown for one packet. The JSON stays the record; this only shows it."""
     checkPacket(packet)
-    also = (f" The old suite identity in one of them also holds {', '.join(f'`{r}`' for r in packet['alsoHeldRepositories'])}."
+    also = (f" A suite named in them has moved, so they also hold {', '.join(f'`{r}`' for r in packet['alsoHeldRepositories'])}."
             if packet["alsoHeldRepositories"] else "")
     lines = [f"## `{packet['repository']}`", "",
              "**Proposal, not an approval.** Nothing in this section has been carried out.", "",
