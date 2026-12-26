@@ -291,6 +291,7 @@ def assertRefused(root: Path, alpha: Path, capsys, *argv: str, expect: str = "Fr
 HEADER = b"id: zeta/other\n" + REQUIRED
 DAMAGED = b"---\n" + HEADER + b"%s---\n# Body \xff\n"
 FROZEN_SUITE = b"frozen: true\nsuiteComponents: [acme/alpha]\n"
+EVENT = b"timeline:\n- timestamp: '2026-01-01T00:00:00Z'\n  action: upstream_deprecated\n  details: %s\n"
 EDIT = ("--docs-link", DOCS, "--no-build")
 
 
@@ -443,6 +444,34 @@ UNPROVABLE = {
             "trailing-line-break": b'"acme/alpha\\n"',
         }.items()
     },
+    # A comment: one damaged byte turns a key, a line break or a list dash into "#".
+    "commented-freeze-key": DAMAGED % FROZEN_SUITE.replace(b"frozen", b"#rozen"),
+    "commented-installable": DAMAGED % (
+        b"#nstallable: false\nsuiteComponents: [acme/alpha]\n" + EVENT % b"Gone upstream (not frozen)."
+    ),
+    "line-break-to-comment": DAMAGED % FROZEN_SUITE.replace(b"frozen", b"title: 'Other'#frozen"),
+    "commented-suite-component": DAMAGED % b"frozen: true\nsuiteComponents:\n- zeta/other\n# acme/alpha\n",
+    "comment-on-the-last-line": DAMAGED % b"suiteComponents: [acme/alpha]\n#rozen: true\n",
+    # A value that swallows the next line: a block scalar without its line break, a
+    # quote that never closed until a later apostrophe.
+    "block-scalar-swallows-freeze-key": DAMAGED % (b"title: |-\n  Other_" + FROZEN_SUITE),
+    "folded-scalar-swallows-freeze-key": DAMAGED % (b"title: >-\n  Other_" + FROZEN_SUITE),
+    "open-quote-swallows-freeze-key": DAMAGED % (
+        b"title: 'Other\nfrozen: true\ncatalogRef: agents'\nsuiteComponents: [acme/alpha]\n"
+    ),
+    "open-quote-swallows-freeze-event": DAMAGED % (
+        b"suiteComponents: [acme/alpha]\ninstallable: false\ntimeline:\n"
+        b"  - timestamp: 2026-01-01T00:00:00Z\n    action: note\n    details: 'Moved.\n"
+        b"  - timestamp: 2026-01-02T00:00:00Z\n    action: upstream_deprecated\n    details: of the agents'\n"
+    ),
+    # The path is a second witness for the id. A freeze on another id reaches no member.
+    "id-one-letter-off": (DAMAGED % FROZEN_SUITE).replace(b"id: zeta/other", b"id: zeta/othe"),
+    "id-of-another-owner": (DAMAGED % FROZEN_SUITE).replace(b"id: zeta/other", b"id: beta/other"),
+    # `gaia dev freeze` writes the event and installable: false together.
+    "freeze-event-without-installable": DAMAGED % (b"suiteComponents: [acme/alpha]\n" + EVENT % b"Gone upstream."),
+    "freeze-event-without-details": DAMAGED % (
+        b"suiteComponents: [acme/alpha]\n" + (EVENT % b"").replace(b"  details: \n", b"")
+    ),
     "suite-ref-trailing-space": DAMAGED % b"suiteRef: 'zeta/top '\nsuiteComponents: [acme/alpha]\n",
     "suite-ref-trailing-line-break": DAMAGED % b'suiteRef: "zeta/top\\n"\nsuiteComponents: [acme/alpha]\n',
 }
@@ -452,6 +481,31 @@ UNPROVABLE = {
 def test_docs_link_refuses_when_the_header_is_not_provably_intact(tmp_path: Path, alpha: Path, capsys, form: str):
     writeOther(alpha, UNPROVABLE[form])
     assert "other.md" in assertRefused(tmp_path, alpha, capsys, *EDIT)
+
+
+@pytest.mark.parametrize("edges, strays", [
+    (b"suiteComponents: [acme/alphb]\n", "'acme/alphb'"),
+    (b"suiteComponents: [acme/alpha, acme/beta]\n", "'acme/beta'"),
+    (b"suiteRef: zeta/tap\nsuiteComponents: [acme/alphb]\n", "'acme/alphb', 'zeta/tap'"),
+])
+@pytest.mark.parametrize("freeze", [b"", b"frozen: true\n"])
+def test_a_damaged_suite_edge_that_names_no_record_refuses(
+    tmp_path: Path, alpha: Path, capsys, edges: bytes, strays: str, freeze: bytes,
+):
+    bad = writeOther(alpha, DAMAGED % (freeze + edges))
+    assert f"{bad} (its suite names no record: {strays})" in assertRefused(tmp_path, alpha, capsys, *EDIT)
+
+
+def test_an_intact_active_suite_with_a_damaged_body_stays_isolated(tmp_path: Path, alpha: Path):
+    # `gaia dev rm` logs a removed component with the freeze event and says it is not one.
+    bad = writeOther(alpha, DAMAGED % (
+        b"title: 'It''s # one: title'\nsuiteRef: zeta/other\nsuiteComponents:\n- acme/alpha\n- zeta/other\n"
+        + EVENT % b"'Component zeta/gone permanently removed (not frozen)\n\n    from this suite: see #1\n    - and #2.'"
+    ))
+    original = bad.read_bytes()
+    updateNamed(tmp_path, *EDIT)
+    assert helpers._parse_md(alpha)[0]["links"] == {"docs": DOCS}
+    assert bad.read_bytes() == original
 
 
 def test_damaged_body_lines_that_cannot_be_a_fence_stay_isolated(tmp_path: Path, alpha: Path):

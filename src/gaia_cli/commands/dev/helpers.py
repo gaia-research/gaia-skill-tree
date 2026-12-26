@@ -948,6 +948,29 @@ def _find_named_file(named_dir, skill_id):
 freezeStampRules = {"frozen": {"type": "boolean"}, "frozenAt": {"type": "string", "pattern": r"\S"}}
 
 
+def headerHidesText(header: str) -> bool:
+    """True when YAML would skip or swallow a line of ``header`` that may have been a key.
+
+    That is a comment, a block scalar, or a quoted value that runs on over a line at
+    the left margin or the start of a timeline event. A damaged byte can make each of
+    them, and the key is then gone without a trace. ``gaia dev`` writes no comments
+    and no block scalars, and it indents every line that continues a value.
+    """
+    import yaml
+
+    position = 0
+    for token in yaml.scan(header):
+        start, end = token.start_mark.index, token.end_mark.index
+        if header[position:start].strip():
+            return True  # only a comment stands between two tokens
+        if isinstance(token, yaml.ScalarToken) and (
+            token.style in ("|", ">") or re.search(r"\n(?:\S| *- \w+:)", header[start:end])
+        ):
+            return True
+        position = end
+    return False
+
+
 def _namedCustodyWithBodyIsolation(path: Path, registryPath) -> tuple[dict, bool]:
     """Read one record's custody metadata; ``True`` means only its Markdown body is damaged.
 
@@ -955,15 +978,18 @@ def _namedCustodyWithBodyIsolation(path: Path, registryPath) -> tuple[dict, bool
     value never truncates its custody. A record that is not valid UTF-8 counts
     only when the same fence splitter finds one plain, intact header above the
     damage. A damaged byte or ``---`` in the header, a line below it that is or
-    may have been another fence, a byte order mark, YAML that the strict loader
-    refuses (a repeated key, an anchor, a tag), or a header that breaks the named
-    schema (a key it does not know, a null, a malformed skill id) raises
-    ``ValueError``: a freeze or a suite edge could be hidden.
+    may have been another fence, a byte order mark, text that YAML would not show
+    (:func:`headerHidesText`), YAML that the strict loader refuses (a repeated key,
+    an anchor, a tag), a header that breaks the named schema (a key it does not
+    know, a null), an id that is not the one its path names, or a freeze event on a
+    suite without ``installable: false`` raises ``ValueError``: a freeze or a suite
+    edge could be hidden.
     """
     from jsonschema import Draft7Validator
 
     from gaia_cli.commands.dev.renamePlan import loadSchema
     from gaia_cli.frontmatter import splitRecordFences
+    from gaia_cli.frozen import isSelfFrozen
     from gaia_cli.steward.workflowproof import strict_load
 
     try:
@@ -980,16 +1006,22 @@ def _namedCustodyWithBodyIsolation(path: Path, registryPath) -> tuple[dict, bool
         raise ValueError("cannot tell the frontmatter from the damaged body")
     frontmatter.encode("utf-8")  # UnicodeEncodeError is a ValueError
     try:
+        if headerHidesText(frontmatter):
+            raise ValueError("the header has text that YAML does not show")
         meta = strict_load(frontmatter)
         schema = loadSchema(registryPath, "namedSkill.schema.json")
         rules = {**schema, "additionalProperties": False,
                  "properties": {**schema["properties"], **freezeStampRules}}
         # Through JSON, so an unquoted YAML date is the string the schema expects.
         Draft7Validator(rules).validate(json.loads(json.dumps(meta, default=str)))
-        # "$" in a schema pattern also matches before a final line break.
-        skillIds = [meta["id"], meta.get("suiteRef", ""), *meta.get("suiteComponents", [])]
-        if any(skillId.endswith("\n") for skillId in skillIds):
-            raise ValueError("a skill id ends in a line break")
+        if meta["id"] != path.relative_to(named_skills_dir(registryPath)).with_suffix("").as_posix():
+            raise ValueError("the id is not the one the path names")
+        # `gaia dev rm` logs the event `gaia dev freeze` logs, but says "(not frozen)" in it.
+        if not isSelfFrozen(meta) and any(
+            event["action"] == "upstream_deprecated" and "(not frozen)" not in event.get("details", "")
+            for event in meta.get("timeline", [])
+        ):
+            raise ValueError("a freeze event without installable: false")
     except Exception as error:  # noqa: BLE001 - whatever is raised here, the header is unproven
         raise ValueError("a record with a damaged body has no provable header") from error
     return meta, True
@@ -1015,7 +1047,7 @@ def namedFrozenIds(registry_path, *, prospective: dict | None = None,
     named_dir = Path(named_skills_dir(registry_path))
     metas = []
     unreadable = []
-    isolated = []
+    isolated = {}
     identified = []
     for path in sorted(named_dir.rglob("*.md")):
         try:
@@ -1040,9 +1072,10 @@ def namedFrozenIds(registry_path, *, prospective: dict | None = None,
             metas.append(meta)
             identified.append((meta["id"], path))
             if damagedBody:
-                isolated.append((meta["id"], path))
+                isolated[meta["id"]] = (path, meta)
     if isolated:
-        # A damaged record may stand aside only when every id names one record.
+        # A damaged record may stand aside only when every id names one record, and
+        # each of its own suite edges names a record: a wrong letter frees a member.
         pathsById: dict[str, list[Path]] = {}
         for recordId, path in identified:
             if isinstance(recordId, str):
@@ -1052,8 +1085,13 @@ def namedFrozenIds(registry_path, *, prospective: dict | None = None,
         for recordId, paths in sorted(pathsById.items()):
             if len(paths) > 1:
                 unreadable.extend(f"{path} (id '{recordId}' is not unique)" for path in paths)
-            elif recordId == isolateBodyFor and (recordId, paths[0]) in isolated:
-                unreadable.append(f"{paths[0]} (the target's own body is damaged)")
+            elif recordId in isolated:
+                path, meta = isolated[recordId]
+                strays = {meta.get("suiteRef", recordId), *meta.get("suiteComponents", [])} - pathsById.keys()
+                if recordId == isolateBodyFor:
+                    unreadable.append(f"{path} (the target's own body is damaged)")
+                elif strays:
+                    unreadable.append(f"{path} (its suite names no record: {', '.join(map(repr, sorted(strays)))})")
     if unreadable:
         # Fail closed (#2608): an unreadable record may be a frozen suite whose
         # members must stay immutable, so custody cannot be proven without it.
@@ -1076,7 +1114,7 @@ def namedFrozenIds(registry_path, *, prospective: dict | None = None,
         frozen = frozenset(registryFrozenIds(metas, registry_path))
     except FrozenCustodyError as error:
         _fail_dev_preflight(str(error), fix=error.fix)
-    for recordId, path in isolated:
+    for recordId, (path, _) in isolated.items():
         print(f"Warning: skipped unreadable Markdown body for '{recordId}' ({path}); its custody was retained.",
               file=sys.stderr)
     return frozen
