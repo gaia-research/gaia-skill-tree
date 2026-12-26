@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft \"debt:credential_review:claude-skills-impeccable-scripts-live-manual-edi:a233a6e0c8c303f4\"",
+      "exitCode": 0,
+      "output": "[\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:claude-skills-impeccable-scripts-live-manual-edi:0801364f7f0e77a3\",\n    \"path\": \".claude/skills/impeccable/scripts/live/manual-edit-routes.mjs\",\n    \"line\": 261,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"ef9ae85da1c4\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"a5e6346352c9c4db6571c2e44acdc8e0b2a0f5921f9b992ff9264de98183dae5\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  }\n]"
+    },
+    {
+      "contractIndex": 1,
+      "command": "sha256sum .claude/skills/impeccable/scripts/live/manual-edit-routes.mjs .agents/skills/impeccable/scripts/live/manual-edit-routes.mjs",
+      "exitCode": 0,
+      "output": "5517c40db7c91a5b24b134f79cb0f87c90e307b2f7831b1de670d60e529557c0  .claude/skills/impeccable/scripts/live/manual-edit-routes.mjs\n5517c40db7c91a5b24b134f79cb0f87c90e307b2f7831b1de670d60e529557c0  .agents/skills/impeccable/scripts/live/manual-edit-routes.mjs"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --name-only origin/dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/0801364f7f0e77a3-ef9ae85da1c4-0.json"
+    },
+    {
+      "contractIndex": 2,
+      "command": "! git diff --name-only origin/dev/steward-integration...HEAD | grep -v '^founder/steward/security-dispositions/'",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "contractIndex": 3,
+      "command": "cmp .claude/skills/impeccable/scripts/live/manual-edit-routes.mjs .agents/skills/impeccable/scripts/live/manual-edit-routes.mjs && echo BYTE-IDENTICAL",
+      "exitCode": 0,
+      "output": "BYTE-IDENTICAL"
+    },
+    {
+      "contractIndex": 3,
+      "command": "grep -rln createManualEditRoutes tests .claude/skills .agents/skills",
+      "exitCode": 0,
+      "output": "tests/steward/impeccable_compatibility.test.mjs\n.claude/skills/impeccable/scripts/live/manual-edit-routes.mjs\n.agents/skills/impeccable/scripts/live/manual-edit-routes.mjs"
+    },
+    {
+      "contractIndex": 3,
+      "command": "grep -n \"createManualEditRoutes\\|getToken\" tests/steward/impeccable_compatibility.test.mjs",
+      "exitCode": 0,
+      "output": "13:import { createManualEditRoutes } from '../../.agents/skills/impeccable/scripts/live/manual-edit-routes.mjs';\n64:  const handle = createManualEditRoutes({\n65:    getToken: () => randomUUID(),"
+    },
+    {
+      "contractIndex": 4,
+      "command": "python -c \"import json,sys; d=json.load(open('founder/steward/security-dispositions/0801364f7f0e77a3-ef9ae85da1c4-0.json')); print({k: d[k] for k in ('verifiedBy','verifiedAt','verificationReceipt')}); assert all(d[k]=='' for k in ('verifiedBy','verifiedAt','verificationReceipt'))\" ",
+      "exitCode": 0,
+      "output": "{'verifiedBy': '', 'verifiedAt': '', 'verificationReceipt': ''}"
+    },
+    {
+      "contractIndex": 4,
+      "command": "git show HEAD:founder/steward/security-dispositions/0801364f7f0e77a3-ef9ae85da1c4-0.json | python -c \"import json,sys; d=json.load(sys.stdin); assert d['verifiedBy']=='' and d['verifiedAt']=='' and d['verificationReceipt']==''; print('committed record stamps empty', d['policy'], d['disposition'], d['author'])\"",
+      "exitCode": 0,
+      "output": "committed record stamps empty D1 mirror builder-haiku-5.5-35b9"
+    },
+    {
+      "contractIndex": 4,
+      "command": "python scripts/check_security_dispositions.py",
+      "exitCode": 0,
+      "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here"
+    },
+    {
+      "contractIndex": 4,
+      "command": "python -m pytest tests/steward/test_credential_dispositions.py -q",
+      "exitCode": 0,
+      "output": "........................................................................ [ 28%]\n........................................................................ [ 56%]\n........................................................................ [ 85%]\n......................................                                   [100%]\n254 passed in 16.58s"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+diff --git a/founder/steward/security-dispositions/0801364f7f0e77a3-ef9ae85da1c4-0.json b/founder/steward/security-dispositions/0801364f7f0e77a3-ef9ae85da1c4-0.json
+new file mode 100644
+index 000000000..e1d752f6d
+--- /dev/null
++++ b/founder/steward/security-dispositions/0801364f7f0e77a3-ef9ae85da1c4-0.json
+@@ -0,0 +1,25 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:claude-skills-impeccable-scripts-live-manual-edi:0801364f7f0e77a3",
++  "path": ".claude/skills/impeccable/scripts/live/manual-edit-routes.mjs",
++  "line": 261,
++  "pattern": "credential-assignment",
++  "fingerprint": "ef9ae85da1c4",
++  "occurrence": 0,
++  "contextSha256": "a5e6346352c9c4db6571c2e44acdc8e0b2a0f5921f9b992ff9264de98183dae5",
++  "policy": "D1",
++  "disposition": "mirror",
++  "evidence": [
++    "Line 261 (fingerprint ef9ae85da1c4, pattern credential-assignment) sits in the POST handler for the manual-edit-repair-decision route inside createManualEditRoutes. The binding named token is initialised from the request payload token field, falling back to the URL query parameter named token. It is a runtime property read from the request body or query string, not a string literal; the word token there is only a key name.",
++    "Line 262 compares that request-supplied binding against the result of the injected getToken function and responds with HTTP 401 before manualApply.rollbackTransaction is reached. getToken is a parameter of createManualEditRoutes (line 18), so the file itself holds no token value.",
++    "The value compared against is produced at runtime: the canonical live server at .agents/skills/impeccable/scripts/live-server.mjs line 2290 sets the process state token field to randomUUID() at start-up (cited for provenance only; that file is not the subject). Nothing secret is committed under this path.",
++    "Callers, read-only grep in this checkout: the only importer of createManualEditRoutes is tests/steward/impeccable_compatibility.test.mjs. Line 13 imports the .agents copy and line 64 injects getToken as a fresh randomUUID() value for the test. No file under .claude/skills imports this module.",
++    "Provenance: the docs/agents/security/2283-dispositions.json row for debt:credential_leak:claude-skills-impeccable-scripts-live-manual-edi:0801364f7f0e77a3 is group D1, status harmless, with originalSourceSha256 and reviewedSourceSha256 both 5517c40db7c91a5b24b134f79cb0f87c90e307b2f7831b1de670d60e529557c0. sha256sum of this file in the worktree returns that same digest, and cmp shows it is byte-identical to the canonical copy at .agents/skills/impeccable/scripts/live/manual-edit-routes.mjs. The line-level judgment matches the canonical-path record a972d25ee1973c95-ef9ae85da1c4-0.json (disposition harmless-pattern on identical bytes).",
++    "Reproduction on current head: python scripts/steward_credential_disposition.py draft on debt:credential_review:claude-skills-impeccable-scripts-live-manual-edi:a233a6e0c8c303f4 returns exactly one finding for this path: line 261, fingerprint ef9ae85da1c4, occurrence 0, contextSha256 a5e6346352c9c4db6571c2e44acdc8e0b2a0f5921f9b992ff9264de98183dae5. Line number, pattern and fingerprint match the debt evidence, so no stop condition fired."
++  ],
++  "author": "builder-haiku-5.5-35b9",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}

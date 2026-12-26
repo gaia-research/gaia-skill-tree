@@ -1,0 +1,37 @@
+{
+  "bundleId": "ff72013ebd648f6d9046122bb6a2bf04a2d7c46cd5c8621dcf1f414301c8860a",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "4ffa0967f1773d8dd3fbcbd9a08e85ea333eb44e2da2cabee753255d3847f9e1",
+        "size": 3443
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "8f2b023575b22f4bb125b30b96d1aad14fce903a66aebb30fd8d86844ecd6221",
+        "size": 4692
+      }
+    },
+    "debtId": "debt:credential_review:claude-skills-impeccable-scripts-live-manual-edi:a233a6e0c8c303f4",
+    "dispatchId": "dispatch-20494d4add06f8eb6acf",
+    "dispatchReceiptId": "steward-20261225T032155Z-859dc5e1df853533",
+    "kind": "build",
+    "noChange": false,
+    "parent": "1a561d7e30c36f85fcbbfa3e4b44a6119e0315653841e975ac5ce41c8d4a82b4",
+    "scanReceiptId": "steward-20261225T032155Z-eb0d802ae147d1fe",
+    "sourceCommit": "2dd0cfc37edd11ab30dd789c236a8cdffaaf68f6",
+    "summary": "credential disposition records for manual-edit-routes.mjs",
+    "writer": {
+      "agentId": "builder-haiku-5.5-35b9",
+      "effort": "high",
+      "model": "haiku",
+      "role": "builder",
+      "runId": "run-20261226T025331Z-26292e21"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-26T03:37:15Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
