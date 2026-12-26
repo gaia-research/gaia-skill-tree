@@ -680,6 +680,64 @@ def test_tm_input_hash_ignores_structural_fusion_metadata_but_tracks_suite_ref()
     assert computeTrustMagnitudeInputHash(base) != computeTrustMagnitudeInputHash(changedSuiteRef)
 
 
+def _twoPostSkill(firstCreator=None, secondCreator=None, **extra):
+    """A skill with two social posts, each naming a creator only when given one."""
+    rows = []
+    for index, creator in enumerate((firstCreator, secondCreator)):
+        row = {
+            "type": "social-signal",
+            "grade": "B",
+            "views": 400000,
+            "source": f"https://example.com/post/{index}",
+            **extra,
+        }
+        if creator is not None:
+            row["creator"] = creator
+        rows.append(row)
+    return {"id": "acme/posts", "evidence": rows}
+
+
+def test_input_hash_changes_when_only_a_creator_changes():
+    """#2515: a creator decides the plateau group, so it must move the hash."""
+    unnamed = _twoPostSkill()
+    oneNamed = _twoPostSkill("Ada")
+    renamed = _twoPostSkill("Grace")
+
+    assert computeTrustMagnitude(unnamed) != computeTrustMagnitude(oneNamed)
+    hashes = {computeTrustMagnitudeInputHash(skill) for skill in (unnamed, oneNamed, renamed)}
+    assert len(hashes) == 3
+
+
+def test_input_hash_reads_creator_id_like_the_plateau_does():
+    """creatorId is the plateau's fallback, so it counts as the same creator."""
+    byName = _twoPostSkill("ada", "ada")
+    byId = _twoPostSkill(creatorId="ada")
+
+    assert computeTrustMagnitude(byName) == computeTrustMagnitude(byId)
+    assert computeTrustMagnitudeInputHash(byName) == computeTrustMagnitudeInputHash(byId)
+
+
+def test_input_hash_without_a_creator_is_unchanged():
+    """#2515: records without a creator keep the hash already stamped on them."""
+    skill = _twoPostSkill()
+    # Written by the engine before the hash covered creators.
+    stamped = "2631d8ce24ce98f841ac62a3e6dc80b493e738003116d7b1a77b900561bd3d0b"
+
+    assert computeTrustMagnitudeInputHash(skill) == stamped
+    emptyCreator = _twoPostSkill("", "")
+    assert computeTrustMagnitudeInputHash(emptyCreator) == stamped
+
+
+def test_input_hash_ignores_creator_where_it_never_scores():
+    """Only social-signal rows are grouped by creator; elsewhere it moves nothing."""
+    row = {"type": "github-stars-own", "stars": 5000, "source": "https://github.com/acme/tool"}
+    plain = {"id": "acme/tool", "evidence": [row]}
+    named = {"id": "acme/tool", "evidence": [{**row, "creator": "Ada"}]}
+
+    assert computeTrustMagnitude(plain) == computeTrustMagnitude(named)
+    assert computeTrustMagnitudeInputHash(plain) == computeTrustMagnitudeInputHash(named)
+
+
 def test_rank_floor_grade_thresholds_constants():
     """Rank-floor sanity (RFC §4.3): the four thresholds are exposed and ordered."""
     assert GRADE_S_FLOOR == 250.0

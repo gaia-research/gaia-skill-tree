@@ -875,6 +875,15 @@ _PLATEAU_CONFIG: dict = {
 }
 
 
+def _creatorOf(row: dict) -> str:
+    """The creator a social-signal row is grouped under, or "" when it names none.
+
+    The plateau and ``computeTrustMagnitudeInputHash`` both read it here, so the
+    hash covers exactly the value that decides the grouping.
+    """
+    return str(row.get("creator") or row.get("creatorId") or "")
+
+
 def _applyPlateauAndCreatorDedup(
     rowsWithScores: list[tuple[dict, Optional[float]]],
 ) -> list[tuple[dict, Optional[float]]]:
@@ -903,11 +912,7 @@ def _applyPlateauAndCreatorDedup(
             # Per-creator dedup within the plateau pass
             byCreator: dict[str, list[int]] = {}
             for i in indices:
-                creator = (
-                    rowsWithScores[i][0].get("creator")
-                    or rowsWithScores[i][0].get("creatorId")
-                    or "_unknown"
-                )
+                creator = _creatorOf(rowsWithScores[i][0]) or "_unknown"
                 byCreator.setdefault(creator, []).append(i)
             for creator, creatorIndices in byCreator.items():
                 scored = [(i, rowsWithScores[i][1]) for i in creatorIndices]
@@ -1066,7 +1071,9 @@ def computeTrustMagnitudeInputHash(skill: dict) -> str:
     evidence backing it has since changed and the value must be recomputed.
     Covers every numeric payload field that drives the TM computation per row
     (commits, contributors, stars, views, percentile, citations, reviewers,
-    skillCountInRepo, externalStars, verifiers). Fusion origins and
+    skillCountInRepo, externalStars, verifiers), plus the creator of a
+    social-signal row, which decides its plateau group. Rows without a creator
+    hash exactly as they did before it was covered. Fusion origins and
     suiteComponents are structural/provenance metadata at 0 TM and are
     intentionally excluded. suiteRef is included because it determines whether
     own-repository evidence receives the bounded component baseline.
@@ -1089,6 +1096,10 @@ def computeTrustMagnitudeInputHash(skill: dict) -> str:
         skillCountInRepo = str(r.get("skillCountInRepo") or 0)
         externalStars = str(r.get("externalStars") or 0)
         verifiers = str(r.get("verifiers") or 0)
+        # Only social-signal rows are grouped by creator, and only a named creator
+        # joins the hash, so every other row keeps the hash it already has.
+        creator = _creatorOf(r) if _typeOf(r) == "social-signal" else ""
+        creatorPayload = f"|creator={creator}" if creator else ""
         rows.append(
             f"{source}|{evType}|{grade}"
             f"|commits={commits}|contributors={contributors}|stars={stars}"
@@ -1096,6 +1107,7 @@ def computeTrustMagnitudeInputHash(skill: dict) -> str:
             f"|citations={citations}|reviewers={reviewers}"
             f"|skillCountInRepo={skillCountInRepo}"
             f"|externalStars={externalStars}|verifiers={verifiers}"
+            f"{creatorPayload}"
         )
     rows.sort()
     suitePayload = "suiteRef=" + str(skill.get("suiteRef") or "")
