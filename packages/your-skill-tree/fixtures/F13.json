@@ -1,0 +1,135 @@
+{
+  "fixture": true,
+  "id": "F13",
+  "covers": "identity pins at another Tree revision: nothing is verified",
+  "canon": "canon.json",
+  "pinsRevision": "ffffffffffffffffffffffffffffffffffffffff",
+  "inventory": {
+    "entries": [
+      {
+        "seenIn": "listing",
+        "rawName": "grill-me",
+        "source": {
+          "kind": "user",
+          "scope": "global",
+          "hostLabel": "userSettings",
+          "repoUrl": "https://github.com/mattpocock/skills",
+          "ref": "main",
+          "subpath": "skills/productivity/grill-me"
+        }
+      }
+    ],
+    "gaps": [],
+    "listing": {
+      "total": 1,
+      "included": 1
+    }
+  },
+  "host": {
+    "capabilities": {
+      "bodyReadObservation": {
+        "state": "native"
+      },
+      "nativeSkillObservation": {
+        "state": "native"
+      },
+      "agentAttribution": {
+        "state": "native"
+      }
+    }
+  },
+  "events": {
+    "claude": [
+      {
+        "hook": "tool.call",
+        "at": "2026-10-30T09:00:00.000Z",
+        "input": {
+          "tool": "mcp__plugin_skill-heaven_skill-summon__summon",
+          "query": "fixture"
+        },
+        "output": {
+          "ref": "0e7dfe22",
+          "result": "{\"summoned\":[{\"id\":\"obra/brainstorming\",\"name\":\"brainstorming\",\"sha256\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"sourceUrl\":\"https://raw.githubusercontent.com/obra/superpowers/0123456789abcdef0123456789abcdef01234567/skills/brainstorming/SKILL.md\",\"repoUrl\":\"https://github.com/obra/superpowers\",\"branch\":\"main\",\"subpath\":\"skills/brainstorming\",\"path\":\"/tmp/skill-summon-session/brainstorming\"}],\"noMatch\":null,\"ranking\":{\"mode\":\"relevance-only\",\"sourceRevision\":\"dc07528884a759dbd3668d4a0007469265ab396f\"}}",
+          "text": "{\"summoned\":[{\"id\":\"obra/brainstorming\",\"name\":\"brainstorming\",\"sha256\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"sourceUrl\":\"https://raw.githubusercontent.com/obra/superpowers/0123456789abcdef0123456789abcdef01234567/skills/brainstorming/SKILL.md\",\"repoUrl\":\"https://github.com/obra/superpowers\",\"branch\":\"main\",\"subpath\":\"skills/brainstorming\",\"path\":\"/tmp/skill-summon-session/brainstorming\"}],\"noMatch\":null,\"ranking\":{\"mode\":\"relevance-only\",\"sourceRevision\":\"dc07528884a759dbd3668d4a0007469265ab396f\"}}"
+        }
+      }
+    ],
+    "generic": "{\"type\":\"tool_execution_end\",\"ts\":1793350800000,\"toolName\":\"skill_summon\",\"args\":{\"q\":\"fixture\"},\"ok\":true,\"result\":{\"structuredContent\":{\"summoned\":[{\"id\":\"obra/brainstorming\",\"name\":\"brainstorming\",\"sha256\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"sourceUrl\":\"https://raw.githubusercontent.com/obra/superpowers/0123456789abcdef0123456789abcdef01234567/skills/brainstorming/SKILL.md\",\"repoUrl\":\"https://github.com/obra/superpowers\",\"branch\":\"main\",\"subpath\":\"skills/brainstorming\",\"path\":\"/tmp/skill-summon-session/brainstorming\"}],\"noMatch\":null,\"ranking\":{\"mode\":\"relevance-only\",\"sourceRevision\":\"dc07528884a759dbd3668d4a0007469265ab396f\"}}},\"worker\":\"main\"}"
+  },
+  "expected": {
+    "graph": {
+      "schema": "gaia.living-tree.graph/v0",
+      "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f",
+      "hash": "66cc6993ecd77b8e1da02271b202a700863ac64a92ceb2fdcf98c62446b0d79b",
+      "nodes": [
+        {
+          "id": "local:30c6a867138033da15ab1c2e7680e28460554a03e6720c63607741c1e761ddfd",
+          "kind": "local",
+          "role": "possessed",
+          "label": "grill-me",
+          "instanceKeys": [
+            "30c6a867138033da15ab1c2e7680e28460554a03e6720c63607741c1e761ddfd"
+          ]
+        }
+      ],
+      "edges": [],
+      "instances": [
+        {
+          "key": "30c6a867138033da15ab1c2e7680e28460554a03e6720c63607741c1e761ddfd",
+          "name": "grill-me",
+          "rawName": "grill-me",
+          "source": {
+            "kind": "user",
+            "scope": "global",
+            "hostLabel": "userSettings",
+            "repoUrl": "https://github.com/mattpocock/skills",
+            "ref": "main",
+            "subpath": "skills/productivity/grill-me"
+          },
+          "canonical": {
+            "kind": "plausible",
+            "candidates": [
+              {
+                "genericRef": "grill-me",
+                "namedId": "mattpocock/grill-me",
+                "basis": "name"
+              },
+              {
+                "genericRef": "grill-me",
+                "basis": "name"
+              }
+            ]
+          },
+          "visibility": "session-listed"
+        }
+      ],
+      "listing": {
+        "total": 1,
+        "included": 1
+      },
+      "diagnostics": [
+        {
+          "kind": "revision-mismatch",
+          "canon": "dc07528884a759dbd3668d4a0007469265ab396f",
+          "pins": "ffffffffffffffffffffffffffffffffffffffff"
+        }
+      ]
+    },
+    "overlay": {
+      "schema": "gaia.living-tree.overlay/v0",
+      "graphHash": "66cc6993ecd77b8e1da02271b202a700863ac64a92ceb2fdcf98c62446b0d79b",
+      "halos": [],
+      "visitors": [],
+      "history": [],
+      "unresolved": [
+        {
+          "observationId": "f14399df470abf7e",
+          "reason": "revision-mismatch"
+        }
+      ],
+      "notices": [
+        "revision-mismatch"
+      ]
+    }
+  }
+}

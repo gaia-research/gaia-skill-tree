@@ -1,0 +1,39 @@
+name: Your Skill Tree
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'packages/your-skill-tree/**'
+      - '.github/workflows/your-skill-tree.yml'
+  pull_request:
+    paths:
+      - 'packages/your-skill-tree/**'
+      - '.github/workflows/your-skill-tree.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  contract:
+    name: Living Tree contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: packages/your-skill-tree
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - name: Type check (the core without Node)
+        run: npm run lint
+      - run: npm test
