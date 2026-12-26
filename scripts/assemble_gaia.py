@@ -27,8 +27,18 @@ def assemble(registry_root=".", out=None):
     
     # Load metadata from gaia.json if it exists, otherwise use defaults
     if os.path.exists(gaia_json_path):
-        with open(gaia_json_path, "r", encoding="utf-8") as f:
-            old_data = json.load(f)
+        try:
+            with open(gaia_json_path, "r", encoding="utf-8") as f:
+                old_data = json.load(f)
+            if not isinstance(old_data, dict):
+                raise ValueError("not a JSON object")
+        except ValueError as exc:
+            # With --out the caller replaces the file itself, so a damaged one is
+            # what it wants to repair. Without it, stop rather than overwrite.
+            if out is None:
+                raise
+            print(f"warning: ignoring the unreadable {gaia_json_path} ({exc})", file=sys.stderr)
+            old_data = {}
     else:
         old_data = {}
 

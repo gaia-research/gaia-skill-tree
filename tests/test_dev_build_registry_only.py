@@ -134,6 +134,32 @@ def test_a_second_run_changes_nothing(checkout):
     assert [(path.read_bytes(), path.stat().st_mtime_ns, path.stat().st_ino) for path in paths] == before
 
 
+@pytest.mark.parametrize("damaged", ["", '{"version": "9.9.9", "skills": [', "[]", "\xff"])
+def test_a_damaged_graph_catalog_is_rebuilt(checkout, damaged):
+    """An interrupted write must not need a manual delete first."""
+    root = checkout.root
+    before = catalogs(root)
+    graph = root / "registry" / "gaia.json"
+    graph.write_bytes(damaged.encode("latin-1"))
+
+    result = runCli(root, "--registry-only")
+
+    assert result.returncode == 0, result.stderr
+    fresh, old = (json.loads(data) for data in (graph.read_bytes(), before["gaia.json"]))
+    assert {**fresh, "generatedAt": ""} == {**old, "generatedAt": ""}
+    assert leftovers(root) == []
+
+
+def test_the_plain_generator_does_not_overwrite_a_damaged_graph(checkout):
+    root = checkout.root
+    graph = root / "registry" / "gaia.json"
+    graph.write_text("{", encoding="utf-8")
+    done = subprocess.run([sys.executable, str(root / "scripts" / "assemble_gaia.py")], cwd=root,
+                          capture_output=True, text=True, env={**os.environ, "PYTHONPATH": str(root / "src")}, check=False)
+    assert done.returncode != 0
+    assert graph.read_text(encoding="utf-8") == "{"
+
+
 @pytest.mark.parametrize("damage, script", [
     (lambda root: (root / "registry/nodes/basic/generic.json").write_text("{", encoding="utf-8"), "assemble_gaia.py"),
     (lambda root: writeNamed(root, "alice/one", level="9★"), "generateNamedIndex.py"),
