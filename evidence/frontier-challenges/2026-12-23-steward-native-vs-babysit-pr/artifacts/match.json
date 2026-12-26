@@ -1,0 +1,209 @@
+{
+  "schemaVersion": "frontier-match-v1",
+  "advisory": true,
+  "authority": "advisory ranking only; never admission, approval, verification, rank or Trust Magnitude",
+  "leadId": "claude-code-steward-vs-babysit-pr-001",
+  "method": "lexical-bm25-v1",
+  "query": [
+    "11e37a74",
+    "act",
+    "against",
+    "agent",
+    "asked",
+    "babysit",
+    "behind",
+    "bot",
+    "check",
+    "claude",
+    "cloud",
+    "code",
+    "command",
+    "comment",
+    "commit",
+    "conflict",
+    "does",
+    "event",
+    "fail",
+    "failur",
+    "feedback",
+    "finding",
+    "fixe",
+    "flak",
+    "handl",
+    "infrastructure",
+    "keep",
+    "last",
+    "level",
+    "merg",
+    "merge",
+    "moving",
+    "neither",
+    "never",
+    "newer",
+    "only",
+    "open",
+    "org",
+    "own",
+    "per",
+    "pr",
+    "pull",
+    "push",
+    "readines",
+    "ready",
+    "rebase",
+    "report",
+    "repository",
+    "request",
+    "review",
+    "reviewer",
+    "same",
+    "script",
+    "separate",
+    "session",
+    "source",
+    "start",
+    "steward",
+    "t3dotgg",
+    "tstack",
+    "unles",
+    "user",
+    "verify",
+    "wait",
+    "watch",
+    "watcher",
+    "without",
+    "work"
+  ],
+  "registeredElsewhere": false,
+  "registeredAs": [],
+  "ambiguousRepository": null,
+  "declaredTarget": {
+    "skillId": "t3dotgg/babysit-pr",
+    "kind": "named",
+    "exists": true,
+    "contentRank": 1
+  },
+  "candidates": [
+    {
+      "rank": 1,
+      "kind": "named",
+      "skillId": "t3dotgg/babysit-pr",
+      "genericSkillId": "pr-ci-monitoring",
+      "score": 0.0763,
+      "signals": [
+        {
+          "signal": "lexical-overlap",
+          "terms": [
+            "babysit",
+            "flak",
+            "watch",
+            "t3dotgg",
+            "event",
+            "pull",
+            "pr",
+            "open"
+          ]
+        }
+      ],
+      "rationale": "lexical overlap on babysit, flak, watch, t3dotgg, event; named implementation of generic pr-ci-monitoring."
+    },
+    {
+      "rank": 2,
+      "kind": "named",
+      "skillId": "t3dotgg/tstack",
+      "genericSkillId": "pr-lifecycle-orchestration",
+      "score": 0.0626,
+      "signals": [
+        {
+          "signal": "lexical-overlap",
+          "terms": [
+            "tstack",
+            "comment",
+            "reviewer",
+            "t3dotgg",
+            "merge",
+            "pull",
+            "pr",
+            "request"
+          ]
+        }
+      ],
+      "rationale": "lexical overlap on tstack, comment, reviewer, t3dotgg, merge; named implementation of generic pr-lifecycle-orchestration."
+    },
+    {
+      "rank": 3,
+      "kind": "generic",
+      "skillId": "pr-ci-monitoring",
+      "genericSkillId": "pr-ci-monitoring",
+      "score": 0.0536,
+      "signals": [
+        {
+          "signal": "lexical-overlap",
+          "terms": [
+            "flak",
+            "watch",
+            "keep",
+            "event",
+            "pull",
+            "pr",
+            "open",
+            "request"
+          ]
+        }
+      ],
+      "rationale": "lexical overlap on flak, watch, keep, event, pull."
+    },
+    {
+      "rank": 4,
+      "kind": "named",
+      "skillId": "t3dotgg/file-pr",
+      "genericSkillId": "pull-request-authoring",
+      "score": 0.0486,
+      "signals": [
+        {
+          "signal": "lexical-overlap",
+          "terms": [
+            "push",
+            "t3dotgg",
+            "pull",
+            "pr",
+            "open",
+            "against",
+            "request",
+            "check"
+          ]
+        }
+      ],
+      "rationale": "lexical overlap on push, t3dotgg, pull, pr, open; named implementation of generic pull-request-authoring."
+    },
+    {
+      "rank": 5,
+      "kind": "named",
+      "skillId": "mattpocock/code-review",
+      "genericSkillId": "requesting-code-review",
+      "score": 0.0465,
+      "signals": [
+        {
+          "signal": "lexical-overlap",
+          "terms": [
+            "asked",
+            "reviewer",
+            "does",
+            "commit",
+            "merge",
+            "report",
+            "review",
+            "code"
+          ]
+        }
+      ],
+      "rationale": "lexical overlap on asked, reviewer, does, commit, merge; named implementation of generic requesting-code-review."
+    }
+  ],
+  "rationale": "Ranked by lexical overlap between the lead's claim and registry text; a human or Meta audit must still choose any target.",
+  "registry": {
+    "digest": "sha256:2007fbc6b623d9bbcc0ca8b9152e83ae3e5db5c9a88cc42c022601ee3e571394",
+    "files": 801,
+    "readOnly": true
+  }
+}

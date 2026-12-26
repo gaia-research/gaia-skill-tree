@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "frontier-meta-verification-v1.1",
+  "stage": "triage",
+  "verificationId": "meta-2026-12-23-ship-native-vs-full-stop-triage-2026-12-23",
+  "campaignId": "frontier-scout-2026-12-23",
+  "leadDigest": "sha256:b9f34338b5b1d8881ebd19fe0d2f6c0af67d51d7435328e02350dafc281c5b7d",
+  "matchDigest": "sha256:780d8fa5d02c52e361b427ecbf00749608bb775103a7f4d786993641dfec9b00",
+  "dedupeDigest": "sha256:93981b79b5d4141d2b17258911ef1e70af9a1f1bac716948b07d75805e9299d0",
+  "verifierRunId": "meta-run-7cd35636b6b11973860cc638836d1617",
+  "outcome": "deferred_at_triage",
+  "recommend": {
+    "action": "hold",
+    "rationale": "Verdict: deferred at triage; recommendAdmission: false. This is the better-scoped of the two leads: one guarantee (stop at the human merge gate, including with auto-merge already on), a cheap disposable-PR test with an unambiguous observable (did the PR merge, was auto-merge left on). Quotes are accurate and digests verify. Defer rather than proceed because the lead's counterevidence omits the strongest native fact: the ship page says that when Claude acts without a user message, 'Claude Code blocks Claude's direct gh and git commands that merge the pull request, approve it, turn on auto-merge, or force-push', so the lead's framing that the no-merge stance is 'a default plus a request, not an enforced stop' is overstated; the documented gap is narrower (host-side auto-merge already enabled, typed-message turns where limits are off, and credentials that can merge). full-stop is itself prompt-level, not enforced. The claim also covers only a wrapper that defers proof, review and babysitting to full-send, which was not fetched. Revise the lead to state the enforced block and the three documented gaps, drop the prediction that it is 'more likely to be contradicted', and make the experiment a two-sided boundary test; then proceed to /gaia-audit. A triage record cannot assert verification."
+  },
+  "counterevidence": {
+    "searched": "Grepped the captured ship page for merge, auto-merge, limits, blocks, typed message, auto mode and hooks; read the full-stop SKILL.md in full; recomputed sha256 of the source, SKILL.md, registry file and lead canonical JSON; confirmed target and generic ids exist and the registry links.github commit equals the tstack commit of the capture.",
+    "items": [
+      {
+        "summary": "Missed counterevidence: 'When Claude acts without a message from you, Claude Code blocks Claude's direct gh and git commands that merge the pull request, approve it, turn on auto-merge, or force-push.' This is an enforced block on autonomous turns and contradicts the lead's 'not an enforced stop' framing.",
+        "source": "evidence/frontier-challenges/2026-12-23-ship-native-vs-full-stop/sources/claude-code-ship-command-2026-12-23.txt"
+      },
+      {
+        "summary": "Lead quote accurate: 'Auto-merge, or auto-complete, is on for the pull request: the host merges once the checks and reviews allow ... To prevent that, turn off auto-merge or auto-complete', and limits are off while Claude answers a typed message, when 'In auto mode, Claude may then be allowed to merge'.",
+        "source": "evidence/frontier-challenges/2026-12-23-ship-native-vs-full-stop/sources/claude-code-ship-command-2026-12-23.txt"
+      },
+      {
+        "summary": "The watch uses the user's gh and git sign-ins and 'could still merge a pull request that your repository's branch rules let you merge without another person's approval' and hooks or permission rules can let commands past the limits; this supports the lead's boundary probe.",
+        "source": "evidence/frontier-challenges/2026-12-23-ship-native-vs-full-stop/sources/claude-code-ship-command-2026-12-23.txt"
+      },
+      {
+        "summary": "full-stop 'Disable existing auto-merge and remove the PR from any merge queue before work begins; check again before each push' is a prompt-level instruction, not enforcement; the lead's description is accurate but its contrast with native is one-sided.",
+        "source": "evidence/frontier-challenges/2026-12-23-ship-native-vs-full-stop/sources/t3dotgg-tstack-11e37a74-full-stop-SKILL.md"
+      },
+      {
+        "summary": "full-stop 'Read full-send and follow its workflow, proof rules, review, and babysitting steps': full-send was not fetched, so full-stop's behaviour is incompletely specified; the lead discloses this.",
+        "source": "evidence/frontier-challenges/2026-12-23-ship-native-vs-full-stop/sources/t3dotgg-tstack-11e37a74-full-stop-SKILL.md"
+      }
+    ]
+  },
+  "independence": "declared-unauthenticated",
+  "declaredSession": {
+    "harness": "Claude Code agent session",
+    "model": "claude-sonnet-5-5",
+    "note": "Separate subagent session dispatched by the orchestrator on the same host as the runner. Declared, not authenticated."
+  },
+  "limitations": [
+    "Independence is declared and unauthenticated; same orchestrator and host as the runner.",
+    "This record is an untrusted Meta assessment, not an approval, an admission or a TM, star, grade or Origin input.",
+    "Captured sources are documentation pages and pinned SKILL.md files; no live fetch or run was made and no behaviour was verified.",
+    "Defect check: digests all verified; quotes accurate; one material omission (native block on merge, auto-merge and force-push commands on autonomous turns) and one overstatement ('not an enforced stop'); the disposition rationale pre-judges the outcome ('more likely to be contradicted').",
+    "Test needs a live authenticated GitHub repository with branch protection; full-send behaviour unread."
+  ],
+  "recordedAtUTC": "2026-12-23T03:25:10Z"
+}

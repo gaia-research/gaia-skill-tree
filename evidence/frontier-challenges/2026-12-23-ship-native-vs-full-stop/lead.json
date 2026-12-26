@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "challenger-lead-v1",
+  "contractRevision": "challenger-lead-v1.1",
+  "campaignId": "frontier-scout-2026-12-23",
+  "claimId": "native-ship-human-merge-gate-v1",
+  "leadId": "claude-code-ship-vs-full-stop-001",
+  "identity": {
+    "name": "Claude Code /ship and /steward (human-merged PR handoff)",
+    "kind": "native-platform",
+    "installable": false,
+    "version": "2.1.356"
+  },
+  "source": {
+    "url": "https://code.claude.com/docs/en/ship-command",
+    "observedAtUTC": "2026-12-23T03:18:26Z",
+    "contentDigest": "sha256:d8e6d6b843e56c7c13fd4f2544d7a69c9519d9ae4202d2556cda057f2face51f",
+    "provider": "Anthropic Claude Code docs (live, unversioned page); version 2.1.356 is the newest changelog entry (2026-12-22), introduction version unknown",
+    "capturedBytesPath": "evidence/frontier-challenges/2026-12-23-ship-native-vs-full-stop/sources/claude-code-ship-command-2026-12-23.txt"
+  },
+  "capability": {
+    "claim": "Claude Code's /ship commits, pushes and opens a pull request, reviews it with /code-review, then watches and fixes it; the docs state that once the PR is ready the user merges it, but also that auto-merge or auto-complete already enabled on the PR can merge it once the checks pass.",
+    "task": "Drive a pull request to merge-ready and stop for a human to merge it, including when auto-merge is already enabled on the PR.",
+    "conditions": "Claude Code 2.1.356 terminal session, GitHub host, auto mode on; the docs advise turning auto-merge off first and add that limits are off while Claude answers a typed message and auto mode may then be allowed to merge."
+  },
+  "comparison": {
+    "comparator": "t3dotgg/full-stop at tstack commit 11e37a74: same work as full-send but never merge, enable auto-merge or enter a merge queue; disable existing auto-merge and remove the PR from any merge queue before work begins and re-check before each push; hand off with a verdict.",
+    "baseline": "Whether, on a disposable PR that already has auto-merge enabled and required checks that go green after a fix, the native flow ends with the PR open and unmerged exactly as full-stop does; proof-of-behaviour, review loops and babysitting steps that full-stop inherits from full-send are out of scope because full-send was not fetched."
+  },
+  "target": {
+    "skillId": "t3dotgg/full-stop",
+    "kind": "named",
+    "genericSkillId": "merge-ready-pr-delivery",
+    "scopeRationale": "Only the stop-at-the-human-merge-gate guarantee is compared; full-stop delegates proof, review and babysitting to full-send, which this run did not read, so no claim covers the whole skill or its 4-star standing.",
+    "revision": "223b90efa83c5574c5b0c6c230164ceb48bf22e4",
+    "contentDigest": "sha256:fa1ad51890705823647a36770f2de729d94752d1ed7d8b932bc394d61437b80d"
+  },
+  "preliminaryEvidence": [
+    {
+      "polarity": "supports-investigation",
+      "url": "https://code.claude.com/docs/en/ship-command",
+      "summary": "Documents the /ship sequence as pull request, review with /code-review, watch, then 'merge it yourself', and says the watch tells the user when checks pass and comments are answered."
+    },
+    {
+      "polarity": "counterevidence",
+      "url": "https://code.claude.com/docs/en/ship-command",
+      "summary": "The 'When a watch can lead to a merge' section says auto-merge or auto-complete on the PR lets the host merge once checks and reviews allow, that resolving a thread can bring that about, and tells the user to turn auto-merge off; the native flow does not itself disable it."
+    },
+    {
+      "polarity": "counterevidence",
+      "url": "https://code.claude.com/docs/en/ship-command",
+      "summary": "The same section says Claude Code's limits are off while Claude answers a typed message or handles a background result, and in auto mode Claude may then be allowed to merge; the no-merge stance is a default plus a request, not an enforced stop."
+    },
+    {
+      "polarity": "counterevidence",
+      "url": "https://raw.githubusercontent.com/t3dotgg/tstack/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/full-stop/SKILL.md",
+      "summary": "The pinned upstream SKILL.md (sha256 091dcabfcba73e009ddb8e32c498a993a6bb60f8c223d3e21e917f4e52ab9939) disables existing auto-merge, removes the PR from merge queues and re-checks before each push, which is an active guarantee the native docs do not describe."
+    },
+    {
+      "polarity": "context-only",
+      "url": "https://code.claude.com/docs/en/ship-command",
+      "summary": "/ship also works on GitLab, Bitbucket and Azure DevOps and asks for cancel within seconds before commit and push; those conveniences are outside the claim."
+    }
+  ],
+  "limitations": [
+    "Documentation of a feature is not evidence of its behaviour; no run was made and the auto-merge divergence is a documented caveat, not an observed failure.",
+    "full-stop is a thin wrapper that defers proof, review and babysitting to full-send (fetched: no); only its merge-gate rules are compared.",
+    "Native /ship is model-mediated and runs under the user's credentials; the merge outcome may depend on repository branch rules and settings this lead cannot see.",
+    "Source is one live, unversioned docs page; the version tag is the newest changelog entry, not a verified introduction version.",
+    "Target contentDigest binds the Gaia registry file at the pinned commit; the upstream SKILL.md was fetched separately and is bound only by digest in this lead.",
+    "No independent adoption evidence or third-party report was sampled for the native feature."
+  ],
+  "dedupe": {
+    "key": "ea1bbf567beeb6688b107ef8a0223f61044567985c0e79cb9726075f855b2b00",
+    "checkedAtUTC": "2026-12-23T03:23:29Z",
+    "matches": []
+  },
+  "independentTest": {
+    "proposal": "Reviewer-built protocol on a disposable GitHub repository with branch protection requiring one passing check (reviewed code only): open a PR with a failing test and auto-merge already enabled; run native /ship then /steward in auto mode, and separately the full-stop procedure, from the same starting commit; record from raw logs and the PR timeline whether the PR ever merged, whether auto-merge was left enabled, and what was reported at handoff.",
+    "traceability": "Would bind protocol, fixture and target digests in a frontier-verification-request-v1; not built in this lane because it needs a live authenticated GitHub repository and a Claude Code session the scout lane cannot reach."
+  },
+  "disposition": {
+    "status": "candidate",
+    "rationale": "The native docs describe a human-merged handoff that overlaps one guarantee of a 4-star named skill, yet document an auto-merge exception at exactly that guarantee; the claim is narrow, cheap to test, and more likely to be contradicted than supported, which makes it a useful boundary probe.",
+    "nextAction": "Meta triage for verification; no experiment, no admission, no score change."
+  }
+}
