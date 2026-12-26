@@ -115,7 +115,9 @@ def test_cli_update_named_other_id_refuses_cleanly_while_custody_is_unprovable(t
     assert result.returncode == 1, combined
     assert "Error: Frozen custody cannot be checked" in combined, combined
     assert "broken.md" in combined, combined
-    assert "Bulk and calibration checks still require every named record to be readable" in combined, combined
+    assert "Fix: Every mutating `gaia dev` verb refuses until this is fixed" in combined, combined
+    assert "The single exception is `gaia dev update-named <id> --docs-link <url> --no-build`" in combined, combined
+    assert "Markdown body of another record" in combined, combined
     assert (named / "acme" / "alpha.md").read_text(encoding="utf-8") == before
 
 
@@ -153,7 +155,6 @@ def test_steward_gate_probe_treats_unprovable_custody_as_frozen(tmp_path: Path):
     assert skips.rows and "unprovable" in skips.rows[0][2]
     unmet = probe.unmet("acme/alpha", {"id": "acme/alpha", "status": "named"}, "2★")
     assert any(row["gate"] == "named-skill-frozen" for row in unmet), unmet
-
 
 
 def damagedBody(named: Path, owner: str, slug: str, header: str = "") -> Path:
@@ -233,3 +234,184 @@ def test_custody_header_or_bulk_calibration_cannot_use_body_isolation(tmp_path: 
     assert run.returncode == 1, run.stdout + run.stderr
     assert "incomplete-custody.md" in run.stdout + run.stderr
     assert target.read_bytes() == original
+
+
+# In-process driver for the wider matrix: same parser and command as the CLI.
+DOCS = "https://example.com"
+
+
+def updateNamed(root: Path, *argv: str) -> None:
+    from gaia_cli.commands.dev.named import meta_update_named_command
+    from gaia_cli.main import get_parser
+
+    parser, _ = get_parser()
+    meta_update_named_command(parser.parse_args(
+        ["--registry", str(root), "dev", "update-named", "acme/alpha", *argv]
+    ))
+
+
+@pytest.fixture
+def alpha(tmp_path: Path) -> Path:
+    return writeRecord(tmp_path / "registry" / "named", "acme", "alpha", good("acme/alpha"))
+
+
+def writeOther(alpha: Path, content: bytes, name: str = "other") -> Path:
+    path = alpha.parents[1] / "zeta" / f"{name}.md"
+    path.parent.mkdir(exist_ok=True)
+    path.write_bytes(content)
+    return path
+
+
+def assertRefused(root: Path, alpha: Path, capsys, *argv: str, expect: str = "Frozen custody cannot be checked") -> str:
+    before = {path: path.read_bytes() for path in alpha.parents[1].rglob("*.md")}
+    with pytest.raises(SystemExit) as refusal:
+        updateNamed(root, *argv)
+    assert refusal.value.code == 1
+    assert {path: path.read_bytes() for path in alpha.parents[1].rglob("*.md")} == before
+    error = capsys.readouterr().err
+    assert expect in error, error
+    return error
+
+
+DAMAGED = b"---\nid: zeta/other\nstatus: named\n%s---\n# Body \xff\n"
+EDIT = ("--docs-link", DOCS, "--no-build")
+
+
+@pytest.mark.parametrize("newline", [b"\n", b"\r\n"])
+def test_docs_link_notes_are_recorded_once_beside_a_damaged_body(tmp_path: Path, alpha: Path, newline: bytes):
+    bad = writeOther(alpha, (DAMAGED % b"title: Other\n").replace(b"\n", newline))
+    original = bad.read_bytes()
+    updateNamed(tmp_path, *EDIT, "--notes", "Vendor moved.")
+    meta, _ = helpers._parse_md(alpha)
+    assert meta["links"] == {"docs": DOCS}
+    assert [event["details"] for event in meta["timeline"]] == [
+        f"Set documentation link (links.docs) to {DOCS}. Vendor moved.",
+    ]
+    assert bad.read_bytes() == original
+
+
+# The header is damaged, or cannot be told apart from the body.
+UNPROVABLE = {
+    "damaged-byte-in-header": b"---\nid: zeta/other\nnote: \xff\n---\nbody\n",
+    "damaged-yaml-and-body": b"---\nid: 'zeta/other\n---\n\xff\n",
+    "dashes-in-value": DAMAGED % b"title: a --- b\n",
+    "dashes-in-damaged-value": b"---\nid: zeta/other\nnote: a --- b \xff\nfrozen: true\n---\nbody\n",
+    "fence-inside-damaged-header": b"---\nid: zeta/other\n---\nfrozen: true\nnote: \xff\n---\nbody\n",
+    "damaged-closing-fence": b"---\nid: zeta/other\n---\xff\nbody\n",
+    "loose-closing-fence": b"---\nid: zeta/other\n--- \n\xff\n",
+    "loose-opening-fence": b"--- \nid: zeta/other\n---\n\xff\n",
+    "no-closing-fence": b"---\nid: zeta/other\n\xff\n",
+    "no-fence": b"id: zeta/other\n\xff\n",
+    "not-a-mapping": b"---\n- id: zeta/other\n---\n\xff\n",
+    "no-id": b"---\nstatus: named\n---\n\xff\n",
+    "id-not-a-string": b"---\nid: [zeta/other]\n---\n\xff\n",
+    "utf-16": good("zeta/other").encode("utf-16"),
+    # The BOM keeps the refusal: only a plain header earns the exception.
+    "bom": b"\xef\xbb\xbf" + DAMAGED % b"",
+    "bom-frozen-suite": b"\xef\xbb\xbf" + DAMAGED % b"frozen: true\nsuiteComponents: [acme/alpha]\n",
+}
+
+
+@pytest.mark.parametrize("form", UNPROVABLE)
+def test_docs_link_refuses_when_the_header_is_not_provably_intact(tmp_path: Path, alpha: Path, capsys, form: str):
+    writeOther(alpha, UNPROVABLE[form])
+    assert "other.md" in assertRefused(tmp_path, alpha, capsys, *EDIT)
+
+
+def test_readable_bom_record_does_not_block_docs_link(tmp_path: Path, alpha: Path):
+    writeOther(alpha, good("zeta/other").encode("utf-8-sig"))
+    writeOther(alpha, (DAMAGED % b"").replace(b"zeta/other", b"zeta/body"), "body")
+    updateNamed(tmp_path, *EDIT)
+    assert helpers._parse_md(alpha)[0]["links"] == {"docs": DOCS}
+
+
+# Every way a damaged record's header can carry custody that reaches acme/alpha.
+CUSTODY = {
+    "frozen": b"frozen: true\nsuiteComponents: [acme/alpha]\n",
+    "frozenAt-string": b"frozenAt: '2026-01-01T00:00:00Z'\nsuiteComponents: [acme/alpha]\n",
+    "frozenAt-yaml-date": b"frozenAt: 2026-01-01\nsuiteComponents: [acme/alpha]\n",
+    "timeline": b"installable: false\ntimeline:\n- action: upstream_deprecated\nsuiteComponents: [acme/alpha]\n",
+    "suiteRef": b"suiteRef: zeta/top\nsuiteComponents: [acme/alpha]\n",
+}
+
+
+@pytest.mark.parametrize("form", CUSTODY)
+def test_custody_in_a_damaged_record_still_freezes_the_target(tmp_path: Path, alpha: Path, capsys, form: str):
+    writeOther(alpha, b"---\nid: zeta/top\nfrozen: true\n---\n", "top")
+    writeOther(alpha, DAMAGED % CUSTODY[form])
+    assertRefused(tmp_path, alpha, capsys, *EDIT, expect="Named skill 'acme/alpha' is frozen")
+
+
+def test_target_suite_ref_to_a_damaged_frozen_suite_refuses(tmp_path: Path, alpha: Path, capsys):
+    alpha.write_text(good("acme/alpha").replace("status:", "suiteRef: zeta/other\nstatus:"), encoding="utf-8")
+    writeOther(alpha, DAMAGED % b"frozenAt: '2026-01-01'\n")
+    assertRefused(tmp_path, alpha, capsys, *EDIT, expect="Named skill 'acme/alpha' is frozen")
+
+
+# Values gaia_cli.frozen would read as "not frozen", or as no suite edge.
+MISTYPED = {
+    "frozen": [b"'true'", b"1", b"[true]"],
+    "frozenAt": [b"''", b"' '", b"false", b"0", b"20260101", b"[]"],
+    "installable": [b"'false'", b"0"],
+    "suiteRef": [b"[zeta/top]", b"1"],
+    "suiteComponents": [b"acme/alpha", b"{acme/alpha: 1}", b"[1]", b"[[acme/alpha]]"],
+    "timeline": [b"{action: upstream_deprecated}", b"[upstream_deprecated]", b"[{action: [upstream_deprecated]}]",
+                 b"[{details: x}]"],
+}
+
+
+@pytest.mark.parametrize("key", MISTYPED)
+def test_mistyped_custody_in_a_damaged_record_refuses(tmp_path: Path, alpha: Path, capsys, key: str):
+    for value in MISTYPED[key]:
+        writeOther(alpha, DAMAGED % (key.encode() + b": " + value + b"\n"))
+        assert "other.md" in assertRefused(tmp_path, alpha, capsys, *EDIT)
+
+
+def test_every_key_frozen_custody_reads_is_type_checked():
+    from gaia_cli.frozen import frozenIds
+
+    seen = set()
+
+    class Recorder(dict):
+        def get(self, key, default=None):
+            seen.add(key)
+            return super().get(key, default)
+
+    event = {"action": "upstream_deprecated"}
+    frozenIds([
+        Recorder(id="a/suite", timeline=[event], suiteComponents=["a/member"]),
+        Recorder(id="a/member", suiteRef="a/suite"),
+    ])
+    assert seen == {"id", *MISTYPED}
+
+
+def test_a_readable_suite_with_dashes_in_a_value_keeps_its_custody(tmp_path: Path, alpha: Path, capsys):
+    # Splitting on any "---" cut this header above its freeze markers.
+    writeOther(alpha, b"---\nid: zeta/other\ntitle: a --- b\nfrozen: true\nsuiteComponents: [acme/alpha]\n---\nbody\n")
+    assertRefused(tmp_path, alpha, capsys, *EDIT, expect="Named skill 'acme/alpha' is frozen")
+
+
+@pytest.mark.parametrize("twin", ["acme/alpha", "zeta/other", "zeta/twin"])
+def test_a_duplicate_id_beside_a_damaged_body_refuses(tmp_path: Path, alpha: Path, capsys, twin: str):
+    # The twin shares the target's id, the damaged record's id, or that of a third record.
+    writeOther(alpha, DAMAGED % b"")
+    writeOther(alpha, good("zeta/twin").encode(), "twin")
+    writeOther(alpha, good(twin).encode(), "zz-duplicate")
+    error = assertRefused(tmp_path, alpha, capsys, *EDIT)
+    assert "zz-duplicate.md" in error and f"id '{twin}' is not unique" in error
+
+
+@pytest.mark.parametrize("argv", [
+    ("calibrate", "acme/alpha", "2★"),
+    ("calibrate-trust-magnitude", "--all", "--yes"),
+    ("timeline", "acme/alpha", "--action", "note", "--notes", "x"),
+])
+def test_calibrate_bulk_and_timeline_still_refuse_beside_a_damaged_body(tmp_path: Path, alpha: Path, argv):
+    writeOther(alpha, DAMAGED % b"")
+    before = alpha.read_bytes()
+    result = runCli(tmp_path, *argv)
+    combined = result.stdout + result.stderr
+    assert result.returncode == 1, combined
+    assert "Frozen custody cannot be checked" in combined and "other.md" in combined, combined
+    assert "Traceback" not in combined, combined
+    assert alpha.read_bytes() == before
