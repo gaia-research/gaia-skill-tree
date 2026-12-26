@@ -80,7 +80,11 @@ def _named_skill_file(skill_id, registry_path="."):
     return None
 
 def addSkillEvent(record: dict, action, contributor, details) -> None:
-    """Append one event to a loaded skill record. Every skill event gets its shape here."""
+    """Append one event to a loaded skill record.
+
+    ``append_skill_event`` and the links.docs-only ``update-named`` write share this
+    shape. Several other dev verbs (freeze, lineage, sync-upstream) build their own.
+    """
     event = {
         "timestamp": get_utc_now_iso(),
         "action": action,

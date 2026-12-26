@@ -93,7 +93,7 @@ def meta_update_named_command(args):
 
     docsLinkOnly = isDocsLinkOnly(args)
     _run_dev_preflights([
-        lambda: preflightNamedSkillMutable(registry_path, skill_id, isolateUnrelatedBodies=docsLinkOnly),
+        lambda: preflightNamedSkillMutable(registry_path, skill_id, isolateOtherBodies=docsLinkOnly),
         lambda: _preflight_no_manual_origin(args),
         lambda: _preflight_named_status_identity(skill_id, meta, args),
         check_description,

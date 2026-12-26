@@ -1083,17 +1083,17 @@ def namedFrozenIds(registry_path, *, prospective: dict | None = None,
 
 
 def preflightNamedSkillMutable(registry_path, skill_id: str, *, knownFrozen: frozenset[str] | None = None,
-                               isolateUnrelatedBodies: bool = False) -> None:
+                               isolateOtherBodies: bool = False) -> None:
     """Refuse a named-record mutation when the target is frozen.
 
     The lookup uses the one suite-aware frozen definition. Command handlers run
     this before writing either a record or its timeline so frozen canonical
     bytes remain exact historical bytes. A read-only caller checking many skills
     may pass ``knownFrozen`` (from :func:`namedFrozenIds`) to avoid rescanning.
-    ``isolateUnrelatedBodies`` is for the links.docs-only edit alone (see there).
+    ``isolateOtherBodies`` is for the links.docs-only edit alone (see there).
     """
     frozen = knownFrozen if knownFrozen is not None else namedFrozenIds(
-        registry_path, isolateBodyFor=skill_id if isolateUnrelatedBodies else None,
+        registry_path, isolateBodyFor=skill_id if isolateOtherBodies else None,
     )
     if skill_id in frozen:
         _fail_dev_preflight(
