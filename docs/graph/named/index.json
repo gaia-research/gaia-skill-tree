@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22",
+  "generatedAt": "2026-12-26",
   "originStandings": {
     "adaptive-pattern-learning": [
       {
@@ -45797,7 +45797,36 @@
           "transitiveCount": 7,
           "maxDepth": 2,
           "nestedSuiteCount": 0
-        }
+        },
+        "challengeReviews": [
+          {
+            "contract": "gaia-challenge-review/v1",
+            "caseId": "2026-12-16-code-review-native-vs-twin-axis",
+            "status": "deferred-at-triage",
+            "subjectId": "mattpocock/code-review",
+            "subjectKind": "named",
+            "genericSkillRef": "requesting-code-review",
+            "leadId": "claude-code-review-twin-axis-001",
+            "claimId": "native-review-standards-axis-v1",
+            "claim": "The bundled /code-review reviews a branch, PR, path or range for correctness bugs, follows the repository CLAUDE.md and the default branch's REVIEW.md, and reports code that breaks a CLAUDE.md rule as a nit.",
+            "challenger": {
+              "name": "Claude Code /code-review (bundled skill)",
+              "version": "2.1.348",
+              "sourceUrl": "https://code.claude.com/docs/en/code-review-local.md"
+            },
+            "comparator": "mattpocock/code-review: two parallel sub-agent reviews of the diff since a fixed point, a Standards axis (repo coding standards) and a Spec axis (the originating issue or spec).",
+            "assessment": {
+              "outcome": "deferred_at_triage",
+              "suggestedAction": "hold",
+              "independence": "declared-unauthenticated"
+            },
+            "triage": {
+              "explanation": "The lead was deferred at triage, with no effect on standing; no experiment was run."
+            },
+            "bundleDigest": "sha256:488603358d587cbc23e2737a9e43d7be06b02e60938f264d3f7b94a354496d0c",
+            "disclosure": "Review record only. This lead was deferred at triage, with no effect on standing: no experiment was run and no admission was attempted, so this is not an admitted Gaia challenge and it changes no Trust Magnitude, star, grade, Origin or ranking."
+          }
+        ]
       }
     ],
     "autonomous-debug": [
@@ -50558,7 +50587,36 @@
           "transitiveCount": 11,
           "maxDepth": 3,
           "nestedSuiteCount": 0
-        }
+        },
+        "challengeReviews": [
+          {
+            "contract": "gaia-challenge-review/v1",
+            "caseId": "2026-12-16-goal-native-vs-sol-loop",
+            "status": "rejected-at-triage",
+            "subjectId": "t3dotgg/sol-loop",
+            "subjectKind": "named",
+            "genericSkillRef": "receiving-code-review",
+            "leadId": "claude-code-goal-sol-loop-001",
+            "claimId": "native-goal-review-convergence-v1",
+            "claim": "/goal sets a completion condition; after each turn a separate model evaluates whether it holds and starts another turn if not, so Claude keeps working until the condition is met or judged impossible.",
+            "challenger": {
+              "name": "Claude Code /goal",
+              "version": "2.1.348",
+              "sourceUrl": "https://code.claude.com/docs/en/goal.md"
+            },
+            "comparator": "t3dotgg/sol-loop: iterative code-review loop that addresses reviewer and review-bot feedback with technical verification until all threads and checks converge.",
+            "assessment": {
+              "outcome": "rejected_at_triage",
+              "suggestedAction": "reject-lead",
+              "independence": "declared-unauthenticated"
+            },
+            "triage": {
+              "explanation": "The lead was rejected at triage, before any experiment was preregistered or run."
+            },
+            "bundleDigest": "sha256:3136691b13085adf9d071e44b20f91627ac41ed3917c89c2c795eb37d221d0a6",
+            "disclosure": "Review record only. This lead was rejected at triage: no experiment was run and no admission was attempted, so this is not an admitted Gaia challenge and it changes no Trust Magnitude, star, grade, Origin or ranking."
+          }
+        ]
       },
       {
         "id": "obra/receiving-code-review",
@@ -57621,7 +57679,36 @@
           "transitiveCount": 15,
           "maxDepth": 4,
           "nestedSuiteCount": 0
-        }
+        },
+        "challengeReviews": [
+          {
+            "contract": "gaia-challenge-review/v1",
+            "caseId": "2026-12-23-steward-native-vs-babysit-pr",
+            "status": "deferred-at-triage",
+            "subjectId": "t3dotgg/babysit-pr",
+            "subjectKind": "named",
+            "genericSkillRef": "pr-ci-monitoring",
+            "leadId": "claude-code-steward-vs-babysit-pr-001",
+            "claimId": "native-steward-pr-watch-v1",
+            "claim": "Claude Code's /steward command starts a watch on the user's own open pull request that works on failing checks, merge conflicts and reviewers' comments and pushes fixes, and the org-level PR Steward agent does the same from a cloud session; neither merges for the user.",
+            "challenger": {
+              "name": "Claude Code /steward (PR watch) and PR Steward agent",
+              "version": "2.1.356",
+              "sourceUrl": "https://code.claude.com/docs/en/ship-command"
+            },
+            "comparator": "t3dotgg/babysit-pr at tstack commit 11e37a74: one watcher per PR (watch_pull_request or the pr-wait script), act only on events newer than the last push, verify bot findings against source, separate repository failures from infrastructure flakes, rebase when BEHIND, never merge unless asked.",
+            "assessment": {
+              "outcome": "deferred_at_triage",
+              "suggestedAction": "hold",
+              "independence": "declared-unauthenticated"
+            },
+            "triage": {
+              "explanation": "The lead was deferred at triage, with no effect on standing; no experiment was run."
+            },
+            "bundleDigest": "sha256:b7ed294aad172ac9379777346ef20a48323fba80f4d1c938f3ad09fc76f4a119",
+            "disclosure": "Review record only. This lead was deferred at triage, with no effect on standing: no experiment was run and no admission was attempted, so this is not an admitted Gaia challenge and it changes no Trust Magnitude, star, grade, Origin or ranking."
+          }
+        ]
       }
     ],
     "pull-request-authoring": [
@@ -58106,7 +58193,36 @@
           "transitiveCount": 13,
           "maxDepth": 4,
           "nestedSuiteCount": 0
-        }
+        },
+        "challengeReviews": [
+          {
+            "contract": "gaia-challenge-review/v1",
+            "caseId": "2026-12-23-ship-native-vs-full-stop",
+            "status": "deferred-at-triage",
+            "subjectId": "t3dotgg/full-stop",
+            "subjectKind": "named",
+            "genericSkillRef": "merge-ready-pr-delivery",
+            "leadId": "claude-code-ship-vs-full-stop-001",
+            "claimId": "native-ship-human-merge-gate-v1",
+            "claim": "Claude Code's /ship commits, pushes and opens a pull request, reviews it with /code-review, then watches and fixes it; the docs state that once the PR is ready the user merges it, but also that auto-merge or auto-complete already enabled on the PR can merge it once the checks pass.",
+            "challenger": {
+              "name": "Claude Code /ship and /steward (human-merged PR handoff)",
+              "version": "2.1.356",
+              "sourceUrl": "https://code.claude.com/docs/en/ship-command"
+            },
+            "comparator": "t3dotgg/full-stop at tstack commit 11e37a74: same work as full-send but never merge, enable auto-merge or enter a merge queue; disable existing auto-merge and remove the PR from any merge queue before work begins and re-check before each push; hand off with a verdict.",
+            "assessment": {
+              "outcome": "deferred_at_triage",
+              "suggestedAction": "hold",
+              "independence": "declared-unauthenticated"
+            },
+            "triage": {
+              "explanation": "The lead was deferred at triage, with no effect on standing; no experiment was run."
+            },
+            "bundleDigest": "sha256:9c4049df482f8226ffe04836d6d4b3fda9175a2ec41cb7404880bb2ebcf043c2",
+            "disclosure": "Review record only. This lead was deferred at triage, with no effect on standing: no experiment was run and no admission was attempted, so this is not an admitted Gaia challenge and it changes no Trust Magnitude, star, grade, Origin or ranking."
+          }
+        ]
       }
     ],
     "stale-pr-reconciliation": [

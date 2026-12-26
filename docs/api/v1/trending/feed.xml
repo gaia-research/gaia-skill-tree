@@ -3,65 +3,72 @@
   <channel>
     <title>Gaia Trending Skills</title>
     <link>https://gaiaskilltree.com/trending/</link>
-    <description>Skills gaining trust this week — ranked by evidence velocity, not hype.</description>
+    <description>Skills gaining trust since 2026-12-07 — ranked by evidence velocity, not hype.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 07 Dec 2026 14:38:15 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 11:14:13 +0000</lastBuildDate>
     <atom:link href="https://gaiaskilltree.com/api/v1/trending/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>PyMC Prompt Wrapper</title>
-      <link>https://gaiaskilltree.com/named/#explorer/k-dense-ai/pymc</link>
-      <description>Trust Magnitude: 120.0 · Grade A</description>
-      <pubDate>Mon, 07 Dec 2026 14:38:15 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-k-dense-ai/pymc-2026-12-07</guid>
+      <title>Antialgorithm (+115.7 TM)</title>
+      <link>https://gaiaskilltree.com/named/#explorer/mankidev/antialgorithm</link>
+      <description>Trust Magnitude: 115.7 · Grade A</description>
+      <pubDate>Sat, 26 Dec 2026 11:14:13 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-mankidev/antialgorithm-2026-12-26</guid>
     </item>
     <item>
-      <title>DeepChem Prompt Wrapper</title>
-      <link>https://gaiaskilltree.com/named/#explorer/k-dense-ai/deepchem</link>
-      <description>Trust Magnitude: 111.0 · Grade A</description>
-      <pubDate>Mon, 07 Dec 2026 14:38:15 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-k-dense-ai/deepchem-2026-12-07</guid>
+      <title>Cartoon 3D Short (+105.8 TM)</title>
+      <link>https://gaiaskilltree.com/named/#explorer/fahniazz/cartoon-3d-short</link>
+      <description>Trust Magnitude: 105.8 · Grade A</description>
+      <pubDate>Sat, 26 Dec 2026 11:14:13 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-fahniazz/cartoon-3d-short-2026-12-26</guid>
     </item>
     <item>
-      <title>Torch Geometric Prompt Wrapper</title>
-      <link>https://gaiaskilltree.com/named/#explorer/k-dense-ai/torch-geometric</link>
-      <description>Trust Magnitude: 111.0 · Grade A</description>
-      <pubDate>Mon, 07 Dec 2026 14:38:15 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-k-dense-ai/torch-geometric-2026-12-07</guid>
+      <title>Minecraft Shorts (+105.8 TM)</title>
+      <link>https://gaiaskilltree.com/named/#explorer/fahniazz/minecraft-shorts</link>
+      <description>Trust Magnitude: 105.8 · Grade A</description>
+      <pubDate>Sat, 26 Dec 2026 11:14:13 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-fahniazz/minecraft-shorts-2026-12-26</guid>
     </item>
     <item>
-      <title>Scanpy Prompt Wrapper</title>
-      <link>https://gaiaskilltree.com/named/#explorer/k-dense-ai/scanpy</link>
-      <description>Trust Magnitude: 50.0 · Grade B</description>
-      <pubDate>Mon, 07 Dec 2026 14:38:15 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-k-dense-ai/scanpy-2026-12-07</guid>
+      <title>Minecraft Story (+105.8 TM)</title>
+      <link>https://gaiaskilltree.com/named/#explorer/fahniazz/minecraft-story</link>
+      <description>Trust Magnitude: 105.8 · Grade A</description>
+      <pubDate>Sat, 26 Dec 2026 11:14:13 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-fahniazz/minecraft-story-2026-12-26</guid>
     </item>
     <item>
-      <title>Stable Baselines3 Prompt Wrapper</title>
-      <link>https://gaiaskilltree.com/named/#explorer/k-dense-ai/stable-baselines3</link>
-      <description>Trust Magnitude: 50.0 · Grade B</description>
-      <pubDate>Mon, 07 Dec 2026 14:38:15 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-k-dense-ai/stable-baselines3-2026-12-07</guid>
+      <title>Captions (+105.0 TM)</title>
+      <link>https://gaiaskilltree.com/named/#explorer/fahniazz/captions</link>
+      <description>Trust Magnitude: 105.0 · Grade A</description>
+      <pubDate>Sat, 26 Dec 2026 11:14:13 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-fahniazz/captions-2026-12-26</guid>
     </item>
     <item>
-      <title>Transformers Prompt Wrapper</title>
-      <link>https://gaiaskilltree.com/named/#explorer/k-dense-ai/transformers</link>
-      <description>Trust Magnitude: 50.0 · Grade B</description>
-      <pubDate>Mon, 07 Dec 2026 14:38:15 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-k-dense-ai/transformers-2026-12-07</guid>
+      <title>Sprite Stacking (+87.5 TM)</title>
+      <link>https://gaiaskilltree.com/named/#explorer/danielwh2/sprite-stacking</link>
+      <description>Trust Magnitude: 87.5 · Grade B</description>
+      <pubDate>Sat, 26 Dec 2026 11:14:13 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-danielwh2/sprite-stacking-2026-12-26</guid>
     </item>
     <item>
-      <title>Qiskit Prompt Wrapper</title>
-      <link>https://gaiaskilltree.com/named/#explorer/k-dense-ai/qiskit</link>
-      <description>Trust Magnitude: 49.0 · Grade C</description>
-      <pubDate>Mon, 07 Dec 2026 14:38:15 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-k-dense-ai/qiskit-2026-12-07</guid>
+      <title>Visualize (+84.8 TM)</title>
+      <link>https://gaiaskilltree.com/named/#explorer/aaryan1524/visualize</link>
+      <description>Trust Magnitude: 84.8 · Grade B</description>
+      <pubDate>Sat, 26 Dec 2026 11:14:13 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-aaryan1524/visualize-2026-12-26</guid>
     </item>
     <item>
-      <title>PyTorch Lightning Prompt Wrapper</title>
-      <link>https://gaiaskilltree.com/named/#explorer/k-dense-ai/pytorch-lightning</link>
-      <description>Trust Magnitude: 41.0 · Grade C</description>
-      <pubDate>Mon, 07 Dec 2026 14:38:15 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-k-dense-ai/pytorch-lightning-2026-12-07</guid>
+      <title>Scrolltide AI Studio (+78.8 TM)</title>
+      <link>https://gaiaskilltree.com/named/#explorer/scrolltide/scrolltide-ai-studio</link>
+      <description>Trust Magnitude: 78.8 · Grade B</description>
+      <pubDate>Sat, 26 Dec 2026 11:14:13 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-scrolltide/scrolltide-ai-studio-2026-12-26</guid>
+    </item>
+    <item>
+      <title>Explainer (+63.9 TM)</title>
+      <link>https://gaiaskilltree.com/named/#explorer/mizchi/explainer</link>
+      <description>Trust Magnitude: 63.9 · Grade B</description>
+      <pubDate>Sat, 26 Dec 2026 11:14:13 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-mizchi/explainer-2026-12-26</guid>
     </item>
   </channel>
 </rss>
