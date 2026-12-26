@@ -1,0 +1,24 @@
+diff --git a/founder/steward/security-dispositions/04765e48ffb67e0b-e24e481c36cb-0.json b/founder/steward/security-dispositions/04765e48ffb67e0b-e24e481c36cb-0.json
+new file mode 100644
+index 000000000..8b56a3c30
+--- /dev/null
++++ b/founder/steward/security-dispositions/04765e48ffb67e0b-e24e481c36cb-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:claude-skills-impeccable-scripts-live-status-mjs:04765e48ffb67e0b",
++  "path": ".claude/skills/impeccable/scripts/live-status.mjs",
++  "line": 17,
++  "pattern": "credential-assignment",
++  "fingerprint": "e24e481c36cb",
++  "occurrence": 0,
++  "contextSha256": "22ea02a5ba1ff1f147fc77f36a7d1c3a88078274db2b4acbcfdcb4bb8bac9724",
++  "policy": "D1",
++  "disposition": "runtime-header-construction",
++  "evidence": "Line 17 sits inside fetchServerStatus(info) in .claude/skills/impeccable/scripts/live-status.mjs (lines 14-23). The template literal builds a localhost status URL from info.port and appends a query parameter named token whose value is read at runtime from info.token. The file holds no literal credential. info comes from readLiveServerInfo(process.cwd()) in impeccable-paths.mjs (lines 64-80), which parses the server.json file that live-server.mjs writes at line 2312 from the token held in its state. That state token is set at live-server.mjs line 2290 from randomUUID() per process, so the value exists only at runtime and is never written into this file. Callers: fetchServerStatus is called only from statusCli (lines 25-32), and statusCli runs only when the file is executed directly (lines 59-60). No module in the impeccable skill imports this file, and reference/live.md documents running it as a command. The file is byte-identical to the reviewed canonical copy at .agents/skills/impeccable/scripts/live-status.mjs (sha256 e873af24df51f32885d32df260a9a58bbc30f41e30891a26883e846371d8b7d0), and docs/agents/security/2283-dispositions.json lists this path with that reviewedSourceSha256. The draft helper reproduced fingerprint e24e481c36cb at line 17 with contextSha256 beginning 22ea02a5 from the current head, matching review list FD-01.",
++  "author": "builder-haiku-5.5-94e2",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}

@@ -1,0 +1,37 @@
+{
+  "bundleId": "7df997b89da3f707262dbd3301ee9d5bd274aa559eb98ec4170f63586a49947b",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "9ec2115d25546fddb22ee48a8d58d1316e82329c74194509d40abdb368599e07",
+        "size": 2361
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "55c08e797ac253da98269ef228f451690170d296f6f756e8a6862c8bd63e482c",
+        "size": 5770
+      }
+    },
+    "debtId": "debt:credential_review:claude-skills-impeccable-scripts-live-status-mjs:9b0c32302fd6eea1",
+    "dispatchId": "dispatch-055efd4666f3c9bd222b",
+    "dispatchReceiptId": "steward-20261225T032915Z-b679a4ace8cf3c52",
+    "kind": "build",
+    "noChange": false,
+    "parent": "9ed2d4f8b22dd811ed05ba9a6d8bae04b1db4bb3dfad7b4862120ba6f14a6c1c",
+    "scanReceiptId": "steward-20261225T032915Z-e057dcf92bfdc801",
+    "sourceCommit": "2dd0cfc37edd11ab30dd789c236a8cdffaaf68f6",
+    "summary": "credential disposition records for live-status.mjs",
+    "writer": {
+      "agentId": "builder-haiku-5.5-94e2",
+      "effort": "high",
+      "model": "haiku",
+      "role": "builder",
+      "runId": "run-20261226T025331Z-26292e21"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-26T03:37:53Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}

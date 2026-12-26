@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:claude-skills-impeccable-scripts-live-status-mjs:9b0c32302fd6eea1 --write",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/04765e48ffb67e0b-e24e481c36cb-0.json"
+    },
+    {
+      "contractIndex": 1,
+      "command": "sed -n 17p .claude/skills/impeccable/scripts/live-status.mjs",
+      "exitCode": 0,
+      "output": "const res = await fetch(`http://localhost:${info.port}/status?token=${info.token}`);"
+    },
+    {
+      "contractIndex": 1,
+      "command": "grep -n 'e24e481c36cb' founder/steward/decisions/steward-credential-review-list-fd-01.json | grep claude",
+      "exitCode": 0,
+      "output": "52:    {\"path\": \".claude/skills/impeccable/scripts/live-server.mjs\", \"pattern\": \"credential-assignment\", \"fingerprint\": \"e24e481c36cb\", \"occurrence\": 0, \"contextSha256\": \"95ded5d44bd98533e6aa42546613e51cd13091734b1d99a66610876d9d767e42\"},\n55:    {\"path\": \".claude/skills/impeccable/scripts/live-status.mjs\", \"pattern\": \"credential-assignment\", \"fingerprint\": \"e24e481c36cb\", \"occurrence\": 0, \"contextSha256\": \"22ea02a5ba1ff1f147fc77f36a7d1c3a88078274db2b4acbcfdcb4bb8bac9724\"},"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --name-only origin/dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/04765e48ffb67e0b-e24e481c36cb-0.json"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --stat origin/dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": ".../04765e48ffb67e0b-e24e481c36cb-0.json               | 18 ++++++++++++++++++\n 1 file changed, 18 insertions(+)"
+    },
+    {
+      "contractIndex": 3,
+      "command": "sed -n 14,23p .claude/skills/impeccable/scripts/live-status.mjs; sed -n 25,32p .claude/skills/impeccable/scripts/live-status.mjs; sed -n 58,61p .claude/skills/impeccable/scripts/live-status.mjs",
+      "exitCode": 0,
+      "output": "async function fetchServerStatus(info) {\n  if (!info) return null;\n  try {\n    const res = await fetch(`http://localhost:${info.port}/status?token=${info.token}`);\n    if (!res.ok) return null;\n    return await res.json();\n  } catch {\n    return null;\n  }\n}\n---\nexport async function statusCli() {\n  const info = readServerInfo();\n  const server = await fetchServerStatus(info);\n  const store = createLiveSessionStore({ cwd: process.cwd() });\n  const activeSessions = store.listActiveSessions();\n  const manualApply = findPendingManualApply(server, activeSessions);\n  const payload = {\n    liveServer: server ? {\n---\nconst _running = process.argv[1];\nif (_running?.endsWith('live-status.mjs') || _running?.endsWith('live-status.mjs/')) {\n  statusCli();\n}"
+    },
+    {
+      "contractIndex": 3,
+      "command": "sed -n 2290p .claude/skills/impeccable/scripts/live-server.mjs; sed -n 2312p .claude/skills/impeccable/scripts/live-server.mjs; sed -n 64,80p .claude/skills/impeccable/scripts/impeccable-paths.mjs",
+      "exitCode": 0,
+      "output": "state.token = randomUUID();\n  writeLiveServerInfo(process.cwd(), { pid: process.pid, port: state.port, token: state.token });\nexport function readLiveServerInfo(cwd = process.cwd()) {\n  for (const filePath of [getLiveServerPath(cwd), getLegacyLiveServerPath(cwd)]) {\n    try {\n      const info = JSON.parse(fs.readFileSync(filePath, 'utf-8'));\n      if (info && typeof info.pid === 'number' && !isLiveServerPidReachable(info.pid)) {\n        try { fs.unlinkSync(filePath); } catch {}\n        continue;\n      }\n      return { info, path: filePath };\n    } catch {\n      /* try next */\n    }\n  }\n  return null;\n}\n\nexport function isLiveServerPidReachable(pid) {"
+    },
+    {
+      "contractIndex": 3,
+      "command": "sha256sum .claude/skills/impeccable/scripts/live-status.mjs .agents/skills/impeccable/scripts/live-status.mjs && python3 -c \"import json;d=json.load(open('docs/agents/security/2283-dispositions.json'));print([r.get('reviewedSourceSha256') for r in d.get('rows', d) if isinstance(r, dict) and r.get('sourcePath')=='.claude/skills/impeccable/scripts/live-status.mjs'])\"",
+      "exitCode": 0,
+      "output": "e873af24df51f32885d32df260a9a58bbc30f41e30891a26883e846371d8b7d0  .claude/skills/impeccable/scripts/live-status.mjs\ne873af24df51f32885d32df260a9a58bbc30f41e30891a26883e846371d8b7d0  .agents/skills/impeccable/scripts/live-status.mjs\n['e873af24df51f32885d32df260a9a58bbc30f41e30891a26883e846371d8b7d0']"
+    },
+    {
+      "contractIndex": 4,
+      "command": "python3 -c \"import json;d=json.load(open('founder/steward/security-dispositions/04765e48ffb67e0b-e24e481c36cb-0.json'));print({k:d[k] for k in ('policy','disposition','author','verifiedBy','verifiedAt','verificationReceipt')})\"",
+      "exitCode": 0,
+      "output": "{'policy': 'D1', 'disposition': 'runtime-header-construction', 'author': 'builder-haiku-5.5-94e2', 'verifiedBy': '', 'verifiedAt': '', 'verificationReceipt': ''}"
+    },
+    {
+      "contractIndex": 4,
+      "command": "python scripts/check_security_dispositions.py",
+      "exitCode": 0,
+      "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here"
+    },
+    {
+      "contractIndex": 4,
+      "command": "python -m pytest tests/steward/test_credential_dispositions.py 2>&1 | tail -n 3",
+      "exitCode": 0,
+      "output": "............                                                             [100%]\n\n============================= 254 passed in 32.49s ============================="
+    }
+  ]
+}
