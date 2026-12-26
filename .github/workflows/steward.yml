@@ -495,4 +495,4 @@ jobs:
             steward-full.json
             .gaia/steward/receipts/steward-*.json
             .gaia/steward/full/ledger.json
-            .gaia/steward/full/ledger-telemetry.jsonl
+            .gaia/steward/telemetry/ledger.jsonl

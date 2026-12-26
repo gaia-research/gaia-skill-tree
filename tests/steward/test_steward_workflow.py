@@ -84,11 +84,11 @@ def test_workflow_stays_founder_paused():
     ]),
     ("steward.yml", "full-observe", "steward-full", [
         "steward-full.json", ".gaia/steward/receipts/steward-*.json",
-        ".gaia/steward/full/ledger.json", ".gaia/steward/full/ledger-telemetry.jsonl",
+        ".gaia/steward/full/ledger.json", ".gaia/steward/telemetry/ledger.jsonl",
     ]),
     ("steward-full.yml", "drive", "steward-full-drive", [
         "drive-report.json", ".gaia/steward/receipts/steward-*.json",
-        ".gaia/steward/full/ledger-telemetry.jsonl",
+        ".gaia/steward/telemetry/ledger.jsonl",
     ]),
 ])
 def test_hidden_artifacts_are_limited_to_intended_output(workflow, job, artifact, paths):

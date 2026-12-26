@@ -6,9 +6,10 @@ holds numbers and words from the fixed lists below, plus the run id when it has
 the runner's own shape. It never holds ledger content, a commit message, a step
 or debt id, an error text, a path or a URL.
 
-The file lives in ignored local state and is bounded: past ``MAXBYTES`` only the
-newest ``KEEPBYTES`` are kept. On a hosted runner it goes with the machine, so
-the workflows upload it (see `.github/workflows/steward.yml`).
+The file lives in ignored local state, in a directory of its own because it is no
+run state. It is bounded: past ``MAXBYTES`` only the newest ``KEEPBYTES`` are kept.
+On a hosted runner it goes with the machine, so the workflows upload it (see
+`.github/workflows/steward.yml`).
 
 Telemetry is never a reason for anything. A line that cannot be written is
 dropped, and nothing here raises into the operation it measures.
@@ -33,7 +34,7 @@ from gaia_cli.steward.receipts import ensure_local_state_path
 
 SCHEMA = "steward-ledger-telemetry-v1"
 STATEROOT = Path(".gaia/steward")
-TELEMETRYFILE = STATEROOT / "full" / "ledger-telemetry.jsonl"
+TELEMETRYFILE = STATEROOT / "telemetry" / "ledger.jsonl"
 MAXBYTES = 512 * 1024
 KEEPBYTES = 256 * 1024
 MESSAGEPREFIX = "steward full "

@@ -156,7 +156,7 @@ while the commit, inputs, censuses, refs, sensors and policy are the same, on th
 shortest census lifetime. A scan with a coverage gap is never shared. Each patched tree is scanned on its own. A
 shared scan can clear a patch but not convict it: any difference is judged again on new scans of both trees.
 
-The runner writes what its ledger operations cost to `.gaia/steward/full/ledger-telemetry.jsonl`: read and write
+The runner writes what its ledger operations cost to `.gaia/steward/telemetry/ledger.jsonl`: read and write
 time, retries and bytes, never ledger content. The file is bounded, and a line that cannot be written is dropped
 without changing the run. `steward.yml` and `steward-full.yml` upload it with their run artifacts.
 
