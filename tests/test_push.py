@@ -418,5 +418,18 @@ class TestScrutiny_PushDuplicateGuard:
         assert "existing" in remaining_ids
 
 
+@pytest.mark.parametrize("stored", ["fusion", "extra", "ultimate", "unique"])
+def test_custom_fusion_is_pushed_as_a_fusion(stored, tmp_path, monkeypatch):
+    """State saved by an older CLI must not send a retired type upstream (#1230)."""
+    (tmp_path / ".gaia").mkdir()
+    (tmp_path / ".gaia" / "custom_state.json").write_text(json.dumps({
+        "customSkills": [],
+        "customFusions": {"combo": {"sources": ["a", "b"], "type": stored, "level": "1★"}},
+    }), encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+    batch = build_skill_batch([], {"gaiaUser": "tester"}, REPO_ROOT, source_repo="tester/repo")
+    assert [(c["candidateResult"], c["type"]) for c in batch["proposedCombinations"]] == [("combo", "fusion")]
+
+
 if __name__ == "__main__":
     unittest.main()

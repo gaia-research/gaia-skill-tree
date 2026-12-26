@@ -73,3 +73,17 @@ class TestDetectCombinations:
         graph = _ygg2_graph()
         assert get_combinations(graph, ["base-a", "base-b"], []) == \
             detect_combinations(graph, ["base-a", "base-b"], [])
+
+
+def test_standalone_script_finds_the_fusion_too():
+    """scripts/detectCombinations.py kept the retired-type filter and returned nothing (#1230)."""
+    import importlib.util
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[1] / "scripts" / "detectCombinations.py"
+    spec = importlib.util.spec_from_file_location("detectCombinations_1230", path)
+    script = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(script)
+
+    found = script.detect_combinations(_ygg2_graph(), [{"skillId": "base-a"}], ["base-b"])
+    assert [(c["candidateResult"], c["detectedSkills"]) for c in found] == [("combo", ["base-b"])]
