@@ -74,14 +74,24 @@ def _unlinkedLeaves(rootId, named):
     return unlinked
 
 
+def _starBarById(named):
+    """Star-bar findings with every record treated as a live 3★, keyed by skill."""
+    atBar = {
+        skillId: {**item, "meta": {**item["meta"], "level": "3★"}}
+        for skillId, item in named.items()
+    }
+    return {item["target"]: item for item in sweep.starBarFindings(atBar, lambda data: False)}
+
+
 def test_every_suite_is_judged_only_by_its_components(registry):
     _, named = registry
     suites = [skillId for skillId, item in named.items() if item["meta"].get("suiteComponents")]
     assert suites, "registry has no suites to check"
+    findings = _starBarById(named)
     wrong = []
     for skillId in suites:
-        finding = sweep.starBarFinding(skillId, named[skillId], named, 3)
-        flagged = set(finding["reason"].split(": ", 1)[1].split(", ")) if finding else set()
+        finding = findings.get(skillId)
+        flagged = set(re.findall(r"([^\s,]+/[^\s,]+) \(", finding["reason"].split(": ", 1)[1])) if finding else set()
         expected = _unlinkedLeaves(skillId, named)
         if flagged != expected:
             wrong.append((skillId, sorted(flagged ^ expected)))
@@ -92,10 +102,11 @@ def test_every_standalone_skill_is_judged_by_its_own_link(registry):
     _, named = registry
     standalone = [skillId for skillId, item in named.items() if not item["meta"].get("suiteComponents")]
     assert standalone, "registry has no standalone skills to check"
+    findings = _starBarById(named)
     wrong = [
         skillId
         for skillId in standalone
-        if (sweep.starBarFinding(skillId, named[skillId], named, 3) is None)
+        if (skillId not in findings)
         != _hasBlobLink(named[skillId]["meta"])
     ]
     assert not wrong
