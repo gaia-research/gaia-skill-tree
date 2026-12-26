@@ -21,14 +21,14 @@ Each repository section below states them with the exact issues and digests. The
 
 **Both must be yes before either repository gets an umbrella.** A yes also needs a small reader change that does not exist yet (step 4). It was left out on purpose, so that nothing in this branch can carry out a migration.
 
-Agent recommendation, not a ruling: yes to both, for both repositories. No legacy issue here has an unresolved finding. The registry is past every gstack release listed here, and past every Ruflo release for the six current Ruflo suites. `ruvnet/agentdb` now follows its own repository.
+Agent recommendation, not a ruling: yes to both, for both repositories. No legacy issue here lists an added, removed, renamed or unreachable component. The registry is past every gstack release listed here, and past every Ruflo release for the six current Ruflo suites. `ruvnet/agentdb` now follows its own repository.
 
 ## Where the code holds more than the ruling says
 
 - The ratified text ([`CAMPAIGN.md`](../upstream-backlog-2026-11/CAMPAIGN.md), 2026-11-20) names only #1833, which is open. #2495 adds #2203 and #2226, which are also open. No ratified text mentions closed issues.
 - The code also holds on closed ones. `read_repository_live` and `inspect_history` in `scripts/upstream_watcher/repository_batch.py` read closed `upstream:release` and `upstream:bootstrap` issues on purpose, so that old history cannot lead to a second umbrella. `test_real_legacy_issues_hold_their_whole_repository_and_nothing_else[closed-only]` shows that #2168 and #2169 alone hold gstack.
 - This was not loosened. Decision 2 is the ruling that would change it.
-- A general rule ("a closed legacy issue never holds") would reach further than this plan. It would cover five more held repositories, and some of their closed issues still list unresolved findings. This plan does not propose it.
+- A general rule ("a closed legacy issue never holds") would reach further than this plan. It would cover five more held repositories, and some of their closed issues do list component changes. This plan does not propose it.
 
 ## Read before deciding
 
