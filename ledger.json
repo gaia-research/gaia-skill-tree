@@ -1,5 +1,5 @@
 {
- "generation": 2899,
+ "generation": 2900,
  "lane": {
   "entries": [
    {
@@ -8768,13 +8768,7 @@
   },
   "schemaVersion": "steward-lane-v1"
  },
- "leases": {
-  "run": {
-   "acquiredAt": "2026-12-26T02:53:31.947914Z",
-   "expiresAt": "2026-12-26T04:15:38.381088Z",
-   "holder": "run-20261226T025331Z-26292e21"
-  }
- },
+ "leases": {},
  "runs": {
   "run-20261021T162622Z-2b8067d3": {
    "abandonedAt": "2026-10-21T17:04:53.527758Z",
@@ -223251,7 +223245,7 @@
    "decisions": [],
    "deferred": [],
    "desk": {
-    "asOf": "2026-12-26T03:22:33.407864Z",
+    "asOf": "2026-12-26T03:45:44.330041Z",
     "decisions": [
      {
       "alternative": "Take the finding yourself as a direct Class C ruling, or retire the routine instead of widening its envelope.",
@@ -223300,7 +223294,15 @@
        "debt:credential_review:agents-skills-impeccable-scripts-live-status-mjs:2fa80c326361feb5",
        "debt:credential_review:claude-skills-firecrawl-skill-md:c3360551214391e5",
        "debt:credential_review:claude-skills-gaia-steward-pr-maintenance-skill-:e81fcdc88ec5aa98",
-       "debt:credential_review:claude-skills-impeccable-scripts-detector-engine:42e0ed4e91050f32"
+       "debt:credential_review:claude-skills-impeccable-scripts-detector-engine:42e0ed4e91050f32",
+       "debt:credential_review:claude-skills-impeccable-scripts-live-browser-js:e9929c4d312057aa",
+       "debt:credential_review:claude-skills-impeccable-scripts-live-complete-m:7e733fb6d8eb6c77",
+       "debt:credential_review:claude-skills-impeccable-scripts-live-manual-edi:a233a6e0c8c303f4",
+       "debt:credential_review:claude-skills-impeccable-scripts-live-poll-mjs:553f98992abb58c0",
+       "debt:credential_review:claude-skills-impeccable-scripts-live-server-mjs:abdd876bca5fb8bd",
+       "debt:credential_review:claude-skills-impeccable-scripts-live-status-mjs:9b0c32302fd6eea1",
+       "debt:credential_review:docs-samples-registry-3d-fonts-html:f40389a1e71481f0",
+       "debt:credential_review:founder-handovers-2026-10-21-steward-issue-hygie:3daf6824556d9ee9"
       ],
       "decision": "Bounded repair exhausted its attempt ceiling on this routine. Decide whether the authority envelope is wrong, whether the finding is a Class C question in disguise, or whether the routine should be retired. Another attempt under the same envelope is not one of the options — that is what the ceiling already ruled out.",
       "decisionId": "decision-6b836bd488df08ddce52",
@@ -223310,7 +223312,15 @@
        "debt:credential_review:agents-skills-impeccable-scripts-live-status-mjs:2fa80c326361feb5 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
        "debt:credential_review:claude-skills-firecrawl-skill-md:c3360551214391e5 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
        "debt:credential_review:claude-skills-gaia-steward-pr-maintenance-skill-:e81fcdc88ec5aa98 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
-       "debt:credential_review:claude-skills-impeccable-scripts-detector-engine:42e0ed4e91050f32 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)"
+       "debt:credential_review:claude-skills-impeccable-scripts-detector-engine:42e0ed4e91050f32 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:claude-skills-impeccable-scripts-live-browser-js:e9929c4d312057aa - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:claude-skills-impeccable-scripts-live-complete-m:7e733fb6d8eb6c77 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:claude-skills-impeccable-scripts-live-manual-edi:a233a6e0c8c303f4 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:claude-skills-impeccable-scripts-live-poll-mjs:553f98992abb58c0 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:claude-skills-impeccable-scripts-live-server-mjs:abdd876bca5fb8bd - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:claude-skills-impeccable-scripts-live-status-mjs:9b0c32302fd6eea1 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:docs-samples-registry-3d-fonts-html:f40389a1e71481f0 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:founder-handovers-2026-10-21-steward-issue-hygie:3daf6824556d9ee9 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)"
       ],
       "links": [
        "founder/steward/POLICY.yaml"
@@ -223318,7 +223328,7 @@
       "priority": 10,
       "recommended": "Bounded repair under `credential-review-disposition` reached its attempt ceiling. The envelope is the likelier defect, not the attempt — the ceiling has already ruled out trying again under the same terms. The three answers worth weighing are: widen the envelope in `POLICY.yaml`, accept that this finding is a Class C question in disguise and rule on it directly, or retire the routine.",
       "source": "escalated-lane",
-      "unblocks": "6 open Class C debt item(s) under lane-escalation/credential-review-disposition.",
+      "unblocks": "14 open Class C debt item(s) under lane-escalation/credential-review-disposition.",
       "whyItMatters": "Bounded repair stopped: the attempt ceiling was reached, a verifier escalated, or a builder stopped. The envelope, not the attempt, is the likelier defect, and nothing retries until you rule."
      },
      {
@@ -223456,7 +223466,7 @@
     "quiet": false,
     "schemaVersion": "steward-desk-v1"
    },
-   "finishedAt": null,
+   "finishedAt": "2026-12-26T03:45:44.330041Z",
    "floor": {
     "branch": "dev/steward-integration",
     "ok": true,
@@ -223464,6 +223474,14 @@
    },
    "integrationBranch": "dev/steward-integration",
    "integrationHead": "2dd0cfc37edd11ab30dd789c236a8cdffaaf68f6",
+   "issueBacklog": {
+    "botOpen": 2,
+    "closedThisRun": 0,
+    "closedTotal": 0,
+    "openIssues": 245,
+    "readyWritesDisabled": 43,
+    "upstreamChildOpen": 66
+   },
    "leases": [
     {
      "acquiredAt": "2026-12-26T02:53:31.947914Z",
@@ -223476,7 +223494,7 @@
     "haiku"
    ],
    "mutated": true,
-   "nextAction": "",
+   "nextAction": "nothing further for this run",
    "options": {
     "afk": false,
     "agents": true,
@@ -223488,7 +223506,7 @@
     "push": true,
     "routine": null
    },
-   "phase": "report",
+   "phase": "done",
    "phases": {
     "class_a": {
      "issueClosures": {
@@ -225516,7 +225534,7 @@
    "sequence": 92,
    "sourceHead": "9f220f57e0a3ec52bc06a4b62105dab012672b4e",
    "startedAt": "2026-12-26T02:53:31.947914Z",
-   "status": "active",
+   "status": "completed",
    "steps": [
     {
      "at": "2026-12-26T02:53:31.947914Z",
@@ -225635,6 +225653,12 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:retro"
+    },
+    {
+     "at": "2026-12-26T03:45:44.330041Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:report"
     }
    ],
    "thinkingEfforts": [
@@ -225689,7 +225713,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-26T03:45:38.381413Z",
+ "updatedAt": "2026-12-26T03:45:45.479129Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
