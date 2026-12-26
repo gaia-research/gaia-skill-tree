@@ -13,7 +13,8 @@ WHAT IT FLAGS
                 `x["type"] == "unique"`, `x.get("type") in ["extra", "ultimate"]`,
                 a match/switch case, also through a local or a named constant
   type-write    a retired word stored as a type: `stype = "extra"`,
-                `{"type": "extra"}`, `f(skill_type="extra")`, a default value
+                `{"type": "extra"}`, `f(skill_type="extra")`, a default value,
+                a branch of `type: ok ? 'extra' : 'basic'`
   type-table    a map, list, union or pattern of type words that includes a
                 retired one, and a lookup of a retired key in a type/tier table
   type-path     `registry/nodes/extra` and the like
@@ -118,6 +119,7 @@ SCAN_GLOBS = [
     "scripts/**/*.js",
     "scripts/**/*.mjs",
     "scripts/**/*.ts",
+    "scripts/**/*.html",
     "packages/**/*.py",
     "packages/**/*.js",
     "packages/**/*.mjs",
@@ -224,14 +226,26 @@ JS_WRITE = [
     re.compile(rf"(?<![\w$-])(?P<k>['\"]?){TYPE_ID}(?P=k)(?:\s*\])?\s*(?::|=(?!=))\s*{RETIRED_LITERAL}"),
     re.compile(rf"{TYPE_READ}\s*(?:\|\||\?\?)\s*{RETIRED_LITERAL}"),
 ]
+# The start of the same write, for a value that is a choice: `type: ok ? 'extra' : 'basic'`.
+JS_STORED = re.compile(rf"(?<!case )(?<![\w$-])(?P<k>['\"]?){TYPE_ID}(?P=k)(?:\s*\])?\s*(?::|=(?![=>]))")
+JS_CHOICE = re.compile(r"(?:[?:]|\|\||&&)\s*\Z")
+# The parts of such a value, and where it ends: at a line break only if neither side carries on.
+JS_VALUE_PART = re.compile(
+    r"[,;(){}\[\]'\"`]|(?<![\s?:=&|+\-*<>!(])[^\S\n]*\n\s*(?![\s?:.&|+*<>=])"
+)
 JS_KEYED = re.compile(
     r"(?<![\w$])[\w$]*(?:[tT]ype|TYPE|[tT]ier|TIER)[\w$]*\s*(?:\?\.)?"
     rf"(?:\.(?:extra|ultimate)(?![\w$])|\[\s*{RETIRED_LITERAL}\s*\]|\(\s*(?P<q2>['\"`])(?:extra|ultimate|unique)(?P=q2))"
 )
+# `const kind = skill.type`, and `kind = skill.type` for a name declared earlier
 JS_ALIAS = re.compile(
-    rf"\b(?:var|let|const)\s+([\w$]+)\s*=\s*(?:[\w$]+\??\.)+{TYPE_ID}"
-    r"(?:\s*(?:\|\||\?\?)\s*['\"][\w-]*['\"])?\s*(?=[;,\n])"
+    rf"(?<![\w$.])([\w$]+)\s*=\s*(?:[\w$]+\??\.)+{TYPE_ID}"
+    r"(?:\s*(?:\|\||\?\?)\s*['\"][\w-]*['\"])?\s*(?=[;,\n)}]|\Z)"
 )
+# `type: kind` renames a type inside `const { ... }`, `({ ... } = skill)` or `({ ... }) =>`
+JS_RENAMED = re.compile(rf"(?<![\w$.])(?P<k>['\"]?){TYPE_ID}(?P=k)\s*:\s*(?P<name>[\w$]+)")
+JS_UNPACKS_BEFORE = re.compile(r"\b(?:var|let|const)\s*\Z")
+JS_UNPACKS_AFTER = re.compile(r"\s*(?:=(?![=>])|(?:,[^()]*)?\)\s*(?:=>|\{))")
 JS_DECLARED = re.compile(r"\b(?:var|let|const)\s+([\w$]+)\s*=\s*\Z")
 TS_UNION = re.compile(r"['\"][\w-]+['\"](?:\s*\|(?!\|)\s*['\"][\w-]+['\"])+")
 QUOTED = re.compile(r"['\"]([\w-]+)['\"]")
@@ -320,25 +334,32 @@ class PythonScan(ast.NodeVisitor):
 
     def readScope(self, scope):
         """Record locals bound to a type read or to literal words, before visiting."""
-        stack = list(ast.iter_child_nodes(scope))
+        bound, stack = [], [scope]
         while stack:
             node = stack.pop()
-            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda, ast.ClassDef)):
+            if node is not scope and isinstance(
+                    node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda, ast.ClassDef)):
                 continue
-            stack.extend(ast.iter_child_nodes(node))
+            stack.extend(reversed(list(ast.iter_child_nodes(node))))   # reversed: read in source order
             if isinstance(node, ast.Assign):
                 targets = node.targets
             elif isinstance(node, (ast.AnnAssign, ast.NamedExpr)) and node.value is not None:
                 targets = [node.target]
             else:
                 continue
-            for target, value in (pair for item in targets for pair in bindings(item, node.value)):
-                if isinstance(target, ast.Name):
-                    if self.holdsType(value):
-                        self.aliases[-1].add(target.id)
-                    literal = self.words(value)
-                    if literal:
-                        self.constants[-1].setdefault(target.id, set()).update(literal)
+            bound += [(target.id, value) for item in targets for target, value in bindings(item, node.value)
+                      if isinstance(target, ast.Name)]
+        # A name bound to another name holds what that one holds, so repeat until nothing is new.
+        aliases, constants, grew = self.aliases[-1], self.constants[-1], True
+        while grew:
+            grew = False
+            for name, value in bound:
+                if name not in aliases and self.holdsType(value):
+                    aliases.add(name)
+                    grew = True
+                if not self.words(value) <= constants.get(name, set()):
+                    constants.setdefault(name, set()).update(self.words(value))
+                    grew = True
 
     def visitScope(self, node):
         self.aliases.append(set())
@@ -402,6 +423,12 @@ class PythonScan(ast.NodeVisitor):
             if keyword.arg and isTypeName(keyword.arg) and self.retired(keyword.value):
                 self.flag(keyword.value, "type-write")
         name = getattr(node.func, "attr", getattr(node.func, "id", ""))
+        if name == "add_argument":   # add_argument("--type", default="extra")
+            options = {keyword.arg: keyword.value for keyword in node.keywords}
+            if any(isTypeName(text(option)) for option in [*node.args, options.get("dest")]):
+                for value in (options.get("default"), options.get("const")):
+                    if self.retired(value):
+                        self.flag(value, "type-write")
         if name in ("get", "pop", "setdefault") and node.args and isinstance(node.func, ast.Attribute):
             key = text(node.args[0])
             if isTypeName(key) and len(node.args) > 1 and self.retired(node.args[1]):
@@ -678,6 +705,47 @@ def frameWords(masked: str, strings, pairs, start: int):
     return keys, values
 
 
+def canBeRetired(masked: str, strings, pairs, start: int) -> bool:
+    """True iff the value that starts at `start` is a choice that can end in a retired word.
+
+    A word inside a call, an object or a list is not the value, and neither is one
+    that the condition compares with.
+    """
+    seen, groups, pos = "", 0, start   # seen: the value so far, with `_` for a string or a bracketed part
+    while part := JS_VALUE_PART.search(masked, pos):
+        token, at = part.group(), part.start()
+        seen += masked[pos:at]
+        pos = part.end()
+        if at in strings:
+            pos, word = strings[at]
+            if word.lower() in RETIRED and JS_CHOICE.search(seen):
+                return True
+            seen += "_"
+        elif token == "(" and not re.search(r"[\w$)\]]\s*\Z", seen):   # `(a ? b : c)`, not a call
+            groups += 1
+        elif at in pairs:
+            pos = pairs[at] + 1
+            seen += "_"
+        elif token == "`":
+            seen += "_"
+        elif groups and (token == ")" or token.isspace()):
+            groups -= token == ")"
+        else:
+            break
+    return False
+
+
+def typeAliases(code: str, masked: str, pairs) -> set:
+    """The names this source binds to a type read."""
+    names = {match.group(1) for match in JS_ALIAS.finditer(code)}
+    for start, end in pairs.items():
+        if masked[start] == "{" and (
+            JS_UNPACKS_BEFORE.search(masked, max(0, start - 20), start) or JS_UNPACKS_AFTER.match(masked, end + 1)
+        ):
+            names |= {match.group("name") for match in JS_RENAMED.finditer(code, start, end)}
+    return names
+
+
 def scanJs(source: str):
     """Return (offset, label) for every retired type use in JavaScript source."""
     if not mentionsRetired(source):
@@ -688,13 +756,15 @@ def scanJs(source: str):
     found = [(offset, "unreadable") for offset in (unclosed + unpaired)[:1]]
 
     compares = list(JS_COMPARE)
-    for name in {match.group(1) for match in JS_ALIAS.finditer(code)}:
+    for name in typeAliases(code, masked, pairs):
         if not isTypeName(name):
             compares.append(re.compile(rf"(?<![\w$.]){re.escape(name)}\s*[=!]==?\s*{RETIRED_LITERAL}"))
     for patterns, label in ((compares, "type-branch"), (JS_WRITE, "type-write"),
                             ([JS_KEYED], "type-table"), ([NODE_PATH], "type-path")):
         for pattern in patterns:
             found += [(match.start(), label) for match in pattern.finditer(code)]
+    found += [(match.start(), "type-write") for match in JS_STORED.finditer(code)
+              if masked[match.end() - 1] in ":=" and canBeRetired(masked, strings, pairs, match.end())]
     for pattern, split in ((ALTERNATION, lambda run: run.split("|")), (TS_UNION, QUOTED.findall)):
         found += [(match.start(), "type-table") for match in pattern.finditer(code) if isTypeTable(split(match.group()))]
 

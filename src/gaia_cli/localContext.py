@@ -137,8 +137,13 @@ class LocalContext:
                                 named_map[cid] = f"{username}/{cid}"
                     # 2. Custom fusions (intentional combinations)
                     fusions = cstate.get("customFusions", {})
-                    for target, sources in fusions.items():
+                    for target, record in fusions.items():
                         owned_ids.add(target)
+                        # `gaia fuse --skills` saves the list of skills, the menu a record
+                        # around it (with a level too before v7).
+                        sources = record.get("sources") if isinstance(record, dict) else record
+                        if not isinstance(sources, list):
+                            continue
                         # Inject into skill_map to ensure tree/graph see the lineage
                         if target not in skill_map:
                             skill_map[target] = {
