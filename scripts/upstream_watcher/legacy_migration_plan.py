@@ -164,12 +164,17 @@ def named(values, kind: str = "") -> str:
 
 
 def alsoHeldRows(repo: str, holds: list[dict], inspect) -> list[dict]:
-    """The other repositories these issues hold, and what else holds each. A suite in them has moved there."""
+    """The other repositories these issues hold, and what else holds each.
+
+    An issue holds the repository its release came from and the one its suite is in now. Only a row for the
+    first kind has the ``movedFrom`` key, so a packet without such a row keeps its digest.
+    """
     rows = []
-    for other in sorted({hold["currentReleaseRepository"] for hold in holds} - {None, repo}):
-        shared = [hold["issue"] for hold in holds if hold["currentReleaseRepository"] == other]
-        rest = sorted({hold["issue"] for hold in inspect(other)[1]} - set(shared))
-        rows.append({"repository": other, "issues": shared, "otherLegacyIssues": rest})
+    for key, mark in (("currentReleaseRepository", {}), ("repository", {"movedFrom": True})):
+        for other in sorted({hold[key] for hold in holds} - {None, repo}):
+            shared = [hold["issue"] for hold in holds if hold[key] == other]
+            rest = sorted({hold["issue"] for hold in inspect(other)[1]} - set(shared))
+            rows.append({"repository": other, "issues": shared, "otherLegacyIssues": rest, **mark})
     return rows
 
 
@@ -223,7 +228,8 @@ def rulingsNeeded(repo: str, openIssues: list[int], closedIssues: list[int], als
         rest = (f"Even then, {named(row['otherLegacyIssues'], 'legacy ')} would still hold it."
                 if row["otherLegacyIssues"] else "No other legacy issue holds it.")
         rulings.append({"scope": "also-held", "repository": row["repository"], "issues": row["issues"], "question":
-                        f"The suite named in {named(row['issues'])} has moved to {row['repository']}, so "
+                        f"The suite named in {named(row['issues'])} has moved "
+                        f"{'from' if row.get('movedFrom') else 'to'} {row['repository']}, so "
                         f"{'it holds' if len(row['issues']) == 1 else 'they hold'} that repository too. Once settled "
                         f"for {repo}, may {'it' if len(row['issues']) == 1 else 'they'} also stop holding "
                         f"{row['repository']}? {rest}"})
@@ -326,7 +332,8 @@ def renderPacket(packet: dict) -> str:
     """Markdown for one packet. The JSON stays the record; this only shows it."""
     checkPacket(packet)
     also = "".join(f" {len(row['issues'])} of them also {'hold' if len(row['issues']) > 1 else 'holds'} "
-                   f"`{row['repository']}`, where their suite moved." for row in packet["alsoHeld"])
+                   f"`{row['repository']}`, where their suite moved{' from' if row.get('movedFrom') else ''}."
+                   for row in packet["alsoHeld"])
     foreign = packet["issuesNotOpenedByWatcher"]
     openers = sorted({str(e["openedBy"]) for e in packet["issues"] if not e["openedByWatcher"]})
     lines = [f"## `{packet['repository']}`", "",

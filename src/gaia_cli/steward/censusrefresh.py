@@ -16,7 +16,8 @@ the work that needs it is deferred by the sensors.
 A collection starts before the held census expires, so it must not cost the run the
 time that census has left. The collector writes beside the held file, and the result
 takes its place only when it is worth at least as much right now. A census that was
-kept still expires at its own time.
+kept still expires at its own time, and is then collected again however recent the
+failed early attempt was.
 """
 
 from __future__ import annotations
@@ -116,18 +117,24 @@ class CensusRefresher:
         self.repository = repository
         self.run = run
         self.python = python
-        self._failedAt: dict[str, datetime] = {}
+        # When the last attempt failed, and whether it was an early one: the held census was still usable when it began.
+        self._failed: dict[str, tuple[datetime, bool]] = {}
 
     def ensure(self, source: CensusSource, policy: StewardPolicy, clock: Callable[[], datetime]) -> dict[str, str] | None:
-        """Make one census fresh. None when nothing had to be done, or the last failed attempt is too recent."""
+        """Make one census fresh. None when nothing had to be done, or the last failed attempt is too recent.
+
+        A failed early attempt holds back the next one only while the held census is usable. An attempt that failed
+        without one always holds back the next, so a dead collector gets one more try at the expiry and then backs off.
+        """
 
         now = clock()
         if source.staysFresh(self.root, policy, now):
             return None
-        failedAt = self._failedAt.get(source.name)
-        if failedAt is not None and timedelta(0) <= now - failedAt < RETRYAFTER:
-            return None
         before = source.read(self.root, policy, now)
+        held = before[0] in WORTH
+        failedAt, early = self._failed.get(source.name, (None, False))
+        if failedAt is not None and timedelta(0) <= now - failedAt < RETRYAFTER and (held or not early):
+            return None
         offered = source.path.with_name(f"{source.path.stem}.collected{source.path.suffix}")
         code, renewed, adopted = None, False, False
         try:
@@ -142,10 +149,10 @@ class CensusRefresher:
         now = clock()
         after = source.read(self.root, policy, now)
         if adopted and after[0] in WORTH and source.staysFresh(self.root, policy, now):
-            self._failedAt.pop(source.name, None)
+            self._failed.pop(source.name, None)
             state = "refreshed"
         else:
-            self._failedAt[source.name] = now
+            self._failed[source.name] = (now, held)
             state = "incomplete" if renewed else "failed"
         how = "the collector did not run or did not finish" if code is None else f"the collector exited {code}"
         if not adopted and after[0] in WORTH:

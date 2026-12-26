@@ -464,7 +464,7 @@ python scripts/upstream_watcher/legacy_migration_plan.py --repository garrytan/g
 python scripts/upstream_watcher/legacy_migration_plan.py --verify plan.json --expect-digest PACKET_DIGEST
 ```
 
-The plan covers exactly the issues the writer holds. It binds each body to its SHA-256 (raw API bytes), records titles, labels, comments and intake issues, lists anything that must be moved first, and gives the steps in order. An issue whose suite has moved holds two repositories, so the plan asks a separate question for the second one. An unknown repository, a repository that is not held, a half-created umbrella beside the legacy issues, and any issue it cannot read or prove are refused, and then nothing is planned.
+The plan covers exactly the issues the writer holds. It binds each body to its SHA-256 (raw API bytes), records titles, labels, comments and intake issues, lists anything that must be moved first, and gives the steps in order. An issue whose suite has moved holds two repositories, so the plan for either one asks a separate question for the other. An unknown repository, a repository that is not held, a half-created umbrella beside the legacy issues, and any issue it cannot read or prove are refused, and then nothing is planned.
 
 `--verify` reads the issues again and builds the plan afresh. It exits 3 when a legacy issue changed or when the file says something the tool would not plan now, even if the file was sealed again. The read time and the registry position are not compared. `--expect-digest` closes that gap: it fails unless the file holds the packet with the approved digest.
 
@@ -477,7 +477,7 @@ The run still stops with exit 3 and no write in these cases. The message names t
 
 - **Another writer's records, or a complete umbrella open beside it.** Close the unfinished issue. The next run opens a new umbrella, or continues with the complete one.
 - **The umbrella was complete once.** An intake issue names it, it carries an approval marker, or it records an escalated row. Then somebody replaced its body with the placeholder text. Restore the body from the edit history. Closing the issue does not help, because skipping it would lose what it records.
-- **A damaged record comment.** Restore the comment.
+- **A damaged record comment.** On an open issue, restore the comment or close the issue. On a closed issue, the damage stops the run only while the comment still names an escalated row, because the umbrella may have been complete once. Restore that comment from its edit history. Any other damaged comment on a closed issue is skipped with a notice in the log. A comment also counts as damaged when it still contains record marker text but no longer starts with its record header, for example after somebody added a line above it. Only the watcher's own comments count, so an outside account that quotes a record cannot stop the run.
 
 Closing a half-created issue is safe at any time, also while a run is writing to it. The watcher leaves a closed one alone and opens a new umbrella with the same findings. Unresolved rows still come from the older closed umbrella. Closing it does not reject the release.
 

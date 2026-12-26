@@ -206,6 +206,16 @@ def test_removingLongPublishedPagesPasses(repo):
     assert code == 0, out
 
 
+def test_mergeThatKeepsAnIntendedDeletionPasses(repo):
+    """The branch deleted a published page, main edited it, and the merge settled on the deletion."""
+    repo.commit({PAGE: None}, "retire the page")
+    repo.commit({PAGE: "page 2\n"}, "main edits it", branch="main")
+    repo.merge("main", keep={PAGE: None})
+    assert PAGE not in repo.git("ls-tree", "-r", "--name-only", "work").splitlines()
+    code, out = repo.check()
+    assert code == 0, out
+
+
 def test_removingAFileAfterACleanMergePasses(repo):
     repo.commit({"docs/okf/skills/basic/new.md": "new\n"}, "main adds a page", branch="main")
     repo.merge("main")
