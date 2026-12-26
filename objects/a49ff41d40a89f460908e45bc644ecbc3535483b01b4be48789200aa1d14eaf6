@@ -1,0 +1,72 @@
+diff --git a/founder/steward/security-dispositions/e8be47c2eebc4b65-684ec27b63dc-0.json b/founder/steward/security-dispositions/e8be47c2eebc4b65-684ec27b63dc-0.json
+new file mode 100644
+index 000000000..245b05b4b
+--- /dev/null
++++ b/founder/steward/security-dispositions/e8be47c2eebc4b65-684ec27b63dc-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:founder-handovers-2026-10-21-steward-issue-hygie:e8be47c2eebc4b65",
++  "path": "founder/handovers/2026-10-21-steward-issue-hygiene-architecture.md",
++  "line": 517,
++  "pattern": "credential-assignment",
++  "fingerprint": "684ec27b63dc",
++  "occurrence": 0,
++  "contextSha256": "e526a0743a6f3683645c55ff1a9e70e4e45e27c9199a059ff538f7ac25943123",
++  "policy": "D3",
++  "disposition": "harmless-pattern",
++  "evidence": "Line 517 is the first line of the bullet in section 9.9 (Credential scrub, LOW) of the subject handover. The bullet is prose describing the scrub rule in src/gaia_cli/steward/primitives/redact.py, specifically that a short dotted value is still scrubbed. The matched text is one of two inline-code examples in parentheses, a keyword followed by an assignment sign and a dummy dotted alphanumeric value. Both examples are documentation placeholders written to illustrate the rule, not credentials, and nothing in the repository reads this sentence as data. The subject is read only by tests/steward/issuehygiene/test_b5_policy_docs.py (line 223) and test_b8_census.py (line 108) as contract text. Reproduced from the current head: draft --write reported this finding at line 517 with fingerprint 684ec27b63dc and the contextSha256 recorded here.",
++  "author": "builder-haiku-5.5-4485",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/e8be47c2eebc4b65-a261e68349db-0.json b/founder/steward/security-dispositions/e8be47c2eebc4b65-a261e68349db-0.json
+new file mode 100644
+index 000000000..4f56a667e
+--- /dev/null
++++ b/founder/steward/security-dispositions/e8be47c2eebc4b65-a261e68349db-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:founder-handovers-2026-10-21-steward-issue-hygie:e8be47c2eebc4b65",
++  "path": "founder/handovers/2026-10-21-steward-issue-hygiene-architecture.md",
++  "line": 518,
++  "pattern": "credential-assignment",
++  "fingerprint": "a261e68349db",
++  "occurrence": 0,
++  "contextSha256": "681359967fea7f6f8c179deb46548ac16eb5d28b252901a42dcd8483bc547252",
++  "policy": "D3",
++  "disposition": "harmless-pattern",
++  "evidence": "Line 518 is the second line of the same section 9.9 bullet as line 517 (wrapped onto a new line). Its matched text is the second inline-code example, a keyword followed by an assignment sign and a dummy alphanumeric value followed by three dots, an ellipsis placeholder that illustrates the truncated-value case. It is a documentation placeholder, not a credential, and the example is not assigned or read by any code. The subject is read only by tests/steward/issuehygiene/test_b5_policy_docs.py (line 223) and test_b8_census.py (line 108) as contract text. Reproduced from the current head: draft --write reported this finding at line 518 with fingerprint a261e68349db and the contextSha256 recorded here.",
++  "author": "builder-haiku-5.5-4485",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/e8be47c2eebc4b65-fbb4c62d3ac3-0.json b/founder/steward/security-dispositions/e8be47c2eebc4b65-fbb4c62d3ac3-0.json
+new file mode 100644
+index 000000000..10599f07d
+--- /dev/null
++++ b/founder/steward/security-dispositions/e8be47c2eebc4b65-fbb4c62d3ac3-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:founder-handovers-2026-10-21-steward-issue-hygie:e8be47c2eebc4b65",
++  "path": "founder/handovers/2026-10-21-steward-issue-hygiene-architecture.md",
++  "line": 392,
++  "pattern": "credential-assignment",
++  "fingerprint": "fbb4c62d3ac3",
++  "occurrence": 0,
++  "contextSha256": "959a208d213659ddf3825450fa9e6ef7818a745af0b871869495ea83c793672b",
++  "policy": "D3",
++  "disposition": "harmless-pattern",
++  "evidence": "Line 392 sits in section 8.5 (Scrub, M3) of the subject handover, inside the bullet that lists the CREDENTIAL_PATTERNS of the redaction primitive in src/gaia_cli/steward/primitives/redact.py. The matched text is the keyword alternation, written as inline-code prose, whose last keyword is the api key name followed by an equals sign and the English word value. The rule that fires is the credential-assignment entry at lines 40-41 of that file. The word value is a placeholder in a list of pattern names, not a credential value, and no code assigns or reads it. The subject is handover documentation, read only by tests/steward/issuehygiene/test_b5_policy_docs.py (line 223) and test_b8_census.py (line 108) as contract text. Reproduced from the current head: draft --write produced this finding at line 392 with fingerprint fbb4c62d3ac3 and the contextSha256 recorded here.",
++  "author": "builder-haiku-5.5-4485",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}

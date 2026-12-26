@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:founder-handovers-2026-10-21-steward-issue-hygie:3daf6824556d9ee9 --write",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/e8be47c2eebc4b65-fbb4c62d3ac3-0.json\nfounder/steward/security-dispositions/e8be47c2eebc4b65-684ec27b63dc-0.json\nfounder/steward/security-dispositions/e8be47c2eebc4b65-a261e68349db-0.json\nEXIT=0"
+    },
+    {
+      "contractIndex": 1,
+      "command": "sha256sum founder/handovers/2026-10-21-steward-issue-hygiene-architecture.md",
+      "exitCode": 0,
+      "output": "fb8d58db679daacf99a8ef6df5548dc1eee9cda00ac527ba273220438877af3b  founder/handovers/2026-10-21-steward-issue-hygiene-architecture.md"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --name-only origin/dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/e8be47c2eebc4b65-684ec27b63dc-0.json\nfounder/steward/security-dispositions/e8be47c2eebc4b65-a261e68349db-0.json\nfounder/steward/security-dispositions/e8be47c2eebc4b65-fbb4c62d3ac3-0.json"
+    },
+    {
+      "contractIndex": 2,
+      "command": "! git diff --name-only origin/dev/steward-integration...HEAD | grep -v '^founder/steward/security-dispositions/'",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "contractIndex": 3,
+      "command": "sed -n '392p;517p;518p' founder/handovers/2026-10-21-steward-issue-hygiene-architecture.md | sha256sum",
+      "exitCode": 0,
+      "output": "41a2cd089f7bf7739c3e1f24e38406a7d94a94c4a020ec6a4cfa96aba8fe4176  -"
+    },
+    {
+      "contractIndex": 3,
+      "command": "grep -n '^### 8.5\\|^### 9.9' founder/handovers/2026-10-21-steward-issue-hygiene-architecture.md",
+      "exitCode": 0,
+      "output": "388:### 8.5 Scrub (M3)\n515:### 9.9 Credential scrub (LOW)"
+    },
+    {
+      "contractIndex": 3,
+      "command": "/root/gaia-venv/bin/python -c \"import json,glob;[print(json.load(open(p))['line'], json.load(open(p))['fingerprint'], json.load(open(p))['policy'], json.load(open(p))['disposition'], json.load(open(p))['evidence']) for p in sorted(glob.glob('founder/steward/security-dispositions/e8be47c2eebc4b65-*.json'))]\"",
+      "exitCode": 0,
+      "output": "517 684ec27b63dc D3 harmless-pattern Line 517 is the first line of the bullet in section 9.9 (Credential scrub, LOW) of the subject handover. The bullet is prose describing the scrub rule in src/gaia_cli/steward/primitives/redact.py, specifically that a short dotted value is still scrubbed. The matched text is one of two inline-code examples in parentheses, a keyword followed by an assignment sign and a dummy dotted alphanumeric value. Both examples are documentation placeholders written to illustrate the rule, not credentials, and nothing in the repository reads this sentence as data. The subject is read only by tests/steward/issuehygiene/test_b5_policy_docs.py (line 223) and test_b8_census.py (line 108) as contract text. Reproduced from the current head: draft --write reported this finding at line 517 with fingerprint 684ec27b63dc and the contextSha256 recorded here.\n518 a261e68349db D3 harmless-pattern Line 518 is the second line of the same section 9.9 bullet as line 517 (wrapped onto a new line). Its matched text is the second inline-code example, a keyword followed by an assignment sign and a dummy alphanumeric value followed by three dots, an ellipsis placeholder that illustrates the truncated-value case. It is a documentation placeholder, not a credential, and the example is not assigned or read by any code. The subject is read only by tests/steward/issuehygiene/test_b5_policy_docs.py (line 223) and test_b8_census.py (line 108) as contract text. Reproduced from the current head: draft --write reported this finding at line 518 with fingerprint a261e68349db and the contextSha256 recorded here.\n392 fbb4c62d3ac3 D3 harmless-pattern Line 392 sits in section 8.5 (Scrub, M3) of the subject handover, inside the bullet that lists the CREDENTIAL_PATTERNS of the redaction primitive in src/gaia_cli/steward/primitives/redact.py. The matched text is the keyword alternation, written as inline-code prose, whose last keyword is the api key name followed by an equals sign and the English word value. The rule that fires is the credential-assignment entry at lines 40-41 of that file. The word value is a placeholder in a list of pattern names, not a credential value, and no code assigns or reads it. The subject is handover documentation, read only by tests/steward/issuehygiene/test_b5_policy_docs.py (line 223) and test_b8_census.py (line 108) as contract text. Reproduced from the current head: draft --write produced this finding at line 392 with fingerprint fbb4c62d3ac3 and the contextSha256 recorded here."
+    },
+    {
+      "contractIndex": 3,
+      "command": "grep -rIl 'steward-issue-hygiene-architecture' tests/steward/issuehygiene/ | sort",
+      "exitCode": 0,
+      "output": "tests/steward/issuehygiene/test_b5_policy_docs.py\ntests/steward/issuehygiene/test_b8_census.py"
+    },
+    {
+      "contractIndex": 4,
+      "command": "/root/gaia-venv/bin/python -c \"import json,glob;rs=[json.load(open(p)) for p in sorted(glob.glob('founder/steward/security-dispositions/e8be47c2eebc4b65-*.json'))];assert len(rs)==3;assert all(r['verifiedBy']=='' and r['verifiedAt']=='' and r['verificationReceipt']=='' for r in rs);print('verified fields empty in', len(rs), 'records')\"",
+      "exitCode": 0,
+      "output": "verified fields empty in 3 records"
+    },
+    {
+      "contractIndex": 4,
+      "command": "python scripts/check_security_dispositions.py",
+      "exitCode": 0,
+      "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here"
+    },
+    {
+      "contractIndex": 4,
+      "command": "python -m pytest tests/steward/test_credential_dispositions.py",
+      "exitCode": 0,
+      "output": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0\nrootdir: /tmp/claude-0/-home-user-gaia-skill-tree/c2b00551-e70a-5226-a3c4-31328a8de08b/scratchpad/wt/4485197223a3\nconfigfile: pyproject.toml\nplugins: platformdirs-4.16.0, timeout-2.4.0, xdist-3.9.0\ntimeout: 60.0s\ntimeout method: thread\ntimeout func_only: False\ncollected 254 items\n\ntests/steward/test_credential_dispositions.py .......................... [ 10%]\n........................................................................ [ 38%]\n........................................................................ [ 66%]\n........................................................................ [ 95%]\n............                                                             [100%]\n\n============================= 254 passed in 12.34s ============================="
+    }
+  ]
+}
