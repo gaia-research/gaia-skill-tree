@@ -105,8 +105,27 @@ def _safe_authority_repo(identifier, authority):
         raise
 
 
+def unfinishedCreate(issue):
+    """True for an OPEN umbrella that a records-mode create opened and never finished.
+
+    ``write_repository`` creates a large umbrella with ``batch.PLACEHOLDER_BODY``, attaches the
+    record comments, then writes the real body. A run that dies in between leaves the placeholder.
+    It holds no payload, no approval and no named scope, so the next run may complete it in place.
+    Only the exact placeholder text on an open release issue the watcher itself opened counts.
+    Every other body without a payload is unknown evidence and still stops the run.
+    """
+    return (issue.get("state") == "open" and not issue.get("pull_request")
+            and issue.get("body") == batch.PLACEHOLDER_BODY
+            and "upstream:release" in batch.label_names(issue)
+            and records.is_watcher_comment(issue))
+
+
 def inspect_history(repo, live, gh, authority, policy, historical_loader):
-    """Validate every claimed OPEN target and closed repository history before writes."""
+    """Validate every claimed OPEN target and closed repository history before writes.
+
+    An unfinished create has nothing to validate. It appears in neither the holds nor the
+    envelopes, so a caller that needs a stored payload for it finds none.
+    """
     found = canonical_umbrellas(live["issues"], repo)
     if found.ambiguous:
         raise PayloadError("malformed claimed repository umbrella title")
@@ -150,6 +169,8 @@ def inspect_history(repo, live, gh, authority, policy, historical_loader):
             matching[issue["number"]] = issue
     holds, envelopes = [], {}
     for number, issue in sorted(matching.items()):
+        if unfinishedCreate(issue):
+            continue
         payload, _ = extract_payload(issue.get("body"))
         if envelope.is_envelope(payload):
             comments = gh.list_comments(number) if "candidateRecords" in payload else None
@@ -269,8 +290,27 @@ def resolve_component_removals(finding: dict, authority: dict) -> dict:
     return {**finding, "componentRemoves": resolved}
 
 
+def unfinishedComments(issue, gh):
+    """The comments of an unfinished create, once every record chunk on it is proven to be ours.
+
+    Completing the create deletes the chunks of any other generation. That is only safe for rows
+    this envelope writer attached. A damaged chunk, or a chunk of the older single-suite writer
+    (its rows name no suite), stops the run instead.
+    """
+    comments = gh.list_comments(issue["number"])
+    for comment in records.trusted_comments(comments):
+        parsed = records.parse_chunk(comment.get("body"))
+        if parsed is not None and not all(isinstance(row.get("namedSkillId"), str) for row in parsed[4]):
+            raise PayloadError(f"unfinished umbrella #{issue['number']} carries records of another writer")
+    return comments
+
+
 def plan_repository(repo, findings, gh, index, live, authority, policy, historical_loader=historical_authority):
     found, holds, stored = inspect_history(repo, live, gh, authority, policy, historical_loader)
+    unfinished = found.canonical is not None and unfinishedCreate(found.canonical)
+    if unfinished and any(issue["number"] in stored for issue in found.duplicates):
+        # Completing the lower number would strand the rows and approvals of the higher one.
+        raise PayloadError(f"unfinished umbrella #{found.canonical['number']} has a complete open duplicate")
     members = {}
     if found.canonical is not None and found.canonical["number"] in stored:
         members = {f["skillId"]: copy.deepcopy(f) for f in stored[found.canonical["number"]]["findings"]}
@@ -303,7 +343,7 @@ def plan_repository(repo, findings, gh, index, live, authority, policy, historic
             if finding.get("finding_type") == "bootstrap":
                 full["findingType"] = "bootstrap"
             members[identifier] = envelope.seal(full)
-    if found.canonical is None and any(p["action"] != "suppressed-processed" for p in plans):
+    if (found.canonical is None or unfinished) and any(p["action"] != "suppressed-processed" for p in plans):
         # A new repository batch also carries unresolved siblings which had no
         # new release finding today. Never turn their rows into the incoming
         # member's identity, nor recreate a wholly processed closed batch.
@@ -323,7 +363,9 @@ def plan_repository(repo, findings, gh, index, live, authority, policy, historic
     canonical = found.canonical
     record_plan = None
     had_records = canonical and "candidateRecords" in (batch.parse_payload(canonical.get("body")) or {})
-    if record_rows is not None or had_records:
+    if payload is not None and unfinished:
+        record_plan = records.plan_generation(unfinishedComments(canonical, gh), record_rows)
+    elif record_rows is not None or had_records:
         comments = gh.list_comments(canonical["number"]) if canonical else []
         record_plan = records.plan_generation(comments, record_rows)
     record_pending = record_plan is not None and (record_plan.prewrites or record_plan.cleanup)
@@ -339,7 +381,7 @@ def plan_repository(repo, findings, gh, index, live, authority, policy, historic
     return {"repository": repo, "umbrella": canonical["number"] if canonical else None,
             "action": action, "payload": payload, "body": body, "wirePayload": wire_payload,
             "records": record_rows, "recordPlan": record_plan,
-            "snapshot": batch.snapshot_of(canonical) if canonical else None,
+            "snapshot": batch.snapshot_of(canonical) if canonical else None, "completesCreate": unfinished,
             "findings": plans, "knownLegacyHolds": holds, "writeReadiness": not holds,
             "duplicates": [{"number": i["number"], "title": i.get("title", "")} for i in found.duplicates]}
 
@@ -357,9 +399,10 @@ def write_repository(plan, gh):
         return "created"
     number = plan["umbrella"]
     current = gh.get_issue(number)
-    existing, _ = extract_payload(current.get("body"))
-    if not envelope.is_envelope(existing):
-        raise GhError("legacy migration hold appeared before write")
+    if not unfinishedCreate(current):
+        existing, _ = extract_payload(current.get("body"))
+        if not envelope.is_envelope(existing):
+            raise GhError("legacy migration hold appeared before write")
     if current.get("state") != "open":
         raise batch.UmbrellaClosed(number)
     if batch.snapshot_of(current) != plan["snapshot"]:
