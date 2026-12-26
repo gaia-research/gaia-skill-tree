@@ -772,8 +772,9 @@ def _add_build_flags(parser, verb: str) -> None:
 
     Docs rebuild is now OPT-IN: ``no_build`` defaults to True so a mutating
     ``gaia dev`` subcommand writes without triggering the (slow) ``gaia dev docs``
-    regeneration unless the caller passes ``--build``.  ``--no-build`` is kept as an
-    explicit no-op alias for backward compatibility and clarity in scripts.
+    regeneration unless the caller passes ``--build``.  ``--no-build`` spells out that
+    default.  Only ``update-named`` looks at whether it was typed: see
+    ``isDocsLinkOnly`` in ``named.py``.
 
     ``verb`` is a short present-tense phrase (e.g. "adding") for the help text.
     """
@@ -949,12 +950,13 @@ def _namedCustodyWithBodyIsolation(path: Path) -> tuple[dict, bool]:
     A readable record goes through the canonical reader, so ``---`` inside a
     value never truncates its custody. A record that is not valid UTF-8 counts
     only when the same fence splitter finds one plain, intact header above the
-    damage. A damaged byte or ``---`` in the header, another fence line below it,
-    a byte order mark, or a freeze key of the wrong type raises ``ValueError``:
-    a suite edge could be hidden.
+    damage. A damaged byte or ``---`` in the header, a line below it that is or
+    may have been another fence, a byte order mark, YAML that the strict loader
+    refuses (a repeated key, an anchor, a tag), or a freeze key of the wrong type
+    raises ``ValueError``: a suite edge could be hidden.
     """
-    import yaml
     from gaia_cli.frontmatter import splitRecordFences
+    from gaia_cli.steward.workflowproof import strict_load
 
     try:
         return _parse_md(path)[0], False
@@ -963,10 +965,16 @@ def _namedCustodyWithBodyIsolation(path: Path) -> tuple[dict, bool]:
     # Each damaged byte becomes a lone surrogate, which cannot be encoded again.
     text = path.read_text(encoding="utf-8", errors="surrogateescape")
     frontmatter, body = splitRecordFences(text)
-    if frontmatter is None or "---" in frontmatter or "\n---" in body:
+    # Any damaged byte may have been a dash or a line break.
+    if frontmatter is None or "---" in frontmatter or re.search(
+        r"(?:^|[\udc80-\udcff])[-\udc80-\udcff]{3}", body, re.MULTILINE
+    ):
         raise ValueError("cannot tell the frontmatter from the damaged body")
     frontmatter.encode("utf-8")  # UnicodeEncodeError is a ValueError
-    meta = yaml.safe_load(frontmatter)
+    try:
+        meta = strict_load(frontmatter)
+    except Exception as error:  # noqa: BLE001 - whatever the loader raises, the header is unproven
+        raise ValueError("a record with a damaged body has no provable header") from error
     if not isinstance(meta, dict) or not isinstance(meta.get("id"), str) or not meta["id"]:
         raise ValueError("a record with a damaged body has no usable id")
     # Every key gaia_cli.frozen reads. Null reads as absent there, so it does here.
@@ -1007,7 +1015,7 @@ def namedFrozenIds(registry_path, *, prospective: dict | None = None,
     metas = []
     unreadable = []
     isolated = []
-    pathsById: dict[str, list[Path]] = {}
+    identified = []
     for path in sorted(named_dir.rglob("*.md")):
         try:
             if isolateBodyFor is None:
@@ -1024,18 +1032,22 @@ def namedFrozenIds(registry_path, *, prospective: dict | None = None,
         if not isinstance(meta, dict):
             unreadable.append(f"{path} (frontmatter is not a YAML mapping)")
             continue
+        if isinstance(meta.get("id"), (list, dict)):
+            unreadable.append(f"{path} (frontmatter id is not a string)")
+            continue
         if meta.get("id"):
-            if isolateBodyFor is not None:
-                recordId = meta["id"]
-                if not isinstance(recordId, str):
-                    unreadable.append(f"{path} (frontmatter id is not a string)")
-                    continue
-                pathsById.setdefault(recordId, []).append(path)
-                if damagedBody:
-                    isolated.append((recordId, path))
             metas.append(meta)
+            identified.append((meta["id"], path))
+            if damagedBody:
+                isolated.append((meta["id"], path))
     if isolated:
         # A damaged record may stand aside only when every id names one record.
+        pathsById: dict[str, list[Path]] = {}
+        for recordId, path in identified:
+            if isinstance(recordId, str):
+                pathsById.setdefault(recordId, []).append(path)
+            else:
+                unreadable.append(f"{path} (frontmatter id is not a string)")
         for recordId, paths in sorted(pathsById.items()):
             if len(paths) > 1:
                 unreadable.extend(f"{path} (id '{recordId}' is not unique)" for path in paths)

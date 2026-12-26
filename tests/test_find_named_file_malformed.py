@@ -309,6 +309,38 @@ def test_docs_link_needs_a_typed_no_build(tmp_path: Path, alpha: Path, capsys, b
     assertRefused(tmp_path, alpha, capsys, "--docs-link", DOCS, *build)
 
 
+@pytest.mark.parametrize("notes", [(), ("--notes", "Why.")])
+def test_a_typed_no_build_without_a_docs_link_refuses(tmp_path: Path, alpha: Path, capsys, notes):
+    writeOther(alpha, DAMAGED % b"")
+    assertRefused(tmp_path, alpha, capsys, "--no-build", *notes)
+
+
+def test_the_targets_own_damaged_body_is_never_isolated(tmp_path: Path, alpha: Path):
+    # The CLI lookup already reports such a target as not found, so ask the guard directly.
+    alpha.write_bytes((DAMAGED % b"").replace(b"zeta/other", b"acme/alpha"))
+    with pytest.raises(helpers.DevPreflightError) as refusal:
+        helpers.namedFrozenIds(str(tmp_path), isolateBodyFor="acme/alpha")
+    assert f"{alpha} (the target's own body is damaged)" in refusal.value.message
+
+
+@pytest.mark.parametrize("build", [(), ("--no-build",)])
+def test_a_readable_id_that_is_not_a_string_is_treated_alike_on_both_paths(
+    tmp_path: Path, alpha: Path, capsys, build,
+):
+    other = writeOther(alpha, b"---\nid: 12345\n---\nbody\n")
+    updateNamed(tmp_path, "--docs-link", DOCS, *build)
+    assert helpers._parse_md(alpha)[0]["links"] == {"docs": DOCS}
+    other.write_bytes(b"---\nid: [zeta/other]\n---\nbody\n")
+    error = assertRefused(tmp_path, alpha, capsys, "--docs-link", "", *build)
+    assert f"{other} (frontmatter id is not a string)" in error
+
+
+def test_an_id_that_is_not_a_string_beside_a_damaged_body_refuses(tmp_path: Path, alpha: Path, capsys):
+    writeOther(alpha, DAMAGED % b"")
+    number = writeOther(alpha, b"---\nid: 12345\n---\nbody\n", "number")
+    assert f"{number} (frontmatter id is not a string)" in assertRefused(tmp_path, alpha, capsys, *EDIT)
+
+
 def updateNamedOptions(parserModule: str) -> dict:
     """``dest -> action`` for every update-named argument, read from the live parser."""
     import argparse
@@ -350,6 +382,8 @@ UNPROVABLE = {
     "dashes-in-damaged-value": b"---\nid: zeta/other\nnote: a --- b \xff\nfrozen: true\n---\nbody\n",
     "fence-inside-damaged-header": b"---\nid: zeta/other\n---\nfrozen: true\nnote: \xff\n---\nbody\n",
     "damaged-closing-fence": b"---\nid: zeta/other\n---\xff\nbody\n",
+    "damaged-second-fence": b"---\nid: zeta/other\n---\nfrozen: true\n--\xff\nbody\n",
+    "damaged-break-before-second-fence": b"---\nid: zeta/other\n---\nfrozen: true\xff---\nbody\n",
     "loose-closing-fence": b"---\nid: zeta/other\n--- \n\xff\n",
     "loose-opening-fence": b"--- \nid: zeta/other\n---\n\xff\n",
     "no-closing-fence": b"---\nid: zeta/other\n\xff\n",
@@ -357,6 +391,14 @@ UNPROVABLE = {
     "not-a-mapping": b"---\n- id: zeta/other\n---\n\xff\n",
     "no-id": b"---\nstatus: named\n---\n\xff\n",
     "id-not-a-string": b"---\nid: [zeta/other]\n---\n\xff\n",
+    # PyYAML keeps the last value of a repeated key without a warning.
+    "repeated-id": DAMAGED % b"id: zeta/again\n",
+    "repeated-frozen": DAMAGED % b"frozen: true\nsuiteComponents: [acme/alpha]\nfrozen: false\n",
+    "repeated-suite-components": DAMAGED % b"frozen: true\nsuiteComponents: [acme/alpha]\nsuiteComponents:\n",
+    "repeated-timeline-action": DAMAGED % b"timeline:\n- action: upstream_deprecated\n  action: note\n",
+    # PyYAML fails on these two with KeyError and RecursionError, not YAMLError.
+    "invalid-tagged-value": DAMAGED % b"frozen: !!bool maybe\n",
+    "nested-too-deeply": DAMAGED % (b"note: " + b"[" * 3000 + b"]" * 3000 + b"\n"),
     "utf-16": good("zeta/other").encode("utf-16"),
     # The BOM keeps the refusal: only a plain header earns the exception.
     "bom": b"\xef\xbb\xbf" + DAMAGED % b"",
@@ -368,6 +410,12 @@ UNPROVABLE = {
 def test_docs_link_refuses_when_the_header_is_not_provably_intact(tmp_path: Path, alpha: Path, capsys, form: str):
     writeOther(alpha, UNPROVABLE[form])
     assert "other.md" in assertRefused(tmp_path, alpha, capsys, *EDIT)
+
+
+def test_damaged_body_lines_that_cannot_be_a_fence_stay_isolated(tmp_path: Path, alpha: Path):
+    writeOther(alpha, DAMAGED % b"" + b"\xff\xffa\n--\nb \xff--\n - - -\n")
+    updateNamed(tmp_path, *EDIT)
+    assert helpers._parse_md(alpha)[0]["links"] == {"docs": DOCS}
 
 
 def test_readable_bom_record_does_not_block_docs_link(tmp_path: Path, alpha: Path):
@@ -511,3 +559,15 @@ def test_steward_skip_reason_is_the_same_in_every_checkout(tmp_path: Path):
         assert short == skipsFor(case / ("deep-" * 20) / "checkout", manifest)
         (entry,) = short
         assert expected in entry["reason"] and str(tmp_path) not in entry["reason"], entry
+
+
+def test_steward_skip_reason_hides_a_credential_shaped_file_name(tmp_path: Path):
+    from gaia_cli.steward.primitives.files import SkipLog
+    from gaia_cli.steward.sensors import _CalibrationGateProbe
+
+    secret = "ghp_" + "a1" * 18
+    writeRecord(scratchRegistry(tmp_path), "zeta", secret, BROKEN)
+    skips = SkipLog()
+    assert _CalibrationGateProbe(tmp_path, {}, skips).frozen("acme/alpha") is True
+    (entry,) = skips.entries()
+    assert "zeta/<github-token" in entry["reason"] and secret not in entry["reason"], entry
