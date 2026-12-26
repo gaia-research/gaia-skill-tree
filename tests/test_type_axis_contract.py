@@ -11,6 +11,8 @@ from pathlib import Path
 
 import pytest
 
+from gaia_cli.main import get_parser
+
 REPO = Path(__file__).resolve().parent.parent
 LIVE_TYPES = json.loads((REPO / "registry/schema/meta.json").read_text(encoding="utf-8"))["types"]["order"]
 SCHEMA_COPIES = ["registry/schema", "src/gaia_cli/data/registry/schema", "docs/schema"]
@@ -47,6 +49,19 @@ def test_typescript_client_types_match():
     source = (REPO / "packages/api-client-ts/src/types.ts").read_text(encoding="utf-8")
     [union] = re.findall(r"^export type SkillType = (.*);$", source, re.MULTILINE)
     assert re.findall(r'"(\w+)"', union) == LIVE_TYPES
+
+
+def test_dev_guide_and_cli_offer_the_live_types_to_reclassify():
+    [row] = [line for line in (REPO / "DEV.md").read_text(encoding="utf-8").splitlines()
+             if line.startswith("| `reclassify ")]
+    [offered] = re.findall(r"`type ∈ ([^`]+)`", row)
+    assert offered.split("\\|") == LIVE_TYPES
+    parser, _ = get_parser()
+    for kind in LIVE_TYPES:
+        assert parser.parse_args(["dev", "reclassify", "web-scrape", kind]).new_type == kind
+    for kind in ["extra", "ultimate", "unique"]:
+        with pytest.raises(SystemExit):
+            parser.parse_args(["dev", "reclassify", "web-scrape", kind])
 
 
 @pytest.mark.parametrize("folder", SCHEMA_COPIES)
