@@ -434,8 +434,9 @@ def test_arbor_skill_index_has_exactly_one_producer(tmp_path):
     # docs/graph/arbor/ is the Arbor projection's prefix, but the retrieval index
     # inside it is published by its own step and credited only to that step.
     index = "docs/graph/arbor/skill-index.json"
+    identity = "docs/graph/arbor/identity.json"
     edges = "docs/graph/arbor/edges.json"
-    for rel in (index, edges):
+    for rel in (index, identity, edges):
         (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / rel).write_text("{}", encoding="utf-8")
     stages = {}
@@ -443,8 +444,9 @@ def test_arbor_skill_index_has_exactly_one_producer(tmp_path):
         pc.begin_stage(name, tmp_path)
         stages[name] = pc.finish_stage(name, tmp_path)
     assert set(stages["arbor-projection"]["outputs"]) == {edges}
-    assert set(stages["arbor-skill-index"]["outputs"]) == {index}
+    assert set(stages["arbor-skill-index"]["outputs"]) == {index, identity}
     assert pc.stageProduces("arbor-skill-index", index) and not pc.stageProduces("arbor-projection", index)
+    assert pc.stageProduces("arbor-skill-index", identity) and not pc.stageProduces("arbor-projection", identity)
     assert pc.stageProduces("arbor-projection", edges) and not pc.stageProduces("arbor-skill-index", edges)
 
 

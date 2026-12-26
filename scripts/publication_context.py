@@ -55,13 +55,13 @@ AUXILIARY_SPECS = {
     "json-ld": ("injectJsonLd.py", ("docs/",)),
     "installability-projection": (None, ("docs/graph/installability/index.json",)),
     "arbor-projection": (None, ("docs/graph/arbor/",)),
-    "arbor-skill-index": (None, ("docs/graph/arbor/skill-index.json",)),
+    "arbor-skill-index": (None, ("docs/graph/arbor/skill-index.json", "docs/graph/arbor/identity.json")),
 }
 # Paths a stage's prefix selector would match but another stage produces, so
 # every artifact has exactly one producer. The Arbor projection owns
-# docs/graph/arbor/ except the retrieval index, which its own step publishes.
+# docs/graph/arbor/ except the retrieval index and identity artifact, which its own step publishes.
 SELECTOR_EXCLUSIONS = {
-    "arbor-projection": ("docs/graph/arbor/skill-index.json",),
+    "arbor-projection": ("docs/graph/arbor/skill-index.json", "docs/graph/arbor/identity.json"),
 }
 # These legacy scripts write in place rather than to --out temp candidates.
 # Successful invocation alone cannot prove that they did not skip their work.
