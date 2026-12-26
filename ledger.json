@@ -1,5 +1,5 @@
 {
- "generation": 2893,
+ "generation": 2894,
  "lane": {
   "entries": [
    {
@@ -8771,7 +8771,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-26T02:53:31.947914Z",
-   "expiresAt": "2026-12-26T04:12:03.805436Z",
+   "expiresAt": "2026-12-26T04:12:10.458626Z",
    "holder": "run-20261226T025331Z-26292e21"
   }
  },
@@ -223249,6 +223249,7 @@
    "ciResults": [],
    "costUsd": 0.0,
    "decisions": [],
+   "deferred": [],
    "desk": {
     "asOf": "2026-12-26T03:22:33.407864Z",
     "decisions": [
@@ -223487,7 +223488,7 @@
     "push": true,
     "routine": null
    },
-   "phase": "verify",
+   "phase": "reobserve",
    "phases": {
     "class_a": {
      "issueClosures": {
@@ -224131,6 +224132,12 @@
       "debt:credential_review:docs-samples-registry-3d-fonts-html:f40389a1e71481f0",
       "debt:credential_review:founder-handovers-2026-10-21-steward-issue-hygie:3daf6824556d9ee9"
      ]
+    },
+    "verify": {
+     "deferred": [],
+     "expired": [],
+     "results": [],
+     "status": "ok"
     }
    },
    "proofArtifacts": [
@@ -224295,6 +224302,12 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:class_b"
+    },
+    {
+     "at": "2026-12-26T03:42:09.855908Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:verify"
     }
    ],
    "thinkingEfforts": [
@@ -224349,7 +224362,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-26T03:42:03.807337Z",
+ "updatedAt": "2026-12-26T03:42:10.458891Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
