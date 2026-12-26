@@ -292,6 +292,145 @@ def test_a_finished_umbrella_whose_body_was_replaced_stops_the_run_and_loses_not
     assert gh.writes == [] and gh.issues == issues and gh.comments == comments
 
 
+def damaged(how, **row):
+    """An edited record comment. Its header is whole, so the watcher still knows it as a record."""
+    text = recordComment(**row)
+    return {"edited": text.replace("owner/old", "owner/new"), "cut": text[:text.index("<!-- gaia-upstream-rows")],
+            "emptied": text.splitlines()[0], "header": text.replace(" -->\n###", " --> ###", 1)}[how]
+
+
+HOW = pytest.mark.parametrize("how", ["edited", "cut", "emptied", "header"])
+
+
+@HOW
+def test_a_damaged_record_on_a_closed_half_created_issue_stops_no_repository(how, capsys):
+    gh = FakeGh([placeholder(state="closed")])
+    gh.comments[10] = [{"id": 1, "body": damaged(how, status="tracked"), "user": dict(BOT)}]
+    kept, notes = copy.deepcopy(gh.issues[10]), copy.deepcopy(gh.comments[10])
+    report, code = run(gh, [finding("owner/nested", repo="owner/nested"), *large_findings()], apply=True)
+    assert code == 0, report["unknownEvidence"]
+    assert {row["repository"]: row["outcome"] for row in report["repositories"]} == {
+        "owner/nested": "created", "owner/repo": "created"}
+    assert gh.issues[10] == kept and gh.comments[10] == notes
+    assert "::notice::closed half-created umbrella #10 skipped" in capsys.readouterr().err
+
+
+@HOW
+def test_a_damaged_record_on_an_open_half_created_issue_still_stops_the_run(how):
+    gh = FakeGh([placeholder()])
+    gh.comments[10] = [{"id": 1, "body": damaged(how, status="tracked"), "user": dict(BOT)}]
+    report, code = run(gh, large_findings(), apply=True)
+    assert code == 3 and report["unknownEvidence"][0]["detail"].startswith("issue #10: record chunk 1")
+    assert gh.writes == []
+
+
+@pytest.mark.parametrize("how", ["edited", "cut", "header"])
+@pytest.mark.parametrize("row", [{}, {"carriedFrom": "#4"}], ids=["escalated-here", "carried"])
+def test_a_damaged_record_that_names_an_escalated_row_stops_the_run_on_a_closed_issue_too(how, row):
+    """Damaged text cannot prove that the row was only carried here, so both cases stop."""
+    gh = FakeGh([placeholder(state="closed")])
+    gh.comments[10] = [{"id": 1, "body": damaged(how, **row), "user": dict(BOT)}]
+    issues, comments = copy.deepcopy(gh.issues), copy.deepcopy(gh.comments)
+    report, code = run(gh, large_findings(), apply=True)
+    detail = report["unknownEvidence"][0]["detail"]
+    assert code == 3 and detail.startswith("issue #10: ") and "restore the comment from its edit history" in detail
+    assert gh.writes == [] and gh.issues == issues and gh.comments == comments
+
+
+def headerless(how, **row):
+    """An edited record comment whose first line no longer reads as a record header."""
+    text = recordComment(**row)
+    return {"line-above": f"Edited by hand.\n{text}", "space": f" {text}", "gen": text.replace("gen=", "gen=x", 1),
+            "marker": text.replace("gaia-upstream-record", "gaia-record", 1),
+            "deleted": text.split("\n", 1)[1]}[how]
+
+
+HEADERLESS = pytest.mark.parametrize("how", ["line-above", "space", "gen", "marker", "deleted"])
+
+
+@HEADERLESS
+@pytest.mark.parametrize("state", ["open", "closed"])
+def test_a_record_without_a_readable_header_that_names_an_escalated_row_stops_the_run(state, how):
+    gh = FakeGh([placeholder(state=state)])
+    gh.comments[10] = [{"id": 1, "body": headerless(how), "user": dict(BOT)}]
+    issues, comments = copy.deepcopy(gh.issues), copy.deepcopy(gh.comments)
+    report, code = run(gh, large_findings(), apply=True)
+    assert code == 3 and report["unknownEvidence"][0]["source"] == "repository-plan"
+    detail = report["unknownEvidence"][0]["detail"]
+    assert detail.startswith("issue #10: a record comment has no readable header")
+    assert ("restore the comment from its edit history" in detail) is (state == "closed")
+    assert gh.writes == [] and gh.issues == issues and gh.comments == comments
+
+
+@HEADERLESS
+@pytest.mark.parametrize("state", ["open", "closed"])
+def test_a_record_without_a_readable_header_and_without_an_escalated_row_is_handled_like_other_damage(
+        state, how, capsys):
+    gh = FakeGh([placeholder(state=state)])
+    gh.comments[10] = [{"id": 1, "body": headerless(how, status="tracked"), "user": dict(BOT)}]
+    kept, notes = copy.deepcopy(gh.issues[10]), copy.deepcopy(gh.comments[10])
+    report, code = run(gh, large_findings(), apply=True)
+    assert gh.issues[10] == kept and gh.comments[10] == notes
+    skipped = "::notice::closed half-created umbrella #10 skipped" in capsys.readouterr().err
+    if state == "open":
+        assert code == 3 and gh.writes == [] and not skipped
+        assert report["unknownEvidence"][0]["detail"].startswith("issue #10: a record comment has no readable header")
+    else:
+        assert code == 0 and skipped, report["unknownEvidence"]
+        assert report["repositories"][0]["outcome"] == "created"
+
+
+@pytest.mark.parametrize("state", ["open", "closed"])
+@pytest.mark.parametrize("author", [{"login": "someone", "type": "User"}, {"login": BOT["login"], "type": "User"},
+                                    {"login": "other[bot]", "type": "Bot"}, None],
+                         ids=["human", "spoofed-login", "other-bot", "no-author"])
+def test_an_outside_account_that_quotes_a_record_cannot_stop_the_run(author, state, capsys):
+    """Nor can an ordinary comment of the watcher that only talks about an escalated row."""
+    gh = FakeGh([placeholder(state=state)])
+    quotes = [headerless(how) for how in ("line-above", "space", "gen", "marker", "deleted")]
+    quotes += ["".join(f"> {line}\n" for line in recordComment().splitlines()), "What is gaia-upstream-record?"]
+    gh.comments[10] = [{"id": number, "body": text, "user": author} for number, text in enumerate(quotes, start=1)]
+    gh.comments[10].append({"id": 90, "body": "An escalated row needs a reviewer.", "user": dict(BOT)})
+    notes = copy.deepcopy(gh.comments[10])
+    report, code = run(gh, large_findings(), apply=True)
+    assert code == 0, report["unknownEvidence"]
+    assert "skipped despite damage" not in capsys.readouterr().err
+    [number] = openUmbrellas(gh)
+    assert (number == 10) is (state == "open") and expanded(gh, number)["repository"] == "owner/repo"
+    assert gh.comments[10][:len(notes)] == notes
+
+
+@HEADERLESS
+def test_a_header_that_breaks_right_before_the_create_is_completed_stops_the_run_too(how):
+    """The history check reads an intact record, and the read that plans the completion finds it damaged."""
+    class BreaksLater(FakeGh):
+        reads = 0
+
+        def list_comments(self, number):
+            self.reads += 1
+            if self.reads == 2:
+                self.comments[number][0]["body"] = headerless(how, status="tracked")
+            return super().list_comments(number)
+
+    gh = BreaksLater([placeholder()])
+    gh.comments[10] = [{"id": 1, "body": recordComment(status="tracked"), "user": dict(BOT)}]
+    report, code = run(gh, large_findings(), apply=True)
+    assert code == 3 and gh.reads == 2 and gh.writes == []
+    assert "a record comment has no readable header" in report["unknownEvidence"][0]["detail"]
+
+
+@pytest.mark.parametrize("order", [1, -1], ids=["damage-first", "damage-last"])
+@pytest.mark.parametrize("proof", ["intake", "approval", "reset", "escalated"])
+def test_damage_never_hides_another_proof_that_the_umbrella_was_complete(proof, order):
+    """The intake case is an escalated row whose record lost the word: its intake issue still names #10."""
+    gh = replaced("closed", proof)
+    gh.comments[10] = [*gh.comments.get(10, []),
+                       {"id": 2, "body": damaged("emptied"), "user": dict(BOT)}][::-order]
+    report, code = run(gh, large_findings(), apply=True)
+    assert code == 3 and "after the umbrella was complete" in report["unknownEvidence"][0]["detail"]
+    assert gh.writes == []
+
+
 @pytest.mark.parametrize("state", ["open", "closed"])
 def test_neither_an_outside_account_nor_a_carried_row_can_make_an_unfinished_create_look_finished(state):
     outsider = {"login": "someone", "type": "User"}
@@ -353,11 +492,11 @@ def test_unfinished_create_never_deletes_records_it_cannot_prove_are_its_own(kin
     report, code = run(gh, apply=True)
     assert code == 3 and report["unknownEvidence"][0]["source"] == "repository-plan"
     assert gh.writes == [] and len(gh.comments[10]) == 1
-    if kind == "older-writer":  # the refusal says to close it, so closing it must be enough
+    if kind == "older-writer":
         assert "close it" in report["unknownEvidence"][0]["detail"]
-        gh.issues[10]["state"] = "closed"
-        report, code = run(gh, apply=True)
-        assert code == 0 and report["repositories"][0]["outcome"] == "created" and len(gh.comments[10]) == 1
+    gh.issues[10]["state"] = "closed"  # closing it must be enough
+    report, code = run(gh, apply=True)
+    assert code == 0 and report["repositories"][0]["outcome"] == "created" and len(gh.comments[10]) == 1
 
 
 def test_body_changed_between_plan_and_completion_is_not_overwritten():

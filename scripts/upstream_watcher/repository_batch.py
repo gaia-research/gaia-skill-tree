@@ -12,6 +12,7 @@ from contextlib import contextmanager
 import json
 from pathlib import Path
 import subprocess
+import sys
 
 from scripts.upstream_watcher import batch, envelope, prechecks, records
 from scripts.upstream_watcher.approval import APPROVAL_RE, APPROVAL_RESET_MARKER, PayloadError, extract_payload
@@ -121,6 +122,20 @@ def isPlaceholder(issue):
             and records.is_watcher_comment(issue))
 
 
+def parseUnfinishedRecord(text):
+    """``records.parse_chunk`` for one of the watcher's own comments on a half-created umbrella.
+
+    Everywhere else the umbrella body names the records it needs, so a comment that does not open
+    with a record header can be passed over as an ordinary one. Here no body names them. A comment
+    that still carries a record marker but has lost its header is therefore damaged, not ordinary.
+    Only record comments carry these markers.
+    """
+    parsed = records.parse_chunk(text)
+    if parsed is None and any(marker in text for marker in ("gaia-upstream-record", "gaia-upstream-rows")):
+        raise records.RecordError("a record comment has no readable header at its start (edited?)")
+    return parsed
+
+
 def refuseOnceFinished(issue, live, gh):
     """Raise when a placeholder body sits on an umbrella that was complete before.
 
@@ -129,6 +144,10 @@ def refuseOnceFinished(issue, live, gh):
     under it, an approval marker, or a row that was escalated here (a carried row keeps
     ``carriedFrom``). Only labelled intake issues and the watcher's own comments are read, so an
     outside account cannot stop a run this way.
+
+    A damaged record comment on an open placeholder also raises. A closed one is never written, so
+    there the damage raises only while the text still names an escalated row. If the damage removed
+    that word, the intake issue of the row is still a proof.
     """
     proof = [f"#{row['number']} is its intake issue" for row in live["issues"]
              if "upstream:child" in batch.label_names(row)
@@ -137,7 +156,17 @@ def refuseOnceFinished(issue, live, gh):
         text = comment.get("body") or ""
         if APPROVAL_RE.search(text) or f"<!-- {APPROVAL_RESET_MARKER} " in text:
             proof.append("it carries an approval marker")
-        parsed = records.parse_chunk(text)
+        try:
+            parsed = parseUnfinishedRecord(text)
+        except records.RecordError as exc:
+            if issue.get("state") != "closed":
+                raise
+            if "escalated" in text:
+                raise records.RecordError(f"{exc}; it names an escalated row, so restore the comment from its "
+                                          "edit history") from exc
+            print(f"::notice::closed half-created umbrella #{issue['number']} skipped despite damage: {exc}",
+                  file=sys.stderr)
+            continue
         if parsed and any(row.get("status") == "escalated" and not row.get("carriedFrom") for row in parsed[4]):
             proof.append("it records an escalated row")
     if proof:
@@ -335,7 +364,7 @@ def unfinishedComments(issue, gh):
     """
     comments = gh.list_comments(issue["number"])
     for comment in records.trusted_comments(comments):
-        parsed = records.parse_chunk(comment.get("body"))
+        parsed = parseUnfinishedRecord(comment.get("body") or "")
         if parsed is not None and not all(isinstance(row.get("namedSkillId"), str) for row in parsed[4]):
             raise PayloadError(f"unfinished umbrella #{issue['number']} carries records of another writer; "
                                "close it and the next run opens a new one")
