@@ -1,5 +1,5 @@
 {
- "generation": 2885,
+ "generation": 2886,
  "lane": {
   "entries": [
    {
@@ -223063,6 +223063,15 @@
      "debtId": "debt:credential_review:founder-handovers-2026-10-21-steward-issue-hygie:3daf6824556d9ee9",
      "emittedAt": "2026-12-26T03:22:26.319879Z",
      "idempotencyKey": "dispatch-be864f418e902b6f31f8:1",
+     "outcome": {
+      "agentId": "builder-haiku-5.5-4485",
+      "diffPath": ".gaia/steward/full/run-20261226T025331Z-26292e21/build-4485197223a3.diff",
+      "effort": "high",
+      "model": "haiku",
+      "noChange": false,
+      "proofPath": ".gaia/steward/full/run-20261226T025331Z-26292e21/build-4485197223a3.proof.json",
+      "summary": "credential disposition records for steward-issue-hygiene-architecture.md"
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -223083,7 +223092,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20261226T025331Z-26292e21/build-4485197223a3.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-26T03:38:24.095053Z",
+     "status": "done",
      "stepId": "build:4485197223a3:1",
      "type": "agent.build"
     }
@@ -223171,6 +223181,18 @@
      "model": "haiku",
      "role": "builder",
      "stepId": "build:f2d770105405:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "builder-haiku-5.5-4485",
+     "at": "2026-12-26T03:38:24.095089Z",
+     "costUsd": null,
+     "debtId": "debt:credential_review:founder-handovers-2026-10-21-steward-issue-hygie:3daf6824556d9ee9",
+     "effort": "high",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:4485197223a3:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -224115,6 +224137,12 @@
      "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261226T025331Z-26292e21/build-f2d770105405.diff",
      "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261226T025331Z-26292e21/build-f2d770105405.proof.json",
      "stepId": "build:f2d770105405:1"
+    },
+    {
+     "debtId": "debt:credential_review:founder-handovers-2026-10-21-steward-issue-hygie:3daf6824556d9ee9",
+     "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261226T025331Z-26292e21/build-4485197223a3.diff",
+     "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261226T025331Z-26292e21/build-4485197223a3.proof.json",
+     "stepId": "build:4485197223a3:1"
     }
    ],
    "pullRequests": [],
@@ -224217,11 +224245,11 @@
      "stepId": "build:f2d770105405:1"
     },
     {
-     "at": "2026-12-26T03:22:26.319879Z",
+     "at": "2026-12-26T03:38:24.095053Z",
      "debtId": "debt:credential_review:founder-handovers-2026-10-21-steward-issue-hygie:3daf6824556d9ee9",
      "idempotencyKey": "dispatch-be864f418e902b6f31f8:1",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:4485197223a3:1"
     }
    ],
@@ -224273,11 +224301,11 @@
      "state": "building"
     }
    ],
-   "updatedAt": "2026-12-26T03:38:10.797983Z"
+   "updatedAt": "2026-12-26T03:38:24.095053Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-26T03:38:10.800344Z",
+ "updatedAt": "2026-12-26T03:38:24.097309Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -225746,19 +225774,41 @@
   },
   "debt:credential_review:founder-handovers-2026-10-21-steward-issue-hygie:3daf6824556d9ee9": {
    "adoptedBy": "run-20261226T025331Z-26292e21",
-   "assignments": [],
+   "assignments": [
+    {
+     "agentId": "builder-haiku-5.5-4485",
+     "at": "2026-12-26T03:38:24.095089Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:4485197223a3:1",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "dev/steward-integration",
    "branch": "steward/b/credential-review-4485197223a3",
-   "build": null,
+   "build": {
+    "agentId": "builder-haiku-5.5-4485",
+    "attempt": 1,
+    "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261226T025331Z-26292e21/build-4485197223a3.diff",
+    "dispatchId": "dispatch-be864f418e902b6f31f8",
+    "noChange": false,
+    "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261226T025331Z-26292e21/build-4485197223a3.proof.json",
+    "recordedAt": "2026-12-26T03:38:24.095089Z",
+    "summary": "credential disposition records for steward-issue-hygiene-architecture.md"
+   },
    "createdAt": "2026-12-25T03:17:07.276647Z",
    "debtId": "debt:credential_review:founder-handovers-2026-10-21-steward-issue-hygie:3daf6824556d9ee9",
    "dispatchId": "dispatch-be864f418e902b6f31f8",
    "dispatchedAt": "2026-12-25T03:17:07.276647Z",
    "evidence": {
+    "buildBundle": "ef91367a850cfef2451e2373cfb8fa24aae666faf81f05a8f577ff635c5029e9",
     "dispatchBundle": "16e7585989efc33a88df73bb594ae3a5432d654a9850dc6ac59a74e2bf6f21a5",
-    "evidenceCommit": "0adb7a6c7c1cf2dc8c252c21d8a7e87510e61ddc"
+    "evidenceCommit": "217f0db9b527aa99070097effa03abbcce372161"
    },
    "history": [
     {
@@ -225776,7 +225826,7 @@
    "runId": "run-20261226T025331Z-26292e21",
    "source": "secret-scan",
    "state": "building",
-   "updatedAt": "2026-12-25T03:17:07.276647Z",
+   "updatedAt": "2026-12-26T03:38:24.095089Z",
    "verification": null
   },
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
