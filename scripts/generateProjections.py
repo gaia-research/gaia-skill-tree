@@ -143,7 +143,7 @@ def _link_named_id(named_id, handle_rel=None):
     return f"{markdown_handle_link(handle, rel=handle_rel, with_at=False)}/{tail}"
 
 
-def _build_skill_display(skill_id, skill_type, named_map=None, handle_rel=None,
+def _build_skill_display(skill_id, named_map=None, handle_rel=None,
                          named_level_map=None, named_entry_level=None):
     """Return canonical display string for a skill (no tier prefix).
 
@@ -280,7 +280,7 @@ def _render_subtree(root_id, skill_map, meta, prefix, is_last, seen,
     skill_type = skill.get("type", "basic")
     symbol = TREE_FUSION_GLYPH if skill_type == "fusion" else get_tier_symbol(skill_type)
 
-    display = _build_skill_display(root_id, skill_type, named_map, handle_rel,
+    display = _build_skill_display(root_id, named_map, handle_rel,
                                    named_level_map=named_level_map,
                                    named_entry_level=named_entry_level)
 
@@ -453,7 +453,7 @@ def main():
             # docs/u/<handle>/, so the link from here is
             # ../../../docs/u/<handle>/.
             page_display = _build_skill_display(
-                skill_id, skill_type, named_map,
+                skill_id, named_map,
                 handle_rel="../../../docs/u/",
                 named_level_map=named_level_map,
                 named_entry_level=named_entry_level,
@@ -594,7 +594,7 @@ def main():
             skill_type = skill.get("type", "basic")
             symbol = get_tier_symbol(skill_type)
             type_label = get_type_label(meta, skill_type)
-            reg_display = _build_skill_display(skill.get('id'), skill_type, named_map, _REG_HANDLE_REL,
+            reg_display = _build_skill_display(skill.get('id'), named_map, _REG_HANDLE_REL,
                                                named_level_map=named_level_map,
                                                named_entry_level=named_entry_level)
             name_display = f"{symbol} {reg_display}"
@@ -611,7 +611,7 @@ def main():
             f.write("| Name | Class | Top ★ | Skill Call |\n")
             f.write("|---|---|---|---|\n")
             for skill in unique_skills:
-                reg_display = _build_skill_display(skill.get('id'), "unique", named_map, _REG_HANDLE_REL,
+                reg_display = _build_skill_display(skill.get('id'), named_map, _REG_HANDLE_REL,
                                                    named_level_map=named_level_map,
                                                named_entry_level=named_entry_level)
                 name_display = f"◉ {reg_display}"
@@ -666,7 +666,7 @@ def main():
                 type_label = get_type_label(meta, skill_type)
                 prereqs = [skill_map.get(pid, {}).get("name", pid) for pid in skill.get("prerequisites", [])]
                 prereq_str = ", ".join(prereqs)
-                combo_display = _build_skill_display(skill.get('id'), skill_type, named_map, _COMBO_HANDLE_REL,
+                combo_display = _build_skill_display(skill.get('id'), named_map, _COMBO_HANDLE_REL,
                                                      named_level_map=named_level_map,
                                                named_entry_level=named_entry_level)
                 name_display = f"{symbol} {combo_display}"
