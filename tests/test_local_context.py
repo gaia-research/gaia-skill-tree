@@ -1,5 +1,6 @@
 """Tests for gaia_cli.localContext."""
 
+import argparse
 import json
 import os
 
@@ -158,6 +159,60 @@ class TestLocalContextLoad:
         # novel-skill is in detectedIds + novelIds → shows up as detected and novel
         assert "novel-skill" in ctx.detected_ids
         assert "novel-skill" in ctx.novel_ids
+
+    @pytest.mark.parametrize("stored", [
+        ["python-basics", "testing"],                                                   # --skills, every version
+        {"sources": ["python-basics", "testing"], "type": "fusion"},                    # menu, v7 and later
+        {"sources": ["python-basics", "testing"], "type": "extra", "level": "2★"},      # menu, before v7
+    ])
+    def test_load_custom_fusion_saved_by_any_cli_version(self, stored, mock_registry, monkeypatch):
+        """The menu of `gaia fuse` saves a record; its keys are not skills."""
+        monkeypatch.chdir(mock_registry)
+        _write_json(os.path.join(mock_registry, ".gaia", "custom_state.json"), {
+            "customSkills": [],
+            "customFusions": {"my-fusion": stored, "web-frameworks": stored},
+        })
+        ctx = LocalContext.load(mock_registry, "testuser", include_scan=True)
+        skills = {skill["id"]: skill for skill in ctx.all_skills()}
+
+        assert {"my-fusion", "web-frameworks"} <= ctx.owned_ids
+        assert skills["my-fusion"]["prerequisites"] == ["python-basics", "testing"]
+        assert skills["my-fusion"]["description"] == "Custom fusion of python-basics, testing"
+        assert skills["my-fusion"]["type"] == "fusion"
+        # a skill that canon already has gains the new prerequisites and nothing else
+        assert set(skills["web-frameworks"]["prerequisites"]) == {"python-basics", "testing"}
+
+    @pytest.mark.parametrize("broken", [{"sources": 5}, {"type": "fusion"}, 5, None])
+    def test_a_broken_custom_fusion_does_not_drop_the_others(self, broken, mock_registry, monkeypatch):
+        monkeypatch.chdir(mock_registry)
+        _write_json(os.path.join(mock_registry, ".gaia", "custom_state.json"), {
+            "customSkills": [],
+            "customFusions": {"broken": broken, "good": {"sources": ["testing"], "type": "fusion"}},
+        })
+        ctx = LocalContext.load(mock_registry, "testuser", include_scan=True)
+        [good] = [skill for skill in ctx.all_skills() if skill["id"] == "good"]
+        assert good["description"] == "Custom fusion of testing"
+
+    def test_load_reads_what_gaia_fuse_saves(self, mock_registry, monkeypatch):
+        """Through the real writers: `--skills`, and the menu."""
+        import questionary
+        from gaia_cli import impl
+        monkeypatch.chdir(mock_registry)
+        monkeypatch.setattr(impl, "load_config", lambda: {"gaiaUser": "testuser"})
+        args = {"registry": mock_registry, "delete": False, "name": None}
+        impl.fuse_command(argparse.Namespace(**args, skillId="typed", skills="python-basics,testing"))
+
+        answers = iter(["new"])
+        monkeypatch.setattr(questionary, "select", lambda *a, **k: argparse.Namespace(ask=lambda: next(answers)))
+        monkeypatch.setattr(impl, "_has_interactive", lambda: True)
+        monkeypatch.setattr(impl.sys.stdin, "isatty", lambda: True, raising=False)
+        monkeypatch.setattr(impl, "select_multiple_skills", lambda *a, **k: ["python-basics", "testing"])
+        monkeypatch.setattr(impl, "select_skill", lambda *a, **k: "picked")
+        impl.fuse_command(argparse.Namespace(**args, skillId=None, skills=None))
+
+        ctx = LocalContext.load(mock_registry, "testuser", include_scan=True)
+        described = {skill["id"]: skill.get("description") for skill in ctx.all_skills()}
+        assert described["typed"] == described["picked"] == "Custom fusion of python-basics, testing"
 
     def test_load_no_graph(self, tmp_path, monkeypatch):
         """Load when registry/gaia.json does not exist."""
