@@ -93,3 +93,15 @@ def test_audit_no_nodes_dir_exits_gracefully(tmp_path, capsys):
     (schema / "meta.json").write_text(json.dumps({}))
     meta_audit_command(_args(str(tmp_path)))
     # Must complete without raising
+
+
+@pytest.mark.parametrize("stored", ["fusion", "unique"])
+def test_audit_reports_a_non_basic_node_without_prerequisites(tmp_path, capsys, stored):
+    """#1230: `unique` is not a type, so a node that carries it is not exempt."""
+    root = _make_registry(tmp_path)
+    path = Path(root) / "registry" / "nodes" / "basic" / "skill-a.json"
+    path.write_text(json.dumps({**json.loads(path.read_text()), "type": stored}))
+    meta_audit_command(_args(root))
+    out = capsys.readouterr().out
+    assert f"skill-a: Orphaned {stored} skill" in out
+    assert "skill-b: Orphaned" not in out
