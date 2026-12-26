@@ -1,5 +1,5 @@
 {
- "generation": 2890,
+ "generation": 2891,
  "lane": {
   "entries": [
    {
@@ -8771,7 +8771,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-26T02:53:31.947914Z",
-   "expiresAt": "2026-12-26T04:11:44.723350Z",
+   "expiresAt": "2026-12-26T04:11:50.391434Z",
    "holder": "run-20261226T025331Z-26292e21"
   }
  },
@@ -223487,7 +223487,7 @@
     "push": true,
     "routine": null
    },
-   "phase": "class_b",
+   "phase": "verify",
    "phases": {
     "class_a": {
      "issueClosures": {
@@ -223500,19 +223500,9 @@
      "status": "ok"
     },
     "class_b": {
-     "adopted": true,
-     "adoptedAll": [
-      "debt:credential_review:claude-skills-impeccable-scripts-live-browser-js:e9929c4d312057aa",
-      "debt:credential_review:claude-skills-impeccable-scripts-live-complete-m:7e733fb6d8eb6c77",
-      "debt:credential_review:claude-skills-impeccable-scripts-live-manual-edi:a233a6e0c8c303f4",
-      "debt:credential_review:claude-skills-impeccable-scripts-live-poll-mjs:553f98992abb58c0",
-      "debt:credential_review:claude-skills-impeccable-scripts-live-server-mjs:abdd876bca5fb8bd",
-      "debt:credential_review:claude-skills-impeccable-scripts-live-status-mjs:9b0c32302fd6eea1",
-      "debt:credential_review:docs-samples-registry-3d-fonts-html:f40389a1e71481f0",
-      "debt:credential_review:founder-handovers-2026-10-21-steward-issue-hygie:3daf6824556d9ee9"
-     ],
-     "dispatched": "debt:credential_review:claude-skills-impeccable-scripts-live-browser-js:e9929c4d312057aa",
-     "status": "awaiting-build"
+     "dispatched": null,
+     "reason": "this run already dispatched 8 (maxDispatchesPerRun 8)",
+     "status": "ok"
     },
     "observe": {
      "authorityCounts": {
@@ -224299,6 +224289,12 @@
      "kind": "agent.build",
      "status": "done",
      "stepId": "build:4485197223a3:1"
+    },
+    {
+     "at": "2026-12-26T03:41:49.758889Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:class_b"
     }
    ],
    "thinkingEfforts": [
@@ -224353,7 +224349,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-26T03:41:44.731122Z",
+ "updatedAt": "2026-12-26T03:41:50.391804Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
