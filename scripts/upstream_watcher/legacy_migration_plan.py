@@ -11,12 +11,14 @@ Usage
 -----
     python scripts/upstream_watcher/legacy_migration_plan.py --repository OWNER/REPO
         [--repository ...] [--output FILE] [--markdown FILE]
-    python scripts/upstream_watcher/legacy_migration_plan.py --verify FILE
+    python scripts/upstream_watcher/legacy_migration_plan.py --verify FILE [--expect-digest SHA256 ...]
 
 The plan covers exactly the issues the writer holds, because the writer's own ``inspect_history``
-selects them. ``--verify`` reads the same issues again and fails when any of them changed.
+selects them. ``--verify`` reads the same issues again, builds the plan afresh and fails when an
+issue changed or the saved plan says something else. It prints the digest of each saved packet. Pass
+the approved digest as ``--expect-digest`` to prove that the file is the approved one.
 
-Exit codes: 0 plan written or verified, 1 bad arguments, 3 refused (nothing was planned).
+Exit codes: 0 plan written or verified, 1 bad arguments, 3 refused, changed or not the expected plan.
 """
 from __future__ import annotations
 
@@ -32,15 +34,23 @@ import sys
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from scripts.upstream_watcher import batch, envelope, records, repository_batch  # noqa: E402
+from scripts.upstream_watcher import batch, envelope, prechecks, records, repository_batch  # noqa: E402
 from scripts.upstream_watcher.approval import PayloadError, canonical_hash, named_authority  # noqa: E402
 from scripts.upstream_watcher.live import GhError, LiveGh, default_repo  # noqa: E402
 
 KIND = "legacy-migration-proposal"
 STATUS = "proposal-not-approval"
 FACTS = ("componentAdds", "componentRemoves", "linkLiveness", "nameDrift", "candidates")
-PARENT = re.compile(r"Umbrella:\s*#(\d+)")  # how upstream-close-children.yml links a child to its umbrella
 SAFEWORDS = re.compile(r"--method|GET|--include|-f|per_page=\d+|page=\d+")
+
+
+PACKET_KEYS = frozenset({
+    "packetVersion", "kind", "status", "writeReadiness", "repository", "observedAt", "bodyHashScheme", "heldSuites",
+    "alsoHeld", "openIssues", "closedIssues", "issuesWithOpenFacts", "openChildren", "openIssuesWithPeoplesComments",
+    "issuesNotOpenedByWatcher", "issues", "steps", "rulingsNeeded", "payloadSha256"})
+# What --verify does not compare: the read time, and the two facts that move without a change to a legacy issue.
+PACKET_MOVES = frozenset({"observedAt", "payloadSha256", "issues"})
+ENTRY_MOVES = frozenset({"registry", "updatedAt"})
 
 
 class PlanRefused(PayloadError):
@@ -76,15 +86,16 @@ class ReadOnlyGh:
 
 
 def readLegacy(gh) -> dict:
-    """The snapshot ``inspect_history`` expects, without the unrelated open issues."""
+    """The snapshot ``inspect_history`` expects, without the unrelated issues."""
     releases, bootstraps = gh.labelled("upstream:release"), gh.labelled("upstream:bootstrap")
     if not releases or not bootstraps:
         raise PlanRefused("the watcher issue history came back empty; refusing to plan from it")
-    known = {row["number"] for row in releases}
-    bootstraps = [row for row in bootstraps if row["number"] not in known]
-    return {"issues": [row for row in releases if row["state"] == "open"] + bootstraps,
-            "closedUmbrellas": [row for row in releases if row["state"] != "open"],
-            "children": gh.labelled("upstream:child")}
+    children = gh.labelled("upstream:child")
+    others = {row["number"]: row for row in children + bootstraps}
+    for row in releases:
+        others.pop(row["number"], None)
+    return {"issues": [row for row in releases if row["state"] == "open"] + list(others.values()),
+            "closedUmbrellas": [row for row in releases if row["state"] != "open"], "children": children}
 
 
 def textDigest(text: str) -> str:
@@ -121,11 +132,8 @@ def registryPosition(payload: dict, repo: str, authority: dict) -> dict:
 
 def childRows(issue: dict, children: list[dict]) -> list[dict]:
     """The intake issues that name this issue as their umbrella."""
-    found = []
-    for row in children:
-        parent = PARENT.search(row.get("body") or "")
-        if parent and int(parent.group(1)) == issue["number"]:
-            found.append({"issue": row["number"], "state": row["state"], "title": row.get("title")})
+    found = [{"issue": row["number"], "state": row["state"], "title": row.get("title")} for row in children
+             if prechecks.umbrella_number_of(row.get("body")) == issue["number"]]
     return sorted(found, key=lambda row: row["issue"])
 
 
@@ -138,7 +146,7 @@ def issueEntry(hold: dict, issue: dict, repo: str, live: dict, gh, authority: di
     return {"reference": hold, "url": issue.get("html_url"), "state": issue["state"],
             "stateReason": issue.get("state_reason"), "closedAt": issue.get("closed_at"),
             "updatedAt": issue.get("updated_at"), "labels": sorted(batch.label_names(issue)),
-            "openedByWatcher": records.is_watcher_comment(issue),
+            "openedBy": (issue.get("user") or {}).get("login"), "openedByWatcher": records.is_watcher_comment(issue),
             "comments": comments, "commentsSha256": canonical_hash({"comments": comments}),
             "registry": registryPosition(payload, repo, authority), "openFacts": facts,
             "children": childRows(issue, live["children"]),
@@ -148,6 +156,21 @@ def issueEntry(hold: dict, issue: dict, repo: str, live: dict, gh, authority: di
 
 def numbers(values) -> str:
     return ", ".join(f"#{value}" for value in values)
+
+
+def named(values, kind: str = "") -> str:
+    """``issue #1`` or ``closed legacy issues #1, #2``."""
+    return f"{kind}{'issue' if len(values) == 1 else 'issues'} {numbers(values)}"
+
+
+def alsoHeldRows(repo: str, holds: list[dict], inspect) -> list[dict]:
+    """The other repositories these issues hold, and what else holds each. A suite in them has moved there."""
+    rows = []
+    for other in sorted({hold["currentReleaseRepository"] for hold in holds} - {None, repo}):
+        shared = [hold["issue"] for hold in holds if hold["currentReleaseRepository"] == other]
+        rest = sorted({hold["issue"] for hold in inspect(other)[1]} - set(shared))
+        rows.append({"repository": other, "issues": shared, "otherLegacyIssues": rest})
+    return rows
 
 
 def orderedSteps(openIssues: list[int], carry: list[int], openChildren: list[int], notes: list[int]) -> list[dict]:
@@ -165,13 +188,14 @@ def orderedSteps(openIssues: list[int], carry: list[int], openChildren: list[int
         ("Deploy readers that understand repository envelopes and hold legacy issues.", "nothing further", "none"),
         ("Review this packet and run --verify on it. The reviewer must not be its author.",
          "an independent reviewer", "none"),
-        ("Approve this repository, these issue numbers and this packet digest, in writing, under founder/.",
-         "the founder", "withdraw the ruling"),
-        ("Write a reader change that treats exactly the approved issues as settled history, each only while its body "
-         "still has the approved digest. An open issue keeps holding. This code does not exist yet.",
-         "step 3", "none"),
-        ("Run --verify right before merging that change, then merge it. If an issue changed, stop: a new packet and "
-         "a new approval are needed.", "an independent review of step 4", "revert the pull request; the hold returns"),
+        ("Approve this repository, these issue numbers and this packet digest, in writing, under founder/. Answer "
+         "each ruling in this packet.", "the founder", "withdraw the ruling"),
+        ("Write a reader change that treats exactly the approved issues as settled history, only for the repositories "
+         "the rulings name, and each only while its body still has the approved digest. An open issue keeps holding. "
+         "This code does not exist yet.", "step 3", "none"),
+        ("Run --verify right before merging that change, with the approved digest as --expect-digest, then merge it. "
+         "If the digest or an issue differs, stop: a new packet and a new approval are needed.",
+         "an independent review of step 4", "revert the pull request; the hold returns"),
         (" ".join(rehome) or "Nothing to move: no open fact, intake issue or comment by a person.", "step 5", "none"),
         (close, "step 6", "reopen them; the hold returns"),
         ("Let the next scheduled run create the one repository umbrella from a fresh poll.", "step 7",
@@ -183,16 +207,26 @@ def orderedSteps(openIssues: list[int], carry: list[int], openChildren: list[int
             for order, (action, needs, undo) in enumerate(rows, 1)]
 
 
-def rulingsNeeded(repo: str, openIssues: list[int], closedIssues: list[int]) -> list[dict]:
+def rulingsNeeded(repo: str, openIssues: list[int], closedIssues: list[int], alsoHeld: list[dict]) -> list[dict]:
+    """One question per thing the founder can answer separately. Each names the repository it would free."""
     rulings = []
     if openIssues:
-        rulings.append({"scope": "open", "issues": openIssues, "question":
-                        f"May the open legacy issues {numbers(openIssues)} of {repo} be settled by reference at the "
-                        "body digests in this packet, and then closed without editing them?"})
+        rulings.append({"scope": "open", "repository": repo, "issues": openIssues, "question":
+                        f"May the {named(openIssues, 'open legacy ')} of {repo} be settled by reference at the body "
+                        f"{'digest' if len(openIssues) == 1 else 'digests'} in this packet, and then closed without "
+                        "any edit?"})
     if closedIssues:
-        rulings.append({"scope": "closed", "issues": closedIssues, "question":
-                        f"May the closed legacy issues {numbers(closedIssues)} of {repo} stop holding the repository, "
-                        "at the body digests in this packet?"})
+        rulings.append({"scope": "closed", "repository": repo, "issues": closedIssues, "question":
+                        f"May the {named(closedIssues, 'closed legacy ')} of {repo} stop holding {repo}, at the body "
+                        f"{'digest' if len(closedIssues) == 1 else 'digests'} in this packet?"})
+    for row in alsoHeld:
+        rest = (f"Even then, {named(row['otherLegacyIssues'], 'legacy ')} would still hold it."
+                if row["otherLegacyIssues"] else "No other legacy issue holds it.")
+        rulings.append({"scope": "also-held", "repository": row["repository"], "issues": row["issues"], "question":
+                        f"The suite named in {named(row['issues'])} has moved to {row['repository']}, so "
+                        f"{'it holds' if len(row['issues']) == 1 else 'they hold'} that repository too. Once settled "
+                        f"for {repo}, may {'it' if len(row['issues']) == 1 else 'they'} also stop holding "
+                        f"{row['repository']}? {rest}"})
     return rulings
 
 
@@ -205,11 +239,18 @@ def buildPacket(repo: str, live: dict, gh, authority: dict, *, observedAt: str, 
     if not suites:
         raise PlanRefused(f"{repo} is not the release source of any suite in the registry")
     policy = repository_batch.policy_record() if policy is None else policy
-    _found, holds, native = repository_batch.inspect_history(repo, live, gh, authority, policy, historicalLoader)
+
+    def inspect(name):
+        return repository_batch.inspect_history(name, live, gh, authority, policy, historicalLoader)
+    found, holds, native = inspect(repo)
     if not holds:
         raise PlanRefused(f"{repo} has no legacy issue that holds it")
     if native:
         raise PlanRefused(f"{repo} already has repository umbrellas ({numbers(sorted(native))}) beside legacy issues")
+    unfinished = [row["number"] for row in (found.canonical, *found.duplicates)
+                  if row is not None and repository_batch.isPlaceholder(row)]
+    if unfinished:
+        raise PlanRefused(f"{repo} has a half-created repository umbrella ({numbers(unfinished)}) beside legacy issues")
     byNumber = {row["number"]: row for row in live["issues"] + live["closedUmbrellas"]}
     entries = [issueEntry(hold, byNumber[hold["issue"]], repo, live, gh, authority) for hold in holds]
     openIssues = [e["reference"]["issue"] for e in entries if e["state"] == "open"]
@@ -218,38 +259,63 @@ def buildPacket(repo: str, live: dict, gh, authority: dict, *, observedAt: str, 
     notes = [e["reference"]["issue"] for e in entries
              if e["state"] == "open" and any(comment["byPerson"] for comment in e["comments"])]
     openChildren = sorted({c["issue"] for e in entries for c in e["children"] if c["state"] == "open"})
-    alsoHeld = sorted({e["reference"]["currentReleaseRepository"] for e in entries
-                       if e["reference"]["currentReleaseRepository"] not in (None, repo)})
+    alsoHeld = alsoHeldRows(repo, holds, inspect)
     return envelope.seal({
         "packetVersion": 1, "kind": KIND, "status": STATUS, "writeReadiness": False, "repository": repo,
         "observedAt": observedAt, "bodyHashScheme": "raw_api_utf8", "heldSuites": suites,
-        "alsoHeldRepositories": alsoHeld, "openIssues": openIssues, "closedIssues": closedIssues,
+        "alsoHeld": alsoHeld, "openIssues": openIssues, "closedIssues": closedIssues,
         "issuesWithOpenFacts": carry, "openChildren": openChildren,
-        "openIssuesWithPeoplesComments": notes, "issues": entries,
+        "openIssuesWithPeoplesComments": notes,
+        "issuesNotOpenedByWatcher": [e["reference"]["issue"] for e in entries if not e["openedByWatcher"]],
+        "issues": entries,
         "steps": orderedSteps(openIssues, carry, openChildren, notes),
-        "rulingsNeeded": rulingsNeeded(repo, openIssues, closedIssues)})
-
-
-BOUND = ("reference", "state", "stateReason", "labels", "comments", "openFacts", "children")
+        "rulingsNeeded": rulingsNeeded(repo, openIssues, closedIssues, alsoHeld)})
 
 
 def packetChanges(packet: dict, fresh: dict) -> list[str]:
-    """What moved on the issues since *packet* was read. Registry progress alone is not a change."""
+    """Everything in which *packet* differs from a plan made now. Registry progress alone is not a change.
+
+    The derived parts (steps, rulings, issue lists) are compared too. A saved plan that was edited and sealed again
+    therefore fails here, even though its own digest is right.
+    """
     old = {entry["reference"]["issue"]: entry for entry in packet["issues"]}
     new = {entry["reference"]["issue"]: entry for entry in fresh["issues"]}
+    if len(old) != len(packet["issues"]):
+        return ["an issue is listed twice"]
     changes = [f"#{number} is no longer held" for number in sorted(set(old) - set(new))]
     changes += [f"#{number} is new" for number in sorted(set(new) - set(old))]
     for number in sorted(set(old) & set(new)):
-        changes += [f"#{number} {key} changed" for key in BOUND if old[number][key] != new[number][key]]
-    return changes
+        keys = sorted((set(old[number]) | set(new[number])) - ENTRY_MOVES)
+        changes += [f"#{number} {key} changed" for key in keys
+                    if (key in old[number]) != (key in new[number]) or old[number][key] != new[number][key]]
+    return changes + [f"{key} differs from a plan made now" for key in sorted(PACKET_KEYS - PACKET_MOVES)
+                      if packet[key] != fresh[key]]
+
+
+def registryNotes(packet: dict, fresh: dict) -> list[str]:
+    """Where the registry's position against a legacy issue moved. Shown, because it can matter to the ruling."""
+    was = {entry["reference"]["issue"]: entry.get("registry", {}).get("position") for entry in packet["issues"]}
+    now = {entry["reference"]["issue"]: entry["registry"]["position"] for entry in fresh["issues"]}
+    return [f"#{number} was {was[number]}, now {now[number]}" for number in sorted(set(was) & set(now))
+            if was[number] != now[number]]
 
 
 def checkPacket(packet) -> dict:
-    if (not isinstance(packet, dict) or packet.get("kind") != KIND or packet.get("status") != STATUS
+    if (not isinstance(packet, dict) or set(packet) != PACKET_KEYS
+            or packet.get("kind") != KIND or packet.get("status") != STATUS
             or packet.get("packetVersion") != 1 or packet.get("writeReadiness") is not False
             or not isinstance(packet.get("issues"), list) or packet.get("payloadSha256") != canonical_hash(packet)):
         raise PlanRefused("not an intact legacy migration proposal")
     return packet
+
+
+def readRecord(path: Path) -> list[dict]:
+    """The packets of a saved plan. Anything the tool does not write itself is refused, not ignored."""
+    record = json.loads(path.read_text(encoding="utf-8"))
+    if (not isinstance(record, dict) or set(record) != {"kind", "status", "packets"} or record["kind"] != KIND
+            or record["status"] != STATUS or not isinstance(record["packets"], list) or not record["packets"]):
+        raise PlanRefused("not a saved legacy migration proposal")
+    return [checkPacket(packet) for packet in record["packets"]]
 
 
 def cell(value) -> str:
@@ -259,8 +325,10 @@ def cell(value) -> str:
 def renderPacket(packet: dict) -> str:
     """Markdown for one packet. The JSON stays the record; this only shows it."""
     checkPacket(packet)
-    also = (f" A suite named in them has moved, so they also hold {', '.join(f'`{r}`' for r in packet['alsoHeldRepositories'])}."
-            if packet["alsoHeldRepositories"] else "")
+    also = "".join(f" {len(row['issues'])} of them also {'hold' if len(row['issues']) > 1 else 'holds'} "
+                   f"`{row['repository']}`, where their suite moved." for row in packet["alsoHeld"])
+    foreign = packet["issuesNotOpenedByWatcher"]
+    openers = sorted({str(e["openedBy"]) for e in packet["issues"] if not e["openedByWatcher"]})
     lines = [f"## `{packet['repository']}`", "",
              "**Proposal, not an approval.** Nothing in this section has been carried out.", "",
              f"- Packet digest: `{packet['payloadSha256']}`",
@@ -269,21 +337,45 @@ def renderPacket(packet: dict) -> str:
              f"- Legacy issues: {len(packet['openIssues'])} open, {len(packet['closedIssues'])} closed.{also}",
              f"- Legacy issues with open facts to carry over: {numbers(packet['issuesWithOpenFacts']) or 'none'}",
              f"- Open intake issues under them: {numbers(packet['openChildren']) or 'none'}",
-             f"- Open legacy issues with comments by people: {numbers(packet['openIssuesWithPeoplesComments']) or 'none'}", "",
+             f"- Open legacy issues with comments by people: {numbers(packet['openIssuesWithPeoplesComments']) or 'none'}",
+             "- Not opened by the watcher's own account: "
+             + (f"{numbers(foreign)} (by {', '.join(f'`{name}`' for name in openers)})" if foreign else "none"), "",
              "### Rulings needed", ""]
     lines += [f"{order}. {ruling['question']}" for order, ruling in enumerate(packet["rulingsNeeded"], 1)]
     lines += ["", "### Steps, in order", "", "| Step | Action | Needs | Undo |", "|---|---|---|---|"]
     lines += [f"| {s['order']} | {cell(s['action'])} | {cell(s['needs'])} | {cell(s['undo'])} |" for s in packet["steps"]]
     lines += ["", "### Issues", "",
-              "| Issue | State | Suite | Proposed version | Registry today | Comments | Body SHA-256 (raw API bytes) |",
-              "|---|---|---|---|---|---|---|"]
+              "| Issue | State | Opened by | Suite | Proposed version | Registry today | Comments "
+              "| Body SHA-256 (raw API bytes) |",
+              "|---|---|---|---|---|---|---|---|"]
     for entry in packet["issues"]:
         ref, now = entry["reference"], entry["registry"]
         today = f"{cell(now.get('version'))} ({now['position'].replace('-', ' ')})"
-        lines.append(f"| #{ref['issue']} | {entry['state']} | `{cell(ref['legacyNamedId'])}` | "
+        lines.append(f"| #{ref['issue']} | {entry['state']} | `{cell(entry['openedBy'])}` | `{cell(ref['legacyNamedId'])}` | "
                      f"{cell(ref['originalPayload']['newVersion'])} | {today} | {len(entry['comments'])} | "
                      f"`{ref['bodySha256']}` |")
     return "\n".join(lines) + "\n"
+
+
+def digestArgument(value: str) -> str:
+    if not envelope.SHA.fullmatch(value):
+        raise argparse.ArgumentTypeError("a digest is 64 lower-case hexadecimal characters")
+    return value
+
+
+def verifySaved(saved: list[dict], fresh: list[dict], expected: list[str]) -> int:
+    changes = [f"no packet in this file has the expected digest {digest}" for digest in expected
+               if digest not in {packet["payloadSha256"] for packet in saved}]
+    for old, new in zip(saved, fresh):
+        checked = "is the expected digest" if old["payloadSha256"] in expected else "was not compared with an approved digest"
+        print(f"{old['repository']}: {old['payloadSha256']} {checked}")
+        for note in registryNotes(old, new):
+            print(f"{old['repository']}: note: {note}")
+        changes += [f"{old['repository']}: {change}" for change in packetChanges(old, new)]
+    for change in changes:
+        print(change, file=sys.stderr)
+    print("changed since it was planned; make a new plan" if changes else "unchanged since it was planned")
+    return 3 if changes else 0
 
 
 def main(argv=None, *, gh=None, now=None, historicalLoader=repository_batch.historical_authority) -> int:
@@ -291,6 +383,8 @@ def main(argv=None, *, gh=None, now=None, historicalLoader=repository_batch.hist
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--repository", action="append", metavar="OWNER/REPO")
     group.add_argument("--verify", type=Path, metavar="FILE", help="re-read the issues of a saved plan")
+    parser.add_argument("--expect-digest", action="append", default=[], type=digestArgument, metavar="SHA256",
+                        help="with --verify: fail unless the file holds a packet with this approved digest")
     parser.add_argument("--output", type=Path, metavar="FILE", help="write the JSON plan here instead of stdout")
     parser.add_argument("--markdown", type=Path, metavar="FILE", help="also write the plan as markdown")
     try:
@@ -300,27 +394,23 @@ def main(argv=None, *, gh=None, now=None, historicalLoader=repository_batch.hist
     if args.verify and (args.output or args.markdown):
         print("--verify writes no file", file=sys.stderr)
         return 1
+    if args.expect_digest and not args.verify:
+        print("--expect-digest needs --verify", file=sys.stderr)
+        return 1
     observedAt = (now or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
     try:
-        saved = [checkPacket(p) for p in json.loads(args.verify.read_text(encoding="utf-8"))["packets"]] if args.verify else []
-        if args.verify and not saved:
-            raise PlanRefused("the saved plan has no packet to verify")
+        saved = readRecord(args.verify) if args.verify else []
         wanted = [packet["repository"] for packet in saved] or sorted(set(args.repository or []))
         gh = gh or ReadOnlyGh()
         authority = named_authority()
         live = readLegacy(gh)
         packets = [buildPacket(repo, live, gh, authority, observedAt=observedAt, historicalLoader=historicalLoader)
                    for repo in wanted]
+        if args.verify:
+            return verifySaved(saved, packets, args.expect_digest)
     except (PayloadError, GhError, OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as exc:
         print(f"refused: {exc}", file=sys.stderr)
         return 3
-    if args.verify:
-        changes = [f"{old['repository']}: {change}" for old, new in zip(saved, packets)
-                   for change in packetChanges(old, new)]
-        for change in changes:
-            print(change, file=sys.stderr)
-        print("changed since it was planned; make a new plan" if changes else "unchanged since it was planned")
-        return 3 if changes else 0
     text = json.dumps({"kind": KIND, "status": STATUS, "packets": packets}, indent=2, ensure_ascii=False) + "\n"
     if args.output:
         args.output.write_text(text, encoding="utf-8")

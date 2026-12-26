@@ -14,7 +14,7 @@ import subprocess
 
 import pytest
 
-from scripts.upstream_watcher import approval, envelope as wire, legacy_migration_plan as lmp, repository_batch as rb
+from scripts.upstream_watcher import approval, batch, envelope as wire, legacy_migration_plan as lmp, repository_batch as rb
 from scripts.upstream_watcher.approval import PayloadError, canonical_hash
 from scripts.upstream_watcher.live import GhError
 from upstream_fakes import FakeGh, RestGhRunner
@@ -140,7 +140,7 @@ def test_the_plan_is_a_proposal_and_asks_for_each_ruling_separately(authority):
     assert all(entry["reference"]["writeReadiness"] is False for entry in packet["issues"])
     assert [(r["scope"], r["issues"]) for r in packet["rulingsNeeded"]] == [
         ("open", [2203, 2226]), ("closed", [2168, 2169])]
-    assert [r["scope"] for r in plan("ruvnet/ruflo", Reads(), authority)["rulingsNeeded"]] == ["open"]
+    assert all(r["repository"] == "garrytan/gstack" for r in packet["rulingsNeeded"])
 
 
 def test_the_steps_keep_the_ratified_order(authority):
@@ -159,11 +159,43 @@ def test_the_steps_keep_the_ratified_order(authority):
     assert steps[2]["needs"] == "the founder"
 
 
-def test_an_agentdb_issue_also_names_the_repository_it_moved_to(authority):
+def agentdbOwn(gh, number=2900):
+    """A legacy issue for a release of ruvnet/agentdb itself, which holds that repository and not Ruflo."""
+    issue = copy.deepcopy(gh.issue(1833))
+    title, body = (issue[key].replace("ruvnet/ruflo", "ruvnet/agentdb") for key in ("title", "body"))
+    return {**issue, "number": number, "title": title, "body": body, "comments": 0}
+
+
+def test_a_moved_suite_gets_its_own_ruling_for_the_repository_it_moved_to(authority):
+    """#1833 holds ruvnet/agentdb too. A yes for Ruflo must not leave that open, or decide it silently."""
     packet = plan("ruvnet/ruflo", Reads(), authority)
-    assert packet["alsoHeldRepositories"] == ["ruvnet/agentdb"]
+    assert packet["alsoHeld"] == [{"repository": "ruvnet/agentdb", "issues": [1833], "otherLegacyIssues": []}]
     assert packet["issues"][0]["registry"]["position"] == "source-moved"
-    assert plan("garrytan/gstack", Reads(), authority)["alsoHeldRepositories"] == []
+    assert [(r["scope"], r["repository"], r["issues"]) for r in packet["rulingsNeeded"]] == [
+        ("open", "ruvnet/ruflo", [1833]), ("also-held", "ruvnet/agentdb", [1833])]
+    assert "stop holding ruvnet/agentdb? No other legacy issue holds it." in packet["rulingsNeeded"][1]["question"]
+    assert "`ruvnet/agentdb`" in lmp.renderPacket(packet)
+    assert plan("garrytan/gstack", Reads(), authority)["alsoHeld"] == []
+
+
+def test_the_ruling_says_when_another_issue_would_still_hold_the_moved_repository(authority):
+    gh = Reads()
+    gh.issues.append(agentdbOwn(gh))
+    packet = plan("ruvnet/ruflo", gh, authority)
+    assert packet["openIssues"] == [1833]
+    assert packet["alsoHeld"] == [{"repository": "ruvnet/agentdb", "issues": [1833], "otherLegacyIssues": [2900]}]
+    assert "issue #2900 would still hold it" in packet["rulingsNeeded"][-1]["question"]
+
+
+def test_issues_the_watcher_did_not_open_are_named(authority):
+    gh = Reads()
+    assert plan("garrytan/gstack", gh, authority)["issuesNotOpenedByWatcher"] == []
+    gh.issue(2168)["user"] = PERSON
+    packet = plan("garrytan/gstack", gh, authority)
+    assert packet["issuesNotOpenedByWatcher"] == [2168]
+    text = lmp.renderPacket(packet)
+    assert "Not opened by the watcher's own account: #2168 (by `a-curator`)" in text
+    assert "| #2168 | closed | `a-curator` |" in text and "| #2169 | closed | `github-actions[bot]` |" in text
 
 
 # -- nothing is dropped silently ----------------------------------------------
@@ -255,6 +287,29 @@ def test_a_repository_that_already_has_an_envelope_is_refused(authority, monkeyp
     refuse(Reads(), authority, match="already has repository umbrellas .#70.")
 
 
+def halfCreated(repo="garrytan/gstack", number=9100, **change):
+    return {"number": number, "state": "open", "title": f"[upstream] {repo} → v9", "body": batch.PLACEHOLDER_BODY,
+            "comments": 0, "labels": [{"name": "upstream:release"}], "user": BOT, **change}
+
+
+def test_a_half_created_umbrella_beside_the_legacy_issues_is_refused(authority):
+    """The plan says "create the one repository umbrella", which is wrong while one is half created."""
+    gh = Reads()
+    gh.issues.append(halfCreated())
+    refuse(gh, authority, match="half-created repository umbrella .#9100.")
+    plan("ruvnet/ruflo", gh, authority)  # another repository is not affected
+    gh.issue(9100)["state"] = "closed"
+    assert 9100 not in plan("garrytan/gstack", gh, authority)["closedIssues"]
+
+
+def test_a_placeholder_body_on_an_umbrella_that_has_an_intake_issue_is_refused(authority):
+    gh = Reads()
+    gh.issues += [halfCreated(state="closed"),
+                  {"number": 9101, "title": "t", "state": "closed", "body": "Umbrella: #9100", "comments": 0,
+                   "labels": [{"name": "upstream:child"}], "user": BOT}]
+    refuse(gh, authority, match="issue #9100: the body was replaced")
+
+
 # -- the command --------------------------------------------------------------
 
 def test_the_command_writes_one_plan_and_verifies_it(authority, capsys, tmp_path):
@@ -330,6 +385,82 @@ def test_verify_refuses_a_damaged_or_empty_plan(authority, capsys, tmp_path, dam
     assert cli(["--verify", saved], Reads(), capsys)[0] == 3
 
 
+def savedPlan(tmp_path, capsys):
+    saved = tmp_path / "plan.json"
+    assert cli(["--repository", "garrytan/gstack", "--repository", "ruvnet/ruflo", "--output", saved],
+               Reads(), capsys)[0] == 0
+    return saved, json.loads(saved.read_text(encoding="utf-8"))
+
+
+def reseal(saved, record):
+    for packet in record["packets"]:
+        packet["payloadSha256"] = canonical_hash(packet)
+    saved.write_text(json.dumps(record), encoding="utf-8")
+
+
+@pytest.mark.parametrize("edit", [
+    lambda record: record["packets"][0]["rulingsNeeded"].pop(),
+    lambda record: record["packets"][0]["rulingsNeeded"][0].update(question="May everything be closed?"),
+    lambda record: record["packets"][0]["steps"].pop(2),
+    lambda record: record["packets"][0]["openIssues"].remove(2203),
+    lambda record: record["packets"][0]["closedIssues"].append(7),
+    lambda record: record["packets"][0]["heldSuites"].pop(),
+    lambda record: record["packets"][1]["alsoHeld"].clear(),
+    lambda record: record["packets"][0]["issuesNotOpenedByWatcher"].append(2203),
+    lambda record: record["packets"][0]["openIssuesWithPeoplesComments"].clear(),
+    lambda record: record["packets"][0].update(bodyHashScheme="other"),
+    lambda record: record["packets"][0].update(approved=True),
+    lambda record: record["packets"][0].pop("steps"),
+    lambda record: record["packets"][0]["issues"][0].update(approved=None),
+    lambda record: record["packets"][0]["issues"][0].pop("openedBy"),
+    lambda record: record["packets"][0]["issues"][0].update(openedByWatcher=False),
+    lambda record: record["packets"][0]["issues"][0]["proposal"].update(stateChange="delete"),
+    lambda record: record["packets"][0]["issues"][0].update(url="https://example.org"),
+    lambda record: record["packets"][0]["issues"].insert(0, record["packets"][0]["issues"][0]),
+    lambda record: record["packets"][0]["issues"][0].pop("reference"),
+    lambda record: record["packets"][0].update(issues=[]),
+    lambda record: record.update(approved=True),
+    lambda record: record.update(status="approved"),
+])
+def test_verify_refuses_an_edited_plan_even_when_it_was_sealed_again(authority, capsys, tmp_path, edit):
+    saved, record = savedPlan(tmp_path, capsys)
+    before = copy.deepcopy(record)
+    edit(record)
+    assert record != before
+    reseal(saved, record)
+    code, out = cli(["--verify", saved], Reads(), capsys)
+    assert code == 3 and out.err and "unchanged" not in out.out
+
+
+def test_verify_shows_each_digest_and_checks_the_approved_one(authority, capsys, tmp_path):
+    saved, record = savedPlan(tmp_path, capsys)
+    first, second = (packet["payloadSha256"] for packet in record["packets"])
+    code, out = cli(["--verify", saved], Reads(), capsys)
+    assert code == 0 and f"garrytan/gstack: {first} was not compared" in out.out
+    code, out = cli(["--verify", saved, "--expect-digest", first], Reads(), capsys)
+    assert code == 0 and f"garrytan/gstack: {first} is the expected digest" in out.out
+    assert f"ruvnet/ruflo: {second} was not compared with an approved digest" in out.out
+    assert cli(["--verify", saved, "--expect-digest", first, "--expect-digest", second], Reads(), capsys)[0] == 0
+
+    # The read time and the registry position are not compared, so only the approved digest shows this edit.
+    record["packets"][0]["observedAt"] = "2026-12-27T00:00:00Z"
+    record["packets"][0]["issues"][0]["registry"]["position"] = "registry-is-behind-it"
+    reseal(saved, record)
+    code, out = cli(["--verify", saved], Reads(), capsys)
+    assert code == 0 and "note: #2168 was registry-is-behind-it, now registry-is-past-it" in out.out
+    code, out = cli(["--verify", saved, "--expect-digest", first], Reads(), capsys)
+    assert code == 3 and f"no packet in this file has the expected digest {first}" in out.err
+
+
+@pytest.mark.parametrize("arguments", [
+    ["--verify", "SAVED", "--expect-digest", "f370"], ["--verify", "SAVED", "--expect-digest", "G" * 64],
+    ["--repository", "garrytan/gstack", "--expect-digest", "a" * 64]])
+def test_a_digest_that_cannot_be_checked_is_a_bad_argument(authority, capsys, tmp_path, arguments):
+    saved, _record = savedPlan(tmp_path, capsys)
+    code, out = cli([saved if word == "SAVED" else word for word in arguments], Reads(), capsys)
+    assert code == 1 and not out.out
+
+
 def test_one_bad_repository_leaves_no_plan_at_all(authority, capsys, tmp_path):
     saved = tmp_path / "plan.json"
     code, out = cli(["--repository", "garrytan/gstack", "--repository", "example/unknown", "--output", saved],
@@ -346,7 +477,7 @@ def test_the_command_offers_no_way_to_carry_out_a_plan(authority, capsys):
     cli(["--help"], Reads(), capsys)
     source = Path(lmp.__file__).read_text(encoding="utf-8")
     options = set(re.findall(r'add_argument\("(--[a-z-]+)"', source))
-    assert options == {"--repository", "--verify", "--output", "--markdown"}
+    assert options == {"--repository", "--verify", "--expect-digest", "--output", "--markdown"}
 
 
 def liveRunner():
