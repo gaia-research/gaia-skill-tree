@@ -79,6 +79,19 @@ def _named_skill_file(skill_id, registry_path="."):
             return p
     return None
 
+def addSkillEvent(record: dict, action, contributor, details) -> None:
+    """Append one event to a loaded skill record. Every skill event gets its shape here."""
+    event = {
+        "timestamp": get_utc_now_iso(),
+        "action": action,
+    }
+    if contributor:
+        event["contributor"] = contributor
+    if details:
+        event["details"] = details
+    record.setdefault("timeline", []).append(event)
+
+
 def append_skill_event(skill_id, action, contributor, details, registry_path="."):
     from gaia_cli.canonicalTransaction import canonicalTransactionLock
     with canonicalTransactionLock(registry_path):
@@ -105,20 +118,8 @@ def _append_skill_event(skill_id, action, contributor, details, registry_path=".
         with open(node_file, "r", encoding="utf-8") as f:
             data = json.load(f)
 
-        if "timeline" not in data:
-            data["timeline"] = []
+        addSkillEvent(data, action, contributor, details)
 
-        event = {
-            "timestamp": get_utc_now_iso(),
-            "action": action,
-        }
-        if contributor:
-            event["contributor"] = contributor
-        if details:
-            event["details"] = details
-
-        data["timeline"].append(event)
-        
         with open(node_file, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2, ensure_ascii=False)
             f.write("\n")
@@ -150,19 +151,7 @@ def _append_skill_event(skill_id, action, contributor, details, registry_path=".
             lambda: preflightNamedSkillMutable(registry_path, skill_id),
         ])
 
-        if "timeline" not in meta:
-            meta["timeline"] = []
-            
-        event = {
-            "timestamp": get_utc_now_iso(),
-            "action": action,
-        }
-        if contributor:
-            event["contributor"] = contributor
-        if details:
-            event["details"] = details
-            
-        meta["timeline"].append(event)
+        addSkillEvent(meta, action, contributor, details)
         _write_md(target_file, meta, body)
 
 def append_registry_event(action, contributor, details, registry_path="."):

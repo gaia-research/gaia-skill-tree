@@ -467,3 +467,23 @@ def test_calibrate_bulk_and_timeline_still_refuse_beside_a_damaged_body(tmp_path
     assert "Frozen custody cannot be checked" in combined and "other.md" in combined, combined
     assert "Traceback" not in combined, combined
     assert alpha.read_bytes() == before
+
+
+@pytest.mark.parametrize("link", [DOCS, ""])
+def test_docs_link_writes_the_same_record_on_both_paths(tmp_path: Path, monkeypatch, link: str):
+    """The one-write path and the append_skill_event path must not drift apart."""
+    monkeypatch.setattr("gaia_cli.timeline.get_utc_now_iso", lambda: "2026-12-26T00:00:00Z")
+    monkeypatch.setattr("gaia_cli.commands.dev.named._get_contributor", lambda: "tester")
+    text = good("acme/alpha").replace("status: named\n", (
+        "status: named\nlinks:\n  docs: https://old.example.com\ntimeline:\n"
+        "- timestamp: '2027-01-01T00:00:00Z'\n  action: name\n"
+    ))
+    written = []
+    for name, build in (("typed", ["--no-build"]), ("default", [])):
+        path = writeRecord(tmp_path / name / "registry" / "named", "acme", "alpha", text)
+        updateNamed(tmp_path / name, "--docs-link", link, "--notes", "Why.", *build)
+        written.append(path.read_bytes())
+    assert written[0] == written[1]
+    events = helpers._parse_md(path)[0]["timeline"]
+    assert len(events) == 2
+    assert list(events[1]) == ["timestamp", "action", "contributor", "details"]

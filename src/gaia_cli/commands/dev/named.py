@@ -3,7 +3,7 @@ import datetime
 from pathlib import Path
 
 from gaia_cli.registry import named_skills_dir
-from gaia_cli.timeline import append_skill_event, get_utc_now_iso
+from gaia_cli.timeline import addSkillEvent, append_skill_event
 from gaia_cli.commands.dev.helpers import (
     _find_named_file,
     _parse_md,
@@ -211,14 +211,9 @@ def meta_update_named_command(args):
         docsDetail = ("Cleared documentation link (links.docs)." if docsLink == ""
                       else f"Set documentation link (links.docs) to {docsLink}.")
         if docsChanged and docsLinkOnly:
-            # This record is already locked and proven mutable. Keep the link
-            # and its audit note in one write. The general timeline helper
-            # intentionally rechecks the whole registry and may need a lookup.
-            event = {"timestamp": get_utc_now_iso(), "action": "note", "details": docsDetail + notesSuffix}
-            actor = _get_contributor()
-            if actor:
-                event["contributor"] = actor
-            meta.setdefault("timeline", []).append(event)
+            # The record is locked and proven mutable, so link and event go in one
+            # write: append_skill_event would check custody again, without isolation.
+            addSkillEvent(meta, "note", _get_contributor(), docsDetail + notesSuffix)
         _write_md(target_file, meta, body)
         print(f"Updated named skill frontmatter: {target_file}")
 
