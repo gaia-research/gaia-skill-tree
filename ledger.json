@@ -1,5 +1,5 @@
 {
- "generation": 2884,
+ "generation": 2885,
  "lane": {
   "entries": [
    {
@@ -223025,6 +223025,15 @@
      "debtId": "debt:credential_review:docs-samples-registry-3d-fonts-html:f40389a1e71481f0",
      "emittedAt": "2026-12-26T03:19:29.290329Z",
      "idempotencyKey": "dispatch-7b3b512c8e011977c273:1",
+     "outcome": {
+      "agentId": "builder-haiku-5.5-f2d7",
+      "diffPath": ".gaia/steward/full/run-20261226T025331Z-26292e21/build-f2d770105405.diff",
+      "effort": "high",
+      "model": "haiku",
+      "noChange": false,
+      "proofPath": ".gaia/steward/full/run-20261226T025331Z-26292e21/build-f2d770105405.proof.json",
+      "summary": "credential disposition records for 3d-fonts.html"
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -223045,7 +223054,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20261226T025331Z-26292e21/build-f2d770105405.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-26T03:38:10.797983Z",
+     "status": "done",
      "stepId": "build:f2d770105405:1",
      "type": "agent.build"
     },
@@ -223149,6 +223159,18 @@
      "model": "haiku",
      "role": "builder",
      "stepId": "build:94e2424bcd28:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "builder-haiku-5.5-f2d7",
+     "at": "2026-12-26T03:38:10.798024Z",
+     "costUsd": null,
+     "debtId": "debt:credential_review:docs-samples-registry-3d-fonts-html:f40389a1e71481f0",
+     "effort": "high",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:f2d770105405:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -224087,6 +224109,12 @@
      "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261226T025331Z-26292e21/build-94e2424bcd28.diff",
      "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261226T025331Z-26292e21/build-94e2424bcd28.proof.json",
      "stepId": "build:94e2424bcd28:1"
+    },
+    {
+     "debtId": "debt:credential_review:docs-samples-registry-3d-fonts-html:f40389a1e71481f0",
+     "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261226T025331Z-26292e21/build-f2d770105405.diff",
+     "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261226T025331Z-26292e21/build-f2d770105405.proof.json",
+     "stepId": "build:f2d770105405:1"
     }
    ],
    "pullRequests": [],
@@ -224181,11 +224209,11 @@
      "stepId": "build:94e2424bcd28:1"
     },
     {
-     "at": "2026-12-26T03:19:29.290329Z",
+     "at": "2026-12-26T03:38:10.797983Z",
      "debtId": "debt:credential_review:docs-samples-registry-3d-fonts-html:f40389a1e71481f0",
      "idempotencyKey": "dispatch-7b3b512c8e011977c273:1",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:f2d770105405:1"
     },
     {
@@ -224245,11 +224273,11 @@
      "state": "building"
     }
    ],
-   "updatedAt": "2026-12-26T03:37:57.898499Z"
+   "updatedAt": "2026-12-26T03:38:10.797983Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-26T03:37:57.900731Z",
+ "updatedAt": "2026-12-26T03:38:10.800344Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -225661,19 +225689,41 @@
   },
   "debt:credential_review:docs-samples-registry-3d-fonts-html:f40389a1e71481f0": {
    "adoptedBy": "run-20261226T025331Z-26292e21",
-   "assignments": [],
+   "assignments": [
+    {
+     "agentId": "builder-haiku-5.5-f2d7",
+     "at": "2026-12-26T03:38:10.798024Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:f2d770105405:1",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "dev/steward-integration",
    "branch": "steward/b/credential-review-f2d770105405",
-   "build": null,
+   "build": {
+    "agentId": "builder-haiku-5.5-f2d7",
+    "attempt": 1,
+    "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261226T025331Z-26292e21/build-f2d770105405.diff",
+    "dispatchId": "dispatch-7b3b512c8e011977c273",
+    "noChange": false,
+    "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261226T025331Z-26292e21/build-f2d770105405.proof.json",
+    "recordedAt": "2026-12-26T03:38:10.798024Z",
+    "summary": "credential disposition records for 3d-fonts.html"
+   },
    "createdAt": "2026-12-25T03:17:07.276647Z",
    "debtId": "debt:credential_review:docs-samples-registry-3d-fonts-html:f40389a1e71481f0",
    "dispatchId": "dispatch-7b3b512c8e011977c273",
    "dispatchedAt": "2026-12-25T03:17:07.276647Z",
    "evidence": {
+    "buildBundle": "8c4e43600300d4982a552915ec251c6ba7e9618db14e8f6a48fa863e7e67fd15",
     "dispatchBundle": "94f2c42e01bdfbc6280cc8e70662bb719bd1f59798e0c3b1df85b2f596a9decf",
-    "evidenceCommit": "19aa0c6749b9ce44ea644c0ad98dff2ef15d2dcb"
+    "evidenceCommit": "61f5068c4f59bb29f0c9a15ccfce521fc590cb59"
    },
    "history": [
     {
@@ -225691,7 +225741,7 @@
    "runId": "run-20261226T025331Z-26292e21",
    "source": "secret-scan",
    "state": "building",
-   "updatedAt": "2026-12-25T03:17:07.276647Z",
+   "updatedAt": "2026-12-26T03:38:10.798024Z",
    "verification": null
   },
   "debt:credential_review:founder-handovers-2026-10-21-steward-issue-hygie:3daf6824556d9ee9": {
