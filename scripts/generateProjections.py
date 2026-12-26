@@ -634,22 +634,6 @@ def main():
 
         f.write("\n")
 
-        # Unclaimed Suites section — suite-branch generics with no named implementation
-        unclaimed = [s for s in skills if _GENERIC_BRANCH_MAP.get(s.get("id")) == "suite" and s["id"] not in named_map]
-        if unclaimed:
-            f.write("## Ultimate Skills Awaiting Name\n\n")
-            f.write(
-                "*These Ultimate skills have no named implementation yet. "
-                "The first contributor to submit a valid named implementation "
-                "claims the title slot.  Submit with `gaia propose /<skill_id> --ultimate` and open a PR.*\n\n"
-            )
-            f.write("| Skill Call | Prerequisites |\n")
-            f.write("|---|---|\n")
-            for s in unclaimed:
-                prereq_names = ", ".join(f"`/{p}`" for p in s.get("prerequisites", []))
-                f.write(f"| `/{s['id']}` | {prereq_names} |\n")
-            f.write("\n")
-
         # f.write(f"*Generated from gaia.json v{version}.*\n")
 
     # generate combinations.md
