@@ -461,6 +461,9 @@ python3 scripts/review_meta_close.py check      # the same rules on the staged r
 * New regenerations pass, and so does removing a page that was already published. A rebuild that
   gives the branch's bytes again after a merge passes when it has everything main changed. The guard
   cannot tell who is right when both sides changed the same value; if it is the branch, use the label.
+* Not caught: a rebase, a squash or a plain commit that puts the branch's own regeneration, never
+  published before, over a newer copy from `main`. Without a merge that had both copies it looks like
+  a new build, so it passes.
 * Automated release branches in this repository may rebuild a file to earlier bytes; a merge that kept
   an old copy still fails there.
 

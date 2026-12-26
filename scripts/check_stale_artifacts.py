@@ -47,10 +47,12 @@ label, which turns rule 1 findings into warnings; the same label covers an old s
 that is intended, for example a badge after a rank correction is undone. Rule 2 has
 no such switch in CI. A merge that combined both sides of one file is judged only
 while the file is still the merge's own result and has no value that neither side had,
-because anything else is a rebuild. Two kinds of output are not covered: pages written
-by hand that hold generated parts, such as docs/index.html, because going back to an
-earlier page can be an edit; and registry/arbor/, because `--check` compares it and
-always runs in CI when it changes.
+because anything else is a rebuild. A rebase, a squash or a plain commit can put the
+branch's own regeneration, never published before, over a newer copy from the base.
+Without a merge that had both copies this looks like a new build, so it passes. Two
+kinds of output are not covered: pages written by hand that hold generated parts, such
+as docs/index.html, because going back to an earlier page can be an edit; and
+registry/arbor/, because `--check` compares it and always runs in CI when it changes.
 
 Automated release branches (chore/auto-release-* in this repository, never in a fork)
 rebuild every file from the base's own sources, so an earlier version is a warning
