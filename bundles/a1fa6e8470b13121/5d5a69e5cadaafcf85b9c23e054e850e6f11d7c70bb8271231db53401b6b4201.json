@@ -1,0 +1,37 @@
+{
+  "bundleId": "5d5a69e5cadaafcf85b9c23e054e850e6f11d7c70bb8271231db53401b6b4201",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "d11a3f9c4a0466a9f4c83f0aaabfba42cb02d4d3da6fd96f263c4b8de1d66453",
+        "size": 1981
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "52e00a2c51b9c48dc11eb06687ffe77c68b6ec2a750be8a3c1a60808cdea3e00",
+        "size": 5945
+      }
+    },
+    "debtId": "debt:credential_review:claude-skills-impeccable-scripts-live-complete-m:7e733fb6d8eb6c77",
+    "dispatchId": "dispatch-07a287ecd7ec539027dc",
+    "dispatchReceiptId": "steward-20261225T031930Z-f3281bf8f3b94b75",
+    "kind": "build",
+    "noChange": false,
+    "parent": "6b0776efc0e837de4d48d82a40bb596c6fe4617fdbc4b46ccb4f3ad0b30f0399",
+    "scanReceiptId": "steward-20261225T031930Z-003d7540023173a6",
+    "sourceCommit": "2dd0cfc37edd11ab30dd789c236a8cdffaaf68f6",
+    "summary": "credential disposition records for live-complete.mjs (D1/D3 mirror or harmless-pattern evidence)",
+    "writer": {
+      "agentId": "builder-haiku-5.5-a1fa",
+      "effort": "high",
+      "model": "haiku",
+      "role": "builder",
+      "runId": "run-20261226T025331Z-26292e21"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-26T03:36:45Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:claude-skills-impeccable-scripts-live-complete-m:7e733fb6d8eb6c77 --write",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/d8222ce8d9bd957f-db2e24d57724-0.json\n"
+    },
+    {
+      "contractIndex": 1,
+      "command": "sed -n 63p .claude/skills/impeccable/scripts/live-complete.mjs",
+      "exitCode": 0,
+      "output": "      body: JSON.stringify({ token: info.token, id: args.id, type, message: args.message }),\n"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --stat origin/dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": " .../d8222ce8d9bd957f-db2e24d57724-0.json               | 18 ++++++++++++++++++\n 1 file changed, 18 insertions(+)\n"
+    },
+    {
+      "contractIndex": 2,
+      "command": "! git diff --name-only origin/dev/steward-integration...HEAD | grep -v '^founder/steward/security-dispositions/'",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "contractIndex": 3,
+      "command": "sed -n 53,70p .claude/skills/impeccable/scripts/live-complete.mjs",
+      "exitCode": 0,
+      "output": "async function completeThroughServer(info, args) {\n  const type = args.status === 'discarded'\n    ? 'discarded'\n    : args.status === 'agent_error'\n      ? 'error'\n      : 'complete';\n  try {\n    const res = await fetch(`http://localhost:${info.port}/poll`, {\n      method: 'POST',\n      headers: { 'Content-Type': 'application/json' },\n      body: JSON.stringify({ token: info.token, id: args.id, type, message: args.message }),\n    });\n    if (!res.ok) return null;\n    return await res.json();\n  } catch {\n    return null;\n  }\n}\n"
+    },
+    {
+      "contractIndex": 3,
+      "command": "grep -n 'completeThroughServer' .claude/skills/impeccable/scripts/live-complete.mjs",
+      "exitCode": 0,
+      "output": "31:  const serverResult = serverInfo ? await completeThroughServer(serverInfo, args) : null;\n53:async function completeThroughServer(info, args) {\n"
+    },
+    {
+      "contractIndex": 3,
+      "command": "sed -n 64,76p .claude/skills/impeccable/scripts/impeccable-paths.mjs",
+      "exitCode": 0,
+      "output": "export function readLiveServerInfo(cwd = process.cwd()) {\n  for (const filePath of [getLiveServerPath(cwd), getLegacyLiveServerPath(cwd)]) {\n    try {\n      const info = JSON.parse(fs.readFileSync(filePath, 'utf-8'));\n      if (info && typeof info.pid === 'number' && !isLiveServerPidReachable(info.pid)) {\n        try { fs.unlinkSync(filePath); } catch {}\n        continue;\n      }\n      return { info, path: filePath };\n    } catch {\n      /* try next */\n    }\n  }\n"
+    },
+    {
+      "contractIndex": 3,
+      "command": "grep -n 'state.token = randomUUID\\|writeLiveServerInfo(process.cwd()' .claude/skills/impeccable/scripts/live-server.mjs",
+      "exitCode": 0,
+      "output": "2290:state.token = randomUUID();\n2312:  writeLiveServerInfo(process.cwd(), { pid: process.pid, port: state.port, token: state.token });\n"
+    },
+    {
+      "contractIndex": 3,
+      "command": "sha256sum .claude/skills/impeccable/scripts/live-complete.mjs .agents/skills/impeccable/scripts/live-complete.mjs",
+      "exitCode": 0,
+      "output": "ada702f177432c9645bf2675b8f69ac5f6be5b63f4540eb161159a247eddd697  .claude/skills/impeccable/scripts/live-complete.mjs\nada702f177432c9645bf2675b8f69ac5f6be5b63f4540eb161159a247eddd697  .agents/skills/impeccable/scripts/live-complete.mjs\n"
+    },
+    {
+      "contractIndex": 3,
+      "command": "grep -n 'ada702f177432c9645bf2675b8f69ac5f6be5b63f4540eb161159a247eddd697' docs/agents/security/2283-dispositions.json",
+      "exitCode": 0,
+      "output": "141:      \"originalSourceSha256\": \"ada702f177432c9645bf2675b8f69ac5f6be5b63f4540eb161159a247eddd697\",\n142:      \"reviewedSourceSha256\": \"ada702f177432c9645bf2675b8f69ac5f6be5b63f4540eb161159a247eddd697\",\n430:      \"originalSourceSha256\": \"ada702f177432c9645bf2675b8f69ac5f6be5b63f4540eb161159a247eddd697\",\n431:      \"reviewedSourceSha256\": \"ada702f177432c9645bf2675b8f69ac5f6be5b63f4540eb161159a247eddd697\",\n"
+    },
+    {
+      "contractIndex": 3,
+      "command": "sed -n 1,40p founder/steward/security-dispositions/d8222ce8d9bd957f-db2e24d57724-0.json | grep -n '\"disposition\\|\"policy\\|\"line'",
+      "exitCode": 0,
+      "output": "5:  \"line\": 63,\n10:  \"policy\": \"D1\",\n11:  \"disposition\": \"harmless-pattern\",\n"
+    },
+    {
+      "contractIndex": 3,
+      "command": "python scripts/check_security_dispositions.py",
+      "exitCode": 0,
+      "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here\n"
+    },
+    {
+      "contractIndex": 3,
+      "command": "python -m pytest tests/steward/test_credential_dispositions.py -q",
+      "exitCode": 0,
+      "output": "........................................................................ [ 28%]\n........................................................................ [ 56%]\n........................................................................ [ 85%]\n......................................                                   [100%]\n254 passed in 31.05s\n"
+    },
+    {
+      "contractIndex": 4,
+      "command": "grep -n '\"verified\\|\"verificationReceipt' founder/steward/security-dispositions/d8222ce8d9bd957f-db2e24d57724-0.json",
+      "exitCode": 0,
+      "output": "14:  \"verifiedBy\": \"\",\n15:  \"verifiedAt\": \"\",\n16:  \"verificationReceipt\": \"\",\n"
+    },
+    {
+      "contractIndex": 4,
+      "command": "! grep -E '\"(verifiedBy|verifiedAt|verificationReceipt)\": \"[^\"]' founder/steward/security-dispositions/d8222ce8d9bd957f-db2e24d57724-0.json",
+      "exitCode": 0,
+      "output": ""
+    }
+  ]
+}
