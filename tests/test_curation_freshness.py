@@ -5,6 +5,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from gaia_cli.curation.errors import (
+    REFUSAL_REGISTRY_CATALOG_STALE,
+    REFUSAL_SITE_CATALOG_STALE,
+)
 from gaia_cli.curation.freshness import verifyPacketFreshness
 from gaia_cli.intakeAdapter import _canonicalDigest
 
@@ -96,3 +100,16 @@ def test_verify_packet_freshness_rejects_unexecuted_dedupe_lifecycle(tmp_path):
     packet["exactDedupe"] = {"matched": False}
     errors = verifyPacketFreshness(packet, root, fetcher=lambda _url: content)
     assert "deduped lifecycle lacks executed exact-dedupe check" in errors
+
+
+def test_verify_packet_freshness_reports_each_stale_generated_catalog(tmp_path):
+    """The gate emits exactly the refusals errors.py publishes a remedy for (#2454)."""
+    root, packet, content = _fixture(tmp_path)
+    stale = json.dumps({"skills": [{"id": "generic", "name": "Generic", "description": "An older text.",
+                                    "type": "basic", "prerequisites": []}]})
+    (root / "registry" / "gaia.json").write_text(stale, encoding="utf-8")
+    site = root / "docs" / "graph" / "gaia.json"
+    site.parent.mkdir(parents=True)
+    site.write_text(stale, encoding="utf-8")
+    errors = verifyPacketFreshness(packet, root, fetcher=lambda _url: content)
+    assert errors == [REFUSAL_REGISTRY_CATALOG_STALE, REFUSAL_SITE_CATALOG_STALE]
