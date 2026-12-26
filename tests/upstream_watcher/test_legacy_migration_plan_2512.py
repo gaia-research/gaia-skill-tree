@@ -187,6 +187,43 @@ def test_the_ruling_says_when_another_issue_would_still_hold_the_moved_repositor
     assert "issue #2900 would still hold it" in packet["rulingsNeeded"][-1]["question"]
 
 
+def rufloOwn(gh, number=2901):
+    """A legacy issue for a release of ruvnet/ruflo itself, which holds that repository and not AgentDB."""
+    issue = copy.deepcopy(gh.issue(1833))
+    body = issue["body"].replace('"skillId": "ruvnet/agentdb"', '"skillId": "ruvnet/ruflo"')
+    assert body != issue["body"]
+    return {**issue, "number": number, "body": body, "comments": 0}
+
+
+def asBootstrap(issue):
+    """The same release as a bootstrap issue. Its title names the suite, and only its payload the old repository."""
+    version = approval.extract_payload(issue["body"])[0]["newVersion"]
+    issue.update(title=f"[upstream:bootstrap] ruvnet/agentdb → baseline at {version}",
+                 labels=[{"name": "upstream:bootstrap"}])
+
+
+@pytest.mark.parametrize("kind", ["release", "bootstrap"])
+def test_the_plan_for_the_repository_a_suite_moved_to_names_the_one_it_moved_from(authority, kind):
+    """The hold is double whichever repository is planned, so both plans must say so and ask for the other."""
+    gh = Reads()
+    gh.issues += [agentdbOwn(gh), rufloOwn(gh)]
+    if kind == "bootstrap":
+        asBootstrap(gh.issue(1833))
+    packet = plan("ruvnet/agentdb", gh, authority)
+    assert packet["openIssues"] == [1833, 2900]
+    assert packet["alsoHeld"] == [
+        {"repository": "ruvnet/ruflo", "issues": [1833], "otherLegacyIssues": [2901], "movedFrom": True}]
+    ruling = packet["rulingsNeeded"][-1]
+    assert (ruling["scope"], ruling["repository"], ruling["issues"]) == ("also-held", "ruvnet/ruflo", [1833])
+    assert ruling["question"] == (
+        "The suite named in issue #1833 has moved from ruvnet/ruflo, so it holds that repository too. Once settled "
+        "for ruvnet/agentdb, may it also stop holding ruvnet/ruflo? Even then, legacy issue #2901 would still hold it.")
+    assert "1 of them also holds `ruvnet/ruflo`, where their suite moved from." in lmp.renderPacket(packet)
+    # The other plan names the same issue, and its rows have no new key: approved digests must not move.
+    assert plan("ruvnet/ruflo", gh, authority)["alsoHeld"] == [
+        {"repository": "ruvnet/agentdb", "issues": [1833], "otherLegacyIssues": [2900]}]
+
+
 def test_issues_the_watcher_did_not_open_are_named(authority):
     gh = Reads()
     assert plan("garrytan/gstack", gh, authority)["issuesNotOpenedByWatcher"] == []

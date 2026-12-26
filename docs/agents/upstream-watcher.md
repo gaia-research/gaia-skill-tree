@@ -464,7 +464,7 @@ python scripts/upstream_watcher/legacy_migration_plan.py --repository garrytan/g
 python scripts/upstream_watcher/legacy_migration_plan.py --verify plan.json --expect-digest PACKET_DIGEST
 ```
 
-The plan covers exactly the issues the writer holds. It binds each body to its SHA-256 (raw API bytes), records titles, labels, comments and intake issues, lists anything that must be moved first, and gives the steps in order. An issue whose suite has moved holds two repositories, so the plan asks a separate question for the second one. An unknown repository, a repository that is not held, a half-created umbrella beside the legacy issues, and any issue it cannot read or prove are refused, and then nothing is planned.
+The plan covers exactly the issues the writer holds. It binds each body to its SHA-256 (raw API bytes), records titles, labels, comments and intake issues, lists anything that must be moved first, and gives the steps in order. An issue whose suite has moved holds two repositories, so the plan for either one asks a separate question for the other. An unknown repository, a repository that is not held, a half-created umbrella beside the legacy issues, and any issue it cannot read or prove are refused, and then nothing is planned.
 
 `--verify` reads the issues again and builds the plan afresh. It exits 3 when a legacy issue changed or when the file says something the tool would not plan now, even if the file was sealed again. The read time and the registry position are not compared. `--expect-digest` closes that gap: it fails unless the file holds the packet with the approved digest.
 
