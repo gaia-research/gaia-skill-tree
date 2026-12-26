@@ -8,13 +8,13 @@
       "status": "proposal-not-approval",
       "writeReadiness": false,
       "repository": "garrytan/gstack",
-      "observedAt": "2026-12-26T18:54:38Z",
+      "observedAt": "2026-12-26T19:26:52Z",
       "bodyHashScheme": "raw_api_utf8",
       "heldSuites": [
         "garrytan/garrytan",
         "garrytan/gstack"
       ],
-      "alsoHeldRepositories": [],
+      "alsoHeld": [],
       "openIssues": [
         2203,
         2226
@@ -28,6 +28,7 @@
       "openIssuesWithPeoplesComments": [
         2226
       ],
+      "issuesNotOpenedByWatcher": [],
       "issues": [
         {
           "reference": {
@@ -72,6 +73,7 @@
             "upstream:approved",
             "upstream:bootstrap"
           ],
+          "openedBy": "github-actions[bot]",
           "openedByWatcher": true,
           "comments": [
             {
@@ -149,6 +151,7 @@
             "upstream:approved",
             "upstream:bootstrap"
           ],
+          "openedBy": "github-actions[bot]",
           "openedByWatcher": true,
           "comments": [
             {
@@ -226,6 +229,7 @@
             "upstream:approved",
             "upstream:bootstrap"
           ],
+          "openedBy": "github-actions[bot]",
           "openedByWatcher": true,
           "comments": [],
           "commentsSha256": "9efdb10c81eaf55dc95e4320d1f02441576a405fb0551d5b8f1905bc0728f854",
@@ -286,6 +290,7 @@
             "upstream:approved",
             "upstream:bootstrap"
           ],
+          "openedBy": "github-actions[bot]",
           "openedByWatcher": true,
           "comments": [
             {
@@ -328,19 +333,19 @@
         },
         {
           "order": 3,
-          "action": "Approve this repository, these issue numbers and this packet digest, in writing, under founder/.",
+          "action": "Approve this repository, these issue numbers and this packet digest, in writing, under founder/. Answer each ruling in this packet.",
           "needs": "the founder",
           "undo": "withdraw the ruling"
         },
         {
           "order": 4,
-          "action": "Write a reader change that treats exactly the approved issues as settled history, each only while its body still has the approved digest. An open issue keeps holding. This code does not exist yet.",
+          "action": "Write a reader change that treats exactly the approved issues as settled history, only for the repositories the rulings name, and each only while its body still has the approved digest. An open issue keeps holding. This code does not exist yet.",
           "needs": "step 3",
           "undo": "none"
         },
         {
           "order": 5,
-          "action": "Run --verify right before merging that change, then merge it. If an issue changed, stop: a new packet and a new approval are needed.",
+          "action": "Run --verify right before merging that change, with the approved digest as --expect-digest, then merge it. If the digest or an issue differs, stop: a new packet and a new approval are needed.",
           "needs": "an independent review of step 4",
           "undo": "revert the pull request; the hold returns"
         },
@@ -372,22 +377,24 @@
       "rulingsNeeded": [
         {
           "scope": "open",
+          "repository": "garrytan/gstack",
           "issues": [
             2203,
             2226
           ],
-          "question": "May the open legacy issues #2203, #2226 of garrytan/gstack be settled by reference at the body digests in this packet, and then closed without editing them?"
+          "question": "May the open legacy issues #2203, #2226 of garrytan/gstack be settled by reference at the body digests in this packet, and then closed without any edit?"
         },
         {
           "scope": "closed",
+          "repository": "garrytan/gstack",
           "issues": [
             2168,
             2169
           ],
-          "question": "May the closed legacy issues #2168, #2169 of garrytan/gstack stop holding the repository, at the body digests in this packet?"
+          "question": "May the closed legacy issues #2168, #2169 of garrytan/gstack stop holding garrytan/gstack, at the body digests in this packet?"
         }
       ],
-      "payloadSha256": "f370b02f07ece145374781f5a8e39396a1dd38342d18d7b036f374256666b361"
+      "payloadSha256": "223f19c49fbedc855f42889accd1aaa689a3ef8da8f3103d07e1b3f1be1bebc6"
     },
     {
       "packetVersion": 1,
@@ -395,7 +402,7 @@
       "status": "proposal-not-approval",
       "writeReadiness": false,
       "repository": "ruvnet/ruflo",
-      "observedAt": "2026-12-26T18:54:38Z",
+      "observedAt": "2026-12-26T19:26:52Z",
       "bodyHashScheme": "raw_api_utf8",
       "heldSuites": [
         "ruvnet/dual-mode",
@@ -405,8 +412,23 @@
         "ruvnet/ruflo",
         "ruvnet/ruflo-v3"
       ],
-      "alsoHeldRepositories": [
-        "ruvnet/agentdb"
+      "alsoHeld": [
+        {
+          "repository": "ruvnet/agentdb",
+          "issues": [
+            1034,
+            1574,
+            1602,
+            1614,
+            1630,
+            1707,
+            1760,
+            1775,
+            1796,
+            1833
+          ],
+          "otherLegacyIssues": []
+        }
       ],
       "openIssues": [
         1833
@@ -448,6 +470,15 @@
       "openChildren": [],
       "openIssuesWithPeoplesComments": [
         1833
+      ],
+      "issuesNotOpenedByWatcher": [
+        1034,
+        1035,
+        1036,
+        1037,
+        1038,
+        1039,
+        1040
       ],
       "issues": [
         {
@@ -492,6 +523,7 @@
           "labels": [
             "upstream:bootstrap"
           ],
+          "openedBy": "nova-gaia",
           "openedByWatcher": false,
           "comments": [
             {
@@ -568,6 +600,7 @@
           "labels": [
             "upstream:bootstrap"
           ],
+          "openedBy": "nova-gaia",
           "openedByWatcher": false,
           "comments": [
             {
@@ -644,6 +677,7 @@
           "labels": [
             "upstream:bootstrap"
           ],
+          "openedBy": "nova-gaia",
           "openedByWatcher": false,
           "comments": [
             {
@@ -720,6 +754,7 @@
           "labels": [
             "upstream:bootstrap"
           ],
+          "openedBy": "nova-gaia",
           "openedByWatcher": false,
           "comments": [
             {
@@ -796,6 +831,7 @@
           "labels": [
             "upstream:bootstrap"
           ],
+          "openedBy": "nova-gaia",
           "openedByWatcher": false,
           "comments": [
             {
@@ -872,6 +908,7 @@
           "labels": [
             "upstream:bootstrap"
           ],
+          "openedBy": "nova-gaia",
           "openedByWatcher": false,
           "comments": [
             {
@@ -948,6 +985,7 @@
           "labels": [
             "upstream:bootstrap"
           ],
+          "openedBy": "nova-gaia",
           "openedByWatcher": false,
           "comments": [
             {
@@ -1026,6 +1064,7 @@
             "needs-triage",
             "upstream:release"
           ],
+          "openedBy": "github-actions[bot]",
           "openedByWatcher": true,
           "comments": [
             {
@@ -1096,6 +1135,7 @@
             "needs-triage",
             "upstream:release"
           ],
+          "openedBy": "github-actions[bot]",
           "openedByWatcher": true,
           "comments": [],
           "commentsSha256": "9efdb10c81eaf55dc95e4320d1f02441576a405fb0551d5b8f1905bc0728f854",
@@ -1157,6 +1197,7 @@
             "needs-triage",
             "upstream:release"
           ],
+          "openedBy": "github-actions[bot]",
           "openedByWatcher": true,
           "comments": [],
           "commentsSha256": "9efdb10c81eaf55dc95e4320d1f02441576a405fb0551d5b8f1905bc0728f854",
@@ -1218,6 +1259,7 @@
             "needs-triage",
             "upstream:release"
           ],
+          "openedBy": "github-actions[bot]",
           "openedByWatcher": true,
           "comments": [],
           "commentsSha256": "9efdb10c81eaf55dc95e4320d1f02441576a405fb0551d5b8f1905bc0728f854",
@@ -1279,6 +1321,7 @@
             "needs-triage",
             "upstream:release"
           ],
+          "openedBy": "github-actions[bot]",
           "openedByWatcher": true,
           "comments": [],
           "commentsSha256": "9efdb10c81eaf55dc95e4320d1f02441576a405fb0551d5b8f1905bc0728f854",
@@ -1340,6 +1383,7 @@
             "needs-triage",
             "upstream:release"
           ],
+          "openedBy": "github-actions[bot]",
           "openedByWatcher": true,
           "comments": [
             {
@@ -1410,6 +1454,7 @@
             "needs-triage",
             "upstream:release"
           ],
+          "openedBy": "github-actions[bot]",
           "openedByWatcher": true,
           "comments": [],
           "commentsSha256": "9efdb10c81eaf55dc95e4320d1f02441576a405fb0551d5b8f1905bc0728f854",
@@ -1471,6 +1516,7 @@
             "needs-triage",
             "upstream:release"
           ],
+          "openedBy": "github-actions[bot]",
           "openedByWatcher": true,
           "comments": [],
           "commentsSha256": "9efdb10c81eaf55dc95e4320d1f02441576a405fb0551d5b8f1905bc0728f854",
@@ -1532,6 +1578,7 @@
             "needs-triage",
             "upstream:release"
           ],
+          "openedBy": "github-actions[bot]",
           "openedByWatcher": true,
           "comments": [],
           "commentsSha256": "9efdb10c81eaf55dc95e4320d1f02441576a405fb0551d5b8f1905bc0728f854",
@@ -1593,6 +1640,7 @@
             "needs-triage",
             "upstream:release"
           ],
+          "openedBy": "github-actions[bot]",
           "openedByWatcher": true,
           "comments": [],
           "commentsSha256": "9efdb10c81eaf55dc95e4320d1f02441576a405fb0551d5b8f1905bc0728f854",
@@ -1654,6 +1702,7 @@
             "needs-triage",
             "upstream:release"
           ],
+          "openedBy": "github-actions[bot]",
           "openedByWatcher": true,
           "comments": [
             {
@@ -1732,6 +1781,7 @@
             "needs-triage",
             "upstream:release"
           ],
+          "openedBy": "github-actions[bot]",
           "openedByWatcher": true,
           "comments": [],
           "commentsSha256": "9efdb10c81eaf55dc95e4320d1f02441576a405fb0551d5b8f1905bc0728f854",
@@ -1793,6 +1843,7 @@
             "needs-triage",
             "upstream:release"
           ],
+          "openedBy": "github-actions[bot]",
           "openedByWatcher": true,
           "comments": [],
           "commentsSha256": "9efdb10c81eaf55dc95e4320d1f02441576a405fb0551d5b8f1905bc0728f854",
@@ -1854,6 +1905,7 @@
             "needs-triage",
             "upstream:release"
           ],
+          "openedBy": "github-actions[bot]",
           "openedByWatcher": true,
           "comments": [],
           "commentsSha256": "9efdb10c81eaf55dc95e4320d1f02441576a405fb0551d5b8f1905bc0728f854",
@@ -1915,6 +1967,7 @@
             "needs-triage",
             "upstream:release"
           ],
+          "openedBy": "github-actions[bot]",
           "openedByWatcher": true,
           "comments": [
             {
@@ -2001,6 +2054,7 @@
             "needs-triage",
             "upstream:release"
           ],
+          "openedBy": "github-actions[bot]",
           "openedByWatcher": true,
           "comments": [],
           "commentsSha256": "9efdb10c81eaf55dc95e4320d1f02441576a405fb0551d5b8f1905bc0728f854",
@@ -2062,6 +2116,7 @@
             "needs-triage",
             "upstream:release"
           ],
+          "openedBy": "github-actions[bot]",
           "openedByWatcher": true,
           "comments": [],
           "commentsSha256": "9efdb10c81eaf55dc95e4320d1f02441576a405fb0551d5b8f1905bc0728f854",
@@ -2123,6 +2178,7 @@
             "needs-triage",
             "upstream:release"
           ],
+          "openedBy": "github-actions[bot]",
           "openedByWatcher": true,
           "comments": [
             {
@@ -2193,6 +2249,7 @@
             "needs-triage",
             "upstream:release"
           ],
+          "openedBy": "github-actions[bot]",
           "openedByWatcher": true,
           "comments": [
             {
@@ -2263,6 +2320,7 @@
             "needs-triage",
             "upstream:release"
           ],
+          "openedBy": "github-actions[bot]",
           "openedByWatcher": true,
           "comments": [
             {
@@ -2333,6 +2391,7 @@
             "needs-triage",
             "upstream:release"
           ],
+          "openedBy": "github-actions[bot]",
           "openedByWatcher": true,
           "comments": [
             {
@@ -2403,6 +2462,7 @@
             "needs-triage",
             "upstream:release"
           ],
+          "openedBy": "github-actions[bot]",
           "openedByWatcher": true,
           "comments": [
             {
@@ -2473,6 +2533,7 @@
             "needs-triage",
             "upstream:release"
           ],
+          "openedBy": "github-actions[bot]",
           "openedByWatcher": true,
           "comments": [
             {
@@ -2543,6 +2604,7 @@
             "P2",
             "upstream:release"
           ],
+          "openedBy": "github-actions[bot]",
           "openedByWatcher": true,
           "comments": [],
           "commentsSha256": "9efdb10c81eaf55dc95e4320d1f02441576a405fb0551d5b8f1905bc0728f854",
@@ -2605,6 +2667,7 @@
             "upstream:needs-info",
             "upstream:release"
           ],
+          "openedBy": "github-actions[bot]",
           "openedByWatcher": true,
           "comments": [
             {
@@ -2895,19 +2958,19 @@
         },
         {
           "order": 3,
-          "action": "Approve this repository, these issue numbers and this packet digest, in writing, under founder/.",
+          "action": "Approve this repository, these issue numbers and this packet digest, in writing, under founder/. Answer each ruling in this packet.",
           "needs": "the founder",
           "undo": "withdraw the ruling"
         },
         {
           "order": 4,
-          "action": "Write a reader change that treats exactly the approved issues as settled history, each only while its body still has the approved digest. An open issue keeps holding. This code does not exist yet.",
+          "action": "Write a reader change that treats exactly the approved issues as settled history, only for the repositories the rulings name, and each only while its body still has the approved digest. An open issue keeps holding. This code does not exist yet.",
           "needs": "step 3",
           "undo": "none"
         },
         {
           "order": 5,
-          "action": "Run --verify right before merging that change, then merge it. If an issue changed, stop: a new packet and a new approval are needed.",
+          "action": "Run --verify right before merging that change, with the approved digest as --expect-digest, then merge it. If the digest or an issue differs, stop: a new packet and a new approval are needed.",
           "needs": "an independent review of step 4",
           "undo": "revert the pull request; the hold returns"
         },
@@ -2939,13 +3002,15 @@
       "rulingsNeeded": [
         {
           "scope": "open",
+          "repository": "ruvnet/ruflo",
           "issues": [
             1833
           ],
-          "question": "May the open legacy issues #1833 of ruvnet/ruflo be settled by reference at the body digests in this packet, and then closed without editing them?"
+          "question": "May the open legacy issue #1833 of ruvnet/ruflo be settled by reference at the body digest in this packet, and then closed without any edit?"
         },
         {
           "scope": "closed",
+          "repository": "ruvnet/ruflo",
           "issues": [
             1034,
             1035,
@@ -2979,10 +3044,27 @@
             1775,
             1796
           ],
-          "question": "May the closed legacy issues #1034, #1035, #1036, #1037, #1038, #1039, #1040, #1574, #1575, #1576, #1577, #1578, #1602, #1603, #1604, #1605, #1606, #1614, #1615, #1616, #1617, #1630, #1631, #1632, #1707, #1708, #1709, #1710, #1760, #1775, #1796 of ruvnet/ruflo stop holding the repository, at the body digests in this packet?"
+          "question": "May the closed legacy issues #1034, #1035, #1036, #1037, #1038, #1039, #1040, #1574, #1575, #1576, #1577, #1578, #1602, #1603, #1604, #1605, #1606, #1614, #1615, #1616, #1617, #1630, #1631, #1632, #1707, #1708, #1709, #1710, #1760, #1775, #1796 of ruvnet/ruflo stop holding ruvnet/ruflo, at the body digests in this packet?"
+        },
+        {
+          "scope": "also-held",
+          "repository": "ruvnet/agentdb",
+          "issues": [
+            1034,
+            1574,
+            1602,
+            1614,
+            1630,
+            1707,
+            1760,
+            1775,
+            1796,
+            1833
+          ],
+          "question": "The suite named in issues #1034, #1574, #1602, #1614, #1630, #1707, #1760, #1775, #1796, #1833 has moved to ruvnet/agentdb, so they hold that repository too. Once settled for ruvnet/ruflo, may they also stop holding ruvnet/agentdb? No other legacy issue holds it."
         }
       ],
-      "payloadSha256": "aec37a0af18eefac985fcbcc1e7ce44174b2a1e7fe3c83be7847b10491bbe5e7"
+      "payloadSha256": "20a75cbe33d3f0b3f6e14207c8ee301356261e9d8db4b76e6691182bb833ffd8"
     }
   ]
 }

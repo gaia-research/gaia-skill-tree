@@ -449,10 +449,10 @@ See [`P1_ORDINARY_PERMISSION.md`](../../founder/reports/upstream-backlog-2026-11
 
 ### Legacy holds and the migration plan
 
-A legacy issue is one the watcher opened for a single suite, before repository umbrellas existed: an `upstream:release` or `upstream:bootstrap` issue without a `gaia-upstream-repository` payload. While one exists for a repository, the scheduled writer plans and reports that repository and writes nothing to it.
+A legacy issue records a release for a single suite, from before repository umbrellas existed: an `upstream:release` or `upstream:bootstrap` issue with a payload, but not a `gaia-upstream-repository` one. The watcher opened most of them. A few of the oldest, such as `#1034` to `#1040`, were opened by a user account and hold in the same way. While one exists for a repository, the scheduled writer plans and reports that repository and writes nothing to it.
 
 - **What holds.** Open **and closed** legacy issues both hold. An issue also holds the repository its suite moved to, so `#1833` (a Ruflo release with an AgentDB `skillId`) holds `ruvnet/ruflo` and `ruvnet/agentdb`.
-- **Who is held.** On 2026-12-26 it was 58 issues in seven repositories: `garrytan/gstack` (open `#2203` and `#2226`, closed `#2168` and `#2169`), `ruvnet/ruflo` (open `#1833` and 31 closed), `addyosmani/agent-skills`, `garrytan/gbrain`, `heygen-com/hyperframes`, `leonxlnx/taste-skill` and `obra/superpowers`. The `knownLegacyHolds` list in the run report is the current answer.
+- **Who is held.** On 2026-12-26 it was 64 issues in 11 repositories: `garrytan/gstack` (open `#2203` and `#2226`, closed `#2168` and `#2169`), `ruvnet/ruflo` (open `#1833` and 31 closed), `ruvnet/agentdb` (ten of the Ruflo issues), `addyosmani/agent-skills`, `firecrawl/firecrawl`, `garrytan/gbrain`, `gsd-build/get-shit-done`, `heygen-com/hyperframes`, `leonxlnx/taste-skill`, `mattpocock/skills` and `obra/superpowers`. The `knownLegacyHolds` list in the run report covers only repositories that had a finding in that run, which was seven of the 11 that day. To check one repository, run the plan command below for it.
 - **What the founder ratified.** One umbrella per repository, `#1833` preserved unchanged, and no write to a held repository until a specific migration approval ([decision record](../../founder/reports/upstream-backlog-2026-11/P1_IDENTITY_FOUNDER_DECISIONS.json), [ratified contract](../../founder/reports/upstream-backlog-2026-11/CAMPAIGN.md)). The text does not say whether a closed legacy issue holds. The code holds it, which is the safe reading, and only the founder can relax it.
 - **#2495 is gone.** Two suites on one repository no longer stop the run. The scheduled run [51949295675](https://github.com/gaia-research/gaia-skill-tree/actions/runs/51949295675) on `main` (2026-12-26) polled 24 suites, found both `garrytan/gstack` suites and all six `ruvnet/ruflo` suites, reported no unknown evidence and exited 0. It wrote no umbrella for either, because both are held.
 
@@ -461,14 +461,25 @@ A legacy issue is one the watcher opened for a single suite, before repository u
 ```bash
 python scripts/upstream_watcher/legacy_migration_plan.py --repository garrytan/gstack \
   --output plan.json --markdown plan.md
-python scripts/upstream_watcher/legacy_migration_plan.py --verify plan.json   # exit 3 if an issue changed
+python scripts/upstream_watcher/legacy_migration_plan.py --verify plan.json --expect-digest PACKET_DIGEST
 ```
 
-The plan covers exactly the issues the writer holds. It binds each body to its SHA-256 (raw API bytes), records titles, labels, comments and intake issues, lists anything that must be moved first, and gives the steps in order. An unknown repository, a repository that is not held, and any issue it cannot read or prove are refused, and then nothing is planned. The plans for the two repositories of #2512 are in [`UPSTREAM_LEGACY_MIGRATION_PLAN.md`](../../founder/reports/fast-ship-2026-12-27/UPSTREAM_LEGACY_MIGRATION_PLAN.md). They are proposals, not approvals.
+The plan covers exactly the issues the writer holds. It binds each body to its SHA-256 (raw API bytes), records titles, labels, comments and intake issues, lists anything that must be moved first, and gives the steps in order. An issue whose suite has moved holds two repositories, so the plan asks a separate question for the second one. An unknown repository, a repository that is not held, a half-created umbrella beside the legacy issues, and any issue it cannot read or prove are refused, and then nothing is planned.
+
+`--verify` reads the issues again and builds the plan afresh. It exits 3 when a legacy issue changed or when the file says something the tool would not plan now, even if the file was sealed again. The read time and the registry position are not compared. `--expect-digest` closes that gap: it fails unless the file holds the packet with the approved digest.
+
+The plans for the two repositories of #2512 are in [`UPSTREAM_LEGACY_MIGRATION_PLAN.md`](../../founder/reports/fast-ship-2026-12-27/UPSTREAM_LEGACY_MIGRATION_PLAN.md). They are proposals, not approvals.
 
 ### A repository umbrella that was only half created
 
-A large umbrella is created in three writes: a placeholder issue, its record comments, then the real body. If a run dies in between, the next scheduled run finishes the same issue. It does not open a second one. Only an open `upstream:release` issue that the watcher opened itself, with exactly the placeholder text, counts as unfinished. The run still stops with exit 3 and no write if that issue carries records from another writer, or if a complete umbrella for the repository is open beside it.
+A large umbrella is created in three writes: a placeholder issue, its record comments, then the real body. If a run dies in between, the next scheduled run finishes the same issue. It does not open a second one. Only an open `upstream:release` issue that the watcher opened itself, with exactly the placeholder text, counts as unfinished.
+The run still stops with exit 3 and no write in these cases. The message names the issue.
+
+- **Another writer's records, or a complete umbrella open beside it.** Close the unfinished issue. The next run opens a new umbrella, or continues with the complete one.
+- **The umbrella was complete once.** An intake issue names it, it carries an approval marker, or it records an escalated row. Then somebody replaced its body with the placeholder text. Restore the body from the edit history. Closing the issue does not help, because skipping it would lose what it records.
+- **A damaged record comment.** Restore the comment.
+
+Closing a half-created issue is safe at any time, also while a run is writing to it. The watcher leaves a closed one alone and opens a new umbrella with the same findings. Unresolved rows still come from the older closed umbrella. Closing it does not reject the release.
 
 ### Opt-in metadata-only runner diagnosis (#2278)
 
