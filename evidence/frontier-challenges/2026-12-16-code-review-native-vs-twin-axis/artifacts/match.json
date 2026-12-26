@@ -1,0 +1,172 @@
+{
+  "schemaVersion": "frontier-match-v1",
+  "advisory": true,
+  "authority": "advisory ranking only; never admission, approval, verification, rank or Trust Magnitude",
+  "leadId": "claude-code-review-twin-axis-001",
+  "method": "lexical-bm25-v1",
+  "query": [
+    "against",
+    "agent",
+    "axis",
+    "branch",
+    "break",
+    "bugs",
+    "bundl",
+    "chang",
+    "claude",
+    "code",
+    "coding",
+    "correctnes",
+    "default",
+    "diff",
+    "document",
+    "fixed",
+    "follow",
+    "issue",
+    "mattpocock",
+    "md",
+    "nit",
+    "originat",
+    "parallel",
+    "path",
+    "point",
+    "pr",
+    "range",
+    "repo",
+    "report",
+    "repository",
+    "review",
+    "rule",
+    "since",
+    "skill",
+    "spec",
+    "standard",
+    "sub"
+  ],
+  "registeredElsewhere": false,
+  "registeredAs": [],
+  "ambiguousRepository": null,
+  "declaredTarget": {
+    "skillId": "mattpocock/code-review",
+    "kind": "named",
+    "exists": true,
+    "contentRank": 1
+  },
+  "candidates": [
+    {
+      "rank": 1,
+      "kind": "named",
+      "skillId": "mattpocock/code-review",
+      "genericSkillId": "requesting-code-review",
+      "score": 0.216,
+      "signals": [
+        {
+          "signal": "lexical-overlap",
+          "terms": [
+            "originat",
+            "axis",
+            "since",
+            "fixed",
+            "point",
+            "follow",
+            "coding",
+            "spec"
+          ]
+        }
+      ],
+      "rationale": "lexical overlap on originat, axis, since, fixed, point; named implementation of generic requesting-code-review."
+    },
+    {
+      "rank": 2,
+      "kind": "named",
+      "skillId": "mattpocock/engineering",
+      "genericSkillId": "engineering-discipline",
+      "score": 0.0727,
+      "signals": [
+        {
+          "signal": "lexical-overlap",
+          "terms": [
+            "repository",
+            "bugs",
+            "spec",
+            "issue",
+            "mattpocock",
+            "review",
+            "code",
+            "skill"
+          ]
+        }
+      ],
+      "rationale": "lexical overlap on repository, bugs, spec, issue, mattpocock; named implementation of generic engineering-discipline."
+    },
+    {
+      "rank": 3,
+      "kind": "named",
+      "skillId": "mattpocock/write-a-skill",
+      "genericSkillId": "tool-creation",
+      "score": 0.069,
+      "signals": [
+        {
+          "signal": "lexical-overlap",
+          "terms": [
+            "bundl",
+            "claude",
+            "md",
+            "mattpocock",
+            "code",
+            "skill",
+            "agent"
+          ]
+        }
+      ],
+      "rationale": "lexical overlap on bundl, claude, md, mattpocock, code; named implementation of generic tool-creation."
+    },
+    {
+      "rank": 4,
+      "kind": "generic",
+      "skillId": "code-review-pipeline",
+      "genericSkillId": "code-review-pipeline",
+      "score": 0.0624,
+      "signals": [
+        {
+          "signal": "lexical-overlap",
+          "terms": [
+            "correctnes",
+            "chang",
+            "diff",
+            "review",
+            "code"
+          ]
+        }
+      ],
+      "rationale": "lexical overlap on correctnes, chang, diff, review, code."
+    },
+    {
+      "rank": 5,
+      "kind": "generic",
+      "skillId": "superpowers",
+      "genericSkillId": "superpowers",
+      "score": 0.054,
+      "signals": [
+        {
+          "signal": "lexical-overlap",
+          "terms": [
+            "coding",
+            "parallel",
+            "branch",
+            "review",
+            "code",
+            "agent"
+          ]
+        }
+      ],
+      "rationale": "lexical overlap on coding, parallel, branch, review, code."
+    }
+  ],
+  "rationale": "Ranked by lexical overlap between the lead's claim and registry text; a human or Meta audit must still choose any target.",
+  "registry": {
+    "digest": "sha256:8815cd7c6c07400ec0f25ba7f260385b5e9a1e11126e75847a2d58636db9d7e1",
+    "files": 787,
+    "readOnly": true
+  }
+}
