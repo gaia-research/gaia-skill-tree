@@ -306,7 +306,7 @@ class LocalContext:
         return "0★"
 
     def skill_type(self, skill_id: str) -> str:
-        """Get skill type (basic/extra/ultimate)."""
+        """Get skill type (basic/fusion)."""
         skill = self._skill_map.get(skill_id)
         if skill:
             return skill.get("type", "basic")

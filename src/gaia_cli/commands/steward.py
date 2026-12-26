@@ -184,6 +184,17 @@ class StewardCommand(Command):
         )
         actions = full.add_subparsers(dest="fullAction", metavar="{run,record,abandon,status,reverify}")
 
+        def censusFlag(target: argparse.ArgumentParser) -> None:
+            target.add_argument(
+                "--refresh-census", dest="refreshCensus", metavar="OWNER/NAME", nargs="?", const="", default=None,
+                help=(
+                    "Collect the pull-request and issue censuses again before each phase, each verification and the final "
+                    "desk when one is missing or about to expire (network, read-only; default: off, no census is collected). "
+                    "Without a name the checkout's origin is used. A collection that fails or is incomplete is never treated "
+                    "as fresh, and never replaces a census that is still valid."
+                ),
+            )
+
         def evidenceFlags(target: argparse.ArgumentParser) -> None:
             target.add_argument(
                 "--evidence", choices=("git", "off"), default=None,
@@ -264,6 +275,7 @@ class StewardCommand(Command):
         run.add_argument("--push", action="store_true", help="Push Class A landing branches to the remote")
         ledgerOptions(run)
         evidenceFlags(run)
+        censusFlag(run)
 
         record = actions.add_parser("record", help="Record a driver's outcome for an emitted action")
         record.add_argument("runId", metavar="RUN_ID", help="Run that emitted the action")
@@ -288,6 +300,7 @@ class StewardCommand(Command):
         reverify.add_argument("--by", default="lead", help="Actor authorising the reverification")
         reverify.add_argument("--reason", default="founder-ruled reverification under ruling 1", help="Reason for reverification")
         ledgerOptions(reverify)
+        censusFlag(reverify)
 
         status = actions.add_parser("status", help="Read-only view of the ledger and the active run")
         ledgerOptions(status)
@@ -909,6 +922,11 @@ class StewardCommand(Command):
                     or None
                 ),
             )
+            wanted = getattr(args, "refreshCensus", None)
+            if wanted is not None:
+                from gaia_cli.steward.censusrefresh import CensusRefresher, repositoryFor
+
+                config.censusRefresher = CensusRefresher(root, repositoryFor(root, wanted))
             runner = FullRunner(config)
             if action == "status":
                 result = runner.status()
@@ -1054,7 +1072,7 @@ class StewardCommand(Command):
                 f"Browser collection   {collected.get('state')}  ({collected.get('mode')})"
                 + (f"  - {collected['reason']}" if collected.get("reason") else "")
             )
-        observe = summary.get("reobserve") or summary.get("observe")
+        observe = summary.get("report") or summary.get("reobserve") or summary.get("observe")
         if observe:
             print(
                 f"Observed             {observe.get('observations', 0)} observations, "

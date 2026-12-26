@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "steward-credential-disposition-v3",
+  "debtId": "debt:credential_leak:agents-skills-impeccable-scripts-live-manual-edi:a972d25ee1973c95",
+  "path": ".agents/skills/impeccable/scripts/live/manual-edit-routes.mjs",
+  "line": 261,
+  "pattern": "credential-assignment",
+  "fingerprint": "ef9ae85da1c4",
+  "occurrence": 0,
+  "contextSha256": "a5e6346352c9c4db6571c2e44acdc8e0b2a0f5921f9b992ff9264de98183dae5",
+  "policy": "D1",
+  "disposition": "harmless-pattern",
+  "evidence": [
+    "Line 261 (fingerprint ef9ae85da1c4, pattern credential-assignment): the constant token initialised from payload.token || url.searchParams.get('token'); assigns a value read from the request body or query string. No string literal is assigned to token; 'token' is only a query/body key name.",
+    "Comparator: line 262 checks token !== getToken() and responds 401 before manualApply.rollbackTransaction runs. getToken is an injected parameter of createManualEditRoutes (line 18), so the file itself holds no token value.",
+    "Token source: .agents/skills/impeccable/scripts/live-server.mjs line 2290 sets state.token = randomUUID() at process start, so the comparison value is generated at runtime and is not committed anywhere.",
+    "Callers: the only importer of createManualEditRoutes in this checkout is tests/steward/impeccable_compatibility.test.mjs line 13 (grep, read-only). The production wiring of getToken was not found in the scripts tree.",
+    "Provenance: docs/agents/security/2283-dispositions.json row for debt a972d25ee1973c95 is group D1, status harmless, reviewedSourceSha256 5517c40db7c91a5b24b134f79cb0f87c90e307b2f7831b1de670d60e529557c0. sha256sum of the current file in this checkout is the same value. The .claude/skills mirror is byte-identical (cmp).",
+    "Reproduction on current head: python scripts/steward_credential_disposition.py draft <debt id> returns this finding with contextSha256 a5e6346352c9c4db6571c2e44acdc8e0b2a0f5921f9b992ff9264de98183dae5, matching the FD-01 review list entry."
+  ],
+  "author": "builder-haiku-5.5-1451",
+  "verifiedBy": "verifier-sonnet-5.5-rev1",
+  "verifiedAt": "2026-12-23T05:17:24Z",
+  "verificationReceipt": "cred-verify-14518f3874d6-20261223",
+  "founderRuling": "steward-credential-reconciliation-2283"
+}

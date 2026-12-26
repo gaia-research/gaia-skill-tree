@@ -317,3 +317,37 @@ def test_decoration_split_never_banned():
 ])
 def test_suite_components_present(entry, expected):
     assert taxonomy.suiteComponentsPresent(entry) is expected
+
+
+# ---------------------------------------------------------------------------
+# typeFor (the live type of a raw entry, old user data included)
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("entry,expected", [
+    ({"type": "basic"}, "basic"),
+    ({"type": "fusion", "prerequisites": ["a"]}, "fusion"),
+    # structure wins over the stored word
+    ({"type": "basic", "prerequisites": ["a"]}, "fusion"),
+    ({"type": "unique", "prerequisites": ["a"]}, "fusion"),
+    ({"prerequisites": ["a"]}, "fusion"),
+    # no prerequisites on the entry: the stored word is all there is
+    ({"type": "fusion"}, "fusion"),
+    ({"type": "extra"}, "fusion"),
+    ({"type": "ultimate"}, "fusion"),
+    ({"type": "unique"}, "basic"),
+    ({"type": "custom"}, "basic"),
+    ({}, "basic"),
+    (None, "basic"),
+    # malformed user data: a live type, never an exception
+    ({"type": ["extra"]}, "basic"),
+    ({"type": {"a": 1}, "prerequisites": None}, "basic"),
+    ({"type": "fusion", "prerequisites": 5}, "fusion"),
+])
+def test_type_for_only_returns_live_types(entry, expected):
+    assert taxonomy.typeFor(entry) == expected
+
+
+def test_type_tables_cover_exactly_the_live_types():
+    assert set(taxonomy.TYPE_ORDER) == set(taxonomy.TYPE_GLYPH) == {"basic", "fusion"}
+    assert set(taxonomy.RETIRED_TYPES.values()) <= set(taxonomy.TYPE_GLYPH)
+    assert taxonomy.TYPE_GLYPH["fusion"] != taxonomy.MEDALLION_SUITE

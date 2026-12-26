@@ -1,6 +1,5 @@
 (function(){
   var LEVEL_META_SE = null;
-  var TYPE_SYMBOL = null;
   var lastActiveElement = null;
   var lastOpenerId = null; // skill id the Explorer was opened for; finds the tile again after a re-render
   // True only when this page session pushed an Explorer history entry; a deep link opened directly has none.
@@ -60,7 +59,6 @@
       if (k === '0★' || k === '1★') return; // explorer only shows 2★+
       LEVEL_META_SE[k] = { name: ll[k] || k, color: lc[k].hex, bg: lc[k].bg, border: lc[k].border };
     });
-    TYPE_SYMBOL = meta.typeSymbols || { basic:'○', extra:'◇', unique:'◉', ultimate:'◆' };
   }
 
   var REPO_SLUG = (function(){

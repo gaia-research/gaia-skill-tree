@@ -1,6 +1,6 @@
 # Upstream Watcher
 
-> **Runtime boundary (Founder Decision U3=A / #2512):** When `STEWARD_ISSUE_HYGIENE_V2=true` (`staging=off`), the daily `06:00 UTC` schedule runs unstaged repository-envelope batch reconciliation (`--child-mode batch --apply --scheduled-repo-envelope` via `repository_batch.run_repository_batch(..., plan_only=False)`), preserving legacy holds (`#1833`, `#2203`, `#2226`) read-only (`outcome: "held"`). When `STEWARD_ISSUE_HYGIENE_V2` is unset, `schedule` retains deployed legacy fanout (`--scheduled-legacy-fanout`) matching `legacy-approve`. Manual dispatch and local CLI runs remain **read-only repository-envelope planning**; manual envelope `--apply` exits `4` when it reaches the guard. Scheduled weekly configuration (`UPSTREAM_BATCH_STAGING=weekly`) remains rejected before invocation.
+> **Runtime boundary (Founder Decision U3=A / #2512):** When `STEWARD_ISSUE_HYGIENE_V2=true` (`staging=off`), the daily `06:00 UTC` schedule runs unstaged repository-envelope batch reconciliation (`--child-mode batch --apply --scheduled-repo-envelope` via `repository_batch.run_repository_batch(..., plan_only=False)`), leaving every repository with a legacy watcher issue untouched (`outcome: "held"`). When `STEWARD_ISSUE_HYGIENE_V2` is unset, `schedule` retains deployed legacy fanout (`--scheduled-legacy-fanout`) matching `legacy-approve`. Manual dispatch and local CLI runs remain **read-only repository-envelope planning**; manual envelope `--apply` exits `4` when it reaches the guard. Scheduled weekly configuration (`UPSTREAM_BATCH_STAGING=weekly`) remains rejected before invocation.
 
 See the [full design spec](../../docs/agents/upstream-watcher.md) for historical architecture, rationale, phased rollout plan, and P1 candidate boundaries.
 
@@ -20,7 +20,7 @@ For each eligible named skill with `suiteComponents` at 2★+:
    - Diffs the upstream release tree to detect component adds/removes.
    - HEAD-checks each component's `links.github` URL for liveness.
    - **Name drift** (issue #1457): fetches each component's upstream `SKILL.md`, sanitizes its frontmatter `name` the same way `npx skills add` does, and compares it to the registry slug. A mismatch is reported with the exact `gaia dev rename <old-id> <new-id>` fix — this is the same divergence `scripts/install_parity.py` would eventually catch as `DIRNAME_MISMATCH`, surfaced earlier, at release time.
-5. **Outputs:** emits findings as a markdown report (`--dry-run`) and plans repository envelopes (`writeReadiness: false` on manual/plan-only routes). Valid ordinary `--dry-run` exits `0`; invalid invocation/rollout checks exit `1`; unknown/poll/plan errors exit `3`; manual watcher envelope `--apply` routes reaching the hold fail closed at `exit 4` with zero GitHub issue writes; and `--escalate` is separately held read-only at `exit 3`. When `STEWARD_ISSUE_HYGIENE_V2=true` (and unstaged), the scheduled `--scheduled-repo-envelope` lane (`--child-mode batch --apply --scheduled-repo-envelope`) writes native `gaia-upstream-repository` v2 envelopes for unheld repositories while holding legacy targets (`#1833`, `#2203`, `#2226`) untouched (`outcome: "held"`). With `STEWARD_ISSUE_HYGIENE_V2` unset, scheduled runs preserve `--scheduled-legacy-fanout`.
+5. **Outputs:** emits findings as a markdown report (`--dry-run`) and plans repository envelopes (`writeReadiness: false` on manual/plan-only routes). Valid ordinary `--dry-run` exits `0`; invalid invocation/rollout checks exit `1`; unknown/poll/plan errors exit `3`; manual watcher envelope `--apply` routes reaching the hold fail closed at `exit 4` with zero GitHub issue writes; and `--escalate` is separately held read-only at `exit 3`. When `STEWARD_ISSUE_HYGIENE_V2=true` (and unstaged), the scheduled `--scheduled-repo-envelope` lane (`--child-mode batch --apply --scheduled-repo-envelope`) writes native `gaia-upstream-repository` v2 envelopes for unheld repositories and leaves every repository with a legacy watcher issue untouched (`outcome: "held"`). With `STEWARD_ISSUE_HYGIENE_V2` unset, scheduled runs preserve `--scheduled-legacy-fanout`.
 
 ---
 
@@ -52,7 +52,7 @@ python scripts/upstream_watcher/watcher.py --apply
 
 ### Recovery and skipped suites (#2131 round 4 — historical / deployed-legacy reference)
 
-> **Scope:** Only the scheduled unstaged legacy fanout path can create or update issues. Record resets and weekly writes remain historical reference, not enabled routes.
+> **Scope:** Only the scheduled unstaged runs can create or update issues: repository envelopes when `STEWARD_ISSUE_HYGIENE_V2=true`, legacy fanout otherwise. Record resets and weekly writes remain historical reference, not enabled routes.
 
 - A suite whose upstream is permanently refused (HTTP 451, 410, or a 403 whose body is the repository's own refusal, such as a DMCA takedown or a blocked or disabled repository) is **skipped**, not fatal. The run prints a `::notice::`, lists the suite under `unavailable` in the report with `reason: "permanent"`, and proceeds with the remaining suites (scheduled legacy fanout can still write for other suites; manual runs only plan). To bring it back, repair or remove its `links.github` entry in the registry. A 403 that names a token or App permission problem, and a bare 403, are not skips: they stop the run with exit 3 and a message that names the permission.
 - A truncated component tree is read one directory at a time, within 200 requests for the suite. If that budget runs out, the suite is skipped with `reason: "tree-truncated"` and the other suites proceed.
@@ -69,7 +69,18 @@ python scripts/upstream_watcher/watcher.py --apply
 3. Optionally fill in `skill_id` to scope to one suite.
 4. Leave `apply` at `false` (default) for an ordinary dry-run (`exit 0` on a valid run with findings/planned counters and `writeReadiness: false`). Setting `apply` to `true` passes `--apply`, which on this candidate branch is deliberately plan-only: it exits `4` with zero issue effects if planning reaches the apply hold (invalid/rollout checks exit `1`; genuine earlier unknown/poll errors exit `3`). Pinned-`main` deployed behavior is separate and not newly modified or qualified here.
 
-> **Scheduled runs (U3=A / #2512):** When `STEWARD_ISSUE_HYGIENE_V2=true` (and `STAGING=off`), `.github/workflows/upstream-watcher.yml` runs at `06:00 UTC` with `MODE=batch`, `--apply`, and `--scheduled-repo-envelope` (fetching `historicalAuthorityCommit` first for legacy-hold verification, without requiring `UPSTREAM_BATCH_STAGING`). When `STEWARD_ISSUE_HYGIENE_V2` is unset (`!= true`), `schedule` preserves `--scheduled-legacy-fanout` so scheduled writes remain paired with `legacy-approve`. It rejects `STAGING=weekly` on schedule (exit `1`), does not use the weekly journal, groups shared-source siblings into 1 canonical umbrella per repository, and keeps legacy holds (`#1833`, `#2203`, `#2226`) untouched. A repository with a legacy umbrella is held wholesale (`outcome: "held"`, no write) until a separately approved migration. Today that covers `garrytan/gstack` (`#2203`, `#2226`) and `ruvnet/ruflo` (`#1833`), so their sibling reconciliation does not run live yet. Each held repository the run reaches is surfaced as a `::warning::` annotation naming its legacy umbrellas and the upstream versions found (complete on exit 0; an exit-3 run reports only what it reached). Manual dispatch never passes `--scheduled-repo-envelope`.
+> **Scheduled runs (U3=A / #2512):** When `STEWARD_ISSUE_HYGIENE_V2=true` (and `STAGING=off`), `.github/workflows/upstream-watcher.yml` runs at `06:00 UTC` with `MODE=batch`, `--apply`, and `--scheduled-repo-envelope` (fetching `historicalAuthorityCommit` first for legacy-hold verification, without requiring `UPSTREAM_BATCH_STAGING`). When `STEWARD_ISSUE_HYGIENE_V2` is unset (`!= true`), `schedule` preserves `--scheduled-legacy-fanout` so scheduled writes remain paired with `legacy-approve`. It rejects `STAGING=weekly` on schedule (exit `1`), does not use the weekly journal, groups shared-source siblings into 1 canonical umbrella per repository, and finishes an umbrella that an earlier run left half created. If a person closed that half-created issue, the run opens a new umbrella instead ([details](../../docs/agents/upstream-watcher.md#a-repository-umbrella-that-was-only-half-created)). A repository with a legacy watcher issue, open or closed, is held wholesale (`outcome: "held"`, no write) until a separately approved migration. On 2026-12-26 that covered `garrytan/gstack`, `ruvnet/ruflo` and nine other repositories, so the sibling reconciliation of #2512 does not run live yet. The refusal of #2495 no longer happens: run [51949295675](https://github.com/gaia-research/gaia-skill-tree/actions/runs/51949295675) found every gstack and ruflo suite and exited 0. Each held repository the run reaches is surfaced as a `::warning::` annotation naming its legacy umbrellas and the upstream versions found (complete on exit 0; an exit-3 run reports only what it reached). Manual dispatch never passes `--scheduled-repo-envelope`.
+
+### Planning a legacy migration
+
+`legacy_migration_plan.py` writes a proposal for one or more held repositories. It only reads GitHub and has no option that carries a plan out.
+
+```bash
+python scripts/upstream_watcher/legacy_migration_plan.py --repository garrytan/gstack --output plan.json --markdown plan.md
+python scripts/upstream_watcher/legacy_migration_plan.py --verify plan.json --expect-digest PACKET_DIGEST
+```
+
+Exit 0 means the plan was written or still matches. Exit 3 means it was refused, an issue changed since the plan, the file was edited, or it is not the packet with the approved digest. See [Legacy holds and the migration plan](../../docs/agents/upstream-watcher.md#legacy-holds-and-the-migration-plan).
 
 ---
 
@@ -138,6 +149,9 @@ scripts/upstream_watcher/
 ├── records.py            # Records mode: full batch rows in watcher-authored record comments, written per generation
 ├── prechecks.py          # Registry, tracked and prior-disposition checks for candidate rows
 ├── live.py               # GitHub access for the planner: paginated LISTs, comments, fail-closed errors
+├── envelope.py           # Repository umbrella format: one umbrella, separate findings per suite, legacy references
+├── repository_batch.py   # Repository umbrella planner and writer, legacy holds, half-created umbrella recovery
+├── legacy_migration_plan.py # Read-only plan for migrating held legacy issues; never performs one
 ├── tests/
 │   ├── test_upstream_watcher.py  # Unit tests for suite watcher (all API calls mocked)
 │   ├── test_challenge_watch.py   # Watch policy (explicit TEST-only admission)

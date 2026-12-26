@@ -79,3 +79,23 @@ The workflow input description and exit-3 comment are byte-pinned by `test_permi
 - Ruff multi-tier gate: passed.
 
 **Status:** Reconciled 2026-12-06 — `.github/workflows/upstream-approve.yml` wired for explicit `workflow_dispatch` per-named repository-envelope selection (`named_skill_id`, `finding_sha256`, `approved_source_url` via `approval.workflow_payload` + `approval.verify_repository_target`) with sibling-child gate isolation and non-closing `Refs #N` PR bodies; scheduled `repository_envelope` emission in `.github/workflows/upstream-watcher.yml` and the envelope-aware `approve` consumer in `upstream-approve.yml` are atomically gated on `vars.STEWARD_ISSUE_HYGIENE_V2 == 'true'` while legacy scheduled fanout and `legacy-approve` remain untouched when unset.
+
+## Audit and remaining fixes (2026-12-26, branch `dev/fast-ship-watcher-2512`)
+
+Every requirement of #2512 and #2495 was checked against the code at `9e2f6370` (`main`). One defect was found and fixed, and the regression coverage was extended. One acceptance line still needs a founder ruling.
+
+| Requirement | Status | Evidence |
+|---|---|---|
+| #2512 build 1: one umbrella per repository, separate finding and approval scope per suite | On `main` since #2526 | `envelope.build` and `envelope.select`, `approval.workflow_payload`, the `named_skill_id`, `finding_sha256` and `approved_source_url` inputs of `upstream-approve.yml` |
+| #2512 build 2: every fail-closed guard kept | On `main` | `repository_batch.group_findings`, `envelope.validate`, `LiveGh._verified_open` (#2278), `envelope.authority_repository` (AgentDB source) |
+| #2512 build 3: siblings are one envelope in the idempotency key | On `main`, with one gap closed here | A crash while a large umbrella was being created left a placeholder that stopped every later run. The next run now completes that issue, or opens a new umbrella when a person closed it (`isPlaceholder`). An umbrella that was complete once is never treated as unfinished (`refuseOnceFinished`) |
+| #2512 build 4: tests for both repositories, with a rerun and a single-sibling approval | On `main` with synthetic records, extended here | `test_scheduled_repo_envelope_2512.py` covers both cases on made-up records. `test_repo_envelope_real_siblings_2512.py` and `tests/test_upstream_approve_real_siblings_2512.py` add the real records of all eight suites, every pair of siblings, a version change for one sibling, damaged umbrellas, races, and the real steps of `upstream-approve.yml` |
+| #2512 acceptance: a scheduled run on `main` writes both umbrellas without an identity refusal | **Founder ruling needed** | The refusal is gone: run 51949295675 exited 0 with no unknown evidence. Both repositories are held by legacy issues, so no umbrella is written |
+| #2512 acceptance: `issuer.py` re-pin | On `main` | `test_scheduled_legacy_fanout.py` line 35. `issuer.py` is not touched here |
+| #2512 acceptance: #2493 reconciled | Done | Closed 2026-12-06 as superseded by #2526 |
+| #2495 remediation 1: settle the envelope writer | On `main` | #2526, wired in `upstream-watcher.yml` line 187 |
+| #2495 remediation 2: founder decision | Done | U3=A, 2026-11-23 |
+| #2495 remediation 3: name both conflicting IDs | On `main` | `issuer.py` line 704 |
+| #2495 constraints | Kept | No guard, registry record or issue was changed |
+
+The ruling that is still needed, the plan bound to each legacy issue, and the order of steps are in [`UPSTREAM_LEGACY_MIGRATION_PLAN.md`](../reports/fast-ship-2026-12-27/UPSTREAM_LEGACY_MIGRATION_PLAN.md). It is a proposal, not an approval.
