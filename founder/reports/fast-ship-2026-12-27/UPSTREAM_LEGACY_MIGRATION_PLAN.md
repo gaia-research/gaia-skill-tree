@@ -34,7 +34,7 @@ Agent recommendation, not a ruling: yes to both, for both repositories. No legac
 
 - **#2226 holds unfinished work.** Its one comment (2026-11-16) is a founder instruction to run a separate intake for `garrytan/modernize`. A search on 2026-12-26 found no other issue for it, and the registry has no such record. Closing #2226 would hide that instruction, so step 6 moves it first.
 - **#1833 has an earlier ruling.** Its last comment (C1, posted 2026-11-04) allows a bounded Class B repair of its title and payload. The later ruling of 2026-11-20 preserves its body and history unchanged. This plan follows the later one. If C1 should still apply, the founder has to say so.
-- **The #1833 digest looks different from the one on record, but the body is the same.** The founder record has `9344b0c0…`, which is the body plus one extra line break added by the `gh` command line. The raw body gives `ae62e163…`. A test checks both.
+- **The #1833 digest looks different from the one on record, but the body is the same.** The founder record has `9344b0c0…`, which is the body plus one extra line break added by the `gh` command line. The raw body gives `ae62e163…`. `test_legacy_fixture_is_the_ratified_1833_body` proves it.
 - **Closing is safe for automation.** `upstream-close-children.yml` acts only on a closed umbrella that carries `upstream:rejected`. None of the open issues here does.
 
 ## How to check this plan
