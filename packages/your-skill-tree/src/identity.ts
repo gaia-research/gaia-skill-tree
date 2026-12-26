@@ -3,6 +3,7 @@
 // same published route. A name proves nothing; it can only be offered as "possibly".
 
 import { byText } from "./hash.js";
+import { withoutEndSlashes } from "./text.js";
 import type { CanonNamed, CanonSnapshot, IdentityPins, PlausibleCandidate, VerifiedMatch } from "./types.js";
 
 export type IdentityClaim = {
@@ -124,7 +125,7 @@ function routeOfUrl(url: string): string | undefined {
 }
 
 function route(repo: string, refAndPath: string): string {
-  return `${repo.toLowerCase()}|${refAndPath.replace(/\/+$/, "").replace(/\/SKILL\.md$/, "")}`;
+  return `${repo.toLowerCase()}|${withoutEndSlashes(refAndPath).replace(/\/SKILL\.md$/, "")}`;
 }
 
 function push(map: Map<string, string[]>, key: string, id: string): void {

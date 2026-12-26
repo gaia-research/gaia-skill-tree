@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { buildGraph, canonicalJson, displayText, MAX_INSTANCES, pinsFromArborIdentity, sha256 } from "../src/index.js";
+import { buildGraph, canonicalJson, canonMatcher, displayText, MAX_INSTANCES, pinsFromArborIdentity, sha256 } from "../src/index.js";
 import { published } from "../scripts/fixtures.js";
 
 describe("hashing", () => {
@@ -17,6 +17,15 @@ describe("hashing", () => {
 describe("bounds", () => {
   it("cuts long text and says so", () => {
     expect(displayText("x".repeat(1_000_000))).toBe(`${"x".repeat(79)}…`);
+  });
+
+  it("trims a long run of slashes without slowing down", () => {
+    const verify = canonMatcher(published.canon, published.pins).verify;
+    const started = performance.now();
+    const slashes = "/".repeat(200_000);
+    expect(verify({ repoUrl: "https://github.com/a/b", ref: "main", subpath: `${slashes}x` })).toBeNull();
+    expect(verify({ sourceUrl: `https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me${slashes}` })).toMatchObject({ kind: "verified" });
+    expect(performance.now() - started).toBeLessThan(500);
   });
 
   it("stops at the instance limit and reports what it left out", () => {

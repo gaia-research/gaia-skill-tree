@@ -32,14 +32,14 @@ export function safeUrl(value: string | undefined): string | undefined {
   if (value === undefined || value.length > ADDRESS_LIMIT) return undefined;
   const match = /^https:\/\/([a-z0-9.-]+(?::\d+)?)((?:\/[A-Za-z0-9._~!$&'()*+,;=:@%-]*)*)(?:[?#].*)?$/i.exec(value);
   if (!match || hasDotSegment(match[2]!)) return undefined;
-  return `https://${match[1]!.toLowerCase()}${match[2]!.replace(/\/+$/, "")}`;
+  return `https://${match[1]!.toLowerCase()}${withoutEndSlashes(match[2]!)}`;
 }
 
 /** A relative path inside a repository, or undefined if it could point outside it. */
 export function safeSubpath(value: string | undefined): string | undefined {
   if (value === undefined || value.length > ADDRESS_LIMIT || /[\\\u0000-\u001f<>"]/.test(value)) return undefined;
   if (value.startsWith("/") || hasDotSegment(value)) return undefined;
-  return value.replace(/^\.\//, "").replace(/\/+$/, "");
+  return withoutEndSlashes(value.replace(/^\.\//, ""));
 }
 
 export function safeRef(value: string | undefined): string | undefined {
@@ -48,6 +48,13 @@ export function safeRef(value: string | undefined): string | undefined {
 
 export function safeSha256(value: string | undefined): string | undefined {
   return value !== undefined && /^[a-f0-9]{64}$/.test(value) ? value : undefined;
+}
+
+/** A loop, because /\/+$/ takes quadratic time on a long run of slashes. */
+export function withoutEndSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value[end - 1] === "/") end--;
+  return value.slice(0, end);
 }
 
 function hasDotSegment(path: string): boolean {
