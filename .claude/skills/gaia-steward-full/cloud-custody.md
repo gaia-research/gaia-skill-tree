@@ -71,7 +71,7 @@ yet recorded needs a plain `gaia steward full run`. Neither dispatches again wha
 `full run --resume` and `full reverify`, and the runner collects a census again before each phase that scans, before
 each verification and before the final desk when it is missing or would expire during it. `scripts/steward_drive.py`
 passes the flag itself. A failed or incomplete collection does not replace a census that is still valid. That census
-is used until it expires, and the runner tries again after 5 minutes.
+is used until it expires, and the runner tries again after 5 minutes, or at the first need once it has expired.
 
 Without the flag the runner never collects a census. Past that age, commands that need a complete scan stop with
 `sensor coverage is unknown` and name `pr-maintenance` or `issue-hygiene`. A collection that fails or is incomplete is
