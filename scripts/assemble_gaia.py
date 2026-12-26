@@ -11,7 +11,8 @@ def _read_version(root_path) -> str:
                     return line.split("=", 1)[1].strip().strip('"')
     return "3.2.2"
 
-def assemble(registry_root="."):
+def assemble(registry_root=".", out=None):
+    """Build the graph from registry/nodes and write it to ``out`` (default: registry/gaia.json)."""
     import sys
     from pathlib import Path
     repoRoot = Path(registry_root).resolve()
@@ -88,16 +89,18 @@ def assemble(registry_root="."):
     edges.sort(key=lambda x: (x["sourceSkillId"], x["targetSkillId"]))
     assembled_data["edges"] = edges
 
-    os.makedirs(os.path.dirname(gaia_json_path), exist_ok=True)
-    with open(gaia_json_path, "w", encoding="utf-8") as f:
+    out_path = out or gaia_json_path
+    os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
+    with open(out_path, "w", encoding="utf-8") as f:
         json.dump(assembled_data, f, indent=2, ensure_ascii=False)
         f.write("\n")
     
-    print(f"Assembled {len(all_skills)} skills and {len(edges)} edges into {gaia_json_path}")
+    print(f"Assembled {len(all_skills)} skills and {len(edges)} edges into {out_path}")
 
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument("--registry", default=".")
+    parser.add_argument("--out", default=None, help="Output path (default: registry/gaia.json under --registry)")
     args = parser.parse_args()
-    assemble(args.registry)
+    assemble(args.registry, args.out)
