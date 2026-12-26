@@ -3,12 +3,11 @@
 
 `build_docs.py --check` does not fail on every generated file. For badges, share
 cards, the OKF bundle and trending it only warns. The graph files, the 3D layout,
-the weekly reports, the published schemas, the design tokens and the registry and
-skill-tree pages it does not compare at all. In the named index, the ledger and the
-API files it forgives routine drift. And CI does not run it for most pull requests
-that change only docs/. So a merge that keeps the branch's old copy can pass CI and
-roll the published site back. This guard compares git history and never rebuilds
-anything.
+the weekly reports, the published schemas and the registry and skill-tree pages it
+does not compare at all. In the named index, the ledger and the API files it forgives
+routine drift. And CI does not run it for most pull requests that change only docs/.
+So a merge that keeps the branch's old copy can pass CI and roll the published site
+back. This guard compares git history and never rebuilds anything.
 
 Two rules, used by CI (.github/workflows/stale-artifact-guard.yml) and by
 `scripts/review_meta_close.py check`:
@@ -38,8 +37,8 @@ the sitemap, or an Arbor or challenge file, and in docs/api/v1 for example the O
 flag, or the file itself. It then fails unless that is a correct build of the
 branch's own sources, for example when a new skill takes Origin and another skill's
 file returns to earlier bytes. Trust numbers, counters, notes and dates in
-docs/api/v1 are not left to it. This applies only if the branch changed the sources,
-because otherwise CI may not run `--check`.
+docs/api/v1 are not left to it, and neither are the design tokens. This applies only
+if the branch changed the sources, because otherwise CI may not run `--check`.
 
 Limits. When both sides changed the same value and the branch's value is right, the
 guard cannot tell and fails. A maintainer then adds the `allow-artifact-rollback`
@@ -90,10 +89,10 @@ RELEASE_BRANCH_PREFIX = "chore/auto-release-"
 ROLLBACK_LABEL = "allow-artifact-rollback"
 
 # Generated paths that build_docs.py --check never fails on: the steps in
-# WARNONLYSTEPS, and outputs it does not compare. Two are easy to miss: the graph asset
-# step rewrites docs/css/tokens.css before the step that would compare it, and the
-# benchmark step skips files that no current evidence row produces. SKILL_TREE_PAGE
-# below belongs here too.
+# WARNONLYSTEPS, and outputs it does not compare. One is easy to miss: the benchmark step
+# skips files that no current evidence row produces. SKILL_TREE_PAGE below belongs here
+# too. docs/css/tokens.css is the exception: --check compares it, but it stays here so
+# that an old copy is never left to that check.
 WARN_ONLY = (
     "docs/api/v1/benchmarks/",
     "docs/api/v1/reports/",
