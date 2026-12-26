@@ -186,6 +186,15 @@ class TestValidate(unittest.TestCase):
             f"Duplicate labels found in .github/labels.yml: {duplicates}"
         )
 
+    def test_oneShotGrantLabelIsDeclared(self):
+        """The label sync deletes undeclared labels, and losing the grant label revokes a running grant."""
+        import yaml
+        with open(os.path.join(REPO_ROOT, ".github", "merge-authorization.json"), encoding="utf-8") as f:
+            grantLabel = json.load(f)["oneShot"]["grantLabel"]
+        with open(os.path.join(REPO_ROOT, ".github", "labels.yml"), encoding="utf-8") as f:
+            declared = [label["name"] for label in yaml.safe_load(f)]
+        self.assertIn(grantLabel, declared)
+
 class TestNamedSkillValidation(unittest.TestCase):
     """Tests that verify named skill files pass validate_and_group rules."""
 
