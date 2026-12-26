@@ -60,6 +60,7 @@ GUARDATTEMPTS = 100
 GUARDWAITSECONDS = 0.05
 MESSAGEPREFIX = "Steward scan lock exists at "
 _TOKEN = re.compile(r"[0-9a-f]{32}")
+_MACHINEID = re.compile(r"[0-9a-f]{32}")
 
 
 class ScanLockHeld(StateError):
@@ -107,7 +108,10 @@ def _run(*command: str) -> str | None:
 
 
 def machineId() -> str | None:
-    return _readLine("/etc/machine-id")
+    """The id systemd gave this installation. The placeholder of an image that never booted names no machine."""
+
+    text = _readLine("/etc/machine-id")
+    return text if text is not None and _MACHINEID.fullmatch(text) and set(text) != {"0"} else None
 
 
 def bootId() -> str | None:

@@ -165,6 +165,31 @@ def test_an_unprovable_holder_is_never_replaced(
     _refuses(state, fragment)
 
 
+@pytest.mark.parametrize("text,known", [
+    ("86bc6de5ee66085fd19c8d780ef28d86\n", True), ("uninitialized\n", False), ("", False), ("0" * 32 + "\n", False),
+    ("86BC6DE5EE66085FD19C8D780EF28D86\n", False), ("86bc6de5\n", False), ("86bc6de5ee66085fd19c8d780ef28d86 x\n", False),
+])
+def test_only_a_real_machine_id_identifies_a_machine(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, text: str, known: bool,
+) -> None:
+    """An image that never booted holds a placeholder, which every copy of it shares."""
+
+    path = tmp_path / "machine-id"
+    path.write_text(text, encoding="utf-8")
+    read = scanlock._readLine
+    monkeypatch.setattr(scanlock, "_readLine", lambda _path: read(str(path)))
+    assert scanlock.machineId() == (text.strip() if known else None)
+
+
+@linuxOnly
+def test_two_unbooted_copies_of_one_image_are_not_the_same_machine(state: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    read = scanlock._readLine
+    monkeypatch.setattr(scanlock, "_readLine", lambda path: "uninitialized" if path == "/etc/machine-id" else read(path))
+    # Written by a holder that took the placeholder for an id, as an earlier version did.
+    _plant(state, replace(currentOwner(), pid=_deadPid(), boot="another-boot", machine="uninitialized"))
+    _refuses(state, "nothing proves that it was this machine")
+
+
 def test_a_legacy_or_unreadable_lock_still_refuses(state: Path) -> None:
     lock = _plant(state)
     _refuses(state, "does not record who holds it")
