@@ -29,6 +29,7 @@ from tests.steward.test_fullrun import (
     REPO_ROOT,
     Clock,
     StubSensor,
+    VERIFY,
     actionTypes,
     commitAll,
     fileStore,
@@ -405,6 +406,144 @@ def test_a_quiet_run_does_not_report_an_expired_observation_as_the_re_observatio
     view = runner.start("full")
     assert "reused" not in view.summary["reobserve"]
     assert view.summary["reobserve"]["coverageUnknown"] == ["pr-maintenance-probe"] and view.status == "blocked"
+
+
+# --- the end of a run ---------------------------------------------------------------
+
+
+UNSEEN = {"kind": "coverage_unknown", "subject": "pr-maintenance-probe"}
+
+
+def unseen(desk: dict[str, Any]) -> bool:
+    return any(UNSEEN.items() <= item.items() for item in desk["operations"])
+
+
+def quietRun(tmp_path: Path, clock: Clock, *, refresh: bool, after: str, wait: int, before: Any = None) -> tuple[Any, Any, Collector]:
+    """A run with nothing to do that loses ``wait`` minutes right after the ``after`` phase."""
+
+    repo, refresher, collector, _policy = refresherOn(tmp_path, clock)
+    place(repo, PULLS, pulls(formatTime(clock())))
+    place(repo, ISSUES, issues(formatTime(clock())))
+    store, probe = fileStore(tmp_path), CensusSensor(clock)
+    runner = runnerOn(repo, store, clock, [probe], refresher if refresh else None, lease_ttl_seconds=7200)
+    original = runner._handlers[after]
+
+    def slow(runId: str) -> bool:
+        done = original(runId)
+        clock.advance(minutes=wait)
+        if before is not None:
+            before(collector)
+        return done
+
+    runner._handlers[after] = slow
+    return runner.start("full"), store, collector
+
+
+@pytest.mark.parametrize("after", ["reobserve", "retro"])
+@pytest.mark.parametrize("mode", ["offline", "incomplete", "crash", "hang"])
+def test_a_census_that_expires_after_the_re_observation_blocks_the_run(
+    tmp_path: Path, clock: Clock, after: str, mode: str,
+) -> None:
+    view, store, collector = quietRun(
+        tmp_path, clock, refresh=mode != "offline", after=after, wait=65, before=lambda collector: setattr(collector, "mode", mode))
+    assert view.summary["reobserve"]["coverageUnknown"] == [], "the census was still good at that point"
+    assert view.status == "blocked" and view.exitCode == 3, view.to_dict()
+    assert "pr-maintenance-probe" in view.nextAction and view.coverageUnknown == ["pr-maintenance-probe"]
+    assert unseen(view.desk) and not view.desk["quiet"]
+    assert view.summary["report"]["coverageUnknown"] == ["pr-maintenance-probe"]
+
+
+@pytest.mark.parametrize("wait,mode", [(65, "complete"), (46, "incomplete"), (46, "crash")])
+def test_a_run_that_can_still_see_everything_at_the_end_completes(tmp_path: Path, clock: Clock, wait: int, mode: str) -> None:
+    view, _store, collector = quietRun(
+        tmp_path, clock, refresh=True, after="retro", wait=wait, before=lambda collector: setattr(collector, "mode", mode))
+    assert view.status == "completed" and view.coverageUnknown == [] and not unseen(view.desk), view.to_dict()
+    assert "pull-requests" in collector.calls
+
+
+def test_a_blind_re_observation_still_blocks_the_run_when_the_report_can_see_again(tmp_path: Path, clock: Clock) -> None:
+    """The re-observation claimed nothing resolved, so a later complete scan does not finish its work."""
+
+    def fail(collector: Collector) -> None:
+        collector.mode = "crash"
+
+    repo, refresher, collector, _policy = refresherOn(tmp_path, clock)
+    place(repo, PULLS, pulls(formatTime(clock())))
+    place(repo, ISSUES, issues(formatTime(clock())))
+    probe = CensusSensor(clock)
+    runner = runnerOn(repo, fileStore(tmp_path), clock, [probe], refresher, lease_ttl_seconds=7200)
+    verify, reobserve = runner._phaseVerify, runner._phaseReobserve
+
+    def slowVerify(runId: str) -> bool:
+        done = verify(runId)
+        clock.advance(minutes=65)
+        fail(collector)
+        return done
+
+    def slowReobserve(runId: str) -> bool:
+        done = reobserve(runId)
+        clock.advance(minutes=6)
+        collector.mode = "complete"
+        return done
+
+    runner._handlers.update(verify=slowVerify, reobserve=slowReobserve)
+    view = runner.start("full")
+    assert view.summary["reobserve"]["coverageUnknown"] == ["pr-maintenance-probe"] and probe.ages[-1] == "complete"
+    assert view.status == "blocked" and view.coverageUnknown == ["pr-maintenance-probe"], view.to_dict()
+    assert unseen(view.desk) and not view.desk["quiet"]
+
+
+def integrated(tmp_path: Path, clock: Clock, *, wait: int):
+    """A run at ``done`` whose last action, the lead's merge, was recorded ``wait`` minutes after the censuses."""
+
+    repo, store, sensors, probe, refresher, collector, runId = built(tmp_path, clock, ["one"])
+    runner = runnerOn(repo, store, clock, sensors, None, lease_ttl_seconds=14400)
+    view = runner.resume(runId)
+    assert actionTypes(view) == ["agent.verify"], view.to_dict()
+    runner.record(runId, view.actions[0]["stepId"], VERIFY)
+    view = runner.resume(runId)
+    assert actionTypes(view) == ["lead.integrate"] and view.phase == "done", view.to_dict()
+    assert view.coverageUnknown == [] and not unseen(view.desk)
+    clock.advance(minutes=wait)
+    runner.record(runId, view.actions[0]["stepId"], {"decision": "integrate", "by": "lead", "mergedSha": "a" * 40})
+    probe.ages.clear()
+    return repo, store, sensors, probe, refresher, collector, runId
+
+
+def test_the_final_desk_of_a_long_merge_is_built_on_a_fresh_census(tmp_path: Path, clock: Clock) -> None:
+    repo, store, sensors, probe, refresher, collector, runId = integrated(tmp_path, clock, wait=65)
+    view = runnerOn(repo, store, clock, sensors, refresher).resume(runId)
+    assert collector.calls == ["pull-requests"] and probe.ages == ["complete"]
+    assert view.status == "completed" and not unseen(view.desk) and view.coverageUnknown == [], view.to_dict()
+    assert [(row["phase"], row["state"]) for row in view.censusRefreshes] == [("done", "refreshed")]
+
+
+@pytest.mark.parametrize("mode", ["offline", "incomplete", "crash"])
+def test_a_run_does_not_finish_on_an_expired_census_and_can_finish_later(tmp_path: Path, clock: Clock, mode: str) -> None:
+    repo, store, sensors, probe, refresher, collector, runId = integrated(tmp_path, clock, wait=65)
+    collector.mode = mode
+    view = runnerOn(repo, store, clock, sensors, None if mode == "offline" else refresher).resume(runId)
+    assert view.status == "awaiting-action" and view.actions == [], view.to_dict()
+    assert view.coverageUnknown == ["pr-maintenance-probe"] and unseen(view.desk) and not view.desk["quiet"]
+    assert "pr-maintenance-probe" in view.nextAction and f"--resume {runId}" in view.nextAction
+    assert fullrun.RUNLEASE not in store.load()[0]["leases"], "a run no driver can act on does not hold the lease"
+
+    collector.mode = "complete"
+    clock.advance(minutes=6)
+    view = runnerOn(repo, store, clock, sensors, refresher).resume(runId)
+    assert view.status == "completed" and not unseen(view.desk) and view.coverageUnknown == [], view.to_dict()
+    assert probe.ages[-1] == "complete"
+
+
+def test_waiting_for_the_lead_costs_no_scan_and_no_collection(tmp_path: Path, clock: Clock) -> None:
+    repo, store, sensors, probe, refresher, collector, runId = built(tmp_path, clock, ["one"])
+    runner = runnerOn(repo, store, clock, sensors, None, lease_ttl_seconds=14400)
+    runner.record(runId, runner.resume(runId).actions[0]["stepId"], VERIFY)
+    assert actionTypes(runner.resume(runId)) == ["lead.integrate"]
+    clock.advance(minutes=65)
+    probe.ages.clear()
+    view = runnerOn(repo, store, clock, sensors, refresher).resume(runId)
+    assert actionTypes(view) == ["lead.integrate"] and collector.calls == [] and probe.ages == []
 
 
 def test_each_attempt_renews_the_lease_and_the_record_stays_bounded(tmp_path: Path, clock: Clock) -> None:

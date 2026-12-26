@@ -847,7 +847,8 @@ class Driver:
                 return self.stop(EXITSTOPPED, f"run ended with status {status!r} (exit {code})")
             actions = list(view.get("actions") or [])
             if not actions:
-                return self.stop(EXITSTOPPED, "awaiting-action with no pending actions")
+                # Deferred verification, or a last scan that could not see everything. The runner says which.
+                return self.stop(EXITSTOPPED, f"awaiting-action with no pending actions: {view.get('nextAction') or 'no reason given'}")
             passResult = self.performPending(runId, actions)
             if self.stopReason:
                 return self.settle(EXITSTOPPED)

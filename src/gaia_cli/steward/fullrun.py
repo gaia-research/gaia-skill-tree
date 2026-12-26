@@ -1170,7 +1170,9 @@ class FullRunner:
         self._cancelClosuresWhenDisabled(runId)
         current = self._loadRun(runId)
         if current["status"] == "awaiting-action" and not self._pending(current):
-            # The desk needs a scan. Take it now, so that building the desk below costs no scan inside the write.
+            # The desk needs a scan. Take it now, so that building the desk below costs no scan inside the write. The
+            # driver may have needed hours for its last action, so the censuses are looked at again as before any phase.
+            self._refreshCensuses(runId, "done")
             self._scanFor(runId)
 
         def apply(doc: dict[str, Any], run: dict[str, Any]) -> None:
@@ -1178,10 +1180,21 @@ class FullRunner:
                 return
             # The driver's outcomes changed what the founder should see (an escalation, a landing). The desk is built
             # from the very document it is stored in, never from an earlier read.
-            run["desk"] = self._buildDesk(runId, doc, run, now)
+            coverage = self._coverageOf(self._heldScan(runId))
+            run["phases"]["report"] = coverage
+            run["desk"] = self._buildDesk(runId, doc, run, now, coverage)
             if run.get("deferred"):
                 # Deferred verification is never "nothing further": stay awaiting-action, but do
                 # not hold the lease for work no driver can finish.
+                release_lease(doc, RUNLEASE, runId)
+                return
+            if coverage["coverageUnknown"]:
+                # Every action is recorded, but the last look at the repository was partly blind. That is not a finished
+                # run and not a failed one either: the next resume looks again.
+                run["nextAction"] = (
+                    f"every action is recorded, but sensor coverage is unknown ({', '.join(coverage['coverageUnknown'])}), "
+                    f"so the run is not finished. Restore the sensor's input, then `gaia steward full run --resume {runId}`; "
+                    "with --refresh-census the runner collects an expired census itself")
                 release_lease(doc, RUNLEASE, runId)
                 return
             run["status"] = "completed"
@@ -1223,14 +1236,16 @@ class FullRunner:
             run["nextAction"] = text
             if runId in self._scans:
                 # The run stops before `report`, but the person still deserves the desk as of now.
-                run["desk"] = self._buildDesk(runId, doc, run, now)
+                run["desk"] = self._buildDesk(runId, doc, run, now, self._coverageOf(self._scans[runId]))
 
         self._mutateRun(runId, apply, message="steward full awaiting-action")
 
     @staticmethod
     def _observationOf(run: Mapping[str, Any]) -> dict[str, Any]:
+        """What the run saw when it last looked. ``report`` describes the scan its desk is built from."""
+
         phases = run["phases"]
-        for name in ("reobserve", "observe"):
+        for name in ("report", "reobserve", "observe"):
             if name in phases:
                 return phases[name]
         retro = phases.get("retro")
@@ -2371,15 +2386,10 @@ class FullRunner:
                 result.append({"sensor": str(sensor), "reason": str(reason)})
         return sorted(result, key=lambda value: value["sensor"])
 
-    def _observationSummary(self, scan: ScanResult, workIds: Iterable[str] = ()) -> dict[str, Any]:
-        bySensor: dict[str, dict[str, int]] = {}
-        for observation in scan.observations:
-            if observation.kind == "sensor_coverage_unknown":
-                continue
-            counts = bySensor.setdefault(observation.source, {"drift": 0, "healthy": 0})
-            counts[observation.status] += 1
+    def _coverageOf(self, scan: ScanResult) -> dict[str, Any]:
+        """What this scan could and could not see. A desk and a status describe the scan they are built from, no other."""
+
         receipt = scan.receipt
-        notEvaluated = self._normNotEvaluated(getattr(receipt, "not_evaluated", ()))
         # A sensor that completed but skipped subjects is partially covered: its findings
         # count, but nothing it did not evaluate is healthy, and it never sweeps. It is
         # reported like not-evaluated and, unlike coverage-unknown, does not block Class A.
@@ -2389,29 +2399,41 @@ class FullRunner:
              for item in getattr(receipt, "partial_coverage", ())),
             key=lambda value: value["sensor"],
         )
-        fresh = sorted(scan.fresh_open_debt_ids & {d.id for d in scan.open_debts})
         unknownWhy = {
             o.subject.id: scrub(f"{o.observed_state.get('errorType', 'error')}: {o.observed_state.get('error', '')}")[:300]
             for o in scan.observations
             if o.kind == "sensor_coverage_unknown" and o.status == "drift"
         }
-        wanted = set(workIds)
-        debtStatus = {d.id: d.status for d in scan.debts if d.id in wanted}
         return {
-            "debtStatus": debtStatus,
-            "censuses": self._censuses(parseTime(receipt.started_at)),
             "scanReceiptId": receipt.run_id,
             "observations": receipt.observations_collected,
             "openDebt": len(receipt.open_debt),
+            "coverageUnknown": list(receipt.coverage_unknown),
+            "coverageUnknownReasons": {s: unknownWhy[s] for s in receipt.coverage_unknown if s in unknownWhy},
+            "notEvaluated": self._normNotEvaluated(getattr(receipt, "not_evaluated", ())),
+            "partialCoverage": partial,
+        }
+
+    def _observationSummary(self, scan: ScanResult, workIds: Iterable[str] = ()) -> dict[str, Any]:
+        bySensor: dict[str, dict[str, int]] = {}
+        for observation in scan.observations:
+            if observation.kind == "sensor_coverage_unknown":
+                continue
+            counts = bySensor.setdefault(observation.source, {"drift": 0, "healthy": 0})
+            counts[observation.status] += 1
+        receipt = scan.receipt
+        fresh = sorted(scan.fresh_open_debt_ids & {d.id for d in scan.open_debts})
+        wanted = set(workIds)
+        debtStatus = {d.id: d.status for d in scan.debts if d.id in wanted}
+        return {
+            **self._coverageOf(scan),
+            "debtStatus": debtStatus,
+            "censuses": self._censuses(parseTime(receipt.started_at)),
             "openDebtIds": list(receipt.open_debt),
             "freshOpenDebt": fresh,
             "created": len(receipt.debt_created),
             "resolved": list(receipt.debt_resolved),
             "authorityCounts": dict(receipt.authority_counts),
-            "coverageUnknown": list(receipt.coverage_unknown),
-            "coverageUnknownReasons": {s: unknownWhy[s] for s in receipt.coverage_unknown if s in unknownWhy},
-            "notEvaluated": notEvaluated,
-            "partialCoverage": partial,
             "observationsBySensor": dict(sorted(bySensor.items())),
         }
 
@@ -3957,18 +3979,23 @@ class FullRunner:
 
     def _phaseReport(self, runId: str) -> bool:
         now = self._now()
-        self._scanFor(runId)  # the desk and the backlog need it; never scan inside the write below
+        coverage = self._coverageOf(self._scanFor(runId))  # the desk needs the scan; never scan inside the write below
 
         def apply(d: dict[str, Any], record: dict[str, Any]) -> None:
             if record["phase"] != "report":
                 return
-            desk = self._buildDesk(runId, d, record, now)
+            # This scan can be newer than the re-observation. A gap in either one is a gap of the run: a blind
+            # re-observation claimed nothing resolved, and a blind last scan cannot say that nothing is open.
+            seen = self._observationOf(record)
+            unknown = sorted({*coverage["coverageUnknown"], *seen.get("coverageUnknown", [])})
+            reasons = {**seen.get("coverageUnknownReasons", {}), **coverage["coverageUnknownReasons"]}
+            record["phases"]["report"] = {**coverage, "coverageUnknown": unknown, "coverageUnknownReasons": reasons}
+            desk = self._buildDesk(runId, d, record, now, record["phases"]["report"])
             backlog = self._issueBacklog(runId, d, record)
             if backlog is not None:
                 # Persisted so the next run can report the net change against this one.
                 record["issueBacklog"] = {key: value for key, value in backlog.items() if key != "netChange"}
             pending = self._pending(record)
-            unknown = self._observationOf(record).get("coverageUnknown", [])
             deferred = record.get("deferred") or []
             if record.get("coverageBlocked") or unknown:
                 status = "blocked"
@@ -4081,14 +4108,14 @@ class FullRunner:
             "netChange": (openNow - previous) if isinstance(previous, int) else None,
         }
 
-    def _buildDesk(self, runId: str, doc: dict[str, Any], run: dict[str, Any], now: str) -> dict[str, Any]:
+    def _buildDesk(self, runId: str, doc: dict[str, Any], run: dict[str, Any], now: str,
+                   coverage: Mapping[str, Any]) -> dict[str, Any]:
         from gaia_cli.steward.desk import build_desk, load_decision_records
 
         scheduled = [r["startedAt"] for r in doc["runs"].values()
                      if r.get("trigger") == "scheduled" and r.get("status") != "abandoned"]
         scan = self._heldScan(runId)
         policy = self._policyLoaded()
-        observed = self._observationOf(run)
         records = list(load_decision_records(self.root))
         landingDecisions = [d for d in run["decisions"] if d.get("type") == "landing-target"]
         if landingDecisions:
@@ -4131,13 +4158,13 @@ class FullRunner:
             open_debts=scan.open_debts,
             founder_queue=self._founderQueue(scan.open_debts),
             lane=load_lane(doc["lane"], lanePolicy) if doc["lane"] is not None else None,
-            coverage_unknown=observed.get("coverageUnknown", []),
-            coverage_unknown_reasons=observed.get("coverageUnknownReasons", {}),
-            not_evaluated=list(observed.get("notEvaluated", [])) + [
+            coverage_unknown=coverage["coverageUnknown"],
+            coverage_unknown_reasons=coverage["coverageUnknownReasons"],
+            not_evaluated=list(coverage["notEvaluated"]) + [
                 {"sensor": item["sensor"],
                  "reason": f"partially covered: {item['skippedCount']} subject(s) not evaluated"
                            + (f" ({'; '.join(item['reasons'])})" if item.get("reasons") else "")}
-                for item in observed.get("partialCoverage", [])
+                for item in coverage["partialCoverage"]
             ],
             decision_records=records,
             ledger_shared=bool(self.config.store.shared),

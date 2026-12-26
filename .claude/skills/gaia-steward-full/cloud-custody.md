@@ -68,13 +68,16 @@ yet recorded needs a plain `gaia steward full run`. Neither dispatches again wha
 
 **The censuses.** The pull-request census is good for 1 hour and the issue census for 6 (`maxCensusAgeSeconds` under
 `prMaintenance` and `issueHygiene` in `founder/steward/POLICY.yaml`). Pass `--refresh-census` to `full run`,
-`full run --resume` and `full reverify`, and the runner collects a census again before each phase that scans and before
-each verification when it is missing or would expire during it. `scripts/steward_drive.py` passes the flag itself.
+`full run --resume` and `full reverify`, and the runner collects a census again before each phase that scans, before
+each verification and before the final desk when it is missing or would expire during it. `scripts/steward_drive.py`
+passes the flag itself. A failed or incomplete collection does not replace a census that is still valid. That census
+is used until it expires, and the runner tries again after 5 minutes.
 
 Without the flag the runner never collects a census. Past that age, commands that need a complete scan stop with
 `sensor coverage is unknown` and name `pr-maintenance` or `issue-hygiene`. A collection that fails or is incomplete is
 never treated as fresh: the work is deferred, and `censusRefreshes` in the output says what happened. A run that ended
-`blocked` on coverage is final, so start a new one with the flag.
+`blocked` on coverage is final, so start a new one with the flag. A run whose actions are all recorded, but whose last
+scan could not see everything, stays `awaiting-action` and names the sensor. Resume it with the flag to finish it.
 
 **Verification.** The items of one verification pass share the scan of the checkout and of the unpatched tree while
 nothing they read has changed. Each patched tree is still scanned on its own.

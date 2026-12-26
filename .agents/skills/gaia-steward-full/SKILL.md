@@ -52,7 +52,8 @@ owner and worker on every receipt; changing the kill switch alone grants no auth
 
 Routines 18 and 19 read a census of the open GitHub issues and pull requests. Pass `--refresh-census` to every
 `run`, `run --resume` and `reverify`: the runner collects a census (read-only GETs) before a phase or a
-verification when it is missing or would expire during it, and lists each attempt under `censusRefreshes`.
+verification, and before the final desk, when it is missing or would expire during it. Each attempt is listed
+under `censusRefreshes`. A failed or incomplete collection never replaces a census that is still valid.
 Without the flag it never collects one. `scripts/steward_drive.py` passes it; `--no-census` turns it off. By hand:
 
 ```bash
@@ -82,8 +83,9 @@ as a pending action. Drive it like this, and nothing else:
    | `lead.integrate` | the orchestrator, merging into the integration branch only |
 
 3. Record each outcome: `gaia steward full record RUN STEP --input outcome.json`.
-4. Resume: `gaia steward full run --resume RUN --json`. Repeat until the run is
-   `completed` or `blocked`.
+4. Resume: `gaia steward full run --resume RUN --refresh-census --json`. Repeat until the run is
+   `completed` or `blocked`. If it is `awaiting-action` with no actions, it is not finished: do what
+   `nextAction` says.
 5. Render the desk (`gaia-steward-desk`) and stop.
 
 The runner tracks every step in a durable ledger (`refs/heads/steward/ledger`, or a

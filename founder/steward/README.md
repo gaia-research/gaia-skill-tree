@@ -160,6 +160,10 @@ The runner writes what its ledger operations cost to `.gaia/steward/telemetry/le
 time, retries and bytes, never ledger content. The file is bounded, and a line that cannot be written is dropped
 without changing the run. `steward.yml` and `steward-full.yml` upload it with their run artifacts.
 
+A run ends `completed` only when the scan behind its final desk could see everything. If a sensor could not
+evaluate, the desk names it. A run that finds this in its report phase ends `blocked`. A run that finds it after the
+last action was recorded stays `awaiting-action`, and `--resume` looks again.
+
 ## Routine 19 critical coordination and rollout boundary
 
 Ordinary `steward full` run/record state is unchanged: it stays on the shared Steward Git ledger (`--ledger auto|git|local`
@@ -336,7 +340,8 @@ The census is driver input. `python scripts/steward_issue_census.py` writes
 `.gaia/steward/inputs/github-issues.json` over REST and fails closed: a short or
 failed page leaves `completeness` false. The unattended driver refreshes it before
 each run and passes `--refresh-census`, so the runner collects it again before a phase
-or a verification that would outlive it (`--no-census` turns both off). `steward.yml`
+or a verification that would outlive it (`--no-census` turns both off). A census that is still
+valid is replaced only by one at least as complete. `steward.yml`
 collects it in the observe job.
 A missing census reports the routine not evaluated (`notEvaluated`) and no closure is
 emitted. An incomplete or stale one reports coverage unknown, which blocks Class A for the run.

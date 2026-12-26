@@ -710,6 +710,18 @@ def test_builder_blocked_outcome_is_recorded_as_blocked(tmp_path):
     assert not {"noChange", "diffPath", "proofPath"} & set(builder)
 
 
+def test_a_run_that_cannot_finish_stops_the_driver_with_the_runners_reason(tmp_path):
+    """Nothing is left to perform, but the last scan was partly blind: that is not a clean run."""
+
+    root = makeRoot(tmp_path)
+    code, last = view("R1", [], "awaiting-action")
+    reason = "every action is recorded, but sensor coverage is unknown (pr-maintenance), so the run is not finished"
+    world = FakeWorld(root, [view("R1", [buildAction()]), (code, {**last, "nextAction": reason})])
+    assert makeDriver(tmp_path, world).drive() == drive.EXITSTOPPED
+    report = json.loads((tmp_path / "report.json").read_text(encoding="utf-8"))
+    assert report["status"] == "awaiting-action" and reason in report["stopReason"]
+
+
 @pytest.mark.parametrize("census", [True, False])
 def test_every_run_and_resume_may_collect_an_expiring_census_again(tmp_path, census):
     root = makeRoot(tmp_path)
