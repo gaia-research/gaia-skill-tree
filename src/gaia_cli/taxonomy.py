@@ -142,8 +142,7 @@ def isFusion(entry: dict) -> bool:
     carry prerequisites by construction, keying on prerequisite-count keeps
     legacy Ygg I data consumable automatically without reading any type literal.
     """
-    prereqs = (entry or {}).get("prerequisites") or []
-    return len(prereqs) >= 1
+    return bool((entry or {}).get("prerequisites"))
 
 
 # The live type axis, composites first (the order the CLI tree lists siblings).
@@ -163,11 +162,11 @@ def typeFor(entry: Optional[dict]) -> str:
 
     Structure decides: any prerequisite makes a fusion (see isFusion). Only an
     entry without prerequisites falls back to its stored `type`, with retired
-    words folded onto the live axis. Unknown or absent -> 'basic'.
+    words folded onto the live axis. Unknown, absent or malformed -> 'basic'.
     """
     if isFusion(entry):
         return "fusion"
-    kind = (entry or {}).get("type")
+    kind = str((entry or {}).get("type"))
     kind = RETIRED_TYPES.get(kind, kind)
     return kind if kind in TYPE_GLYPH else "basic"
 

@@ -431,5 +431,22 @@ def test_custom_fusion_is_pushed_as_a_fusion(stored, tmp_path, monkeypatch):
     assert [(c["candidateResult"], c["type"]) for c in batch["proposedCombinations"]] == [("combo", "fusion")]
 
 
+@pytest.mark.parametrize("broken", [
+    {"sources": 5}, {"sources": [], "type": ["extra"]}, {"type": {"a": 1}}, 5, None,
+])
+def test_a_broken_custom_fusion_does_not_drop_the_others(broken, tmp_path, monkeypatch):
+    """One damaged record in custom_state.json must not cost the user the rest of the push."""
+    (tmp_path / ".gaia").mkdir()
+    (tmp_path / ".gaia" / "custom_state.json").write_text(json.dumps({
+        "customSkills": [],
+        "customFusions": {"broken": broken, "good": {"sources": ["a", "b"], "type": "fusion"}},
+    }), encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+    batch = build_skill_batch([], {"gaiaUser": "tester"}, REPO_ROOT, source_repo="tester/repo")
+    pushed = {c["candidateResult"]: c["type"] for c in batch["proposedCombinations"]}
+    assert pushed["good"] == "fusion"
+    assert set(pushed.values()) <= {"basic", "fusion"}
+
+
 if __name__ == "__main__":
     unittest.main()

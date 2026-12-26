@@ -338,6 +338,10 @@ def test_suite_components_present(entry, expected):
     ({"type": "custom"}, "basic"),
     ({}, "basic"),
     (None, "basic"),
+    # malformed user data: a live type, never an exception
+    ({"type": ["extra"]}, "basic"),
+    ({"type": {"a": 1}, "prerequisites": None}, "basic"),
+    ({"type": "fusion", "prerequisites": 5}, "fusion"),
 ])
 def test_type_for_only_returns_live_types(entry, expected):
     assert taxonomy.typeFor(entry) == expected
