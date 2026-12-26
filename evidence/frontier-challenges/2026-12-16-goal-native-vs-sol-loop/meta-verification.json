@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "frontier-meta-verification-v1.1",
+  "stage": "triage",
+  "verificationId": "meta-2026-12-16-goal-native-vs-sol-loop-triage-2026-12-16",
+  "campaignId": "frontier-scout-2026-12-16",
+  "leadDigest": "sha256:85f232cbc895703259bab14672635515e7b4f2c9f54971255d6ed0c83a62f399",
+  "matchDigest": "sha256:1309d4f8cc3b06f6427e0204d95153e1a26e784c6c4f5dcad9cc7b17d49326b8",
+  "dedupeDigest": "sha256:1a0f707353d288b99b054a7ee38656a74a198b74cd2e5ec37edb18edc8164226",
+  "verifierRunId": "meta-run-8545782f4556f1fd1ecf198b8a59c00b",
+  "outcome": "rejected_at_triage",
+  "recommend": {
+    "action": "reject-lead",
+    "rationale": "Verdict: upheld (rejected at triage). recommendAdmission: false. Quotes are accurate, but the overlap is thematic only: /goal is a generic completion-condition loop driver whose evaluator runs no commands and reads no files, and the page never mentions reviewer feedback, review threads or verifying comments. t3dotgg/sol-loop's value is its per-comment technical-verification method, which the lead itself concedes is outside the native claim. The comparison therefore reduces to loop-driver versus method, not like-for-like substitutes. The match ranks the declared target first at 0.2088 only because of the lead's own comparator wording. Dedupe found no prior lead. The proposed test compares an unspecified condition against a skill and would measure the prompt, not the capability. No experiment is warranted."
+  },
+  "counterevidence": {
+    "searched": "Grepped the captured goal page for review, thread, backlog, queue, criteria, evaluator, commands and files. Confirmed the use-case quotes (acceptance criteria, labeled issue backlog) and the evaluator limits. Looked for any reviewer-feedback or verification text and found none. Checked the match output for non-lexical signals and found none. Checked target and source digests.",
+    "items": [
+      {
+        "summary": "No text on the page mentions code review, reviewer feedback, threads or comment verification.",
+        "source": "evidence/frontier-challenges/2026-12-16-goal-native-vs-sol-loop/sources/claude-code-goal-2026-12-16.md"
+      },
+      {
+        "summary": "The evaluator judges only what Claude surfaces, so thread and CI state cannot be checked independently; this is a documented limit.",
+        "source": "evidence/frontier-challenges/2026-12-16-goal-native-vs-sol-loop/sources/claude-code-goal-2026-12-16.md"
+      },
+      {
+        "summary": "The lead already marks the disposition observed and expects reject or defer; it is honest and not overclaimed.",
+        "source": "evidence/frontier-challenges/2026-12-16-goal-native-vs-sol-loop/sources/claude-code-goal-2026-12-16.md"
+      },
+      {
+        "summary": "Backlog and criteria use cases show a loop driver, which sol-loop needs but does not consist of.",
+        "source": "evidence/frontier-challenges/2026-12-16-goal-native-vs-sol-loop/sources/claude-code-goal-2026-12-16.md"
+      }
+    ]
+  },
+  "independence": "declared-unauthenticated",
+  "declaredSession": {
+    "harness": "Claude Code agent session",
+    "model": "claude-sonnet-5-5",
+    "note": "Separate subagent session dispatched by the orchestrator on the same host as the runner. Declared, not authenticated."
+  },
+  "limitations": [
+    "Independence is declared and unauthenticated; same orchestrator and host as the runner.",
+    "This record is an untrusted Meta assessment, not an approval, an admission or a TM, star, grade or Origin input.",
+    "The captured source is a documentation page; no live fetch or run was made, and upstream SKILL.md bytes for the named skill were not read.",
+    "Defect check: lead digests verified; quotes accurate; no overclaim found."
+  ],
+  "recordedAtUTC": "2026-12-16T03:19:43Z"
+}

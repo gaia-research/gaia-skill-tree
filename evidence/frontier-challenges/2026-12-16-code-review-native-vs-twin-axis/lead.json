@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "challenger-lead-v1",
+  "contractRevision": "challenger-lead-v1.1",
+  "campaignId": "frontier-scout-2026-12-16",
+  "claimId": "native-review-standards-axis-v1",
+  "leadId": "claude-code-review-twin-axis-001",
+  "identity": {
+    "name": "Claude Code /code-review (bundled skill)",
+    "kind": "native-platform",
+    "installable": false,
+    "version": "2.1.348"
+  },
+  "source": {
+    "url": "https://code.claude.com/docs/en/code-review-local.md",
+    "observedAtUTC": "2026-12-16T03:17:22Z",
+    "contentDigest": "sha256:ac9c82c28fbb4168a62b2996bb615ed7de4309ac4d55ccc7e53b6ff1caab4fac",
+    "provider": "Anthropic Claude Code documentation (live, unversioned page); version 2.1.348 from the same host's changelog dated 2026-12-15 and the local claude --version",
+    "capturedBytesPath": "evidence/frontier-challenges/2026-12-16-code-review-native-vs-twin-axis/sources/claude-code-code-review-local-2026-12-16.md"
+  },
+  "capability": {
+    "claim": "The bundled /code-review reviews a branch, PR, path or range for correctness bugs, follows the repository CLAUDE.md and the default branch's REVIEW.md, and reports code that breaks a CLAUDE.md rule as a nit.",
+    "task": "Review changes since a fixed point against the repository's documented coding standards.",
+    "conditions": "Claude Code 2.1.348 session; documented rule sources are CLAUDE.md and root/subdirectory REVIEW.md. The page documents no spec or issue conformance axis."
+  },
+  "comparison": {
+    "comparator": "mattpocock/code-review: two parallel sub-agent reviews of the diff since a fixed point, a Standards axis (repo coding standards) and a Spec axis (the originating issue or spec).",
+    "baseline": "Whether the native command's findings cover the Standards axis findings of the named skill on the same diff; the Spec axis is out of scope of the claim."
+  },
+  "target": {
+    "skillId": "mattpocock/code-review",
+    "kind": "named",
+    "genericSkillId": "requesting-code-review",
+    "scopeRationale": "Only the Standards axis plausibly overlaps; the native docs describe no spec-conformance review, so a substitution claim for the whole skill is not made.",
+    "revision": "f4884fbe43b2136494bc43104236a49f74647fb8",
+    "contentDigest": "sha256:249b3081ad589bc51ede47b2b1fbf935966ccf12cd188f99ba243777f5ea2b9b"
+  },
+  "preliminaryEvidence": [
+    {
+      "polarity": "supports-investigation",
+      "url": "https://code.claude.com/docs/en/code-review-local.md",
+      "summary": "Documents that the review follows CLAUDE.md and REVIEW.md and reports code that breaks a CLAUDE.md rule as a nit, which is a standards check."
+    },
+    {
+      "polarity": "counterevidence",
+      "url": "https://code.claude.com/docs/en/code-review-local.md",
+      "summary": "The page frames the command as finding correctness bugs; it describes no comparison against an issue or spec, so the named skill's Spec axis has no documented native counterpart."
+    },
+    {
+      "polarity": "counterevidence",
+      "url": "https://code.claude.com/docs/en/code-review-local.md",
+      "summary": "Nits are hidden by default on Opus 5.5 and Fable below max effort unless --include-nits is passed, so standards findings may not surface at default settings."
+    }
+  ],
+  "limitations": [
+    "Documentation of a feature is not evidence of its performance; no run was made.",
+    "Named-skill behaviour is taken from its registry description; upstream SKILL.md was not fetched this run (page budget), so the two-axis claim is unchecked against upstream bytes.",
+    "Target contentDigest binds the Gaia registry file at the pinned commit, not upstream bytes.",
+    "Native review is model-mediated; repeat runs may differ.",
+    "Single doc page, one version, one host; no counter-search on third-party reports."
+  ],
+  "dedupe": {
+    "key": "1dd5a5b37c70b5408e251e7f541f5e9088bc0ba29a5bcf3afbe1682458c54cfd",
+    "checkedAtUTC": "2026-12-16T03:18:44Z",
+    "matches": []
+  },
+  "independentTest": {
+    "proposal": "Reviewer-built protocol on a disposable repo: plant N known standards violations stated in a CLAUDE.md plus one spec mismatch in an issue text; run /code-review --include-nits and the named skill on the same diff; score recall of planted violations per axis from raw outputs. Run reviewed code only.",
+    "traceability": "Would bind protocol, fixture and target digests in a frontier-verification-request-v1; not built in this lane."
+  },
+  "disposition": {
+    "status": "candidate",
+    "rationale": "A bundled native command documents standards-rule review, which may substitute for one axis of an installable skill; the claim is narrow and cheap to test.",
+    "nextAction": "Meta triage for verification; no experiment, no admission, no score change."
+  }
+}

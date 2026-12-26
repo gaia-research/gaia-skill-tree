@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "frontier-dedupe-v1",
+  "advisory": true,
+  "authority": "advisory duplicate check; a prior ledger record is not verification and does not block Meta review",
+  "leadId": "claude-code-review-twin-axis-001",
+  "dedupeKey": "1dd5a5b37c70b5408e251e7f541f5e9088bc0ba29a5bcf3afbe1682458c54cfd",
+  "keyBasis": "full",
+  "isDuplicate": false,
+  "duplicates": [],
+  "related": [],
+  "ledger": {
+    "glob": "evidence/frontier-challenges/*/lead.json",
+    "present": true,
+    "scanned": 5,
+    "skipped": []
+  }
+}
