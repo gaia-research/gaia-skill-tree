@@ -1,5 +1,5 @@
 {
- "generation": 2904,
+ "generation": 2905,
  "lane": {
   "entries": [
    {
@@ -8771,7 +8771,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-26T03:47:59.030953Z",
-   "expiresAt": "2026-12-26T04:18:21.496894Z",
+   "expiresAt": "2026-12-26T04:18:28.836651Z",
    "holder": "run-20261226T034759Z-6cd9cd8f"
   }
  },
@@ -225725,6 +225725,7 @@
    "ciResults": [],
    "costUsd": 0.0,
    "decisions": [],
+   "deferred": [],
    "finishedAt": null,
    "floor": {
     "branch": "dev/steward-integration",
@@ -225755,8 +225756,15 @@
     "push": false,
     "routine": null
    },
-   "phase": "verify",
-   "phases": {},
+   "phase": "reobserve",
+   "phases": {
+    "verify": {
+     "deferred": [],
+     "expired": [],
+     "results": [],
+     "status": "ok"
+    }
+   },
    "proofArtifacts": [],
    "pullRequests": [],
    "receipts": [],
@@ -225771,6 +225779,12 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:recover"
+    },
+    {
+     "at": "2026-12-26T03:48:28.099189Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:verify"
     }
    ],
    "thinkingEfforts": [],
@@ -225781,7 +225795,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-26T03:48:21.498636Z",
+ "updatedAt": "2026-12-26T03:48:28.837239Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
