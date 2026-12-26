@@ -191,7 +191,8 @@ the merge, re-run the single build, re-stage `docs/graph/*`. Never hand-merge th
 `review_meta_close.py check` fails if the branch changes `docs/api/v1/trending/**`
 against its base (`--allow-trending` only for release PRs), or if any generated file
 goes back to a state main already replaced, and prints the command that restores
-main's copy. It warns on other changes to warn-only paths. Mid-merge it looks at the
+main's copy. An API file marked `NOTE` is for `gaia dev docs --check` to judge, so run
+that before pushing. It warns on other changes to warn-only paths. Mid-merge it looks at the
 staged result, so files that merely arrive from main are not reported. CI runs the
 same two rules on every PR (`stale-artifact-guard.yml`, shared code in
 `scripts/check_stale_artifacts.py`). If an old state is right, for example a card

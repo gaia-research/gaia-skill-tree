@@ -434,16 +434,20 @@ python3 scripts/check_workflow_hygiene.py --prune-baseline  # drop entries whose
 
 ### H. Stale Artifact Guard fails (generated files go back to an old state)
 `.github/workflows/stale-artifact-guard.yml` stops a PR from putting back an old copy of a generated
-file whose drift `build_docs.py --check` only warns about: trending data, badges, OG cards, OKF, the
-3D layout, and routine API, index and ledger drift (#2500). It usually means a merge of `main` kept
-the branch's copy.
+file that `build_docs.py --check` lets through: trending data, badges, OG cards, OKF, the graph files,
+the 3D layout, weekly reports, and routine API, index and ledger drift (#2500). It usually means a
+merge of `main` kept the branch's copy.
 ```bash
 python3 scripts/check_stale_artifacts.py        # same check as CI: HEAD against origin/main
 python3 scripts/review_meta_close.py check      # the same rules on the staged result, also mid-merge
 ```
 * **`would undo what origin/main already published`**: run the printed `git restore` command, then
-  commit. Each file is listed with the reason: a merge kept the branch's side, or the bytes equal an
-  earlier version.
+  commit. If the branch changes registry sources, run `gaia dev docs` after it and commit the rebuilt
+  files. Each file is listed with the reason: a merge kept the branch's side, or part of it, or the
+  bytes equal an earlier version.
+* **`API file(s) go back to an old state, but the branch changed their sources`**: only a note. What
+  goes back is something `gaia dev docs --check` never forgives, such as the Origin flag, so that
+  check fails unless the file is a correct build.
 * **`review/meta/* branches must keep main's copy`**: a curation branch never changes
   `docs/api/v1/trending/**`. Restore it the same way. No label lifts this rule.
 * **The old state is right** (for example a badge after a rank correction is undone, or a deliberate
@@ -451,9 +455,11 @@ python3 scripts/review_meta_close.py check      # the same rules on the staged r
   warning. Locally, use `review_meta_close.py check --allow-rollback`.
 * **Exit 2**: the history needed for the answer is missing. In a shallow clone run
   `git fetch --unshallow --filter=blob:none origin`. The guard fails closed.
-* New regenerations pass, and so does removing a page that was already published. Automated release
-  branches in this repository may rebuild a file to earlier bytes; a merge that kept an old copy
-  still fails there.
+* New regenerations pass, and so does removing a page that was already published. A rebuild that
+  gives the branch's bytes again after a merge passes when it has everything main changed. The guard
+  cannot tell who is right when both sides changed the same value; if it is the branch, use the label.
+* Automated release branches in this repository may rebuild a file to earlier bytes; a merge that kept
+  an old copy still fails there.
 
 ## 5. Safe Merging & Conflict Resolution
 
