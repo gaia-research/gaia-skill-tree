@@ -297,6 +297,37 @@ def test_a_shared_baseline_never_convicts_a_patch(tmp_path: Path, clock: Clock) 
     assert baseReused == 0 and sensor.count("unpatched") == 2 and sensor.count("patched") == 3
 
 
+@pytest.mark.parametrize("share", [True, False])
+def test_both_trees_get_the_same_inputs_when_one_changes_in_between(
+    tmp_path: Path, clock: Clock, monkeypatch: pytest.MonkeyPatch, share: bool,
+) -> None:
+    """Another process may collect a census while the two trees are made. That is not the patch's doing."""
+
+    repo, runner, sensor, _runId, items = queue(tmp_path, clock, 1)
+    census = Path(".gaia/steward/inputs/github-prs.json")
+    write(repo / census, "before\n")
+    mirror, read, original = routing._mirror_sensor_inputs, [], sensor.scan
+
+    def mirrorThenReplace(source: Path, tree: Path) -> bool:
+        done = mirror(source, tree)
+        write(repo / census, "after\n")
+        return done
+
+    def scan(tree: Path, observedAt: str) -> Any:
+        if tree != repo:
+            read.append((tree / census).read_text())
+        return original(tree, observedAt)
+
+    monkeypatch.setattr(routing, "_mirror_sensor_inputs", mirrorThenReplace)
+    sensor.scan = scan
+    commit = git(repo, "rev-parse", "HEAD")
+    controller = runner._controllerInstance()
+    with SharedObservation(repo, controller) as shared:
+        assert compute_patch_attribution(repo, items[0][1].read_text(), items[0][0], controller, base_commit=commit,
+                                         shared=shared if share else None) == ()
+    assert read == ["before\n", "before\n"]
+
+
 def test_a_scan_with_a_gap_is_never_shared(tmp_path: Path, clock: Clock) -> None:
     repo, runner, sensor, runId, _items = queue(tmp_path, clock, 2, PartialSensor("gap-probe", "gap"))
     trees = duringVerify(runner, sensor)

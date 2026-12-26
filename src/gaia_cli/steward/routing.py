@@ -1107,8 +1107,9 @@ def _safe_directory(root: Path, relative: Path, *, create: bool) -> Path | None:
 
 
 def _mirror_sensor_inputs(repo_root: Path, tree: Path) -> bool:
-    """Copy the checkout's ignored sensor inputs into ``tree``, read-only.
+    """Copy the ignored sensor inputs of ``repo_root`` into ``tree``, read-only.
 
+    ``repo_root`` is the checkout, or a scratch tree that already holds the copy.
     Returns False (the caller fails closed) on any unsafe path: a symlink in any
     component of the source path from the repo root down to every input file,
     a symlink or non-directory in any destination component under the scratch
@@ -1257,7 +1258,9 @@ def compute_patch_attribution(
             worktrees_to_cleanup.append(patched_dir)
             # Detached worktrees lack the ignored sensor inputs, so give both
             # trees the same read-only copy: base and patched then see identical
-            # inputs, and their coverage matches the main scan's.
+            # inputs, and their coverage matches the main scan's. The checkout is
+            # read once: another process may replace an input at any moment, and the
+            # patch must not answer for a difference between two reads.
             if not _mirror_sensor_inputs(repo_root, patched_dir):
                 return None
             if shared is not None:
@@ -1277,10 +1280,8 @@ def compute_patch_attribution(
                 if wt_base.returncode != 0:
                     return None
                 worktrees_to_cleanup.append(base_dir)
-                if not _mirror_sensor_inputs(repo_root, base_dir):
+                if not _mirror_sensor_inputs(patched_dir, base_dir):
                     return None
-                if shared is not None and treeInputs(base_dir / SENSOR_INPUTS_RELATIVE) != inputs:
-                    return None  # an input changed between the two copies: the trees are not comparable
         else:
             # NOT a git repo (e.g. mock test tmp_path)
             def _ignore_patterns(path: str, names: list[str]) -> set[str]:
