@@ -487,3 +487,27 @@ def test_docs_link_writes_the_same_record_on_both_paths(tmp_path: Path, monkeypa
     events = helpers._parse_md(path)[0]["timeline"]
     assert len(events) == 2
     assert list(events[1]) == ["timestamp", "action", "contributor", "details"]
+
+
+def test_steward_skip_reason_is_the_same_in_every_checkout(tmp_path: Path):
+    from gaia_cli.steward.primitives.files import SkipLog
+    from gaia_cli.steward.sensors import _CalibrationGateProbe
+
+    def skipsFor(root: Path, manifest: bool) -> tuple:
+        if manifest:
+            path = root / "registry" / "suites" / "zeta" / "suite.json"
+            path.parent.mkdir(parents=True)
+            path.write_text("[]", encoding="utf-8")
+        else:
+            named = scratchRegistry(root)
+            damagedBody(named, "zeta", "body")
+        skips = SkipLog()
+        assert _CalibrationGateProbe(root, {}, skips).frozen("acme/alpha") is True
+        return skips.entries()
+
+    for manifest, expected in ((False, "registry/named/acme/broken.md"), (True, "registry/suites/zeta/suite.json")):
+        case = tmp_path / str(manifest)
+        short = skipsFor(case / "a", manifest)
+        assert short == skipsFor(case / ("deep-" * 20) / "checkout", manifest)
+        (entry,) = short
+        assert expected in entry["reason"] and str(tmp_path) not in entry["reason"], entry

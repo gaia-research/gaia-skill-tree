@@ -5,6 +5,7 @@ from __future__ import annotations
 import ast
 import hashlib
 import json
+import os
 import re
 from collections import Counter
 from dataclasses import dataclass
@@ -2180,9 +2181,11 @@ class _CalibrationGateProbe:
                 self._frozenUnprovable = True
                 self._frozen = frozenset()
                 if self._skips is not None:
+                    # Name the records relative to the checkout: an absolute path
+                    # would make the same registry report differently per machine.
+                    detail = str(error.message).replace(f"{self._root}{os.sep}", "").replace(os.sep, "/")
                     self._skips.add(
-                        "calibration-gate", "named-records",
-                        f"frozen custody unprovable: {scrub(str(error.message))[:220]}",
+                        "calibration-gate", "named-records", f"frozen custody unprovable: {scrub(detail)}",
                     )
         if self._frozenUnprovable:
             return True
