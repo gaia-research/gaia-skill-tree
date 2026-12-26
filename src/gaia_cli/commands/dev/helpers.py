@@ -1,3 +1,4 @@
+import argparse
 import sys
 import os
 import json
@@ -755,6 +756,17 @@ def _add_restamp_flag(parser) -> None:
     )
 
 
+class TypedNoBuild(argparse.Action):
+    """``--no-build``, remembering that it was typed: ``no_build`` is also the default."""
+
+    def __init__(self, option_strings, dest, **kwargs):
+        super().__init__(option_strings, dest, nargs=0, **kwargs)
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        setattr(namespace, self.dest, True)
+        namespace.noBuildTyped = True
+
+
 def _add_build_flags(parser, verb: str) -> None:
     """Attach the standard docs-rebuild opt-in/opt-out flags to a mutating dev parser.
 
@@ -775,7 +787,7 @@ def _add_build_flags(parser, verb: str) -> None:
     group.add_argument(
         "--no-build",
         dest="no_build",
-        action="store_true",
+        action=TypedNoBuild,
         help=f"Skip rebuilding docs and graph assets after {verb} (default)",
     )
     parser.set_defaults(no_build=True)

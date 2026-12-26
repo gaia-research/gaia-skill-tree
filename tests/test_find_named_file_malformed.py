@@ -290,6 +290,58 @@ def test_docs_link_notes_are_recorded_once_beside_a_damaged_body(tmp_path: Path,
     assert bad.read_bytes() == original
 
 
+def test_docs_link_clear_follows_the_same_rule(tmp_path: Path, alpha: Path, capsys):
+    updateNamed(tmp_path, *EDIT)
+    bad = writeOther(alpha, DAMAGED % b"")
+    assertRefused(tmp_path, alpha, capsys, "--docs-link", "")
+    updateNamed(tmp_path, "--docs-link", "", "--no-build")
+    meta, _ = helpers._parse_md(alpha)
+    assert "links" not in meta
+    assert meta["timeline"][-1]["details"] == "Cleared documentation link (links.docs)."
+    bad.write_bytes(DAMAGED % b"frozen: true\nsuiteComponents: [acme/alpha]\n")
+    assertRefused(tmp_path, alpha, capsys, "--docs-link", "", "--no-build", expect="is frozen")
+
+
+@pytest.mark.parametrize("build", [(), ("--build",)])
+def test_docs_link_needs_a_typed_no_build(tmp_path: Path, alpha: Path, capsys, build):
+    # no_build defaults to True, so only the typed flag asks for the exception.
+    writeOther(alpha, DAMAGED % b"")
+    assertRefused(tmp_path, alpha, capsys, "--docs-link", DOCS, *build)
+
+
+def updateNamedOptions(parserModule: str) -> dict:
+    """``dest -> action`` for every update-named argument, read from the live parser."""
+    import argparse
+    from importlib import import_module
+
+    parser, _ = import_module(parserModule).get_parser()
+    for name in ("dev", "update-named"):
+        parser = next(
+            action.choices[name] for action in parser._actions if isinstance(action, argparse._SubParsersAction)
+        )
+    return {action.dest: action for action in parser._actions if action.dest != "help"}
+
+
+@pytest.mark.parametrize("parserModule", ["gaia_cli.main", "gaia_cli.impl"])
+def test_docs_link_only_condition_knows_every_update_named_option(parserModule: str):
+    from gaia_cli.commands.dev.named import recordChangeArgs
+
+    allowed = {"skill_id", "docs_link", "notes", "no_build"}
+    unknown = set(updateNamedOptions(parserModule)) - allowed - set(recordChangeArgs)
+    assert not unknown, f"add to recordChangeArgs (or prove harmless and allow): {sorted(unknown)}"
+
+
+def test_docs_link_with_any_other_change_refuses(tmp_path: Path, alpha: Path, capsys):
+    from gaia_cli.commands.dev.named import recordChangeArgs
+
+    writeOther(alpha, DAMAGED % b"")
+    options = updateNamedOptions("gaia_cli.main")
+    for name in recordChangeArgs:
+        flag = options[name].option_strings[0]
+        for value in (*(options[name].choices or ("some value",)), *(() if options[name].choices else ("",))):
+            assertRefused(tmp_path, alpha, capsys, *EDIT, f"{flag}={value}")
+
+
 # The header is damaged, or cannot be told apart from the body.
 UNPROVABLE = {
     "damaged-byte-in-header": b"---\nid: zeta/other\nnote: \xff\n---\nbody\n",

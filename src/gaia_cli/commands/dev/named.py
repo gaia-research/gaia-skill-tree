@@ -43,6 +43,28 @@ def _preflight_no_manual_origin(args) -> None:
     )
 
 
+# Every update-named option that changes the record beyond links.docs. A test reads
+# the parser, so an option that is missing here fails there.
+recordChangeArgs = (
+    "status", "description", "name", "title", "catalog_ref", "generic_ref", "suite_components",
+    "suite_ref", "installation_file", "origin", "github_link", "installable",
+)
+
+
+def isDocsLinkOnly(args) -> bool:
+    """True for the one edit that may proceed past another record's damaged body (#2608).
+
+    It changes links.docs alone and ``--no-build`` was typed, so it recalculates no
+    trust, touches no suite or status field, and needs no other record's body.
+    """
+    return (
+        getattr(args, "docs_link", None) is not None
+        and getattr(args, "no_build", False) is True
+        and getattr(args, "noBuildTyped", False) is True
+        and all(getattr(args, name, None) is None for name in recordChangeArgs)
+    )
+
+
 def meta_update_named_command(args):
     registry_path = args.registry
     skill_id = args.skill_id.lstrip("/")
@@ -69,13 +91,7 @@ def meta_update_named_command(args):
                 fix="Provide a fuller description or omit --description.",
             )
 
-    # An explicitly no-build provenance-only edit never recalculates trust,
-    # changes suite/status fields, or rewrites any other named record.
-    docsLinkOnly = (getattr(args, "docs_link", None) is not None and getattr(args, "no_build", False)
-                    and all(getattr(args, attr, None) is None for attr in (
-                        "status", "description", "name", "title", "catalog_ref", "generic_ref",
-                        "suite_components", "suite_ref", "installation_file", "origin", "github_link", "installable",
-                    )))
+    docsLinkOnly = isDocsLinkOnly(args)
     _run_dev_preflights([
         lambda: preflightNamedSkillMutable(registry_path, skill_id, isolateUnrelatedBodies=docsLinkOnly),
         lambda: _preflight_no_manual_origin(args),
