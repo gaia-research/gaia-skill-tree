@@ -12,6 +12,12 @@ lead's integrate step from a recorded agent.verify outcome). A skeleton is inert
 consumer rejects any record with an empty field, so drafting cannot resolve or
 exempt anything.
 
+Evidence describes a flagged line and never quotes it. ``evidenceProblems`` is
+the shared check: text the secret scanner itself would flag becomes a new
+finding once the record is committed (#2770). ``hash`` refuses such a record,
+and so does ``draft --write`` when it finds one already in place. Both name the
+field and the pattern, never the text.
+
     python scripts/steward_credential_disposition.py draft <debtId>
     python scripts/steward_credential_disposition.py draft <debtId> --write
     python scripts/steward_credential_disposition.py hash <record.json>
@@ -36,6 +42,35 @@ if str(REPOROOT / "src") not in sys.path:
 from gaia_cli.steward import credentialDispositions as records  # noqa: E402
 from gaia_cli.steward.models import Subject, debtIdFor  # noqa: E402
 from gaia_cli.steward.sensors_security import SecretScanSensor, _SecretTally  # noqa: E402
+
+
+def evidenceProblems(value: object, label: str) -> list[str]:
+    """Name every scanner pattern that ``value`` matches; the matched text is never returned.
+
+    The scanner decides, not a copy of its patterns. It reads the raw JSON file,
+    where a quote or a line break is escaped, so the text is checked both as
+    written and as JSON stores it.
+    """
+
+    forms = [json.dumps(value), json.dumps(value, ensure_ascii=False)]
+    forms += [item for item in (value if isinstance(value, list) else [value]) if isinstance(item, str)]
+    patterns = {
+        finding["pattern"]
+        for text in forms
+        for finding in SecretScanSensor._findings(label, text, _SecretTally())
+    }
+    return [
+        f"{label} matches the secret scanner's {name} pattern; describe the flagged line, never quote it"
+        for name in sorted(patterns)
+    ]
+
+
+def _existingProblems(path: Path, label: str) -> list[str]:
+    try:
+        body = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    return evidenceProblems(body.get("evidence"), f"{label}: evidence") if isinstance(body, dict) else []
 
 
 def draftRecords(root: Path, debtId: str, observedAt: str = "1970-01-01T00:00:00Z") -> list[dict]:
@@ -92,15 +127,21 @@ def main(argv: list[str] | None = None) -> int:
     draft.add_argument("debtId")
     draft.add_argument("--root", type=Path, default=REPOROOT)
     draft.add_argument("--write", action="store_true", help="write one file per finding instead of printing")
-    digest = commands.add_parser("hash", help="print the reviewed-content sha256 of one record file")
-    digest.add_argument("record", type=Path)
+    hasher = commands.add_parser("hash", help="print the reviewed-content sha256 of one record file")
+    hasher.add_argument("record", type=Path)
     args = parser.parse_args(argv)
     if args.command == "hash":
         try:
-            print(records.contentSha256(json.loads(args.record.read_text(encoding="utf-8"))))
+            body = json.loads(args.record.read_text(encoding="utf-8"))
+            problems = evidenceProblems(body.get("evidence"), f"{args.record}: evidence")
+            digest = records.contentSha256(body)
         except (OSError, ValueError, AttributeError) as exc:
             print(f"cannot hash {args.record}: {exc}", file=sys.stderr)
             return 1
+        if problems:
+            print("\n".join(problems), file=sys.stderr)
+            return 1
+        print(digest)
         return 0
     root = args.root.resolve()
     try:
@@ -116,6 +157,8 @@ def main(argv: list[str] | None = None) -> int:
     for skeleton in skeletons:
         out = target / records.recordName(skeleton["debtId"], skeleton["fingerprint"], skeleton["occurrence"])
         if out.exists():
+            for problem in _existingProblems(out, out.relative_to(root).as_posix()):
+                print(problem, file=sys.stderr)
             print(f"refusing to overwrite {out.relative_to(root)}", file=sys.stderr)
             return 1
         out.write_text(json.dumps(skeleton, indent=2) + "\n", encoding="utf-8")

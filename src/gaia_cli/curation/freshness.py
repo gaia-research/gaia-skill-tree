@@ -9,6 +9,8 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from pathlib import Path
 
+from gaia_cli.curation.errors import CATALOG_DISAGREES
+
 
 def _canonical_digest(value):
     from gaia_cli.intakeAdapter import _canonicalDigest
@@ -120,7 +122,7 @@ def verifyPacketFreshness(packet, registryPath='.', fetcher=None) -> list[str]:
                         projected[rid]["prerequisites"] = sorted(row.get("prerequisites", []))
                 canonical = {key: semantics[key] for key in semantics if "/" not in key}
                 if projected != canonical:
-                    errors.append(f"live generic catalogs disagree: {name}")
+                    errors.append(f"{CATALOG_DISAGREES}: {name}")
 
     source = packet.get("source")
     source = source if isinstance(source, dict) else {}
