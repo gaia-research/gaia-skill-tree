@@ -1,0 +1,48 @@
+diff --git a/founder/steward/security-dispositions/f8f331ec1404ea92-0fdcab4106d5-0.json b/founder/steward/security-dispositions/f8f331ec1404ea92-0fdcab4106d5-0.json
+new file mode 100644
+index 000000000..0de5341c2
+--- /dev/null
++++ b/founder/steward/security-dispositions/f8f331ec1404ea92-0fdcab4106d5-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:claude-skills-impeccable-scripts-live-poll-mjs:f8f331ec1404ea92",
++  "path": ".claude/skills/impeccable/scripts/live-poll.mjs",
++  "line": 160,
++  "pattern": "credential-assignment",
++  "fingerprint": "0fdcab4106d5",
++  "occurrence": 0,
++  "contextSha256": "53491ed23029a7fde3f250c4767244ad7ab0e662f74d07818408974e7a02c9ae",
++  "policy": "D1",
++  "disposition": "runtime-header-construction",
++  "evidence": "Line 160 of .claude/skills/impeccable/scripts/live-poll.mjs sits in exported async function fetchNextEvent(base, token, options object), declared at line 150. The statement is a fetch whose URL is a template literal that places the function parameter token into a query-string parameter named token, followed by the computed timeout slice and the DEFAULT_EVENT_LEASE_MS constant. No string literal in the file holds a token value. Callers: runPollOnce (line 245) and runPollStream (line 260) pass through the token they receive, and pollCli passes info.token (read at line 331 by readServerInfo, lines 27-33, from the live server info record). live-server.mjs line 2290 generates that value with randomUUID() once per process and line 2312 writes it into the info record. The .agents/skills/impeccable/scripts/live-poll.mjs mirror is byte-identical: sha256 d99745348b5aef842cbf0a5c46522b95df3635d0baa31f36246251808e5bc1af for both files, and the same git blob 1e1259fb. Reproduced from current head: draft reports fingerprint 0fdcab4106d5 at line 160, occurrence 0.",
++  "author": "builder-haiku-5.5-f771",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/f8f331ec1404ea92-7b132df01592-0.json b/founder/steward/security-dispositions/f8f331ec1404ea92-7b132df01592-0.json
+new file mode 100644
+index 000000000..372d7826d
+--- /dev/null
++++ b/founder/steward/security-dispositions/f8f331ec1404ea92-7b132df01592-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:claude-skills-impeccable-scripts-live-poll-mjs:f8f331ec1404ea92",
++  "path": ".claude/skills/impeccable/scripts/live-poll.mjs",
++  "line": 121,
++  "pattern": "credential-assignment",
++  "fingerprint": "7b132df01592",
++  "occurrence": 0,
++  "contextSha256": "70fe92ef22722c68aed8531904ed197244100ed4033428cfad479025603602f8",
++  "policy": "D1",
++  "disposition": "runtime-header-construction",
++  "evidence": "Line 121 of .claude/skills/impeccable/scripts/live-poll.mjs sits in exported async function fetchServerStatus(base, token), declared at line 120. The statement is a fetch whose URL is a template literal that places the function parameter token into a query-string parameter named token, after the base origin path. No string literal in the file holds a token value; the only token-like content is that runtime parameter. Callers: fetchServerStatus is called at line 143 inside waitForEventAck, which is reached from runPollStream and runPollOnce, and pollCli passes info.token (read at line 331 by readServerInfo, lines 27-33, from the live server info record). live-server.mjs line 2290 assigns state.token from randomUUID() once per process and line 2312 writes that value into the info record, so it is a per-process random identifier, not a stored secret. The .agents/skills/impeccable/scripts/live-poll.mjs mirror is byte-identical: sha256 d99745348b5aef842cbf0a5c46522b95df3635d0baa31f36246251808e5bc1af for both files, and the same git blob 1e1259fb. Reproduced from current head: draft reports fingerprint 7b132df01592 at line 121, occurrence 0.",
++  "author": "builder-haiku-5.5-f771",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}

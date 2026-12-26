@@ -1,0 +1,37 @@
+{
+  "bundleId": "bab51000bfb394d6af2dcf10ee56328ad6bad385e323ed7f4f9244674147cb32",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "e92ab1a5179da579842a91649e255d0370c0f27a9f208200d4abb97ebfe2a12a",
+        "size": 4232
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "9558040021e46911a2497e6f5940069607d60cdc588e340c619abfd806f9031e",
+        "size": 7642
+      }
+    },
+    "debtId": "debt:credential_review:claude-skills-impeccable-scripts-live-poll-mjs:553f98992abb58c0",
+    "dispatchId": "dispatch-a62a5e0e2c2bf04739ac",
+    "dispatchReceiptId": "steward-20261225T032418Z-e1459282c557b69f",
+    "kind": "build",
+    "noChange": false,
+    "parent": "d00a8a5c05bc4b93fff3918e4ffbfc80cd9b2c3e0ce912e8bd7aba65d5a8690d",
+    "scanReceiptId": "steward-20261225T032418Z-e04dd0d0b58a79bd",
+    "sourceCommit": "2dd0cfc37edd11ab30dd789c236a8cdffaaf68f6",
+    "summary": "credential disposition records for live-poll.mjs",
+    "writer": {
+      "agentId": "builder-haiku-5.5-f771",
+      "effort": "high",
+      "model": "haiku",
+      "role": "builder",
+      "runId": "run-20261226T025331Z-26292e21"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-26T03:37:28Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}

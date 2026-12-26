@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:claude-skills-impeccable-scripts-live-poll-mjs:553f98992abb58c0",
+      "exitCode": 0,
+      "output": "[\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:claude-skills-impeccable-scripts-live-poll-mjs:f8f331ec1404ea92\",\n    \"path\": \".claude/skills/impeccable/scripts/live-poll.mjs\",\n    \"line\": 121,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"7b132df01592\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"70fe92ef22722c68aed8531904ed197244100ed4033428cfad479025603602f8\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  },\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:claude-skills-impeccable-scripts-live-poll-mjs:f8f331ec1404ea92\",\n    \"path\": \".claude/skills/impeccable/scripts/live-poll.mjs\",\n    \"line\": 160,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"0fdcab4106d5\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"53491ed23029a7fde3f250c4767244ad7ab0e662f74d07818408974e7a02c9ae\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  }\n]"
+    },
+    {
+      "contractIndex": 1,
+      "command": "sed -n '121p;160p' .claude/skills/impeccable/scripts/live-poll.mjs",
+      "exitCode": 0,
+      "output": "const res = await fetch(`${base}/status?token=${token}`);\n    const res = await fetch(`${base}/poll?token=${token}&timeout=${slice}&leaseMs=${DEFAULT_EVENT_LEASE_MS}`);"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --name-only origin/dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/f8f331ec1404ea92-0fdcab4106d5-0.json\nfounder/steward/security-dispositions/f8f331ec1404ea92-7b132df01592-0.json"
+    },
+    {
+      "contractIndex": 2,
+      "command": "! git diff --name-only origin/dev/steward-integration...HEAD | grep -v '^founder/steward/security-dispositions/'",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --stat origin/dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": ".../f8f331ec1404ea92-0fdcab4106d5-0.json               | 18 ++++++++++++++++++\n .../f8f331ec1404ea92-7b132df01592-0.json               | 18 ++++++++++++++++++\n 2 files changed, 36 insertions(+)"
+    },
+    {
+      "contractIndex": 3,
+      "command": "sed -n '120,121p;143p;150p;160p;245p;260p' .claude/skills/impeccable/scripts/live-poll.mjs",
+      "exitCode": 0,
+      "output": "export async function fetchServerStatus(base, token) {\n  const res = await fetch(`${base}/status?token=${token}`);\n    const status = await fetchServerStatus(base, token);\nexport async function fetchNextEvent(base, token, { totalDeadline } = {}) {\n    const res = await fetch(`${base}/poll?token=${token}&timeout=${slice}&leaseMs=${DEFAULT_EVENT_LEASE_MS}`);\n  const event = await fetchNextEvent(base, token, { totalDeadline: deadline });\n    const event = await fetchNextEvent(base, token);"
+    },
+    {
+      "contractIndex": 3,
+      "command": "grep -n 'fetchServerStatus(\\|fetchNextEvent(\\|readServerInfo\\|info.token' .claude/skills/impeccable/scripts/live-poll.mjs",
+      "exitCode": 0,
+      "output": "27:function readServerInfo() {\n120:export async function fetchServerStatus(base, token) {\n143:    const status = await fetchServerStatus(base, token);\n150:export async function fetchNextEvent(base, token, { totalDeadline } = {}) {\n245:  const event = await fetchNextEvent(base, token, { totalDeadline: deadline });\n260:    const event = await fetchNextEvent(base, token);\n331:  const info = readServerInfo();\n345:      await postReply(base, info.token, reply);\n363:      await runPollStream(base, info.token, { ackTimeoutMs });\n369:    await runPollOnce(base, info.token, { totalTimeout });"
+    },
+    {
+      "contractIndex": 3,
+      "command": "sed -n '2290p;2312p' .claude/skills/impeccable/scripts/live-server.mjs",
+      "exitCode": 0,
+      "output": "state.token = randomUUID();\n  writeLiveServerInfo(process.cwd(), { pid: process.pid, port: state.port, token: state.token });"
+    },
+    {
+      "contractIndex": 3,
+      "command": "sha256sum .claude/skills/impeccable/scripts/live-poll.mjs .agents/skills/impeccable/scripts/live-poll.mjs",
+      "exitCode": 0,
+      "output": "d99745348b5aef842cbf0a5c46522b95df3635d0baa31f36246251808e5bc1af  .claude/skills/impeccable/scripts/live-poll.mjs\nd99745348b5aef842cbf0a5c46522b95df3635d0baa31f36246251808e5bc1af  .agents/skills/impeccable/scripts/live-poll.mjs"
+    },
+    {
+      "contractIndex": 3,
+      "command": "git ls-files -s .claude/skills/impeccable/scripts/live-poll.mjs .agents/skills/impeccable/scripts/live-poll.mjs",
+      "exitCode": 0,
+      "output": "100644 1e1259fbc460281a7fac900968b0b8a83dd8fddf 0\t.agents/skills/impeccable/scripts/live-poll.mjs\n100644 1e1259fbc460281a7fac900968b0b8a83dd8fddf 0\t.claude/skills/impeccable/scripts/live-poll.mjs"
+    },
+    {
+      "contractIndex": 3,
+      "command": "python -m pytest tests/steward/test_credential_dispositions.py -q",
+      "exitCode": 0,
+      "output": "........................................................................ [ 28%]\n........................................................................ [ 56%]\n........................................................................ [ 85%]\n......................................                                   [100%]\n254 passed in 15.89s"
+    },
+    {
+      "contractIndex": 4,
+      "command": "! grep -E '\"(verifiedBy|verifiedAt|verificationReceipt)\": \"[^\"]' founder/steward/security-dispositions/f8f331ec1404ea92-7b132df01592-0.json founder/steward/security-dispositions/f8f331ec1404ea92-0fdcab4106d5-0.json",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "contractIndex": 4,
+      "command": "grep -HE '\"(verifiedBy|verifiedAt|verificationReceipt)\"' founder/steward/security-dispositions/f8f331ec1404ea92-7b132df01592-0.json founder/steward/security-dispositions/f8f331ec1404ea92-0fdcab4106d5-0.json",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/f8f331ec1404ea92-7b132df01592-0.json:  \"verifiedBy\": \"\",\nfounder/steward/security-dispositions/f8f331ec1404ea92-7b132df01592-0.json:  \"verifiedAt\": \"\",\nfounder/steward/security-dispositions/f8f331ec1404ea92-7b132df01592-0.json:  \"verificationReceipt\": \"\",\nfounder/steward/security-dispositions/f8f331ec1404ea92-0fdcab4106d5-0.json:  \"verifiedBy\": \"\",\nfounder/steward/security-dispositions/f8f331ec1404ea92-0fdcab4106d5-0.json:  \"verifiedAt\": \"\",\nfounder/steward/security-dispositions/f8f331ec1404ea92-0fdcab4106d5-0.json:  \"verificationReceipt\": \"\","
+    },
+    {
+      "contractIndex": 4,
+      "command": "python scripts/check_security_dispositions.py",
+      "exitCode": 0,
+      "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here"
+    }
+  ]
+}
