@@ -542,9 +542,9 @@ def build_okf_bundle(check: bool) -> bool:
     # write that same path in main(): build_okf_bundle (registry/gaia.json)
     # runs first, then build_skills_index (buildSkillsIndex.py, reads
     # docs/okf/skills/*.md) runs last and wins in write mode — so the committed
-    # index.json is buildSkillsIndex's output. build_okf_bundle.py only
-    # classifies `basic` skills (extra/ultimate come out empty), so its output
-    # can never match the committed file, making that comparison a permanent
+    # index.json is buildSkillsIndex's output. build_okf_bundle.py lists the
+    # same skills but sorts them by name, not by id, so its output does not
+    # match the committed file, making that comparison a permanent
     # false positive (`diff okf_dir diff_files: ['index.json']`).
     # build_skills_index (the authoritative writer) has its own --check step,
     # so genuine docs/okf/index.json drift is still caught there.
