@@ -74,12 +74,14 @@ from gaia_cli.steward.ledger import (
     formatTime,
     leaseHolder,
     parseTime,
+    readLedger,
     release_lease,
     set_lane,
     transition_work,
     update,
     upsert_work,
 )
+from gaia_cli.steward.ledgertelemetry import LedgerTelemetry, operationOf
 from gaia_cli.steward.lane import (
     Lane,
     LaneError,
@@ -502,6 +504,8 @@ class FullRunner:
         self._policy: StewardPolicy | None = None
         self._controller: StewardController | None = None
         self._scans: dict[str, ScanResult] = {}
+        self._snapshot: dict[str, Any] | None = None
+        self._telemetry = LedgerTelemetry(self.root, transport=config.store.transport, clock=config.clock)
         self._handlers: dict[str, Callable[[str], bool]] = {
             "reconcile": self._phaseReconcile,
             "observe": self._phaseObserve,
@@ -541,16 +545,45 @@ class FullRunner:
             self._controller = factory()
         return self._controller
 
-    def _update(self, mutate: Callable[[dict[str, Any]], Any], message: str = "steward full") -> Any:
-        result, _version = update(
-            self.config.store, mutate, retries=CONTENDEDRETRIES,
-            clock=self.config.clock, message=message,
-        )
+    def _update(self, mutate: Callable[[dict[str, Any]], Any], message: str = "steward full",
+                runId: str | None = None) -> Any:
+        try:
+            result, _version = update(
+                self.config.store, mutate, retries=CONTENDEDRETRIES,
+                clock=self.config.clock, message=message,
+                observe=lambda batch: self._telemetry.record(batch, operation=operationOf(message), runId=runId),
+            )
+        finally:
+            self._forget()
         return result
 
     def _load(self) -> dict[str, Any]:
-        document, _ = self.config.store.load()
-        return document
+        """The ledger as the current decision sees it. Read only; never change what this returns.
+
+        One decision reads the ledger once. Every read up to the runner's next
+        write returns that same snapshot, so an append by another process cannot
+        put two ledger states into one decision. A write, or `_forget`, ends the
+        decision; the write itself is checked again against the document it lands on.
+        """
+
+        if self._snapshot is None:
+            self._snapshot, _version = readLedger(
+                self.config.store, observe=lambda batch: self._telemetry.record(batch, operation="read"))
+        return self._snapshot
+
+    def _forget(self) -> None:
+        """Start a new decision: the next read goes to the ledger."""
+
+        self._snapshot = None
+
+    def _runIn(self, runId: str) -> tuple[dict[str, Any], dict[str, Any]]:
+        """The ledger and this run in it, from one snapshot."""
+
+        doc = self._load()
+        run = doc["runs"].get(runId)
+        if run is None:
+            raise UnknownRun(f"unknown run {runId}")
+        return doc, run
 
     def _ledgerInfo(self, version: str | None = None) -> dict[str, Any]:
         info: dict[str, Any] = {
@@ -603,13 +636,10 @@ class FullRunner:
                 acquire_lease(doc, RUNLEASE, runId, now, self.config.lease_ttl_seconds)
             return apply(doc, run)
 
-        return self._update(mutate, message)
+        return self._update(mutate, message, runId)
 
     def _loadRun(self, runId: str) -> dict[str, Any]:
-        run = self._load()["runs"].get(runId)
-        if run is None:
-            raise UnknownRun(f"unknown run {runId}")
-        return run
+        return self._runIn(runId)[1]
 
     def _allowedModels(self, role: str, run: Mapping[str, Any] | None = None) -> tuple[str, ...]:
         return allowedModels(self.config, role, run)
@@ -750,7 +780,7 @@ class FullRunner:
             acquire_lease(doc, RUNLEASE, runId, now, self.config.lease_ttl_seconds)
             return {"existing": False, "unresolved": len(unresolved)}
 
-        outcome = self._update(mutate, "steward full start")
+        outcome = self._update(mutate, "steward full start", runId)
         if outcome["existing"]:
             return RunView(
                 runId=None, mode=mode, status="observing-existing", phase=None,
@@ -843,7 +873,7 @@ class FullRunner:
             acquire_lease(doc, RUNLEASE, runId, now, self.config.lease_ttl_seconds)
             return {"state": "acquired"}
 
-        outcome = self._update(mutate, "steward full resume")
+        outcome = self._update(mutate, "steward full resume", runId)
         if outcome["state"] == "acquired":
             return self.advance(runId)
         if outcome["state"] == "other":
@@ -861,6 +891,7 @@ class FullRunner:
         """Run phases from the recorded phase until done or a driver is needed."""
 
         while True:
+            self._forget()
             run = self._loadRun(runId)
             if run["status"] not in OPENRUNSTATES:
                 break
@@ -1123,16 +1154,16 @@ class FullRunner:
         # Writes switched off (or a rule disabled) since the closures were emitted: the runner ends them here (B7 D3).
         self._cancelClosuresWhenDisabled(runId)
         current = self._loadRun(runId)
-        desk = None
         if current["status"] == "awaiting-action" and not self._pending(current):
-            # The driver's outcomes changed what the founder should see (an escalation, a landing).
-            desk = self._buildDesk(runId, self._load(), current, now)
+            # The desk needs a scan. Take it now, so that building the desk below costs no scan inside the write.
+            self._scanFor(runId)
 
         def apply(doc: dict[str, Any], run: dict[str, Any]) -> None:
             if run["status"] != "awaiting-action" or self._pending(run):
                 return
-            if desk is not None:
-                run["desk"] = desk
+            # The driver's outcomes changed what the founder should see (an escalation, a landing). The desk is built
+            # from the very document it is stored in, never from an earlier read.
+            run["desk"] = self._buildDesk(runId, doc, run, now)
             if run.get("deferred"):
                 # Deferred verification is never "nothing further": stay awaiting-action, but do
                 # not hold the lease for work no driver can finish.
@@ -1154,34 +1185,30 @@ class FullRunner:
         self._mutateRun(runId, apply, message=f"steward full {status}")
 
     def _markAwaiting(self, runId: str) -> None:
-        run = self._loadRun(runId)
-        pending = self._pending(run)
-        if not pending or run["status"] not in OPENRUNSTATES:
-            return
-        text = (
-            f"perform {len(pending)} pending action(s) ({', '.join(sorted({a['type'] for a in pending}))}), "
-            f"record each with `gaia steward full record {runId} <stepId> --input FILE`, then "
-            f"`gaia steward full run --resume {runId}`"
-        )
-        stuck = [a["recoveryBlocked"] for a in pending if a.get("recoveryBlocked")]
-        if stuck:
-            # A pending build whose original prompt could not be restored is not performable; say so plainly.
-            text = (
-                f"{stuck[0]}. The builder prompt for pending work cannot be restored from its original dispatch; "
-                f"repair the shared steward/evidence transport, then `gaia steward full run --resume {runId}`. "
-                "Nothing was re-dispatched and nothing will be."
-            )
-        # The run stops before `report`, but the person still deserves the desk as of now.
-        desk = None
-        if runId in self._scans:
-            desk = self._buildDesk(runId, self._load(), run, self._now())
+        now = self._now()
 
-        def apply(doc: dict[str, Any], record: dict[str, Any]) -> None:
-            if record["status"] in OPENRUNSTATES:
-                record["status"] = "awaiting-action"
-                record["nextAction"] = text
-                if desk is not None:
-                    record["desk"] = desk
+        def apply(doc: dict[str, Any], run: dict[str, Any]) -> None:
+            pending = self._pending(run)
+            if not pending or run["status"] not in OPENRUNSTATES:
+                return
+            text = (
+                f"perform {len(pending)} pending action(s) ({', '.join(sorted({a['type'] for a in pending}))}), "
+                f"record each with `gaia steward full record {runId} <stepId> --input FILE`, then "
+                f"`gaia steward full run --resume {runId}`"
+            )
+            stuck = [a["recoveryBlocked"] for a in pending if a.get("recoveryBlocked")]
+            if stuck:
+                # A pending build whose original prompt could not be restored is not performable; say so plainly.
+                text = (
+                    f"{stuck[0]}. The builder prompt for pending work cannot be restored from its original dispatch; "
+                    f"repair the shared steward/evidence transport, then `gaia steward full run --resume {runId}`. "
+                    "Nothing was re-dispatched and nothing will be."
+                )
+            run["status"] = "awaiting-action"
+            run["nextAction"] = text
+            if runId in self._scans:
+                # The run stops before `report`, but the person still deserves the desk as of now.
+                run["desk"] = self._buildDesk(runId, doc, run, now)
 
         self._mutateRun(runId, apply, message="steward full awaiting-action")
 
@@ -1217,7 +1244,8 @@ class FullRunner:
         return desk
 
     def status(self) -> StatusView:
-        doc = self._load()
+        # Read-only: it takes its own snapshot and records no telemetry.
+        doc, _version = self.config.store.load()
         now = self._now()
         held = leaseHolder(doc, RUNLEASE, now)
         holderRun = doc["runs"].get(held, {}) if held else {}
@@ -1299,6 +1327,7 @@ class FullRunner:
         authorization = reverifyAuthorization(self.root, ruling)
         ruling = authorization.ruling
 
+        self._forget()
         doc = self._load()
         run = doc["runs"].get(runId)
         if run is None:
@@ -1652,9 +1681,8 @@ class FullRunner:
         if not isinstance(outcome, Mapping):
             raise RecordRefused("outcome must be a JSON object")
         outcome = copy.deepcopy(dict(outcome))
-        run = self._load()["runs"].get(runId)
-        if run is None:
-            raise UnknownRun(f"unknown run {runId}")
+        self._forget()
+        run = self._loadRun(runId)
         action = next((a for a in run["actions"] if a["stepId"] == stepId), None)
         if action is None:
             raise RecordRefused(f"run {runId} has no action with step id {stepId!r}")
@@ -2217,6 +2245,7 @@ class FullRunner:
     def _scanFor(self, runId: str) -> ScanResult:
         if runId not in self._scans:
             self._scans[runId] = self._controllerInstance().scan(self.root)
+            self._forget()  # a scan takes minutes; the next decision starts from the ledger as it is now
         return self._scans[runId]
 
     # ------------------------------------------------------------------
@@ -2241,17 +2270,16 @@ class FullRunner:
                     integration = head.stdout.strip()
                 else:
                     reason = f"{self.config.remote}/{branch} did not resolve after fetch"
-        doc = self._load()
-        run = doc["runs"][runId]
-        followUp = [e for e in run["unresolvedWork"] if doc["work"].get(e["debtId"], {}).get("state") in ACTIVEWORK]
-        summary = {
+        summary: dict[str, Any] = {
             "sourceHead": source, "integrationHead": integration, "integrationBranch": branch,
-            "unresolvedWork": len(followUp),
         }
         if reason:
             summary["integrationHeadUnknown"] = reason
 
-        def updates(_doc: dict[str, Any], record: dict[str, Any]) -> None:
+        def updates(doc: dict[str, Any], record: dict[str, Any]) -> None:
+            followUp = [e for e in record["unresolvedWork"]
+                        if doc["work"].get(e["debtId"], {}).get("state") in ACTIVEWORK]
+            record["phases"]["reconcile"] = dict(summary, unresolvedWork=len(followUp))
             record["sourceHead"] = source
             record["integrationHead"] = integration
             record["unresolvedWork"] = followUp
@@ -2430,8 +2458,8 @@ class FullRunner:
 
     def _phaseTriage(self, runId: str) -> bool:
         scan = self._scanFor(runId)
-        doc = self._load()
-        sets = self._triageSets(scan, doc["runs"][runId], doc["work"])
+        doc, run = self._runIn(runId)
+        sets = self._triageSets(scan, run, doc["work"])
         summary = {key: value for key, value in sets.items() if key != "debts"}
         summary["counts"] = {
             "A": len(sets["classA"]), "B": len(sets["classB"]),
@@ -2462,18 +2490,16 @@ class FullRunner:
         # Forge-executed closures first. While any closure awaits its driver outcome the
         # phase waits, so nothing is repeated or lost on resume.
         self._cancelClosuresWhenDisabled(runId)
-        doc = self._load()
-        run = doc["runs"][runId]
-        if self._pending(run, CLOSEACTION):
+        if self._pending(self._loadRun(runId), CLOSEACTION):
             return False
         closures = self._emitIssueClosures(runId, scan, policy)
         if closures["emitted"]:
             return False
-        doc = self._load()
-        run = doc["runs"][runId]
+        # The floor writes the first time it is asked, so it is settled before this phase reads what it decides on.
+        floor = self._floorStatus(runId)
+        doc, run = self._runIn(runId)
         sets = self._triageSets(scan, run, doc["work"])
         branch = run["integrationBranch"]
-        floor = self._floorStatus(runId)
         pushing = bool(run["options"]["push"])
         outcomes: list[dict[str, Any]] = []
         landings = sum(1 for s in run["steps"] if s["kind"] == "landing")
@@ -2544,8 +2570,7 @@ class FullRunner:
             # Re-checked at emission: with writes off, proven closures stay debt and no action is recorded.
             summary["reason"] = "issueHygiene.writesEnabled is false; no closure is emitted"
             return summary
-        doc = self._load()
-        run = doc["runs"][runId]
+        doc, run = self._runIn(runId)
         sets = self._triageSets(scan, run, doc["work"])
         ready = sorted((sets["debts"][debtId] for debtId in sets["issueClosure"]), key=lambda d: d.subject.id)
         if not ready:
@@ -2759,8 +2784,7 @@ class FullRunner:
         if policy.pr_maintenance_error or not pol.writesEnabled or pol.killSwitch or prstate.killSwitchActive(self.root, pol.killSwitch):
             summary["reason"] = "PR maintenance writes are disabled or revoked; nothing is emitted"
             return summary
-        doc = self._load()
-        run = doc["runs"][runId]
+        run = self._loadRun(runId)
         fresh = scan.fresh_open_debt_ids
         ready = sorted((d for d in scan.open_debts if d.id in fresh and d.kind in (KIND_MERGE, KIND_CLOSURE)),
                        key=lambda d: (str(d.observed_state.get("label") or ""), int(d.observed_state.get("number") or 0)))
@@ -3127,7 +3151,7 @@ class FullRunner:
                 "coverageUnknown": unknown}, refuse)
         floor = self._floorStatus(runId)
         if not floor["ok"]:
-            doc = self._load()
+            doc, run = self._runIn(runId)
             sets = self._triageSets(scan, run, doc["work"])
             if sets["classB"] or any(i.get("authority") == "B" and i["state"] in {"building", "verified"}
                                      for i in doc["work"].values()):
@@ -3136,6 +3160,8 @@ class FullRunner:
                 "status": "blocked", "reason": floor["reason"], "floor": False,
                 "detail": "no Class B action is emitted without a valid integration branch"})
         self._expireStuck(runId)
+        # Everything from here to the first write is one decision on one snapshot.
+        doc, run = self._runIn(runId)
         maxDispatches, lanePolicy = self._effectiveDispatchCaps(policy, run)
         builds = sum(1 for s in run["steps"] if s["kind"] == "agent.build")
         # One run hands out its builds as a single parallel batch (up to maxDispatchesPerRun,
@@ -3148,7 +3174,6 @@ class FullRunner:
                 "reason": f"this run already dispatched {builds} (maxDispatchesPerRun {maxDispatches})"})
         remaining = maxDispatches - builds
 
-        doc = self._load()
         sets = self._triageSets(scan, run, doc["work"])
         eligible = set(sets["classB"])
         now = self._now()
@@ -3176,8 +3201,9 @@ class FullRunner:
         handed: list[dict[str, Any]] = []
         stop = ""
         while len(handed) < remaining:
-            doc = self._load()
-            curRun = doc["runs"][runId]
+            # Choosing marks lane escalations on the document it is given, so it works on its own copy of the snapshot.
+            doc, curRun = self._runIn(runId)
+            doc = copy.deepcopy(doc)
             self._validateRunCampaignDecisions(curRun, policy)
             _, lanePolicy = self._effectiveDispatchCaps(policy, curRun)
             lane, candidate, reason = self._chooseCandidate(doc, scan, eligible, now, lanePolicy=lanePolicy)
@@ -3196,6 +3222,7 @@ class FullRunner:
             if active_scan is not scan:
                 scan = active_scan
                 self._scans[runId] = scan
+                doc, run = self._runIn(runId)
                 sets = self._triageSets(scan, run, doc["work"])
                 eligible = set(sets["classB"])
             if outcome.get("dispatched") is None:
@@ -3372,7 +3399,11 @@ class FullRunner:
                                     **outputs), encoding="utf-8")
         promptPath = self._relative(path)
 
-        def apply(doc: dict[str, Any], run: dict[str, Any]) -> None:
+        def apply(doc: dict[str, Any], run: dict[str, Any]) -> bool:
+            live = doc["work"].get(item["debtId"])
+            if (live is None or live["state"] != "building" or live.get("build")
+                    or live.get("dispatchId") != item["dispatchId"] or live.get("attempt") != item.get("attempt")):
+                return False  # its outcome arrived while the prompt was being restored; there is nothing left to offer
             self._addAction(run, f"build:{slug}:{item.get('attempt', 1)}", "agent.build", item["debtId"],
                             f"{item['dispatchId']}:{item.get('attempt', 1)}", {
                 "debtId": item["debtId"], "dispatchId": item["dispatchId"], "promptPath": promptPath,
@@ -3385,10 +3416,10 @@ class FullRunner:
             run["phases"]["class_b"] = {"status": "awaiting-build", "dispatched": adoptedIds[0], "adopted": True}
             if len(adoptedIds) > 1:
                 run["phases"]["class_b"]["adoptedAll"] = adoptedIds
-            doc["work"][item["debtId"]]["runId"] = runId
+            live["runId"] = runId
+            return True
 
-        self._mutateRun(runId, apply, message="steward full class_b adopt")
-        return True, active_scan
+        return bool(self._mutateRun(runId, apply, message="steward full class_b adopt")), active_scan
 
     # -- verify ----------------------------------------------------------
 
@@ -3452,20 +3483,19 @@ class FullRunner:
                 "status": "blocked", "reason": floor["reason"], "floor": False,
                 "detail": "no verification or integration action is emitted without a valid integration branch"})
         expired = self._expireStuck(runId)
-        doc = self._load()
-        run = doc["runs"][runId]
         policy = self._policyLoaded()
         deferred: list[dict[str, Any]] = []
         results: list[dict[str, Any]] = []
-        for item in sorted(doc["work"].values(), key=lambda value: value["debtId"]):
-            debtId = item["debtId"]
-            if item.get("authority") != "B":
+        for debtId in sorted(self._load()["work"]):
+            # Each item is its own decision: the work item and the run come from one snapshot, read after the last write.
+            doc, run = self._runIn(runId)
+            item = doc["work"].get(debtId)
+            if item is None or item.get("authority") != "B":
                 continue
             if item["state"] == "verified":
                 held = any(a["debtId"] == debtId and a["type"] == "lead.integrate" for a in run["actions"])
                 if not held:
-                    self._mutateRun(runId, lambda d, r, _i=item: self._emitIntegrate(r, d["work"][_i["debtId"]], self._now()),
-                                    message="steward full integrate")
+                    self._emitIntegrateFor(runId, debtId)
                 continue
             if item["state"] != "building" or not item.get("build"):
                 continue
@@ -3493,6 +3523,28 @@ class FullRunner:
             self._mutateRun(runId, awaiting, message="steward full verify awaiting")
             return False
         return self._finish(runId, "verify", dict(summary, status="deferred" if deferred else "ok"), store)
+
+    def _emitIntegrateFor(self, runId: str, debtId: str) -> None:
+        now = self._now()
+
+        def apply(doc: dict[str, Any], run: dict[str, Any]) -> None:
+            item = doc["work"].get(debtId)
+            if item is not None and item["state"] == "verified":
+                self._emitIntegrate(run, item, now)
+
+        self._mutateRun(runId, apply, message="steward full integrate")
+
+    @staticmethod
+    def _sameBuild(work: Mapping[str, Any] | None, item: Mapping[str, Any]) -> bool:
+        """Whether the ledger still holds the very build that was just judged."""
+
+        return (work is not None and work["state"] == "building" and bool(work.get("build"))
+                and work["build"] == item["build"] and work.get("dispatchId") == item.get("dispatchId")
+                and work.get("attempt") == item.get("attempt"))
+
+    def _movedOn(self, debtId: str) -> dict[str, Any]:
+        return {"debtId": debtId, "result": "superseded",
+                "reason": "the work item changed in the ledger while its build was being verified; this result was dropped"}
 
     def _verifyOne(self, runId: str, item: dict[str, Any], deferred: list[dict[str, Any]], policy: StewardPolicy) -> dict[str, Any]:
         from gaia_cli.steward.routing import RoutingError, _dispatch_receipt_for, _latest_dispatch_receipt, render_verification
@@ -3563,7 +3615,8 @@ class FullRunner:
         from gaia_cli.steward.prompt import render_verifier_prompt
 
         debtId = item["debtId"]
-        pointer = (self._load()["work"].get(debtId) or {}).get("evidence") or {}
+        # The pointer and the item it belongs to come from the same snapshot; a later one could name another build.
+        pointer = item.get("evidence") or {}
         if not pointer.get("buildBundle"):
             deferred.append({"debtId": debtId, "reason": "BLOCKED: provenance unavailable: no durable build bundle is "
                              "recorded for this work item"})
@@ -3605,11 +3658,13 @@ class FullRunner:
         now = self._now()
         result = {"debtId": debtId, "result": f"mechanical-{verdict}", "reasons": reasons}
 
-        def apply(doc: dict[str, Any], run: dict[str, Any]) -> None:
+        def apply(doc: dict[str, Any], run: dict[str, Any]) -> bool:
+            work = doc["work"].get(debtId)
+            if not self._sameBuild(work, item):
+                return False
             _, lanePolicy = self._effectiveDispatchCaps(policy, run)
             lane = load_lane(doc["lane"], lanePolicy)
             entry = lane.by_id(debtId)
-            work = doc["work"][debtId]
             note = f"mechanical verification ({receipt or 'input refusal'})"
             escalated = verdict == "escalate"
             if entry is not None and entry.state == "dispatched":
@@ -3625,9 +3680,10 @@ class FullRunner:
                 work["build"] = None
                 self._setState(doc, debtId, "blocked", now, f"{note}: rejected - {'; '.join(reasons)[:200]}")
             run["mutated"] = True
+            return True
 
-        self._mutateRun(runId, apply, message="steward full verify mechanical")
-        return result
+        applied = self._mutateRun(runId, apply, message="steward full verify mechanical")
+        return result if applied else self._movedOn(debtId)
 
     def _emitVerify(self, runId: str, item: dict[str, Any], prompt: str, slug: str, detail: dict[str, Any]) -> dict[str, Any]:
         debtId = item["debtId"]
@@ -3636,8 +3692,10 @@ class FullRunner:
         path.write_text(prompt, encoding="utf-8")
         promptPath = self._relative(path)
 
-        def apply(doc: dict[str, Any], run: dict[str, Any]) -> None:
-            work = doc["work"][debtId]
+        def apply(doc: dict[str, Any], run: dict[str, Any]) -> bool:
+            work = doc["work"].get(debtId)
+            if not self._sameBuild(work, item):
+                return False
             builders = sorted({a["agentId"] for a in work.get("assignments", []) if a["role"] == "builder"})
             work["verification"] = {"stage": "awaiting-verifier", **detail, "verifierPromptPath": promptPath}
             self._addAction(run, f"verify:{slug}:{work.get('attempt', 1)}", "agent.verify", debtId,
@@ -3646,9 +3704,10 @@ class FullRunner:
                 "attempt": work.get("attempt", 1),
                 "allowedModels": list(self._allowedModels("verifier", run)), "effortRequired": True,
             }, now)
+            return True
 
-        self._mutateRun(runId, apply, message="steward full verify emit")
-        return {"debtId": debtId, "result": "awaiting-verifier", **detail}
+        applied = self._mutateRun(runId, apply, message="steward full verify emit")
+        return {"debtId": debtId, "result": "awaiting-verifier", **detail} if applied else self._movedOn(debtId)
 
     # -- reobserve -------------------------------------------------------
 
@@ -3820,14 +3879,13 @@ class FullRunner:
 
     def _phaseReport(self, runId: str) -> bool:
         now = self._now()
-        doc = self._load()
-        run = doc["runs"][runId]
-        desk = self._buildDesk(runId, doc, run, now)
-        backlog = self._issueBacklog(runId, doc, run)
+        self._scanFor(runId)  # the desk and the backlog need it; never scan inside the write below
 
         def apply(d: dict[str, Any], record: dict[str, Any]) -> None:
             if record["phase"] != "report":
                 return
+            desk = self._buildDesk(runId, d, record, now)
+            backlog = self._issueBacklog(runId, d, record)
             if backlog is not None:
                 # Persisted so the next run can report the net change against this one.
                 record["issueBacklog"] = {key: value for key, value in backlog.items() if key != "netChange"}

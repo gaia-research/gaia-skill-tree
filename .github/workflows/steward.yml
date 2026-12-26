@@ -490,7 +490,9 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
           # The full directory can also contain agent prompts, patches and raw proofs.
+          # The telemetry file holds operation names, timings and byte counts only (#2420).
           path: |
             steward-full.json
             .gaia/steward/receipts/steward-*.json
             .gaia/steward/full/ledger.json
+            .gaia/steward/full/ledger-telemetry.jsonl
