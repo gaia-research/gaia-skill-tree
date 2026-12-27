@@ -1,0 +1,38 @@
+{
+  "bundleId": "6f1b1487870181a70b560d38e4ac6b62e4004e6e50bbe14a8a4874584eb12bc6",
+  "identity": {
+    "artifacts": {
+      "builder-prompt": {
+        "name": "builder-prompt.md",
+        "sha256": "982f851333990755d6ec4e88ff8b4e87ac298be5d6ca956b237697ce6feda665",
+        "size": 6311
+      },
+      "dispatch-receipt": {
+        "name": "steward-20261227T025542Z-1c7c93f007e5ab60.json",
+        "sha256": "2a6101257e779109949e24a523769ba2aa86131fe9eb40a01fa43a85d4e491ea",
+        "size": 5161
+      },
+      "scan-receipt": {
+        "name": "steward-20261227T025542Z-5f5f0b08746e5776.json",
+        "sha256": "d9ab379e0d0e687589d70f480c6fe84f65ee62cb172b7e1fdc6794c609fa9bb0",
+        "size": 23710
+      }
+    },
+    "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+    "dispatchId": "dispatch-fec35ca0c56afc7c6f2e",
+    "dispatchReceiptId": "steward-20261227T025542Z-1c7c93f007e5ab60",
+    "kind": "dispatch",
+    "parent": null,
+    "scanReceiptId": "steward-20261227T025542Z-5f5f0b08746e5776",
+    "sourceCommit": "9e2f6370e91cbdcff6e44d1519ff8ef3a4add24c",
+    "writer": {
+      "agentId": "cli",
+      "role": "lead",
+      "runId": "run-20261227T025142Z-5df41302"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-27T02:57:44Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
