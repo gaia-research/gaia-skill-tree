@@ -48,12 +48,33 @@ describe("the package", () => {
     }
   });
 
-  it("takes only routes from Skill Heaven's identity file: its hashes are of registry records", () => {
+  it("takes only routes from an identity file without SKILL.md hashes: its other hashes are of registry records", () => {
     const pins = pinsFromArborIdentity({
       schema: "skill-heaven.arbor-identity-context/v1",
       commit: "c",
       skills: { "a/b": { contentSha256: "a".repeat(64), sourceUrl: "https://github.com/a/b/blob/main/SKILL.md", canonicalPath: "registry/named/a/b.md" } },
     });
     expect(pins).toEqual({ revision: "c", skills: { "a/b": { sourceUrl: "https://github.com/a/b/blob/main/SKILL.md" } } });
+  });
+
+  it("recognizes an installed SKILL.md by the hash the Tree publishes, never by the record's", () => {
+    const sourceUrl = "https://github.com/a/b/blob/main/SKILL.md";
+    const pins = pinsFromArborIdentity({
+      schema: "gaia.arbor-identity/v1",
+      sourceRevision: "r",
+      skills: {
+        "a/b": { contentSha256: "a".repeat(64), skillFileSha256: "b".repeat(64), sourceUrl },
+        "a/unread": { contentSha256: "c".repeat(64), skillFileSha256: null, sourceUrl: null },
+      },
+    });
+    expect(pins).toEqual({ revision: "r", skills: { "a/b": { sourceUrl, skillSha256: "b".repeat(64) }, "a/unread": { sourceUrl: null } } });
+    const canon = {
+      revision: "r",
+      generics: [{ id: "g", name: "G", type: "basic" as const, prerequisites: [] }],
+      named: [{ id: "a/b", name: "b", genericRef: "g", level: "2★", branch: "standard" as const }],
+    };
+    const { verify } = canonMatcher(canon, pins);
+    expect(verify({ sha256: "b".repeat(64) })).toMatchObject({ kind: "verified", namedId: "a/b", basis: "content-pin", content: "same" });
+    expect(verify({ sha256: "a".repeat(64) })).toBeNull();
   });
 });

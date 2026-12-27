@@ -36,21 +36,35 @@ export function canonFromPublished(graph: unknown, named: unknown, revision: str
 }
 
 /**
- * Pins from Skill Heaven's `skill-heaven.arbor-identity-context/v1` file.
+ * Pins from the Tree's published identity file (`docs/graph/arbor/identity.json`,
+ * `gaia.arbor-identity/v1`), or from Skill Heaven's copy of it
+ * (`skill-heaven.arbor-identity-context/v1`).
  *
- * Its `contentSha256` is the hash of the Tree's own record of a skill, not of the
- * skill's SKILL.md, so it can never equal the hash of an installed file. Only the
- * route is taken from it.
+ * `skillFileSha256` is the hash of the skill's own SKILL.md, so an installed copy can
+ * match it. `contentSha256` is the hash of the Tree's record of the skill and never can,
+ * so it is not read. An older file without `skillFileSha256` gives the route only.
  */
-export function pinsFromArborIdentity(context: unknown): IdentityPins {
-  const c = rec(context);
-  if (c.schema !== "skill-heaven.arbor-identity-context/v1") throw new Error("unsupported identity context schema");
+export function pinsFromArborIdentity(identity: unknown): IdentityPins {
+  const file = rec(identity);
+  const revision =
+    file.schema === "gaia.arbor-identity/v1"
+      ? file.sourceRevision
+      : file.schema === "skill-heaven.arbor-identity-context/v1"
+        ? file.commit
+        : undefined;
+  if (typeof revision !== "string") throw new Error("unsupported identity file");
   return {
-    revision: text(c.commit),
+    revision,
     skills: Object.fromEntries(
-      Object.entries(rec(c.skills)).map(([id, pin]) => {
-        const url = rec(pin).sourceUrl;
-        return [id, { sourceUrl: typeof url === "string" ? url : null }];
+      Object.entries(rec(file.skills)).map(([id, entry]) => {
+        const { sourceUrl, skillFileSha256 } = rec(entry);
+        return [
+          id,
+          {
+            sourceUrl: typeof sourceUrl === "string" ? sourceUrl : null,
+            ...(typeof skillFileSha256 === "string" ? { skillSha256: skillFileSha256 } : {}),
+          },
+        ];
       }),
     ),
   };

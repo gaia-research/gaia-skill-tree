@@ -32,7 +32,7 @@ The proposal is `docs/plans/living-desktop/CONTRACT.md` in gaia-research.
 
 | Change | Why |
 |---|---|
-| Pins carry `skillSha256`, not `contentSha256` | Skill Heaven's identity file hashes the Tree's own record of a skill (`registry/named/…md`), so it can never equal an installed `SKILL.md`. Until the Tree publishes hashes of the skill files, only routes verify. |
+| Pins carry `skillSha256`, not `contentSha256` | `contentSha256` hashes the Tree's own record of a skill (`registry/named/…md`), so it can never equal an installed `SKILL.md`. The Tree's identity file (`docs/graph/arbor/identity.json`) carries `skillFileSha256` for that. Without it, only routes verify. |
 | An address shared by several published skills verifies none of them | 47 pinned skills share one bare repository address. |
 | `buildOverlay` also takes the canon and the pins | A visitor cannot be called canon without them. |
 | `possiblyInstalled` on a visitor | The session listing has names but no hashes. Without this, a summon of a listed skill would read "not installed". |

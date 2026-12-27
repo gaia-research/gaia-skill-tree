@@ -26,7 +26,7 @@ export type Scenario = {
   id: string;
   covers: string;
   inventory: Inventory;
-  /** SKILL.md hashes for published skills. Invented: the Tree publishes none today. */
+  /** SKILL.md hashes for published skills. Invented, so a scenario does not depend on an author's file. */
   pinnedBytes?: Record<string, string>;
   pinsRevision?: string;
   host?: Partial<Host>;
