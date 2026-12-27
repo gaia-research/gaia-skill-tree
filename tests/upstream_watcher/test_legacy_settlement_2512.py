@@ -229,18 +229,31 @@ def test_an_edited_record_settles_nothing(authority, records, capsys, name, chan
     assertNothingSettled(authority, capsys)
 
 
-@pytest.mark.parametrize("row", [
-    ("gstack-closed", settlement.GSTACK, GSTACK, 2, GSTACK, (2168, 2169, 2999)),        # one more issue
-    ("gstack-closed", settlement.GSTACK, GSTACK, 2, "garrytan/gbrain", (2168, 2169)),   # another repository
-    ("gstack-closed", settlement.RUFLO, GSTACK, 2, GSTACK, (2168, 2169)),               # another packet
-    ("no-such-card", settlement.GSTACK, GSTACK, 2, GSTACK, (2168, 2169)),               # an answer nobody gave
-    ("gstack-closed", "a" * 64, GSTACK, 2, GSTACK, (2168, 2169)),                       # a packet nobody approved
+TEN = tuple(sorted(APPROVED[AGENTDB]))
+
+
+@pytest.mark.parametrize("card,change", [
+    ("gstack-closed", {"issues": (2168, 2169, 2999)}),        # an issue that is in no packet
+    ("ruflo-agentdb", {"issues": (*TEN, 1035)}),              # an issue of the packet, but not of this question
+    ("ruflo-agentdb", {"issues": TEN[:-1]}),                  # a shorter list is not what the card said either
+    ("gstack-closed", {"frees": "garrytan/gbrain"}),          # another repository
+    ("gstack-closed", {"packet": settlement.RUFLO}),          # another approved packet
+    ("gstack-closed", {"packet": "a" * 64}),                  # a packet nobody approved
+    ("gstack-closed", {"card": "no-such-card"}),              # an answer nobody gave
+    ("gstack-closed", {"card": "gstack-open"}),               # the answer to another question
+    ("gstack-closed", {"decision": 1}),
 ])
-def test_an_edit_of_the_list_in_the_code_alone_settles_nothing(authority, monkeypatch, capsys, row):
-    rulings = [ruling for ruling in settlement.RULINGS if ruling.card != "gstack-closed"]
-    monkeypatch.setattr(settlement, "RULINGS", (*rulings, settlement.Ruling(*row)))
+def test_an_edit_of_the_list_in_the_code_alone_settles_nothing(authority, monkeypatch, capsys, card, change):
+    monkeypatch.setattr(settlement, "RULINGS", tuple(
+        ruling._replace(**change) if ruling.card == card else ruling for ruling in settlement.RULINGS))
     assertNothingSettled(authority, capsys)
     assert settlement.approvedDigests("garrytan/gbrain") == {}
+
+
+def test_deleting_a_row_withdraws_only_that_ruling(authority, monkeypatch):
+    monkeypatch.setattr(settlement, "RULINGS", tuple(r for r in settlement.RULINGS if r.card != "ruflo-agentdb"))
+    issues = [closed(number) for number in TEN]
+    assert held(AGENTDB, issues, authority) == list(TEN) and held(RUFLO, issues, authority) == []
 
 
 def test_a_new_packet_in_the_plan_and_the_code_still_needs_an_answer(authority, records, monkeypatch, capsys):
