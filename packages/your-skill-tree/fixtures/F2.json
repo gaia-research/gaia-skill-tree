@@ -1,0 +1,333 @@
+{
+  "fixture": true,
+  "id": "F2",
+  "covers": "populated listing, mixed sources, listing cut to its token allowance",
+  "canon": "canon.json",
+  "inventory": {
+    "entries": [
+      {
+        "seenIn": "listing",
+        "rawName": "grill-me",
+        "source": {
+          "kind": "user",
+          "scope": "global",
+          "hostLabel": "userSettings",
+          "repoUrl": "https://github.com/mattpocock/skills",
+          "ref": "main",
+          "subpath": "skills/productivity/grill-me"
+        }
+      },
+      {
+        "seenIn": "listing",
+        "rawName": "deploy-notes",
+        "source": {
+          "kind": "project",
+          "scope": "repository",
+          "hostLabel": "projectSettings"
+        }
+      },
+      {
+        "seenIn": "listing",
+        "rawName": "docs:writer",
+        "source": {
+          "kind": "plugin",
+          "scope": "global",
+          "hostLabel": "plugin",
+          "pluginName": "docs"
+        }
+      },
+      {
+        "seenIn": "listing",
+        "rawName": "simplify",
+        "source": {
+          "kind": "bundled",
+          "scope": "session",
+          "hostLabel": "built-in"
+        }
+      },
+      {
+        "seenIn": "listing",
+        "rawName": "team-voice",
+        "source": {
+          "kind": "synced",
+          "scope": "global",
+          "hostLabel": "syncedSkills"
+        }
+      }
+    ],
+    "gaps": [
+      {
+        "source": "user",
+        "reason": "not-consented"
+      }
+    ],
+    "listing": {
+      "total": 9,
+      "included": 5
+    }
+  },
+  "host": {
+    "capabilities": {
+      "bodyReadObservation": {
+        "state": "native"
+      },
+      "nativeSkillObservation": {
+        "state": "native"
+      },
+      "agentAttribution": {
+        "state": "native"
+      }
+    }
+  },
+  "events": {
+    "claude": [],
+    "generic": ""
+  },
+  "expected": {
+    "graph": {
+      "schema": "gaia.living-tree.graph/v0",
+      "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f",
+      "hash": "cfa01f2af6167197d94b8f0e419c9c6bac033e515a78035d974789738283a69d",
+      "nodes": [
+        {
+          "id": "design-review",
+          "kind": "capability",
+          "role": "context",
+          "contextReason": "missing-prerequisite",
+          "type": "fusion",
+          "label": "Design Review",
+          "instanceKeys": []
+        },
+        {
+          "id": "grill-me",
+          "kind": "capability",
+          "role": "possessed",
+          "type": "fusion",
+          "label": "Grill Me",
+          "instanceKeys": [
+            "30c6a867138033da15ab1c2e7680e28460554a03e6720c63607741c1e761ddfd"
+          ],
+          "canonRank": {
+            "level": "3★",
+            "branch": "standard",
+            "namedId": "mattpocock/grill-me"
+          }
+        },
+        {
+          "id": "local:06ad9266a5519273401d3c79ef7a95dd1662fba940e994bb2aa92675c0a71cab",
+          "kind": "local",
+          "role": "possessed",
+          "label": "docs:writer",
+          "instanceKeys": [
+            "06ad9266a5519273401d3c79ef7a95dd1662fba940e994bb2aa92675c0a71cab"
+          ]
+        },
+        {
+          "id": "local:6000ae99109994bb059ff6b1509974290fd10250abe74e809a22b2a645903613",
+          "kind": "local",
+          "role": "possessed",
+          "label": "simplify",
+          "instanceKeys": [
+            "6000ae99109994bb059ff6b1509974290fd10250abe74e809a22b2a645903613"
+          ]
+        },
+        {
+          "id": "local:679955a96122d5a6f6c3cfd4c836b579f49eafe23cded7995ee5a7cc25fb044f",
+          "kind": "local",
+          "role": "possessed",
+          "label": "deploy-notes",
+          "instanceKeys": [
+            "679955a96122d5a6f6c3cfd4c836b579f49eafe23cded7995ee5a7cc25fb044f"
+          ]
+        },
+        {
+          "id": "local:db030016256f2f58ccdcffc2f7766826c1b577ba2d89afc5efdeb8fbc17f5601",
+          "kind": "local",
+          "role": "possessed",
+          "label": "team-voice",
+          "instanceKeys": [
+            "db030016256f2f58ccdcffc2f7766826c1b577ba2d89afc5efdeb8fbc17f5601"
+          ]
+        },
+        {
+          "id": "self-critique",
+          "kind": "capability",
+          "role": "context",
+          "contextReason": "missing-prerequisite",
+          "type": "basic",
+          "label": "Self-Critique",
+          "instanceKeys": []
+        }
+      ],
+      "edges": [
+        {
+          "from": "design-review",
+          "to": "grill-me",
+          "type": "prerequisite",
+          "provenance": {
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f"
+          }
+        },
+        {
+          "from": "self-critique",
+          "to": "grill-me",
+          "type": "prerequisite",
+          "provenance": {
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f"
+          }
+        }
+      ],
+      "instances": [
+        {
+          "key": "06ad9266a5519273401d3c79ef7a95dd1662fba940e994bb2aa92675c0a71cab",
+          "name": "docs:writer",
+          "rawName": "docs:writer",
+          "source": {
+            "kind": "plugin",
+            "scope": "global",
+            "hostLabel": "plugin",
+            "pluginName": "docs"
+          },
+          "canonical": {
+            "kind": "plausible",
+            "candidates": [
+              {
+                "genericRef": "grill-with-docs",
+                "basis": "word-overlap"
+              }
+            ]
+          },
+          "visibility": "session-listed"
+        },
+        {
+          "key": "30c6a867138033da15ab1c2e7680e28460554a03e6720c63607741c1e761ddfd",
+          "name": "grill-me",
+          "rawName": "grill-me",
+          "source": {
+            "kind": "user",
+            "scope": "global",
+            "hostLabel": "userSettings",
+            "repoUrl": "https://github.com/mattpocock/skills",
+            "ref": "main",
+            "subpath": "skills/productivity/grill-me"
+          },
+          "canonical": {
+            "kind": "verified",
+            "namedId": "mattpocock/grill-me",
+            "genericRef": "grill-me",
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f",
+            "basis": "source-route",
+            "content": "unknown"
+          },
+          "visibility": "session-listed"
+        },
+        {
+          "key": "6000ae99109994bb059ff6b1509974290fd10250abe74e809a22b2a645903613",
+          "name": "simplify",
+          "rawName": "simplify",
+          "source": {
+            "kind": "bundled",
+            "scope": "session",
+            "hostLabel": "built-in"
+          },
+          "canonical": {
+            "kind": "unmapped"
+          },
+          "visibility": "session-listed"
+        },
+        {
+          "key": "679955a96122d5a6f6c3cfd4c836b579f49eafe23cded7995ee5a7cc25fb044f",
+          "name": "deploy-notes",
+          "rawName": "deploy-notes",
+          "source": {
+            "kind": "project",
+            "scope": "repository",
+            "hostLabel": "projectSettings"
+          },
+          "canonical": {
+            "kind": "plausible",
+            "candidates": [
+              {
+                "genericRef": "founder-mode-orchestration",
+                "basis": "word-overlap"
+              },
+              {
+                "genericRef": "personal-knowledge-management",
+                "basis": "word-overlap"
+              },
+              {
+                "genericRef": "release-automation",
+                "basis": "word-overlap"
+              },
+              {
+                "genericRef": "transformer-model-engineering",
+                "basis": "word-overlap"
+              }
+            ]
+          },
+          "visibility": "session-listed"
+        },
+        {
+          "key": "db030016256f2f58ccdcffc2f7766826c1b577ba2d89afc5efdeb8fbc17f5601",
+          "name": "team-voice",
+          "rawName": "team-voice",
+          "source": {
+            "kind": "synced",
+            "scope": "global",
+            "hostLabel": "syncedSkills"
+          },
+          "canonical": {
+            "kind": "plausible",
+            "candidates": [
+              {
+                "genericRef": "agent-fusion",
+                "basis": "word-overlap"
+              },
+              {
+                "genericRef": "humanize-prose",
+                "basis": "word-overlap"
+              },
+              {
+                "genericRef": "project-management",
+                "basis": "word-overlap"
+              },
+              {
+                "genericRef": "real-time-voice-assistant",
+                "basis": "word-overlap"
+              },
+              {
+                "genericRef": "text-to-speech",
+                "basis": "word-overlap"
+              }
+            ]
+          },
+          "visibility": "session-listed"
+        }
+      ],
+      "listing": {
+        "total": 9,
+        "included": 5
+      },
+      "diagnostics": [
+        {
+          "kind": "gap",
+          "gap": {
+            "source": "user",
+            "reason": "not-consented"
+          }
+        }
+      ]
+    },
+    "overlay": {
+      "schema": "gaia.living-tree.overlay/v0",
+      "graphHash": "cfa01f2af6167197d94b8f0e419c9c6bac033e515a78035d974789738283a69d",
+      "halos": [],
+      "visitors": [],
+      "history": [],
+      "unresolved": [],
+      "notices": [
+        "listing-truncated"
+      ]
+    }
+  }
+}

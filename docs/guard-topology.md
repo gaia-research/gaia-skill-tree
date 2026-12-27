@@ -4,7 +4,7 @@
 > ownership, scope, and failure semantics. Cross-references the relevant issues and scripts.
 > See [`docs/rank-vocabulary-guard.md`](rank-vocabulary-guard.md) for the Banned Synonym detail sheet.
 
-Last updated: 2026-09-12 · Refs #999, #994, #1189
+Last updated: 2026-12-26 · Refs #999, #994, #1189, #2500
 
 ---
 
@@ -26,6 +26,7 @@ each guard's own path scope, runs only the guards a PR touches, and is the local
 | Guard E — Docs cohesion | `docs-cohesion.yml` | inline check | Fail on label absent | docs/graph/ | docs/graph/* artifacts regenerated alongside registry changes |
 | Guard F — Page-script suites | `docs-cohesion.yml` | `node --test tests/*.js` | **Hard-fail** | `tests/*.js` | The Node suites for `docs/js/**` pass; a new suite at the top of `tests/` is picked up by the pattern |
 | **Workflow Hygiene Guard** | `workflow-hygiene-guard.yml` | `scripts/check_workflow_hygiene.py` | **Hard-fail (exit 1)** above a shrink-only baseline; zizmor step advisory | `.github/workflows/*.y*ml` (the 8 pinned gh-aw locks reported, not blocking) | No new job without `timeout-minutes` (Steward `ci-workflow` rule); see DEV.md §4.G |
+| **Stale Artifact Guard** | `stale-artifact-guard.yml` | `scripts/check_stale_artifacts.py` | **Hard-fail (exit 1)**, exit 2 when history is missing; not a required check yet | Every PR, any base. The files `gaia dev docs` writes, also those `build_docs.py --check` only warns on or never compares; not hand-written pages with generated parts | A branch cannot put back a generated file main already replaced, and `review/meta/*` cannot change trending (#2500); see DEV.md §4.H |
 
 > **IMPORTANT — Guard A/B mislabel history:** Issue #999 originally referenced a "Guard A" and
 > "Guard B" that did not correspond to the `docs-cohesion.yml` guard labels.  `docs-cohesion.yml`

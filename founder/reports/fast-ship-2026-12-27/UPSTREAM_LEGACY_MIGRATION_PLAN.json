@@ -1,0 +1,3070 @@
+{
+  "kind": "legacy-migration-proposal",
+  "status": "proposal-not-approval",
+  "packets": [
+    {
+      "packetVersion": 1,
+      "kind": "legacy-migration-proposal",
+      "status": "proposal-not-approval",
+      "writeReadiness": false,
+      "repository": "garrytan/gstack",
+      "observedAt": "2026-12-26T19:26:52Z",
+      "bodyHashScheme": "raw_api_utf8",
+      "heldSuites": [
+        "garrytan/garrytan",
+        "garrytan/gstack"
+      ],
+      "alsoHeld": [],
+      "openIssues": [
+        2203,
+        2226
+      ],
+      "closedIssues": [
+        2168,
+        2169
+      ],
+      "issuesWithOpenFacts": [],
+      "openChildren": [],
+      "openIssuesWithPeoplesComments": [
+        2226
+      ],
+      "issuesNotOpenedByWatcher": [],
+      "issues": [
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "garrytan/gstack",
+            "issue": 2168,
+            "bodySha256": "5320f71c7cf4220bba8727730cbe1830a76e5e06ec13729ff6404c4c06bb1c21",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "garrytan/garrytan",
+              "previousVersion": null,
+              "newVersion": "v1.91.242.0",
+              "releasedAt": "2026-10-26T12:01:30Z",
+              "sourceUrl": "https://github.com/garrytan/gstack/releases/tag/v1.91.242.0",
+              "mode": "bootstrap",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": []
+            },
+            "originalTitle": "[upstream:bootstrap] garrytan/garrytan → baseline at v1.91.242.0",
+            "legacyNamedId": "garrytan/garrytan",
+            "legacyKind": "bootstrap",
+            "currentReleaseRepository": "garrytan/gstack",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "e33aaae947f7bcf516035df4992deaa37a591d1296abe5898dab482451d5b9ee"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2168",
+          "state": "closed",
+          "stateReason": "completed",
+          "closedAt": "2026-10-27T23:42:52Z",
+          "updatedAt": "2026-10-27T23:42:52Z",
+          "labels": [
+            "upstream:approved",
+            "upstream:bootstrap"
+          ],
+          "openedBy": "github-actions[bot]",
+          "openedByWatcher": true,
+          "comments": [
+            {
+              "id": 6440503535,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-10-27T11:14:20Z",
+              "updatedAt": "2026-10-27T11:14:20Z",
+              "bodySha256": "980b1d9e76c7c35d715af4e346446fb214a346c57c7c2a1aa9ff3d53e2c8e916"
+            },
+            {
+              "id": 6456350186,
+              "author": "mbtiongson1",
+              "byPerson": true,
+              "createdAt": "2026-10-27T23:42:51Z",
+              "updatedAt": "2026-10-27T23:42:51Z",
+              "bodySha256": "95ccca1fcf84f45ec9dd6e302a5fbdbed1f12ad7e3d199e4f4626b14ee0356ba"
+            }
+          ],
+          "commentsSha256": "37e795350100c21198ad38bf579b26f679c344df1423d9d10e1f495ee7079e50",
+          "registry": {
+            "position": "registry-is-past-it",
+            "version": "v1.91.318.0",
+            "releasedAt": "2026-10-29T14:06:50Z",
+            "repository": "garrytan/gstack"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "garrytan/gstack",
+            "issue": 2169,
+            "bodySha256": "0ab7b9826aa6d5ff1b3a025a23e6da4f73cb2613df4ff43ba791368d08fa0130",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "garrytan/gstack",
+              "previousVersion": null,
+              "newVersion": "v1.91.242.0",
+              "releasedAt": "2026-10-26T12:01:30Z",
+              "sourceUrl": "https://github.com/garrytan/gstack/releases/tag/v1.91.242.0",
+              "mode": "bootstrap",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": []
+            },
+            "originalTitle": "[upstream:bootstrap] garrytan/gstack → baseline at v1.91.242.0",
+            "legacyNamedId": "garrytan/gstack",
+            "legacyKind": "bootstrap",
+            "currentReleaseRepository": "garrytan/gstack",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "3c461e8f953691c56b2c42048a0d53225ff2b20df3234e1fe1adb0da7a3caf7f"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2169",
+          "state": "closed",
+          "stateReason": "completed",
+          "closedAt": "2026-10-27T23:42:55Z",
+          "updatedAt": "2026-10-27T23:42:55Z",
+          "labels": [
+            "upstream:approved",
+            "upstream:bootstrap"
+          ],
+          "openedBy": "github-actions[bot]",
+          "openedByWatcher": true,
+          "comments": [
+            {
+              "id": 6440515312,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-10-27T11:14:56Z",
+              "updatedAt": "2026-10-27T11:14:56Z",
+              "bodySha256": "22dd1371f4676809c5785ddead374e6adf1ad230377e582e2f19d8551cff4d23"
+            },
+            {
+              "id": 6456350997,
+              "author": "mbtiongson1",
+              "byPerson": true,
+              "createdAt": "2026-10-27T23:42:54Z",
+              "updatedAt": "2026-10-27T23:42:54Z",
+              "bodySha256": "95ccca1fcf84f45ec9dd6e302a5fbdbed1f12ad7e3d199e4f4626b14ee0356ba"
+            }
+          ],
+          "commentsSha256": "15dcecde4a2dc3f4cb2289221f20c32d865b12bc4806acac2a49f15a2e03037a",
+          "registry": {
+            "position": "registry-is-past-it",
+            "version": "v1.91.318.0",
+            "releasedAt": "2026-10-29T14:06:50Z",
+            "repository": "garrytan/gstack"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "garrytan/gstack",
+            "issue": 2203,
+            "bodySha256": "5320f71c7cf4220bba8727730cbe1830a76e5e06ec13729ff6404c4c06bb1c21",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "garrytan/garrytan",
+              "previousVersion": null,
+              "newVersion": "v1.91.242.0",
+              "releasedAt": "2026-10-26T12:01:30Z",
+              "sourceUrl": "https://github.com/garrytan/gstack/releases/tag/v1.91.242.0",
+              "mode": "bootstrap",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": []
+            },
+            "originalTitle": "[upstream:bootstrap] garrytan/garrytan → baseline at v1.91.242.0",
+            "legacyNamedId": "garrytan/garrytan",
+            "legacyKind": "bootstrap",
+            "currentReleaseRepository": "garrytan/gstack",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "11c483650410f778507ea41dc0a12a100ccee8ac594c5e59d3be90d4aa1528aa"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2203",
+          "state": "open",
+          "stateReason": null,
+          "closedAt": null,
+          "updatedAt": "2026-10-28T11:47:07Z",
+          "labels": [
+            "upstream:approved",
+            "upstream:bootstrap"
+          ],
+          "openedBy": "github-actions[bot]",
+          "openedByWatcher": true,
+          "comments": [],
+          "commentsSha256": "9efdb10c81eaf55dc95e4320d1f02441576a405fb0551d5b8f1905bc0728f854",
+          "registry": {
+            "position": "registry-is-past-it",
+            "version": "v1.91.318.0",
+            "releasedAt": "2026-10-29T14:06:50Z",
+            "repository": "garrytan/gstack"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "close"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "garrytan/gstack",
+            "issue": 2226,
+            "bodySha256": "0ab7b9826aa6d5ff1b3a025a23e6da4f73cb2613df4ff43ba791368d08fa0130",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "garrytan/gstack",
+              "previousVersion": null,
+              "newVersion": "v1.91.242.0",
+              "releasedAt": "2026-10-26T12:01:30Z",
+              "sourceUrl": "https://github.com/garrytan/gstack/releases/tag/v1.91.242.0",
+              "mode": "bootstrap",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": []
+            },
+            "originalTitle": "[upstream:bootstrap] garrytan/gstack → baseline at v1.91.242.0",
+            "legacyNamedId": "garrytan/gstack",
+            "legacyKind": "bootstrap",
+            "currentReleaseRepository": "garrytan/gstack",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "b42464354f6edb92852b18ef0fcdaa08587473ef8ed94ac5338e0573454015e9"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2226",
+          "state": "open",
+          "stateReason": null,
+          "closedAt": null,
+          "updatedAt": "2026-11-16T15:51:31Z",
+          "labels": [
+            "upstream:approved",
+            "upstream:bootstrap"
+          ],
+          "openedBy": "github-actions[bot]",
+          "openedByWatcher": true,
+          "comments": [
+            {
+              "id": 6921380292,
+              "author": "mbtiongson1",
+              "byPerson": true,
+              "createdAt": "2026-11-16T15:51:31Z",
+              "updatedAt": "2026-11-16T15:51:31Z",
+              "bodySha256": "2ddf1da974038fda2e97118e5841bbe6f543e2c330bb2f39e0e52a4c9354db70"
+            }
+          ],
+          "commentsSha256": "dc421410ec0a098e94e4ed2535d7d3d1f0e8e6e7a6280e1ecf643f249e9f6dde",
+          "registry": {
+            "position": "registry-is-past-it",
+            "version": "v1.91.318.0",
+            "releasedAt": "2026-10-29T14:06:50Z",
+            "repository": "garrytan/gstack"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "close"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": "Deploy readers that understand repository envelopes and hold legacy issues.",
+          "needs": "nothing further",
+          "undo": "none"
+        },
+        {
+          "order": 2,
+          "action": "Review this packet and run --verify on it. The reviewer must not be its author.",
+          "needs": "an independent reviewer",
+          "undo": "none"
+        },
+        {
+          "order": 3,
+          "action": "Approve this repository, these issue numbers and this packet digest, in writing, under founder/. Answer each ruling in this packet.",
+          "needs": "the founder",
+          "undo": "withdraw the ruling"
+        },
+        {
+          "order": 4,
+          "action": "Write a reader change that treats exactly the approved issues as settled history, only for the repositories the rulings name, and each only while its body still has the approved digest. An open issue keeps holding. This code does not exist yet.",
+          "needs": "step 3",
+          "undo": "none"
+        },
+        {
+          "order": 5,
+          "action": "Run --verify right before merging that change, with the approved digest as --expect-digest, then merge it. If the digest or an issue differs, stop: a new packet and a new approval are needed.",
+          "needs": "an independent review of step 4",
+          "undo": "revert the pull request; the hold returns"
+        },
+        {
+          "order": 6,
+          "action": "Read the comments people left on #2226 and move any open work to its own issue.",
+          "needs": "step 5",
+          "undo": "none"
+        },
+        {
+          "order": 7,
+          "action": "Close #2203, #2226. Change the state only. Do not edit a title, body, label or comment.",
+          "needs": "step 6",
+          "undo": "reopen them; the hold returns"
+        },
+        {
+          "order": 8,
+          "action": "Let the next scheduled run create the one repository umbrella from a fresh poll.",
+          "needs": "step 7",
+          "undo": "close the new umbrella"
+        },
+        {
+          "order": 9,
+          "action": "Check the result: one open umbrella, one finding per suite, every legacy body still at its digest in this packet, and a second run that writes nothing.",
+          "needs": "step 8",
+          "undo": "none"
+        }
+      ],
+      "rulingsNeeded": [
+        {
+          "scope": "open",
+          "repository": "garrytan/gstack",
+          "issues": [
+            2203,
+            2226
+          ],
+          "question": "May the open legacy issues #2203, #2226 of garrytan/gstack be settled by reference at the body digests in this packet, and then closed without any edit?"
+        },
+        {
+          "scope": "closed",
+          "repository": "garrytan/gstack",
+          "issues": [
+            2168,
+            2169
+          ],
+          "question": "May the closed legacy issues #2168, #2169 of garrytan/gstack stop holding garrytan/gstack, at the body digests in this packet?"
+        }
+      ],
+      "payloadSha256": "223f19c49fbedc855f42889accd1aaa689a3ef8da8f3103d07e1b3f1be1bebc6"
+    },
+    {
+      "packetVersion": 1,
+      "kind": "legacy-migration-proposal",
+      "status": "proposal-not-approval",
+      "writeReadiness": false,
+      "repository": "ruvnet/ruflo",
+      "observedAt": "2026-12-26T19:26:52Z",
+      "bodyHashScheme": "raw_api_utf8",
+      "heldSuites": [
+        "ruvnet/dual-mode",
+        "ruvnet/flow-nexus",
+        "ruvnet/github-suite",
+        "ruvnet/reasoningbank",
+        "ruvnet/ruflo",
+        "ruvnet/ruflo-v3"
+      ],
+      "alsoHeld": [
+        {
+          "repository": "ruvnet/agentdb",
+          "issues": [
+            1034,
+            1574,
+            1602,
+            1614,
+            1630,
+            1707,
+            1760,
+            1775,
+            1796,
+            1833
+          ],
+          "otherLegacyIssues": []
+        }
+      ],
+      "openIssues": [
+        1833
+      ],
+      "closedIssues": [
+        1034,
+        1035,
+        1036,
+        1037,
+        1038,
+        1039,
+        1040,
+        1574,
+        1575,
+        1576,
+        1577,
+        1578,
+        1602,
+        1603,
+        1604,
+        1605,
+        1606,
+        1614,
+        1615,
+        1616,
+        1617,
+        1630,
+        1631,
+        1632,
+        1707,
+        1708,
+        1709,
+        1710,
+        1760,
+        1775,
+        1796
+      ],
+      "issuesWithOpenFacts": [],
+      "openChildren": [],
+      "openIssuesWithPeoplesComments": [
+        1833
+      ],
+      "issuesNotOpenedByWatcher": [
+        1034,
+        1035,
+        1036,
+        1037,
+        1038,
+        1039,
+        1040
+      ],
+      "issues": [
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1034,
+            "bodySha256": "12cc4405d6321bf9f0f1200d64b0fdfd5618ca9bc6e8507f8ca0e467e1eb1ccb",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/agentdb",
+              "previousVersion": null,
+              "newVersion": "v3.25.5",
+              "releasedAt": "2026-07-08T17:27:46Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.25.5",
+              "mode": "bootstrap",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": []
+            },
+            "originalTitle": "[upstream:bootstrap] ruvnet/agentdb → baseline at v3.25.5",
+            "legacyNamedId": "ruvnet/agentdb",
+            "legacyKind": "bootstrap",
+            "currentReleaseRepository": "ruvnet/agentdb",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "e4d425fd898db0d466f58a7faf44d215d9f3e137143f792eeb18d64f4c972ea7"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1034",
+          "state": "closed",
+          "stateReason": "completed",
+          "closedAt": "2026-07-08T20:29:29Z",
+          "updatedAt": "2026-07-08T20:29:29Z",
+          "labels": [
+            "upstream:bootstrap"
+          ],
+          "openedBy": "nova-gaia",
+          "openedByWatcher": false,
+          "comments": [
+            {
+              "id": 4918691859,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-07-08T19:56:58Z",
+              "updatedAt": "2026-07-08T19:56:58Z",
+              "bodySha256": "b701394c8819b68ba972e74b09e8dc8fce260ad4a58d4e7a66ec68a30ad9ed5f"
+            },
+            {
+              "id": 4918931481,
+              "author": "nova-gaia",
+              "byPerson": true,
+              "createdAt": "2026-07-08T20:29:28Z",
+              "updatedAt": "2026-07-08T20:29:28Z",
+              "bodySha256": "e54ae4628d80bde1b732b44b3ea92637a4ba8779bbdf45999a056bfe52e12b92"
+            }
+          ],
+          "commentsSha256": "0169b03da369870f039d6a2c59d43220e4ca99577ad762275b67bdc1d9e3fc81",
+          "registry": {
+            "position": "source-moved",
+            "version": "v3.10.0",
+            "releasedAt": "2026-11-10T19:45:36Z",
+            "repository": "ruvnet/agentdb"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1035,
+            "bodySha256": "ad5edcbc4f457de44e0d3d2bf8c46f5829b2b6192c2919691a8fb41bb8afec0c",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/dual-mode",
+              "previousVersion": null,
+              "newVersion": "v3.25.5",
+              "releasedAt": "2026-07-08T17:27:46Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.25.5",
+              "mode": "bootstrap",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": []
+            },
+            "originalTitle": "[upstream:bootstrap] ruvnet/dual-mode → baseline at v3.25.5",
+            "legacyNamedId": "ruvnet/dual-mode",
+            "legacyKind": "bootstrap",
+            "currentReleaseRepository": "ruvnet/ruflo",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "197c0bd5c9e4961ac062e05824c08578266ff8e02383ac04842f2509c8ed809f"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1035",
+          "state": "closed",
+          "stateReason": "completed",
+          "closedAt": "2026-07-08T20:29:32Z",
+          "updatedAt": "2026-07-08T20:29:32Z",
+          "labels": [
+            "upstream:bootstrap"
+          ],
+          "openedBy": "nova-gaia",
+          "openedByWatcher": false,
+          "comments": [
+            {
+              "id": 4918692859,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-07-08T19:57:06Z",
+              "updatedAt": "2026-07-08T19:57:06Z",
+              "bodySha256": "2f429d638a03ea74b193be0e0f093399bd75b0921b5f65155b06b1d98482ea54"
+            },
+            {
+              "id": 4918931866,
+              "author": "nova-gaia",
+              "byPerson": true,
+              "createdAt": "2026-07-08T20:29:31Z",
+              "updatedAt": "2026-07-08T20:29:31Z",
+              "bodySha256": "156fc4040c82a977fe2e0abcea7fc391d79f3a2b427bd0bc6074c745405600b6"
+            }
+          ],
+          "commentsSha256": "ec842d643dbd2db33b30f93804b0b1426c854538806adcd7364aa2f7340f411a",
+          "registry": {
+            "position": "registry-is-past-it",
+            "version": "v3.67.0",
+            "releasedAt": "2026-10-31T22:06:47Z",
+            "repository": "ruvnet/ruflo"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1036,
+            "bodySha256": "398002c4b5a44d4c73561551abc3020c06fd55565e681c7c54c0fff56f072470",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/flow-nexus",
+              "previousVersion": null,
+              "newVersion": "v3.25.5",
+              "releasedAt": "2026-07-08T17:27:46Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.25.5",
+              "mode": "bootstrap",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": []
+            },
+            "originalTitle": "[upstream:bootstrap] ruvnet/flow-nexus → baseline at v3.25.5",
+            "legacyNamedId": "ruvnet/flow-nexus",
+            "legacyKind": "bootstrap",
+            "currentReleaseRepository": "ruvnet/ruflo",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "b8ae11757ed28babdba703ee89933cc2fcb2802a4d2b6998dcb2c0abb2931d70"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1036",
+          "state": "closed",
+          "stateReason": "completed",
+          "closedAt": "2026-07-08T20:29:35Z",
+          "updatedAt": "2026-07-08T20:29:35Z",
+          "labels": [
+            "upstream:bootstrap"
+          ],
+          "openedBy": "nova-gaia",
+          "openedByWatcher": false,
+          "comments": [
+            {
+              "id": 4918695358,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-07-08T19:57:26Z",
+              "updatedAt": "2026-07-08T19:57:26Z",
+              "bodySha256": "d1db8be01ed394ca17011b43566efab451563c567c025fdbd19c4f70cab3ed6f"
+            },
+            {
+              "id": 4918932198,
+              "author": "nova-gaia",
+              "byPerson": true,
+              "createdAt": "2026-07-08T20:29:34Z",
+              "updatedAt": "2026-07-08T20:29:34Z",
+              "bodySha256": "ba07fb3052683fa6197f50c9dc917d416dcbeb7c8c8096ff053c02aaf4d50f0c"
+            }
+          ],
+          "commentsSha256": "1c030912273cdc612a735b7b6df198308fe2e0c80e6f3ab6022f8e009d9e5cea",
+          "registry": {
+            "position": "registry-is-past-it",
+            "version": "v3.67.0",
+            "releasedAt": "2026-10-31T22:06:47Z",
+            "repository": "ruvnet/ruflo"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1037,
+            "bodySha256": "1dac20350909dea56f8f51af9f60a1d4a7a5d38edc424734a6ea6ba7f16229e5",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/github-suite",
+              "previousVersion": null,
+              "newVersion": "v3.25.5",
+              "releasedAt": "2026-07-08T17:27:46Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.25.5",
+              "mode": "bootstrap",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": []
+            },
+            "originalTitle": "[upstream:bootstrap] ruvnet/github-suite → baseline at v3.25.5",
+            "legacyNamedId": "ruvnet/github-suite",
+            "legacyKind": "bootstrap",
+            "currentReleaseRepository": "ruvnet/ruflo",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "ea8f0902179dfb4b9bbb5f03117819c72e9607332cb3cc498ade6532229eef53"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1037",
+          "state": "closed",
+          "stateReason": "completed",
+          "closedAt": "2026-07-08T20:29:37Z",
+          "updatedAt": "2026-07-08T20:29:37Z",
+          "labels": [
+            "upstream:bootstrap"
+          ],
+          "openedBy": "nova-gaia",
+          "openedByWatcher": false,
+          "comments": [
+            {
+              "id": 4918695916,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-07-08T19:57:31Z",
+              "updatedAt": "2026-07-08T19:57:31Z",
+              "bodySha256": "33d5d7192c9d5312b3bf4b3ae63ff8ccdc54db8e53bd06944fa755a497a3be1c"
+            },
+            {
+              "id": 4918932515,
+              "author": "nova-gaia",
+              "byPerson": true,
+              "createdAt": "2026-07-08T20:29:36Z",
+              "updatedAt": "2026-07-08T20:29:36Z",
+              "bodySha256": "700845f694b0d1f252b1beb99ff74eba65f3f14805b8b6b859bf63061e704fe1"
+            }
+          ],
+          "commentsSha256": "b508a5a3095e13089e9679b57cb0a4c61eb9ad17a8827c2ade8be949034f93b7",
+          "registry": {
+            "position": "registry-is-past-it",
+            "version": "v3.67.0",
+            "releasedAt": "2026-10-31T22:06:47Z",
+            "repository": "ruvnet/ruflo"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1038,
+            "bodySha256": "8b492d04d885c3e0dd0e0ed41cca2b715c5d86db592a574600eddf0194a12f19",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/reasoningbank",
+              "previousVersion": null,
+              "newVersion": "v3.25.5",
+              "releasedAt": "2026-07-08T17:27:46Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.25.5",
+              "mode": "bootstrap",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": []
+            },
+            "originalTitle": "[upstream:bootstrap] ruvnet/reasoningbank → baseline at v3.25.5",
+            "legacyNamedId": "ruvnet/reasoningbank",
+            "legacyKind": "bootstrap",
+            "currentReleaseRepository": "ruvnet/ruflo",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "11b77dce05bed0af321f543b4d0a5bd7a6a8cb0776623d59837260b0dba9cf23"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1038",
+          "state": "closed",
+          "stateReason": "completed",
+          "closedAt": "2026-07-08T20:29:40Z",
+          "updatedAt": "2026-07-08T20:29:40Z",
+          "labels": [
+            "upstream:bootstrap"
+          ],
+          "openedBy": "nova-gaia",
+          "openedByWatcher": false,
+          "comments": [
+            {
+              "id": 4918697454,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-07-08T19:57:43Z",
+              "updatedAt": "2026-07-08T19:57:43Z",
+              "bodySha256": "e04f49ae25e687c5fd6f9e28ee39a0de460155af4ad0bc43c063e48335613a60"
+            },
+            {
+              "id": 4918932832,
+              "author": "nova-gaia",
+              "byPerson": true,
+              "createdAt": "2026-07-08T20:29:39Z",
+              "updatedAt": "2026-07-08T20:29:39Z",
+              "bodySha256": "1f0c8b1b33ac60be2702b073b7cbe7f346f6ad172c101a2abcb106312370a684"
+            }
+          ],
+          "commentsSha256": "c8689b87c9042c86d1eb96e08c4a3b63e7ed161eb589371bc98c5487a272678a",
+          "registry": {
+            "position": "registry-is-past-it",
+            "version": "v3.67.0",
+            "releasedAt": "2026-10-31T22:06:47Z",
+            "repository": "ruvnet/ruflo"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1039,
+            "bodySha256": "1ba8dc0a6496003a29127cb4bbc97b0d865a5a67bb8279ba6172459501311e55",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/ruflo-v3",
+              "previousVersion": null,
+              "newVersion": "v3.25.5",
+              "releasedAt": "2026-07-08T17:27:46Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.25.5",
+              "mode": "bootstrap",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": []
+            },
+            "originalTitle": "[upstream:bootstrap] ruvnet/ruflo-v3 → baseline at v3.25.5",
+            "legacyNamedId": "ruvnet/ruflo-v3",
+            "legacyKind": "bootstrap",
+            "currentReleaseRepository": "ruvnet/ruflo",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "e1faa853214748a90d806c993e6050e078933de8467e840ab698c6e602977ebb"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1039",
+          "state": "closed",
+          "stateReason": "completed",
+          "closedAt": "2026-07-08T20:29:43Z",
+          "updatedAt": "2026-07-08T20:29:43Z",
+          "labels": [
+            "upstream:bootstrap"
+          ],
+          "openedBy": "nova-gaia",
+          "openedByWatcher": false,
+          "comments": [
+            {
+              "id": 4918698434,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-07-08T19:57:51Z",
+              "updatedAt": "2026-07-08T19:57:51Z",
+              "bodySha256": "a1e54589ac2a716a953ff7a813a1b9ba34c019708e49419a2755a8e52ca6a106"
+            },
+            {
+              "id": 4918933187,
+              "author": "nova-gaia",
+              "byPerson": true,
+              "createdAt": "2026-07-08T20:29:42Z",
+              "updatedAt": "2026-07-08T20:29:42Z",
+              "bodySha256": "c08a7686202df9a8106fb5543a71923b132867e23528e6ed72efda23774657be"
+            }
+          ],
+          "commentsSha256": "bf8775c7e3ddad1e151dfb02a17ba66bd1e8a9fb3f43c4a6ab718dcf17d0f27c",
+          "registry": {
+            "position": "registry-is-past-it",
+            "version": "v3.67.0",
+            "releasedAt": "2026-10-31T22:06:47Z",
+            "repository": "ruvnet/ruflo"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1040,
+            "bodySha256": "fbbb6f0f0fae3f2285d5717ae484283dd27dd2bcaad4e95dbefcb2f7412b785a",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/ruflo",
+              "previousVersion": null,
+              "newVersion": "v3.25.5",
+              "releasedAt": "2026-07-08T17:27:46Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.25.5",
+              "mode": "bootstrap",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": []
+            },
+            "originalTitle": "[upstream:bootstrap] ruvnet/ruflo → baseline at v3.25.5",
+            "legacyNamedId": "ruvnet/ruflo",
+            "legacyKind": "bootstrap",
+            "currentReleaseRepository": "ruvnet/ruflo",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "85f79f308d2f74b05e82353cddc59a6e8537b4daea4788673534f76882f804c4"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1040",
+          "state": "closed",
+          "stateReason": "completed",
+          "closedAt": "2026-07-08T20:29:45Z",
+          "updatedAt": "2026-07-08T20:29:45Z",
+          "labels": [
+            "upstream:bootstrap"
+          ],
+          "openedBy": "nova-gaia",
+          "openedByWatcher": false,
+          "comments": [
+            {
+              "id": 4918700839,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-07-08T19:58:12Z",
+              "updatedAt": "2026-07-08T19:58:12Z",
+              "bodySha256": "a6e34c2c5c8a45be8ac59b483898d98f4bb94ca665e5afcf4fc8daccdc2adf58"
+            },
+            {
+              "id": 4918933527,
+              "author": "nova-gaia",
+              "byPerson": true,
+              "createdAt": "2026-07-08T20:29:45Z",
+              "updatedAt": "2026-07-08T20:29:45Z",
+              "bodySha256": "894e455a9a75a4dd475aa31ef3cbf918273f4531f57b4ee60ec6bf817b1f54bb"
+            }
+          ],
+          "commentsSha256": "de9bc6024079c0faf8d708cb3494a99aca266e5b02a21415fa70764fe1072bea",
+          "registry": {
+            "position": "registry-is-past-it",
+            "version": "v3.67.0",
+            "releasedAt": "2026-10-31T22:06:47Z",
+            "repository": "ruvnet/ruflo"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1574,
+            "bodySha256": "e1bf29e942f0092f48e2a3b3296aae4dfc2f1284817517e529583ee2d3b3e49b",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/agentdb",
+              "previousVersion": "v3.25.5",
+              "newVersion": "v3.38.9",
+              "releasedAt": "2026-08-13T12:41:48Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.38.9",
+              "mode": "components",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": [],
+              "nameDrift": []
+            },
+            "originalTitle": "[upstream] ruvnet/ruflo → v3.38.9",
+            "legacyNamedId": "ruvnet/agentdb",
+            "legacyKind": "release",
+            "currentReleaseRepository": "ruvnet/agentdb",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "419204ece2379f5a8aa48b5546876e0e539994b5f7a2a63613935df674200b0b"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1574",
+          "state": "closed",
+          "stateReason": "not_planned",
+          "closedAt": "2026-09-02T01:07:54Z",
+          "updatedAt": "2026-09-02T01:07:54Z",
+          "labels": [
+            "needs-triage",
+            "upstream:release"
+          ],
+          "openedBy": "github-actions[bot]",
+          "openedByWatcher": true,
+          "comments": [
+            {
+              "id": 5502798870,
+              "author": "mbtiongson1",
+              "byPerson": true,
+              "createdAt": "2026-09-02T01:07:43Z",
+              "updatedAt": "2026-09-02T01:07:43Z",
+              "bodySha256": "3ffcf4d5a84cbd31726b4d9714f0c9589e06d7050dd328223bc230d0cf26ff1d"
+            }
+          ],
+          "commentsSha256": "e49f7bedff32e23133ef14a1c510012179dd7a5196d3130dcf36fb5999190d18",
+          "registry": {
+            "position": "source-moved",
+            "version": "v3.10.0",
+            "releasedAt": "2026-11-10T19:45:36Z",
+            "repository": "ruvnet/agentdb"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1575,
+            "bodySha256": "4548c7f823c866c71e02dfef99a74b270b5b2252101914d7a46f1144b3559f64",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/dual-mode",
+              "previousVersion": "v3.25.5",
+              "newVersion": "v3.38.9",
+              "releasedAt": "2026-08-13T12:41:48Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.38.9",
+              "mode": "components",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": [],
+              "nameDrift": []
+            },
+            "originalTitle": "[upstream] ruvnet/ruflo → v3.38.9",
+            "legacyNamedId": "ruvnet/dual-mode",
+            "legacyKind": "release",
+            "currentReleaseRepository": "ruvnet/ruflo",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "183c03d85ed6f44cde142534f668b97137180dfe7ba2316e575df1c123ddcde5"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1575",
+          "state": "closed",
+          "stateReason": "duplicate",
+          "closedAt": "2026-09-02T01:07:11Z",
+          "updatedAt": "2026-09-02T01:07:11Z",
+          "labels": [
+            "needs-triage",
+            "upstream:release"
+          ],
+          "openedBy": "github-actions[bot]",
+          "openedByWatcher": true,
+          "comments": [],
+          "commentsSha256": "9efdb10c81eaf55dc95e4320d1f02441576a405fb0551d5b8f1905bc0728f854",
+          "registry": {
+            "position": "registry-is-past-it",
+            "version": "v3.67.0",
+            "releasedAt": "2026-10-31T22:06:47Z",
+            "repository": "ruvnet/ruflo"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1576,
+            "bodySha256": "dcf2bd305994271aff35297e5c79b5838deae4f7fcab0e1887e93873edcfc459",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/flow-nexus",
+              "previousVersion": "v3.25.5",
+              "newVersion": "v3.38.9",
+              "releasedAt": "2026-08-13T12:41:48Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.38.9",
+              "mode": "components",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": [],
+              "nameDrift": []
+            },
+            "originalTitle": "[upstream] ruvnet/ruflo → v3.38.9",
+            "legacyNamedId": "ruvnet/flow-nexus",
+            "legacyKind": "release",
+            "currentReleaseRepository": "ruvnet/ruflo",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "0977be537e0334691fb761ae403df30467cc915253019e4b6e1439de300264b3"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1576",
+          "state": "closed",
+          "stateReason": "duplicate",
+          "closedAt": "2026-09-02T01:07:13Z",
+          "updatedAt": "2026-09-02T01:07:13Z",
+          "labels": [
+            "needs-triage",
+            "upstream:release"
+          ],
+          "openedBy": "github-actions[bot]",
+          "openedByWatcher": true,
+          "comments": [],
+          "commentsSha256": "9efdb10c81eaf55dc95e4320d1f02441576a405fb0551d5b8f1905bc0728f854",
+          "registry": {
+            "position": "registry-is-past-it",
+            "version": "v3.67.0",
+            "releasedAt": "2026-10-31T22:06:47Z",
+            "repository": "ruvnet/ruflo"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1577,
+            "bodySha256": "a7e01ce2b0dfc52011a356141f98d8bfaed07517da0259b2068b6222aad0855d",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/github-suite",
+              "previousVersion": "v3.25.5",
+              "newVersion": "v3.38.9",
+              "releasedAt": "2026-08-13T12:41:48Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.38.9",
+              "mode": "components",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": [],
+              "nameDrift": []
+            },
+            "originalTitle": "[upstream] ruvnet/ruflo → v3.38.9",
+            "legacyNamedId": "ruvnet/github-suite",
+            "legacyKind": "release",
+            "currentReleaseRepository": "ruvnet/ruflo",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "b2f57baa0855ad16f06b5a0ae6cb973bf128cdc328aa6bd84e6f2460d64fadcf"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1577",
+          "state": "closed",
+          "stateReason": "duplicate",
+          "closedAt": "2026-09-02T01:07:16Z",
+          "updatedAt": "2026-09-02T01:07:16Z",
+          "labels": [
+            "needs-triage",
+            "upstream:release"
+          ],
+          "openedBy": "github-actions[bot]",
+          "openedByWatcher": true,
+          "comments": [],
+          "commentsSha256": "9efdb10c81eaf55dc95e4320d1f02441576a405fb0551d5b8f1905bc0728f854",
+          "registry": {
+            "position": "registry-is-past-it",
+            "version": "v3.67.0",
+            "releasedAt": "2026-10-31T22:06:47Z",
+            "repository": "ruvnet/ruflo"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1578,
+            "bodySha256": "08d22f2dc5843f6e02683e989d2a81bd0033f923e4fb6f12964c5a1388c5b351",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/reasoningbank",
+              "previousVersion": "v3.25.5",
+              "newVersion": "v3.38.9",
+              "releasedAt": "2026-08-13T12:41:48Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.38.9",
+              "mode": "components",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": [],
+              "nameDrift": []
+            },
+            "originalTitle": "[upstream] ruvnet/ruflo → v3.38.9",
+            "legacyNamedId": "ruvnet/reasoningbank",
+            "legacyKind": "release",
+            "currentReleaseRepository": "ruvnet/ruflo",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "aa7c88339371959bfee97216b18939d8462dacb6b2a8c4f3027b41d600f9d4c5"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1578",
+          "state": "closed",
+          "stateReason": "duplicate",
+          "closedAt": "2026-09-02T01:07:18Z",
+          "updatedAt": "2026-09-02T01:07:18Z",
+          "labels": [
+            "needs-triage",
+            "upstream:release"
+          ],
+          "openedBy": "github-actions[bot]",
+          "openedByWatcher": true,
+          "comments": [],
+          "commentsSha256": "9efdb10c81eaf55dc95e4320d1f02441576a405fb0551d5b8f1905bc0728f854",
+          "registry": {
+            "position": "registry-is-past-it",
+            "version": "v3.67.0",
+            "releasedAt": "2026-10-31T22:06:47Z",
+            "repository": "ruvnet/ruflo"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1602,
+            "bodySha256": "95a1a6ce78ec39d33464fcc9e5c443a959c29f7ac43bda448f48857ed0da96d2",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/agentdb",
+              "previousVersion": "v3.25.5",
+              "newVersion": "v3.38.16",
+              "releasedAt": "2026-08-21T15:23:38Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.38.16",
+              "mode": "components",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": [],
+              "nameDrift": []
+            },
+            "originalTitle": "[upstream] ruvnet/ruflo → v3.38.16",
+            "legacyNamedId": "ruvnet/agentdb",
+            "legacyKind": "release",
+            "currentReleaseRepository": "ruvnet/agentdb",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "a48cc3fc3e6bbf056fbbd2dd9309ab65cbc4159a9121870f2e9a4b4745c0c733"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1602",
+          "state": "closed",
+          "stateReason": "not_planned",
+          "closedAt": "2026-09-02T01:07:57Z",
+          "updatedAt": "2026-09-02T01:07:57Z",
+          "labels": [
+            "needs-triage",
+            "upstream:release"
+          ],
+          "openedBy": "github-actions[bot]",
+          "openedByWatcher": true,
+          "comments": [
+            {
+              "id": 5502799123,
+              "author": "mbtiongson1",
+              "byPerson": true,
+              "createdAt": "2026-09-02T01:07:45Z",
+              "updatedAt": "2026-09-02T01:07:45Z",
+              "bodySha256": "3ffcf4d5a84cbd31726b4d9714f0c9589e06d7050dd328223bc230d0cf26ff1d"
+            }
+          ],
+          "commentsSha256": "9dd9f9c8215ad8dc629b6eb983cb31c2a6293e0a2e3ffbf87c4b4f85c9d14da0",
+          "registry": {
+            "position": "source-moved",
+            "version": "v3.10.0",
+            "releasedAt": "2026-11-10T19:45:36Z",
+            "repository": "ruvnet/agentdb"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1603,
+            "bodySha256": "88284fb463aa1148040a8cb9fc46f038bbd298f4e08f704c648ac8ba3662cc85",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/dual-mode",
+              "previousVersion": "v3.25.5",
+              "newVersion": "v3.38.16",
+              "releasedAt": "2026-08-21T15:23:38Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.38.16",
+              "mode": "components",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": [],
+              "nameDrift": []
+            },
+            "originalTitle": "[upstream] ruvnet/ruflo → v3.38.16",
+            "legacyNamedId": "ruvnet/dual-mode",
+            "legacyKind": "release",
+            "currentReleaseRepository": "ruvnet/ruflo",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "a155f868dca71a3e366175b652a4e5f8da05389b63290e33145f4a0245fe30fe"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1603",
+          "state": "closed",
+          "stateReason": "duplicate",
+          "closedAt": "2026-09-02T01:07:20Z",
+          "updatedAt": "2026-09-02T01:07:20Z",
+          "labels": [
+            "needs-triage",
+            "upstream:release"
+          ],
+          "openedBy": "github-actions[bot]",
+          "openedByWatcher": true,
+          "comments": [],
+          "commentsSha256": "9efdb10c81eaf55dc95e4320d1f02441576a405fb0551d5b8f1905bc0728f854",
+          "registry": {
+            "position": "registry-is-past-it",
+            "version": "v3.67.0",
+            "releasedAt": "2026-10-31T22:06:47Z",
+            "repository": "ruvnet/ruflo"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1604,
+            "bodySha256": "1ae7017d2a087bc8abbffcc7fc1d8fc1b578b3d6ca42d36661cec0271f4b638f",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/flow-nexus",
+              "previousVersion": "v3.25.5",
+              "newVersion": "v3.38.16",
+              "releasedAt": "2026-08-21T15:23:38Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.38.16",
+              "mode": "components",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": [],
+              "nameDrift": []
+            },
+            "originalTitle": "[upstream] ruvnet/ruflo → v3.38.16",
+            "legacyNamedId": "ruvnet/flow-nexus",
+            "legacyKind": "release",
+            "currentReleaseRepository": "ruvnet/ruflo",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "7fe88e5fa40d60711fd0847d88b135cfa75856611af7dd1225e8e5037a4c7351"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1604",
+          "state": "closed",
+          "stateReason": "duplicate",
+          "closedAt": "2026-09-02T01:07:23Z",
+          "updatedAt": "2026-09-02T01:07:23Z",
+          "labels": [
+            "needs-triage",
+            "upstream:release"
+          ],
+          "openedBy": "github-actions[bot]",
+          "openedByWatcher": true,
+          "comments": [],
+          "commentsSha256": "9efdb10c81eaf55dc95e4320d1f02441576a405fb0551d5b8f1905bc0728f854",
+          "registry": {
+            "position": "registry-is-past-it",
+            "version": "v3.67.0",
+            "releasedAt": "2026-10-31T22:06:47Z",
+            "repository": "ruvnet/ruflo"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1605,
+            "bodySha256": "22df50a0f7a18b0cc11dc06b3a05add41d16c7f5cffb78fe8775a2eb734c9987",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/github-suite",
+              "previousVersion": "v3.25.5",
+              "newVersion": "v3.38.16",
+              "releasedAt": "2026-08-21T15:23:38Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.38.16",
+              "mode": "components",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": [],
+              "nameDrift": []
+            },
+            "originalTitle": "[upstream] ruvnet/ruflo → v3.38.16",
+            "legacyNamedId": "ruvnet/github-suite",
+            "legacyKind": "release",
+            "currentReleaseRepository": "ruvnet/ruflo",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "c389d7cc2786df7f7d07d6f8944c3c2335f43ad3a0bc10503bd107007e204c1d"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1605",
+          "state": "closed",
+          "stateReason": "duplicate",
+          "closedAt": "2026-09-02T01:07:25Z",
+          "updatedAt": "2026-09-02T01:07:25Z",
+          "labels": [
+            "needs-triage",
+            "upstream:release"
+          ],
+          "openedBy": "github-actions[bot]",
+          "openedByWatcher": true,
+          "comments": [],
+          "commentsSha256": "9efdb10c81eaf55dc95e4320d1f02441576a405fb0551d5b8f1905bc0728f854",
+          "registry": {
+            "position": "registry-is-past-it",
+            "version": "v3.67.0",
+            "releasedAt": "2026-10-31T22:06:47Z",
+            "repository": "ruvnet/ruflo"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1606,
+            "bodySha256": "5aa6f4a5d096ec925cf23666a5fce6356a105deffada9fecf5e44cee6372fcd0",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/reasoningbank",
+              "previousVersion": "v3.25.5",
+              "newVersion": "v3.38.16",
+              "releasedAt": "2026-08-21T15:23:38Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.38.16",
+              "mode": "components",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": [],
+              "nameDrift": []
+            },
+            "originalTitle": "[upstream] ruvnet/ruflo → v3.38.16",
+            "legacyNamedId": "ruvnet/reasoningbank",
+            "legacyKind": "release",
+            "currentReleaseRepository": "ruvnet/ruflo",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "d4504c857bad018db6aacd8d79d32e33e9e720cb8f17cd06b7c26c20ee12b27e"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1606",
+          "state": "closed",
+          "stateReason": "duplicate",
+          "closedAt": "2026-09-02T01:07:28Z",
+          "updatedAt": "2026-09-02T01:07:28Z",
+          "labels": [
+            "needs-triage",
+            "upstream:release"
+          ],
+          "openedBy": "github-actions[bot]",
+          "openedByWatcher": true,
+          "comments": [],
+          "commentsSha256": "9efdb10c81eaf55dc95e4320d1f02441576a405fb0551d5b8f1905bc0728f854",
+          "registry": {
+            "position": "registry-is-past-it",
+            "version": "v3.67.0",
+            "releasedAt": "2026-10-31T22:06:47Z",
+            "repository": "ruvnet/ruflo"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1614,
+            "bodySha256": "f2acfcf25d2add0939a61aa05370dc1ba6ab33d1d45b110586331b01442b11d9",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/agentdb",
+              "previousVersion": "v3.25.5",
+              "newVersion": "v3.38.19",
+              "releasedAt": "2026-08-22T16:39:08Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.38.19",
+              "mode": "components",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": [],
+              "nameDrift": []
+            },
+            "originalTitle": "[upstream] ruvnet/ruflo → v3.38.19",
+            "legacyNamedId": "ruvnet/agentdb",
+            "legacyKind": "release",
+            "currentReleaseRepository": "ruvnet/agentdb",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "ed8fbe384d575c052cbd7afcee3942a117adfe5ca02dfa529f6e4a6124137d8c"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1614",
+          "state": "closed",
+          "stateReason": "not_planned",
+          "closedAt": "2026-09-02T01:07:58Z",
+          "updatedAt": "2026-09-02T01:07:58Z",
+          "labels": [
+            "needs-triage",
+            "upstream:release"
+          ],
+          "openedBy": "github-actions[bot]",
+          "openedByWatcher": true,
+          "comments": [
+            {
+              "id": 5387787375,
+              "author": "mbtiongson1",
+              "byPerson": true,
+              "createdAt": "2026-08-23T18:40:11Z",
+              "updatedAt": "2026-08-23T18:40:11Z",
+              "bodySha256": "905ddc3b305c0ba729fd5f9c59736e9ca81019be03b06cd9eae789f6d6df88c7"
+            },
+            {
+              "id": 5502799263,
+              "author": "mbtiongson1",
+              "byPerson": true,
+              "createdAt": "2026-09-02T01:07:46Z",
+              "updatedAt": "2026-09-02T01:07:46Z",
+              "bodySha256": "3ffcf4d5a84cbd31726b4d9714f0c9589e06d7050dd328223bc230d0cf26ff1d"
+            }
+          ],
+          "commentsSha256": "f3a86d4e4e26b1696c9a2941fc16d3090c0400c70c5d53d6ec41ed214caa7ea9",
+          "registry": {
+            "position": "source-moved",
+            "version": "v3.10.0",
+            "releasedAt": "2026-11-10T19:45:36Z",
+            "repository": "ruvnet/agentdb"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1615,
+            "bodySha256": "6f985ca6ee72646983d5d744f8077e8724b345a8cb86c007f5704eff7b666e0d",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/dual-mode",
+              "previousVersion": "v3.25.5",
+              "newVersion": "v3.38.19",
+              "releasedAt": "2026-08-22T16:39:08Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.38.19",
+              "mode": "components",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": [],
+              "nameDrift": []
+            },
+            "originalTitle": "[upstream] ruvnet/ruflo → v3.38.19",
+            "legacyNamedId": "ruvnet/dual-mode",
+            "legacyKind": "release",
+            "currentReleaseRepository": "ruvnet/ruflo",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "119226ebd23e39100debc9a848d8fd36eb0429f79444b560999db92ee13b2c2e"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1615",
+          "state": "closed",
+          "stateReason": "duplicate",
+          "closedAt": "2026-09-02T01:07:29Z",
+          "updatedAt": "2026-09-02T01:07:30Z",
+          "labels": [
+            "needs-triage",
+            "upstream:release"
+          ],
+          "openedBy": "github-actions[bot]",
+          "openedByWatcher": true,
+          "comments": [],
+          "commentsSha256": "9efdb10c81eaf55dc95e4320d1f02441576a405fb0551d5b8f1905bc0728f854",
+          "registry": {
+            "position": "registry-is-past-it",
+            "version": "v3.67.0",
+            "releasedAt": "2026-10-31T22:06:47Z",
+            "repository": "ruvnet/ruflo"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1616,
+            "bodySha256": "28e4d4c5d14ce320dd4044f72c14e5a2ad1ae19ab2beda21c9638c7947fa5f0b",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/flow-nexus",
+              "previousVersion": "v3.25.5",
+              "newVersion": "v3.38.19",
+              "releasedAt": "2026-08-22T16:39:08Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.38.19",
+              "mode": "components",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": [],
+              "nameDrift": []
+            },
+            "originalTitle": "[upstream] ruvnet/ruflo → v3.38.19",
+            "legacyNamedId": "ruvnet/flow-nexus",
+            "legacyKind": "release",
+            "currentReleaseRepository": "ruvnet/ruflo",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "0c9805a6e9a95c8733bc697f33abccf3e083a542b9a79a54edc17dce922f3036"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1616",
+          "state": "closed",
+          "stateReason": "duplicate",
+          "closedAt": "2026-09-02T01:07:32Z",
+          "updatedAt": "2026-09-02T01:07:32Z",
+          "labels": [
+            "needs-triage",
+            "upstream:release"
+          ],
+          "openedBy": "github-actions[bot]",
+          "openedByWatcher": true,
+          "comments": [],
+          "commentsSha256": "9efdb10c81eaf55dc95e4320d1f02441576a405fb0551d5b8f1905bc0728f854",
+          "registry": {
+            "position": "registry-is-past-it",
+            "version": "v3.67.0",
+            "releasedAt": "2026-10-31T22:06:47Z",
+            "repository": "ruvnet/ruflo"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1617,
+            "bodySha256": "f2b18dc8f333d0dd589772a6794c7beee97791fc9c742bf8c4154e88dabbc80c",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/github-suite",
+              "previousVersion": "v3.25.5",
+              "newVersion": "v3.38.19",
+              "releasedAt": "2026-08-22T16:39:08Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.38.19",
+              "mode": "components",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": [],
+              "nameDrift": []
+            },
+            "originalTitle": "[upstream] ruvnet/ruflo → v3.38.19",
+            "legacyNamedId": "ruvnet/github-suite",
+            "legacyKind": "release",
+            "currentReleaseRepository": "ruvnet/ruflo",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "c9e693bd3cf61f74cd68a1ce571cb9ec7b046fe0d61498f4d5771e8c8974b32a"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1617",
+          "state": "closed",
+          "stateReason": "duplicate",
+          "closedAt": "2026-09-02T01:07:34Z",
+          "updatedAt": "2026-09-02T01:07:34Z",
+          "labels": [
+            "needs-triage",
+            "upstream:release"
+          ],
+          "openedBy": "github-actions[bot]",
+          "openedByWatcher": true,
+          "comments": [],
+          "commentsSha256": "9efdb10c81eaf55dc95e4320d1f02441576a405fb0551d5b8f1905bc0728f854",
+          "registry": {
+            "position": "registry-is-past-it",
+            "version": "v3.67.0",
+            "releasedAt": "2026-10-31T22:06:47Z",
+            "repository": "ruvnet/ruflo"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1630,
+            "bodySha256": "e13d588b758b65846259578574b9474de6964681e4955c6cc8dd742cb901e61a",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/agentdb",
+              "previousVersion": "v3.25.5",
+              "newVersion": "v3.38.20",
+              "releasedAt": "2026-08-24T19:46:01Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.38.20",
+              "mode": "components",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": [],
+              "nameDrift": []
+            },
+            "originalTitle": "[upstream] ruvnet/ruflo → v3.38.20",
+            "legacyNamedId": "ruvnet/agentdb",
+            "legacyKind": "release",
+            "currentReleaseRepository": "ruvnet/agentdb",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "20078152998e8511af747ee7d885860ad00e79cfe6c9538f5cf8cce9dd814dab"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1630",
+          "state": "closed",
+          "stateReason": "not_planned",
+          "closedAt": "2026-09-11T16:21:02Z",
+          "updatedAt": "2026-09-11T16:21:02Z",
+          "labels": [
+            "needs-triage",
+            "upstream:release"
+          ],
+          "openedBy": "github-actions[bot]",
+          "openedByWatcher": true,
+          "comments": [
+            {
+              "id": 5502799559,
+              "author": "mbtiongson1",
+              "byPerson": true,
+              "createdAt": "2026-09-02T01:07:48Z",
+              "updatedAt": "2026-09-02T01:07:48Z",
+              "bodySha256": "795f829581dc3a4fc844e49d0514fbc05a581b899103fc4ba2211d4a8f340459"
+            },
+            {
+              "id": 5502841618,
+              "author": "mbtiongson1",
+              "byPerson": true,
+              "createdAt": "2026-09-02T01:13:11Z",
+              "updatedAt": "2026-09-02T01:13:11Z",
+              "bodySha256": "f1931273b61eb39231c5d9b592e245650d74c00cf76d01590f0a02ba81056781"
+            },
+            {
+              "id": 5637410584,
+              "author": "mbtiongson1",
+              "byPerson": true,
+              "createdAt": "2026-09-11T16:21:01Z",
+              "updatedAt": "2026-09-11T16:21:01Z",
+              "bodySha256": "4db65f8f68ffe844f938c0505eaaf95fd38186a88a7391666d571ea1e52f6ac9"
+            }
+          ],
+          "commentsSha256": "6b11140583137ab1c1c8c43d7b0f5c4589b24e53c9f0aa0d68b03f01fda8a204",
+          "registry": {
+            "position": "source-moved",
+            "version": "v3.10.0",
+            "releasedAt": "2026-11-10T19:45:36Z",
+            "repository": "ruvnet/agentdb"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1631,
+            "bodySha256": "18d284a4bf998eb3bc0a8af5c8f3f3afed0af26b2c6b8527d86ceba0b912b088",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/dual-mode",
+              "previousVersion": "v3.25.5",
+              "newVersion": "v3.38.20",
+              "releasedAt": "2026-08-24T19:46:01Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.38.20",
+              "mode": "components",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": [],
+              "nameDrift": []
+            },
+            "originalTitle": "[upstream] ruvnet/ruflo → v3.38.20",
+            "legacyNamedId": "ruvnet/dual-mode",
+            "legacyKind": "release",
+            "currentReleaseRepository": "ruvnet/ruflo",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "413fdd52b64e811b5100b98b510fb3a1622d7dcbd0414bf7d5b6c00116de716f"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1631",
+          "state": "closed",
+          "stateReason": "duplicate",
+          "closedAt": "2026-09-02T01:07:37Z",
+          "updatedAt": "2026-09-02T01:07:37Z",
+          "labels": [
+            "needs-triage",
+            "upstream:release"
+          ],
+          "openedBy": "github-actions[bot]",
+          "openedByWatcher": true,
+          "comments": [],
+          "commentsSha256": "9efdb10c81eaf55dc95e4320d1f02441576a405fb0551d5b8f1905bc0728f854",
+          "registry": {
+            "position": "registry-is-past-it",
+            "version": "v3.67.0",
+            "releasedAt": "2026-10-31T22:06:47Z",
+            "repository": "ruvnet/ruflo"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1632,
+            "bodySha256": "ec0c25ff82abdcc4676ae375172a24201865a2b0cd9f6141954dae4d00cba509",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/flow-nexus",
+              "previousVersion": "v3.25.5",
+              "newVersion": "v3.38.20",
+              "releasedAt": "2026-08-24T19:46:01Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.38.20",
+              "mode": "components",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": [],
+              "nameDrift": []
+            },
+            "originalTitle": "[upstream] ruvnet/ruflo → v3.38.20",
+            "legacyNamedId": "ruvnet/flow-nexus",
+            "legacyKind": "release",
+            "currentReleaseRepository": "ruvnet/ruflo",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "27aa2e17a2e5a6c5e3f2ad672ad3afff7aab01e5d8e701fd2f54feafadb50248"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1632",
+          "state": "closed",
+          "stateReason": "duplicate",
+          "closedAt": "2026-09-02T01:07:39Z",
+          "updatedAt": "2026-09-02T01:07:39Z",
+          "labels": [
+            "needs-triage",
+            "upstream:release"
+          ],
+          "openedBy": "github-actions[bot]",
+          "openedByWatcher": true,
+          "comments": [],
+          "commentsSha256": "9efdb10c81eaf55dc95e4320d1f02441576a405fb0551d5b8f1905bc0728f854",
+          "registry": {
+            "position": "registry-is-past-it",
+            "version": "v3.67.0",
+            "releasedAt": "2026-10-31T22:06:47Z",
+            "repository": "ruvnet/ruflo"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1707,
+            "bodySha256": "051625bf2be7027568c8d782f7f0b6c5bba3980ff8ad3474176765e4b796c120",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/agentdb",
+              "previousVersion": "v3.25.5",
+              "newVersion": "v3.38.21",
+              "releasedAt": "2026-09-02T13:40:40Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.38.21",
+              "mode": "components",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": [],
+              "nameDrift": []
+            },
+            "originalTitle": "[upstream] ruvnet/ruflo → v3.38.21",
+            "legacyNamedId": "ruvnet/agentdb",
+            "legacyKind": "release",
+            "currentReleaseRepository": "ruvnet/agentdb",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "c9db30961cbcd448d859be5a8e1ae5e33df2545062e9b152bf0baa6e5e3caa70"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1707",
+          "state": "closed",
+          "stateReason": "not_planned",
+          "closedAt": "2026-09-11T16:21:16Z",
+          "updatedAt": "2026-09-11T16:21:16Z",
+          "labels": [
+            "needs-triage",
+            "upstream:release"
+          ],
+          "openedBy": "github-actions[bot]",
+          "openedByWatcher": true,
+          "comments": [
+            {
+              "id": 5637413301,
+              "author": "mbtiongson1",
+              "byPerson": true,
+              "createdAt": "2026-09-11T16:21:15Z",
+              "updatedAt": "2026-09-11T16:21:15Z",
+              "bodySha256": "e4772b13cc66745acfa73d1b4f369381b09d84c3baba655c7d2d537bdb9b9ba9"
+            }
+          ],
+          "commentsSha256": "e2382ad66339daeea60ec71c208e4da20c177b2ee40c5be9daefa0ecaa991da7",
+          "registry": {
+            "position": "source-moved",
+            "version": "v3.10.0",
+            "releasedAt": "2026-11-10T19:45:36Z",
+            "repository": "ruvnet/agentdb"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1708,
+            "bodySha256": "6aac88f8647b52dfe9838b957a2c4809d16a3337f98bb2d0a5d4e48b9d924e3a",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/dual-mode",
+              "previousVersion": "v3.25.5",
+              "newVersion": "v3.38.21",
+              "releasedAt": "2026-09-02T13:40:40Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.38.21",
+              "mode": "components",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": [],
+              "nameDrift": []
+            },
+            "originalTitle": "[upstream] ruvnet/ruflo → v3.38.21",
+            "legacyNamedId": "ruvnet/dual-mode",
+            "legacyKind": "release",
+            "currentReleaseRepository": "ruvnet/ruflo",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "c46564dbb0a86181bebabb14e810b5fddf82800a7fb70c7b3e4f2583b0a5936c"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1708",
+          "state": "closed",
+          "stateReason": "not_planned",
+          "closedAt": "2026-09-11T16:21:13Z",
+          "updatedAt": "2026-09-11T16:21:13Z",
+          "labels": [
+            "needs-triage",
+            "upstream:release"
+          ],
+          "openedBy": "github-actions[bot]",
+          "openedByWatcher": true,
+          "comments": [
+            {
+              "id": 5637412785,
+              "author": "mbtiongson1",
+              "byPerson": true,
+              "createdAt": "2026-09-11T16:21:12Z",
+              "updatedAt": "2026-09-11T16:21:12Z",
+              "bodySha256": "e4772b13cc66745acfa73d1b4f369381b09d84c3baba655c7d2d537bdb9b9ba9"
+            }
+          ],
+          "commentsSha256": "c99b4a2c06268d108ccddab0538879d30d0af3057bb3dc7973bce31d1de91128",
+          "registry": {
+            "position": "registry-is-past-it",
+            "version": "v3.67.0",
+            "releasedAt": "2026-10-31T22:06:47Z",
+            "repository": "ruvnet/ruflo"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1709,
+            "bodySha256": "34a893d0944775c50795941643dad6575fa2784dc9451a236dbb848b007fea8b",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/flow-nexus",
+              "previousVersion": "v3.25.5",
+              "newVersion": "v3.38.21",
+              "releasedAt": "2026-09-02T13:40:40Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.38.21",
+              "mode": "components",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": [],
+              "nameDrift": []
+            },
+            "originalTitle": "[upstream] ruvnet/ruflo → v3.38.21",
+            "legacyNamedId": "ruvnet/flow-nexus",
+            "legacyKind": "release",
+            "currentReleaseRepository": "ruvnet/ruflo",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "9d6534b44013e150d1b9d85075bd9e07861f4003a911f5959b100cb92fe74c89"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1709",
+          "state": "closed",
+          "stateReason": "not_planned",
+          "closedAt": "2026-09-11T16:21:10Z",
+          "updatedAt": "2026-09-11T16:21:11Z",
+          "labels": [
+            "needs-triage",
+            "upstream:release"
+          ],
+          "openedBy": "github-actions[bot]",
+          "openedByWatcher": true,
+          "comments": [
+            {
+              "id": 5637412303,
+              "author": "mbtiongson1",
+              "byPerson": true,
+              "createdAt": "2026-09-11T16:21:10Z",
+              "updatedAt": "2026-09-11T16:21:10Z",
+              "bodySha256": "e4772b13cc66745acfa73d1b4f369381b09d84c3baba655c7d2d537bdb9b9ba9"
+            }
+          ],
+          "commentsSha256": "b634defe18fee15275fce8b812b1ce35f6d46b6ff9f60c8a741ef21cc79ed229",
+          "registry": {
+            "position": "registry-is-past-it",
+            "version": "v3.67.0",
+            "releasedAt": "2026-10-31T22:06:47Z",
+            "repository": "ruvnet/ruflo"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1710,
+            "bodySha256": "c2a8e2faed33092e513367db0829c1aecd5dd791a87fbdc037f816a1af1fae54",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/github-suite",
+              "previousVersion": "v3.25.5",
+              "newVersion": "v3.38.21",
+              "releasedAt": "2026-09-02T13:40:40Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.38.21",
+              "mode": "components",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": [],
+              "nameDrift": []
+            },
+            "originalTitle": "[upstream] ruvnet/ruflo → v3.38.21",
+            "legacyNamedId": "ruvnet/github-suite",
+            "legacyKind": "release",
+            "currentReleaseRepository": "ruvnet/ruflo",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "22f7496e4fac79572fb32450f5798c81b2297e514c25f78de4d3333bc0a81fb9"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1710",
+          "state": "closed",
+          "stateReason": "not_planned",
+          "closedAt": "2026-09-11T16:21:08Z",
+          "updatedAt": "2026-09-11T16:21:08Z",
+          "labels": [
+            "needs-triage",
+            "upstream:release"
+          ],
+          "openedBy": "github-actions[bot]",
+          "openedByWatcher": true,
+          "comments": [
+            {
+              "id": 5637411767,
+              "author": "mbtiongson1",
+              "byPerson": true,
+              "createdAt": "2026-09-11T16:21:07Z",
+              "updatedAt": "2026-09-11T16:21:07Z",
+              "bodySha256": "e4772b13cc66745acfa73d1b4f369381b09d84c3baba655c7d2d537bdb9b9ba9"
+            }
+          ],
+          "commentsSha256": "421dd67f89847c72dbb20fa6f15de0cfe1c7a5a0ccaccaac7d80c74c357d0502",
+          "registry": {
+            "position": "registry-is-past-it",
+            "version": "v3.67.0",
+            "releasedAt": "2026-10-31T22:06:47Z",
+            "repository": "ruvnet/ruflo"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1760,
+            "bodySha256": "d7c889453cd780e9dcde03385c85f84398d6be4ba80336131acaba12b84e1aeb",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/agentdb",
+              "previousVersion": "v3.25.5",
+              "newVersion": "v3.38.23",
+              "releasedAt": "2026-09-07T17:41:46Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.38.23",
+              "mode": "components",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": [],
+              "nameDrift": []
+            },
+            "originalTitle": "[upstream] ruvnet/ruflo → v3.38.23",
+            "legacyNamedId": "ruvnet/agentdb",
+            "legacyKind": "release",
+            "currentReleaseRepository": "ruvnet/agentdb",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "fc9b4eeb599c7e73a43099284b7019e59f583306351626a246daba03f1550c5f"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1760",
+          "state": "closed",
+          "stateReason": "not_planned",
+          "closedAt": "2026-09-11T16:20:59Z",
+          "updatedAt": "2026-09-11T16:20:59Z",
+          "labels": [
+            "needs-triage",
+            "upstream:release"
+          ],
+          "openedBy": "github-actions[bot]",
+          "openedByWatcher": true,
+          "comments": [
+            {
+              "id": 5637410048,
+              "author": "mbtiongson1",
+              "byPerson": true,
+              "createdAt": "2026-09-11T16:20:58Z",
+              "updatedAt": "2026-09-11T16:20:58Z",
+              "bodySha256": "4db65f8f68ffe844f938c0505eaaf95fd38186a88a7391666d571ea1e52f6ac9"
+            }
+          ],
+          "commentsSha256": "3266b9edcf240b562ed476d9f5ce2e716ae79d41ce9fcaee67a271618176888b",
+          "registry": {
+            "position": "source-moved",
+            "version": "v3.10.0",
+            "releasedAt": "2026-11-10T19:45:36Z",
+            "repository": "ruvnet/agentdb"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1775,
+            "bodySha256": "101b41ef0756450682a172598710f91d2a83c9baf901003600f4785788224737",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/agentdb",
+              "previousVersion": "v3.25.5",
+              "newVersion": "v3.40.0",
+              "releasedAt": "2026-09-09T23:16:19Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.40.0",
+              "mode": "components",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": [],
+              "nameDrift": []
+            },
+            "originalTitle": "[upstream] ruvnet/ruflo → v3.40.0",
+            "legacyNamedId": "ruvnet/agentdb",
+            "legacyKind": "release",
+            "currentReleaseRepository": "ruvnet/agentdb",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "95d4435df3516f169f21fbe497c27ec45908dd76c2f8eb513cfb9b6aa2c2f44c"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1775",
+          "state": "closed",
+          "stateReason": "not_planned",
+          "closedAt": "2026-09-11T16:20:56Z",
+          "updatedAt": "2026-09-11T16:20:56Z",
+          "labels": [
+            "needs-triage",
+            "upstream:release"
+          ],
+          "openedBy": "github-actions[bot]",
+          "openedByWatcher": true,
+          "comments": [
+            {
+              "id": 5637409460,
+              "author": "mbtiongson1",
+              "byPerson": true,
+              "createdAt": "2026-09-11T16:20:55Z",
+              "updatedAt": "2026-09-11T16:20:55Z",
+              "bodySha256": "4db65f8f68ffe844f938c0505eaaf95fd38186a88a7391666d571ea1e52f6ac9"
+            }
+          ],
+          "commentsSha256": "0b9af1a6222eedff5057ab0dc6a51c4ae9f038b13adb245391e0f7778a71baca",
+          "registry": {
+            "position": "source-moved",
+            "version": "v3.10.0",
+            "releasedAt": "2026-11-10T19:45:36Z",
+            "repository": "ruvnet/agentdb"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1796,
+            "bodySha256": "e9b14b0a288db1a3f30fbde774d207f6694cd8d808c148b5a70d75df3de06e2b",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/agentdb",
+              "previousVersion": "v3.25.5",
+              "newVersion": "v3.41.2",
+              "releasedAt": "2026-09-10T20:02:34Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.41.2",
+              "mode": "components",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": [],
+              "nameDrift": []
+            },
+            "originalTitle": "[upstream] ruvnet/ruflo → v3.41.2",
+            "legacyNamedId": "ruvnet/agentdb",
+            "legacyKind": "release",
+            "currentReleaseRepository": "ruvnet/agentdb",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "40113cbef9ee5367d53a03d4cffaefec343723ecd9199bef56925c2972e97278"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1796",
+          "state": "closed",
+          "stateReason": "completed",
+          "closedAt": "2026-09-12T12:30:12Z",
+          "updatedAt": "2026-09-12T12:30:12Z",
+          "labels": [
+            "P2",
+            "upstream:release"
+          ],
+          "openedBy": "github-actions[bot]",
+          "openedByWatcher": true,
+          "comments": [],
+          "commentsSha256": "9efdb10c81eaf55dc95e4320d1f02441576a405fb0551d5b8f1905bc0728f854",
+          "registry": {
+            "position": "source-moved",
+            "version": "v3.10.0",
+            "releasedAt": "2026-11-10T19:45:36Z",
+            "repository": "ruvnet/agentdb"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "none"
+          }
+        },
+        {
+          "reference": {
+            "planVersion": 1,
+            "kind": "preserve-legacy-reference",
+            "repository": "ruvnet/ruflo",
+            "issue": 1833,
+            "bodySha256": "ae62e163b04c2b24057d629ff1024a19982c8180d88a7ad2c5b64707f3ab8d1a",
+            "bodyHashScheme": "raw_api_utf8",
+            "originalPayload": {
+              "skillId": "ruvnet/agentdb",
+              "previousVersion": "v3.42.4",
+              "newVersion": "v3.63.8",
+              "releasedAt": "2026-10-28T19:36:55Z",
+              "sourceUrl": "https://github.com/ruvnet/ruflo/releases/tag/v3.63.8",
+              "mode": "components",
+              "componentAdds": [],
+              "componentRemoves": [],
+              "linkLiveness": [],
+              "nameDrift": []
+            },
+            "originalTitle": "[upstream] ruvnet/ruflo → v3.63.8",
+            "legacyNamedId": "ruvnet/agentdb",
+            "legacyKind": "release",
+            "currentReleaseRepository": "ruvnet/agentdb",
+            "policySha256": "971a7e3fdc22bc563c0b50c1049a54082dccd5b297f6d2f2c233bd0ce5ce83f0",
+            "writeReadiness": false,
+            "hold": "separate-migration-approval-required",
+            "deploymentOrder": [
+              "deploy envelope-aware readers with legacy writes held",
+              "independently review lossless body/records/journal migration plan",
+              "obtain separate issue/scope/hash-bound migration approval",
+              "execute separately authorized migration; revalidate all readers"
+            ],
+            "payloadSha256": "056307c59d7ca5e799da92507477afbeecd9b11aaaef38ec8580928f23ef96d6"
+          },
+          "url": "https://github.com/gaia-research/gaia-skill-tree/issues/1833",
+          "state": "open",
+          "stateReason": null,
+          "closedAt": null,
+          "updatedAt": "2026-11-04T20:10:06Z",
+          "labels": [
+            "P2",
+            "upstream:needs-info",
+            "upstream:release"
+          ],
+          "openedBy": "github-actions[bot]",
+          "openedByWatcher": true,
+          "comments": [
+            {
+              "id": 5696004227,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-09-16T10:29:00Z",
+              "updatedAt": "2026-09-16T10:29:00Z",
+              "bodySha256": "780cb1da4850d3e38ea1acf9950209d6d1da8dd5132f17fec99a6b090c513d61"
+            },
+            {
+              "id": 5712947403,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-09-17T10:36:04Z",
+              "updatedAt": "2026-09-17T10:36:04Z",
+              "bodySha256": "e73318bf53ea38f095449a68ec560d604225b154ff793fd566ad18a99e1b96e9"
+            },
+            {
+              "id": 5728552248,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-09-18T10:13:12Z",
+              "updatedAt": "2026-09-18T10:13:12Z",
+              "bodySha256": "c791a5dcc35530be7ac847d3b85b6b6a810aea45707bdb56319ff6f1ee89f6d0"
+            },
+            {
+              "id": 5782964717,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-09-22T19:48:42Z",
+              "updatedAt": "2026-09-22T19:48:42Z",
+              "bodySha256": "22e499617603e77cb32b095486ce79ceb99b250316e5baf2c2b63687d74972ad"
+            },
+            {
+              "id": 5812570852,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-09-24T10:43:24Z",
+              "updatedAt": "2026-09-24T10:43:24Z",
+              "bodySha256": "ad1d61da350be9ab7ad0a2e42abf4b6d5561e7dcb30a984ff4d5fd2a370af3b5"
+            },
+            {
+              "id": 5831117382,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-09-25T10:45:52Z",
+              "updatedAt": "2026-09-25T10:45:52Z",
+              "bodySha256": "48f42426319a62c3d678b8b155466b9c697f1c3eb8cfeead00d20aac845d16ce"
+            },
+            {
+              "id": 5855241225,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-09-27T10:59:37Z",
+              "updatedAt": "2026-09-27T10:59:37Z",
+              "bodySha256": "95d1c2afb4c10b36061cfbcc715b0ffc3f29d872066dd988234febfe3373db6f"
+            },
+            {
+              "id": 5889592243,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-09-29T11:45:12Z",
+              "updatedAt": "2026-09-29T11:45:12Z",
+              "bodySha256": "f17323cd9695b8d82c8741c2aedf2ea54e56937b910358527320761e1a3c20a5"
+            },
+            {
+              "id": 5930908049,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-10-01T12:01:17Z",
+              "updatedAt": "2026-10-01T12:01:17Z",
+              "bodySha256": "d710ee1ce97ec5124f082875f28083dccdd124b37bb461a169d5e530045241a5"
+            },
+            {
+              "id": 5951463370,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-10-02T11:32:11Z",
+              "updatedAt": "2026-10-02T11:32:11Z",
+              "bodySha256": "369aac72983ca5059c23a7fe99a7b092e4d223e1060aacd9e146546840983c64"
+            },
+            {
+              "id": 5968432399,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-10-03T10:48:00Z",
+              "updatedAt": "2026-10-03T10:48:00Z",
+              "bodySha256": "88346dd70f52876579e97ea870c2050e4ea748ec879c4e5b80777924e9df0bfa"
+            },
+            {
+              "id": 6016141359,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-10-06T12:23:11Z",
+              "updatedAt": "2026-10-06T12:23:11Z",
+              "bodySha256": "6d48ebc5d7d293a6a586aa308f812b64790e73219f9f3315b90f7dba2b73cf4e"
+            },
+            {
+              "id": 6037684629,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-10-07T12:15:08Z",
+              "updatedAt": "2026-10-07T12:15:08Z",
+              "bodySha256": "07c7b85691710d0cae2d7544b0b48ce5c23a949e5ea60c80e311256d785ad2f0"
+            },
+            {
+              "id": 6059805982,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-10-08T12:25:11Z",
+              "updatedAt": "2026-10-08T12:25:11Z",
+              "bodySha256": "d075ac3a6f7de8dd06f555daf0a8dd3501c532e85926dd1e29466de84e10714c"
+            },
+            {
+              "id": 6080672837,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-10-09T12:15:05Z",
+              "updatedAt": "2026-10-09T12:15:05Z",
+              "bodySha256": "67184e834b9b55c236d5d5cd0b1d4fd30d4173eab37c6639160f0dcaf71f3402"
+            },
+            {
+              "id": 6097060862,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-10-10T11:33:22Z",
+              "updatedAt": "2026-10-10T11:33:22Z",
+              "bodySha256": "5a158c699b656f3dfeae39de93b320a79c0649ab2e7e619d7881604e76f03dd3"
+            },
+            {
+              "id": 6108681271,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-10-11T11:46:01Z",
+              "updatedAt": "2026-10-11T11:46:01Z",
+              "bodySha256": "1576dd59412d02cd91fc0dced60c44901425d80d6df4618e0a118c2238e32b17"
+            },
+            {
+              "id": 6125576718,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-10-12T13:47:43Z",
+              "updatedAt": "2026-10-12T13:47:43Z",
+              "bodySha256": "6521f1ab70e27aa8039271d29737e68959229cdf7fa75f6844f9ddd14cdbd00a"
+            },
+            {
+              "id": 6146255672,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-10-13T13:07:41Z",
+              "updatedAt": "2026-10-13T13:07:41Z",
+              "bodySha256": "9f868def732c597a04569578536e847b76964da09a8cb0d162ec11b0603efc99"
+            },
+            {
+              "id": 6190008030,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-10-15T10:31:33Z",
+              "updatedAt": "2026-10-15T10:31:33Z",
+              "bodySha256": "538e8563415274a451667df97414eabe0aba7ab8b2925c38310ad4b31e379c8e"
+            },
+            {
+              "id": 6248546783,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-10-18T10:03:34Z",
+              "updatedAt": "2026-10-18T10:03:34Z",
+              "bodySha256": "89996d736590bb1478fbe450d55b7422a57e009947f36ad5878b8f9ab04a600d"
+            },
+            {
+              "id": 6288974139,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-10-20T10:35:50Z",
+              "updatedAt": "2026-10-20T10:35:50Z",
+              "bodySha256": "1d62384baaf73b21df9b7c9a0d65fb8378a45aafd122abae8aad2546cdd49252"
+            },
+            {
+              "id": 6314085472,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-10-21T10:47:22Z",
+              "updatedAt": "2026-10-21T10:47:22Z",
+              "bodySha256": "44eda39956a994617a288eb1cebd00c07c2d3151619ccba49738b9a3322176c4"
+            },
+            {
+              "id": 6338907607,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-10-22T10:48:39Z",
+              "updatedAt": "2026-10-22T10:48:39Z",
+              "bodySha256": "0290eeed40bb07a5635a9bf3e15ad11105d9fbfd3354068e268346a67e500bc1"
+            },
+            {
+              "id": 6363045802,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-10-23T10:41:04Z",
+              "updatedAt": "2026-10-23T10:41:04Z",
+              "bodySha256": "816a8b92c3347e5ef65dc909b594f68bfe785b635929df0a18991f24614503a4"
+            },
+            {
+              "id": 6382811939,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-10-24T09:57:35Z",
+              "updatedAt": "2026-10-24T09:57:35Z",
+              "bodySha256": "61742b70f9a2ee9a6a3917c2edaf9f0481fb3f72cbd1d8fe40a236e5db579e46"
+            },
+            {
+              "id": 6396437736,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-10-25T10:20:53Z",
+              "updatedAt": "2026-10-25T10:20:53Z",
+              "bodySha256": "3696497e1408550b3ece169357b9b7298a6a266358cfe6224c08bbb53289dda9"
+            },
+            {
+              "id": 6415244481,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-10-26T11:47:41Z",
+              "updatedAt": "2026-10-26T11:47:41Z",
+              "bodySha256": "be899b199bfc55fbacec9c9ae52f39a329baa362cafc02703229205d925128d9"
+            },
+            {
+              "id": 6440497701,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-10-27T11:14:02Z",
+              "updatedAt": "2026-10-27T11:14:02Z",
+              "bodySha256": "6d26298be5e91c5860e5e378a963987377cb4263d1fdf584b6c8e303a0717d06"
+            },
+            {
+              "id": 6468189647,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-10-28T11:48:39Z",
+              "updatedAt": "2026-10-28T11:48:39Z",
+              "bodySha256": "2df0d624faff6f33b9f3c897b82388f23847416cef07cd9d8a39bc6f033cf185"
+            },
+            {
+              "id": 6495983966,
+              "author": "github-actions[bot]",
+              "byPerson": false,
+              "createdAt": "2026-10-29T11:56:16Z",
+              "updatedAt": "2026-10-29T11:56:16Z",
+              "bodySha256": "8cf721b3c185dd074f3b75e19b6e37b61c900f78d8f7cbbdfdb551e9e34cc6d3"
+            },
+            {
+              "id": 6640933303,
+              "author": "mbtiongson1",
+              "byPerson": true,
+              "createdAt": "2026-11-04T20:10:06Z",
+              "updatedAt": "2026-11-04T20:10:06Z",
+              "bodySha256": "33c8c2492972f1d228a8d2e2ee82669f7051b1d9fa4ed8601cd7c4ca89f3d194"
+            }
+          ],
+          "commentsSha256": "9c402baaa4bc11b6a55ad952ea26bc3c52bcf799491c056832823030887889c3",
+          "registry": {
+            "position": "source-moved",
+            "version": "v3.10.0",
+            "releasedAt": "2026-11-10T19:45:36Z",
+            "repository": "ruvnet/agentdb"
+          },
+          "openFacts": {},
+          "children": [],
+          "proposal": {
+            "disposition": "settle-by-reference",
+            "contentEdits": "none",
+            "stateChange": "close"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": "Deploy readers that understand repository envelopes and hold legacy issues.",
+          "needs": "nothing further",
+          "undo": "none"
+        },
+        {
+          "order": 2,
+          "action": "Review this packet and run --verify on it. The reviewer must not be its author.",
+          "needs": "an independent reviewer",
+          "undo": "none"
+        },
+        {
+          "order": 3,
+          "action": "Approve this repository, these issue numbers and this packet digest, in writing, under founder/. Answer each ruling in this packet.",
+          "needs": "the founder",
+          "undo": "withdraw the ruling"
+        },
+        {
+          "order": 4,
+          "action": "Write a reader change that treats exactly the approved issues as settled history, only for the repositories the rulings name, and each only while its body still has the approved digest. An open issue keeps holding. This code does not exist yet.",
+          "needs": "step 3",
+          "undo": "none"
+        },
+        {
+          "order": 5,
+          "action": "Run --verify right before merging that change, with the approved digest as --expect-digest, then merge it. If the digest or an issue differs, stop: a new packet and a new approval are needed.",
+          "needs": "an independent review of step 4",
+          "undo": "revert the pull request; the hold returns"
+        },
+        {
+          "order": 6,
+          "action": "Read the comments people left on #1833 and move any open work to its own issue.",
+          "needs": "step 5",
+          "undo": "none"
+        },
+        {
+          "order": 7,
+          "action": "Close #1833. Change the state only. Do not edit a title, body, label or comment.",
+          "needs": "step 6",
+          "undo": "reopen them; the hold returns"
+        },
+        {
+          "order": 8,
+          "action": "Let the next scheduled run create the one repository umbrella from a fresh poll.",
+          "needs": "step 7",
+          "undo": "close the new umbrella"
+        },
+        {
+          "order": 9,
+          "action": "Check the result: one open umbrella, one finding per suite, every legacy body still at its digest in this packet, and a second run that writes nothing.",
+          "needs": "step 8",
+          "undo": "none"
+        }
+      ],
+      "rulingsNeeded": [
+        {
+          "scope": "open",
+          "repository": "ruvnet/ruflo",
+          "issues": [
+            1833
+          ],
+          "question": "May the open legacy issue #1833 of ruvnet/ruflo be settled by reference at the body digest in this packet, and then closed without any edit?"
+        },
+        {
+          "scope": "closed",
+          "repository": "ruvnet/ruflo",
+          "issues": [
+            1034,
+            1035,
+            1036,
+            1037,
+            1038,
+            1039,
+            1040,
+            1574,
+            1575,
+            1576,
+            1577,
+            1578,
+            1602,
+            1603,
+            1604,
+            1605,
+            1606,
+            1614,
+            1615,
+            1616,
+            1617,
+            1630,
+            1631,
+            1632,
+            1707,
+            1708,
+            1709,
+            1710,
+            1760,
+            1775,
+            1796
+          ],
+          "question": "May the closed legacy issues #1034, #1035, #1036, #1037, #1038, #1039, #1040, #1574, #1575, #1576, #1577, #1578, #1602, #1603, #1604, #1605, #1606, #1614, #1615, #1616, #1617, #1630, #1631, #1632, #1707, #1708, #1709, #1710, #1760, #1775, #1796 of ruvnet/ruflo stop holding ruvnet/ruflo, at the body digests in this packet?"
+        },
+        {
+          "scope": "also-held",
+          "repository": "ruvnet/agentdb",
+          "issues": [
+            1034,
+            1574,
+            1602,
+            1614,
+            1630,
+            1707,
+            1760,
+            1775,
+            1796,
+            1833
+          ],
+          "question": "The suite named in issues #1034, #1574, #1602, #1614, #1630, #1707, #1760, #1775, #1796, #1833 has moved to ruvnet/agentdb, so they hold that repository too. Once settled for ruvnet/ruflo, may they also stop holding ruvnet/agentdb? No other legacy issue holds it."
+        }
+      ],
+      "payloadSha256": "20a75cbe33d3f0b3f6e14207c8ee301356261e9d8db4b76e6691182bb833ffd8"
+    }
+  ]
+}

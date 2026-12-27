@@ -54,7 +54,7 @@ SUPPRESSION  (for reviewed-safe interpolations)
   The reason after the colon is REQUIRED (a bare marker is rejected) so every
   suppression carries an in-code justification the next reader can audit.
 
-SCAN SCOPE  (production browser surfaces only — mirrors check_taxonomy_authority)
+SCAN SCOPE  (production browser surfaces only)
   docs/**/*.js
   docs/**/*.html   (INCLUDING inline <script> blocks)
 

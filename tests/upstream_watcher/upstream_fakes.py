@@ -108,6 +108,7 @@ class FakeGh:
         self.issues[number] = {
             "number": number, "title": title, "state": "open", "body": body,
             "labels": [{"name": label} for label in labels], "updated_at": self.stamp(),
+            "user": {"login": "github-actions[bot]", "type": "Bot"},
         }
         self.writes.append(("create", number, title))
         return number

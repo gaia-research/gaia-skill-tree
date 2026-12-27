@@ -64,7 +64,7 @@
     },
     "typeSymbols": {
       "basic": "○",
-      "fusion": "◆"
+      "fusion": "◇"
     },
     "demeritLabels": {
       "broken-evidence": "Broken evidence",

@@ -885,7 +885,7 @@
         },
         "title": {
           "type": "string",
-          "description": "Optional lore title. For unclaimed ultimate skills, stored in the graph but not rendered in projections until a named implementation claims the skill."
+          "description": "Optional lore title. For unclaimed skills, stored in the graph but not rendered in projections until a named implementation claims the skill."
         },
         "type": {
           "type": "string",

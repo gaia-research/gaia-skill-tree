@@ -24,7 +24,7 @@ class Health:
 
 TrustGrade = Literal["S", "A", "B", "C", "D", "F"]
 EvidenceClass = Literal["A", "B", "C"]
-SkillType = Literal["basic", "extra", "unique", "ultimate"]
+SkillType = Literal["basic", "fusion"]
 SkillStatus = Literal["named", "generic", "pending"]
 
 

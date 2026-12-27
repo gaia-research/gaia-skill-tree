@@ -32,7 +32,7 @@ def test_stale_catalog_refusals_name_the_file_and_the_command():
     )
     assert len(lines) == 2
     assert all(line.startswith(f"{CATEGORY_FRESHNESS}: ") for line in lines)
-    assert "registry/gaia.json" in lines[0] and "python scripts/assemble_gaia.py" in lines[0]
+    assert "registry/gaia.json" in lines[0] and "gaia dev build --registry-only" in lines[0]
     assert "docs/graph/gaia.json" in lines[1] and "gaia dev docs" in lines[1]
     assert "withheld" not in "".join(lines)
 
@@ -75,6 +75,6 @@ def test_ratify_names_a_stale_registry_catalog_and_its_command(tmp_path, realFre
 
     err = capsys.readouterr().err
     assert "registry/gaia.json is out of date" in err
-    assert "python scripts/assemble_gaia.py" in err
+    assert "gaia dev build --registry-only" in err
     assert "withheld]" in err  # the unavailable source check is refused too, and stays withheld
     assert packetPath.read_bytes() == before

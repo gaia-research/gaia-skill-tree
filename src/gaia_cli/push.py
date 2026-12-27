@@ -14,6 +14,7 @@ except ModuleNotFoundError:
     pass
 
 from gaia_cli.registry import registry_graph_path, skill_batches_dir
+from gaia_cli.taxonomy import typeFor
 
 
 SKILL_ID_RE = re.compile(r"^[a-z][a-z0-9]*(-[a-z0-9]+)*$")
@@ -272,7 +273,9 @@ def build_skill_batch(raw_tokens, config, registry_root, now=None, source_repo=N
                         "candidateResult": target,
                         "detectedSkills": sources,
                         "levelFloor": level,
-                        "type": stype
+                        # custom_state.json from an older CLI may still say
+                        # extra/ultimate; never send a retired type upstream.
+                        "type": typeFor({"type": stype, "prerequisites": sources})
                     })
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
             pass
