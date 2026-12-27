@@ -59,6 +59,7 @@ Triage does not apply or remove these.
 | Label                | Set by | Meaning |
 | -------------------- | ------ | ------- |
 | `oneshot:authorized` | `gaia dev oneshot grant`, on the run's tracking issue | The run's founder grant. Taking it off revokes the grant |
+| `oneshot:revoked`    | The founder, on the same tracking issue | Revokes the run's grant, so the run cannot merge |
 | `blocker`            | Maintainers | The issue blocks a pending PR merge until it is resolved |
 | `agentic-workflows`  | GitHub Agentic Workflows (`gh-aw`) | An `[aw]` issue it opened about its own runs |
 
