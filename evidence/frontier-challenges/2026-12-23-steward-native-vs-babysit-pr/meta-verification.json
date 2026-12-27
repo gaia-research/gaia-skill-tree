@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "frontier-meta-verification-v1.1",
+  "stage": "triage",
+  "verificationId": "meta-2026-12-23-steward-native-vs-babysit-pr-triage-2026-12-23",
+  "campaignId": "frontier-scout-2026-12-23",
+  "leadDigest": "sha256:c9a30cdfb738d3c7c20b54ecfd18c6db0d3a17405f6003c64210a9ea0877be4d",
+  "matchDigest": "sha256:91cdf6d6782ec533bfdb9cbe6458b86deac49ab63dbda693499006a25cc81030",
+  "dedupeDigest": "sha256:816270c731695531d5e57d31b5d904aece8a724f83a07f1a7a3da17c2fdedc2d",
+  "verifierRunId": "meta-run-17aa1157993c5f2ecd6cda2cbd6d6975",
+  "outcome": "deferred_at_triage",
+  "recommend": {
+    "action": "hold",
+    "rationale": "Verdict: deferred at triage; recommendAdmission: false. Digests and quoted native statements check out, and the narrow axis (keep one PR moving to merge-ready without merging) is testable on a seeded disposable PR. Defer, not proceed, because the lead mischaracterises the comparator and understates the native side: (1) it calls babysit-pr 'a monitoring and triage discipline, not a fixer', but the captured SKILL.md says 'Fix real findings and CI failures'; (2) it says the native docs do not distinguish repository failures from infrastructure flakes, yet the PR Steward page says it 'attempts a fix when the cause is in code that the pull request touches', an implicit repo-versus-other split; (3) 'neither merges for the user' omits the ship-command caveat that the watch uses the user's credentials and could still merge when branch rules allow. The comparator's core mechanism (watch_pull_request / pr-wait) is T3-specific, so the proposed protocol compares different harnesses. Revise the lead and narrow the claim to fix-and-decline behaviour on seeded failures, then proceed to /gaia-audit. A triage record cannot assert verification."
+  },
+  "counterevidence": {
+    "searched": "Grepped the captured ship-command and PR Steward pages for flake, infrastructure, re-run, merge, auto-merge, awake, checked out, session, comment and conflict; read the pinned babysit-pr SKILL.md in full; recomputed sha256 of every source, the registry file and the lead canonical JSON; confirmed target and generic ids exist and the registry links.github commit equals the tstack commit of the SKILL.md capture.",
+    "items": [
+      {
+        "summary": "The lead's comparator description 'a monitoring and triage discipline, not a fixer' is contradicted: the SKILL.md says 'Fix real findings and CI failures, distinguish repository failures from infrastructure flakes' and 'Fix real bugs in the intended case'.",
+        "source": "evidence/frontier-challenges/2026-12-23-steward-native-vs-babysit-pr/sources/t3dotgg-tstack-11e37a74-babysit-pr-SKILL.md"
+      },
+      {
+        "summary": "Missed counterevidence against the lead's no-classification counterclaim: PR Steward 'attempts a fix when the cause is in code that the pull request touches', and the watch 'works on the findings that it judges to be problems', so native docs imply some repository-cause filtering, though not an explicit flake classification.",
+        "source": "evidence/frontier-challenges/2026-12-23-steward-native-vs-babysit-pr/sources/claude-code-pr-steward-2026-12-23.txt"
+      },
+      {
+        "summary": "Lead claim 'neither merges for the user' is incomplete: the ship page says the watch uses the user's gh and git sign-ins 'so it could still merge a pull request that your repository's branch rules let you merge', and that auto-merge can merge it. PR Steward is 'designed not to approve or merge'.",
+        "source": "evidence/frontier-challenges/2026-12-23-steward-native-vs-babysit-pr/sources/claude-code-ship-command-2026-12-23.txt"
+      },
+      {
+        "summary": "Native docs support the lead: the watch 'works on failing checks, merge conflicts, reviewers' comments' and 'Merge: once the pull request is ready, merge it yourself'; on GitHub Claude 're-runs failed jobs', and the session must stay open ('keep the session open, the computer awake, and your pull request's branch checked out').",
+        "source": "evidence/frontier-challenges/2026-12-23-steward-native-vs-babysit-pr/sources/claude-code-ship-command-2026-12-23.txt"
+      },
+      {
+        "summary": "Upstream behaviours the native pages do not describe, as the lead says: stay quiet when nothing changed, act only on events newer than the latest push, decline low-value fixes with a written reason, rebase when BEHIND; the T3 watcher mechanics are out of scope.",
+        "source": "evidence/frontier-challenges/2026-12-23-steward-native-vs-babysit-pr/sources/t3dotgg-tstack-11e37a74-babysit-pr-SKILL.md"
+      },
+      {
+        "summary": "The lead's 'auto mode needed for unprompted pushes' is supported only indirectly: the page lists actions Claude takes without asking 'in auto mode'.",
+        "source": "evidence/frontier-challenges/2026-12-23-steward-native-vs-babysit-pr/sources/claude-code-ship-command-2026-12-23.txt"
+      }
+    ]
+  },
+  "independence": "declared-unauthenticated",
+  "declaredSession": {
+    "harness": "Claude Code agent session",
+    "model": "claude-sonnet-5-5",
+    "note": "Separate subagent session dispatched by the orchestrator on the same host as the runner. Declared, not authenticated."
+  },
+  "limitations": [
+    "Independence is declared and unauthenticated; same orchestrator and host as the runner.",
+    "This record is an untrusted Meta assessment, not an approval, an admission or a TM, star, grade or Origin input.",
+    "Captured sources are documentation pages and pinned SKILL.md files; no live fetch or run was made and no behaviour was verified.",
+    "Defect check: digests all verified; quoted native statements accurate; three lead defects listed in the counterevidence items (comparator 'not a fixer' wrong; native repo-cause filter missed; 'neither merges' omission).",
+    "The proposed protocol needs a live authenticated GitHub PR and two different harnesses (Claude Code versus a T3 or Monitor-driven babysit-pr run); the comparison conflates harness with skill."
+  ],
+  "recordedAtUTC": "2026-12-23T03:25:10Z"
+}

@@ -8,6 +8,7 @@ import re
 import subprocess
 
 from gaia_cli.commands.dev.helpers import (
+    DevPreflightError,
     _add_build_flags,
     _fail_dev_preflight,
     _find_named_file,
@@ -16,6 +17,7 @@ from gaia_cli.commands.dev.helpers import (
     _run_dev_preflights,
     _run_docs_build,
     _write_md,
+    preflightGithubLink,
     preflightNamedSkillMutable,
 )
 from gaia_cli.registry import named_skills_dir, registry_schema_dir
@@ -30,6 +32,9 @@ def configureRepairNamedMetadata(devSub) -> None:
                         help="Backfill missing createdAt from the verified Git introduction of this record")
     repair.add_argument("--normalize-evidence-tenure-key", action="store_true",
                         help="Rename a stored source_started_at key to sourceStartedAt without changing its value")
+    repair.add_argument("--normalize-origin-url", action="store_true",
+                        help="Set a legacy URL-valued origin to false, moving the URL to links.github when "
+                             "that link is unset (Origin itself is derived by the build, META.md §4.1)")
     parser.add_argument("--dry-run", action="store_true", help="Verify and print the repair without writing the record")
     _add_build_flags(parser, "repairing")
 
@@ -54,6 +59,76 @@ def creationDate(path: Path, expectedCommit: str) -> str:
     return date.fromisoformat(authoredAt[:10]).isoformat()
 
 
+def installerLink(url: str) -> str | None:
+    """Return ``url`` as an installer blob link, or None when it cannot be one.
+
+    Drops a query or fragment, and turns a ``tree/`` directory view directly
+    after owner/repo into ``blob/`` (the installer convention); nothing else
+    in the path is rewritten.
+    """
+    candidate = re.split(r"[?#]", url, maxsplit=1)[0]
+    candidate = re.sub(r"^(https://github\.com/[^/]+/[^/]+)/tree/", r"\1/blob/", candidate)
+    try:
+        preflightGithubLink(candidate)
+    except DevPreflightError:
+        return None
+    return candidate
+
+
+def normalizeOriginUrl(sid: str, meta: dict) -> str:
+    """Retire a legacy URL in ``origin`` without assigning or erasing provenance.
+
+    ``origin`` is a historical boolean; a URL there is source attribution in the
+    wrong key. The URL moves to ``links.github`` only when the record is an
+    installable non-suite skill with no installer link; otherwise the existing
+    links are kept. The URL is always quoted in the timeline note, so the record never
+    loses it.
+    """
+    legacy = meta.get("origin")
+    if isinstance(legacy, bool):
+        _fail_dev_preflight(
+            f"{sid} already has a boolean origin; this repair never sets Origin.",
+            fix="Origin is automatic (META.md §4.1): change merit with `gaia dev evidence` or "
+                "`gaia dev calibrate`, then run `gaia dev docs`.",
+        )
+    if not isinstance(legacy, str) or not re.match(r"^https?://\S+$", legacy.strip()):
+        _fail_dev_preflight(f"{sid} has no URL-valued origin to normalize (found {legacy!r}).")
+    legacy = legacy.strip()
+    links = meta.get("links")
+    if links is not None and not isinstance(links, dict):
+        _fail_dev_preflight(f"{sid} has a malformed links block; refusing to choose provenance.")
+    current = (links or {}).get("github")
+    if current:
+        detail = (f"Retired legacy URL-valued origin {legacy}; origin set to false. "
+                  f"links.github {current} kept unchanged.")
+    elif meta.get("installable") is False:
+        # Registry-only records carry no installer link (CONTRIBUTING.md §12).
+        detail = (f"Retired legacy URL-valued origin {legacy}; origin set to false. "
+                  "The record is registry-only, so no links.github was added.")
+    elif meta.get("suiteComponents"):
+        # A suite capstone installs through its components and needs no link of its own.
+        detail = (f"Retired legacy URL-valued origin {legacy}; origin set to false. "
+                  "The record is a suite capstone, so no links.github was added.")
+    else:
+        candidate = installerLink(legacy)
+        if candidate is None:
+            _fail_dev_preflight(
+                f"{sid} origin URL {legacy!r} is not a GitHub blob/<branch>/<subpath> link, so it "
+                "cannot become links.github.",
+                fix=f"Set the installer link first with `gaia dev update-named {sid} --github-link "
+                    "<https://github.com/<owner>/<repo>/blob/<branch>/<subpath>>`, or mark the record "
+                    f"registry-only with `gaia dev update-named {sid} --installable false`, then rerun "
+                    "this repair; the origin URL is kept in the timeline either way.",
+            )
+        if not isinstance(links, dict):
+            meta["links"] = {}
+        meta["links"]["github"] = candidate
+        detail = (f"Moved legacy URL-valued origin {legacy} to links.github {candidate}; "
+                  "origin set to false.")
+    meta["origin"] = False
+    return detail + " Current Origin is derived by the build (META.md §4.1)."
+
+
 def repairNamedMetadataCommand(args) -> int:
     import jsonschema
 
@@ -66,7 +141,9 @@ def repairNamedMetadataCommand(args) -> int:
         if target is None or target != namedDir / f"{sid}.md" or not target.is_relative_to(namedDir) or target.resolve() != target:
             _fail_dev_preflight(f"No regular canonical named record for {sid!r}.")
         meta, body = _parse_md(target)
-        if args.created_at_from is not None:
+        if getattr(args, "normalize_origin_url", False):
+            detail = normalizeOriginUrl(sid, meta)
+        elif args.created_at_from is not None:
             if "createdAt" in meta:
                 _fail_dev_preflight(f"{sid} already has createdAt; this command never overwrites it.")
             try:
