@@ -400,7 +400,7 @@ def test_legacy_fixture_is_the_ratified_1833_body():
     ((1833,), {"ruvnet/agentdb", "ruvnet/ruflo"}),
     ((2203,), {"garrytan/gstack"}),
     ((2226,), {"garrytan/gstack"}),
-    ((2168, 2169), {"garrytan/gstack"}),  # closed history holds as well
+    ((2168, 2169), set()),  # closed, and settled by the founder on 2026-12-27 (card gstack-closed)
 ], ids=["all", "1833", "2203", "2226", "closed-only"])
 def test_real_legacy_issues_hold_their_whole_repository_and_nothing_else(apply, authority, present, held):
     gh = FakeGh([row for row in LEGACY if row["number"] in present])
@@ -415,6 +415,16 @@ def test_real_legacy_issues_hold_their_whole_repository_and_nothing_else(apply, 
     assert {repo for repo, outcome in outcomes.items() if outcome == "created"} == set(outcomes) - held
     assert outcomes["garrytan/gbrain"] == "created"
     assert {number: gh.issues[number] for number in saved} == saved
+
+
+@pytest.mark.parametrize("number,added", [(2999, ""), (2168, "\n")], ids=["not-approved", "edited"])
+def test_closed_legacy_history_that_no_ruling_settled_holds_as_before(apply, authority, number, added):
+    [row] = [row for row in LEGACY if row["number"] == 2168]
+    gh = FakeGh([{**row, "number": number, "body": row["body"] + added}])
+    report, code = apply(gh, [healthy(authority), *familyFindings(authority, "garrytan/gstack")])
+    assert code == 0, report["unknownEvidence"]
+    assert {r["repository"]: r["outcome"] for r in report["repositories"]} == {
+        "garrytan/gbrain": "created", "garrytan/gstack": "held"}
 
 
 def test_a_large_real_family_uses_records_and_stays_idempotent(apply, authority):

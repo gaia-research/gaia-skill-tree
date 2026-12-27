@@ -112,14 +112,21 @@ def test_the_plan_names_every_held_issue_and_binds_its_exact_body(authority, rep
             hashlib.sha256(c["body"].encode("utf-8")).hexdigest() for c in gh.comments[issue["number"]]]
 
 
-def test_the_plan_covers_exactly_what_the_writer_holds(authority):
-    """Any other selection could leave the repository held after the migration, or touch too much."""
+def test_the_plan_covers_exactly_what_the_writer_holds_and_what_a_ruling_settled(authority):
+    """Any other selection could leave the repository held after the migration, or touch too much.
+
+    The founder settled the closed issues of the first packets, so the writer no longer holds on them. The plan
+    keeps them, or the approved packets could not be verified again.
+    """
     gh = Reads()
     fake = FakeGh([restIssue(row) for row in LEGACY])
     live = rb.read_repository_live(fake)
     for repo in ("garrytan/gstack", "ruvnet/ruflo"):
-        _found, holds, _native = rb.inspect_history(repo, live, fake, authority, rb.policy_record(), pastRecord)
-        assert holds and [entry["reference"] for entry in plan(repo, gh, authority)["issues"]] == holds
+        def inspect(*extra):
+            return rb.inspect_history(repo, live, fake, authority, rb.policy_record(), pastRecord, *extra)[1]
+        everyLegacy, entries = inspect(True), plan(repo, gh, authority)["issues"]
+        assert everyLegacy and [entry["reference"] for entry in entries] == everyLegacy
+        assert inspect() == [entry["reference"] for entry in entries if entry["state"] == "open"]
 
 
 def test_a_closed_release_umbrella_is_planned_as_closed(authority):
