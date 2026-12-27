@@ -168,7 +168,7 @@ class TestFormatTypeLabel:
         assert format_type_label("basic") == "○ Basic"
 
     def test_fusion(self):
-        assert format_type_label("fusion") == "◆ Fusion"
+        assert format_type_label("fusion") == "◇ Fusion"
 
     def test_legacy_type_fallback(self):
         # Yggdrasil II retired extra/ultimate/unique; they degrade to the

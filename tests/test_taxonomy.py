@@ -10,9 +10,14 @@ Covers:
 Run: PYTHONIOENCODING=utf-8 PYTHONPATH=./src python -m pytest tests/test_taxonomy.py -q
 """
 
+import json
+import re
+from pathlib import Path
+from unittest.mock import patch
+
 import pytest
 
-from gaia_cli import taxonomy
+from gaia_cli import formatting, taxonomy
 
 
 BANNED = ("Transcendent", "Hardened")
@@ -351,3 +356,17 @@ def test_type_tables_cover_exactly_the_live_types():
     assert set(taxonomy.TYPE_ORDER) == set(taxonomy.TYPE_GLYPH) == {"basic", "fusion"}
     assert set(taxonomy.RETIRED_TYPES.values()) <= set(taxonomy.TYPE_GLYPH)
     assert taxonomy.TYPE_GLYPH["fusion"] != taxonomy.MEDALLION_SUITE
+
+
+def test_every_type_glyph_table_agrees():
+    """meta.json, its copies, the fallback and the skill explorer use one mark."""
+    root = Path(__file__).resolve().parents[1]
+    for copy in ("registry/schema", "src/gaia_cli/data/registry/schema", "docs/schema"):
+        meta = json.loads((root / copy / "meta.json").read_text(encoding="utf-8"))
+        assert meta["types"]["symbols"] == taxonomy.TYPE_GLYPH, copy
+    assert formatting.TYPE_SYMBOLS == taxonomy.TYPE_GLYPH
+    with patch("gaia_cli.formatting.os.path.isfile", return_value=False):
+        assert formatting._load_types_from_meta()[0] == taxonomy.TYPE_GLYPH
+    explorer = (root / "docs" / "js" / "skill-explorer.js").read_text(encoding="utf-8")
+    table = re.search(r"var TYPE_GLYPH = \{([^}]*)\}", explorer).group(1)
+    assert dict(re.findall(r"(\w+): '(.)'", table)) == taxonomy.TYPE_GLYPH
