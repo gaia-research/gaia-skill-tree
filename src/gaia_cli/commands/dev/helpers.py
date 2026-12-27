@@ -1002,6 +1002,25 @@ def preflightNamedSkillMutable(registry_path, skill_id: str, *, knownFrozen: fro
         )
 
 
+def preflightNamedUsersMutable(registry_path, genericIds) -> None:
+    """Refuse when a frozen named record maps to one of ``genericIds``.
+
+    Merging, splitting or renaming a generic skill rewrites ``genericSkillRef`` in
+    every named record that maps to it, so a frozen one would lose its bytes (#2804).
+    """
+    frozen = namedFrozenIds(registry_path)
+    users = []
+    for path in sorted(Path(named_skills_dir(registry_path)).rglob("*.md")):
+        meta, _body = _parse_md(path)
+        if meta.get("id") in frozen and meta.get("genericSkillRef") in genericIds:
+            users.append(meta["id"])
+    if users:
+        _fail_dev_preflight(
+            f"Frozen named skill(s) map to {', '.join(sorted(genericIds))}: {', '.join(users)}. Nothing was written.",
+            fix="Frozen records preserve their historical bytes, so this command cannot repoint them.",
+        )
+
+
 def _replace_section(body: str, section_heading: str, new_content: str) -> str:
     """Replace (or append) a top-level markdown section in the body text.
 
@@ -1162,6 +1181,9 @@ def preflightMergeCommand(args) -> None:
                 )
             if not _find_named_file(namedDir, sourceId):
                 _fail_dev_preflight(f"Source named skill '{sourceId}' does not exist.")
+        frozen = namedFrozenIds(registryPath)
+        for skillId in (targetId, *sources):
+            preflightNamedSkillMutable(registryPath, skillId, knownFrozen=frozen)
         return
 
     for sourceId in sources:
@@ -1175,6 +1197,7 @@ def preflightMergeCommand(args) -> None:
     _require_single_generic(byId, targetId, "Target")
     for sourceId in sources:
         _require_single_generic(byId, sourceId, "Source")
+    preflightNamedUsersMutable(registryPath, sources)
 
 
 def preflightSplitCommand(args) -> None:
@@ -1208,6 +1231,7 @@ def preflightSplitCommand(args) -> None:
                 f"Split target '{targetId}' already exists on disk at {targetPath}.",
                 fix="Choose a new target ID or remove the stale file first.",
             )
+    preflightNamedUsersMutable(registryPath, [sourceId])
 
 
 def preflightNamedRenamePair(registryPath, oldId: str, newId: str) -> None:
@@ -1284,6 +1308,7 @@ def preflightRenameCommand(args) -> None:
             f"'{newId}' already exists on disk at {newPath}.",
             fix="Choose a new ID or remove the stale file before renaming.",
         )
+    preflightNamedUsersMutable(registryPath, [oldId])
 
 
 def preflightRemoveCommand(args) -> None:
@@ -1335,6 +1360,7 @@ def preflightRemoveNamedCommand(args) -> None:
             f"Named skill '{skillId}' not found in registry/named/.",
             fix="Check the skill ID with `gaia dev list --named`.",
         )
+    preflightNamedSkillMutable(registryPath, skillId)
 
     treesDir = Path(registryPath) / "skill-trees"
     referencingUsers = []

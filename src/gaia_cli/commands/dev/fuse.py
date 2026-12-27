@@ -48,6 +48,7 @@ from gaia_cli.commands.dev.helpers import (
     _write_md,
     parseCommaSeparatedIds,
     _fail_dev_preflight,
+    preflightNamedSkillMutable,
 )
 
 
@@ -358,6 +359,7 @@ def meta_dev_fuse_command(args) -> None:
         lambda: _preflight_prereqs_exist(registry_path, prereqs),
         lambda: preflightFusionDag(registry_path, generic_id, prereqs),
         lambda: _preflight_named_capstone(registry_path, capstone_id),
+        lambda: capstone_id and preflightNamedSkillMutable(registry_path, capstone_id),
         lambda: _preflight_suite_components(registry_path, components),
     ])
 
