@@ -25,7 +25,7 @@
           "id": "mattpocock/grilling"
         }
       },
-      "pairApplicable": true,
+      "pairApplicable": false,
       "relation": "duplicates",
       "schema": "gaia.arbor-edge/v1",
       "structuralOverlap": "not-evaluated",
@@ -118,7 +118,7 @@
           "id": "garrytan/context-restore"
         }
       },
-      "pairApplicable": true,
+      "pairApplicable": false,
       "relation": "unlocks",
       "schema": "gaia.arbor-edge/v1",
       "structuralOverlap": "not-evaluated",
@@ -148,7 +148,7 @@
           "id": "obra/executing-plans"
         }
       },
-      "pairApplicable": true,
+      "pairApplicable": false,
       "relation": "recovers",
       "schema": "gaia.arbor-edge/v1",
       "structuralOverlap": "not-evaluated",

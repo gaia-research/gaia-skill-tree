@@ -44,7 +44,7 @@
               "id": "mattpocock/grilling"
             }
           },
-          "pairApplicable": true,
+          "pairApplicable": false,
           "relation": "duplicates",
           "schema": "gaia.arbor-edge/v1",
           "structuralOverlap": "not-evaluated",

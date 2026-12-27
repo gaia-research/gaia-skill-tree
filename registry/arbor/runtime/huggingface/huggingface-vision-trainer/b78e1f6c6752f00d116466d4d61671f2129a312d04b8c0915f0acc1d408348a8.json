@@ -1,13 +1,13 @@
 {
   "applicability": {
-    "applicable": true,
+    "applicable": false,
     "behavioralSha256": "0e81891e1c8b72cf7e7d921af8f26abd4709310e9196c3b4e54c37b9ef0e03b3",
     "canonical": "behavior-equivalent",
     "identityVersion": "gaia.arbor-behavioral-identity/v1",
     "instruction": {
       "baselineSha256": "c7aba4de75fa6595ffdaf5c50136786e8346aba0c9ff0261eaee656af4a3b0d9",
       "refKind": "mutable",
-      "status": "baseline-observed"
+      "status": "instruction-changed"
     }
   },
   "inputDigest": "416ddf110dcad24bfe04e6b79a06d0a526e1fbb20ebe1f30e8b9c466233f836d",

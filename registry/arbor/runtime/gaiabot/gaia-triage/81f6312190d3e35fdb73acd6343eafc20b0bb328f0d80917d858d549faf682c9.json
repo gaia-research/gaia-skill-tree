@@ -7,7 +7,7 @@
     "instruction": {
       "baselineSha256": "3117660bdb491cc2b28cc869117c2eadee9f8aaa7b4bc734e3d3a9e674e1b4fe",
       "refKind": "mutable",
-      "status": "baseline-observed"
+      "status": "instruction-changed"
     }
   },
   "inputDigest": "787a14102201a0b1c362c0b7e50df5c75bcd3f55e98bd7625e22766456e3e86c",
