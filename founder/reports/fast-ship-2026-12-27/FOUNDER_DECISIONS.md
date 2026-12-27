@@ -47,7 +47,7 @@ State of 27 December 2026.
 | `pr-2787` | Unchanged, on hold |
 | `pr-2778` | A preview of the page was deployed. Waits for the founder's decision |
 | `pr-2715` | Closed, branch kept |
-| `pr-2769` | #2810 raises both skills to 3★. The method refuses 4★, because neither is the Origin of its bucket. #2769 is closed. The founder merges #2810, after #2797 |
+| `pr-2769` | #2810 raises both skills to 3★. The method refuses 4★, because neither is the Origin of its bucket. #2769 is closed. #2810 is approved (below) and goes into `main` after #2797 |
 | the five watcher answers | #2815 lets exactly the named issues stop holding. Approved in review, goes in when its checks are green. The open issues are closed after #2797 is on `main` |
 | `fusion-glyph` | #2811 at `16b7203505dced634f264d42a53b03d8bf93d7ca`. Approved after the preview (below) and merged into the integration branch |
 | `share-graph`, `auto-triage` | #2814, approved in review. Goes into the integration branch when its checks are green |
@@ -59,8 +59,15 @@ After the before and after picture of #2811, and a message that named #2811 as w
 
 > good. I havent honestly touched the cli in a long time, these are good updates. Approved
 
-The campaign reads this as the approval of the visible terminal change in #2811 at the head above, including its three `registry/schema` copies. It is not
-read as an approval to merge anything into `main`: #2797, #2810, #2775 and #2778 still wait for the founder.
+The campaign read this as the approval of the visible terminal change in #2811 at the head above, including its three `registry/schema` copies, and
+said so. The founder then wrote:
+
+> approved the other updates as well
+
+The message before the approval named four other updates, so this is read as the approval of their content at these heads: #2810 at
+`2955b3d69038cddb882241e59eeaaf998b274e64`, #2814 at `4e95941bc57ac2bf4f01750d45f28a2540321848`, #2815 at
+`4155a1fdab57086b3b34a3d21e0d5d6b48f073c8`, and the record text of #2816. Neither message names #2775 or #2778, and neither says who merges into
+`main`. So those two still wait, and nothing goes into `main` on these words alone.
 
 ## Still to decide
 
