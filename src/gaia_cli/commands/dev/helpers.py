@@ -724,8 +724,13 @@ def _run_docs_build(registry_path) -> None:
     if registry_path:
         cmd += ["--registry", str(registry_path)]
     cmd += ["dev", "docs"]
+    # The rebuild syncs suite fields into registry/named/ from its own process, under the
+    # canonical lock. The calling verb has finished its writes, so hand the lock over
+    # instead of waiting for a child that is waiting for us (#2807).
+    from gaia_cli.canonicalTransaction import canonicalLocksReleased
     try:
-        subprocess.run(cmd, check=True)
+        with canonicalLocksReleased():
+            subprocess.run(cmd, check=True)
     except subprocess.CalledProcessError as exc:
         # The mutation that asked for this rebuild is already on disk. Say so
         # and keep the non-zero status instead of surfacing a traceback; the

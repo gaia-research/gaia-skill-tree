@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "challenger-lead-v1",
+  "contractRevision": "challenger-lead-v1.1",
+  "campaignId": "frontier-scout-2026-12-16",
+  "claimId": "native-goal-review-convergence-v1",
+  "leadId": "claude-code-goal-sol-loop-001",
+  "identity": {
+    "name": "Claude Code /goal",
+    "kind": "native-platform",
+    "installable": false,
+    "version": "2.1.348"
+  },
+  "source": {
+    "url": "https://code.claude.com/docs/en/goal.md",
+    "observedAtUTC": "2026-12-16T03:17:28Z",
+    "contentDigest": "sha256:3b16964c763760a7e18b5b559e458a0efe1ce663472e44a707d5b7b7ef7b21b7",
+    "provider": "Anthropic Claude Code documentation (live, unversioned page); version 2.1.348 from the same host's changelog dated 2026-12-15 and the local claude --version",
+    "capturedBytesPath": "evidence/frontier-challenges/2026-12-16-goal-native-vs-sol-loop/sources/claude-code-goal-2026-12-16.md"
+  },
+  "capability": {
+    "claim": "/goal sets a completion condition; after each turn a separate model evaluates whether it holds and starts another turn if not, so Claude keeps working until the condition is met or judged impossible.",
+    "task": "Keep an agent iterating on code-review feedback until all review threads and checks converge.",
+    "conditions": "A condition such as 'all review threads resolved and CI green'; the page states the evaluator judges only what Claude has surfaced in the conversation and runs no commands or file reads of its own."
+  },
+  "comparison": {
+    "comparator": "t3dotgg/sol-loop: iterative code-review loop that addresses reviewer and review-bot feedback with technical verification until all threads and checks converge.",
+    "baseline": "Whether a /goal condition alone reproduces the convergence behaviour; the named skill's per-comment technical verification method is not part of the native claim."
+  },
+  "target": {
+    "skillId": "t3dotgg/sol-loop",
+    "kind": "named",
+    "genericSkillId": "receiving-code-review",
+    "scopeRationale": "Overlap is only the loop driver (continue until converged); /goal supplies no method for evaluating reviewer feedback, so it is at most a partial substitute.",
+    "revision": "f4884fbe43b2136494bc43104236a49f74647fb8",
+    "contentDigest": "sha256:292a2a4c944f1ee8ce1c7cb5c04912e8a067254725562544f087193a2b163fdb"
+  },
+  "preliminaryEvidence": [
+    {
+      "polarity": "supports-investigation",
+      "url": "https://code.claude.com/docs/en/goal.md",
+      "summary": "Lists working through a backlog until a queue is empty and implementing until criteria hold as goal use cases, which resembles converge-until-done."
+    },
+    {
+      "polarity": "counterevidence",
+      "url": "https://code.claude.com/docs/en/goal.md",
+      "summary": "The evaluator does not run commands or read files independently; the condition must be demonstrable from Claude's own output, so thread and check status must be surfaced by the model itself."
+    },
+    {
+      "polarity": "counterevidence",
+      "url": "https://code.claude.com/docs/en/goal.md",
+      "summary": "No document text mentions reviewer feedback, review threads or technical verification of comments."
+    }
+  ],
+  "limitations": [
+    "Similarity is thematic (iterate until done), not a like-for-like task; likely a driver versus method distinction.",
+    "Named-skill behaviour is taken from its registry description; upstream SKILL.md was not fetched this run (page budget).",
+    "Target contentDigest binds the Gaia registry file at the pinned commit, not upstream bytes.",
+    "No run was made; one documentation page, one version."
+  ],
+  "dedupe": {
+    "key": "97bef6b1f95b6fb652d7945e190a5b400d08ae246a7630ef667197fedc9e3c16",
+    "checkedAtUTC": "2026-12-16T03:18:44Z",
+    "matches": []
+  },
+  "independentTest": {
+    "proposal": "If reopened, define a reviewed protocol on a disposable repo with seeded review comments (some wrong), run /goal with a convergence condition versus sol-loop, and score correct-versus-incorrect comment handling from raw transcripts.",
+    "traceability": "No request built; triage record only unless Meta reopens."
+  },
+  "disposition": {
+    "status": "observed",
+    "rationale": "A native loop driver may overlap one mechanism of the named skill, but the evidence is thematic and the documentation points away from method-level substitution.",
+    "nextAction": "Meta triage; expected reject or defer for weak similarity unless an independent task definition emerges."
+  }
+}

@@ -30,6 +30,13 @@ class FakeNode {
     this.children.splice(at < 0 ? this.children.length : at, 0, c);
     return c;
   }
+  get nodeName() { return this.tag; }
+  // A test may assign its own childNodes, for text the children list does not hold.
+  get childNodes() { return this.nodes || this.children; }
+  set childNodes(nodes) { this.nodes = nodes; }
+  get attributes() { return Object.keys(this.attrs).map((name) => ({ name, value: this.attrs[name] })); }
+  replaceChild(c, old) { this.children[this.children.indexOf(old)] = c; return old; }
+  removeChild(c) { this.children = this.children.filter((child) => child !== c); return c; }
   get firstChild() { return this.children[0] || null; }
   replaceChildren(...nodes) { this.own = ''; this.children = nodes; }
   addEventListener(type, fn) { this.listeners[type] = fn; }
@@ -40,6 +47,9 @@ class FakeNode {
 
 class FakeText {
   constructor(value) { this.tag = '#text'; this.value = String(value); this.attrs = {}; this.children = []; }
+  get nodeName() { return this.tag; }
+  get data() { return this.value; }
+  set data(value) { this.value = String(value); }
   get textContent() { return this.value; }
   walk(fn) { fn(this); }
 }

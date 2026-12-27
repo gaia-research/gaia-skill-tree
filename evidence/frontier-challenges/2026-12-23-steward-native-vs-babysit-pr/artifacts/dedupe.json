@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "frontier-dedupe-v1",
+  "advisory": true,
+  "authority": "advisory duplicate check; a prior ledger record is not verification and does not block Meta review",
+  "leadId": "claude-code-steward-vs-babysit-pr-001",
+  "dedupeKey": "3984cd6fd340a0ed428b7ba1a56063279356dce86faa8d935224d339384b8264",
+  "keyBasis": "full",
+  "isDuplicate": false,
+  "duplicates": [],
+  "related": [],
+  "ledger": {
+    "glob": "evidence/frontier-challenges/*/lead.json",
+    "present": true,
+    "scanned": 5,
+    "skipped": []
+  }
+}
