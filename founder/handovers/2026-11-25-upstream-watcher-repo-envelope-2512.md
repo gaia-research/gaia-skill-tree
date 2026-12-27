@@ -82,7 +82,7 @@ The workflow input description and exit-3 comment are byte-pinned by `test_permi
 
 ## Audit and remaining fixes (2026-12-26, branch `dev/fast-ship-watcher-2512`)
 
-Every requirement of #2512 and #2495 was checked against the code at `9e2f6370` (`main`). One defect was found and fixed, and the regression coverage was extended. One acceptance line still needs a founder ruling.
+Every requirement of #2512 and #2495 was checked against the code at `9e2f6370` (`main`). One defect was found and fixed, and the regression coverage was extended. One acceptance line still needs a founder ruling. (Update 2026-12-27: the founder ruled, and #2815 carries it out. See `founder/reports/fast-ship-2026-12-27/FOUNDER_DECISIONS.md`.)
 
 | Requirement | Status | Evidence |
 |---|---|---|
