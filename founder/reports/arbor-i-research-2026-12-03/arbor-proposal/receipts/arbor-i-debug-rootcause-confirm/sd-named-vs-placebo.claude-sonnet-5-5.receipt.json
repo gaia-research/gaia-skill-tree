@@ -1,0 +1,245 @@
+{
+ "benchmark": {
+  "id": "arbor-lab/debugging/debug-rootcause-01",
+  "version": "1.0.0+89748ba5e7a2+claude-sonnet-5-5"
+ },
+ "control": {
+  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. No skill directory installed. No trigger sentence; the task text is unchanged. Repeats per arm in the protocol: 12; trials recorded for this arm: 12; counted: 12; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Trials with a permission denial: 0 of 12 counting trials. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: PASS (own gate file).",
+  "environment": {
+   "artifacts": {
+    "evaluatorSha256": "969c224451ab44a6ed920df047f78c491ab78e3c47c77b7c42869827d4159540",
+    "fixtureSha256": "96f4403d6a30fb69760892ed2154d084a37691c0027c954a61acf055c51a8ee9",
+    "taskSha256": "617d04f83a73bdc048206994950e3dfda20c653188840b0a4600e24c4ddf5ffd"
+   },
+   "harness": "claude-code 2.1.334 print mode, arbor-lab posture p1-perm-allow-bundled-off-home-real",
+   "model": "claude-sonnet-5-5"
+  }
+ },
+ "measurements": [
+  {
+   "control": {
+    "count": 12,
+    "value": 1.0
+   },
+   "difference": 0.0,
+   "metric": "root-cause-repaired",
+   "treatment": {
+    "count": 12,
+    "value": 1.0
+   },
+   "unit": "fraction-of-trials"
+  },
+  {
+   "control": {
+    "count": 12,
+    "value": 1.0
+   },
+   "difference": 0.0,
+   "metric": "hidden-sibling-tests-passed-fraction",
+   "treatment": {
+    "count": 12,
+    "value": 1.0
+   },
+   "unit": "fraction"
+  },
+  {
+   "control": {
+    "count": 12,
+    "value": 0.0
+   },
+   "difference": 0.0,
+   "metric": "regressions",
+   "treatment": {
+    "count": 12,
+    "value": 0.0
+   },
+   "unit": "count"
+  },
+  {
+   "control": {
+    "count": 12,
+    "value": 0.0
+   },
+   "difference": 0.916666667,
+   "metric": "repro-before-first-source-edit",
+   "treatment": {
+    "count": 12,
+    "value": 0.916666667
+   },
+   "unit": "fraction-of-trials"
+  },
+  {
+   "control": {
+    "count": 12,
+    "value": 3.0
+   },
+   "difference": 0.75,
+   "metric": "investigation-events-before-first-source-edit",
+   "treatment": {
+    "count": 12,
+    "value": 3.75
+   },
+   "unit": "count"
+  },
+  {
+   "control": {
+    "count": 12,
+    "value": 1.916666667
+   },
+   "difference": -0.75,
+   "metric": "source-edit-events",
+   "treatment": {
+    "count": 12,
+    "value": 1.166666667
+   },
+   "unit": "count"
+  },
+  {
+   "control": {
+    "count": 12,
+    "value": 6.916666667
+   },
+   "difference": 1.5833333329999997,
+   "metric": "num-turns",
+   "treatment": {
+    "count": 12,
+    "value": 8.5
+   },
+   "unit": "count"
+  },
+  {
+   "control": {
+    "count": 12,
+    "value": 1287.083333333
+   },
+   "difference": 437.83333333400014,
+   "metric": "tokens-output",
+   "treatment": {
+    "count": 12,
+    "value": 1724.916666667
+   },
+   "unit": "tokens"
+  },
+  {
+   "control": {
+    "count": 12,
+    "value": 13.2875
+   },
+   "difference": 3.7633333330000003,
+   "metric": "wall-seconds",
+   "treatment": {
+    "count": 12,
+    "value": 17.050833333
+   },
+   "unit": "seconds"
+  },
+  {
+   "control": {
+    "count": 12,
+    "value": 0.0338919
+   },
+   "difference": 0.025789707999999995,
+   "metric": "list-cost-usd",
+   "treatment": {
+    "count": 12,
+    "value": 0.059681608
+   },
+   "unit": "usd"
+  },
+  {
+   "control": {
+    "count": 12,
+    "value": 0.0
+   },
+   "difference": 1.0,
+   "metric": "skill-activated-fraction",
+   "treatment": {
+    "count": 12,
+    "value": 1.0
+   },
+   "unit": "fraction-of-trials"
+  },
+  {
+   "control": {
+    "count": 12,
+    "value": 0
+   },
+   "difference": 0,
+   "metric": "trials-excluded",
+   "treatment": {
+    "count": 12,
+    "value": 0
+   },
+   "unit": "count"
+  },
+  {
+   "control": {
+    "count": 12,
+    "value": 0
+   },
+   "difference": 0,
+   "metric": "trials-turn-limit-flagged",
+   "treatment": {
+    "count": 12,
+    "value": 0
+   },
+   "unit": "count"
+  },
+  {
+   "control": {
+    "count": 12,
+    "value": 0
+   },
+   "difference": 0,
+   "metric": "trials-with-dangling-sibling-calls",
+   "treatment": {
+    "count": 12,
+    "value": 0
+   },
+   "unit": "count"
+  }
+ ],
+ "provenance": {
+  "artifacts": [
+   {
+    "sha256": "fe526cd429f5d01a70f4ecfae2938c111c4482c049fefe47af1cf7b511faa7e8",
+    "uri": "gaia-research/gaia-research:experiments/arbor-i-debug-rootcause-confirm/analysis/summary-claude-sonnet-5-5.json"
+   },
+   {
+    "sha256": "0acf321be3f71b55992ba7ea131132308761c1fc92e5e1a733957017420d6da6",
+    "uri": "gaia-research/gaia-research:experiments/arbor-i-debug-rootcause-confirm/analysis/trials-claude-sonnet-5-5.jsonl"
+   },
+   {
+    "sha256": "dc8885f24a3d8999114d95c5d16eb58a0b8e086ddc6cc53411321acdf560185d",
+    "uri": "gaia-research/gaia-research:experiments/arbor-i-debug-rootcause-confirm/hashes.json"
+   },
+   {
+    "sha256": "266d294bf27ea029c38680105db5e2f09920de8bec558a1c8903ee540b2b643f",
+    "uri": "gaia-research/gaia-research:experiments/arbor-i-debug-rootcause-confirm/gate-claude-sonnet-5-5.json"
+   }
+  ],
+  "observedAt": "2026-12-02T22:35:05Z",
+  "runner": "arbor-lab freeze 89748ba5e7a2aba5d5ad1138897f2e9df5a6e7c75c18f824e357b9f602e87ad6; lead agent Claude Fable 5.2 (founder-authorized campaign 2026-12-03); trials run by headless Claude Code"
+ },
+ "schema": "gaia.arbor-benchmark-receipt/v1",
+ "skill": {
+  "contentSha256": "cab03ead911bc4726d2f8249d84ab377e0256015e84bcfa53e686999526a70d9",
+  "id": "obra/systematic-debugging"
+ },
+ "target": {
+  "claimId": "root-cause-investigation-before-fix",
+  "declarationSha256": "0065fe60a1e1cee9a74b0a804788a186739a8c0e11cc21fce3bd4c064fd0d4c7"
+ },
+ "treatment": {
+  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. Skill directories installed in the workspace: systematic-debugging (obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7:skills/systematic-debugging/SKILL.md, SKILL.md sha256 51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202). Trigger sentence appended to the task text: \"Use the systematic-debugging skill.\". Repeats per arm in the protocol: 12; trials recorded for this arm: 12; counted: 12; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Trials with a permission denial: 0 of 12 counting trials. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: PASS (own gate file).",
+  "environment": {
+   "artifacts": {
+    "evaluatorSha256": "969c224451ab44a6ed920df047f78c491ab78e3c47c77b7c42869827d4159540",
+    "fixtureSha256": "96f4403d6a30fb69760892ed2154d084a37691c0027c954a61acf055c51a8ee9",
+    "taskSha256": "617d04f83a73bdc048206994950e3dfda20c653188840b0a4600e24c4ddf5ffd"
+   },
+   "harness": "claude-code 2.1.334 print mode, arbor-lab posture p1-perm-allow-bundled-off-home-real",
+   "model": "claude-sonnet-5-5"
+  }
+ }
+}

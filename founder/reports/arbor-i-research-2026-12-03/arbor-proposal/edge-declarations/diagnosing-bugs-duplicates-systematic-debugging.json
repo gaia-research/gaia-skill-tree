@@ -1,0 +1,27 @@
+{
+  "schema": "gaia.arbor-edge-declaration/v1",
+  "declarationId": "arbor-i-research.edge.diagnosing-bugs-duplicates-systematic-debugging.v1",
+  "declaredAt": "2026-12-02T18:18:20Z",
+  "pair": {
+    "from": {
+      "id": "mattpocock/diagnosing-bugs",
+      "contentSha256": "df77b1351da3886ab547a226d8d0b33a00842bca1e541b805b4e0169e7453972"
+    },
+    "to": {
+      "id": "obra/systematic-debugging",
+      "contentSha256": "cab03ead911bc4726d2f8249d84ab377e0256015e84bcfa53e686999526a70d9"
+    }
+  },
+  "claims": [
+    {
+      "id": "two-pre-fix-investigation-protocols-overlap",
+      "relation": "duplicates",
+      "conditions": "Both skills are loaded for the same bug, in a repository where one command (a test, script or CLI invocation) reproduces the failure and the agent may run that command and edit source. The claim covers that one bug; it says nothing about bugs where no reproducing command can be built, or about either skill loaded alone.",
+      "rationale": "Both skills own the same first duty for one bug: investigate and reproduce before any fix. The 'from' skill: 'Do not proceed to hypothesise without a loop' (from line 55), 'No red-capable command, no Phase 2' (from line 66) and 'Do not proceed until you have reproduced and minimised' (from line 86), where the loop is a command 'already run at least once' (from line 59). The 'to' skill: 'NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST' (to line 17), 'If you haven't completed Phase 1, you cannot propose fixes' (to line 20), with 'Reproduce Consistently' as a Phase 1 step (to line 58) and 'If not reproducible -> gather more data, don't guess' (to line 62). Both put a failing test before the fix: 'Write the regression test before the fix' (from line 116) and 'MUST have before fixing' (to line 176). Read this way, loading both adds instructions for a duty either one already carries, so the pair should add process (turns, tokens) without changing whether the root cause is repaired. The texts leave three things unresolved. The 'from' skill asks for '3-5 ranked hypotheses before testing any of them' (from line 90) while the 'to' skill says 'Form Single Hypothesis' (to line 147). The 'from' skill stops and asks the user when no loop can be built (from line 55) while the 'to' skill stops after three failed fixes: 'Discuss with your human partner before attempting more fixes' (to line 210). Neither text names the other, so which one leads when both are loaded is unknown. The overlap may also be partial: the 'from' skill adds minimisation (from lines 78-86) and the 'to' skill adds pattern analysis against working examples (to lines 120-141). No run has observed this. Falsified if, in the pre-registered experiment arbor-i-debug-rootcause, the pair arm (sd-db-named) exceeds the better single arm (sd-named or db-named) on the primary metric root-cause-repaired by the pre-registered margin (marginBoolean 0.3, judged with the protocol's 90% percentile bootstrap interval); hypothesis H3 also predicts that the pair's cost (turns, output tokens) is not lower, and a lower cost would contradict it as well.",
+      "authority": {
+        "actor": "mattpocock - owner of the 'from' skill - and obra - owner of the 'to' skill, whose instructions are what this relation reads (primary attribution). Supporting author: Claude (Anthropic AI agent), Claude Code session session_01HtvGHmpw3iEUn2zGYEVn3i, which named the relation and wrote its conditions and caveats.",
+        "basis": "Evidence tier: source-declared (projected support: expert-declared). Read from the two skills' instructions (lines: from 55, 59, 66, 78-86, 90, 116; to 17-20, 58-62, 120-141, 147, 176, 195-210) - from: mattpocock/skills@4ae2317ddb22b046e26455e4f9c9b3aaaf62212d:skills/engineering/diagnosing-bugs/SKILL.md (sha256 849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d; the canonical record links ref 'main'); to: obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7:skills/systematic-debugging/SKILL.md (sha256 51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202; the canonical record links ref 'main'). The classification, the conditions and the wording are the supporting author's reading of those instructions; the skill owners did not write, review or endorse them. Not benchmark-observed: no receipt, telemetry or runtime observation exists. Not governed-interpreted: no curator interpretation exists. Governance: the project owner (mbtiongson1) authorized the overnight research campaign of 2026-12-03 and set this attribution pattern in the review dated 2026-11-11; neither ratifies this claim's text. The hypothesis was pre-registered in gaia-research experiments/arbor-i-debug-rootcause/protocol.json (hypothesis H3; preregisteredAt 2026-12-02T17:53:48Z) before any run. The pair's order records which skill the experiment treats as the added one and asserts no direction. Quotations were checked against the cited bytes after normalising punctuation and markdown emphasis. Record: founder/reports/arbor-i-research-2026-12-03/."
+      }
+    }
+  ]
+}

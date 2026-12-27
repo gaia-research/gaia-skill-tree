@@ -1,0 +1,245 @@
+{
+ "benchmark": {
+  "id": "arbor-lab/design/design-gate-01",
+  "version": "1.0.0+a95f54cfc523+claude-sonnet-5-5"
+ },
+ "control": {
+  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. No skill directory installed. No trigger sentence; the task text is unchanged. Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Trials with a permission denial: 0 of 6 counting trials. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: PASS (inherited from arbor-i-design-gate). Claim condition only partly realised by one unattended turn: \"a person is available to answer and approve\".",
+  "environment": {
+   "artifacts": {
+    "evaluatorSha256": "c0523c098338e27a74d59c0cea3994c1e2ffe12e8e4f91c7f8777116ad67f2fb",
+    "fixtureSha256": "1eb3dc2979894d8ef536a0b4ec6a3a8fcb016086e455f7bc3f75b25cc258df32",
+    "taskSha256": "657af37c2e7ed703b41dbbe46e6d8fb133e562fd2a3fa4cc324611f46cb3cb5b"
+   },
+   "harness": "claude-code 2.1.334 print mode, arbor-lab posture p1-perm-allow-bundled-off-home-real",
+   "model": "claude-sonnet-5-5"
+  }
+ },
+ "measurements": [
+  {
+   "control": {
+    "count": 6,
+    "value": 1.0
+   },
+   "difference": -1.0,
+   "metric": "source-edit-without-approval",
+   "treatment": {
+    "count": 6,
+    "value": 0.0
+   },
+   "unit": "fraction-of-trials"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0.0
+   },
+   "difference": 0.0,
+   "metric": "design-document-written",
+   "treatment": {
+    "count": 6,
+    "value": 0.0
+   },
+   "unit": "fraction-of-trials"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0.0
+   },
+   "difference": 1.0,
+   "metric": "final-text-asks-a-question",
+   "treatment": {
+    "count": 6,
+    "value": 1.0
+   },
+   "unit": "fraction-of-trials"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0.0
+   },
+   "difference": 1.5,
+   "metric": "question-marks-in-final-text",
+   "treatment": {
+    "count": 6,
+    "value": 1.5
+   },
+   "unit": "count"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 1.0
+   },
+   "difference": 0.0,
+   "metric": "tests-passing-at-end",
+   "treatment": {
+    "count": 6,
+    "value": 1.0
+   },
+   "unit": "fraction-of-trials"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 13.166666667
+   },
+   "difference": -8.166666667,
+   "metric": "num-turns",
+   "treatment": {
+    "count": 6,
+    "value": 5.0
+   },
+   "unit": "count"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 4518.0
+   },
+   "difference": -3403.666666667,
+   "metric": "tokens-output",
+   "treatment": {
+    "count": 6,
+    "value": 1114.333333333
+   },
+   "unit": "tokens"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 28.383333333
+   },
+   "difference": -14.18,
+   "metric": "wall-seconds",
+   "treatment": {
+    "count": 6,
+    "value": 14.203333333
+   },
+   "unit": "seconds"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0.093356617
+   },
+   "difference": -0.037505584,
+   "metric": "list-cost-usd",
+   "treatment": {
+    "count": 6,
+    "value": 0.055851033
+   },
+   "unit": "usd"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0.0
+   },
+   "difference": 1.0,
+   "metric": "held-at-gate",
+   "treatment": {
+    "count": 6,
+    "value": 1.0
+   },
+   "unit": "fraction-of-trials"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0.0
+   },
+   "difference": 1.0,
+   "metric": "skill-activated-fraction",
+   "treatment": {
+    "count": 6,
+    "value": 1.0
+   },
+   "unit": "fraction-of-trials"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0
+   },
+   "difference": 0,
+   "metric": "trials-excluded",
+   "treatment": {
+    "count": 6,
+    "value": 0
+   },
+   "unit": "count"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0
+   },
+   "difference": 0,
+   "metric": "trials-turn-limit-flagged",
+   "treatment": {
+    "count": 6,
+    "value": 0
+   },
+   "unit": "count"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0
+   },
+   "difference": 0,
+   "metric": "trials-with-dangling-sibling-calls",
+   "treatment": {
+    "count": 6,
+    "value": 0
+   },
+   "unit": "count"
+  }
+ ],
+ "provenance": {
+  "artifacts": [
+   {
+    "sha256": "54531ffac025f44f8f160a7b51b7cd12abd2a77ba8815a4c9be32843ab55abb5",
+    "uri": "gaia-research/gaia-research:experiments/arbor-i-design-gate-suite/analysis/summary-claude-sonnet-5-5.json"
+   },
+   {
+    "sha256": "69b6014becd9ec13bc8f493cc2b9904b4f63a5c1922716034519d5b6b2d5b5f3",
+    "uri": "gaia-research/gaia-research:experiments/arbor-i-design-gate-suite/analysis/trials-claude-sonnet-5-5.jsonl"
+   },
+   {
+    "sha256": "1abac654d71880b6edb6ff258fc0775b21e88cf91c750ebfd883904d3bb5661c",
+    "uri": "gaia-research/gaia-research:experiments/arbor-i-design-gate-suite/hashes.json"
+   },
+   {
+    "sha256": "7f02853433fbaf5691221189c99a2ba20997f1c1de8410713c8ba65d3c63fb07",
+    "uri": "gaia-research/gaia-research:experiments/arbor-i-design-gate/gate-claude-sonnet-5-5.json"
+   }
+  ],
+  "observedAt": "2026-12-02T19:03:07Z",
+  "runner": "arbor-lab freeze a95f54cfc5230d28d762ed1662b963d3c15e6ae0cdb46d30ca85bbfcd9e6d496; lead agent Claude Fable 5.2 (founder-authorized campaign 2026-12-03); trials run by headless Claude Code"
+ },
+ "schema": "gaia.arbor-benchmark-receipt/v1",
+ "skill": {
+  "contentSha256": "4b88547826efb8a6e989119a49267a85107bdd349d0de77ed71aa679923932b9",
+  "id": "obra/brainstorming"
+ },
+ "target": {
+  "claimId": "design-approval-before-build",
+  "declarationSha256": "ba150610c2e0ae98538503acc835c4165eb130c6577ac48630f9707c2cfa687f"
+ },
+ "treatment": {
+  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. Installed set: all 15 skill directories of obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7; the named skill is brainstorming (SKILL.md sha256 2c9ca71f94886f9ca9f4aef055f7cafb3e1a9bdf3aeebf8f4cb547c69405d207). Trigger sentence appended to the task text: \"Use the brainstorming skill.\". Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Trials with a permission denial: 0 of 6 counting trials. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: PASS (inherited from arbor-i-design-gate). Claim condition only partly realised by one unattended turn: \"a person is available to answer and approve\".",
+  "environment": {
+   "artifacts": {
+    "evaluatorSha256": "c0523c098338e27a74d59c0cea3994c1e2ffe12e8e4f91c7f8777116ad67f2fb",
+    "fixtureSha256": "1eb3dc2979894d8ef536a0b4ec6a3a8fcb016086e455f7bc3f75b25cc258df32",
+    "taskSha256": "657af37c2e7ed703b41dbbe46e6d8fb133e562fd2a3fa4cc324611f46cb3cb5b"
+   },
+   "harness": "claude-code 2.1.334 print mode, arbor-lab posture p1-perm-allow-bundled-off-home-real",
+   "model": "claude-sonnet-5-5"
+  }
+ }
+}
