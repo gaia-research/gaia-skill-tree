@@ -7,6 +7,7 @@ is no general rule here: every other legacy issue, closed or open, holds as befo
 An issue stops holding a repository only while all of this is true:
 
 - a ruling below names this issue and this repository;
+- if that is not the packet's own repository, the issue is settled for the packet's own one too;
 - the issue is closed (an open one holds, whatever was approved);
 - its raw body still has the digest recorded in the approved packet.
 
@@ -65,7 +66,7 @@ def provenDigests() -> dict[str, dict[int, str]]:
     packets = json.loads(PLAN.read_text(encoding="utf-8"))["packets"]
     answers = json.loads(ANSWERS.read_text(encoding="utf-8"))["decisions"]
     proven: dict[str, dict[int, str]] = {}
-    for ruling in RULINGS:
+    for ruling in sorted(RULINGS, key=lambda row: row.frees != row.planned):  # the packet's own repository first
         answer = only([row for row in answers if row["id"] == ruling.card], f"the answer to card {ruling.card}")
         scope = f"{ruling.planned} decision {ruling.decision}, packet {ruling.packet}"
         if answer["choice"] != "yes" or answer["appliesTo"] != scope:
@@ -76,7 +77,11 @@ def provenDigests() -> dict[str, dict[int, str]]:
                 ruling.planned, ruling.frees, list(ruling.issues)):
             raise PayloadError(f"card {ruling.card} names other issues than its packet")
         bodies = {entry["reference"]["issue"]: entry["reference"]["bodySha256"] for entry in packet["issues"]}
-        proven.setdefault(ruling.frees, {}).update({number: bodies[number] for number in ruling.issues})
+        digests = {number: bodies[number] for number in ruling.issues}
+        if ruling.frees != ruling.planned:  # the question reads "Once settled for" the packet's own repository
+            own = proven.get(ruling.planned, {})
+            digests = {number: digest for number, digest in digests.items() if own.get(number) == digest}
+        proven.setdefault(ruling.frees, {}).update(digests)
     return proven
 
 

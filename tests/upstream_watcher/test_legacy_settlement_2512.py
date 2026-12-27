@@ -256,6 +256,23 @@ def test_deleting_a_row_withdraws_only_that_ruling(authority, monkeypatch):
     assert held(AGENTDB, issues, authority) == list(TEN) and held(RUFLO, issues, authority) == []
 
 
+@pytest.mark.parametrize("withdrawn", [("ruflo-closed",), ("ruflo-open",), ("ruflo-closed", "ruflo-open")], ids="+".join)
+@pytest.mark.parametrize("order", [1, -1], ids=["as-listed", "reversed"])
+def test_an_issue_no_longer_settled_for_ruflo_holds_agentdb_again(authority, monkeypatch, capsys, withdrawn, order):
+    """The founder was asked: "Once settled for ruvnet/ruflo, may they also stop holding ruvnet/agentdb?"."""
+    back = {number for ruling in settlement.RULINGS if ruling.card in withdrawn for number in ruling.issues}
+    monkeypatch.setattr(settlement, "RULINGS", tuple(r for r in settlement.RULINGS if r.card not in withdrawn)[::order])
+    for repo, expected in ((RUFLO, back), (AGENTDB, back & APPROVED[AGENTDB]), (GSTACK, set())):
+        assert held(repo, [closed(number) for number in APPROVED[repo]], authority) == sorted(expected)
+    assert "cannot be proven" not in capsys.readouterr().err  # a withdrawal, not damaged records
+
+
+def test_the_order_of_the_rows_does_not_matter(monkeypatch):
+    before = settlement.provenDigests()
+    monkeypatch.setattr(settlement, "RULINGS", settlement.RULINGS[::-1])
+    assert settlement.provenDigests() == before
+
+
 def test_a_new_packet_in_the_plan_and_the_code_still_needs_an_answer(authority, records, monkeypatch, capsys):
     edit(records / "PLAN", widen)
     digest = json.loads((records / "PLAN").read_text(encoding="utf-8"))["packets"][0]["payloadSha256"]
