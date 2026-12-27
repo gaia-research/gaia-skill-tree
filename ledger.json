@@ -1,5 +1,5 @@
 {
- "generation": 2925,
+ "generation": 2926,
  "lane": {
   "entries": [
    {
@@ -58,7 +58,7 @@
     "state": "dispatched"
    },
    {
-    "attempts": 0,
+    "attempts": 1,
     "debtId": "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3",
     "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
     "history": [
@@ -97,6 +97,12 @@
       "from": "closed",
       "reason": "condition observed again after closing",
       "to": "queued"
+     },
+     {
+      "at": "2026-12-27T02:55:41.419946Z",
+      "from": "queued",
+      "reason": "handed out as dispatch-d45ee743ece4ffa32a7b",
+      "to": "dispatched"
      }
     ],
     "lastTransitionAt": "2026-12-27T02:55:41.419946Z",
@@ -104,7 +110,7 @@
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "queued"
+    "state": "dispatched"
    },
    {
     "attempts": 0,
@@ -8837,7 +8843,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-27T02:51:42.995258Z",
-   "expiresAt": "2026-12-27T03:32:20.471751Z",
+   "expiresAt": "2026-12-27T03:34:36.115127Z",
    "holder": "run-20261227T025142Z-5df41302"
   }
  },
@@ -226679,6 +226685,34 @@
      "status": "pending",
      "stepId": "build:ef8d85d7d595:1",
      "type": "agent.build"
+    },
+    {
+     "debtId": "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3",
+     "emittedAt": "2026-12-27T02:55:41.419946Z",
+     "idempotencyKey": "dispatch-d45ee743ece4ffa32a7b:1",
+     "params": {
+      "allowedModels": [
+       "haiku",
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "base": "dev/steward-integration",
+      "branch": "steward/b/credential-review-13b473c90b63",
+      "debtId": "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3",
+      "dispatchId": "dispatch-d45ee743ece4ffa32a7b",
+      "effortRequired": true,
+      "outputs": {
+       "diffPath": ".gaia/steward/full/run-20261227T025142Z-5df41302/build-13b473c90b63.diff",
+       "proofPath": ".gaia/steward/full/run-20261227T025142Z-5df41302/build-13b473c90b63.proof.json"
+      },
+      "promptPath": ".gaia/steward/full/run-20261227T025142Z-5df41302/build-13b473c90b63.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "build:13b473c90b63:1",
+     "type": "agent.build"
     }
    ],
    "actor": "cli",
@@ -227405,6 +227439,14 @@
      "kind": "agent.build",
      "status": "awaiting",
      "stepId": "build:ef8d85d7d595:1"
+    },
+    {
+     "at": "2026-12-27T02:55:41.419946Z",
+     "debtId": "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3",
+     "idempotencyKey": "dispatch-d45ee743ece4ffa32a7b:1",
+     "kind": "agent.build",
+     "status": "awaiting",
+     "stepId": "build:13b473c90b63:1"
     }
    ],
    "thinkingEfforts": [],
@@ -227415,7 +227457,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-27T03:02:20.477758Z",
+ "updatedAt": "2026-12-27T03:04:36.126455Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -227550,24 +227592,14 @@
    "authority": "B",
    "baseBranch": "dev/steward-integration",
    "branch": "steward/b/credential-review-13b473c90b63",
-   "build": {
-    "agentId": "builder-haiku-5.5-13b4",
-    "attempt": 1,
-    "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261223T030234Z-025319ac/build-13b473c90b63.diff",
-    "dispatchId": "dispatch-d45ee743ece4ffa32a7b",
-    "noChange": false,
-    "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261223T030234Z-025319ac/build-13b473c90b63.proof.json",
-    "recordedAt": "2026-12-23T03:42:15.982095Z",
-    "summary": "D3 harmless-pattern disposition record for pr-maintenance SKILL.md prose line, verifier fields empty"
-   },
+   "build": null,
    "createdAt": "2026-12-23T03:07:05.823373Z",
    "debtId": "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3",
    "dispatchId": "dispatch-d45ee743ece4ffa32a7b",
-   "dispatchedAt": "2026-12-23T03:07:05.823373Z",
+   "dispatchedAt": "2026-12-27T02:55:41.419946Z",
    "evidence": {
-    "buildBundle": "7ff4aa43e76765cea010db0076ea7e21f5b1c6376a1afb7ba2579daa89c36bef",
-    "dispatchBundle": "ec2d93192b369e602e3127ecd87af53a3a265bed397bfb0894250565e22b8280",
-    "evidenceCommit": "642bdc535385c899e8e5f073dc2e11d16a67fbc9"
+    "dispatchBundle": "1f2a10ba7b8ecc5f183213c57192d532aece2076c4d3ce1c63fae453bc06b59b",
+    "evidenceCommit": "29a8384180a3767ab3899e67021b29c5f7c98836"
    },
    "history": [
     {
@@ -227593,6 +227625,12 @@
      "from": "landed",
      "reason": "re-observation steward-20261225T030942Z-45c8ca3feac7a36e: debt resolved by observation (work was landed)",
      "to": "resolved"
+    },
+    {
+     "at": "2026-12-27T02:55:41.419946Z",
+     "from": "resolved",
+     "reason": "dispatched as dispatch-d45ee743ece4ffa32a7b (attempt 1)",
+     "to": "building"
     }
    ],
    "kind": "credential_review",
@@ -227611,7 +227649,7 @@
      "verifierPromptPath": ".gaia/steward/full/run-20261223T040729Z-a7b62601/verify-13b473c90b63.prompt.md"
     }
    ],
-   "promptPath": ".gaia/steward/full/run-20261223T030234Z-025319ac/build-13b473c90b63.prompt.md",
+   "promptPath": ".gaia/steward/full/run-20261227T025142Z-5df41302/build-13b473c90b63.prompt.md",
    "pullRequest": null,
    "resolvedBy": {
     "kind": "lane_repair",
@@ -227621,17 +227659,11 @@
     "verifiedBy": "verifier-sonnet-5.5-13b4"
    },
    "routine": "credential-review",
-   "runId": "run-20261223T030234Z-025319ac",
+   "runId": "run-20261227T025142Z-5df41302",
    "source": "secret-scan",
-   "state": "resolved",
-   "updatedAt": "2026-12-25T03:11:57.946399Z",
-   "verification": {
-    "agentId": "verifier-sonnet-5.5-13b4",
-    "rationale": "Line is ordinary prose where the bearer-token rule matches a dictionary word; mirror identical; record matches sensor; evidence does not re-trigger the scanner; verifier fields empty; diff confined.",
-    "recordedAt": "2026-12-23T04:57:08.123298Z",
-    "stage": "judged",
-    "verdict": "accept"
-   }
+   "state": "building",
+   "updatedAt": "2026-12-27T02:55:41.419946Z",
+   "verification": null
   },
   "debt:credential_review:agents-skills-impeccable-scripts-detector-engine:ba1998a470fd5785": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
