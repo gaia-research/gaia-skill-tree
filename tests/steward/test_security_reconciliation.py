@@ -10,7 +10,9 @@ import subprocess
 
 import pytest
 
-from scripts.check_security_dispositions import MATRIX, checkDispositions
+from scripts.check_security_dispositions import MATRIX, checkDispositions, checkRecords
+from scripts.steward_credential_disposition import evidenceProblems
+from gaia_cli.steward.credentialDispositions import RECORDDIR
 from gaia_cli.steward.desk import _check_record, load_decision_records
 from gaia_cli.steward.sensors_security import SecretScanSensor, _SecretTally
 
@@ -77,6 +79,64 @@ def test_guard_rejects_incomplete_inventory_unsafe_paths_and_missing_evidence():
     assert "expected 39 unique credential finding ID strings" in problems
     assert "unsafe sourcePath" in problems
     assert any("invalid finding evidence" in item for item in problems)
+
+
+def _planted() -> str:
+    """Locally generated positive-test value; never obtained from an issuer."""
+    return "ghp" + "_" + hashlib.sha256(b"evidence-regression").hexdigest()
+
+
+def test_matrix_reason_that_quotes_a_credential_is_refused_without_echoing_it():
+    document = matrix()
+    document["rows"][3]["findings"][0]["reason"] = f"Fixture value {_planted()} in a test."
+    (problem,) = checkDispositions(ROOT, document)
+    assert f"{document['rows'][3]['debtId']}: findings[0].reason matches" in problem
+    assert "github-token" in problem and _planted() not in problem
+
+
+def test_checker_refuses_exactly_the_records_the_scanner_would_flag(tmp_path):
+    texts = {
+        "described": "A runtime header built from an environment reference; no literal value.",
+        "issuer": f"The line assigns {_planted()} to a fixture.",
+        "fragment": "The line reads " + "to" + "ken" + " = " + "abcdef123456" + " in a test.",
+        "item": ["A synthetic value in a unit test.", f"It is {_planted()}."],
+        # The scanner ignores this shape when it holds no digit, so the checker must too.
+        "wordsonly": "An " + "sk-" + "a" * 45 + " run with no digit is not a finding.",
+    }
+    folder = tmp_path / RECORDDIR
+    folder.mkdir(parents=True)
+    for name, evidence in texts.items():
+        (folder / f"{name}.json").write_text(json.dumps({"evidence": evidence}), encoding="utf-8")
+    problems = checkRecords(tmp_path)
+    refused = {name for name in texts if any(f"/{name}.json: evidence matches" in item for item in problems)}
+    flagged = {
+        name for name in texts
+        if SecretScanSensor._findings(name, (folder / f"{name}.json").read_text(encoding="utf-8"), _SecretTally())
+    }
+    assert refused == flagged == {"issuer", "fragment", "item"}
+    assert _planted() not in "\n".join(problems) and "abcdef123456" not in "\n".join(problems)
+
+
+def test_evidence_is_checked_as_written_and_as_json_stores_it():
+    def matches(text: str) -> bool:
+        return bool(SecretScanSensor._findings("evidence", text, _SecretTally()))
+
+    asWritten = "Bear" + "er\n" + "abcdefgh1234"  # the line break stops matching once JSON escapes it
+    asStored = "sec" + "ret\n " + "A1" * 20  # the two sit on one line only once JSON escapes the break
+    assert matches(asWritten) and not matches(json.dumps(asWritten))
+    assert matches(json.dumps(asStored)) and not matches(asStored)
+    assert evidenceProblems(asWritten, "evidence") and evidenceProblems(asStored, "evidence")
+
+
+def test_checker_reports_an_unreadable_record_and_exits_nonzero(tmp_path):
+    folder = tmp_path / RECORDDIR
+    folder.mkdir(parents=True)
+    (folder / "broken.json").write_text("{", encoding="utf-8")
+    (folder / "list.json").write_text("[]", encoding="utf-8")
+    assert checkRecords(tmp_path) == [
+        f"unreadable or malformed record: {RECORDDIR}/{name}.json" for name in ("broken", "list")
+    ]
+    assert checkRecords(ROOT) == []
 
 
 def test_guard_does_not_claim_authentic_identity_or_scanner_authority():

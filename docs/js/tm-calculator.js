@@ -609,134 +609,84 @@
         el('div', { 'class': 'tm-calc-left', style: 'display: flex; flex-direction: column; gap: 1.25rem;' }, starsCard, channelsCard),
         el('div', { 'class': 'tm-calc-right', style: 'display: flex; flex-direction: column; gap: 1.25rem;' }, stackCard, gateCard, standingCard));
 
-      mount.replaceChildren(presets, grid);
+      patchChildren(mount, el('div', null, presets, grid));
       bindEvents();
     }
 
+    // ── In-place update ──
+    // Each render builds a fresh tree and copies it onto the one on the page, so
+    // the control in use stays the same element and keeps focus, caret and drag.
+    function patchChildren(node, fresh) {
+      var current = Array.from(node.childNodes);
+      var next = Array.from(fresh.childNodes);
+      next.forEach(function (child, i) {
+        if (!current[i]) node.appendChild(child);
+        else if (!patch(current[i], child)) node.replaceChild(child, current[i]);
+      });
+      current.slice(next.length).forEach(function (child) { node.removeChild(child); });
+    }
+
+    // Returns false when the two are not the same element, so the caller swaps it.
+    function patch(node, fresh) {
+      if (node.nodeName !== fresh.nodeName) return false;
+      if (!node.attributes) {
+        if (node.data !== fresh.data) node.data = fresh.data;
+        return true;
+      }
+      if (node.getAttribute('id') !== fresh.getAttribute('id')) return false;
+      Array.from(node.attributes).forEach(function (attr) {
+        if (fresh.getAttribute(attr.name) === null) node.removeAttribute(attr.name);
+      });
+      Array.from(fresh.attributes).forEach(function (attr) {
+        if (node.getAttribute(attr.name) !== attr.value) node.setAttribute(attr.name, attr.value);
+      });
+      patchChildren(node, fresh);
+      // Once a control has been used, its attributes no longer set what it shows.
+      ['value', 'checked', 'selected'].forEach(function (prop) {
+        if (node[prop] !== fresh[prop]) node[prop] = fresh[prop];
+      });
+      return true;
+    }
+
+    // Elements stay on the page between renders, so each one is bound once.
+    var bound = new WeakSet();
+
+    function on(node, type, apply) {
+      if (!node || bound.has(node)) return;
+      bound.add(node);
+      node.addEventListener(type, function () {
+        apply(node);
+        render();
+      });
+    }
+
     function bindEvents() {
-      // Presets
-      var pBtns = mount.querySelectorAll('.tm-calc-preset-btn');
-      pBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var pKey = btn.getAttribute('data-preset');
-          if (PRESETS[pKey]) {
-            PRESETS[pKey].apply();
-            render();
-          }
-        });
+      mount.querySelectorAll('.tm-calc-preset-btn').forEach(function (btn) {
+        on(btn, 'click', function () { PRESETS[btn.getAttribute('data-preset')].apply(); });
       });
 
-      // Stars Slider & Number Input
-      var sSlider = document.getElementById('tm-input-stars');
-      var sNum = document.getElementById('tm-input-stars-num');
-      if (sSlider && sNum) {
-        sSlider.addEventListener('input', function () {
-          state.stars = Number(sSlider.value);
-          sNum.value = state.stars;
-          render();
-        });
-        sNum.addEventListener('change', function () {
-          state.stars = Math.max(0, Number(sNum.value));
-          sSlider.value = Math.min(300000, state.stars);
-          render();
-        });
-      }
+      function onId(id, type, apply) { on(document.getElementById(id), type, apply); }
 
-      // Benchmark Checkbox & Inputs
-      var bmCheck = document.getElementById('tm-check-benchmark');
-      if (bmCheck) {
-        bmCheck.addEventListener('change', function () {
-          state.benchmark.enabled = bmCheck.checked;
-          render();
-        });
-      }
-      var bmScore = document.getElementById('tm-input-bm-score');
-      if (bmScore) {
-        bmScore.addEventListener('input', function () {
-          state.benchmark.score = Number(bmScore.value);
-          render();
-        });
-      }
-      var bmLane = document.getElementById('tm-select-bm-lane');
-      if (bmLane) {
-        bmLane.addEventListener('change', function () {
-          state.benchmark.lane = bmLane.value;
-          render();
-        });
-      }
+      onId('tm-input-stars', 'input', function (node) { state.stars = Number(node.value); });
+      onId('tm-input-stars-num', 'change', function (node) { state.stars = Math.max(0, Number(node.value)); });
+      onId('tm-input-bm-score', 'input', function (node) { state.benchmark.score = Number(node.value); });
+      onId('tm-select-bm-lane', 'change', function (node) { state.benchmark.lane = node.value; });
+      onId('tm-input-verifier', 'input', function (node) { state.verifier.count = Number(node.value); });
+      onId('tm-input-peer', 'input', function (node) { state.peerReview.count = Number(node.value); });
 
-      // Verifier
-      var vCheck = document.getElementById('tm-check-verifier');
-      if (vCheck) {
-        vCheck.addEventListener('change', function () {
-          state.verifier.enabled = vCheck.checked;
-          render();
-        });
-      }
-      var vInput = document.getElementById('tm-input-verifier');
-      if (vInput) {
-        vInput.addEventListener('input', function () {
-          state.verifier.count = Number(vInput.value);
-          render();
-        });
-      }
-
-      // Peer Review
-      var prCheck = document.getElementById('tm-check-peer');
-      if (prCheck) {
-        prCheck.addEventListener('change', function () {
-          state.peerReview.enabled = prCheck.checked;
-          render();
-        });
-      }
-      var prInput = document.getElementById('tm-input-peer');
-      if (prInput) {
-        prInput.addEventListener('input', function () {
-          state.peerReview.count = Number(prInput.value);
-          render();
-        });
-      }
-
-      // Secondary Checkboxes
-      var axCheck = document.getElementById('tm-check-arxiv');
-      if (axCheck) {
-        axCheck.addEventListener('change', function () {
-          state.arxiv.enabled = axCheck.checked;
-          render();
-        });
-      }
-
-      var pxCheck = document.getElementById('tm-check-proxy');
-      if (pxCheck) {
-        pxCheck.addEventListener('change', function () {
-          state.proxy.enabled = pxCheck.checked;
-          render();
-        });
-      }
-
-      var roCheck = document.getElementById('tm-check-repo');
-      if (roCheck) {
-        roCheck.addEventListener('change', function () {
-          state.repoOwn.enabled = roCheck.checked;
-          render();
-        });
-      }
-
-      var ssCheck = document.getElementById('tm-check-social');
-      if (ssCheck) {
-        ssCheck.addEventListener('change', function () {
-          state.social.enabled = ssCheck.checked;
-          render();
-        });
-      }
-
-      var selfCheck = document.getElementById('tm-check-self');
-      if (selfCheck) {
-        selfCheck.addEventListener('change', function () {
-          state.selfAttestation.enabled = selfCheck.checked;
-          render();
-        });
-      }
+      var checks = {
+        'tm-check-benchmark': 'benchmark',
+        'tm-check-verifier': 'verifier',
+        'tm-check-peer': 'peerReview',
+        'tm-check-arxiv': 'arxiv',
+        'tm-check-proxy': 'proxy',
+        'tm-check-repo': 'repoOwn',
+        'tm-check-social': 'social',
+        'tm-check-self': 'selfAttestation'
+      };
+      Object.keys(checks).forEach(function (id) {
+        onId(id, 'change', function (node) { state[checks[id]].enabled = node.checked; });
+      });
     }
 
     render();
