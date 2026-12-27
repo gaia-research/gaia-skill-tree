@@ -1,5 +1,5 @@
 {
- "generation": 2953,
+ "generation": 2954,
  "lane": {
   "entries": [
    {
@@ -8912,13 +8912,7 @@
   },
   "schemaVersion": "steward-lane-v1"
  },
- "leases": {
-  "run": {
-   "acquiredAt": "2026-12-27T02:51:42.995258Z",
-   "expiresAt": "2026-12-27T04:00:47.566121Z",
-   "holder": "run-20261227T025142Z-5df41302"
-  }
- },
+ "leases": {},
  "runs": {
   "run-20261021T162622Z-2b8067d3": {
    "abandonedAt": "2026-10-21T17:04:53.527758Z",
@@ -227092,7 +227086,7 @@
    "decisions": [],
    "deferred": [],
    "desk": {
-    "asOf": "2026-12-27T03:13:39.603131Z",
+    "asOf": "2026-12-27T03:30:53.231417Z",
     "decisions": [
      {
       "alternative": "Take the finding yourself as a direct Class C ruling, or retire the routine instead of widening its envelope.",
@@ -227136,6 +227130,12 @@
      {
       "alternative": "Take the finding yourself as a direct Class C ruling, or retire the routine instead of widening its envelope.",
       "debtIds": [
+       "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f",
+       "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3",
+       "debt:credential_review:agents-skills-impeccable-scripts-detector-engine:ba1998a470fd5785",
+       "debt:credential_review:agents-skills-impeccable-scripts-live-browser-js:e545fe38dac6fa60",
+       "debt:credential_review:agents-skills-impeccable-scripts-live-complete-m:e58de5a2048f4b1d",
+       "debt:credential_review:agents-skills-impeccable-scripts-live-manual-edi:2651c98569e30fb4",
        "debt:credential_review:agents-skills-impeccable-scripts-live-poll-mjs:afbe83b79ad337ce",
        "debt:credential_review:agents-skills-impeccable-scripts-live-server-mjs:ef84c5728de1dbc3",
        "debt:credential_review:agents-skills-impeccable-scripts-live-status-mjs:2fa80c326361feb5",
@@ -227154,6 +227154,12 @@
       "decision": "Bounded repair exhausted its attempt ceiling on this routine. Decide whether the authority envelope is wrong, whether the finding is a Class C question in disguise, or whether the routine should be retired. Another attempt under the same envelope is not one of the options — that is what the ceiling already ruled out.",
       "decisionId": "decision-6b836bd488df08ddce52",
       "evidence": [
+       "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f - attempts: 1; reason: builder stopped: 2 dispatch bundles match debt (a70dded8a763, cd01d314bde7); name the intended …",
+       "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3 - attempts: 1; reason: builder stopped: 2 dispatch bundles match debt (1f2a10ba7b8e, ec2d93192b36); name the intended …",
+       "debt:credential_review:agents-skills-impeccable-scripts-detector-engine:ba1998a470fd5785 - attempts: 1; reason: builder stopped: 2 dispatch bundles match debt (221a936a434d, a3ccd5d1cac7); name the intended …",
+       "debt:credential_review:agents-skills-impeccable-scripts-live-browser-js:e545fe38dac6fa60 - attempts: 1; reason: builder stopped: 2 dispatch bundles match debt (16d00af86195, f057d5c03f94); name the intended …",
+       "debt:credential_review:agents-skills-impeccable-scripts-live-complete-m:e58de5a2048f4b1d - attempts: 1; reason: builder stopped: 2 dispatch bundles match debt (4bf772c12c54, 7997160a4225); name the intended …",
+       "debt:credential_review:agents-skills-impeccable-scripts-live-manual-edi:2651c98569e30fb4 - attempts: 1; reason: builder stopped: 2 dispatch bundles match debt (5082525413b9, 9e762cb26c45); name the intended …",
        "debt:credential_review:agents-skills-impeccable-scripts-live-poll-mjs:afbe83b79ad337ce - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
        "debt:credential_review:agents-skills-impeccable-scripts-live-server-mjs:ef84c5728de1dbc3 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
        "debt:credential_review:agents-skills-impeccable-scripts-live-status-mjs:2fa80c326361feb5 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
@@ -227175,7 +227181,28 @@
       "priority": 10,
       "recommended": "Bounded repair under `credential-review-disposition` reached its attempt ceiling. The envelope is the likelier defect, not the attempt — the ceiling has already ruled out trying again under the same terms. The three answers worth weighing are: widen the envelope in `POLICY.yaml`, accept that this finding is a Class C question in disguise and rule on it directly, or retire the routine.",
       "source": "escalated-lane",
-      "unblocks": "14 open Class C debt item(s) under lane-escalation/credential-review-disposition.",
+      "unblocks": "20 open Class C debt item(s) under lane-escalation/credential-review-disposition.",
+      "whyItMatters": "Bounded repair stopped: the attempt ceiling was reached, a verifier escalated, or a builder stopped. The envelope, not the attempt, is the likelier defect, and nothing retries until you rule."
+     },
+     {
+      "alternative": "Take the finding yourself as a direct Class C ruling, or retire the routine instead of widening its envelope.",
+      "debtIds": [
+       "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+       "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a"
+      ],
+      "decision": "Bounded repair exhausted its attempt ceiling on this routine. Decide whether the authority envelope is wrong, whether the finding is a Class C question in disguise, or whether the routine should be retired. Another attempt under the same envelope is not one of the options — that is what the ceiling already ruled out.",
+      "decisionId": "decision-8e5aa9337484cb863d96",
+      "evidence": [
+       "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1 - attempts: 1; reason: builder stopped: 2 dispatch bundles match debt (5d5fdb344529, 6f1b14878701); name the intended …",
+       "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a - attempts: 1; reason: builder stopped: 2 dispatch bundles match debt (d245fe8961a5, f686c1af46b7); name the intended …"
+      ],
+      "links": [
+       "founder/steward/POLICY.yaml"
+      ],
+      "priority": 10,
+      "recommended": "Bounded repair under `trust-calibration-drift` reached its attempt ceiling. The envelope is the likelier defect, not the attempt — the ceiling has already ruled out trying again under the same terms. The three answers worth weighing are: widen the envelope in `POLICY.yaml`, accept that this finding is a Class C question in disguise and rule on it directly, or retire the routine.",
+      "source": "escalated-lane",
+      "unblocks": "2 open Class C debt item(s) under lane-escalation/trust-calibration-drift.",
       "whyItMatters": "Bounded repair stopped: the attempt ceiling was reached, a verifier escalated, or a builder stopped. The envelope, not the attempt, is the likelier defect, and nothing retries until you rule."
      },
      {
@@ -227237,6 +227264,46 @@
       "subject": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac"
      },
      {
+      "detail": "builder stopped without a repair. Stop condition: gaia steward evidence accept exited 4: BLOCKED: provenance unavailable. Reason: 2 dispatch bundles match debt (a70dded8a763, cd01d314bde7); name the intended one with --bundle",
+      "kind": "builder_blocked",
+      "subject": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f"
+     },
+     {
+      "detail": "builder stopped without a repair. Stop condition: gaia steward evidence accept exited 4: BLOCKED: provenance unavailable. Reason: 2 dispatch bundles match debt (1f2a10ba7b8e, ec2d93192b36); name the intended one with --bundle",
+      "kind": "builder_blocked",
+      "subject": "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3"
+     },
+     {
+      "detail": "builder stopped without a repair. Stop condition: gaia steward evidence accept exited 4: BLOCKED: provenance unavailable. Reason: 2 dispatch bundles match debt (221a936a434d, a3ccd5d1cac7); name the intended one with --bundle",
+      "kind": "builder_blocked",
+      "subject": "debt:credential_review:agents-skills-impeccable-scripts-detector-engine:ba1998a470fd5785"
+     },
+     {
+      "detail": "builder stopped without a repair. Stop condition: gaia steward evidence accept exited 4: BLOCKED: provenance unavailable. Reason: 2 dispatch bundles match debt (16d00af86195, f057d5c03f94); name the intended one with --bundle",
+      "kind": "builder_blocked",
+      "subject": "debt:credential_review:agents-skills-impeccable-scripts-live-browser-js:e545fe38dac6fa60"
+     },
+     {
+      "detail": "builder stopped without a repair. Stop condition: gaia steward evidence accept exited 4: BLOCKED: provenance unavailable. Reason: 2 dispatch bundles match debt (4bf772c12c54, 7997160a4225); name the intended one with --bundle",
+      "kind": "builder_blocked",
+      "subject": "debt:credential_review:agents-skills-impeccable-scripts-live-complete-m:e58de5a2048f4b1d"
+     },
+     {
+      "detail": "builder stopped without a repair. Stop condition: gaia steward evidence accept exited 4: BLOCKED: provenance unavailable. Reason: 2 dispatch bundles match debt (5082525413b9, 9e762cb26c45); name the intended one with --bundle",
+      "kind": "builder_blocked",
+      "subject": "debt:credential_review:agents-skills-impeccable-scripts-live-manual-edi:2651c98569e30fb4"
+     },
+     {
+      "detail": "builder stopped without a repair. Stop condition: gaia steward evidence accept exited 4: BLOCKED: provenance unavailable. Reason: 2 dispatch bundles match debt (5d5fdb344529, 6f1b14878701); name the intended one with --bundle",
+      "kind": "builder_blocked",
+      "subject": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1"
+     },
+     {
+      "detail": "builder stopped without a repair. Stop condition: gaia steward evidence accept exited 4: BLOCKED: provenance unavailable. Reason: 2 dispatch bundles match debt (d245fe8961a5, f686c1af46b7); name the intended one with --bundle",
+      "kind": "builder_blocked",
+      "subject": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a"
+     },
+     {
       "detail": "open issues 244 (bot 2, upstream children 66); closed this run 0 of 0 total; net change -1 since the previous run; ready (writes disabled): 43 proven closures",
       "kind": "issue_backlog",
       "subject": "issue backlog"
@@ -227245,7 +227312,7 @@
     "quiet": false,
     "schemaVersion": "steward-desk-v1"
    },
-   "finishedAt": null,
+   "finishedAt": "2026-12-27T03:30:53.231417Z",
    "floor": {
     "branch": "dev/steward-integration",
     "ok": true,
@@ -227253,6 +227320,14 @@
    },
    "integrationBranch": "dev/steward-integration",
    "integrationHead": "2dd0cfc37edd11ab30dd789c236a8cdffaaf68f6",
+   "issueBacklog": {
+    "botOpen": 2,
+    "closedThisRun": 0,
+    "closedTotal": 0,
+    "openIssues": 244,
+    "readyWritesDisabled": 43,
+    "upstreamChildOpen": 66
+   },
    "leases": [
     {
      "acquiredAt": "2026-12-27T02:51:42.995258Z",
@@ -227265,7 +227340,7 @@
     "haiku"
    ],
    "mutated": true,
-   "nextAction": "",
+   "nextAction": "nothing further for this run",
    "options": {
     "afk": false,
     "agents": true,
@@ -227277,7 +227352,7 @@
     "push": true,
     "routine": null
    },
-   "phase": "report",
+   "phase": "done",
    "phases": {
     "class_a": {
      "issueClosures": {
@@ -229224,7 +229299,7 @@
    "sequence": 94,
    "sourceHead": "9e2f6370e91cbdcff6e44d1519ff8ef3a4add24c",
    "startedAt": "2026-12-27T02:51:42.995258Z",
-   "status": "active",
+   "status": "completed",
    "steps": [
     {
      "at": "2026-12-27T02:51:42.995258Z",
@@ -229343,6 +229418,12 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:retro"
+    },
+    {
+     "at": "2026-12-27T03:30:53.231417Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:report"
     }
    ],
    "thinkingEfforts": [
@@ -229356,7 +229437,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-27T03:30:47.566345Z",
+ "updatedAt": "2026-12-27T03:30:54.369279Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
