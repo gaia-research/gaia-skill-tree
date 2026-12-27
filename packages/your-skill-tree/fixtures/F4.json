@@ -1,0 +1,440 @@
+{
+  "fixture": true,
+  "id": "F4",
+  "covers": "a possessed canon fusion with a missing prerequisite, and an eligible fusion",
+  "canon": "canon.json",
+  "inventory": {
+    "entries": [
+      {
+        "seenIn": "disk",
+        "rawName": "grill-me",
+        "contentSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "source": {
+          "kind": "user",
+          "scope": "global",
+          "locator": "/home/fixture/.claude/skills/grill-me/SKILL.md",
+          "repoUrl": "https://github.com/mattpocock/skills",
+          "ref": "main",
+          "subpath": "skills/productivity/grill-me"
+        }
+      },
+      {
+        "seenIn": "disk",
+        "rawName": "ubiquitous-language",
+        "contentSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "source": {
+          "kind": "user",
+          "scope": "global",
+          "locator": "/home/fixture/.claude/skills/ubiquitous-language/SKILL.md",
+          "repoUrl": "https://github.com/mattpocock/skills",
+          "ref": "main",
+          "subpath": "skills/deprecated/ubiquitous-language"
+        }
+      },
+      {
+        "seenIn": "disk",
+        "rawName": "grill-with-docs",
+        "contentSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "source": {
+          "kind": "user",
+          "scope": "global",
+          "locator": "/home/fixture/.claude/skills/grill-with-docs/SKILL.md",
+          "repoUrl": "https://github.com/mattpocock/skills",
+          "ref": "main",
+          "subpath": "skills/engineering/grill-with-docs"
+        }
+      },
+      {
+        "seenIn": "disk",
+        "rawName": "pair-agent",
+        "contentSha256": "6666666666666666666666666666666666666666666666666666666666666666",
+        "source": {
+          "kind": "user",
+          "scope": "global",
+          "locator": "/home/fixture/.claude/skills/pair-agent/SKILL.md",
+          "repoUrl": "https://github.com/garrytan/gstack",
+          "ref": "main",
+          "subpath": "pair-agent"
+        }
+      },
+      {
+        "seenIn": "disk",
+        "rawName": "code-simplification",
+        "contentSha256": "7777777777777777777777777777777777777777777777777777777777777777",
+        "source": {
+          "kind": "user",
+          "scope": "global",
+          "locator": "/home/fixture/.claude/skills/code-simplification/SKILL.md",
+          "repoUrl": "https://github.com/addyosmani/agent-skills",
+          "ref": "main",
+          "subpath": "skills/code-simplification"
+        }
+      }
+    ],
+    "gaps": [],
+    "listing": {
+      "total": 0,
+      "included": 0
+    }
+  },
+  "host": {
+    "capabilities": {
+      "bodyReadObservation": {
+        "state": "native"
+      },
+      "nativeSkillObservation": {
+        "state": "native"
+      },
+      "agentAttribution": {
+        "state": "native"
+      }
+    }
+  },
+  "events": {
+    "claude": [],
+    "generic": ""
+  },
+  "expected": {
+    "graph": {
+      "schema": "gaia.living-tree.graph/v0",
+      "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f",
+      "hash": "9bb1a2c0bb0b93909dfed471b2c678581eb346b8b76d1ba26c992f65437c1931",
+      "nodes": [
+        {
+          "id": "design-review",
+          "kind": "capability",
+          "role": "context",
+          "contextReason": "missing-prerequisite",
+          "type": "fusion",
+          "label": "Design Review",
+          "instanceKeys": []
+        },
+        {
+          "id": "document-editing",
+          "kind": "capability",
+          "role": "context",
+          "contextReason": "missing-prerequisite",
+          "type": "basic",
+          "label": "Document Editing",
+          "instanceKeys": []
+        },
+        {
+          "id": "extract-entities",
+          "kind": "capability",
+          "role": "context",
+          "contextReason": "missing-prerequisite",
+          "type": "basic",
+          "label": "Extract Entities",
+          "instanceKeys": []
+        },
+        {
+          "id": "grill-me",
+          "kind": "capability",
+          "role": "possessed",
+          "type": "fusion",
+          "label": "Grill Me",
+          "instanceKeys": [
+            "27d8510270d5121aa253f22fa80324c3c067f6d63683c70d21d164c21e164ac3"
+          ],
+          "canonRank": {
+            "level": "3★",
+            "branch": "standard",
+            "namedId": "mattpocock/grill-me"
+          }
+        },
+        {
+          "id": "grill-with-docs",
+          "kind": "capability",
+          "role": "possessed",
+          "type": "fusion",
+          "label": "Grill With Docs",
+          "instanceKeys": [
+            "968172b48ae976a90fd03eaafebe80493bd434bdc0e321d0b1ecde80bc9da7fd"
+          ],
+          "canonRank": {
+            "level": "3★",
+            "branch": "standard",
+            "namedId": "mattpocock/grill-with-docs"
+          }
+        },
+        {
+          "id": "mcp-debugger-control",
+          "kind": "capability",
+          "role": "context",
+          "contextReason": "eligible-fusion",
+          "type": "fusion",
+          "label": "MCP Debugger Control",
+          "instanceKeys": []
+        },
+        {
+          "id": "mcp-integration",
+          "kind": "capability",
+          "role": "possessed",
+          "type": "basic",
+          "label": "MCP Integration",
+          "instanceKeys": [
+            "c3a215438155918e90e94e21b5379360a063d4e3bea540ece56185e9bdf6a424"
+          ],
+          "canonRank": {
+            "level": "2★",
+            "branch": "standard",
+            "namedId": "garrytan/pair-agent"
+          }
+        },
+        {
+          "id": "refactor-code",
+          "kind": "capability",
+          "role": "possessed",
+          "type": "basic",
+          "label": "Refactor Code",
+          "instanceKeys": [
+            "cfa5cf94cbb8d49a52a1b0e8b163502edad433c1d4ec5cb34ea9c76f570466d5"
+          ],
+          "canonRank": {
+            "level": "4★",
+            "branch": "unique",
+            "namedId": "addy-osmani/code-simplification"
+          }
+        },
+        {
+          "id": "requirements-analysis",
+          "kind": "capability",
+          "role": "context",
+          "contextReason": "missing-prerequisite",
+          "type": "basic",
+          "label": "Requirements Analysis",
+          "instanceKeys": []
+        },
+        {
+          "id": "self-critique",
+          "kind": "capability",
+          "role": "context",
+          "contextReason": "missing-prerequisite",
+          "type": "basic",
+          "label": "Self-Critique",
+          "instanceKeys": []
+        },
+        {
+          "id": "ubiquitous-language",
+          "kind": "capability",
+          "role": "possessed",
+          "type": "fusion",
+          "label": "Ubiquitous Language",
+          "instanceKeys": [
+            "a92927679089f5f3b5094d0816e30247585803eb6787df0a319421b3f0d9a7dc"
+          ],
+          "canonRank": {
+            "level": "3★",
+            "branch": "standard",
+            "namedId": "mattpocock/ubiquitous-language"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "design-review",
+          "to": "grill-me",
+          "type": "prerequisite",
+          "provenance": {
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f"
+          }
+        },
+        {
+          "from": "document-editing",
+          "to": "grill-with-docs",
+          "type": "prerequisite",
+          "provenance": {
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f"
+          }
+        },
+        {
+          "from": "extract-entities",
+          "to": "ubiquitous-language",
+          "type": "prerequisite",
+          "provenance": {
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f"
+          }
+        },
+        {
+          "from": "grill-me",
+          "to": "grill-with-docs",
+          "type": "prerequisite",
+          "provenance": {
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f"
+          }
+        },
+        {
+          "from": "mcp-integration",
+          "to": "mcp-debugger-control",
+          "type": "prerequisite",
+          "provenance": {
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f"
+          }
+        },
+        {
+          "from": "refactor-code",
+          "to": "mcp-debugger-control",
+          "type": "prerequisite",
+          "provenance": {
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f"
+          }
+        },
+        {
+          "from": "requirements-analysis",
+          "to": "ubiquitous-language",
+          "type": "prerequisite",
+          "provenance": {
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f"
+          }
+        },
+        {
+          "from": "self-critique",
+          "to": "grill-me",
+          "type": "prerequisite",
+          "provenance": {
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f"
+          }
+        },
+        {
+          "from": "ubiquitous-language",
+          "to": "grill-with-docs",
+          "type": "prerequisite",
+          "provenance": {
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f"
+          }
+        }
+      ],
+      "instances": [
+        {
+          "key": "27d8510270d5121aa253f22fa80324c3c067f6d63683c70d21d164c21e164ac3",
+          "name": "grill-me",
+          "rawName": "grill-me",
+          "source": {
+            "kind": "user",
+            "scope": "global",
+            "locator": "/home/fixture/.claude/skills/grill-me/SKILL.md",
+            "repoUrl": "https://github.com/mattpocock/skills",
+            "ref": "main",
+            "subpath": "skills/productivity/grill-me"
+          },
+          "contentSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "canonical": {
+            "kind": "verified",
+            "namedId": "mattpocock/grill-me",
+            "genericRef": "grill-me",
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f",
+            "basis": "source-route",
+            "content": "unknown"
+          },
+          "visibility": "on-disk-only"
+        },
+        {
+          "key": "968172b48ae976a90fd03eaafebe80493bd434bdc0e321d0b1ecde80bc9da7fd",
+          "name": "grill-with-docs",
+          "rawName": "grill-with-docs",
+          "source": {
+            "kind": "user",
+            "scope": "global",
+            "locator": "/home/fixture/.claude/skills/grill-with-docs/SKILL.md",
+            "repoUrl": "https://github.com/mattpocock/skills",
+            "ref": "main",
+            "subpath": "skills/engineering/grill-with-docs"
+          },
+          "contentSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "canonical": {
+            "kind": "verified",
+            "namedId": "mattpocock/grill-with-docs",
+            "genericRef": "grill-with-docs",
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f",
+            "basis": "source-route",
+            "content": "unknown"
+          },
+          "visibility": "on-disk-only"
+        },
+        {
+          "key": "a92927679089f5f3b5094d0816e30247585803eb6787df0a319421b3f0d9a7dc",
+          "name": "ubiquitous-language",
+          "rawName": "ubiquitous-language",
+          "source": {
+            "kind": "user",
+            "scope": "global",
+            "locator": "/home/fixture/.claude/skills/ubiquitous-language/SKILL.md",
+            "repoUrl": "https://github.com/mattpocock/skills",
+            "ref": "main",
+            "subpath": "skills/deprecated/ubiquitous-language"
+          },
+          "contentSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "canonical": {
+            "kind": "verified",
+            "namedId": "mattpocock/ubiquitous-language",
+            "genericRef": "ubiquitous-language",
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f",
+            "basis": "source-route",
+            "content": "unknown"
+          },
+          "visibility": "on-disk-only"
+        },
+        {
+          "key": "c3a215438155918e90e94e21b5379360a063d4e3bea540ece56185e9bdf6a424",
+          "name": "pair-agent",
+          "rawName": "pair-agent",
+          "source": {
+            "kind": "user",
+            "scope": "global",
+            "locator": "/home/fixture/.claude/skills/pair-agent/SKILL.md",
+            "repoUrl": "https://github.com/garrytan/gstack",
+            "ref": "main",
+            "subpath": "pair-agent"
+          },
+          "contentSha256": "6666666666666666666666666666666666666666666666666666666666666666",
+          "canonical": {
+            "kind": "verified",
+            "namedId": "garrytan/pair-agent",
+            "genericRef": "mcp-integration",
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f",
+            "basis": "source-route",
+            "content": "unknown"
+          },
+          "visibility": "on-disk-only"
+        },
+        {
+          "key": "cfa5cf94cbb8d49a52a1b0e8b163502edad433c1d4ec5cb34ea9c76f570466d5",
+          "name": "code-simplification",
+          "rawName": "code-simplification",
+          "source": {
+            "kind": "user",
+            "scope": "global",
+            "locator": "/home/fixture/.claude/skills/code-simplification/SKILL.md",
+            "repoUrl": "https://github.com/addyosmani/agent-skills",
+            "ref": "main",
+            "subpath": "skills/code-simplification"
+          },
+          "contentSha256": "7777777777777777777777777777777777777777777777777777777777777777",
+          "canonical": {
+            "kind": "verified",
+            "namedId": "addy-osmani/code-simplification",
+            "genericRef": "refactor-code",
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f",
+            "basis": "source-route",
+            "content": "unknown"
+          },
+          "visibility": "on-disk-only"
+        }
+      ],
+      "listing": {
+        "total": 0,
+        "included": 0
+      },
+      "diagnostics": []
+    },
+    "overlay": {
+      "schema": "gaia.living-tree.overlay/v0",
+      "graphHash": "9bb1a2c0bb0b93909dfed471b2c678581eb346b8b76d1ba26c992f65437c1931",
+      "halos": [],
+      "visitors": [],
+      "history": [],
+      "unresolved": [],
+      "notices": []
+    }
+  }
+}
