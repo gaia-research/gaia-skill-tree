@@ -13,7 +13,8 @@ An issue stops holding a repository only while all of this is true:
 Three places must agree before anything is settled: the list below, the sealed packet in ``PLAN`` and
 the founder's recorded answer in ``ANSWERS``. An edit to one of them can therefore only bring holds
 back, never add a settled issue. When a file is missing, malformed or says something else, nothing is
-settled at all. To withdraw a ruling, change its recorded answer or delete its row here.
+settled at all. To withdraw one ruling, delete its row here. Changing a recorded answer instead
+brings all 36 holds back.
 """
 from __future__ import annotations
 
