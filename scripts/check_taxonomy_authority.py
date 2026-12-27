@@ -189,9 +189,6 @@ ALLOWED = [
             "const _typeLabel = { ultimate: 'SUITE' }[skill.type] || skill.type.toUpperCase();", OLDGRAPH),
     Allowed("docs/share/share.js", "type-table", "var TIER_SYMBOL = {\nbasic:    '○',",
             "share links made by older CLI versions still carry the old types"),
-    Allowed(".github/workflows/auto-triage.yml", "type-write",
-            """if echo "$CONTENT" | grep -q '"type": "ultimate"'; then""",
-            "decides who reviews a proposal, which only the founder may change; no valid proposal matches it"),
 ]
 
 
