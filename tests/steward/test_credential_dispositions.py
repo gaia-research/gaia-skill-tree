@@ -1543,6 +1543,32 @@ class TestSchemaAndHelper:
         assert json.loads(written.read_text(encoding="utf-8"))["verifiedBy"] == ""
         assert helper.main(["draft", debt, "--root", str(root), "--write"]) == 1
 
+    def test_draft_write_names_a_record_whose_evidence_quotes_the_token(self, tmp_path: Path, capsys) -> None:
+        token = _github_token()
+        root = _repo(tmp_path, f"k = '{token}'\n")
+        debt = _live(root).debt_id
+        assert helper.main(["draft", debt, "--root", str(root), "--write"]) == 0
+        (written,) = list((root / records.RECORDDIR).glob("*.json"))
+        body = json.loads(written.read_text(encoding="utf-8"))
+        written.write_text(json.dumps({**body, "evidence": f"The fixture assigns {token} to k."}), encoding="utf-8")
+        capsys.readouterr()
+        assert helper.main(["draft", debt, "--root", str(root), "--write"]) == 1
+        shown = "".join(capsys.readouterr())
+        assert f"{written.name}: evidence matches the secret scanner's github-token pattern" in shown
+        assert token not in shown
+
+    @pytest.mark.parametrize("quoted, status", [(True, 1), (False, 0)], ids=["quotes", "describes"])
+    def test_hash_refuses_evidence_the_scanner_matches(self, tmp_path: Path, capsys, quoted: bool, status: int) -> None:
+        token = _github_token()
+        text = f"The fixture assigns {token} to k." if quoted else "A test fixture assigned to k, built by hand."
+        record = tmp_path / "record.json"
+        record.write_text(json.dumps({"evidence": [text]}), encoding="utf-8")
+        assert helper.main(["hash", str(record)]) == status
+        shown = capsys.readouterr()
+        assert token not in shown.out + shown.err
+        assert bool(shown.out) is not quoted
+        assert ("evidence matches the secret scanner's github-token pattern" in shown.err) is quoted
+
     def test_this_test_module_contains_no_credential_literal(self) -> None:
         text = Path(__file__).read_text(encoding="utf-8")
         assert not [name for name, pattern in _SECRET_PATTERNS if pattern.search(text)]

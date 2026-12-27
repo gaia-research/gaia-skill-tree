@@ -50,3 +50,30 @@ original receipt is missing.
 Recover by repairing the remote or push permission, then re-running the same
 command: publishing is idempotent and resumed runs never duplicate a dispatch.
 Stop by abandoning the run (`gaia steward full abandon RUN --reason WHY`); nothing is deleted.
+
+## Two recoveries a long cloud run needs (#2770)
+
+**A killed scan leaves `.gaia/steward/.scan.lock`.** Every later scan in that checkout refuses with
+`StateError: Steward scan lock exists`. The lock is never removed for you.
+
+1. Confirm no Steward process is still scanning this checkout, then `rmdir .gaia/steward/.scan.lock`. Do this
+   before any `--resume`: a run that has not recorded the error yet resumes normally afterwards.
+2. If a `run` or `--resume` already hit the lock, that run is `failed`, which is final. `--resume` then only
+   returns the stored error, even with the lock gone. Start a new run with the same `--ledger` and `--evidence`
+   settings: `gaia steward full run --verify` picks up builds already recorded; work dispatched but not yet
+   recorded needs a plain `gaia steward full run`. Neither issues a second dispatch for work custody holds.
+
+**The censuses age out mid-run.** The pull-request census is good for 1 hour and the issue census for 6
+(`maxCensusAgeSeconds` under `prMaintenance` and `issueHygiene` in `founder/steward/POLICY.yaml`). Nothing
+refreshes them once a run has started; `scripts/steward_drive.py` collects them only before its first run. Past
+that age, commands that need a complete scan stop with `sensor coverage is unknown` naming `pr-maintenance` or
+`issue-hygiene`. Collect both again, then repeat the command that stopped:
+
+```bash
+python scripts/steward_pr_census.py
+python scripts/steward_issue_census.py --repo gaia-research/gaia-skill-tree --out .gaia/steward/inputs/github-issues.json
+```
+
+Exit 0 means complete; exit 3 means incomplete, and coverage stays unknown. A run that already ended `blocked`
+on coverage is final too, so start a new one. In a run longer than an hour, collect the pull-request census
+again before each verification pass.

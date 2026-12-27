@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
-"""Read-only freshness guard for the #2283 evidence matrix, never a secret allowlist.
+"""Read-only guard for the #2283 evidence matrix and disposition records, never a secret allowlist.
 
 Changed bytes require human re-review. This tool does not resolve debt, alter
 Steward authority, or exempt anything from SecretScanSensor or scrub().
+
+It also refuses evidence text that the secret scanner itself would flag, in the
+matrix and in every record under founder/steward/security-dispositions/, because
+committing it would open a new credential finding (#2770). It names the field
+and the pattern, never the text.
 """
 from __future__ import annotations
 
@@ -11,8 +16,14 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import sys
 
 REPOROOT = Path(__file__).resolve().parents[1]
+if str(REPOROOT) not in sys.path:
+    sys.path.insert(0, str(REPOROOT))
+
+from scripts.steward_credential_disposition import evidenceProblems, records  # noqa: E402
+
 MATRIX = Path("docs/agents/security/2283-dispositions.json")
 
 
@@ -55,6 +66,26 @@ def checkDispositions(root: Path, document: dict) -> list[str]:
             for finding in findings
         ):
             problems.append(f"invalid finding evidence: {identifier}")
+        for index, finding in enumerate(findings):
+            problems.extend(evidenceProblems(finding.get("reason"), f"{identifier}: findings[{index}].reason"))
+    return problems
+
+
+def checkRecords(root: Path) -> list[str]:
+    """Check the evidence text of every drafted or signed record on disk, committed or not."""
+    problems = []
+    for path in sorted((root / records.RECORDDIR).glob("*.json")):
+        label = path.relative_to(root).as_posix()
+        try:
+            if path.is_symlink():
+                raise ValueError("symlinked record")
+            body = json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(body, dict):
+                raise ValueError("record is not an object")
+        except (OSError, ValueError):
+            problems.append(f"unreadable or malformed record: {label}")
+            continue
+        problems.extend(evidenceProblems(body.get("evidence"), f"{label}: evidence"))
     return problems
 
 
@@ -64,7 +95,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         document = json.loads((args.root / MATRIX).read_text(encoding="utf-8"))
-        problems = checkDispositions(args.root, document)
+        problems = checkDispositions(args.root, document) + checkRecords(args.root)
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         print("security disposition matrix is unreadable or malformed")
         return 1

@@ -260,4 +260,21 @@ test('the Trust Magnitude calculator builds nodes and coerces typed values to nu
   assertInert(mount);
   assert.ok(!mount.textContent.includes('<img'));
   curveDrawn();
+
+  // #2762: the control in use must stay the same element, or the page takes keyboard focus away from it.
+  const slider = doc.getElementById('tm-input-stars');
+  for (const stars of [99750, 99500, 99250]) {
+    slider.value = stars;
+    slider.listeners.input();
+    assert.equal(doc.getElementById('tm-input-stars'), slider);
+    assert.ok(mount.textContent.includes(stars + '/10'), stars + ' stars are scored');
+  }
+  const box = doc.getElementById('tm-check-verifier');
+  for (const checked of [true, false, true]) {
+    box.checked = checked;
+    box.listeners.change();
+    assert.equal(doc.getElementById('tm-check-verifier'), box);
+    assert.equal(doc.getElementById('tm-input-verifier') !== null, checked);
+    assert.equal(ticked().includes('tm-check-verifier'), checked);
+  }
 });

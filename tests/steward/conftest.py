@@ -13,6 +13,7 @@ only tests call it.
 
 from __future__ import annotations
 
+import os
 from collections.abc import Iterator
 
 import pytest
@@ -34,6 +35,13 @@ def clockFor(request: pytest.FixtureRequest) -> str | None:
 
 
 @pytest.fixture(autouse=True)
+def cleanStewardEnv(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Drop every ``GAIA_STEWARD_*`` variable the caller's shell exports (#2763). A test that needs one sets it itself."""
+    for name in [name for name in os.environ if name.startswith("GAIA_STEWARD_")]:
+        monkeypatch.delenv(name)
+
+
+@pytest.fixture(autouse=True)
 def pinnedSteward(request: pytest.FixtureRequest) -> Iterator[str | None]:
     pinned = clockFor(request)
     if pinned is None:
@@ -47,7 +55,7 @@ def pinnedSteward(request: pytest.FixtureRequest) -> Iterator[str | None]:
 
 
 @pytest.fixture(autouse=True)
-def attributableSteward(request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch) -> None:
+def attributableSteward(request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch, cleanStewardEnv: None) -> None:
     """Founder ruling #10: issue-hygiene closures name the Steward owner and the worker. Tests act as this pair unless they unset it."""
     if "issuehygiene" not in request.node.path.parts:
         return
