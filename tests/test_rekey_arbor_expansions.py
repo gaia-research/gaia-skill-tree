@@ -122,6 +122,9 @@ def test_renamed_expansion_keys_names_old_ids():
 
 @pytest.fixture
 def docsRepo(tmp_path, monkeypatch):
+    skillFiles = tmp_path / "registry/arbor/identity/skill-files.json"
+    skillFiles.parent.mkdir(parents=True)
+    skillFiles.write_text('{"schema": "gaia.arbor-skill-files/v1", "skills": {}}', encoding="utf-8")
     buildDocs = loadScript("build_docs.py", "build_docs_rekey_test")
     monkeypatch.setattr(buildDocs, "ROOT", tmp_path)
     registry = tmp_path / "registry"

@@ -26,6 +26,9 @@ def loadBuildDocs():
 
 @pytest.fixture
 def arborRepo(tmp_path, monkeypatch):
+    skillFiles = tmp_path / "registry/arbor/identity/skill-files.json"
+    skillFiles.parent.mkdir(parents=True)
+    skillFiles.write_text('{"schema": "gaia.arbor-skill-files/v1", "skills": {}}', encoding="utf-8")
     buildDocs = loadBuildDocs()
     monkeypatch.setattr(buildDocs, "ROOT", tmp_path)
     registry = tmp_path / "registry"
