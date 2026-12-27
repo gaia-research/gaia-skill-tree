@@ -42,16 +42,16 @@ State of 27 December 2026.
 
 | Card | Result |
 |---|---|
-| `craft-page` | gaia-research #397 prepares the site for the filled table. After #2797 is on `main`, the daily sync there brings in the new results |
+| `craft-page` | gaia-research #397 prepares the site for the filled table. After #2797 is on `main`, the daily sync there puts the new results into its pull request #355, which then needs a review and a merge |
 | `pr-2775` | Code unchanged. The description now says that it releases nothing on its own and changes no trigger. Waits for the founder's merge |
-| `pr-2787` | Unchanged, on hold |
+| `pr-2787` | Unchanged, on hold. The question about the stamp was answered in the session |
 | `pr-2778` | A preview of the page was deployed. Waits for the founder's decision |
 | `pr-2715` | Closed, branch kept |
 | `pr-2769` | #2810 raises both skills to 3★. The method refuses 4★, because neither is the Origin of its bucket. #2769 is closed. #2810 is approved (below) and goes into `main` after #2797 |
 | the five watcher answers | #2815 lets exactly the named issues stop holding. Merged into the integration branch. The instruction in #2226 moved to #2817. The open issues are closed after #2797 is on `main` |
 | `fusion-glyph` | #2811 at `16b7203505dced634f264d42a53b03d8bf93d7ca`. Approved after the preview (below) and merged into the integration branch |
 | `share-graph`, `auto-triage` | #2814, merged into the integration branch |
-| `required-check` | After the merge of #2797, the founder makes "Stale Artifact Gate" a required check |
+| `required-check` | After the merge of #2797, the founder makes "Stale Artifact Gate" a required check. How to undo it is in the checkpoint |
 
 ## Approval in the session, 27 December
 

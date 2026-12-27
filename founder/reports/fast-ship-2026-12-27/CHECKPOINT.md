@@ -24,7 +24,7 @@ ADR-0002 (#2793) is not ratified. Nothing here relies on it.
 | #1230 | `push.py` and `treeManager.py` no longer write `extra` | Slices 1 to 4 |
 | #2770 | Part 1: evidence that matches the scanner is refused (`6ae6fd4c`). Parts 2 and 3 documented only (`e078d7c0`) | Automatic recovery, census refresh, one shared scan |
 | #2420 | 64 MiB default (`f60bef02`) | One ledger snapshot per decision, telemetry that outlives the runner |
-| #2512, #2495 | The writer runs on schedule since 2026-12-16. Run 51949295675 exits 0 with no identity refusal | `garrytan/gstack` and `ruvnet/ruflo` are still held by older issues, so nothing is written for them |
+| #2512, #2495 | The writer runs on schedule since 2026-12-15. Run 51949295675 exits 0 with no identity refusal | `garrytan/gstack` and `ruvnet/ruflo` are still held by older issues, so nothing is written for them |
 | #2500 | The local check and the skill text (`681df03b1`) | The written rule in `CLAUDE.md`, a check in CI |
 | #2454 | The refusal names the stale file (`98425a76`) | A rebuild that touches only untracked catalogs |
 
@@ -56,7 +56,15 @@ Steward's own code. #2805 fixes both.
 
 ## Proof on the combined tree
 
-Run by the coordinator at `0617e118` (all rows above except the last two):
+**The final tree.** Checked on a rehearsal of all merges up to #2815 plus this record, `640554a5`. The integration branch differs from it only in record text:
+
+- All 15,264 Python tests ran, in parts. Two failed at first because of the test setup, passed when repeated without it, and are unchanged from
+  `main`. 226 page-script tests passed.
+- `scripts/build_docs.py --check`, `gaia dev validate`, `pr_guards.py` (7 of 7), `check_ruff.py` and `check_stale_artifacts.py` passed.
+- #2810, #2775, #2787 and #2778 merge on top without conflicts, alone and one after another.
+- CI on #2797 at `866f0e41`, the merge of #2815: 25 passed, 2 skipped, 0 failed.
+
+**Earlier states.** Run by the coordinator at `0617e118` (rows #2789 to #2800):
 
 - 1621 tests of the changed test files passed, 0 failed.
 - `scripts/build_docs.py --check` exit 0, with warn-only drift only.
@@ -64,7 +72,7 @@ Run by the coordinator at `0617e118` (all rows above except the last two):
   `check_playbook_contract.py` and `check_security_dispositions.py` passed.
 - CI on #2797 at this head: 28 passed, 2 skipped, 0 failed.
 
-The tree after #2805 is identical to the head of #2805, so its CI run covers the combined result. A scan of all 7,999 files at that
+The tree after #2805 is identical to the head of #2805, so its CI run covers everything up to #2805. A scan of all 7,999 files at that
 head finds no credential leak.
 
 At #2803: the guards, the 414 touched taxonomy, artifact and docs-build tests and the 261 touched watcher and census
@@ -88,31 +96,39 @@ Trial merges of #2775, #2787 and #2778 on `b759df9a` were clean. The first round
 
 **At the merge of #2797**
 
-- **Merge order:** gaia-research #397, then #2797, then #2810.
+- **Merge order:** gaia-research #397, then #2797, then #2810. Take #2775 and #2778 after #2797 too. `main` accepts only branches that are up to
+  date with it, so every later pull request must first be updated and pass its checks again.
 - **Workflows:** `auto-triage.yml` (one rule removed), `pr-guards.yml`, `python-package.yml` (two more paths start it), `steward.yml`, `steward-full.yml` and the new
   `stale-artifact-guard.yml`.
 - **Labels:** the edit of `labels.yml` starts the label sync on `main`, which deletes every live label the file does not declare.
   #2805 declares the three that were missing (`oneshot:authorized`, `blocker`, `agentic-workflows`), so none is deleted. The
   sync creates `allow-artifact-rollback` and `oneshot:revoked`.
-- **Protected files:** `CLAUDE.md` (#2780), `CONTRIBUTING.md` (three lines on `--registry-only`), `src/gaia_cli/taxonomy.py`,
-  `scripts/generateNamedIndex.py`, Steward code and skills, `docs/guard-topology.md`.
+- **Protected files:** `CLAUDE.md` (#2780), `CONTRIBUTING.md` (three lines on `--registry-only`), `DESIGN.md` (two sentences on the older 3D
+  graph), `docs/css/tokens.css` (the fusion mark, read by no page), `docs/share/styles.css` (one color for fusions),
+  `src/gaia_cli/taxonomy.py`, `scripts/generateNamedIndex.py`, Steward code and skills, `docs/guard-topology.md`. Three more skills change:
+  `gaia-audit`, `gaia-curate` and `gaia-review-meta-close`.
 - **Merge gate tests:** `tests/test_steward_oneshot_gate.py` lists `stale-artifact-guard.yml` among the read-only workflows, where a
   Steward one-shot run may change script lines. `tests/test_oneshot_merge_gate.py` gains two label tests.
-- **Schemas:** description text, and the mark of the type fusion in `registry/schema/meta.json` (#2811). No rule change. The `type` list in `docs/api/v1/openapi.json` and both API clients.
+  `tests/test_auto_merge_workflow.py` gains one for the removed triage rule.
+- **Schemas:** description text, and the mark of the type fusion in `registry/schema/meta.json` (`◆` to `◇`, #2811). No rule change. The `type` list in `docs/api/v1/openapi.json` and both API clients.
 - **Public pages:** `docs/okf/` and two removed leftover pages (#2790), text in the CLI reference, one sentence in
-  `docs/index.md`. Fusions are drawn as fusions on the share page and in the older 3D graph (#2814). The other two `docs/js` files lose
-  only tables that nothing reads.
-- **Founder records:** nine credential dispositions with six receipts (#2802), a new section in the handover of #2512, and
-  this folder.
+  `docs/index.md`. Fusions are drawn as fusions on the share page and in the older 3D graph (#2814). In that graph, 12 suite fusions at 4★ or
+  higher keep their round star, and a Unique fusion changes to its Unique mark up close. `page-ia.js` and `skill-explorer.js` lose tables that
+  nothing reads. The fallback mark in `skill-explorer.js` is now `◇`, which no page shows today.
+- **Founder records:** nine credential dispositions with six receipts (#2802), a new section in the handover of #2512, one
+  Steward routine text and its README, `founder/MEMORY.md`, and this folder.
 
 **After the merge, in this order**
 
 1. The founder makes "Stale Artifact Gate" a required check in the Main Ruleset (#2500).
 2. Done already: the instruction about `garrytan/modernize` moved from #2226 to #2817, word for word.
-3. `legacy_migration_plan.py --verify` runs again with both digests. If anything changed, stop.
+3. `legacy_migration_plan.py --verify` runs again with both digests. If anything changed, stop. The plan file still calls itself a proposal
+   and says that the code does not exist. Its steps 1 to 6 are done: the answers are in `FOUNDER_DECISIONS.md`, the code is #2815, and the
+   comments are dealt with (#2817). Go on with step 7. Do not edit the plan, because code reads its JSON file.
 4. #2203, #2226 and #1833 are closed without any edit, #1833 with the reason "not planned".
-5. The next scheduled watcher run creates one umbrella for each repository. Check steps 8 and 9 of the migration plan, then close #2512 and #2495.
-6. The daily craft sync in gaia-research brings in the filled fusion table.
+5. The next scheduled watcher run creates one umbrella for `garrytan/gstack` and one for `ruvnet/ruflo`. `ruvnet/agentdb` gets one only when it has a
+   newer version than the registry. Check steps 8 and 9 of the migration plan, then close #2512 and #2495.
+6. The daily craft sync puts the filled fusion table into gaia-research #355. Somebody must review and merge that pull request.
 
 **Answers**
 
@@ -130,5 +146,10 @@ ruling C1 are in [`FOUNDER_DECISIONS.md`](FOUNDER_DECISIONS.md).
 
 ## Undo
 
-Revert the merge commit of #2797 on `main`, but keep `.github/labels.yml` as it is. A full revert starts the label sync again, and
-it would delete the five labels named above. No registry record, issue body or release was changed.
+1. If "Stale Artifact Gate" is already a required check, remove it from the Main Ruleset first. Otherwise the revert can never merge,
+   because it deletes the workflow that reports this check.
+2. Revert the merge commit of #2797 on `main`, but keep `.github/labels.yml` as it is. A full revert starts the label sync again, and it would
+   delete the five labels named above.
+3. To keep the gate as well, keep its workflow and script, and give the revert the label `allow-artifact-rollback`.
+
+No registry record, issue body or release was changed.
