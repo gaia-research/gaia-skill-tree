@@ -39,8 +39,10 @@
 
   var BUNDLE_KIND = 'gaia-share-bundle';
 
+  // extra, unique and ultimate are the old types in links from older CLI versions.
   var TIER_SYMBOL = {
     basic:    '○',
+    fusion:   '◇',
     extra:    '◇',
     unique:   '◉',
     ultimate: '◆'

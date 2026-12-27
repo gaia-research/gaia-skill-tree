@@ -94,7 +94,7 @@
   // Multiplied by `scale` at render time. Unique/orphan satellites use
   // their own larger radii (330 / 320+seed) in buildPositions(); those
   // are layout-tuning constants and intentionally not lifted here.
-  const SPHERE_RADII = { basic: 250, extra: 145, ultimate: 44 };
+  const SPHERE_RADII = { basic: 250, fusion: 145, ultimate: 44 };
 
   // ── Token reader: pulls colour + font tokens off :root once and
   // caches them. invalidateCanvasTokens() can be called from a theme-
@@ -148,7 +148,7 @@
     _tokenCache = {
       tier: {
         basic: tier('basic'),
-        extra: tier('extra'),
+        fusion: tier('fusion'),
         unique: uniqueTier(),
         ultimate: tier('ultimate'),
       },
@@ -212,7 +212,7 @@
     const t = getCanvasTokens().tier;
     return {
       basic: { rgb: t.basic.rgb, hex: t.basic.hex },
-      extra: { rgb: t.extra.rgb, hex: t.extra.hex },
+      fusion: { rgb: t.fusion.rgb, hex: t.fusion.hex },
       unique: { rgb: t.unique.rgb, hex: t.unique.hex },
       ultimate: { rgb: t.ultimate.rgb, hex: t.ultimate.hex },
     };
@@ -248,7 +248,8 @@
   }
 
   function normalizeSkills(graph) {
-    const TYPE_ALIASES = { atomic: 'basic', composite: 'extra', legendary: 'ultimate' };
+    // Graph files from older CLI versions call a fusion `composite` or `extra`.
+    const TYPE_ALIASES = { atomic: 'basic', composite: 'fusion', extra: 'fusion', legendary: 'ultimate' };
     const skills = (graph && graph.skills) ? graph.skills : [];
     return skills.map(skill => {
       const type = TYPE_ALIASES[skill.type] || skill.type || 'basic';
@@ -432,7 +433,7 @@
 
     // LEGACY Fallback (Spherical). Only reached when the World Tree layout is
     // absent (legacy 3D graph); the tree path seats isolates as inside seeds.
-    const groups = { basic: [], extra: [], ultimate: [] };
+    const groups = { basic: [], fusion: [], ultimate: [] };
     const satellite = { unique: [] };
     const allPrereqRefs = new Set();
     skills.forEach(skill => skill.prerequisites.forEach(pid => allPrereqRefs.add(pid)));
@@ -452,7 +453,7 @@
     // Multiply locked SPHERE_RADII (DESIGN.md) by the runtime scale.
     const radii = {
       basic: SPHERE_RADII.basic * scale,
-      extra: SPHERE_RADII.extra * scale,
+      fusion: SPHERE_RADII.fusion * scale,
       ultimate: SPHERE_RADII.ultimate * scale,
     };
     Object.entries(groups).forEach(([type, group]) => {
@@ -907,7 +908,7 @@
     // Reuse the ordinary node's radial glow; the crisp core and specular
     // remain vector-drawn. Key by the same rounded stops as the original.
     const glowSprites = new Map();
-    function drawNode(sx, sy, r, color, alpha) {
+    function drawNodeGlow(sx, sy, r, color, alpha) {
       const a = Math.min(alpha * 0.68, 1).toFixed(2);
       const b = Math.min(alpha * 0.24, 1).toFixed(2);
       const key = color.rgb + ':' + a + ':' + b;
@@ -926,8 +927,24 @@
       }
       const radius = r * 3.9;
       ctx.drawImage(sprite, sx - radius, sy - radius, radius * 2, radius * 2);
+    }
+    function drawNode(sx, sy, r, color, alpha) {
+      drawNodeGlow(sx, sy, r, color, alpha);
       ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); ctx.fillStyle = `rgba(${color.rgb},${Math.min(alpha * 1.18, 1).toFixed(2)})`; ctx.fill();
       ctx.beginPath(); ctx.arc(sx - r * 0.28, sy - r * 0.28, r * 0.32, 0, Math.PI * 2); ctx.fillStyle = `rgba(255,255,255,${(alpha * 0.65).toFixed(2)})`; ctx.fill();
+    }
+    // A fusion outside the tree view: the open diamond ◇ in place of the round
+    // body of a basic. In the tree view every node is round and a fusion has an
+    // inner ring (DESIGN.md, founder ruling 1 of 20 Nov 2026).
+    function drawNodeFusion(sx, sy, r, color, alpha) {
+      const d = r * 1.6;
+      drawNodeGlow(sx, sy, r, color, alpha);
+      ctx.beginPath();
+      ctx.moveTo(sx, sy - d); ctx.lineTo(sx + d, sy); ctx.lineTo(sx, sy + d); ctx.lineTo(sx - d, sy);
+      ctx.closePath();
+      ctx.strokeStyle = `rgba(${color.rgb},${Math.min(alpha * 1.18, 1).toFixed(2)})`;
+      ctx.lineWidth = Math.max(1.2, r * 0.34);
+      ctx.stroke();
     }
     function drawNodeNamed(sx, sy, r, alpha) {
       // Named (red-pill) nodes glow in Honor Red — single role token.
@@ -1839,9 +1856,12 @@
         // computes its own color and would silently discard the green. Guarding
         // each fork with `!skill.custom` keeps a custom node starless even in the
         // edge case where the CLI stamps `custom` onto a node carrying a rank.
+        // drawPlain honors `col` too, so a custom fusion is a green diamond.
+        const isDiamond = !state.treeLayout && skill.type === 'fusion';
+        const drawPlain = isDiamond ? drawNodeFusion : drawNode;
         if (skill.branch === 'unique' && !skill.custom && specialMix > 0) {
           const closeMix = specialMix * Math.max(0, Math.min(1, (pr.scale - 1) * 2));
-          if (closeMix < 1) drawNode(pr.sx, pr.sy, nodeRadius, col, depthAlpha * vis * (1 - closeMix));
+          if (closeMix < 1) drawPlain(pr.sx, pr.sy, nodeRadius, col, depthAlpha * vis * (1 - closeMix));
           if (closeMix > 0) drawNodeUnique(pr.sx, pr.sy, nodeRadius, depthAlpha * vis * closeMix, state.t, p, skill.effectiveRank);
         } else if (eRank >= 6 && !skill.custom && specialMix > 0) {
           if (specialMix < 1) drawNode(pr.sx, pr.sy, nodeRadius, { rgb: apexGoldRgb }, depthAlpha * vis * (1 - specialMix));
@@ -1853,9 +1873,10 @@
           if (specialMix < 1) drawNode(pr.sx, pr.sy, nodeRadius, { rgb: _tok.rank[4].rgb }, depthAlpha * vis * (1 - specialMix));
           drawNodeIV(pr.sx, pr.sy, hotR, depthAlpha * vis * specialMix, state.t, p);
         } else if (state.redPillActive && !skill.custom && state.namedMap && state.namedMap[skill.id] && specialMix > 0.98) {
-          drawNodeNamed(pr.sx, pr.sy, baseR * state.scale * pr.scale * pulse, depthAlpha * vis);
+          if (isDiamond) drawNodeFusion(pr.sx, pr.sy, nodeRadius, { rgb: _tok.honorRedRgb }, depthAlpha * vis);
+          else drawNodeNamed(pr.sx, pr.sy, baseR * state.scale * pr.scale * pulse, depthAlpha * vis);
         } else {
-          drawNode(pr.sx, pr.sy, nodeRadius, col, depthAlpha * vis);
+          drawPlain(pr.sx, pr.sy, nodeRadius, col, depthAlpha * vis);
         }
 
         if (state.treeLayout && skill.type === 'fusion') {
@@ -2013,13 +2034,11 @@
             // §6.1 hover card two channels under the World Tree layout: rank
             // (color) + structural class (glyph). glyph comes from the frozen
             // resolveSemantics contract (nodeMeta[id].glyph, itself the emitted
-            // medallion); fall back to the medallion authority for the legacy 3D
-            // graph. Name color reads the rank ramp under the tree.
+            // medallion); the legacy 3D graph has no such contract and shows
+            // the mark of the type. Name color reads the rank ramp under the tree.
             const _tlMeta = (state.treeLayout && state.treeLayout.nodeMeta
               && state.treeLayout.nodeMeta[skill.id]) || null;
-            const _authGlyph = (window.GaiaSemantics && typeof window.GaiaSemantics.medallionOf === 'function')
-              ? window.GaiaSemantics.medallionOf(skill) : '';
-            const structGlyph = (_tlMeta && _tlMeta.glyph) || _authGlyph || '○';
+            const structGlyph = (_tlMeta && _tlMeta.glyph) || (skill.type === 'fusion' ? '◇' : '○');
             const nameRgb = state.treeLayout ? _rankColorRgb(skill.effectiveRank) : col.rgb;
 
             state.tooltipEl.textContent = '';
@@ -2075,8 +2094,8 @@
             const badgeSpan = document.createElement('span');
             badgeSpan.className = `skill-tooltip-badge ${typeClass}`;
             // Lead with the structural-class glyph (§6 glyph channel), then the
-            // type label. Suite reads "SUITE", fusion covers extra/fusion.
-            const _typeLabel = { basic: 'BASIC', extra: 'FUSION', ultimate: 'SUITE', unique: 'UNIQUE' }[skill.type] || skill.type.toUpperCase();
+            // type label. A suite from an older graph file reads "SUITE".
+            const _typeLabel = { ultimate: 'SUITE' }[skill.type] || skill.type.toUpperCase();
             badgeSpan.textContent = structGlyph + ' ' + _typeLabel;
             rowDiv.appendChild(badgeSpan);
 
@@ -2171,8 +2190,7 @@
               card.dataset.nid = nid;
               // §PR3b-consistent: branch drives the structural border class,
               // rank drives the name color — mirrors the tooltip above, not
-              // the dead type enum (PALETTE has no 'fusion' entry, so keying
-              // on ns.type silently mis-colored fusion neighbors as basic).
+              // the dead type enum.
               card.dataset.branch = ns.branch || 'standard';
 
               const span = document.createElement('span');
