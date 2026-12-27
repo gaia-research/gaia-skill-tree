@@ -225,6 +225,7 @@ def _lock(root: Path):
     if str(root) in held:
         yield root / STATE_DIR
         return
+    heldFiles = getattr(_heldLocks, "files", {}) if held else {}
     metadata_root = root / ".gaia"
     if metadata_root.is_symlink():
         raise TransactionError("transaction metadata parent cannot be a symlink")
@@ -243,9 +244,11 @@ def _lock(root: Path):
         _acquire_lock(fd)
         acquired = True
         _heldLocks.roots = held | {str(root)}
+        _heldLocks.files = {**heldFiles, str(root): fd}
         yield state
     finally:
         _heldLocks.roots = held
+        _heldLocks.files = heldFiles
         try:
             if acquired:
                 _release_lock(fd)
@@ -311,6 +314,35 @@ def canonicalTransactionLock(root: str | Path):
     with _lock(selected):
         assertNoPendingTransaction(selected)
         yield
+
+
+@contextlib.contextmanager
+def canonicalLocksReleased():
+    """Let go of this thread's canonical locks while a child process runs, then take them back.
+
+    The lock is re-entrant per thread, never across processes: a child that writes a
+    canonical file waits for the same lock, so a parent that holds it while waiting for
+    the child hangs forever (#2807). Finish every canonical write before entering, and
+    write nothing canonical inside the block: another writer may run meanwhile. A no-op
+    when nothing is held.
+    """
+    held = getattr(_heldLocks, "roots", set()) if getattr(_heldLocks, "pid", None) == os.getpid() else set()
+    if not held:
+        yield
+        return
+    files = dict(_heldLocks.files)
+    released = []
+    try:
+        # Marked as not held first, so a guarded write inside the block takes the real lock.
+        _heldLocks.roots, _heldLocks.files = set(), {}
+        for root in sorted(files):
+            _release_lock(files[root])
+            released.append(root)
+        yield
+    finally:
+        for root in released:
+            _acquire_lock(files[root])
+        _heldLocks.roots, _heldLocks.files = held, files
 
 
 @contextlib.contextmanager

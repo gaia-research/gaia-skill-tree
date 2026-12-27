@@ -68,9 +68,23 @@ REFUSAL_L4_PENDING = (
     "L4 remains pending"
 )
 
-#: Refusals this codebase publishes as constants and may therefore echo.
+#: What the freshness gate reports when a generated catalog and the canonical
+#: ``registry/nodes`` differ (#2454). The path that follows it is one of the two
+#: fixed paths the gate reads, so both refusals are constants.
+CATALOG_DISAGREES = "live generic catalogs disagree"
+REFUSAL_REGISTRY_CATALOG_STALE = f"{CATALOG_DISAGREES}: registry/gaia.json"
+REFUSAL_SITE_CATALOG_STALE = f"{CATALOG_DISAGREES}: docs/graph/gaia.json"
+
+#: Refusals this codebase publishes as constants and may therefore echo, each
+#: with the gate that owns it and the published sentence shown for it.
 _PUBLISHED_REFUSALS = (
-    REFUSAL_L4_PENDING,
+    (REFUSAL_L4_PENDING, CATEGORY_AUTHORIZATION, REFUSAL_L4_PENDING),
+    (REFUSAL_REGISTRY_CATALOG_STALE, CATEGORY_FRESHNESS,
+     "registry/gaia.json is out of date: it does not match registry/nodes. "
+     "Run `python scripts/assemble_gaia.py` to refresh it, then try again"),
+    (REFUSAL_SITE_CATALOG_STALE, CATEGORY_FRESHNESS,
+     "docs/graph/gaia.json is out of date: it does not match registry/nodes. "
+     "Run `gaia dev docs` to refresh it, then try again"),
 )
 
 # --- published reason codes ---------------------------------------------------
@@ -126,9 +140,9 @@ def public_refusal(category: str) -> str:
 def public_refusal_lines(raws, category: str) -> list[str]:
     """Return the console-safe lines describing the refusals reported by a gate.
 
-    A refusal that is exactly a *published* refusal is echoed, because a
-    published refusal is this codebase's own constant and is the operator's
-    contract. Every other refusal is withheld and reported only as the gate's
+    A refusal that is exactly a *published* refusal is reported with its
+    published sentence, because both are this codebase's own constants and
+    the operator's contract. Every other refusal is withheld and reported only as the gate's
     category and a count, because its text can embed unbounded upstream
     content.
     """
@@ -139,7 +153,7 @@ def public_refusal_lines(raws, category: str) -> list[str]:
         if published is None:
             withheld += 1
         else:
-            echoed.append(f"{CATEGORY_AUTHORIZATION}: {published}")
+            echoed.append(published)
     lines = list(echoed)
     if withheld:
         lines.append(f"{public_refusal(category)} [{withheld} withheld]")
@@ -183,8 +197,8 @@ def public_detail(token: str) -> str:
 
 
 def _published_refusal(raw):
-    """Return the published refusal equal to ``raw``, else ``None``."""
-    for known in _PUBLISHED_REFUSALS:
+    """Return the published line for the refusal equal to ``raw``, else ``None``."""
+    for known, category, sentence in _PUBLISHED_REFUSALS:
         if raw == known:
-            return known
+            return f"{category}: {sentence}"
     return None
