@@ -2659,7 +2659,7 @@
   // E1: glyph is now branch-derived; TYPE_GLYPH kept only for the 'basic'/'fusion'
   // schema types (the only valid values). Rank-derived branches (suite, unique)
   // override the glyph via GaiaSemantics.
-  var TYPE_GLYPH = { basic: '○', fusion: '◆' };
+  var TYPE_GLYPH = { basic: '○', fusion: '◇' };
 
   // Return the correct rank medallion glyph for a skill. Reads the emitted
   // medallion (GaiaSemantics.medallionOf) when present, else the fallback

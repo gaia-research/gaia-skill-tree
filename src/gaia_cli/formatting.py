@@ -150,7 +150,7 @@ def _load_types_from_meta() -> tuple[dict, dict]:
     hard-coded fallback mirrors it so the CLI still renders if meta.json is
     unreadable in a stripped install.
     """
-    _fallback_symbols = {"basic": "○", "fusion": "◆"}
+    _fallback_symbols = {"basic": "○", "fusion": "◇"}
     _fallback_labels = {"basic": "Basic", "fusion": "Fusion"}
     candidates = [
         os.path.join(os.path.dirname(__file__), "..", "..", "registry", "schema", "meta.json"),
