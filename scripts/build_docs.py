@@ -542,9 +542,9 @@ def build_okf_bundle(check: bool) -> bool:
     # write that same path in main(): build_okf_bundle (registry/gaia.json)
     # runs first, then build_skills_index (buildSkillsIndex.py, reads
     # docs/okf/skills/*.md) runs last and wins in write mode — so the committed
-    # index.json is buildSkillsIndex's output. build_okf_bundle.py only
-    # classifies `basic` skills (extra/ultimate come out empty), so its output
-    # can never match the committed file, making that comparison a permanent
+    # index.json is buildSkillsIndex's output. build_okf_bundle.py lists the
+    # same skills but sorts them by name, not by id, so its output does not
+    # match the committed file, making that comparison a permanent
     # false positive (`diff okf_dir diff_files: ['index.json']`).
     # build_skills_index (the authoritative writer) has its own --check step,
     # so genuine docs/okf/index.json drift is still caught there.
@@ -2534,7 +2534,7 @@ def main(argv: list[str] | None = None, isolate: bool = False) -> int:
     assembly_changed = _run_step("assembly", build_assembly, args.check)
 
     # Stage 4 — full asset pipeline. Each step regenerates into a tempdir and
-    # diffs against the committed copy. CSS tokens are already covered above;
+    # diffs against the committed copy.
     # syncDocsGraphAssets fans out gaia.json / tree.md / named-index — the
     # named-index drift specifically is the one most likely to land out of sync.
     global namedCandidate
@@ -2593,9 +2593,12 @@ def main(argv: list[str] | None = None, isolate: bool = False) -> int:
     # Yggdrasil II (the 3D World Tree superseded the static SVG atlas); only
     # the GEXF export survives alongside the Class S gaia.json.
     gexf_changed = _run_step("gexf", build_gexf, args.check)
+    # Must run BEFORE docs-graph-assets: syncDocsGraphAssets.py rewrites tokens.css
+    # in place, also under --check, and would hide a stale committed copy.
+    css_tokens_changed = _run_step("css-tokens", build_css_tokens, args.check)
     sync_assets_changed = _run_step("docs-graph-assets", build_docs_graph_assets, args.check)
 
-    # Local sections (README + index.html stats + tokens.css).
+    # Local sections (README + index.html stats).
     # README depends on tree.md (build_tree_md)
     readme_changed = _run_step("readme", build_readme, args.check)
     docs_index_changed = _run_step("docs-index", build_docs_index, args.check)
@@ -2605,8 +2608,6 @@ def main(argv: list[str] | None = None, isolate: bool = False) -> int:
     sitemap_changed = _run_step("sitemap", build_sitemap, args.check)
     html_cache_busted = _run_step("html-cache-busting", build_html_cache_busting, args.check)
     jsonld_changed = _run_step("json-ld", build_jsonld, args.check)
-    css_tokens_changed = _run_step("css-tokens", build_css_tokens, args.check)
-
 
     if warnings:
         print(f"\nWarning: {len(warnings)} build step(s) encountered errors:", file=sys.stderr)

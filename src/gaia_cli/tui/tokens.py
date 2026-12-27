@@ -76,14 +76,14 @@ NEUTRAL_TEXT_DIM:       Final[str] = "#475569"
 # ── Palette anchors (raw registry-backed hues) ───────────────────────────────
 #
 # These are bare COLOR VALUES, not taxonomy words — the four hues the branch and
-# rank ramps are built from. `meta.typeColors` post-Yggdrasil II carries only
-# {basic, fusion}, so the three non-basic anchors read their hardcoded
-# fallbacks. Consumers should reference the semantic BRANCH_ACCENT / RANK_*
-# tokens below, not these anchors directly.
-ACCENT_SKY:      Final[str] = _accent_hex("basic",    "#38bdf8")  # base / standard
-ACCENT_VIOLET:   Final[str] = _accent_hex("extra",    "#c084fc")  # mid ramp
-ACCENT_AMETHYST: Final[str] = _accent_hex("unique",   "#7c3aed")  # unique branch
-ACCENT_AMBER:    Final[str] = _accent_hex("ultimate", "#f59e0b")  # suite branch
+# rank ramps are built from. Only the base hue is a type color in the registry
+# (`meta.typeColors` carries basic and fusion); the others are constants.
+# Consumers should reference the semantic BRANCH_ACCENT / RANK_* tokens below,
+# not these anchors directly.
+ACCENT_SKY:      Final[str] = _accent_hex("basic", "#38bdf8")  # base / standard
+ACCENT_VIOLET:   Final[str] = "#c084fc"  # mid ramp
+ACCENT_AMETHYST: Final[str] = "#7c3aed"  # unique branch
+ACCENT_AMBER:    Final[str] = "#f59e0b"  # suite branch
 
 # ── Branch accents (Ygg II: keyed on the derived branch word) ────────────────
 #

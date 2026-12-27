@@ -311,6 +311,8 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
           # The shared ledger is not local. Export receipts, not agent work files.
+          # The telemetry file holds operation names, timings and byte counts only (#2420).
           path: |
             drive-report.json
             .gaia/steward/receipts/steward-*.json
+            .gaia/steward/telemetry/ledger.jsonl

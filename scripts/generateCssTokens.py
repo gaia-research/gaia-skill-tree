@@ -15,7 +15,7 @@ Tier (one block per tier in ``typeColors``)::
     --tier-<name>-rgb      /* "R, G, B" triplet */
     --tier-<name>-bg       /* rgba(..., .12) translucent fill */
     --tier-<name>-border   /* rgba(..., .35) hairline */
-    --tier-<name>-symbol   /* '○' / '◇' / '◉' / '◆' content() value */
+    --tier-<name>-symbol   /* '○' / '◇' content() value */
 
 Rank (one block per ``"N★"`` key in ``levelColors``, where N ∈ 0..6)::
 

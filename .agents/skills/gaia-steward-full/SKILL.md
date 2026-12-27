@@ -50,20 +50,20 @@ owner and worker on every receipt; changing the kill switch alone grants no auth
 
 ## Step 0: refresh the censuses
 
-Before the first `run` of any mode that observes or triages, refresh the GitHub issue
-census that routine 18 reads:
+Routines 18 and 19 read a census of the open GitHub issues and pull requests. Pass `--refresh-census` to every
+`run`, `run --resume` and `reverify`: the runner collects a census (read-only GETs) before a phase or a
+verification, and before the final desk, when it is missing or would expire during it. Each attempt is listed
+under `censusRefreshes`. A failed or incomplete collection never replaces a census that is still valid.
+Without the flag it never collects one. `scripts/steward_drive.py` passes it; `--no-census` turns it off. By hand:
 
 ```bash
 python scripts/steward_issue_census.py --repo gaia-research/gaia-skill-tree --out .gaia/steward/inputs/github-issues.json
+python scripts/steward_pr_census.py
 ```
 
-Exit 0 is complete. Exit 3 is incomplete: the file is written with its completeness
-flags false, and routine 18 reports not evaluated. Any other exit: delete the file, so
-the sensor reports its input missing. The unattended driver `python scripts/steward_drive.py`
-runs this step itself; `--no-census` skips it. A census older than the policy's
-`maxCensusAgeSeconds` is never used.
-
-Routine 19 reads its own census the same way: `python scripts/steward_pr_census.py` (read-only GETs; exit 3 means incomplete, so the sensor reports coverage unknown).
+Exit 0 is complete. Exit 3 is incomplete: the file is written with its completeness flags false, and the
+sensor reports its coverage unknown. Any other exit: delete the file, so the sensor reports its input missing.
+A census older than the policy's `maxCensusAgeSeconds` is never used.
 
 ## The driver loop
 
@@ -83,8 +83,8 @@ as a pending action. Drive it like this, and nothing else:
    | `lead.integrate` | the orchestrator, merging into the integration branch only |
 
 3. Record each outcome: `gaia steward full record RUN STEP --input outcome.json`.
-4. Resume: `gaia steward full run --resume RUN --json`. Repeat until the run is
-   `completed` or `blocked`.
+4. Resume: `gaia steward full run --resume RUN --refresh-census --json`. Repeat until the run is `completed` or
+   `blocked`. A run that is `awaiting-action` without actions is not finished: do what `nextAction` says.
 5. Render the desk (`gaia-steward-desk`) and stop.
 
 The runner tracks every step in a durable ledger (`refs/heads/steward/ledger`, or a

@@ -249,6 +249,17 @@ class TestBundlePreview:
         assert lines[a_idx].startswith((" ", "│", "└", "├")) or "    " in lines[a_idx]
 
 
+@pytest.mark.parametrize("stored", ["fusion", "extra", "ultimate"])
+def test_bundle_tree_draws_fusions_from_any_cli_version(stored):
+    """Bundles outlive the CLI that wrote them, so retired types still render (#1230)."""
+    lines = render_bundle_tree_lines({"sharer": "alice", "skillMeta": {
+        "a/base": {"type": "basic", "level": "1★", "prereqs": []},
+        "a/combo": {"type": stored, "level": "2★", "prereqs": ["a/base"]},
+        "a/lone": {"type": stored, "level": "2★", "prereqs": []},
+    }})
+    assert lines == ["alice", "├── ◇ a/combo 2★", "│   └── ○ a/base 1★", "└── ◇ a/lone 2★"]
+
+
 # ─── consumer install flow ─────────────────────────────────────────────────────
 
 
