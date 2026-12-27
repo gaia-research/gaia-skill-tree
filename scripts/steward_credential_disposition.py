@@ -12,6 +12,16 @@ lead's integrate step from a recorded agent.verify outcome). A skeleton is inert
 consumer rejects any record with an empty field, so drafting cannot resolve or
 exempt anything.
 
+Text describes a flagged line and never quotes it. ``recordProblems`` is the
+shared check: anything the secret scanner itself would flag becomes a new
+finding once the file is committed (#2770). It covers every field of a record or
+receipt and the file as it is written, not the evidence text alone. ``draft``
+refuses to emit such a skeleton (a repository path can have the shape too),
+``draft --write`` reports one already in place, and ``hash`` refuses one. They
+name the field and the pattern, never the text. ``draft`` also refuses a finding
+that sits inside a disposition file: rewrite that text, because a record about a
+record never ends.
+
     python scripts/steward_credential_disposition.py draft <debtId>
     python scripts/steward_credential_disposition.py draft <debtId> --write
     python scripts/steward_credential_disposition.py hash <record.json>
@@ -35,11 +45,79 @@ if str(REPOROOT / "src") not in sys.path:
 
 from gaia_cli.steward import credentialDispositions as records  # noqa: E402
 from gaia_cli.steward.models import Subject, debtIdFor  # noqa: E402
+from gaia_cli.steward.primitives.redact import scrub  # noqa: E402
 from gaia_cli.steward.sensors_security import SecretScanSensor, _SecretTally  # noqa: E402
 
 
+# Field names that may be printed. Any other key is free text, so it is described, never echoed.
+KNOWNFIELDS = frozenset((*records._REQUIRED, "line", *(
+    "receiptId", "action", "outcome", "dispatchRule", "reviewDebtId", "builderAgentId", "verifierAgentId",
+    "recordedAt", "records",
+)))
+
+
+def scannerPatterns(label: str, text: str) -> set[str]:
+    """The patterns the real scanner reports for ``text``; there is no second copy of its rules here."""
+
+    return {finding["pattern"] for finding in SecretScanSensor._findings(label, text, _SecretTally())}
+
+
+def _problem(label: str, pattern: str) -> str:
+    return f"{label} matches the secret scanner's {pattern} pattern; describe the flagged line, never quote it"
+
+
+def valuePatterns(value: object, label: str) -> set[str]:
+    """Scanner patterns in ``value``, both as written and as JSON stores it (quotes and line breaks escaped)."""
+
+    forms = [json.dumps(value), json.dumps(value, ensure_ascii=False)]
+    forms += [item for item in (value if isinstance(value, list) else [value]) if isinstance(item, str)]
+    return {name for text in forms for name in scannerPatterns(label, text)}
+
+
+def evidenceProblems(value: object, label: str) -> list[str]:
+    """Name every scanner pattern that ``value`` matches; the matched text is never returned."""
+
+    return [_problem(label, name) for name in sorted(valuePatterns(value, label))]
+
+
+def recordProblems(raw: bytes, label: str) -> list[str]:
+    """Every way a file under the dispositions tree would itself be reported by the scanner (#2770).
+
+    Two passes. Each field is checked on its own, so the message can name it. Then
+    the whole file is checked exactly as the scanner reads it, because a key next to
+    its value, two short fields on one line, or a file that is not JSON at all can
+    match although no single field does.
+    """
+
+    text = raw.decode("utf-8", errors="replace")
+    label = scrub(label)
+    try:
+        body = json.loads(text)
+    except ValueError:
+        body = None
+    problems: list[str] = []
+    named: set[str] = set()
+    for key, value in (body.items() if isinstance(body, dict) else ()):
+        field = f"{label}: {key if key in KNOWNFIELDS else 'an extra field'}"
+        problems += [item for item in evidenceProblems(value, field) if item not in problems]
+        named |= valuePatterns(value, field)
+    unnamed = scannerPatterns(label, text) - named
+    return problems + [_problem(f"{label}: the file as written", name) for name in sorted(unnamed)]
+
+
+def _existingProblems(path: Path, label: str) -> list[str]:
+    try:
+        return recordProblems(path.read_bytes(), label)
+    except OSError:
+        return []
+
+
+def recordBytes(skeleton: dict) -> bytes:
+    return (json.dumps(skeleton, indent=2) + "\n").encode("utf-8")
+
+
 def draftRecords(root: Path, debtId: str, observedAt: str = "1970-01-01T00:00:00Z") -> list[dict]:
-    """Return skeletons for every current finding of ``debtId``; raise LookupError if none."""
+    """Return skeletons for every current finding of ``debtId``; raise LookupError when it has none to draft."""
 
     scan = SecretScanSensor().scan_detailed(root, observedAt)
     subject = next(
@@ -52,6 +130,11 @@ def draftRecords(root: Path, debtId: str, observedAt: str = "1970-01-01T00:00:00
     )
     if subject is None:
         raise LookupError(f"no credential finding currently produces {debtId}")
+    if subject.startswith(records.RECORDDIR + "/"):
+        raise LookupError(
+            f"{subject} is itself a disposition file; rewrite the text the scanner flagged there. "
+            "A disposition is never recorded for a disposition."
+        )
     data = (root / subject).read_bytes()
     located = SecretScanSensor._locate(subject, data.decode("utf-8", errors="replace"), _SecretTally())
     findings = [item.finding for item in located]
@@ -92,21 +175,37 @@ def main(argv: list[str] | None = None) -> int:
     draft.add_argument("debtId")
     draft.add_argument("--root", type=Path, default=REPOROOT)
     draft.add_argument("--write", action="store_true", help="write one file per finding instead of printing")
-    digest = commands.add_parser("hash", help="print the reviewed-content sha256 of one record file")
-    digest.add_argument("record", type=Path)
+    hasher = commands.add_parser("hash", help="print the reviewed-content sha256 of one record file")
+    hasher.add_argument("record", type=Path)
     args = parser.parse_args(argv)
     if args.command == "hash":
         try:
-            print(records.contentSha256(json.loads(args.record.read_text(encoding="utf-8"))))
+            raw = args.record.read_bytes()
+            digest = records.contentSha256(json.loads(raw.decode("utf-8")))
+            problems = recordProblems(raw, str(args.record))
         except (OSError, ValueError, AttributeError) as exc:
             print(f"cannot hash {args.record}: {exc}", file=sys.stderr)
             return 1
+        if problems:
+            print("\n".join(problems), file=sys.stderr)
+            return 1
+        print(digest)
         return 0
     root = args.root.resolve()
     try:
         skeletons = draftRecords(root, args.debtId)
     except LookupError as exc:
         print(str(exc), file=sys.stderr)
+        return 1
+    refused = [
+        problem for skeleton in skeletons
+        for problem in recordProblems(recordBytes(skeleton), records.recordName(
+            skeleton["debtId"], skeleton["fingerprint"], skeleton["occurrence"]))
+    ]
+    if refused:
+        # Only the source path is text the scanner could match here, and a record cannot reword it.
+        print("\n".join(refused), file=sys.stderr)
+        print("no record was drafted; the finding stays open for the founder", file=sys.stderr)
         return 1
     if not args.write:
         print(json.dumps(skeletons, indent=2))
@@ -116,9 +215,11 @@ def main(argv: list[str] | None = None) -> int:
     for skeleton in skeletons:
         out = target / records.recordName(skeleton["debtId"], skeleton["fingerprint"], skeleton["occurrence"])
         if out.exists():
+            for problem in _existingProblems(out, out.relative_to(root).as_posix()):
+                print(problem, file=sys.stderr)
             print(f"refusing to overwrite {out.relative_to(root)}", file=sys.stderr)
             return 1
-        out.write_text(json.dumps(skeleton, indent=2) + "\n", encoding="utf-8")
+        out.write_bytes(recordBytes(skeleton))
         print(out.relative_to(root).as_posix())
     return 0
 

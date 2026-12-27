@@ -172,3 +172,16 @@ def test_skill_graph_frame_loop_avoids_per_frame_style_reads_and_allocations():
     assert "Object.entries" not in pick
     # The decorative armature fades out in the explorer; only real edges stay.
     assert "const drawSkeleton = treeAmount < 0.995;" in js
+
+
+def test_the_older_graph_draws_a_fusion_as_its_open_diamond():
+    """`gaia graph` pages load skill-graph.js without a tree layout (#1230)."""
+    js = (ROOT / "docs" / "js" / "skill-graph.js").read_text(encoding="utf-8")
+    # A fusion has its own colour, sphere and body; old files say `extra`.
+    assert "extra: 'fusion'" in js
+    assert "fusion: tier('fusion')," in js
+    assert "const isDiamond = !state.treeLayout && skill.type === 'fusion';" in js
+    assert "const drawPlain = isDiamond ? drawNodeFusion : drawNode;" in js
+    assert "(skill.type === 'fusion' ? '◇' : '○')" in js
+    # The tree view stays round, with the inner ring (DESIGN.md, founder ruling 1).
+    assert "if (state.treeLayout && skill.type === 'fusion') {" in js

@@ -1,6 +1,6 @@
 # Gaia Skill Tree
 
-Gaia maps AI agent capabilities as a composable skill tree: intrinsic skills, extra skills, and ultimate skills connected by prerequisite relationships.
+Gaia maps AI agent capabilities as a composable skill tree: Basics, and the Fusions built from them, connected by prerequisite relationships.
 
 This page is a lightweight, read-only entrypoint for browsing the registry from GitHub Pages. For the visual browser, open [`index.html`](./index.html) and click **Open Skill Graph for AI Agents**.
 

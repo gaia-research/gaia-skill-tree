@@ -142,8 +142,33 @@ def isFusion(entry: dict) -> bool:
     carry prerequisites by construction, keying on prerequisite-count keeps
     legacy Ygg I data consumable automatically without reading any type literal.
     """
-    prereqs = (entry or {}).get("prerequisites") or []
-    return len(prereqs) >= 1
+    return bool((entry or {}).get("prerequisites"))
+
+
+# The live type axis, composites first (the order the CLI tree lists siblings).
+TYPE_ORDER = {"fusion": 0, "basic": 1}
+
+# CLI glyphs per DESIGN.md / CONTEXT.md. The filled diamond is Suite, a branch.
+TYPE_GLYPH = {"basic": "○", "fusion": "◇"}
+
+# Retired Ygg I type words, folded the way scripts/migrate_taxonomy_v6.py folded
+# the registry. Old CLI versions wrote them into .gaia/custom_state.json and
+# share bundles, and those files are still on users' disks.
+RETIRED_TYPES = {"extra": "fusion", "ultimate": "fusion", "unique": "basic"}
+
+
+def typeFor(entry: Optional[dict]) -> str:
+    """Return the live type ('basic' | 'fusion') of a raw entry.
+
+    Structure decides: any prerequisite makes a fusion (see isFusion). Only an
+    entry without prerequisites falls back to its stored `type`, with retired
+    words folded onto the live axis. Unknown, absent or malformed -> 'basic'.
+    """
+    if isFusion(entry):
+        return "fusion"
+    kind = str((entry or {}).get("type"))
+    kind = RETIRED_TYPES.get(kind, kind)
+    return kind if kind in TYPE_GLYPH else "basic"
 
 
 # ---------------------------------------------------------------------------

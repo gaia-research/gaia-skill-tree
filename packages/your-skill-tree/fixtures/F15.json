@@ -1,0 +1,490 @@
+{
+  "fixture": true,
+  "id": "F15",
+  "covers": "same bytes as a published skill, and a suite with one of its parts",
+  "canon": "canon.json",
+  "pinnedBytes": {
+    "obra/brainstorming": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "leonxlnx/taste-skill": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  },
+  "inventory": {
+    "entries": [
+      {
+        "seenIn": "disk",
+        "rawName": "my-brainstorm",
+        "contentSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "source": {
+          "kind": "user",
+          "scope": "global",
+          "locator": "/home/fixture/.claude/skills/my-brainstorm/SKILL.md"
+        }
+      },
+      {
+        "seenIn": "disk",
+        "rawName": "taste-skill",
+        "contentSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "source": {
+          "kind": "user",
+          "scope": "global",
+          "locator": "/home/fixture/.claude/skills/taste-skill/SKILL.md",
+          "repoUrl": "https://github.com/leonxlnx/taste-skill",
+          "ref": "main",
+          "subpath": "skills/taste-skill"
+        }
+      },
+      {
+        "seenIn": "disk",
+        "rawName": "hyperframes",
+        "contentSha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "source": {
+          "kind": "user",
+          "scope": "global",
+          "locator": "/home/fixture/.claude/skills/hyperframes/SKILL.md",
+          "repoUrl": "https://github.com/heygen-com/hyperframes",
+          "ref": "7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd",
+          "subpath": "skills/hyperframes"
+        }
+      },
+      {
+        "seenIn": "disk",
+        "rawName": "figma",
+        "contentSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "source": {
+          "kind": "user",
+          "scope": "global",
+          "locator": "/home/fixture/.claude/skills/figma/SKILL.md",
+          "repoUrl": "https://github.com/heygen-com/hyperframes",
+          "ref": "7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd",
+          "subpath": "skills/figma"
+        }
+      }
+    ],
+    "gaps": [],
+    "listing": {
+      "total": 0,
+      "included": 0
+    }
+  },
+  "host": {
+    "capabilities": {
+      "bodyReadObservation": {
+        "state": "native"
+      },
+      "nativeSkillObservation": {
+        "state": "native"
+      },
+      "agentAttribution": {
+        "state": "native"
+      }
+    }
+  },
+  "events": {
+    "claude": [],
+    "generic": ""
+  },
+  "expected": {
+    "graph": {
+      "schema": "gaia.living-tree.graph/v0",
+      "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f",
+      "hash": "51fd63e899b212dfd312dbfe1cf87ad61aeabc7553536dd7275c050ede23206d",
+      "nodes": [
+        {
+          "id": "brainstorming",
+          "kind": "capability",
+          "role": "possessed",
+          "type": "fusion",
+          "label": "Brainstorming",
+          "instanceKeys": [
+            "627e7b4f88efb4c325b11453d433fed2bcb42dc462d14be711d63fb5f74f1434"
+          ],
+          "canonRank": {
+            "level": "4★",
+            "branch": "unique",
+            "namedId": "obra/brainstorming"
+          }
+        },
+        {
+          "id": "code-generation",
+          "kind": "capability",
+          "role": "context",
+          "contextReason": "missing-prerequisite",
+          "type": "basic",
+          "label": "Code Generation",
+          "instanceKeys": []
+        },
+        {
+          "id": "design-generation",
+          "kind": "capability",
+          "role": "possessed",
+          "type": "fusion",
+          "label": "Design Generation",
+          "instanceKeys": [
+            "2e9d509b216539ba06ce21ea24d4dc52c31c2c31cab50b7dcfa88009bc044439"
+          ],
+          "canonRank": {
+            "level": "4★",
+            "branch": "suite",
+            "namedId": "leonxlnx/taste-skill"
+          }
+        },
+        {
+          "id": "design-source-import",
+          "kind": "capability",
+          "role": "possessed",
+          "type": "basic",
+          "label": "Design Source Import",
+          "instanceKeys": [
+            "a52a59c73877f58b5be824b3f10a630a9e0a19185716768e49c47ad75f21f502"
+          ],
+          "canonRank": {
+            "level": "3★",
+            "branch": "standard",
+            "namedId": "heygen-com/figma"
+          }
+        },
+        {
+          "id": "map-animation",
+          "kind": "capability",
+          "role": "context",
+          "contextReason": "missing-prerequisite",
+          "type": "basic",
+          "label": "map-animation",
+          "instanceKeys": []
+        },
+        {
+          "id": "question-answer",
+          "kind": "capability",
+          "role": "context",
+          "contextReason": "missing-prerequisite",
+          "type": "basic",
+          "label": "Question Answer",
+          "instanceKeys": []
+        },
+        {
+          "id": "requirements-analysis",
+          "kind": "capability",
+          "role": "context",
+          "contextReason": "missing-prerequisite",
+          "type": "basic",
+          "label": "Requirements Analysis",
+          "instanceKeys": []
+        },
+        {
+          "id": "timeline-animation",
+          "kind": "capability",
+          "role": "context",
+          "contextReason": "missing-prerequisite",
+          "type": "basic",
+          "label": "timeline-animation",
+          "instanceKeys": []
+        },
+        {
+          "id": "ui-audit",
+          "kind": "capability",
+          "role": "context",
+          "contextReason": "missing-prerequisite",
+          "type": "basic",
+          "label": "UI Audit",
+          "instanceKeys": []
+        },
+        {
+          "id": "video-captions",
+          "kind": "capability",
+          "role": "context",
+          "contextReason": "missing-prerequisite",
+          "type": "basic",
+          "label": "video-captions",
+          "instanceKeys": []
+        },
+        {
+          "id": "video-composition",
+          "kind": "capability",
+          "role": "possessed",
+          "type": "fusion",
+          "label": "Video Composition",
+          "instanceKeys": [
+            "2127aeda03a7d81d08362157b15fdd2c8b66f8ce517d1762d278115244dd8eea"
+          ],
+          "canonRank": {
+            "level": "4★",
+            "branch": "suite",
+            "namedId": "heygen-com/hyperframes"
+          }
+        },
+        {
+          "id": "video-interactivity",
+          "kind": "capability",
+          "role": "context",
+          "contextReason": "missing-prerequisite",
+          "type": "basic",
+          "label": "video-interactivity",
+          "instanceKeys": []
+        },
+        {
+          "id": "video-preview",
+          "kind": "capability",
+          "role": "context",
+          "contextReason": "missing-prerequisite",
+          "type": "basic",
+          "label": "video-preview",
+          "instanceKeys": []
+        },
+        {
+          "id": "video-rendering",
+          "kind": "capability",
+          "role": "context",
+          "contextReason": "missing-prerequisite",
+          "type": "basic",
+          "label": "video-rendering",
+          "instanceKeys": []
+        },
+        {
+          "id": "video-saas",
+          "kind": "capability",
+          "role": "context",
+          "contextReason": "missing-prerequisite",
+          "type": "basic",
+          "label": "video-saas",
+          "instanceKeys": []
+        },
+        {
+          "id": "video-scaffolding",
+          "kind": "capability",
+          "role": "context",
+          "contextReason": "missing-prerequisite",
+          "type": "basic",
+          "label": "video-scaffolding",
+          "instanceKeys": []
+        },
+        {
+          "id": "vision-qa",
+          "kind": "capability",
+          "role": "context",
+          "contextReason": "missing-prerequisite",
+          "type": "basic",
+          "label": "Visual Question Answering",
+          "instanceKeys": []
+        }
+      ],
+      "edges": [
+        {
+          "from": "code-generation",
+          "to": "design-generation",
+          "type": "prerequisite",
+          "provenance": {
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f"
+          }
+        },
+        {
+          "from": "map-animation",
+          "to": "video-composition",
+          "type": "prerequisite",
+          "provenance": {
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f"
+          }
+        },
+        {
+          "from": "question-answer",
+          "to": "brainstorming",
+          "type": "prerequisite",
+          "provenance": {
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f"
+          }
+        },
+        {
+          "from": "requirements-analysis",
+          "to": "brainstorming",
+          "type": "prerequisite",
+          "provenance": {
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f"
+          }
+        },
+        {
+          "from": "timeline-animation",
+          "to": "video-composition",
+          "type": "prerequisite",
+          "provenance": {
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f"
+          }
+        },
+        {
+          "from": "ui-audit",
+          "to": "design-generation",
+          "type": "prerequisite",
+          "provenance": {
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f"
+          }
+        },
+        {
+          "from": "video-captions",
+          "to": "video-composition",
+          "type": "prerequisite",
+          "provenance": {
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f"
+          }
+        },
+        {
+          "from": "video-interactivity",
+          "to": "video-composition",
+          "type": "prerequisite",
+          "provenance": {
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f"
+          }
+        },
+        {
+          "from": "video-preview",
+          "to": "video-composition",
+          "type": "prerequisite",
+          "provenance": {
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f"
+          }
+        },
+        {
+          "from": "video-rendering",
+          "to": "video-composition",
+          "type": "prerequisite",
+          "provenance": {
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f"
+          }
+        },
+        {
+          "from": "video-saas",
+          "to": "video-composition",
+          "type": "prerequisite",
+          "provenance": {
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f"
+          }
+        },
+        {
+          "from": "video-scaffolding",
+          "to": "video-composition",
+          "type": "prerequisite",
+          "provenance": {
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f"
+          }
+        },
+        {
+          "from": "vision-qa",
+          "to": "design-generation",
+          "type": "prerequisite",
+          "provenance": {
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f"
+          }
+        },
+        {
+          "from": "design-source-import",
+          "to": "video-composition",
+          "type": "suite-member",
+          "provenance": {
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f"
+          }
+        }
+      ],
+      "instances": [
+        {
+          "key": "2127aeda03a7d81d08362157b15fdd2c8b66f8ce517d1762d278115244dd8eea",
+          "name": "hyperframes",
+          "rawName": "hyperframes",
+          "source": {
+            "kind": "user",
+            "scope": "global",
+            "locator": "/home/fixture/.claude/skills/hyperframes/SKILL.md",
+            "repoUrl": "https://github.com/heygen-com/hyperframes",
+            "ref": "7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd",
+            "subpath": "skills/hyperframes"
+          },
+          "contentSha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "canonical": {
+            "kind": "verified",
+            "namedId": "heygen-com/hyperframes",
+            "genericRef": "video-composition",
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f",
+            "basis": "source-route",
+            "content": "unknown"
+          },
+          "visibility": "on-disk-only"
+        },
+        {
+          "key": "2e9d509b216539ba06ce21ea24d4dc52c31c2c31cab50b7dcfa88009bc044439",
+          "name": "taste-skill",
+          "rawName": "taste-skill",
+          "source": {
+            "kind": "user",
+            "scope": "global",
+            "locator": "/home/fixture/.claude/skills/taste-skill/SKILL.md",
+            "repoUrl": "https://github.com/leonxlnx/taste-skill",
+            "ref": "main",
+            "subpath": "skills/taste-skill"
+          },
+          "contentSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "canonical": {
+            "kind": "verified",
+            "namedId": "leonxlnx/taste-skill",
+            "genericRef": "design-generation",
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f",
+            "basis": "source-route",
+            "content": "differs"
+          },
+          "visibility": "on-disk-only"
+        },
+        {
+          "key": "627e7b4f88efb4c325b11453d433fed2bcb42dc462d14be711d63fb5f74f1434",
+          "name": "my-brainstorm",
+          "rawName": "my-brainstorm",
+          "source": {
+            "kind": "user",
+            "scope": "global",
+            "locator": "/home/fixture/.claude/skills/my-brainstorm/SKILL.md"
+          },
+          "contentSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "canonical": {
+            "kind": "verified",
+            "namedId": "obra/brainstorming",
+            "genericRef": "brainstorming",
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f",
+            "basis": "content-pin",
+            "content": "same"
+          },
+          "visibility": "on-disk-only"
+        },
+        {
+          "key": "a52a59c73877f58b5be824b3f10a630a9e0a19185716768e49c47ad75f21f502",
+          "name": "figma",
+          "rawName": "figma",
+          "source": {
+            "kind": "user",
+            "scope": "global",
+            "locator": "/home/fixture/.claude/skills/figma/SKILL.md",
+            "repoUrl": "https://github.com/heygen-com/hyperframes",
+            "ref": "7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd",
+            "subpath": "skills/figma"
+          },
+          "contentSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "canonical": {
+            "kind": "verified",
+            "namedId": "heygen-com/figma",
+            "genericRef": "design-source-import",
+            "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f",
+            "basis": "source-route",
+            "content": "unknown"
+          },
+          "visibility": "on-disk-only"
+        }
+      ],
+      "listing": {
+        "total": 0,
+        "included": 0
+      },
+      "diagnostics": []
+    },
+    "overlay": {
+      "schema": "gaia.living-tree.overlay/v0",
+      "graphHash": "51fd63e899b212dfd312dbfe1cf87ad61aeabc7553536dd7275c050ede23206d",
+      "halos": [],
+      "visitors": [],
+      "history": [],
+      "unresolved": [],
+      "notices": []
+    }
+  }
+}
