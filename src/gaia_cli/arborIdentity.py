@@ -5,7 +5,7 @@ consumer can prove a retrieved candidate IS the subject a published Arbor record
 describes. It is built from the same normalized named projection, in the same step, as
 the retrieval index (`arborSkillIndex.py`) and carries that index's `sourceRevision` and
 `generatedAt` verbatim. Nothing here touches the clock, the network or other state;
-the caller supplies the canonical bytes.
+the caller supplies the canonical bytes and the recorded skill-file hashes.
 """
 
 import hashlib
@@ -19,6 +19,9 @@ from gaia_cli.arborSkillIndex import allProjectionSkills, serializeSkillIndex, u
 IDENTITY_SCHEMA = "gaia.arbor-identity/v1"
 IDENTITY_CORPUS = "https://gaiaskilltree.com"
 IDENTITY_DERIVATION = "contentSha256 = sha256 of the bytes of registry/named/<id>.md at sourceRevision"
+# Written by scripts/refreshSkillFiles.py, the only step that reads authors' repositories.
+SKILL_FILES_SCHEMA = "gaia.arbor-skill-files/v1"
+SHA256 = re.compile(r"[0-9a-f]{64}")
 SKILL_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*")
 
 # Envelope fields that move with named records without changing any pin. With
@@ -42,9 +45,30 @@ def skillsDigest(skills: dict) -> str:
     return "sha256:" + hashlib.sha256(canonical).hexdigest()
 
 
+def readSkillFiles(data: bytes) -> dict[str, dict]:
+    """The recorded `{sourceUrl, sha256}` of each skill's SKILL.md; refuses any other shape."""
+    document = json.loads(data)
+    if not isinstance(document, dict) or document.get("schema") != SKILL_FILES_SCHEMA:
+        raise ValueError(f"skill files: expected {SKILL_FILES_SCHEMA}")
+    skills = document.get("skills")
+    if not isinstance(skills, dict):
+        raise ValueError("skill files: skills is not an object")
+    for skillId, entry in skills.items():
+        if (
+            not isinstance(entry, dict)
+            or entry.keys() != {"sourceUrl", "sha256"}
+            or not isinstance(entry["sourceUrl"], str)
+            or not isinstance(entry["sha256"], str)
+            or not SHA256.fullmatch(entry["sha256"])
+        ):
+            raise ValueError(f"skill files: {skillId} is not a sourceUrl and a sha256")
+    return skills
+
+
 def buildIdentity(
     projection: dict,
     readCanonical: Callable[[str], bytes],
+    skillFiles: dict[str, dict],
     *,
     sourceRevision: str,
     generatedAt: str,
@@ -61,13 +85,18 @@ def buildIdentity(
         path = canonicalPath(skillId)
         github = (skill.get("links") or {}).get("github")
         data = readCanonical(path)
+        source = github if isinstance(github, str) and github else None
+        # A hash read through another link describes another file.
+        recorded = skillFiles.get(skillId)
+        skillFile = recorded["sha256"] if recorded and recorded["sourceUrl"] == source else None
         skills[skillId] = {
             "contentSha256": hashlib.sha256(data).hexdigest(),
             # The Tree's own behavioural identity (the digest Arbor pins carry), so a
             # prestige-only edit does not strand knowledge pinned to older bytes.
             "behavioralSha256": behavioralDigest(skillId, data),
             "canonicalPath": path,
-            "sourceUrl": github if isinstance(github, str) and github else None,
+            "sourceUrl": source,
+            "skillFileSha256": skillFile,
         }
     return {
         "schema": IDENTITY_SCHEMA,
@@ -89,7 +118,7 @@ def serializeIdentity(identity: dict) -> bytes:
 def evaluateIdentityFreshness(committed: dict, fresh: dict) -> tuple[bool, list[str], list[str]]:
     """Classify drift between a committed and a fresh identity as material or routine.
 
-    Material: a skill added or removed, a changed content or behavioural hash, path or source route,
+    Material: a skill added or removed, a changed content, behavioural or skill-file hash, path or source route,
     or any schema/corpus/derivation/count change. Routine: only the envelope's
     `generatedAt`, `sourceDigest` and `sourceRevision` moved with named records.
     """

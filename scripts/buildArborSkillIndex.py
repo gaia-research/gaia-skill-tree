@@ -20,7 +20,7 @@ if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
 from gaia_cli.arbor import ArborError, managedPath  # noqa: E402
-from gaia_cli.arborIdentity import buildIdentity, serializeIdentity  # noqa: E402
+from gaia_cli.arborIdentity import buildIdentity, readSkillFiles, serializeIdentity  # noqa: E402
 from gaia_cli.arborSkillIndex import (  # noqa: E402
     allProjectionSkills,
     buildSkillIndex,
@@ -181,8 +181,9 @@ def expectedIdentityBytes(root: Path, projectionPath: Path) -> bytes:
     def readCanonical(path: str) -> bytes:
         return managedPath(root, *Path(path).parts).read_bytes()
 
+    skillFiles = managedPath(root, "registry", "arbor", "identity", "skill-files.json")
     payload = serializeIdentity(buildIdentity(
-        normalized, readCanonical, sourceRevision=digest, generatedAt=generatedAt,
+        normalized, readCanonical, readSkillFiles(skillFiles.read_bytes()), sourceRevision=digest, generatedAt=generatedAt,
     ))
     validateAgainst(root, "identity.schema.json", payload)
     return payload

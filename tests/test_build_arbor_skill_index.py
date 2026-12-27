@@ -57,6 +57,9 @@ def indexValidator() -> Draft7Validator:
 def repo(tmp_path, monkeypatch):
     shutil.copytree(ROOT / "registry/arbor/contracts", tmp_path / "registry/arbor/contracts")
     (tmp_path / "registry/arbor/retrieval").mkdir(parents=True)
+    (tmp_path / "registry/arbor/identity").mkdir()
+    (tmp_path / "registry/arbor/identity/skill-files.json").write_text(
+        json.dumps({"schema": "gaia.arbor-skill-files/v1", "skills": {}}), encoding="utf-8")
     projection = tmp_path / "registry" / "named-skills.json"
     projection.write_text(json.dumps(sampleProjection()), encoding="utf-8")
     expansions = {}

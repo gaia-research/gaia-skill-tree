@@ -25,9 +25,11 @@ sys.path.insert(0, str(ROOT / "src"))
 from gaia_cli.arbor import behavioralDigest, identityState, subjectApplicability  # noqa: E402
 from gaia_cli.arborIdentity import (  # noqa: E402
     IDENTITY_SCHEMA,
+    SKILL_FILES_SCHEMA,
     buildIdentity,
     canonicalPath,
     evaluateIdentityFreshness,
+    readSkillFiles,
     serializeIdentity,
     skillsDigest,
 )
@@ -49,6 +51,15 @@ SKILLS = {
     "a/two": b"# two\r\nwindows endings stay exact\r\n",
     "b/three": "# three ☃\n".encode("utf-8"),
 }
+
+
+ONE_URL = "https://github.com/a/one/blob/main/SKILL.md"
+
+
+def recordSkillFiles(root: Path, skills: dict) -> None:
+    path = root / "registry/arbor/identity/skill-files.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"schema": SKILL_FILES_SCHEMA, "skills": skills}), encoding="utf-8")
 
 
 def validator() -> Draft7Validator:
@@ -80,6 +91,7 @@ def repo(tmp_path, monkeypatch):
         canonical = tmp_path / canonicalPath(skillId)
         canonical.parent.mkdir(parents=True, exist_ok=True)
         canonical.write_bytes(content)
+    recordSkillFiles(tmp_path, {"a/one": {"sourceUrl": ONE_URL, "sha256": "1" * 64}})
     monkeypatch.setattr(builder, "ROOT", tmp_path)
 
     def standIn(root, out):
@@ -112,6 +124,8 @@ def test_committed_pins_equal_the_bytes_of_the_canonical_files_and_the_index_rou
         assert entry["contentSha256"] == hashlib.sha256(data).hexdigest()
         assert entry["behavioralSha256"] == behavioralDigest(skillId, data)
         assert entry["sourceUrl"] == docs[skillId]["links"].get("github")
+        assert entry["skillFileSha256"] is None or entry["sourceUrl"]
+    assert any(entry["skillFileSha256"] for entry in COMMITTED["skills"].values())
 
 
 def test_runtime_subjects_join_the_identity_on_current_canonical_bytes():
@@ -193,6 +207,31 @@ def test_a_behavioural_hash_change_alone_is_a_hard_freshness_failure(repo, docsR
     assert "a/two: identity fields changed: ['behavioralSha256']" in capsys.readouterr().out
 
 
+def test_the_skill_file_hash_is_published_only_for_the_link_it_was_read_through(repo):
+    skills = identityOf(repo)["skills"]
+    assert skills["a/one"]["skillFileSha256"] == "1" * 64
+    assert skills["a/two"]["skillFileSha256"] is None and skills["b/three"]["skillFileSha256"] is None
+    recordSkillFiles(repo, {"a/one": {"sourceUrl": ONE_URL.replace("main", "v2"), "sha256": "1" * 64}})
+    assert identityOf(repo)["skills"]["a/one"]["skillFileSha256"] is None
+
+
+def test_a_new_skill_file_hash_must_reach_the_published_identity(repo, docsRepo, capsys):
+    assert runStep(docsRepo, check=False) is True
+    recordSkillFiles(repo, {"a/one": {"sourceUrl": ONE_URL, "sha256": "2" * 64}})
+    assert runStep(docsRepo, check=True) is True
+    assert "a/one: identity fields changed: ['skillFileSha256']" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("document", [
+    [], {"schema": "other", "skills": {}}, {"schema": SKILL_FILES_SCHEMA, "skills": []},
+    {"schema": SKILL_FILES_SCHEMA, "skills": {"a/one": {"sourceUrl": ONE_URL}}},
+    {"schema": SKILL_FILES_SCHEMA, "skills": {"a/one": {"sourceUrl": ONE_URL, "sha256": "XYZ"}}},
+])
+def test_a_malformed_skill_file_record_is_refused(document):
+    with pytest.raises(ValueError, match="skill files"):
+        readSkillFiles(json.dumps(document).encode())
+
+
 def test_a_runtime_pin_equals_its_identity_entry_while_the_bytes_are_unchanged(repo):
     identity = identityOf(repo)
     pin = hashlib.sha256(SKILLS["a/one"]).hexdigest()
@@ -216,6 +255,8 @@ def test_contract_is_closed_to_unknown_and_malformed_fields():
         lambda d: d["skills"][first].pop("sourceUrl"),
         lambda d: d["skills"][first].pop("behavioralSha256"),
         lambda d: d["skills"][first].update(behavioralSha256="ABC"),
+        lambda d: d["skills"][first].pop("skillFileSha256"),
+        lambda d: d["skills"][first].update(skillFileSha256="ABC"),
         lambda d: d["skills"][first].update(canonicalPath="registry/named/../x.md"),
         lambda d: d["skills"].update({"no-slash": d["skills"][first]}),
         lambda d: d["skills"].clear(),
@@ -413,7 +454,7 @@ def test_pure_builder_reads_only_through_the_supplied_reader():
 
     identity = buildIdentity(
         {"buckets": {"g": [{"id": "o/s", "links": {"github": "https://example.com/r"}}]}},
-        reader, sourceRevision="sha256:" + "a" * 64, generatedAt="2026-01-01T00:00:00.000Z",
+        reader, {}, sourceRevision="sha256:" + "a" * 64, generatedAt="2026-01-01T00:00:00.000Z",
     )
     assert seen == ["registry/named/o/s.md"]
     assert identity["skills"]["o/s"]["contentSha256"] == hashlib.sha256(b"x").hexdigest()

@@ -236,7 +236,8 @@ not reconstruct or maintain a competing identity.
       "contentSha256": "<hex>",
       "behavioralSha256": "<hex>",
       "canonicalPath": "registry/named/<owner>/<slug>.md",
-      "sourceUrl": "<links.github or null>"
+      "sourceUrl": "<links.github or null>",
+      "skillFileSha256": "<hex or null>"
     }
   }
 }
@@ -256,6 +257,16 @@ commit and not a content address of the canonical files); `sourceDigest` is the
 identity's own content address, so two identity files with the same
 `sourceDigest` pin the same bytes for every skill.
 
+`skillFileSha256` is the hash of the skill's own `SKILL.md`, the file
+`sourceUrl` installs, so a consumer can recognise a copy on someone's machine.
+It is a different file from the Tree's record: never compare it with
+`contentSha256`. The docs build makes no network calls, so the hashes come from
+[`identity/skill-files.json`](identity/skill-files.json). `scripts/refreshSkillFiles.py`
+writes that record, and `skill-file-refresh.yml` runs it weekly and opens a pull
+request when an author's file changed. `null` means no hash was read through the
+current link: the link has no `SKILL.md`, or the skill or its link is newer than
+the last refresh (run the script to fill it in). `null` says nothing about the skill.
+
 **Join semantics for consumers.** A runtime subject (`runtime/index.json`) names
 `{id, contentSha256, behavioralSha256, applicable}` as pinned when its knowledge
 was recorded. Look up `skills[id]` and compare:
@@ -272,7 +283,8 @@ curation edit (#2441); always test `behavioralSha256` before declaring a mismatc
 
 Freshness follows the index's split. `gaia dev docs --check` hard-fails when the
 file is missing, is not valid JSON, or differs materially: a skill added or
-removed, any changed `contentSha256`, `behavioralSha256`, `canonicalPath` or `sourceUrl`, or a
+removed, any changed `contentSha256`, `behavioralSha256`, `canonicalPath`, `sourceUrl` or
+`skillFileSha256`, or a
 schema/corpus/derivation/count change. Because the pin is the hash of the whole
 canonical file, any edit to a `registry/named/` record, including a timeline or
 evidence event, changes it and requires regenerating the file. Only
