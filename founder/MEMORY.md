@@ -15,6 +15,21 @@ Maintained by the Orchestrator agent. Newest entries first within each section.
 > [Frontier ruling](GAIA_FRONTIER_RULING_2026-10-26.md), and the orchestrator rules.
 > **New pause/resume/recovery documents go in `founder/handovers/<initiative>/`.**
 
+## State Snapshot (2026-12-27 UTC, Fast Ship Campaign)
+
+### TLDR
+- **Everything waits on one merge:** #2797 (`dev/fast-ship-2026-12-27` into `main`). It carries #1230, #2770, #2420, #2500 and #2454, and the agent part of #2512 and #2495. The record, with exact heads, is [`reports/fast-ship-2026-12-27/CHECKPOINT.md`](reports/fast-ship-2026-12-27/CHECKPOINT.md).
+- **Eight founder questions** are in that checkpoint, and as fifteen cards on the private review page "Fast ship review". Copy the choices into the report folder word for word before acting on them. The craft page in `gaia-research` (question 1) has a deadline: the first craft resync after the merge.
+- **Kept apart for the founder:** #2775 (release), #2787 (trust engine, then its 9-skill restamp), #2778 (visible page), #2769 (raises two skills that are on hold, card MD-10 of the December 22 page) and #2715 (relaxes a custody guard; recommendation is to close it). Merge #2797 before #2715.
+- **ADR-0002 (#2793) is not ratified.** Nothing relied on it.
+- **Next orchestrator:** after the merge, check the label sync, the first Steward scan and the first "Stale Artifact Gate" runs on other pull requests. Then #2804: three `gaia dev` verbs change frozen records.
+
+### Hazards learned
+- **Editing `.github/labels.yml` deletes labels.** The sync on `main` removes every live label that the file does not declare, from all issues. Compare the live list with the file before every edit.
+- **Review the whole diff once more at the end.** Each slice had passed its own reviews. Only the last look at everything together found the label deletion and a line in the Steward's own code that its credential scanner reads as a leak.
+- **The Python job takes 30 to 45 minutes.** Put small follow-up fixes into one pull request.
+- **A local clone may be shallow.** `scripts/check_stale_artifacts.py` then stops with exit 2 on purpose. Fetch the full history or read the CI result.
+
 ## State Snapshot (2026-12-22 UTC, Holiday Steward Marathon)
 
 ### TLDR
