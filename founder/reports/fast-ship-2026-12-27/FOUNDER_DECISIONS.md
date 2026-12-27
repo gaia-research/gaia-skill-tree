@@ -49,7 +49,7 @@ State of 27 December 2026.
 | `pr-2715` | Closed, branch kept |
 | `pr-2769` | #2810 raises both skills to 3★. The method refuses 4★, because neither is the Origin of its bucket. #2769 is closed. The founder merges #2810, after #2797 |
 | the five watcher answers | #2815 lets exactly the named issues stop holding. Approved in review, goes in when its checks are green. The open issues are closed after #2797 is on `main` |
-| `fusion-glyph` | #2811 at `16b7203505dced634f264d42a53b03d8bf93d7ca`. Approved after the preview (below), so it goes into the integration branch |
+| `fusion-glyph` | #2811 at `16b7203505dced634f264d42a53b03d8bf93d7ca`. Approved after the preview (below) and merged into the integration branch |
 | `share-graph`, `auto-triage` | #2814, approved in review. Goes into the integration branch when its checks are green |
 | `required-check` | After the merge of #2797, the founder makes "Stale Artifact Gate" a required check |
 

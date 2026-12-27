@@ -10,7 +10,7 @@ ADR-0002 (#2793) is not ratified. Nothing here relies on it.
 
 | Issue | State after #2797 is merged |
 |---|---|
-| #1230 | Complete. One related choice, the mark of a fusion in the terminal, is #2811 |
+| #1230 | Complete, with the fusion mark (#2811) and the share page and older graph (#2814) |
 | #2770 | Complete |
 | #2420 | Complete |
 | #2512, #2495 | The writer is complete, and the founder settled 36 older issues by name. `garrytan/gstack` and `ruvnet/ruflo` get their umbrella after #2203, #2226 and #1833 are closed. That happens after this merge, so both issues stay open until then |
@@ -46,6 +46,7 @@ ADR-0002 (#2793) is not ratified. Nothing here relies on it.
 | #2805, fixes from the aggregate review | `0df62e233f0b7bdc308addac17e65adf893b3f68` | `b759df9adfb4a21ceb1c322a0c894b10949911e9` | Independent review of this head; CI 16 passed, 2 skipped, 0 failed |
 | #2806, this file | `0d3c16b00bcbe25a904f8caac9b575b3e0801740` | `7e08775bef9be01e6c93609d3fc1d9864210dfa5` | Text only |
 | #2808, the founder's answers | `2accc87197a7ee22bf67cf1dfbfbb6e5388b1482` | `4218d3dd5a424c65249d83bd1ebe0770831d4bed` | Text only; CI 9 passed, 0 failed |
+| #2811, fusion mark in the terminal (#1230) | `16b7203505dced634f264d42a53b03d8bf93d7ca` | `4b4b19af1b62c8144141229886e403cb931274c1` | Independent review of this head; the founder approved it after a preview; CI 11 passed, 2 skipped, 0 failed |
 | #2814, share page, older graph, triage rule (#1230) | `4e95941bc57ac2bf4f01750d45f28a2540321848` | not merged yet | Two independent reviews, the last on this head with a design attestation; CI running |
 | #2815, settled watcher issues (#2512) | `4155a1fdab57086b3b34a3d21e0d5d6b48f073c8` | not merged yet | Two independent reviewers, the last on this head; CI running |
 
@@ -77,7 +78,6 @@ tests passed.
 | #2787 | `7f728628cb2c441e7875f7b5630d755de9ab7734` | Trust engine. On hold by the founder |
 | #2778 | `9485d3d40c619274eac02d5195e12b3ed2a3e224` | Visible change on `/trust/`. A preview was deployed. Founder decides |
 | #2810 | `2955b3d69038cddb882241e59eeaaf998b274e64` | Raises two Emil Kowalski skills to 3★. Founder merges, after #2797 |
-| #2811 | `16b7203505dced634f264d42a53b03d8bf93d7ca` | The open diamond for fusions in the terminal. Visible, and touches `registry/schema`. Founder merges |
 | gaia-research #397 | `3d5166a16424d59d08d148a12363dc3db66770f5` | Prepares the fusion game for the filled table. Merge it before #2797 |
 | #2769 | `2dd0cfc37edd11ab30dd789c236a8cdffaaf68f6` | Closed. Its dispositions are in #2802, its star change in #2810 |
 | #2715 | `8e10c7b6a80d9d1f3271856b050ef8b92f9f6c2d` | Closed by the founder's choice. The branch stays |
@@ -98,7 +98,7 @@ Trial merges of #2775, #2787 and #2778 on `b759df9a` were clean. The first round
   `scripts/generateNamedIndex.py`, Steward code and skills, `docs/guard-topology.md`.
 - **Merge gate tests:** `tests/test_steward_oneshot_gate.py` lists `stale-artifact-guard.yml` among the read-only workflows, where a
   Steward one-shot run may change script lines. `tests/test_oneshot_merge_gate.py` gains two label tests.
-- **Schema description text**, no rule change. The `type` list in `docs/api/v1/openapi.json` and both API clients.
+- **Schemas:** description text, and the mark of the type fusion in `registry/schema/meta.json` (#2811). No rule change. The `type` list in `docs/api/v1/openapi.json` and both API clients.
 - **Public pages:** `docs/okf/` and two removed leftover pages (#2790), text in the CLI reference, one sentence in
   `docs/index.md`. Fusions are drawn as fusions on the share page and in the older 3D graph (#2814). The other two `docs/js` files lose
   only tables that nothing reads.
