@@ -48,9 +48,9 @@ State of 27 December 2026.
 | `pr-2778` | A preview of the page was deployed. Waits for the founder's decision |
 | `pr-2715` | Closed, branch kept |
 | `pr-2769` | #2810 raises both skills to 3★. The method refuses 4★, because neither is the Origin of its bucket. #2769 is closed. #2810 is approved (below) and goes into `main` after #2797 |
-| the five watcher answers | #2815 lets exactly the named issues stop holding. Approved in review, goes in when its checks are green. The open issues are closed after #2797 is on `main` |
+| the five watcher answers | #2815 lets exactly the named issues stop holding. Merged into the integration branch. The instruction in #2226 moved to #2817. The open issues are closed after #2797 is on `main` |
 | `fusion-glyph` | #2811 at `16b7203505dced634f264d42a53b03d8bf93d7ca`. Approved after the preview (below) and merged into the integration branch |
-| `share-graph`, `auto-triage` | #2814, approved in review. Goes into the integration branch when its checks are green |
+| `share-graph`, `auto-triage` | #2814, merged into the integration branch |
 | `required-check` | After the merge of #2797, the founder makes "Stale Artifact Gate" a required check |
 
 ## Approval in the session, 27 December
@@ -68,6 +68,12 @@ The message before the approval named four other updates, so this is read as the
 `2955b3d69038cddb882241e59eeaaf998b274e64`, #2814 at `4e95941bc57ac2bf4f01750d45f28a2540321848`, #2815 at
 `4155a1fdab57086b3b34a3d21e0d5d6b48f073c8`, and the record text of #2816. Neither message names #2775 or #2778, and neither says who merges into
 `main`. So those two still wait, and nothing goes into `main` on these words alone.
+
+A moment later the founder added:
+
+> go do your merges, checked preview and all.
+
+The campaign carried out its merges into the integration branch on this. For the merges into `main` it asked once more, with the pull requests named.
 
 ## Still to decide
 

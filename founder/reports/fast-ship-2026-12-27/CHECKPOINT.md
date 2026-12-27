@@ -47,8 +47,8 @@ ADR-0002 (#2793) is not ratified. Nothing here relies on it.
 | #2806, this file | `0d3c16b00bcbe25a904f8caac9b575b3e0801740` | `7e08775bef9be01e6c93609d3fc1d9864210dfa5` | Text only |
 | #2808, the founder's answers | `2accc87197a7ee22bf67cf1dfbfbb6e5388b1482` | `4218d3dd5a424c65249d83bd1ebe0770831d4bed` | Text only; CI 9 passed, 0 failed |
 | #2811, fusion mark in the terminal (#1230) | `16b7203505dced634f264d42a53b03d8bf93d7ca` | `4b4b19af1b62c8144141229886e403cb931274c1` | Independent review of this head; the founder approved it after a preview; CI 11 passed, 2 skipped, 0 failed |
-| #2814, share page, older graph, triage rule (#1230) | `4e95941bc57ac2bf4f01750d45f28a2540321848` | not merged yet | Two independent reviews, the last on this head with a design attestation; CI running |
-| #2815, settled watcher issues (#2512) | `4155a1fdab57086b3b34a3d21e0d5d6b48f073c8` | not merged yet | Two independent reviewers, the last on this head; CI running |
+| #2814, share page, older graph, triage rule (#1230) | `4e95941bc57ac2bf4f01750d45f28a2540321848` | `3b1db5129d9fdce8fa16ea85d9e21798866920f4` | Two independent reviews, the last on this head with a design attestation; CI 11 passed, 2 skipped, 0 failed |
+| #2815, settled watcher issues (#2512) | `4155a1fdab57086b3b34a3d21e0d5d6b48f073c8` | `866f0e41bc6d4d52ac5aa1df3d145f61e7464c5b` | Two independent reviewers, the last on this head; CI 10 passed, 2 skipped, 0 failed; `--verify` exit 0 right before the merge |
 
 No review was done by the agent that wrote the code. After #2803, three more reviewers read the whole diff against `main`, one
 each for interactions, authority, and site and CI. They found the label deletion and a false credential alarm in the
@@ -108,7 +108,7 @@ Trial merges of #2775, #2787 and #2778 on `b759df9a` were clean. The first round
 **After the merge, in this order**
 
 1. The founder makes "Stale Artifact Gate" a required check in the Main Ruleset (#2500).
-2. The instruction about `garrytan/modernize` moves from #2226 to its own issue. The draft is ready.
+2. Done already: the instruction about `garrytan/modernize` moved from #2226 to #2817, word for word.
 3. `legacy_migration_plan.py --verify` runs again with both digests. If anything changed, stop.
 4. #2203, #2226 and #1833 are closed without any edit, #1833 with the reason "not planned".
 5. The next scheduled watcher run creates one umbrella for each repository. Check steps 8 and 9 of the migration plan, then close #2512 and #2495.
