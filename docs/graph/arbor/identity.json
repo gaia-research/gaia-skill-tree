@@ -1,8 +1,8 @@
 {
   "schema": "gaia.arbor-identity/v1",
-  "sourceRevision": "sha256:fb59e45c9a70b71d1cb3cfc219de6e1761feff91c302723c3021ffb4cb69fb0c",
-  "sourceDigest": "sha256:e46ae7458a4711e85d7ecdac9a706da774ac9b7f8da20706316bc1198e5733f6",
-  "generatedAt": "2026-12-22T00:00:00.000Z",
+  "sourceRevision": "sha256:ac7cd551b1e18b90a91a2b0d57a6131eb53844883808752dd254fcfae013838d",
+  "sourceDigest": "sha256:f2ec06e524dd3e6ad2fb00f41adce5f161f4a7433c9893adb67894e0405e6161",
+  "generatedAt": "2026-12-27T00:00:00.000Z",
   "corpus": "https://gaiaskilltree.com",
   "derivation": "contentSha256 = sha256 of the bytes of registry/named/<id>.md at sourceRevision",
   "counts": {
@@ -395,7 +395,7 @@
       "skillFileSha256": "ceb9dd3fe912615830f725a0120ccf8d012d15a6218001a5cd6c15d38e39a957"
     },
     "emilkowalski/apple-design": {
-      "contentSha256": "54f479d31e9db6fadde274aec3dd2a988b1200aa2ceba320c1c56ddbd7aa080c",
+      "contentSha256": "87f43933ede7435f297021676d35c884a968881b22d9f6e540df0d9b313bad7a",
       "behavioralSha256": "892aab69f0dae0c59d8e17a39fb49834a65b0c22f38002c97253b150b3bcf4fb",
       "canonicalPath": "registry/named/emilkowalski/apple-design.md",
       "sourceUrl": "https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/apple-design/SKILL.md",
@@ -409,7 +409,7 @@
       "skillFileSha256": "e7eec1d70ac56a04255e9c0dbe98084ea3d544cc04aaad34f32c95d6fa9dff5e"
     },
     "emilkowalski/emil-design-eng": {
-      "contentSha256": "46596c36b9eba995cc11b16c6d602a230c3853f1d1f0ce913e0ed48307eb079c",
+      "contentSha256": "8993a2db6a0068c6581ae7b191c59002ada6690ac4f6e3a0c1bd7cb235c05263",
       "behavioralSha256": "8e0367401c483491a390742d877c7e073b7ac1701553bf8d0ccace71bba3ea55",
       "canonicalPath": "registry/named/emilkowalski/emil-design-eng.md",
       "sourceUrl": "https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/emil-design-eng/SKILL.md",
