@@ -119,6 +119,7 @@ SKILL_TREE_PAGE = re.compile(rf"{SKILL_TREES}[^/]+/skill-tree\.md")
 # error otherwise.
 ROUTINE_DRIFT = (
     "docs/api/v1/",
+    "docs/graph/arbor/identity.json",
     "docs/graph/arbor/skill-index.json",
     "docs/graph/installability/index.json",
     "docs/graph/ledger/data.json",

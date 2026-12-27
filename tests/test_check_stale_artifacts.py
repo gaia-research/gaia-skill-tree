@@ -493,6 +493,7 @@ def test_ciRunsTheCheckWhenApiSourcesChange():
     ("docs/experiments/ml-graph-viz/layouts_3d.json", True),
     ("docs/graph/named/index.json", True), ("docs/graph/ledger/data.json", True),
     ("docs/graph/installability/index.json", True), ("docs/graph/arbor/skill-index.json", True),
+    ("docs/graph/arbor/identity.json", True),
     ("docs/api/v1/skills/h/a.json", True),
     ("docs/api/v1/reports/r.json", True), ("docs/reports/index.html", True), ("docs/reports/2026-w50/index.html", True),
     (GRAPH, True), ("docs/graph/gaia.gexf", True), ("docs/graph/gaia.svg", True), ("docs/tree.md", True),
