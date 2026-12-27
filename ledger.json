@@ -1,5 +1,5 @@
 {
- "generation": 2923,
+ "generation": 2924,
  "lane": {
   "entries": [
    {
@@ -2531,7 +2531,7 @@
     "state": "closed"
    },
    {
-    "attempts": 0,
+    "attempts": 1,
     "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
     "firstQueuedAt": "2026-11-04T02:54:14.093628Z",
     "history": [
@@ -2570,6 +2570,12 @@
       "from": "closed",
       "reason": "condition observed again after closing",
       "to": "queued"
+     },
+     {
+      "at": "2026-12-27T02:55:41.419946Z",
+      "from": "queued",
+      "reason": "handed out as dispatch-4923b2d1bab3e9660625",
+      "to": "dispatched"
      }
     ],
     "lastTransitionAt": "2026-12-27T02:55:41.419946Z",
@@ -2577,7 +2583,7 @@
     "priority": 2.916,
     "rule": "trust-calibration-drift",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "queued"
+    "state": "dispatched"
    },
    {
     "attempts": 1,
@@ -8825,7 +8831,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-27T02:51:42.995258Z",
-   "expiresAt": "2026-12-27T03:27:49.579681Z",
+   "expiresAt": "2026-12-27T03:30:04.424623Z",
    "holder": "run-20261227T025142Z-5df41302"
   }
  },
@@ -226611,6 +226617,34 @@
      "status": "pending",
      "stepId": "build:be5b23ce3a6b:1",
      "type": "agent.build"
+    },
+    {
+     "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
+     "emittedAt": "2026-12-27T02:55:41.419946Z",
+     "idempotencyKey": "dispatch-4923b2d1bab3e9660625:1",
+     "params": {
+      "allowedModels": [
+       "haiku",
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "base": "dev/steward-integration",
+      "branch": "steward/b/trust-calibration-drift-1e272e3600be",
+      "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
+      "dispatchId": "dispatch-4923b2d1bab3e9660625",
+      "effortRequired": true,
+      "outputs": {
+       "diffPath": ".gaia/steward/full/run-20261227T025142Z-5df41302/build-1e272e3600be.diff",
+       "proofPath": ".gaia/steward/full/run-20261227T025142Z-5df41302/build-1e272e3600be.proof.json"
+      },
+      "promptPath": ".gaia/steward/full/run-20261227T025142Z-5df41302/build-1e272e3600be.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "build:1e272e3600be:1",
+     "type": "agent.build"
     }
    ],
    "actor": "cli",
@@ -227321,6 +227355,14 @@
      "kind": "agent.build",
      "status": "awaiting",
      "stepId": "build:be5b23ce3a6b:1"
+    },
+    {
+     "at": "2026-12-27T02:55:41.419946Z",
+     "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
+     "idempotencyKey": "dispatch-4923b2d1bab3e9660625:1",
+     "kind": "agent.build",
+     "status": "awaiting",
+     "stepId": "build:1e272e3600be:1"
     }
    ],
    "thinkingEfforts": [],
@@ -227331,7 +227373,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-27T02:57:49.585830Z",
+ "updatedAt": "2026-12-27T03:00:04.430773Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -230331,26 +230373,16 @@
    ],
    "attempt": 1,
    "authority": "B",
-   "baseBranch": "dev/steward-oneshot-2756",
+   "baseBranch": "dev/steward-integration",
    "branch": "steward/b/trust-calibration-drift-1e272e3600be",
-   "build": {
-    "agentId": "a05d83f19745d71a5",
-    "attempt": 1,
-    "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-1e272e3600be.diff",
-    "dispatchId": "dispatch-4923b2d1bab3e9660625",
-    "noChange": false,
-    "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-1e272e3600be.proof.json",
-    "recordedAt": "2026-12-22T14:23:17.399603Z",
-    "summary": "Reproduced the below-ceiling finding and ran the one governed calibration of emilkowalski/emil-design-eng from 2 stars to 3 stars; the diff is that record only."
-   },
+   "build": null,
    "createdAt": "2026-12-22T14:08:52.435350Z",
    "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
    "dispatchId": "dispatch-4923b2d1bab3e9660625",
-   "dispatchedAt": "2026-12-22T14:08:52.435350Z",
+   "dispatchedAt": "2026-12-27T02:55:41.419946Z",
    "evidence": {
-    "buildBundle": "e2c89f4850aac4a8bb0271483036e752b7143c997609d31e2b9d7e2a0e6ec1ae",
-    "dispatchBundle": "d245fe8961a5ff603e35b1aac630565e15297a1deaf0a1d6adc2d4928cb6e59a",
-    "evidenceCommit": "a776080d8d8ade7624e24ddaec2205675ba8f5c8"
+    "dispatchBundle": "f686c1af46b7eb971d669477396f5e4c0a85ca7ce2c1d2260488bd7c78f714bf",
+    "evidenceCommit": "2eed83ad416a72653629da8441c0d629e16625ca"
    },
    "history": [
     {
@@ -230376,6 +230408,12 @@
      "from": "landed",
      "reason": "re-observation steward-20261225T030942Z-45c8ca3feac7a36e: debt resolved by observation (work was landed)",
      "to": "resolved"
+    },
+    {
+     "at": "2026-12-27T02:55:41.419946Z",
+     "from": "resolved",
+     "reason": "dispatched as dispatch-4923b2d1bab3e9660625 (attempt 1)",
+     "to": "building"
     }
    ],
    "kind": "trust_calibration_drift",
@@ -230398,7 +230436,7 @@
      "verifierPromptPath": ".gaia/steward/full/run-20261222T152102Z-69bc41b7/verify-1e272e3600be.prompt.md"
     }
    ],
-   "promptPath": ".gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-1e272e3600be.prompt.md",
+   "promptPath": ".gaia/steward/full/run-20261227T025142Z-5df41302/build-1e272e3600be.prompt.md",
    "pullRequest": null,
    "resolvedBy": {
     "kind": "lane_repair",
@@ -230408,17 +230446,11 @@
     "verifiedBy": "a669ace6e4b6101a3"
    },
    "routine": "gaia-trust-calibration-steward",
-   "runId": "run-20261222T140348Z-ff20a4a3",
+   "runId": "run-20261227T025142Z-5df41302",
    "source": "trust-calibration-drift",
-   "state": "resolved",
-   "updatedAt": "2026-12-25T03:11:57.946399Z",
-   "verification": {
-    "agentId": "a669ace6e4b6101a3",
-    "rationale": "The build is correct and within its Class B envelope: one gaia dev calibrate write, 2 stars to 3 stars, on the subject record only. It must not be integrated until the founder says whether HOLD-008 ('stays 2 stars', 2026-12-01) also bars the 3-star calibration. Replayed on the base: TM 129.67, grade A, target 3 stars, no preflight refuses, calibrationViolations returns nothing.",
-    "recordedAt": "2026-12-22T15:49:27.149726Z",
-    "stage": "judged",
-    "verdict": "accept"
-   }
+   "state": "building",
+   "updatedAt": "2026-12-27T02:55:41.419946Z",
+   "verification": null
   },
   "debt:trust_calibration_drift:emilkowalski-find-animation-opportunities:8bb20c9945bcfaaa": {
    "assignments": [
