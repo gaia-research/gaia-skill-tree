@@ -14,9 +14,12 @@ Usage
     python scripts/upstream_watcher/legacy_migration_plan.py --verify FILE [--expect-digest SHA256 ...]
 
 The plan covers exactly the issues the writer holds, because the writer's own ``inspect_history``
-selects them. ``--verify`` reads the same issues again, builds the plan afresh and fails when an
-issue changed or the saved plan says something else. It prints the digest of each saved packet. Pass
-the approved digest as ``--expect-digest`` to prove that the file is the approved one.
+selects them. Issues that a founder ruling settled (``legacy_settlement``) stay in the plan, so an
+approved plan can still be verified after the ruling is in the code.
+
+``--verify`` reads the same issues again, builds the plan afresh and fails when an issue changed or
+the saved plan says something else. It prints the digest of each saved packet. Pass the approved
+digest as ``--expect-digest`` to prove that the file is the approved one.
 
 Exit codes: 0 plan written or verified, 1 bad arguments, 3 refused, changed or not the expected plan.
 """
@@ -246,8 +249,8 @@ def buildPacket(repo: str, live: dict, gh, authority: dict, *, observedAt: str, 
         raise PlanRefused(f"{repo} is not the release source of any suite in the registry")
     policy = repository_batch.policy_record() if policy is None else policy
 
-    def inspect(name):
-        return repository_batch.inspect_history(name, live, gh, authority, policy, historicalLoader)
+    def inspect(name):  # the last argument also lists the issues a ruling settled
+        return repository_batch.inspect_history(name, live, gh, authority, policy, historicalLoader, True)
     found, holds, native = inspect(repo)
     if not holds:
         raise PlanRefused(f"{repo} has no legacy issue that holds it")

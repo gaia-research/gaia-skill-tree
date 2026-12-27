@@ -4,6 +4,8 @@ Virtual issue projections isolate each named finding's carry-forward/processed
 history. They are never sent to GitHub. Only the complete repository envelope is
 written; legacy issues are immutable migration holds, never projected as another
 named finding. No policy record can enable execution of a legacy migration.
+The only legacy issues that do not hold are the closed ones the founder settled
+by number and body digest (``legacy_settlement``).
 """
 from __future__ import annotations
 
@@ -14,7 +16,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from scripts.upstream_watcher import batch, envelope, prechecks, records
+from scripts.upstream_watcher import batch, envelope, legacy_settlement, prechecks, records
 from scripts.upstream_watcher.approval import APPROVAL_RE, APPROVAL_RESET_MARKER, PayloadError, extract_payload
 from scripts.upstream_watcher.live import GhError, canonical_umbrellas, read_live, umbrella_suite
 
@@ -183,11 +185,15 @@ def namingIssue(number):
         raise type(exc)(f"issue #{number}: {exc}") from exc
 
 
-def inspect_history(repo, live, gh, authority, policy, historical_loader):
+def inspect_history(repo, live, gh, authority, policy, historical_loader, includeSettled=False):
     """Validate every claimed OPEN target and closed repository history before writes.
 
     An unfinished create, open or closed, has nothing to validate. It appears in neither the holds
     nor the envelopes, so a caller that needs a stored payload for it finds none.
+
+    A closed legacy issue that the founder settled for *repo* is validated like the others, but it is
+    not a hold. *includeSettled* lists it all the same. Only the read-only plan tool asks for that, so
+    that an approved plan can still be verified.
     """
     found = canonical_umbrellas(live["issues"], repo)
     if found.ambiguous:
@@ -230,7 +236,8 @@ def inspect_history(repo, live, gh, authority, policy, historical_loader):
                 pass
         if claimed:
             matching[issue["number"]] = issue
-    holds, envelopes = [], {}
+    holds, envelopes, settled = [], {}, []
+    approved = {} if includeSettled else legacy_settlement.approvedDigests(repo)
     for number, issue in sorted(matching.items()):
         with namingIssue(number):
             if isPlaceholder(issue):
@@ -250,7 +257,13 @@ def inspect_history(repo, live, gh, authority, policy, historical_loader):
             if "candidateRecords" in payload:
                 original_rows = records.read_rows(gh.list_comments(number), payload["candidateRecords"])
                 plan = envelope.seal({**plan, "originalRecordRows": original_rows})
+            if legacy_settlement.isSettled(issue, plan, approved):
+                settled.append(number)
+                continue
             holds.append(plan)
+    if settled:
+        print(f"::notice::{repo}: closed legacy issues settled by founder ruling, not holding: "
+              + ", ".join(f"#{number}" for number in settled), file=sys.stderr)
     return found, holds, envelopes
 
 
