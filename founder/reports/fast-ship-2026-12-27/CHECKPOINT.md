@@ -10,10 +10,10 @@ ADR-0002 (#2793) is not ratified. Nothing here relies on it.
 
 | Issue | State after #2797 is merged |
 |---|---|
-| #1230 | All agent work done. Stays open for three founder answers (below) |
+| #1230 | Complete. One related choice, the mark of a fusion in the terminal, is #2811 |
 | #2770 | Complete |
 | #2420 | Complete |
-| #2512, #2495 | The writer is complete. `garrytan/gstack` and `ruvnet/ruflo` still get no umbrella: older issues hold them. That needs a founder ruling and then a small reader change, which is not written yet |
+| #2512, #2495 | The writer is complete, and the founder settled 36 older issues by name. `garrytan/gstack` and `ruvnet/ruflo` get their umbrella after #2203, #2226 and #1833 are closed. That happens after this merge, so both issues stay open until then |
 | #2500 | Complete. The new check does not block until it is a required check |
 | #2454 | Complete |
 
@@ -44,6 +44,10 @@ ADR-0002 (#2793) is not ratified. Nothing here relies on it.
 | #2800, #2512 and #2495 | `b2f5a011c29613ac092f585f4fbe55b04019a85d` | `0617e118148db123ed185bf7a6b62d3827d6d431` | Two review rounds, the last on this head; CI 12 passed, 0 failed |
 | #2803, review notes of the four streams | `969cc4f4105554bb27dc20cdff505a6bbbbb6a03` | `b1f86b6b46995366fbc0954b5644d7d2b5e27417` | Each stream reviewed at its own head; CI 16 passed, 0 failed |
 | #2805, fixes from the aggregate review | `0df62e233f0b7bdc308addac17e65adf893b3f68` | `b759df9adfb4a21ceb1c322a0c894b10949911e9` | Independent review of this head; CI 16 passed, 2 skipped, 0 failed |
+| #2806, this file | `0d3c16b00bcbe25a904f8caac9b575b3e0801740` | `7e08775bef9be01e6c93609d3fc1d9864210dfa5` | Text only |
+| #2808, the founder's answers | `2accc87197a7ee22bf67cf1dfbfbb6e5388b1482` | `4218d3dd5a424c65249d83bd1ebe0770831d4bed` | Text only; CI 9 passed, 0 failed |
+| #2814, share page, older graph, triage rule (#1230) | `4e95941bc57ac2bf4f01750d45f28a2540321848` | not merged yet | Two independent reviews, the last on this head with a design attestation; CI running |
+| #2815, settled watcher issues (#2512) | `4155a1fdab57086b3b34a3d21e0d5d6b48f073c8` | not merged yet | Two independent reviewers, the last on this head; CI running |
 
 No review was done by the agent that wrote the code. After #2803, three more reviewers read the whole diff against `main`, one
 each for interactions, authority, and site and CI. They found the label deletion and a false credential alarm in the
@@ -67,22 +71,25 @@ tests passed.
 
 ## Pull requests kept apart
 
-| PR | Head | Why it is not in the integration branch | Rehearsed on `0617e118` |
-|---|---|---|---|
-| #2775 | `f9f661131f773273d6d923f7ee217fc1182a0f5e` | Release workflow and supply chain | Clean merge, guards pass, 12 tests pass |
-| #2787 | `7f728628cb2c441e7875f7b5630d755de9ab7734` | Trust engine. Needs the 9-skill restamp in its body after the merge | Clean merge, guards pass, 99 tests pass |
-| #2778 | `9485d3d40c619274eac02d5195e12b3ed2a3e224` | Visible change on `/trust/` | Clean merge, guards pass, 19 Python and 17 page-script tests pass |
-| #2769 | `2dd0cfc37edd11ab30dd789c236a8cdffaaf68f6` | Its dispositions landed through #2802. What is left raises `emilkowalski/apple-design` and `emil-design-eng` to 3★. Both are on hold until the founder answers card MD-10 (question 8) | Not rehearsed |
-| #2715 | `8e10c7b6a80d9d1f3271856b050ef8b92f9f6c2d` | It relaxes the frozen-custody guard (question 7) | Contains `0617e118`. Two independent reviews approve this head; CI 29 passed, 2 skipped, 0 failed. Base is the integration branch, so its diff shows only its own six files |
+| PR | Head | State |
+|---|---|---|
+| #2775 | `f9f661131f773273d6d923f7ee217fc1182a0f5e` | Release workflow. The founder asked whether it adds an automatic release. It does not, and its description now says so. Founder merges |
+| #2787 | `7f728628cb2c441e7875f7b5630d755de9ab7734` | Trust engine. On hold by the founder |
+| #2778 | `9485d3d40c619274eac02d5195e12b3ed2a3e224` | Visible change on `/trust/`. A preview was deployed. Founder decides |
+| #2810 | `2955b3d69038cddb882241e59eeaaf998b274e64` | Raises two Emil Kowalski skills to 3★. Founder merges, after #2797 |
+| #2811 | `16b7203505dced634f264d42a53b03d8bf93d7ca` | The open diamond for fusions in the terminal. Visible, and touches `registry/schema`. Founder merges |
+| gaia-research #397 | `3d5166a16424d59d08d148a12363dc3db66770f5` | Prepares the fusion game for the filled table. Merge it before #2797 |
+| #2769 | `2dd0cfc37edd11ab30dd789c236a8cdffaaf68f6` | Closed. Its dispositions are in #2802, its star change in #2810 |
+| #2715 | `8e10c7b6a80d9d1f3271856b050ef8b92f9f6c2d` | Closed by the founder's choice. The branch stays |
 
-A second trial merge on the final tree, `b759df9a`, is clean for #2775, #2787, #2778 and #2715. Their tests were not run again.
+Trial merges of #2775, #2787 and #2778 on `b759df9a` were clean. The first round, on `0617e118`, also ran their tests.
 
 ## Waits for the founder
 
 **At the merge of #2797**
 
-- **Merge order:** #2797 before #2715. The branch of #2715 contains this campaign.
-- **Workflows:** `pr-guards.yml`, `python-package.yml` (two more paths start it), `steward.yml`, `steward-full.yml` and the new
+- **Merge order:** gaia-research #397, then #2797, then #2810.
+- **Workflows:** `auto-triage.yml` (one rule removed), `pr-guards.yml`, `python-package.yml` (two more paths start it), `steward.yml`, `steward-full.yml` and the new
   `stale-artifact-guard.yml`.
 - **Labels:** the edit of `labels.yml` starts the label sync on `main`, which deletes every live label the file does not declare.
   #2805 declares the three that were missing (`oneshot:authorized`, `blocker`, `agentic-workflows`), so none is deleted. The
@@ -93,44 +100,33 @@ A second trial merge on the final tree, `b759df9a`, is clean for #2775, #2787, #
   Steward one-shot run may change script lines. `tests/test_oneshot_merge_gate.py` gains two label tests.
 - **Schema description text**, no rule change. The `type` list in `docs/api/v1/openapi.json` and both API clients.
 - **Public pages:** `docs/okf/` and two removed leftover pages (#2790), text in the CLI reference, one sentence in
-  `docs/index.md`. The three `docs/js` files lose only tables that nothing reads.
+  `docs/index.md`. Fusions are drawn as fusions on the share page and in the older 3D graph (#2814). The other two `docs/js` files lose
+  only tables that nothing reads.
 - **Founder records:** nine credential dispositions with six receipts (#2802), a new section in the handover of #2512, and
   this folder.
 
-**Questions**
+**After the merge, in this order**
 
-1. **Craft page (#2789).** After the merge, the next craft resync in `gaia-research` reads 163 fusion rows where it read none.
-   44 pairs on the page would show a different skill, and one test there fails. Should the research site stop reading that
-   table first, or take the new results? Recommendation: stop reading it, with a small pull request there before that
-   resync is merged. Details are in the comment on #2789.
-2. **Fusion glyph (#1230).** `◇` or `◆`? `DESIGN.md` and `CONTEXT.md` say `◇`. With this campaign `gaia tree`, `gaia share` and the
-   color check use `◇`; `registry/schema/meta.json`, cards, `gaia stats` and the skill explorer still use `◆`. Recommendation:
-   `◇` everywhere, as its own design change.
-3. **Share page and older 3D graph (#1230).** May they draw fusions as fusions? The share page shows `○` and the graph shows
-   them like basics. Recommendation: yes, after question 2.
-4. **`auto-triage.yml` (#1230).** May the rule for proposals of type `ultimate` go? No valid proposal has that type now.
-   Recommendation: yes, because every proposal is already labeled `needs-review`.
-5. **Old watcher issues (#2512).** `UPSTREAM_LEGACY_MIGRATION_PLAN.md` in this folder asks separate decisions for the open
-   issues, the closed issues and, for Ruflo, `ruvnet/agentdb`. An approval must name the repository, the decision numbers and
-   the packet digest. Before #2226 is closed, its instruction about `garrytan/modernize` needs an issue of its own.
-6. **Required check (#2500).** Should "Stale Artifact Gate" be required on `main`? Recommendation: yes, after a week without
-   false alarms.
-7. **#2715.** Should it land? It lets one documentation-link edit go ahead beside a damaged record. A damaged file that lost
-   its freeze line completely can still look intact, and `main` refuses that case today. Recommendation: close it, because
-   `git restore <file>` already solves the problem.
-8. **#2769.** Do `emilkowalski/apple-design` and `emil-design-eng` go to 3★ or stay at 2★? This is card MD-10 of the
-   [December 22 marathon](../steward-marathon-2026-12-22/CHECKPOINT.md), which has no saved answer. The record of 2026-12-01 reads
-   "No change; both stay 2★ standalone", but that card was about 4★. Recommendation, as there: raise both, in a new pull request.
-   Close #2769 either way, because its dispositions are already in here. This campaign did not check the numbers again.
+1. The founder makes "Stale Artifact Gate" a required check in the Main Ruleset (#2500).
+2. The instruction about `garrytan/modernize` moves from #2226 to its own issue. The draft is ready.
+3. `legacy_migration_plan.py --verify` runs again with both digests. If anything changed, stop.
+4. #2203, #2226 and #1833 are closed without any edit, #1833 with the reason "not planned".
+5. The next scheduled watcher run creates one umbrella for each repository. Check steps 8 and 9 of the migration plan, then close #2512 and #2495.
+6. The daily craft sync in gaia-research brings in the filled fusion table.
 
-The same questions, and one card for each pull request kept apart, are on a private review page for the founder. Its choices are
-copied into this folder word for word before anyone acts on them.
+**Answers**
+
+The founder answered the eight questions of this campaign on 27 December. The answers, what was done with them, and one new question about
+ruling C1 are in [`FOUNDER_DECISIONS.md`](FOUNDER_DECISIONS.md).
 
 ## Found on the way
 
 - #2684 is merged here, so card MD-09 of the December 22 page has one pull request less to close.
 - #2804 (new issue): `gaia dev verify-tier`, `merge --named` and `rm` change or delete frozen records on `main`. Not caused or fixed
   by this campaign.
+- #2807 (new issue): `gaia dev build` can wait forever on its own lock.
+- #2812 (new issue): the page of `gaia graph` shows an error message over a graph that works.
+- #2813 (new issue): the `dev-calibrate` playbook does not mention the Origin limit for 4★.
 
 ## Undo
 

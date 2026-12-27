@@ -19,10 +19,10 @@ Maintained by the Orchestrator agent. Newest entries first within each section.
 
 ### TLDR
 - **Everything waits on one merge:** #2797 (`dev/fast-ship-2026-12-27` into `main`). It carries #1230, #2770, #2420, #2500 and #2454, and the agent part of #2512 and #2495. The record, with exact heads, is [`reports/fast-ship-2026-12-27/CHECKPOINT.md`](reports/fast-ship-2026-12-27/CHECKPOINT.md).
-- **Eight founder questions** are in that checkpoint, and as fifteen cards on the private review page "Fast ship review". Copy the choices into the report folder word for word before acting on them. The craft page in `gaia-research` (question 1) has a deadline: the first craft resync after the merge.
-- **Kept apart for the founder:** #2775 (release), #2787 (trust engine, then its 9-skill restamp), #2778 (visible page), #2769 (raises two skills that are on hold, card MD-10 of the December 22 page) and #2715 (relaxes a custody guard; recommendation is to close it). Merge #2797 before #2715.
+- **The founder answered on 27 December.** The answers and what was done with them are in [`FOUNDER_DECISIONS.md`](reports/fast-ship-2026-12-27/FOUNDER_DECISIONS.md) beside it. One new question is open there: ruling C1 still holds new Ruflo and AgentDB issues.
+- **Merge order for the founder:** gaia-research #397, then #2797, then #2810 (two skills to 3★). #2811 (fusion mark), #2775 (release) and #2778 (visible page) can go at any time. #2787 is on hold.
 - **ADR-0002 (#2793) is not ratified.** Nothing relied on it.
-- **Next orchestrator:** after the merge, check the label sync, the first Steward scan and the first "Stale Artifact Gate" runs on other pull requests. Then #2804: three `gaia dev` verbs change frozen records.
+- **Next orchestrator:** after the merge, follow the list "After the merge, in this order" in the checkpoint. It closes #2203, #2226 and #1833, and #1833 needs the reason "not planned". Also check the label sync, the first Steward scan and the first "Stale Artifact Gate" runs on other pull requests. Then #2804: three `gaia dev` verbs change frozen records.
 
 ### Hazards learned
 - **Editing `.github/labels.yml` deletes labels.** The sync on `main` removes every live label that the file does not declare, from all issues. Compare the live list with the file before every edit.
