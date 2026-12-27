@@ -1,5 +1,5 @@
 {
- "generation": 2936,
+ "generation": 2937,
  "lane": {
   "entries": [
    {
@@ -158,14 +158,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-3f802afddcc0211e6270",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-12-27T03:24:58.712220Z",
+      "from": "dispatched",
+      "reason": "builder stopped: 2 dispatch bundles match debt (221a936a434d, a3ccd5d1cac7); name the intended one with --bundle (stop condition: gaia steward evidence accept exited 4: BLOCKED: provenance unavailable)",
+      "to": "escalated"
      }
     ],
-    "lastTransitionAt": "2026-12-27T02:55:41.419946Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-12-27T03:24:58.712220Z",
+    "lastVerdict": "escalate",
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "escalated"
    },
    {
     "attempts": 1,
@@ -226788,6 +226794,16 @@
      "debtId": "debt:credential_review:agents-skills-impeccable-scripts-detector-engine:ba1998a470fd5785",
      "emittedAt": "2026-12-27T02:55:41.419946Z",
      "idempotencyKey": "dispatch-3f802afddcc0211e6270:1",
+     "outcome": {
+      "agentId": "builder-haiku-4137d116b420",
+      "blocked": {
+       "reason": "2 dispatch bundles match debt (221a936a434d, a3ccd5d1cac7); name the intended one with --bundle",
+       "stopCondition": "gaia steward evidence accept exited 4: BLOCKED: provenance unavailable"
+      },
+      "effort": "high",
+      "model": "haiku",
+      "summary": "BLOCKED: provenance unavailable at evidence accept (ambiguous dispatch bundles for the debt); builder stopped before any repo work"
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -226808,7 +226824,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20261227T025142Z-5df41302/build-4137d116b420.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-27T03:24:58.712185Z",
+     "status": "done",
      "stepId": "build:4137d116b420:1",
      "type": "agent.build"
     },
@@ -226966,6 +226983,18 @@
      "model": "haiku",
      "role": "builder",
      "stepId": "build:a728408264ac:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "builder-haiku-4137d116b420",
+     "at": "2026-12-27T03:24:58.712220Z",
+     "costUsd": null,
+     "debtId": "debt:credential_review:agents-skills-impeccable-scripts-detector-engine:ba1998a470fd5785",
+     "effort": "high",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:4137d116b420:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -227906,11 +227935,11 @@
      "stepId": "build:13b473c90b63:1"
     },
     {
-     "at": "2026-12-27T02:55:41.419946Z",
+     "at": "2026-12-27T03:24:58.712185Z",
      "debtId": "debt:credential_review:agents-skills-impeccable-scripts-detector-engine:ba1998a470fd5785",
      "idempotencyKey": "dispatch-3f802afddcc0211e6270:1",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:4137d116b420:1"
     },
     {
@@ -227945,11 +227974,11 @@
    "tokensOut": 0,
    "trigger": "scheduled",
    "unresolvedWork": [],
-   "updatedAt": "2026-12-27T03:24:51.865616Z"
+   "updatedAt": "2026-12-27T03:24:58.712185Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-27T03:24:51.870890Z",
+ "updatedAt": "2026-12-27T03:24:58.717435Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -228181,11 +228210,28 @@
      "stepId": "verify:4137d116b420:1",
      "tokensIn": null,
      "tokensOut": null
+    },
+    {
+     "agentId": "builder-haiku-4137d116b420",
+     "at": "2026-12-27T03:24:58.712220Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:4137d116b420:1",
+     "tokensIn": null,
+     "tokensOut": null
     }
    ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "dev/steward-integration",
+   "blocker": {
+    "agentId": "builder-haiku-4137d116b420",
+    "reason": "2 dispatch bundles match debt (221a936a434d, a3ccd5d1cac7); name the intended one with --bundle",
+    "recordedAt": "2026-12-27T03:24:58.712220Z",
+    "stopCondition": "gaia steward evidence accept exited 4: BLOCKED: provenance unavailable"
+   },
    "branch": "steward/b/credential-review-4137d116b420",
    "build": null,
    "createdAt": "2026-12-23T03:07:05.823373Z",
@@ -228226,6 +228272,12 @@
      "from": "resolved",
      "reason": "dispatched as dispatch-3f802afddcc0211e6270 (attempt 1)",
      "to": "building"
+    },
+    {
+     "at": "2026-12-27T03:24:58.712220Z",
+     "from": "building",
+     "reason": "builder stopped: 2 dispatch bundles match debt (221a936a434d, a3ccd5d1cac7); name the intended one with --bundle (stop condition: gaia steward evidence accept exited 4: BLOCKED: provenance unavailable)",
+     "to": "escalated"
     }
    ],
    "kind": "credential_review",
@@ -228256,8 +228308,8 @@
    "routine": "credential-review",
    "runId": "run-20261227T025142Z-5df41302",
    "source": "secret-scan",
-   "state": "building",
-   "updatedAt": "2026-12-27T02:55:41.419946Z",
+   "state": "escalated",
+   "updatedAt": "2026-12-27T03:24:58.712220Z",
    "verification": null
   },
   "debt:credential_review:agents-skills-impeccable-scripts-live-browser-js:e545fe38dac6fa60": {
