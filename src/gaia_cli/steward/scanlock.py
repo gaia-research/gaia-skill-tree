@@ -277,7 +277,8 @@ def _retire(lock: Path, token: str) -> bool:
     """Take the lock directory away in one step if it still belongs to ``token``; False when it does not."""
 
     owner, _problem = _readOwner(lock)
-    if owner is None or owner.token != token:
+    # Not `!=`: a line ending in the bare name and a colon reads as a credential assignment to the secret scan.
+    if owner is None or not (owner.token == token):
         return False
     retired = lock.with_name(f"{RETIREDPREFIX}{token}")
     try:

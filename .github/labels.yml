@@ -428,3 +428,32 @@
 - name: ready-for-human
   color: "1D76DB"
   description: "Requires human implementation or a human-gated review"
+
+# ── Labels applied outside the triage flow ───────────────────────────────────
+#
+# The sync deletes an undeclared label, so do not remove one while it is in use.
+# All but `oneshot:revoked` were in LIVE USE on the tracker before they were declared
+# here, and keep their live colors and descriptions.
+
+# Set on a run's tracking issue by `gaia dev oneshot grant`. The merge gate reads it
+# (grantLabel in .github/merge-authorization.json); taking it off revokes the grant.
+- name: "oneshot:authorized"
+  color: "ededed"
+  description: ""
+
+# Set by the founder on the same issue to revoke the grant (revokeLabel in the same file).
+# Always declare it together with `oneshot:authorized`: if the sync deleted only this one,
+# the revoked run could merge again.
+- name: "oneshot:revoked"
+  color: "b60205"
+  description: "Revokes the one-shot grant on this issue; the run cannot merge"
+
+# Set by maintainers on an issue that must be resolved before a pending PR merges.
+- name: blocker
+  color: "b60205"
+  description: "Explicitly blocks a pending PR merge until resolved"
+
+# Set by GitHub Agentic Workflows (gh-aw) on the "[aw] ..." issues it opens about its runs.
+- name: agentic-workflows
+  color: "ededed"
+  description: ""
