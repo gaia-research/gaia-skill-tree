@@ -1,5 +1,5 @@
 {
- "generation": 2922,
+ "generation": 2923,
  "lane": {
   "entries": [
    {
@@ -36,14 +36,20 @@
       "from": "queued",
       "reason": "the condition is no longer observed",
       "to": "closed"
+     },
+     {
+      "at": "2026-12-27T02:55:41.419946Z",
+      "from": "closed",
+      "reason": "condition observed again after closing",
+      "to": "queued"
      }
     ],
-    "lastTransitionAt": "2026-12-25T03:11:57.946399Z",
+    "lastTransitionAt": "2026-12-27T02:55:41.419946Z",
     "lastVerdict": null,
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "closed"
+    "state": "queued"
    },
    {
     "attempts": 0,
@@ -79,14 +85,20 @@
       "from": "queued",
       "reason": "the condition is no longer observed",
       "to": "closed"
+     },
+     {
+      "at": "2026-12-27T02:55:41.419946Z",
+      "from": "closed",
+      "reason": "condition observed again after closing",
+      "to": "queued"
      }
     ],
-    "lastTransitionAt": "2026-12-25T03:11:57.946399Z",
+    "lastTransitionAt": "2026-12-27T02:55:41.419946Z",
     "lastVerdict": null,
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "closed"
+    "state": "queued"
    },
    {
     "attempts": 0,
@@ -122,14 +134,20 @@
       "from": "queued",
       "reason": "the condition is no longer observed",
       "to": "closed"
+     },
+     {
+      "at": "2026-12-27T02:55:41.419946Z",
+      "from": "closed",
+      "reason": "condition observed again after closing",
+      "to": "queued"
      }
     ],
-    "lastTransitionAt": "2026-12-25T03:11:57.946399Z",
+    "lastTransitionAt": "2026-12-27T02:55:41.419946Z",
     "lastVerdict": null,
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "closed"
+    "state": "queued"
    },
    {
     "attempts": 0,
@@ -165,14 +183,20 @@
       "from": "queued",
       "reason": "the condition is no longer observed",
       "to": "closed"
+     },
+     {
+      "at": "2026-12-27T02:55:41.419946Z",
+      "from": "closed",
+      "reason": "condition observed again after closing",
+      "to": "queued"
      }
     ],
-    "lastTransitionAt": "2026-12-25T03:11:57.946399Z",
+    "lastTransitionAt": "2026-12-27T02:55:41.419946Z",
     "lastVerdict": null,
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "closed"
+    "state": "queued"
    },
    {
     "attempts": 0,
@@ -208,14 +232,20 @@
       "from": "queued",
       "reason": "the condition is no longer observed",
       "to": "closed"
+     },
+     {
+      "at": "2026-12-27T02:55:41.419946Z",
+      "from": "closed",
+      "reason": "condition observed again after closing",
+      "to": "queued"
      }
     ],
-    "lastTransitionAt": "2026-12-25T03:11:57.946399Z",
+    "lastTransitionAt": "2026-12-27T02:55:41.419946Z",
     "lastVerdict": null,
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "closed"
+    "state": "queued"
    },
    {
     "attempts": 0,
@@ -251,14 +281,20 @@
       "from": "queued",
       "reason": "the condition is no longer observed",
       "to": "closed"
+     },
+     {
+      "at": "2026-12-27T02:55:41.419946Z",
+      "from": "closed",
+      "reason": "condition observed again after closing",
+      "to": "queued"
      }
     ],
-    "lastTransitionAt": "2026-12-25T03:11:57.946399Z",
+    "lastTransitionAt": "2026-12-27T02:55:41.419946Z",
     "lastVerdict": null,
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "closed"
+    "state": "queued"
    },
    {
     "attempts": 1,
@@ -2430,14 +2466,26 @@
       "from": "dispatched",
       "reason": "accepted by independent verification (integration integrate by claude-routine (lead); verified by ac06a27be43d7d74d)",
       "to": "closed"
+     },
+     {
+      "at": "2026-12-27T02:55:41.419946Z",
+      "from": "closed",
+      "reason": "condition observed again after closing",
+      "to": "queued"
+     },
+     {
+      "at": "2026-12-27T02:55:41.419946Z",
+      "from": "queued",
+      "reason": "handed out as dispatch-fec35ca0c56afc7c6f2e",
+      "to": "dispatched"
      }
     ],
-    "lastTransitionAt": "2026-12-25T03:05:31.101101Z",
-    "lastVerdict": "accept",
+    "lastTransitionAt": "2026-12-27T02:55:41.419946Z",
+    "lastVerdict": null,
     "priority": 2.916,
     "rule": "trust-calibration-drift",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "closed"
+    "state": "dispatched"
    },
    {
     "attempts": 2,
@@ -2483,7 +2531,7 @@
     "state": "closed"
    },
    {
-    "attempts": 1,
+    "attempts": 0,
     "debtId": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a",
     "firstQueuedAt": "2026-11-04T02:54:14.093628Z",
     "history": [
@@ -2516,14 +2564,20 @@
       "from": "dispatched",
       "reason": "accepted by independent verification (integration integrate by claude-routine (lead); verified by a669ace6e4b6101a3)",
       "to": "closed"
+     },
+     {
+      "at": "2026-12-27T02:55:41.419946Z",
+      "from": "closed",
+      "reason": "condition observed again after closing",
+      "to": "queued"
      }
     ],
-    "lastTransitionAt": "2026-12-25T03:05:38.311164Z",
-    "lastVerdict": "accept",
+    "lastTransitionAt": "2026-12-27T02:55:41.419946Z",
+    "lastVerdict": null,
     "priority": 2.916,
     "rule": "trust-calibration-drift",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "closed"
+    "state": "queued"
    },
    {
     "attempts": 1,
@@ -8771,7 +8825,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-27T02:51:42.995258Z",
-   "expiresAt": "2026-12-27T03:25:36.385130Z",
+   "expiresAt": "2026-12-27T03:27:49.579681Z",
    "holder": "run-20261227T025142Z-5df41302"
   }
  },
@@ -226529,7 +226583,36 @@
    "unresolvedWork": []
   },
   "run-20261227T025142Z-5df41302": {
-   "actions": [],
+   "actions": [
+    {
+     "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+     "emittedAt": "2026-12-27T02:55:41.419946Z",
+     "idempotencyKey": "dispatch-fec35ca0c56afc7c6f2e:1",
+     "params": {
+      "allowedModels": [
+       "haiku",
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "base": "dev/steward-integration",
+      "branch": "steward/b/trust-calibration-drift-be5b23ce3a6b",
+      "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+      "dispatchId": "dispatch-fec35ca0c56afc7c6f2e",
+      "effortRequired": true,
+      "outputs": {
+       "diffPath": ".gaia/steward/full/run-20261227T025142Z-5df41302/build-be5b23ce3a6b.diff",
+       "proofPath": ".gaia/steward/full/run-20261227T025142Z-5df41302/build-be5b23ce3a6b.proof.json"
+      },
+      "promptPath": ".gaia/steward/full/run-20261227T025142Z-5df41302/build-be5b23ce3a6b.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "build:be5b23ce3a6b:1",
+     "type": "agent.build"
+    }
+   ],
    "actor": "cli",
    "agentAssignments": [],
    "branches": [],
@@ -227230,6 +227313,14 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:class_a"
+    },
+    {
+     "at": "2026-12-27T02:55:41.419946Z",
+     "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
+     "idempotencyKey": "dispatch-fec35ca0c56afc7c6f2e:1",
+     "kind": "agent.build",
+     "status": "awaiting",
+     "stepId": "build:be5b23ce3a6b:1"
     }
    ],
    "thinkingEfforts": [],
@@ -227240,7 +227331,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-27T02:55:36.386512Z",
+ "updatedAt": "2026-12-27T02:57:49.585830Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -230000,26 +230091,16 @@
    ],
    "attempt": 1,
    "authority": "B",
-   "baseBranch": "dev/steward-oneshot-2756",
+   "baseBranch": "dev/steward-integration",
    "branch": "steward/b/trust-calibration-drift-be5b23ce3a6b",
-   "build": {
-    "agentId": "ad2520594697ac439",
-    "attempt": 1,
-    "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-be5b23ce3a6b.diff",
-    "dispatchId": "dispatch-fec35ca0c56afc7c6f2e",
-    "noChange": false,
-    "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-be5b23ce3a6b.proof.json",
-    "recordedAt": "2026-12-22T14:21:02.316698Z",
-    "summary": "Reproduced the below-ceiling finding and ran the one governed calibration of emilkowalski/apple-design from 2 stars to 3 stars; the diff is that record only."
-   },
+   "build": null,
    "createdAt": "2026-12-22T14:08:52.435350Z",
    "debtId": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1",
    "dispatchId": "dispatch-fec35ca0c56afc7c6f2e",
-   "dispatchedAt": "2026-12-22T14:08:52.435350Z",
+   "dispatchedAt": "2026-12-27T02:55:41.419946Z",
    "evidence": {
-    "buildBundle": "24778f7b355bd8459687b6f4139e1bb18aa92c8ca2c0b499a5fa1d72a60a608f",
-    "dispatchBundle": "5d5fdb3445299cae7a23977128f587786e202eb087447164145cf33a3ece09f4",
-    "evidenceCommit": "3384e2519595ebf1e773f54898f94be1098d0a99"
+    "dispatchBundle": "6f1b1487870181a70b560d38e4ac6b62e4004e6e50bbe14a8a4874584eb12bc6",
+    "evidenceCommit": "e672e07a47807e426d2550f4cef5aaf59a48c238"
    },
    "history": [
     {
@@ -230045,6 +230126,12 @@
      "from": "landed",
      "reason": "re-observation steward-20261225T030942Z-45c8ca3feac7a36e: debt resolved by observation (work was landed)",
      "to": "resolved"
+    },
+    {
+     "at": "2026-12-27T02:55:41.419946Z",
+     "from": "resolved",
+     "reason": "dispatched as dispatch-fec35ca0c56afc7c6f2e (attempt 1)",
+     "to": "building"
     }
    ],
    "kind": "trust_calibration_drift",
@@ -230067,7 +230154,7 @@
      "verifierPromptPath": ".gaia/steward/full/run-20261222T152102Z-69bc41b7/verify-be5b23ce3a6b.prompt.md"
     }
    ],
-   "promptPath": ".gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-be5b23ce3a6b.prompt.md",
+   "promptPath": ".gaia/steward/full/run-20261227T025142Z-5df41302/build-be5b23ce3a6b.prompt.md",
    "pullRequest": null,
    "resolvedBy": {
     "kind": "lane_repair",
@@ -230077,17 +230164,11 @@
     "verifiedBy": "ac06a27be43d7d74d"
    },
    "routine": "gaia-trust-calibration-steward",
-   "runId": "run-20261222T140348Z-ff20a4a3",
+   "runId": "run-20261227T025142Z-5df41302",
    "source": "trust-calibration-drift",
-   "state": "resolved",
-   "updatedAt": "2026-12-25T03:11:57.946399Z",
-   "verification": {
-    "agentId": "ac06a27be43d7d74d",
-    "rationale": "The finding is real and reproduces on base 4728266ed: stored 2 stars, TM 129.67, grade A, target 3 stars because the Unique-branch Origin gate refuses 4 stars. Every gate allows 3 stars. The diff is what `gaia dev calibrate emilkowalski/apple-design 3 stars --no-build` writes (replayed, only the timestamp differs), and calibrationViolations returns no violations. An earlier founder ruling, HOLD-007 (2026-12-01, 'retain' 2 stars), is not in the dispatch or the prompt. I read it as superseded for 3 stars by FD-03 and e-2736. That is my inference, not an express revocation, so the lead must disclose it in the landing.",
-    "recordedAt": "2026-12-22T15:45:53.441863Z",
-    "stage": "judged",
-    "verdict": "accept"
-   }
+   "state": "building",
+   "updatedAt": "2026-12-27T02:55:41.419946Z",
+   "verification": null
   },
   "debt:trust_calibration_drift:emilkowalski-break-ui:aabb29218917b154": {
    "assignments": [
