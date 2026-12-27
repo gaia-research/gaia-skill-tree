@@ -49,9 +49,18 @@ State of 27 December 2026.
 | `pr-2715` | Closed, branch kept |
 | `pr-2769` | #2810 raises both skills to 3★. The method refuses 4★, because neither is the Origin of its bucket. #2769 is closed. The founder merges #2810, after #2797 |
 | the five watcher answers | #2815 lets exactly the named issues stop holding. Approved in review, goes in when its checks are green. The open issues are closed after #2797 is on `main` |
-| `fusion-glyph` | #2811, a draft with a preview. The founder merges it |
+| `fusion-glyph` | #2811 at `16b7203505dced634f264d42a53b03d8bf93d7ca`. Approved after the preview (below), so it goes into the integration branch |
 | `share-graph`, `auto-triage` | #2814, approved in review. Goes into the integration branch when its checks are green |
 | `required-check` | After the merge of #2797, the founder makes "Stale Artifact Gate" a required check |
+
+## Approval in the session, 27 December
+
+After the before and after picture of #2811, and a message that named #2811 as waiting for that look, the founder wrote:
+
+> good. I havent honestly touched the cli in a long time, these are good updates. Approved
+
+The campaign reads this as the approval of the visible terminal change in #2811 at the head above, including its three `registry/schema` copies. It is not
+read as an approval to merge anything into `main`: #2797, #2810, #2775 and #2778 still wait for the founder.
 
 ## Still to decide
 
