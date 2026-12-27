@@ -305,6 +305,7 @@ def render_html(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Bricolage+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="https://gaiaskilltree.com/css/styles.css">
+  <link rel="stylesheet" href="https://gaiaskilltree.com/css/world-tree-hero.css">
   <link rel="stylesheet" href="https://gaiaskilltree.com/css/plaque.css">
   <link rel="stylesheet" href="https://gaiaskilltree.com/css/alpha-rail.css">
   <style>
@@ -351,12 +352,28 @@ def render_html(
       }}
       return originalFetch(resource, options);
     }};
+
+    // Browsers refuse <use href="assets/icons.svg#id"> from another file, so a saved
+    // page draws no icons (#2812). Put the sprite in the page and point the icons at it.
+    fetch('assets/icons.svg').then(r => r.text()).then(text => {{
+      const sprite = new DOMParser().parseFromString(text, 'image/svg+xml').documentElement;
+      if (sprite.nodeName !== 'svg') return;
+      document.body.prepend(document.importNode(sprite, true));
+      const relink = () => document.querySelectorAll('use[href*="icons.svg#"]').forEach(use => {{
+        use.setAttribute('href', use.getAttribute('href').replace(/^.*#/, '#'));
+      }});
+      new MutationObserver(relink).observe(document.body, {{
+        subtree: true, childList: true, attributes: true, attributeFilter: ['href'],
+      }});
+      relink();
+    }}).catch(() => {{}});
   </script>
 
   <script src="https://gaiaskilltree.com/js/icons.js"></script>
   <script src="https://gaiaskilltree.com/js/atlas-helpers.js"></script>
   <script src="https://gaiaskilltree.com/js/rank-badge.js"></script>
   <script src="https://gaiaskilltree.com/js/plaque.js"></script>
+  <script src="https://gaiaskilltree.com/js/world-tree-layout.js"></script>
   <script src="https://gaiaskilltree.com/js/skill-graph.js"></script>
   <script>
     window.addEventListener('load', () => {{
@@ -364,6 +381,12 @@ def render_html(
         const trigger = document.getElementById('graphTrigger');
         if (trigger) trigger.click();
       }}, 500);
+      // This page has no other button that opens the explorer again after Close or Esc.
+      document.getElementById('hero').addEventListener('click', event => {{
+        if (event.target.closest('button, a, input, [data-interactive-chrome]')) return;
+        const tree = window.gaiaWorldTree;
+        if (tree && !tree.state().open) tree.open();
+      }});
     }});
   </script>
 </body>
