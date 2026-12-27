@@ -149,8 +149,7 @@ EXCLUDE_GLOBS = [
 # indentation. One line is enough if no other place in the file reads the same.
 Allowed = namedtuple("Allowed", "path label lines reason")
 
-OLDGRAPH = ("draws graph files from older CLI versions, whose nodes still carry the old types; "
-            "the live types use the basic entry, and changing that changes what people see")
+OLDGRAPH = "draws graph files from older CLI versions, whose nodes still carry the old types"
 OLDTREE = "reached only for Yggdrasil I graph files, which carry the branch in the type"
 
 ALLOWED = [
@@ -174,26 +173,22 @@ ALLOWED = [
     Allowed("docs/js/world-tree-layout.js", "type-branch", "isUnique = type === 'unique';", OLDTREE),
     Allowed("docs/js/world-tree-layout.js", "type-branch", "isSuite = type === 'ultimate';", OLDTREE),
     Allowed("docs/js/skill-graph.js", "type-table",
-            "const SPHERE_RADII = { basic: 250, extra: 145, ultimate: 44 };", OLDGRAPH),
+            "const SPHERE_RADII = { basic: 250, fusion: 145, ultimate: 44 };", OLDGRAPH),
     Allowed("docs/js/skill-graph.js", "type-table", "tier: {\nbasic: tier('basic'),", OLDGRAPH),
-    Allowed("docs/js/skill-graph.js", "type-table", "extra: tier('extra'),", OLDGRAPH),
     Allowed("docs/js/skill-graph.js", "type-table", "ultimate: tier('ultimate'),", OLDGRAPH),
     Allowed("docs/js/skill-graph.js", "type-table",
             "return {\nbasic: { rgb: t.basic.rgb, hex: t.basic.hex },", OLDGRAPH),
     Allowed("docs/js/skill-graph.js", "type-table",
-            "const TYPE_ALIASES = { atomic: 'basic', composite: 'extra', legendary: 'ultimate' };", OLDGRAPH),
+            "const TYPE_ALIASES = { atomic: 'basic', composite: 'fusion', extra: 'fusion', legendary: 'ultimate' };",
+            OLDGRAPH),
     Allowed("docs/js/skill-graph.js", "type-table",
-            "const groups = { basic: [], extra: [], ultimate: [] };", OLDGRAPH),
+            "const groups = { basic: [], fusion: [], ultimate: [] };", OLDGRAPH),
     Allowed("docs/js/skill-graph.js", "type-table",
             "const radii = {\nbasic: SPHERE_RADII.basic * scale,", OLDGRAPH),
     Allowed("docs/js/skill-graph.js", "type-table",
-            "const _typeLabel = { basic: 'BASIC', extra: 'FUSION', ultimate: 'SUITE', unique: 'UNIQUE' }"
-            "[skill.type] || skill.type.toUpperCase();", OLDGRAPH),
+            "const _typeLabel = { ultimate: 'SUITE' }[skill.type] || skill.type.toUpperCase();", OLDGRAPH),
     Allowed("docs/share/share.js", "type-table", "var TIER_SYMBOL = {\nbasic:    '○',",
             "share links made by older CLI versions still carry the old types"),
-    Allowed(".github/workflows/auto-triage.yml", "type-write",
-            """if echo "$CONTENT" | grep -q '"type": "ultimate"'; then""",
-            "decides who reviews a proposal, which only the founder may change; no valid proposal matches it"),
 ]
 
 
