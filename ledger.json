@@ -1,5 +1,5 @@
 {
- "generation": 2979,
+ "generation": 2980,
  "lane": {
   "entries": [
    {
@@ -229579,6 +229579,15 @@
      "debtId": "debt:credential_review:scripts-upstream-watcher-live-py:7a0de1f6584c1794",
      "emittedAt": "2026-12-28T02:55:15.540585Z",
      "idempotencyKey": "dispatch-974a5d390c29f13dfe4f:1",
+     "outcome": {
+      "agentId": "builder-haiku-ba086bb4a253",
+      "diffPath": ".gaia/steward/full/run-20261228T024932Z-387eccc8/build-ba086bb4a253.diff",
+      "effort": "high",
+      "model": "haiku",
+      "noChange": false,
+      "proofPath": ".gaia/steward/full/run-20261228T024932Z-387eccc8/build-ba086bb4a253.proof.json",
+      "summary": "Drafted one D3 harmless-pattern disposition record for scripts/upstream_watcher/live.py:511 (docstring prose); verifier fields empty."
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -229599,7 +229608,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20261228T024932Z-387eccc8/build-ba086bb4a253.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-28T03:09:13.072200Z",
+     "status": "done",
      "stepId": "build:ba086bb4a253:1",
      "type": "agent.build"
     },
@@ -229717,7 +229727,20 @@
     }
    ],
    "actor": "cli",
-   "agentAssignments": [],
+   "agentAssignments": [
+    {
+     "agentId": "builder-haiku-ba086bb4a253",
+     "at": "2026-12-28T03:09:13.072242Z",
+     "costUsd": null,
+     "debtId": "debt:credential_review:scripts-upstream-watcher-live-py:7a0de1f6584c1794",
+     "effort": "high",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:ba086bb4a253:1",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "branches": [],
    "censusRefreshes": [
     {
@@ -229952,8 +229975,10 @@
     }
    ],
    "mode": "full",
-   "modelIds": [],
-   "mutated": false,
+   "modelIds": [
+    "haiku"
+   ],
+   "mutated": true,
    "nextAction": "perform 8 pending action(s) (agent.build), record each with `gaia steward full record run-20261228T024932Z-387eccc8 <stepId> --input FILE`, then `gaia steward full run --resume run-20261228T024932Z-387eccc8`",
    "options": {
     "afk": false,
@@ -230606,7 +230631,14 @@
      "skippedActive": []
     }
    },
-   "proofArtifacts": [],
+   "proofArtifacts": [
+    {
+     "debtId": "debt:credential_review:scripts-upstream-watcher-live-py:7a0de1f6584c1794",
+     "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261228T024932Z-387eccc8/build-ba086bb4a253.diff",
+     "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261228T024932Z-387eccc8/build-ba086bb4a253.proof.json",
+     "stepId": "build:ba086bb4a253:1"
+    }
+   ],
    "pullRequests": [],
    "receipts": [
     {
@@ -230675,11 +230707,11 @@
      "stepId": "build:f78c98c6fd7c:1"
     },
     {
-     "at": "2026-12-28T02:55:15.540585Z",
+     "at": "2026-12-28T03:09:13.072200Z",
      "debtId": "debt:credential_review:scripts-upstream-watcher-live-py:7a0de1f6584c1794",
      "idempotencyKey": "dispatch-974a5d390c29f13dfe4f:1",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:ba086bb4a253:1"
     },
     {
@@ -230715,15 +230747,18 @@
      "stepId": "build:5af9f2883e69:1"
     }
    ],
-   "thinkingEfforts": [],
+   "thinkingEfforts": [
+    "high"
+   ],
    "tokensIn": 0,
    "tokensOut": 0,
    "trigger": "scheduled",
-   "unresolvedWork": []
+   "unresolvedWork": [],
+   "updatedAt": "2026-12-28T03:09:13.072200Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-28T02:56:39.845553Z",
+ "updatedAt": "2026-12-28T03:09:13.075145Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -232476,19 +232511,41 @@
    "verification": null
   },
   "debt:credential_review:scripts-upstream-watcher-live-py:7a0de1f6584c1794": {
-   "assignments": [],
+   "assignments": [
+    {
+     "agentId": "builder-haiku-ba086bb4a253",
+     "at": "2026-12-28T03:09:13.072242Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:ba086bb4a253:1",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "dev/steward-integration",
    "branch": "steward/b/credential-review-ba086bb4a253",
-   "build": null,
+   "build": {
+    "agentId": "builder-haiku-ba086bb4a253",
+    "attempt": 1,
+    "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261228T024932Z-387eccc8/build-ba086bb4a253.diff",
+    "dispatchId": "dispatch-974a5d390c29f13dfe4f",
+    "noChange": false,
+    "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261228T024932Z-387eccc8/build-ba086bb4a253.proof.json",
+    "recordedAt": "2026-12-28T03:09:13.072242Z",
+    "summary": "Drafted one D3 harmless-pattern disposition record for scripts/upstream_watcher/live.py:511 (docstring prose); verifier fields empty."
+   },
    "createdAt": "2026-12-28T02:55:15.540585Z",
    "debtId": "debt:credential_review:scripts-upstream-watcher-live-py:7a0de1f6584c1794",
    "dispatchId": "dispatch-974a5d390c29f13dfe4f",
    "dispatchedAt": "2026-12-28T02:55:15.540585Z",
    "evidence": {
+    "buildBundle": "e8046990035c403b672bb52c07257b7031af7d433bea1f5d314b39c9898dd10b",
     "dispatchBundle": "8403db4c24ce9d2c9f72a693266b723eb0838c3200f211f72fdeccc59b9e52a1",
-    "evidenceCommit": "5d72de805517a4eff70cce224e15015157e92c73"
+    "evidenceCommit": "d17ff62f50914b3e3131e46372a59644b45d94f8"
    },
    "history": [
     {
@@ -232506,7 +232563,7 @@
    "runId": "run-20261228T024932Z-387eccc8",
    "source": "secret-scan",
    "state": "building",
-   "updatedAt": "2026-12-28T02:55:15.540585Z",
+   "updatedAt": "2026-12-28T03:09:13.072242Z",
    "verification": null
   },
   "debt:credential_review:src-gaia-cli-auth-py:7d652d7a33714ad5": {
