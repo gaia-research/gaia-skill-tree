@@ -1,0 +1,35 @@
+{
+  "bundleId": "a51d0d49d5619ed432139dd5fa748b2db79cdb9d583b04f8aad14b8090576867",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "5fccc0409302f4ee8329c82640eab1cf439ceefcc0b679d17f3b9b7790374c76",
+        "size": 5187
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "76f9ee5fcbde8127622046e4bcdd57a1d0025a92572a208b9eeac2ba871911f4",
+        "size": 6572
+      }
+    },
+    "debtId": "debt:credential_review:src-gaia-cli-steward-prmaintenance-coordination-:f4c8cfbaa5b09ebc",
+    "dispatchId": "dispatch-6e32060f438ed3969b55",
+    "dispatchReceiptId": "steward-20261228T025216Z-a7a17f273d3314d8",
+    "kind": "build",
+    "noChange": false,
+    "parent": "c7d3a77d48f5bd496dd57aec70788a0f65b9a30f2f10f23abe169928f2fd278c",
+    "scanReceiptId": "steward-20261228T025216Z-f81f9ae5c127c662",
+    "sourceCommit": "c86bd40d541a43799e7223bbff530132fd1048b0",
+    "summary": "Dispositioned three credential-review findings in prmaintenance/coordination.py as harmless-pattern under D3; verifiedBy/verifiedAt/verificationReceipt left empty",
+    "writer": {
+      "effort": "high",
+      "model": "haiku-5.5",
+      "role": "builder"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-28T03:07:29Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}

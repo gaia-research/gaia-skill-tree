@@ -1,0 +1,72 @@
+diff --git a/founder/steward/security-dispositions/f398b721dde8a3e9-5c4fca300f13-0.json b/founder/steward/security-dispositions/f398b721dde8a3e9-5c4fca300f13-0.json
+new file mode 100644
+index 000000000..602a11609
+--- /dev/null
++++ b/founder/steward/security-dispositions/f398b721dde8a3e9-5c4fca300f13-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:src-gaia-cli-steward-prmaintenance-coordination-:f398b721dde8a3e9",
++  "path": "src/gaia_cli/steward/prmaintenance/coordination.py",
++  "line": 325,
++  "pattern": "credential-assignment",
++  "fingerprint": "5c4fca300f13",
++  "occurrence": 0,
++  "contextSha256": "daa78f3515870283ed05bdbda3fb253f3488a4275a17e3851a33146337f318d9",
++  "policy": "D3",
++  "disposition": "harmless-pattern",
++  "evidence": "Reproduced at HEAD of steward/b/credential-review-5af9f2883e69 on 2026-12-28: line 325 of src/gaia_cli/steward/prmaintenance/coordination.py is the signature `def tokenFor(operation: dict) -> Token:`. Line 326 builds the value as Token(**{key: operation[key] for key in (operationId, attemptId, ownerId, fence)}), so the body only copies four identifier fields from the operation record. The credential-assignment pattern fires on the return-annotation colon. No literal secret is assigned. Callers are the same as for line 211: validateToken, Result construction at line 643, invoke and cancelPrepared comparisons, and executor.tokenFrom. Context hash daa78f3515870283 matches the FD-01 review list entry for this finding.",
++  "author": "builder-haiku-5.5-5af9",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/f398b721dde8a3e9-894d7e4f34bf-0.json b/founder/steward/security-dispositions/f398b721dde8a3e9-894d7e4f34bf-0.json
+new file mode 100644
+index 000000000..3bea44354
+--- /dev/null
++++ b/founder/steward/security-dispositions/f398b721dde8a3e9-894d7e4f34bf-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:src-gaia-cli-steward-prmaintenance-coordination-:f398b721dde8a3e9",
++  "path": "src/gaia_cli/steward/prmaintenance/coordination.py",
++  "line": 244,
++  "pattern": "bearer-token",
++  "fingerprint": "894d7e4f34bf",
++  "occurrence": 0,
++  "contextSha256": "514718ccdd19e2bea5970d759599932fd961740f0ee832f9e4fd4537034b8980",
++  "policy": "D3",
++  "disposition": "harmless-pattern",
++  "evidence": "Reproduced at HEAD of steward/b/credential-review-5af9f2883e69 on 2026-12-28: line 244 of src/gaia_cli/steward/prmaintenance/coordination.py sits inside the adapter contract docstring for invoke (lines 239-249). The line is prose: persisted claims must not make their publicly callable Services methods into bearer authorizations. The bearer-token pattern fires on the English word bearer in a sentence that prohibits the behaviour. The line holds no token value, and the file has no literal credential at that location. Context hash 514718ccdd19e2be matches the FD-01 review list entry for this finding, and the line is unchanged from the observed debt.",
++  "author": "builder-haiku-5.5-5af9",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/f398b721dde8a3e9-f0c1a8b899b7-0.json b/founder/steward/security-dispositions/f398b721dde8a3e9-f0c1a8b899b7-0.json
+new file mode 100644
+index 000000000..2f969ba31
+--- /dev/null
++++ b/founder/steward/security-dispositions/f398b721dde8a3e9-f0c1a8b899b7-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:src-gaia-cli-steward-prmaintenance-coordination-:f398b721dde8a3e9",
++  "path": "src/gaia_cli/steward/prmaintenance/coordination.py",
++  "line": 211,
++  "pattern": "credential-assignment",
++  "fingerprint": "f0c1a8b899b7",
++  "occurrence": 0,
++  "contextSha256": "8bbe1d5c23c19e81502361bc5be531d0296be71de53f476ee5f9015c955b37a8",
++  "policy": "D3",
++  "disposition": "harmless-pattern",
++  "evidence": "Reproduced at HEAD of steward/b/credential-review-5af9f2883e69 on 2026-12-28: line 211 of src/gaia_cli/steward/prmaintenance/coordination.py is the class declaration `class Token:` (frozen dataclass, lines 210-215) with fields operationId str, attemptId str, ownerId str and fence int. The credential-assignment pattern fires on the annotated-name colon of a class declaration. The type holds operation identifiers and a monotonic fence counter, not secret material. Callers: tokenFor (line 326) builds it from operation-ledger keys; validateToken (lines 316-322) rebuilds it from a dict; equality checks at lines 446, 724 and 783; Result carries it at line 643; executor.tokenFrom (executor.py lines 209-210) delegates to tokenFor. Context hash 8bbe1d5c23c19e81 matches the FD-01 review list entry for this finding.",
++  "author": "builder-haiku-5.5-5af9",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}

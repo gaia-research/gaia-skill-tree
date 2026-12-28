@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:src-gaia-cli-steward-prmaintenance-coordination-:f4c8cfbaa5b09ebc",
+      "exitCode": 0,
+      "output": "[\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:src-gaia-cli-steward-prmaintenance-coordination-:f398b721dde8a3e9\",\n    \"path\": \"src/gaia_cli/steward/prmaintenance/coordination.py\",\n    \"line\": 211,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"f0c1a8b899b7\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"8bbe1d5c23c19e81502361bc5be531d0296be71de53f476ee5f9015c955b37a8\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  },\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:src-gaia-cli-steward-prmaintenance-coordination-:f398b721dde8a3e9\",\n    \"path\": \"src/gaia_cli/steward/prmaintenance/coordination.py\",\n    \"line\": 244,\n    \"pattern\": \"bearer-token\",\n    \"fingerprint\": \"894d7e4f34bf\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"514718ccdd19e2bea5970d759599932fd961740f0ee832f9e4fd4537034b8980\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  },\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:src-gaia-cli-steward-prmaintenance-coordination-:f398b721dde8a3e9\",\n    \"path\": \"src/gaia_cli/steward/prmaintenance/coordination.py\",\n    \"line\": 325,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"5c4fca300f13\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"daa78f3515870283ed05bdbda3fb253f3488a4275a17e3851a33146337f318d9\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  }\n]\n"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --stat origin/dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": " .../f398b721dde8a3e9-5c4fca300f13-0.json               | 18 ++++++++++++++++++\n .../f398b721dde8a3e9-894d7e4f34bf-0.json               | 18 ++++++++++++++++++\n .../f398b721dde8a3e9-f0c1a8b899b7-0.json               | 18 ++++++++++++++++++\n 3 files changed, 54 insertions(+)\n"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --name-only origin/dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/f398b721dde8a3e9-5c4fca300f13-0.json\nfounder/steward/security-dispositions/f398b721dde8a3e9-894d7e4f34bf-0.json\nfounder/steward/security-dispositions/f398b721dde8a3e9-f0c1a8b899b7-0.json\n"
+    },
+    {
+      "contractIndex": 3,
+      "command": "statement",
+      "exitCode": 0,
+      "output": "f0c1a8b899b7:211: line 211 class Token dataclass (fence identifiers, lines 210-215); callers tokenFor line 326, validateToken 316-322, comparisons 446/724/783, Result 643, executor.tokenFrom 209-210; context hash 8bbe1d5c23c19e81 matches FD-01 list. Disposition harmless-pattern, policy D3."
+    },
+    {
+      "contractIndex": 3,
+      "command": "statement",
+      "exitCode": 0,
+      "output": "894d7e4f34bf:244: line 244 is prose in the invoke adapter docstring (lines 239-249) prohibiting persisted claims from becoming bearer authorizations; no token value; context hash 514718ccdd19e2be matches FD-01 list. Disposition harmless-pattern, policy D3."
+    },
+    {
+      "contractIndex": 3,
+      "command": "statement",
+      "exitCode": 0,
+      "output": "5c4fca300f13:325: line 325 signature def tokenFor(operation: dict) -> Token; line 326 copies four identifier fields from the operation record; no literal secret; context hash daa78f3515870283 matches FD-01 list. Disposition harmless-pattern, policy D3."
+    },
+    {
+      "contractIndex": 3,
+      "command": "python scripts/check_security_dispositions.py",
+      "exitCode": 0,
+      "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here\n"
+    },
+    {
+      "contractIndex": 3,
+      "command": "python -m pytest tests/steward/test_credential_dispositions.py -q",
+      "exitCode": 0,
+      "output": "........................................................................ [ 28%]\n........................................................................ [ 56%]\n........................................................................ [ 85%]\n......................................                                   [100%]\n254 passed in 13.71s\n"
+    },
+    {
+      "contractIndex": 4,
+      "command": "grep -n -E '\"(verifiedBy|verifiedAt|verificationReceipt)\"' founder/steward/security-dispositions/f398b721dde8a3e9-f0c1a8b899b7-0.json founder/steward/security-dispositions/f398b721dde8a3e9-894d7e4f34bf-0.json founder/steward/security-dispositions/f398b721dde8a3e9-5c4fca300f13-0.json",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/f398b721dde8a3e9-f0c1a8b899b7-0.json:14:  \"verifiedBy\": \"\",\nfounder/steward/security-dispositions/f398b721dde8a3e9-f0c1a8b899b7-0.json:15:  \"verifiedAt\": \"\",\nfounder/steward/security-dispositions/f398b721dde8a3e9-f0c1a8b899b7-0.json:16:  \"verificationReceipt\": \"\",\nfounder/steward/security-dispositions/f398b721dde8a3e9-894d7e4f34bf-0.json:14:  \"verifiedBy\": \"\",\nfounder/steward/security-dispositions/f398b721dde8a3e9-894d7e4f34bf-0.json:15:  \"verifiedAt\": \"\",\nfounder/steward/security-dispositions/f398b721dde8a3e9-894d7e4f34bf-0.json:16:  \"verificationReceipt\": \"\",\nfounder/steward/security-dispositions/f398b721dde8a3e9-5c4fca300f13-0.json:14:  \"verifiedBy\": \"\",\nfounder/steward/security-dispositions/f398b721dde8a3e9-5c4fca300f13-0.json:15:  \"verifiedAt\": \"\",\nfounder/steward/security-dispositions/f398b721dde8a3e9-5c4fca300f13-0.json:16:  \"verificationReceipt\": \"\",\n"
+    }
+  ]
+}
