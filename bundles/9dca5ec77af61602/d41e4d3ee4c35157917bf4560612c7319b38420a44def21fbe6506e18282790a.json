@@ -1,0 +1,35 @@
+{
+  "bundleId": "d41e4d3ee4c35157917bf4560612c7319b38420a44def21fbe6506e18282790a",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "8fe4aab895ccd5ef11317c38bf372b6d8ba227500f4a857339899c1281a0184d",
+        "size": 2056
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "86dc3fb4f6282f1c21bb64f360300207c269d534dff1081248e83dbae18bac69",
+        "size": 3176
+      }
+    },
+    "debtId": "debt:credential_review:github-workflows-sync-artifacts-yml:de998d3ac28cfb79",
+    "dispatchId": "dispatch-dfa7abde8ae2e2f9e08e",
+    "dispatchReceiptId": "steward-20261228T025216Z-db90c3e01f89105b",
+    "kind": "build",
+    "noChange": false,
+    "parent": "37cb080eb4222ff0ee7eac0acd17041c80a14d209ad58265010fb9f61cd964b4",
+    "scanReceiptId": "steward-20261228T025216Z-f81f9ae5c127c662",
+    "sourceCommit": "c86bd40d541a43799e7223bbff530132fd1048b0",
+    "summary": "Record D3 harmless-pattern disposition for sync-artifacts.yml line 66 (commented ref to RELEASE_PAT variable; no literal)",
+    "writer": {
+      "effort": "high",
+      "model": "haiku-5.5",
+      "role": "builder"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-28T03:08:21Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}

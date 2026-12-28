@@ -1,0 +1,24 @@
+diff --git a/founder/steward/security-dispositions/b526f075e4ecd1e6-41e3de627921-0.json b/founder/steward/security-dispositions/b526f075e4ecd1e6-41e3de627921-0.json
+new file mode 100644
+index 000000000..49bc8dfe3
+--- /dev/null
++++ b/founder/steward/security-dispositions/b526f075e4ecd1e6-41e3de627921-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:github-workflows-sync-artifacts-yml:b526f075e4ecd1e6",
++  "path": ".github/workflows/sync-artifacts.yml",
++  "line": 66,
++  "pattern": "credential-assignment",
++  "fingerprint": "41e3de627921",
++  "occurrence": 0,
++  "contextSha256": "9bc96c34d74e9d30f8837c64fc6650b8d6ff8a6f6e3d7845580f38ce265e39bc",
++  "policy": "D3",
++  "disposition": "harmless-pattern",
++  "evidence": "Line 66 of .github/workflows/sync-artifacts.yml is a shell comment (leading '#'): '# Former direct push URL: git push \"https://x-access-token:${RELEASE_PAT}@github.com/${GITHUB_REPOSITORY}.git\" \"${TAG}\"'. The only credential-shaped token on the line is the shell variable reference ${RELEASE_PAT}; no literal credential value is present. The value is supplied at runtime from the GitHub Actions secret store: line 64 'RELEASE_PAT: ${{ secrets.RELEASE_PAT }}' in the same step env. The commented-out command has no live callers (comments are not executed). Other x-access-token references in the file (line 205, printf of 'x-access-token:%s' with \"$CRED\") also interpolate variables only; grep for 'x-access-token:' with a non-'$' character after the colon returns no literal. Finding fingerprint 41e3de627921 and contextSha256 9bc96c34d74e9d30f8837c64fc6650b8d6ff8a6f6e3d7845580f38ce265e39bc reproduced from current head by 'draft' (line 66, occurrence 0). Classified under D3 (code/workflow source triage) as a harmless pattern: a dead comment that names a secret by variable.",
++  "author": "builder-haiku-5.5-9dca",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}

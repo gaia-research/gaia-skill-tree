@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:github-workflows-sync-artifacts-yml:de998d3ac28cfb79",
+      "exitCode": 0,
+      "output": "[\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:github-workflows-sync-artifacts-yml:b526f075e4ecd1e6\",\n    \"path\": \".github/workflows/sync-artifacts.yml\",\n    \"line\": 66,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"41e3de627921\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"9bc96c34d74e9d30f8837c64fc6650b8d6ff8a6f6e3d7845580f38ce265e39bc\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  }\n]"
+    },
+    {
+      "contractIndex": 2,
+      "command": "! git diff --name-only origin/dev/steward-integration...HEAD | grep -v '^founder/steward/security-dispositions/'",
+      "exitCode": 0,
+      "output": "\n(changed paths: founder/steward/security-dispositions/b526f075e4ecd1e6-41e3de627921-0.json)"
+    },
+    {
+      "contractIndex": 3,
+      "command": "sed -n '64p;66p' .github/workflows/sync-artifacts.yml",
+      "exitCode": 0,
+      "output": "          RELEASE_PAT: ${{ secrets.RELEASE_PAT }}\n          # Former direct push URL: git push \"https://x-access-token:${RELEASE_PAT}@github.com/${GITHUB_REPOSITORY}.git\" \"${TAG}\""
+    },
+    {
+      "contractIndex": 3,
+      "command": "python -c <parse record: policy, disposition, fingerprint, occurrence, line>",
+      "exitCode": 0,
+      "output": "{'policy': 'D3', 'disposition': 'harmless-pattern', 'fingerprint': '41e3de627921', 'occurrence': 0, 'line': 66}"
+    },
+    {
+      "contractIndex": 3,
+      "command": "python -m pytest tests/steward/test_credential_dispositions.py -q",
+      "exitCode": 0,
+      "output": "........................................................................ [ 28%]\n........................................................................ [ 56%]\n........................................................................ [ 85%]\n......................................                                   [100%]\n254 passed in 9.56s"
+    },
+    {
+      "contractIndex": 4,
+      "command": "grep -E '\"(verifiedBy|verifiedAt|verificationReceipt)\"' founder/steward/security-dispositions/b526f075e4ecd1e6-41e3de627921-0.json && ! grep -qE '\"(verifiedBy|verifiedAt|verificationReceipt)\": \"[^\"]' founder/steward/security-dispositions/b526f075e4ecd1e6-41e3de627921-0.json",
+      "exitCode": 0,
+      "output": "  \"verifiedBy\": \"\",\n  \"verifiedAt\": \"\",\n  \"verificationReceipt\": \"\","
+    },
+    {
+      "contractIndex": 2,
+      "command": "python scripts/check_security_dispositions.py",
+      "exitCode": 0,
+      "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here"
+    }
+  ]
+}
