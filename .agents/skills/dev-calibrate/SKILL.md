@@ -52,7 +52,8 @@ steps:
       already 3★ or above; a grade S one that would hold Origin at 4★ but not
       at 5★ targets 4★. This is the cap the Steward drift sensor applies
       (#2730), and gaia dev calibrate refuses the higher raise. The Suite
-      branch has no bucket-Origin cap at 4★. Frozen skills are never
+      branch has no bucket-Origin cap at 4★; its 5★ needs the contributor to
+      hold Origin on at least one suiteComponent (META.md §4.2). Frozen skills are never
       calibrated. BLOCKED_MISSING_EVIDENCE when the skill has zero
       evidence rows and zero suiteComponents driving its Trust Magnitude — the
       grade is not a real signal to act on until evidence is sourced.
