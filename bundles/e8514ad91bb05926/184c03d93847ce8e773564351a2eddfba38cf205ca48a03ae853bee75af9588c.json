@@ -1,0 +1,35 @@
+{
+  "bundleId": "184c03d93847ce8e773564351a2eddfba38cf205ca48a03ae853bee75af9588c",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "3aa31c8278ee5e40b06b27fa103d54f7d94a567d1fd872295d98811c6a7fb17f",
+        "size": 7000
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "6bbb90d182fb166a444532ecbcb2a391b9aeaec148fa951015b4288a48be6989",
+        "size": 10300
+      }
+    },
+    "debtId": "debt:credential_review:src-gaia-cli-auth-py:7d652d7a33714ad5",
+    "dispatchId": "dispatch-d9e95bf50b08dcae433f",
+    "dispatchReceiptId": "steward-20261228T025216Z-ca15e4865f821c4e",
+    "kind": "build",
+    "noChange": false,
+    "parent": "53d6becb6af20231ea8f6eb0819da264a6e1a46b5fbc388f9b9b250be09ca2a5",
+    "scanReceiptId": "steward-20261228T025216Z-f81f9ae5c127c662",
+    "sourceCommit": "c86bd40d541a43799e7223bbff530132fd1048b0",
+    "summary": "Draft credential dispositions (D3 harmless-pattern) for four flagged src/gaia_cli/auth.py findings; verification fields left empty",
+    "writer": {
+      "effort": "high",
+      "model": "haiku-5.5",
+      "role": "builder"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-28T03:05:58Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}

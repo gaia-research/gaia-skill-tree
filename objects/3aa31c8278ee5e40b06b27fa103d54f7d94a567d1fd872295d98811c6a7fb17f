@@ -1,0 +1,96 @@
+diff --git a/founder/steward/security-dispositions/2ed435a394e19f87-114fc3873c35-0.json b/founder/steward/security-dispositions/2ed435a394e19f87-114fc3873c35-0.json
+new file mode 100644
+index 000000000..edcb0647e
+--- /dev/null
++++ b/founder/steward/security-dispositions/2ed435a394e19f87-114fc3873c35-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:src-gaia-cli-auth-py:2ed435a394e19f87",
++  "path": "src/gaia_cli/auth.py",
++  "line": 420,
++  "pattern": "credential-assignment",
++  "fingerprint": "114fc3873c35",
++  "occurrence": 0,
++  "contextSha256": "c7eafa1026ac6ea54780e8831225feaaf357db430d7c08ef78b07de20f49f359",
++  "policy": "D3",
++  "disposition": "harmless-pattern",
++  "evidence": "Line 420 is token=env_token inside TokenStore.load (src/gaia_cli/auth.py:410), a keyword argument to Credentials. The matched text is token, an equals sign and the 9-character variable env_token (fingerprint 114fc3873c35). env_token is assigned on line 416 from _env_token() (auth.py:363), which returns the first non-empty value of os.environ for the names in TOKEN_ENV_VARS (auth.py:56: GAIA_AUTH_TOKEN, GAIA_TOKEN, GITHUB_TOKEN, GH_TOKEN). The value comes from the process environment at runtime; the file contains no literal credential. Callers: impl.py:401 in whoami_command (TokenStore().load()) and impl.py:495 in logout_command (store.load()). Reproduced from current head: draft returned this finding at line 420 with fingerprint 114fc3873c35 and contextSha256 c7eafa1026ac6ea54780e8831225feaaf357db430d7c08ef78b07de20f49f359, matching FD-01 entry.",
++  "author": "builder-haiku-5.5-e8514ad9",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/2ed435a394e19f87-be3a74739ccb-0.json b/founder/steward/security-dispositions/2ed435a394e19f87-be3a74739ccb-0.json
+new file mode 100644
+index 000000000..344bae0e2
+--- /dev/null
++++ b/founder/steward/security-dispositions/2ed435a394e19f87-be3a74739ccb-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:src-gaia-cli-auth-py:2ed435a394e19f87",
++  "path": "src/gaia_cli/auth.py",
++  "line": 405,
++  "pattern": "credential-assignment",
++  "fingerprint": "be3a74739ccb",
++  "occurrence": 0,
++  "contextSha256": "6fd0053de9f737d93375d38996462b64fc2c1379ac7b31f8db957cedef8d9ae5",
++  "policy": "D3",
++  "disposition": "harmless-pattern",
++  "evidence": "Line 405 is inside TokenStore.save (src/gaia_cli/auth.py:389) in the expression that writes the file backend: the dictionary entry keyed by the word token with the value creds.token (a runtime Credentials attribute, fingerprint be3a74739ccb). The matched text is the key token, a quote, a colon, a space and the 12-character expression creds.token. No string literal is the value. The entry is included only when backend is the file literal, which the comment on line 404 says applies when the keyring is not holding the token. Callers: impl.py:463 (auth.TokenStore().save(creds)), fed from the device flow at impl.py:446. Reproduced from current head: draft returned this finding at line 405 with fingerprint be3a74739ccb and contextSha256 6fd0053de9f737d93375d38996462b64fc2c1379ac7b31f8db957cedef8d9ae5, matching FD-01 entry.",
++  "author": "builder-haiku-5.5-e8514ad9",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/2ed435a394e19f87-caf47aa7ff21-0.json b/founder/steward/security-dispositions/2ed435a394e19f87-caf47aa7ff21-0.json
+new file mode 100644
+index 000000000..466c6673d
+--- /dev/null
++++ b/founder/steward/security-dispositions/2ed435a394e19f87-caf47aa7ff21-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:src-gaia-cli-auth-py:2ed435a394e19f87",
++  "path": "src/gaia_cli/auth.py",
++  "line": 241,
++  "pattern": "credential-assignment",
++  "fingerprint": "caf47aa7ff21",
++  "occurrence": 0,
++  "contextSha256": "b9a58a6058985d29a3a7cae1e9ff94fc4cbb7a9572fdae9a9bb7754360465a4b",
++  "policy": "D3",
++  "disposition": "harmless-pattern",
++  "evidence": "Line 241 is the bare statement 'if token:' inside poll_for_token (src/gaia_cli/auth.py:206), the GitHub device-flow poll. The scanner match is the keyword token, a colon, a newline, twelve spaces and the keyword return on line 242 (25 bytes, fingerprint caf47aa7ff21). The value is read at runtime: line 240 assigns token from payload.get of a response key, so the file holds no string literal assigned to token. Callers: login_command in src/gaia_cli/impl.py:446 (auth.poll_for_token). The match is the same as line 436 (occurrence 1). Reproduced from current head: draft returned this finding at line 241 with fingerprint caf47aa7ff21 and contextSha256 b9a58a6058985d29a3a7cae1e9ff94fc4cbb7a9572fdae9a9bb7754360465a4b, matching FD-01 entry src/gaia_cli/auth.py occurrence 0.",
++  "author": "builder-haiku-5.5-e8514ad9",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/2ed435a394e19f87-caf47aa7ff21-1.json b/founder/steward/security-dispositions/2ed435a394e19f87-caf47aa7ff21-1.json
+new file mode 100644
+index 000000000..5071c07b9
+--- /dev/null
++++ b/founder/steward/security-dispositions/2ed435a394e19f87-caf47aa7ff21-1.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:src-gaia-cli-auth-py:2ed435a394e19f87",
++  "path": "src/gaia_cli/auth.py",
++  "line": 436,
++  "pattern": "credential-assignment",
++  "fingerprint": "caf47aa7ff21",
++  "occurrence": 1,
++  "contextSha256": "2ed0d258cc96cad8745956f28f73d95ba38946eda445e5e72d401dd7ccdd8589",
++  "policy": "D3",
++  "disposition": "harmless-pattern",
++  "evidence": "Line 436 is the bare statement 'if not token:' inside TokenStore.load (src/gaia_cli/auth.py:410), after token is read at runtime from the OS keyring on line 433 (kr.get_password, wrapped in try/except). The scanner match is the keyword token, a colon, a newline and the keyword return, byte-identical to line 241 (fingerprint caf47aa7ff21, occurrence 1), so the two are distinguished by occurrence and by context hash 2ed0d258cc96cad8745956f28f73d95ba38946eda445e5e72d401dd7ccdd8589. No string literal is assigned to token in this function. Callers: impl.py:401 and impl.py:495 (TokenStore().load()). Reproduced from current head: draft returned this finding at line 436 with occurrence 1 and the same contextSha256, matching FD-01 entry occurrence 1.",
++  "author": "builder-haiku-5.5-e8514ad9",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
