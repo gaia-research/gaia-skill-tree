@@ -2602,7 +2602,8 @@ def skills_command(args):
             sys.exit(1)
         return
     if verb == "update":
-        update_skills(args.registry)
+        if not update_skills(args.registry):
+            sys.exit(1)
         return
     if verb == "uninstall":
         success = uninstall_skill(args.skill_id.lstrip("/"))
