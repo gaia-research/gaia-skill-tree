@@ -1,0 +1,24 @@
+diff --git a/founder/steward/security-dispositions/ba7fcb08fe3ef5c9-fc84c742aab2-0.json b/founder/steward/security-dispositions/ba7fcb08fe3ef5c9-fc84c742aab2-0.json
+new file mode 100644
+index 000000000..0632a8fbe
+--- /dev/null
++++ b/founder/steward/security-dispositions/ba7fcb08fe3ef5c9-fc84c742aab2-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:src-gaia-cli-securityscanner-py:ba7fcb08fe3ef5c9",
++  "path": "src/gaia_cli/securityScanner.py",
++  "line": 513,
++  "pattern": "credential-assignment",
++  "fingerprint": "fc84c742aab2",
++  "occurrence": 0,
++  "contextSha256": "9174ec482f2aae30888e145d6f441f8872728a4472bb5aaf91e44bd3aa6f7cf9",
++  "policy": "D3",
++  "disposition": "harmless-pattern",
++  "evidence": "Line 513 of src/gaia_cli/securityScanner.py is `rule=f\"token:{ruleName}\",` inside the Finding(...) constructor in detectCredentialHarvesting (lines 503-515). The enclosing loop (line 504) iterates _TOKEN_PATTERNS (defined at line 455), so ruleName is a runtime tuple element from the scanner's own pattern table. The line is scanner source that builds a rule label at runtime; it contains no literal credential value. Reproduction on current head: the credential-assignment regex (src/gaia_cli/steward/primitives/redact.py:40) finditer over line 513 yields exactly one match, keyword `token`, captured value `{ruleName}` (10 characters, a single f-string placeholder of an identifier). Fingerprint fc84c742aab2 and contextSha256 9174ec48... reproduce from `steward_credential_disposition.py draft` on the current checkout, at the same line 513 the debt observed at 2026-12-28T02:52:16Z (line unchanged, stop condition 5 not triggered). The FD-01 review list (founder/steward/decisions/steward-credential-review-list-fd-01.json, line 73) carries the identical path, pattern, fingerprint, occurrence 0 and contextSha256. No source change is needed and none is made.",
++  "author": "builder-haiku-5.5-claude-routine",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}

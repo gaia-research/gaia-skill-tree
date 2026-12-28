@@ -1,0 +1,35 @@
+{
+  "bundleId": "14edb9d277fca2e351c40742a736ecd21fa1e45bcce269ecd116dc8f5e57f450",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "fc36d18bce44355b6801dae7a9f0dbef3b3a4944789e49559e93368bdf541eb7",
+        "size": 2140
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "f044cefdd506244bfdf97ea2fbdd639d2301f24cdc046fe6a11972f0cb912a75",
+        "size": 2851
+      }
+    },
+    "debtId": "debt:credential_review:src-gaia-cli-securityscanner-py:f7db90d11bf49677",
+    "dispatchId": "dispatch-ee616f45db88829afdbd",
+    "dispatchReceiptId": "steward-20261228T025216Z-b7018cf120766a67",
+    "kind": "build",
+    "noChange": false,
+    "parent": "e435686c9003afbc77e0c43c1a772ce6f580277ca05f50950f707e0ee79e9ed1",
+    "scanReceiptId": "steward-20261228T025216Z-f81f9ae5c127c662",
+    "sourceCommit": "c86bd40d541a43799e7223bbff530132fd1048b0",
+    "summary": "D3 harmless-pattern disposition for securityScanner.py:513 fingerprint fc84c742aab2; verification fields empty",
+    "writer": {
+      "effort": "high",
+      "model": "haiku-5.5",
+      "role": "builder"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-28T03:02:24Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
