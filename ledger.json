@@ -1,5 +1,5 @@
 {
- "generation": 2956,
+ "generation": 2957,
  "lane": {
   "entries": [
    {
@@ -8915,7 +8915,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-28T02:49:32.420568Z",
-   "expiresAt": "2026-12-28T03:19:38.861315Z",
+   "expiresAt": "2026-12-28T03:19:45.139606Z",
    "holder": "run-20261228T024932Z-387eccc8"
   }
  },
@@ -229451,7 +229451,7 @@
    "decisions": [],
    "finishedAt": null,
    "integrationBranch": "dev/steward-integration",
-   "integrationHead": null,
+   "integrationHead": "2dd0cfc37edd11ab30dd789c236a8cdffaaf68f6",
    "leases": [
     {
      "acquiredAt": "2026-12-28T02:49:32.420568Z",
@@ -229474,14 +229474,21 @@
     "push": true,
     "routine": null
    },
-   "phase": "reconcile",
-   "phases": {},
+   "phase": "observe",
+   "phases": {
+    "reconcile": {
+     "integrationBranch": "dev/steward-integration",
+     "integrationHead": "2dd0cfc37edd11ab30dd789c236a8cdffaaf68f6",
+     "sourceHead": "c86bd40d541a43799e7223bbff530132fd1048b0",
+     "unresolvedWork": 0
+    }
+   },
    "proofArtifacts": [],
    "pullRequests": [],
    "receipts": [],
    "runId": "run-20261228T024932Z-387eccc8",
    "sequence": 95,
-   "sourceHead": null,
+   "sourceHead": "c86bd40d541a43799e7223bbff530132fd1048b0",
    "startedAt": "2026-12-28T02:49:32.420568Z",
    "status": "active",
    "steps": [
@@ -229490,6 +229497,12 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:recover"
+    },
+    {
+     "at": "2026-12-28T02:49:44.610251Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:reconcile"
     }
    ],
    "thinkingEfforts": [],
@@ -229500,7 +229513,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-28T02:49:38.861477Z",
+ "updatedAt": "2026-12-28T02:49:45.139792Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
