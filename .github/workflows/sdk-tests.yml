@@ -8,10 +8,12 @@ on:
     paths:
       - 'packages/api-client-ts/**'
       - 'packages/api-client-py/**'
+      - 'packages/your-skill-tree/**'
   pull_request:
     paths:
       - 'packages/api-client-ts/**'
       - 'packages/api-client-py/**'
+      - 'packages/your-skill-tree/**'
 
 # A new push to a PR cancels the run it supersedes; branch pushes never cancel.
 concurrency:
@@ -84,3 +86,27 @@ jobs:
       - name: Run tests
         working-directory: packages/api-client-py
         run: pytest tests/ -v --tb=short
+
+  your-skill-tree:
+    name: Living Tree contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: packages/your-skill-tree
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Type check (the core without Node)
+        run: npm run lint
+
+      - name: Run tests
+        run: npm test

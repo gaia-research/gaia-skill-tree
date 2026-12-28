@@ -72,12 +72,6 @@ def _get_tier_label(meta: dict, level) -> str:
     return meta.get("levelLabels", {}).get(str(level), str(level))
 
 
-def _get_tier_symbol(skill_type: str) -> str:
-    return {"basic": "○", "extra": "◇", "unique": "◉", "ultimate": "◆"}.get(
-        skill_type, "·"
-    )
-
-
 def _inline_rank_pill(meta: dict, level) -> str:
     """Return the inline rank pill, using [N★ · Pure] for 0★ skills."""
     label = _get_level_label(meta, level)
@@ -171,7 +165,7 @@ def render_tree(
     def _demerit(sk):
         return ""
 
-    def _disp(sid, stype, nm=None, hr=None, named_level_map=None, named_entry_level=None):
+    def _disp(sid, nm=None, hr=None, named_level_map=None, named_entry_level=None):
         nid = (nm or {}).get(sid)
         if nid:
             return nid
@@ -322,7 +316,7 @@ def render_tree(
         # the user has no stake in are omitted rather than listed as `·`.
         if is_user and lid not in owned_ids and not _subtree_has_owned(lid, skill_map, owned_ids):
             continue
-        display = _bsd(lid, "ultimate", named_map, handle_rel,
+        display = _bsd(lid, named_map, handle_rel,
                        named_level_map=named_level_map, named_entry_level=named_entry_level)
 
         # Unclaimed ultimates: no named implementation yet → no star
@@ -382,7 +376,7 @@ def render_tree(
         lines.append("")
         for us in rendered_uniques:
             uid_s = us.get("id")
-            display = _bsd(uid_s, "unique", named_map, handle_rel,
+            display = _bsd(uid_s, named_map, handle_rel,
                            named_level_map=named_level_map, named_entry_level=named_entry_level)
             star_pill = _star_pill(named_level_map, uid_s)
             if is_user:
@@ -432,7 +426,7 @@ def render_tree(
         lines.append("")
         for ps in rendered_basics:
             pid = ps.get("id")
-            display = _bsd(pid, "basic", named_map, handle_rel,
+            display = _bsd(pid, named_map, handle_rel,
                            named_level_map=named_level_map, named_entry_level=named_entry_level)
             star_pill = _star_pill(named_level_map, pid)
             if is_user:

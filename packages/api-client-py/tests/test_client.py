@@ -40,7 +40,7 @@ SKILLS_PAGE_JSON = {
             "trustMagnitude": 589.32,
             "overallTrustGrade": "S",
             "contributor": "garrytan",
-            "type": "ultimate",
+            "type": "fusion",
             "_links": {"self": "/api/v1/skills/garrytan/gstack.json"},
         }
     ],
@@ -60,7 +60,7 @@ SKILL_DETAIL_JSON = {
     "trustMagnitude": 589.32,
     "overallTrustGrade": "S",
     "contributor": "garrytan",
-    "type": "ultimate",
+    "type": "fusion",
     "status": "named",
     "title": "Gstack \u2014 Garry Tan's Full-Stack Agent Suite",
     "description": "Agent orchestration framework.",
@@ -103,7 +103,7 @@ CONTRIBUTOR_DETAIL_JSON = {
             "trustMagnitude": 589.32,
             "overallTrustGrade": "S",
             "contributor": "garrytan",
-            "type": "ultimate",
+            "type": "fusion",
             "_links": {"self": "/api/v1/skills/garrytan/gstack.json"},
         }
     ],

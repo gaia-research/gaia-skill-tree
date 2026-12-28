@@ -84,10 +84,11 @@ def test_workflow_stays_founder_paused():
     ]),
     ("steward.yml", "full-observe", "steward-full", [
         "steward-full.json", ".gaia/steward/receipts/steward-*.json",
-        ".gaia/steward/full/ledger.json",
+        ".gaia/steward/full/ledger.json", ".gaia/steward/telemetry/ledger.jsonl",
     ]),
     ("steward-full.yml", "drive", "steward-full-drive", [
         "drive-report.json", ".gaia/steward/receipts/steward-*.json",
+        ".gaia/steward/telemetry/ledger.jsonl",
     ]),
 ])
 def test_hidden_artifacts_are_limited_to_intended_output(workflow, job, artifact, paths):
@@ -98,3 +99,20 @@ def test_hidden_artifacts_are_limited_to_intended_output(workflow, job, artifact
     assert step["with"]["include-hidden-files"] is True
     assert step["with"]["if-no-files-found"] == "warn"
     assert step["with"]["path"].splitlines() == paths
+
+
+@pytest.mark.parametrize(("workflow", "job", "artifact"), [
+    ("steward.yml", "full-observe", "steward-full"), ("steward-full.yml", "drive", "steward-full-drive"),
+])
+def test_ledger_telemetry_outlives_the_runner_even_when_the_run_fails(workflow, job, artifact):
+    from gaia_cli.steward.ledgertelemetry import TELEMETRYFILE
+
+    doc = yaml.safe_load((WORKFLOW.parent / workflow).read_text(encoding="utf-8"))
+    steps = doc["jobs"][job]["steps"]
+    index, = [i for i, step in enumerate(steps) if step.get("with", {}).get("name") == artifact]
+    upload = steps[index]
+    assert TELEMETRYFILE.as_posix() in upload["with"]["path"].splitlines()
+    assert upload["if"] == "always()", "a failed run is the one whose ledger timings are wanted"
+    runs = [i for i, step in enumerate(steps) if "gaia steward full run" in step.get("run", "")
+            or "steward_drive.py" in step.get("run", "")]
+    assert runs and max(runs) < index

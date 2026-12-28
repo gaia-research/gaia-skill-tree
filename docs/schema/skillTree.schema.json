@@ -95,7 +95,7 @@
             "type": "string",
             "anyOf": [{"pattern": "^(?:[a-z][a-z0-9]*(-[a-z0-9]+)*|[a-z0-9][a-z0-9_-]*/[a-z0-9][a-z0-9_-]*)$"}, {"const": "Manavarya09/design-extract"}]
           },
-          "description": "Parent skill IDs used in fusion (for extra/ultimate skills). Generic slug or contributor/slug named-skill form."
+          "description": "Parent skill IDs used in fusion (for fusion skills). Generic slug or contributor/slug named-skill form."
         },
         "levelHistory": {
           "type": "array",
@@ -159,7 +159,7 @@
         "candidateResult": {
           "type": "string",
           "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
-          "description": "The extra/ultimate skill that would be unlocked."
+          "description": "The fusion skill that would be unlocked."
         },
         "levelFloor": {
           "type": "string",

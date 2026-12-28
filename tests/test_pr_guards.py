@@ -35,6 +35,7 @@ def test_selection_matches_old_workflow_triggers():
     assert names(["CLAUDE.md"]) == {"rank-vocabulary", "lexicon", "evidence-policy"}
     # Scripts can restate trust policy, so evidence-policy watches them all.
     assert names(["docs/js/skill-graph.js"]) == {"html-sink", "taxonomy-authority", "evidence-policy"}
+    assert names(["scripts/leaderboard.html"]) == {"taxonomy-authority"}
     assert names(["docs/graph/gaia.json"]) == {"license"}
     assert names(["registry/nodes/x.json"]) == {"rank-vocabulary"}
     assert names(["tests/test_push.py", "skill-trees/a/skill-tree.json"]) == set()
