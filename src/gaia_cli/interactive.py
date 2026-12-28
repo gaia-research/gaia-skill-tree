@@ -600,7 +600,7 @@ def _fusion_flowchart_frags(
     def _target_frags(sid: str) -> list[tuple[str, str]]:
         rank_color = rank_hex(fusion_level)
         return [
-            _badge(purple, "[EXTRA]"),
+            _badge(purple, "[FUSION]"),
             ("", "  "),
             (f"fg:{purple}", f"/{sid.lstrip('/')}"),
             ("", "  "),

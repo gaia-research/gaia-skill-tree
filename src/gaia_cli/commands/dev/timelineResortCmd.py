@@ -21,6 +21,7 @@ from gaia_cli.commands.dev.helpers import (
     _fail_dev_preflight,
     _run_dev_preflights,
     _run_docs_build,
+    preflightNamedSkillMutable,
 )
 
 
@@ -308,6 +309,7 @@ def timelineResortCommand(args):
     state = {}
 
     _run_dev_preflights([
+        lambda: getattr(args, "dry_run", False) or preflightNamedSkillMutable(registryPath, skillId),
         lambda: state.update(plan=buildResortPlan(skillId, registryPath)),
     ])
     plan = state["plan"]

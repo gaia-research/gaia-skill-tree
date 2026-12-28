@@ -13,7 +13,7 @@
 | ○ Route Intent | Basic | 2★ | Named | gaia-registry/gaiabot-core | 2026-04-20 |
 | ○ Plan and Decompose | Basic | 2★ | Named | gaia-registry/gaiabot-core | 2026-04-21 |
 | ○ Tool Select | Basic | 2★ | Named | gaia-registry/gaiabot-core | 2026-04-22 |
-| · Plan and Execute | Fusion | 3★ | Evolved | local-repo | 2026-04-26 |
+| ◇ Plan and Execute | Fusion | 3★ | Evolved | local-repo | 2026-04-26 |
 
 ---
 

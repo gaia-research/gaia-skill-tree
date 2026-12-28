@@ -52,12 +52,11 @@ def run_kmeans(vectors: np.ndarray, k: int = 8, iterations: int = 15) -> tuple[n
     return labels, centroids
 
 def deterministic_layout_4d(skills: list[dict]) -> np.ndarray:
-    # Use SPHERE_RADII logic from skill-graph.js but in 4D
-    radii = {"basic": 300, "extra": 180, "ultimate": 60, "unique": 350}
+    # One sphere for every node. The per-type radii only covered retired types,
+    # so basic and fusion nodes have shared this radius since Yggdrasil II.
+    r = 300
     coords = []
-    for i, s in enumerate(skills):
-        stype = s.get("type", "basic")
-        r = radii.get(stype, 300)
+    for i in range(len(skills)):
         phi = np.arccos(1 - 2 * (i + 0.5) / len(skills))
         theta = np.pi * (1 + 5**0.5) * i
         # W dimension as a subtle conceptual depth variance

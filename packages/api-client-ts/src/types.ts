@@ -15,7 +15,7 @@ export interface Health {
 // ─── Skills ────────────────────────────────────────────────────────────────────
 
 export type TrustGrade = "S" | "A" | "B" | "C" | "D" | "F";
-export type SkillType = "basic" | "extra" | "unique" | "ultimate";
+export type SkillType = "basic" | "fusion";
 export type EvidenceClass = "A" | "B" | "C";
 export type SkillStatus = "named" | "generic" | "pending";
 

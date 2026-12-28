@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "steward-credential-disposition-v3",
+  "debtId": "debt:credential_leak:agents-skills-firecrawl-skill-md:dd0fc386f410185b",
+  "path": ".agents/skills/firecrawl/SKILL.md",
+  "line": 256,
+  "pattern": "credential-assignment",
+  "fingerprint": "764a6efd41a6",
+  "occurrence": 0,
+  "contextSha256": "d274c141278a9496dbf72e677f1dc5719bc14c805e6e8a2059c171d81c8f61c9",
+  "policy": "D1",
+  "disposition": "mirror",
+  "evidence": "Mirror of a reviewed Firecrawl source: .agents/skills/firecrawl/SKILL.md is byte-identical (cmp) to .claude/skills/firecrawl/SKILL.md, which carries the same two findings with the same fingerprints and context hashes (FD-01 list, lines 25-26 and 41-42). Both copies are the Firecrawl skill documentation, covered by policy D1 (steward-security-mirrors-2283). Line 256 is a documentation example of the polling response: {\"status\": \"complete\", an apiKey field holding the placeholder prefix fc-, \"teamName\": \"...\"}. The value is the literal ellipsis placeholder 'fc-...' (shape: 'fc-' plus three dots), not a key. Surrounding lines 253-262 are prose and a bash example that writes FIRECRAWL_API_KEY=fc-... as a placeholder. Nothing in the file reads or assigns this value; the file has no callers, it is a SKILL.md read by agents as instructions. Verified from the current head: scripts/steward_credential_disposition.py draft reproduced this finding at the same line, fingerprint and contextSha256 as debt observed 2026-12-23T03:03:36Z.",
+  "author": "builder-haiku-5.5",
+  "verifiedBy": "verifier-sonnet-5.5-rev1",
+  "verifiedAt": "2026-12-23T05:17:24Z",
+  "verificationReceipt": "cred-verify-ef8d85d7d595-20261223",
+  "founderRuling": "steward-credential-reconciliation-2283"
+}

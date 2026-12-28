@@ -67,7 +67,6 @@ def meta_audit_command(args):
             if (
                 not data.get("prerequisites")
                 and data.get("type") != "basic"
-                and data.get("type") != "unique"
             ):
                 issues.append(
                     f"[P2] {skill_id}: Orphaned {data.get('type')} skill (no prerequisites)."
