@@ -44,7 +44,15 @@ steps:
       npm-downloads, proxy-containment or benchmark-result whose source is
       outside the Gaia repo (gaia_cli.liveUsage.passesLiveUsageGate; inherited
       generic/suite rows never count). Without one the target is 3★, the
-      level the Steward drift sensor also targets. Frozen skills are never
+      level the Steward drift sensor also targets. On the Unique branch (no
+      suiteComponents) a 4★ or 5★ target also needs the skill to be its own
+      bucket's derived Origin (META.md §4.1, founder ruling 2026-10-30; Origin
+      is automatic, never set it). A grade A or S standalone skill that is not
+      its bucket's Origin targets 3★, or keeps its stored level when that is
+      already 3★ or above; a grade S one that would hold Origin at 4★ but not
+      at 5★ targets 4★. This is the cap the Steward drift sensor applies
+      (#2730), and gaia dev calibrate refuses the higher raise. The Suite
+      branch has no bucket-Origin cap at 4★. Frozen skills are never
       calibrated. BLOCKED_MISSING_EVIDENCE when the skill has zero
       evidence rows and zero suiteComponents driving its Trust Magnitude — the
       grade is not a real signal to act on until evidence is sourced.
@@ -70,7 +78,7 @@ steps:
     proves: exit 0 — the committed artifact set has no undeclared drift beyond the documented warn-only categories
 stopConditions:
   - decide resolves BLOCKED_MISSING_EVIDENCE — land in the review packet for sourced-evidence follow-up, do not force a level change
-  - the calibrate step's pre-flight rejects the target (missing verified links.github blob for a 3★+ promotion, or a 4★+ target whose Trust Magnitude / Unique-vs-Suite branch gate or META.md §2.4 live-usage gate fails — lowering a level is never gated) — land in the review packet, the fix is evidence work (`gaia dev evidence {skill_id} <url-outside-gaia-repo> --type <live-usage type>`), not a retry
+  - the calibrate step's pre-flight rejects the target (missing verified links.github blob for a 3★+ promotion, or a 4★+ target whose Trust Magnitude / Unique-vs-Suite branch gate (including a Unique Origin gate that decide should already have capped) or META.md §2.4 live-usage gate fails — lowering a level is never gated) — land in the review packet, the fix is evidence work (`gaia dev evidence {skill_id} <url-outside-gaia-repo> --type <live-usage type>`), not a retry
   - verify-landed shows the stored level still does not equal target_level after calibrate ran clean — escalate to the founder queue, do not re-run blindly
 proof:
   - snapshot-target and verify-landed both ran, and verify-landed's stored level equals decide's target_level
