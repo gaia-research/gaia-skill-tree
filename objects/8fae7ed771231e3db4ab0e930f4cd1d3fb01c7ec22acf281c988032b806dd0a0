@@ -1,0 +1,24 @@
+diff --git a/founder/steward/security-dispositions/74fbb7100ac456ad-b17e86ead565-0.json b/founder/steward/security-dispositions/74fbb7100ac456ad-b17e86ead565-0.json
+new file mode 100644
+index 000000000..4a6a6210c
+--- /dev/null
++++ b/founder/steward/security-dispositions/74fbb7100ac456ad-b17e86ead565-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:src-gaia-cli-jev-py:74fbb7100ac456ad",
++  "path": "src/gaia_cli/jev.py",
++  "line": 652,
++  "pattern": "credential-assignment",
++  "fingerprint": "b17e86ead565",
++  "occurrence": 0,
++  "contextSha256": "d2a9175e608a39d5301e7e456f15897e78582bdc5a917655c1c94858cab92dbf",
++  "policy": "D3",
++  "disposition": "harmless-pattern",
++  "evidence": "Not a live credential: the flagged span is code syntax, not a secret. The credential-assignment regex (src/gaia_cli/steward/primitives/redact.py, CREDENTIAL_PATTERNS) matches `api[_-]?key` followed by `:` and `\\s*`, which crosses the newline; the captured value is the keyword `return` from the next line. Reproduced on the current head: the regex yields exactly one match in src/gaia_cli/jev.py at line 652, span text `api_key:` + newline + `return`, and redact.fingerprint() of that span is b17e86ead565, identical to the debt fingerprint. Line 652 is `        if not api_key:` (the Python block colon). Line 651 is `api_key = os.environ.get(\"TYPESAFE_API_KEY\", \"\").strip()` inside JevClient.evaluate (jev.py:621): the key is read only from the TYPESAFE_API_KEY environment variable at runtime and no literal value is assigned. The only other use of api_key is the runtime Authorization header f-string at jev.py:741 (Bearer plus the variable), which is runtime header construction. jev.py is unchanged between the observed source commit c86bd40d5 and head, so the matched token did not move (stop condition 5 not fired). Pattern-level false positive, preserved as exact evidence under D3; no source change needed.",
++  "author": "builder-haiku-5.5-60876c4c6319",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
