@@ -1,5 +1,5 @@
 {
- "generation": 2977,
+ "generation": 2978,
  "lane": {
   "entries": [
    {
@@ -8963,7 +8963,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-28T02:49:32.420568Z",
-   "expiresAt": "2026-12-28T03:26:29.115813Z",
+   "expiresAt": "2026-12-28T03:26:34.639273Z",
    "holder": "run-20261228T024932Z-387eccc8"
   }
  },
@@ -229784,6 +229784,54 @@
      "landings": [],
      "status": "ok"
     },
+    "class_b": {
+     "dispatchId": "dispatch-deac8650a9c3a4924c8b",
+     "dispatched": "debt:credential_review:founder-issues-json:821212cf089630b4",
+     "dispatchedAll": [
+      {
+       "dispatchId": "dispatch-deac8650a9c3a4924c8b",
+       "dispatched": "debt:credential_review:founder-issues-json:821212cf089630b4",
+       "stepId": "build:b7868250e3b1:1"
+      },
+      {
+       "dispatchId": "dispatch-dfa7abde8ae2e2f9e08e",
+       "dispatched": "debt:credential_review:github-workflows-sync-artifacts-yml:de998d3ac28cfb79",
+       "stepId": "build:9dca5ec77af6:1"
+      },
+      {
+       "dispatchId": "dispatch-f0de55ba88f0b2e37683",
+       "dispatched": "debt:credential_review:scripts-jev-ci-budget-py:e208082865ddb6f4",
+       "stepId": "build:f78c98c6fd7c:1"
+      },
+      {
+       "dispatchId": "dispatch-974a5d390c29f13dfe4f",
+       "dispatched": "debt:credential_review:scripts-upstream-watcher-live-py:7a0de1f6584c1794",
+       "stepId": "build:ba086bb4a253:1"
+      },
+      {
+       "dispatchId": "dispatch-d9e95bf50b08dcae433f",
+       "dispatched": "debt:credential_review:src-gaia-cli-auth-py:7d652d7a33714ad5",
+       "stepId": "build:e8514ad91bb0:1"
+      },
+      {
+       "dispatchId": "dispatch-739e67c813c1543ef2e0",
+       "dispatched": "debt:credential_review:src-gaia-cli-jev-py:9016a11add459580",
+       "stepId": "build:60876c4c6319:1"
+      },
+      {
+       "dispatchId": "dispatch-ee616f45db88829afdbd",
+       "dispatched": "debt:credential_review:src-gaia-cli-securityscanner-py:f7db90d11bf49677",
+       "stepId": "build:8430634feb85:1"
+      },
+      {
+       "dispatchId": "dispatch-6e32060f438ed3969b55",
+       "dispatched": "debt:credential_review:src-gaia-cli-steward-prmaintenance-coordination-:f4c8cfbaa5b09ebc",
+       "stepId": "build:5af9f2883e69:1"
+      }
+     ],
+     "status": "awaiting-build",
+     "stepId": "build:b7868250e3b1:1"
+    },
     "observe": {
      "authorityCounts": {
       "A": 1,
@@ -230481,7 +230529,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-28T02:56:29.127377Z",
+ "updatedAt": "2026-12-28T02:56:34.639703Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
