@@ -5,7 +5,12 @@ Modular design with concurrent checking across generic skills and named skills:
   - check_url()          → HTTP HEAD/GET with status classification; a throttled
                            response (429, or 503 with Retry-After) is retried with
                            bounded backoff and never reported as dead
-  - classify_result()    → alive / redirect / dead / throttled / timeout / error
+  - classify_result()    → alive / redirect / dead / unchecked / throttled; only
+                           404 and 410 mean dead. "unchecked" is an answer that does
+                           not say whether the page exists (a refusal such as 401,
+                           403 or 451, or a server error that outlasts its retries)
+  - pageToRequest()      → a GitHub star list answers 404 to signed-out visitors, so
+                           the repository page is requested in its place
   - HostLimiter          → caps concurrent requests per host so one host
                            (github.com) is not hit by every worker at once
   - generate_report()    → JSON + markdown output, with a per-host breakdown of
@@ -20,7 +25,9 @@ Exit codes:
     1 — Dead URLs detected (only with --strict)
 
 Throttled URLs are reported separately and are not "issues": a host that rate-limits
-the checker says nothing about whether the evidence link is alive (#2504).
+the checker says nothing about whether the evidence link is alive (#2504). Unchecked
+URLs are listed in their own section for the same reason (#2833). If throttled and
+unchecked URLs together pass 10% of the run, the report says the check is incomplete.
 """
 
 import argparse
@@ -28,6 +35,7 @@ import concurrent.futures
 import glob
 import json
 import os
+import re
 import sys
 import threading
 import time
@@ -53,14 +61,21 @@ DEFAULT_RETRIES = 3
 BASE_BACKOFF_SECONDS = 5.0
 # Upper bound on one wait between throttled attempts, whatever Retry-After asks for.
 MAX_BACKOFF_SECONDS = 60.0
-# If more than this share of URLs is still throttled after retries, the run could not
-# check the evidence and says so: the workflow treats it like an issue (#2504 review).
-THROTTLED_SHARE_LIMIT = 0.10
-# Seconds after the run starts during which throttled URLs may still be retried. After
-# that a throttled answer is final, so a host that never stops throttling cannot stretch
+# If more than this share of URLs is still throttled or unchecked after retries, the run
+# could not check the evidence and says so: the workflow treats it like an issue (#2504
+# review, #2833).
+UNREAD_SHARE_LIMIT = 0.10
+# Extra attempts after a 5xx answer; --retries lowers this but never raises it.
+SERVER_ERROR_RETRIES = 2
+# The only answers that say the page is gone.
+GONE_CODES = (404, 410)
+STAR_LIST = re.compile(r"^(https?://(?:www\.)?github\.com/[^/?#]+/[^/?#]+)/stargazers/?(?:[?#].*)?$", re.IGNORECASE)
+# Seconds after the run starts during which throttled or 5xx URLs may still be retried.
+# After that the answer is final, so a host that never stops throttling cannot stretch
 # the run for hours; the leftovers show up as throttled and the run reads incomplete.
 DEFAULT_RETRY_BUDGET = 1200
-# Statuses that count as problems with the evidence link itself. "throttled" is not one.
+# Statuses that count as problems with the evidence link itself. "throttled" and
+# "unchecked" are not: they say something about the check, not about the link.
 ISSUE_STATUSES = ("dead", "timeout", "error")
 
 
@@ -70,7 +85,7 @@ class URLResult:
     skill_id: str
     evidence_index: int
     evidence_type: str
-    status: str  # alive, redirect, dead, throttled, timeout, error
+    status: str  # alive, redirect, dead, unchecked, throttled, timeout, error
     http_code: Optional[int] = None
     latency_ms: Optional[int] = None
     detail: Optional[str] = None
@@ -140,6 +155,14 @@ def backoffSeconds(attempt: int, retryAfter: Optional[str]) -> float:
     return max(0.0, min(wait, MAX_BACKOFF_SECONDS))
 
 
+def pageToRequest(url: str) -> tuple[str, Optional[str]]:
+    """Return (url to request, note). The two URLs differ only for a GitHub star list."""
+    match = STAR_LIST.match(url)
+    if match:
+        return match.group(1), "star list needs a sign-in; the repository page was checked instead"
+    return url, None
+
+
 def requestOnce(url: str, timeout: int, opener: Callable = urlopen) -> tuple[str, Optional[int], Optional[str], Optional[str]]:
     """One HEAD (fallback GET) round. Returns (status, http_code, detail, retry_after)."""
     headers = {"User-Agent": "Gaia-Evidence-Checker/2.0"}
@@ -150,11 +173,11 @@ def requestOnce(url: str, timeout: int, opener: Callable = urlopen) -> tuple[str
                 code = resp.getcode()
                 return classify_result(code), code, None, None
         except HTTPError as e:
-            if e.code in (403, 405) and method == "HEAD":
-                continue  # Method not allowed or blocked, try GET
             retryAfter = e.headers.get("Retry-After") if e.headers is not None else None
             if isThrottled(e.code, retryAfter):
                 return "throttled", e.code, str(e.reason), retryAfter
+            if method == "HEAD":
+                continue  # Some hosts answer HEAD wrongly, so only GET decides
             return classify_result(e.code), e.code, str(e.reason), None
         except URLError as e:
             reason = str(e.reason)
@@ -182,10 +205,14 @@ def check_url(
     A throttled answer is retried up to `retries` more times, waiting per Retry-After
     (capped). With a limiter the wait becomes a cooldown shared by every worker on that
     host, and the per-host slot is released while waiting. If every attempt is
-    throttled the result stays "throttled". No retry is scheduled once `retryDeadline`
-    (a time.monotonic() value) has passed; a retry scheduled just before it still runs. `latency_ms` times the last request only, not time
-    spent queued for a slot or backing off.
+    throttled the result stays "throttled". A 5xx answer is retried at most
+    SERVER_ERROR_RETRIES times and then stays "unchecked"; its wait does not cool the
+    host down for other workers. No retry is scheduled once `retryDeadline` (a
+    time.monotonic() value) has passed; a retry scheduled just before it still runs.
+    `latency_ms` times the last request only, not time spent queued for a slot or
+    backing off.
     """
+    requestUrl, note = pageToRequest(url)
     attempt = 0
     while True:
         if limiter is not None:
@@ -199,24 +226,30 @@ def check_url(
                 sem.release()
             try:
                 start = time.time()
-                status, code, detail, retryAfter = requestOnce(url, timeout, opener)
+                status, code, detail, retryAfter = requestOnce(requestUrl, timeout, opener)
                 latency = int((time.time() - start) * 1000)
             finally:
                 sem.release()
         else:
             start = time.time()
-            status, code, detail, retryAfter = requestOnce(url, timeout, opener)
+            status, code, detail, retryAfter = requestOnce(requestUrl, timeout, opener)
             latency = int((time.time() - start) * 1000)
         outOfBudget = retryDeadline is not None and time.monotonic() >= retryDeadline
-        wait = backoffSeconds(attempt, retryAfter) if status == "throttled" else 0.0
+        serverError = status == "unchecked" and code is not None and code >= 500
+        allowed = min(retries, SERVER_ERROR_RETRIES) if serverError else retries
+        wait = backoffSeconds(attempt, retryAfter) if status == "throttled" or serverError else 0.0
         if status == "throttled" and limiter is not None and not outOfBudget:
             # Peers on this host cool down even when this URL has no retries left.
             limiter.noteThrottle(url, wait)
-        if status != "throttled" or attempt >= retries or outOfBudget:
+        if not (status == "throttled" or serverError) or attempt >= allowed or outOfBudget:
             if status == "throttled":
                 detail = f"{detail} (still throttled after {attempt + 1} attempts)"
+            elif serverError:
+                detail = f"{detail} (still failing after {attempt + 1} attempts)"
+            if note:
+                detail = f"{detail}; {note}" if detail else note
             return status, code, latency, detail
-        if limiter is None:
+        if limiter is None or serverError:
             sleep(wait)
         attempt += 1
 
@@ -229,8 +262,10 @@ def classify_result(http_code: int) -> str:
         return "alive"
     elif 300 <= http_code < 400:
         return "redirect"
-    else:
+    elif http_code in GONE_CODES:
         return "dead"
+    else:
+        return "unchecked"
 
 
 def generate_report(results: list[URLResult], output_dir: Optional[str]) -> tuple[str, str]:
@@ -240,12 +275,14 @@ def generate_report(results: list[URLResult], output_dir: Optional[str]) -> tupl
         "alive": sum(1 for r in results if r.status == "alive"),
         "redirect": sum(1 for r in results if r.status == "redirect"),
         "dead": sum(1 for r in results if r.status == "dead"),
+        "unchecked": sum(1 for r in results if r.status == "unchecked"),
         "throttled": sum(1 for r in results if r.status == "throttled"),
         "timeout": sum(1 for r in results if r.status == "timeout"),
         "error": sum(1 for r in results if r.status == "error"),
     }
-    summary["throttled_share"] = round(summary["throttled"] / summary["total"], 4) if summary["total"] else 0.0
-    summary["throttled_over_limit"] = summary["throttled_share"] > THROTTLED_SHARE_LIMIT
+    unread = summary["throttled"] + summary["unchecked"]
+    summary["unread_share"] = round(unread / summary["total"], 4) if summary["total"] else 0.0
+    summary["unread_over_limit"] = summary["unread_share"] > UNREAD_SHARE_LIMIT
 
     byHost = hostBreakdown(results)
     report_data = {
@@ -265,16 +302,17 @@ def generate_report(results: list[URLResult], output_dir: Optional[str]) -> tupl
         f"- Alive: {summary['alive']}",
         f"- Redirect: {summary['redirect']}",
         f"- Dead: {summary['dead']}",
+        f"- Couldn't check (host refused the checker or kept failing; not counted as an issue): {summary['unchecked']}",
         f"- Throttled (host rate-limited the checker; not counted as an issue): {summary['throttled']}",
         f"- Timeout: {summary['timeout']}",
         f"- Error: {summary['error']}",
         "",
     ]
 
-    if summary["throttled_over_limit"]:
+    if summary["unread_over_limit"]:
         md_lines.append(
-            f"> **Incomplete check:** {summary['throttled_share']:.0%} of URLs stayed throttled after "
-            f"retries (limit {THROTTLED_SHARE_LIMIT:.0%}). Those links were not checked; see the host table."
+            f"> **Incomplete check:** {summary['unread_share']:.0%} of URLs could not be read after "
+            f"retries (limit {UNREAD_SHARE_LIMIT:.0%}). Those links were not checked; see the host table."
         )
         md_lines.append("")
 
@@ -296,8 +334,23 @@ def generate_report(results: list[URLResult], output_dir: Optional[str]) -> tupl
         for r in dead_or_bad:
             md_lines.append(f"| `{r.skill_id}` | {r.evidence_type} | {r.status} | {r.http_code or '-'} | {r.url} |")
         md_lines.append("")
+    elif unread:
+        md_lines.append(f"## No Issues Found, {unread} URL(s) Not Checked")
+        md_lines.append("")
     else:
         md_lines.append("## All URLs Healthy")
+        md_lines.append("")
+
+    uncheckedResults = [r for r in results if r.status == "unchecked"]
+    if uncheckedResults:
+        md_lines.append("## Couldn't Check")
+        md_lines.append("")
+        md_lines.append("The host answered, but not in a way that says whether the page exists. Open these by hand.")
+        md_lines.append("")
+        md_lines.append("| Skill | Type | Code | URL |")
+        md_lines.append("|---|---|---|---|")
+        for r in uncheckedResults:
+            md_lines.append(f"| `{r.skill_id}` | {r.evidence_type} | {r.http_code or '-'} | {r.url} |")
         md_lines.append("")
 
     md_content = "\n".join(md_lines)
@@ -382,10 +435,10 @@ def main():
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT, help="HTTP timeout in seconds")
     parser.add_argument("--concurrency", "-c", type=int, default=DEFAULT_CONCURRENCY, help="Concurrent worker threads")
     parser.add_argument("--per-host", type=int, default=DEFAULT_PER_HOST, help=f"Max concurrent requests to one host (default: {DEFAULT_PER_HOST})")
-    parser.add_argument("--retries", type=int, default=DEFAULT_RETRIES, help=f"Retries for a throttled URL (default: {DEFAULT_RETRIES})")
+    parser.add_argument("--retries", type=int, default=DEFAULT_RETRIES, help=f"Retries for a throttled URL (default: {DEFAULT_RETRIES}); a 5xx answer gets at most {SERVER_ERROR_RETRIES}")
     parser.add_argument(
         "--retry-budget", type=int, default=DEFAULT_RETRY_BUDGET,
-        help=f"Seconds into the run after which throttled URLs are no longer retried (default: {DEFAULT_RETRY_BUDGET})",
+        help=f"Seconds into the run after which throttled or failing URLs are no longer retried (default: {DEFAULT_RETRY_BUDGET})",
     )
     args = parser.parse_args()
     if args.concurrency < 1 or args.per_host < 1 or args.retries < 0 or args.retry_budget < 0:
@@ -433,8 +486,8 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.concurrency) as executor:
         for res in executor.map(check_worker, unique_items):
             results.append(res)
-            icon = {"alive": ".", "redirect": "~", "dead": "X", "throttled": "R", "timeout": "T", "error": "!"}
-            sys.stdout.write(icon.get(res.status, "?"))
+            icon = {"alive": ".", "redirect": "~", "dead": "X", "throttled": "R", "unchecked": "?", "timeout": "T", "error": "!"}
+            sys.stdout.write(icon[res.status])
             sys.stdout.flush()
 
     print()
@@ -445,12 +498,17 @@ def main():
 
     dead_count = sum(1 for r in results if r.status in ISSUE_STATUSES)
     throttledCount = sum(1 for r in results if r.status == "throttled")
+    uncheckedCount = sum(1 for r in results if r.status == "unchecked")
+    if uncheckedCount:
+        print(f"\n{uncheckedCount} URL(s) could not be checked (not counted as dead).")
     if throttledCount:
         print(f"\n{throttledCount} URL(s) stayed throttled after retries (not counted as dead).")
     if dead_count:
         print(f"\n⚠ {dead_count} URL(s) have issues.")
         if args.strict:
             sys.exit(1)
+    elif throttledCount or uncheckedCount:
+        print("\n✅ No issues in the evidence URLs that could be read.")
     else:
         print("\n✅ All evidence URLs are healthy.")
 
