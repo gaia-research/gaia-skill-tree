@@ -1,0 +1,35 @@
+{
+  "bundleId": "f7c9d7aa34359a530e5e26d995444b9878c78e29fccd1d34234ec0527e90751a",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "2839c1693f0bf99f6f77a6303d97497a4710572bbdcccece75c6ba8f43ed1bdd",
+        "size": 3058
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "ce881a7294e696b2a935f1531b57f5b5fc1f246a59136e849558d630b67ba4ee",
+        "size": 3194
+      }
+    },
+    "debtId": "debt:credential_review:scripts-jev-ci-budget-py:e208082865ddb6f4",
+    "dispatchId": "dispatch-f0de55ba88f0b2e37683",
+    "dispatchReceiptId": "steward-20261228T025216Z-a7cd8744a2e5f76b",
+    "kind": "build",
+    "noChange": false,
+    "parent": "5f5b763e01d377ca59ea4d7502c3164523a8e2f97e2634804aad4bdac3d3127a",
+    "scanReceiptId": "steward-20261228T025216Z-f81f9ae5c127c662",
+    "sourceCommit": "c86bd40d541a43799e7223bbff530132fd1048b0",
+    "summary": "Record harmless-pattern disposition (D3) for scripts/jev_ci_budget.py line 381 credential-assignment finding; verified fields left empty",
+    "writer": {
+      "effort": "high",
+      "model": "haiku-5.5",
+      "role": "builder"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-28T03:06:26Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}

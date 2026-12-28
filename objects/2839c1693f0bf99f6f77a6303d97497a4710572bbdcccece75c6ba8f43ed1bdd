@@ -1,0 +1,30 @@
+diff --git a/founder/steward/security-dispositions/86888e095876410e-98d5d12ef43f-0.json b/founder/steward/security-dispositions/86888e095876410e-98d5d12ef43f-0.json
+new file mode 100644
+index 000000000..060141368
+--- /dev/null
++++ b/founder/steward/security-dispositions/86888e095876410e-98d5d12ef43f-0.json
+@@ -0,0 +1,24 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:scripts-jev-ci-budget-py:86888e095876410e",
++  "path": "scripts/jev_ci_budget.py",
++  "line": 381,
++  "pattern": "credential-assignment",
++  "fingerprint": "98d5d12ef43f",
++  "occurrence": 0,
++  "contextSha256": "02c4f2ba0900fc74cc650794dc1d4fcb79a6fd6ddb61be79777a336832759a76",
++  "policy": "D3",
++  "disposition": "harmless-pattern",
++  "evidence": [
++    "Line 381 of scripts/jev_ci_budget.py (fingerprint 98d5d12ef43f, occurrence 0, contextSha256 02c4f2ba0900fc74cc650794dc1d4fcb79a6fd6ddb61be79777a336832759a76, reproduced from the current head by the steward draft command) is the bare branch `if token:` inside fetch_runs (lines 364-384). The credential-assignment regex matches across the newline from `token:` into the following `return` statement. The line holds no literal value; it is a truthiness test of a parameter.",
++    "Value source: fetch_runs declares `token: Optional[str] = None` (line 368). Its only caller in the file, main(), passes args.token (line 453). The --token argparse option defaults to os.environ.get(\"GITHUB_TOKEN\") or os.environ.get(\"GH_TOKEN\") (line 414), so the value exists only at runtime from the environment. Grep of the file for common token shapes (ghp_, github_pat_, gho_, AKIA, sk-, xox, Bearer followed by 16+ characters, and quoted 32+ character strings after = or :) returned no matches.",
++    "Use: the value reaches an Authorization header only at line 350 (`Authorization: Bearer {token}`) inside fetch_workflow_runs_http, which fetch_runs calls at line 382 only when token is truthy and after the gh CLI path (lines 377-379) has returned None. This is runtime header construction for a GitHub API request; the value is neither stored nor emitted.",
++    "Corroboration: docs/agents/security/2283-dispositions.json (D3 entry for debt:credential_leak:scripts-jev-ci-budget-py:86888e095876410e) classifies this same fingerprint and line as harmless, for the reason that the generic assignment regex crosses the if-token colon/newline into return and this is a branch, not a literal assignment. Independent source inspection above reaches the same reading; the register is cited as corroboration, not as the basis for this record.",
++    "Scope: this record decides only the exact original match (path, pattern, fingerprint, occurrence 0, context hash). It does not assert whole-file or runtime safety, and it does not rotate or revoke anything. No credential value was printed or recorded."
++  ],
++  "author": "builder-haiku-5.5-f78c98c6fd7c",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
