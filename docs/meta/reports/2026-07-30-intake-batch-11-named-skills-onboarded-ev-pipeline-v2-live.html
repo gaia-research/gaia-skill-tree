@@ -176,6 +176,12 @@
       .floating-changelog-btn { padding: 0.4rem 0.8rem; font-size: 0.7rem; }
       .meta-sidebar { width: 100%; }
     }
+    /* Phones: wide tables scroll inside their own box, long code breaks (#2265). */
+    .report-table-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; -webkit-overflow-scrolling: touch; }
+    .report-table-scroll:focus-visible { outline: 2px solid var(--paper-accent, #2563eb); outline-offset: 3px; }
+    .report-table-scroll { margin: 3rem 0; }
+    .report-table-scroll > table { margin: 0; }
+    .paper p, .paper li { overflow-wrap: anywhere; }
   </style>
 <script type="application/ld+json" data-injector="gaia-json-ld">
 {
@@ -244,7 +250,7 @@
     <p>The July 2026 evidence-seed sprint closed eight intake issues, promoted eleven named skills from seven contributors, and shipped ev-pipeline v2 — replacing freehand agent writes with deterministic, append-only, URL-deduplicated scripts backed by a typed 13-field JSON schema.</p>
 <h2>New Named Skills</h2>
 <p>Eleven named skills landed across seven contributors, spanning UI/UX auditing, agent workflow orchestration, scroll-based interaction, React performance, and Anthropic tooling.</p>
-<table><thead><tr><th>Contributor</th><th>Skill</th><th>Level</th><th>TM</th><th>Grade</th></tr></thead><tbody><tr><td>nextlevelbuilder</td><td>ui-ux-pro-max</td><td>4★</td><td>194.3</td><td>A</td></tr><tr><td>pbakaus</td><td>impeccable</td><td>4★</td><td>127.4</td><td>A</td></tr><tr><td>disler</td><td>agent-fusion</td><td>2★</td><td>127.5</td><td>A</td></tr><tr><td>oso95</td><td>scroll-world</td><td>3★</td><td>61.0</td><td>B</td></tr><tr><td>panniantong</td><td>agent-reach</td><td>3★</td><td>53.9</td><td>B</td></tr><tr><td>vercel-labs</td><td>react-best-practices</td><td>3★</td><td>50.5</td><td>B</td></tr><tr><td>anthropics</td><td>canvas-design</td><td>2★</td><td>43.5</td><td>C</td></tr><tr><td>garrytan</td><td>design-review</td><td>2★</td><td>36.0</td><td>C</td></tr><tr><td>disler</td><td>auto-review / opinion / plan-synthesis</td><td>2★ each</td><td>36.3</td><td>C</td></tr></tbody></table>
+<div class="report-table-scroll" role="region" aria-label="Scrollable report table" tabindex="0"><table><thead><tr><th>Contributor</th><th>Skill</th><th>Level</th><th>TM</th><th>Grade</th></tr></thead><tbody><tr><td>nextlevelbuilder</td><td>ui-ux-pro-max</td><td>4★</td><td>194.3</td><td>A</td></tr><tr><td>pbakaus</td><td>impeccable</td><td>4★</td><td>127.4</td><td>A</td></tr><tr><td>disler</td><td>agent-fusion</td><td>2★</td><td>127.5</td><td>A</td></tr><tr><td>oso95</td><td>scroll-world</td><td>3★</td><td>61.0</td><td>B</td></tr><tr><td>panniantong</td><td>agent-reach</td><td>3★</td><td>53.9</td><td>B</td></tr><tr><td>vercel-labs</td><td>react-best-practices</td><td>3★</td><td>50.5</td><td>B</td></tr><tr><td>anthropics</td><td>canvas-design</td><td>2★</td><td>43.5</td><td>C</td></tr><tr><td>garrytan</td><td>design-review</td><td>2★</td><td>36.0</td><td>C</td></tr><tr><td>disler</td><td>auto-review / opinion / plan-synthesis</td><td>2★ each</td><td>36.3</td><td>C</td></tr></tbody></table></div>
 <p>Two bucket corrections shipped alongside: <code>pbakaus/impeccable</code> and <code>garrytan/design-review</code> were reclassified from <code>ux-audit</code> to the new <code>ui-audit</code> generic, freeing <code>ux-audit</code> for <code>nextlevelbuilder/ui-ux-pro-max</code> as Origin at 4★.</p>
 <h2>ev-pipeline v2 — What Changed</h2>
 <p>The prior evidence pipeline relied on agents to hand-write collector markdown blocks — correct in specification, fragile in practice. Three failure modes recurred across the first real seed run:</p>

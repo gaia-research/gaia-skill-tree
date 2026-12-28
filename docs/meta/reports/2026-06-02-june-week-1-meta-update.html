@@ -175,6 +175,12 @@
       .floating-changelog-btn { padding: 0.4rem 0.8rem; font-size: 0.7rem; }
       .meta-sidebar { width: 100%; }
     }
+    /* Phones: wide tables scroll inside their own box, long code breaks (#2265). */
+    .report-table-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; -webkit-overflow-scrolling: touch; }
+    .report-table-scroll:focus-visible { outline: 2px solid var(--paper-accent, #2563eb); outline-offset: 3px; }
+    .report-table-scroll { margin: 3rem 0; }
+    .report-table-scroll > table { margin: 0; }
+    .paper p, .paper li { overflow-wrap: anywhere; }
   </style>
 <script type="application/ld+json" data-injector="gaia-json-ld">
 {

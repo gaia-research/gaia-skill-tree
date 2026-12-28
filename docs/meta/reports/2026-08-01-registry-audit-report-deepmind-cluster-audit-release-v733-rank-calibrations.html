@@ -176,6 +176,12 @@
       .floating-changelog-btn { padding: 0.4rem 0.8rem; font-size: 0.7rem; }
       .meta-sidebar { width: 100%; }
     }
+    /* Phones: wide tables scroll inside their own box, long code breaks (#2265). */
+    .report-table-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; -webkit-overflow-scrolling: touch; }
+    .report-table-scroll:focus-visible { outline: 2px solid var(--paper-accent, #2563eb); outline-offset: 3px; }
+    .report-table-scroll { margin: 3rem 0; }
+    .report-table-scroll > table { margin: 0; }
+    .paper p, .paper li { overflow-wrap: anywhere; }
   </style>
 <script type="application/ld+json" data-injector="gaia-json-ld">
 {
@@ -249,7 +255,7 @@
 <hr>
 <h2>Executive Summary</h2>
 <blockquote><p><strong>v7.3.3 at a glance — 38 nodes affected across 8 change categories</strong></p></blockquote>
-<table><thead><tr><th>Category</th><th>Skills</th><th>Direction</th></tr></thead><tbody><tr><td>DeepMind unique-branch demotions (origin gate)</td><td><strong>16</strong></td><td>🔴 ▼ 3★</td></tr><tr><td>DeepMind primary-bucket promotions (origin gate)</td><td><strong>3</strong></td><td>🟢 ▲ 4★</td></tr><tr><td>DeepMind primary leads (<code>origin: true</code> assigned)</td><td><strong>6</strong></td><td>🔵 4★ (origin flag set)</td></tr><tr><td>Dead-link demotions (<code>science<em>skills</em>common</code> & <code>pexp13/sentiment-analysis</code>)</td><td><strong>2</strong></td><td>🔴 ▼ 1★</td></tr><tr><td>Trust-ledger redactions (1★ payload cleanup)</td><td>varies</td><td>⚪ ledger only</td></tr><tr><td>Timeline backfill (<code>pexp13/sentiment-analysis</code>)</td><td><strong>1</strong></td><td>⚪ metadata only</td></tr><tr><td>Sole-bucket origin calibrations (<code>disler</code>)</td><td><strong>4</strong></td><td>🔵 2★ (origin flag set)</td></tr><tr><td>New named-skill admissions (<code>ev-seed</code>)</td><td><strong>11</strong></td><td>🟢 ▲ new nodes</td></tr><tr><td>Named promotion (<code>mvanhorn/last30days</code>)</td><td><strong>1</strong></td><td>🟢 ▲ 4★ Unique</td></tr></tbody></table>
+<div class="report-table-scroll" role="region" aria-label="Scrollable report table" tabindex="0"><table><thead><tr><th>Category</th><th>Skills</th><th>Direction</th></tr></thead><tbody><tr><td>DeepMind unique-branch demotions (origin gate)</td><td><strong>16</strong></td><td>🔴 ▼ 3★</td></tr><tr><td>DeepMind primary-bucket promotions (origin gate)</td><td><strong>3</strong></td><td>🟢 ▲ 4★</td></tr><tr><td>DeepMind primary leads (<code>origin: true</code> assigned)</td><td><strong>6</strong></td><td>🔵 4★ (origin flag set)</td></tr><tr><td>Dead-link demotions (<code>science<em>skills</em>common</code> & <code>pexp13/sentiment-analysis</code>)</td><td><strong>2</strong></td><td>🔴 ▼ 1★</td></tr><tr><td>Trust-ledger redactions (1★ payload cleanup)</td><td>varies</td><td>⚪ ledger only</td></tr><tr><td>Timeline backfill (<code>pexp13/sentiment-analysis</code>)</td><td><strong>1</strong></td><td>⚪ metadata only</td></tr><tr><td>Sole-bucket origin calibrations (<code>disler</code>)</td><td><strong>4</strong></td><td>🔵 2★ (origin flag set)</td></tr><tr><td>New named-skill admissions (<code>ev-seed</code>)</td><td><strong>11</strong></td><td>🟢 ▲ new nodes</td></tr><tr><td>Named promotion (<code>mvanhorn/last30days</code>)</td><td><strong>1</strong></td><td>🟢 ▲ 4★ Unique</td></tr></tbody></table></div>
 <blockquote><p>[!IMPORTANT] <strong>Root Cause:</strong> A Q2 bulk-ingest batch introduced DeepMind-attributed skills without consistently setting the <code>origin: true</code> flag on primary bucket leads. v7.3.3 corrects both directions — demoting 16 nodes that inherited unearned rank proximity, and promoting 3 confirmed primary leads that were blocked by an overly strict gate rule.</p></blockquote>
 <p>After v7.3.3, the origin gate is strictly enforced. Skills that share a DeepMind bucket with a primary lead — but do not hold <code>origin: true</code> themselves — are capped at 3★ until independent evidence raises their Trust Magnitude above the 4★ threshold. This closes the loophole where cluster proximity inflated unearned ranks.</p>
 <hr>
@@ -300,7 +306,7 @@
 <p>None triggered a fusion or suite promotion at this time; each stands as an independent named node.</p>
 <hr>
 <h2>Methodology & Policy References</h2>
-<table><thead><tr><th>Topic</th><th>Reference</th></tr></thead><tbody><tr><td>Origin gate policy</td><td><code>docs/codex/trust-methodology.html</code></td></tr><tr><td>Sole-bucket designation</td><td><code>GOVERNANCE.md</code></td></tr><tr><td>Dead-link demotion policy</td><td><code>META.md</code> §Star-Bar (1★ floor)</td></tr><tr><td>Timeline backfill validation</td><td><code>scripts/trace<em>timeline.py</code>, <code>scripts/validate</em>timelines.py</code></td></tr><tr><td>Trust-ledger export filter</td><td><code>scripts/generateLeaderboardData.py</code></td></tr></tbody></table>
+<div class="report-table-scroll" role="region" aria-label="Scrollable report table" tabindex="0"><table><thead><tr><th>Topic</th><th>Reference</th></tr></thead><tbody><tr><td>Origin gate policy</td><td><code>docs/codex/trust-methodology.html</code></td></tr><tr><td>Sole-bucket designation</td><td><code>GOVERNANCE.md</code></td></tr><tr><td>Dead-link demotion policy</td><td><code>META.md</code> §Star-Bar (1★ floor)</td></tr><tr><td>Timeline backfill validation</td><td><code>scripts/trace<em>timeline.py</code>, <code>scripts/validate</em>timelines.py</code></td></tr><tr><td>Trust-ledger export filter</td><td><code>scripts/generateLeaderboardData.py</code></td></tr></tbody></table></div>
 <hr>
 <p><strong>Report:</strong> Gaia Research · Registry Audit · Release <code>v7.3.3</code> · 2026-08-01   <strong>Validation:</strong> <code>gaia dev validate</code> ✅ — all changes landed via reviewed PR, no direct commits to <code>main</code></p>
 

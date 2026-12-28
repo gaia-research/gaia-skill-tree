@@ -176,6 +176,12 @@
       .floating-changelog-btn { padding: 0.4rem 0.8rem; font-size: 0.7rem; }
       .meta-sidebar { width: 100%; }
     }
+    /* Phones: wide tables scroll inside their own box, long code breaks (#2265). */
+    .report-table-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; -webkit-overflow-scrolling: touch; }
+    .report-table-scroll:focus-visible { outline: 2px solid var(--paper-accent, #2563eb); outline-offset: 3px; }
+    .report-table-scroll { margin: 3rem 0; }
+    .report-table-scroll > table { margin: 0; }
+    .paper p, .paper li { overflow-wrap: anywhere; }
   </style>
 <script type="application/ld+json" data-injector="gaia-json-ld">
 {
@@ -266,7 +272,7 @@ instead.
 <p><code>caveman</code> is installable from <a href="https://github.com/JuliusBrussee/caveman"><code>JuliusBrussee/caveman</code></a> via the usual <code>gaia skills install juliusbrussee/caveman</code>.</p>
 <h2>Two skills got install-accurate slugs</h2>
 <p>Two named skills were renamed so the slug you install by matches the name the upstream project actually ships under:</p>
-<table><thead><tr><th>Old install command</th><th>New install command</th></tr></thead><tbody><tr><td><code>gaia skills install browserbase/stagehand</code></td><td><code>gaia skills install browserbase/browse</code></td></tr><tr><td><code>gaia skills install bradautomates/claude-video</code></td><td><code>gaia skills install bradautomates/watch</code></td></tr></tbody></table>
+<div class="report-table-scroll" role="region" aria-label="Scrollable report table" tabindex="0"><table><thead><tr><th>Old install command</th><th>New install command</th></tr></thead><tbody><tr><td><code>gaia skills install browserbase/stagehand</code></td><td><code>gaia skills install browserbase/browse</code></td></tr><tr><td><code>gaia skills install bradautomates/claude-video</code></td><td><code>gaia skills install bradautomates/watch</code></td></tr></tbody></table></div>
 <p><code>browserbase/stagehand</code> had been flagged as possibly having no installable skill manifest at all. That turned out to be wrong — the manifest exists upstream, just under a different skill name (<code>browse</code>), and the registry now points at it correctly. <code>bradautomates/watch</code> picks up the name its own <code>SKILL.md</code> uses rather than the older working title. Anyone with either skill already installed keeps working; anyone installing fresh should use the new slug.</p>
 <h2>Install failures that used to lie now tell the truth</h2>
 <p>A number of named skills in the registry pointed <code>links.github</code> at a location that doesn't actually contain an installable skill — an issue thread, a general framework repository with no skill manifest, or a directory that never had one. Previously, running <code>gaia skills install</code> against one of these could report success while installing nothing usable. That's now fixed: these skills are correctly marked as not installable, so <code>gaia skills install</code> gives you an honest failure instead of a false "done."</p>
