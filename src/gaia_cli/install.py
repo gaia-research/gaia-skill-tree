@@ -5,6 +5,7 @@ into agent-accessible directories (.agents/skills or .claude/skills).
 Supports explicit suite dependencies and recursive installation.
 """
 
+import hashlib
 import json
 import os
 import re
@@ -298,6 +299,38 @@ def pinnedCacheName(repoName: str, commit: str) -> str:
     return f"{repoName}@{commit[:12]}"
 
 
+def refCacheName(repoName: str, ref: str) -> str:
+    """Cache folder for a tag or branch the repo's shared checkout does not hold."""
+    readable = re.sub(r"[^A-Za-z0-9._-]", "-", ref)[:40]
+    # The digest keeps refs apart that read the same once unsafe characters are replaced.
+    return f"{repoName}@{readable}-{hashlib.sha256(ref.encode('utf-8')).hexdigest()[:8]}"
+
+
+def checkoutHoldsRef(path: str, ref: str | None) -> bool:
+    """True when the checkout at ``path`` is on ``ref``, a branch or a tag (#2827).
+
+    ``None`` means the repository's default branch, so any branch checkout will do
+    and a detached (tag) checkout will not. A checkout git cannot read counts as
+    holding the ref: the caller's pull then fails and rebuilds it.
+    """
+    def read(*args: str) -> str | None:
+        try:
+            done = subprocess.run(["git", "-C", path, *args], check=True, capture_output=True, text=True)
+        except (OSError, subprocess.CalledProcessError):
+            return None
+        return done.stdout.strip()
+
+    head = read("rev-parse", "--verify", "-q", "HEAD")
+    if not head:
+        return True
+    current = read("symbolic-ref", "--short", "-q", "HEAD")
+    if ref is None:
+        return bool(current)
+    if current:
+        return current == ref
+    return read("rev-parse", "--verify", "-q", f"refs/tags/{ref}^{{commit}}") == head
+
+
 def pinnedCacheReady(path: str, commit: str) -> bool:
     """True when a pinned cache folder is a complete checkout of exactly ``commit``.
 
@@ -554,6 +587,18 @@ def _install_single(sid: str, meta: dict, registry_path: str, visited: set[str],
     pinned = isCommitPin(branch)
     cacheName = pinnedCacheName(repo_name, branch) if pinned else repo_name
     global_cache = os.path.join(get_global_cache_dir(), owner, cacheName)
+    # The shared checkout keeps the tag or branch it was first cloned at. A link to
+    # another one gets its own folder: read from the shared one it would deliver the
+    # wrong version, or fail on a path only its own ref has (#2827).
+    ownRefCache = (
+        not pinned
+        and os.path.isdir(os.path.join(global_cache, ".git"))
+        and not checkoutHoldsRef(global_cache, branch)
+    )
+    if ownRefCache:
+        global_cache = os.path.join(
+            get_global_cache_dir(), owner, refCacheName(repo_name, branch or "default-branch")
+        )
     if pinned:
         if os.path.lexists(global_cache) and not pinnedCacheReady(global_cache, branch):
             print(
@@ -701,6 +746,9 @@ def _install_single(sid: str, meta: dict, registry_path: str, visited: set[str],
     if pinned:
         # `gaia update` must never pull a pin, nor the branch cache it is not using.
         entry["pinnedCommit"] = branch
+        entry["cachePath"] = global_cache
+    elif ownRefCache:
+        # `gaia update` must pull the folder this skill reads, not the shared one.
         entry["cachePath"] = global_cache
     if existing:
         existing.pop("pinnedCommit", None)
@@ -866,7 +914,7 @@ def update_skills(registry_path: str):
         # Determine global cache path for this repo
         owner = entry["id"].split("/", 1)[0]
         repo_name = repo_url.split("/")[-1].replace(".git", "")
-        global_cache = os.path.join(get_global_cache_dir(), owner, repo_name)
+        global_cache = entry.get("cachePath") or os.path.join(get_global_cache_dir(), owner, repo_name)
         repos[global_cache] = repo_name
 
     print(f"Checking for updates in {len(repos)} repositories...")
