@@ -32,9 +32,11 @@ owned by `.claude/skills/`. Those paths are neither compared nor overwritten,
 and the repair carries them across its atomic replacement byte-for-byte.
 
 Each checkout permits one debt transaction at a time via the atomic
-`.gaia/steward/.scan.lock` directory. A process crash may leave this lock in
-place; subsequent scans fail closed, and the lock may be removed manually only
-after confirming that no Steward scan is active.
+`.gaia/steward/.scan.lock` directory. The lock records its holder. When a crash
+leaves it in place, the next scan takes it over only if that record proves the
+holder is dead on this machine. In every other case the scan fails closed and
+prints the exact recovery command. Run it only after confirming that no Steward
+scan is active.
 
 A successful changed run retains the displaced pre-repair mirror under
 `.gaia/steward/`. The repair receipt records its repository-relative recovery
@@ -143,6 +145,24 @@ or not the agent is what resolved it.
 `LaneEmpty` is a distinct error from every other routing failure, so a scheduled
 pickup can tell *Steward is idle* from *Steward is broken*. The CLI exits `0`
 on an empty lane. Quiet days are the common case and must not page anyone.
+
+## How a full run reads, scans and measures
+
+Each decision of `gaia steward full` reads the ledger once and works on that snapshot. A write is applied only
+if the item it was decided for is still the same, so another writer cannot mix two states into one decision.
+
+The items of one verification pass share the scan of the checkout and of the unpatched tree. They share it only
+while the commit, inputs, censuses, refs, sensors and policy are the same, on the same UTC day and within the
+shortest census lifetime. A scan with a coverage gap is never shared. Each patched tree is scanned on its own. A
+shared scan can clear a patch but not convict it: any difference is judged again on new scans of both trees.
+
+The runner writes what its ledger operations cost to `.gaia/steward/telemetry/ledger.jsonl`: read and write
+time, retries and bytes, never ledger content. The file is bounded, and a line that cannot be written is dropped
+without changing the run. `steward.yml` and `steward-full.yml` upload it with their run artifacts.
+
+A run ends `completed` only when the scan behind its final desk could see everything. If a sensor could not
+evaluate, the desk names it. A run that finds this in its report phase ends `blocked`. A run that finds it after the
+last action was recorded stays `awaiting-action`, and `--resume` looks again.
 
 ## Routine 19 critical coordination and rollout boundary
 
@@ -322,7 +342,10 @@ generate against the registry, and closes only what the registry proves preserve
 The census is driver input. `python scripts/steward_issue_census.py` writes
 `.gaia/steward/inputs/github-issues.json` over REST and fails closed: a short or
 failed page leaves `completeness` false. The unattended driver refreshes it before
-each run (`--no-census` skips it), and `steward.yml` collects it in the observe job.
+each run and passes `--refresh-census`, so the runner collects it again before a phase
+or a verification that would outlive it (`--no-census` turns both off). A census that is still
+valid is replaced only by one at least as complete. `steward.yml`
+collects it in the observe job.
 A missing census reports the routine not evaluated (`notEvaluated`) and no closure is
 emitted. An incomplete or stale one reports coverage unknown, which blocks Class A for the run.
 The driver deletes a census whose collector exited with any code other than 0 or 3 (exit 1, exit 2, or a

@@ -119,6 +119,18 @@ def test_bot_intake_proposals_still_get_routing_labels():
     assert doc["jobs"]["classify"]["env"]["GH_REPO"] == "${{ github.repository }}"
 
 
+def test_every_proposal_is_routed_for_review_without_a_type_rule():
+    # Founder answer 2026-12-27 (#1230): no rule for proposals of type `ultimate`.
+    jobs = workflowDoc("auto-triage.yml")["jobs"]
+    assert set(jobs["classify"]["outputs"]) == {"is_bot", "is_intake"}
+    assert jobs["route-bot-proposal"]["if"] == "needs.classify.outputs.is_bot == 'true'"
+    assert jobs["route-review"]["if"] == "needs.classify.outputs.is_bot == 'false'"
+    run = jobs["route-review"]["steps"][-1]["run"]
+    assert '--add-label "human-proposal" --add-label "needs-review"' in run
+    assert '--add-label "intake"' in run
+    assert "ultimate" not in workflowText("auto-triage.yml")
+
+
 # --- PR #2539 review finding 1: the merging job's YAML is never the PR's ---
 
 

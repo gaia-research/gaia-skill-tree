@@ -16,7 +16,7 @@ The `gaia tree` command uses specific colors to denote skill origins and ranks:
 - **Slate Blue/Grey** `(148, 163, 184)`: Starless Generic Skills (unranked nodes in the taxonomy).
 - **Bold Red** `(239, 68, 68)`: Named Contributor Skills (e.g., `contributor/skill-name`).
 - **Bright Green** `(134, 239, 172)`: Local/Custom User Skills (manually added or locally scanned).
-- **Purple** `(192, 132, 252)`: Fused Skills (extra skills resulting from custom fusions).
+- **Purple** `(192, 132, 252)`: Fused Skills (your local custom fusions).
 
 ### Rank Colors
 Ranks `1★` through `6★` use colors defined in the registry palette (see `RANK_COLORS` in `gaia.json`).

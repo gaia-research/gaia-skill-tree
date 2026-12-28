@@ -25,6 +25,7 @@ on:
       - 'tests/**'
       - 'docs/api/v1/reports/**'
       - 'docs/graph/arbor/skill-index.json'
+      - 'docs/graph/arbor/identity.json'
       - 'docs/graph/named/index.json'
       - 'docs/reports/**'
       - '.github/workflows/validate.yml'

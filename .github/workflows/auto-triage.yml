@@ -24,7 +24,6 @@ jobs:
     outputs:
       is_bot: ${{ steps.classify.outputs.is_bot }}
       is_intake: ${{ steps.classify.outputs.is_intake }}
-      has_legendary: ${{ steps.check_legendary.outputs.has_legendary }}
     steps:
       - name: Classify PR source
         id: classify
@@ -44,27 +43,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Check for legendary proposals
-        id: check_legendary
-        run: |
-          FILES=$(gh pr view ${{ github.event.pull_request.number }} --json files -q '.files[].path' 2>/dev/null || echo "")
-          LEGENDARY=0
-          while IFS= read -r file; do
-            if [[ "$file" == proposals/*.json ]]; then
-              CONTENT=$(gh api "repos/${{ github.repository }}/contents/$file?ref=${{ github.event.pull_request.head.sha }}" --jq '.content' 2>/dev/null | base64 -d 2>/dev/null || echo "")
-              if echo "$CONTENT" | grep -q '"type": "ultimate"'; then
-                LEGENDARY=$((LEGENDARY + 1))
-              fi
-            fi
-          done <<< "$FILES"
-          if [ "$LEGENDARY" -gt 0 ]; then
-            echo "has_legendary=true" >> $GITHUB_OUTPUT
-          else
-            echo "has_legendary=false" >> $GITHUB_OUTPUT
-          fi
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
   # Bot proposals are no longer merged from a body-parsed "Evidence Score"
   # (issue #2175): the PR body is contributor-controlled content, and this job
   # runs under pull_request_target with a write token. Every bot proposal is
@@ -73,7 +51,7 @@ jobs:
   # surface there, so these PRs need a human merge).
   route-bot-proposal:
     needs: classify
-    if: needs.classify.outputs.is_bot == 'true' && needs.classify.outputs.has_legendary == 'false'
+    if: needs.classify.outputs.is_bot == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -93,7 +71,7 @@ jobs:
 
   route-review:
     needs: classify
-    if: needs.classify.outputs.is_bot == 'false' || needs.classify.outputs.has_legendary == 'true'
+    if: needs.classify.outputs.is_bot == 'false'
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write
@@ -103,17 +81,9 @@ jobs:
         uses: actions/checkout@v4
       - name: Label and route
         run: |
-          if [ "${{ needs.classify.outputs.has_legendary }}" == "true" ]; then
-            gh label create "ultimate" --color "d4a017" --force 2>/dev/null || true
-            gh label create "needs-review" --color "0e8a16" --force 2>/dev/null || true
-            gh pr edit ${{ github.event.pull_request.number }} --add-label "ultimate" --add-label "needs-review"
-            gh pr edit ${{ github.event.pull_request.number }} --add-reviewer mbtiongson1
-            echo "Legendary skill proposed — requires 2 maintainer approvals"
-          else
-            gh label create "human-proposal" --color "1d76db" --force 2>/dev/null || true
-            gh label create "needs-review" --color "0e8a16" --force 2>/dev/null || true
-            gh pr edit ${{ github.event.pull_request.number }} --add-label "human-proposal" --add-label "needs-review"
-          fi
+          gh label create "human-proposal" --color "1d76db" --force 2>/dev/null || true
+          gh label create "needs-review" --color "0e8a16" --force 2>/dev/null || true
+          gh pr edit ${{ github.event.pull_request.number }} --add-label "human-proposal" --add-label "needs-review"
 
           if [ "${{ needs.classify.outputs.is_intake }}" == "true" ]; then
             gh label create "intake" --color "5319e7" --force 2>/dev/null || true

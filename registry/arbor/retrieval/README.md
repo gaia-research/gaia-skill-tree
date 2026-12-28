@@ -49,6 +49,12 @@ moved. Structural drift is a hard failure: a skill added or removed, any change
 to text, tags, links, level, expansions, terms, stats or the schema envelope.
 `gaia dev docs` (write mode) always republishes the exact bytes.
 
+**Identity artifact.** The same step and the same normalized input also publish
+`docs/graph/arbor/identity.json` (`gaia.arbor-identity/v1`), whose `sourceRevision`
+and `generatedAt` equal this index's. See the identity section of
+[`../README.md`](../README.md#identity-artifact); `build` and `check` below cover
+both files.
+
 ```sh
 python scripts/buildArborSkillIndex.py plan
 python scripts/buildArborSkillIndex.py plan --projection /path/to/named-skills.json

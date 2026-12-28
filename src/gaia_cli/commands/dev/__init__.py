@@ -91,7 +91,7 @@ Registry development commands (requires Verifier authorization):
   gaia dev timeline-resort <contributor/skill_id> [--dry-run]
   gaia dev fuse <generic_id> [--name ...] [--prereqs a,b,c] \\
                 [--named-capstone contributor/slug] [--suite-components a,b,c]
-  gaia dev build
+  gaia dev build [--registry-only]
   gaia dev verify <skill_id>
   gaia dev arbor import <record.json>
   gaia dev arbor replay
@@ -1091,7 +1091,13 @@ class DevCommand(Command):
         )
 
         dev_build = dev_sub.add_parser(
-            "build", help="Regenerate registry and documentation site"
+            "build", help="Regenerate registry and documentation site",
+            description="Regenerate the registry catalogs and the documentation site (same as `gaia dev docs`).",
+        )
+        dev_build.add_argument(
+            "--registry-only", dest="registryOnly", action="store_true",
+            help="Refresh only the gitignored registry/gaia.json and registry/named-skills.json; "
+                 "changes no tracked file",
         )
 
         dev_audit = dev_sub.add_parser("audit", help="Run registry maintenance linter")
@@ -1476,7 +1482,7 @@ class DevCommand(Command):
             meta_rm_evidence_command(args)
         elif dev_cmd == "build":
             from gaia_cli.commands.dev.build import meta_build_command
-            meta_build_command(args)
+            return meta_build_command(args)
         elif dev_cmd == "audit":
             from gaia_cli.commands.dev.audit import meta_audit_command
             meta_audit_command(args)

@@ -1,0 +1,148 @@
+{
+  "fixture": true,
+  "id": "F16",
+  "covers": "summon of a skill whose name is listed but whose file was never read",
+  "canon": "canon.json",
+  "inventory": {
+    "entries": [
+      {
+        "seenIn": "listing",
+        "rawName": "docs:grill-me",
+        "source": {
+          "kind": "plugin",
+          "scope": "global",
+          "hostLabel": "plugin",
+          "pluginName": "docs"
+        }
+      }
+    ],
+    "gaps": [],
+    "listing": {
+      "total": 1,
+      "included": 1
+    }
+  },
+  "host": {
+    "capabilities": {
+      "bodyReadObservation": {
+        "state": "native"
+      },
+      "nativeSkillObservation": {
+        "state": "native"
+      },
+      "agentAttribution": {
+        "state": "native"
+      }
+    }
+  },
+  "events": {
+    "claude": [
+      {
+        "hook": "tool.call",
+        "at": "2026-10-30T09:00:00.000Z",
+        "input": {
+          "tool": "mcp__plugin_skill-heaven_skill-summon__summon",
+          "query": "fixture"
+        },
+        "output": {
+          "ref": "1907b930",
+          "result": "{\"summoned\":[{\"id\":\"mattpocock/grill-me\",\"name\":\"grill-me\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"sourceUrl\":\"https://raw.githubusercontent.com/mattpocock/skills/0123456789abcdef0123456789abcdef01234567/skills/productivity/grill-me/SKILL.md\",\"repoUrl\":\"https://github.com/mattpocock/skills\",\"branch\":\"main\",\"subpath\":\"skills/productivity/grill-me\",\"path\":\"/tmp/skill-summon-session/grill-me\"}],\"noMatch\":null,\"ranking\":{\"mode\":\"relevance-only\",\"sourceRevision\":\"dc07528884a759dbd3668d4a0007469265ab396f\"}}",
+          "text": "{\"summoned\":[{\"id\":\"mattpocock/grill-me\",\"name\":\"grill-me\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"sourceUrl\":\"https://raw.githubusercontent.com/mattpocock/skills/0123456789abcdef0123456789abcdef01234567/skills/productivity/grill-me/SKILL.md\",\"repoUrl\":\"https://github.com/mattpocock/skills\",\"branch\":\"main\",\"subpath\":\"skills/productivity/grill-me\",\"path\":\"/tmp/skill-summon-session/grill-me\"}],\"noMatch\":null,\"ranking\":{\"mode\":\"relevance-only\",\"sourceRevision\":\"dc07528884a759dbd3668d4a0007469265ab396f\"}}"
+        }
+      }
+    ],
+    "generic": "{\"type\":\"tool_execution_end\",\"ts\":1793350800000,\"toolName\":\"skill_summon\",\"args\":{\"q\":\"fixture\"},\"ok\":true,\"result\":{\"structuredContent\":{\"summoned\":[{\"id\":\"mattpocock/grill-me\",\"name\":\"grill-me\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"sourceUrl\":\"https://raw.githubusercontent.com/mattpocock/skills/0123456789abcdef0123456789abcdef01234567/skills/productivity/grill-me/SKILL.md\",\"repoUrl\":\"https://github.com/mattpocock/skills\",\"branch\":\"main\",\"subpath\":\"skills/productivity/grill-me\",\"path\":\"/tmp/skill-summon-session/grill-me\"}],\"noMatch\":null,\"ranking\":{\"mode\":\"relevance-only\",\"sourceRevision\":\"dc07528884a759dbd3668d4a0007469265ab396f\"}}},\"worker\":\"main\"}"
+  },
+  "expected": {
+    "graph": {
+      "schema": "gaia.living-tree.graph/v0",
+      "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f",
+      "hash": "dba1defe886b70b429b402cfed921183b710e4a5a17e1031f5db06f7fff956f3",
+      "nodes": [
+        {
+          "id": "local:b42ffb7a66dbbaf935848f0bde23ca2c0d8a45f2d47e9a3793c1884bd4b208c1",
+          "kind": "local",
+          "role": "possessed",
+          "label": "docs:grill-me",
+          "instanceKeys": [
+            "b42ffb7a66dbbaf935848f0bde23ca2c0d8a45f2d47e9a3793c1884bd4b208c1"
+          ]
+        }
+      ],
+      "edges": [],
+      "instances": [
+        {
+          "key": "b42ffb7a66dbbaf935848f0bde23ca2c0d8a45f2d47e9a3793c1884bd4b208c1",
+          "name": "docs:grill-me",
+          "rawName": "docs:grill-me",
+          "source": {
+            "kind": "plugin",
+            "scope": "global",
+            "hostLabel": "plugin",
+            "pluginName": "docs"
+          },
+          "canonical": {
+            "kind": "plausible",
+            "candidates": [
+              {
+                "genericRef": "grill-with-docs",
+                "basis": "word-overlap"
+              },
+              {
+                "genericRef": "grill-me",
+                "basis": "word-overlap"
+              }
+            ]
+          },
+          "visibility": "session-listed"
+        }
+      ],
+      "listing": {
+        "total": 1,
+        "included": 1
+      },
+      "diagnostics": []
+    },
+    "overlay": {
+      "schema": "gaia.living-tree.overlay/v0",
+      "graphHash": "dba1defe886b70b429b402cfed921183b710e4a5a17e1031f5db06f7fff956f3",
+      "halos": [],
+      "visitors": [
+        {
+          "visitorId": "visitor:9f447b1b473d3598",
+          "subjectKey": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "kind": "canon",
+          "label": "grill-me",
+          "origin": {
+            "repoUrl": "https://github.com/mattpocock/skills",
+            "sourceUrl": "https://raw.githubusercontent.com/mattpocock/skills/0123456789abcdef0123456789abcdef01234567/skills/productivity/grill-me/SKILL.md",
+            "ref": "main",
+            "subpath": "skills/productivity/grill-me"
+          },
+          "canonical": {
+            "namedId": "mattpocock/grill-me",
+            "genericRef": "grill-me"
+          },
+          "possiblyInstalled": [
+            "b42ffb7a66dbbaf935848f0bde23ca2c0d8a45f2d47e9a3793c1884bd4b208c1"
+          ],
+          "phase": "materialized",
+          "agents": [
+            {
+              "id": null
+            }
+          ],
+          "firstAt": "2026-10-30T09:00:00.000Z",
+          "lastAt": "2026-10-30T09:00:00.000Z",
+          "count": 1,
+          "receiptRefs": [
+            "receipt:1"
+          ]
+        }
+      ],
+      "history": [],
+      "unresolved": [],
+      "notices": []
+    }
+  }
+}

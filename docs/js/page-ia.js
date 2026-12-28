@@ -46,13 +46,6 @@
     };
   }
 
-  var TYPE_GLYPH = {
-    ultimate: '◆',
-    unique: '◉',
-    extra: '◇',
-    basic: '○',
-  };
-
   function esc(str) {
     return String(str == null ? '' : str)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

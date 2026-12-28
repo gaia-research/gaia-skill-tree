@@ -19,12 +19,24 @@ AGENT_GUIDES = [
 ]
 SURFACES = AGENT_GUIDES + [REPO / "src" / "gaia_cli" / "formatting.py"]
 BANNED = re.compile(r"\bTranscendent\b", re.IGNORECASE)
+# scripts/inspectTrustMagnitude.py fills these in to make its HTML reports.
+TEMPLATES = sorted((REPO / "scripts").glob("*.html"))
 
 
 @pytest.mark.parametrize("path", SURFACES, ids=lambda p: p.name)
 def test_surface_has_no_banned_six_star_word(path):
     text = path.read_text(encoding="utf-8")
     assert not BANNED.search(text), f"banned 6★ rank word in {path.relative_to(REPO)}"
+
+
+@pytest.mark.parametrize("path", TEMPLATES, ids=lambda p: p.name)
+def test_report_template_has_no_retired_rank_word(path):
+    found = re.findall(r"\b(?:Transcendent|Hardened)\b", path.read_text(encoding="utf-8"))
+    assert not found, f"retired rank word in {path.relative_to(REPO)}"
+
+
+def test_the_report_templates_are_still_there():
+    assert {"inspect_skill.html", "leaderboard.html"} <= {path.name for path in TEMPLATES}
 
 
 @pytest.mark.parametrize("path", AGENT_GUIDES, ids=lambda p: p.name)

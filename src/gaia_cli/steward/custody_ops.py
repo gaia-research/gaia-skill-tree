@@ -163,7 +163,7 @@ def restore(
 def verifyFromCustody(
     root: Path, custody: Custody, debtId: str, *, bundleId: str | None = None, controller: Any = None,
     prompt: bool = False, pinBundle: str | None = None, pinCommit: str | None = None,
-    expectDispatchBundle: str | None = None, expectDispatchId: str | None = None,
+    expectDispatchBundle: str | None = None, expectDispatchId: str | None = None, shared: Any = None,
 ) -> Verification:
     """Restore the original evidence from custody and run the canonical mechanical verifier on it.
 
@@ -203,7 +203,7 @@ def verifyFromCustody(
     try:
         rendered = renderer(
             root, debtId, diff_path=restored.diffPath, proof_path=restored.proofPath,
-            controller=controller, dispatch_id=str(dispatchIdentity["dispatchId"]),
+            controller=controller, dispatch_id=str(dispatchIdentity["dispatchId"]), shared=shared,
         )
     except CoverageDeferred as exc:
         raise CustodyDeferred(str(exc)) from exc
