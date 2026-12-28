@@ -1,0 +1,37 @@
+{
+  "bundleId": "909e214c05802b09308bd605200b786d3a19b616ab7dda953870077fba1d5ce1",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "8fae7ed771231e3db4ab0e930f4cd1d3fb01c7ec22acf281c988032b806dd0a0",
+        "size": 2170
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "eab047eb33de6a63d3f751244976e5f288ead93aae82f49d50ac6051cac9b519",
+        "size": 4797
+      }
+    },
+    "debtId": "debt:credential_review:src-gaia-cli-jev-py:9016a11add459580",
+    "dispatchId": "dispatch-739e67c813c1543ef2e0",
+    "dispatchReceiptId": "steward-20261228T025216Z-e7515efedf279ae1",
+    "kind": "build",
+    "noChange": false,
+    "parent": "ba6817785d8af2843729da74e28a126ab618df2c70d30268fb08f49f8393da2c",
+    "scanReceiptId": "steward-20261228T025216Z-f81f9ae5c127c662",
+    "sourceCommit": "c86bd40d541a43799e7223bbff530132fd1048b0",
+    "summary": "src/gaia_cli/jev.py:652: D3 harmless-pattern record (regex crosses newline onto 'return'); verifier fields empty.",
+    "writer": {
+      "agentId": "builder-haiku-60876c4c6319",
+      "effort": "high",
+      "model": "haiku",
+      "role": "builder",
+      "runId": "run-20261228T024932Z-387eccc8"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-28T03:10:15Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
