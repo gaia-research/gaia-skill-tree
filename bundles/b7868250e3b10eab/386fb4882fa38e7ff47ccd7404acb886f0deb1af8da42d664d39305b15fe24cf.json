@@ -1,0 +1,35 @@
+{
+  "bundleId": "386fb4882fa38e7ff47ccd7404acb886f0deb1af8da42d664d39305b15fe24cf",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "c9033487e97c0cb51a7cf0d6f173ab4f96657f6c8d7db790c4a5aa461c629496",
+        "size": 3732
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "9ffbf282106471503fb0066b87193973a9803d544bdd1c10c5b349f589df55c9",
+        "size": 6948
+      }
+    },
+    "debtId": "debt:credential_review:founder-issues-json:821212cf089630b4",
+    "dispatchId": "dispatch-deac8650a9c3a4924c8b",
+    "dispatchReceiptId": "steward-20261228T025216Z-5910973581be60ad",
+    "kind": "build",
+    "noChange": false,
+    "parent": "74b2e14e0e7057349da623af87132a1218aab684e972983750e5032e7cd400ed",
+    "scanReceiptId": "steward-20261228T025216Z-f81f9ae5c127c662",
+    "sourceCommit": "c86bd40d541a43799e7223bbff530132fd1048b0",
+    "summary": "D3 harmless-pattern drafts for two credential-assignment findings in founder/issues.json (prose, no live value)",
+    "writer": {
+      "effort": "high",
+      "model": "haiku-5.5",
+      "role": "builder"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-28T03:06:57Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}

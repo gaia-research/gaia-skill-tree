@@ -1,0 +1,48 @@
+diff --git a/founder/steward/security-dispositions/b132c45b86c3ebcb-821389db4920-0.json b/founder/steward/security-dispositions/b132c45b86c3ebcb-821389db4920-0.json
+new file mode 100644
+index 000000000..9c24782cc
+--- /dev/null
++++ b/founder/steward/security-dispositions/b132c45b86c3ebcb-821389db4920-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:founder-issues-json:b132c45b86c3ebcb",
++  "path": "founder/issues.json",
++  "line": 1,
++  "pattern": "credential-assignment",
++  "fingerprint": "821389db4920",
++  "occurrence": 0,
++  "contextSha256": "c9d4952ba330c0e7a205ab55f5a3d43ceedeea7fe95a522d16f0efb373163e90",
++  "policy": "D3",
++  "disposition": "harmless-pattern",
++  "evidence": "Line 1 of founder/issues.json, the only line in the file: a single-line JSON export of founder issue text. The 16-character credential-assignment match is the prose fragment 'secret: `{handle' inside the sentence 'Mints a JWT signed with a Cloudflare-side secret: `{handle, repo, iat, exp}`. Expiry ~1 year.' It lists the claim names of a JWT and carries no value: there is no key shape, no base64 or hex run, and the token after the separator is the claim name 'handle'. Nothing in the repository reads or assigns it; founder/issues.json is a tracked founder tracking file, not code (last changed by commit 69697dc68). Policy D3 (steward-security-source-triage-2283) covers debt b132c45b86c3ebcb. Reproduced from the current head with scripts/steward_credential_disposition.py draft: same line 1, fingerprint 821389db4920, contextSha256 c9d4952ba330. Matches the FD-01 list entry for founder/issues.json occurrence 0. Across all CREDENTIAL_PATTERNS the file has exactly two hits, both credential-assignment.",
++  "author": "builder-haiku-5.5",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/b132c45b86c3ebcb-b668ec33907d-0.json b/founder/steward/security-dispositions/b132c45b86c3ebcb-b668ec33907d-0.json
+new file mode 100644
+index 000000000..ed8ed2ac0
+--- /dev/null
++++ b/founder/steward/security-dispositions/b132c45b86c3ebcb-b668ec33907d-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:founder-issues-json:b132c45b86c3ebcb",
++  "path": "founder/issues.json",
++  "line": 1,
++  "pattern": "credential-assignment",
++  "fingerprint": "b668ec33907d",
++  "occurrence": 0,
++  "contextSha256": "c9d4952ba330c0e7a205ab55f5a3d43ceedeea7fe95a522d16f0efb373163e90",
++  "policy": "D3",
++  "disposition": "harmless-pattern",
++  "evidence": "Line 1 of founder/issues.json, the same issue-text export as the sibling record. The 12-character credential-assignment match is the placeholder 'token=<jwt>' followed by a backtick, inside the endpoint description 'New endpoint GET /badges/render?token=<jwt> decodes, verifies, and serves the badge SVG inline.' The angle-bracket <jwt> is a documentation placeholder, not a token: it has no JWT shape (no eyJ prefix, no dot-separated segments) and is not a value. Nothing in the repository reads it; founder/issues.json is a tracked founder file, not code. Policy D3 (steward-security-source-triage-2283) covers debt b132c45b86c3ebcb. Reproduced from the current head with scripts/steward_credential_disposition.py draft: same line 1, fingerprint b668ec33907d, contextSha256 c9d4952ba330. Matches the FD-01 list entry for founder/issues.json occurrence 0.",
++  "author": "builder-haiku-5.5",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}

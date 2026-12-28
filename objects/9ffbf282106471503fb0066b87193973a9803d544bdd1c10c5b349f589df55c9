@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:founder-issues-json:821212cf089630b4 --write",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/b132c45b86c3ebcb-821389db4920-0.json\nfounder/steward/security-dispositions/b132c45b86c3ebcb-b668ec33907d-0.json"
+    },
+    {
+      "contractIndex": 1,
+      "command": "/root/gaia-venv/bin/python -c \"import collections; from gaia_cli.steward.primitives.redact import CREDENTIAL_PATTERNS; text=open('founder/issues.json',encoding='utf-8').read(); c=collections.Counter(); [c.update({n: len(p.findall(text))}) for n,p in CREDENTIAL_PATTERNS if p.findall(text)]; print(dict(c))\"",
+      "exitCode": 0,
+      "output": "{'credential-assignment': 2}"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --name-only origin/dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/b132c45b86c3ebcb-821389db4920-0.json\nfounder/steward/security-dispositions/b132c45b86c3ebcb-b668ec33907d-0.json"
+    },
+    {
+      "contractIndex": 2,
+      "command": "python scripts/check_security_dispositions.py",
+      "exitCode": 0,
+      "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here"
+    },
+    {
+      "contractIndex": 2,
+      "command": "python -m pytest tests/steward/test_credential_dispositions.py -q",
+      "exitCode": 0,
+      "output": "........................................................................ [ 28%]\n........................................................................ [ 56%]\n........................................................................ [ 85%]\n......................................                                   [100%]\n=============================== warnings summary ===============================\n../../../../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1464\n  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1464: PytestConfigWarning: Unknown config option: timeout\n  \n    self._warn_or_fail_if_strict(f\"Unknown config option: {key}\\n\")\n\n../../../../../../usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1464\n  /usr/local/lib/python3.13/site-packages/_pytest/config/__init__.py:1464: PytestConfigWarning: Unknown config option: timeout_method\n  \n    self._warn_or_fail_if_strict(f\"Unknown config option: {key}\\n\")\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n254 passed, 2 warnings in 9.91s"
+    },
+    {
+      "contractIndex": 3,
+      "command": "git show HEAD:founder/steward/security-dispositions/b132c45b86c3ebcb-821389db4920-0.json",
+      "exitCode": 0,
+      "output": "{\n  \"schemaVersion\": \"steward-credential-disposition-v3\",\n  \"debtId\": \"debt:credential_leak:founder-issues-json:b132c45b86c3ebcb\",\n  \"path\": \"founder/issues.json\",\n  \"line\": 1,\n  \"pattern\": \"credential-assignment\",\n  \"fingerprint\": \"821389db4920\",\n  \"occurrence\": 0,\n  \"contextSha256\": \"c9d4952ba330c0e7a205ab55f5a3d43ceedeea7fe95a522d16f0efb373163e90\",\n  \"policy\": \"D3\",\n  \"disposition\": \"harmless-pattern\",\n  \"evidence\": \"Line 1 of founder/issues.json, the only line in the file: a single-line JSON export of founder issue text. The 16-character credential-assignment match is the prose fragment 'secret: `{handle' inside the sentence 'Mints a JWT signed with a Cloudflare-side secret: `{handle, repo, iat, exp}`. Expiry ~1 year.' It lists the claim names of a JWT and carries no value: there is no key shape, no base64 or hex run, and the token after the separator is the claim name 'handle'. Nothing in the repository reads or assigns it; founder/issues.json is a tracked founder tracking file, not code (last changed by commit 69697dc68). Policy D3 (steward-security-source-triage-2283) covers debt b132c45b86c3ebcb. Reproduced from the current head with scripts/steward_credential_disposition.py draft: same line 1, fingerprint 821389db4920, contextSha256 c9d4952ba330. Matches the FD-01 list entry for founder/issues.json occurrence 0. Across all CREDENTIAL_PATTERNS the file has exactly two hits, both credential-assignment.\",\n  \"author\": \"builder-haiku-5.5\",\n  \"verifiedBy\": \"\",\n  \"verifiedAt\": \"\",\n  \"verificationReceipt\": \"\",\n  \"founderRuling\": \"steward-credential-reconciliation-2283\"\n}"
+    },
+    {
+      "contractIndex": 3,
+      "command": "git show HEAD:founder/steward/security-dispositions/b132c45b86c3ebcb-b668ec33907d-0.json",
+      "exitCode": 0,
+      "output": "{\n  \"schemaVersion\": \"steward-credential-disposition-v3\",\n  \"debtId\": \"debt:credential_leak:founder-issues-json:b132c45b86c3ebcb\",\n  \"path\": \"founder/issues.json\",\n  \"line\": 1,\n  \"pattern\": \"credential-assignment\",\n  \"fingerprint\": \"b668ec33907d\",\n  \"occurrence\": 0,\n  \"contextSha256\": \"c9d4952ba330c0e7a205ab55f5a3d43ceedeea7fe95a522d16f0efb373163e90\",\n  \"policy\": \"D3\",\n  \"disposition\": \"harmless-pattern\",\n  \"evidence\": \"Line 1 of founder/issues.json, the same issue-text export as the sibling record. The 12-character credential-assignment match is the placeholder 'token=<jwt>' followed by a backtick, inside the endpoint description 'New endpoint GET /badges/render?token=<jwt> decodes, verifies, and serves the badge SVG inline.' The angle-bracket <jwt> is a documentation placeholder, not a token: it has no JWT shape (no eyJ prefix, no dot-separated segments) and is not a value. Nothing in the repository reads it; founder/issues.json is a tracked founder file, not code. Policy D3 (steward-security-source-triage-2283) covers debt b132c45b86c3ebcb. Reproduced from the current head with scripts/steward_credential_disposition.py draft: same line 1, fingerprint b668ec33907d, contextSha256 c9d4952ba330. Matches the FD-01 list entry for founder/issues.json occurrence 0.\",\n  \"author\": \"builder-haiku-5.5\",\n  \"verifiedBy\": \"\",\n  \"verifiedAt\": \"\",\n  \"verificationReceipt\": \"\",\n  \"founderRuling\": \"steward-credential-reconciliation-2283\"\n}"
+    },
+    {
+      "contractIndex": 4,
+      "command": "python3 -c \"import json,sys; [print('ok', f.split('/')[-1], d['policy'], d['disposition'], d['author']) for f in sys.argv[1:] for d in [json.load(open(f))] if d['verifiedBy']=='' and d['verifiedAt']=='' and d['verificationReceipt']=='']\" founder/steward/security-dispositions/b132c45b86c3ebcb-821389db4920-0.json founder/steward/security-dispositions/b132c45b86c3ebcb-b668ec33907d-0.json",
+      "exitCode": 0,
+      "output": "ok b132c45b86c3ebcb-821389db4920-0.json D3 harmless-pattern builder-haiku-5.5\nok b132c45b86c3ebcb-b668ec33907d-0.json D3 harmless-pattern builder-haiku-5.5"
+    }
+  ]
+}
