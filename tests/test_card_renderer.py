@@ -514,7 +514,7 @@ class TestRenderFusionDiagram:
         assert "────▶" in output
         assert "/web-search" in output
         assert "/research" in output
-        assert "◆" in output  # default fusion glyph
+        assert "◇" in output  # default fusion glyph
 
     def test_two_prereqs_bracket_and_connector(self):
         """Two prereqs render top bracket, connector row, bottom bracket."""
@@ -525,7 +525,7 @@ class TestRenderFusionDiagram:
         assert "├──▶" in lines[1]
         assert "─┘" in lines[2]
         assert "/pair-program" in output
-        assert "◆" in output
+        assert "◇" in output
 
     def test_three_prereqs_midpoint_arrow(self):
         """Three prereqs: first ─┐, middle ─┼──▶, last ─┘."""
@@ -538,7 +538,7 @@ class TestRenderFusionDiagram:
         assert "─┼──▶" in lines[1]
         assert "─┘" in lines[2]
         assert "/research" in output
-        assert "◆" in output
+        assert "◇" in output
 
     def test_four_prereqs_structure(self):
         """Four prereqs: first ─┐, middle ─┤ and ─┼──▶, last ─┘."""
@@ -554,7 +554,7 @@ class TestRenderFusionDiagram:
         # Arrow is on the midpoint row (index 2 for 4 items)
         assert "──▶" in output
         assert "/autonomous-research" in output
-        assert "◆" in output  # fusion glyph
+        assert "◇" in output  # fusion glyph
 
     def test_basic_tier_glyph(self):
         """Basic tier uses the circle glyph."""

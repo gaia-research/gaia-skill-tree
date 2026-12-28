@@ -1,0 +1,185 @@
+{
+  "fixture": true,
+  "id": "F5",
+  "covers": "unmapped and plausible skills: no edges",
+  "canon": "canon.json",
+  "inventory": {
+    "entries": [
+      {
+        "seenIn": "listing",
+        "rawName": "zzyzx",
+        "source": {
+          "kind": "user",
+          "scope": "global",
+          "hostLabel": "userSettings"
+        }
+      },
+      {
+        "seenIn": "listing",
+        "rawName": "pytest-patterns",
+        "source": {
+          "kind": "user",
+          "scope": "global",
+          "hostLabel": "userSettings"
+        }
+      },
+      {
+        "seenIn": "listing",
+        "rawName": "flaky",
+        "description": "Browser automation testing for end to end user flows",
+        "source": {
+          "kind": "user",
+          "scope": "global",
+          "hostLabel": "userSettings"
+        }
+      }
+    ],
+    "gaps": [],
+    "listing": {
+      "total": 3,
+      "included": 3
+    }
+  },
+  "host": {
+    "capabilities": {
+      "bodyReadObservation": {
+        "state": "native"
+      },
+      "nativeSkillObservation": {
+        "state": "native"
+      },
+      "agentAttribution": {
+        "state": "native"
+      }
+    }
+  },
+  "events": {
+    "claude": [],
+    "generic": ""
+  },
+  "expected": {
+    "graph": {
+      "schema": "gaia.living-tree.graph/v0",
+      "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f",
+      "hash": "0f7b27f996d306708afde30d6d2a1b6a25a89eb5d9035bd211ae235658a5e1ad",
+      "nodes": [
+        {
+          "id": "local:c2dba1ed73e017ee105246d8291715ac5bb0d9e9a7280ba1b0baa402a4cc0462",
+          "kind": "local",
+          "role": "possessed",
+          "label": "flaky",
+          "instanceKeys": [
+            "c2dba1ed73e017ee105246d8291715ac5bb0d9e9a7280ba1b0baa402a4cc0462"
+          ]
+        },
+        {
+          "id": "local:c3c2ae549273af46f2983af39edfbccd174f8949956549e1f3e5d2096bbeb2e3",
+          "kind": "local",
+          "role": "possessed",
+          "label": "pytest-patterns",
+          "instanceKeys": [
+            "c3c2ae549273af46f2983af39edfbccd174f8949956549e1f3e5d2096bbeb2e3"
+          ]
+        },
+        {
+          "id": "local:c97332ea80970ba0049c2a241ed9fadf16565c9cc682628443c129e7e4abbba2",
+          "kind": "local",
+          "role": "possessed",
+          "label": "zzyzx",
+          "instanceKeys": [
+            "c97332ea80970ba0049c2a241ed9fadf16565c9cc682628443c129e7e4abbba2"
+          ]
+        }
+      ],
+      "edges": [],
+      "instances": [
+        {
+          "key": "c2dba1ed73e017ee105246d8291715ac5bb0d9e9a7280ba1b0baa402a4cc0462",
+          "name": "flaky",
+          "rawName": "flaky",
+          "description": "Browser automation testing for end to end user flows",
+          "source": {
+            "kind": "user",
+            "scope": "global",
+            "hostLabel": "userSettings"
+          },
+          "canonical": {
+            "kind": "plausible",
+            "candidates": [
+              {
+                "genericRef": "e2e-testing",
+                "basis": "word-overlap"
+              },
+              {
+                "genericRef": "founder-mode-orchestration",
+                "basis": "word-overlap"
+              },
+              {
+                "genericRef": "browser-automation",
+                "basis": "word-overlap"
+              },
+              {
+                "genericRef": "advanced-swarm-coordination",
+                "basis": "word-overlap"
+              },
+              {
+                "genericRef": "adversarial-robustness-testing",
+                "basis": "word-overlap"
+              }
+            ]
+          },
+          "visibility": "session-listed"
+        },
+        {
+          "key": "c3c2ae549273af46f2983af39edfbccd174f8949956549e1f3e5d2096bbeb2e3",
+          "name": "pytest-patterns",
+          "rawName": "pytest-patterns",
+          "source": {
+            "kind": "user",
+            "scope": "global",
+            "hostLabel": "userSettings"
+          },
+          "canonical": {
+            "kind": "plausible",
+            "candidates": [
+              {
+                "genericRef": "automated-testing",
+                "namedId": "0xdarkmatter/pytest-patterns",
+                "basis": "name"
+              }
+            ]
+          },
+          "visibility": "session-listed"
+        },
+        {
+          "key": "c97332ea80970ba0049c2a241ed9fadf16565c9cc682628443c129e7e4abbba2",
+          "name": "zzyzx",
+          "rawName": "zzyzx",
+          "source": {
+            "kind": "user",
+            "scope": "global",
+            "hostLabel": "userSettings"
+          },
+          "canonical": {
+            "kind": "unmapped"
+          },
+          "visibility": "session-listed"
+        }
+      ],
+      "listing": {
+        "total": 3,
+        "included": 3
+      },
+      "diagnostics": []
+    },
+    "overlay": {
+      "schema": "gaia.living-tree.overlay/v0",
+      "graphHash": "0f7b27f996d306708afde30d6d2a1b6a25a89eb5d9035bd211ae235658a5e1ad",
+      "halos": [],
+      "visitors": [],
+      "history": [],
+      "unresolved": [],
+      "notices": []
+    }
+  }
+}

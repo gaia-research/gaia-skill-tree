@@ -199,6 +199,23 @@ test('hostile name, type, level and id never become elements or attributes', () 
   assert.equal(rows, 3);
 });
 
+test('a fusion has the open diamond in the rows and in the tree, a basic the circle', () => {
+  const { api, el } = loadRendered();
+  api.renderBundle({ sharer: 's', skillMeta: {
+    'ok/both': { name: 'b', type: 'fusion', level: '3★', prereqs: ['ok/one'] },
+    'ok/one': { name: 'o', type: 'basic', level: '2★', prereqs: [] },
+  }, install: [
+    { id: 'ok/both', name: 'b', type: 'fusion', level: '3★' },
+    { id: 'ok/one', name: 'o', type: 'basic', level: '2★' },
+    { id: 'ok/old', name: 'x', type: 'extra', level: '2★' },
+  ] }, [], 'x');
+  const marks = [];
+  el('share-skill-rows').walk((n) => { if (n.attrs['data-tier'] !== undefined) marks.push(n.attrs['data-tier'] + ' ' + n.textContent); });
+  assert.deepEqual(marks, ['fusion ◇', 'basic ○', 'extra ◇']);
+  assert.match(el('share-tree-block').textContent, /◇ ok\/both 3★\n.*○ ok\/one 2★/);
+  assert.match(fs.readFileSync('docs/share/styles.css', 'utf8'), /\[data-tier="fusion"\]\s*\{ color: var\(--tier-fusion\)/);
+});
+
 test('install buttons carry the validated command in data-cmd and never a hostile id', () => {
   const { api, el } = loadRendered();
   api.renderBundle({ sharer: 's', skillMeta: null, install: [

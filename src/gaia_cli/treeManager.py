@@ -3,9 +3,9 @@ import os
 import re
 
 from gaia_cli.registry import named_skills_index_path, user_tree_path
+from gaia_cli.taxonomy import TYPE_GLYPH, TYPE_ORDER, typeFor
 
 _USERNAME_RE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9_.-]*$")
-_TRANSCENDENT_LEVELS = {"5★", "6★"}
 
 # Named-skill red and gradient endpoints
 _COLOR_NAMED = (239, 68, 68)
@@ -228,7 +228,7 @@ def _rainbow_text(text):
     return "".join(parts) + reset()
 
 
-def _color_entry(symbol, plain_label, tier, is_named, level, current_user=None, is_unowned=False, is_custom=False, is_origin=False, is_fused=False):
+def _color_entry(symbol, plain_label, is_named, level, current_user=None, is_unowned=False, is_custom=False, is_origin=False, is_fused=False):
     from gaia_cli.cardRenderer import fg, reset, bold, _use_color, TIER_COLORS, RANK_COLORS, COLOR_CONTRIBUTOR, COLOR_LOCAL_USER
     from gaia_cli.formatting import COLOR_FUSION
     
@@ -302,7 +302,7 @@ def _render_legend():
     print("  " + f"{fg(*slate_blue)}○ starless{reset()}  " +
           f"{bold()}{fg(*COLOR_CONTRIBUTOR)}○ named{reset()}  " +
           f"{fg(*COLOR_LOCAL_USER)}○ custom{reset()}  " +
-          f"{fg(*fuse_purple)}○ fusion{reset()}")
+          f"{fg(*fuse_purple)}{TYPE_GLYPH['fusion']} fusion{reset()}")
     
     ranks = []
     for r in ["1★", "2★", "3★", "4★", "5★", "6★"]:
@@ -321,9 +321,6 @@ def _dim(text):
 
 
 # ─── label helpers ────────────────────────────────────────────────────────────
-
-_TYPE_SYMBOL = {"basic": "○", "extra": "◇", "ultimate": "◆"}
-
 
 def _tm_suffix(specific):
     """Return a dimmed ' · TM <value> <grade>' suffix for a named skill entry.
@@ -386,17 +383,14 @@ def _render_subtree(skill_id, skill_map, display_ids, named_by_ref, local_by_ref
         origin_ids = set()
 
     skill = skill_map.get(skill_id, {})
-    tier = skill.get("type", "basic")
     level = skill.get("level", "?")
     named = _is_named(skill_id, named_by_ref, local_by_ref)
     
     specific = local_by_ref.get(skill_id) or local_by_ref.get(skill_id.lstrip('/')) or named_by_ref.get(skill_id) or named_by_ref.get(skill_id.lstrip('/'))
     if specific:
         level = specific.get("level", level)
-        if specific.get("tier"):
-            tier = specific.get("tier")
 
-    symbol = _TYPE_SYMBOL.get(tier, "○")
+    symbol = TYPE_GLYPH[typeFor(skill)]
     
     is_unowned = not reveal_unowned and skill_id not in unlocked_ids and skill_id not in custom_nodes
     is_custom = skill_id in custom_nodes or skill_id.lstrip('/') in custom_nodes
@@ -417,7 +411,7 @@ def _render_subtree(skill_id, skill_map, display_ids, named_by_ref, local_by_ref
 
     connector = "└── " if is_last else "├── "
     tm_part = "" if is_unowned else _dim(_tm_suffix(specific))
-    lines = [_dim(prefix + connector) + _color_entry(symbol, label, tier, named, level, current_user=current_user, is_unowned=is_unowned, is_custom=is_custom, is_origin=is_orig, is_fused=is_fused) + tm_part]
+    lines = [_dim(prefix + connector) + _color_entry(symbol, label, named, level, current_user=current_user, is_unowned=is_unowned, is_custom=is_custom, is_origin=is_orig, is_fused=is_fused) + tm_part]
     
     if skill_id in seen:
         return lines
@@ -446,9 +440,7 @@ def _render_subtree(skill_id, skill_map, display_ids, named_by_ref, local_by_ref
             unowned_prereqs.append(p)
 
     def sort_key(cid):
-        tier = skill_map.get(cid, {}).get("type", "basic")
-        tier_order = {"ultimate": 0, "extra": 1, "basic": 2}
-        return (1 if (cid in custom_nodes or cid.lstrip('/') in custom_nodes) else 0, tier_order.get(tier, 3), cid)
+        return (1 if (cid in custom_nodes or cid.lstrip('/') in custom_nodes) else 0, TYPE_ORDER[typeFor(skill_map.get(cid))], cid)
 
     owned_prereqs.sort(key=sort_key)
     unowned_prereqs.sort(key=sort_key)
@@ -703,8 +695,7 @@ def show_tree(tree_data, graph_data=None, registry_path=".", mode="default", can
             all_prereqs.add(p)
 
     roots = [s for s in unlocked if s["skillId"] in display_ids and s["skillId"] not in all_prereqs]
-    tier_order = {"ultimate": 0, "extra": 1, "basic": 2}
-    roots.sort(key=lambda s: (1 if (s["skillId"] in custom_nodes or s["skillId"].lstrip('/') in custom_nodes) else 0, tier_order.get(skill_map.get(s["skillId"], {}).get("type", "basic"), 2), s["skillId"]))
+    roots.sort(key=lambda s: (1 if (s["skillId"] in custom_nodes or s["skillId"].lstrip('/') in custom_nodes) else 0, TYPE_ORDER[typeFor(skill_map.get(s["skillId"]))], s["skillId"]))
 
     # Populate fusion_nodes and origin_ids
     fusion_nodes = {f for f in fusions.keys()} | {f.lstrip('/') for f in fusions.keys()}
@@ -755,10 +746,6 @@ def show_color_check():
     """
     from gaia_cli.cardRenderer import fg, reset, _use_color, TIER_COLORS, RANK_COLORS
 
-    TIER_GLYPHS = {
-        "fusion":   "◆",
-        "basic":    "○",
-    }
     RANK_LABELS = ["0★", "1★", "2★", "3★", "4★", "5★", "6★"]
 
     print("─" * 48)
@@ -766,7 +753,8 @@ def show_color_check():
     print("─" * 48)
 
     print("\nTier glyphs (via TIER_COLORS from gaia.json):")
-    for tier, glyph in TIER_GLYPHS.items():
+    for tier in TYPE_ORDER:
+        glyph = TYPE_GLYPH[tier]
         color = TIER_COLORS.get(tier, (148, 163, 184))
         print(f"  {fg(*color)}{glyph} {tier.capitalize()}{reset()}")
 

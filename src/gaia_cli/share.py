@@ -30,13 +30,11 @@ from gaia_cli.registry import (
     named_skills_index_path,
     registry_graph_path,
 )
+from gaia_cli.taxonomy import TYPE_GLYPH, typeFor
 from gaia_cli.treeManager import load_tree
 
 BUNDLE_KIND = "gaia-share-bundle"
 BUNDLE_VERSION = "1"
-
-_TYPE_SYMBOL = {"basic": "○", "fusion": "◆"}
-
 
 # ─── github url normalization ──────────────────────────────────────────────────
 
@@ -287,8 +285,7 @@ def render_bundle_tree_lines(bundle, color=False):
 
     def render(sid, prefix, is_last):
         m = meta.get(sid, {})
-        stype = m.get("type", "basic")
-        symbol = _TYPE_SYMBOL.get(stype, "○")
+        symbol = TYPE_GLYPH[typeFor({"type": m.get("type"), "prerequisites": m.get("prereqs")})]
         level = m.get("level", "?")
         star = f" {level}" if level and level not in ("0★", "?") else ""
         label = f"{symbol} {sid}{star}"
