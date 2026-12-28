@@ -1,0 +1,98 @@
+{
+  "action": "verify",
+  "artifact": {
+    "attributionFailed": false,
+    "authorityStillValid": true,
+    "changeSet": {
+      "deletedGuardFiles": [],
+      "diffHash": "f83fd94baba91d9b74eb5c7ac09fe445667daa9b2e77bac504b75dcbb221a50c",
+      "fileCount": 2,
+      "files": [
+        {
+          "added": 18,
+          "createdFile": true,
+          "deletedFile": false,
+          "path": "founder/steward/security-dispositions/b132c45b86c3ebcb-821389db4920-0.json",
+          "removed": 0
+        },
+        {
+          "added": 18,
+          "createdFile": true,
+          "deletedFile": false,
+          "path": "founder/steward/security-dispositions/b132c45b86c3ebcb-b668ec33907d-0.json",
+          "removed": 0
+        }
+      ],
+      "guardSignalAdded": 0,
+      "guardSignalRemoved": 0
+    },
+    "debtId": "debt:credential_review:founder-issues-json:821212cf089630b4",
+    "decidedBy": "pending-independent-judgment",
+    "dispatchId": "dispatch-deac8650a9c3a4924c8b",
+    "findingConfirmed": true,
+    "globalNewDebt": [],
+    "guardsWeakened": false,
+    "newDebt": [],
+    "proof": {
+      "entries": [
+        {
+          "command": "/root/gaia-venv/bin/python -c \"import collections; from gaia_cli.steward.primitives.redact import CREDENTIAL_PATTERNS; text=open('founder/issues.json',encoding='utf-8').read(); c=collections.Counter(); [c.update({n: len(p.findall(text))}) for n,p in CREDENTIAL_PATTERNS if p.findall(text)]; print(dict(c))\"",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:founder-issues-json:821212cf089630b4 --write",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "git diff --name-only origin/dev/steward-integration...HEAD",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m pytest tests/steward/test_credential_dispositions.py -q",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "python scripts/check_security_dispositions.py",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "git show HEAD:founder/steward/security-dispositions/b132c45b86c3ebcb-821389db4920-0.json",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "git show HEAD:founder/steward/security-dispositions/b132c45b86c3ebcb-b668ec33907d-0.json",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "python3 -c \"import json,sys; [print('ok', f.split('/')[-1], d['policy'], d['disposition'], d['author']) for f in sys.argv[1:] for d in [json.load(open(f))] if d['verifiedBy']=='' and d['verifiedAt']=='' and d['verificationReceipt']=='']\" founder/steward/security-dispositions/b132c45b86c3ebcb-821389db4920-0.json founder/steward/security-dispositions/b132c45b86c3ebcb-b668ec33907d-0.json",
+          "contractIndex": 4,
+          "exitCode": 0
+        }
+      ],
+      "transcriptHash": "206c7f683dd892017b5af2b1186cf2cd9b367c83af50a0c31685e08a4c8a50ad"
+    },
+    "proofValid": true,
+    "reasons": [
+      "no disqualifying fact found mechanically; whether the patch resolves the finding and whether the proof is genuine require independent judgment"
+    ],
+    "schemaVersion": "steward-verification-verdict-v1",
+    "scopeValid": true,
+    "unrelatedNewDebt": [],
+    "verdict": "pending"
+  },
+  "models": [],
+  "repairs": [],
+  "result": {
+    "status": "verdict:pending"
+  },
+  "runId": "steward-20261228T031351Z-76595313b2fbb915",
+  "scanReceiptId": "steward-20261228T031351Z-ad153ec745cfdadf",
+  "schemaVersion": "steward-routing-receipt-v1"
+}
