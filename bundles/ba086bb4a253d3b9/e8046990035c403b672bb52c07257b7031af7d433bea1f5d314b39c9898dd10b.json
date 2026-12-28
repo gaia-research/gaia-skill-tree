@@ -1,0 +1,37 @@
+{
+  "bundleId": "e8046990035c403b672bb52c07257b7031af7d433bea1f5d314b39c9898dd10b",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "ac88deb49e098f44e1bddbeb801725b486405ed0dd414772e8c9a727b7900323",
+        "size": 2247
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "56812a05700b2fda23150e25989cc7f3dd5fd84f797e6a15d9051e5c7328c219",
+        "size": 3484
+      }
+    },
+    "debtId": "debt:credential_review:scripts-upstream-watcher-live-py:7a0de1f6584c1794",
+    "dispatchId": "dispatch-974a5d390c29f13dfe4f",
+    "dispatchReceiptId": "steward-20261228T025216Z-f7ab98d39245f0dc",
+    "kind": "build",
+    "noChange": false,
+    "parent": "8403db4c24ce9d2c9f72a693266b723eb0838c3200f211f72fdeccc59b9e52a1",
+    "scanReceiptId": "steward-20261228T025216Z-f81f9ae5c127c662",
+    "sourceCommit": "c86bd40d541a43799e7223bbff530132fd1048b0",
+    "summary": "Drafted one D3 harmless-pattern disposition record for scripts/upstream_watcher/live.py:511 (docstring prose); verifier fields empty.",
+    "writer": {
+      "agentId": "builder-haiku-ba086bb4a253",
+      "effort": "high",
+      "model": "haiku",
+      "role": "builder",
+      "runId": "run-20261228T024932Z-387eccc8"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-28T03:09:08Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
