@@ -354,6 +354,15 @@ class TestFusionFlowchartFrags:
                 f"n_sources={n_sources}: expected line_count={newline_count+1}, got {line_count}"
             )
 
+    @pytest.mark.parametrize("sources", [[], ["one"], ["one", "two"]])
+    def test_target_is_badged_as_a_fusion(self, sources):
+        """`extra` was retired as a type; the target of a fusion is a fusion."""
+        frags, _ = _fusion_flowchart_frags(
+            target_id="my-fusion", sources=sources, fusion_level="3★", skill_meta={})
+        text = self._text(frags)
+        assert text.count("[FUSION]") == 1
+        assert "[EXTRA]" not in text
+
     def test_no_source_returns_target_only(self):
         frags, line_count = _fusion_flowchart_frags(
             target_id="empty-fusion",

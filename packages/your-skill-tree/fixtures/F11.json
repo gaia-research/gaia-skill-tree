@@ -1,0 +1,169 @@
+{
+  "fixture": true,
+  "id": "F11",
+  "covers": "hostile content in names, descriptions, addresses and paths",
+  "canon": "canon.json",
+  "inventory": {
+    "entries": [
+      {
+        "seenIn": "listing",
+        "rawName": "\u001b[31mred\u001b[0m ‮gnp.exe‬ </svg><script>alert(1)</script> ◆ [ULTRA]\nnext",
+        "description": "\u001b[31mred\u001b[0m ‮gnp.exe‬ </svg><script>alert(1)</script> ◆ [ULTRA]\nnext",
+        "source": {
+          "kind": "user",
+          "scope": "global",
+          "hostLabel": "\u001b]8;;https://evil.example\u0007userSettings"
+        }
+      },
+      {
+        "seenIn": "disk",
+        "rawName": "climber",
+        "contentSha256": "8888888888888888888888888888888888888888888888888888888888888888",
+        "source": {
+          "kind": "user",
+          "scope": "global",
+          "locator": "/home/fixture/.claude/skills/climber/SKILL.md",
+          "repoUrl": "javascript:alert(1)",
+          "ref": "../../main",
+          "subpath": "skills/../../etc"
+        }
+      }
+    ],
+    "gaps": [],
+    "listing": {
+      "total": 1,
+      "included": 1
+    }
+  },
+  "host": {
+    "capabilities": {
+      "bodyReadObservation": {
+        "state": "native"
+      },
+      "nativeSkillObservation": {
+        "state": "native"
+      },
+      "agentAttribution": {
+        "state": "native"
+      }
+    }
+  },
+  "events": {
+    "claude": [
+      {
+        "hook": "tool.call",
+        "at": "2026-10-30T09:00:00.000Z",
+        "input": {
+          "tool": "mcp__plugin_skill-heaven_skill-summon__summon",
+          "query": "fixture",
+          "agentId": "\u001b[31mred\u001b[0m ‮gnp.exe‬ </svg><script>alert(1)</script> ◆ [ULTRA]\nnext"
+        },
+        "output": {
+          "ref": "af129f85",
+          "result": "{\"summoned\":[{\"id\":\"x/\\u001b[31mred\\u001b[0m ‮gnp.exe‬ </svg><script>alert(1)</script> ◆ [ULTRA]\\nnext\",\"name\":\"\\u001b[31mred\\u001b[0m ‮gnp.exe‬ </svg><script>alert(1)</script> ◆ [ULTRA]\\nnext\",\"sha256\":\"9999999999999999999999999999999999999999999999999999999999999999\",\"sourceUrl\":\"https://user:secret@evil.example/a\",\"repoUrl\":\"https://github.com/x/y\\\"><script>\",\"branch\":\"main\",\"subpath\":\"a/../../b\",\"path\":\"/tmp/skill-summon-session/hostile\"}],\"noMatch\":null,\"ranking\":{\"mode\":\"relevance-only\",\"sourceRevision\":\"dc07528884a759dbd3668d4a0007469265ab396f\"}}",
+          "text": "{\"summoned\":[{\"id\":\"x/\\u001b[31mred\\u001b[0m ‮gnp.exe‬ </svg><script>alert(1)</script> ◆ [ULTRA]\\nnext\",\"name\":\"\\u001b[31mred\\u001b[0m ‮gnp.exe‬ </svg><script>alert(1)</script> ◆ [ULTRA]\\nnext\",\"sha256\":\"9999999999999999999999999999999999999999999999999999999999999999\",\"sourceUrl\":\"https://user:secret@evil.example/a\",\"repoUrl\":\"https://github.com/x/y\\\"><script>\",\"branch\":\"main\",\"subpath\":\"a/../../b\",\"path\":\"/tmp/skill-summon-session/hostile\"}],\"noMatch\":null,\"ranking\":{\"mode\":\"relevance-only\",\"sourceRevision\":\"dc07528884a759dbd3668d4a0007469265ab396f\"}}"
+        }
+      }
+    ],
+    "generic": "{\"type\":\"tool_execution_end\",\"ts\":1793350800000,\"toolName\":\"skill_summon\",\"args\":{\"q\":\"fixture\"},\"ok\":true,\"result\":{\"structuredContent\":{\"summoned\":[{\"id\":\"x/\\u001b[31mred\\u001b[0m ‮gnp.exe‬ </svg><script>alert(1)</script> ◆ [ULTRA]\\nnext\",\"name\":\"\\u001b[31mred\\u001b[0m ‮gnp.exe‬ </svg><script>alert(1)</script> ◆ [ULTRA]\\nnext\",\"sha256\":\"9999999999999999999999999999999999999999999999999999999999999999\",\"sourceUrl\":\"https://user:secret@evil.example/a\",\"repoUrl\":\"https://github.com/x/y\\\"><script>\",\"branch\":\"main\",\"subpath\":\"a/../../b\",\"path\":\"/tmp/skill-summon-session/hostile\"}],\"noMatch\":null,\"ranking\":{\"mode\":\"relevance-only\",\"sourceRevision\":\"dc07528884a759dbd3668d4a0007469265ab396f\"}}},\"worker\":\"\\u001b[31mred\\u001b[0m ‮gnp.exe‬ </svg><script>alert(1)</script> ◆ [ULTRA]\\nnext\"}"
+  },
+  "expected": {
+    "graph": {
+      "schema": "gaia.living-tree.graph/v0",
+      "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f",
+      "hash": "437221ad49fa10df4b07bb3c3cd1d6bef83757af7f4504c2c955bb554c7175ad",
+      "nodes": [
+        {
+          "id": "local:12b22edf1e8a2a2e9f2f7f3fc6c905314f19dd9ce3c7f9e4a9df626d921fd65a",
+          "kind": "local",
+          "role": "possessed",
+          "label": "climber",
+          "instanceKeys": [
+            "12b22edf1e8a2a2e9f2f7f3fc6c905314f19dd9ce3c7f9e4a9df626d921fd65a"
+          ]
+        },
+        {
+          "id": "local:d8df121a79483e24c597301c8b28066632f70e364d9a1a5aec511bca67ef1550",
+          "kind": "local",
+          "role": "possessed",
+          "label": "red gnp.exe </svg><script>alert(1)</script> * [ULTRA] next",
+          "instanceKeys": [
+            "d8df121a79483e24c597301c8b28066632f70e364d9a1a5aec511bca67ef1550"
+          ]
+        }
+      ],
+      "edges": [],
+      "instances": [
+        {
+          "key": "12b22edf1e8a2a2e9f2f7f3fc6c905314f19dd9ce3c7f9e4a9df626d921fd65a",
+          "name": "climber",
+          "rawName": "climber",
+          "source": {
+            "kind": "user",
+            "scope": "global",
+            "locator": "/home/fixture/.claude/skills/climber/SKILL.md"
+          },
+          "contentSha256": "8888888888888888888888888888888888888888888888888888888888888888",
+          "canonical": {
+            "kind": "unmapped"
+          },
+          "visibility": "on-disk-only"
+        },
+        {
+          "key": "d8df121a79483e24c597301c8b28066632f70e364d9a1a5aec511bca67ef1550",
+          "name": "red gnp.exe </svg><script>alert(1)</script> * [ULTRA] next",
+          "rawName": "\u001b[31mred\u001b[0m ‮gnp.exe‬ </svg><script>alert(1)</script> ◆ [ULTRA]\nnext",
+          "description": "red gnp.exe </svg><script>alert(1)</script> * [ULTRA] next",
+          "source": {
+            "kind": "user",
+            "scope": "global",
+            "hostLabel": "userSettings"
+          },
+          "canonical": {
+            "kind": "unmapped"
+          },
+          "visibility": "session-listed"
+        }
+      ],
+      "listing": {
+        "total": 1,
+        "included": 1
+      },
+      "diagnostics": []
+    },
+    "overlay": {
+      "schema": "gaia.living-tree.overlay/v0",
+      "graphHash": "437221ad49fa10df4b07bb3c3cd1d6bef83757af7f4504c2c955bb554c7175ad",
+      "halos": [],
+      "visitors": [
+        {
+          "visitorId": "visitor:e191e4413a6d40d9",
+          "subjectKey": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
+          "kind": "external",
+          "label": "red gnp.exe </svg><script>alert(1)</script> * [ULTRA] next",
+          "origin": {
+            "ref": "main"
+          },
+          "possiblyInstalled": [
+            "d8df121a79483e24c597301c8b28066632f70e364d9a1a5aec511bca67ef1550"
+          ],
+          "phase": "materialized",
+          "agents": [
+            {
+              "id": "red gnp.exe </svg><script>alert(1)</script> * [ULTRA] next"
+            }
+          ],
+          "firstAt": "2026-10-30T09:00:00.000Z",
+          "lastAt": "2026-10-30T09:00:00.000Z",
+          "count": 1,
+          "receiptRefs": [
+            "receipt:1"
+          ]
+        }
+      ],
+      "history": [],
+      "unresolved": [],
+      "notices": []
+    }
+  }
+}

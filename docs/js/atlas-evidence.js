@@ -191,13 +191,14 @@
   function num(value) { return String(Math.round(value * 1000) / 1000); }
   function listOf(items) { return items.length > 1 ? items.slice(0, -1).join(', ') + ' and ' + items[items.length - 1] : items.join(''); }
 
-  function typeRows(TM) {
+  function typeRows(TM, published) {
     return Object.keys(TM.TYPES).map(function (key) {
       const c = TM.TYPES[key];
       const factors = (c.plateau && c.plateau.factors) || [1];
       const rows = c.plateau ? c.plateau.maxRows : 1;
       const repeat = rows <= 1 ? 'best row only' : 'up to ' + rows + ' rows: ' + factors.map(function (f) { return '×' + num(f); }).join(', ') + (rows > factors.length ? ', then ×' + num(factors[factors.length - 1]) : '');
-      const fresh = c.freshness ? '−' + num(c.freshness.decayPerYear * 100) + '% a year' : 'none';
+      const declared = (published || []).filter(function (p) { return p && p.id === key; })[0];
+      const fresh = ENGINE_FRESHNESS[key] ? engineFreshness(key, declared) : (c.freshness ? '−' + num(c.freshness.decayPerYear * 100) + '% a year' : 'none');
       const floorList = ['S', 'A', 'B', 'C'].filter(function (g) { return c.gradeFloors && c.gradeFloors[g] != null; });
       const floors = floorList.length ? floorList.map(function (g) { return html`<span class="tm-floor">${g} ${num(c.gradeFloors[g])}</span>`; }) : 'ungraded';
       const cap = c.contributionCap != null ? 'contributes ' + num(c.contributionCap) : (c.cap == null ? 'none' : num(c.cap));
@@ -221,6 +222,10 @@
   // table (trustMagnitude._freshnessFactor) has no entry for it, so no decay is applied.
   const ENGINE_FRESHNESS = { engagement: 'none' };
 
+  function engineFreshness(id, published) {
+    return html`${ENGINE_FRESHNESS[id]} applied by the engine. The published contract declares: ${(published && published.freshness) || 'nothing'} (<a class="link" href="https://github.com/gaia-research/gaia-skill-tree/issues/2549">#2549</a>)`;
+  }
+
   function publishedRows(TM, published) {
     return (published || []).filter(function (p) { return p && typeof p.id === 'string' && !TM.TYPES[p.id] && !(TM.ALIASES && TM.ALIASES[p.id]); }).map(function (p) {
       const plateau = Array.isArray(p.plateau) && p.plateau.length ? p.plateau : [1];
@@ -232,7 +237,7 @@
         <td class="num">×${num(Number(p.weight))}</td>
         <td class="num">${p.cap == null ? 'none' : num(Number(p.cap))}</td>
         <td>${repeat}</td>
-        <td>${ENGINE_FRESHNESS[p.id] ? html`${ENGINE_FRESHNESS[p.id]} applied by the engine. The published contract declares: ${p.freshness || 'nothing'} (<a class="link" href="https://github.com/gaia-research/gaia-skill-tree/issues/2549">#2549</a>)` : (p.freshness || 'not declared')}</td>
+        <td>${ENGINE_FRESHNESS[p.id] ? engineFreshness(p.id, p) : (p.freshness || 'not declared')}</td>
         <td>not in the site configuration</td>
         <td class="num">${p.gradeCeiling || 'n/a'}</td>
       </tr>`;
@@ -262,7 +267,7 @@
           <div class="tm-scroll" tabindex="0" role="region" aria-label="Evidence type parameters">
             <table class="tm-types">
               <thead><tr><th scope="col">Type</th><th scope="col">Magnitude</th><th scope="col">Weight</th><th scope="col">Cap</th><th scope="col">Repeat rows</th><th scope="col">Freshness decay</th><th scope="col">Per-row grade floors</th><th scope="col">Ceiling</th></tr></thead>
-              <tbody>${typeRows(TM)}${extra}</tbody>
+              <tbody>${typeRows(TM, state.published)}${extra}</tbody>
             </table>
           </div>
           ${extraIds.length ? html`<p class="body tm-gap"><b class="rule-mark">Not yet in the site configuration.</b> The registry engine also scores ${extraList}. A row of ${extraIds.length === 1 ? 'that type' : 'those types'} counts toward Trust Magnitude in the registry, but the site's scoring configuration does not describe ${extraIds.length === 1 ? 'it' : 'them'}, so the site cannot show ${extraIds.length === 1 ? 'its' : 'their'} per-row arithmetic or per-row grade. The rows marked engine only are read from the registry's published type list, as declared there, not from the configuration. Tracked as <a class="link" href="https://github.com/gaia-research/gaia-skill-tree/issues/2549">issue #2549</a>.</p>` : ''}

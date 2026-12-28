@@ -64,9 +64,9 @@ def test_no_stray_hex_outside_tokens():
 
 def test_branch_accent_matches_basic_anchor():
     """BRANCH_ACCENT['standard'] is the registry `basic` type color (the base
-    accent). Post-Yggdrasil II `meta.typeColors` carries only {basic, fusion},
-    so the suite/unique anchors read their hardcoded fallbacks and are not
-    registry-checked here — only the standard branch tracks the registry hue.
+    accent). `meta.typeColors` carries only {basic, fusion}, so the
+    suite/unique anchors are constants and are not registry-checked here —
+    only the standard branch tracks the registry hue.
     """
     from gaia_cli.tui import tokens
 

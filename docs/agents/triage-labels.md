@@ -52,6 +52,17 @@ Size labels are applied as plain strings in the triage matrix today; they are no
 
 Every wayfinder ticket carries exactly one `wayfinder:<type>` label, and may stack ordinary repo labels (`tech-debt`, `trust-model`, a priority) on top. See `.agents/skills/wayfinder/SKILL.md`.
 
+## Labels outside the triage flow
+
+Triage does not apply or remove these.
+
+| Label                | Set by | Meaning |
+| -------------------- | ------ | ------- |
+| `oneshot:authorized` | `gaia dev oneshot grant`, on the run's tracking issue | The run's founder grant. Taking it off revokes the grant |
+| `oneshot:revoked`    | The founder, on the same tracking issue | Revokes the run's grant, so the run cannot merge |
+| `blocker`            | Maintainers | The issue blocks a pending PR merge until it is resolved |
+| `agentic-workflows`  | GitHub Agentic Workflows (`gh-aw`) | An `[aw]` issue it opened about its own runs |
+
 ## `.github/labels.yml` is authoritative — a label not in it gets deleted
 
 `.github/workflows/labels-sync.yml` reconciles the tracker's labels from `.github/labels.yml` on every push to `main` that touches that file, with `skip-delete: false`. **Any label not declared there is deleted off live issues at the next sync.**

@@ -73,6 +73,8 @@ An L4 human reviews every candidate row, all deferrals, proposed new generics, a
    - **One-shot mode:** the lead records the decision on the intake issue as a policy delegation under the founder run grant, after an independent adversarial check for new generics, fusions and suites, then applies the label.
 
    **Enforcement boundary:** local flags, comments, invented reviewer identities/references, timestamps, rationales and `humanOverride=true` are never approval authority, and a delegated decision is never described as a human review. `gaia dev ratify` (with `--assessment`) still records `l4Resolution` metadata for packet routes, but its `--authorization-envelope` / trusted-packet path is **unwired and is not the L4 route** (`_verifyTrustedEnvelope` is a permanent fail-closed stub; #2453). Do not treat it as a blocker and do not build a ceremony around it. Authenticated choices may select an outside-top-K generic without fabricating retrieval scores.
+
+   **Stale catalogs:** when `ratify` says `registry/gaia.json is out of date`, run `gaia dev build --registry-only`. It refreshes the two gitignored registry catalogs and changes no tracked file. When it names `docs/graph/gaia.json`, the site copy is behind the nodes; run `gaia dev docs`.
 5. **Intake submission (new discoveries only; existing intakes continue evidence review):**
    ```bash
    gaia push --from-file registry-for-review/discovery-packets/<candidate>.json

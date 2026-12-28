@@ -74,12 +74,16 @@ from gaia_cli.steward.ledger import (
     formatTime,
     leaseHolder,
     parseTime,
+    readLedger,
     release_lease,
     set_lane,
     transition_work,
     update,
     upsert_work,
 )
+from gaia_cli.steward.censusrefresh import CensusRefresher, censusStates
+from gaia_cli.steward.ledgertelemetry import LedgerTelemetry, operationOf
+from gaia_cli.steward.sharedscan import SharedObservation
 from gaia_cli.steward.lane import (
     Lane,
     LaneError,
@@ -95,6 +99,7 @@ from gaia_cli.steward.lane import (
 from gaia_cli.steward.models import AuthorityClass, Debt, stable_json
 from gaia_cli.steward.policy import PolicyError, StewardPolicy
 from gaia_cli.steward.receipts import ensure_local_state_path
+from gaia_cli.steward.scanlock import LOCKNAME, MESSAGEPREFIX, LockState, ScanLockHeld, lockState, refusal
 from gaia_cli.steward.issuehygiene.census import loadCensus
 from gaia_cli.steward.issuehygiene.hygienepolicy import HygienePolicy
 from gaia_cli.steward.issuehygiene.closure import closureAction, closureProven, receiptProblem
@@ -122,6 +127,10 @@ MERGEACTION = "forge.merge_pr"
 CLOSEPRACTION = "forge.close_pr"
 RECEIPTDIRECTORY = Path(".gaia/steward/issue-hygiene/receipts")
 REASONCODE = re.compile(r"[a-z][a-z0-9-]{0,39}")
+
+# Phases that act on an observation, and so on the censuses behind it.
+OBSERVINGPHASES = frozenset({"observe", "triage", "class_a", "class_b", "verify", "reobserve", "retro", "report"})
+MAXCENSUSREFRESHES = 20
 
 PHASES = (
     "recover", "reconcile", "observe", "triage", "class_a", "class_b",
@@ -155,8 +164,12 @@ STUCKBUILDINGSECONDS = 24 * 3600
 # anywhere else can never ride the grant.
 ONESHOTRUNID = re.compile(r"oneshot-[0-9a-f]{12}")
 ONESHOTBRANCH = re.compile(r"dev/steward-oneshot-([1-9][0-9]*)(?:-[a-z0-9][a-z0-9-]*)?")
-ONESHOTACTINGMODES = ("full", "verify")
+# The modes that dispatch, verify or land work. The others only observe and report.
+ACTINGMODES = ("full", "verify")
 MERGEPOLICYPATH = Path(".github/merge-authorization.json")
+
+# The one failure a resume may look at again: the scan lock refused, so the failed step did nothing (#2770).
+SCANLOCKFAILURE = "scan-lock"
 
 RUNLEASE = "run"
 # No run-retention constants live here: terminal runs are retained in full (founder
@@ -303,6 +316,9 @@ class FullRunConfig:
     clock: Callable[[], datetime] = _utcNow
     controller_factory: Callable[[], StewardController] | None = None
     prCoordinatorFactory: Callable[[], Any] | None = None
+    # Collects a census again when it is missing or about to expire (`--refresh-census`, #2770). None: the run stays
+    # offline and only judges the census files it was given.
+    censusRefresher: CensusRefresher | None = None
     # Durable cross-host evidence custody (issue #2448). "git" makes every Class B boundary fail closed
     # with `BLOCKED: provenance unavailable` unless the original receipts, diff, proof and verdict are
     # durable on the shared steward/evidence ref and read back. None resolves GAIA_STEWARD_EVIDENCE.
@@ -381,6 +397,7 @@ class RunView:
     error: str | None = None
     browser: dict[str, bool] | None = None
     oneShot: dict[str, Any] | None = None
+    censusRefreshes: list[dict[str, Any]] = field(default_factory=list)
 
     @property
     def exitCode(self) -> int:
@@ -411,6 +428,8 @@ class RunView:
             data["browser"] = self.browser
         if self.oneShot is not None:
             data["oneShot"] = self.oneShot
+        if self.censusRefreshes:
+            data["censusRefreshes"] = self.censusRefreshes
         if self.holder is not None:
             data["holder"] = self.holder
             data["holderPhase"] = self.holderPhase
@@ -497,6 +516,9 @@ class FullRunner:
         self._policy: StewardPolicy | None = None
         self._controller: StewardController | None = None
         self._scans: dict[str, ScanResult] = {}
+        self._censusesRead: dict[str, dict[str, Any]] = {}
+        self._snapshot: dict[str, Any] | None = None
+        self._telemetry = LedgerTelemetry(self.root, transport=config.store.transport, clock=config.clock)
         self._handlers: dict[str, Callable[[str], bool]] = {
             "reconcile": self._phaseReconcile,
             "observe": self._phaseObserve,
@@ -536,16 +558,45 @@ class FullRunner:
             self._controller = factory()
         return self._controller
 
-    def _update(self, mutate: Callable[[dict[str, Any]], Any], message: str = "steward full") -> Any:
-        result, _version = update(
-            self.config.store, mutate, retries=CONTENDEDRETRIES,
-            clock=self.config.clock, message=message,
-        )
+    def _update(self, mutate: Callable[[dict[str, Any]], Any], message: str = "steward full",
+                runId: str | None = None) -> Any:
+        try:
+            result, _version = update(
+                self.config.store, mutate, retries=CONTENDEDRETRIES,
+                clock=self.config.clock, message=message,
+                observe=lambda batch: self._telemetry.record(batch, operation=operationOf(message), runId=runId),
+            )
+        finally:
+            self._forget()
         return result
 
     def _load(self) -> dict[str, Any]:
-        document, _ = self.config.store.load()
-        return document
+        """The ledger as the current decision sees it. Read only; never change what this returns.
+
+        One decision reads the ledger once. Every read up to the runner's next
+        write returns that same snapshot, so an append by another process cannot
+        put two ledger states into one decision. A write, or `_forget`, ends the
+        decision; the write itself is checked again against the document it lands on.
+        """
+
+        if self._snapshot is None:
+            self._snapshot, _version = readLedger(
+                self.config.store, observe=lambda batch: self._telemetry.record(batch, operation="read"))
+        return self._snapshot
+
+    def _forget(self) -> None:
+        """Start a new decision: the next read goes to the ledger."""
+
+        self._snapshot = None
+
+    def _runIn(self, runId: str) -> tuple[dict[str, Any], dict[str, Any]]:
+        """The ledger and this run in it, from one snapshot."""
+
+        doc = self._load()
+        run = doc["runs"].get(runId)
+        if run is None:
+            raise UnknownRun(f"unknown run {runId}")
+        return doc, run
 
     def _ledgerInfo(self, version: str | None = None) -> dict[str, Any]:
         info: dict[str, Any] = {
@@ -598,13 +649,10 @@ class FullRunner:
                 acquire_lease(doc, RUNLEASE, runId, now, self.config.lease_ttl_seconds)
             return apply(doc, run)
 
-        return self._update(mutate, message)
+        return self._update(mutate, message, runId)
 
     def _loadRun(self, runId: str) -> dict[str, Any]:
-        run = self._load()["runs"].get(runId)
-        if run is None:
-            raise UnknownRun(f"unknown run {runId}")
-        return run
+        return self._runIn(runId)[1]
 
     def _allowedModels(self, role: str, run: Mapping[str, Any] | None = None) -> tuple[str, ...]:
         return allowedModels(self.config, role, run)
@@ -642,7 +690,7 @@ class FullRunner:
         if not isinstance(profile, dict) or profile.get("version") != version:
             raise OneShotRefused(f"{MERGEPOLICYPATH} has no one-shot profile {name}@{version}")
         match = ONESHOTBRANCH.fullmatch(branch or "")
-        if match is None and mode in ONESHOTACTINGMODES:
+        if match is None and mode in ACTINGMODES:
             raise OneShotRefused(
                 f"a one-shot {mode} run works on dev/steward-oneshot-<grant issue> or "
                 f"dev/steward-oneshot-<grant issue>-<topic>, not {branch!r}; "
@@ -656,7 +704,7 @@ class FullRunner:
         """What is left once a run completed. A one-shot run still has to land."""
 
         oneShot = run.get("oneShot")
-        if not oneShot or run.get("mode") not in ONESHOTACTINGMODES:
+        if not oneShot or run.get("mode") not in ACTINGMODES:
             return "nothing further for this run"
         return (
             f"the run is complete but nothing is on main yet, and this run grants no merge authority. Open the pull "
@@ -745,7 +793,7 @@ class FullRunner:
             acquire_lease(doc, RUNLEASE, runId, now, self.config.lease_ttl_seconds)
             return {"existing": False, "unresolved": len(unresolved)}
 
-        outcome = self._update(mutate, "steward full start")
+        outcome = self._update(mutate, "steward full start", runId)
         if outcome["existing"]:
             return RunView(
                 runId=None, mode=mode, status="observing-existing", phase=None,
@@ -760,8 +808,41 @@ class FullRunner:
             )
         return self.advance(runId)
 
+    def _scanLock(self) -> tuple[Path, LockState]:
+        lock = self.root / self._policyLoaded().state_directory / LOCKNAME
+        return lock, lockState(lock)
+
+    @staticmethod
+    def _stoppedByScanLock(run: Mapping[str, Any]) -> bool:
+        """Whether a failed run failed on the scan lock and on nothing else.
+
+        New runs record the cause. A run that failed before the cause was recorded
+        is recognised only by the exact text the lock itself raised.
+        """
+
+        if run["status"] != "failed":
+            return False
+        failure = run.get("failure")
+        if failure is not None:
+            return isinstance(failure, dict) and failure.get("kind") == SCANLOCKFAILURE
+        return str(run.get("error") or "").startswith(f"StateError: {MESSAGEPREFIX}")
+
+    @staticmethod
+    def _reopen(run: dict[str, Any], now: str) -> None:
+        """Continue a run the scan lock stopped. The failure is kept beside the recovery, never erased."""
+
+        run.setdefault("recoveries", []).append({
+            "cause": SCANLOCKFAILURE, "phase": run["phase"], "error": run.get("error"),
+            "failedAt": run.get("finishedAt"), "resumedAt": now,
+        })
+        run.pop("failure", None)
+        # A run that had already reported was waiting for its driver; every other phase is simply run again.
+        run.update(status="awaiting-action" if run["phase"] == "done" else "active",
+                   error=None, finishedAt=None, nextAction="")
+
     def resume(self, runId: str) -> RunView:
         now = self._now()
+        lockPath, lock = self._scanLock()
 
         def mutate(doc: dict[str, Any]) -> dict[str, Any]:
             run = doc["runs"].get(runId)
@@ -773,8 +854,19 @@ class FullRunner:
                     f"run {runId} was started with --oneshot {(recorded or {}).get('runId')!r}; "
                     f"refusing to resume it with {self.config.oneshot!r}"
                 )
-            if run["status"] not in OPENRUNSTATES:
+            reopening = self._stoppedByScanLock(run)
+            if run["status"] not in OPENRUNSTATES and not reopening:
                 return {"state": run["status"]}
+            if reopening:
+                newer = [other["runId"] for other in doc["runs"].values()
+                         if other["mode"] in ACTINGMODES and int(other.get("sequence", 0)) > int(run.get("sequence", 0))]
+                if newer:
+                    # A newer run adopted whatever this one left open. Two runs must never drive the same work.
+                    return {"state": "failed", "nextAction": (
+                        f"run {runId} stopped on the scan lock and a newer run ({sorted(newer)[-1]}) has started since "
+                        "and owns the open work; resume that one or start a new run")}
+                if lock.present and not lock.reclaimable:
+                    return {"state": "failed", "nextAction": refusal(lockPath, lock)}
             if recorded is not None:
                 self._oneShotRecord(recorded["runId"], run["mode"], run["integrationBranch"])
             requested = self.config.integration_branch
@@ -789,10 +881,12 @@ class FullRunner:
             if held is not None and held != runId:
                 other = doc["runs"].get(held, {})
                 return {"state": "other", "holder": held, "phase": other.get("phase")}
+            if reopening:
+                self._reopen(run, now)
             acquire_lease(doc, RUNLEASE, runId, now, self.config.lease_ttl_seconds)
             return {"state": "acquired"}
 
-        outcome = self._update(mutate, "steward full resume")
+        outcome = self._update(mutate, "steward full resume", runId)
         if outcome["state"] == "acquired":
             return self.advance(runId)
         if outcome["state"] == "other":
@@ -802,18 +896,23 @@ class FullRunner:
                 nextAction=f"run {outcome['holder']} holds the run lease; {runId} cannot be resumed until it ends",
                 ledger=self._ledgerInfo(),
             )
-        return self._view(self._load(), runId)
+        view = self._view(self._load(), runId)
+        view.nextAction = outcome.get("nextAction", view.nextAction)
+        return view
 
     def advance(self, runId: str) -> RunView:
         """Run phases from the recorded phase until done or a driver is needed."""
 
         while True:
+            self._forget()
             run = self._loadRun(runId)
             if run["status"] not in OPENRUNSTATES:
                 break
             self._validateRunCampaignDecisions(run)
             try:
                 self._supersede(runId)
+                if run["phase"] in OBSERVINGPHASES:
+                    self._refreshCensuses(runId, run["phase"])
                 self._recoverLostPackets(runId)
                 run = self._loadRun(runId)
                 if run["phase"] == "done" and run["status"] == "awaiting-action":
@@ -840,7 +939,8 @@ class FullRunner:
             except (LedgerConflict, LedgerUnavailable, CampaignAuthorizationError):
                 raise
             except Exception as exc:  # noqa: BLE001 - a failing phase fails the run, loudly
-                self._failRun(runId, f"{type(exc).__name__}: {exc}")
+                self._failRun(runId, f"{type(exc).__name__}: {exc}",
+                              kind=SCANLOCKFAILURE if isinstance(exc, ScanLockHeld) else None)
                 break
         return self._view(self._load(), runId)
 
@@ -868,17 +968,17 @@ class FullRunner:
         policy = self._policyLoaded()
         controller = self._controllerInstance()
         active_scan = controller.scan(self.root)
-        self._scans[runId] = active_scan
+        self._hold(runId, active_scan)
         for action in lost:
             if not _is_scan_fresh(active_scan, self.root, policy=policy, controller=controller):
                 active_scan = controller.scan(self.root)
-                self._scans[runId] = active_scan
+                self._hold(runId, active_scan)
             try:
                 result, text = render_dispatch_prompt(
                     self.root, action["debtId"], controller=controller, policy=policy, scan=active_scan
                 )
                 active_scan = result.scan
-                self._scans[runId] = active_scan
+                self._hold(runId, active_scan)
             except RoutingError:
                 text = None
             rendered[action["stepId"]] = text
@@ -1069,19 +1169,32 @@ class FullRunner:
         # Writes switched off (or a rule disabled) since the closures were emitted: the runner ends them here (B7 D3).
         self._cancelClosuresWhenDisabled(runId)
         current = self._loadRun(runId)
-        desk = None
         if current["status"] == "awaiting-action" and not self._pending(current):
-            # The driver's outcomes changed what the founder should see (an escalation, a landing).
-            desk = self._buildDesk(runId, self._load(), current, now)
+            # The desk needs a scan. Take it now, so that building the desk below costs no scan inside the write. The
+            # driver may have needed hours for its last action, so the censuses are looked at again as before any phase.
+            self._refreshCensuses(runId, "done")
+            self._scanFor(runId)
 
         def apply(doc: dict[str, Any], run: dict[str, Any]) -> None:
             if run["status"] != "awaiting-action" or self._pending(run):
                 return
-            if desk is not None:
-                run["desk"] = desk
+            # The driver's outcomes changed what the founder should see (an escalation, a landing). The desk is built
+            # from the very document it is stored in, never from an earlier read.
+            coverage = self._coverageOf(self._heldScan(runId))
+            run["phases"]["report"] = coverage
+            run["desk"] = self._buildDesk(runId, doc, run, now, coverage)
             if run.get("deferred"):
                 # Deferred verification is never "nothing further": stay awaiting-action, but do
                 # not hold the lease for work no driver can finish.
+                release_lease(doc, RUNLEASE, runId)
+                return
+            if coverage["coverageUnknown"]:
+                # Every action is recorded, but the last look at the repository was partly blind. That is not a finished
+                # run and not a failed one either: the next resume looks again.
+                run["nextAction"] = (
+                    f"every action is recorded, but sensor coverage is unknown ({', '.join(coverage['coverageUnknown'])}), "
+                    f"so the run is not finished. Restore the sensor's input, then `gaia steward full run --resume {runId}`; "
+                    "with --refresh-census the runner collects an expired census itself")
                 release_lease(doc, RUNLEASE, runId)
                 return
             run["status"] = "completed"
@@ -1100,41 +1213,39 @@ class FullRunner:
         self._mutateRun(runId, apply, message=f"steward full {status}")
 
     def _markAwaiting(self, runId: str) -> None:
-        run = self._loadRun(runId)
-        pending = self._pending(run)
-        if not pending or run["status"] not in OPENRUNSTATES:
-            return
-        text = (
-            f"perform {len(pending)} pending action(s) ({', '.join(sorted({a['type'] for a in pending}))}), "
-            f"record each with `gaia steward full record {runId} <stepId> --input FILE`, then "
-            f"`gaia steward full run --resume {runId}`"
-        )
-        stuck = [a["recoveryBlocked"] for a in pending if a.get("recoveryBlocked")]
-        if stuck:
-            # A pending build whose original prompt could not be restored is not performable; say so plainly.
-            text = (
-                f"{stuck[0]}. The builder prompt for pending work cannot be restored from its original dispatch; "
-                f"repair the shared steward/evidence transport, then `gaia steward full run --resume {runId}`. "
-                "Nothing was re-dispatched and nothing will be."
-            )
-        # The run stops before `report`, but the person still deserves the desk as of now.
-        desk = None
-        if runId in self._scans:
-            desk = self._buildDesk(runId, self._load(), run, self._now())
+        now = self._now()
 
-        def apply(doc: dict[str, Any], record: dict[str, Any]) -> None:
-            if record["status"] in OPENRUNSTATES:
-                record["status"] = "awaiting-action"
-                record["nextAction"] = text
-                if desk is not None:
-                    record["desk"] = desk
+        def apply(doc: dict[str, Any], run: dict[str, Any]) -> None:
+            pending = self._pending(run)
+            if not pending or run["status"] not in OPENRUNSTATES:
+                return
+            text = (
+                f"perform {len(pending)} pending action(s) ({', '.join(sorted({a['type'] for a in pending}))}), "
+                f"record each with `gaia steward full record {runId} <stepId> --input FILE`, then "
+                f"`gaia steward full run --resume {runId}`"
+            )
+            stuck = [a["recoveryBlocked"] for a in pending if a.get("recoveryBlocked")]
+            if stuck:
+                # A pending build whose original prompt could not be restored is not performable; say so plainly.
+                text = (
+                    f"{stuck[0]}. The builder prompt for pending work cannot be restored from its original dispatch; "
+                    f"repair the shared steward/evidence transport, then `gaia steward full run --resume {runId}`. "
+                    "Nothing was re-dispatched and nothing will be."
+                )
+            run["status"] = "awaiting-action"
+            run["nextAction"] = text
+            if runId in self._scans:
+                # The run stops before `report`, but the person still deserves the desk as of now.
+                run["desk"] = self._buildDesk(runId, doc, run, now, self._coverageOf(self._scans[runId]))
 
         self._mutateRun(runId, apply, message="steward full awaiting-action")
 
     @staticmethod
     def _observationOf(run: Mapping[str, Any]) -> dict[str, Any]:
+        """What the run saw when it last looked. ``report`` describes the scan its desk is built from."""
+
         phases = run["phases"]
-        for name in ("reobserve", "observe"):
+        for name in ("report", "reobserve", "observe"):
             if name in phases:
                 return phases[name]
         retro = phases.get("retro")
@@ -1163,7 +1274,8 @@ class FullRunner:
         return desk
 
     def status(self) -> StatusView:
-        doc = self._load()
+        # Read-only: it takes its own snapshot and records no telemetry.
+        doc, _version = self.config.store.load()
         now = self._now()
         held = leaseHolder(doc, RUNLEASE, now)
         holderRun = doc["runs"].get(held, {}) if held else {}
@@ -1245,6 +1357,7 @@ class FullRunner:
         authorization = reverifyAuthorization(self.root, ruling)
         ruling = authorization.ruling
 
+        self._forget()
         doc = self._load()
         run = doc["runs"].get(runId)
         if run is None:
@@ -1361,68 +1474,72 @@ class FullRunner:
         controller = self._controllerInstance()
         receipts = self.root / policy.state_directory / policy.receipts_directory
 
+        judged = {debt_id: item.get("build") for debt_id, item, _diff, _proof in resolved_targets}
         verifications: list[dict[str, Any]] = []
-        for debt_id, item, diff_path, proof_path in resolved_targets:
-            try:
-                result, diff_text, outputs = render_verification(
-                    self.root,
-                    debt_id,
-                    diff_path=diff_path,
-                    proof_path=proof_path,
-                    controller=controller,
-                    dispatch_id=item.get("dispatchId") or item.get("build", {}).get("dispatchId"),
-                    runner_baseline=runner_baseline(item),
-                )
-            except CoverageDeferred as exc:
-                # Nothing was judged, so the item keeps its state and the ruling; the rest still run.
-                verifications.append({"debtId": debt_id, "status": "deferred", "reason": str(exc)})
-                continue
-            except Exception as exc:
-                raise FullRunError(f"verification failed for {debt_id}: {exc}") from exc
-
-            verdict = result.artifact
-            slug = _hash12(debt_id)
-            if verdict.verdict == "pending":
-                dispatch_id = item.get("dispatchId") or item.get("build", {}).get("dispatchId")
-                packet = DispatchPacket.from_dict(_dispatch_receipt_for(receipts, debt_id, dispatch_id)["artifact"])
-                rule = policy.dispatch_rules[packet.rule]
-                prompt = render_verifier_prompt(
-                    packet,
-                    verdict,
-                    prompt_guide=rule.prompt_guide,
-                    diff_text=diff_text,
-                    proof_outputs=outputs,
-                    receipt=result.receipt.to_dict(),
-                )
-                if slug == "01bdcf8a1d9c" or debt_id == "debt:unused_import:scripts-upstream-watcher-batch-py:429ce6b217f478fe":
-                    prompt += (
-                        "\n\n## Founder Ruling 1 Mandate: Module API & Consumer Contract Compatibility Check\n\n"
-                        "For `scripts/upstream_watcher/batch.py`, independently verify whether removing `re` breaks a genuine module API or consumer contract.\n"
-                        "- Check whether any external script, test, or consumer accesses `batch.re` or expects `re` in `scripts.upstream_watcher.batch`.\n"
-                        "- Retain `re` if compatibility requires it; otherwise permit the bounded repair.\n"
-                        "- Stop on any remaining uncertainty.\n"
+        with SharedObservation(self.root, controller) as shared:
+            for debt_id, item, diff_path, proof_path in resolved_targets:
+                self._refreshCensuses(runId, "reverify", holdsLease=False)
+                try:
+                    result, diff_text, outputs = render_verification(
+                        self.root,
+                        debt_id,
+                        diff_path=diff_path,
+                        proof_path=proof_path,
+                        controller=controller,
+                        dispatch_id=item.get("dispatchId") or item.get("build", {}).get("dispatchId"),
+                        runner_baseline=runner_baseline(item),
+                        shared=shared,
                     )
-                reverify_seq = len(item.get("priorVerifications") or ()) + 1
-                prompt_file = self._runDirectory(runId) / f"verify-{slug}-reverify-{item.get('attempt', 1)}-{reverify_seq}.prompt.md"
-                prompt_file.write_text(prompt, encoding="utf-8")
-                prompt_path = self._relative(prompt_file)
-                verifications.append({
-                    "debtId": debt_id,
-                    "slug": slug,
-                    "verdict": verdict,
-                    "result_receipt": result.receipt.run_id,
-                    "prompt_path": prompt_path,
-                    "status": "awaiting-verifier",
-                })
-            else:
-                verifications.append({
-                    "debtId": debt_id,
-                    "slug": slug,
-                    "verdict": verdict,
-                    "result_receipt": result.receipt.run_id,
-                    "prompt_path": None,
-                    "status": f"mechanical-{verdict.verdict}",
-                })
+                except CoverageDeferred as exc:
+                    # Nothing was judged, so the item keeps its state and the ruling; the rest still run.
+                    verifications.append({"debtId": debt_id, "status": "deferred", "reason": str(exc)})
+                    continue
+                except Exception as exc:
+                    raise FullRunError(f"verification failed for {debt_id}: {exc}") from exc
+
+                verdict = result.artifact
+                slug = _hash12(debt_id)
+                if verdict.verdict == "pending":
+                    dispatch_id = item.get("dispatchId") or item.get("build", {}).get("dispatchId")
+                    packet = DispatchPacket.from_dict(_dispatch_receipt_for(receipts, debt_id, dispatch_id)["artifact"])
+                    rule = policy.dispatch_rules[packet.rule]
+                    prompt = render_verifier_prompt(
+                        packet,
+                        verdict,
+                        prompt_guide=rule.prompt_guide,
+                        diff_text=diff_text,
+                        proof_outputs=outputs,
+                        receipt=result.receipt.to_dict(),
+                    )
+                    if slug == "01bdcf8a1d9c" or debt_id == "debt:unused_import:scripts-upstream-watcher-batch-py:429ce6b217f478fe":
+                        prompt += (
+                            "\n\n## Founder Ruling 1 Mandate: Module API & Consumer Contract Compatibility Check\n\n"
+                            "For `scripts/upstream_watcher/batch.py`, independently verify whether removing `re` breaks a genuine module API or consumer contract.\n"
+                            "- Check whether any external script, test, or consumer accesses `batch.re` or expects `re` in `scripts.upstream_watcher.batch`.\n"
+                            "- Retain `re` if compatibility requires it; otherwise permit the bounded repair.\n"
+                            "- Stop on any remaining uncertainty.\n"
+                        )
+                    reverify_seq = len(item.get("priorVerifications") or ()) + 1
+                    prompt_file = self._runDirectory(runId) / f"verify-{slug}-reverify-{item.get('attempt', 1)}-{reverify_seq}.prompt.md"
+                    prompt_file.write_text(prompt, encoding="utf-8")
+                    prompt_path = self._relative(prompt_file)
+                    verifications.append({
+                        "debtId": debt_id,
+                        "slug": slug,
+                        "verdict": verdict,
+                        "result_receipt": result.receipt.run_id,
+                        "prompt_path": prompt_path,
+                        "status": "awaiting-verifier",
+                    })
+                else:
+                    verifications.append({
+                        "debtId": debt_id,
+                        "slug": slug,
+                        "verdict": verdict,
+                        "result_receipt": result.receipt.run_id,
+                        "prompt_path": None,
+                        "status": f"mechanical-{verdict.verdict}",
+                    })
 
         reopened_debt_ids: list[str] = []
         action_results: list[dict[str, Any]] = []
@@ -1448,6 +1565,9 @@ class FullRunner:
                     raise FullRunError(
                         f"work item {debt_id} concurrently modified: runId is {work.get('runId')!r}"
                     )
+
+                if work.get("build") != judged[debt_id]:
+                    raise FullRunError(f"work item {debt_id} concurrently modified: it holds another build now")
 
                 if v["status"] == "deferred":
                     work["lastDeferral"] = v["reason"]
@@ -1598,9 +1718,8 @@ class FullRunner:
         if not isinstance(outcome, Mapping):
             raise RecordRefused("outcome must be a JSON object")
         outcome = copy.deepcopy(dict(outcome))
-        run = self._load()["runs"].get(runId)
-        if run is None:
-            raise UnknownRun(f"unknown run {runId}")
+        self._forget()
+        run = self._loadRun(runId)
         action = next((a for a in run["actions"] if a["stepId"] == stepId), None)
         if action is None:
             raise RecordRefused(f"run {runId} has no action with step id {stepId!r}")
@@ -2086,14 +2205,17 @@ class FullRunner:
         # ledger guard; retain history rather than silently losing provenance.
         return
 
-    def _failRun(self, runId: str, reason: str) -> None:
+    def _failRun(self, runId: str, reason: str, *, kind: str | None = None) -> None:
         now = self._now()
 
         def apply(doc: dict[str, Any], run: dict[str, Any]) -> None:
             run["status"] = "failed"
             run["error"] = reason
+            run["failure"] = {"kind": kind or "other"}
             run["finishedAt"] = now
             run["nextAction"] = f"run failed: {reason}"
+            if kind == SCANLOCKFAILURE:
+                run["nextAction"] += f" To continue this run: `gaia steward full run --resume {runId}`."
             release_lease(doc, RUNLEASE, runId)
 
         try:
@@ -2129,6 +2251,7 @@ class FullRunner:
             error=run.get("error"),
             browser=copy.deepcopy(run.get("options", {}).get("browser")),
             oneShot=copy.deepcopy(run.get("oneShot")),
+            censusRefreshes=copy.deepcopy(run.get("censusRefreshes") or []),
         )
 
     # ------------------------------------------------------------------
@@ -2157,10 +2280,57 @@ class FullRunner:
         self._mutateRun(runId, apply, message=f"steward full {phase}")
         return True
 
+    def _hold(self, runId: str, scan: ScanResult) -> ScanResult:
+        """Keep the scan this run acts on, with what the censuses said when it started."""
+
+        if self._scans.get(runId) is not scan:
+            self._scans[runId] = scan
+            self._censusesRead[runId] = self._censuses(parseTime(scan.receipt.started_at))
+        return scan
+
+    def _censuses(self, at: datetime | None = None) -> dict[str, Any]:
+        return censusStates(self.root, self._policyLoaded(), at or self._controllerInstance().clock())
+
     def _scanFor(self, runId: str) -> ScanResult:
-        if runId not in self._scans:
-            self._scans[runId] = self._controllerInstance().scan(self.root)
-        return self._scans[runId]
+        """The scan this run acts on. A census that was replaced or has expired since then forces a new scan."""
+
+        held = self._scans.get(runId)
+        if held is None or self._censusesRead[runId] != self._censuses():
+            held = self._newScan(runId)
+        return held
+
+    def _newScan(self, runId: str) -> ScanResult:
+        scan = self._hold(runId, self._controllerInstance().scan(self.root))
+        self._forget()  # a scan takes minutes; the next decision starts from the ledger as it is now
+        return scan
+
+    def _heldScan(self, runId: str) -> ScanResult:
+        """The scan the last phase acted on. Never scans again while one is held, so it is safe inside a write."""
+
+        held = self._scans.get(runId)
+        return self._scanFor(runId) if held is None else held
+
+    def _refreshCensuses(self, runId: str, phase: str, *, holdsLease: bool = True) -> None:
+        """Collect a census again when it is missing or will not outlast the next step. Off unless the run asked for it.
+
+        Nothing here decides anything. A collection that failed leaves a file the sensors report as stale, missing or
+        incomplete, and the work that needs it is deferred. Each attempt is recorded, which also renews the run lease.
+        """
+
+        refresher = self.config.censusRefresher
+        if refresher is None:
+            return
+        policy = self._policyLoaded()
+        for source in refresher.sources:
+            entry = refresher.ensure(source, policy, self._controllerInstance().clock)
+            if entry is None:
+                continue
+            row = {"at": self._now(), "phase": phase, **entry}
+
+            def apply(_doc: dict[str, Any], run: dict[str, Any], row: dict[str, str] = row) -> None:
+                run["censusRefreshes"] = [*(run.get("censusRefreshes") or []), row][-MAXCENSUSREFRESHES:]
+
+            self._mutateRun(runId, apply, holdsLease=holdsLease, message="steward full census")
 
     # ------------------------------------------------------------------
     # phases
@@ -2184,17 +2354,16 @@ class FullRunner:
                     integration = head.stdout.strip()
                 else:
                     reason = f"{self.config.remote}/{branch} did not resolve after fetch"
-        doc = self._load()
-        run = doc["runs"][runId]
-        followUp = [e for e in run["unresolvedWork"] if doc["work"].get(e["debtId"], {}).get("state") in ACTIVEWORK]
-        summary = {
+        summary: dict[str, Any] = {
             "sourceHead": source, "integrationHead": integration, "integrationBranch": branch,
-            "unresolvedWork": len(followUp),
         }
         if reason:
             summary["integrationHeadUnknown"] = reason
 
-        def updates(_doc: dict[str, Any], record: dict[str, Any]) -> None:
+        def updates(doc: dict[str, Any], record: dict[str, Any]) -> None:
+            followUp = [e for e in record["unresolvedWork"]
+                        if doc["work"].get(e["debtId"], {}).get("state") in ACTIVEWORK]
+            record["phases"]["reconcile"] = dict(summary, unresolvedWork=len(followUp))
             record["sourceHead"] = source
             record["integrationHead"] = integration
             record["unresolvedWork"] = followUp
@@ -2217,15 +2386,10 @@ class FullRunner:
                 result.append({"sensor": str(sensor), "reason": str(reason)})
         return sorted(result, key=lambda value: value["sensor"])
 
-    def _observationSummary(self, scan: ScanResult, workIds: Iterable[str] = ()) -> dict[str, Any]:
-        bySensor: dict[str, dict[str, int]] = {}
-        for observation in scan.observations:
-            if observation.kind == "sensor_coverage_unknown":
-                continue
-            counts = bySensor.setdefault(observation.source, {"drift": 0, "healthy": 0})
-            counts[observation.status] += 1
+    def _coverageOf(self, scan: ScanResult) -> dict[str, Any]:
+        """What this scan could and could not see. A desk and a status describe the scan they are built from, no other."""
+
         receipt = scan.receipt
-        notEvaluated = self._normNotEvaluated(getattr(receipt, "not_evaluated", ()))
         # A sensor that completed but skipped subjects is partially covered: its findings
         # count, but nothing it did not evaluate is healthy, and it never sweeps. It is
         # reported like not-evaluated and, unlike coverage-unknown, does not block Class A.
@@ -2235,28 +2399,41 @@ class FullRunner:
              for item in getattr(receipt, "partial_coverage", ())),
             key=lambda value: value["sensor"],
         )
-        fresh = sorted(scan.fresh_open_debt_ids & {d.id for d in scan.open_debts})
         unknownWhy = {
             o.subject.id: scrub(f"{o.observed_state.get('errorType', 'error')}: {o.observed_state.get('error', '')}")[:300]
             for o in scan.observations
             if o.kind == "sensor_coverage_unknown" and o.status == "drift"
         }
-        wanted = set(workIds)
-        debtStatus = {d.id: d.status for d in scan.debts if d.id in wanted}
         return {
-            "debtStatus": debtStatus,
             "scanReceiptId": receipt.run_id,
             "observations": receipt.observations_collected,
             "openDebt": len(receipt.open_debt),
+            "coverageUnknown": list(receipt.coverage_unknown),
+            "coverageUnknownReasons": {s: unknownWhy[s] for s in receipt.coverage_unknown if s in unknownWhy},
+            "notEvaluated": self._normNotEvaluated(getattr(receipt, "not_evaluated", ())),
+            "partialCoverage": partial,
+        }
+
+    def _observationSummary(self, scan: ScanResult, workIds: Iterable[str] = ()) -> dict[str, Any]:
+        bySensor: dict[str, dict[str, int]] = {}
+        for observation in scan.observations:
+            if observation.kind == "sensor_coverage_unknown":
+                continue
+            counts = bySensor.setdefault(observation.source, {"drift": 0, "healthy": 0})
+            counts[observation.status] += 1
+        receipt = scan.receipt
+        fresh = sorted(scan.fresh_open_debt_ids & {d.id for d in scan.open_debts})
+        wanted = set(workIds)
+        debtStatus = {d.id: d.status for d in scan.debts if d.id in wanted}
+        return {
+            **self._coverageOf(scan),
+            "debtStatus": debtStatus,
+            "censuses": self._censuses(parseTime(receipt.started_at)),
             "openDebtIds": list(receipt.open_debt),
             "freshOpenDebt": fresh,
             "created": len(receipt.debt_created),
             "resolved": list(receipt.debt_resolved),
             "authorityCounts": dict(receipt.authority_counts),
-            "coverageUnknown": list(receipt.coverage_unknown),
-            "coverageUnknownReasons": {s: unknownWhy[s] for s in receipt.coverage_unknown if s in unknownWhy},
-            "notEvaluated": notEvaluated,
-            "partialCoverage": partial,
             "observationsBySensor": dict(sorted(bySensor.items())),
         }
 
@@ -2280,8 +2457,7 @@ class FullRunner:
 
     def _phaseObserve(self, runId: str) -> bool:
         browser = self._collectBrowser()
-        scan = self._controllerInstance().scan(self.root)
-        self._scans[runId] = scan
+        scan = self._newScan(runId)
         summary = self._observationSummary(scan, self._load()["work"])
         if browser is not None:
             summary["browserCollection"] = browser
@@ -2373,8 +2549,8 @@ class FullRunner:
 
     def _phaseTriage(self, runId: str) -> bool:
         scan = self._scanFor(runId)
-        doc = self._load()
-        sets = self._triageSets(scan, doc["runs"][runId], doc["work"])
+        doc, run = self._runIn(runId)
+        sets = self._triageSets(scan, run, doc["work"])
         summary = {key: value for key, value in sets.items() if key != "debts"}
         summary["counts"] = {
             "A": len(sets["classA"]), "B": len(sets["classB"]),
@@ -2405,18 +2581,16 @@ class FullRunner:
         # Forge-executed closures first. While any closure awaits its driver outcome the
         # phase waits, so nothing is repeated or lost on resume.
         self._cancelClosuresWhenDisabled(runId)
-        doc = self._load()
-        run = doc["runs"][runId]
-        if self._pending(run, CLOSEACTION):
+        if self._pending(self._loadRun(runId), CLOSEACTION):
             return False
         closures = self._emitIssueClosures(runId, scan, policy)
         if closures["emitted"]:
             return False
-        doc = self._load()
-        run = doc["runs"][runId]
+        # The floor writes the first time it is asked, so it is settled before this phase reads what it decides on.
+        floor = self._floorStatus(runId)
+        doc, run = self._runIn(runId)
         sets = self._triageSets(scan, run, doc["work"])
         branch = run["integrationBranch"]
-        floor = self._floorStatus(runId)
         pushing = bool(run["options"]["push"])
         outcomes: list[dict[str, Any]] = []
         landings = sum(1 for s in run["steps"] if s["kind"] == "landing")
@@ -2487,8 +2661,7 @@ class FullRunner:
             # Re-checked at emission: with writes off, proven closures stay debt and no action is recorded.
             summary["reason"] = "issueHygiene.writesEnabled is false; no closure is emitted"
             return summary
-        doc = self._load()
-        run = doc["runs"][runId]
+        doc, run = self._runIn(runId)
         sets = self._triageSets(scan, run, doc["work"])
         ready = sorted((sets["debts"][debtId] for debtId in sets["issueClosure"]), key=lambda d: d.subject.id)
         if not ready:
@@ -2702,8 +2875,7 @@ class FullRunner:
         if policy.pr_maintenance_error or not pol.writesEnabled or pol.killSwitch or prstate.killSwitchActive(self.root, pol.killSwitch):
             summary["reason"] = "PR maintenance writes are disabled or revoked; nothing is emitted"
             return summary
-        doc = self._load()
-        run = doc["runs"][runId]
+        run = self._loadRun(runId)
         fresh = scan.fresh_open_debt_ids
         ready = sorted((d for d in scan.open_debts if d.id in fresh and d.kind in (KIND_MERGE, KIND_CLOSURE)),
                        key=lambda d: (str(d.observed_state.get("label") or ""), int(d.observed_state.get("number") or 0)))
@@ -3070,7 +3242,7 @@ class FullRunner:
                 "coverageUnknown": unknown}, refuse)
         floor = self._floorStatus(runId)
         if not floor["ok"]:
-            doc = self._load()
+            doc, run = self._runIn(runId)
             sets = self._triageSets(scan, run, doc["work"])
             if sets["classB"] or any(i.get("authority") == "B" and i["state"] in {"building", "verified"}
                                      for i in doc["work"].values()):
@@ -3079,6 +3251,8 @@ class FullRunner:
                 "status": "blocked", "reason": floor["reason"], "floor": False,
                 "detail": "no Class B action is emitted without a valid integration branch"})
         self._expireStuck(runId)
+        # Everything from here to the first write is one decision on one snapshot.
+        doc, run = self._runIn(runId)
         maxDispatches, lanePolicy = self._effectiveDispatchCaps(policy, run)
         builds = sum(1 for s in run["steps"] if s["kind"] == "agent.build")
         # One run hands out its builds as a single parallel batch (up to maxDispatchesPerRun,
@@ -3091,7 +3265,6 @@ class FullRunner:
                 "reason": f"this run already dispatched {builds} (maxDispatchesPerRun {maxDispatches})"})
         remaining = maxDispatches - builds
 
-        doc = self._load()
         sets = self._triageSets(scan, run, doc["work"])
         eligible = set(sets["classB"])
         now = self._now()
@@ -3106,11 +3279,11 @@ class FullRunner:
             if item["state"] == "building" and not item.get("build") and item.get("authority") == "B" and item.get("dispatchId"):
                 if not _is_scan_fresh(active_scan, self.root, policy=policy, controller=self._controllerInstance()):
                     active_scan = self._controllerInstance().scan(self.root)
-                    self._scans[runId] = active_scan
+                    self._hold(runId, active_scan)
                 ok, active_scan = self._reemitBuild(runId, item, scan=active_scan)
                 if active_scan is not scan:
                     scan = active_scan
-                    self._scans[runId] = scan
+                    self._hold(runId, scan)
                 if ok:
                     adopted += 1
         if adopted:
@@ -3119,8 +3292,9 @@ class FullRunner:
         handed: list[dict[str, Any]] = []
         stop = ""
         while len(handed) < remaining:
-            doc = self._load()
-            curRun = doc["runs"][runId]
+            # Choosing marks lane escalations on the document it is given, so it works on its own copy of the snapshot.
+            doc, curRun = self._runIn(runId)
+            doc = copy.deepcopy(doc)
             self._validateRunCampaignDecisions(curRun, policy)
             _, lanePolicy = self._effectiveDispatchCaps(policy, curRun)
             lane, candidate, reason = self._chooseCandidate(doc, scan, eligible, now, lanePolicy=lanePolicy)
@@ -3138,7 +3312,8 @@ class FullRunner:
             outcome, stop, active_scan = self._dispatchCandidate(runId, scan, eligible, sets["debts"][candidate.debt_id], candidate, now)
             if active_scan is not scan:
                 scan = active_scan
-                self._scans[runId] = scan
+                self._hold(runId, scan)
+                doc, run = self._runIn(runId)
                 sets = self._triageSets(scan, run, doc["work"])
                 eligible = set(sets["classB"])
             if outcome.get("dispatched") is None:
@@ -3188,7 +3363,7 @@ class FullRunner:
         except RoutingError as exc:
             return {"dispatched": None}, f"dispatch not rendered: {exc}", scan
         if result.scan is not scan:
-            self._scans[runId] = result.scan
+            self._hold(runId, result.scan)
         packet = result.artifact
         rule = policy.dispatch_rule_for(debt.kind)
         assert rule is not None
@@ -3315,7 +3490,11 @@ class FullRunner:
                                     **outputs), encoding="utf-8")
         promptPath = self._relative(path)
 
-        def apply(doc: dict[str, Any], run: dict[str, Any]) -> None:
+        def apply(doc: dict[str, Any], run: dict[str, Any]) -> bool:
+            live = doc["work"].get(item["debtId"])
+            if (live is None or live["state"] != "building" or live.get("build")
+                    or live.get("dispatchId") != item["dispatchId"] or live.get("attempt") != item.get("attempt")):
+                return False  # its outcome arrived while the prompt was being restored; there is nothing left to offer
             self._addAction(run, f"build:{slug}:{item.get('attempt', 1)}", "agent.build", item["debtId"],
                             f"{item['dispatchId']}:{item.get('attempt', 1)}", {
                 "debtId": item["debtId"], "dispatchId": item["dispatchId"], "promptPath": promptPath,
@@ -3328,10 +3507,10 @@ class FullRunner:
             run["phases"]["class_b"] = {"status": "awaiting-build", "dispatched": adoptedIds[0], "adopted": True}
             if len(adoptedIds) > 1:
                 run["phases"]["class_b"]["adoptedAll"] = adoptedIds
-            doc["work"][item["debtId"]]["runId"] = runId
+            live["runId"] = runId
+            return True
 
-        self._mutateRun(runId, apply, message="steward full class_b adopt")
-        return True, active_scan
+        return bool(self._mutateRun(runId, apply, message="steward full class_b adopt")), active_scan
 
     # -- verify ----------------------------------------------------------
 
@@ -3395,26 +3574,29 @@ class FullRunner:
                 "status": "blocked", "reason": floor["reason"], "floor": False,
                 "detail": "no verification or integration action is emitted without a valid integration branch"})
         expired = self._expireStuck(runId)
-        doc = self._load()
-        run = doc["runs"][runId]
         policy = self._policyLoaded()
         deferred: list[dict[str, Any]] = []
         results: list[dict[str, Any]] = []
-        for item in sorted(doc["work"].values(), key=lambda value: value["debtId"]):
-            debtId = item["debtId"]
-            if item.get("authority") != "B":
-                continue
-            if item["state"] == "verified":
-                held = any(a["debtId"] == debtId and a["type"] == "lead.integrate" for a in run["actions"])
-                if not held:
-                    self._mutateRun(runId, lambda d, r, _i=item: self._emitIntegrate(r, d["work"][_i["debtId"]], self._now()),
-                                    message="steward full integrate")
-                continue
-            if item["state"] != "building" or not item.get("build"):
-                continue
-            if any(a["debtId"] == debtId and a["type"] == "agent.verify" and a["status"] == "pending" for a in run["actions"]):
-                continue
-            results.append(self._verifyOne(runId, item, deferred, policy))
+        with SharedObservation(self.root, self._controllerInstance()) as shared:
+            for debtId in sorted(self._load()["work"]):
+                # Each item is its own decision: the work item and the run come from one snapshot, read after the last write.
+                doc, run = self._runIn(runId)
+                item = doc["work"].get(debtId)
+                if item is None or item.get("authority") != "B":
+                    continue
+                if item["state"] == "verified":
+                    held = any(a["debtId"] == debtId and a["type"] == "lead.integrate" for a in run["actions"])
+                    if not held:
+                        self._emitIntegrateFor(runId, debtId)
+                    continue
+                if item["state"] != "building" or not item.get("build"):
+                    continue
+                if any(a["debtId"] == debtId and a["type"] == "agent.verify" and a["status"] == "pending" for a in run["actions"]):
+                    continue
+                # A queue of verifications can outlive a census, so each one starts on a census that will outlast it. The
+                # result is applied only if the ledger still holds this build (`_sameBuild`).
+                self._refreshCensuses(runId, "verify")
+                results.append(self._verifyOne(runId, item, deferred, policy, shared))
 
         def store(doc: dict[str, Any], record: dict[str, Any]) -> None:
             record["deferred"] = deferred
@@ -3427,6 +3609,9 @@ class FullRunner:
                     work.pop("lastDeferral", None)
 
         summary = {"results": results, "deferred": deferred, "expired": expired}
+        if shared.rootReused or shared.baseReused:
+            # How many full scans of an identical checkout and unpatched tree this pass did not repeat.
+            summary["scansShared"] = {"checkout": shared.rootReused, "unpatched": shared.baseReused}
         run = self._loadRun(runId)
         if self._pending(run, "agent.verify"):
             def awaiting(d: dict[str, Any], record: dict[str, Any]) -> None:
@@ -3437,7 +3622,30 @@ class FullRunner:
             return False
         return self._finish(runId, "verify", dict(summary, status="deferred" if deferred else "ok"), store)
 
-    def _verifyOne(self, runId: str, item: dict[str, Any], deferred: list[dict[str, Any]], policy: StewardPolicy) -> dict[str, Any]:
+    def _emitIntegrateFor(self, runId: str, debtId: str) -> None:
+        now = self._now()
+
+        def apply(doc: dict[str, Any], run: dict[str, Any]) -> None:
+            item = doc["work"].get(debtId)
+            if item is not None and item["state"] == "verified":
+                self._emitIntegrate(run, item, now)
+
+        self._mutateRun(runId, apply, message="steward full integrate")
+
+    @staticmethod
+    def _sameBuild(work: Mapping[str, Any] | None, item: Mapping[str, Any]) -> bool:
+        """Whether the ledger still holds the very build that was just judged."""
+
+        return (work is not None and work["state"] == "building" and bool(work.get("build"))
+                and work["build"] == item["build"] and work.get("dispatchId") == item.get("dispatchId")
+                and work.get("attempt") == item.get("attempt"))
+
+    def _movedOn(self, debtId: str) -> dict[str, Any]:
+        return {"debtId": debtId, "result": "superseded",
+                "reason": "the work item changed in the ledger while its build was being verified; this result was dropped"}
+
+    def _verifyOne(self, runId: str, item: dict[str, Any], deferred: list[dict[str, Any]], policy: StewardPolicy,
+                   shared: SharedObservation) -> dict[str, Any]:
         from gaia_cli.steward.routing import RoutingError, _dispatch_receipt_for, _latest_dispatch_receipt, render_verification
         from gaia_cli.steward.models import DispatchPacket
         from gaia_cli.steward.prompt import render_verifier_prompt
@@ -3457,7 +3665,7 @@ class FullRunner:
             return self._emitVerify(runId, item, prompt, slug, {"verdict": "pending", "mode": "no-change"})
         custody = self._custody() if self.config.evidence == "git" else None
         if custody is not None:
-            return self._verifyFromCustody(runId, item, deferred, policy, custody, slug)
+            return self._verifyFromCustody(runId, item, deferred, policy, custody, slug, shared)
         diff, proof = Path(build["diffPath"]), Path(build["proofPath"])
         if not diff.is_file() or not proof.is_file():
             deferred.append({"debtId": debtId, "reason": "diff or proof file is not present on this machine"})
@@ -3470,7 +3678,7 @@ class FullRunner:
             # to prevent (issue #2448).
             result, diffText, outputs = render_verification(
                 self.root, debtId, diff_path=diff, proof_path=proof, controller=controller,
-                dispatch_id=item.get("dispatchId"))
+                dispatch_id=item.get("dispatchId"), shared=shared)
         except RoutingError as exc:
             reason = str(exc)
             if "no dispatch receipt" in reason:
@@ -3495,7 +3703,7 @@ class FullRunner:
         return self._emitVerify(runId, item, prompt, slug, {"verdict": "pending", "receipt": result.receipt.run_id})
 
     def _verifyFromCustody(self, runId: str, item: dict[str, Any], deferred: list[dict[str, Any]],
-                           policy: StewardPolicy, custody: Any, slug: str) -> dict[str, Any]:
+                           policy: StewardPolicy, custody: Any, slug: str, shared: SharedObservation) -> dict[str, Any]:
         """Boundaries 4-5 on a possibly different host: retrieve the original evidence, verify, make the verdict durable."""
 
         import json as _json
@@ -3506,7 +3714,8 @@ class FullRunner:
         from gaia_cli.steward.prompt import render_verifier_prompt
 
         debtId = item["debtId"]
-        pointer = (self._load()["work"].get(debtId) or {}).get("evidence") or {}
+        # The pointer and the item it belongs to come from the same snapshot; a later one could name another build.
+        pointer = item.get("evidence") or {}
         if not pointer.get("buildBundle"):
             deferred.append({"debtId": debtId, "reason": "BLOCKED: provenance unavailable: no durable build bundle is "
                              "recorded for this work item"})
@@ -3516,7 +3725,7 @@ class FullRunner:
             verified = verifyFromCustody(
                 self.root, custody, debtId, bundleId=pointer["buildBundle"], controller=self._controllerInstance(),
                 pinBundle=pointer["buildBundle"], expectDispatchBundle=pointer.get("dispatchBundle"),
-                expectDispatchId=item.get("dispatchId"),
+                expectDispatchId=item.get("dispatchId"), shared=shared,
             )
             result = verified.result
             publishVerdict(
@@ -3548,11 +3757,13 @@ class FullRunner:
         now = self._now()
         result = {"debtId": debtId, "result": f"mechanical-{verdict}", "reasons": reasons}
 
-        def apply(doc: dict[str, Any], run: dict[str, Any]) -> None:
+        def apply(doc: dict[str, Any], run: dict[str, Any]) -> bool:
+            work = doc["work"].get(debtId)
+            if not self._sameBuild(work, item):
+                return False
             _, lanePolicy = self._effectiveDispatchCaps(policy, run)
             lane = load_lane(doc["lane"], lanePolicy)
             entry = lane.by_id(debtId)
-            work = doc["work"][debtId]
             note = f"mechanical verification ({receipt or 'input refusal'})"
             escalated = verdict == "escalate"
             if entry is not None and entry.state == "dispatched":
@@ -3568,9 +3779,10 @@ class FullRunner:
                 work["build"] = None
                 self._setState(doc, debtId, "blocked", now, f"{note}: rejected - {'; '.join(reasons)[:200]}")
             run["mutated"] = True
+            return True
 
-        self._mutateRun(runId, apply, message="steward full verify mechanical")
-        return result
+        applied = self._mutateRun(runId, apply, message="steward full verify mechanical")
+        return result if applied else self._movedOn(debtId)
 
     def _emitVerify(self, runId: str, item: dict[str, Any], prompt: str, slug: str, detail: dict[str, Any]) -> dict[str, Any]:
         debtId = item["debtId"]
@@ -3579,8 +3791,10 @@ class FullRunner:
         path.write_text(prompt, encoding="utf-8")
         promptPath = self._relative(path)
 
-        def apply(doc: dict[str, Any], run: dict[str, Any]) -> None:
-            work = doc["work"][debtId]
+        def apply(doc: dict[str, Any], run: dict[str, Any]) -> bool:
+            work = doc["work"].get(debtId)
+            if not self._sameBuild(work, item):
+                return False
             builders = sorted({a["agentId"] for a in work.get("assignments", []) if a["role"] == "builder"})
             work["verification"] = {"stage": "awaiting-verifier", **detail, "verifierPromptPath": promptPath}
             self._addAction(run, f"verify:{slug}:{work.get('attempt', 1)}", "agent.verify", debtId,
@@ -3589,21 +3803,24 @@ class FullRunner:
                 "attempt": work.get("attempt", 1),
                 "allowedModels": list(self._allowedModels("verifier", run)), "effortRequired": True,
             }, now)
+            return True
 
-        self._mutateRun(runId, apply, message="steward full verify emit")
-        return {"debtId": debtId, "result": "awaiting-verifier", **detail}
+        applied = self._mutateRun(runId, apply, message="steward full verify emit")
+        return {"debtId": debtId, "result": "awaiting-verifier", **detail} if applied else self._movedOn(debtId)
 
     # -- reobserve -------------------------------------------------------
 
     def _phaseReobserve(self, runId: str) -> bool:
         run = self._loadRun(runId)
         observed = run["phases"].get("observe")
-        if observed is not None and not run.get("mutated") and "debtStatus" in observed:
+        # An observation made on a census that has expired or been replaced since is not a re-observation.
+        current = self._censuses()
+        if (observed is not None and not run.get("mutated") and "debtStatus" in observed
+                and observed.get("censuses", current) == current):
             summary = dict(observed)
             summary["reused"] = "no state-changing step ran this run; the observe scan is the re-observation"
         else:
-            scan = self._controllerInstance().scan(self.root)
-            self._scans[runId] = scan
+            scan = self._newScan(runId)
             summary = self._observationSummary(scan, self._load()["work"])
         openIds = set(summary["openDebtIds"])
         debtStatus = summary["debtStatus"]
@@ -3698,8 +3915,7 @@ class FullRunner:
         run = self._loadRun(runId)
         observed = run["phases"].get("observe") or run["phases"].get("reobserve")
         if observed is None:
-            scan = self._controllerInstance().scan(self.root)
-            self._scans[runId] = scan
+            scan = self._newScan(runId)
             observed = self._observationSummary(scan)
         executed = True
         unknown = set(observed["coverageUnknown"])
@@ -3763,19 +3979,23 @@ class FullRunner:
 
     def _phaseReport(self, runId: str) -> bool:
         now = self._now()
-        doc = self._load()
-        run = doc["runs"][runId]
-        desk = self._buildDesk(runId, doc, run, now)
-        backlog = self._issueBacklog(runId, doc, run)
+        coverage = self._coverageOf(self._scanFor(runId))  # the desk needs the scan; never scan inside the write below
 
         def apply(d: dict[str, Any], record: dict[str, Any]) -> None:
             if record["phase"] != "report":
                 return
+            # This scan can be newer than the re-observation. A gap in either one is a gap of the run: a blind
+            # re-observation claimed nothing resolved, and a blind last scan cannot say that nothing is open.
+            seen = self._observationOf(record)
+            unknown = sorted({*coverage["coverageUnknown"], *seen.get("coverageUnknown", [])})
+            reasons = {**seen.get("coverageUnknownReasons", {}), **coverage["coverageUnknownReasons"]}
+            record["phases"]["report"] = {**coverage, "coverageUnknown": unknown, "coverageUnknownReasons": reasons}
+            desk = self._buildDesk(runId, d, record, now, record["phases"]["report"])
+            backlog = self._issueBacklog(runId, d, record)
             if backlog is not None:
                 # Persisted so the next run can report the net change against this one.
                 record["issueBacklog"] = {key: value for key, value in backlog.items() if key != "netChange"}
             pending = self._pending(record)
-            unknown = self._observationOf(record).get("coverageUnknown", [])
             deferred = record.get("deferred") or []
             if record.get("coverageBlocked") or unknown:
                 status = "blocked"
@@ -3850,7 +4070,7 @@ class FullRunner:
     def _issueBacklog(self, runId: str, doc: dict[str, Any], run: dict[str, Any]) -> dict[str, Any] | None:
         """Backlog numbers for the desk: open issues, closures this run and in total, and the change since the last run."""
 
-        scan = self._scanFor(runId)
+        scan = self._heldScan(runId)
         stats = next((o.provenance.get("stats") for o in scan.observations
                       if o.source == "issue-hygiene" and isinstance(o.provenance.get("stats"), Mapping)), None)
         if stats is None or "openIssues" not in stats:
@@ -3888,14 +4108,14 @@ class FullRunner:
             "netChange": (openNow - previous) if isinstance(previous, int) else None,
         }
 
-    def _buildDesk(self, runId: str, doc: dict[str, Any], run: dict[str, Any], now: str) -> dict[str, Any]:
+    def _buildDesk(self, runId: str, doc: dict[str, Any], run: dict[str, Any], now: str,
+                   coverage: Mapping[str, Any]) -> dict[str, Any]:
         from gaia_cli.steward.desk import build_desk, load_decision_records
 
         scheduled = [r["startedAt"] for r in doc["runs"].values()
                      if r.get("trigger") == "scheduled" and r.get("status") != "abandoned"]
-        scan = self._scanFor(runId)
+        scan = self._heldScan(runId)
         policy = self._policyLoaded()
-        observed = self._observationOf(run)
         records = list(load_decision_records(self.root))
         landingDecisions = [d for d in run["decisions"] if d.get("type") == "landing-target"]
         if landingDecisions:
@@ -3938,13 +4158,13 @@ class FullRunner:
             open_debts=scan.open_debts,
             founder_queue=self._founderQueue(scan.open_debts),
             lane=load_lane(doc["lane"], lanePolicy) if doc["lane"] is not None else None,
-            coverage_unknown=observed.get("coverageUnknown", []),
-            coverage_unknown_reasons=observed.get("coverageUnknownReasons", {}),
-            not_evaluated=list(observed.get("notEvaluated", [])) + [
+            coverage_unknown=coverage["coverageUnknown"],
+            coverage_unknown_reasons=coverage["coverageUnknownReasons"],
+            not_evaluated=list(coverage["notEvaluated"]) + [
                 {"sensor": item["sensor"],
                  "reason": f"partially covered: {item['skippedCount']} subject(s) not evaluated"
                            + (f" ({'; '.join(item['reasons'])})" if item.get("reasons") else "")}
-                for item in observed.get("partialCoverage", [])
+                for item in coverage["partialCoverage"]
             ],
             decision_records=records,
             ledger_shared=bool(self.config.store.shared),

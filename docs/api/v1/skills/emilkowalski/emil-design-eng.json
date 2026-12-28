@@ -2,13 +2,13 @@
   "id": "emilkowalski/emil-design-eng",
   "name": "emil-design-eng",
   "contributor": "emilkowalski",
-  "level": "2★",
+  "level": "3★",
   "type": "fusion",
   "status": "named",
   "trustMagnitude": 129.67,
   "overallTrustGrade": "A",
   "branch": "standard",
-  "rankWord": "Named",
+  "rankWord": "Evolved",
   "medallion": "◇",
   "_links": {
     "self": "/api/v1/skills/emilkowalski/emil-design-eng.json",
@@ -66,6 +66,18 @@
       "action": "recalibrate_trust_magnitude",
       "contributor": "mbtiongson1",
       "details": "TM (none) -> 129.67, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+    },
+    {
+      "timestamp": "2026-12-27T01:47:55Z",
+      "action": "rank_up",
+      "contributor": "unknown",
+      "details": "Calibrated level from 2★ to 3★"
+    },
+    {
+      "timestamp": "2026-12-27T01:48:17Z",
+      "action": "note",
+      "contributor": "unknown",
+      "details": "Founder ruling 27 December 2026 (founder/reports/fast-ship-2026-12-27/FOUNDER_DECISIONS.md, card pr-2769, \"Raise both to 3★\", \"let the policy decide, not the declaration.\"): raised 2★ to 3★ by an agent through gaia dev calibrate. TM 129.67, grade A. 4★ Unique is refused because the skill is not the Origin of design-generation."
     }
   ],
   "links": {

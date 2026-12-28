@@ -18,6 +18,7 @@ every seeded subject must carry a pin and a verified instruction baseline.
 
 from __future__ import annotations
 
+import json
 import hashlib
 import shutil
 from pathlib import Path
@@ -340,6 +341,14 @@ def test_every_subject_is_pinned_and_seeded_subjects_have_a_baseline(store):
     assert subjects(store["sources"]) <= pins
     seenChanged = set()
     seenRemoved = set()
+    recordedDrift = {}
+    for path in sorted((store["arbor"] / "instruction-observations").rglob("*.json")):
+        observation = json.loads(path.read_text(encoding="utf-8"))
+        if observation["purpose"] == "drift-check":
+            gone = observation["observed"]["status"] == "unavailable"
+            recordedDrift[observation["skill"]["id"], observation["skill"]["contentSha256"]] = (
+                "instruction-unavailable" if gone else "instruction-changed"
+            )
     for runtime in runtimes(store):
         applicability = runtime["applicability"]
         subject = (runtime["subject"]["id"], runtime["subject"]["contentSha256"])
@@ -358,6 +367,12 @@ def test_every_subject_is_pinned_and_seeded_subjects_have_a_baseline(store):
             assert (applicability["applicable"], applicability["canonical"]) == (
                 False,
                 "missing",
+            ), runtime["subject"]
+        elif subject in recordedDrift:
+            # A maintainer recorded that upstream moved on (`upstream-check --record`, #2505).
+            assert (applicability["applicable"], applicability["instruction"]["status"]) == (
+                False,
+                recordedDrift[subject],
             ), runtime["subject"]
         elif runtime["subject"]["id"] != "obra/receiving-code-review":
             assert applicability["applicable"] is True, runtime["subject"]

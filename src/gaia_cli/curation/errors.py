@@ -81,7 +81,7 @@ _PUBLISHED_REFUSALS = (
     (REFUSAL_L4_PENDING, CATEGORY_AUTHORIZATION, REFUSAL_L4_PENDING),
     (REFUSAL_REGISTRY_CATALOG_STALE, CATEGORY_FRESHNESS,
      "registry/gaia.json is out of date: it does not match registry/nodes. "
-     "Run `python scripts/assemble_gaia.py` to refresh it, then try again"),
+     "Run `gaia dev build --registry-only` to refresh it, then try again"),
     (REFUSAL_SITE_CATALOG_STALE, CATEGORY_FRESHNESS,
      "docs/graph/gaia.json is out of date: it does not match registry/nodes. "
      "Run `gaia dev docs` to refresh it, then try again"),
