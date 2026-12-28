@@ -1,0 +1,142 @@
+{
+  "round": "2026-12-27",
+  "source": "private review page, owner-only writes, version 1798330304-af0a",
+  "readAt": "2026-12-27T01:35Z",
+  "decisions": [
+    {
+      "id": "craft-page",
+      "choice": "take-new",
+      "label": "Take the new results",
+      "note": "im confused. These are very old problems. Gaia research reads what the tree has, and that should never change. it doesnt matter how the tree changed, fusion will always read the tree. Not sure what it doesnt have to read or what needs to be merged before resync. i just want it synced.",
+      "question": "Should the research site stop reading the fusion table?",
+      "appliesTo": "#2789 at c0d7c44a3e8317ab6c7239b4623f8f641e41ce79",
+      "savedAt": "2026-12-27T01:23:53.895Z"
+    },
+    {
+      "id": "pr-2775",
+      "choice": "changes",
+      "label": "Needs changes",
+      "note": "why? patches and versioning has always been separate from releases. releases to pypi has some automation, but mostly manual. No auto patch release if this is what you are proposing. If the actual mechanism is broken then fine fix it",
+      "question": "Build every release from its own snapshot",
+      "appliesTo": "#2775 at f9f661131f773273d6d923f7ee217fc1182a0f5e",
+      "savedAt": "2026-12-27T01:26:36.843Z"
+    },
+    {
+      "id": "pr-2787",
+      "choice": "hold",
+      "label": "Hold",
+      "note": "ok hold on. Trust stamp? ive never heard of such a thing. Stamp is for hh index, trust magnitude is automated, and changes from creator triggers upstream. What is the trust stamp and why complicate things",
+      "question": "Mark a trust stamp stale when a post’s creator changes",
+      "appliesTo": "#2787 at 7f728628cb2c441e7875f7b5630d755de9ab7734",
+      "savedAt": "2026-12-27T01:28:30.375Z"
+    },
+    {
+      "id": "pr-2778",
+      "choice": "preview",
+      "label": "Prepare a preview",
+      "note": "",
+      "question": "Score evidence on the site as the engine does",
+      "appliesTo": "#2778 at 9485d3d40c619274eac02d5195e12b3ed2a3e224",
+      "savedAt": "2026-12-27T01:28:56.483Z"
+    },
+    {
+      "id": "pr-2715",
+      "choice": "close",
+      "label": "Close it",
+      "note": "",
+      "question": "Allow one link edit beside a damaged record?",
+      "appliesTo": "#2715 at 8e10c7b6a80d9d1f3271856b050ef8b92f9f6c2d",
+      "savedAt": "2026-12-27T01:29:32.653Z"
+    },
+    {
+      "id": "pr-2769",
+      "choice": "raise-3",
+      "label": "Raise both to 3★",
+      "note": "let the policy decide, not the declaration.",
+      "question": "What happens to the two Emil Kowalski skills?",
+      "appliesTo": "#2769 at 2dd0cfc37edd11ab30dd789c236a8cdffaaf68f6, and card MD-10",
+      "savedAt": "2026-12-27T01:30:28.454Z"
+    },
+    {
+      "id": "gstack-open",
+      "choice": "yes",
+      "label": "Yes, for these two issues",
+      "note": "",
+      "question": "gstack: settle the open issues and close them unedited?",
+      "appliesTo": "garrytan/gstack decision 1, packet 223f19c49fbedc855f42889accd1aaa689a3ef8da8f3103d07e1b3f1be1bebc6",
+      "savedAt": "2026-12-27T01:30:44.042Z"
+    },
+    {
+      "id": "gstack-closed",
+      "choice": "yes",
+      "label": "Yes, for these two issues",
+      "note": "",
+      "question": "gstack: may the closed issues stop holding it?",
+      "appliesTo": "garrytan/gstack decision 2, packet 223f19c49fbedc855f42889accd1aaa689a3ef8da8f3103d07e1b3f1be1bebc6",
+      "savedAt": "2026-12-27T01:30:55.224Z"
+    },
+    {
+      "id": "ruflo-open",
+      "choice": "yes",
+      "label": "Yes, unedited",
+      "note": "",
+      "question": "Ruflo: settle the open issue and close it unedited?",
+      "appliesTo": "ruvnet/ruflo decision 1, packet 20a75cbe33d3f0b3f6e14207c8ee301356261e9d8db4b76e6691182bb833ffd8",
+      "savedAt": "2026-12-27T01:31:24.487Z"
+    },
+    {
+      "id": "ruflo-closed",
+      "choice": "yes",
+      "label": "Yes, for the 31 listed issues",
+      "note": "",
+      "question": "Ruflo: may the 31 closed issues stop holding it?",
+      "appliesTo": "ruvnet/ruflo decision 2, packet 20a75cbe33d3f0b3f6e14207c8ee301356261e9d8db4b76e6691182bb833ffd8",
+      "savedAt": "2026-12-27T01:31:33.628Z"
+    },
+    {
+      "id": "ruflo-agentdb",
+      "choice": "yes",
+      "label": "Yes",
+      "note": "",
+      "question": "May ten of them also stop holding ruvnet/agentdb?",
+      "appliesTo": "ruvnet/ruflo decision 3, packet 20a75cbe33d3f0b3f6e14207c8ee301356261e9d8db4b76e6691182bb833ffd8",
+      "savedAt": "2026-12-27T01:31:41.156Z"
+    },
+    {
+      "id": "fusion-glyph",
+      "choice": null,
+      "label": null,
+      "note": "doesnt matter",
+      "question": "Which mark does a fusion have?",
+      "appliesTo": "#1230",
+      "savedAt": "2026-12-27T01:32:13.252Z"
+    },
+    {
+      "id": "share-graph",
+      "choice": "yes",
+      "label": "Yes",
+      "note": "yes and auto merge",
+      "question": "May the share page and older 3D graph draw fusions as fusions?",
+      "appliesTo": "#1230",
+      "savedAt": "2026-12-27T01:32:40.622Z"
+    },
+    {
+      "id": "auto-triage",
+      "choice": "remove",
+      "label": "Remove it",
+      "note": "",
+      "question": "May the triage rule for “ultimate” proposals go?",
+      "appliesTo": "#1230",
+      "savedAt": "2026-12-27T01:32:53.524Z"
+    },
+    {
+      "id": "required-check",
+      "choice": "now",
+      "label": "Right after the merge",
+      "note": "just infer, revert if bad.",
+      "question": "Should “Stale Artifact Gate” block merges?",
+      "appliesTo": "#2500",
+      "savedAt": "2026-12-27T01:34:27.591Z"
+    }
+  ]
+}

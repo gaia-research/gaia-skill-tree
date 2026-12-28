@@ -754,12 +754,6 @@ def install_skill(skill_id: str, registry_path: str, visited: set[str] | None = 
 
     # Check for suite components
     suite_components = meta.get("suiteComponents", [])
-    # Fallback to prerequisites for Ultimates if suiteComponents is missing
-    if not suite_components and meta.get("ultimate"):
-        # We'd need to load gaia.json to find generic prerequisites.
-        # But per plan, we prefer explicit suiteComponents.
-        pass
-
     if suite_components:
         return install_suite(sid, registry_path, visited, location=location)
 

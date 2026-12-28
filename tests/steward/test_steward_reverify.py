@@ -415,7 +415,10 @@ def test_reverify_defers_a_coverage_gap_item_and_continues_with_the_others(
         {blind: {**copy.deepcopy(doc["work"][debt_id]), "debtId": blind}}), message="second item")
     real = routing.render_verification
 
+    shared = []
+
     def render(root: Path, debtId: str, **kwargs: Any):
+        shared.append(kwargs["shared"])
         if debtId == blind:
             raise routing.CoverageDeferred("attribution deferred: coverage-probe input is missing")
         return real(root, debtId, **kwargs)
@@ -426,6 +429,7 @@ def test_reverify_defers_a_coverage_gap_item_and_continues_with_the_others(
 
     assert res["reopened"] == [debt_id]
     assert [(r["debtId"], r["result"]) for r in res["results"]] == [(blind, "deferred"), (debt_id, "awaiting-verifier")]
+    assert len(shared) == 2 and shared[0] is shared[1] is not None, "one pass, one shared observation"
     assert "coverage-probe" in res["results"][0]["reasons"][0]
     doc, _ = runner.config.store.load()
     work = doc["work"][blind]

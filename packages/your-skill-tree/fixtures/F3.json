@@ -1,0 +1,224 @@
+{
+  "fixture": true,
+  "id": "F3",
+  "covers": "consented scan with collisions: one name in user and project scope; one skill through two plugins",
+  "canon": "canon.json",
+  "inventory": {
+    "entries": [
+      {
+        "seenIn": "listing",
+        "rawName": "release",
+        "source": {
+          "kind": "project",
+          "scope": "repository",
+          "hostLabel": "projectSettings"
+        }
+      },
+      {
+        "seenIn": "disk",
+        "rawName": "release",
+        "contentSha256": "3333333333333333333333333333333333333333333333333333333333333333",
+        "source": {
+          "kind": "user",
+          "scope": "global",
+          "locator": "/home/fixture/.claude/skills/release/SKILL.md"
+        }
+      },
+      {
+        "seenIn": "disk",
+        "rawName": "release",
+        "contentSha256": "4444444444444444444444444444444444444444444444444444444444444444",
+        "source": {
+          "kind": "project",
+          "scope": "repository",
+          "locator": "/work/app/.claude/skills/release/SKILL.md"
+        }
+      },
+      {
+        "seenIn": "disk",
+        "rawName": "lint",
+        "contentSha256": "5555555555555555555555555555555555555555555555555555555555555555",
+        "source": {
+          "kind": "plugin",
+          "scope": "global",
+          "locator": "/home/fixture/.claude/plugins/alpha/skills/lint/SKILL.md",
+          "pluginName": "alpha"
+        }
+      },
+      {
+        "seenIn": "disk",
+        "rawName": "lint",
+        "contentSha256": "5555555555555555555555555555555555555555555555555555555555555555",
+        "source": {
+          "kind": "plugin",
+          "scope": "global",
+          "locator": "/home/fixture/.claude/plugins/beta/skills/lint/SKILL.md",
+          "pluginName": "beta"
+        }
+      }
+    ],
+    "gaps": [],
+    "listing": {
+      "total": 1,
+      "included": 1
+    }
+  },
+  "host": {
+    "capabilities": {
+      "bodyReadObservation": {
+        "state": "native"
+      },
+      "nativeSkillObservation": {
+        "state": "native"
+      },
+      "agentAttribution": {
+        "state": "native"
+      }
+    }
+  },
+  "events": {
+    "claude": [],
+    "generic": ""
+  },
+  "expected": {
+    "graph": {
+      "schema": "gaia.living-tree.graph/v0",
+      "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f",
+      "hash": "48f91a08c95212b5ed9e0935b98864752a84e604b8e3b8ea29eb55abc7ed5a96",
+      "nodes": [
+        {
+          "id": "local:2625a92649c5c09e332e6b2ed9feeb4a3bf27d07f4437c288df9c5cb07cda2d9",
+          "kind": "local",
+          "role": "possessed",
+          "label": "lint",
+          "instanceKeys": [
+            "2625a92649c5c09e332e6b2ed9feeb4a3bf27d07f4437c288df9c5cb07cda2d9",
+            "c7ea44ded7da791ef563b885f134f11ab70696a6887c1c5dc878356db3db30ee"
+          ]
+        },
+        {
+          "id": "local:3cbd6f5456d8ce354e444b3718b4eb3eb3f5f110888b7357c29f226cdcfaa51b",
+          "kind": "local",
+          "role": "possessed",
+          "label": "release",
+          "instanceKeys": [
+            "3cbd6f5456d8ce354e444b3718b4eb3eb3f5f110888b7357c29f226cdcfaa51b"
+          ]
+        },
+        {
+          "id": "local:aae240008c049a9b5b7cc57b945a6548b1ca44649eed49560ef0ad9ea40d484b",
+          "kind": "local",
+          "role": "possessed",
+          "label": "release",
+          "instanceKeys": [
+            "aae240008c049a9b5b7cc57b945a6548b1ca44649eed49560ef0ad9ea40d484b"
+          ]
+        }
+      ],
+      "edges": [],
+      "instances": [
+        {
+          "key": "2625a92649c5c09e332e6b2ed9feeb4a3bf27d07f4437c288df9c5cb07cda2d9",
+          "name": "lint",
+          "rawName": "lint",
+          "source": {
+            "kind": "plugin",
+            "scope": "global",
+            "pluginName": "beta",
+            "locator": "/home/fixture/.claude/plugins/beta/skills/lint/SKILL.md"
+          },
+          "contentSha256": "5555555555555555555555555555555555555555555555555555555555555555",
+          "canonical": {
+            "kind": "unmapped"
+          },
+          "visibility": "on-disk-only"
+        },
+        {
+          "key": "3cbd6f5456d8ce354e444b3718b4eb3eb3f5f110888b7357c29f226cdcfaa51b",
+          "name": "release",
+          "rawName": "release",
+          "source": {
+            "kind": "user",
+            "scope": "global",
+            "locator": "/home/fixture/.claude/skills/release/SKILL.md"
+          },
+          "contentSha256": "3333333333333333333333333333333333333333333333333333333333333333",
+          "canonical": {
+            "kind": "plausible",
+            "candidates": [
+              {
+                "genericRef": "release-automation",
+                "namedId": "intelligentcode-ai/release",
+                "basis": "name"
+              }
+            ]
+          },
+          "visibility": "on-disk-only",
+          "shadowedBy": "aae240008c049a9b5b7cc57b945a6548b1ca44649eed49560ef0ad9ea40d484b"
+        },
+        {
+          "key": "aae240008c049a9b5b7cc57b945a6548b1ca44649eed49560ef0ad9ea40d484b",
+          "name": "release",
+          "rawName": "release",
+          "source": {
+            "kind": "project",
+            "scope": "repository",
+            "hostLabel": "projectSettings",
+            "locator": "/work/app/.claude/skills/release/SKILL.md"
+          },
+          "contentSha256": "4444444444444444444444444444444444444444444444444444444444444444",
+          "canonical": {
+            "kind": "plausible",
+            "candidates": [
+              {
+                "genericRef": "release-automation",
+                "namedId": "intelligentcode-ai/release",
+                "basis": "name"
+              }
+            ]
+          },
+          "visibility": "session-listed"
+        },
+        {
+          "key": "c7ea44ded7da791ef563b885f134f11ab70696a6887c1c5dc878356db3db30ee",
+          "name": "lint",
+          "rawName": "lint",
+          "source": {
+            "kind": "plugin",
+            "scope": "global",
+            "pluginName": "alpha",
+            "locator": "/home/fixture/.claude/plugins/alpha/skills/lint/SKILL.md"
+          },
+          "contentSha256": "5555555555555555555555555555555555555555555555555555555555555555",
+          "canonical": {
+            "kind": "unmapped"
+          },
+          "visibility": "on-disk-only"
+        }
+      ],
+      "listing": {
+        "total": 1,
+        "included": 1
+      },
+      "diagnostics": [
+        {
+          "kind": "name-collision",
+          "name": "release",
+          "instanceKeys": [
+            "3cbd6f5456d8ce354e444b3718b4eb3eb3f5f110888b7357c29f226cdcfaa51b",
+            "aae240008c049a9b5b7cc57b945a6548b1ca44649eed49560ef0ad9ea40d484b"
+          ]
+        }
+      ]
+    },
+    "overlay": {
+      "schema": "gaia.living-tree.overlay/v0",
+      "graphHash": "48f91a08c95212b5ed9e0935b98864752a84e604b8e3b8ea29eb55abc7ed5a96",
+      "halos": [],
+      "visitors": [],
+      "history": [],
+      "unresolved": [],
+      "notices": []
+    }
+  }
+}
