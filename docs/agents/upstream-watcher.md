@@ -765,6 +765,8 @@ One-time cost: ~15–20 issues, closable in a day.
 
 ## Deprecation policy — freeze, don't delete
 
+> Deciding what happened to one skill (moved, renamed, merged, retired or scrapped) and which action fits is covered in [upstream-change-playbook.md](upstream-change-playbook.md). Read it before you report a dead link.
+
 When a suite drops a component in a new release, the crawler proposes freezing (not deleting) the affected component.
 
 On umbrella approval:
