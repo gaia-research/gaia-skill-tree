@@ -1,7 +1,7 @@
 {
   "schema": "gaia.arbor-identity/v1",
   "sourceRevision": "sha256:ac7cd551b1e18b90a91a2b0d57a6131eb53844883808752dd254fcfae013838d",
-  "sourceDigest": "sha256:f2ec06e524dd3e6ad2fb00f41adce5f161f4a7433c9893adb67894e0405e6161",
+  "sourceDigest": "sha256:448d4d5bccd05b77d04719b5e72c874095f1627a2c0f3893ab18f1be126b52fe",
   "generatedAt": "2026-12-27T00:00:00.000Z",
   "corpus": "https://gaiaskilltree.com",
   "derivation": "contentSha256 = sha256 of the bytes of registry/named/<id>.md at sourceRevision",
@@ -644,14 +644,14 @@
       "behavioralSha256": "fa9b18a49c054fd9586dfbb3dd7463e84a970437e860af96f41cfa3cf1431d84",
       "canonicalPath": "registry/named/garrytan/benchmark.md",
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/benchmark/SKILL.md",
-      "skillFileSha256": "7def0a0115c323106d39b90556f909068226ac7f3d02fc062cbaeb3553a045fe"
+      "skillFileSha256": "1017c8e1e7b38f9f44248cefc93a7d632d5b706da6844c609d60bb99625dd5e6"
     },
     "garrytan/benchmark-models": {
       "contentSha256": "73d79a3071f0e7db5ab00e9cef3bee05e00af7f36ad210552f3319cee5a48304",
       "behavioralSha256": "2cb2e49eec75b5ed397c0d18e6bf9cd5863472869d7d7598be62a1802a39eee7",
       "canonicalPath": "registry/named/garrytan/benchmark-models.md",
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/benchmark-models/SKILL.md",
-      "skillFileSha256": "acf2724890434b004a237c715eb7114ea3043e0cba09688c3b3058778325f702"
+      "skillFileSha256": "291a69b3de7fad1b8b970bad8ac4d91910189ae171187af58bb88293b21df636"
     },
     "garrytan/blog-ingest": {
       "contentSha256": "35054f53892e7104bbbea428bbe05ea8dc397b7e83ad11bb1ce8ffe592a6375e",
@@ -714,7 +714,7 @@
       "behavioralSha256": "e1218f61d5b900a9d13b660466210db542a3699396a63057e2e77235ca918ffe",
       "canonicalPath": "registry/named/garrytan/browse.md",
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/browse/SKILL.md",
-      "skillFileSha256": "ae2adb76c5ae6b27580ffec7098627078521377c34f94620a423747883cf4354"
+      "skillFileSha256": "c703d2a05db59af3935c3bfa04f96e36f7be25cfbd8a99673a0fced0d647ac80"
     },
     "garrytan/bulk-ingestion": {
       "contentSha256": "d20a6e2c5cf153d60978fb1b1a6f94568ab37d9cc341c226f2f874b197d91e10",
@@ -728,7 +728,7 @@
       "behavioralSha256": "9b5f999f17c715fafe0b44f66a6ea287bf426804ec1a8d68a71cb93270c32f68",
       "canonicalPath": "registry/named/garrytan/canary.md",
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/canary/SKILL.md",
-      "skillFileSha256": "714b50ff2f7d7b00ebc4aa5c311334f2c4109949f172b5d1277d380a7004d36b"
+      "skillFileSha256": "cadc3b536dd95a64891b654e1b1b86adfd261d316bd0f60c599f495aaaf6ad88"
     },
     "garrytan/capture": {
       "contentSha256": "c4bbcce1c0987eeebe7656ed9ad2e828abfa4cfd2472ac7f38fb01abc1addcd8",
@@ -770,7 +770,7 @@
       "behavioralSha256": "d4e9194c8e02d61a9aa1122d3911fd749296d0dc7bfadfed22b1fbb4871ef404",
       "canonicalPath": "registry/named/garrytan/codex.md",
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/codex/SKILL.md",
-      "skillFileSha256": "2e9b9914ce4751290feea30dd037d50a450255dcfcee275fe4d84ab3ba1ba869"
+      "skillFileSha256": "2e96d28c1f68e24b67ff4a810416fad2c6091072a4467ff027ed9f0a31d483ca"
     },
     "garrytan/cold-start": {
       "contentSha256": "a29c081f72ed85a17de1824c30463d21df885a43867a7d1bb2f7db1f902fe09b",
@@ -889,7 +889,7 @@
       "behavioralSha256": "0172afdcbbdc8bfb108ca92383b7eb9f4db6881edb9744ad3c2265c88810ee3b",
       "canonicalPath": "registry/named/garrytan/design-consultation.md",
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/design-consultation/SKILL.md",
-      "skillFileSha256": "97787d927e1b5a24a8bf49b7ab8e87245600e6a5c13396cede61a77153ccf377"
+      "skillFileSha256": "e4d19b7f5f95fd156530b9e6f6a3d5b9328f47d8a476ab04ce8fe425e4a923f5"
     },
     "garrytan/design-html": {
       "contentSha256": "bbf14b04d249dbadb2d5acf68d899cfd93d81300294e69589aad1f614992b1fd",
@@ -910,14 +910,14 @@
       "behavioralSha256": "f95c7ad9c8a1cec61237ab1dcefeed57069bc2eaaeed1670833db282f7af100c",
       "canonicalPath": "registry/named/garrytan/design-shotgun.md",
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/design-shotgun/SKILL.md",
-      "skillFileSha256": "4c8ed6f4f94fb1d01bca40430ca63ec51ca82b25d3aba1d769d99740d87b1af2"
+      "skillFileSha256": "69f3f5374548d889f1fe7d2ac13cf990757b9567a6f36fd88f6080b65bee17eb"
     },
     "garrytan/devex-review": {
       "contentSha256": "1b6ca4294fec855fd73f8d4c5db4c1946a98ba01900d814eeaa28ecb7cfef7c4",
       "behavioralSha256": "ca3b1cd1f6bfc8160f01b7d0b5197b45949db3c500fac37c0036636db9bd4872",
       "canonicalPath": "registry/named/garrytan/devex-review.md",
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/devex-review/SKILL.md",
-      "skillFileSha256": null
+      "skillFileSha256": "766b55c89a51b00e790ce5f0fb6be678d697209d5a6fb4c3e78577105a493aef"
     },
     "garrytan/document-generate": {
       "contentSha256": "5d01c243a94080ba4ba7019ed25874abc8603dac33fec1ca31d5296897fd97dd",
@@ -987,7 +987,7 @@
       "behavioralSha256": "28e9ba6fcc09315ceb24083141b4fe93d6f06907649d5585ec1c8b7c915e6c3b",
       "canonicalPath": "registry/named/garrytan/garrytan.md",
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/autoplan/SKILL.md",
-      "skillFileSha256": "d9b026c162de7f90b7da377fd48a5145ba953f2ce6239a370011e2a942fa936f"
+      "skillFileSha256": "6eb8dec9299cf24baf12798e6429455e2fe9c4276c5690607015ef2b0f8228e5"
     },
     "garrytan/gbrain": {
       "contentSha256": "685d1b4933fea1d0079f6c2212910fe8eb7b7b2469932b7e2a797ba212332403",
@@ -1008,7 +1008,7 @@
       "behavioralSha256": "f6b500494687f236b1e441583a75690ad2340ec501065ded6727841ddc9f7277",
       "canonicalPath": "registry/named/garrytan/gstack.md",
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/SKILL.md",
-      "skillFileSha256": "1098507f3fcfa673971150bade3a447f1937262226d2dbda69890c50da27b16a"
+      "skillFileSha256": "e1d19f226784d86f966b14eaf5a6765aeb121352823482c0cda8a82fd616e355"
     },
     "garrytan/guard": {
       "contentSha256": "924f2484f03bf1c2d53f3dcc2ab8b3f8f82ab8b837ab47dbb65509edef45351c",
@@ -1057,7 +1057,7 @@
       "behavioralSha256": "31eb186d04abf9237fcf592b70c3e92e138c74e2073254d798849566ea4486cd",
       "canonicalPath": "registry/named/garrytan/land-and-deploy.md",
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/land-and-deploy/SKILL.md",
-      "skillFileSha256": "94f839ed9ffbbf7bfb80e4b7b9158b3db0c6a64a4ef3626f2ba4aae1017e5836"
+      "skillFileSha256": "f2a5891be050001d7579f4ca677e546771474deb28c354c8072b9b284fddced1"
     },
     "garrytan/landing-report": {
       "contentSha256": "511e8fab1e9a25a1ed31e96504b5db0d3ba98de12d9d1a363a5068d39ee3cc4d",
@@ -1078,7 +1078,7 @@
       "behavioralSha256": "8abc1dad7cc6fb9611dcf9bab018050cc4a9349a8a4ab6c95273efefefe30ac2",
       "canonicalPath": "registry/named/garrytan/make-pdf.md",
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/make-pdf/SKILL.md",
-      "skillFileSha256": "a2b6fe445e187c6323372031992f34eda4878cf6144fac692f244249523cbfbb"
+      "skillFileSha256": "140919faf0f10a4076839f529ed2b0ecec6ab7df15062c129eacf4d1d65f963d"
     },
     "garrytan/mcp-access": {
       "contentSha256": "17fb37717df6abd974cd1bd74447f731d7b67981b97e6d4470152a26a7586eb1",
@@ -1127,14 +1127,14 @@
       "behavioralSha256": "bfd58d2e4f4978871fb42b1764bcdaa03a4fd4cf605cb7fa885d9eacd8779320",
       "canonicalPath": "registry/named/garrytan/open-gstack-browser.md",
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/open-gstack-browser/SKILL.md",
-      "skillFileSha256": "702477536573cfdb41ed08372cdde96165532ca7ef3d954699f24ee3aec09f46"
+      "skillFileSha256": "3620ce8a1e6a07a0ead6b159fe7fa0e00a28cfcec3547dc34727fd54d3f24946"
     },
     "garrytan/pair-agent": {
       "contentSha256": "7c4813ea2f8a9707b93a71e0e4471b844b222f5b774db79cb840d7722de9e858",
       "behavioralSha256": "e92340ba95220767428a32ce8b8c676afd8dbe717c67768cb5138a3b4e2290d0",
       "canonicalPath": "registry/named/garrytan/pair-agent.md",
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/pair-agent/SKILL.md",
-      "skillFileSha256": "ae7f77bd7e717e428e7f2b715169bb5727a679df26395c638f6fd6adad70be1a"
+      "skillFileSha256": "73a4e1fd35eff039c86fb876d6badbfbab6c03569235145a52b3e8cf5a5ce515"
     },
     "garrytan/perplexity-research": {
       "contentSha256": "ed81f16f274e0890478db250e938bdf92fa8bedf9bcceb0534ce985aa42469da",
@@ -1155,14 +1155,14 @@
       "behavioralSha256": "f9fe4a3b26cc239b023413dc532995cb65892b12b49f43a006c474be70f6a0e4",
       "canonicalPath": "registry/named/garrytan/plan-design-review.md",
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/plan-design-review/SKILL.md",
-      "skillFileSha256": "b656b8f14c8c9dbaba8d3351e4490ba579b33aa46c953ef1d6689a46a1c63715"
+      "skillFileSha256": "c165094d5a8d10e6ddc42e89f9cf2824d1c9e4571b0705c5e6b9b5ee82334b4e"
     },
     "garrytan/plan-devex-review": {
       "contentSha256": "b549aae5c997f6d88a17b8c11234e23a4f0866a71e36df04acb01353b053467a",
       "behavioralSha256": "4fedd4d8d240520f525f5a706043460f3dfe265ed801c01d17ed10c1d8a68a51",
       "canonicalPath": "registry/named/garrytan/plan-devex-review.md",
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/plan-devex-review/SKILL.md",
-      "skillFileSha256": null
+      "skillFileSha256": "d84b21119c04a7b9390fc7a8d744db8ec5e668135d847c873ca134740e6bb748"
     },
     "garrytan/plan-eng-review": {
       "contentSha256": "eda5ad0e56acd4c199889c11cc44ec88442554c405b8c063fd532fda71161940",
@@ -1253,7 +1253,7 @@
       "behavioralSha256": "a056fbc441a46368aecd6b83f42f79cabba14d5145b44381df5c1ca2bd5f0eb1",
       "canonicalPath": "registry/named/garrytan/retro.md",
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/retro/SKILL.md",
-      "skillFileSha256": "771103c61a49c9cfa3f4be53c23dfab41bf45d8a0dc22f87fd8c42ea6ca0c91e"
+      "skillFileSha256": "ad7901b8912f28997bf01fc0ff6c806d69fc4bcc3891c4adb22b6d51c5a0d0fc"
     },
     "garrytan/review": {
       "contentSha256": "3644807d30fecc15dd8faa18320d8bc1b058dba05026a100d6fdc01b8162197e",
@@ -1281,14 +1281,14 @@
       "behavioralSha256": "4504b57d7c86ae863f1b46a307279913b10c3566b2de4868033812399db2a2b6",
       "canonicalPath": "registry/named/garrytan/scrape.md",
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/scrape/SKILL.md",
-      "skillFileSha256": "9bffb16d38a96f3e46b8cfe359c40959ca6616d45ff91732702f1dc792b5532e"
+      "skillFileSha256": "32eb713678a5ce0be5237e71e825603636e4a29afd0e497081fb2fefa14dbe55"
     },
     "garrytan/ship": {
       "contentSha256": "834e21ede4a2f45205b23edb7f26080e599587f9710062250f62663d186ad765",
       "behavioralSha256": "952ec1081efcc9726719257abcbf69cb890c3cb861e3d0c0d8ea8baa5611a958",
       "canonicalPath": "registry/named/garrytan/ship.md",
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/ship/SKILL.md",
-      "skillFileSha256": "2885179ed67bcfbed4274415ccfaf47e0c05a6a107774c04d8c814ff5d7ce56f"
+      "skillFileSha256": "6c56be1e49b14db8c68bea0b5381eac154935726056c9545b466c8ab450dcf1d"
     },
     "garrytan/signal-detector": {
       "contentSha256": "67a320491e7235b5721e19d4f9f42daceaf2a567dacacf7e2db39c2715860c08",
@@ -1323,7 +1323,7 @@
       "behavioralSha256": "dc09fada907195385f2cf1c772dde4ef7dff1b738c0ea1119eba67908766dd85",
       "canonicalPath": "registry/named/garrytan/skillify.md",
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/skillify/SKILL.md",
-      "skillFileSha256": "ee13ca9e0b6977ad1c9370961b27e4907c933b4f95c26f92311b0d2fb776aefe"
+      "skillFileSha256": "51e14793fdc91db64f1b67bde1015134ad4ce34ec1546dc57d68dd0068eda278"
     },
     "garrytan/skillpack-harvest": {
       "contentSha256": "84957cfdc415fa6eb781aaff663b9698ead7751c0f7c24f95e8ea1862f99a605",
@@ -2240,7 +2240,7 @@
       "behavioralSha256": "7122da1710b3768e665f1ed57960f14ce62d1097baf8a27994572fc16e318ccb",
       "canonicalPath": "registry/named/mattpocock/implement.md",
       "sourceUrl": "https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md",
-      "skillFileSha256": "8985000d99a4634448f5c82000ef67e65aee9502355a9b90d0b4bc45207b3edb"
+      "skillFileSha256": "0e058861263cb768724e3bbe1a768e10e414268a3a3c617911cd9a8674f6ab69"
     },
     "mattpocock/improve-codebase-architecture": {
       "contentSha256": "1b388ec43525faea863e7752ecf03f21627ed00b13e66d44ff1cbc33708eab4d",
@@ -2422,7 +2422,7 @@
       "behavioralSha256": "02d318e44d7714fe6bdf5f22d790a86c09c8c92fb4c2095ea9d41b5da1fc64b4",
       "canonicalPath": "registry/named/mbtiongson1/gaia-audit.md",
       "sourceUrl": "https://github.com/gaia-research/gaia-skill-tree/blob/main/.agents/skills/gaia-audit/SKILL.md",
-      "skillFileSha256": "89ccda70b30bbc36d323d3aa3a778e28d1c4b212dd183e2d5f56422ac4f550ad"
+      "skillFileSha256": "cdf6658ee6d7db54d10414931f8bb3e43dad1a13975b6891e69edf8fd456e96f"
     },
     "mbtiongson1/gaia-bot-curate": {
       "contentSha256": "744dae73b09293bb0a286897c392ceb1f86a2f6f2a1bb42ef6406a34f84f4e01",
@@ -3339,14 +3339,14 @@
       "behavioralSha256": "ab0bcda7e1f3d6af4f472ef78b54f734636834e032ab386fa830c1fe65f5b10a",
       "canonicalPath": "registry/named/yylo-dev/ledger-tasks-yylo.md",
       "sourceUrl": "https://github.com/yylo-dev/yylo-skills/blob/main/skills/ledger-tasks-yylo/SKILL.md",
-      "skillFileSha256": "ef4bd4425b1bf341122341599c2ea6034b60888d81a368287a4f76474efedab3"
+      "skillFileSha256": null
     },
     "yylo-dev/plan-ledger-tasks-yylo": {
       "contentSha256": "0f3bf23ee2809d149a672da6efc7ff2f6c5f6fed52806ee6bee468be9cf0a1c9",
       "behavioralSha256": "71a159c5bd67504bf13dc80c33038999bed6db5981a96efcbd7cf768fc90a94c",
       "canonicalPath": "registry/named/yylo-dev/plan-ledger-tasks-yylo.md",
       "sourceUrl": "https://github.com/yylo-dev/yylo-skills/blob/main/skills/plan-ledger-tasks-yylo/SKILL.md",
-      "skillFileSha256": "9427da1d4859138077d2fad1ac2b3902e274e3646e767b0fd61800b0a35fe1a5"
+      "skillFileSha256": null
     },
     "zhaoxuya520/reverse-skill": {
       "contentSha256": "92c355665824690809f232b9184109973f2d74445132b8ed15d8e63ea4450b7e",
