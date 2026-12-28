@@ -1,0 +1,62 @@
+{
+  "batchId": "content-580f17864f3ae0232fa03dcd5313d6e42531f648109fd19e2e29ccd2de63f879-from-file",
+  "userId": "mbtiongson1",
+  "sourceRepo": "gaia-research/gaia-skill-tree",
+  "generatedAt": "2026-12-28T14:30:48Z",
+  "fromFile": true,
+  "knownSkills": [],
+  "proposedSkills": [
+    {
+      "id": "mathematical-animation",
+      "name": "Mathematical Animation",
+      "type": "fusion",
+      "prerequisites": [
+        "code-execution",
+        "data-visualize"
+      ],
+      "description": "Produces programmatic mathematical and algorithmic animations with high pedagogical and visual quality, utilizing LaTeX for notation and geometric coordinate systems for spatial layout.",
+      "attribution": {
+        "upstream_author": "adithya-s-k",
+        "skill_file_url": "https://github.com/adithya-s-k/manim_skill/blob/main/skills/manimce-best-practices/SKILL.md",
+        "type": "attributed"
+      },
+      "evidence": [
+        {
+          "grade": "C",
+          "type": "repo",
+          "url": "https://github.com/adithya-s-k/manim_skill/blob/main/skills/manimce-best-practices/SKILL.md",
+          "notes": "Provenance reference only, not a scoring grade. MAPS TO AN EXISTING GENERIC that has no named implementation today. The repository also holds a planning skill and one for the other engine variant; only the community-edition implementation skill is proposed. Licence: MIT. SKILL.md read 2026-12-28, sha256 ae09751ec9e3e9389b85f923f4e34b706a32e01b18e378759163d1d855f90d4e; commit not pinned. Upstream claims are author-reported and not independently verified."
+        }
+      ],
+      "named": {
+        "contributor": "adithya-s-k",
+        "skill_name": "manimce-best-practices",
+        "links_github": "https://github.com/adithya-s-k/manim_skill/blob/main/skills/manimce-best-practices/SKILL.md",
+        "level": "2\u2605"
+      },
+      "sourceRepo": "gaia-research/gaia-skill-tree",
+      "lifecycle": "pending"
+    }
+  ],
+  "similarity": [
+    {
+      "sourceSkillId": "mathematical-animation",
+      "targetSkillId": "mathematical-animation",
+      "score": 1.0,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "mathematical-animation",
+      "targetSkillId": "map-animation",
+      "score": 0.686,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "mathematical-animation",
+      "targetSkillId": "timeline-animation",
+      "score": 0.65,
+      "reason": "Lexical similarity from Gaia push scan."
+    }
+  ],
+  "submissionKey": "580f17864f3ae0232fa03dcd5313d6e42531f648109fd19e2e29ccd2de63f879"
+}
