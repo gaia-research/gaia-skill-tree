@@ -1,5 +1,5 @@
 {
- "generation": 2995,
+ "generation": 2996,
  "lane": {
   "entries": [
    {
@@ -8963,7 +8963,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-28T02:49:32.420568Z",
-   "expiresAt": "2026-12-28T03:50:20.446837Z",
+   "expiresAt": "2026-12-28T03:56:48.297098Z",
    "holder": "run-20261228T024932Z-387eccc8"
   }
  },
@@ -229817,6 +229817,29 @@
      "status": "pending",
      "stepId": "verify:b7868250e3b1:1",
      "type": "agent.verify"
+    },
+    {
+     "debtId": "debt:credential_review:github-workflows-sync-artifacts-yml:de998d3ac28cfb79",
+     "emittedAt": "2026-12-28T03:26:47.757596Z",
+     "idempotencyKey": "verify:dispatch-dfa7abde8ae2e2f9e08e:1",
+     "params": {
+      "allowedModels": [
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "debtId": "debt:credential_review:github-workflows-sync-artifacts-yml:de998d3ac28cfb79",
+      "effortRequired": true,
+      "forbiddenAgentIds": [
+       "builder-haiku-9dca5ec77af6"
+      ],
+      "verifierPromptPath": ".gaia/steward/full/run-20261228T024932Z-387eccc8/verify-9dca5ec77af6.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "verify:9dca5ec77af6:1",
+     "type": "agent.verify"
     }
    ],
    "actor": "cli",
@@ -230935,6 +230958,14 @@
      "kind": "agent.verify",
      "status": "awaiting",
      "stepId": "verify:b7868250e3b1:1"
+    },
+    {
+     "at": "2026-12-28T03:26:47.757596Z",
+     "debtId": "debt:credential_review:github-workflows-sync-artifacts-yml:de998d3ac28cfb79",
+     "idempotencyKey": "verify:dispatch-dfa7abde8ae2e2f9e08e:1",
+     "kind": "agent.verify",
+     "status": "awaiting",
+     "stepId": "verify:9dca5ec77af6:1"
     }
    ],
    "thinkingEfforts": [
@@ -230948,7 +230979,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-28T03:20:20.447247Z",
+ "updatedAt": "2026-12-28T03:26:48.297506Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -232713,7 +232744,12 @@
    "source": "secret-scan",
    "state": "building",
    "updatedAt": "2026-12-28T03:10:42.412236Z",
-   "verification": null
+   "verification": {
+    "receipt": "steward-20261228T032026Z-d28cd3d25a473b52",
+    "stage": "awaiting-verifier",
+    "verdict": "pending",
+    "verifierPromptPath": ".gaia/steward/full/run-20261228T024932Z-387eccc8/verify-9dca5ec77af6.prompt.md"
+   }
   },
   "debt:credential_review:scripts-jev-ci-budget-py:e208082865ddb6f4": {
    "assignments": [
