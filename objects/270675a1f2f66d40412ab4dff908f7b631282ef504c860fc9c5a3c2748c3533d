@@ -1,0 +1,86 @@
+{
+  "action": "verify",
+  "artifact": {
+    "attributionFailed": false,
+    "authorityStillValid": true,
+    "changeSet": {
+      "deletedGuardFiles": [],
+      "diffHash": "075c90aed1f0d836ad74e985a044b462dd914e48cdec142c3d17079019d017fa",
+      "fileCount": 1,
+      "files": [
+        {
+          "added": 24,
+          "createdFile": true,
+          "deletedFile": false,
+          "path": "founder/steward/security-dispositions/86888e095876410e-98d5d12ef43f-0.json",
+          "removed": 0
+        }
+      ],
+      "guardSignalAdded": 0,
+      "guardSignalRemoved": 0
+    },
+    "debtId": "debt:credential_review:scripts-jev-ci-budget-py:e208082865ddb6f4",
+    "decidedBy": "pending-independent-judgment",
+    "dispatchId": "dispatch-f0de55ba88f0b2e37683",
+    "findingConfirmed": true,
+    "globalNewDebt": [],
+    "guardsWeakened": false,
+    "newDebt": [],
+    "proof": {
+      "entries": [
+        {
+          "command": "python -m pytest tests/steward/test_credential_dispositions.py -q",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:scripts-jev-ci-budget-py:e208082865ddb6f4 --write",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "git diff --name-only origin/dev/steward-integration...HEAD",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "git diff --stat origin/dev/steward-integration...HEAD",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "python scripts/check_security_dispositions.py",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "statement",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "git show HEAD:founder/steward/security-dispositions/86888e095876410e-98d5d12ef43f-0.json | tail -6",
+          "contractIndex": 4,
+          "exitCode": 0
+        }
+      ],
+      "transcriptHash": "9cf2e7ce668e0a2d8dc71657340bdf49818acb7ef376b5b03e74a77282527ea5"
+    },
+    "proofValid": true,
+    "reasons": [
+      "no disqualifying fact found mechanically; whether the patch resolves the finding and whether the proof is genuine require independent judgment"
+    ],
+    "schemaVersion": "steward-verification-verdict-v1",
+    "scopeValid": true,
+    "unrelatedNewDebt": [],
+    "verdict": "pending"
+  },
+  "models": [],
+  "repairs": [],
+  "result": {
+    "status": "verdict:pending"
+  },
+  "runId": "steward-20261228T032654Z-f0a4868eb098349a",
+  "scanReceiptId": "steward-20261228T032654Z-78b22a0cf80fc522",
+  "schemaVersion": "steward-routing-receipt-v1"
+}

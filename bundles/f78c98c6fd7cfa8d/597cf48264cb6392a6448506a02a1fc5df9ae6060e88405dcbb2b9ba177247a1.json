@@ -1,0 +1,35 @@
+{
+  "bundleId": "597cf48264cb6392a6448506a02a1fc5df9ae6060e88405dcbb2b9ba177247a1",
+  "identity": {
+    "artifacts": {
+      "verification-receipt": {
+        "name": "steward-20261228T032654Z-f0a4868eb098349a.json",
+        "sha256": "270675a1f2f66d40412ab4dff908f7b631282ef504c860fc9c5a3c2748c3533d",
+        "size": 2751
+      }
+    },
+    "binds": {
+      "candidateDiff": "2839c1693f0bf99f6f77a6303d97497a4710572bbdcccece75c6ba8f43ed1bdd",
+      "diffHash": "075c90aed1f0d836ad74e985a044b462dd914e48cdec142c3d17079019d017fa",
+      "proofTranscript": "ce881a7294e696b2a935f1531b57f5b5fc1f246a59136e849558d630b67ba4ee",
+      "transcriptHash": "9cf2e7ce668e0a2d8dc71657340bdf49818acb7ef376b5b03e74a77282527ea5"
+    },
+    "debtId": "debt:credential_review:scripts-jev-ci-budget-py:e208082865ddb6f4",
+    "dispatchId": "dispatch-f0de55ba88f0b2e37683",
+    "dispatchReceiptId": "steward-20261228T025216Z-a7cd8744a2e5f76b",
+    "kind": "verdict",
+    "parent": "5e317338d8b6ae7dfeb62b0e56c84b11bb299166023d5d1802d2fab721388ff1",
+    "scanReceiptId": "steward-20261228T025216Z-f81f9ae5c127c662",
+    "sourceCommit": "c86bd40d541a43799e7223bbff530132fd1048b0",
+    "verdict": "pending",
+    "writer": {
+      "agentId": "cli",
+      "role": "mechanical",
+      "runId": "run-20261228T024932Z-387eccc8"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-28T03:33:12Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
