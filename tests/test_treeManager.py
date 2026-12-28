@@ -232,7 +232,7 @@ class TestTreeRenderFixes:
         show_tree(tree_data, graph_data=graph_data, registry_path=str(tmp_path), custom=True)
         out = capsys.readouterr().out
         
-        # Target fusion should use extra purple color (TIER_COLORS["extra"] = (192, 132, 252))
+        # Target fusion should use the fuse purple (COLOR_FUSION = (192, 132, 252))
         assert "\033[38;2;192;132;252m" in out
 
     def test_unowned_skill_formatting(self, tmp_path, monkeypatch, capsys):
@@ -527,3 +527,62 @@ def test_utf8Roundtrip(tmp_path):
     assert result is not None
     assert result["userId"] == "unicode_user_★"
 
+
+# ---------------------------------------------------------------------------
+# type glyph and sibling order (#1230, slice 3)
+# ---------------------------------------------------------------------------
+
+
+def _typedGraph(composite):
+    """Two basics and two composites, one of each owned as a root and as a child."""
+    return {"skills": [
+        {"id": "aa-basic", "name": "A", "type": "basic", "level": "1★", "prerequisites": []},
+        {"id": "bb-basic", "name": "B", "type": "basic", "level": "1★", "prerequisites": []},
+        {"id": "yy-inner", "name": "Y", "type": composite, "level": "1★", "prerequisites": ["bb-basic"]},
+        {"id": "zz-outer", "name": "Z", "type": composite, "level": "1★", "prerequisites": ["bb-basic", "yy-inner"]},
+    ]}
+
+
+class TestTypeGlyphAndOrder:
+    """Fusions draw as ◇ and sort ahead of basics, whatever word the data uses."""
+
+    def _lines(self, graph, tmp_path, monkeypatch, capsys):
+        monkeypatch.chdir(tmp_path)
+        monkeypatch.setenv("NO_COLOR", "1")
+        owned = [{"skillId": s["id"]} for s in graph["skills"]]
+        show_tree({"userId": "u", "unlockedSkills": owned}, graph_data=graph, registry_path=str(tmp_path))
+        return [line for line in capsys.readouterr().out.splitlines() if "── " in line]
+
+    @pytest.mark.parametrize("composite", ["fusion", "extra", "ultimate"])
+    def test_fusions_use_the_diamond_and_come_first(self, composite, tmp_path, monkeypatch, capsys):
+        lines = self._lines(_typedGraph(composite), tmp_path, monkeypatch, capsys)
+        assert lines == [
+            "├── ◇ /zz-outer 1★",
+            "│   ├── ◇ /yy-inner 1★",
+            "│   │   └── ○ /bb-basic 1★",
+            "│   └── ○ /bb-basic 1★ (see above)",
+            "└── ○ /aa-basic 1★",
+        ]
+
+    @pytest.mark.parametrize("stored", ["fusion", "extra", "ultimate", "unique", None])
+    def test_custom_fusion_saved_by_any_cli_version_is_a_fusion(self, stored, tmp_path, monkeypatch, capsys):
+        """`.gaia/custom_state.json` from older CLIs still carries retired words."""
+        entry = {"sources": ["aa-basic", "bb-basic"], "level": "1★"}
+        if stored:
+            entry["type"] = stored
+        (tmp_path / ".gaia").mkdir()
+        (tmp_path / ".gaia" / "custom_state.json").write_text(
+            json.dumps({"customSkills": [], "customFusions": {"my-fusion": entry}}), encoding="utf-8")
+        graph = {"skills": _typedGraph("fusion")["skills"][:2]}
+        lines = self._lines(graph, tmp_path, monkeypatch, capsys)
+        assert lines[0] == "└── ◇ /my-fusion 1★"
+
+    def test_color_check_and_legend_use_the_same_glyph(self, tmp_path, monkeypatch, capsys):
+        from gaia_cli.treeManager import _render_legend, show_color_check
+        monkeypatch.delenv("NO_COLOR", raising=False)
+        monkeypatch.setenv("FORCE_COLOR", "1")
+        monkeypatch.setenv("COLORTERM", "truecolor")
+        show_color_check()
+        assert "◇ Fusion" in capsys.readouterr().out
+        _render_legend()
+        assert "◇ fusion" in capsys.readouterr().out

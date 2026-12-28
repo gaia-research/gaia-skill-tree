@@ -23,10 +23,33 @@ from gaia_cli.commands.dev.helpers import (
 
 
 def meta_build_command(args):
-    """Explicitly rebuild registry artifacts and documentation."""
+    """Explicitly rebuild registry artifacts and documentation.
+
+    With ``--registry-only``, refresh just the two gitignored registry catalogs.
+    """
+    if getattr(args, "registryOnly", False):
+        return registryOnlyBuild(args.registry)
     print("Regenerating registry and documentation...")
     _run_docs_build(args.registry)
     print("Build complete.")
+
+
+def registryOnlyBuild(registryPath) -> int:
+    """Refresh the local catalogs and report it; 1 when nothing could be refreshed."""
+    from gaia_cli.commands.dev.catalogRefresh import RefreshError, refreshCatalogs
+
+    try:
+        changed = refreshCatalogs(registryPath)
+    except (RefreshError, OSError) as error:
+        print(f"Error: {error}\nregistry/gaia.json and registry/named-skills.json were not changed.",
+              file=sys.stderr)
+        return 1
+    if changed:
+        print("Refreshed registry/gaia.json and registry/named-skills.json.")
+    else:
+        print("registry/gaia.json and registry/named-skills.json are already up to date.")
+    print("No tracked file was changed. To rebuild the site files under docs/, run `gaia dev docs`.")
+    return 0
 
 
 def meta_add_command(args):

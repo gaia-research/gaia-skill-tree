@@ -25,6 +25,9 @@ on:
       - 'registry/**'
       - 'registry/schema/**'
       - '.github/workflows/**'
+      # Read by tests: the merge policy and the labels it relies on.
+      - '.github/labels.yml'
+      - '.github/merge-authorization.json'
   workflow_dispatch: {}
 
 permissions:

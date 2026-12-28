@@ -1,0 +1,24 @@
+{
+  "name": "@gaia-registry/your-skill-tree",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Living Tree contract v0: turns the skills you have, and what a session does with them, into one personal graph with a live overlay. Pure TypeScript, no Node, no dependencies.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "lint": "tsc --noEmit && tsc --noEmit -p tsconfig.tests.json",
+    "test": "vitest run",
+    "fixtures": "vite-node scripts/write-fixtures.ts"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.5.0",
+    "vite-node": "^2.0.0",
+    "vitest": "^2.0.0"
+  }
+}

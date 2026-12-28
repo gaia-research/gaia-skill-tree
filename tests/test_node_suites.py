@@ -31,7 +31,9 @@ SUITES = (
     "plaque-specimen-share.test.js",
     "report-challenge-line.test.js",
     "share-bundle-security.test.js",
+    "skill-graph-node-shapes.test.js",
     "test_tm_frontend_parity.js",
+    "tm-config-parity.test.js",
 )
 
 # Suites that are plain assert scripts, with the line each prints when it gets to the end.

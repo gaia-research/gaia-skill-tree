@@ -181,6 +181,9 @@ def verify_repository_target(issue: dict, *, require_selection: bool = True, req
         raise PayloadError("repository or historical named scope has an unresolved migration hold")
     if found.canonical is None or found.canonical["number"] != int(number):
         raise PayloadError("approval target is not the lowest canonical OPEN repository umbrella")
+    if int(number) not in stored:
+        # inspect_history skips an umbrella that is only half created, so the live issue has no finding to approve.
+        raise PayloadError("canonical umbrella has no complete repository envelope")
     if require_approved and "upstream:approved" not in {
             v.get("name") if isinstance(v, dict) else v for v in found.canonical.get("labels", [])}:
         raise PayloadError("canonical umbrella no longer carries upstream:approved")

@@ -1,0 +1,110 @@
+{
+  "fixture": true,
+  "id": "F10",
+  "covers": "degraded host: no agent ids, reads not observable",
+  "canon": "canon.json",
+  "inventory": {
+    "entries": [],
+    "gaps": [
+      {
+        "source": "unknown",
+        "reason": "unsupported"
+      }
+    ]
+  },
+  "host": {
+    "capabilities": {
+      "bodyReadObservation": {
+        "state": "unsupported"
+      },
+      "nativeSkillObservation": {
+        "state": "unsupported"
+      },
+      "agentAttribution": {
+        "state": "unsupported"
+      }
+    }
+  },
+  "events": {
+    "claude": [
+      {
+        "hook": "tool.call",
+        "at": "2026-10-30T09:00:00.000Z",
+        "input": {
+          "tool": "mcp__plugin_skill-heaven_skill-summon__summon",
+          "query": "fixture"
+        },
+        "output": {
+          "ref": "a9764320",
+          "result": "{\"summoned\":[{\"id\":\"someone/log-reader\",\"name\":\"log-reader\",\"sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"sourceUrl\":\"https://raw.githubusercontent.com/someone/tools/0123456789abcdef0123456789abcdef01234567/skills/log-reader/SKILL.md\",\"repoUrl\":\"https://github.com/someone/tools\",\"branch\":\"main\",\"subpath\":\"skills/log-reader\",\"path\":\"/tmp/skill-summon-session/log-reader\"}],\"noMatch\":null,\"ranking\":{\"mode\":\"relevance-only\",\"sourceRevision\":\"dc07528884a759dbd3668d4a0007469265ab396f\"}}",
+          "text": "{\"summoned\":[{\"id\":\"someone/log-reader\",\"name\":\"log-reader\",\"sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"sourceUrl\":\"https://raw.githubusercontent.com/someone/tools/0123456789abcdef0123456789abcdef01234567/skills/log-reader/SKILL.md\",\"repoUrl\":\"https://github.com/someone/tools\",\"branch\":\"main\",\"subpath\":\"skills/log-reader\",\"path\":\"/tmp/skill-summon-session/log-reader\"}],\"noMatch\":null,\"ranking\":{\"mode\":\"relevance-only\",\"sourceRevision\":\"dc07528884a759dbd3668d4a0007469265ab396f\"}}"
+        }
+      },
+      {
+        "hook": "tool.call",
+        "at": "2026-10-30T09:00:01.000Z",
+        "input": {
+          "tool": "Read",
+          "file_path": "/tmp/skill-summon-session/log-reader/SKILL.md"
+        },
+        "output": {
+          "result": "…"
+        }
+      }
+    ],
+    "generic": "{\"type\":\"tool_execution_end\",\"ts\":1793350800000,\"toolName\":\"skill_summon\",\"args\":{\"q\":\"fixture\"},\"ok\":true,\"result\":{\"structuredContent\":{\"summoned\":[{\"id\":\"someone/log-reader\",\"name\":\"log-reader\",\"sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"sourceUrl\":\"https://raw.githubusercontent.com/someone/tools/0123456789abcdef0123456789abcdef01234567/skills/log-reader/SKILL.md\",\"repoUrl\":\"https://github.com/someone/tools\",\"branch\":\"main\",\"subpath\":\"skills/log-reader\",\"path\":\"/tmp/skill-summon-session/log-reader\"}],\"noMatch\":null,\"ranking\":{\"mode\":\"relevance-only\",\"sourceRevision\":\"dc07528884a759dbd3668d4a0007469265ab396f\"}}}}\n{\"type\":\"tool_execution_end\",\"ts\":1793350801000,\"toolName\":\"read_file\",\"args\":{\"path\":\"/tmp/skill-summon-session/log-reader/SKILL.md\"},\"ok\":true}"
+  },
+  "expected": {
+    "graph": {
+      "schema": "gaia.living-tree.graph/v0",
+      "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f",
+      "hash": "01e044f3590ba9c13640cbfb2ef082e86f957c82b95bb69999997f4e813a0ba5",
+      "nodes": [],
+      "edges": [],
+      "instances": [],
+      "diagnostics": [
+        {
+          "kind": "gap",
+          "gap": {
+            "source": "unknown",
+            "reason": "unsupported"
+          }
+        }
+      ]
+    },
+    "overlay": {
+      "schema": "gaia.living-tree.overlay/v0",
+      "graphHash": "01e044f3590ba9c13640cbfb2ef082e86f957c82b95bb69999997f4e813a0ba5",
+      "halos": [],
+      "visitors": [
+        {
+          "visitorId": "visitor:38b1f9c18f6bc8d4",
+          "subjectKey": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "kind": "external",
+          "label": "log-reader",
+          "origin": {
+            "repoUrl": "https://github.com/someone/tools",
+            "sourceUrl": "https://raw.githubusercontent.com/someone/tools/0123456789abcdef0123456789abcdef01234567/skills/log-reader/SKILL.md",
+            "ref": "main",
+            "subpath": "skills/log-reader"
+          },
+          "phase": "materialized",
+          "agents": [],
+          "firstAt": "2026-10-30T09:00:00.000Z",
+          "lastAt": "2026-10-30T09:00:01.000Z",
+          "count": 1,
+          "receiptRefs": [
+            "receipt:1"
+          ]
+        }
+      ],
+      "history": [],
+      "unresolved": [],
+      "notices": [
+        "agents-not-reported",
+        "native-activity-not-observable",
+        "read-not-observable"
+      ]
+    }
+  }
+}

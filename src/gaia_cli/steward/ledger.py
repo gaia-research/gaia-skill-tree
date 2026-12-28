@@ -32,6 +32,7 @@ work history that other machines are relying on.
 
 from __future__ import annotations
 
+import contextlib
 import copy
 import hashlib
 import json
@@ -43,9 +44,11 @@ import tempfile
 import threading
 import time
 import uuid
+from contextvars import ContextVar
+from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Callable, Mapping, Protocol, TypeVar
+from typing import Any, Callable, Iterator, Mapping, Protocol, TypeVar
 
 try:  # POSIX only; the file store refuses to run without it.
     import fcntl
@@ -264,6 +267,44 @@ def ledgerByteLimit() -> int:
     return value
 
 
+@dataclass
+class LedgerBatch:
+    """What one ledger operation cost, over all of its attempts. Numbers and one outcome word; never content."""
+
+    outcome: str = "refused"
+    readSeconds: float = 0.0
+    writeSeconds: float = 0.0
+    casRetries: int = 0
+    bytesRead: int = 0
+    bytesWritten: int = 0
+
+
+# The batch the current operation is counting into. A context variable, so two threads never count into each other's.
+_BATCH: ContextVar[LedgerBatch | None] = ContextVar("steward_ledger_batch", default=None)
+
+
+@contextlib.contextmanager
+def measuredBatch() -> Iterator[LedgerBatch]:
+    """Count the ledger bytes read and written inside the block."""
+
+    batch = LedgerBatch()
+    token = _BATCH.set(batch)
+    try:
+        yield batch
+    finally:
+        _BATCH.reset(token)
+
+
+def _countBytes(size: int, direction: str) -> None:
+    batch = _BATCH.get()
+    if batch is None:
+        return
+    if direction == "read":
+        batch.bytesRead += size
+    else:
+        batch.bytesWritten += size
+
+
 def reportLedgerSize(size: int, limit: int, direction: str) -> None:
     percent = size * 100 / limit
     if percent >= 70:
@@ -292,6 +333,7 @@ def serialize(document: Mapping[str, Any]) -> bytes:
             f"ledger would be {len(data)} bytes, over the {limit} byte bound; "
             "retention needs a decision, nothing was pruned"
         )
+    _countBytes(len(data), "write")
     return data
 
 
@@ -302,6 +344,7 @@ def deserialize(data: bytes) -> dict[str, Any]:
         raise LedgerUnavailable(
             f"ledger is {len(data)} bytes, over the {limit} byte bound"
         )
+    _countBytes(len(data), "read")
     try:
         document = json.loads(data.decode("utf-8"), parse_constant=rejectConstant)
     except (UnicodeDecodeError, ValueError) as exc:  # JSONDecodeError is a ValueError
@@ -753,6 +796,36 @@ def utcNow() -> datetime:
     return datetime.now(timezone.utc)
 
 
+def _observed(observe: Callable[[LedgerBatch], None] | None, batch: LedgerBatch) -> None:
+    """Hand the finished batch to the observer. An observer can never change what the operation did."""
+
+    if observe is None:
+        return
+    try:
+        observe(batch)
+    except Exception:  # noqa: BLE001 - steward: best-effort: measuring an operation must never fail the operation
+        return
+
+
+def readLedger(
+    store: LedgerStore, *, observe: Callable[[LedgerBatch], None] | None = None
+) -> tuple[dict[str, Any], str | None]:
+    """One plain read, measured. `observe` receives the batch whether or not the read succeeded."""
+
+    with measuredBatch() as batch:
+        started = time.perf_counter()
+        try:
+            loaded = store.load()
+            batch.outcome = "read"
+            return loaded
+        except LedgerUnavailable:
+            batch.outcome = "unavailable"
+            raise
+        finally:
+            batch.readSeconds = time.perf_counter() - started
+            _observed(observe, batch)
+
+
 def update(
     store: LedgerStore,
     mutate: Callable[[dict[str, Any]], T],
@@ -761,6 +834,7 @@ def update(
     clock: Callable[[], datetime] = utcNow,
     sleep: Callable[[float], None] = time.sleep,
     message: str = "steward ledger update",
+    observe: Callable[[LedgerBatch], None] | None = None,
 ) -> tuple[T, str]:
     """Load, mutate a deep copy, compare-and-swap; on conflict re-apply.
 
@@ -770,28 +844,50 @@ def update(
     version is returned (a write still happens when the ref does not exist yet,
     so a returned version is always a real one). Exhausted retries raise the
     last `LedgerConflict`.
+
+    `observe` receives one `LedgerBatch` when the operation ends, however it ends.
+    It measures only: nothing it does or raises reaches the caller.
     """
 
     if not isinstance(retries, int) or isinstance(retries, bool) or retries < 0:
         raise ValueError(f"retries must be a non-negative integer, got {retries!r}")
     lastConflict: LedgerConflict | None = None
-    for attempt in range(retries + 1):
-        document, version = store.load()
-        working = safeCopy(document)
-        result = mutate(working)
-        if working == document and version is not None:
-            return result, version
-        working["updatedAt"] = formatTime(clock())
+    with measuredBatch() as batch:
         try:
-            return result, store.compare_and_swap(version, working, message)
-        except LedgerConflict as exc:
-            lastConflict = exc
-            if attempt < retries:
-                # Jitter breaks lock-step retries between many contenders.
-                sleep(random.random() * min(0.02 * (attempt + 1), 0.25))
-    raise LedgerConflict(
-        f"ledger update gave up after {retries + 1} attempts: {lastConflict}"
-    )
+            for attempt in range(retries + 1):
+                batch.casRetries = attempt
+                started = time.perf_counter()
+                try:
+                    document, version = store.load()
+                finally:
+                    batch.readSeconds += time.perf_counter() - started
+                working = safeCopy(document)
+                result = mutate(working)
+                if working == document and version is not None:
+                    batch.outcome = "unchanged"
+                    return result, version
+                working["updatedAt"] = formatTime(clock())
+                started = time.perf_counter()
+                try:
+                    written = store.compare_and_swap(version, working, message)
+                    batch.outcome = "written"
+                    return result, written
+                except LedgerConflict as exc:
+                    lastConflict = exc
+                finally:
+                    batch.writeSeconds += time.perf_counter() - started
+                if attempt < retries:
+                    # Jitter breaks lock-step retries between many contenders.
+                    sleep(random.random() * min(0.02 * (attempt + 1), 0.25))
+            batch.outcome = "conflict"
+            raise LedgerConflict(
+                f"ledger update gave up after {retries + 1} attempts: {lastConflict}"
+            )
+        except LedgerUnavailable:
+            batch.outcome = "unavailable"
+            raise
+        finally:
+            _observed(observe, batch)
 
 
 # ---------------------------------------------------------------------------
