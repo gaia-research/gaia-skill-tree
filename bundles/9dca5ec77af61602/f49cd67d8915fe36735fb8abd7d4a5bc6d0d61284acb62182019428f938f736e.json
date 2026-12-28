@@ -1,0 +1,37 @@
+{
+  "bundleId": "f49cd67d8915fe36735fb8abd7d4a5bc6d0d61284acb62182019428f938f736e",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "8fe4aab895ccd5ef11317c38bf372b6d8ba227500f4a857339899c1281a0184d",
+        "size": 2056
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "86dc3fb4f6282f1c21bb64f360300207c269d534dff1081248e83dbae18bac69",
+        "size": 3176
+      }
+    },
+    "debtId": "debt:credential_review:github-workflows-sync-artifacts-yml:de998d3ac28cfb79",
+    "dispatchId": "dispatch-dfa7abde8ae2e2f9e08e",
+    "dispatchReceiptId": "steward-20261228T025216Z-db90c3e01f89105b",
+    "kind": "build",
+    "noChange": false,
+    "parent": "37cb080eb4222ff0ee7eac0acd17041c80a14d209ad58265010fb9f61cd964b4",
+    "scanReceiptId": "steward-20261228T025216Z-f81f9ae5c127c662",
+    "sourceCommit": "c86bd40d541a43799e7223bbff530132fd1048b0",
+    "summary": "sync-artifacts.yml:66: D3 harmless-pattern record (shell comment with variable reference); verifier fields empty.",
+    "writer": {
+      "agentId": "builder-haiku-9dca5ec77af6",
+      "effort": "high",
+      "model": "haiku",
+      "role": "builder",
+      "runId": "run-20261228T024932Z-387eccc8"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-28T03:10:38Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
