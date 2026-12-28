@@ -1,5 +1,5 @@
 {
- "generation": 2986,
+ "generation": 2987,
  "lane": {
   "entries": [
    {
@@ -229533,6 +229533,15 @@
      "debtId": "debt:credential_review:github-workflows-sync-artifacts-yml:de998d3ac28cfb79",
      "emittedAt": "2026-12-28T02:55:15.540585Z",
      "idempotencyKey": "dispatch-dfa7abde8ae2e2f9e08e:1",
+     "outcome": {
+      "agentId": "builder-haiku-9dca5ec77af6",
+      "diffPath": ".gaia/steward/full/run-20261228T024932Z-387eccc8/build-9dca5ec77af6.diff",
+      "effort": "high",
+      "model": "haiku",
+      "noChange": false,
+      "proofPath": ".gaia/steward/full/run-20261228T024932Z-387eccc8/build-9dca5ec77af6.proof.json",
+      "summary": "sync-artifacts.yml:66: D3 harmless-pattern record (shell comment with variable reference); verifier fields empty."
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -229553,7 +229562,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20261228T024932Z-387eccc8/build-9dca5ec77af6.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-28T03:10:42.412190Z",
+     "status": "done",
      "stepId": "build:9dca5ec77af6:1",
      "type": "agent.build"
     },
@@ -229869,6 +229879,18 @@
      "model": "haiku",
      "role": "builder",
      "stepId": "build:5af9f2883e69:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "builder-haiku-9dca5ec77af6",
+     "at": "2026-12-28T03:10:42.412236Z",
+     "costUsd": null,
+     "debtId": "debt:credential_review:github-workflows-sync-artifacts-yml:de998d3ac28cfb79",
+     "effort": "high",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:9dca5ec77af6:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -230805,6 +230827,12 @@
      "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261228T024932Z-387eccc8/build-5af9f2883e69.diff",
      "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261228T024932Z-387eccc8/build-5af9f2883e69.proof.json",
      "stepId": "build:5af9f2883e69:1"
+    },
+    {
+     "debtId": "debt:credential_review:github-workflows-sync-artifacts-yml:de998d3ac28cfb79",
+     "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261228T024932Z-387eccc8/build-9dca5ec77af6.diff",
+     "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261228T024932Z-387eccc8/build-9dca5ec77af6.proof.json",
+     "stepId": "build:9dca5ec77af6:1"
     }
    ],
    "pullRequests": [],
@@ -230859,11 +230887,11 @@
      "stepId": "build:b7868250e3b1:1"
     },
     {
-     "at": "2026-12-28T02:55:15.540585Z",
+     "at": "2026-12-28T03:10:42.412190Z",
      "debtId": "debt:credential_review:github-workflows-sync-artifacts-yml:de998d3ac28cfb79",
      "idempotencyKey": "dispatch-dfa7abde8ae2e2f9e08e:1",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:9dca5ec77af6:1"
     },
     {
@@ -230922,11 +230950,11 @@
    "tokensOut": 0,
    "trigger": "scheduled",
    "unresolvedWork": [],
-   "updatedAt": "2026-12-28T03:10:31.236933Z"
+   "updatedAt": "2026-12-28T03:10:42.412190Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-28T03:10:31.239317Z",
+ "updatedAt": "2026-12-28T03:10:42.414364Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -232633,19 +232661,41 @@
    "verification": null
   },
   "debt:credential_review:github-workflows-sync-artifacts-yml:de998d3ac28cfb79": {
-   "assignments": [],
+   "assignments": [
+    {
+     "agentId": "builder-haiku-9dca5ec77af6",
+     "at": "2026-12-28T03:10:42.412236Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:9dca5ec77af6:1",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "dev/steward-integration",
    "branch": "steward/b/credential-review-9dca5ec77af6",
-   "build": null,
+   "build": {
+    "agentId": "builder-haiku-9dca5ec77af6",
+    "attempt": 1,
+    "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261228T024932Z-387eccc8/build-9dca5ec77af6.diff",
+    "dispatchId": "dispatch-dfa7abde8ae2e2f9e08e",
+    "noChange": false,
+    "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261228T024932Z-387eccc8/build-9dca5ec77af6.proof.json",
+    "recordedAt": "2026-12-28T03:10:42.412236Z",
+    "summary": "sync-artifacts.yml:66: D3 harmless-pattern record (shell comment with variable reference); verifier fields empty."
+   },
    "createdAt": "2026-12-28T02:55:15.540585Z",
    "debtId": "debt:credential_review:github-workflows-sync-artifacts-yml:de998d3ac28cfb79",
    "dispatchId": "dispatch-dfa7abde8ae2e2f9e08e",
    "dispatchedAt": "2026-12-28T02:55:15.540585Z",
    "evidence": {
+    "buildBundle": "f49cd67d8915fe36735fb8abd7d4a5bc6d0d61284acb62182019428f938f736e",
     "dispatchBundle": "37cb080eb4222ff0ee7eac0acd17041c80a14d209ad58265010fb9f61cd964b4",
-    "evidenceCommit": "e473af0168126ba9655bb67b70e0eeb365be558d"
+    "evidenceCommit": "6c449416c28a61476b7d6653d9dab10941c3a229"
    },
    "history": [
     {
@@ -232663,7 +232713,7 @@
    "runId": "run-20261228T024932Z-387eccc8",
    "source": "secret-scan",
    "state": "building",
-   "updatedAt": "2026-12-28T02:55:15.540585Z",
+   "updatedAt": "2026-12-28T03:10:42.412236Z",
    "verification": null
   },
   "debt:credential_review:scripts-jev-ci-budget-py:e208082865ddb6f4": {
