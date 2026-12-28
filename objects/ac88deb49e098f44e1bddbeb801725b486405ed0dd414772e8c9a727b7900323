@@ -1,0 +1,24 @@
+diff --git a/founder/steward/security-dispositions/2393fe51171e5834-39be36177943-0.json b/founder/steward/security-dispositions/2393fe51171e5834-39be36177943-0.json
+new file mode 100644
+index 000000000..9569d283a
+--- /dev/null
++++ b/founder/steward/security-dispositions/2393fe51171e5834-39be36177943-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:scripts-upstream-watcher-live-py:2393fe51171e5834",
++  "path": "scripts/upstream_watcher/live.py",
++  "line": 511,
++  "pattern": "credential-assignment",
++  "fingerprint": "39be36177943",
++  "occurrence": 0,
++  "contextSha256": "59142c50bf9a839638ef992cbd61c562592de5e82fb885d5e7e5b044122579db",
++  "policy": "D3",
++  "disposition": "harmless-pattern",
++  "evidence": "Line 511 of scripts/upstream_watcher/live.py is inside the docstring of mentions_suite (lines 510-512): 'Whether *title* names the suite *key* as a whole token: ``gbrain`` does not match ``gbrain-extra``.' The credential-assignment regex (src/gaia_cli/steward/primitives/redact.py:40-41: password|passwd|secret|token|api key followed by = or :) matches the prose word 'token:' followed by a backticked repository-name example. The matched text is documentation, not a credential value. Callers: scripts/upstream_watcher/weekly_binding.py:1077 and scripts/upstream_watcher/weekly_effect.py:1683 and :1795 call mentions_suite(title_text, repo) for issue-title matching; the function is pure string logic and reads no credential. The line is byte-identical at the observed source commit c86bd40d541a43799e7223bbff530132fd1048b0 and at HEAD (sha256 prefix 580976552d976058 of the line content), and the file has no diff between them. The contextSha256 59142c50bf9a839638ef992cbd61c562592de5e82fb885d5e7e5b044122579db matches the FD-01 list entry (founder/steward/decisions/steward-credential-review-list-fd-01.json: scripts/upstream_watcher/live.py, credential-assignment, fingerprint 39be36177943, occurrence 0). The scanner reports one finding in this file (findingCount 1).",
++  "author": "builder-haiku-5.5-ba086bb4a253",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
