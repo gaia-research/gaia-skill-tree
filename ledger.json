@@ -1,5 +1,5 @@
 {
- "generation": 2982,
+ "generation": 2983,
  "lane": {
   "entries": [
    {
@@ -229561,6 +229561,15 @@
      "debtId": "debt:credential_review:scripts-jev-ci-budget-py:e208082865ddb6f4",
      "emittedAt": "2026-12-28T02:55:15.540585Z",
      "idempotencyKey": "dispatch-f0de55ba88f0b2e37683:1",
+     "outcome": {
+      "agentId": "builder-haiku-f78c98c6fd7c",
+      "diffPath": ".gaia/steward/full/run-20261228T024932Z-387eccc8/build-f78c98c6fd7c.diff",
+      "effort": "high",
+      "model": "haiku",
+      "noChange": false,
+      "proofPath": ".gaia/steward/full/run-20261228T024932Z-387eccc8/build-f78c98c6fd7c.proof.json",
+      "summary": "scripts/jev_ci_budget.py:381: D3 harmless-pattern record (bare 'if token:' branch); verifier fields empty."
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -229581,7 +229590,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20261228T024932Z-387eccc8/build-f78c98c6fd7c.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-28T03:09:56.658954Z",
+     "status": "done",
      "stepId": "build:f78c98c6fd7c:1",
      "type": "agent.build"
     },
@@ -229781,6 +229791,18 @@
      "model": "haiku",
      "role": "builder",
      "stepId": "build:b7868250e3b1:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "builder-haiku-f78c98c6fd7c",
+     "at": "2026-12-28T03:09:56.658989Z",
+     "costUsd": null,
+     "debtId": "debt:credential_review:scripts-jev-ci-budget-py:e208082865ddb6f4",
+     "effort": "high",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:f78c98c6fd7c:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -230693,6 +230715,12 @@
      "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261228T024932Z-387eccc8/build-b7868250e3b1.diff",
      "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261228T024932Z-387eccc8/build-b7868250e3b1.proof.json",
      "stepId": "build:b7868250e3b1:1"
+    },
+    {
+     "debtId": "debt:credential_review:scripts-jev-ci-budget-py:e208082865ddb6f4",
+     "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261228T024932Z-387eccc8/build-f78c98c6fd7c.diff",
+     "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261228T024932Z-387eccc8/build-f78c98c6fd7c.proof.json",
+     "stepId": "build:f78c98c6fd7c:1"
     }
    ],
    "pullRequests": [],
@@ -230755,11 +230783,11 @@
      "stepId": "build:9dca5ec77af6:1"
     },
     {
-     "at": "2026-12-28T02:55:15.540585Z",
+     "at": "2026-12-28T03:09:56.658954Z",
      "debtId": "debt:credential_review:scripts-jev-ci-budget-py:e208082865ddb6f4",
      "idempotencyKey": "dispatch-f0de55ba88f0b2e37683:1",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:f78c98c6fd7c:1"
     },
     {
@@ -230810,11 +230838,11 @@
    "tokensOut": 0,
    "trigger": "scheduled",
    "unresolvedWork": [],
-   "updatedAt": "2026-12-28T03:09:45.291378Z"
+   "updatedAt": "2026-12-28T03:09:56.658954Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-28T03:09:45.293499Z",
+ "updatedAt": "2026-12-28T03:09:56.661163Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -232555,19 +232583,41 @@
    "verification": null
   },
   "debt:credential_review:scripts-jev-ci-budget-py:e208082865ddb6f4": {
-   "assignments": [],
+   "assignments": [
+    {
+     "agentId": "builder-haiku-f78c98c6fd7c",
+     "at": "2026-12-28T03:09:56.658989Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:f78c98c6fd7c:1",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "dev/steward-integration",
    "branch": "steward/b/credential-review-f78c98c6fd7c",
-   "build": null,
+   "build": {
+    "agentId": "builder-haiku-f78c98c6fd7c",
+    "attempt": 1,
+    "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261228T024932Z-387eccc8/build-f78c98c6fd7c.diff",
+    "dispatchId": "dispatch-f0de55ba88f0b2e37683",
+    "noChange": false,
+    "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261228T024932Z-387eccc8/build-f78c98c6fd7c.proof.json",
+    "recordedAt": "2026-12-28T03:09:56.658989Z",
+    "summary": "scripts/jev_ci_budget.py:381: D3 harmless-pattern record (bare 'if token:' branch); verifier fields empty."
+   },
    "createdAt": "2026-12-28T02:55:15.540585Z",
    "debtId": "debt:credential_review:scripts-jev-ci-budget-py:e208082865ddb6f4",
    "dispatchId": "dispatch-f0de55ba88f0b2e37683",
    "dispatchedAt": "2026-12-28T02:55:15.540585Z",
    "evidence": {
+    "buildBundle": "5e317338d8b6ae7dfeb62b0e56c84b11bb299166023d5d1802d2fab721388ff1",
     "dispatchBundle": "5f5b763e01d377ca59ea4d7502c3164523a8e2f97e2634804aad4bdac3d3127a",
-    "evidenceCommit": "43588e5df9639d167cbf0e9995be8929c22802b9"
+    "evidenceCommit": "abd64f7e4134b92fa465dd36220d4273633ae071"
    },
    "history": [
     {
@@ -232585,7 +232635,7 @@
    "runId": "run-20261228T024932Z-387eccc8",
    "source": "secret-scan",
    "state": "building",
-   "updatedAt": "2026-12-28T02:55:15.540585Z",
+   "updatedAt": "2026-12-28T03:09:56.658989Z",
    "verification": null
   },
   "debt:credential_review:scripts-upstream-watcher-live-py:7a0de1f6584c1794": {
