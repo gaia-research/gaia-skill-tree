@@ -1,5 +1,5 @@
 {
- "generation": 2976,
+ "generation": 2977,
  "lane": {
   "entries": [
    {
@@ -978,7 +978,7 @@
     "state": "dispatched"
    },
    {
-    "attempts": 0,
+    "attempts": 1,
     "debtId": "debt:credential_review:src-gaia-cli-steward-prmaintenance-coordination-:f4c8cfbaa5b09ebc",
     "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
     "history": [
@@ -987,14 +987,20 @@
       "from": "none",
       "reason": "observed by a sensor",
       "to": "queued"
+     },
+     {
+      "at": "2026-12-28T02:55:15.540585Z",
+      "from": "queued",
+      "reason": "handed out as dispatch-6e32060f438ed3969b55",
+      "to": "dispatched"
      }
     ],
-    "lastTransitionAt": "2026-12-23T03:07:05.823373Z",
+    "lastTransitionAt": "2026-12-28T02:55:15.540585Z",
     "lastVerdict": null,
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "queued"
+    "state": "dispatched"
    },
    {
     "attempts": 0,
@@ -8957,7 +8963,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-28T02:49:32.420568Z",
-   "expiresAt": "2026-12-28T03:26:19.464613Z",
+   "expiresAt": "2026-12-28T03:26:29.115813Z",
    "holder": "run-20261228T024932Z-387eccc8"
   }
  },
@@ -229680,6 +229686,34 @@
      "status": "pending",
      "stepId": "build:8430634feb85:1",
      "type": "agent.build"
+    },
+    {
+     "debtId": "debt:credential_review:src-gaia-cli-steward-prmaintenance-coordination-:f4c8cfbaa5b09ebc",
+     "emittedAt": "2026-12-28T02:55:15.540585Z",
+     "idempotencyKey": "dispatch-6e32060f438ed3969b55:1",
+     "params": {
+      "allowedModels": [
+       "haiku",
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "base": "dev/steward-integration",
+      "branch": "steward/b/credential-review-5af9f2883e69",
+      "debtId": "debt:credential_review:src-gaia-cli-steward-prmaintenance-coordination-:f4c8cfbaa5b09ebc",
+      "dispatchId": "dispatch-6e32060f438ed3969b55",
+      "effortRequired": true,
+      "outputs": {
+       "diffPath": ".gaia/steward/full/run-20261228T024932Z-387eccc8/build-5af9f2883e69.diff",
+       "proofPath": ".gaia/steward/full/run-20261228T024932Z-387eccc8/build-5af9f2883e69.proof.json"
+      },
+      "promptPath": ".gaia/steward/full/run-20261228T024932Z-387eccc8/build-5af9f2883e69.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "build:5af9f2883e69:1",
+     "type": "agent.build"
     }
    ],
    "actor": "cli",
@@ -230429,6 +230463,14 @@
      "kind": "agent.build",
      "status": "awaiting",
      "stepId": "build:8430634feb85:1"
+    },
+    {
+     "at": "2026-12-28T02:55:15.540585Z",
+     "debtId": "debt:credential_review:src-gaia-cli-steward-prmaintenance-coordination-:f4c8cfbaa5b09ebc",
+     "idempotencyKey": "dispatch-6e32060f438ed3969b55:1",
+     "kind": "agent.build",
+     "status": "awaiting",
+     "stepId": "build:5af9f2883e69:1"
     }
    ],
    "thinkingEfforts": [],
@@ -230439,7 +230481,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-28T02:56:19.470480Z",
+ "updatedAt": "2026-12-28T02:56:29.127377Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -232319,6 +232361,40 @@
    "kind": "credential_review",
    "notes": [],
    "promptPath": ".gaia/steward/full/run-20261228T024932Z-387eccc8/build-8430634feb85.prompt.md",
+   "pullRequest": null,
+   "routine": "credential-review",
+   "runId": "run-20261228T024932Z-387eccc8",
+   "source": "secret-scan",
+   "state": "building",
+   "updatedAt": "2026-12-28T02:55:15.540585Z",
+   "verification": null
+  },
+  "debt:credential_review:src-gaia-cli-steward-prmaintenance-coordination-:f4c8cfbaa5b09ebc": {
+   "assignments": [],
+   "attempt": 1,
+   "authority": "B",
+   "baseBranch": "dev/steward-integration",
+   "branch": "steward/b/credential-review-5af9f2883e69",
+   "build": null,
+   "createdAt": "2026-12-28T02:55:15.540585Z",
+   "debtId": "debt:credential_review:src-gaia-cli-steward-prmaintenance-coordination-:f4c8cfbaa5b09ebc",
+   "dispatchId": "dispatch-6e32060f438ed3969b55",
+   "dispatchedAt": "2026-12-28T02:55:15.540585Z",
+   "evidence": {
+    "dispatchBundle": "c7d3a77d48f5bd496dd57aec70788a0f65b9a30f2f10f23abe169928f2fd278c",
+    "evidenceCommit": "4396744c2fc39291c3039f9b2e94e8763c43e79d"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T02:55:15.540585Z",
+     "from": "queued",
+     "reason": "dispatched as dispatch-6e32060f438ed3969b55 (attempt 1)",
+     "to": "building"
+    }
+   ],
+   "kind": "credential_review",
+   "notes": [],
+   "promptPath": ".gaia/steward/full/run-20261228T024932Z-387eccc8/build-5af9f2883e69.prompt.md",
    "pullRequest": null,
    "routine": "credential-review",
    "runId": "run-20261228T024932Z-387eccc8",
