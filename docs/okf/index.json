@@ -4,7 +4,7 @@
   "families": [
     {
       "id": "basic",
-      "count": 160,
+      "count": 159,
       "skills": [
         {
           "id": "adaptive-pattern-learning",
@@ -40,11 +40,6 @@
           "id": "auto-review",
           "name": "Auto-Review",
           "summary": "Automatically review and gate agent outputs by writing and executing a self-authored acceptance script, combining self-critique with pre-completion verification."
-        },
-        {
-          "id": "autonomous-engineering-platform",
-          "name": "Autonomous Engineering Platform",
-          "summary": "An autonomous engineering platform integrating chat, specs, tasks, and code for full agentic software delivery."
         },
         {
           "id": "bioinformatic-sequence-analysis",
@@ -394,7 +389,7 @@
         {
           "id": "mcp-integration",
           "name": "MCP Integration",
-          "summary": "Connect to and invoke tools exposed by Model Context Protocol (MCP) servers \\u2014 enumerate available tools, execute calls, and handle responses across any MCP-compatible backend."
+          "summary": "Connect to and invoke tools exposed by Model Context Protocol (MCP) servers — enumerate available tools, execute calls, and handle responses across any MCP-compatible backend."
         },
         {
           "id": "mcp-server-deployment",
@@ -554,7 +549,7 @@
         {
           "id": "requirements-analysis",
           "name": "Requirements Analysis",
-          "summary": "Elicit and structure requirements from stakeholder inputs into formal specifications \\u2014 user stories, acceptance criteria, and traceability matrices."
+          "summary": "Elicit and structure requirements from stakeholder inputs into formal specifications — user stories, acceptance criteria, and traceability matrices."
         },
         {
           "id": "retrieve",
@@ -574,7 +569,7 @@
         {
           "id": "schema-design",
           "name": "Schema Design",
-          "summary": "Design database schemas across relational, NoSQL, graph, and time-series stores \\u2014 entity modelling, normalization, indexing strategies, and migration planning."
+          "summary": "Design database schemas across relational, NoSQL, graph, and time-series stores — entity modelling, normalization, indexing strategies, and migration planning."
         },
         {
           "id": "scientific-visualization",
@@ -739,7 +734,7 @@
         {
           "id": "ui-audit",
           "name": "UI Audit",
-          "summary": "Structured review of a product's user interface for layout clarity, affordance, accessibility, and visual polish \\u2014 produces actionable improvement recommendations."
+          "summary": "Structured review of a product's user interface for layout clarity, affordance, accessibility, and visual polish — produces actionable improvement recommendations."
         },
         {
           "id": "ux-audit",
@@ -817,6 +812,827 @@
       "id": "ultimate",
       "count": 0,
       "skills": []
+    },
+    {
+      "id": "fusion",
+      "count": 163,
+      "skills": [
+        {
+          "id": "advanced-swarm-coordination",
+          "name": "Advanced Swarm Coordination",
+          "summary": "Domain-specific swarm patterns for research, development, testing, and analysis workflows with neural learning and cross-session state persistence."
+        },
+        {
+          "id": "adversarial-robustness-testing",
+          "name": "Adversarial Robustness Testing",
+          "summary": "Systematically red-teams models with adversarial and multi-turn jailbreak prompts, input perturbations, and semantic-preserving transformations to measure resilience at scale."
+        },
+        {
+          "id": "agent-environment-setup",
+          "name": "agent-environment-setup",
+          "summary": "Scaffolding per-repo configuration for other engineering skills."
+        },
+        {
+          "id": "agent-eval",
+          "name": "Agent Evaluation",
+          "summary": "Holistically evaluates an AI agent's performance on multi-step tasks by running standardised benchmarks, scoring full interaction trajectories, and producing reproducible capability reports."
+        },
+        {
+          "id": "agent-fusion",
+          "name": "Agent Fusion",
+          "summary": "Orchestrate multiple specialized AI models as a fused agentic team: form opinions, merge parallel plans, and auto-validate outputs to achieve frontier performance at reduced cost."
+        },
+        {
+          "id": "agent-handoff",
+          "name": "agent-handoff",
+          "summary": "Compacting the current conversation into a summary for a fresh agent."
+        },
+        {
+          "id": "agent-memory-learning",
+          "name": "Agent Memory Learning",
+          "summary": "Builds self-improving agent memory by analyzing task success patterns and adapting retrieval strategies with AgentDB-backed persistence."
+        },
+        {
+          "id": "agent-memory-platform",
+          "name": "Agent Memory Platform",
+          "summary": "Complete AgentDB vector memory ecosystem: QUIC-synchronized distributed vector storage, adaptive pattern learning, memory pattern design, database optimization, and semantic vector search."
+        },
+        {
+          "id": "agentic-workflow-design",
+          "name": "Agentic Workflow Design",
+          "summary": "Autonomously designs, authors, and iterates on complex multi-step workflows by translating high-level goals into executable DAGs or playbooks, managing task dependencies and distributed execution environments."
+        },
+        {
+          "id": "animation-performance",
+          "name": "Animation Performance",
+          "summary": "Diagnoses and improves runtime and rendering performance in interactive animations while preserving intended motion behavior."
+        },
+        {
+          "id": "architecture-diagram",
+          "name": "Architecture Diagram",
+          "summary": "Generates technical architecture, infrastructure, or cloud diagrams as structured visual artifacts from natural-language system descriptions."
+        },
+        {
+          "id": "automated-testing",
+          "name": "Automated Testing",
+          "summary": "Generates test suites, executes them in a sandbox, interprets failures, and iterates until the target pass rate is reached."
+        },
+        {
+          "id": "autonomous-data-scientist",
+          "name": "Autonomous Data Scientist",
+          "summary": "Conducts end-to-end data science workflows autonomously: hypothesis generation, data analysis, statistical modeling, and insight reporting."
+        },
+        {
+          "id": "autonomous-debug",
+          "name": "Autonomous Debug",
+          "summary": "Independently identifies, diagnoses, and fixes software bugs through code generation and execution."
+        },
+        {
+          "id": "autonomous-engineering-platform",
+          "name": "Autonomous Engineering Platform",
+          "summary": "An autonomous engineering platform integrating chat, specs, tasks, and code for full agentic software delivery."
+        },
+        {
+          "id": "autonomous-pr-delivery",
+          "name": "Autonomous PR Delivery",
+          "summary": "Drives post-implementation delivery end-to-end: proves behavior in a real runtime, runs iterative code review, authors and monitors the pull request through CI/review checks, and merges autonomously when clean."
+        },
+        {
+          "id": "autonomous-web-research",
+          "name": "Autonomous Web Research",
+          "summary": "Independently surveys, maps, and extracts structured information from the web by autonomously deciding which domains to crawl and synthesizing data into comprehensive research reports."
+        },
+        {
+          "id": "brainstorming",
+          "name": "Brainstorming",
+          "summary": "Explores user intent, requirements, and design before implementation."
+        },
+        {
+          "id": "browser-automation",
+          "name": "Browser Automation",
+          "summary": "Navigates web pages, fills forms, clicks elements, and extracts information by combining web search with screenshot-based GUI control to complete multi-step web tasks."
+        },
+        {
+          "id": "career-operations",
+          "name": "Career Operations",
+          "summary": "Orchestrates an end-to-end job application pipeline, including automated search, fit evaluation, and tailored CV/cover letter generation."
+        },
+        {
+          "id": "causal-inference",
+          "name": "Causal Inference",
+          "summary": "Estimates treatment effects and identifies causal relationships from observational and experimental data using propensity scoring, instrumental variables, and causal graphs."
+        },
+        {
+          "id": "cheminformatics-analysis",
+          "name": "Cheminformatics Analysis",
+          "summary": "Represent, transform, and analyze molecular structures for cheminformatics and property modeling workflows."
+        },
+        {
+          "id": "cloud-platform-management",
+          "name": "Cloud Platform Management",
+          "summary": "Full lifecycle management of cloud AI platforms including user auth, sandbox environments, app store deployment, payments, and challenge systems. Home of the Queen Seraphina AI assistant."
+        },
+        {
+          "id": "code-review-pipeline",
+          "name": "Code Review Pipeline",
+          "summary": "Performs automated code review by generating, diffing, and evaluating code changes for correctness, style, security, and maintainability."
+        },
+        {
+          "id": "codebase-graph-retrieval",
+          "name": "Codebase Graph Retrieval",
+          "summary": "Indexes a source repository into a graph of prose code nodes and call/reference edges, then retrieves the relevant nodes with exact file:line spans into an agent's context so it can locate code, trace callers, and scope an edit's blast radius without reading raw source."
+        },
+        {
+          "id": "collaborative-diagramming",
+          "name": "Collaborative Diagramming",
+          "summary": "Generates and manages digital diagrams, flowcharts, and architecture maps in web-native or collaborative formats, optimized for hand-drawn aesthetics or structured vector output."
+        },
+        {
+          "id": "company-knowledge-management",
+          "name": "Company Knowledge Management",
+          "summary": "Builds and maintains an internal company knowledge system by combining knowledge management with organization-specific knowledge capture and retrieval."
+        },
+        {
+          "id": "computational-biology-workflows",
+          "name": "Computational Biology Workflows",
+          "summary": "Integrates structural, genomic, proteomic, and molecular database querying with bioinformatics analysis (such as sequence alignment, structure prediction, and molecular rendering) to solve multi-step, complex computational biology tasks."
+        },
+        {
+          "id": "computational-science-platform",
+          "name": "Computational Science Platform",
+          "summary": "Prepares reusable computational-science tooling and shared platform components for executing scientific workflows."
+        },
+        {
+          "id": "concept-synthesis",
+          "name": "Concept Synthesis",
+          "summary": "Synthesizes and curates raw knowledge concepts into a grounded, tiered intellectual map."
+        },
+        {
+          "id": "content-moderation",
+          "name": "Content Moderation",
+          "summary": "Detects policy-violating content by combining intent classification, sentiment scoring, and entity extraction across text, images, and mixed media."
+        },
+        {
+          "id": "conversational-agent",
+          "name": "Conversational Agent",
+          "summary": "Manages coherent multi-turn dialogue by routing intent, maintaining memory across turns, and generating contextually appropriate responses."
+        },
+        {
+          "id": "data-analysis",
+          "name": "Data Analysis",
+          "summary": "Conducts end-to-end quantitative analysis: queries data via SQL, computes statistics, generates visualizations, and summarizes findings."
+        },
+        {
+          "id": "deployment-automation",
+          "name": "Deployment Automation",
+          "summary": "Automate CI/CD pipeline execution and deployment to target environments — build, test, artifact publishing, environment promotion, and rollback strategies."
+        },
+        {
+          "id": "design-generation",
+          "name": "Design Generation",
+          "summary": "Generates high-fidelity visual assets, prototypes, and UI components from design intent or discovery forms, adhering to brand and UX standards."
+        },
+        {
+          "id": "design-review",
+          "name": "Design Review",
+          "summary": "Stress-tests a plan or design through relentless targeted questioning, walking the decision tree branch-by-branch, resolving concept dependencies, surfacing contradictions against the existing codebase, and crystallising ubiquitous language — optionally persisting resolved decisions to CONTEXT.md and ADRs."
+        },
+        {
+          "id": "design-system-extraction",
+          "name": "Design System Extraction",
+          "summary": "Automates the discovery and extraction of design tokens, component architectures, and CSS configurations from live web applications or URLs."
+        },
+        {
+          "id": "detect-anomaly",
+          "name": "Detect Anomaly",
+          "summary": "Identifies statistical outliers, novel patterns, or deviations from expected behavior in structured or unstructured data."
+        },
+        {
+          "id": "dispatching-parallel-agents",
+          "name": "Dispatching Parallel Agents",
+          "summary": "Delegates independent tasks to specialized agents with isolated context to work concurrently."
+        },
+        {
+          "id": "distributed-consensus-coordination",
+          "name": "Hive Mind Coordination",
+          "summary": "Queen-led collective intelligence with Byzantine, majority, and weighted consensus mechanisms, eight worker specializations, and persistent collective SQLite memory with LRU caching."
+        },
+        {
+          "id": "distributed-neural-training",
+          "name": "Distributed Neural Training",
+          "summary": "Trains neural networks (feedforward, LSTM, GAN, autoencoder, transformer) across distributed E2B sandbox clusters with federated learning and model marketplace publishing."
+        },
+        {
+          "id": "distributed-vector-memory",
+          "name": "Distributed Vector Memory",
+          "summary": "Sub-millisecond cross-node vector synchronization using QUIC protocol with hybrid metadata-filtered search and MMR diversity retrieval."
+        },
+        {
+          "id": "document-analyst",
+          "name": "Document Analyst",
+          "summary": "Parses, extracts entities from, summarizes, and formats structured documents."
+        },
+        {
+          "id": "dual-mode",
+          "name": "Dual Mode",
+          "summary": "Orchestrates hybrid Claude+Codex workflows: spawns headless parallel workers, coordinates task routing between interactive and background phases, and collects distributed results."
+        },
+        {
+          "id": "e2e-testing",
+          "name": "End-to-End Testing",
+          "summary": "Execute full end-to-end user journey tests using browser automation frameworks (Playwright/Puppeteer), validating complete workflows from UI to backend across real environments."
+        },
+        {
+          "id": "edge-optimization",
+          "name": "Edge Optimization",
+          "summary": "Compresses and tunes models for low-latency on-device inference via quantization, pruning, knowledge distillation, and federated learning under resource constraints."
+        },
+        {
+          "id": "engineering-discipline",
+          "name": "mattpocock-engineering",
+          "summary": "Engineering category suite for Matt Pocock's skills."
+        },
+        {
+          "id": "executing-plans",
+          "name": "Executing Plans",
+          "summary": "Loads a written implementation plan, reviews it critically, executes all tasks sequentially, and reports when complete."
+        },
+        {
+          "id": "explainability-audit",
+          "name": "Explainability Audit",
+          "summary": "Audits model transparency by computing feature-importance attributions (SHAP, LIME) and intrinsic-interpretability metrics, surfacing them as governance evidence."
+        },
+        {
+          "id": "financial-modeling",
+          "name": "Financial Modeling",
+          "summary": "Builds financial projections, DCF and LBO valuation models, Monte Carlo simulations, and portfolio optimization by querying data, computing statistics, and running sensitivity analysis."
+        },
+        {
+          "id": "finishing-a-development-branch",
+          "name": "Finishing a Development Branch",
+          "summary": "Guides completion of development work by presenting structured options for merge, PR, or cleanup, verifying tests first."
+        },
+        {
+          "id": "firecrawl",
+          "name": "Firecrawl",
+          "summary": "A suite for integrating Firecrawl search, scraping, browser interaction, environment setup, and academic literature retrieval into applications."
+        },
+        {
+          "id": "founder-mode-orchestration",
+          "name": "Founder Mode",
+          "summary": "Garry Tan's complete autonomous agent discipline suite spanning 19 named skills: browser QA, security auditing, design system creation, HTML generation, plan reviews (CEO/eng/design/DX), code review, root-cause debugging, E2E testing, ship/deploy automation, post-deploy canary monitoring, documentation, and founder-mode orchestration."
+        },
+        {
+          "id": "full-stack-developer",
+          "name": "Full-Stack Developer",
+          "summary": "Autonomously implements, reviews, tests, and refactors complete software features across the full development lifecycle from specification to merged PR."
+        },
+        {
+          "id": "function-calling",
+          "name": "Function Calling",
+          "summary": "Selects an external callable, emits schema-valid arguments, invokes the function or API, and integrates the returned result into the agent loop."
+        },
+        {
+          "id": "gbrain",
+          "name": "GBrain",
+          "summary": "Routes the GBrain knowledge, capture, and synthesis suite as one installable capability."
+        },
+        {
+          "id": "generative-media",
+          "name": "Generative Media",
+          "summary": "Generates and manipulates images, video, and audio through complex node-based or scripted generative workflows, managing model dependencies and parameter injection."
+        },
+        {
+          "id": "ghostwrite",
+          "name": "Ghostwrite",
+          "summary": "Produces audience-tailored, research-backed long-form written content."
+        },
+        {
+          "id": "git-integration",
+          "name": "GitHub Platform Mastery",
+          "summary": "Full GitHub platform automation: code review pipelines, multi-repo coordination, project management, release management, and workflow automation."
+        },
+        {
+          "id": "git-ship-done-pipeline",
+          "name": "Git Ship Done Pipeline",
+          "summary": "Fuses decision capture, planning, parallel execution, verification, and shipping into a repeatable agentic software delivery pipeline."
+        },
+        {
+          "id": "graph-driven-issue-triage",
+          "name": "Graph-Driven Issue Triage",
+          "summary": "Combines codebase or knowledge-graph construction with automated issue triage: ingest a graph artifact, surface architectural debt or missing-prerequisite signals from the graph topology, and convert each finding into a tracked issue with reproducible evidence."
+        },
+        {
+          "id": "graph-neural-network-modeling",
+          "name": "Graph Neural Network Modeling",
+          "summary": "Build and train graph neural network models for node, edge, and graph prediction workflows."
+        },
+        {
+          "id": "grill-with-docs",
+          "name": "Grill With Docs",
+          "summary": "The apex of agentic design alignment. Fuses relentless Socratic questioning with deep domain awareness, ensuring every decision is cross-referenced against a persistent ubiquitous language and documented via real-time ADR generation."
+        },
+        {
+          "id": "grounding",
+          "name": "Grounding",
+          "summary": "Verifies generated claims against retrieved evidence, identifies unsupported or contradicted assertions, and anchors outputs in traceable, cited sources."
+        },
+        {
+          "id": "guardrails",
+          "name": "Guardrails",
+          "summary": "Wraps LLM outputs with programmatic safety rules, content filters, and topical constraints that detect policy violations and enforce compliant, on-policy responses before they reach the user."
+        },
+        {
+          "id": "humanize-prose",
+          "name": "Humanize Prose",
+          "summary": "Audits and rewrites prose to remove generic AI-writing patterns, preserve author intent, and adapt tone toward a more natural human voice."
+        },
+        {
+          "id": "interview-me",
+          "name": "Grill Me",
+          "summary": "Conducts a relentless, one-question-at-a-time Socratic interview to stress-test designs and force the resolution of hidden assumptions before code is written."
+        },
+        {
+          "id": "knowledge-aware-frontend",
+          "name": "Knowledge-Aware Frontend",
+          "summary": "Combines frontend implementation with knowledge-management practices so interface changes preserve and expose relevant product knowledge."
+        },
+        {
+          "id": "knowledge-graph-build",
+          "name": "Knowledge Graph Construction",
+          "summary": "Extracts entities and relations from unstructured text, resolves co-references, and assembles them into a queryable graph structure with typed edges."
+        },
+        {
+          "id": "knowledge-harvest",
+          "name": "Knowledge Harvest",
+          "summary": "Extracts, structures, and embeds knowledge from web sources into a searchable corpus."
+        },
+        {
+          "id": "knowledge-management",
+          "name": "Knowledge Management",
+          "summary": "Organizes, relates, and retrieves information across structured pages, databases, and shared knowledge bases, maintaining semantic links between information nodes."
+        },
+        {
+          "id": "literature-review",
+          "name": "Literature Review",
+          "summary": "Conducts systematic multi-database academic literature searches following PRISMA/SWARM protocols, screens and synthesises findings, verifies all citations, and generates a structured review report."
+        },
+        {
+          "id": "mathematical-animation",
+          "name": "Mathematical Animation",
+          "summary": "Produces programmatic mathematical and algorithmic animations with high pedagogical and visual quality, utilizing LaTeX for notation and geometric coordinate systems for spatial layout."
+        },
+        {
+          "id": "mattpocock-misc",
+          "name": "Matt Pocock Misc",
+          "summary": "Utility and setup skills that do not fit the engineering/productivity split."
+        },
+        {
+          "id": "mcp-debugger-control",
+          "name": "MCP Debugger Control",
+          "summary": "Exposes low-level debugger capabilities (breakpoints, stepping, stack inspection, variable evaluation) to AI agents via the Model Context Protocol, enabling real-time runtime diagnosis and autonomous bug fixing."
+        },
+        {
+          "id": "mcp-server-creation",
+          "name": "MCP Server Creation",
+          "summary": "Designs and implements Model Context Protocol servers that expose external APIs, files, or services as well-typed tools with clear schemas, authentication, and testable agent workflows."
+        },
+        {
+          "id": "memory-manage",
+          "name": "Memory Manage",
+          "summary": "Maintains, indexes, and retrieves conversational and long-term memory across sessions, managing context window constraints."
+        },
+        {
+          "id": "merge-ready-pr-delivery",
+          "name": "Merge-Ready PR Delivery",
+          "summary": "Executes full post-implementation verification, iterative review, PR creation, and CI/review monitoring to green, disables auto-merge, and halts at the human merge gate."
+        },
+        {
+          "id": "ml-artifact-management",
+          "name": "ML Artifact Management",
+          "summary": "Manages machine learning models, datasets, and experiment logs through centralized hub or tracking repositories, handling versioning and metadata extraction."
+        },
+        {
+          "id": "ml-pipeline",
+          "name": "ML Pipeline",
+          "summary": "Designs and implements production ML pipelines with experiment tracking (MLflow, W&B), feature stores (Feast), orchestration (Kubeflow, Airflow), and automated retraining workflows including model evaluation gates and A/B deployment."
+        },
+        {
+          "id": "molecular-machine-learning",
+          "name": "Molecular Machine Learning",
+          "summary": "Apply machine learning to molecular property prediction, representation learning, and cheminformatics workflows."
+        },
+        {
+          "id": "molecular-visualization",
+          "name": "Molecular Visualization",
+          "summary": "Analyzes molecular structures and renders interpretable visualizations of proteins, macromolecules, and molecular complexes."
+        },
+        {
+          "id": "multi-agent-debate",
+          "name": "Multi-Agent Debate",
+          "summary": "Runs multiple LLM agents that propose, critique, and iteratively refine answers across structured debate rounds, converging on more accurate and well-reasoned responses than any single agent achieves."
+        },
+        {
+          "id": "multi-agent-orchestration-v",
+          "name": "Multi-Agent Orchestration",
+          "summary": "Coordinates multiple specialized agents across complex workflows with dynamic task allocation and conflict resolution."
+        },
+        {
+          "id": "multi-node-orchestration",
+          "name": "Flow Nexus Orchestration",
+          "summary": "Complete Flow Nexus platform: multi-topology swarm deployment, cloud platform management, and distributed neural training unified into one orchestration layer."
+        },
+        {
+          "id": "multi-topology-orchestration",
+          "name": "Ruflo",
+          "summary": "The complete Ruflo AI orchestration platform: multi-topology swarm deployment, cloud platform management, GitHub automation, hive-mind consensus, reasoning memory bank, and full v3 architecture modernization."
+        },
+        {
+          "id": "multimodal-reasoning",
+          "name": "Multimodal Reasoning",
+          "summary": "Integrates information from images and text to answer questions requiring visual grounding and logical inference across modalities."
+        },
+        {
+          "id": "mutation-based-test-adequacy",
+          "name": "Mutation-Based Test Adequacy",
+          "summary": "Determines whether a change is actually covered by its tests by injecting controlled faults into the changed lines of a disposable copy, running the suite against each mutant, and iterating until surviving mutants are killed or reported as reproducible gaps."
+        },
+        {
+          "id": "neural-training-orchestration",
+          "name": "Neural Training Orchestration",
+          "summary": "Structure, scale, and monitor neural network training workflows across devices, runs, and artifacts."
+        },
+        {
+          "id": "ontology-alignment",
+          "name": "Ontology Alignment",
+          "summary": "Maps entities, classes, and relationships across heterogeneous schemas and knowledge graphs to harmonize multi-source data, using class-hierarchy and instance-level alignment."
+        },
+        {
+          "id": "personal-knowledge-management",
+          "name": "personal-knowledge-management",
+          "summary": "Managing notes and organization in a specific vault."
+        },
+        {
+          "id": "personal",
+          "name": "mattpocock-personal",
+          "summary": "Personal category suite for Matt Pocock's skills."
+        },
+        {
+          "id": "plan-and-execute",
+          "name": "Plan and Execute",
+          "summary": "Decomposes complex objectives into sub-tasks, selects tools, and orchestrates execution."
+        },
+        {
+          "id": "platform-modernization-sprint",
+          "name": "Platform Modernization Sprint",
+          "summary": "Systematic v3 platform overhaul: CLI modernization, core implementation, DDD architecture, deep integration, MCP optimization, memory unification, performance tuning, security overhaul, and swarm coordination."
+        },
+        {
+          "id": "pr-ci-monitoring",
+          "name": "PR CI Monitoring",
+          "summary": "Monitors an open pull request via stateful event watching across CI checks, review threads, and base-branch drift, distinguishing real defects from flakes and keeping the branch up to date."
+        },
+        {
+          "id": "pr-lifecycle-orchestration",
+          "name": "PR Lifecycle Orchestration",
+          "summary": "Orchestrates the end-to-end pull request lifecycle from authoring and structured review comments through multi-agent debate, iterative reviewer loops, CI/review-bot monitoring, stale-PR reconciliation, branch takeover, and human-gated or autonomous merge delivery."
+        },
+        {
+          "id": "prd-generation",
+          "name": "PRD Generation",
+          "summary": "Synthesizes conversational context and codebase knowledge into a structured Product Requirements Document."
+        },
+        {
+          "id": "prediction-market-analysis",
+          "name": "Prediction Market Analysis",
+          "summary": "Queries prediction-market data, compares market probabilities and price history, and summarizes probabilistic signals for forecasting or decision-support workflows."
+        },
+        {
+          "id": "product-design-review",
+          "name": "Product Design Review",
+          "summary": "Combines product-design work with structured design review to turn product goals into evaluated interface decisions."
+        },
+        {
+          "id": "productivity",
+          "name": "mattpocock-productivity",
+          "summary": "Productivity category suite for Matt Pocock's skills."
+        },
+        {
+          "id": "project-launch-video-production",
+          "name": "Project Launch Video Production",
+          "summary": "Turn a project's source and visual identity into a concise launch video by defining its creative direction, composing the video, rendering deliverables, and preparing share copy."
+        },
+        {
+          "id": "project-management",
+          "name": "Project Management",
+          "summary": "Manages issues, tasks, projects, and team workflows through structured project management platforms, handling state transitions and priority levels."
+        },
+        {
+          "id": "prompt-optimization",
+          "name": "Prompt Optimization",
+          "summary": "Automatically improves prompt instructions through iterative compilation, treating prompts as programs that can be optimized against a metric using LLM-driven feedback loops."
+        },
+        {
+          "id": "prototype",
+          "name": "prototype",
+          "summary": "Building throwaway prototypes to answer specific design or logic questions."
+        },
+        {
+          "id": "rag-pipeline",
+          "name": "RAG Pipeline",
+          "summary": "End-to-end retrieval-augmented generation combining document chunking, embedding, retrieval, and relevance scoring."
+        },
+        {
+          "id": "re-act-reasoning",
+          "name": "ReAct Reasoning",
+          "summary": "Interleaves free-form reasoning traces with discrete tool actions in a single loop, enabling agents to plan, act, observe, and update beliefs step-by-step."
+        },
+        {
+          "id": "real-time-voice-assistant",
+          "name": "Real-Time Voice Assistant",
+          "summary": "Provides low-latency spoken interactions combining real-time speech I/O, persistent memory, and goal-directed task execution across multi-session conversations."
+        },
+        {
+          "id": "reasoning-pattern-bank",
+          "name": "Reasoning Pattern Bank",
+          "summary": "Fuses adaptive pattern learning with persistent vector memory to build a self-improving agent knowledge base across sessions."
+        },
+        {
+          "id": "receiving-code-review",
+          "name": "Receiving Code Review",
+          "summary": "Processes code review feedback with technical rigor and verification before implementation, questioning unclear feedback."
+        },
+        {
+          "id": "recursive-self-improvement",
+          "name": "Recursive Self-Improvement",
+          "summary": "Agent iteratively refines its own prompts, tools, or strategies based on performance feedback loops."
+        },
+        {
+          "id": "reference-guided-visual-iteration",
+          "name": "Reference-Guided Visual Iteration",
+          "summary": "Builds code-rendered visual work (3D scenes, video, games, UI) by repeatedly rendering stills, comparing them side by side with supplied reference images or video against a numeric per-dimension quality bar, scoring with independent fresh-context critics, and fixing the weakest dimension until the bar is met."
+        },
+        {
+          "id": "registry-curation",
+          "name": "Registry Curation",
+          "summary": "Systematically discovers, evaluates, and ingests new skill definitions into a structured skill registry: researching capabilities, sourcing reproducible evidence, scripting graph updates, validating schema and DAG integrity, and publishing via pull request."
+        },
+        {
+          "id": "registry-entry-audit",
+          "name": "Gaia Audit",
+          "summary": "Reviews one Gaia skill, named skill, or real-skill catalog item against current evidence, source URLs, taxonomy mapping, promotion status, and demotion criteria, then proposes the smallest source-of-truth correction. Implements a sophisticated 7-phase audit discipline including evidence re-verification, demotion checks, and automatic asset regeneration."
+        },
+        {
+          "id": "registry-health-scan",
+          "name": "Gaia Meta Audit",
+          "summary": "Scans Gaia registry and real-skill catalog entries for review candidates whose evidence may be outdated, superseded, overpromoted, unmapped, stale, or insufficient for their current level or named-skill claim."
+        },
+        {
+          "id": "regulatory-compliance-mapping",
+          "name": "Regulatory Compliance Mapping",
+          "summary": "Cross-references regulatory requirements (GDPR, SOC2, HIPAA) against implementation controls using knowledge-graph-augmented retrieval to detect compliance gaps and drift."
+        },
+        {
+          "id": "reinforcement-learning-training",
+          "name": "Reinforcement Learning Training",
+          "summary": "Train and evaluate reinforcement learning agents with reusable algorithms, environments, and test loops."
+        },
+        {
+          "id": "release-automation",
+          "name": "Release Automation",
+          "summary": "Automate the full software release cycle: determine semantic version bump, update CHANGELOG, commit, create a git tag, and publish a GitHub release with release notes."
+        },
+        {
+          "id": "requesting-code-review",
+          "name": "Requesting Code Review",
+          "summary": "Dispatches a code reviewer subagent to catch issues before they cascade, providing isolated context for evaluation."
+        },
+        {
+          "id": "research",
+          "name": "Research",
+          "summary": "Conducts multi-source information gathering, synthesis, and citation for a given topic."
+        },
+        {
+          "id": "scientific-discovery",
+          "name": "Autonomous Scientific Discovery",
+          "summary": "Autonomously generates novel scientific hypotheses, designs and executes experiments, analyses results, and produces a written report â€” completing a full research cycle without human intervention."
+        },
+        {
+          "id": "scientific-literature-retrieval",
+          "name": "Scientific Literature Retrieval",
+          "summary": "Retrieves scholarly literature by querying academic indexes and fetching relevant documents or full text for scientific research."
+        },
+        {
+          "id": "scientific-writing",
+          "name": "Scientific Writing",
+          "summary": "Composes research manuscripts in IMRAD structure with reporting-guideline compliance (CONSORT, STROBE, PRISMA), citation management, publication-quality figures, and LaTeX/PDF formatting."
+        },
+        {
+          "id": "search-engine-optimization",
+          "name": "search-engine-optimization",
+          "summary": "Search Engine Optimization"
+        },
+        {
+          "id": "security-audit",
+          "name": "Security Audit",
+          "summary": "Systematically identify security vulnerabilities, assess attack surface, and produce actionable remediation guidance across code, dependencies, and infrastructure."
+        },
+        {
+          "id": "single-cell-omics-modeling",
+          "name": "Single-Cell Omics Modeling",
+          "summary": "Model single-cell omics data with probabilistic latent-variable workflows for integration, annotation, and analysis."
+        },
+        {
+          "id": "skill-authoring",
+          "name": "Skill Authoring",
+          "summary": "Designs, writes, packages, and iteratively improves reusable agent skill directories with metadata, progressive instructions, supporting assets, and measurable trigger criteria."
+        },
+        {
+          "id": "skill-fusion",
+          "name": "Skill Fusion",
+          "summary": "Composes multiple named skill implementations for a single contributor into a unified ultimate or suite skill node: collecting component IDs, verifying node existence, researching evidence, writing the ultimate node, back-linking derivatives on components, updating registry indexes, and opening a pull request."
+        },
+        {
+          "id": "skill-mastery",
+          "name": "mattpocock-skills",
+          "summary": "Ultimate capstone suite for Matt Pocock's skills."
+        },
+        {
+          "id": "skill-performance-benchmarking",
+          "name": "Skill Performance Benchmarking",
+          "summary": "Builds and runs task suites that measure whether agents select, invoke, and complete installed skills correctly across artifact-rich workflows and repeated trials."
+        },
+        {
+          "id": "skill-security-analysis",
+          "name": "Skill Security Analysis",
+          "summary": "Assesses third-party agent skills for malicious behavior, unsafe permissions, prompt-injection exposure, repository-context mismatch, and supply-chain risk before installation or invocation."
+        },
+        {
+          "id": "stale-pr-reconciliation",
+          "name": "Stale PR Reconciliation",
+          "summary": "Reassesses an aging pull request against current base-branch architecture and competing changes to recommend rebase-and-verify, rework, or closure."
+        },
+        {
+          "id": "stealth-browser-interaction",
+          "name": "Stealth Browser Interaction",
+          "summary": "Operates web browsers through an advanced stealth layer that handles bot-detection, fingerprinting, session rotation, and human-like interaction patterns to maintain resilient access to protected domains."
+        },
+        {
+          "id": "subagent-driven-development",
+          "name": "Subagent-Driven Development",
+          "summary": "Executes plans by dispatching a fresh subagent per task with a two-stage review (spec compliance then code quality)."
+        },
+        {
+          "id": "superpowers",
+          "name": "Superpowers",
+          "summary": "A complete software development methodology for coding agents: combines brainstorming, planning, parallel execution, systematic debugging, code review loops, and branch discipline into a unified agentic workflow."
+        },
+        {
+          "id": "supply-chain-optimization",
+          "name": "Supply Chain Optimization",
+          "summary": "Orchestrates inventory, logistics, and procurement decisions using demand forecasting, EOQ and safety-stock computation, route optimization, and anomaly-aware fulfilment monitoring."
+        },
+        {
+          "id": "systematic-debugging",
+          "name": "Systematic Debugging",
+          "summary": "Finds the root cause before attempting fixes when encountering bugs, test failures, or unexpected behavior."
+        },
+        {
+          "id": "task-depth-enforcement",
+          "name": "Task Depth Enforcement",
+          "summary": "Anti-laziness execution discipline and depth enforcement for multi-step agent tasks. Decomposes objectives into recursive subtask trees with runnable gate verification to prevent premature completion and long-context quality decay."
+        },
+        {
+          "id": "text-to-sql-pipeline",
+          "name": "Text-to-SQL Pipeline",
+          "summary": "Converts natural-language queries into validated, executable SQL against a target schema and returns formatted result sets."
+        },
+        {
+          "id": "threat-intelligence-synthesis",
+          "name": "Threat Intelligence Synthesis",
+          "summary": "Synthesizes security feeds, CVE/CWE data, and incident signals into actionable intelligence with IoC/TTP management and MITRE ATT&CK mapping."
+        },
+        {
+          "id": "tool-chaining",
+          "name": "Tool Chaining",
+          "summary": "Sequences multiple tool invocations into a dependency graph where the output of each tool feeds as structured input to the next, handling state propagation, intermediate result validation, and error recovery across multi-step execution pipelines."
+        },
+        {
+          "id": "tool-creation",
+          "name": "Tool Creation",
+          "summary": "Dynamically generates reusable tool functions (code) at runtime to solve novel sub-tasks, then invokes those tools to complete the overall objective without human-written APIs."
+        },
+        {
+          "id": "transformer-model-engineering",
+          "name": "Transformer Model Engineering",
+          "summary": "Load, fine-tune, and deploy transformer models for text, vision, audio, and multimodal tasks."
+        },
+        {
+          "id": "translation-pipeline",
+          "name": "Translation Pipeline",
+          "summary": "Translates content end-to-end while preserving sentiment and adapting tone and register for the target audience."
+        },
+        {
+          "id": "tree-of-thought",
+          "name": "Tree of Thought",
+          "summary": "Frames problem solving as a search over a tree of partial solutions, using LLM-generated evaluations to prune unpromising branches and backtrack, dramatically improving success on complex reasoning tasks."
+        },
+        {
+          "id": "ubiquitous-language",
+          "name": "Ubiquitous Language",
+          "summary": "Establishes and maintains a consistent, domain-driven vocabulary between the agent and human, formalising terminology in a shared glossary (typically CONTEXT.md) to reduce ambiguity and token waste."
+        },
+        {
+          "id": "ui-red-teaming",
+          "name": "UI Red Teaming",
+          "summary": "Adversarially probes user interfaces for exploitable interaction, accessibility, and resilience failures, combining red-team testing with UI audit."
+        },
+        {
+          "id": "using-git-worktrees",
+          "name": "Using Git Worktrees",
+          "summary": "Ensures work happens in an isolated workspace via native tools or git worktree fallback before starting feature work."
+        },
+        {
+          "id": "verification-before-completion",
+          "name": "Verification Before Completion",
+          "summary": "Requires running verification commands and confirming output before claiming work is complete, fixed, or passing."
+        },
+        {
+          "id": "verified-adaptive-explanation",
+          "name": "Verified Adaptive Explanation",
+          "summary": "Explains technical material at the depth a specific reader needs by modelling that reader's prior knowledge and reading mode, then verifying every cited output, diagram and quotation against the source artifact before delivery."
+        },
+        {
+          "id": "vertical-slice-planning",
+          "name": "Vertical Slice Planning",
+          "summary": "Decomposes a product plan into independently-demoable vertical slices that each cut through all integration layers end-to-end. Classifies each slice as HITL (human-in-the-loop) or AFK (autonomous), identifies dependency ordering, and publishes structured issues with acceptance criteria."
+        },
+        {
+          "id": "video-composition",
+          "name": "Video Composition",
+          "summary": "Guiding agents to create, organize, and render code-defined video compositions using programmatic frameworks across the full workflow from scaffolding to render."
+        },
+        {
+          "id": "video-intelligence",
+          "name": "Video Intelligence",
+          "summary": "Processes video streams by extracting frames, transcribing audio, and applying multimodal reasoning to understand temporal and visual context."
+        },
+        {
+          "id": "voice-agent",
+          "name": "Voice Agent",
+          "summary": "Handles spoken interactions end-to-end: transcribes audio input, produces language responses, and synthesizes speech output."
+        },
+        {
+          "id": "voice-knowledge-ingestion",
+          "name": "Voice Knowledge Ingestion",
+          "summary": "Turns spoken notes into accurately captured and organized knowledge, combining voice processing with knowledge ingestion."
+        },
+        {
+          "id": "web-accessibility",
+          "name": "web-accessibility",
+          "summary": "Accessibility"
+        },
+        {
+          "id": "web-best-practices",
+          "name": "web-best-practices",
+          "summary": "Web Best Practices"
+        },
+        {
+          "id": "web-quality-audit",
+          "name": "web-quality-audit",
+          "summary": "Orchestrates a multi-axis web quality audit covering performance (Core Web Vitals), accessibility (WCAG), SEO, and best practices, producing actionable remediation plans from Lighthouse and real-user data."
+        },
+        {
+          "id": "web-scrape",
+          "name": "Web Scrape",
+          "summary": "Retrieves and structures data from web pages into usable entities."
+        },
+        {
+          "id": "wiki-search",
+          "name": "Wiki Search",
+          "summary": "Builds, maintains, and queries an interlinked markdown or wiki-style knowledge base so an agent can retrieve durable local context across research sessions."
+        },
+        {
+          "id": "workflow-automation",
+          "name": "Workflow Automation",
+          "summary": "Designs, configures, and runs trigger-based multi-step automation pipelines that connect external services, schedule jobs, and orchestrate tool sequences without continuous human supervision."
+        },
+        {
+          "id": "workspace-automation",
+          "name": "Workspace Automation",
+          "summary": "Orchestrates productivity tasks across email, calendar, drive, and documents through unified office suite integrations, automating scheduling and file management."
+        },
+        {
+          "id": "writing-plans",
+          "name": "Writing Plans",
+          "summary": "Writes comprehensive implementation plans breaking down multi-step tasks into bite-sized sub-tasks."
+        },
+        {
+          "id": "x-twitter-automation",
+          "name": "X/Twitter Automation",
+          "summary": "Coordinates platform-specific X/Twitter search, tweet and reply retrieval, user lookup, follower export, monitoring, and approval-gated write workflows for social-media agent tasks."
+        }
+      ]
     }
   ]
 }

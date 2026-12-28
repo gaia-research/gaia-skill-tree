@@ -88,6 +88,7 @@ On Termux (aarch64), `pip install torch` is not available. For the Termux route 
 |---|---|
 | `gaia dev validate` | Validate schema, identifiers, DAG cycles, and timelines (top-level `gaia validate` was retired in v7.0.0) |
 | `gaia dev docs` | Regenerate documentation and assets locally (top-level `gaia docs build` was retired in v7.0.0) |
+| `gaia dev build --registry-only` | Refresh only the gitignored `registry/gaia.json` and `registry/named-skills.json`, for example when `gaia dev ratify` says the first is out of date. Changes no tracked file. Needs Verifier authorization, like `gaia dev build` |
 | `gaia dev docs --check` | Regenerate + compare generated docs on a scratch copy; fails (exit 1) on drift and changes no file (runs in CI) |
 | `gaia init --user <username>` | Initialize your local Gaia user profile |
 | `gaia scan` | Scan configured paths for skill evidence and detect fusions you can propose |
@@ -153,13 +154,13 @@ Every row's universal fallback is `python -m gaia_cli dev <cmd> …`. The **Dire
 | `docs [--check]` | – | `python scripts/build_docs.py [--check]` | Not authz-gated. On Windows set the UTF-8 knob for **both** paths (the `build_docs.py` child never inherits the parent's UTF-8 reconfigure). |
 | `hook [--event T]` | – | — | Internal Claude Code editor hook; fully in-process, not for manual runs. |
 | `mcp` | – | — | Prints install instructions for the Skill Heaven plugin and bundled summon MCP server (standalone `@gaia-research/mcp` is decommissioned). Read-only; nothing is built or spawned locally. Not authz-gated. |
-| `build` | ✓ | `python scripts/build_docs.py` | Thin wrapper (`→ python -m gaia_cli docs build → build_docs.py`). The **direct script bypasses authz**. Regenerates Class P + Class S; no git commit/push (only a read-only `git log`). No `--no-build` flag. |
+| `build` | ✓ | `python scripts/build_docs.py` | Thin wrapper (`→ python -m gaia_cli docs build → build_docs.py`). The **direct script bypasses authz**. Regenerates Class P + Class S; no git commit/push (only a read-only `git log`). No `--no-build` flag. `--registry-only` rebuilds only `registry/gaia.json` and `registry/named-skills.json` with the checkout's own generators (about 10 seconds). It swaps both in after both are good, keeps the old files and exits 1 if a step fails, and leaves them alone when nothing but the build time would change. The script equivalent for a fresh clone without an index is `python scripts/assemble_gaia.py && python scripts/generateNamedIndex.py --no-frontmatter-sync`. |
 | `add <name> …` | ✓ | — | Writes `registry/nodes/…` or `registry/named/…` + `add` timeline event, then rebuilds docs unless `--no-build`. `--description` ≥10 chars. |
 | `rm <id> [--yes]` | ✓ | — | Deletes node + strips it from all prereqs/derivatives. Non-TTY must pass `--yes`. For a named id (`contributor/slug`), refuses while a support piece in `registry/support/components.json` names it as its **only** supported skill; `--with-support` removes those pieces too, and a piece with other targets just drops this one. Rebuilds unless `--no-build`. |
 | `merge <target> <src…>` | ✓ | — | Named-vs-generic chosen by whether target id contains `/` (the `--named` flag is a **no-op**). Prompts unless `--yes`. Always rebuilds docs (no `--no-build`). |
 | `split <src> <t1> <t2…>` | ✓ | — | Clones source into each target (evidence/timeline cleared); refs + `split` event go to the **first** target only. Prompts unless `--yes`. Always rebuilds docs. |
 | `rename <old> <new>` | ✓ | — | Renames node file + rewrites all refs and named `genericSkillRef` + `rename` event. Repoints support pieces' `supports` (never `formerNamedId`). Rewrites id fields only (`unlockedSkills`, `pendingCombinations`, suite lists); never free-text history: past timeline events and details in named records and user trees keep the id they were written with. A cross-namespace named rename moves the unlock to `skill-trees/<new owner>/skill-tree.json` (created if missing), logging a `rename` event in both trees, inside the same rolled-back transaction. Old ids resolve through the named index `aliases` map (derived from `rename` events) for challenge reviews and published links. Arbor retrieval expansions stay keyed by the old id (their fingerprint covers the id). Docs rebuild only with `--build`. |
-| `reclassify <id> <type>` | ✓ | — | Rewrites node into `nodes/<new_type>/`, `type_change` event. `type ∈ basic\|extra\|ultimate\|unique`. Rebuilds unless `--no-build`. |
+| `reclassify <id> <type>` | ✓ | — | Rewrites node into `nodes/<new_type>/`, `type_change` event. `type ∈ basic\|fusion`. Rebuilds unless `--no-build`. |
 | `link <target> <a,b,c>` | ✓ | — | Merges (or `--reset` overwrites) prereqs. Rebuilds unless `--no-build`. |
 | `calibrate <id> <N★>` | ✓ | — | Named skills only (generics rejected); enforces a **3★+ `links.github` blob-URL** preflight; `rank_up`/`demote` event, or a `note` when a never-published record first goes below its placeholder level. Rebuilds unless `--no-build`. |
 | `calibrate-evidence-grades` | ✓ | — | Backfills per-row `grade` fields. `--dry-run` is read-only; prompts unless `--dry-run`/`--yes`. Rebuilds unless `--no-build`. |
@@ -435,19 +436,54 @@ python3 scripts/check_workflow_hygiene.py --prune-baseline  # drop entries whose
 * The same job runs **zizmor** (`--min-severity high --min-confidence high`) as advisory output
   only. Its measured precision and the proposed ratchet criteria are in `scripts/lint/zizmor-triage.md`.
 
-### H. Unit gate fails in `tests/steward/test_security_reconciliation.py` (`changed sourcePath: ...; classification requires re-review`)
+### H. Stale Artifact Guard fails (generated files go back to an old state)
+`.github/workflows/stale-artifact-guard.yml` stops a PR from putting back an old copy of a generated
+file (#2500). It usually means a merge of `main` kept the branch's copy. It covers the files that
+`gaia dev docs` writes: under `docs/` the API and trending data, graph files, badges, OG cards, OKF,
+contributor pages, schemas, design tokens, sitemap, tree, weekly reports and the 3D layout, and
+outside it `registry/registry.md`, `registry/combinations.md`, `registry/real-skills.md` and `.html`,
+and the `skill-tree.md` pages. Pages written by hand that hold generated parts, such as
+`docs/index.html`, are not covered.
+```bash
+python3 scripts/check_stale_artifacts.py        # same check as CI: HEAD against origin/main
+python3 scripts/review_meta_close.py check      # the same rules on the staged result, also mid-merge
+```
+* **`would undo what origin/main already published`**: run the printed `git restore` command, then
+  commit. If the branch changes registry sources, run `gaia dev docs` after it and commit the rebuilt
+  files. Each file is listed with the reason: a merge kept the branch's side, or part of it, or the
+  bytes equal an earlier version.
+* **`file(s) go back to an old state, but the branch changed their sources`**: only a note. What goes
+  back is something `gaia dev docs --check` never forgives, such as the Origin flag in an API file or
+  anything in a contributor page, so that check fails unless the file is a correct build.
+* **`review/meta/* branches must keep main's copy`**: a curation branch never changes
+  `docs/api/v1/trending/**`. Restore it the same way. No label lifts this rule.
+* **The old state is right** (for example a badge after a rank correction is undone, or a deliberate
+  revert): a maintainer adds the label `allow-artifact-rollback`. The files are then listed as a
+  warning. Locally, use `review_meta_close.py check --allow-rollback`.
+* **Exit 2**: the history needed for the answer is missing. In a shallow clone run
+  `git fetch --unshallow --filter=blob:none origin`. The guard fails closed.
+* New regenerations pass, and so does removing a page that was already published. A rebuild that
+  gives the branch's bytes again after a merge passes when it has everything main changed. The guard
+  cannot tell who is right when both sides changed the same value; if it is the branch, use the label.
+* Not caught: a rebase, a squash or a plain commit that puts the branch's own regeneration, never
+  published before, over a newer copy from `main`. Without a merge that had both copies it looks like
+  a new build, so it passes.
+* Automated release branches in this repository may rebuild a file to earlier bytes; a merge that kept
+  an old copy still fails there.
+
+### I. Unit gate fails in `tests/steward/test_security_reconciliation.py` (`changed sourcePath: ...; classification requires re-review`)
 The 39 reviewed credential-scan dispositions in `docs/agents/security/2283-dispositions.json` pin the exact SHA-256 of each source file they cover, including `.github/workflows/sync-artifacts.yml` (`scripts/check_security_dispositions.py`). Any edit to one of those files fails the Fast tests (unit gate), even a comment. Do **not** refresh `reviewedSourceSha256` to get green: the hash records that a human re-reviewed the bytes. Split the edit out of your PR, or leave the PR for human security re-review and say so in its body (done for #2686 on 2026-12-14). See `docs/agents/security/2283-reconciliation.md`.
 
-### I. Unit gate fails in `atlas-pages.test.js` ("the committed pages match a fresh build")
+### J. Unit gate fails in `atlas-pages.test.js` ("the committed pages match a fresh build")
 The prerendered Atlas pages (for example `docs/changelog/index.html`, between the `gaia:atlas-start` and `gaia:atlas-end` markers) are built from the data under `docs/`. They go stale when the data changes underneath them, typically after merging `main` into a long-lived `dev/*` branch (the #2761 holiday landing failed this way on 2026-12-22, together with the generated-docs check). Run `gaia dev docs` (or `node scripts/atlas/prerender.mjs`, which writes; add `--check` to only list stale pages) and commit the regenerated `docs/` files. Do not edit the markers' contents by hand.
 
-### J. `startup_failure` on Auto-merge, auto-triage or first-time-contributor checks
+### K. `startup_failure` on Auto-merge, auto-triage or first-time-contributor checks
 Every `pull_request_target` workflow ends in `startup_failure` on this repository (#2732, open since 2026-12-07). It is a repository or organization Actions setting, not your change, and no push fixes it: do not re-run or re-push to clear it. Nothing auto-merges and nothing is auto-labelled meanwhile, so land by the repository's own route (`gaia dev oneshot land <pr>`, which merges with `--apply` only when the final evaluation authorizes it) or leave the PR ready for the founder.
 
 ## 5. Safe Merging & Conflict Resolution
 
 * **Class P vs Class S generated artifacts** (codified in PR #800): two distinct classes of generated files live in this repo, and confusing them caused a 12-hour site outage in June 2026 (see `founder/handovers/EPIC780_OPTION_A_DECISION.md`).
-  - **Class P (pipeline-internal)** — `registry/gaia.json`, `registry/named-skills.json`, `registry/gaia.gexf`, `registry/gaia.svg`, `registry/layouts_3d.json`, `base_gaia.json`, `src/gaia_cli/data/registry/*`. **Gitignored.** Regenerated by `gaia dev docs`; bundled into PyPI wheels at vX.Y.0 minor releases. **NEVER commit these on a feature branch.**
+  - **Class P (pipeline-internal)** — `registry/gaia.json`, `registry/named-skills.json`, `registry/gaia.gexf`, `registry/gaia.svg`, `registry/layouts_3d.json`, `base_gaia.json`, `src/gaia_cli/data/registry/*`. **Gitignored.** Regenerated by `gaia dev docs` (the first two alone by `gaia dev build --registry-only`); bundled into PyPI wheels at vX.Y.0 minor releases. **NEVER commit these on a feature branch.**
   - **Class S (site-served)** — `docs/graph/gaia.json`, `docs/graph/named/index.json`, `docs/graph/gaia.gexf`, `docs/graph/gaia.svg`. **Tracked in git.** GitHub Pages publishes `main:/docs` as-is; untracking these takes the live site dark. Marked `linguist-generated=true` in `.gitattributes` so PR diff view collapses them.
 * **When you change `registry/nodes/` or `registry/named/`**, run `gaia dev docs` and commit the Class S artifacts (`docs/graph/*`) alongside the source change in the same PR. CI Guard E in `docs-cohesion.yml` enforces this.
 * **Atomic Refactors:** When moving code (e.g., extracting functions from `main.py` to a new module), do it in a standalone "Move-Only" PR. Do not combine structural refactors with logic changes in the same PR; this causes semantic merge conflicts that Git cannot resolve automatically.

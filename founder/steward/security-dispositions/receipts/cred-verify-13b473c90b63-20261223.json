@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "steward-credential-verification-receipt-v1",
+  "receiptId": "cred-verify-13b473c90b63-20261223",
+  "action": "agent.verify",
+  "outcome": "verified",
+  "dispatchRule": "credential-review-disposition",
+  "reviewDebtId": "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3",
+  "builderAgentId": "builder-haiku-5.5-13b4",
+  "verifierAgentId": "verifier-sonnet-5.5-13b4",
+  "recordedAt": "2026-12-23T05:02:20Z",
+  "records": [
+    "792f38dc2ee7b5725c929b868d4ecd86416be594b48cf8f52675088df0637fbf"
+  ]
+}

@@ -58,7 +58,7 @@ You have full agency to choose what kind of documentation updates to perform. To
 ### Step 4: Write/Update Documentation
 1. Apply changes to files strictly under the `docs/en/` directory.
 2. Adhere to all styling, design system tokens, and layouts specified in `docs/en/DOCS.md`, `DESIGN.md`, and `CONTEXT.md`.
-3. Follow the strict vocabulary rules from `CONTEXT.md` (e.g., Basic Skill ○, Extra Skill ◇, Unique Skill ◉, Ultimate Skill ◆, stars axis 0★–6★, fusion, Named Skill).
+3. Follow the strict vocabulary rules from `CONTEXT.md` (e.g., types: Basic and Fusion; ranks: Extra Skill, Unique Skill, Ultimate Skill; stars axis 0★–6★; Named Skill).
 4. Adhere to the **Writing Voice**:
    - Half-Merged tone with minimal ceremony. No marketing fluff.
    - Target a **Grade 7 English level** with short, direct sentences.

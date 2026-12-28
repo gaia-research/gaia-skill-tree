@@ -15,6 +15,21 @@ Maintained by the Orchestrator agent. Newest entries first within each section.
 > [Frontier ruling](GAIA_FRONTIER_RULING_2026-10-26.md), and the orchestrator rules.
 > **New pause/resume/recovery documents go in `founder/handovers/<initiative>/`.**
 
+## State Snapshot (2026-12-27 UTC, Fast Ship Campaign)
+
+### TLDR
+- **Everything waits on one merge:** #2797 (`dev/fast-ship-2026-12-27` into `main`). It carries #1230, #2770, #2420, #2500 and #2454, and the agent part of #2512 and #2495. The record, with exact heads, is [`reports/fast-ship-2026-12-27/CHECKPOINT.md`](reports/fast-ship-2026-12-27/CHECKPOINT.md).
+- **The founder answered on 27 December.** The answers and what was done with them are in [`FOUNDER_DECISIONS.md`](reports/fast-ship-2026-12-27/FOUNDER_DECISIONS.md) beside it. One new question is open there: ruling C1 still holds new Ruflo and AgentDB issues.
+- **Merge order for the founder:** gaia-research #397, then #2797, then #2810 (two skills to 3★). Then #2775 (release) and #2778 (visible page), if the founder wants them. Each must first be updated from `main` and pass its checks again. #2787 is on hold.
+- **ADR-0002 (#2793) is not ratified.** Nothing relied on it.
+- **Next orchestrator:** after the merge, follow the list "After the merge, in this order" in the checkpoint. It closes #2203, #2226 and #1833, and #1833 needs the reason "not planned". Also check the label sync, the first Steward scan and the first "Stale Artifact Gate" runs on other pull requests. Then #2804: three `gaia dev` verbs change frozen records.
+
+### Hazards learned
+- **Editing `.github/labels.yml` deletes labels.** The sync on `main` removes every live label that the file does not declare, from all issues. Compare the live list with the file before every edit.
+- **Review the whole diff once more at the end.** Each slice had passed its own reviews. Only the last look at everything together found the label deletion and a line in the Steward's own code that its credential scanner reads as a leak.
+- **The Python job takes 30 to 45 minutes.** Put small follow-up fixes into one pull request.
+- **A local clone may be shallow.** `scripts/check_stale_artifacts.py` then stops with exit 2 on purpose. Fetch the full history or read the CI result.
+
 ## State Snapshot (2026-12-25, G12 weekly documentation run — stale `gaia promote` and Node-suite, prerender and startup_failure guidance fixed; #2709 carried forward)
 
 ### TLDR
@@ -27,7 +42,7 @@ Maintained by the Orchestrator agent. Newest entries first within each section.
 | Layer | State |
 |---|---|
 | `CONTRIBUTING.md` § 9, `AGENTS.md` | ✅ no `gaia promote` (the CLI rejects it); Unique branch described by `suiteComponents`, level by `gaia dev calibrate` |
-| `DEV.md` § 3, § 4.I, § 4.J | ✅ Node suites in the unit gate; stale atlas prerender; #2732 `startup_failure` |
+| `DEV.md` § 3, § 4.J, § 4.K | ✅ Node suites in the unit gate; stale atlas prerender; #2732 `startup_failure` |
 | `founder/ISSUE_BACKLOG_NEXT.md` | ✅ counts, PR states and new issues of 12-18 to 12-25 |
 | `CLAUDE.md` | no change (own-PR rule; nothing this week justified a line) |
 | Skills | no change; `dev-ingest-named` already carries the stamp lesson |

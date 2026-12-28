@@ -14,6 +14,7 @@ from gaia_cli.commands.dev.helpers import (
     _run_docs_build,
     _run_dev_preflights,
     _preflight_verify_evidence,
+    preflightNamedSkillMutable,
 )
 
 
@@ -41,6 +42,8 @@ def meta_verify_command(args):
             "satisfy this second, independent evidence-verification gate."
         )
         sys.exit(1)
+
+    _run_dev_preflights([lambda: preflightNamedSkillMutable(registry_path, skill_id)])
 
     # Defensive scan — surface any hostile content in the named-skill markdown
     # before the verifier signs off on an evidence claim.  This is read-only:
@@ -210,6 +213,7 @@ def meta_verify_tier_command(args):
     defined in ``gaia_cli.verification``, writes the resulting headline tier
     to ``record.verification.tier`` (with a fresh ``tierEvaluatedAt``), and
     prints the same pass/fail breakdown that ``gaia skills info`` surfaces.
+    A frozen named record is refused; ``gaia skills info`` still shows its tier.
     """
     from gaia_cli.verification import (
         filterScanEvents,
@@ -219,6 +223,8 @@ def meta_verify_tier_command(args):
 
     registry_path = args.registry
     skill_id = args.skill_id.lstrip("/")
+
+    _run_dev_preflights([lambda: preflightNamedSkillMutable(registry_path, skill_id)])
 
     record, writeback = _loadSkillForVerification(registry_path, skill_id)
     if record is None:

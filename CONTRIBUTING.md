@@ -189,6 +189,9 @@ gaia dev rm skill-id
 
 # Explicitly rebuild (useful after batching with --no-build)
 gaia dev build
+
+# Refresh only the local, gitignored registry catalogs (changes no tracked file)
+gaia dev build --registry-only
 ```
 
 **Performance Tip:** Most `dev` commands support a `--no-build` flag. Use this during batch operations to skip the expensive documentation/graph regeneration until your final change is complete.

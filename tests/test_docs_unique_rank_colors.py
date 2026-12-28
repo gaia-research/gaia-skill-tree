@@ -289,7 +289,7 @@ def test_write_user_badges_writes_the_unique_rung_not_the_standard_ladder(tmp_pa
     mod = _load_generate_badges()
     mod._RANK_COLORS.clear()
     mod._RANK_COLORS.update(mod.load_rank_colors())
-    mod._UNIQUE_COLOR = mod.load_tier_color("unique")
+    mod._UNIQUE_COLOR = mod.loadUniqueColor()
 
     info = {
         "top_skill": {"id": "u/s", "level": "5★", "type": "fusion", "branch": "unique",
