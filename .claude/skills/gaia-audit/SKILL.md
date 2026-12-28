@@ -83,7 +83,7 @@ For dead evidence links: create/refresh Steward verification debt and collect re
 ### 5. Regenerate and verify
 
 ```bash
-gaia dev build       # sync all derivative files after registry edits
+gaia dev build       # sync all derivative files after registry edits (--registry-only: just the local catalogs)
 gaia dev validate
 gaia dev validate --intake
 gaia dev test all

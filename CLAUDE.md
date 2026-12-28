@@ -221,7 +221,7 @@ Footgun history: commit `de3e77f7e` untracked both classes; auto-sync's `gaia de
 
 **Commit these (hard CI failures if missing):**
 - `docs/graph/gaia.json`, `docs/graph/named/index.json`, `docs/graph/gaia.gexf`, `docs/graph/gaia.svg` — Class S graph assets
-- `docs/graph/arbor/**` and `registry/arbor/{profiles,runtime,edges.json}` — Arbor projection, when `gaia dev docs` changes it. `gaia dev docs` regenerates both (#2441). They change only on a *behavioural* edit to a pinned Arbor subject (description, links, body, upstream version, structure, or any field not on the non-behavioural list in `registry/arbor/README.md`); prestige-only edits (evidence, timeline, level, trust, timestamps) change neither. Exception: `docs/graph/arbor/skill-index.json` (the retrieval index) covers every named skill, so an added or removed named skill or any change to a consumed field (level, title, tags, description, links, `genericSkillRef`) makes `--check` hard-fail until it is regenerated; trust number/grade drift there is warn-only, as is a new latest named `updatedAt` day (it still moves `generatedAt`/`sourceDigest`/`sourceRevision`, so `gaia dev docs` rewrites the file). Only `--check` gates the index; `gaia dev arbor check` does not read it. `gaia dev arbor check` and `--check` hard-fail if either is stale.
+- `docs/graph/arbor/**` and `registry/arbor/{profiles,runtime,edges.json}` — Arbor projection, when `gaia dev docs` changes it. `gaia dev docs` regenerates both (#2441). They change only on a *behavioural* edit to a pinned Arbor subject (description, links, body, upstream version, structure, or any field not on the non-behavioural list in `registry/arbor/README.md`); prestige-only edits (evidence, timeline, level, trust, timestamps) change neither. Exception: `docs/graph/arbor/skill-index.json` (the retrieval index) covers every named skill, so an added or removed named skill or any change to a consumed field (level, title, tags, description, links, `genericSkillRef`) makes `--check` hard-fail until it is regenerated; trust number/grade drift there is warn-only, as is a new latest named `updatedAt` day (it still moves `generatedAt`/`sourceDigest`/`sourceRevision`, so `gaia dev docs` rewrites the file). Only `--check` gates the index; `gaia dev arbor check` does not read it. Commit `docs/graph/arbor/identity.json` (`gaia.arbor-identity/v1`, the Tree-published content pin per named skill) together with the index: it is built in the same step, and any edit to a `registry/named/` file changes its `contentSha256` and makes `--check` hard-fail until it is regenerated. So does a change to `registry/arbor/identity/skill-files.json`, the SKILL.md hashes `scripts/refreshSkillFiles.py` reads weekly from authors' repositories. `gaia dev arbor check` and `--check` hard-fail if either is stale.
 - `docs/api/v1/**` — contributor and skill JSON API files (new/changed contributors and skills)
 - `docs/u/<handle>/index.html` — per-user profile pages for new contributors
 - `docs/tree.md`, `docs/about.html`, `docs/index.html` stat blocks, `README.md` — registry-driven summary stats
@@ -231,9 +231,18 @@ Footgun history: commit `de3e77f7e` untracked both classes; auto-sync's `gaia de
 
 **Do NOT commit (warn-only or noisy):**
 - `docs/og/*.svg` — OG share cards: platform-sensitive SVG rendering (Windows CRLF ≠ Linux LF). Drift is warn-only in `build_docs.py`. Regenerating locally on Windows pollutes 159 files with CRLF; revert any accidental changes with `git checkout origin/main -- docs/og/` and keep only the new-contributor SVGs.
-- `docs/api/v1/trending/` — rolling time-window artifact; timestamps recompute on UTC-day rollover. Warn-only. Release commits are the exception: `scripts/stage_release_artifacts.py` stages trending data and new contributor share cards, because nothing else refreshes the public Trending page.
+- `docs/api/v1/trending/` — rolling time-window artifact; timestamps recompute on UTC-day rollover. Warn-only. Do not commit your own regeneration; keep main's copy, also when you merge main (see below). Release commits are the exception: `scripts/stage_release_artifacts.py` stages trending data and new contributor share cards, because nothing else refreshes the public Trending page.
 - `docs/experiments/ml-graph-viz/layouts_3d.json` — non-deterministic 3D layout.
 - `docs/okf/` — decorative meta bundle. Warn-only.
+
+**Merging `origin/main` into the branch (#2500):** "do NOT commit" means your own regeneration, not what main published. Commit main's version of these paths with the merge. Resetting them to the branch's copy (`git checkout HEAD -- …`, `--ours`) rolls main back, and `--check` stays green because the drift is warn-only. Before committing the merge, run:
+
+```bash
+git restore --source=origin/main --staged --worktree -- docs/api/v1/trending docs/okf docs/experiments/ml-graph-viz/layouts_3d.json
+python scripts/review_meta_close.py check   # fails if the branch still changes trending
+```
+
+For `docs/og/`, keep main's cards plus this batch's new-contributor SVGs. The full recipe, including `docs/graph/*`, is in the `gaia-review-meta-close` skill, step 8.
 
 **Verification:** after staging only the above set, run `python scripts/build_docs.py --check` locally → must exit 0 before pushing. Any remaining `diff` lines in its output (other than warn-only categories) mean something is still missing.
 

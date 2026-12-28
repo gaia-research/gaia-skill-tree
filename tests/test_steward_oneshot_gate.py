@@ -1160,7 +1160,7 @@ def testBecomingPrivilegedIsJudgedAsPrivileged():
 
 READONLYWORKFLOWS = {
     "arbor-upstream-check.yml", "cli-wrapper.yml", "curation-semantic.yml", "fast-track-ci.yml",
-    "pr-author-identity.yml", "sdk-tests.yml", "source-curation-dry-run.yml"}
+    "pr-author-identity.yml", "sdk-tests.yml", "source-curation-dry-run.yml", "stale-artifact-guard.yml"}
 
 
 def testOnlyReadOnlyWorkflowsMayChangeAScript():

@@ -127,7 +127,7 @@ Node glyph encodes **structural class**, derived at read time from type + effect
 | Unique          | ◉ | `type === 'basic' && effRank ≥ 4★ && !suiteComponents` | `unique` |
 | Suite           | ◆ | `suiteComponents` present | `ultimate` |
 
-The ◉ mark tints with the Unique rank branch (`--rank-4-unique-symbol` at 4★, ramping to `--rank-6-unique`); the ◆ Suite mark tints with `--rank-N`. These glyphs match `META.md §1.2`. All meta-aware detection lives in `resolveSemantics` in `docs/js/world-tree-layout.js`; the render layer consumes the output contract's `glyph` field only. Tree renderers draw every node round (a Fusion node carries a fine inner ring instead of a diamond), and the glyphs `○ ◇ ◆ ◉` remain text marks in chips, legends, and plaques.
+The ◉ mark tints with the Unique rank branch (`--rank-4-unique-symbol` at 4★, ramping to `--rank-6-unique`); the ◆ Suite mark tints with `--rank-N`. These glyphs match `META.md §1.2`. All meta-aware detection lives in `resolveSemantics` in `docs/js/world-tree-layout.js`; the render layer consumes the output contract's `glyph` field only. Tree renderers draw every node round (a Fusion node carries a fine inner ring instead of a diamond), and the glyphs `○ ◇ ◆ ◉` remain text marks in chips, legends, and plaques. The older 3D graph that `gaia graph` writes has no tree layout: there a Fusion node is drawn as its open diamond ◇ (founder, 27 Dec 2026). A suite Fusion at 4★ or higher keeps its star there, and a Unique Fusion changes to its Unique mark up close.
 
 ### Node radius
 

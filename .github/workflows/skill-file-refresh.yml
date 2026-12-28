@@ -1,0 +1,89 @@
+name: Skill File Refresh
+
+# Authors change their SKILL.md files when Gaia does not. Weekly, this reads each
+# named skill's file, and when a hash moved it opens (or updates) one pull request
+# with the new record and the identity file built from it. It never writes to main.
+
+on:
+  schedule:
+    - cron: '37 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: skill-file-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: Read skill files and propose new hashes
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install
+        run: pip install -e ".[dev]"
+
+      - name: Read skill files
+        id: refresh
+        run: |
+          set -euo pipefail
+          status=0
+          python scripts/refreshSkillFiles.py > report.txt 2>&1 || status=$?
+          cat report.txt
+          { echo '## Skill files'; echo; echo '```'; cat report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          [ "$status" -eq 0 ] || exit "$status"
+          if [ -z "$(git status --porcelain registry/arbor/identity/skill-files.json)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Rebuild the identity file
+        if: steps.refresh.outputs.changed == 'true'
+        env:
+          GAIA_OPERATOR_OVERRIDE: "1"
+        run: gaia dev docs
+
+      - name: Open or update the pull request
+        if: steps.refresh.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          BRANCH=chore/skill-file-refresh
+          TITLE="chore(arbor): refresh skill file hashes"
+          {
+            echo "The weekly check read each named skill's \`SKILL.md\` from its author's repository. These hashes moved:"
+            echo; echo '```'; cut -c1-300 report.txt | head -n 200; echo '```'; echo
+            echo "Only the recorded hashes and the published identity built from them change. No skill's level, trust or text does."
+          } > "$RUNNER_TEMP/body.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          git add registry/arbor/identity/skill-files.json docs/graph/arbor/identity.json docs/graph/arbor/skill-index.json
+          git commit -m "$TITLE"
+          REMOTE_SHA=$(git ls-remote origin "refs/heads/$BRANCH" | cut -f1)
+          git push --force-with-lease="refs/heads/$BRANCH:$REMOTE_SHA" origin "HEAD:refs/heads/$BRANCH"
+          PR=$(gh pr list --state open --base main --head "$BRANCH" --json number --jq '.[0].number')
+          if [ -n "$PR" ]; then
+            gh pr edit "$PR" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
+          fi
