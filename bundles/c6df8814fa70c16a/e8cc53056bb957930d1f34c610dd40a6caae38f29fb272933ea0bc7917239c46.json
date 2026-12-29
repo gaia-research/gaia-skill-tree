@@ -1,0 +1,37 @@
+{
+  "bundleId": "e8cc53056bb957930d1f34c610dd40a6caae38f29fb272933ea0bc7917239c46",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "573fe53d1f16c95e3fed8c46c8e45e6801346be793aad14b9d7834ff8332f0d7",
+        "size": 1919
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "9be2c58f6c8dad066d55ebef5041d18ce9c091463b0221dc54f4dc2bd36bf500",
+        "size": 3779
+      }
+    },
+    "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b6-census-live-p:1843164b45c73a87",
+    "dispatchId": "dispatch-c6b456424dd2a3ebf582",
+    "dispatchReceiptId": "steward-20261229T030723Z-cd82a9b2055f67c3",
+    "kind": "build",
+    "noChange": false,
+    "parent": "d861bf00db8284b8732b2a6f6ffdc580d2dcf0c1a3238f0674ca32237d0fa8bf",
+    "scanReceiptId": "steward-20261229T030723Z-07194b327d4412e7",
+    "sourceCommit": "82cc45b49a5bbec4983acecf928b3f8fd7bed081",
+    "summary": "credential disposition records drafted and filled for c6df8814fa70",
+    "writer": {
+      "agentId": "builder-haiku-5.5-c6df8814fa70",
+      "effort": "medium",
+      "model": "haiku",
+      "role": "builder",
+      "runId": "run-20261229T025000Z-13afce08"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-29T03:36:45Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}

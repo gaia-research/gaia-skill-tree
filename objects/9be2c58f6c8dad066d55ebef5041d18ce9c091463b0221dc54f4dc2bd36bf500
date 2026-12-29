@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:tests-steward-issuehygiene-test-b6-census-live-p:1843164b45c73a87",
+      "exitCode": 0,
+      "output": "[\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:tests-steward-issuehygiene-test-b6-census-live-p:ec37ccfcb574c2d1\",\n    \"path\": \"tests/steward/issuehygiene/test_b6_census_live.py\",\n    \"line\": 220,\n    \"pattern\": \"bearer-token\",\n    \"fingerprint\": \"70901d36b258\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"940b9861d15bc84e42dde1bcdc2ec39729bafddeb4bfeeb94d8fcc1b6ed7e04f\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  }\n]\nexit=0"
+    },
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:tests-steward-issuehygiene-test-b6-census-live-p:1843164b45c73a87 --write",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/ec37ccfcb574c2d1-70901d36b258-0.json"
+    },
+    {
+      "contractIndex": 2,
+      "command": "! git diff --name-only dev/steward-integration...HEAD | grep -v '^founder/steward/security-dispositions/'",
+      "exitCode": 0,
+      "output": "Changed paths on commit 1dd07a56e (all must be inside founder/steward/security-dispositions/):\nfounder/steward/security-dispositions/ec37ccfcb574c2d1-70901d36b258-0.json\n"
+    },
+    {
+      "contractIndex": 3,
+      "command": "statement",
+      "exitCode": 0,
+      "output": "Line 220 is an assertion in the test function defined at line 208 of tests/steward/issuehygiene/test_b6_census_live.py. It checks that the Authorization header recorded by a fake fetch equals a Bearer header built from the GH_TOKEN value set with setenv on line 211 of the same function. Line 210 labels the value a synthetic sentinel (#2283 D2). Length is 14 characters, shorter than any valid GitHub token. The value carries a GitHub-PAT-like prefix family and the word sentinel. A sha256 comparison over every .py file in the tree finds it only in this file. Line 209 monkeypatches census.API to a fake base, so the value never reaches the network. Callers: pytest collects the test; main() at line 216 is the code under test. Draft reproduces the finding at line 220, fingerprint 70901d36b258, context hash 940b9861d15bc84e42dde1bcdc2ec39729bafddeb4bfeeb94d8fcc1b6ed7e04f. The value, its prefix and its digest are not reproduced here."
+    },
+    {
+      "contractIndex": 3,
+      "command": "python scripts/steward_credential_disposition.py hash founder/steward/security-dispositions/ec37ccfcb574c2d1-70901d36b258-0.json",
+      "exitCode": 0,
+      "output": "6eb2b86724ea49455a547024c2190e3226b0fc824b794bd5ed04acaf0c3b9237"
+    },
+    {
+      "contractIndex": 4,
+      "command": "python3 -c \"import json;d=json.load(open('founder/steward/security-dispositions/ec37ccfcb574c2d1-70901d36b258-0.json'));assert all(d[k]=='' for k in ('verifiedBy','verifiedAt','verificationReceipt'));print('verifiedBy,verifiedAt,verificationReceipt empty:', True)\"",
+      "exitCode": 0,
+      "output": "verifiedBy,verifiedAt,verificationReceipt empty: True"
+    },
+    {
+      "contractIndex": 4,
+      "command": "python scripts/check_security_dispositions.py",
+      "exitCode": 0,
+      "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here\n"
+    }
+  ]
+}
