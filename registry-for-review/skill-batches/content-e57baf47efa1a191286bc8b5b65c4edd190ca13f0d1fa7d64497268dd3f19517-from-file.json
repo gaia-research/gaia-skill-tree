@@ -1,0 +1,62 @@
+{
+  "batchId": "content-e57baf47efa1a191286bc8b5b65c4edd190ca13f0d1fa7d64497268dd3f19517-from-file",
+  "userId": "mbtiongson1",
+  "sourceRepo": "gaia-research/gaia-skill-tree",
+  "generatedAt": "2026-12-28T14:30:49Z",
+  "fromFile": true,
+  "knownSkills": [],
+  "proposedSkills": [
+    {
+      "id": "playable-3d-game-development",
+      "name": "Playable 3D Game Development",
+      "type": "fusion",
+      "prerequisites": [
+        "code-generation",
+        "evaluate-output"
+      ],
+      "description": "Builds complete playable 3D games that run in the browser, taking a brief from a first playable loop through controls, game state, visual effects and interface, then checking play in a real browser before release.",
+      "attribution": {
+        "upstream_author": "majidmanzarpour",
+        "skill_file_url": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-game-director/SKILL.md",
+        "type": "attributed"
+      },
+      "evidence": [
+        {
+          "grade": "C",
+          "type": "repo",
+          "url": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-game-director/SKILL.md",
+          "notes": "Provenance reference only, not a scoring grade. NEW GENERIC. Test for the split from scene authoring: the output must have a playable loop with input, state and an outcome. If realtime-3d-scene-authoring is accepted first, it should be added as a prerequisite here. Packaging question for the reviewer: this is a director skill that routes to nine siblings, so it may belong as a suite capstone. Licence: MIT. SKILL.md read 2026-12-28, sha256 de4137513f38866f367b6cf1a215c83093103c99df9f809b1f71017c660f4d77; commit not pinned. Upstream claims are author-reported and not independently verified."
+        }
+      ],
+      "named": {
+        "contributor": "majidmanzarpour",
+        "skill_name": "threejs-game-director",
+        "links_github": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-game-director/SKILL.md",
+        "level": "2\u2605"
+      },
+      "sourceRepo": "gaia-research/gaia-skill-tree",
+      "lifecycle": "pending"
+    }
+  ],
+  "similarity": [
+    {
+      "sourceSkillId": "playable-3d-game-development",
+      "targetSkillId": "test-driven-development",
+      "score": 0.627,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "playable-3d-game-development",
+      "targetSkillId": "subagent-driven-development",
+      "score": 0.618,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "playable-3d-game-development",
+      "targetSkillId": "company-knowledge-management",
+      "score": 0.5,
+      "reason": "Lexical similarity from Gaia push scan."
+    }
+  ],
+  "submissionKey": "e57baf47efa1a191286bc8b5b65c4edd190ca13f0d1fa7d64497268dd3f19517"
+}
