@@ -1,5 +1,5 @@
 {
- "generation": 3087,
+ "generation": 3088,
  "lane": {
   "entries": [
    {
@@ -1252,14 +1252,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-99fb37ed14ea015aabe1",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-12-29T04:36:33.950682Z",
+      "from": "dispatched",
+      "reason": "accepted by independent verification (integration integrate by claude-routine-lead; verified by verifier-sonnet-5.5-120f8d)",
+      "to": "closed"
      }
     ],
-    "lastTransitionAt": "2026-12-29T02:56:37.848668Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-12-29T04:36:33.950682Z",
+    "lastVerdict": "accept",
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "closed"
    },
    {
     "attempts": 1,
@@ -231906,6 +231912,10 @@
      "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b8-census-py:8e57bfd7d499c5f3",
      "emittedAt": "2026-12-29T04:29:46.640816Z",
      "idempotencyKey": "integrate:dispatch-99fb37ed14ea015aabe1:1",
+     "outcome": {
+      "by": "claude-routine-lead",
+      "decision": "integrate"
+     },
      "params": {
       "attempt": 1,
       "base": "dev/steward-integration",
@@ -231913,7 +231923,8 @@
       "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b8-census-py:8e57bfd7d499c5f3",
       "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261229T025000Z-13afce08/build-120f8db1e927.diff"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-29T04:36:33.950645Z",
+     "status": "done",
      "stepId": "integrate:120f8db1e927:1",
      "type": "lead.integrate"
     }
@@ -232185,6 +232196,13 @@
      "at": "2026-12-29T04:36:26.134755Z",
      "by": "claude-routine-lead",
      "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b7-scrub-py:5207312b06965a12",
+     "decision": "integrate",
+     "type": "integrate"
+    },
+    {
+     "at": "2026-12-29T04:36:33.950682Z",
+     "by": "claude-routine-lead",
+     "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b8-census-py:8e57bfd7d499c5f3",
      "decision": "integrate",
      "type": "integrate"
     }
@@ -234705,11 +234723,11 @@
      "stepId": "integrate:41a5d01d10c2:1"
     },
     {
-     "at": "2026-12-29T04:29:46.640816Z",
+     "at": "2026-12-29T04:36:33.950645Z",
      "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b8-census-py:8e57bfd7d499c5f3",
      "idempotencyKey": "integrate:dispatch-99fb37ed14ea015aabe1:1",
      "kind": "lead.integrate",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "integrate:120f8db1e927:1"
     },
     {
@@ -234785,11 +234803,11 @@
      "state": "building"
     }
    ],
-   "updatedAt": "2026-12-29T04:36:26.134719Z"
+   "updatedAt": "2026-12-29T04:36:33.950645Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-29T04:36:26.140563Z",
+ "updatedAt": "2026-12-29T04:36:33.957313Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -237610,6 +237628,12 @@
      "from": "building",
      "reason": "independent verification by verifier-sonnet-5.5-120f8d (sonnet, effort medium)",
      "to": "verified"
+    },
+    {
+     "at": "2026-12-29T04:36:33.950682Z",
+     "from": "verified",
+     "reason": "integrated by claude-routine-lead",
+     "to": "landed"
     }
    ],
    "kind": "credential_review",
@@ -237627,8 +237651,8 @@
    "routine": "credential-review",
    "runId": "run-20261229T025000Z-13afce08",
    "source": "secret-scan",
-   "state": "verified",
-   "updatedAt": "2026-12-29T04:29:46.640816Z",
+   "state": "landed",
+   "updatedAt": "2026-12-29T04:36:33.950682Z",
    "verification": {
     "agentId": "verifier-sonnet-5.5-120f8d",
     "rationale": "Diff adds exactly three records under founder/steward/security-dispositions (none in receipts/), verifiedBy/verifiedAt/verificationReceipt empty. Lines 96-98 of tests/steward/issuehygiene/test_b8_census.py are assert statements inside test_a_short_dotted_token_assignment_is_scrubbed, feeding short obvious placeholder literals (abc123-style) to scrub() and asserting they are absent from output; preceded by a comment declaring them synthetic fixtures (#2283 D2). No live credential; policy D2 and slug synthetic-test-fixture match a test file. Module has no importers. Lines/pattern/fingerprints match the sensor's three findings (96, 97, 98); debtId follows the sibling credential_leak convention. scripts/check_security_dispositions.py passes on the candidate. Not re-run: the slow draft script for context-hash comparison; hashes were not independently recomputed.",
