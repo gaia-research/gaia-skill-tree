@@ -1,0 +1,59 @@
+{
+  "batchId": "content-a2c24b6c996e08c1d617233496d5afd69fb4c46d4c4fa0176fbcddd7e225a6ab-from-file",
+  "userId": "mbtiongson1",
+  "sourceRepo": "gaia-research/gaia-skill-tree",
+  "generatedAt": "2026-12-28T14:30:49Z",
+  "fromFile": true,
+  "knownSkills": [],
+  "proposedSkills": [
+    {
+      "id": "scroll-driven-web-design",
+      "name": "Scroll-Driven Web Design",
+      "type": "basic",
+      "prerequisites": [],
+      "description": "Designs and builds scrollytelling websites where scroll position drives timeline animation, layered dimensional visual planes, video scrubbing, and structured visitor journeys with automated rendering and contrast verification.",
+      "attribution": {
+        "upstream_author": "greensock",
+        "skill_file_url": "https://github.com/greensock/gsap-skills/blob/main/skills/gsap-scrolltrigger/SKILL.md",
+        "type": "attributed"
+      },
+      "evidence": [
+        {
+          "grade": "C",
+          "type": "repo",
+          "url": "https://github.com/greensock/gsap-skills/blob/main/skills/gsap-scrolltrigger/SKILL.md",
+          "notes": "Provenance reference only, not a scoring grade. MAPS TO AN EXISTING GENERIC. Published by the maker of the animation library it documents. Reviewer question: this is narrower than the generic, since it covers pinning, scrubbing and triggers but not visual planes, visitor journey or contrast checks. Origin in this bucket is contested by nateherkai/scroll-craft. Licence: MIT. SKILL.md read 2026-12-28, sha256 9351b6666a4749c0740406ea363aaccb99a087ff45cc5e8b99a0f367facf3ef4; commit not pinned. Upstream claims are author-reported and not independently verified."
+        }
+      ],
+      "named": {
+        "contributor": "greensock",
+        "skill_name": "gsap-scrolltrigger",
+        "links_github": "https://github.com/greensock/gsap-skills/blob/main/skills/gsap-scrolltrigger/SKILL.md",
+        "level": "2\u2605"
+      },
+      "sourceRepo": "gaia-research/gaia-skill-tree",
+      "lifecycle": "pending"
+    }
+  ],
+  "similarity": [
+    {
+      "sourceSkillId": "scroll-driven-web-design",
+      "targetSkillId": "scroll-driven-web-design",
+      "score": 1.0,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "scroll-driven-web-design",
+      "targetSkillId": "schema-design",
+      "score": 0.541,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "scroll-driven-web-design",
+      "targetSkillId": "static-artwork-design",
+      "score": 0.533,
+      "reason": "Lexical similarity from Gaia push scan."
+    }
+  ],
+  "submissionKey": "a2c24b6c996e08c1d617233496d5afd69fb4c46d4c4fa0176fbcddd7e225a6ab"
+}

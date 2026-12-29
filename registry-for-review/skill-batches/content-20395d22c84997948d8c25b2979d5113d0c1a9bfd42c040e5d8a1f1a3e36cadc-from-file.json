@@ -1,0 +1,62 @@
+{
+  "batchId": "content-20395d22c84997948d8c25b2979d5113d0c1a9bfd42c040e5d8a1f1a3e36cadc-from-file",
+  "userId": "mbtiongson1",
+  "sourceRepo": "gaia-research/gaia-skill-tree",
+  "generatedAt": "2026-12-28T14:30:48Z",
+  "fromFile": true,
+  "knownSkills": [],
+  "proposedSkills": [
+    {
+      "id": "footage-to-3d-scene-reconstruction",
+      "name": "Footage-to-3D Scene Reconstruction",
+      "type": "fusion",
+      "prerequisites": [
+        "code-execution",
+        "reference-guided-visual-iteration"
+      ],
+      "description": "Rebuilds a real place or object as a true-scale 3D scene from video or overlapping photos, by solving the camera path first, taking measurements with stated error, then modelling, lighting and comparing renders with the source frames.",
+      "attribution": {
+        "upstream_author": "tielixir",
+        "skill_file_url": "https://github.com/TiElixir/blender-anything/blob/main/skills/blender-anything/SKILL.md",
+        "type": "attributed"
+      },
+      "evidence": [
+        {
+          "grade": "C",
+          "type": "repo",
+          "url": "https://github.com/TiElixir/blender-anything/blob/main/skills/blender-anything/SKILL.md",
+          "notes": "Provenance reference only, not a scoring grade. NEW GENERIC. Test for the split from image-to-procedural-3d: this capability must recover camera motion and metric scale from several views, and can stop at measurements with an error figure. A single image cannot satisfy it. Licence: MIT. SKILL.md read 2026-12-28, sha256 3ec2f756e9275b10eb00819af12a8fff41d32696112e8a6fc93b14728f0ced42; commit not pinned. Upstream claims are author-reported and not independently verified."
+        }
+      ],
+      "named": {
+        "contributor": "tielixir",
+        "skill_name": "blender-anything",
+        "links_github": "https://github.com/TiElixir/blender-anything/blob/main/skills/blender-anything/SKILL.md",
+        "level": "2\u2605"
+      },
+      "sourceRepo": "gaia-research/gaia-skill-tree",
+      "lifecycle": "pending"
+    }
+  ],
+  "similarity": [
+    {
+      "sourceSkillId": "footage-to-3d-scene-reconstruction",
+      "targetSkillId": "layered-sprite-construction",
+      "score": 0.623,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "footage-to-3d-scene-reconstruction",
+      "targetSkillId": "knowledge-graph-build",
+      "score": 0.548,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "footage-to-3d-scene-reconstruction",
+      "targetSkillId": "stale-pr-reconciliation",
+      "score": 0.526,
+      "reason": "Lexical similarity from Gaia push scan."
+    }
+  ],
+  "submissionKey": "20395d22c84997948d8c25b2979d5113d0c1a9bfd42c040e5d8a1f1a3e36cadc"
+}
