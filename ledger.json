@@ -1,5 +1,5 @@
 {
- "generation": 3056,
+ "generation": 3057,
  "lane": {
   "entries": [
    {
@@ -9078,7 +9078,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-29T02:50:00.227199Z",
-   "expiresAt": "2026-12-29T04:46:56.959338Z",
+   "expiresAt": "2026-12-29T04:54:45.288863Z",
    "holder": "run-20261229T025000Z-13afce08"
   }
  },
@@ -231652,6 +231652,29 @@
      "status": "pending",
      "stepId": "verify:120f8db1e927:1",
      "type": "agent.verify"
+    },
+    {
+     "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b8-refusal-py:d0b6b153f8934eb2",
+     "emittedAt": "2026-12-29T04:24:44.623832Z",
+     "idempotencyKey": "verify:dispatch-92d1621fb8c0816c371c:1",
+     "params": {
+      "allowedModels": [
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b8-refusal-py:d0b6b153f8934eb2",
+      "effortRequired": true,
+      "forbiddenAgentIds": [
+       "builder-haiku-5.5-04a16f55124c"
+      ],
+      "verifierPromptPath": ".gaia/steward/full/run-20261229T025000Z-13afce08/verify-04a16f55124c.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "verify:04a16f55124c:1",
+     "type": "agent.verify"
     }
    ],
    "actor": "cli",
@@ -232861,6 +232884,14 @@
      "kind": "agent.verify",
      "status": "awaiting",
      "stepId": "verify:120f8db1e927:1"
+    },
+    {
+     "at": "2026-12-29T04:24:44.623832Z",
+     "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b8-refusal-py:d0b6b153f8934eb2",
+     "idempotencyKey": "verify:dispatch-92d1621fb8c0816c371c:1",
+     "kind": "agent.verify",
+     "status": "awaiting",
+     "stepId": "verify:04a16f55124c:1"
     }
    ],
    "thinkingEfforts": [
@@ -232915,7 +232946,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-29T04:16:56.966285Z",
+ "updatedAt": "2026-12-29T04:24:45.289415Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -235575,7 +235606,12 @@
    "source": "secret-scan",
    "state": "building",
    "updatedAt": "2026-12-29T03:36:25.559610Z",
-   "verification": null
+   "verification": {
+    "receipt": "steward-20261229T041703Z-1d483d5be3dfc8bf",
+    "stage": "awaiting-verifier",
+    "verdict": "pending",
+    "verifierPromptPath": ".gaia/steward/full/run-20261229T025000Z-13afce08/verify-04a16f55124c.prompt.md"
+   }
   },
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
    "assignments": [
