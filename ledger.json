@@ -1,5 +1,5 @@
 {
- "generation": 3085,
+ "generation": 3086,
  "lane": {
   "entries": [
    {
@@ -1190,14 +1190,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-c6b456424dd2a3ebf582",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-12-29T04:36:18.322243Z",
+      "from": "dispatched",
+      "reason": "accepted by independent verification (integration integrate by claude-routine-lead; verified by verifier-sonnet-5.5-c6df88)",
+      "to": "closed"
      }
     ],
-    "lastTransitionAt": "2026-12-29T02:56:37.848668Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-12-29T04:36:18.322243Z",
+    "lastVerdict": "accept",
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "closed"
    },
    {
     "attempts": 1,
@@ -231854,6 +231860,10 @@
      "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b6-census-live-p:1843164b45c73a87",
      "emittedAt": "2026-12-29T04:29:33.187290Z",
      "idempotencyKey": "integrate:dispatch-c6b456424dd2a3ebf582:1",
+     "outcome": {
+      "by": "claude-routine-lead",
+      "decision": "integrate"
+     },
      "params": {
       "attempt": 1,
       "base": "dev/steward-integration",
@@ -231861,7 +231871,8 @@
       "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b6-census-live-p:1843164b45c73a87",
       "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261229T025000Z-13afce08/build-c6df8814fa70.diff"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-29T04:36:18.322203Z",
+     "status": "done",
      "stepId": "integrate:c6df8814fa70:1",
      "type": "lead.integrate"
     },
@@ -232149,6 +232160,13 @@
      "at": "2026-12-29T04:36:10.347037Z",
      "by": "claude-routine-lead",
      "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b5-identity-py:fd4b2d764f014c0f",
+     "decision": "integrate",
+     "type": "integrate"
+    },
+    {
+     "at": "2026-12-29T04:36:18.322243Z",
+     "by": "claude-routine-lead",
+     "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b6-census-live-p:1843164b45c73a87",
      "decision": "integrate",
      "type": "integrate"
     }
@@ -234653,11 +234671,11 @@
      "stepId": "integrate:3528f76374dd:1"
     },
     {
-     "at": "2026-12-29T04:29:33.187290Z",
+     "at": "2026-12-29T04:36:18.322203Z",
      "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b6-census-live-p:1843164b45c73a87",
      "idempotencyKey": "integrate:dispatch-c6b456424dd2a3ebf582:1",
      "kind": "lead.integrate",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "integrate:c6df8814fa70:1"
     },
     {
@@ -234749,11 +234767,11 @@
      "state": "building"
     }
    ],
-   "updatedAt": "2026-12-29T04:36:10.346941Z"
+   "updatedAt": "2026-12-29T04:36:18.322203Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-29T04:36:10.353380Z",
+ "updatedAt": "2026-12-29T04:36:18.328037Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -237388,6 +237406,12 @@
      "from": "building",
      "reason": "independent verification by verifier-sonnet-5.5-c6df88 (sonnet, effort medium)",
      "to": "verified"
+    },
+    {
+     "at": "2026-12-29T04:36:18.322243Z",
+     "from": "verified",
+     "reason": "integrated by claude-routine-lead",
+     "to": "landed"
     }
    ],
    "kind": "credential_review",
@@ -237405,8 +237429,8 @@
    "routine": "credential-review",
    "runId": "run-20261229T025000Z-13afce08",
    "source": "secret-scan",
-   "state": "verified",
-   "updatedAt": "2026-12-29T04:29:33.187290Z",
+   "state": "landed",
+   "updatedAt": "2026-12-29T04:36:18.322243Z",
    "verification": {
     "agentId": "verifier-sonnet-5.5-c6df88",
     "rationale": "Diff adds exactly one file under founder/steward/security-dispositions/ with verifiedBy, verifiedAt and verificationReceipt empty; no receipts written. Flagged line 220 of tests/steward/issuehygiene/test_b6_census_live.py is the assertion comparing a recorded Authorization header to a Bearer header built at runtime from GH_TOKEN, set via monkeypatch.setenv on line 211 to a 14-character literal; line 210 comment labels it a synthetic sentinel. Line numbers cited (208 def, 209 monkeypatch API, 211 setenv, 216 main call) check out. The literal appears in no other .py file in the worktree. The destination is a ThreadingHTTPServer bound to 127.0.0.1 (local_github fixture, no_proxy set), so the value never leaves the host. Not a live credential; D2 (test fixture value) and disposition synthetic-fixture are correct. Record path, line 220, pattern bearer-token and fingerprint 70901d36 match the sensor finding and the builder proof's draft. Minor imprecision: evidence says in-process fake fetch where it is a loopback HTTP server; the conclusion is unaffected. check_security_dispositions.py passes in the worktree. I did not rerun the slow draft script; I compared against the sensor and proof output.",
