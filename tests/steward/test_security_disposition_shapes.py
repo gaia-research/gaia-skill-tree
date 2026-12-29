@@ -7,7 +7,8 @@ from pathlib import Path
 
 from gaia_cli.steward import credentialDispositions as records
 from scripts import steward_credential_disposition as helper
-from scripts.check_security_dispositions import checkShapes, recordShapeProblem
+from scripts import check_security_dispositions as checker
+from scripts.check_security_dispositions import checkShapes, unverifiedDrafts
 from tests.steward.test_credential_dispositions import _live, _receipt, _record, _repo, _targets
 from tests.steward.test_sensors_security import _github_token
 
@@ -88,7 +89,8 @@ def test_a_stamped_record_and_its_receipt_pass_and_a_bad_receipt_fails(tmp_path)
     receipt["outcome"] = "rejected"
     (folder / "receipts" / f"{receipt['receiptId']}.json").write_text(json.dumps(receipt), encoding="utf-8")
     assert checkShapes(root) == [
-        f"{records.RECEIPTDIR}/{receipt['receiptId']}.json: receipt does not record a verified agent.verify outcome"
+        f"{records.RECEIPTDIR}/{receipt['receiptId']}.json: receipt does not record a verified agent.verify outcome",
+        f"{records.RECORDDIR}/record.json: verification receipt is missing or invalid",
     ]
 
 
@@ -96,10 +98,58 @@ def test_the_committed_tree_passes_the_consumer_shape_checks():
     assert checkShapes(ROOT) == []
 
 
-def test_shape_check_matches_the_consumer_on_a_stamped_record():
-    assert recordShapeProblem({"schemaVersion": records.RECORDSCHEMA}) == records.validateRecord(
-        {"schemaVersion": records.RECORDSCHEMA}
-    )
+def test_main_runs_the_shape_checks(monkeypatch, capsys):
+    """Guards the wiring: dropping checkShapes from main() must fail a test."""
+    monkeypatch.setattr(checker, "checkShapes", lambda root: ["planted shape problem"])
+    assert checker.main(["--root", str(ROOT)]) == 1
+    assert "planted shape problem" in capsys.readouterr().out
+
+
+def test_main_reports_unverified_drafts_in_its_success_line(monkeypatch, capsys):
+    monkeypatch.setattr(checker, "unverifiedDrafts", lambda root: 2)
+    assert checker.main(["--root", str(ROOT)]) == 0
+    assert "2 unverified draft(s)" in capsys.readouterr().out
+
+
+def _stamped(tmp_path: Path) -> tuple[Path, dict, dict]:
+    root = _repo(tmp_path, f"k = '{_github_token()}'\n")
+    (item, index), = _targets(root)
+    body = _record(item, index, _live(root).debt_id)
+    folder = root / records.RECORDDIR
+    (folder / "receipts").mkdir(parents=True)
+    receipt = _receipt(body)
+    (folder / "receipts" / f"{receipt['receiptId']}.json").write_text(json.dumps(receipt), encoding="utf-8")
+    return root, body, receipt
+
+
+def test_a_stamped_record_whose_author_is_not_the_receipts_builder_fails(tmp_path):
+    root, body, _ = _stamped(tmp_path)
+    record = root / records.RECORDDIR / "record.json"
+    record.write_text(json.dumps(body), encoding="utf-8")
+    assert checkShapes(root) == []
+    record.write_text(json.dumps({**body, "author": "someone-else"}), encoding="utf-8")
+    assert checkShapes(root) == [f"{records.RECORDDIR}/record.json: author is not the builder the receipt recorded"]
+
+
+def test_a_stamped_record_with_no_receipt_fails(tmp_path):
+    root, body, receipt = _stamped(tmp_path)
+    (root / records.RECEIPTDIR / f"{receipt['receiptId']}.json").unlink()
+    (root / records.RECORDDIR / "record.json").write_text(json.dumps(body), encoding="utf-8")
+    assert checkShapes(root) == [f"{records.RECORDDIR}/record.json: verification receipt is missing or invalid"]
+
+
+def test_an_oversize_record_fails_as_the_consumer_refuses_it(tmp_path):
+    root, body, _ = _stamped(tmp_path)
+    padded = {**body, "line": body["line"]}
+    text = json.dumps(padded)[:-1] + ", " + json.dumps("pad") + ": " + json.dumps("x" * records._MAXBYTES) + "}"
+    (root / records.RECORDDIR / "record.json").write_text(text, encoding="utf-8")
+    assert checkShapes(root) == [f"{records.RECORDDIR}/record.json: oversize record"]
+
+
+def test_unverified_drafts_are_counted(tmp_path):
+    root, written = _drafted(tmp_path)
+    _fill(written)
+    assert checkShapes(root) == [] and unverifiedDrafts(root) == 1
 
 
 def test_draft_write_prints_the_fill_path_and_the_allowed_values(tmp_path, capsys):
