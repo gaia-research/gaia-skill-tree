@@ -6,11 +6,11 @@
   "dispatchRule": "credential-review-disposition",
   "reviewDebtId": "debt:credential_review:tests-steward-issuehygiene-test-b8-census-py:8e57bfd7d499c5f3",
   "builderAgentId": "builder-haiku-5.5-e7c2",
-  "verifierAgentId": "verifier-sonnet-5.5-120f8d",
-  "recordedAt": "2026-12-29T04:35:09Z",
+  "verifierAgentId": "verifier-sonnet-5.5-120f8e",
+  "recordedAt": "2026-12-29T04:42:12Z",
   "records": [
-    "10fe14627ee6c3975434b0553f732b23d84f0b49cdbf415a874939ab18a68503",
-    "729e16582556400ef29da280b18b6282e12be204150a0c49c9f9cde514305ded",
-    "d5f5193bb9636039dd657a21373ef8dd3050f9392dac0fcb1f373055c9df68ae"
+    "58ef8ebd671fc7f531e72aa6cd15b49d0b6538e403038aede0de7bde4b280ad6",
+    "ee905838ac91abab490e52a9a4f75406915f59c02fb9ce4db0229f88dd8f4885",
+    "fa3fbaa7877bcba00a1979b47a10bd04d2a3457ea28ec990b22ec8c2f0992420"
   ]
 }
