@@ -1,5 +1,5 @@
 {
- "generation": 3003,
+ "generation": 3004,
  "lane": {
   "entries": [
    {
@@ -8960,7 +8960,13 @@
   },
   "schemaVersion": "steward-lane-v1"
  },
- "leases": {},
+ "leases": {
+  "run": {
+   "acquiredAt": "2026-12-29T02:50:00.227199Z",
+   "expiresAt": "2026-12-29T03:20:00.227199Z",
+   "holder": "run-20261229T025000Z-13afce08"
+  }
+ },
  "runs": {
   "run-20261021T162622Z-2b8067d3": {
    "abandonedAt": "2026-10-21T17:04:53.527758Z",
@@ -231064,10 +231070,108 @@
    "trigger": "scheduled",
    "unresolvedWork": [],
    "updatedAt": "2026-12-28T03:10:42.412190Z"
+  },
+  "run-20261229T025000Z-13afce08": {
+   "actions": [],
+   "actor": "cli",
+   "agentAssignments": [],
+   "branches": [],
+   "ciResults": [],
+   "costUsd": 0.0,
+   "decisions": [],
+   "finishedAt": null,
+   "integrationBranch": "dev/steward-integration",
+   "integrationHead": null,
+   "leases": [
+    {
+     "acquiredAt": "2026-12-29T02:50:00.227199Z",
+     "holder": "run-20261229T025000Z-13afce08",
+     "key": "run"
+    }
+   ],
+   "mode": "full",
+   "modelIds": [],
+   "mutated": false,
+   "nextAction": "",
+   "options": {
+    "afk": true,
+    "agents": true,
+    "browser": {
+     "headless": true,
+     "interactive": false
+    },
+    "debt": null,
+    "push": false,
+    "routine": null
+   },
+   "phase": "reconcile",
+   "phases": {},
+   "proofArtifacts": [],
+   "pullRequests": [],
+   "receipts": [],
+   "runId": "run-20261229T025000Z-13afce08",
+   "sequence": 96,
+   "sourceHead": null,
+   "startedAt": "2026-12-29T02:50:00.227199Z",
+   "status": "active",
+   "steps": [
+    {
+     "at": "2026-12-29T02:50:00.227199Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:recover"
+    }
+   ],
+   "thinkingEfforts": [],
+   "tokensIn": 0,
+   "tokensOut": 0,
+   "trigger": "scheduled",
+   "unresolvedWork": [
+    {
+     "debtId": "debt:credential_review:founder-issues-json:821212cf089630b4",
+     "previousRun": "run-20261228T024932Z-387eccc8",
+     "state": "building"
+    },
+    {
+     "debtId": "debt:credential_review:github-workflows-sync-artifacts-yml:de998d3ac28cfb79",
+     "previousRun": "run-20261228T024932Z-387eccc8",
+     "state": "building"
+    },
+    {
+     "debtId": "debt:credential_review:scripts-jev-ci-budget-py:e208082865ddb6f4",
+     "previousRun": "run-20261228T024932Z-387eccc8",
+     "state": "building"
+    },
+    {
+     "debtId": "debt:credential_review:scripts-upstream-watcher-live-py:7a0de1f6584c1794",
+     "previousRun": "run-20261228T024932Z-387eccc8",
+     "state": "building"
+    },
+    {
+     "debtId": "debt:credential_review:src-gaia-cli-auth-py:7d652d7a33714ad5",
+     "previousRun": "run-20261228T024932Z-387eccc8",
+     "state": "building"
+    },
+    {
+     "debtId": "debt:credential_review:src-gaia-cli-jev-py:9016a11add459580",
+     "previousRun": "run-20261228T024932Z-387eccc8",
+     "state": "building"
+    },
+    {
+     "debtId": "debt:credential_review:src-gaia-cli-securityscanner-py:f7db90d11bf49677",
+     "previousRun": "run-20261228T024932Z-387eccc8",
+     "state": "building"
+    },
+    {
+     "debtId": "debt:credential_review:src-gaia-cli-steward-prmaintenance-coordination-:f4c8cfbaa5b09ebc",
+     "previousRun": "run-20261228T024932Z-387eccc8",
+     "state": "building"
+    }
+   ]
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-28T03:52:46.258248Z",
+ "updatedAt": "2026-12-29T02:50:01.107329Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -232718,6 +232822,7 @@
    "verification": null
   },
   "debt:credential_review:founder-issues-json:821212cf089630b4": {
+   "adoptedBy": "run-20261229T025000Z-13afce08",
    "assignments": [
     {
      "agentId": "builder-haiku-b7868250e3b1",
@@ -232779,6 +232884,7 @@
    }
   },
   "debt:credential_review:github-workflows-sync-artifacts-yml:de998d3ac28cfb79": {
+   "adoptedBy": "run-20261229T025000Z-13afce08",
    "assignments": [
     {
      "agentId": "builder-haiku-9dca5ec77af6",
@@ -232840,6 +232946,7 @@
    }
   },
   "debt:credential_review:scripts-jev-ci-budget-py:e208082865ddb6f4": {
+   "adoptedBy": "run-20261229T025000Z-13afce08",
    "assignments": [
     {
      "agentId": "builder-haiku-f78c98c6fd7c",
@@ -232901,6 +233008,7 @@
    }
   },
   "debt:credential_review:scripts-upstream-watcher-live-py:7a0de1f6584c1794": {
+   "adoptedBy": "run-20261229T025000Z-13afce08",
    "assignments": [
     {
      "agentId": "builder-haiku-ba086bb4a253",
@@ -232962,6 +233070,7 @@
    }
   },
   "debt:credential_review:src-gaia-cli-auth-py:7d652d7a33714ad5": {
+   "adoptedBy": "run-20261229T025000Z-13afce08",
    "assignments": [
     {
      "agentId": "builder-haiku-e8514ad91bb0",
@@ -233023,6 +233132,7 @@
    }
   },
   "debt:credential_review:src-gaia-cli-jev-py:9016a11add459580": {
+   "adoptedBy": "run-20261229T025000Z-13afce08",
    "assignments": [
     {
      "agentId": "builder-haiku-60876c4c6319",
@@ -233079,6 +233189,7 @@
    "verification": null
   },
   "debt:credential_review:src-gaia-cli-securityscanner-py:f7db90d11bf49677": {
+   "adoptedBy": "run-20261229T025000Z-13afce08",
    "assignments": [
     {
      "agentId": "builder-haiku-8430634feb85",
@@ -233135,6 +233246,7 @@
    "verification": null
   },
   "debt:credential_review:src-gaia-cli-steward-prmaintenance-coordination-:f4c8cfbaa5b09ebc": {
+   "adoptedBy": "run-20261229T025000Z-13afce08",
    "assignments": [
     {
      "agentId": "builder-haiku-5af9f2883e69",
