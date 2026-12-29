@@ -1,0 +1,24 @@
+diff --git a/founder/steward/security-dispositions/bfd5e4eab3ccead8-5c4fca300f13-0.json b/founder/steward/security-dispositions/bfd5e4eab3ccead8-5c4fca300f13-0.json
+new file mode 100644
+index 000000000..9e84e0d7a
+--- /dev/null
++++ b/founder/steward/security-dispositions/bfd5e4eab3ccead8-5c4fca300f13-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:src-gaia-cli-steward-prmaintenance-executor-py:bfd5e4eab3ccead8",
++  "path": "src/gaia_cli/steward/prmaintenance/executor.py",
++  "line": 209,
++  "pattern": "credential-assignment",
++  "fingerprint": "5c4fca300f13",
++  "occurrence": 0,
++  "contextSha256": "25f73c74fc873bf21b3e780e214440bce38b911879ecd8fe4edefebfb0f3e7cb",
++  "policy": "D3",
++  "disposition": "harmless-pattern",
++  "evidence": "Line 209 is the function declaration of tokenFrom(operation dict) in executor.py. It assigns no string literal and no value. Line 210 returns core.tokenFor(operation), which coordination.py builds at runtime from the operation fields operationId, attemptId, ownerId and fence (coordination.py line 325). Callers are executor.py lines 597, 633 and 647. The matched shape is a function name, so no credential literal exists to be live.",
++  "author": "builder-haiku-5.5-19151f6f8dea",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}

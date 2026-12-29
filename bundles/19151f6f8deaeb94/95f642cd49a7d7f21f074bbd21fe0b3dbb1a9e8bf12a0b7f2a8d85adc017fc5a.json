@@ -1,0 +1,37 @@
+{
+  "bundleId": "95f642cd49a7d7f21f074bbd21fe0b3dbb1a9e8bf12a0b7f2a8d85adc017fc5a",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "a0475e0245ce1042654ff04f0336b15734c3e07d2354ce432b4b729613bf83f3",
+        "size": 1436
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "75bb301c53b2be0af102a08cfddaf7fc478b90e9b4af0e487b5a5e0a8c7a16c4",
+        "size": 2810
+      }
+    },
+    "debtId": "debt:credential_review:src-gaia-cli-steward-prmaintenance-executor-py:23bc77879b10119e",
+    "dispatchId": "dispatch-78e9a3d1d8e0964949ca",
+    "dispatchReceiptId": "steward-20261229T025638Z-87ab637732eb7b25",
+    "kind": "build",
+    "noChange": false,
+    "parent": "19148bb6e9d9f3bd5cc1ed157468a764c3a53a491876d4e5b1e946dc398416b7",
+    "scanReceiptId": "steward-20261229T025638Z-8598e70aebc10521",
+    "sourceCommit": "82cc45b49a5bbec4983acecf928b3f8fd7bed081",
+    "summary": "credential disposition records drafted and filled for 19151f6f8dea",
+    "writer": {
+      "agentId": "builder-haiku-5.5-19151f6f8dea",
+      "effort": "medium",
+      "model": "haiku",
+      "role": "builder",
+      "runId": "run-20261229T025000Z-13afce08"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-29T03:37:07Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}

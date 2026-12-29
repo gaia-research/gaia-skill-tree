@@ -1,0 +1,41 @@
+{
+ "schemaVersion": "steward-proof-transcript-v1",
+ "entries": [
+  {
+   "contractIndex": 1,
+   "command": "python scripts/steward_credential_disposition.py draft 'debt:credential_review:src-gaia-cli-steward-prmaintenance-executor-py:23bc77879b10119e'",
+   "exitCode": 0,
+   "output": "[\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:src-gaia-cli-steward-prmaintenance-executor-py:bfd5e4eab3ccead8\",\n    \"path\": \"src/gaia_cli/steward/prmaintenance/executor.py\",\n    \"line\": 209,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"5c4fca300f13\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"25f73c74fc873bf21b3e780e214440bce38b911879ecd8fe4edefebfb0f3e7cb\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  }\n]"
+  },
+  {
+   "contractIndex": 2,
+   "command": "! git diff --name-only dev/steward-integration...HEAD | grep -v '^founder/steward/security-dispositions/'",
+   "exitCode": 0,
+   "output": ""
+  },
+  {
+   "contractIndex": 2,
+   "command": "git diff --stat dev/steward-integration...HEAD",
+   "exitCode": 0,
+   "output": ".../bfd5e4eab3ccead8-5c4fca300f13-0.json               | 18 ++++++++++++++++++\n 1 file changed, 18 insertions(+)"
+  },
+  {
+   "contractIndex": 3,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "Evidence for the one record. Line 209 of src/gaia_cli/steward/prmaintenance/executor.py is the declaration of tokenFrom(operation dict). The line assigns no string literal and no value. Line 210 returns core.tokenFor(operation), which coordination.py (line 325) builds at runtime from the operation fields operationId, attemptId, ownerId and fence. Callers are executor.py lines 597, 633 and 647, each passing the operation dict. The matched shape is a function name, so no credential literal exists to be live. Policy D3, disposition harmless-pattern."
+  },
+  {
+   "contractIndex": 3,
+   "command": "/root/gaia-venv/bin/python scripts/check_security_dispositions.py",
+   "exitCode": 0,
+   "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here"
+  },
+  {
+   "contractIndex": 4,
+   "command": "python -c \"import json; d=json.load(open('founder/steward/security-dispositions/bfd5e4eab3ccead8-5c4fca300f13-0.json')); assert d['verifiedBy']=='' and d['verifiedAt']=='' and d['verificationReceipt']=='', 'verifier field not empty'; print('verifiedBy, verifiedAt, verificationReceipt are empty')\"",
+   "exitCode": 0,
+   "output": "verifiedBy, verifiedAt, verificationReceipt are empty"
+  }
+ ]
+}
