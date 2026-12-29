@@ -1,5 +1,5 @@
 {
- "generation": 3046,
+ "generation": 3047,
  "lane": {
   "entries": [
    {
@@ -9078,7 +9078,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-29T02:50:00.227199Z",
-   "expiresAt": "2026-12-29T04:18:59.606003Z",
+   "expiresAt": "2026-12-29T04:26:42.550644Z",
    "holder": "run-20261229T025000Z-13afce08"
   }
  },
@@ -231491,6 +231491,29 @@
      "status": "done",
      "stepId": "build:04a16f55124c:1",
      "type": "agent.build"
+    },
+    {
+     "debtId": "debt:credential_review:src-gaia-cli-steward-prmaintenance-executor-py:23bc77879b10119e",
+     "emittedAt": "2026-12-29T03:56:41.977684Z",
+     "idempotencyKey": "verify:dispatch-78e9a3d1d8e0964949ca:1",
+     "params": {
+      "allowedModels": [
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "debtId": "debt:credential_review:src-gaia-cli-steward-prmaintenance-executor-py:23bc77879b10119e",
+      "effortRequired": true,
+      "forbiddenAgentIds": [
+       "builder-haiku-5.5-19151f6f8dea"
+      ],
+      "verifierPromptPath": ".gaia/steward/full/run-20261229T025000Z-13afce08/verify-19151f6f8dea.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "verify:19151f6f8dea:1",
+     "type": "agent.verify"
     }
    ],
    "actor": "cli",
@@ -232644,6 +232667,14 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:class_b"
+    },
+    {
+     "at": "2026-12-29T03:56:41.977684Z",
+     "debtId": "debt:credential_review:src-gaia-cli-steward-prmaintenance-executor-py:23bc77879b10119e",
+     "idempotencyKey": "verify:dispatch-78e9a3d1d8e0964949ca:1",
+     "kind": "agent.verify",
+     "status": "awaiting",
+     "stepId": "verify:19151f6f8dea:1"
     }
    ],
    "thinkingEfforts": [
@@ -232698,7 +232729,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-29T03:48:59.608518Z",
+ "updatedAt": "2026-12-29T03:56:42.551151Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -234931,7 +234962,12 @@
    "source": "secret-scan",
    "state": "building",
    "updatedAt": "2026-12-29T03:37:12.101872Z",
-   "verification": null
+   "verification": {
+    "receipt": "steward-20261229T034905Z-b2779351ceaceade",
+    "stage": "awaiting-verifier",
+    "verdict": "pending",
+    "verifierPromptPath": ".gaia/steward/full/run-20261229T025000Z-13afce08/verify-19151f6f8dea.prompt.md"
+   }
   },
   "debt:credential_review:tests-fixtures-poisoned-skill-md:f6236e0e7eb2d6bf": {
    "assignments": [
