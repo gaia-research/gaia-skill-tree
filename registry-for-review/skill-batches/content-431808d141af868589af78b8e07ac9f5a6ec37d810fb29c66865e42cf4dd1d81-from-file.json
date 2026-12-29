@@ -1,0 +1,62 @@
+{
+  "batchId": "content-431808d141af868589af78b8e07ac9f5a6ec37d810fb29c66865e42cf4dd1d81-from-file",
+  "userId": "mbtiongson1",
+  "sourceRepo": "gaia-research/gaia-skill-tree",
+  "generatedAt": "2026-12-28T14:30:48Z",
+  "fromFile": true,
+  "knownSkills": [],
+  "proposedSkills": [
+    {
+      "id": "image-to-procedural-3d",
+      "name": "Image-to-Procedural 3D",
+      "type": "fusion",
+      "prerequisites": [
+        "code-generation",
+        "reference-guided-visual-iteration"
+      ],
+      "description": "Reconstructs the object in a single reference image as editable procedural 3D source code, by decomposing it into a structured specification of parts, proportions and materials, building it in gated passes, and comparing renders against the reference before each next pass.",
+      "attribution": {
+        "upstream_author": "img2threejs",
+        "skill_file_url": "https://github.com/img2threejs/img2threejs/blob/main/SKILL.md",
+        "type": "attributed"
+      },
+      "evidence": [
+        {
+          "grade": "C",
+          "type": "repo",
+          "url": "https://github.com/img2threejs/img2threejs/blob/main/SKILL.md",
+          "notes": "Provenance reference only, not a scoring grade. NEW GENERIC. Nearest neighbour is reference-guided-visual-iteration: that generic is a compare-and-fix loop over any visual work; this one requires a part-level object specification and yields a reusable editable model. Test for the split: does the output keep named, separately editable parts? Reviewer cautions: a plain request routes to the textured lane, which needs a paid external generator, when one is configured, so only the procedural lane is proposed here; third-party reviews report weak silhouettes and human figures. Licence: Apache-2.0. SKILL.md read 2026-12-28, sha256 0145157a0acb1df8712ddf834d4548cc6d0ab7035b054014339ec6d4594cdbb3; commit not pinned. Upstream claims are author-reported and not independently verified."
+        }
+      ],
+      "named": {
+        "contributor": "img2threejs",
+        "skill_name": "img2threejs",
+        "links_github": "https://github.com/img2threejs/img2threejs/blob/main/SKILL.md",
+        "level": "2\u2605"
+      },
+      "sourceRepo": "gaia-research/gaia-skill-tree",
+      "lifecycle": "pending"
+    }
+  ],
+  "similarity": [
+    {
+      "sourceSkillId": "image-to-procedural-3d",
+      "targetSkillId": "animation-performance",
+      "score": 0.512,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "image-to-procedural-3d",
+      "targetSkillId": "image-generate",
+      "score": 0.5,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "image-to-procedural-3d",
+      "targetSkillId": "personal",
+      "score": 0.488,
+      "reason": "Lexical similarity from Gaia push scan."
+    }
+  ],
+  "submissionKey": "431808d141af868589af78b8e07ac9f5a6ec37d810fb29c66865e42cf4dd1d81"
+}
