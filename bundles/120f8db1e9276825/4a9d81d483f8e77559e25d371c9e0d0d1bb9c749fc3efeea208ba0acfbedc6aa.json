@@ -1,0 +1,37 @@
+{
+  "bundleId": "4a9d81d483f8e77559e25d371c9e0d0d1bb9c749fc3efeea208ba0acfbedc6aa",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "6c3616b3a0f33f091f427de7d70e1dc1d6166e7d04ff716968511713c3b3b4b6",
+        "size": 5151
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "0d000c5c2f0fc4b12de2886c3a0e7dff60ddf4cc0c00862ebde42b63722be6e4",
+        "size": 2732
+      }
+    },
+    "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b8-census-py:8e57bfd7d499c5f3",
+    "dispatchId": "dispatch-99fb37ed14ea015aabe1",
+    "dispatchReceiptId": "steward-20261229T031250Z-485aba333b89fe3a",
+    "kind": "build",
+    "noChange": false,
+    "parent": "f56b4ff10f23ff565f4ea7d4cedfe21d262ec2bef02d106461ca149cf26bf759",
+    "scanReceiptId": "steward-20261229T031250Z-d08ea65da7e19d3f",
+    "sourceCommit": "82cc45b49a5bbec4983acecf928b3f8fd7bed081",
+    "summary": "3 credential-assignment findings in test_b8_census.py dispositioned D2 synthetic-test-fixture",
+    "writer": {
+      "agentId": "builder-haiku-5.5-120f8db1e927",
+      "effort": "medium",
+      "model": "haiku",
+      "role": "builder",
+      "runId": "run-20261229T025000Z-13afce08"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-29T03:36:00Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}

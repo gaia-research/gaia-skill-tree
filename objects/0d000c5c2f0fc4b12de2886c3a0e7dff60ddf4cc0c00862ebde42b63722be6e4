@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft 'debt:credential_review:tests-steward-issuehygiene-test-b8-census-py:8e57bfd7d499c5f3' --write",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/055f6db7f83bf7eb-88b11cd7d986-0.json\nfounder/steward/security-dispositions/055f6db7f83bf7eb-817d1450133f-0.json\nfounder/steward/security-dispositions/055f6db7f83bf7eb-529e66593269-0.json\nexit=0"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --stat dev/steward-integration...HEAD; git diff --name-only dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": " .../055f6db7f83bf7eb-529e66593269-0.json               | 18 ++++++++++++++++++\n .../055f6db7f83bf7eb-817d1450133f-0.json               | 18 ++++++++++++++++++\n .../055f6db7f83bf7eb-88b11cd7d986-0.json               | 18 ++++++++++++++++++\n 3 files changed, 54 insertions(+)\nfounder/steward/security-dispositions/055f6db7f83bf7eb-529e66593269-0.json\nfounder/steward/security-dispositions/055f6db7f83bf7eb-817d1450133f-0.json\nfounder/steward/security-dispositions/055f6db7f83bf7eb-88b11cd7d986-0.json\n"
+    },
+    {
+      "contractIndex": 3,
+      "command": "statement",
+      "exitCode": 0,
+      "output": "Lines 96, 97, 98 of tests/steward/issuehygiene/test_b8_census.py are assert statements inside test_a_short_dotted_token_assignment_is_scrubbed (def at line 95). Each feeds a placeholder-shaped literal into scrub() and asserts absence. The comment at lines 92-93 states these are synthetic positive fixtures (#2283 D2). No file in the repository imports test_b8_census (grep for the module name across *.py: no matches). Records: 88b11cd7d986 (line 96), 817d1450133f (line 97), 529e66593269 (line 98). policy D2, disposition synthetic-test-fixture."
+    },
+    {
+      "contractIndex": 3,
+      "command": "python scripts/check_security_dispositions.py",
+      "exitCode": 0,
+      "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here"
+    },
+    {
+      "contractIndex": 3,
+      "command": "python -m pytest tests/steward/test_credential_dispositions.py -q",
+      "exitCode": 0,
+      "output": "257 passed in 75.64s (0:01:15)"
+    },
+    {
+      "contractIndex": 4,
+      "command": "verify verifiedBy/verifiedAt/verificationReceipt empty in the three records",
+      "exitCode": 0,
+      "output": "055f6db7f83bf7eb-529e66593269-0.json verifier fields empty\n055f6db7f83bf7eb-817d1450133f-0.json verifier fields empty\n055f6db7f83bf7eb-88b11cd7d986-0.json verifier fields empty"
+    }
+  ]
+}

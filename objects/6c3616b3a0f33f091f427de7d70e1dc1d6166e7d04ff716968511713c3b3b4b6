@@ -1,0 +1,72 @@
+diff --git a/founder/steward/security-dispositions/055f6db7f83bf7eb-529e66593269-0.json b/founder/steward/security-dispositions/055f6db7f83bf7eb-529e66593269-0.json
+new file mode 100644
+index 000000000..d079a3487
+--- /dev/null
++++ b/founder/steward/security-dispositions/055f6db7f83bf7eb-529e66593269-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-steward-issuehygiene-test-b8-census-py:055f6db7f83bf7eb",
++  "path": "tests/steward/issuehygiene/test_b8_census.py",
++  "line": 98,
++  "pattern": "credential-assignment",
++  "fingerprint": "529e66593269",
++  "occurrence": 0,
++  "contextSha256": "bf27855fba46776520e4bbd59a74fa7bab9d4e06d50b03f77fdd2f9c232981d9",
++  "policy": "D2",
++  "disposition": "synthetic-test-fixture",
++  "evidence": "Line 98 of tests/steward/issuehygiene/test_b8_census.py is one of three assert statements (lines 96-98) inside test_a_short_dotted_token_assignment_is_scrubbed (defined at line 95). Each assertion feeds a short, placeholder-shaped dotted literal into scrub() and checks that the placeholder is absent from the output. The matched value is a test input, not a credential. The comment at lines 92-93 states these are synthetic positive fixtures, not issuer-provided credentials (#2283 D2). Reproduce: grep -rn for the module name test_b8_census across *.py returns no importer, so only pytest discovery reaches this module. Reproduce the assertion context with: sed -n '92,98p' tests/steward/issuehygiene/test_b8_census.py.",
++  "author": "builder-haiku-5.5-e7c2",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/055f6db7f83bf7eb-817d1450133f-0.json b/founder/steward/security-dispositions/055f6db7f83bf7eb-817d1450133f-0.json
+new file mode 100644
+index 000000000..9ac3d1233
+--- /dev/null
++++ b/founder/steward/security-dispositions/055f6db7f83bf7eb-817d1450133f-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-steward-issuehygiene-test-b8-census-py:055f6db7f83bf7eb",
++  "path": "tests/steward/issuehygiene/test_b8_census.py",
++  "line": 97,
++  "pattern": "credential-assignment",
++  "fingerprint": "817d1450133f",
++  "occurrence": 0,
++  "contextSha256": "fa883cb099d960d5706127f113bdbb5eb32d6576737f8fbef6be8d35e15fa082",
++  "policy": "D2",
++  "disposition": "synthetic-test-fixture",
++  "evidence": "Line 97 of tests/steward/issuehygiene/test_b8_census.py is one of three assert statements (lines 96-98) inside test_a_short_dotted_token_assignment_is_scrubbed (defined at line 95). Each assertion feeds a short, placeholder-shaped dotted literal into scrub() and checks that the placeholder is absent from the output. The matched value is a test input, not a credential. The comment at lines 92-93 states these are synthetic positive fixtures, not issuer-provided credentials (#2283 D2). Reproduce: grep -rn for the module name test_b8_census across *.py returns no importer, so only pytest discovery reaches this module. Reproduce the assertion context with: sed -n '92,98p' tests/steward/issuehygiene/test_b8_census.py.",
++  "author": "builder-haiku-5.5-e7c2",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/055f6db7f83bf7eb-88b11cd7d986-0.json b/founder/steward/security-dispositions/055f6db7f83bf7eb-88b11cd7d986-0.json
+new file mode 100644
+index 000000000..468cdf762
+--- /dev/null
++++ b/founder/steward/security-dispositions/055f6db7f83bf7eb-88b11cd7d986-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-steward-issuehygiene-test-b8-census-py:055f6db7f83bf7eb",
++  "path": "tests/steward/issuehygiene/test_b8_census.py",
++  "line": 96,
++  "pattern": "credential-assignment",
++  "fingerprint": "88b11cd7d986",
++  "occurrence": 0,
++  "contextSha256": "ff3c296baf868394f3fae4d492b2c9e01c61ce9d9b5f981c28add538e83b9f34",
++  "policy": "D2",
++  "disposition": "synthetic-test-fixture",
++  "evidence": "Line 96 of tests/steward/issuehygiene/test_b8_census.py is one of three assert statements (lines 96-98) inside test_a_short_dotted_token_assignment_is_scrubbed (defined at line 95). Each assertion feeds a short, placeholder-shaped dotted literal into scrub() and checks that the placeholder is absent from the output. The matched value is a test input, not a credential. The comment at lines 92-93 states these are synthetic positive fixtures, not issuer-provided credentials (#2283 D2). Reproduce: grep -rn for the module name test_b8_census across *.py returns no importer, so only pytest discovery reaches this module. Reproduce the assertion context with: sed -n '92,98p' tests/steward/issuehygiene/test_b8_census.py.",
++  "author": "builder-haiku-5.5-e7c2",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
