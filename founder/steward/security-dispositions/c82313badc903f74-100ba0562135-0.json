@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "steward-credential-disposition-v3",
+  "debtId": "debt:credential_leak:tests-steward-issuehygiene-test-b7-scrub-py:c82313badc903f74",
+  "path": "tests/steward/issuehygiene/test_b7_scrub.py",
+  "line": 38,
+  "pattern": "bearer-token",
+  "fingerprint": "100ba0562135",
+  "occurrence": 0,
+  "contextSha256": "3f30d1c1fd1e333a1b067c08bac04e3a3699827702243a6f8cf698af65e01edb",
+  "policy": "D2",
+  "disposition": "synthetic-fixture",
+  "evidence": "Bearer row, line 38: Lines 38 sit in the SHAPES table of tests/steward/issuehygiene/test_b7_scrub.py, which the module header (lines 26-29) declares synthetic positive redaction fixtures (#2283 D2), not issuer-provided credentials. SHAPES is read only by the two parametrized scrub tests (lines 47-77); no other tracked file contains this value.",
+  "author": "builder-haiku-5.5-41a5d01d10c2",
+  "verifiedBy": "",
+  "verifiedAt": "",
+  "verificationReceipt": "",
+  "founderRuling": "steward-credential-reconciliation-2283"
+}
