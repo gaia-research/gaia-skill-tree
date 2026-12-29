@@ -1,5 +1,5 @@
 {
- "generation": 3049,
+ "generation": 3050,
  "lane": {
   "entries": [
    {
@@ -9078,7 +9078,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-29T02:50:00.227199Z",
-   "expiresAt": "2026-12-29T04:32:08.499396Z",
+   "expiresAt": "2026-12-29T04:34:54.568188Z",
    "holder": "run-20261229T025000Z-13afce08"
   }
  },
@@ -231560,6 +231560,29 @@
      "status": "pending",
      "stepId": "verify:6fdad234a042:1",
      "type": "agent.verify"
+    },
+    {
+     "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b5-identity-py:fd4b2d764f014c0f",
+     "emittedAt": "2026-12-29T04:04:53.983175Z",
+     "idempotencyKey": "verify:dispatch-d5b535c324efd4b35099:1",
+     "params": {
+      "allowedModels": [
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b5-identity-py:fd4b2d764f014c0f",
+      "effortRequired": true,
+      "forbiddenAgentIds": [
+       "builder-haiku-5.5-3528f76374dd"
+      ],
+      "verifierPromptPath": ".gaia/steward/full/run-20261229T025000Z-13afce08/verify-3528f76374dd.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "verify:3528f76374dd:1",
+     "type": "agent.verify"
     }
    ],
    "actor": "cli",
@@ -232737,6 +232760,14 @@
      "kind": "agent.verify",
      "status": "awaiting",
      "stepId": "verify:6fdad234a042:1"
+    },
+    {
+     "at": "2026-12-29T04:04:53.983175Z",
+     "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b5-identity-py:fd4b2d764f014c0f",
+     "idempotencyKey": "verify:dispatch-d5b535c324efd4b35099:1",
+     "kind": "agent.verify",
+     "status": "awaiting",
+     "stepId": "verify:3528f76374dd:1"
     }
    ],
    "thinkingEfforts": [
@@ -232791,7 +232822,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-29T04:02:08.499819Z",
+ "updatedAt": "2026-12-29T04:04:54.568739Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -235207,7 +235238,12 @@
    "source": "secret-scan",
    "state": "building",
    "updatedAt": "2026-12-29T03:36:37.204330Z",
-   "verification": null
+   "verification": {
+    "receipt": "steward-20261229T034905Z-e5479b84304c415f",
+    "stage": "awaiting-verifier",
+    "verdict": "pending",
+    "verifierPromptPath": ".gaia/steward/full/run-20261229T025000Z-13afce08/verify-3528f76374dd.prompt.md"
+   }
   },
   "debt:credential_review:tests-steward-issuehygiene-test-b6-census-live-p:1843164b45c73a87": {
    "assignments": [
