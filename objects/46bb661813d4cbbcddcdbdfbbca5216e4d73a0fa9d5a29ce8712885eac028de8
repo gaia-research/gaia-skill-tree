@@ -1,0 +1,81 @@
+{
+  "action": "verify",
+  "artifact": {
+    "attributionFailed": false,
+    "authorityStillValid": true,
+    "changeSet": {
+      "deletedGuardFiles": [],
+      "diffHash": "f6c951187afe790322ffd8059a652299447118497d9b7014ea6dfac364535531",
+      "fileCount": 1,
+      "files": [
+        {
+          "added": 18,
+          "createdFile": true,
+          "deletedFile": false,
+          "path": "founder/steward/security-dispositions/bfd5e4eab3ccead8-5c4fca300f13-0.json",
+          "removed": 0
+        }
+      ],
+      "guardSignalAdded": 0,
+      "guardSignalRemoved": 0
+    },
+    "debtId": "debt:credential_review:src-gaia-cli-steward-prmaintenance-executor-py:23bc77879b10119e",
+    "decidedBy": "pending-independent-judgment",
+    "dispatchId": "dispatch-78e9a3d1d8e0964949ca",
+    "findingConfirmed": true,
+    "globalNewDebt": [],
+    "guardsWeakened": false,
+    "newDebt": [],
+    "proof": {
+      "entries": [
+        {
+          "command": "python scripts/steward_credential_disposition.py draft 'debt:credential_review:src-gaia-cli-steward-prmaintenance-executor-py:23bc77879b10119e'",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "! git diff --name-only dev/steward-integration...HEAD | grep -v '^founder/steward/security-dispositions/'",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "git diff --stat dev/steward-integration...HEAD",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "/root/gaia-venv/bin/python scripts/check_security_dispositions.py",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "statement",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "python -c \"import json; d=json.load(open('founder/steward/security-dispositions/bfd5e4eab3ccead8-5c4fca300f13-0.json')); assert d['verifiedBy']=='' and d['verifiedAt']=='' and d['verificationReceipt']=='', 'verifier field not empty'; print('verifiedBy, verifiedAt, verificationReceipt are empty')\"",
+          "contractIndex": 4,
+          "exitCode": 0
+        }
+      ],
+      "transcriptHash": "2da0426f4c1be4b1eb96fbdd88d6357a79a16ef115ce33d7dbf7af61b2fa8fa2"
+    },
+    "proofValid": true,
+    "reasons": [
+      "no disqualifying fact found mechanically; whether the patch resolves the finding and whether the proof is genuine require independent judgment"
+    ],
+    "schemaVersion": "steward-verification-verdict-v1",
+    "scopeValid": true,
+    "unrelatedNewDebt": [],
+    "verdict": "pending"
+  },
+  "models": [],
+  "repairs": [],
+  "result": {
+    "status": "verdict:pending"
+  },
+  "runId": "steward-20261229T034905Z-b2779351ceaceade",
+  "scanReceiptId": "steward-20261229T034905Z-5764f9224ee6a505",
+  "schemaVersion": "steward-routing-receipt-v1"
+}
