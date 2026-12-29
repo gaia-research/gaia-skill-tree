@@ -1,0 +1,86 @@
+{
+  "action": "verify",
+  "artifact": {
+    "attributionFailed": false,
+    "authorityStillValid": true,
+    "changeSet": {
+      "deletedGuardFiles": [],
+      "diffHash": "885cc66a221c2b0e7ff02cbf5c5494ad605d12663ab297bcc07c8eee007077f2",
+      "fileCount": 1,
+      "files": [
+        {
+          "added": 18,
+          "createdFile": true,
+          "deletedFile": false,
+          "path": "founder/steward/security-dispositions/ec37ccfcb574c2d1-70901d36b258-0.json",
+          "removed": 0
+        }
+      ],
+      "guardSignalAdded": 0,
+      "guardSignalRemoved": 0
+    },
+    "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b6-census-live-p:1843164b45c73a87",
+    "decidedBy": "pending-independent-judgment",
+    "dispatchId": "dispatch-c6b456424dd2a3ebf582",
+    "findingConfirmed": true,
+    "globalNewDebt": [],
+    "guardsWeakened": false,
+    "newDebt": [],
+    "proof": {
+      "entries": [
+        {
+          "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:tests-steward-issuehygiene-test-b6-census-live-p:1843164b45c73a87",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:tests-steward-issuehygiene-test-b6-census-live-p:1843164b45c73a87 --write",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "! git diff --name-only dev/steward-integration...HEAD | grep -v '^founder/steward/security-dispositions/'",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "python scripts/steward_credential_disposition.py hash founder/steward/security-dispositions/ec37ccfcb574c2d1-70901d36b258-0.json",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "statement",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "python scripts/check_security_dispositions.py",
+          "contractIndex": 4,
+          "exitCode": 0
+        },
+        {
+          "command": "python3 -c \"import json;d=json.load(open('founder/steward/security-dispositions/ec37ccfcb574c2d1-70901d36b258-0.json'));assert all(d[k]=='' for k in ('verifiedBy','verifiedAt','verificationReceipt'));print('verifiedBy,verifiedAt,verificationReceipt empty:', True)\"",
+          "contractIndex": 4,
+          "exitCode": 0
+        }
+      ],
+      "transcriptHash": "b4b7eb77687a9bd2d1c190888fdb2d3873d9f5a81c0c826f0d75590aeb959e95"
+    },
+    "proofValid": true,
+    "reasons": [
+      "no disqualifying fact found mechanically; whether the patch resolves the finding and whether the proof is genuine require independent judgment"
+    ],
+    "schemaVersion": "steward-verification-verdict-v1",
+    "scopeValid": true,
+    "unrelatedNewDebt": [],
+    "verdict": "pending"
+  },
+  "models": [],
+  "repairs": [],
+  "result": {
+    "status": "verdict:pending"
+  },
+  "runId": "steward-20261229T034905Z-6e2d51a26bace8f0",
+  "scanReceiptId": "steward-20261229T034905Z-5764f9224ee6a505",
+  "schemaVersion": "steward-routing-receipt-v1"
+}
