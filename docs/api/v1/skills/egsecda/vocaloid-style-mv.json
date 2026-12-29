@@ -1,0 +1,105 @@
+{
+  "id": "egsecda/vocaloid-style-mv",
+  "name": "Vocaloid-Style MV",
+  "contributor": "egsecda",
+  "level": "3★",
+  "type": "fusion",
+  "status": "named",
+  "trustMagnitude": 59.82,
+  "overallTrustGrade": "B",
+  "branch": "standard",
+  "rankWord": "Evolved",
+  "medallion": "◇",
+  "_links": {
+    "self": "/api/v1/skills/egsecda/vocaloid-style-mv.json",
+    "contributor": "/api/v1/contributors/egsecda.json",
+    "list": "/api/v1/skills/index.json"
+  },
+  "fusionScore": 180.0,
+  "fusionScoreVersion": "yggdrasil-iii-v1",
+  "fusionBreakdown": {
+    "directCount": 3,
+    "transitiveCount": 9,
+    "maxDepth": 3,
+    "nestedSuiteCount": 0
+  },
+  "title": "The Songbird Animator",
+  "genericSkillRef": "anime-music-video",
+  "origin": true,
+  "description": "Turns a song and its lyrics into an anime music video with an original character, animated lyrics and shots locked to the beat, rendered by code to 16:9 and 9:16. At full quality, the character art comes from a separate image generator.",
+  "apexGateStatus": {
+    "aGradedOriginsGte5": false,
+    "sourceTenureDaysGte180AorS": false,
+    "directNestedSuiteGte1": false,
+    "depth2OnlyReachableGte1": false,
+    "overallGradeS": false,
+    "apexPromotionPrSigned": false,
+    "crossOrgVerifier": null,
+    "systemWideCap": null
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/EGSECDA/vocaloid-style-mv-pipeline",
+      "evaluator": "mbtiongson1",
+      "date": "2026-12-29",
+      "type": "repo-own",
+      "notes": "Repository-level row, not skill-specific validation. 5 commits and 2 human contributor(s) from full git history at 1b13be4d1669, read 2026-12-29; bots and duplicate identities excluded.",
+      "commits": 5,
+      "contributors": 2,
+      "skillCountInRepo": 1,
+      "sourceStartedAt": "2026-10-04"
+    },
+    {
+      "source": "https://github.com/EGSECDA/vocaloid-style-mv-pipeline/blob/main/skills/vocaloid-style-mv/SKILL.md",
+      "evaluator": "mbtiongson1",
+      "date": "2026-12-29",
+      "type": "github-stars-own",
+      "notes": "373 stars on EGSECDA/vocaloid-style-mv-pipeline, read from the GitHub API on 2026-12-29. Whole-repository adoption, not skill-specific usage.",
+      "stars": 373,
+      "skillCountInRepo": 1,
+      "sourceStartedAt": "2026-10-04",
+      "grade": "B"
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-12-29T11:20:55Z",
+      "action": "add",
+      "contributor": "mbtiongson1",
+      "details": "Added named skill egsecda/vocaloid-style-mv"
+    },
+    {
+      "timestamp": "2026-12-29T11:22:14Z",
+      "action": "evidence_added",
+      "contributor": "mbtiongson1",
+      "details": "Added evidence from https://github.com/EGSECDA/vocaloid-style-mv-pipeline (type: repo-own)"
+    },
+    {
+      "timestamp": "2026-12-29T11:26:02Z",
+      "action": "evidence_added",
+      "contributor": "mbtiongson1",
+      "details": "Added evidence from https://github.com/EGSECDA/vocaloid-style-mv-pipeline/blob/main/skills/vocaloid-style-mv/SKILL.md (type: github-stars-own)"
+    },
+    {
+      "timestamp": "2026-12-29T11:39:17Z",
+      "action": "note",
+      "contributor": "mbtiongson1",
+      "details": "Updated the named skill description."
+    },
+    {
+      "timestamp": "2026-12-29T11:43:45Z",
+      "action": "rank_up",
+      "contributor": "mbtiongson1",
+      "details": "Calibrated level from 1★ to 3★"
+    },
+    {
+      "timestamp": "2026-12-29T11:43:53Z",
+      "action": "recalibrate_trust_magnitude",
+      "contributor": "mbtiongson1",
+      "details": "TM (none) -> 59.82, grade (none) -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+    }
+  ],
+  "links": {
+    "github": "https://github.com/EGSECDA/vocaloid-style-mv-pipeline/blob/main/skills/vocaloid-style-mv/SKILL.md"
+  }
+}

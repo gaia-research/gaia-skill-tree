@@ -58,7 +58,7 @@
 ## Upgrade Path
 
 ```
-GAIA SKILL TREE — garrytan  ·  generated 2026-12-28
+GAIA SKILL TREE — garrytan  ·  generated 2026-12-29
 ══════════════════════════════════════════════════════════════════════
 ✓ = owned   · = unowned   ◆ Suite (4★ Extra · 5★ Ultimate · 6★ Apex) · ◉ Unique (4★ · 5★ Unique Ultimate · 6★ Unique Impossible) · ○ Basic   ·   · = fusion (requires component skills)   ·   [N★] = top named-variant stars (blank = no named implementation yet) · (↑ see above) = shared prerequisite
 Shared prerequisites marked (↑ see above) on second occurrence.
@@ -421,6 +421,17 @@ Shared prerequisites marked (↑ see above) on second occurrence.
      ├─ · ○ arcmira/find-quotes  [2★]  (↑ see above)
      └─ ✓ ○ garrytan/context-audit  [2★]
 
+· ◆ remi-kailli/procedural-blender-animation  [3★]
+  ├─ · ○ heygen-com/hyperframes-creative  [3★]
+  ├─ ✓ ○ garrytan/benchmark  [2★]
+  ├─ · ○ remi-kailli/three-d-character-modeling  [2★]
+  └─ · ○ emilkowalski/animate  [4★]
+
+· ◆ majidmanzarpour/threejs-game-director  [3★]
+  ├─ ✓ ○ emilkowalski/write-swift  [4★]
+  ├─ ✓ ○ garrytan/benchmark  [2★]
+  └─ · ○ cloudai-x/threejs-fundamentals  [3★]
+
 · ◆ firecrawl/firecrawl-skills  [3★]
   ├─ ✓ · firecrawl/firecrawl-build-scrape  [4★]
   │  ├─ · ○ firecrawl/firecrawl-build-search  [3★]
@@ -495,6 +506,13 @@ Uniques — Basic Skills that reached elite mastery (4★+) through depth alone,
   ✓ ◉ emilkowalski/prototype  [4★]
     ├─ ✓ ○ garrytan/benchmark  [2★]
     └─ · ○ /plan-decompose
+  · ◉ img2threejs/img2threejs  [4★]
+    ├─ ✓ ○ emilkowalski/write-swift  [4★]
+    ├─ · ○ remi-kailli/three-d-character-modeling  [2★]
+    └─ · · leonxlnx/cook  [4★]
+       ├─ ✓ ○ emilkowalski/write-swift  [4★]  (↑ see above)
+       ├─ ✓ ○ garrytan/benchmark  [2★]
+       └─ · ○ leonxlnx/image-to-code-skill  [2★]
   · ◉ t3dotgg/full-stop  [4★]
     ├─ ✓ · t3dotgg/takeover  [3★]
     │  ├─ ✓ · garrytan/plan-eng-review  [3★]
@@ -516,10 +534,6 @@ Uniques — Basic Skills that reached elite mastery (4★+) through depth alone,
     ├─ · ○ /self-critique
     ├─ ✓ ○ garrytan/benchmark  [2★]
     └─ · ○ /chain-of-thought
-  · ◉ leonxlnx/cook  [4★]
-    ├─ ✓ ○ emilkowalski/write-swift  [4★]
-    ├─ ✓ ○ garrytan/benchmark  [2★]
-    └─ · ○ leonxlnx/image-to-code-skill  [2★]
   ✓ ◉ zhaoxuya520/reverse-skill  [4★]
     ├─ ✓ · garrytan/plan-eng-review  [3★]
     │  ├─ ✓ ○ emilkowalski/write-swift  [4★]
@@ -551,6 +565,13 @@ Uniques — Basic Skills that reached elite mastery (4★+) through depth alone,
     │  └─ · ○ /prompt-injection-defense
     └─ ✓ ○ emilkowalski/find-animation-opportunities  [4★]
   ✓ ◉ nextlevelbuilder/ui-ux-pro-max  [4★]
+  · ◉ tielixir/blender-anything  [4★]
+    ├─ · ○ /code-execution
+    ├─ · ○ remi-kailli/three-d-character-modeling  [2★]
+    └─ · · leonxlnx/cook  [4★]
+       ├─ ✓ ○ emilkowalski/write-swift  [4★]
+       ├─ ✓ ○ garrytan/benchmark  [2★]
+       └─ · ○ leonxlnx/image-to-code-skill  [2★]
   · ◉ emilkowalski/mobile-native  [4★]
     ├─ ✓ · garrytan/plan-eng-review  [3★]
     │  ├─ ✓ ○ emilkowalski/write-swift  [4★]

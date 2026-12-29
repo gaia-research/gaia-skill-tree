@@ -1,0 +1,99 @@
+{
+  "id": "majidmanzarpour/threejs-game-ui-designer",
+  "name": "Three.js Game UI Designer",
+  "contributor": "majidmanzarpour",
+  "level": "2★",
+  "type": "fusion",
+  "status": "named",
+  "trustMagnitude": 49.9,
+  "overallTrustGrade": "C",
+  "branch": "standard",
+  "rankWord": "Named",
+  "medallion": "◇",
+  "_links": {
+    "self": "/api/v1/skills/majidmanzarpour/threejs-game-ui-designer.json",
+    "contributor": "/api/v1/contributors/majidmanzarpour.json",
+    "list": "/api/v1/skills/index.json"
+  },
+  "fusionScore": 80.0,
+  "fusionScoreVersion": "yggdrasil-iii-v1",
+  "fusionBreakdown": {
+    "directCount": 4,
+    "transitiveCount": 4,
+    "maxDepth": 1,
+    "nestedSuiteCount": 0
+  },
+  "title": "The HUD Designer",
+  "genericSkillRef": "design-generation",
+  "origin": false,
+  "description": "Designs game interfaces for Three.js, including HUDs, menus, overlays, touch controls, safe areas and text fit.",
+  "apexGateStatus": {
+    "aGradedOriginsGte5": false,
+    "sourceTenureDaysGte180AorS": true,
+    "directNestedSuiteGte1": false,
+    "depth2OnlyReachableGte1": false,
+    "overallGradeS": false,
+    "apexPromotionPrSigned": false,
+    "crossOrgVerifier": null,
+    "systemWideCap": null
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/majidmanzarpour/threejs-game-skills",
+      "evaluator": "mbtiongson1",
+      "date": "2026-12-29",
+      "type": "repo-own",
+      "notes": "Repository-level row, not skill-specific validation. 16 commits and 1 human contributor(s) from full git history at def2d5b2525b, read 2026-12-29; bots and duplicate identities excluded.",
+      "commits": 16,
+      "contributors": 1,
+      "skillCountInRepo": 10,
+      "sourceStartedAt": "2026-06-14"
+    },
+    {
+      "source": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-game-ui-designer/SKILL.md",
+      "evaluator": "mbtiongson1",
+      "date": "2026-12-29",
+      "type": "github-stars-own",
+      "notes": "4088 stars on majidmanzarpour/threejs-game-skills, read from the GitHub API on 2026-12-29. Whole-repository adoption, not skill-specific usage.",
+      "stars": 4088,
+      "skillCountInRepo": 10,
+      "sourceStartedAt": "2026-06-14",
+      "grade": "A"
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-12-29T11:21:27Z",
+      "action": "add",
+      "contributor": "mbtiongson1",
+      "details": "Added named skill majidmanzarpour/threejs-game-ui-designer"
+    },
+    {
+      "timestamp": "2026-12-29T11:24:07Z",
+      "action": "evidence_added",
+      "contributor": "mbtiongson1",
+      "details": "Added evidence from https://github.com/majidmanzarpour/threejs-game-skills (type: repo-own)"
+    },
+    {
+      "timestamp": "2026-12-29T11:27:56Z",
+      "action": "evidence_added",
+      "contributor": "mbtiongson1",
+      "details": "Added evidence from https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-game-ui-designer/SKILL.md (type: github-stars-own)"
+    },
+    {
+      "timestamp": "2026-12-29T11:41:22Z",
+      "action": "rank_up",
+      "contributor": "mbtiongson1",
+      "details": "Calibrated level from 1★ to 2★"
+    },
+    {
+      "timestamp": "2026-12-29T11:41:30Z",
+      "action": "recalibrate_trust_magnitude",
+      "contributor": "mbtiongson1",
+      "details": "TM (none) -> 49.9, grade (none) -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+    }
+  ],
+  "links": {
+    "github": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-game-ui-designer/SKILL.md"
+  }
+}

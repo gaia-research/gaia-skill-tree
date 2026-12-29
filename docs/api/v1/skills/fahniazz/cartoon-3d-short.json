@@ -15,17 +15,17 @@
     "contributor": "/api/v1/contributors/fahniazz.json",
     "list": "/api/v1/skills/index.json"
   },
-  "fusionScore": 160.0,
+  "fusionScore": 120.0,
   "fusionScoreVersion": "yggdrasil-iii-v1",
   "fusionBreakdown": {
-    "directCount": 8,
-    "transitiveCount": 8,
-    "maxDepth": 1,
+    "directCount": 2,
+    "transitiveCount": 6,
+    "maxDepth": 2,
     "nestedSuiteCount": 0
   },
   "title": "Cartoon 3D Short",
-  "genericSkillRef": "video-composition",
-  "origin": false,
+  "genericSkillRef": "character-story-video",
+  "origin": true,
   "description": "Makes a 55-70 second vertical cartoon story short with 2D characters in a 3D world, rendered with three.js inside Remotion, in painted, PBR, diorama or voxel looks, following proven story formulas. Credits an MIT-licensed upstream skill by Mr omi and carries its own licence.",
   "apexGateStatus": {
     "aGradedOriginsGte5": false,

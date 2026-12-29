@@ -3,7 +3,7 @@ id: fahniazz/minecraft-story
 name: Minecraft Story
 contributor: fahniazz
 origin: false
-genericSkillRef: video-composition
+genericSkillRef: character-story-video
 status: named
 level: 3★
 description: 'Produces fictional vertical Minecraft story videos in the In this world
@@ -12,7 +12,7 @@ description: 'Produces fictional vertical Minecraft story videos in the In this 
   shot list, an illustrated storyboard gate, parallel section keying, a draft gate
   and a final 2K 60 fps render with stems, captions and a publish package.'
 createdAt: '2026-12-21'
-updatedAt: '2026-12-21'
+updatedAt: '2026-12-29'
 title: Minecraft Story
 links:
   github: https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-story/SKILL.md

@@ -1,30 +1,30 @@
 {
   "schema": "gaia.skill-index/v2",
-  "generatedAt": "2026-12-27T00:00:00.000Z",
+  "generatedAt": "2026-12-29T00:00:00.000Z",
   "source": "https://gaiaskilltree.com",
-  "sourceDigest": "sha256:ac7cd551b1e18b90a91a2b0d57a6131eb53844883808752dd254fcfae013838d",
-  "sourceRevision": "sha256:ac7cd551b1e18b90a91a2b0d57a6131eb53844883808752dd254fcfae013838d",
+  "sourceDigest": "sha256:ea8b74cf74cd907d24dee71f52d05224600746ad446cd1d7ef54d353777fb677",
+  "sourceRevision": "sha256:ea8b74cf74cd907d24dee71f52d05224600746ad446cd1d7ef54d353777fb677",
   "sourceWorkflow": "gaia-skill-tree/scripts/generateNamedIndex.py -> registry/named-skills.json",
   "builder": {
     "version": "skill-index-builder/0.2.0",
     "expansion": "generated"
   },
   "stats": {
-    "docs": 478,
+    "docs": 498,
     "awaitingClassification": 44,
     "unreachable": 56,
-    "missingTags": 315,
+    "missingTags": 335,
     "expandedDocs": 385,
     "staleExpansions": 1,
     "avgFieldLen": {
-      "name": 2.2218,
-      "id": 3.4477,
-      "title": 2.6192,
-      "tags": 2.2448,
-      "genericSkillRef": 2.3598,
-      "expansions": 62.8222,
-      "terms": 51.0753,
-      "description": 33.6715
+      "name": 2.257,
+      "id": 3.49,
+      "title": 2.6345,
+      "tags": 2.1546,
+      "genericSkillRef": 2.3655,
+      "expansions": 60.2992,
+      "terms": 49.0241,
+      "description": 33.3353
     }
   },
   "docs": [
@@ -2794,6 +2794,33 @@
       }
     },
     {
+      "id": "adithya-s-k/manimce-best-practices",
+      "name": "ManimCE Best Practices",
+      "title": "The Proof Animator",
+      "contributor": "adithya-s-k",
+      "genericSkillRef": "mathematical-animation",
+      "description": "Guides mathematical animation in the Manim Community engine, covering scenes, LaTeX notation, coordinate systems, transforms and rendering.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/adithya-s-k/manim_skill/blob/main/skills/manimce-best-practices/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "3★",
+      "trust": {
+        "level": "3★",
+        "grade": "B",
+        "trustNumber": 77.24
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
       "id": "aj-geddes/causal-inference",
       "name": "causal-inference",
       "title": "Causal Inference",
@@ -4233,6 +4260,33 @@
       }
     },
     {
+      "id": "cloudai-x/threejs-fundamentals",
+      "name": "Three.js Fundamentals",
+      "title": "The Scene Keeper",
+      "contributor": "cloudai-x",
+      "genericSkillRef": "realtime-3d-scenes",
+      "description": "Sets up and maintains live Three.js scenes, covering cameras, renderer, object hierarchy, the animation loop, resizing, performance and resource cleanup.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/CloudAI-X/threejs-skills/blob/main/skills/threejs-fundamentals/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "3★",
+      "trust": {
+        "level": "3★",
+        "grade": "B",
+        "trustNumber": 98.14
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
       "id": "danielwh2/sprite-stacking",
       "name": "Sprite Stacking",
       "title": "Sprite Stacking",
@@ -4798,6 +4852,33 @@
       }
     },
     {
+      "id": "egsecda/vocaloid-style-mv",
+      "name": "Vocaloid-Style MV",
+      "title": "The Songbird Animator",
+      "contributor": "egsecda",
+      "genericSkillRef": "anime-music-video",
+      "description": "Turns a song and its lyrics into an anime music video with an original character, animated lyrics and shots locked to the beat, rendered by code to 16:9 and 9:16. At full quality, the character art comes from a separate image generator.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/EGSECDA/vocaloid-style-mv-pipeline/blob/main/skills/vocaloid-style-mv/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "3★",
+      "trust": {
+        "level": "3★",
+        "grade": "B",
+        "trustNumber": 59.82
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
       "id": "emilkowalski/animate",
       "name": "animate",
       "title": "Animate",
@@ -5153,7 +5234,7 @@
       "name": "Cartoon 3D Short",
       "title": "Cartoon 3D Short",
       "contributor": "fahniazz",
-      "genericSkillRef": "video-composition",
+      "genericSkillRef": "character-story-video",
       "description": "Makes a 55-70 second vertical cartoon story short with 2D characters in a 3D world, rendered with three.js inside Remotion, in painted, PBR, diorama or voxel looks, following proven story formulas. Credits an MIT-licensed upstream skill by Mr omi and carries its own licence.",
       "tags": [],
       "links": {
@@ -5207,7 +5288,7 @@
       "name": "Minecraft Story",
       "title": "Minecraft Story",
       "contributor": "fahniazz",
-      "genericSkillRef": "video-composition",
+      "genericSkillRef": "character-story-video",
       "description": "Produces fictional vertical Minecraft story videos in the In this world / In this town format rendered entirely in Remotion and three.js without opening the game: a director session locks the script and voice-over, then drives cast, shot list, an illustrated storyboard gate, parallel section keying, a draft gate and a final 2K 60 fps render with stems, captions and a publish package.",
       "tags": [],
       "links": {
@@ -19920,6 +20001,33 @@
       }
     },
     {
+      "id": "greensock/gsap-scrolltrigger",
+      "name": "GSAP ScrollTrigger",
+      "title": "The Scroll Conductor",
+      "contributor": "greensock",
+      "genericSkillRef": "scroll-animation",
+      "description": "Official guidance for linking animation to scroll with GSAP ScrollTrigger, covering triggers, scrub, pinning, refresh and cleanup.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/greensock/gsap-skills/blob/main/skills/gsap-scrolltrigger/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "4★",
+      "trust": {
+        "level": "4★",
+        "grade": "A",
+        "trustNumber": 135.28
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
       "id": "heygen-com/embedded-captions",
       "name": "Embedded Captions",
       "title": "The Typographic Director",
@@ -22729,6 +22837,33 @@
         "vector": null,
         "expandedBy": "skill-index-builder/0.1.0",
         "expandedFrom": "sha256:1b4208523e60"
+      }
+    },
+    {
+      "id": "img2threejs/img2threejs",
+      "name": "img2threejs",
+      "title": "The Photo Sculptor",
+      "contributor": "img2threejs",
+      "genericSkillRef": "image-to-procedural-3d",
+      "description": "Rebuilds the object in one image as an editable procedural Three.js model, in gated passes that compare each render with the photo. A separate textured mode needs a paid external generator.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/img2threejs/img2threejs/blob/main/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "4★",
+      "trust": {
+        "level": "4★",
+        "grade": "A",
+        "trustNumber": 130.15
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
       }
     },
     {
@@ -26214,6 +26349,202 @@
         "vector": null,
         "expandedBy": "skill-index-builder/0.1.0",
         "expandedFrom": "sha256:df5c243beb31"
+      }
+    },
+    {
+      "id": "majidmanzarpour/threejs-audio-generator",
+      "name": "Three.js Audio Generator",
+      "title": "The Sound Smith",
+      "contributor": "majidmanzarpour",
+      "genericSkillRef": "generative-media",
+      "description": "Generates and integrates sound effects, ambience, music and voice for Three.js games. Needs an ElevenLabs API key.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-audio-generator/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "2★",
+      "trust": {
+        "level": "2★",
+        "grade": "C",
+        "trustNumber": 49.9
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
+      "id": "majidmanzarpour/threejs-debug-profiler",
+      "name": "Three.js Debug Profiler",
+      "title": "The Frame Detective",
+      "contributor": "majidmanzarpour",
+      "genericSkillRef": "systematic-debugging",
+      "description": "Reproduces and fixes the root cause of Three.js game defects, and profiles draw calls, textures, memory and shader cost.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-debug-profiler/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "2★",
+      "trust": {
+        "level": "2★",
+        "grade": "C",
+        "trustNumber": 49.9
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
+      "id": "majidmanzarpour/threejs-game-director",
+      "name": "Three.js Game Director",
+      "title": "The Game Director",
+      "contributor": "majidmanzarpour",
+      "genericSkillRef": "playable-3d-game",
+      "description": "Directs a Three.js browser game from first playable loop to release by routing work to nine sibling skills. This suite lists 6 of 9: threejs-aaa-graphics-builder, threejs-aaa-vfx-builder and threejs-3d-generator are not in the registry yet, so install the full set from the upstream repository.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-game-director/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [
+        "majidmanzarpour/threejs-audio-generator",
+        "majidmanzarpour/threejs-debug-profiler",
+        "majidmanzarpour/threejs-game-ui-designer",
+        "majidmanzarpour/threejs-gameplay-systems",
+        "majidmanzarpour/threejs-image-generator",
+        "majidmanzarpour/threejs-qa-release"
+      ],
+      "registryOnly": false,
+      "classified": true,
+      "level": "3★",
+      "trust": {
+        "level": "3★",
+        "grade": "B",
+        "trustNumber": 92.65
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
+      "id": "majidmanzarpour/threejs-game-ui-designer",
+      "name": "Three.js Game UI Designer",
+      "title": "The HUD Designer",
+      "contributor": "majidmanzarpour",
+      "genericSkillRef": "design-generation",
+      "description": "Designs game interfaces for Three.js, including HUDs, menus, overlays, touch controls, safe areas and text fit.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-game-ui-designer/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "2★",
+      "trust": {
+        "level": "2★",
+        "grade": "C",
+        "trustNumber": 49.9
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
+      "id": "majidmanzarpour/threejs-gameplay-systems",
+      "name": "Three.js Gameplay Systems",
+      "title": "The Loop Builder",
+      "contributor": "majidmanzarpour",
+      "genericSkillRef": "playable-3d-game",
+      "description": "Builds the playable core of a Three.js browser game: starter scaffold, core loop, input, camera, collision, scoring, objectives and game feel.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-gameplay-systems/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "2★",
+      "trust": {
+        "level": "2★",
+        "grade": "C",
+        "trustNumber": 49.9
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
+      "id": "majidmanzarpour/threejs-image-generator",
+      "name": "Three.js Image Generator",
+      "title": "The Concept Painter",
+      "contributor": "majidmanzarpour",
+      "genericSkillRef": "image-generate",
+      "description": "Generates and edits 2D images for Three.js games, such as concept sheets, textures, skies, decals and icons. Needs a Gemini API key.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-image-generator/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "2★",
+      "trust": {
+        "level": "2★",
+        "grade": "C",
+        "trustNumber": 49.9
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
+      "id": "majidmanzarpour/threejs-qa-release",
+      "name": "Three.js QA Release",
+      "title": "The Launch Tester",
+      "contributor": "majidmanzarpour",
+      "genericSkillRef": "e2e-testing",
+      "description": "Tests a Three.js browser game in a real browser with playtests, responsive checks and visual baselines, then checks the production build before release.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-qa-release/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "2★",
+      "trust": {
+        "level": "2★",
+        "grade": "C",
+        "trustNumber": 49.9
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
       }
     },
     {
@@ -34996,6 +35327,202 @@
       }
     },
     {
+      "id": "remi-kailli/procedural-blender-animation",
+      "name": "Procedural Blender Animation",
+      "title": "The Film Pilot",
+      "contributor": "remi-kailli",
+      "genericSkillRef": "animated-3d-film",
+      "description": "Pilots a 3D film in Blender from brief to final render through preview gates, with twelve sibling craft skills. This suite lists 6 of 12: rigging, lookdev, mise-en-scene, finishing, hands-contacts and motion-principles are not in the registry yet, so install the full set from the upstream repository. The MIT licence covers the skills and code, not the characters, brand or media.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/procedural-blender-animation/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [
+        "remi-kailli/three-d-body-animation",
+        "remi-kailli/three-d-character-modeling",
+        "remi-kailli/three-d-face-modeling",
+        "remi-kailli/three-d-modeling",
+        "remi-kailli/three-d-quality-review",
+        "remi-kailli/three-d-staging"
+      ],
+      "registryOnly": false,
+      "classified": true,
+      "level": "3★",
+      "trust": {
+        "level": "3★",
+        "grade": "B",
+        "trustNumber": 56.06
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
+      "id": "remi-kailli/three-d-body-animation",
+      "name": "3D Body Animation",
+      "title": "The Body Actor",
+      "contributor": "remi-kailli",
+      "genericSkillRef": "character-animation",
+      "description": "Animates the body action and performance of a 3D character, covering key poses, weight, timing, overlap and locomotion. It does not design the character.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-body-animation/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "2★",
+      "trust": {
+        "level": "2★",
+        "grade": "C",
+        "trustNumber": 49.9
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
+      "id": "remi-kailli/three-d-character-modeling",
+      "name": "3D Character Modeling",
+      "title": "The Figure Sculptor",
+      "contributor": "remi-kailli",
+      "genericSkillRef": "modeling-3d",
+      "description": "Models a full stylized 3D character from reference sheets through to a rig-ready handoff.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-character-modeling/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "2★",
+      "trust": {
+        "level": "2★",
+        "grade": "C",
+        "trustNumber": 49.9
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
+      "id": "remi-kailli/three-d-face-modeling",
+      "name": "3D Face Modeling",
+      "title": "The Face Sculptor",
+      "contributor": "remi-kailli",
+      "genericSkillRef": "modeling-3d",
+      "description": "Models a stylized 3D face that stays smooth and can hold expressions, with gates before it is animated.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-face-modeling/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "2★",
+      "trust": {
+        "level": "2★",
+        "grade": "C",
+        "trustNumber": 49.9
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
+      "id": "remi-kailli/three-d-modeling",
+      "name": "3D Modeling",
+      "title": "The Mesh Maker",
+      "contributor": "remi-kailli",
+      "genericSkillRef": "modeling-3d",
+      "description": "Builds 3D meshes from references for a defined use, checking proportions, silhouette, construction detail and part interfaces.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-modeling/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "2★",
+      "trust": {
+        "level": "2★",
+        "grade": "C",
+        "trustNumber": 49.9
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
+      "id": "remi-kailli/three-d-quality-review",
+      "name": "3D Quality Review",
+      "title": "The Render Critic",
+      "contributor": "remi-kailli",
+      "genericSkillRef": "evaluate-output",
+      "description": "Reviews 3D work independently against set criteria, using inspection, measurement and a verdict for each element.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-quality-review/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "2★",
+      "trust": {
+        "level": "2★",
+        "grade": "C",
+        "trustNumber": 49.9
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
+      "id": "remi-kailli/three-d-staging",
+      "name": "3D Staging",
+      "title": "The Shot Planner",
+      "contributor": "remi-kailli",
+      "genericSkillRef": "creative-direction",
+      "description": "Plans a 3D film before production, defining its intent, story beats, storyboard and cameras.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-staging/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "2★",
+      "trust": {
+        "level": "2★",
+        "grade": "C",
+        "trustNumber": 49.9
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
       "id": "remotion-dev/remotion-best-practices",
       "name": "Remotion Best Practices",
       "title": "Remotion Best Practices",
@@ -41808,6 +42335,33 @@
         "level": "3★",
         "grade": "B",
         "trustNumber": 59.74
+      },
+      "retrieval": {
+        "expansions": [],
+        "terms": [],
+        "vector": null
+      }
+    },
+    {
+      "id": "tielixir/blender-anything",
+      "name": "Blender Anything",
+      "title": "The Scene Surveyor",
+      "contributor": "tielixir",
+      "genericSkillRef": "video-to-3d",
+      "description": "Rebuilds a real place or object in Blender at true scale from phone video, by solving the camera path, measuring with stated error, then matching the light to the footage.",
+      "tags": [],
+      "links": {
+        "github": "https://github.com/TiElixir/blender-anything/blob/main/skills/blender-anything/SKILL.md"
+      },
+      "installable": true,
+      "suiteComponents": [],
+      "registryOnly": false,
+      "classified": true,
+      "level": "4★",
+      "trust": {
+        "level": "4★",
+        "grade": "A",
+        "trustNumber": 115.56
       },
       "retrieval": {
         "expansions": [],

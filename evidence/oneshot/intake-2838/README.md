@@ -76,7 +76,7 @@ Read 2026-12-29. Commits and contributors come from full git history; stars from
 
 | Repository | Commit | Commits | Human contributors | Stars |
 |---|---|---|---|---|
-| [img2threejs/img2threejs](https://github.com/img2threejs/img2threejs) | `1f038f8865c7dfc16f14488f3317e8f058dd6c46` | 313 | 3 | 24175 |
+| [img2threejs/img2threejs](https://github.com/img2threejs/img2threejs) | `1f038f8865c7dfc16f14488f3317e8f058dd6c46` | 312 (plus 1 bot commit) | 3 | 24175 |
 | [EGSECDA/vocaloid-style-mv-pipeline](https://github.com/EGSECDA/vocaloid-style-mv-pipeline) | `1b13be4d16691efec540ef6aee25ed8a0ca5c317` | 5 | 2 | 373 |
 | [TiElixir/blender-anything](https://github.com/TiElixir/blender-anything) | `04adc9f1490c1af231711d3dea0bd6f707900f00` | 23 | 5 | 2770 |
 | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | `9dd1234d3a3bbc23be6d0d46bce63c2962b940c6` | 49 | 1 | 5828 |
@@ -84,3 +84,13 @@ Read 2026-12-29. Commits and contributors come from full git history; stars from
 | [remi-kailli/blender-procedural-animation-skill](https://github.com/remi-kailli/blender-procedural-animation-skill) | `66dc2e977c1fe51909d8094ee3bf30cf3f02d93e` | 26 | 2 | 290 |
 | [adithya-s-k/manim_skill](https://github.com/adithya-s-k/manim_skill) | `cef045011722d285692e3381d12d4d637da56e18` | 23 | 1 | 1481 |
 | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | `aed9cfd3277740755f6bfc1155c7aa645403b760` | 24 | 4 | 20635 |
+
+## Evidence audit
+
+An independent reviewer checked all 40 evidence rows against full git history before calibration: pass, with small fixes, all applied. Limits to know:
+
+- Link checks were made against git at the pinned commits. HTTP checks to github.com were blocked in the run environment.
+- Star rows measure the whole repository, not use of one skill.
+- `tielixir/blender-anything` reaches Grade A with 5 contributors. Three of them have one commit each, and the repository is 13 days old. With 3 contributors it would be Grade B.
+- `remi-kailli` skills and code are MIT. The characters, brand and media in that repository are not licensed for reuse, and none are copied here.
+- `fahniazz/cartoon-3d-short` and `fahniazz/minecraft-story` moved to `character-story-video` with unchanged evidence and stay at 3★. They compute to Grade A and could be raised to 4★ now that they lead their own bucket. Their source is outside this grant, so that is left to the founder.
