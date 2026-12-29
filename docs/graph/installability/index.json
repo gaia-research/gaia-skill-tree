@@ -563,6 +563,26 @@
       "resolvedRevision": null,
       "deliveredContentSha256": null
     },
+    "adithya-s-k/manimce-best-practices": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/adithya-s-k/manim_skill/blob/main/skills/manimce-best-practices/SKILL.md",
+        "owner": "adithya-s-k",
+        "repo": "manim_skill",
+        "ref": "main",
+        "subpath": "skills/manimce-best-practices",
+        "entrypoint": "skills/manimce-best-practices/SKILL.md",
+        "installSubpath": "skills/manimce-best-practices"
+      },
+      "currentSkillContentSha256": "203e036ebfbfd2c46a03d3575bd6e14b6f15627a2ff6fb7d18c471f8a7873636",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
     "aj-geddes/causal-inference": {
       "state": "unknown",
       "reason": "not-observed",
@@ -903,6 +923,26 @@
       "resolvedRevision": null,
       "deliveredContentSha256": null
     },
+    "cloudai-x/threejs-fundamentals": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/CloudAI-X/threejs-skills/blob/main/skills/threejs-fundamentals/SKILL.md",
+        "owner": "CloudAI-X",
+        "repo": "threejs-skills",
+        "ref": "main",
+        "subpath": "skills/threejs-fundamentals",
+        "entrypoint": "skills/threejs-fundamentals/SKILL.md",
+        "installSubpath": "skills/threejs-fundamentals"
+      },
+      "currentSkillContentSha256": "af7341ccf1a1549bd90a2cfd976e3c65b0ec0132ff5615c41c876fe5cf5b70a3",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
     "danielwh2/sprite-stacking": {
       "state": "unknown",
       "reason": "not-observed",
@@ -1038,6 +1078,26 @@
         "installSubpath": ".claude/skills/security/compliance"
       },
       "currentSkillContentSha256": "ea31797029d1822552d89eef35106eff1b7c335ffdb849f397d027fd1e7ac1b0",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "egsecda/vocaloid-style-mv": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/EGSECDA/vocaloid-style-mv-pipeline/blob/main/skills/vocaloid-style-mv/SKILL.md",
+        "owner": "EGSECDA",
+        "repo": "vocaloid-style-mv-pipeline",
+        "ref": "main",
+        "subpath": "skills/vocaloid-style-mv",
+        "entrypoint": "skills/vocaloid-style-mv/SKILL.md",
+        "installSubpath": "skills/vocaloid-style-mv"
+      },
+      "currentSkillContentSha256": "29c59408e4912793930d59b3bf9074204f70eafdc1815c0dc4e5601a567af2bd",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -1317,7 +1377,7 @@
         "entrypoint": "skills/cartoon-3d-short/SKILL.md",
         "installSubpath": "skills/cartoon-3d-short"
       },
-      "currentSkillContentSha256": "859240e71108c688490d05ec2667889a6e32d4baa1d3110809fd1a13e8f267c5",
+      "currentSkillContentSha256": "09078bf52af06b8a02922893c9870be2b160171c2ba3480c3b3485b24dcdce44",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -1357,7 +1417,7 @@
         "entrypoint": "skills/minecraft-story/SKILL.md",
         "installSubpath": "skills/minecraft-story"
       },
-      "currentSkillContentSha256": "9c5466b02374aa74e10a45e53be6c163ca7473f3fe924a66dd846f798651be0e",
+      "currentSkillContentSha256": "35f046acf98e17362281962a30850f34f39073601c945f37c7fb6de44d808c40",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -4687,6 +4747,26 @@
       "resolvedRevision": null,
       "deliveredContentSha256": null
     },
+    "greensock/gsap-scrolltrigger": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/greensock/gsap-skills/blob/main/skills/gsap-scrolltrigger/SKILL.md",
+        "owner": "greensock",
+        "repo": "gsap-skills",
+        "ref": "main",
+        "subpath": "skills/gsap-scrolltrigger",
+        "entrypoint": "skills/gsap-scrolltrigger/SKILL.md",
+        "installSubpath": "skills/gsap-scrolltrigger"
+      },
+      "currentSkillContentSha256": "1daa2a7d384c95573cea19e93cdcc5a3d7a8877c31f265864b11d723d3d5e158",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
     "heygen-com/embedded-captions": {
       "state": "unknown",
       "reason": "not-observed",
@@ -5214,6 +5294,26 @@
         "installSubpath": "skills/transformers-js"
       },
       "currentSkillContentSha256": "cac54d88eb572d7716a4dd8bcd1e44a7f64e7711ad6122516cb97011eff7ffcc",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "img2threejs/img2threejs": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/img2threejs/img2threejs/blob/main/SKILL.md",
+        "owner": "img2threejs",
+        "repo": "img2threejs",
+        "ref": "main",
+        "subpath": "",
+        "entrypoint": "SKILL.md",
+        "installSubpath": ""
+      },
+      "currentSkillContentSha256": "1ce53f8caaaf759b62d9492b2313d36711d524e266cbf2c8c4ff1368e6a35715",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6034,6 +6134,146 @@
         "installSubpath": ""
       },
       "currentSkillContentSha256": "adda253590f96f5507643275784aa1864895f06256d87e8437d88bc2e36d1279",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "majidmanzarpour/threejs-audio-generator": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-audio-generator/SKILL.md",
+        "owner": "majidmanzarpour",
+        "repo": "threejs-game-skills",
+        "ref": "main",
+        "subpath": "skills/threejs-audio-generator",
+        "entrypoint": "skills/threejs-audio-generator/SKILL.md",
+        "installSubpath": "skills/threejs-audio-generator"
+      },
+      "currentSkillContentSha256": "7c5d1cf8917b982afbacd048a32c2e7b194fd8fe8e5d123173ed53fa25bbda29",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "majidmanzarpour/threejs-debug-profiler": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-debug-profiler/SKILL.md",
+        "owner": "majidmanzarpour",
+        "repo": "threejs-game-skills",
+        "ref": "main",
+        "subpath": "skills/threejs-debug-profiler",
+        "entrypoint": "skills/threejs-debug-profiler/SKILL.md",
+        "installSubpath": "skills/threejs-debug-profiler"
+      },
+      "currentSkillContentSha256": "bd077d59e671e9af3cba435c615ab9002ee17146d9773119a533aac20d21f055",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "majidmanzarpour/threejs-game-director": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-game-director/SKILL.md",
+        "owner": "majidmanzarpour",
+        "repo": "threejs-game-skills",
+        "ref": "main",
+        "subpath": "skills/threejs-game-director",
+        "entrypoint": "skills/threejs-game-director/SKILL.md",
+        "installSubpath": "skills/threejs-game-director"
+      },
+      "currentSkillContentSha256": "1608a0ebdb4c991d6c6b0a20988777986fb8d08e1f1765e857dcc174dc17cb49",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "majidmanzarpour/threejs-game-ui-designer": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-game-ui-designer/SKILL.md",
+        "owner": "majidmanzarpour",
+        "repo": "threejs-game-skills",
+        "ref": "main",
+        "subpath": "skills/threejs-game-ui-designer",
+        "entrypoint": "skills/threejs-game-ui-designer/SKILL.md",
+        "installSubpath": "skills/threejs-game-ui-designer"
+      },
+      "currentSkillContentSha256": "623dd675b6e18c2e1d1fcac38d40cba708205f98a0996545d4bb8bcb910967d0",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "majidmanzarpour/threejs-gameplay-systems": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-gameplay-systems/SKILL.md",
+        "owner": "majidmanzarpour",
+        "repo": "threejs-game-skills",
+        "ref": "main",
+        "subpath": "skills/threejs-gameplay-systems",
+        "entrypoint": "skills/threejs-gameplay-systems/SKILL.md",
+        "installSubpath": "skills/threejs-gameplay-systems"
+      },
+      "currentSkillContentSha256": "64f282db6643e55d1b1f5ade1ca433b862ac28005f289b311fa30e907296d714",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "majidmanzarpour/threejs-image-generator": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-image-generator/SKILL.md",
+        "owner": "majidmanzarpour",
+        "repo": "threejs-game-skills",
+        "ref": "main",
+        "subpath": "skills/threejs-image-generator",
+        "entrypoint": "skills/threejs-image-generator/SKILL.md",
+        "installSubpath": "skills/threejs-image-generator"
+      },
+      "currentSkillContentSha256": "29331c7d8b716cec915284609489ba96f17c094632ece11e12685505919fdb49",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "majidmanzarpour/threejs-qa-release": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-qa-release/SKILL.md",
+        "owner": "majidmanzarpour",
+        "repo": "threejs-game-skills",
+        "ref": "main",
+        "subpath": "skills/threejs-qa-release",
+        "entrypoint": "skills/threejs-qa-release/SKILL.md",
+        "installSubpath": "skills/threejs-qa-release"
+      },
+      "currentSkillContentSha256": "26a27bd63a79b1d8b6b19d7099ab7519a176eccd238c32154ec55392badc66f5",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -7663,6 +7903,146 @@
       "resolvedRevision": null,
       "deliveredContentSha256": null
     },
+    "remi-kailli/procedural-blender-animation": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/procedural-blender-animation/SKILL.md",
+        "owner": "remi-kailli",
+        "repo": "blender-procedural-animation-skill",
+        "ref": "main",
+        "subpath": "skills/procedural-blender-animation",
+        "entrypoint": "skills/procedural-blender-animation/SKILL.md",
+        "installSubpath": "skills/procedural-blender-animation"
+      },
+      "currentSkillContentSha256": "acad60f38c0afb26caeebddab43d167bc6600e41b6fe20924e5e8e1ee99f1451",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "remi-kailli/three-d-body-animation": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-body-animation/SKILL.md",
+        "owner": "remi-kailli",
+        "repo": "blender-procedural-animation-skill",
+        "ref": "main",
+        "subpath": "skills/three-d-body-animation",
+        "entrypoint": "skills/three-d-body-animation/SKILL.md",
+        "installSubpath": "skills/three-d-body-animation"
+      },
+      "currentSkillContentSha256": "02bd71653c9cd0356e9655ac5b07e4796361d588365a65fa821c2df43cdcce13",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "remi-kailli/three-d-character-modeling": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-character-modeling/SKILL.md",
+        "owner": "remi-kailli",
+        "repo": "blender-procedural-animation-skill",
+        "ref": "main",
+        "subpath": "skills/three-d-character-modeling",
+        "entrypoint": "skills/three-d-character-modeling/SKILL.md",
+        "installSubpath": "skills/three-d-character-modeling"
+      },
+      "currentSkillContentSha256": "c4f97771d4c158852ba33894e1fa6adf4e86ff6eca72c0634fcfed0c0a467f93",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "remi-kailli/three-d-face-modeling": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-face-modeling/SKILL.md",
+        "owner": "remi-kailli",
+        "repo": "blender-procedural-animation-skill",
+        "ref": "main",
+        "subpath": "skills/three-d-face-modeling",
+        "entrypoint": "skills/three-d-face-modeling/SKILL.md",
+        "installSubpath": "skills/three-d-face-modeling"
+      },
+      "currentSkillContentSha256": "53fb195f8f4faba3d75abb48b8f46e9588fa5537c6a3df9cb59a668090e60290",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "remi-kailli/three-d-modeling": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-modeling/SKILL.md",
+        "owner": "remi-kailli",
+        "repo": "blender-procedural-animation-skill",
+        "ref": "main",
+        "subpath": "skills/three-d-modeling",
+        "entrypoint": "skills/three-d-modeling/SKILL.md",
+        "installSubpath": "skills/three-d-modeling"
+      },
+      "currentSkillContentSha256": "c7ab3a00c391e2ac2ab579830ae31ea91f52295d570513bf6a924ab2e83d2f05",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "remi-kailli/three-d-quality-review": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-quality-review/SKILL.md",
+        "owner": "remi-kailli",
+        "repo": "blender-procedural-animation-skill",
+        "ref": "main",
+        "subpath": "skills/three-d-quality-review",
+        "entrypoint": "skills/three-d-quality-review/SKILL.md",
+        "installSubpath": "skills/three-d-quality-review"
+      },
+      "currentSkillContentSha256": "2fcc86ea65507a5b10937df89970a6608a4f12adbfe4a93e8d91776d506555f7",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "remi-kailli/three-d-staging": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-staging/SKILL.md",
+        "owner": "remi-kailli",
+        "repo": "blender-procedural-animation-skill",
+        "ref": "main",
+        "subpath": "skills/three-d-staging",
+        "entrypoint": "skills/three-d-staging/SKILL.md",
+        "installSubpath": "skills/three-d-staging"
+      },
+      "currentSkillContentSha256": "83d29a8b564f7ef0142420deb438470e92492f1805ab90376f5ac96c8825f89c",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
     "remotion-dev/remotion-best-practices": {
       "state": "unknown",
       "reason": "not-observed",
@@ -9122,6 +9502,26 @@
         "installSubpath": "skills/qt-qml-review"
       },
       "currentSkillContentSha256": "1115925b7d84122b61bc32a2d530ae39ab13253155d1a8be47d7cd69eacebe51",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "tielixir/blender-anything": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/TiElixir/blender-anything/blob/main/skills/blender-anything/SKILL.md",
+        "owner": "TiElixir",
+        "repo": "blender-anything",
+        "ref": "main",
+        "subpath": "skills/blender-anything",
+        "entrypoint": "skills/blender-anything/SKILL.md",
+        "installSubpath": "skills/blender-anything"
+      },
+      "currentSkillContentSha256": "627aa32ac754e304e6d3d776ecf6dc5435c37c612c6b7fdf6fb0ab84a8975043",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,

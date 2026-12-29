@@ -7,7 +7,7 @@
       "level": "3★",
       "trustMagnitude": 105.8,
       "overallTrustGrade": "A",
-      "fusionScore": 160.0,
+      "fusionScore": 120.0,
       "contributor": "fahniazz",
       "type": "fusion",
       "branch": "standard",
@@ -16,7 +16,7 @@
       "_links": {
         "self": "/api/v1/skills/fahniazz/cartoon-3d-short.json"
       },
-      "genericSkillRef": "video-composition"
+      "genericSkillRef": "character-story-video"
     },
     {
       "id": "fahniazz/minecraft-shorts",
@@ -24,7 +24,7 @@
       "level": "3★",
       "trustMagnitude": 105.8,
       "overallTrustGrade": "A",
-      "fusionScore": 160.0,
+      "fusionScore": 80.0,
       "contributor": "fahniazz",
       "type": "fusion",
       "branch": "standard",
@@ -41,7 +41,7 @@
       "level": "3★",
       "trustMagnitude": 105.8,
       "overallTrustGrade": "A",
-      "fusionScore": 160.0,
+      "fusionScore": 120.0,
       "contributor": "fahniazz",
       "type": "fusion",
       "branch": "standard",
@@ -50,7 +50,7 @@
       "_links": {
         "self": "/api/v1/skills/fahniazz/minecraft-story.json"
       },
-      "genericSkillRef": "video-composition"
+      "genericSkillRef": "character-story-video"
     },
     {
       "id": "fahniazz/captions",
