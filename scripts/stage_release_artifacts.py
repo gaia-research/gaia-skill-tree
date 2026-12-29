@@ -17,6 +17,7 @@ ARTIFACTS = (
     "docs/index.html",
     "docs/tree.md",
     "docs/sitemap.xml",
+    ":(glob)docs/named/records/**/*.html",
     "docs/css/tokens.css",
     "docs/graph/gaia.json",
     "docs/graph/gaia.gexf",

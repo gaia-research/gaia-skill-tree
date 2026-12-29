@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from gaia_cli.redaction import publicProfileHandles  # noqa: E402
+from generateSkillDossiers import generate, path_for, public_entries  # noqa: E402
 
 DOCS_DIR = ROOT / "docs"
 BASE_URL = "https://gaiaskilltree.com"
@@ -90,29 +91,12 @@ def _contributor_profile_urls() -> list[tuple[str, float]]:
 
 
 def _named_skill_urls() -> list[tuple[str, float]]:
-    """
-    Per-skill pages under docs/named/<contributor>/<slug>.html — if they exist.
-
-    At W5 writing time named skill pages are NOT pre-rendered as individual
-    HTML files; they are rendered in-browser from a JSON index. If pre-rendered
-    files appear in a future Sprint (sprint-E follow-up), this function will
-    pick them up automatically.
-    """
-    named_dir = DOCS_DIR / "named"
-    if not named_dir.is_dir():
+    """Derive reference routes from the current public named snapshot, never stale files."""
+    named = DOCS_DIR / "graph" / "named" / "index.json"
+    if not named.is_file():
         return []
-    urls: list[tuple[str, float]] = []
-    # Same cross-OS Path.__lt__ hazard as in `_contributor_profile_urls` — sort
-    # by the bare name string so Windows and Linux produce identical output.
-    for contributor_dir in sorted(named_dir.iterdir(), key=lambda p: p.name):
-        if not contributor_dir.is_dir():
-            continue
-        for html_path in sorted(contributor_dir.glob("*.html"), key=lambda p: p.name):
-            # index.html is the contributor landing — skip
-            if html_path.name == "index.html":
-                continue
-            urls.append((f"/named/{contributor_dir.name}/{html_path.name}", 0.7))
-    return urls
+    entries = public_entries(json.loads(named.read_text(encoding="utf-8")))
+    return [("/named/records/", 0.8), *((path_for(sid), 0.7) for sid in entries)]
 
 
 # ── assembly ──────────────────────────────────────────────────────────────────
@@ -161,6 +145,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", default=str(DOCS_DIR / "sitemap.xml"), help="Output path")
     args = parser.parse_args(argv)
 
+    pages_changed = generate(DOCS_DIR, check=args.check)
     urls = collect_urls()
     rendered = render_sitemap(urls)
     out_path = Path(args.out)
@@ -173,7 +158,7 @@ def main(argv: list[str] | None = None) -> int:
         # Normalize line endings when comparing to avoid Windows CRLF vs Linux LF
         # false positives across platforms.
         if existing.replace("\r\n", "\n") == rendered.replace("\r\n", "\n"):
-            return 0
+            return int(pages_changed)
         print("docs/sitemap.xml is stale — run generateSitemap.py to regenerate")
         # Print a small unified diff so future CI failures are debuggable.
         import difflib

@@ -207,6 +207,21 @@ def main() -> int:
     # ── E. Public contributor profile URLs and their rendered files. ──────────
     violations.extend(profileRedactionViolations(REPO_ROOT / "docs", publicProfileHandles(data)))
 
+    # ── F. Search references must never retain a withheld skill after demotion. ──
+    from generateSkillDossiers import public_entries, path_for
+    expected_paths = {path_for(sid) for sid in public_entries(data)}
+    docs = REPO_ROOT / "docs"
+    for page in (docs / "named/records").rglob("*.html"):
+        path = "/" + page.relative_to(docs).as_posix()
+        if path != "/named/records/index.html" and path not in expected_paths:
+            violations.append(f"[search reference] non-public generated page: {path}")
+    sitemap = docs / "sitemap.xml"
+    if sitemap.is_file():
+        for location in ElementTree.parse(sitemap).iterfind(".//{*}loc"):
+            path = unquote(urlsplit(location.text or "").path)
+            if path.startswith("/named/records/") and path != "/named/records/" and path not in expected_paths:
+                violations.append(f"[sitemap] non-public search reference: {path}")
+
     # ── Report ───────────────────────────────────────────────────────────────
     print(
         f"Redaction invariant: {len(redacted)} pre-named/demoted skill(s) "

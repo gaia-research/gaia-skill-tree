@@ -51,7 +51,7 @@ AUXILIARY_SPECS = {
     "content-engine": ("generate_weekly_report.py", ("docs/reports/DRAFT/",)),
     "okf-bundle": ("build_okf_bundle.py", ("docs/okf/",)),
     "skills-index": ("buildSkillsIndex.py", ("docs/okf/index.json",)),
-    "sitemap": ("generateSitemap.py", ("docs/sitemap.xml",)),
+    "sitemap": ("generateSitemap.py", ("docs/sitemap.xml", "docs/named/records/")),
     "json-ld": ("injectJsonLd.py", ("docs/",)),
     "installability-projection": (None, ("docs/graph/installability/index.json",)),
     "arbor-projection": (None, ("docs/graph/arbor/",)),
