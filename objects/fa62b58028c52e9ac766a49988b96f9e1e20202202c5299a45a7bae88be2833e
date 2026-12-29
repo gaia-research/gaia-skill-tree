@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:tests-steward-issuehygiene-test-b5-identity-py:fd4b2d764f014c0f",
+      "exitCode": 0,
+      "output": "[\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:tests-steward-issuehygiene-test-b5-identity-py:affc47d215e53abe\",\n    \"path\": \"tests/steward/issuehygiene/test_b5_identity.py\",\n    \"line\": 16,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"9210a2236f68\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"a6a10a6472c938427ab59a22d5016c7e588be785d8adde3fd45db08b40fbf096\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  }\n]"
+    },
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:tests-steward-issuehygiene-test-b5-identity-py:fd4b2d764f014c0f --write",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/affc47d215e53abe-9210a2236f68-0.json\nEXIT=0"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --name-only dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/affc47d215e53abe-9210a2236f68-0.json"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --stat dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": " founder/steward/security-dispositions/affc47d215e53abe-9210a2236f68-0.json | 18 ++++++++++++++++++\n 1 file changed, 18 insertions(+)"
+    },
+    {
+      "contractIndex": 3,
+      "command": "statement",
+      "exitCode": 0,
+      "output": "Finding fingerprint 9210a2236f68, pattern credential-assignment, line 16 of tests/steward/issuehygiene/test_b5_identity.py (line 16 matches the debt observation). Header comment line 6 declares the constant a local fake-transport sentinel. Callers, all in the same file: line 36, 47, 55 and 62 pass the constant to GhForge with an injected fake Transport class (Transport defined at line 19). The value is a short descriptive string with no issuer prefix, and no network call is made with it. Matrix docs/agents/security/2283-dispositions.json already classifies this fingerprint as fixture (line 15 recorded; now line 16). Classification: D2 synthetic-fixture. Callers were read by line number only; the value is not reproduced here."
+    },
+    {
+      "contractIndex": 3,
+      "command": "python scripts/check_security_dispositions.py",
+      "exitCode": 0,
+      "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here"
+    },
+    {
+      "contractIndex": 3,
+      "command": "python -m pytest tests/steward/test_credential_dispositions.py -q",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "contractIndex": 4,
+      "command": "python3 -c \"import json; d=json.load(open('founder/steward/security-dispositions/affc47d215e53abe-9210a2236f68-0.json')); [d[k]=='' or (_ for _ in ()).throw(SystemExit(k)) for k in ('verifiedBy','verifiedAt','verificationReceipt')]; print('verifiedBy, verifiedAt, verificationReceipt are empty')\"",
+      "exitCode": 0,
+      "output": "verifiedBy, verifiedAt, verificationReceipt are empty"
+    },
+    {
+      "contractIndex": 5,
+      "command": "statement",
+      "exitCode": 0,
+      "output": "Independent review is not performed by the builder. The diff and this transcript are handed to a separate reviewer by Steward after this report. No review entry is recorded here."
+    }
+  ]
+}
