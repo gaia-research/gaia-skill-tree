@@ -6,7 +6,6 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import generateSkillDossiers as ref
-import generateSitemap as sitemap
 
 def entry(sid, level="2★", status="named", **kw):
     return dict(id=sid, contributor=sid.split("/")[0], level=level, status=status,
