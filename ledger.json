@@ -1,5 +1,5 @@
 {
- "generation": 3086,
+ "generation": 3087,
  "lane": {
   "entries": [
    {
@@ -1221,14 +1221,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-66bf8353f74d0a389a8d",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-12-29T04:36:26.134755Z",
+      "from": "dispatched",
+      "reason": "accepted by independent verification (integration integrate by claude-routine-lead; verified by verifier-sonnet-5.5-41a5d0)",
+      "to": "closed"
      }
     ],
-    "lastTransitionAt": "2026-12-29T02:56:37.848668Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-12-29T04:36:26.134755Z",
+    "lastVerdict": "accept",
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "closed"
    },
    {
     "attempts": 1,
@@ -231880,6 +231886,10 @@
      "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b7-scrub-py:5207312b06965a12",
      "emittedAt": "2026-12-29T04:29:40.022018Z",
      "idempotencyKey": "integrate:dispatch-66bf8353f74d0a389a8d:1",
+     "outcome": {
+      "by": "claude-routine-lead",
+      "decision": "integrate"
+     },
      "params": {
       "attempt": 1,
       "base": "dev/steward-integration",
@@ -231887,7 +231897,8 @@
       "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b7-scrub-py:5207312b06965a12",
       "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261229T025000Z-13afce08/build-41a5d01d10c2.diff"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-29T04:36:26.134719Z",
+     "status": "done",
      "stepId": "integrate:41a5d01d10c2:1",
      "type": "lead.integrate"
     },
@@ -232167,6 +232178,13 @@
      "at": "2026-12-29T04:36:18.322243Z",
      "by": "claude-routine-lead",
      "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b6-census-live-p:1843164b45c73a87",
+     "decision": "integrate",
+     "type": "integrate"
+    },
+    {
+     "at": "2026-12-29T04:36:26.134755Z",
+     "by": "claude-routine-lead",
+     "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b7-scrub-py:5207312b06965a12",
      "decision": "integrate",
      "type": "integrate"
     }
@@ -234679,11 +234697,11 @@
      "stepId": "integrate:c6df8814fa70:1"
     },
     {
-     "at": "2026-12-29T04:29:40.022018Z",
+     "at": "2026-12-29T04:36:26.134719Z",
      "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b7-scrub-py:5207312b06965a12",
      "idempotencyKey": "integrate:dispatch-66bf8353f74d0a389a8d:1",
      "kind": "lead.integrate",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "integrate:41a5d01d10c2:1"
     },
     {
@@ -234767,11 +234785,11 @@
      "state": "building"
     }
    ],
-   "updatedAt": "2026-12-29T04:36:18.322203Z"
+   "updatedAt": "2026-12-29T04:36:26.134719Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-29T04:36:18.328037Z",
+ "updatedAt": "2026-12-29T04:36:26.140563Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -237499,6 +237517,12 @@
      "from": "building",
      "reason": "independent verification by verifier-sonnet-5.5-41a5d0 (sonnet, effort medium)",
      "to": "verified"
+    },
+    {
+     "at": "2026-12-29T04:36:26.134755Z",
+     "from": "verified",
+     "reason": "integrated by claude-routine-lead",
+     "to": "landed"
     }
    ],
    "kind": "credential_review",
@@ -237516,8 +237540,8 @@
    "routine": "credential-review",
    "runId": "run-20261229T025000Z-13afce08",
    "source": "secret-scan",
-   "state": "verified",
-   "updatedAt": "2026-12-29T04:29:40.022018Z",
+   "state": "landed",
+   "updatedAt": "2026-12-29T04:36:26.134755Z",
    "verification": {
     "agentId": "verifier-sonnet-5.5-41a5d0",
     "rationale": "Diff adds exactly 10 files under founder/steward/security-dispositions/ (no receipts, no other paths); verifiedBy/verifiedAt/verificationReceipt empty. Records cover lines 36-43 with fingerprints matching the sensor finding (jwt x2 on 36/37 occ 0/1, bearer 38, cred-assign 39-42, aws x3 on 43). I read the flagged lines: JWT rows have a 20-char HS256 header, a 27-char payload decoding to a numeric-subject object, and a 43-char signature equal to the public RFC 7515 A.1 signature (boolean check), and the payload appears in no other tracked file. The AWS 40-char value contains the EXAMPLE marker (AWS docs placeholder), the 64-char text row is the planted fixture, and it appears only in this test file. Bearer/password/secret/token/api_key rows are short obviously fake literals inside the SHAPES table which the module header (lines 26-29) declares synthetic redaction fixtures; the table is only consumed by the parametrized scrub tests. Policy D2 and disposition synthetic-fixture fit a test file. scripts/check_security_dispositions.py passes (39 rows) and tests/steward/test_credential_dispositions.py passes (257). Minor: evidence text is partly templated ('Lines N sit in...') but specific and reproducible. Did not run the slow draft; checker validated fingerprints and context.",
