@@ -11,8 +11,8 @@
   "disposition": "synthetic-fixture",
   "evidence": "Line 220 is an assertion inside the test function defined at line 208 of this file. It checks that the Authorization header recorded by a fake fetch equals a Bearer header built from the GH_TOKEN value set with setenv on line 211 of the same function. The finding is the bearer-token match on that assertion; no header literal is written in source outside the setenv call. Line 210 comment labels the value a synthetic sentinel, never a credential (#2283 D2). The value is 14 characters, shorter than any valid GitHub token, carries a GitHub-PAT-like prefix family and the word sentinel. A sha256 comparison over every .py file in the tree found it only in this file. Line 209 monkeypatches census.API to a fake base, so the value is exchanged only with the in-process fake fetch and never reaches the network. Callers: pytest collects the test; main() at line 216 is the code under test, invoked with that environment.",
   "author": "builder-haiku-5.5-c6df8814fa70",
-  "verifiedBy": "",
-  "verifiedAt": "",
-  "verificationReceipt": "",
+  "verifiedBy": "verifier-sonnet-5.5-c6df88",
+  "verifiedAt": "2026-12-29T04:35:09Z",
+  "verificationReceipt": "cred-verify-c6df8814fa70-20261229",
   "founderRuling": "steward-credential-reconciliation-2283"
 }

@@ -11,8 +11,8 @@
   "disposition": "harmless-pattern",
   "evidence": "Line 209 is the function declaration of tokenFrom(operation dict) in executor.py. It assigns no string literal and no value. Line 210 returns core.tokenFor(operation), which coordination.py builds at runtime from the operation fields operationId, attemptId, ownerId and fence (coordination.py line 325). Callers are executor.py lines 597, 633 and 647. The matched shape is a function name, so no credential literal exists to be live.",
   "author": "builder-haiku-5.5-19151f6f8dea",
-  "verifiedBy": "",
-  "verifiedAt": "",
-  "verificationReceipt": "",
+  "verifiedBy": "verifier-sonnet-5.5-19151f",
+  "verifiedAt": "2026-12-29T04:35:09Z",
+  "verificationReceipt": "cred-verify-19151f6f8dea-20261229",
   "founderRuling": "steward-credential-reconciliation-2283"
 }

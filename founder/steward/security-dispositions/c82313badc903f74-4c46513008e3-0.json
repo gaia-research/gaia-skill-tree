@@ -11,8 +11,8 @@
   "disposition": "synthetic-fixture",
   "evidence": "credential-assignment row, line 42: Lines 42 sit in the SHAPES table of tests/steward/issuehygiene/test_b7_scrub.py, which the module header (lines 26-29) declares synthetic positive redaction fixtures (#2283 D2), not issuer-provided credentials. SHAPES is read only by the two parametrized scrub tests (lines 47-77); no other tracked file contains this value.",
   "author": "builder-haiku-5.5-41a5d01d10c2",
-  "verifiedBy": "",
-  "verifiedAt": "",
-  "verificationReceipt": "",
+  "verifiedBy": "verifier-sonnet-5.5-41a5d0",
+  "verifiedAt": "2026-12-29T04:35:09Z",
+  "verificationReceipt": "cred-verify-41a5d01d10c2-20261229",
   "founderRuling": "steward-credential-reconciliation-2283"
 }

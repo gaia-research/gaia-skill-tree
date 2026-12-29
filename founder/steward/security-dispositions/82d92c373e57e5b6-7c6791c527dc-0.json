@@ -11,8 +11,8 @@
   "disposition": "harmless-pattern",
   "evidence": "Line 252 is an assert that calls main with a forgeFactory lambda. The matched text is the lambda's second parameter name followed by a colon in the lambda signature, not a literal value. The lambda takes name and secret as parameters, ignores them and returns a replay object, so no string is bound or sent. The only enclosing test is the replay test that begins above this line in the same file. Decision: harmless code pattern (a parameter name) under policy D2; the scanner flags the parameter name, not a credential.",
   "author": "claude-routine",
-  "verifiedBy": "",
-  "verifiedAt": "",
-  "verificationReceipt": "",
+  "verifiedBy": "verifier-sonnet-5.5-6fdad2",
+  "verifiedAt": "2026-12-29T04:35:09Z",
+  "verificationReceipt": "cred-verify-6fdad234a042-20261229",
   "founderRuling": "steward-credential-reconciliation-2283"
 }

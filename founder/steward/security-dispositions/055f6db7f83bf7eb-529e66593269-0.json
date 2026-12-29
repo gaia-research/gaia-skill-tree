@@ -11,8 +11,8 @@
   "disposition": "synthetic-test-fixture",
   "evidence": "Line 98 of tests/steward/issuehygiene/test_b8_census.py is one of three assert statements (lines 96-98) inside test_a_short_dotted_token_assignment_is_scrubbed (defined at line 95). Each assertion feeds a short, placeholder-shaped dotted literal into scrub() and checks that the placeholder is absent from the output. The matched value is a test input, not a credential. The comment at lines 92-93 states these are synthetic positive fixtures, not issuer-provided credentials (#2283 D2). Reproduce: grep -rn for the module name test_b8_census across *.py returns no importer, so only pytest discovery reaches this module. Reproduce the assertion context with: sed -n '92,98p' tests/steward/issuehygiene/test_b8_census.py.",
   "author": "builder-haiku-5.5-e7c2",
-  "verifiedBy": "",
-  "verifiedAt": "",
-  "verificationReceipt": "",
+  "verifiedBy": "verifier-sonnet-5.5-120f8d",
+  "verifiedAt": "2026-12-29T04:35:09Z",
+  "verificationReceipt": "cred-verify-120f8db1e927-20261229",
   "founderRuling": "steward-credential-reconciliation-2283"
 }

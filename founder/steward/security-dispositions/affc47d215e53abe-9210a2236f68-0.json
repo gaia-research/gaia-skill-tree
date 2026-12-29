@@ -11,8 +11,8 @@
   "disposition": "synthetic-fixture",
   "evidence": "Line 16 binds a short descriptive string constant in a test module. The header comment at line 6 declares it a local fake-transport sentinel. All four callers in the same file pass it to GhForge together with an injected fake Transport class, so no network credential is involved. The same fingerprint is already classified as a fixture in docs/agents/security/2283-dispositions.json, which records it at line 15; the line has since shifted by one.",
   "author": "claude-routine",
-  "verifiedBy": "",
-  "verifiedAt": "",
-  "verificationReceipt": "",
+  "verifiedBy": "verifier-sonnet-5.5-3528f7",
+  "verifiedAt": "2026-12-29T04:35:09Z",
+  "verificationReceipt": "cred-verify-3528f76374dd-20261229",
   "founderRuling": "steward-credential-reconciliation-2283"
 }
