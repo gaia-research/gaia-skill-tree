@@ -1,0 +1,59 @@
+{
+  "batchId": "content-87d6e3936acfb45a520ebd1ca57bdcce6ce093aa2c792025a41cd1ab23e23fe1-from-file",
+  "userId": "mbtiongson1",
+  "sourceRepo": "gaia-research/gaia-skill-tree",
+  "generatedAt": "2026-12-28T14:30:49Z",
+  "fromFile": true,
+  "knownSkills": [],
+  "proposedSkills": [
+    {
+      "id": "realtime-3d-scene-authoring",
+      "name": "Realtime 3D Scene Authoring",
+      "type": "basic",
+      "prerequisites": [],
+      "description": "Authors interactive real-time 3D scenes for the browser in code, covering scene graph, camera, renderer, geometry, materials, lighting, asset loading, animation loop and resource disposal against a current graphics library API.",
+      "attribution": {
+        "upstream_author": "cloudai-x",
+        "skill_file_url": "https://github.com/CloudAI-X/threejs-skills/blob/main/skills/threejs-fundamentals/SKILL.md",
+        "type": "attributed"
+      },
+      "evidence": [
+        {
+          "grade": "C",
+          "type": "repo",
+          "url": "https://github.com/CloudAI-X/threejs-skills/blob/main/skills/threejs-fundamentals/SKILL.md",
+          "notes": "Provenance reference only, not a scoring grade. NEW GENERIC. No generic covers real-time 3D scene code today. This is the entry skill of a family (shaders, materials, lighting, loaders, animation, interaction and others are siblings); siblings are deliberately not proposed until the generic is ruled on. Reviewer caution: one published third-party test on an easy scene found the unaided agent also met every requirement, so quality lift is unproven. Licence: MIT. SKILL.md read 2026-12-28, sha256 acfdcae455a7706f09cd7d80d7eae2659293a07da55ed6df12381a6c78efc9f5; commit not pinned. Upstream claims are author-reported and not independently verified."
+        }
+      ],
+      "named": {
+        "contributor": "cloudai-x",
+        "skill_name": "threejs-fundamentals",
+        "links_github": "https://github.com/CloudAI-X/threejs-skills/blob/main/skills/threejs-fundamentals/SKILL.md",
+        "level": "2\u2605"
+      },
+      "sourceRepo": "gaia-research/gaia-skill-tree",
+      "lifecycle": "pending"
+    }
+  ],
+  "similarity": [
+    {
+      "sourceSkillId": "realtime-3d-scene-authoring",
+      "targetSkillId": "real-time-voice-assistant",
+      "score": 0.577,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "realtime-3d-scene-authoring",
+      "targetSkillId": "release-automation",
+      "score": 0.533,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "realtime-3d-scene-authoring",
+      "targetSkillId": "pull-request-authoring",
+      "score": 0.531,
+      "reason": "Lexical similarity from Gaia push scan."
+    }
+  ],
+  "submissionKey": "87d6e3936acfb45a520ebd1ca57bdcce6ce093aa2c792025a41cd1ab23e23fe1"
+}
