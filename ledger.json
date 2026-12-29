@@ -1,5 +1,5 @@
 {
- "generation": 3017,
+ "generation": 3018,
  "lane": {
   "entries": [
    {
@@ -818,14 +818,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-deac8650a9c3a4924c8b",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-12-29T02:56:31.928189Z",
+      "from": "dispatched",
+      "reason": "verification escalated (building for more than 24h without a verified outcome)",
+      "to": "escalated"
      }
     ],
-    "lastTransitionAt": "2026-12-28T02:55:15.540585Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-12-29T02:56:31.928189Z",
+    "lastVerdict": "escalate",
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "escalated"
    },
    {
     "attempts": 1,
@@ -843,14 +849,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-dfa7abde8ae2e2f9e08e",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-12-29T02:56:31.928189Z",
+      "from": "dispatched",
+      "reason": "verification escalated (building for more than 24h without a verified outcome)",
+      "to": "escalated"
      }
     ],
-    "lastTransitionAt": "2026-12-28T02:55:15.540585Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-12-29T02:56:31.928189Z",
+    "lastVerdict": "escalate",
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "escalated"
    },
    {
     "attempts": 1,
@@ -868,14 +880,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-f0de55ba88f0b2e37683",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-12-29T02:56:31.928189Z",
+      "from": "dispatched",
+      "reason": "verification escalated (building for more than 24h without a verified outcome)",
+      "to": "escalated"
      }
     ],
-    "lastTransitionAt": "2026-12-28T02:55:15.540585Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-12-29T02:56:31.928189Z",
+    "lastVerdict": "escalate",
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "escalated"
    },
    {
     "attempts": 1,
@@ -893,14 +911,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-974a5d390c29f13dfe4f",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-12-29T02:56:31.928189Z",
+      "from": "dispatched",
+      "reason": "verification escalated (building for more than 24h without a verified outcome)",
+      "to": "escalated"
      }
     ],
-    "lastTransitionAt": "2026-12-28T02:55:15.540585Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-12-29T02:56:31.928189Z",
+    "lastVerdict": "escalate",
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "escalated"
    },
    {
     "attempts": 1,
@@ -918,14 +942,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-d9e95bf50b08dcae433f",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-12-29T02:56:31.928189Z",
+      "from": "dispatched",
+      "reason": "verification escalated (building for more than 24h without a verified outcome)",
+      "to": "escalated"
      }
     ],
-    "lastTransitionAt": "2026-12-28T02:55:15.540585Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-12-29T02:56:31.928189Z",
+    "lastVerdict": "escalate",
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "escalated"
    },
    {
     "attempts": 1,
@@ -943,14 +973,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-739e67c813c1543ef2e0",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-12-29T02:56:31.928189Z",
+      "from": "dispatched",
+      "reason": "verification escalated (building for more than 24h without a verified outcome)",
+      "to": "escalated"
      }
     ],
-    "lastTransitionAt": "2026-12-28T02:55:15.540585Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-12-29T02:56:31.928189Z",
+    "lastVerdict": "escalate",
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "escalated"
    },
    {
     "attempts": 1,
@@ -968,14 +1004,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-ee616f45db88829afdbd",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-12-29T02:56:31.928189Z",
+      "from": "dispatched",
+      "reason": "verification escalated (building for more than 24h without a verified outcome)",
+      "to": "escalated"
      }
     ],
-    "lastTransitionAt": "2026-12-28T02:55:15.540585Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-12-29T02:56:31.928189Z",
+    "lastVerdict": "escalate",
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "escalated"
    },
    {
     "attempts": 1,
@@ -993,14 +1035,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-6e32060f438ed3969b55",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-12-29T02:56:31.928189Z",
+      "from": "dispatched",
+      "reason": "verification escalated (building for more than 24h without a verified outcome)",
+      "to": "escalated"
      }
     ],
-    "lastTransitionAt": "2026-12-28T02:55:15.540585Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-12-29T02:56:31.928189Z",
+    "lastVerdict": "escalate",
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "escalated"
    },
    {
     "attempts": 0,
@@ -8963,7 +9011,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-29T02:50:00.227199Z",
-   "expiresAt": "2026-12-29T03:26:26.829181Z",
+   "expiresAt": "2026-12-29T03:26:32.474440Z",
    "holder": "run-20261229T025000Z-13afce08"
   }
  },
@@ -231833,7 +231881,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-29T02:56:26.829567Z",
+ "updatedAt": "2026-12-29T02:56:32.481666Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -233527,6 +233575,12 @@
      "from": "queued",
      "reason": "dispatched as dispatch-deac8650a9c3a4924c8b (attempt 1)",
      "to": "building"
+    },
+    {
+     "at": "2026-12-29T02:56:31.928189Z",
+     "from": "building",
+     "reason": "building for more than 24h without a verified outcome",
+     "to": "escalated"
     }
    ],
    "kind": "credential_review",
@@ -233536,8 +233590,8 @@
    "routine": "credential-review",
    "runId": "run-20261228T024932Z-387eccc8",
    "source": "secret-scan",
-   "state": "building",
-   "updatedAt": "2026-12-28T03:09:45.291414Z",
+   "state": "escalated",
+   "updatedAt": "2026-12-29T02:56:31.928189Z",
    "verification": {
     "receipt": "steward-20261228T031351Z-76595313b2fbb915",
     "stage": "awaiting-verifier",
@@ -233589,6 +233643,12 @@
      "from": "queued",
      "reason": "dispatched as dispatch-dfa7abde8ae2e2f9e08e (attempt 1)",
      "to": "building"
+    },
+    {
+     "at": "2026-12-29T02:56:31.928189Z",
+     "from": "building",
+     "reason": "building for more than 24h without a verified outcome",
+     "to": "escalated"
     }
    ],
    "kind": "credential_review",
@@ -233598,8 +233658,8 @@
    "routine": "credential-review",
    "runId": "run-20261228T024932Z-387eccc8",
    "source": "secret-scan",
-   "state": "building",
-   "updatedAt": "2026-12-28T03:10:42.412236Z",
+   "state": "escalated",
+   "updatedAt": "2026-12-29T02:56:31.928189Z",
    "verification": {
     "receipt": "steward-20261228T032026Z-d28cd3d25a473b52",
     "stage": "awaiting-verifier",
@@ -233651,6 +233711,12 @@
      "from": "queued",
      "reason": "dispatched as dispatch-f0de55ba88f0b2e37683 (attempt 1)",
      "to": "building"
+    },
+    {
+     "at": "2026-12-29T02:56:31.928189Z",
+     "from": "building",
+     "reason": "building for more than 24h without a verified outcome",
+     "to": "escalated"
     }
    ],
    "kind": "credential_review",
@@ -233660,8 +233726,8 @@
    "routine": "credential-review",
    "runId": "run-20261228T024932Z-387eccc8",
    "source": "secret-scan",
-   "state": "building",
-   "updatedAt": "2026-12-28T03:09:56.658989Z",
+   "state": "escalated",
+   "updatedAt": "2026-12-29T02:56:31.928189Z",
    "verification": {
     "receipt": "steward-20261228T032654Z-f0a4868eb098349a",
     "stage": "awaiting-verifier",
@@ -233713,6 +233779,12 @@
      "from": "queued",
      "reason": "dispatched as dispatch-974a5d390c29f13dfe4f (attempt 1)",
      "to": "building"
+    },
+    {
+     "at": "2026-12-29T02:56:31.928189Z",
+     "from": "building",
+     "reason": "building for more than 24h without a verified outcome",
+     "to": "escalated"
     }
    ],
    "kind": "credential_review",
@@ -233722,8 +233794,8 @@
    "routine": "credential-review",
    "runId": "run-20261228T024932Z-387eccc8",
    "source": "secret-scan",
-   "state": "building",
-   "updatedAt": "2026-12-28T03:09:13.072242Z",
+   "state": "escalated",
+   "updatedAt": "2026-12-29T02:56:31.928189Z",
    "verification": {
     "receipt": "steward-20261228T033323Z-56e3a808f81598f4",
     "stage": "awaiting-verifier",
@@ -233775,6 +233847,12 @@
      "from": "queued",
      "reason": "dispatched as dispatch-d9e95bf50b08dcae433f (attempt 1)",
      "to": "building"
+    },
+    {
+     "at": "2026-12-29T02:56:31.928189Z",
+     "from": "building",
+     "reason": "building for more than 24h without a verified outcome",
+     "to": "escalated"
     }
    ],
    "kind": "credential_review",
@@ -233784,8 +233862,8 @@
    "routine": "credential-review",
    "runId": "run-20261228T024932Z-387eccc8",
    "source": "secret-scan",
-   "state": "building",
-   "updatedAt": "2026-12-28T03:10:08.244228Z",
+   "state": "escalated",
+   "updatedAt": "2026-12-29T02:56:31.928189Z",
    "verification": {
     "receipt": "steward-20261228T033952Z-abbb3c7ca27b9547",
     "stage": "awaiting-verifier",
@@ -233837,6 +233915,12 @@
      "from": "queued",
      "reason": "dispatched as dispatch-739e67c813c1543ef2e0 (attempt 1)",
      "to": "building"
+    },
+    {
+     "at": "2026-12-29T02:56:31.928189Z",
+     "from": "building",
+     "reason": "building for more than 24h without a verified outcome",
+     "to": "escalated"
     }
    ],
    "kind": "credential_review",
@@ -233846,8 +233930,8 @@
    "routine": "credential-review",
    "runId": "run-20261228T024932Z-387eccc8",
    "source": "secret-scan",
-   "state": "building",
-   "updatedAt": "2026-12-28T03:10:20.002116Z",
+   "state": "escalated",
+   "updatedAt": "2026-12-29T02:56:31.928189Z",
    "verification": null
   },
   "debt:credential_review:src-gaia-cli-securityscanner-py:f7db90d11bf49677": {
@@ -233894,6 +233978,12 @@
      "from": "queued",
      "reason": "dispatched as dispatch-ee616f45db88829afdbd (attempt 1)",
      "to": "building"
+    },
+    {
+     "at": "2026-12-29T02:56:31.928189Z",
+     "from": "building",
+     "reason": "building for more than 24h without a verified outcome",
+     "to": "escalated"
     }
    ],
    "kind": "credential_review",
@@ -233903,8 +233993,8 @@
    "routine": "credential-review",
    "runId": "run-20261228T024932Z-387eccc8",
    "source": "secret-scan",
-   "state": "building",
-   "updatedAt": "2026-12-28T03:09:34.098281Z",
+   "state": "escalated",
+   "updatedAt": "2026-12-29T02:56:31.928189Z",
    "verification": null
   },
   "debt:credential_review:src-gaia-cli-steward-prmaintenance-coordination-:f4c8cfbaa5b09ebc": {
@@ -233951,6 +234041,12 @@
      "from": "queued",
      "reason": "dispatched as dispatch-6e32060f438ed3969b55 (attempt 1)",
      "to": "building"
+    },
+    {
+     "at": "2026-12-29T02:56:31.928189Z",
+     "from": "building",
+     "reason": "building for more than 24h without a verified outcome",
+     "to": "escalated"
     }
    ],
    "kind": "credential_review",
@@ -233960,8 +234056,8 @@
    "routine": "credential-review",
    "runId": "run-20261228T024932Z-387eccc8",
    "source": "secret-scan",
-   "state": "building",
-   "updatedAt": "2026-12-28T03:10:31.236971Z",
+   "state": "escalated",
+   "updatedAt": "2026-12-29T02:56:31.928189Z",
    "verification": null
   },
   "debt:issue_suite_review:heygen-com-hyperframes:4a832384e4ec5b52": {
