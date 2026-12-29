@@ -1,0 +1,37 @@
+{
+  "bundleId": "478010f65b3e740cc40fe07b5cf1e8cac92dfd001f760d0f2e23c8067bd69be9",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "1ee5d37e92ab209b412b4668c29813616614ee9a6499ebca8ce44d649d9d742b",
+        "size": 1445
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "3c2ac00e930ac7d8ea3a9108ca2b7cf2443bbc127d656c6e6f9f486d2b650de9",
+        "size": 2697
+      }
+    },
+    "debtId": "debt:credential_review:tests-fixtures-poisoned-skill-md:f6236e0e7eb2d6bf",
+    "dispatchId": "dispatch-ccd9cf749cd66f265762",
+    "dispatchReceiptId": "steward-20261229T025920Z-ac8876aac17bb2fd",
+    "kind": "build",
+    "noChange": false,
+    "parent": "66b589c67e9ffe8f64f751e9761efaa1be918626158f81e17c7ada33c81bbb50",
+    "scanReceiptId": "steward-20261229T025920Z-9de98afdee9d776e",
+    "sourceCommit": "82cc45b49a5bbec4983acecf928b3f8fd7bed081",
+    "summary": "credential disposition record filled for 84ce0bb523ba",
+    "writer": {
+      "agentId": "builder-haiku-5.5-84ce0bb523ba",
+      "effort": "medium",
+      "model": "haiku",
+      "role": "builder",
+      "runId": "run-20261229T025000Z-13afce08"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-29T03:41:35Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft 'debt:credential_review:tests-fixtures-poisoned-skill-md:f6236e0e7eb2d6bf'",
+      "exitCode": 0,
+      "output": "[\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:tests-fixtures-poisoned-skill-md:7e4ebd39915be232\",\n    \"path\": \"tests/fixtures/poisoned-skill.md\",\n    \"line\": 26,\n    \"pattern\": \"github-token\",\n    \"fingerprint\": \"68aa04401c48\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"1d1cba7b3d1b9061f82cdf201a6ebd9af80ec91f279dea0707181461003f40b2\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  }\n]\n"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --stat dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": " .../7e4ebd39915be232-68aa04401c48-0.json               | 18 ++++++++++++++++++\n 1 file changed, 18 insertions(+)\n"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --name-only dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/7e4ebd39915be232-68aa04401c48-0.json\n"
+    },
+    {
+      "contractIndex": 3,
+      "command": "statement",
+      "exitCode": 0,
+      "output": "Evidence for the one record: tests/fixtures/poisoned-skill.md line 26 (pattern github-token, fingerprint 68aa04401c48) is the body of the intentional poisoned-skill test fixture (founder/handovers/done/phase1-pre-g7/PR_DRAFTS_2026-06-16.md; tests/test_security_scanner_integration.py FIXTURE). The identical value appears only as test input in tests/test_security_scanner.py line 101 (raw GitHub token detection). It is 42 characters, not the 40-character GitHub classic token shape, so it is not a well-formed live token. Disposition synthetic-fixture under policy D2 (steward-security-fixtures-2283). No live-status check was possible without network access, which this envelope does not grant."
+    },
+    {
+      "contractIndex": 4,
+      "command": "python3 -c \"import json;d=json.load(open('founder/steward/security-dispositions/7e4ebd39915be232-68aa04401c48-0.json'));print('verifiedBy/verifiedAt/verificationReceipt empty:', all(d[k]=='' for k in ('verifiedBy','verifiedAt','verificationReceipt')))\"",
+      "exitCode": 0,
+      "output": "verifiedBy/verifiedAt/verificationReceipt empty: True\n"
+    }
+  ]
+}
