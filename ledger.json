@@ -1,5 +1,5 @@
 {
- "generation": 3091,
+ "generation": 3092,
  "lane": {
   "entries": [
    {
@@ -9123,13 +9123,7 @@
   },
   "schemaVersion": "steward-lane-v1"
  },
- "leases": {
-  "run": {
-   "acquiredAt": "2026-12-29T02:50:00.227199Z",
-   "expiresAt": "2026-12-29T05:06:59.909339Z",
-   "holder": "run-20261229T025000Z-13afce08"
-  }
- },
+ "leases": {},
  "runs": {
   "run-20261021T162622Z-2b8067d3": {
    "abandonedAt": "2026-10-21T17:04:53.527758Z",
@@ -232209,7 +232203,7 @@
    ],
    "deferred": [],
    "desk": {
-    "asOf": "2026-12-29T04:33:35.690415Z",
+    "asOf": "2026-12-29T04:36:59.330561Z",
     "decisions": [
      {
       "alternative": "Take the finding yourself as a direct Class C ruling, or retire the routine instead of widening its envelope.",
@@ -232423,7 +232417,7 @@
     "quiet": false,
     "schemaVersion": "steward-desk-v1"
    },
-   "finishedAt": "2026-12-29T04:33:35.690415Z",
+   "finishedAt": "2026-12-29T04:36:59.330561Z",
    "floor": {
     "branch": "dev/steward-integration",
     "ok": true,
@@ -232452,7 +232446,7 @@
     "sonnet"
    ],
    "mutated": true,
-   "nextAction": "perform 7 pending action(s) (lead.integrate), record each with `gaia steward full record run-20261229T025000Z-13afce08 <stepId> --input FILE`, then `gaia steward full run --resume run-20261229T025000Z-13afce08`",
+   "nextAction": "nothing further for this run",
    "options": {
     "afk": true,
     "agents": true,
@@ -233471,9 +233465,9 @@
       }
      ],
      "observations": 283,
-     "openDebt": 122,
+     "openDebt": 116,
      "partialCoverage": [],
-     "scanReceiptId": "steward-20261229T043040Z-22805877729ade33"
+     "scanReceiptId": "steward-20261229T043706Z-68b12c8fbcf854e1"
     },
     "retro": {
      "executed": 31,
@@ -234508,7 +234502,7 @@
    "sequence": 96,
    "sourceHead": "82cc45b49a5bbec4983acecf928b3f8fd7bed081",
    "startedAt": "2026-12-29T02:50:00.227199Z",
-   "status": "awaiting-action",
+   "status": "completed",
    "steps": [
     {
      "at": "2026-12-29T02:50:00.227199Z",
@@ -234807,7 +234801,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-29T04:36:59.909578Z",
+ "updatedAt": "2026-12-29T04:39:34.817858Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
