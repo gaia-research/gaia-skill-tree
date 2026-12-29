@@ -1,0 +1,100 @@
+{
+  "id": "tielixir/blender-anything",
+  "name": "Blender Anything",
+  "contributor": "tielixir",
+  "level": "4★",
+  "type": "fusion",
+  "status": "named",
+  "trustMagnitude": 115.56,
+  "overallTrustGrade": "A",
+  "branch": "unique",
+  "rankWord": "Unique",
+  "medallion": "◉",
+  "_links": {
+    "self": "/api/v1/skills/tielixir/blender-anything.json",
+    "contributor": "/api/v1/contributors/tielixir.json",
+    "list": "/api/v1/skills/index.json"
+  },
+  "fusionScore": 120.0,
+  "fusionScoreVersion": "yggdrasil-iii-v1",
+  "fusionBreakdown": {
+    "directCount": 3,
+    "transitiveCount": 6,
+    "maxDepth": 2,
+    "nestedSuiteCount": 0
+  },
+  "title": "The Scene Surveyor",
+  "genericSkillRef": "video-to-3d",
+  "origin": true,
+  "description": "Rebuilds a real place or object in Blender at true scale from phone video, by solving the camera path, measuring with stated error, then matching the light to the footage.",
+  "apexGateStatus": {
+    "aGradedOriginsGte5": false,
+    "sourceTenureDaysGte180AorS": false,
+    "directNestedSuiteGte1": false,
+    "depth2OnlyReachableGte1": false,
+    "overallGradeS": false,
+    "apexPromotionPrSigned": false,
+    "crossOrgVerifier": null,
+    "systemWideCap": null
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/TiElixir/blender-anything",
+      "evaluator": "mbtiongson1",
+      "date": "2026-12-29",
+      "type": "repo-own",
+      "notes": "Repository-level row, not skill-specific validation. 23 commits and 5 human contributor(s) from full git history at 04adc9f1490c, read 2026-12-29; bots and duplicate identities excluded.",
+      "commits": 23,
+      "contributors": 5,
+      "skillCountInRepo": 1,
+      "sourceStartedAt": "2026-12-16",
+      "grade": "B"
+    },
+    {
+      "source": "https://github.com/TiElixir/blender-anything/blob/main/skills/blender-anything/SKILL.md",
+      "evaluator": "mbtiongson1",
+      "date": "2026-12-29",
+      "type": "github-stars-own",
+      "notes": "2770 stars on TiElixir/blender-anything, read from the GitHub API on 2026-12-29. Whole-repository adoption, not skill-specific usage.",
+      "stars": 2770,
+      "skillCountInRepo": 1,
+      "sourceStartedAt": "2026-12-16",
+      "grade": "A"
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-12-29T11:20:59Z",
+      "action": "add",
+      "contributor": "mbtiongson1",
+      "details": "Added named skill tielixir/blender-anything"
+    },
+    {
+      "timestamp": "2026-12-29T11:22:25Z",
+      "action": "evidence_added",
+      "contributor": "mbtiongson1",
+      "details": "Added evidence from https://github.com/TiElixir/blender-anything (type: repo-own)"
+    },
+    {
+      "timestamp": "2026-12-29T11:26:13Z",
+      "action": "evidence_added",
+      "contributor": "mbtiongson1",
+      "details": "Added evidence from https://github.com/TiElixir/blender-anything/blob/main/skills/blender-anything/SKILL.md (type: github-stars-own)"
+    },
+    {
+      "timestamp": "2026-12-29T11:44:05Z",
+      "action": "rank_up",
+      "contributor": "mbtiongson1",
+      "details": "Calibrated level from 1★ to 4★"
+    },
+    {
+      "timestamp": "2026-12-29T11:44:13Z",
+      "action": "recalibrate_trust_magnitude",
+      "contributor": "mbtiongson1",
+      "details": "TM (none) -> 115.56, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+    }
+  ],
+  "links": {
+    "github": "https://github.com/TiElixir/blender-anything/blob/main/skills/blender-anything/SKILL.md"
+  }
+}
