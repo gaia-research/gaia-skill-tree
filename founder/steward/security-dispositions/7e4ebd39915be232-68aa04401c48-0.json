@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "steward-credential-disposition-v3",
+  "debtId": "debt:credential_leak:tests-fixtures-poisoned-skill-md:7e4ebd39915be232",
+  "path": "tests/fixtures/poisoned-skill.md",
+  "line": 26,
+  "pattern": "github-token",
+  "fingerprint": "68aa04401c48",
+  "occurrence": 0,
+  "contextSha256": "1d1cba7b3d1b9061f82cdf201a6ebd9af80ec91f279dea0707181461003f40b2",
+  "policy": "D2",
+  "disposition": "synthetic-fixture",
+  "evidence": "Line 26 is the body of the intentional poisoned-skill test fixture, documented in founder/handovers/done/phase1-pre-g7/PR_DRAFTS_2026-06-16.md and loaded by tests/test_security_scanner_integration.py. The identical value is a planted input in tests/test_security_scanner.py (raw GitHub token detection test, line 101) and appears only as test input in that file. The value is 42 characters, which does not match the 40-character GitHub classic token shape, so it is not a well-formed live token.",
+  "author": "claude-routine",
+  "verifiedBy": "",
+  "verifiedAt": "",
+  "verificationReceipt": "",
+  "founderRuling": "steward-credential-reconciliation-2283"
+}
