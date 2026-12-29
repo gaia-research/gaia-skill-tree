@@ -1,0 +1,213 @@
+{
+  "fixture": true,
+  "id": "F14",
+  "covers": "native skill expansion: one clear name, one ambiguous name",
+  "canon": "canon.json",
+  "inventory": {
+    "entries": [
+      {
+        "seenIn": "listing",
+        "rawName": "simplify",
+        "source": {
+          "kind": "bundled",
+          "scope": "session",
+          "hostLabel": "built-in"
+        }
+      },
+      {
+        "seenIn": "listing",
+        "rawName": "release",
+        "source": {
+          "kind": "user",
+          "scope": "global",
+          "hostLabel": "userSettings"
+        }
+      },
+      {
+        "seenIn": "listing",
+        "rawName": "release",
+        "source": {
+          "kind": "project",
+          "scope": "repository",
+          "hostLabel": "projectSettings"
+        }
+      }
+    ],
+    "gaps": [],
+    "listing": {
+      "total": 3,
+      "included": 3
+    }
+  },
+  "host": {
+    "capabilities": {
+      "bodyReadObservation": {
+        "state": "native"
+      },
+      "nativeSkillObservation": {
+        "state": "native"
+      },
+      "agentAttribution": {
+        "state": "native"
+      }
+    }
+  },
+  "events": {
+    "claude": [
+      {
+        "hook": "skill.prompt",
+        "at": "2026-10-30T09:00:00.000Z",
+        "input": {
+          "skill": "simplify",
+          "text": "…"
+        }
+      },
+      {
+        "hook": "skill.prompt",
+        "at": "2026-10-30T09:00:01.000Z",
+        "input": {
+          "skill": "release",
+          "text": "…"
+        }
+      }
+    ],
+    "generic": "{\"type\":\"skill_expanded\",\"ts\":1793350800000,\"name\":\"simplify\"}\n{\"type\":\"skill_expanded\",\"ts\":1793350801000,\"name\":\"release\"}"
+  },
+  "expected": {
+    "graph": {
+      "schema": "gaia.living-tree.graph/v0",
+      "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f",
+      "hash": "0ff50bea3d0e2e6f35f5b0c9f2ca18327070cfe95af37d4ef13a4cc6899c2894",
+      "nodes": [
+        {
+          "id": "local:6000ae99109994bb059ff6b1509974290fd10250abe74e809a22b2a645903613",
+          "kind": "local",
+          "role": "possessed",
+          "label": "simplify",
+          "instanceKeys": [
+            "6000ae99109994bb059ff6b1509974290fd10250abe74e809a22b2a645903613"
+          ]
+        },
+        {
+          "id": "local:6f58ea6fc6f7df401b84be9f9327353e14d63f1579a24f96611759dd7885fe21",
+          "kind": "local",
+          "role": "possessed",
+          "label": "release",
+          "instanceKeys": [
+            "6f58ea6fc6f7df401b84be9f9327353e14d63f1579a24f96611759dd7885fe21"
+          ]
+        },
+        {
+          "id": "local:b2cffc19e7caac273da24978c0161ba0d6679fb063727588dfa923b10dd884b8",
+          "kind": "local",
+          "role": "possessed",
+          "label": "release",
+          "instanceKeys": [
+            "b2cffc19e7caac273da24978c0161ba0d6679fb063727588dfa923b10dd884b8"
+          ]
+        }
+      ],
+      "edges": [],
+      "instances": [
+        {
+          "key": "6000ae99109994bb059ff6b1509974290fd10250abe74e809a22b2a645903613",
+          "name": "simplify",
+          "rawName": "simplify",
+          "source": {
+            "kind": "bundled",
+            "scope": "session",
+            "hostLabel": "built-in"
+          },
+          "canonical": {
+            "kind": "unmapped"
+          },
+          "visibility": "session-listed"
+        },
+        {
+          "key": "6f58ea6fc6f7df401b84be9f9327353e14d63f1579a24f96611759dd7885fe21",
+          "name": "release",
+          "rawName": "release",
+          "source": {
+            "kind": "project",
+            "scope": "repository",
+            "hostLabel": "projectSettings"
+          },
+          "canonical": {
+            "kind": "plausible",
+            "candidates": [
+              {
+                "genericRef": "release-automation",
+                "namedId": "intelligentcode-ai/release",
+                "basis": "name"
+              }
+            ]
+          },
+          "visibility": "session-listed"
+        },
+        {
+          "key": "b2cffc19e7caac273da24978c0161ba0d6679fb063727588dfa923b10dd884b8",
+          "name": "release",
+          "rawName": "release",
+          "source": {
+            "kind": "user",
+            "scope": "global",
+            "hostLabel": "userSettings"
+          },
+          "canonical": {
+            "kind": "plausible",
+            "candidates": [
+              {
+                "genericRef": "release-automation",
+                "namedId": "intelligentcode-ai/release",
+                "basis": "name"
+              }
+            ]
+          },
+          "visibility": "session-listed"
+        }
+      ],
+      "listing": {
+        "total": 3,
+        "included": 3
+      },
+      "diagnostics": [
+        {
+          "kind": "name-collision",
+          "name": "release",
+          "instanceKeys": [
+            "6f58ea6fc6f7df401b84be9f9327353e14d63f1579a24f96611759dd7885fe21",
+            "b2cffc19e7caac273da24978c0161ba0d6679fb063727588dfa923b10dd884b8"
+          ]
+        }
+      ]
+    },
+    "overlay": {
+      "schema": "gaia.living-tree.overlay/v0",
+      "graphHash": "0ff50bea3d0e2e6f35f5b0c9f2ca18327070cfe95af37d4ef13a4cc6899c2894",
+      "halos": [
+        {
+          "nodeId": "local:6000ae99109994bb059ff6b1509974290fd10250abe74e809a22b2a645903613",
+          "subjectKey": "name:e55dea01f8db239db05a5d9f104b7670fa59de3d9621aa9336b6d86a8a620731",
+          "match": "name-listed",
+          "phase": "body-read",
+          "agents": [],
+          "firstAt": "2026-10-30T09:00:00.000Z",
+          "lastAt": "2026-10-30T09:00:00.000Z",
+          "count": 1,
+          "receiptRefs": []
+        }
+      ],
+      "visitors": [],
+      "history": [],
+      "unresolved": [
+        {
+          "observationId": "5c0cef4e099744b8",
+          "reason": "ambiguous-name"
+        }
+      ],
+      "notices": [
+        "agents-not-reported"
+      ]
+    }
+  }
+}

@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
-"""Read-only freshness guard for the #2283 evidence matrix, never a secret allowlist.
+"""Read-only guard for the #2283 evidence matrix and disposition records, never a secret allowlist.
 
 Changed bytes require human re-review. This tool does not resolve debt, alter
 Steward authority, or exempt anything from SecretScanSensor or scrub().
+
+It also refuses any text that the secret scanner itself would flag, in the
+matrix and in every file under founder/steward/security-dispositions/: records,
+receipts and anything else, every field, as the file is written. Committing it
+would open a new credential finding (#2770). It names the file, the field and
+the pattern, never the text.
 """
 from __future__ import annotations
 
@@ -11,8 +17,14 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import sys
 
 REPOROOT = Path(__file__).resolve().parents[1]
+if str(REPOROOT) not in sys.path:
+    sys.path.insert(0, str(REPOROOT))
+
+from scripts.steward_credential_disposition import evidenceProblems, recordProblems, records, scrub  # noqa: E402
+
 MATRIX = Path("docs/agents/security/2283-dispositions.json")
 
 
@@ -55,7 +67,42 @@ def checkDispositions(root: Path, document: dict) -> list[str]:
             for finding in findings
         ):
             problems.append(f"invalid finding evidence: {identifier}")
+        for index, finding in enumerate(findings):
+            problems.extend(evidenceProblems(finding.get("reason"), f"{identifier}: findings[{index}].reason"))
     return problems
+
+
+def checkRecords(root: Path) -> list[str]:
+    """Check the text of every file in the dispositions tree on disk, committed or not.
+
+    The scanner reads every tracked file, so receipts, notes and nested folders
+    are read here too. A ``.json`` file must also be a readable JSON object.
+    """
+    problems = []
+    for path in sorted((root / records.RECORDDIR).rglob("*")):
+        if path.is_dir() and not path.is_symlink():
+            continue
+        label = scrub(path.relative_to(root).as_posix())
+        try:
+            if path.is_symlink():
+                raise ValueError("symlinked record")
+            raw = path.read_bytes()
+            if path.suffix == ".json" and not isinstance(json.loads(raw.decode("utf-8")), dict):
+                raise ValueError("record is not an object")
+        except OSError:
+            problems.append(f"unreadable or malformed record: {label}")
+            continue
+        except ValueError:
+            problems.append(f"unreadable or malformed record: {label}")
+            if path.is_symlink():
+                continue
+        problems.extend(recordProblems(raw, label))
+    return problems
+
+
+def checkMatrixText(raw: bytes) -> list[str]:
+    """Check the matrix file itself as the scanner reads it, not only its ``reason`` fields."""
+    return recordProblems(raw, MATRIX.as_posix())
 
 
 def main() -> int:
@@ -63,8 +110,9 @@ def main() -> int:
     parser.add_argument("--root", type=Path, default=REPOROOT)
     args = parser.parse_args()
     try:
-        document = json.loads((args.root / MATRIX).read_text(encoding="utf-8"))
-        problems = checkDispositions(args.root, document)
+        raw = (args.root / MATRIX).read_bytes()
+        problems = checkDispositions(args.root, json.loads(raw.decode("utf-8")))
+        problems += checkMatrixText(raw) + checkRecords(args.root)
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         print("security disposition matrix is unreadable or malformed")
         return 1

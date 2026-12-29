@@ -9,7 +9,7 @@ level: 3★
 description: This skill encodes Emil Kowalski's philosophy on UI polish, component
   design, animation decisions, and the invisible details that make software feel great.
 createdAt: '2026-11-03'
-updatedAt: '2026-12-22'
+updatedAt: '2026-12-27'
 title: Emil Design Eng
 links:
   github: https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/emil-design-eng/SKILL.md
@@ -28,10 +28,17 @@ timeline:
   contributor: mbtiongson1
   details: 'TM (none) -> 129.67, grade (none) -> A (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
-- timestamp: '2026-12-22T14:22:29Z'
+- timestamp: '2026-12-27T01:47:55Z'
   action: rank_up
   contributor: unknown
   details: Calibrated level from 2★ to 3★
+- timestamp: '2026-12-27T01:48:17Z'
+  action: note
+  contributor: unknown
+  details: 'Founder ruling 27 December 2026 (founder/reports/fast-ship-2026-12-27/FOUNDER_DECISIONS.md,
+    card pr-2769, "Raise both to 3★", "let the policy decide, not the declaration."):
+    raised 2★ to 3★ by an agent through gaia dev calibrate. TM 129.67, grade A. 4★
+    Unique is refused because the skill is not the Origin of design-generation.'
 evidence:
 - source: https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/emil-design-eng/SKILL.md
   evaluator: mbtiongson1

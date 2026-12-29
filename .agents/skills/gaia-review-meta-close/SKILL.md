@@ -183,12 +183,23 @@ When merging `origin/main` into the branch, conflicts land only in generated
 `docs/graph/*` — take `--ours` for those only, then restore the warn-only paths
 from main so the merge does not roll back what main published
 (`git restore --source=origin/main --staged --worktree -- docs/api/v1/trending docs/okf docs/experiments/ml-graph-viz/layouts_3d.json`;
-leave `docs/badges` alone, it is governed by the staging step above), complete the
-merge, re-run the single build, re-stage `docs/graph/*`. Never hand-merge them.
+leave `docs/badges` alone, it is governed by the staging step above; in `docs/og`
+keep main's cards plus this batch's new-contributor ones). Never reset these paths
+to the branch's copy because they are listed as "do NOT commit": the merge commit
+in #2455 kept the branch's trending data and would have rolled main back. Complete
+the merge, re-run the single build, re-stage `docs/graph/*`. Never hand-merge them.
 `review_meta_close.py check` fails if the branch changes `docs/api/v1/trending/**`
-against its base (`--allow-trending` only for release PRs) and warns on the other
-warn-only paths; mid-merge it compares the index with the base tip, so files that
-merely arrive from main are not reported as leaks.
+against its base (`--allow-trending` only for release PRs), or if any generated file
+goes back to a state main already replaced, and prints the command that restores
+main's copy. A file marked `NOTE` is for `gaia dev docs --check` to judge, so run
+that before pushing. It warns on other changes to warn-only paths. Mid-merge it looks at the
+staged result, so files that merely arrive from main are not reported. CI runs the
+same two rules on every PR (`stale-artifact-guard.yml`, shared code in
+`scripts/check_stale_artifacts.py`). If an old state is right, for example a card
+after a rank correction is undone, use `--allow-rollback` locally and ask a
+maintainer for the `allow-artifact-rollback` label; it never covers trending on a
+`review/meta/*` branch. The check needs full history: in a shallow clone run
+`git fetch --unshallow --filter=blob:none origin` first.
 
 ### 9. PR
 

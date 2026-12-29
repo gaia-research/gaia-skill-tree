@@ -117,8 +117,14 @@ def get_tier_label(meta, level):
     return meta.get("levelLabels", {}).get(str(level), str(level))
 
 
+# The tree drawings (docs/tree.md, README, skill-trees/*) mark a fusion with a
+# dot, and their legend says so ("· = fusion", scripts/_tree_renderer.py). The
+# registry tables have no legend and use the glyph DESIGN.md gives Fusion (◇).
+TREE_FUSION_GLYPH = "·"
+
+
 def get_tier_symbol(skill_type):
-    return {"basic": "○", "extra": "◇", "unique": "◉", "ultimate": "◆"}.get(skill_type, "·")
+    return {"basic": "○", "fusion": "◇"}.get(skill_type, "·")
 
 
 def _link_named_id(named_id, handle_rel=None):
@@ -137,7 +143,7 @@ def _link_named_id(named_id, handle_rel=None):
     return f"{markdown_handle_link(handle, rel=handle_rel, with_at=False)}/{tail}"
 
 
-def _build_skill_display(skill_id, skill_type, named_map=None, handle_rel=None,
+def _build_skill_display(skill_id, named_map=None, handle_rel=None,
                          named_level_map=None, named_entry_level=None):
     """Return canonical display string for a skill (no tier prefix).
 
@@ -271,10 +277,10 @@ def _render_subtree(root_id, skill_map, meta, prefix, is_last, seen,
         return []
 
     connector = "└─" if is_last else "├─"
-    symbol = get_tier_symbol(skill.get("type"))
-
     skill_type = skill.get("type", "basic")
-    display = _build_skill_display(root_id, skill_type, named_map, handle_rel,
+    symbol = TREE_FUSION_GLYPH if skill_type == "fusion" else get_tier_symbol(skill_type)
+
+    display = _build_skill_display(root_id, named_map, handle_rel,
                                    named_level_map=named_level_map,
                                    named_entry_level=named_entry_level)
 
@@ -427,9 +433,7 @@ def main():
     _generate_skill_pages = os.environ.get("GAIA_GENERATE_SKILL_PAGES") == "1"
     if _generate_skill_pages:
         os.makedirs("registry/skills/basic", exist_ok=True)
-        os.makedirs("registry/skills/extra", exist_ok=True)
-        os.makedirs("registry/skills/unique", exist_ok=True)
-        os.makedirs("registry/skills/ultimate", exist_ok=True)
+        os.makedirs("registry/skills/fusion", exist_ok=True)
 
     for skill in skills:
         if not _generate_skill_pages:
@@ -449,7 +453,7 @@ def main():
             # docs/u/<handle>/, so the link from here is
             # ../../../docs/u/<handle>/.
             page_display = _build_skill_display(
-                skill_id, skill_type, named_map,
+                skill_id, named_map,
                 handle_rel="../../../docs/u/",
                 named_level_map=named_level_map,
                 named_entry_level=named_entry_level,
@@ -506,7 +510,7 @@ def main():
                         f.write(f"- {unlock_id}\n")
                 f.write("\n")
 
-            if skill_type in ["extra", "ultimate"]:
+            if skill_type == "fusion":
                 f.write("## Fusion Condition\n")
                 conditions = skill.get("conditions", "")
                 if not conditions:
@@ -590,7 +594,7 @@ def main():
             skill_type = skill.get("type", "basic")
             symbol = get_tier_symbol(skill_type)
             type_label = get_type_label(meta, skill_type)
-            reg_display = _build_skill_display(skill.get('id'), skill_type, named_map, _REG_HANDLE_REL,
+            reg_display = _build_skill_display(skill.get('id'), named_map, _REG_HANDLE_REL,
                                                named_level_map=named_level_map,
                                                named_entry_level=named_entry_level)
             name_display = f"{symbol} {reg_display}"
@@ -607,7 +611,7 @@ def main():
             f.write("| Name | Class | Top ★ | Skill Call |\n")
             f.write("|---|---|---|---|\n")
             for skill in unique_skills:
-                reg_display = _build_skill_display(skill.get('id'), "unique", named_map, _REG_HANDLE_REL,
+                reg_display = _build_skill_display(skill.get('id'), named_map, _REG_HANDLE_REL,
                                                    named_level_map=named_level_map,
                                                named_entry_level=named_entry_level)
                 name_display = f"◉ {reg_display}"
@@ -630,22 +634,6 @@ def main():
 
         f.write("\n")
 
-        # Unclaimed Suites section — suite-branch generics with no named implementation
-        unclaimed = [s for s in skills if _GENERIC_BRANCH_MAP.get(s.get("id")) == "suite" and s["id"] not in named_map]
-        if unclaimed:
-            f.write("## Ultimate Skills Awaiting Name\n\n")
-            f.write(
-                "*These Ultimate skills have no named implementation yet. "
-                "The first contributor to submit a valid named implementation "
-                "claims the title slot.  Submit with `gaia propose /<skill_id> --ultimate` and open a PR.*\n\n"
-            )
-            f.write("| Skill Call | Prerequisites |\n")
-            f.write("|---|---|\n")
-            for s in unclaimed:
-                prereq_names = ", ".join(f"`/{p}`" for p in s.get("prerequisites", []))
-                f.write(f"| `/{s['id']}` | {prereq_names} |\n")
-            f.write("\n")
-
         # f.write(f"*Generated from gaia.json v{version}.*\n")
 
     # generate combinations.md
@@ -656,13 +644,13 @@ def main():
         # Phase 8d — same relative-path convention as registry.md.
         _COMBO_HANDLE_REL = "../docs/u/"
         for skill in skills:
-            if skill.get("type") in ["extra", "ultimate"]:
+            if skill.get("type") == "fusion":
                 skill_type = skill.get("type")
                 symbol = get_tier_symbol(skill_type)
                 type_label = get_type_label(meta, skill_type)
                 prereqs = [skill_map.get(pid, {}).get("name", pid) for pid in skill.get("prerequisites", [])]
                 prereq_str = ", ".join(prereqs)
-                combo_display = _build_skill_display(skill.get('id'), skill_type, named_map, _COMBO_HANDLE_REL,
+                combo_display = _build_skill_display(skill.get('id'), named_map, _COMBO_HANDLE_REL,
                                                      named_level_map=named_level_map,
                                                named_entry_level=named_entry_level)
                 name_display = f"{symbol} {combo_display}"

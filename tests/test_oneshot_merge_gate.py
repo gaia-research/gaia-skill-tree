@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 
 import pytest
+import yaml
 
 from scripts.pr_merge_authorization import ONESHOTFLOOR, buildSnapshot, evaluate, grantIssueOf, main
 
@@ -216,6 +217,25 @@ def testRevokedGrantRefused(mutate, fragment):
     snap = snapshot()
     mutate(snap)
     refusedWith(decide(snap), fragment)
+
+
+def testLabelSyncKeepsTheGrantAndItsRevocation():
+    """labels-sync.yml deletes every label that labels.yml does not declare. Losing the grant label ends a
+    running grant; losing only the revoke label would let a revoked run merge again."""
+    declared = {label["name"] for label in yaml.safe_load((ROOT / ".github" / "labels.yml").read_text(encoding="utf-8"))}
+    oneShot = POLICY["oneShot"]
+    assert {oneShot["grantLabel"], oneShot["revokeLabel"]} <= declared
+    snap = snapshot()
+    labels = snap["grantIssue"]["labels"] + [oneShot["revokeLabel"]]
+    snap["grantIssue"]["labels"] = [name for name in labels if name in declared]
+    refusedWith(decide(snap), "revoke label")
+
+
+def testLabelAndPolicyChangesStartTheTestJob():
+    """The check above only helps when a pull request that changes nothing but these files runs it."""
+    workflow = (ROOT / ".github" / "workflows" / "python-package.yml").read_text(encoding="utf-8")
+    paths = yaml.load(workflow, Loader=yaml.BaseLoader)["on"]["pull_request"]["paths"]
+    assert {".github/labels.yml", ".github/merge-authorization.json"} <= set(paths)
 
 
 def testKillSwitchRefusesEveryRun():

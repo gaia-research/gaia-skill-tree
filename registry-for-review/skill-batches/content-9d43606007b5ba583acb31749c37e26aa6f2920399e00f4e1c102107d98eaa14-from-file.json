@@ -1,0 +1,64 @@
+{
+  "batchId": "content-9d43606007b5ba583acb31749c37e26aa6f2920399e00f4e1c102107d98eaa14-from-file",
+  "userId": "mbtiongson1",
+  "sourceRepo": "gaia-research/gaia-skill-tree",
+  "generatedAt": "2026-12-28T14:30:49Z",
+  "fromFile": true,
+  "knownSkills": [],
+  "proposedSkills": [
+    {
+      "id": "music-driven-lyric-animation",
+      "name": "Music-Driven Lyric Animation",
+      "type": "fusion",
+      "prerequisites": [
+        "creative-direction",
+        "timeline-animation",
+        "video-captions",
+        "video-rendering"
+      ],
+      "description": "Turns a song and its lyrics into a finished animated music video, by analysing beats and sections, aligning lyric timing, designing an original illustrated character and visual concept, animating kinetic typography on the beat grid, and rendering the film.",
+      "attribution": {
+        "upstream_author": "egsecda",
+        "skill_file_url": "https://github.com/EGSECDA/vocaloid-style-mv-pipeline/blob/main/skills/vocaloid-style-mv/SKILL.md",
+        "type": "attributed"
+      },
+      "evidence": [
+        {
+          "grade": "C",
+          "type": "repo",
+          "url": "https://github.com/EGSECDA/vocaloid-style-mv-pipeline/blob/main/skills/vocaloid-style-mv/SKILL.md",
+          "notes": "Provenance reference only, not a scoring grade. NEW GENERIC. Nearest neighbour is video-composition; test for the split: every cut and lyric is derived from analysis of a supplied song, and the lyrics are animated as part of the picture rather than captioned. Reviewer cautions: the repository is very young (5 commits when read); the skill code is MIT but the example song, character and film frames are excluded from that licence; full quality uses optional image generation. Licence: MIT. SKILL.md read 2026-12-28, sha256 538217074745dce62a660ae8913d557ebe3d12bd4d8d1a29a175c319d2039a49; commit not pinned. Upstream claims are author-reported and not independently verified."
+        }
+      ],
+      "named": {
+        "contributor": "egsecda",
+        "skill_name": "vocaloid-style-mv",
+        "links_github": "https://github.com/EGSECDA/vocaloid-style-mv-pipeline/blob/main/skills/vocaloid-style-mv/SKILL.md",
+        "level": "2\u2605"
+      },
+      "sourceRepo": "gaia-research/gaia-skill-tree",
+      "lifecycle": "pending"
+    }
+  ],
+  "similarity": [
+    {
+      "sourceSkillId": "music-driven-lyric-animation",
+      "targetSkillId": "timeline-animation",
+      "score": 0.565,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "music-driven-lyric-animation",
+      "targetSkillId": "mathematical-animation",
+      "score": 0.56,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "music-driven-lyric-animation",
+      "targetSkillId": "map-animation",
+      "score": 0.537,
+      "reason": "Lexical similarity from Gaia push scan."
+    }
+  ],
+  "submissionKey": "9d43606007b5ba583acb31749c37e26aa6f2920399e00f4e1c102107d98eaa14"
+}

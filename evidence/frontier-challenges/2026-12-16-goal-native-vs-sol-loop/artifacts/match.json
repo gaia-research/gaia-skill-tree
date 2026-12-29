@@ -1,0 +1,169 @@
+{
+  "schemaVersion": "frontier-match-v1",
+  "advisory": true,
+  "authority": "advisory ranking only; never admission, approval, verification, rank or Trust Magnitude",
+  "leadId": "claude-code-goal-sol-loop-001",
+  "method": "lexical-bm25-v1",
+  "query": [
+    "address",
+    "after",
+    "agent",
+    "all",
+    "another",
+    "bot",
+    "check",
+    "claude",
+    "code",
+    "completion",
+    "condition",
+    "converge",
+    "evaluat",
+    "feedback",
+    "goal",
+    "hold",
+    "if",
+    "impossible",
+    "iterat",
+    "iterative",
+    "judg",
+    "keep",
+    "loop",
+    "met",
+    "model",
+    "review",
+    "reviewer",
+    "separate",
+    "sets",
+    "so",
+    "sol",
+    "start",
+    "t3dotgg",
+    "technical",
+    "thread",
+    "turn",
+    "until",
+    "verification",
+    "whether",
+    "work"
+  ],
+  "registeredElsewhere": false,
+  "registeredAs": [],
+  "ambiguousRepository": null,
+  "declaredTarget": {
+    "skillId": "t3dotgg/sol-loop",
+    "kind": "named",
+    "exists": true,
+    "contentRank": 1
+  },
+  "candidates": [
+    {
+      "rank": 1,
+      "kind": "named",
+      "skillId": "t3dotgg/sol-loop",
+      "genericSkillId": "receiving-code-review",
+      "score": 0.2088,
+      "signals": [
+        {
+          "signal": "lexical-overlap",
+          "terms": [
+            "sol",
+            "converge",
+            "address",
+            "bot",
+            "reviewer",
+            "technical",
+            "thread",
+            "iterative"
+          ]
+        }
+      ],
+      "rationale": "lexical overlap on sol, converge, address, bot, reviewer; named implementation of generic receiving-code-review."
+    },
+    {
+      "rank": 2,
+      "kind": "named",
+      "skillId": "obra/receiving-code-review",
+      "genericSkillId": "receiving-code-review",
+      "score": 0.0565,
+      "signals": [
+        {
+          "signal": "lexical-overlap",
+          "terms": [
+            "technical",
+            "feedback",
+            "verification",
+            "review",
+            "code"
+          ]
+        }
+      ],
+      "rationale": "lexical overlap on technical, feedback, verification, review, code; named implementation of generic receiving-code-review."
+    },
+    {
+      "rank": 3,
+      "kind": "generic",
+      "skillId": "receiving-code-review",
+      "genericSkillId": "receiving-code-review",
+      "score": 0.056,
+      "signals": [
+        {
+          "signal": "lexical-overlap",
+          "terms": [
+            "technical",
+            "feedback",
+            "verification",
+            "review",
+            "code"
+          ]
+        }
+      ],
+      "rationale": "lexical overlap on technical, feedback, verification, review, code."
+    },
+    {
+      "rank": 4,
+      "kind": "named",
+      "skillId": "t3dotgg/council",
+      "genericSkillId": "multi-agent-debate",
+      "score": 0.0551,
+      "signals": [
+        {
+          "signal": "lexical-overlap",
+          "terms": [
+            "converge",
+            "t3dotgg",
+            "verification",
+            "model",
+            "agent"
+          ]
+        }
+      ],
+      "rationale": "lexical overlap on converge, t3dotgg, verification, model, agent; named implementation of generic multi-agent-debate."
+    },
+    {
+      "rank": 5,
+      "kind": "generic",
+      "skillId": "product-design-review",
+      "genericSkillId": "product-design-review",
+      "score": 0.0532,
+      "signals": [
+        {
+          "signal": "lexical-overlap",
+          "terms": [
+            "goal",
+            "evaluat",
+            "turn",
+            "work",
+            "review"
+          ]
+        }
+      ],
+      "rationale": "lexical overlap on goal, evaluat, turn, work, review."
+    }
+  ],
+  "rationale": "Ranked by lexical overlap between the lead's claim and registry text; a human or Meta audit must still choose any target.",
+  "registry": {
+    "digest": "sha256:8815cd7c6c07400ec0f25ba7f260385b5e9a1e11126e75847a2d58636db9d7e1",
+    "files": 787,
+    "readOnly": true
+  }
+}

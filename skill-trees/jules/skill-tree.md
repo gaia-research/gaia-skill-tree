@@ -10,19 +10,19 @@
 
 | Skill | Type | Rank | Tier name | Source | Date |
 |---|---|---|---|---|---|
-| · Autonomous Debug | Fusion | 2★ | Named | jules/gaia-skill-tree | 2026-05-18T09:04:22Z |
-| · Ghostwrite | Fusion | 1★ | Awakened | jules/gaia-skill-tree | 2026-05-18T09:04:22Z |
-| · Knowledge Harvest | Fusion | 1★ | Awakened | jules/gaia-skill-tree | 2026-05-18T09:04:22Z |
-| · Multi-Agent Orchestration | Fusion | 2★ | Named | jules/gaia-skill-tree | 2026-05-18T09:04:22Z |
-| · Plan and Execute | Fusion | 2★ | Named | jules/gaia-skill-tree | 2026-05-18T09:04:22Z |
-| · Recursive Self-Improvement | Fusion | 1★ | Awakened | jules/gaia-skill-tree | 2026-05-18T09:04:22Z |
+| ◇ Autonomous Debug | Fusion | 2★ | Named | jules/gaia-skill-tree | 2026-05-18T09:04:22Z |
+| ◇ Ghostwrite | Fusion | 1★ | Awakened | jules/gaia-skill-tree | 2026-05-18T09:04:22Z |
+| ◇ Knowledge Harvest | Fusion | 1★ | Awakened | jules/gaia-skill-tree | 2026-05-18T09:04:22Z |
+| ◇ Multi-Agent Orchestration | Fusion | 2★ | Named | jules/gaia-skill-tree | 2026-05-18T09:04:22Z |
+| ◇ Plan and Execute | Fusion | 2★ | Named | jules/gaia-skill-tree | 2026-05-18T09:04:22Z |
+| ◇ Recursive Self-Improvement | Fusion | 1★ | Awakened | jules/gaia-skill-tree | 2026-05-18T09:04:22Z |
 
 ---
 
 ## Upgrade Path
 
 ```
-GAIA SKILL TREE — jules  ·  generated 2026-12-22
+GAIA SKILL TREE — jules  ·  generated 2026-12-28
 ══════════════════════════════════════════════════════════════════════
 ✓ = owned   · = unowned   ◆ Suite (4★ Extra · 5★ Ultimate · 6★ Apex) · ◉ Unique (4★ · 5★ Unique Ultimate · 6★ Unique Impossible) · ○ Basic   ·   · = fusion (requires component skills)   ·   [N★] = top named-variant stars (blank = no named implementation yet) · (↑ see above) = shared prerequisite
 Shared prerequisites marked (↑ see above) on second occurrence.

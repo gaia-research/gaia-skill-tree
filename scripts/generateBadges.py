@@ -139,40 +139,19 @@ def load_rank_colors() -> dict[int, str]:
     return colors
 
 
-def load_tier_color(tier: str) -> str:
-    """Resolve a tier accent hex from the canonical sources used by tokens.css.
+def loadUniqueColor() -> str:
+    """Resolve the base (4★) accent of the Unique branch from tokens.css.
 
-    Order of preference matches the documented source-of-truth chain in
-    DESIGN.md:
-        1. registry/gaia.json -> meta.typeColors.<tier>.hex
-        2. docs/css/tokens.css -> --tier-<tier>: #hex
-    Falls back to a sane default ONLY if both lookups fail (defensive — both
-    files ship in the repo).
+    Unique is a rank ladder, not a type: its base token is ``--rank-4-unique``.
+    Falls back to the same violet if tokens.css is missing (defensive — the
+    file ships in the repo).
     """
-    # 1. registry/gaia.json
-    gaia_json = REPO_ROOT / "registry" / "gaia.json"
-    if gaia_json.exists():
-        try:
-            data = json.loads(gaia_json.read_text(encoding="utf-8"))
-            hex_val = (
-                data.get("meta", {})
-                    .get("typeColors", {})
-                    .get(tier, {})
-                    .get("hex")
-            )
-            if hex_val:
-                return hex_val.lower()
-        except (json.JSONDecodeError, OSError):
-            pass
-    # 2. tokens.css
     if TOKENS_CSS.exists():
         text = TOKENS_CSS.read_text(encoding="utf-8")
-        m = re.search(rf"--tier-{re.escape(tier)}:\s*(#[0-9a-fA-F]+)", text)
+        m = re.search(r"--rank-4-unique:\s*(#[0-9a-fA-F]+)", text)
         if m:
             return m.group(1).lower()
-    # Defensive fallback only
-    return {"basic": "#38bdf8", "extra": "#c084fc",
-            "unique": "#7c3aed", "ultimate": "#f59e0b"}.get(tier, SLATE)
+    return "#7c3aed"
 
 
 def level_num(level: str) -> int:
@@ -1008,12 +987,12 @@ def main(argv: list[str] | None = None) -> int:
 
     rank_colors = load_rank_colors()
     # Publish the colour maps to module scope so the badge builders can resolve
-    # a hex from a rank int (and the Unique tier accent) without threading the
+    # a hex from a rank int (and the Unique branch accent) without threading the
     # maps through every call.
     _RANK_COLORS.clear()
     _RANK_COLORS.update(rank_colors)
     global _UNIQUE_COLOR
-    _UNIQUE_COLOR = load_tier_color("unique")
+    _UNIQUE_COLOR = loadUniqueColor()
 
     contributors = collect_contributors()
     # Union of all handles known to either source.

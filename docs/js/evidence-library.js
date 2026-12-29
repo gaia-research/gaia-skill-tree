@@ -476,31 +476,9 @@
   function deriveWeightedScore(ev, baselineContext) {
     const TM = window.TM_CONFIG;
     if (!TM) return null;
-    const eligibility = TM.scoreEligibility ? TM.scoreEligibility(ev) : { eligible: true };
-    if (!eligibility.eligible) return eligibility.structuralOnly ? 0 : null;
-    const t = TM.canonicalType(ev.type || '');
-    const cfg = TM.TYPES[t];
-    if (!cfg) return null;
-    const d = cfg.describe(ev);
-    if (!d || d.value == null) return null;
-    const base = TM.applyCap(t, d.value);
-    let score = base * cfg.weight;
-    if (cfg.freshness && cfg.freshness.decayPerYear) {
-      const lv = ev.lastVerified || ev.date || null;
-      if (lv) {
-        const ageYrs = (Date.now() - new Date(lv).getTime()) / (1000 * 365.25 * 24 * 3600);
-        score *= Math.max(0, 1 - cfg.freshness.decayPerYear * ageYrs);
-      }
-    }
-    if (t === 'social-signal') {
-      score *= (ev.creatorMultiplier || 1.0) * (ev.engagementRatio || 1.0);
-    }
-    if (ev.layer === 'generic' || ev._layer === 'generic') {
-      const im = { 'arxiv': 0.70, 'peer-review': 0.30, 'social-signal': 0.35,
-                   'proxy-containment': 0.25, 'benchmark-result': 0.15 }[t];
-      if (im) score *= im;
-    }
-    const finalScore = Math.round(TM.applyContributionCap(t, score) * 10) / 10;
+    const score = TM.rowScore(ev);
+    if (score == null) return null;
+    const finalScore = Math.round(score * 10) / 10;
     if (baselineContext && TM.applySuiteRepositoryBaseline) {
       return TM.applySuiteRepositoryBaseline(finalScore, ev, baselineContext);
     }
@@ -548,19 +526,16 @@
       lines.push('base:         ' + d.expr + ' = ' + d.value.toFixed(2) + capNote);
       lines.push('× weight:     ' + cfg.weight);
       if (cfg.freshness && cfg.freshness.decayPerYear) {
-        const lv = ev.lastVerified || ev.date || null;
-        if (lv) {
-          const a = (Date.now() - new Date(lv).getTime()) / (1000*365.25*24*3600);
-          const ff = Math.max(0, 1 - cfg.freshness.decayPerYear * a);
-          lines.push('× freshness:  ' + ff.toFixed(3) + '  (−' + Math.round(cfg.freshness.decayPerYear*100) + '%/yr; age ' + a.toFixed(1) + ' yrs)');
-        } else {
-          lines.push('× freshness:  1.00  (assumed — no date)');
-        }
+        lines.push(ev.lastVerified
+          ? '× freshness:  ' + TM.freshnessFactor(ev).toFixed(3) + '  (−' + Math.round(cfg.freshness.decayPerYear*100) + '%/yr since last verified)'
+          : '× freshness:  1.00  (no lastVerified date)');
       } else { lines.push('× freshness:  1.00  (no decay)'); }
       if (t === 'social-signal') {
-        lines.push('× creator:    ' + (ev.creatorMultiplier || 1.0).toFixed(2));
-        lines.push('× engagement: ' + (ev.engagementRatio || 1.0).toFixed(2));
+        const factors = TM.socialFactors(ev);
+        lines.push('× creator:    ' + factors.creator.toFixed(2));
+        lines.push('× engagement: ' + factors.engagement.toFixed(2));
       }
+      if (TM.inheritFactor(ev) !== 1) lines.push('× inherited:  ' + TM.inheritFactor(ev).toFixed(2));
       if (cfg.contributionCap != null) {
         const uncapped = capped * cfg.weight;
         const contributionNote = uncapped > cfg.contributionCap
@@ -586,6 +561,7 @@
         'arxiv': 'citations', 'peer-review': 'reviewers',
         'repo-own': 'commits + contributors', 'self-attestation': '(flat 10 — no fields needed)',
         'social-signal': 'views (≥1000)', 'fusion-recipe': 'structural/provenance metadata only (0 TM)',
+        'npm-downloads': 'downloads (weekly)', 'engagement': 'likes and comments',
       };
       lines.push('Add ' + (hints[t] || 'metric fields') + ' to compute a live score.');
     }

@@ -5,9 +5,11 @@ from pathlib import Path
 
 try:
     from gaia_cli.leveling import effective_level
+    from gaia_cli.taxonomy import isFusion
 except ModuleNotFoundError:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
     from gaia_cli.leveling import effective_level
+    from gaia_cli.taxonomy import isFusion
 
 def detect_combinations(graph_data, owned_skills, detected_skills):
     combinations = []
@@ -22,11 +24,8 @@ def detect_combinations(graph_data, owned_skills, detected_skills):
     combined_available = owned_skill_ids.union(set(detected_skills))
     
     for skill in graph_data.get('skills', []):
-        if skill.get('type') in ['extra', 'ultimate']:
-            prereqs = skill.get('prerequisites', [])
-            if not prereqs:
-                continue
-                
+        if isFusion(skill):
+            prereqs = skill['prerequisites']
             if all(p in combined_available for p in prereqs):
                 if skill['id'] not in owned_skill_ids:
                     combinations.append({

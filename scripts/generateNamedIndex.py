@@ -834,7 +834,7 @@ def main():
     parser.add_argument("--out", default=None, help="Output path for index.json")
     parser.add_argument(
         "--no-frontmatter-sync", action="store_true",
-        help="Deprecated compatibility flag; Origin source fields are never rewritten.",
+        help="Do not write suite fields into registry/named/*.md; the index still carries them.",
     )
     args = parser.parse_args()
 
@@ -882,18 +882,18 @@ def main():
     print(f"Loading suite mappings from: {suites_dir}")
     skill_to_suite, suite_to_components = load_suite_mappings(suites_dir)
 
-    print("Syncing named skill frontmatters with suite definitions...")
     from gaia_cli.frozen import frozenIds, manifestCustodyEdges
     custody = manifestCustodyEdges(repo_root)
     frozen_files = frozenIds([fm for _fp, fm in named_skills if "_parse_error" not in fm], extraComponents=custody)
-    if pinned_evaluation is None:
+    if pinned_evaluation is None and not args.no_frontmatter_sync:
+        print("Syncing named skill frontmatters with suite definitions...")
         # Frozen files are never written (founder ruling 2026-10-30).
         update_markdown_files_with_suite_metadata(
             [(fp, fm) for fp, fm in named_skills if fm.get("id") not in frozen_files],
             skill_to_suite, suite_to_components, custody,
         )
-    # Rehearsal uses validate_and_group's in-memory suite projection only;
-    # a docs producer must never rewrite copied canonical Markdown.
+    # Rehearsal and --no-frontmatter-sync use validate_and_group's in-memory suite
+    # projection only; neither may rewrite canonical Markdown.
 
     # Reload named skills to ensure validation and index reflect the newly synced files
     named_skills = load_named_skills(named_dir)

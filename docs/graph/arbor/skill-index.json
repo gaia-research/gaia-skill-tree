@@ -1,9 +1,9 @@
 {
   "schema": "gaia.skill-index/v2",
-  "generatedAt": "2026-12-22T00:00:00.000Z",
+  "generatedAt": "2026-12-27T00:00:00.000Z",
   "source": "https://gaiaskilltree.com",
-  "sourceDigest": "sha256:3cd09ecbcf4ca95c0bf16df74c2a298b1f854270048ca55276daadca852127ad",
-  "sourceRevision": "sha256:3cd09ecbcf4ca95c0bf16df74c2a298b1f854270048ca55276daadca852127ad",
+  "sourceDigest": "sha256:ac7cd551b1e18b90a91a2b0d57a6131eb53844883808752dd254fcfae013838d",
+  "sourceRevision": "sha256:ac7cd551b1e18b90a91a2b0d57a6131eb53844883808752dd254fcfae013838d",
   "sourceWorkflow": "gaia-skill-tree/scripts/generateNamedIndex.py -> registry/named-skills.json",
   "builder": {
     "version": "skill-index-builder/0.2.0",

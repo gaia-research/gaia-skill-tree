@@ -1,0 +1,55 @@
+{
+  "fixture": true,
+  "id": "F1",
+  "covers": "empty session: nothing listed, nothing on disk",
+  "canon": "canon.json",
+  "inventory": {
+    "entries": [],
+    "gaps": [],
+    "listing": {
+      "total": 0,
+      "included": 0
+    }
+  },
+  "host": {
+    "capabilities": {
+      "bodyReadObservation": {
+        "state": "native"
+      },
+      "nativeSkillObservation": {
+        "state": "native"
+      },
+      "agentAttribution": {
+        "state": "native"
+      }
+    }
+  },
+  "events": {
+    "claude": [],
+    "generic": ""
+  },
+  "expected": {
+    "graph": {
+      "schema": "gaia.living-tree.graph/v0",
+      "treeRevision": "dc07528884a759dbd3668d4a0007469265ab396f",
+      "hash": "01e044f3590ba9c13640cbfb2ef082e86f957c82b95bb69999997f4e813a0ba5",
+      "nodes": [],
+      "edges": [],
+      "instances": [],
+      "listing": {
+        "total": 0,
+        "included": 0
+      },
+      "diagnostics": []
+    },
+    "overlay": {
+      "schema": "gaia.living-tree.overlay/v0",
+      "graphHash": "01e044f3590ba9c13640cbfb2ef082e86f957c82b95bb69999997f4e813a0ba5",
+      "halos": [],
+      "visitors": [],
+      "history": [],
+      "unresolved": [],
+      "notices": []
+    }
+  }
+}

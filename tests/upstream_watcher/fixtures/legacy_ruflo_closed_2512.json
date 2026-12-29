@@ -1,0 +1,525 @@
+{
+ "_comment": "The 31 closed legacy watcher issues of ruvnet/ruflo, read 2026-12-27 over the REST API. Public. Bodies are byte-exact: tests bind them by SHA-256.",
+ "issues": [
+  {
+   "number": 1034,
+   "title": "[upstream:bootstrap] ruvnet/agentdb → baseline at v3.25.5",
+   "state": "closed",
+   "labels": [
+    "upstream:bootstrap"
+   ],
+   "updated_at": "2026-07-08T20:29:29Z",
+   "closed_at": "2026-07-08T20:29:29Z",
+   "comments": 2,
+   "user": {
+    "login": "nova-gaia",
+    "type": "User"
+   },
+   "body": "## Upstream watcher — first-time baseline\r\n\r\n> The Gaia upstream watcher has encountered **`ruvnet/agentdb`** for the first time.\r\n> No `upstream:` block exists in its frontmatter yet.\r\n>\r\n> Approving this issue will write the initial `upstream:` block, baselining\r\n> at the current upstream release `v3.25.5`. No component diff or\r\n> description changes are proposed — this is purely a one-time confirmation\r\n> that the watcher has derived the correct `owner/repo` from `links.github`.\r\n\r\n<!-- gaia-upstream-payload\r\n{\r\n  \"skillId\": \"ruvnet/agentdb\",\r\n  \"previousVersion\": null,\r\n  \"newVersion\": \"v3.25.5\",\r\n  \"releasedAt\": \"2026-07-08T17:27:46Z\",\r\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.25.5\",\r\n  \"mode\": \"bootstrap\",\r\n  \"componentAdds\": [],\r\n  \"componentRemoves\": [],\r\n  \"linkLiveness\": []\r\n}\r\n-->\r\n\r\n---\r\n\r\n### Proposed baseline\r\n\r\n- **Skill:** `ruvnet/agentdb`\r\n- **Baseline version:** `v3.25.5`\r\n- **Released:** `2026-07-08T17:27:46Z`\r\n- **Source:** https://github.com/ruvnet/ruflo/releases/tag/v3.25.5\r\n\r\n---\r\n\r\n### Label vocab\r\n\r\n| Label | Meaning |\r\n|---|---|\r\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\r\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\r\n| `upstream:needs-info` | Hold — waiting for more information |\r\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\r\n\r\n---\r\n\r\n### Reviewer actions\r\n\r\n| Action | How |\r\n|---|---|\r\n| Approve sync | Apply `upstream:approved` label |\r\n| Reject | Apply `upstream:rejected` label |\r\n| Hold | Apply `upstream:needs-info` label |\r\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\r\n"
+  },
+  {
+   "number": 1035,
+   "title": "[upstream:bootstrap] ruvnet/dual-mode → baseline at v3.25.5",
+   "state": "closed",
+   "labels": [
+    "upstream:bootstrap"
+   ],
+   "updated_at": "2026-07-08T20:29:32Z",
+   "closed_at": "2026-07-08T20:29:32Z",
+   "comments": 2,
+   "user": {
+    "login": "nova-gaia",
+    "type": "User"
+   },
+   "body": "## Upstream watcher — first-time baseline\r\n\r\n> The Gaia upstream watcher has encountered **`ruvnet/dual-mode`** for the first time.\r\n> No `upstream:` block exists in its frontmatter yet.\r\n>\r\n> Approving this issue will write the initial `upstream:` block, baselining\r\n> at the current upstream release `v3.25.5`. No component diff or\r\n> description changes are proposed — this is purely a one-time confirmation\r\n> that the watcher has derived the correct `owner/repo` from `links.github`.\r\n\r\n<!-- gaia-upstream-payload\r\n{\r\n  \"skillId\": \"ruvnet/dual-mode\",\r\n  \"previousVersion\": null,\r\n  \"newVersion\": \"v3.25.5\",\r\n  \"releasedAt\": \"2026-07-08T17:27:46Z\",\r\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.25.5\",\r\n  \"mode\": \"bootstrap\",\r\n  \"componentAdds\": [],\r\n  \"componentRemoves\": [],\r\n  \"linkLiveness\": []\r\n}\r\n-->\r\n\r\n---\r\n\r\n### Proposed baseline\r\n\r\n- **Skill:** `ruvnet/dual-mode`\r\n- **Baseline version:** `v3.25.5`\r\n- **Released:** `2026-07-08T17:27:46Z`\r\n- **Source:** https://github.com/ruvnet/ruflo/releases/tag/v3.25.5\r\n\r\n---\r\n\r\n### Label vocab\r\n\r\n| Label | Meaning |\r\n|---|---|\r\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\r\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\r\n| `upstream:needs-info` | Hold — waiting for more information |\r\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\r\n\r\n---\r\n\r\n### Reviewer actions\r\n\r\n| Action | How |\r\n|---|---|\r\n| Approve sync | Apply `upstream:approved` label |\r\n| Reject | Apply `upstream:rejected` label |\r\n| Hold | Apply `upstream:needs-info` label |\r\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\r\n"
+  },
+  {
+   "number": 1036,
+   "title": "[upstream:bootstrap] ruvnet/flow-nexus → baseline at v3.25.5",
+   "state": "closed",
+   "labels": [
+    "upstream:bootstrap"
+   ],
+   "updated_at": "2026-07-08T20:29:35Z",
+   "closed_at": "2026-07-08T20:29:35Z",
+   "comments": 2,
+   "user": {
+    "login": "nova-gaia",
+    "type": "User"
+   },
+   "body": "## Upstream watcher — first-time baseline\r\n\r\n> The Gaia upstream watcher has encountered **`ruvnet/flow-nexus`** for the first time.\r\n> No `upstream:` block exists in its frontmatter yet.\r\n>\r\n> Approving this issue will write the initial `upstream:` block, baselining\r\n> at the current upstream release `v3.25.5`. No component diff or\r\n> description changes are proposed — this is purely a one-time confirmation\r\n> that the watcher has derived the correct `owner/repo` from `links.github`.\r\n\r\n<!-- gaia-upstream-payload\r\n{\r\n  \"skillId\": \"ruvnet/flow-nexus\",\r\n  \"previousVersion\": null,\r\n  \"newVersion\": \"v3.25.5\",\r\n  \"releasedAt\": \"2026-07-08T17:27:46Z\",\r\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.25.5\",\r\n  \"mode\": \"bootstrap\",\r\n  \"componentAdds\": [],\r\n  \"componentRemoves\": [],\r\n  \"linkLiveness\": []\r\n}\r\n-->\r\n\r\n---\r\n\r\n### Proposed baseline\r\n\r\n- **Skill:** `ruvnet/flow-nexus`\r\n- **Baseline version:** `v3.25.5`\r\n- **Released:** `2026-07-08T17:27:46Z`\r\n- **Source:** https://github.com/ruvnet/ruflo/releases/tag/v3.25.5\r\n\r\n---\r\n\r\n### Label vocab\r\n\r\n| Label | Meaning |\r\n|---|---|\r\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\r\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\r\n| `upstream:needs-info` | Hold — waiting for more information |\r\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\r\n\r\n---\r\n\r\n### Reviewer actions\r\n\r\n| Action | How |\r\n|---|---|\r\n| Approve sync | Apply `upstream:approved` label |\r\n| Reject | Apply `upstream:rejected` label |\r\n| Hold | Apply `upstream:needs-info` label |\r\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\r\n"
+  },
+  {
+   "number": 1037,
+   "title": "[upstream:bootstrap] ruvnet/github-suite → baseline at v3.25.5",
+   "state": "closed",
+   "labels": [
+    "upstream:bootstrap"
+   ],
+   "updated_at": "2026-07-08T20:29:37Z",
+   "closed_at": "2026-07-08T20:29:37Z",
+   "comments": 2,
+   "user": {
+    "login": "nova-gaia",
+    "type": "User"
+   },
+   "body": "## Upstream watcher — first-time baseline\r\n\r\n> The Gaia upstream watcher has encountered **`ruvnet/github-suite`** for the first time.\r\n> No `upstream:` block exists in its frontmatter yet.\r\n>\r\n> Approving this issue will write the initial `upstream:` block, baselining\r\n> at the current upstream release `v3.25.5`. No component diff or\r\n> description changes are proposed — this is purely a one-time confirmation\r\n> that the watcher has derived the correct `owner/repo` from `links.github`.\r\n\r\n<!-- gaia-upstream-payload\r\n{\r\n  \"skillId\": \"ruvnet/github-suite\",\r\n  \"previousVersion\": null,\r\n  \"newVersion\": \"v3.25.5\",\r\n  \"releasedAt\": \"2026-07-08T17:27:46Z\",\r\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.25.5\",\r\n  \"mode\": \"bootstrap\",\r\n  \"componentAdds\": [],\r\n  \"componentRemoves\": [],\r\n  \"linkLiveness\": []\r\n}\r\n-->\r\n\r\n---\r\n\r\n### Proposed baseline\r\n\r\n- **Skill:** `ruvnet/github-suite`\r\n- **Baseline version:** `v3.25.5`\r\n- **Released:** `2026-07-08T17:27:46Z`\r\n- **Source:** https://github.com/ruvnet/ruflo/releases/tag/v3.25.5\r\n\r\n---\r\n\r\n### Label vocab\r\n\r\n| Label | Meaning |\r\n|---|---|\r\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\r\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\r\n| `upstream:needs-info` | Hold — waiting for more information |\r\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\r\n\r\n---\r\n\r\n### Reviewer actions\r\n\r\n| Action | How |\r\n|---|---|\r\n| Approve sync | Apply `upstream:approved` label |\r\n| Reject | Apply `upstream:rejected` label |\r\n| Hold | Apply `upstream:needs-info` label |\r\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\r\n"
+  },
+  {
+   "number": 1038,
+   "title": "[upstream:bootstrap] ruvnet/reasoningbank → baseline at v3.25.5",
+   "state": "closed",
+   "labels": [
+    "upstream:bootstrap"
+   ],
+   "updated_at": "2026-07-08T20:29:40Z",
+   "closed_at": "2026-07-08T20:29:40Z",
+   "comments": 2,
+   "user": {
+    "login": "nova-gaia",
+    "type": "User"
+   },
+   "body": "## Upstream watcher — first-time baseline\r\n\r\n> The Gaia upstream watcher has encountered **`ruvnet/reasoningbank`** for the first time.\r\n> No `upstream:` block exists in its frontmatter yet.\r\n>\r\n> Approving this issue will write the initial `upstream:` block, baselining\r\n> at the current upstream release `v3.25.5`. No component diff or\r\n> description changes are proposed — this is purely a one-time confirmation\r\n> that the watcher has derived the correct `owner/repo` from `links.github`.\r\n\r\n<!-- gaia-upstream-payload\r\n{\r\n  \"skillId\": \"ruvnet/reasoningbank\",\r\n  \"previousVersion\": null,\r\n  \"newVersion\": \"v3.25.5\",\r\n  \"releasedAt\": \"2026-07-08T17:27:46Z\",\r\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.25.5\",\r\n  \"mode\": \"bootstrap\",\r\n  \"componentAdds\": [],\r\n  \"componentRemoves\": [],\r\n  \"linkLiveness\": []\r\n}\r\n-->\r\n\r\n---\r\n\r\n### Proposed baseline\r\n\r\n- **Skill:** `ruvnet/reasoningbank`\r\n- **Baseline version:** `v3.25.5`\r\n- **Released:** `2026-07-08T17:27:46Z`\r\n- **Source:** https://github.com/ruvnet/ruflo/releases/tag/v3.25.5\r\n\r\n---\r\n\r\n### Label vocab\r\n\r\n| Label | Meaning |\r\n|---|---|\r\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\r\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\r\n| `upstream:needs-info` | Hold — waiting for more information |\r\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\r\n\r\n---\r\n\r\n### Reviewer actions\r\n\r\n| Action | How |\r\n|---|---|\r\n| Approve sync | Apply `upstream:approved` label |\r\n| Reject | Apply `upstream:rejected` label |\r\n| Hold | Apply `upstream:needs-info` label |\r\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\r\n"
+  },
+  {
+   "number": 1039,
+   "title": "[upstream:bootstrap] ruvnet/ruflo-v3 → baseline at v3.25.5",
+   "state": "closed",
+   "labels": [
+    "upstream:bootstrap"
+   ],
+   "updated_at": "2026-07-08T20:29:43Z",
+   "closed_at": "2026-07-08T20:29:43Z",
+   "comments": 2,
+   "user": {
+    "login": "nova-gaia",
+    "type": "User"
+   },
+   "body": "## Upstream watcher — first-time baseline\r\n\r\n> The Gaia upstream watcher has encountered **`ruvnet/ruflo-v3`** for the first time.\r\n> No `upstream:` block exists in its frontmatter yet.\r\n>\r\n> Approving this issue will write the initial `upstream:` block, baselining\r\n> at the current upstream release `v3.25.5`. No component diff or\r\n> description changes are proposed — this is purely a one-time confirmation\r\n> that the watcher has derived the correct `owner/repo` from `links.github`.\r\n\r\n<!-- gaia-upstream-payload\r\n{\r\n  \"skillId\": \"ruvnet/ruflo-v3\",\r\n  \"previousVersion\": null,\r\n  \"newVersion\": \"v3.25.5\",\r\n  \"releasedAt\": \"2026-07-08T17:27:46Z\",\r\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.25.5\",\r\n  \"mode\": \"bootstrap\",\r\n  \"componentAdds\": [],\r\n  \"componentRemoves\": [],\r\n  \"linkLiveness\": []\r\n}\r\n-->\r\n\r\n---\r\n\r\n### Proposed baseline\r\n\r\n- **Skill:** `ruvnet/ruflo-v3`\r\n- **Baseline version:** `v3.25.5`\r\n- **Released:** `2026-07-08T17:27:46Z`\r\n- **Source:** https://github.com/ruvnet/ruflo/releases/tag/v3.25.5\r\n\r\n---\r\n\r\n### Label vocab\r\n\r\n| Label | Meaning |\r\n|---|---|\r\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\r\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\r\n| `upstream:needs-info` | Hold — waiting for more information |\r\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\r\n\r\n---\r\n\r\n### Reviewer actions\r\n\r\n| Action | How |\r\n|---|---|\r\n| Approve sync | Apply `upstream:approved` label |\r\n| Reject | Apply `upstream:rejected` label |\r\n| Hold | Apply `upstream:needs-info` label |\r\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\r\n"
+  },
+  {
+   "number": 1040,
+   "title": "[upstream:bootstrap] ruvnet/ruflo → baseline at v3.25.5",
+   "state": "closed",
+   "labels": [
+    "upstream:bootstrap"
+   ],
+   "updated_at": "2026-07-08T20:29:45Z",
+   "closed_at": "2026-07-08T20:29:45Z",
+   "comments": 2,
+   "user": {
+    "login": "nova-gaia",
+    "type": "User"
+   },
+   "body": "## Upstream watcher — first-time baseline\r\n\r\n> The Gaia upstream watcher has encountered **`ruvnet/ruflo`** for the first time.\r\n> No `upstream:` block exists in its frontmatter yet.\r\n>\r\n> Approving this issue will write the initial `upstream:` block, baselining\r\n> at the current upstream release `v3.25.5`. No component diff or\r\n> description changes are proposed — this is purely a one-time confirmation\r\n> that the watcher has derived the correct `owner/repo` from `links.github`.\r\n\r\n<!-- gaia-upstream-payload\r\n{\r\n  \"skillId\": \"ruvnet/ruflo\",\r\n  \"previousVersion\": null,\r\n  \"newVersion\": \"v3.25.5\",\r\n  \"releasedAt\": \"2026-07-08T17:27:46Z\",\r\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.25.5\",\r\n  \"mode\": \"bootstrap\",\r\n  \"componentAdds\": [],\r\n  \"componentRemoves\": [],\r\n  \"linkLiveness\": []\r\n}\r\n-->\r\n\r\n---\r\n\r\n### Proposed baseline\r\n\r\n- **Skill:** `ruvnet/ruflo`\r\n- **Baseline version:** `v3.25.5`\r\n- **Released:** `2026-07-08T17:27:46Z`\r\n- **Source:** https://github.com/ruvnet/ruflo/releases/tag/v3.25.5\r\n\r\n---\r\n\r\n### Label vocab\r\n\r\n| Label | Meaning |\r\n|---|---|\r\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\r\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\r\n| `upstream:needs-info` | Hold — waiting for more information |\r\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\r\n\r\n---\r\n\r\n### Reviewer actions\r\n\r\n| Action | How |\r\n|---|---|\r\n| Approve sync | Apply `upstream:approved` label |\r\n| Reject | Apply `upstream:rejected` label |\r\n| Hold | Apply `upstream:needs-info` label |\r\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\r\n"
+  },
+  {
+   "number": 1574,
+   "title": "[upstream] ruvnet/ruflo → v3.38.9",
+   "state": "closed",
+   "labels": [
+    "needs-triage",
+    "upstream:release"
+   ],
+   "updated_at": "2026-09-02T01:07:54Z",
+   "closed_at": "2026-09-02T01:07:54Z",
+   "comments": 1,
+   "user": {
+    "login": "github-actions[bot]",
+    "type": "Bot"
+   },
+   "body": "## Upstream release detected\n\n> Auto-generated by the Gaia upstream watcher. See [upstream-watcher.md](https://github.com/gaia-research/gaia-skill-tree/blob/main/docs/agents/upstream-watcher.md) for the full design spec.\n\n<!-- gaia-upstream-payload\n{\n  \"skillId\": \"ruvnet/agentdb\",\n  \"previousVersion\": \"v3.25.5\",\n  \"newVersion\": \"v3.38.9\",\n  \"releasedAt\": \"2026-08-13T12:41:48Z\",\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.38.9\",\n  \"mode\": \"components\",\n  \"componentAdds\": [],\n  \"componentRemoves\": [],\n  \"linkLiveness\": [],\n  \"nameDrift\": []\n}\n-->\n\n---\n\n### Version\n\n**`ruvnet/agentdb`** was at `v3.25.5` → upstream is now **`v3.38.9`**\nReleased: `2026-08-13T12:41:48Z`\nSource: https://github.com/ruvnet/ruflo/releases/tag/v3.38.9\n\n**Mode:** `components` — component diff and link-liveness checks were performed.\n\n---\n\n### Component changes\n\n**Added upstream:**\n\n_No new components detected._\n\n**Removed upstream:**\n\n_No removed components detected._\n\n---\n\n### Link liveness\n\n_All component links are healthy._\n\n---\n\n### Name drift (registry slug vs upstream `SKILL.md` name)\n\n> Per [issue #1446](https://github.com/gaia-research/gaia-skill-tree/issues/1446) (Option A), the registry slug is authoritative. A row below means the sanitized upstream frontmatter `name` no longer matches it — apply the listed fix command to realign before this shows up as `DIRNAME_MISMATCH` in an `install_parity.py` sweep.\n\n_No slug/name drift detected._\n\n---\n\n### Label vocab\n\n| Label | Meaning |\n|---|---|\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\n| `upstream:needs-info` | Hold — waiting for more information |\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\n\n---\n\n### Reviewer actions\n\n| Action | How |\n|---|---|\n| Approve sync | Apply `upstream:approved` label |\n| Reject | Apply `upstream:rejected` label |\n| Hold | Apply `upstream:needs-info` label |\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\n"
+  },
+  {
+   "number": 1575,
+   "title": "[upstream] ruvnet/ruflo → v3.38.9",
+   "state": "closed",
+   "labels": [
+    "needs-triage",
+    "upstream:release"
+   ],
+   "updated_at": "2026-09-02T01:07:11Z",
+   "closed_at": "2026-09-02T01:07:11Z",
+   "comments": 0,
+   "user": {
+    "login": "github-actions[bot]",
+    "type": "Bot"
+   },
+   "body": "## Upstream release detected\n\n> Auto-generated by the Gaia upstream watcher. See [upstream-watcher.md](https://github.com/gaia-research/gaia-skill-tree/blob/main/docs/agents/upstream-watcher.md) for the full design spec.\n\n<!-- gaia-upstream-payload\n{\n  \"skillId\": \"ruvnet/dual-mode\",\n  \"previousVersion\": \"v3.25.5\",\n  \"newVersion\": \"v3.38.9\",\n  \"releasedAt\": \"2026-08-13T12:41:48Z\",\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.38.9\",\n  \"mode\": \"components\",\n  \"componentAdds\": [],\n  \"componentRemoves\": [],\n  \"linkLiveness\": [],\n  \"nameDrift\": []\n}\n-->\n\n---\n\n### Version\n\n**`ruvnet/dual-mode`** was at `v3.25.5` → upstream is now **`v3.38.9`**\nReleased: `2026-08-13T12:41:48Z`\nSource: https://github.com/ruvnet/ruflo/releases/tag/v3.38.9\n\n**Mode:** `components` — component diff and link-liveness checks were performed.\n\n---\n\n### Component changes\n\n**Added upstream:**\n\n_No new components detected._\n\n**Removed upstream:**\n\n_No removed components detected._\n\n---\n\n### Link liveness\n\n_All component links are healthy._\n\n---\n\n### Name drift (registry slug vs upstream `SKILL.md` name)\n\n> Per [issue #1446](https://github.com/gaia-research/gaia-skill-tree/issues/1446) (Option A), the registry slug is authoritative. A row below means the sanitized upstream frontmatter `name` no longer matches it — apply the listed fix command to realign before this shows up as `DIRNAME_MISMATCH` in an `install_parity.py` sweep.\n\n_No slug/name drift detected._\n\n---\n\n### Label vocab\n\n| Label | Meaning |\n|---|---|\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\n| `upstream:needs-info` | Hold — waiting for more information |\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\n\n---\n\n### Reviewer actions\n\n| Action | How |\n|---|---|\n| Approve sync | Apply `upstream:approved` label |\n| Reject | Apply `upstream:rejected` label |\n| Hold | Apply `upstream:needs-info` label |\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\n"
+  },
+  {
+   "number": 1576,
+   "title": "[upstream] ruvnet/ruflo → v3.38.9",
+   "state": "closed",
+   "labels": [
+    "needs-triage",
+    "upstream:release"
+   ],
+   "updated_at": "2026-09-02T01:07:13Z",
+   "closed_at": "2026-09-02T01:07:13Z",
+   "comments": 0,
+   "user": {
+    "login": "github-actions[bot]",
+    "type": "Bot"
+   },
+   "body": "## Upstream release detected\n\n> Auto-generated by the Gaia upstream watcher. See [upstream-watcher.md](https://github.com/gaia-research/gaia-skill-tree/blob/main/docs/agents/upstream-watcher.md) for the full design spec.\n\n<!-- gaia-upstream-payload\n{\n  \"skillId\": \"ruvnet/flow-nexus\",\n  \"previousVersion\": \"v3.25.5\",\n  \"newVersion\": \"v3.38.9\",\n  \"releasedAt\": \"2026-08-13T12:41:48Z\",\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.38.9\",\n  \"mode\": \"components\",\n  \"componentAdds\": [],\n  \"componentRemoves\": [],\n  \"linkLiveness\": [],\n  \"nameDrift\": []\n}\n-->\n\n---\n\n### Version\n\n**`ruvnet/flow-nexus`** was at `v3.25.5` → upstream is now **`v3.38.9`**\nReleased: `2026-08-13T12:41:48Z`\nSource: https://github.com/ruvnet/ruflo/releases/tag/v3.38.9\n\n**Mode:** `components` — component diff and link-liveness checks were performed.\n\n---\n\n### Component changes\n\n**Added upstream:**\n\n_No new components detected._\n\n**Removed upstream:**\n\n_No removed components detected._\n\n---\n\n### Link liveness\n\n_All component links are healthy._\n\n---\n\n### Name drift (registry slug vs upstream `SKILL.md` name)\n\n> Per [issue #1446](https://github.com/gaia-research/gaia-skill-tree/issues/1446) (Option A), the registry slug is authoritative. A row below means the sanitized upstream frontmatter `name` no longer matches it — apply the listed fix command to realign before this shows up as `DIRNAME_MISMATCH` in an `install_parity.py` sweep.\n\n_No slug/name drift detected._\n\n---\n\n### Label vocab\n\n| Label | Meaning |\n|---|---|\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\n| `upstream:needs-info` | Hold — waiting for more information |\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\n\n---\n\n### Reviewer actions\n\n| Action | How |\n|---|---|\n| Approve sync | Apply `upstream:approved` label |\n| Reject | Apply `upstream:rejected` label |\n| Hold | Apply `upstream:needs-info` label |\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\n"
+  },
+  {
+   "number": 1577,
+   "title": "[upstream] ruvnet/ruflo → v3.38.9",
+   "state": "closed",
+   "labels": [
+    "needs-triage",
+    "upstream:release"
+   ],
+   "updated_at": "2026-09-02T01:07:16Z",
+   "closed_at": "2026-09-02T01:07:16Z",
+   "comments": 0,
+   "user": {
+    "login": "github-actions[bot]",
+    "type": "Bot"
+   },
+   "body": "## Upstream release detected\n\n> Auto-generated by the Gaia upstream watcher. See [upstream-watcher.md](https://github.com/gaia-research/gaia-skill-tree/blob/main/docs/agents/upstream-watcher.md) for the full design spec.\n\n<!-- gaia-upstream-payload\n{\n  \"skillId\": \"ruvnet/github-suite\",\n  \"previousVersion\": \"v3.25.5\",\n  \"newVersion\": \"v3.38.9\",\n  \"releasedAt\": \"2026-08-13T12:41:48Z\",\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.38.9\",\n  \"mode\": \"components\",\n  \"componentAdds\": [],\n  \"componentRemoves\": [],\n  \"linkLiveness\": [],\n  \"nameDrift\": []\n}\n-->\n\n---\n\n### Version\n\n**`ruvnet/github-suite`** was at `v3.25.5` → upstream is now **`v3.38.9`**\nReleased: `2026-08-13T12:41:48Z`\nSource: https://github.com/ruvnet/ruflo/releases/tag/v3.38.9\n\n**Mode:** `components` — component diff and link-liveness checks were performed.\n\n---\n\n### Component changes\n\n**Added upstream:**\n\n_No new components detected._\n\n**Removed upstream:**\n\n_No removed components detected._\n\n---\n\n### Link liveness\n\n_All component links are healthy._\n\n---\n\n### Name drift (registry slug vs upstream `SKILL.md` name)\n\n> Per [issue #1446](https://github.com/gaia-research/gaia-skill-tree/issues/1446) (Option A), the registry slug is authoritative. A row below means the sanitized upstream frontmatter `name` no longer matches it — apply the listed fix command to realign before this shows up as `DIRNAME_MISMATCH` in an `install_parity.py` sweep.\n\n_No slug/name drift detected._\n\n---\n\n### Label vocab\n\n| Label | Meaning |\n|---|---|\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\n| `upstream:needs-info` | Hold — waiting for more information |\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\n\n---\n\n### Reviewer actions\n\n| Action | How |\n|---|---|\n| Approve sync | Apply `upstream:approved` label |\n| Reject | Apply `upstream:rejected` label |\n| Hold | Apply `upstream:needs-info` label |\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\n"
+  },
+  {
+   "number": 1578,
+   "title": "[upstream] ruvnet/ruflo → v3.38.9",
+   "state": "closed",
+   "labels": [
+    "needs-triage",
+    "upstream:release"
+   ],
+   "updated_at": "2026-09-02T01:07:18Z",
+   "closed_at": "2026-09-02T01:07:18Z",
+   "comments": 0,
+   "user": {
+    "login": "github-actions[bot]",
+    "type": "Bot"
+   },
+   "body": "## Upstream release detected\n\n> Auto-generated by the Gaia upstream watcher. See [upstream-watcher.md](https://github.com/gaia-research/gaia-skill-tree/blob/main/docs/agents/upstream-watcher.md) for the full design spec.\n\n<!-- gaia-upstream-payload\n{\n  \"skillId\": \"ruvnet/reasoningbank\",\n  \"previousVersion\": \"v3.25.5\",\n  \"newVersion\": \"v3.38.9\",\n  \"releasedAt\": \"2026-08-13T12:41:48Z\",\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.38.9\",\n  \"mode\": \"components\",\n  \"componentAdds\": [],\n  \"componentRemoves\": [],\n  \"linkLiveness\": [],\n  \"nameDrift\": []\n}\n-->\n\n---\n\n### Version\n\n**`ruvnet/reasoningbank`** was at `v3.25.5` → upstream is now **`v3.38.9`**\nReleased: `2026-08-13T12:41:48Z`\nSource: https://github.com/ruvnet/ruflo/releases/tag/v3.38.9\n\n**Mode:** `components` — component diff and link-liveness checks were performed.\n\n---\n\n### Component changes\n\n**Added upstream:**\n\n_No new components detected._\n\n**Removed upstream:**\n\n_No removed components detected._\n\n---\n\n### Link liveness\n\n_All component links are healthy._\n\n---\n\n### Name drift (registry slug vs upstream `SKILL.md` name)\n\n> Per [issue #1446](https://github.com/gaia-research/gaia-skill-tree/issues/1446) (Option A), the registry slug is authoritative. A row below means the sanitized upstream frontmatter `name` no longer matches it — apply the listed fix command to realign before this shows up as `DIRNAME_MISMATCH` in an `install_parity.py` sweep.\n\n_No slug/name drift detected._\n\n---\n\n### Label vocab\n\n| Label | Meaning |\n|---|---|\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\n| `upstream:needs-info` | Hold — waiting for more information |\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\n\n---\n\n### Reviewer actions\n\n| Action | How |\n|---|---|\n| Approve sync | Apply `upstream:approved` label |\n| Reject | Apply `upstream:rejected` label |\n| Hold | Apply `upstream:needs-info` label |\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\n"
+  },
+  {
+   "number": 1602,
+   "title": "[upstream] ruvnet/ruflo → v3.38.16",
+   "state": "closed",
+   "labels": [
+    "needs-triage",
+    "upstream:release"
+   ],
+   "updated_at": "2026-09-02T01:07:57Z",
+   "closed_at": "2026-09-02T01:07:57Z",
+   "comments": 1,
+   "user": {
+    "login": "github-actions[bot]",
+    "type": "Bot"
+   },
+   "body": "## Upstream release detected\n\n> Auto-generated by the Gaia upstream watcher. See [upstream-watcher.md](https://github.com/gaia-research/gaia-skill-tree/blob/main/docs/agents/upstream-watcher.md) for the full design spec.\n\n<!-- gaia-upstream-payload\n{\n  \"skillId\": \"ruvnet/agentdb\",\n  \"previousVersion\": \"v3.25.5\",\n  \"newVersion\": \"v3.38.16\",\n  \"releasedAt\": \"2026-08-21T15:23:38Z\",\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.38.16\",\n  \"mode\": \"components\",\n  \"componentAdds\": [],\n  \"componentRemoves\": [],\n  \"linkLiveness\": [],\n  \"nameDrift\": []\n}\n-->\n\n---\n\n### Version\n\n**`ruvnet/agentdb`** was at `v3.25.5` → upstream is now **`v3.38.16`**\nReleased: `2026-08-21T15:23:38Z`\nSource: https://github.com/ruvnet/ruflo/releases/tag/v3.38.16\n\n**Mode:** `components` — component diff and link-liveness checks were performed.\n\n---\n\n### Component changes\n\n**Added upstream:**\n\n_No new components detected._\n\n**Removed upstream:**\n\n_No removed components detected._\n\n---\n\n### Link liveness\n\n_All component links are healthy._\n\n---\n\n### Name drift (registry slug vs upstream `SKILL.md` name)\n\n> Per [issue #1446](https://github.com/gaia-research/gaia-skill-tree/issues/1446) (Option A), the registry slug is authoritative. A row below means the sanitized upstream frontmatter `name` no longer matches it — apply the listed fix command to realign before this shows up as `DIRNAME_MISMATCH` in an `install_parity.py` sweep.\n\n_No slug/name drift detected._\n\n---\n\n### Label vocab\n\n| Label | Meaning |\n|---|---|\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\n| `upstream:needs-info` | Hold — waiting for more information |\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\n\n---\n\n### Reviewer actions\n\n| Action | How |\n|---|---|\n| Approve sync | Apply `upstream:approved` label |\n| Reject | Apply `upstream:rejected` label |\n| Hold | Apply `upstream:needs-info` label |\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\n"
+  },
+  {
+   "number": 1603,
+   "title": "[upstream] ruvnet/ruflo → v3.38.16",
+   "state": "closed",
+   "labels": [
+    "needs-triage",
+    "upstream:release"
+   ],
+   "updated_at": "2026-09-02T01:07:20Z",
+   "closed_at": "2026-09-02T01:07:20Z",
+   "comments": 0,
+   "user": {
+    "login": "github-actions[bot]",
+    "type": "Bot"
+   },
+   "body": "## Upstream release detected\n\n> Auto-generated by the Gaia upstream watcher. See [upstream-watcher.md](https://github.com/gaia-research/gaia-skill-tree/blob/main/docs/agents/upstream-watcher.md) for the full design spec.\n\n<!-- gaia-upstream-payload\n{\n  \"skillId\": \"ruvnet/dual-mode\",\n  \"previousVersion\": \"v3.25.5\",\n  \"newVersion\": \"v3.38.16\",\n  \"releasedAt\": \"2026-08-21T15:23:38Z\",\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.38.16\",\n  \"mode\": \"components\",\n  \"componentAdds\": [],\n  \"componentRemoves\": [],\n  \"linkLiveness\": [],\n  \"nameDrift\": []\n}\n-->\n\n---\n\n### Version\n\n**`ruvnet/dual-mode`** was at `v3.25.5` → upstream is now **`v3.38.16`**\nReleased: `2026-08-21T15:23:38Z`\nSource: https://github.com/ruvnet/ruflo/releases/tag/v3.38.16\n\n**Mode:** `components` — component diff and link-liveness checks were performed.\n\n---\n\n### Component changes\n\n**Added upstream:**\n\n_No new components detected._\n\n**Removed upstream:**\n\n_No removed components detected._\n\n---\n\n### Link liveness\n\n_All component links are healthy._\n\n---\n\n### Name drift (registry slug vs upstream `SKILL.md` name)\n\n> Per [issue #1446](https://github.com/gaia-research/gaia-skill-tree/issues/1446) (Option A), the registry slug is authoritative. A row below means the sanitized upstream frontmatter `name` no longer matches it — apply the listed fix command to realign before this shows up as `DIRNAME_MISMATCH` in an `install_parity.py` sweep.\n\n_No slug/name drift detected._\n\n---\n\n### Label vocab\n\n| Label | Meaning |\n|---|---|\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\n| `upstream:needs-info` | Hold — waiting for more information |\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\n\n---\n\n### Reviewer actions\n\n| Action | How |\n|---|---|\n| Approve sync | Apply `upstream:approved` label |\n| Reject | Apply `upstream:rejected` label |\n| Hold | Apply `upstream:needs-info` label |\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\n"
+  },
+  {
+   "number": 1604,
+   "title": "[upstream] ruvnet/ruflo → v3.38.16",
+   "state": "closed",
+   "labels": [
+    "needs-triage",
+    "upstream:release"
+   ],
+   "updated_at": "2026-09-02T01:07:23Z",
+   "closed_at": "2026-09-02T01:07:23Z",
+   "comments": 0,
+   "user": {
+    "login": "github-actions[bot]",
+    "type": "Bot"
+   },
+   "body": "## Upstream release detected\n\n> Auto-generated by the Gaia upstream watcher. See [upstream-watcher.md](https://github.com/gaia-research/gaia-skill-tree/blob/main/docs/agents/upstream-watcher.md) for the full design spec.\n\n<!-- gaia-upstream-payload\n{\n  \"skillId\": \"ruvnet/flow-nexus\",\n  \"previousVersion\": \"v3.25.5\",\n  \"newVersion\": \"v3.38.16\",\n  \"releasedAt\": \"2026-08-21T15:23:38Z\",\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.38.16\",\n  \"mode\": \"components\",\n  \"componentAdds\": [],\n  \"componentRemoves\": [],\n  \"linkLiveness\": [],\n  \"nameDrift\": []\n}\n-->\n\n---\n\n### Version\n\n**`ruvnet/flow-nexus`** was at `v3.25.5` → upstream is now **`v3.38.16`**\nReleased: `2026-08-21T15:23:38Z`\nSource: https://github.com/ruvnet/ruflo/releases/tag/v3.38.16\n\n**Mode:** `components` — component diff and link-liveness checks were performed.\n\n---\n\n### Component changes\n\n**Added upstream:**\n\n_No new components detected._\n\n**Removed upstream:**\n\n_No removed components detected._\n\n---\n\n### Link liveness\n\n_All component links are healthy._\n\n---\n\n### Name drift (registry slug vs upstream `SKILL.md` name)\n\n> Per [issue #1446](https://github.com/gaia-research/gaia-skill-tree/issues/1446) (Option A), the registry slug is authoritative. A row below means the sanitized upstream frontmatter `name` no longer matches it — apply the listed fix command to realign before this shows up as `DIRNAME_MISMATCH` in an `install_parity.py` sweep.\n\n_No slug/name drift detected._\n\n---\n\n### Label vocab\n\n| Label | Meaning |\n|---|---|\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\n| `upstream:needs-info` | Hold — waiting for more information |\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\n\n---\n\n### Reviewer actions\n\n| Action | How |\n|---|---|\n| Approve sync | Apply `upstream:approved` label |\n| Reject | Apply `upstream:rejected` label |\n| Hold | Apply `upstream:needs-info` label |\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\n"
+  },
+  {
+   "number": 1605,
+   "title": "[upstream] ruvnet/ruflo → v3.38.16",
+   "state": "closed",
+   "labels": [
+    "needs-triage",
+    "upstream:release"
+   ],
+   "updated_at": "2026-09-02T01:07:25Z",
+   "closed_at": "2026-09-02T01:07:25Z",
+   "comments": 0,
+   "user": {
+    "login": "github-actions[bot]",
+    "type": "Bot"
+   },
+   "body": "## Upstream release detected\n\n> Auto-generated by the Gaia upstream watcher. See [upstream-watcher.md](https://github.com/gaia-research/gaia-skill-tree/blob/main/docs/agents/upstream-watcher.md) for the full design spec.\n\n<!-- gaia-upstream-payload\n{\n  \"skillId\": \"ruvnet/github-suite\",\n  \"previousVersion\": \"v3.25.5\",\n  \"newVersion\": \"v3.38.16\",\n  \"releasedAt\": \"2026-08-21T15:23:38Z\",\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.38.16\",\n  \"mode\": \"components\",\n  \"componentAdds\": [],\n  \"componentRemoves\": [],\n  \"linkLiveness\": [],\n  \"nameDrift\": []\n}\n-->\n\n---\n\n### Version\n\n**`ruvnet/github-suite`** was at `v3.25.5` → upstream is now **`v3.38.16`**\nReleased: `2026-08-21T15:23:38Z`\nSource: https://github.com/ruvnet/ruflo/releases/tag/v3.38.16\n\n**Mode:** `components` — component diff and link-liveness checks were performed.\n\n---\n\n### Component changes\n\n**Added upstream:**\n\n_No new components detected._\n\n**Removed upstream:**\n\n_No removed components detected._\n\n---\n\n### Link liveness\n\n_All component links are healthy._\n\n---\n\n### Name drift (registry slug vs upstream `SKILL.md` name)\n\n> Per [issue #1446](https://github.com/gaia-research/gaia-skill-tree/issues/1446) (Option A), the registry slug is authoritative. A row below means the sanitized upstream frontmatter `name` no longer matches it — apply the listed fix command to realign before this shows up as `DIRNAME_MISMATCH` in an `install_parity.py` sweep.\n\n_No slug/name drift detected._\n\n---\n\n### Label vocab\n\n| Label | Meaning |\n|---|---|\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\n| `upstream:needs-info` | Hold — waiting for more information |\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\n\n---\n\n### Reviewer actions\n\n| Action | How |\n|---|---|\n| Approve sync | Apply `upstream:approved` label |\n| Reject | Apply `upstream:rejected` label |\n| Hold | Apply `upstream:needs-info` label |\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\n"
+  },
+  {
+   "number": 1606,
+   "title": "[upstream] ruvnet/ruflo → v3.38.16",
+   "state": "closed",
+   "labels": [
+    "needs-triage",
+    "upstream:release"
+   ],
+   "updated_at": "2026-09-02T01:07:28Z",
+   "closed_at": "2026-09-02T01:07:28Z",
+   "comments": 0,
+   "user": {
+    "login": "github-actions[bot]",
+    "type": "Bot"
+   },
+   "body": "## Upstream release detected\n\n> Auto-generated by the Gaia upstream watcher. See [upstream-watcher.md](https://github.com/gaia-research/gaia-skill-tree/blob/main/docs/agents/upstream-watcher.md) for the full design spec.\n\n<!-- gaia-upstream-payload\n{\n  \"skillId\": \"ruvnet/reasoningbank\",\n  \"previousVersion\": \"v3.25.5\",\n  \"newVersion\": \"v3.38.16\",\n  \"releasedAt\": \"2026-08-21T15:23:38Z\",\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.38.16\",\n  \"mode\": \"components\",\n  \"componentAdds\": [],\n  \"componentRemoves\": [],\n  \"linkLiveness\": [],\n  \"nameDrift\": []\n}\n-->\n\n---\n\n### Version\n\n**`ruvnet/reasoningbank`** was at `v3.25.5` → upstream is now **`v3.38.16`**\nReleased: `2026-08-21T15:23:38Z`\nSource: https://github.com/ruvnet/ruflo/releases/tag/v3.38.16\n\n**Mode:** `components` — component diff and link-liveness checks were performed.\n\n---\n\n### Component changes\n\n**Added upstream:**\n\n_No new components detected._\n\n**Removed upstream:**\n\n_No removed components detected._\n\n---\n\n### Link liveness\n\n_All component links are healthy._\n\n---\n\n### Name drift (registry slug vs upstream `SKILL.md` name)\n\n> Per [issue #1446](https://github.com/gaia-research/gaia-skill-tree/issues/1446) (Option A), the registry slug is authoritative. A row below means the sanitized upstream frontmatter `name` no longer matches it — apply the listed fix command to realign before this shows up as `DIRNAME_MISMATCH` in an `install_parity.py` sweep.\n\n_No slug/name drift detected._\n\n---\n\n### Label vocab\n\n| Label | Meaning |\n|---|---|\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\n| `upstream:needs-info` | Hold — waiting for more information |\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\n\n---\n\n### Reviewer actions\n\n| Action | How |\n|---|---|\n| Approve sync | Apply `upstream:approved` label |\n| Reject | Apply `upstream:rejected` label |\n| Hold | Apply `upstream:needs-info` label |\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\n"
+  },
+  {
+   "number": 1614,
+   "title": "[upstream] ruvnet/ruflo → v3.38.19",
+   "state": "closed",
+   "labels": [
+    "needs-triage",
+    "upstream:release"
+   ],
+   "updated_at": "2026-09-02T01:07:58Z",
+   "closed_at": "2026-09-02T01:07:58Z",
+   "comments": 2,
+   "user": {
+    "login": "github-actions[bot]",
+    "type": "Bot"
+   },
+   "body": "## Upstream release detected\n\n> Auto-generated by the Gaia upstream watcher. See [upstream-watcher.md](https://github.com/gaia-research/gaia-skill-tree/blob/main/docs/agents/upstream-watcher.md) for the full design spec.\n\n<!-- gaia-upstream-payload\n{\n  \"skillId\": \"ruvnet/agentdb\",\n  \"previousVersion\": \"v3.25.5\",\n  \"newVersion\": \"v3.38.19\",\n  \"releasedAt\": \"2026-08-22T16:39:08Z\",\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.38.19\",\n  \"mode\": \"components\",\n  \"componentAdds\": [],\n  \"componentRemoves\": [],\n  \"linkLiveness\": [],\n  \"nameDrift\": []\n}\n-->\n\n---\n\n### Version\n\n**`ruvnet/agentdb`** was at `v3.25.5` → upstream is now **`v3.38.19`**\nReleased: `2026-08-22T16:39:08Z`\nSource: https://github.com/ruvnet/ruflo/releases/tag/v3.38.19\n\n**Mode:** `components` — component diff and link-liveness checks were performed.\n\n---\n\n### Component changes\n\n**Added upstream:**\n\n_No new components detected._\n\n**Removed upstream:**\n\n_No removed components detected._\n\n---\n\n### Link liveness\n\n_All component links are healthy._\n\n---\n\n### Name drift (registry slug vs upstream `SKILL.md` name)\n\n> Per [issue #1446](https://github.com/gaia-research/gaia-skill-tree/issues/1446) (Option A), the registry slug is authoritative. A row below means the sanitized upstream frontmatter `name` no longer matches it — apply the listed fix command to realign before this shows up as `DIRNAME_MISMATCH` in an `install_parity.py` sweep.\n\n_No slug/name drift detected._\n\n---\n\n### Label vocab\n\n| Label | Meaning |\n|---|---|\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\n| `upstream:needs-info` | Hold — waiting for more information |\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\n\n---\n\n### Reviewer actions\n\n| Action | How |\n|---|---|\n| Approve sync | Apply `upstream:approved` label |\n| Reject | Apply `upstream:rejected` label |\n| Hold | Apply `upstream:needs-info` label |\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\n"
+  },
+  {
+   "number": 1615,
+   "title": "[upstream] ruvnet/ruflo → v3.38.19",
+   "state": "closed",
+   "labels": [
+    "needs-triage",
+    "upstream:release"
+   ],
+   "updated_at": "2026-09-02T01:07:30Z",
+   "closed_at": "2026-09-02T01:07:29Z",
+   "comments": 0,
+   "user": {
+    "login": "github-actions[bot]",
+    "type": "Bot"
+   },
+   "body": "## Upstream release detected\n\n> Auto-generated by the Gaia upstream watcher. See [upstream-watcher.md](https://github.com/gaia-research/gaia-skill-tree/blob/main/docs/agents/upstream-watcher.md) for the full design spec.\n\n<!-- gaia-upstream-payload\n{\n  \"skillId\": \"ruvnet/dual-mode\",\n  \"previousVersion\": \"v3.25.5\",\n  \"newVersion\": \"v3.38.19\",\n  \"releasedAt\": \"2026-08-22T16:39:08Z\",\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.38.19\",\n  \"mode\": \"components\",\n  \"componentAdds\": [],\n  \"componentRemoves\": [],\n  \"linkLiveness\": [],\n  \"nameDrift\": []\n}\n-->\n\n---\n\n### Version\n\n**`ruvnet/dual-mode`** was at `v3.25.5` → upstream is now **`v3.38.19`**\nReleased: `2026-08-22T16:39:08Z`\nSource: https://github.com/ruvnet/ruflo/releases/tag/v3.38.19\n\n**Mode:** `components` — component diff and link-liveness checks were performed.\n\n---\n\n### Component changes\n\n**Added upstream:**\n\n_No new components detected._\n\n**Removed upstream:**\n\n_No removed components detected._\n\n---\n\n### Link liveness\n\n_All component links are healthy._\n\n---\n\n### Name drift (registry slug vs upstream `SKILL.md` name)\n\n> Per [issue #1446](https://github.com/gaia-research/gaia-skill-tree/issues/1446) (Option A), the registry slug is authoritative. A row below means the sanitized upstream frontmatter `name` no longer matches it — apply the listed fix command to realign before this shows up as `DIRNAME_MISMATCH` in an `install_parity.py` sweep.\n\n_No slug/name drift detected._\n\n---\n\n### Label vocab\n\n| Label | Meaning |\n|---|---|\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\n| `upstream:needs-info` | Hold — waiting for more information |\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\n\n---\n\n### Reviewer actions\n\n| Action | How |\n|---|---|\n| Approve sync | Apply `upstream:approved` label |\n| Reject | Apply `upstream:rejected` label |\n| Hold | Apply `upstream:needs-info` label |\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\n"
+  },
+  {
+   "number": 1616,
+   "title": "[upstream] ruvnet/ruflo → v3.38.19",
+   "state": "closed",
+   "labels": [
+    "needs-triage",
+    "upstream:release"
+   ],
+   "updated_at": "2026-09-02T01:07:32Z",
+   "closed_at": "2026-09-02T01:07:32Z",
+   "comments": 0,
+   "user": {
+    "login": "github-actions[bot]",
+    "type": "Bot"
+   },
+   "body": "## Upstream release detected\n\n> Auto-generated by the Gaia upstream watcher. See [upstream-watcher.md](https://github.com/gaia-research/gaia-skill-tree/blob/main/docs/agents/upstream-watcher.md) for the full design spec.\n\n<!-- gaia-upstream-payload\n{\n  \"skillId\": \"ruvnet/flow-nexus\",\n  \"previousVersion\": \"v3.25.5\",\n  \"newVersion\": \"v3.38.19\",\n  \"releasedAt\": \"2026-08-22T16:39:08Z\",\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.38.19\",\n  \"mode\": \"components\",\n  \"componentAdds\": [],\n  \"componentRemoves\": [],\n  \"linkLiveness\": [],\n  \"nameDrift\": []\n}\n-->\n\n---\n\n### Version\n\n**`ruvnet/flow-nexus`** was at `v3.25.5` → upstream is now **`v3.38.19`**\nReleased: `2026-08-22T16:39:08Z`\nSource: https://github.com/ruvnet/ruflo/releases/tag/v3.38.19\n\n**Mode:** `components` — component diff and link-liveness checks were performed.\n\n---\n\n### Component changes\n\n**Added upstream:**\n\n_No new components detected._\n\n**Removed upstream:**\n\n_No removed components detected._\n\n---\n\n### Link liveness\n\n_All component links are healthy._\n\n---\n\n### Name drift (registry slug vs upstream `SKILL.md` name)\n\n> Per [issue #1446](https://github.com/gaia-research/gaia-skill-tree/issues/1446) (Option A), the registry slug is authoritative. A row below means the sanitized upstream frontmatter `name` no longer matches it — apply the listed fix command to realign before this shows up as `DIRNAME_MISMATCH` in an `install_parity.py` sweep.\n\n_No slug/name drift detected._\n\n---\n\n### Label vocab\n\n| Label | Meaning |\n|---|---|\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\n| `upstream:needs-info` | Hold — waiting for more information |\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\n\n---\n\n### Reviewer actions\n\n| Action | How |\n|---|---|\n| Approve sync | Apply `upstream:approved` label |\n| Reject | Apply `upstream:rejected` label |\n| Hold | Apply `upstream:needs-info` label |\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\n"
+  },
+  {
+   "number": 1617,
+   "title": "[upstream] ruvnet/ruflo → v3.38.19",
+   "state": "closed",
+   "labels": [
+    "needs-triage",
+    "upstream:release"
+   ],
+   "updated_at": "2026-09-02T01:07:34Z",
+   "closed_at": "2026-09-02T01:07:34Z",
+   "comments": 0,
+   "user": {
+    "login": "github-actions[bot]",
+    "type": "Bot"
+   },
+   "body": "## Upstream release detected\n\n> Auto-generated by the Gaia upstream watcher. See [upstream-watcher.md](https://github.com/gaia-research/gaia-skill-tree/blob/main/docs/agents/upstream-watcher.md) for the full design spec.\n\n<!-- gaia-upstream-payload\n{\n  \"skillId\": \"ruvnet/github-suite\",\n  \"previousVersion\": \"v3.25.5\",\n  \"newVersion\": \"v3.38.19\",\n  \"releasedAt\": \"2026-08-22T16:39:08Z\",\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.38.19\",\n  \"mode\": \"components\",\n  \"componentAdds\": [],\n  \"componentRemoves\": [],\n  \"linkLiveness\": [],\n  \"nameDrift\": []\n}\n-->\n\n---\n\n### Version\n\n**`ruvnet/github-suite`** was at `v3.25.5` → upstream is now **`v3.38.19`**\nReleased: `2026-08-22T16:39:08Z`\nSource: https://github.com/ruvnet/ruflo/releases/tag/v3.38.19\n\n**Mode:** `components` — component diff and link-liveness checks were performed.\n\n---\n\n### Component changes\n\n**Added upstream:**\n\n_No new components detected._\n\n**Removed upstream:**\n\n_No removed components detected._\n\n---\n\n### Link liveness\n\n_All component links are healthy._\n\n---\n\n### Name drift (registry slug vs upstream `SKILL.md` name)\n\n> Per [issue #1446](https://github.com/gaia-research/gaia-skill-tree/issues/1446) (Option A), the registry slug is authoritative. A row below means the sanitized upstream frontmatter `name` no longer matches it — apply the listed fix command to realign before this shows up as `DIRNAME_MISMATCH` in an `install_parity.py` sweep.\n\n_No slug/name drift detected._\n\n---\n\n### Label vocab\n\n| Label | Meaning |\n|---|---|\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\n| `upstream:needs-info` | Hold — waiting for more information |\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\n\n---\n\n### Reviewer actions\n\n| Action | How |\n|---|---|\n| Approve sync | Apply `upstream:approved` label |\n| Reject | Apply `upstream:rejected` label |\n| Hold | Apply `upstream:needs-info` label |\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\n"
+  },
+  {
+   "number": 1630,
+   "title": "[upstream] ruvnet/ruflo → v3.38.20",
+   "state": "closed",
+   "labels": [
+    "needs-triage",
+    "upstream:release"
+   ],
+   "updated_at": "2026-09-11T16:21:02Z",
+   "closed_at": "2026-09-11T16:21:02Z",
+   "comments": 3,
+   "user": {
+    "login": "github-actions[bot]",
+    "type": "Bot"
+   },
+   "body": "## Upstream release detected\n\n> Auto-generated by the Gaia upstream watcher. See [upstream-watcher.md](https://github.com/gaia-research/gaia-skill-tree/blob/main/docs/agents/upstream-watcher.md) for the full design spec.\n\n<!-- gaia-upstream-payload\n{\n  \"skillId\": \"ruvnet/agentdb\",\n  \"previousVersion\": \"v3.25.5\",\n  \"newVersion\": \"v3.38.20\",\n  \"releasedAt\": \"2026-08-24T19:46:01Z\",\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.38.20\",\n  \"mode\": \"components\",\n  \"componentAdds\": [],\n  \"componentRemoves\": [],\n  \"linkLiveness\": [],\n  \"nameDrift\": []\n}\n-->\n\n---\n\n### Version\n\n**`ruvnet/agentdb`** was at `v3.25.5` → upstream is now **`v3.38.20`**\nReleased: `2026-08-24T19:46:01Z`\nSource: https://github.com/ruvnet/ruflo/releases/tag/v3.38.20\n\n**Mode:** `components` — component diff and link-liveness checks were performed.\n\n---\n\n### Component changes\n\n**Added upstream:**\n\n_No new components detected._\n\n**Removed upstream:**\n\n_No removed components detected._\n\n---\n\n### Link liveness\n\n_All component links are healthy._\n\n---\n\n### Name drift (registry slug vs upstream `SKILL.md` name)\n\n> Per [issue #1446](https://github.com/gaia-research/gaia-skill-tree/issues/1446) (Option A), the registry slug is authoritative. A row below means the sanitized upstream frontmatter `name` no longer matches it — apply the listed fix command to realign before this shows up as `DIRNAME_MISMATCH` in an `install_parity.py` sweep.\n\n_No slug/name drift detected._\n\n---\n\n### Label vocab\n\n| Label | Meaning |\n|---|---|\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\n| `upstream:needs-info` | Hold — waiting for more information |\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\n\n---\n\n### Reviewer actions\n\n| Action | How |\n|---|---|\n| Approve sync | Apply `upstream:approved` label |\n| Reject | Apply `upstream:rejected` label |\n| Hold | Apply `upstream:needs-info` label |\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\n"
+  },
+  {
+   "number": 1631,
+   "title": "[upstream] ruvnet/ruflo → v3.38.20",
+   "state": "closed",
+   "labels": [
+    "needs-triage",
+    "upstream:release"
+   ],
+   "updated_at": "2026-09-02T01:07:37Z",
+   "closed_at": "2026-09-02T01:07:37Z",
+   "comments": 0,
+   "user": {
+    "login": "github-actions[bot]",
+    "type": "Bot"
+   },
+   "body": "## Upstream release detected\n\n> Auto-generated by the Gaia upstream watcher. See [upstream-watcher.md](https://github.com/gaia-research/gaia-skill-tree/blob/main/docs/agents/upstream-watcher.md) for the full design spec.\n\n<!-- gaia-upstream-payload\n{\n  \"skillId\": \"ruvnet/dual-mode\",\n  \"previousVersion\": \"v3.25.5\",\n  \"newVersion\": \"v3.38.20\",\n  \"releasedAt\": \"2026-08-24T19:46:01Z\",\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.38.20\",\n  \"mode\": \"components\",\n  \"componentAdds\": [],\n  \"componentRemoves\": [],\n  \"linkLiveness\": [],\n  \"nameDrift\": []\n}\n-->\n\n---\n\n### Version\n\n**`ruvnet/dual-mode`** was at `v3.25.5` → upstream is now **`v3.38.20`**\nReleased: `2026-08-24T19:46:01Z`\nSource: https://github.com/ruvnet/ruflo/releases/tag/v3.38.20\n\n**Mode:** `components` — component diff and link-liveness checks were performed.\n\n---\n\n### Component changes\n\n**Added upstream:**\n\n_No new components detected._\n\n**Removed upstream:**\n\n_No removed components detected._\n\n---\n\n### Link liveness\n\n_All component links are healthy._\n\n---\n\n### Name drift (registry slug vs upstream `SKILL.md` name)\n\n> Per [issue #1446](https://github.com/gaia-research/gaia-skill-tree/issues/1446) (Option A), the registry slug is authoritative. A row below means the sanitized upstream frontmatter `name` no longer matches it — apply the listed fix command to realign before this shows up as `DIRNAME_MISMATCH` in an `install_parity.py` sweep.\n\n_No slug/name drift detected._\n\n---\n\n### Label vocab\n\n| Label | Meaning |\n|---|---|\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\n| `upstream:needs-info` | Hold — waiting for more information |\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\n\n---\n\n### Reviewer actions\n\n| Action | How |\n|---|---|\n| Approve sync | Apply `upstream:approved` label |\n| Reject | Apply `upstream:rejected` label |\n| Hold | Apply `upstream:needs-info` label |\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\n"
+  },
+  {
+   "number": 1632,
+   "title": "[upstream] ruvnet/ruflo → v3.38.20",
+   "state": "closed",
+   "labels": [
+    "needs-triage",
+    "upstream:release"
+   ],
+   "updated_at": "2026-09-02T01:07:39Z",
+   "closed_at": "2026-09-02T01:07:39Z",
+   "comments": 0,
+   "user": {
+    "login": "github-actions[bot]",
+    "type": "Bot"
+   },
+   "body": "## Upstream release detected\n\n> Auto-generated by the Gaia upstream watcher. See [upstream-watcher.md](https://github.com/gaia-research/gaia-skill-tree/blob/main/docs/agents/upstream-watcher.md) for the full design spec.\n\n<!-- gaia-upstream-payload\n{\n  \"skillId\": \"ruvnet/flow-nexus\",\n  \"previousVersion\": \"v3.25.5\",\n  \"newVersion\": \"v3.38.20\",\n  \"releasedAt\": \"2026-08-24T19:46:01Z\",\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.38.20\",\n  \"mode\": \"components\",\n  \"componentAdds\": [],\n  \"componentRemoves\": [],\n  \"linkLiveness\": [],\n  \"nameDrift\": []\n}\n-->\n\n---\n\n### Version\n\n**`ruvnet/flow-nexus`** was at `v3.25.5` → upstream is now **`v3.38.20`**\nReleased: `2026-08-24T19:46:01Z`\nSource: https://github.com/ruvnet/ruflo/releases/tag/v3.38.20\n\n**Mode:** `components` — component diff and link-liveness checks were performed.\n\n---\n\n### Component changes\n\n**Added upstream:**\n\n_No new components detected._\n\n**Removed upstream:**\n\n_No removed components detected._\n\n---\n\n### Link liveness\n\n_All component links are healthy._\n\n---\n\n### Name drift (registry slug vs upstream `SKILL.md` name)\n\n> Per [issue #1446](https://github.com/gaia-research/gaia-skill-tree/issues/1446) (Option A), the registry slug is authoritative. A row below means the sanitized upstream frontmatter `name` no longer matches it — apply the listed fix command to realign before this shows up as `DIRNAME_MISMATCH` in an `install_parity.py` sweep.\n\n_No slug/name drift detected._\n\n---\n\n### Label vocab\n\n| Label | Meaning |\n|---|---|\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\n| `upstream:needs-info` | Hold — waiting for more information |\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\n\n---\n\n### Reviewer actions\n\n| Action | How |\n|---|---|\n| Approve sync | Apply `upstream:approved` label |\n| Reject | Apply `upstream:rejected` label |\n| Hold | Apply `upstream:needs-info` label |\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\n"
+  },
+  {
+   "number": 1707,
+   "title": "[upstream] ruvnet/ruflo → v3.38.21",
+   "state": "closed",
+   "labels": [
+    "needs-triage",
+    "upstream:release"
+   ],
+   "updated_at": "2026-09-11T16:21:16Z",
+   "closed_at": "2026-09-11T16:21:16Z",
+   "comments": 1,
+   "user": {
+    "login": "github-actions[bot]",
+    "type": "Bot"
+   },
+   "body": "## Upstream release detected\n\n> Auto-generated by the Gaia upstream watcher. See [upstream-watcher.md](https://github.com/gaia-research/gaia-skill-tree/blob/main/docs/agents/upstream-watcher.md) for the full design spec.\n\n<!-- gaia-upstream-payload\n{\n  \"skillId\": \"ruvnet/agentdb\",\n  \"previousVersion\": \"v3.25.5\",\n  \"newVersion\": \"v3.38.21\",\n  \"releasedAt\": \"2026-09-02T13:40:40Z\",\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.38.21\",\n  \"mode\": \"components\",\n  \"componentAdds\": [],\n  \"componentRemoves\": [],\n  \"linkLiveness\": [],\n  \"nameDrift\": []\n}\n-->\n\n---\n\n### Version\n\n**`ruvnet/agentdb`** was at `v3.25.5` → upstream is now **`v3.38.21`**\nReleased: `2026-09-02T13:40:40Z`\nSource: https://github.com/ruvnet/ruflo/releases/tag/v3.38.21\n\n**Mode:** `components` — component diff and link-liveness checks were performed.\n\n---\n\n### Component changes\n\n**Added upstream:**\n\n_No new components detected._\n\n**Removed upstream:**\n\n_No removed components detected._\n\n---\n\n### Link liveness\n\n_All component links are healthy._\n\n---\n\n### Name drift (registry slug vs upstream `SKILL.md` name)\n\n> Per [issue #1446](https://github.com/gaia-research/gaia-skill-tree/issues/1446) (Option A), the registry slug is authoritative. A row below means the sanitized upstream frontmatter `name` no longer matches it — apply the listed fix command to realign before this shows up as `DIRNAME_MISMATCH` in an `install_parity.py` sweep.\n\n_No slug/name drift detected._\n\n---\n\n### Label vocab\n\n| Label | Meaning |\n|---|---|\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\n| `upstream:needs-info` | Hold — waiting for more information |\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\n\n---\n\n### Reviewer actions\n\n| Action | How |\n|---|---|\n| Approve sync | Apply `upstream:approved` label |\n| Reject | Apply `upstream:rejected` label |\n| Hold | Apply `upstream:needs-info` label |\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\n"
+  },
+  {
+   "number": 1708,
+   "title": "[upstream] ruvnet/ruflo → v3.38.21",
+   "state": "closed",
+   "labels": [
+    "needs-triage",
+    "upstream:release"
+   ],
+   "updated_at": "2026-09-11T16:21:13Z",
+   "closed_at": "2026-09-11T16:21:13Z",
+   "comments": 1,
+   "user": {
+    "login": "github-actions[bot]",
+    "type": "Bot"
+   },
+   "body": "## Upstream release detected\n\n> Auto-generated by the Gaia upstream watcher. See [upstream-watcher.md](https://github.com/gaia-research/gaia-skill-tree/blob/main/docs/agents/upstream-watcher.md) for the full design spec.\n\n<!-- gaia-upstream-payload\n{\n  \"skillId\": \"ruvnet/dual-mode\",\n  \"previousVersion\": \"v3.25.5\",\n  \"newVersion\": \"v3.38.21\",\n  \"releasedAt\": \"2026-09-02T13:40:40Z\",\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.38.21\",\n  \"mode\": \"components\",\n  \"componentAdds\": [],\n  \"componentRemoves\": [],\n  \"linkLiveness\": [],\n  \"nameDrift\": []\n}\n-->\n\n---\n\n### Version\n\n**`ruvnet/dual-mode`** was at `v3.25.5` → upstream is now **`v3.38.21`**\nReleased: `2026-09-02T13:40:40Z`\nSource: https://github.com/ruvnet/ruflo/releases/tag/v3.38.21\n\n**Mode:** `components` — component diff and link-liveness checks were performed.\n\n---\n\n### Component changes\n\n**Added upstream:**\n\n_No new components detected._\n\n**Removed upstream:**\n\n_No removed components detected._\n\n---\n\n### Link liveness\n\n_All component links are healthy._\n\n---\n\n### Name drift (registry slug vs upstream `SKILL.md` name)\n\n> Per [issue #1446](https://github.com/gaia-research/gaia-skill-tree/issues/1446) (Option A), the registry slug is authoritative. A row below means the sanitized upstream frontmatter `name` no longer matches it — apply the listed fix command to realign before this shows up as `DIRNAME_MISMATCH` in an `install_parity.py` sweep.\n\n_No slug/name drift detected._\n\n---\n\n### Label vocab\n\n| Label | Meaning |\n|---|---|\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\n| `upstream:needs-info` | Hold — waiting for more information |\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\n\n---\n\n### Reviewer actions\n\n| Action | How |\n|---|---|\n| Approve sync | Apply `upstream:approved` label |\n| Reject | Apply `upstream:rejected` label |\n| Hold | Apply `upstream:needs-info` label |\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\n"
+  },
+  {
+   "number": 1709,
+   "title": "[upstream] ruvnet/ruflo → v3.38.21",
+   "state": "closed",
+   "labels": [
+    "needs-triage",
+    "upstream:release"
+   ],
+   "updated_at": "2026-09-11T16:21:11Z",
+   "closed_at": "2026-09-11T16:21:10Z",
+   "comments": 1,
+   "user": {
+    "login": "github-actions[bot]",
+    "type": "Bot"
+   },
+   "body": "## Upstream release detected\n\n> Auto-generated by the Gaia upstream watcher. See [upstream-watcher.md](https://github.com/gaia-research/gaia-skill-tree/blob/main/docs/agents/upstream-watcher.md) for the full design spec.\n\n<!-- gaia-upstream-payload\n{\n  \"skillId\": \"ruvnet/flow-nexus\",\n  \"previousVersion\": \"v3.25.5\",\n  \"newVersion\": \"v3.38.21\",\n  \"releasedAt\": \"2026-09-02T13:40:40Z\",\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.38.21\",\n  \"mode\": \"components\",\n  \"componentAdds\": [],\n  \"componentRemoves\": [],\n  \"linkLiveness\": [],\n  \"nameDrift\": []\n}\n-->\n\n---\n\n### Version\n\n**`ruvnet/flow-nexus`** was at `v3.25.5` → upstream is now **`v3.38.21`**\nReleased: `2026-09-02T13:40:40Z`\nSource: https://github.com/ruvnet/ruflo/releases/tag/v3.38.21\n\n**Mode:** `components` — component diff and link-liveness checks were performed.\n\n---\n\n### Component changes\n\n**Added upstream:**\n\n_No new components detected._\n\n**Removed upstream:**\n\n_No removed components detected._\n\n---\n\n### Link liveness\n\n_All component links are healthy._\n\n---\n\n### Name drift (registry slug vs upstream `SKILL.md` name)\n\n> Per [issue #1446](https://github.com/gaia-research/gaia-skill-tree/issues/1446) (Option A), the registry slug is authoritative. A row below means the sanitized upstream frontmatter `name` no longer matches it — apply the listed fix command to realign before this shows up as `DIRNAME_MISMATCH` in an `install_parity.py` sweep.\n\n_No slug/name drift detected._\n\n---\n\n### Label vocab\n\n| Label | Meaning |\n|---|---|\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\n| `upstream:needs-info` | Hold — waiting for more information |\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\n\n---\n\n### Reviewer actions\n\n| Action | How |\n|---|---|\n| Approve sync | Apply `upstream:approved` label |\n| Reject | Apply `upstream:rejected` label |\n| Hold | Apply `upstream:needs-info` label |\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\n"
+  },
+  {
+   "number": 1710,
+   "title": "[upstream] ruvnet/ruflo → v3.38.21",
+   "state": "closed",
+   "labels": [
+    "needs-triage",
+    "upstream:release"
+   ],
+   "updated_at": "2026-09-11T16:21:08Z",
+   "closed_at": "2026-09-11T16:21:08Z",
+   "comments": 1,
+   "user": {
+    "login": "github-actions[bot]",
+    "type": "Bot"
+   },
+   "body": "## Upstream release detected\n\n> Auto-generated by the Gaia upstream watcher. See [upstream-watcher.md](https://github.com/gaia-research/gaia-skill-tree/blob/main/docs/agents/upstream-watcher.md) for the full design spec.\n\n<!-- gaia-upstream-payload\n{\n  \"skillId\": \"ruvnet/github-suite\",\n  \"previousVersion\": \"v3.25.5\",\n  \"newVersion\": \"v3.38.21\",\n  \"releasedAt\": \"2026-09-02T13:40:40Z\",\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.38.21\",\n  \"mode\": \"components\",\n  \"componentAdds\": [],\n  \"componentRemoves\": [],\n  \"linkLiveness\": [],\n  \"nameDrift\": []\n}\n-->\n\n---\n\n### Version\n\n**`ruvnet/github-suite`** was at `v3.25.5` → upstream is now **`v3.38.21`**\nReleased: `2026-09-02T13:40:40Z`\nSource: https://github.com/ruvnet/ruflo/releases/tag/v3.38.21\n\n**Mode:** `components` — component diff and link-liveness checks were performed.\n\n---\n\n### Component changes\n\n**Added upstream:**\n\n_No new components detected._\n\n**Removed upstream:**\n\n_No removed components detected._\n\n---\n\n### Link liveness\n\n_All component links are healthy._\n\n---\n\n### Name drift (registry slug vs upstream `SKILL.md` name)\n\n> Per [issue #1446](https://github.com/gaia-research/gaia-skill-tree/issues/1446) (Option A), the registry slug is authoritative. A row below means the sanitized upstream frontmatter `name` no longer matches it — apply the listed fix command to realign before this shows up as `DIRNAME_MISMATCH` in an `install_parity.py` sweep.\n\n_No slug/name drift detected._\n\n---\n\n### Label vocab\n\n| Label | Meaning |\n|---|---|\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\n| `upstream:needs-info` | Hold — waiting for more information |\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\n\n---\n\n### Reviewer actions\n\n| Action | How |\n|---|---|\n| Approve sync | Apply `upstream:approved` label |\n| Reject | Apply `upstream:rejected` label |\n| Hold | Apply `upstream:needs-info` label |\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\n"
+  },
+  {
+   "number": 1760,
+   "title": "[upstream] ruvnet/ruflo → v3.38.23",
+   "state": "closed",
+   "labels": [
+    "needs-triage",
+    "upstream:release"
+   ],
+   "updated_at": "2026-09-11T16:20:59Z",
+   "closed_at": "2026-09-11T16:20:59Z",
+   "comments": 1,
+   "user": {
+    "login": "github-actions[bot]",
+    "type": "Bot"
+   },
+   "body": "## Upstream release detected\n\n> Auto-generated by the Gaia upstream watcher. See [upstream-watcher.md](https://github.com/gaia-research/gaia-skill-tree/blob/main/docs/agents/upstream-watcher.md) for the full design spec.\n\n<!-- gaia-upstream-payload\n{\n  \"skillId\": \"ruvnet/agentdb\",\n  \"previousVersion\": \"v3.25.5\",\n  \"newVersion\": \"v3.38.23\",\n  \"releasedAt\": \"2026-09-07T17:41:46Z\",\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.38.23\",\n  \"mode\": \"components\",\n  \"componentAdds\": [],\n  \"componentRemoves\": [],\n  \"linkLiveness\": [],\n  \"nameDrift\": []\n}\n-->\n\n---\n\n### Version\n\n**`ruvnet/agentdb`** was at `v3.25.5` → upstream is now **`v3.38.23`**\nReleased: `2026-09-07T17:41:46Z`\nSource: https://github.com/ruvnet/ruflo/releases/tag/v3.38.23\n\n**Mode:** `components` — component diff and link-liveness checks were performed.\n\n---\n\n### Component changes\n\n**Added upstream:**\n\n_No new components detected._\n\n**Removed upstream:**\n\n_No removed components detected._\n\n---\n\n### Link liveness\n\n_All component links are healthy._\n\n---\n\n### Name drift (registry slug vs upstream `SKILL.md` name)\n\n> Per [issue #1446](https://github.com/gaia-research/gaia-skill-tree/issues/1446) (Option A), the registry slug is authoritative. A row below means the sanitized upstream frontmatter `name` no longer matches it — apply the listed fix command to realign before this shows up as `DIRNAME_MISMATCH` in an `install_parity.py` sweep.\n\n_No slug/name drift detected._\n\n---\n\n### Label vocab\n\n| Label | Meaning |\n|---|---|\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\n| `upstream:needs-info` | Hold — waiting for more information |\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\n\n---\n\n### Reviewer actions\n\n| Action | How |\n|---|---|\n| Approve sync | Apply `upstream:approved` label |\n| Reject | Apply `upstream:rejected` label |\n| Hold | Apply `upstream:needs-info` label |\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\n"
+  },
+  {
+   "number": 1775,
+   "title": "[upstream] ruvnet/ruflo → v3.40.0",
+   "state": "closed",
+   "labels": [
+    "needs-triage",
+    "upstream:release"
+   ],
+   "updated_at": "2026-09-11T16:20:56Z",
+   "closed_at": "2026-09-11T16:20:56Z",
+   "comments": 1,
+   "user": {
+    "login": "github-actions[bot]",
+    "type": "Bot"
+   },
+   "body": "## Upstream release detected\n\n> Auto-generated by the Gaia upstream watcher. See [upstream-watcher.md](https://github.com/gaia-research/gaia-skill-tree/blob/main/docs/agents/upstream-watcher.md) for the full design spec.\n\n<!-- gaia-upstream-payload\n{\n  \"skillId\": \"ruvnet/agentdb\",\n  \"previousVersion\": \"v3.25.5\",\n  \"newVersion\": \"v3.40.0\",\n  \"releasedAt\": \"2026-09-09T23:16:19Z\",\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.40.0\",\n  \"mode\": \"components\",\n  \"componentAdds\": [],\n  \"componentRemoves\": [],\n  \"linkLiveness\": [],\n  \"nameDrift\": []\n}\n-->\n\n---\n\n### Version\n\n**`ruvnet/agentdb`** was at `v3.25.5` → upstream is now **`v3.40.0`**\nReleased: `2026-09-09T23:16:19Z`\nSource: https://github.com/ruvnet/ruflo/releases/tag/v3.40.0\n\n**Mode:** `components` — component diff and link-liveness checks were performed.\n\n---\n\n### Component changes\n\n**Added upstream:**\n\n_No new components detected._\n\n**Removed upstream:**\n\n_No removed components detected._\n\n---\n\n### Link liveness\n\n_All component links are healthy._\n\n---\n\n### Name drift (registry slug vs upstream `SKILL.md` name)\n\n> Per [issue #1446](https://github.com/gaia-research/gaia-skill-tree/issues/1446) (Option A), the registry slug is authoritative. A row below means the sanitized upstream frontmatter `name` no longer matches it — apply the listed fix command to realign before this shows up as `DIRNAME_MISMATCH` in an `install_parity.py` sweep.\n\n_No slug/name drift detected._\n\n---\n\n### Label vocab\n\n| Label | Meaning |\n|---|---|\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\n| `upstream:needs-info` | Hold — waiting for more information |\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\n\n---\n\n### Reviewer actions\n\n| Action | How |\n|---|---|\n| Approve sync | Apply `upstream:approved` label |\n| Reject | Apply `upstream:rejected` label |\n| Hold | Apply `upstream:needs-info` label |\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\n"
+  },
+  {
+   "number": 1796,
+   "title": "[upstream] ruvnet/ruflo → v3.41.2",
+   "state": "closed",
+   "labels": [
+    "upstream:release",
+    "P2"
+   ],
+   "updated_at": "2026-09-12T12:30:12Z",
+   "closed_at": "2026-09-12T12:30:12Z",
+   "comments": 0,
+   "user": {
+    "login": "github-actions[bot]",
+    "type": "Bot"
+   },
+   "body": "## Upstream release detected\n\n> Auto-generated by the Gaia upstream watcher. See [upstream-watcher.md](https://github.com/gaia-research/gaia-skill-tree/blob/main/docs/agents/upstream-watcher.md) for the full design spec.\n\n<!-- gaia-upstream-payload\n{\n  \"skillId\": \"ruvnet/agentdb\",\n  \"previousVersion\": \"v3.25.5\",\n  \"newVersion\": \"v3.41.2\",\n  \"releasedAt\": \"2026-09-10T20:02:34Z\",\n  \"sourceUrl\": \"https://github.com/ruvnet/ruflo/releases/tag/v3.41.2\",\n  \"mode\": \"components\",\n  \"componentAdds\": [],\n  \"componentRemoves\": [],\n  \"linkLiveness\": [],\n  \"nameDrift\": []\n}\n-->\n\n---\n\n### Version\n\n**`ruvnet/agentdb`** was at `v3.25.5` → upstream is now **`v3.41.2`**\nReleased: `2026-09-10T20:02:34Z`\nSource: https://github.com/ruvnet/ruflo/releases/tag/v3.41.2\n\n**Mode:** `components` — component diff and link-liveness checks were performed.\n\n---\n\n### Component changes\n\n**Added upstream:**\n\n_No new components detected._\n\n**Removed upstream:**\n\n_No removed components detected._\n\n---\n\n### Link liveness\n\n_All component links are healthy._\n\n---\n\n### Name drift (registry slug vs upstream `SKILL.md` name)\n\n> Per [issue #1446](https://github.com/gaia-research/gaia-skill-tree/issues/1446) (Option A), the registry slug is authoritative. A row below means the sanitized upstream frontmatter `name` no longer matches it — apply the listed fix command to realign before this shows up as `DIRNAME_MISMATCH` in an `install_parity.py` sweep.\n\n_No slug/name drift detected._\n\n---\n\n### Label vocab\n\n| Label | Meaning |\n|---|---|\n| `upstream:approved` | Approve — watcher will open a draft sync PR |\n| `upstream:rejected` | Reject — skip this release; child intakes auto-closed |\n| `upstream:needs-info` | Hold — waiting for more information |\n| `skip-child-gate` | Bypass child-intake resolution check (use with `upstream:approved`) |\n\n---\n\n### Reviewer actions\n\n| Action | How |\n|---|---|\n| Approve sync | Apply `upstream:approved` label |\n| Reject | Apply `upstream:rejected` label |\n| Hold | Apply `upstream:needs-info` label |\n| Force-approve (skip child gate) | Apply `skip-child-gate` + `upstream:approved` |\n"
+  }
+ ]
+}
