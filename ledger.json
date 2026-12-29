@@ -1,5 +1,5 @@
 {
- "generation": 3077,
+ "generation": 3078,
  "lane": {
   "entries": [
    {
@@ -9084,7 +9084,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-29T02:50:00.227199Z",
-   "expiresAt": "2026-12-29T05:03:30.300552Z",
+   "expiresAt": "2026-12-29T05:03:36.264951Z",
    "holder": "run-20261229T025000Z-13afce08"
   }
  },
@@ -232082,7 +232082,7 @@
    "decisions": [],
    "deferred": [],
    "desk": {
-    "asOf": "2026-12-29T03:18:24.141731Z",
+    "asOf": "2026-12-29T04:33:35.690415Z",
     "decisions": [
      {
       "alternative": "Take the finding yourself as a direct Class C ruling, or retire the routine instead of widening its envelope.",
@@ -232238,6 +232238,11 @@
     ],
     "operations": [
      {
+      "detail": "independent verification by verifier-sonnet-5.5-04a16f (sonnet, effort medium): rejected - Substantive claim is true: line 82 of tests/steward/issuehygiene/test_b8_refusal.py is a lambda (repo, token) passed as forgeFactory to closeMain, whose body re",
+      "kind": "failed_dispatch",
+      "subject": "debt:credential_review:tests-steward-issuehygiene-test-b8-refusal-py:d0b6b153f8934eb2"
+     },
+     {
       "detail": "independent verification by a37c3d44b0fa44254 (sonnet, effort medium): rejected - The census and registry facts hold, but the founder question is incomplete. It omits the recorded decision in #2564 to leave the registry pin as it is on purpos",
       "kind": "failed_dispatch",
       "subject": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac"
@@ -232291,7 +232296,7 @@
     "quiet": false,
     "schemaVersion": "steward-desk-v1"
    },
-   "finishedAt": null,
+   "finishedAt": "2026-12-29T04:33:35.690415Z",
    "floor": {
     "branch": "dev/steward-integration",
     "ok": true,
@@ -232299,6 +232304,14 @@
    },
    "integrationBranch": "dev/steward-integration",
    "integrationHead": "2dd0cfc37edd11ab30dd789c236a8cdffaaf68f6",
+   "issueBacklog": {
+    "botOpen": 2,
+    "closedThisRun": 0,
+    "closedTotal": 0,
+    "openIssues": 248,
+    "readyWritesDisabled": 43,
+    "upstreamChildOpen": 66
+   },
    "leases": [
     {
      "acquiredAt": "2026-12-29T02:50:00.227199Z",
@@ -232312,7 +232325,7 @@
     "sonnet"
    ],
    "mutated": true,
-   "nextAction": "",
+   "nextAction": "perform 7 pending action(s) (lead.integrate), record each with `gaia steward full record run-20261229T025000Z-13afce08 <stepId> --input FILE`, then `gaia steward full run --resume run-20261229T025000Z-13afce08`",
    "options": {
     "afk": true,
     "agents": true,
@@ -232324,7 +232337,7 @@
     "push": false,
     "routine": null
    },
-   "phase": "report",
+   "phase": "done",
    "phases": {
     "class_a": {
      "issueClosures": {
@@ -233308,6 +233321,31 @@
      "resolved": [],
      "resolvedByRepair": [],
      "resolvedWork": [],
+     "scanReceiptId": "steward-20261229T043040Z-22805877729ade33"
+    },
+    "report": {
+     "coverageUnknown": [],
+     "coverageUnknownReasons": {},
+     "notEvaluated": [
+      {
+       "inputAbsent": true,
+       "reason": "no ci-runs.json supplied; a driver must collect it",
+       "sensor": "ci-health"
+      },
+      {
+       "inputAbsent": true,
+       "reason": "no advisories.json supplied; a driver must collect it",
+       "sensor": "dependency-advisory"
+      },
+      {
+       "inputAbsent": true,
+       "reason": "no test history supplied at .gaia/steward/inputs/test-history.json; flake detection was not evaluated",
+       "sensor": "test-history"
+      }
+     ],
+     "observations": 283,
+     "openDebt": 122,
+     "partialCoverage": [],
      "scanReceiptId": "steward-20261229T043040Z-22805877729ade33"
     },
     "retro": {
@@ -234343,7 +234381,7 @@
    "sequence": 96,
    "sourceHead": "82cc45b49a5bbec4983acecf928b3f8fd7bed081",
    "startedAt": "2026-12-29T02:50:00.227199Z",
-   "status": "active",
+   "status": "awaiting-action",
    "steps": [
     {
      "at": "2026-12-29T02:50:00.227199Z",
@@ -234582,6 +234620,12 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:retro"
+    },
+    {
+     "at": "2026-12-29T04:33:35.690415Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:report"
     }
    ],
    "thinkingEfforts": [
@@ -234636,7 +234680,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-29T04:33:30.300857Z",
+ "updatedAt": "2026-12-29T04:33:36.271593Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
