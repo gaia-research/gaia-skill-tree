@@ -1,0 +1,24 @@
+diff --git a/founder/steward/security-dispositions/100e8e97ff9a51ef-2198f003c5b0-0.json b/founder/steward/security-dispositions/100e8e97ff9a51ef-2198f003c5b0-0.json
+new file mode 100644
+index 000000000..2e06e0789
+--- /dev/null
++++ b/founder/steward/security-dispositions/100e8e97ff9a51ef-2198f003c5b0-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-steward-issuehygiene-test-b8-refusal-py:100e8e97ff9a51ef",
++  "path": "tests/steward/issuehygiene/test_b8_refusal.py",
++  "line": 82,
++  "pattern": "credential-assignment",
++  "fingerprint": "2198f003c5b0",
++  "occurrence": 0,
++  "contextSha256": "6318a0e6f4eabac993f15ba1ba79f4376bd66d04ee76c4892ef49462b86c133f",
++  "policy": "D1",
++  "disposition": "harmless-pattern",
++  "evidence": "Line 82 of tests/steward/issuehygiene/test_b8_refusal.py is a keyword argument forgeFactory bound to a lambda with the parameters repo and a plain identifier, whose body returns steward.forge. The matched text is a lambda parameter name followed by a code attribute path, not a literal value; the file contains no string or literal assigned to steward.forge (grep for forge assignments finds none). Caller chain: the line sits inside a test function in the same file, and the lambda is passed to scripts/steward_issue_close.py main (imported as closeMain, call at lines 80-82). That main invokes forgeFactory(repo, token) at runtime, where the second argument is read from the environment, so the lambda parameter receives a runtime value and the file holds none. The 43 to 82 character runs elsewhere in the file are test function names and comments, not values. Context hash 6318a0e6f4eabac993f15ba1ba79f4376bd66d04ee76c4892ef49462b86c133f matches the scan packet review list entry. Scope: this record decides only the exact original match (path, pattern, fingerprint, occurrence 0, context hash). It does not assert whole-file safety and rotates nothing.",
++  "author": "builder-haiku-5.5-04a16f55",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}

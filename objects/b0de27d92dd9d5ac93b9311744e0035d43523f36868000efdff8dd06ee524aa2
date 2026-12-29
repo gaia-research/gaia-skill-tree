@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:tests-steward-issuehygiene-test-b8-refusal-py:d0b6b153f8934eb2",
+      "exitCode": 0,
+      "output": "[\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:tests-steward-issuehygiene-test-b8-refusal-py:100e8e97ff9a51ef\",\n    \"path\": \"tests/steward/issuehygiene/test_b8_refusal.py\",\n    \"line\": 82,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"2198f003c5b0\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"6318a0e6f4eabac993f15ba1ba79f4376bd66d04ee76c4892ef49462b86c133f\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  }\n]\nEXIT=0\n\n[exited with code 0]"
+    },
+    {
+      "contractIndex": 1,
+      "command": "gaia steward scan",
+      "exitCode": 0,
+      "output": "Gaia Steward scan\nObservations       253\nOpen debt          99\nCreated            99\nUpdated            0\nResolved           0\nCoverage unknown   0\nAuthority          A 0  B 99  C 0\nModel dispatches   0\nRepairs            0\nBlocked            0\nResult             debt_reported\nReceipt            .gaia/steward/receipts/steward-20261229T033213Z-139692ff4790fc2c.json"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --name-only dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/100e8e97ff9a51ef-2198f003c5b0-0.json\n.../100e8e97ff9a51ef-2198f003c5b0-0.json               | 18 ++++++++++++++++++\n 1 file changed, 18 insertions(+)"
+    },
+    {
+      "contractIndex": 3,
+      "command": "statement",
+      "exitCode": 0,
+      "output": "Line 82 of tests/steward/issuehygiene/test_b8_refusal.py: keyword argument forgeFactory bound to a lambda whose body returns steward.forge. Matched text is a lambda parameter name plus a code attribute path; no literal assigned. Caller chain: test function in same file, call at lines 80-82 into scripts/steward_issue_close.py main (closeMain), which calls forgeFactory(repo, token) at runtime with the token read from the environment. Context hash 6318a0e6f4eabac993f15ba1ba79f4376bd66d04ee76c4892ef49462b86c133f matches the scan review list. Scope: decides only this exact match; rotates nothing."
+    },
+    {
+      "contractIndex": 4,
+      "command": "python -c \"import json; d=json.load(open('founder/steward/security-dispositions/100e8e97ff9a51ef-2198f003c5b0-0.json')); print({k: d[k] for k in ('verifiedBy','verifiedAt','verificationReceipt')}); assert all(d[k] == '' for k in ('verifiedBy','verifiedAt','verificationReceipt'))\"",
+      "exitCode": 0,
+      "output": "{'verifiedBy': '', 'verifiedAt': '', 'verificationReceipt': ''}"
+    },
+    {
+      "contractIndex": 1,
+      "command": "python scripts/check_security_dispositions.py",
+      "exitCode": 0,
+      "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here"
+    },
+    {
+      "contractIndex": 1,
+      "command": "python -m pytest tests/steward/test_credential_dispositions.py",
+      "exitCode": 0,
+      "output": "257 passed in 32.10s"
+    }
+  ]
+}
