@@ -1,0 +1,240 @@
+diff --git a/founder/steward/security-dispositions/c82313badc903f74-0403d392a86d-0.json b/founder/steward/security-dispositions/c82313badc903f74-0403d392a86d-0.json
+new file mode 100644
+index 000000000..dda411166
+--- /dev/null
++++ b/founder/steward/security-dispositions/c82313badc903f74-0403d392a86d-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-steward-issuehygiene-test-b7-scrub-py:c82313badc903f74",
++  "path": "tests/steward/issuehygiene/test_b7_scrub.py",
++  "line": 43,
++  "pattern": "aws-secret-access-key",
++  "fingerprint": "0403d392a86d",
++  "occurrence": 0,
++  "contextSha256": "455eb8c79b1bc994bf4593751ed6d5ab0b1c103865f2441f866a2c6117cb28d7",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "aws-secret-access-key row, line 43: the 40-character value carries the EXAMPLE placeholder marker, and the 64-character text row is the planted fixture. Lines 43 sit in the SHAPES table of tests/steward/issuehygiene/test_b7_scrub.py, which the module header (lines 26-29) declares synthetic positive redaction fixtures (#2283 D2), not issuer-provided credentials. SHAPES is read only by the two parametrized scrub tests (lines 47-77); no other tracked file contains this value.",
++  "author": "builder-haiku-5.5-41a5d01d10c2",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/c82313badc903f74-100512181d07-0.json b/founder/steward/security-dispositions/c82313badc903f74-100512181d07-0.json
+new file mode 100644
+index 000000000..4087d66d2
+--- /dev/null
++++ b/founder/steward/security-dispositions/c82313badc903f74-100512181d07-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-steward-issuehygiene-test-b7-scrub-py:c82313badc903f74",
++  "path": "tests/steward/issuehygiene/test_b7_scrub.py",
++  "line": 39,
++  "pattern": "credential-assignment",
++  "fingerprint": "100512181d07",
++  "occurrence": 0,
++  "contextSha256": "2c5ad6e8cc843ed458cc3470950ce1d117d5d751186bcb86ff79a611b2b84c1f",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "credential-assignment row, line 39: Lines 39 sit in the SHAPES table of tests/steward/issuehygiene/test_b7_scrub.py, which the module header (lines 26-29) declares synthetic positive redaction fixtures (#2283 D2), not issuer-provided credentials. SHAPES is read only by the two parametrized scrub tests (lines 47-77); no other tracked file contains this value.",
++  "author": "builder-haiku-5.5-41a5d01d10c2",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/c82313badc903f74-100ba0562135-0.json b/founder/steward/security-dispositions/c82313badc903f74-100ba0562135-0.json
+new file mode 100644
+index 000000000..376308911
+--- /dev/null
++++ b/founder/steward/security-dispositions/c82313badc903f74-100ba0562135-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-steward-issuehygiene-test-b7-scrub-py:c82313badc903f74",
++  "path": "tests/steward/issuehygiene/test_b7_scrub.py",
++  "line": 38,
++  "pattern": "bearer-token",
++  "fingerprint": "100ba0562135",
++  "occurrence": 0,
++  "contextSha256": "3f30d1c1fd1e333a1b067c08bac04e3a3699827702243a6f8cf698af65e01edb",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "Bearer row, line 38: Lines 38 sit in the SHAPES table of tests/steward/issuehygiene/test_b7_scrub.py, which the module header (lines 26-29) declares synthetic positive redaction fixtures (#2283 D2), not issuer-provided credentials. SHAPES is read only by the two parametrized scrub tests (lines 47-77); no other tracked file contains this value.",
++  "author": "builder-haiku-5.5-41a5d01d10c2",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/c82313badc903f74-1f4bd128b94e-0.json b/founder/steward/security-dispositions/c82313badc903f74-1f4bd128b94e-0.json
+new file mode 100644
+index 000000000..e8d6ffc77
+--- /dev/null
++++ b/founder/steward/security-dispositions/c82313badc903f74-1f4bd128b94e-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-steward-issuehygiene-test-b7-scrub-py:c82313badc903f74",
++  "path": "tests/steward/issuehygiene/test_b7_scrub.py",
++  "line": 43,
++  "pattern": "aws-secret-access-key",
++  "fingerprint": "1f4bd128b94e",
++  "occurrence": 0,
++  "contextSha256": "455eb8c79b1bc994bf4593751ed6d5ab0b1c103865f2441f866a2c6117cb28d7",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "aws-secret-access-key row, line 43 (second finding on the same line): Lines 43 sit in the SHAPES table of tests/steward/issuehygiene/test_b7_scrub.py, which the module header (lines 26-29) declares synthetic positive redaction fixtures (#2283 D2), not issuer-provided credentials. SHAPES is read only by the two parametrized scrub tests (lines 47-77); no other tracked file contains this value.",
++  "author": "builder-haiku-5.5-41a5d01d10c2",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/c82313badc903f74-4b192d7533b1-0.json b/founder/steward/security-dispositions/c82313badc903f74-4b192d7533b1-0.json
+new file mode 100644
+index 000000000..354cbadc2
+--- /dev/null
++++ b/founder/steward/security-dispositions/c82313badc903f74-4b192d7533b1-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-steward-issuehygiene-test-b7-scrub-py:c82313badc903f74",
++  "path": "tests/steward/issuehygiene/test_b7_scrub.py",
++  "line": 41,
++  "pattern": "credential-assignment",
++  "fingerprint": "4b192d7533b1",
++  "occurrence": 0,
++  "contextSha256": "93ae8db6e926319982784427f37f494ef61a94bf2474be8e901816b94354175b",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "credential-assignment row, line 41: Lines 41 sit in the SHAPES table of tests/steward/issuehygiene/test_b7_scrub.py, which the module header (lines 26-29) declares synthetic positive redaction fixtures (#2283 D2), not issuer-provided credentials. SHAPES is read only by the two parametrized scrub tests (lines 47-77); no other tracked file contains this value.",
++  "author": "builder-haiku-5.5-41a5d01d10c2",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/c82313badc903f74-4c46513008e3-0.json b/founder/steward/security-dispositions/c82313badc903f74-4c46513008e3-0.json
+new file mode 100644
+index 000000000..5b1140128
+--- /dev/null
++++ b/founder/steward/security-dispositions/c82313badc903f74-4c46513008e3-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-steward-issuehygiene-test-b7-scrub-py:c82313badc903f74",
++  "path": "tests/steward/issuehygiene/test_b7_scrub.py",
++  "line": 42,
++  "pattern": "credential-assignment",
++  "fingerprint": "4c46513008e3",
++  "occurrence": 0,
++  "contextSha256": "6c3e0f35b9f22cfc2c470803fd1929559cee52e0b020a70c35a32d1d83b58fd6",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "credential-assignment row, line 42: Lines 42 sit in the SHAPES table of tests/steward/issuehygiene/test_b7_scrub.py, which the module header (lines 26-29) declares synthetic positive redaction fixtures (#2283 D2), not issuer-provided credentials. SHAPES is read only by the two parametrized scrub tests (lines 47-77); no other tracked file contains this value.",
++  "author": "builder-haiku-5.5-41a5d01d10c2",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/c82313badc903f74-59b647a4197a-0.json b/founder/steward/security-dispositions/c82313badc903f74-59b647a4197a-0.json
+new file mode 100644
+index 000000000..f8690e6d3
+--- /dev/null
++++ b/founder/steward/security-dispositions/c82313badc903f74-59b647a4197a-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-steward-issuehygiene-test-b7-scrub-py:c82313badc903f74",
++  "path": "tests/steward/issuehygiene/test_b7_scrub.py",
++  "line": 36,
++  "pattern": "jwt",
++  "fingerprint": "59b647a4197a",
++  "occurrence": 0,
++  "contextSha256": "379666749abec73695f7e2a39b72ad165155d691e975596805352ff96faedd8d",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "JWT row (fingerprint 59b647a4197a): the header-declared fixture combines a minimal HS256 header, a numeric subject and the public RFC 7515 Appendix A.1 signature, so no live signing key is involved. Lines 36-37 sit in the SHAPES table of tests/steward/issuehygiene/test_b7_scrub.py, which the module header (lines 26-29) declares synthetic positive redaction fixtures (#2283 D2), not issuer-provided credentials. SHAPES is read only by the two parametrized scrub tests (lines 47-77); no other tracked file contains this value.",
++  "author": "builder-haiku-5.5-41a5d01d10c2",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/c82313badc903f74-59b647a4197a-1.json b/founder/steward/security-dispositions/c82313badc903f74-59b647a4197a-1.json
+new file mode 100644
+index 000000000..e22faac60
+--- /dev/null
++++ b/founder/steward/security-dispositions/c82313badc903f74-59b647a4197a-1.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-steward-issuehygiene-test-b7-scrub-py:c82313badc903f74",
++  "path": "tests/steward/issuehygiene/test_b7_scrub.py",
++  "line": 37,
++  "pattern": "jwt",
++  "fingerprint": "59b647a4197a",
++  "occurrence": 1,
++  "contextSha256": "ea9e5c2315bcaac3f27d63aa272e8ea821b90df3f78d3c49c53fd6c20e558654",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "JWT row (fingerprint 59b647a4197a): the header-declared fixture combines a minimal HS256 header, a numeric subject and the public RFC 7515 Appendix A.1 signature, so no live signing key is involved. Lines 36-37 sit in the SHAPES table of tests/steward/issuehygiene/test_b7_scrub.py, which the module header (lines 26-29) declares synthetic positive redaction fixtures (#2283 D2), not issuer-provided credentials. SHAPES is read only by the two parametrized scrub tests (lines 47-77); no other tracked file contains this value.",
++  "author": "builder-haiku-5.5-41a5d01d10c2",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/c82313badc903f74-5b349ee29dd2-0.json b/founder/steward/security-dispositions/c82313badc903f74-5b349ee29dd2-0.json
+new file mode 100644
+index 000000000..7b1cf0776
+--- /dev/null
++++ b/founder/steward/security-dispositions/c82313badc903f74-5b349ee29dd2-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-steward-issuehygiene-test-b7-scrub-py:c82313badc903f74",
++  "path": "tests/steward/issuehygiene/test_b7_scrub.py",
++  "line": 40,
++  "pattern": "credential-assignment",
++  "fingerprint": "5b349ee29dd2",
++  "occurrence": 0,
++  "contextSha256": "64952ab17643d7de4ba26a15a185b40bccd8b186a76f90e801e9bbadd96601a6",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "credential-assignment row, line 40: Lines 40 sit in the SHAPES table of tests/steward/issuehygiene/test_b7_scrub.py, which the module header (lines 26-29) declares synthetic positive redaction fixtures (#2283 D2), not issuer-provided credentials. SHAPES is read only by the two parametrized scrub tests (lines 47-77); no other tracked file contains this value.",
++  "author": "builder-haiku-5.5-41a5d01d10c2",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/c82313badc903f74-e0c5bc92a2e4-0.json b/founder/steward/security-dispositions/c82313badc903f74-e0c5bc92a2e4-0.json
+new file mode 100644
+index 000000000..2155571c3
+--- /dev/null
++++ b/founder/steward/security-dispositions/c82313badc903f74-e0c5bc92a2e4-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-steward-issuehygiene-test-b7-scrub-py:c82313badc903f74",
++  "path": "tests/steward/issuehygiene/test_b7_scrub.py",
++  "line": 43,
++  "pattern": "aws-secret-access-key",
++  "fingerprint": "e0c5bc92a2e4",
++  "occurrence": 0,
++  "contextSha256": "455eb8c79b1bc994bf4593751ed6d5ab0b1c103865f2441f866a2c6117cb28d7",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "aws-secret-access-key row, line 43 (third finding on the same line): Lines 43 sit in the SHAPES table of tests/steward/issuehygiene/test_b7_scrub.py, which the module header (lines 26-29) declares synthetic positive redaction fixtures (#2283 D2), not issuer-provided credentials. SHAPES is read only by the two parametrized scrub tests (lines 47-77); no other tracked file contains this value.",
++  "author": "builder-haiku-5.5-41a5d01d10c2",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
