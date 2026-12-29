@@ -1,6 +1,7 @@
 from pathlib import Path, PureWindowsPath
 import sys
 import json
+import tomllib
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,7 +52,13 @@ def test_current_pages_and_sitemap_match_exact_public_snapshot():
         if url.endswith("/index.html"):
             url = url[:-len("index.html")]
         assert url in urls
-        assert f'<link rel="canonical" href="{url}">' in path.read_text()
+        content = path.read_text()
+        assert f'<link rel="canonical" href="{url}">' in content
+        version = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"]
+        assert f'/css/styles.css?v={version}' in content
+        assert f'/css/atlas.css?v={version}' in content
+        assert "window.GAIA_VERSION" not in content
+        assert "http-equiv" not in content
 
 def test_repo_source_label_is_not_a_skill_file_claim():
     for source in ("https://github.com/a/repo", "https://github.com/a/repo/blob/main/SKILL.md"):

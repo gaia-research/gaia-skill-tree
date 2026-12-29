@@ -6,6 +6,7 @@ import html
 import json
 import re
 import sys
+import tomllib
 from pathlib import Path
 from urllib.parse import quote, urlsplit
 
@@ -105,12 +106,21 @@ def render_index(entries):
 <ul>{links}</ul></div></main></body></html>
 """
 
+def cache_bust_styles(content, version):
+    """Version only this static reference's local stylesheet links; no JS or cache meta."""
+    return re.sub(
+        r'(<link rel="stylesheet" href="/css/[A-Za-z0-9_./-]+\.css)(?:\?v=[^"]*)?(")',
+        lambda match: f"{match[1]}?v={version}{match[2]}",
+        content,
+    )
+
 def expected_pages(docs):
     from injectJsonLd import _render_block, _ld_webpage
     index = json.loads((docs / "graph/named/index.json").read_text(encoding="utf-8"))
     entries = public_entries(index)
     pages = {docs / path_for(sid).lstrip("/"): render(sid, e) for sid,e in entries.items()}
     pages[docs / "named/records/index.html"] = render_index(entries)
+    version = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
     # The same stable metadata contract as the repository JSON-LD injector.
     for path, content in pages.items():
         rel = path.relative_to(docs)
@@ -118,7 +128,9 @@ def expected_pages(docs):
         if url.endswith("/index.html"):
             url = url[:-len("index.html")]
         title = path.stem.replace("-", " ").title()
-        pages[path] = content.replace("</head>", _render_block(_ld_webpage(title, url)) + "\n</head>")
+        pages[path] = cache_bust_styles(
+            content.replace("</head>", _render_block(_ld_webpage(title, url)) + "\n</head>"), version
+        )
     return pages
 
 def generate(docs=DOCS_DIR, check=False):

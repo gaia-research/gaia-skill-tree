@@ -285,3 +285,29 @@ def test_cache_bust_prints_every_written_path_for_release_staging(bd, tmp_path, 
     assert written == {"docs/u/someone/index.html", "docs/evidence/index.html"}
     assert printed == written
     assert "9.9.9" in profile.joinpath("index.html").read_text(encoding="utf-8")
+
+def test_static_reference_glob_busts_css_only(bd, tmp_path, monkeypatch, capsys):
+    from generateSkillDossiers import MARKER
+    target = tmp_path / "docs/named/records/a/example.html"
+    target.parent.mkdir(parents=True)
+    stale = (
+        f'<html><head>{MARKER}\n'
+        '<link rel="stylesheet" href="/css/styles.css">\n'
+        '<link rel="stylesheet" href="/css/atlas.css?v=1.2.3">\n'
+        '<link rel="stylesheet" href="https://example.test/style.css">\n'
+        '</head><body><h1>Reference</h1></body></html>\n'
+    )
+    target.write_text(stale, encoding="utf-8")
+    monkeypatch.setattr(bd, "ROOT", tmp_path)
+    monkeypatch.setattr(bd, "_read_version", lambda: "9.9.9")
+    assert bd.build_html_cache_busting(check=True)
+    assert "diff docs/named/records/a/example.html" in capsys.readouterr().out
+    assert target.read_text(encoding="utf-8") == stale
+    assert bd.build_html_cache_busting(check=False)
+    updated = target.read_text(encoding="utf-8")
+    assert "/css/styles.css?v=9.9.9" in updated
+    assert "/css/atlas.css?v=9.9.9" in updated
+    assert "https://example.test/style.css" in updated
+    assert "<script" not in updated and "http-equiv" not in updated
+    assert "cache-bust: updated docs/named/records/a/example.html" in capsys.readouterr().out
+    assert not bd.build_html_cache_busting(check=True)
