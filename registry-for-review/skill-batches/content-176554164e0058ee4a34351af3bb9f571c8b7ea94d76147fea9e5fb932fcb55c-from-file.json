@@ -1,0 +1,63 @@
+{
+  "batchId": "content-176554164e0058ee4a34351af3bb9f571c8b7ea94d76147fea9e5fb932fcb55c-from-file",
+  "userId": "mbtiongson1",
+  "sourceRepo": "gaia-research/gaia-skill-tree",
+  "generatedAt": "2026-12-28T14:30:48Z",
+  "fromFile": true,
+  "knownSkills": [],
+  "proposedSkills": [
+    {
+      "id": "animated-3d-film-production",
+      "name": "Animated 3D Film Production",
+      "type": "fusion",
+      "prerequisites": [
+        "code-generation",
+        "creative-direction",
+        "evaluate-output"
+      ],
+      "description": "Produces animated 3D shots and short films in a 3D content tool through scripted modelling, rigging, body acting, staging, lighting, rendering and finishing, with preview gates that must be judged before full production continues.",
+      "attribution": {
+        "upstream_author": "remi-kailli",
+        "skill_file_url": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/procedural-blender-animation/SKILL.md",
+        "type": "attributed"
+      },
+      "evidence": [
+        {
+          "grade": "C",
+          "type": "repo",
+          "url": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/procedural-blender-animation/SKILL.md",
+          "notes": "Provenance reference only, not a scoring grade. NEW GENERIC. Nearest neighbours are video-composition and timeline-animation; neither models, rigs or acts a 3D character. This is the pilot skill; nine craft skills (rigging, body animation, hands, staging and others) are siblings, so a suite capstone is a plausible alternative. Code and skills are MIT; the README treats demo media separately, so no media should be copied. Licence: MIT. SKILL.md read 2026-12-28, sha256 8256cef00865bf3a33498237887a8d7aabeffd0d3e8bccd4abec0805e1245b76; commit not pinned. Upstream claims are author-reported and not independently verified."
+        }
+      ],
+      "named": {
+        "contributor": "remi-kailli",
+        "skill_name": "procedural-blender-animation",
+        "links_github": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/procedural-blender-animation/SKILL.md",
+        "level": "2\u2605"
+      },
+      "sourceRepo": "gaia-research/gaia-skill-tree",
+      "lifecycle": "pending"
+    }
+  ],
+  "similarity": [
+    {
+      "sourceSkillId": "animated-3d-film-production",
+      "targetSkillId": "project-launch-video-production",
+      "score": 0.517,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "animated-3d-film-production",
+      "targetSkillId": "image-caption",
+      "score": 0.5,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "animated-3d-film-production",
+      "targetSkillId": "creative-direction",
+      "score": 0.489,
+      "reason": "Lexical similarity from Gaia push scan."
+    }
+  ],
+  "submissionKey": "176554164e0058ee4a34351af3bb9f571c8b7ea94d76147fea9e5fb932fcb55c"
+}
