@@ -728,8 +728,11 @@ routing:
         reproduce it. Never guess: anything that could be live is escalated, not dispositioned.
       objective: >-
         For the one subject file, draft one disposition record per undecided finding with
-        scripts/steward_credential_disposition.py, fill in the policy, disposition, evidence and author, and
-        leave verifiedBy, verifiedAt and verificationReceipt empty. An independent verifier reproduces the
+        scripts/steward_credential_disposition.py, then fill in the policy, disposition, evidence and author by
+        editing each drafted file under founder/steward/security-dispositions/ (that edit is the fill path; no
+        other command fills them). The disposition is one of the slugs the draft helper prints, and author is
+        the agentId you report in your builder outcome, which the receipt records as builderAgentId. Leave
+        verifiedBy, verifiedAt and verificationReceipt empty. An independent verifier reproduces the
         evidence; the lead's integrate step records that verification as a receipt and stamps the record.
         Edit no source file, rotate nothing, and do not touch the policy, decisions or receipts.
       allowedPaths:

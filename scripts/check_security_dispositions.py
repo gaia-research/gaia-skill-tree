@@ -9,6 +9,13 @@ matrix and in every file under founder/steward/security-dispositions/: records,
 receipts and anything else, every field, as the file is written. Committing it
 would open a new credential finding (#2770). It names the file, the field and
 the pattern, never the text.
+
+Every record and receipt also goes through the Steward consumer's own shape
+checks (``validateRecord`` / ``validateReceipt`` in
+``gaia_cli.steward.credentialDispositions``), so a record the consumer would
+reject as "unknown disposition" fails here too (#2854). A draft whose verifier
+stamp (verifiedBy, verifiedAt, verificationReceipt) is still empty is checked
+on everything else: the builder fills it, the lead's integrate step stamps it.
 """
 from __future__ import annotations
 
@@ -24,6 +31,17 @@ if str(REPOROOT) not in sys.path:
     sys.path.insert(0, str(REPOROOT))
 
 from scripts.steward_credential_disposition import evidenceProblems, recordProblems, records, scrub  # noqa: E402
+
+# Stand-ins used only to shape-check an unverified draft; never written anywhere.
+_UNSTAMPED = {
+    "verifiedBy": "unverified-draft-check",
+    "verifiedAt": "1970-01-01T00:00:00Z",
+    "verificationReceipt": "unverified-draft-check",
+}
+_HINTS = {
+    "unknown disposition": "disposition must be one of: " + ", ".join(records.DISPOSITIONS),
+    "unknown policy": "policy must be one of: " + ", ".join(sorted(records.POLICYDECISIONS)),
+}
 
 MATRIX = Path("docs/agents/security/2283-dispositions.json")
 
@@ -100,6 +118,42 @@ def checkRecords(root: Path) -> list[str]:
     return problems
 
 
+def recordShapeProblem(body: object) -> str | None:
+    """Why the consumer would reject this record, or None. An unstamped draft is checked without its stamp."""
+
+    if isinstance(body, dict) and all(body.get(key) == "" for key in _UNSTAMPED):
+        body = {**body, **_UNSTAMPED}
+    reason = records.validateRecord(body)
+    return _HINTS.get(reason, reason) if reason else None
+
+
+def checkShapes(root: Path) -> list[str]:
+    """Run the consumer's record and receipt validators on every JSON file in the tree.
+
+    Names the file and the rule, never a field's text: values stay unechoed.
+    Unreadable or non-object files are reported by ``checkRecords``.
+    """
+    problems = []
+    receipts = root / records.RECEIPTDIR
+    for path in sorted((root / records.RECORDDIR).rglob("*.json")):
+        if path.is_symlink() or not path.is_file():
+            continue
+        try:
+            body = json.loads(path.read_bytes().decode("utf-8"))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(body, dict):
+            continue
+        label = scrub(path.relative_to(root).as_posix())
+        if receipts in path.parents:  # the consumer reads every JSON file under receipts/ as a receipt
+            reason = records.validateReceipt(body, path.stem)
+        else:
+            reason = recordShapeProblem(body)
+        if reason:
+            problems.append(f"{label}: {reason}")
+    return problems
+
+
 def checkMatrixText(raw: bytes) -> list[str]:
     """Check the matrix file itself as the scanner reads it, not only its ``reason`` fields."""
     return recordProblems(raw, MATRIX.as_posix())
@@ -112,14 +166,17 @@ def main() -> int:
     try:
         raw = (args.root / MATRIX).read_bytes()
         problems = checkDispositions(args.root, json.loads(raw.decode("utf-8")))
-        problems += checkMatrixText(raw) + checkRecords(args.root)
+        problems += checkMatrixText(raw) + checkRecords(args.root) + checkShapes(args.root)
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         print("security disposition matrix is unreadable or malformed")
         return 1
     if problems:
         print("\n".join(problems))
         return 1
-    print("39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here")
+    print(
+        "39 matrix rows pass count, shape and reviewed-source-byte checks, and every disposition record and "
+        "receipt passes the consumer's shape checks; identity and scanner authority are not authenticated here"
+    )
     return 0
 
 

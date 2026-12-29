@@ -49,14 +49,24 @@ The `POLICY.yaml` rule is authoritative; this guide cannot widen it.
 2. Read the flagged line and its callers. Pick the locked policy: D1 mirrored
    Firecrawl/Impeccable source, D2 test/fixture value, D3 code/workflow/docs.
 3. Fill in `policy`, `disposition`, `evidence` (specific, reproducible) and
-   `author` (your agent id). Leave `verifiedBy`, `verifiedAt` and
-   `verificationReceipt` empty. Describe a flagged line, never quote it: any
+   `author` by editing each drafted file in place: that edit, inside the allowed
+   path, is the fill path, and no command does it for you. `disposition` is one of
+   `synthetic-fixture`, `mirror`, `harmless-pattern` or
+   `runtime-header-construction` (the helper prints them after `--write`).
+   `author` is exactly the `agentId` you report in your builder outcome: the
+   lead's integrate step copies that into the receipt's `builderAgentId`, and the
+   consumer rejects a record whose `author` differs. Leave `verifiedBy`,
+   `verifiedAt` and `verificationReceipt` empty. Describe a flagged line, never quote it: any
    text in a record or receipt that the secret scanner itself matches, in any
    field, is refused by the draft helper, by `hash` and by
    `check_security_dispositions.py`, because it would open a new finding. A
    finding inside a disposition file is fixed by rewriting that text; it never
    gets a disposition of its own.
-4. Stop and escalate rather than guess if the value could be live.
+4. Run `python scripts/check_security_dispositions.py`. It applies the
+   consumer's own record checks, so an unknown `policy` or `disposition` fails
+   here, before verification. It is the re-runnable proof: `draft --write` runs
+   once and refuses to overwrite a record that already exists.
+5. Stop and escalate rather than guess if the value could be live.
 
 ## Stop conditions
 
