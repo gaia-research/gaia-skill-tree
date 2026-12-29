@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:tests-steward-issuehygiene-test-b-script-py:3106d30bbe97f2e4",
+      "exitCode": 0,
+      "output": "[\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:tests-steward-issuehygiene-test-b-script-py:82d92c373e57e5b6\",\n    \"path\": \"tests/steward/issuehygiene/test_b_script.py\",\n    \"line\": 17,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"7eb3777115fa\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"258bd693f2c9db853e10b221af89a0e260be48d4c132ebab1aff2a48d094c321\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  },\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:tests-steward-issuehygiene-test-b-script-py:82d92c373e57e5b6\",\n    \"path\": \"tests/steward/issuehygiene/test_b_script.py\",\n    \"line\": 252,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"7c6791c527dc\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"2f5332a0761a7a72e49b0387291b3bbb3bf1179d460cf58de1e4c94567954ba6\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  }\n]"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --name-only dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/82d92c373e57e5b6-7c6791c527dc-0.json\nfounder/steward/security-dispositions/82d92c373e57e5b6-7eb3777115fa-0.json"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git show --stat --format= HEAD",
+      "exitCode": 0,
+      "output": " .../82d92c373e57e5b6-7c6791c527dc-0.json               | 18 ++++++++++++++++++\n .../82d92c373e57e5b6-7eb3777115fa-0.json               | 18 ++++++++++++++++++\n 2 files changed, 36 insertions(+)"
+    },
+    {
+      "contractIndex": 4,
+      "command": "python3 -c import json,glob\nfor p in sorted(glob.glob('founder/steward/security-dispositions/82d92c373e57e5b6-*.json')):\n  d=json.load(open(p))\n  print(p.split('/')[-1], 'verifiedBy=%r verifiedAt=%r verificationReceipt=%r' % (d['verifiedBy'], d['verifiedAt'], d['verificationReceipt']))",
+      "exitCode": 0,
+      "output": "82d92c373e57e5b6-7c6791c527dc-0.json verifiedBy='' verifiedAt='' verificationReceipt=''\n82d92c373e57e5b6-7eb3777115fa-0.json verifiedBy='' verifiedAt='' verificationReceipt=''"
+    },
+    {
+      "contractIndex": 3,
+      "command": "statement",
+      "exitCode": 0,
+      "output": "Evidence per record. Line 17 (fingerprint 7eb3777115fa, policy D2, synthetic-fixture): the module header declares the constant a local transport sentinel; the value is 27 characters (ghp_ prefix, 23-character body) which cannot be a complete GitHub-issued token; it occurs in no other repository file; its only callers are GhForge constructors, one Authorization header assertion and an environment-isolation test in the same file, all routed to FakeTransport. Line 252 (fingerprint 7c6791c527dc, policy D2, harmless-pattern): the matched text is a lambda parameter name followed by a colon, not a literal value; the lambda ignores its arguments. No credential value is quoted in this transcript or in the records."
+    }
+  ]
+}
