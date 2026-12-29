@@ -1,0 +1,154 @@
+{
+  "action": "verify",
+  "artifact": {
+    "attributionFailed": false,
+    "authorityStillValid": true,
+    "changeSet": {
+      "deletedGuardFiles": [],
+      "diffHash": "3c9d149dfa6780cf7586b00067bae713c77298b22ed8c013652e7c82ef727ad4",
+      "fileCount": 10,
+      "files": [
+        {
+          "added": 18,
+          "createdFile": true,
+          "deletedFile": false,
+          "path": "founder/steward/security-dispositions/c82313badc903f74-0403d392a86d-0.json",
+          "removed": 0
+        },
+        {
+          "added": 18,
+          "createdFile": true,
+          "deletedFile": false,
+          "path": "founder/steward/security-dispositions/c82313badc903f74-100512181d07-0.json",
+          "removed": 0
+        },
+        {
+          "added": 18,
+          "createdFile": true,
+          "deletedFile": false,
+          "path": "founder/steward/security-dispositions/c82313badc903f74-100ba0562135-0.json",
+          "removed": 0
+        },
+        {
+          "added": 18,
+          "createdFile": true,
+          "deletedFile": false,
+          "path": "founder/steward/security-dispositions/c82313badc903f74-1f4bd128b94e-0.json",
+          "removed": 0
+        },
+        {
+          "added": 18,
+          "createdFile": true,
+          "deletedFile": false,
+          "path": "founder/steward/security-dispositions/c82313badc903f74-4b192d7533b1-0.json",
+          "removed": 0
+        },
+        {
+          "added": 18,
+          "createdFile": true,
+          "deletedFile": false,
+          "path": "founder/steward/security-dispositions/c82313badc903f74-4c46513008e3-0.json",
+          "removed": 0
+        },
+        {
+          "added": 18,
+          "createdFile": true,
+          "deletedFile": false,
+          "path": "founder/steward/security-dispositions/c82313badc903f74-59b647a4197a-0.json",
+          "removed": 0
+        },
+        {
+          "added": 18,
+          "createdFile": true,
+          "deletedFile": false,
+          "path": "founder/steward/security-dispositions/c82313badc903f74-59b647a4197a-1.json",
+          "removed": 0
+        },
+        {
+          "added": 18,
+          "createdFile": true,
+          "deletedFile": false,
+          "path": "founder/steward/security-dispositions/c82313badc903f74-5b349ee29dd2-0.json",
+          "removed": 0
+        },
+        {
+          "added": 18,
+          "createdFile": true,
+          "deletedFile": false,
+          "path": "founder/steward/security-dispositions/c82313badc903f74-e0c5bc92a2e4-0.json",
+          "removed": 0
+        }
+      ],
+      "guardSignalAdded": 0,
+      "guardSignalRemoved": 0
+    },
+    "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b7-scrub-py:5207312b06965a12",
+    "decidedBy": "pending-independent-judgment",
+    "dispatchId": "dispatch-66bf8353f74d0a389a8d",
+    "findingConfirmed": true,
+    "globalNewDebt": [],
+    "guardsWeakened": false,
+    "newDebt": [],
+    "proof": {
+      "entries": [
+        {
+          "command": "gaia steward scan",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "python scripts/steward_credential_disposition.py draft 'debt:credential_review:tests-steward-issuehygiene-test-b7-scrub-py:5207312b06965a12' --write",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "git diff --name-only dev/steward-integration...HEAD",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "git diff --name-only dev/steward-integration...HEAD | grep -v '^founder/steward/security-dispositions/' ; test $? -eq 1 && echo 'no path outside founder/steward/security-dispositions/'",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m pytest tests/steward/test_credential_dispositions.py -q",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "python scripts/check_security_dispositions.py",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "python3 -I /tmp/claude-0/-home-user-gaia-skill-tree/270bb012-2507-565c-bb5f-6de47cd9a6d3/scratchpad/summarize_records.py",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "python3 -I /tmp/claude-0/-home-user-gaia-skill-tree/270bb012-2507-565c-bb5f-6de47cd9a6d3/scratchpad/summarize_records.py | grep verifiedBy",
+          "contractIndex": 4,
+          "exitCode": 0
+        }
+      ],
+      "transcriptHash": "82f1ae1bc800b6a22be3825098c5e1df71bc0d7758e1d0921a745073de60951c"
+    },
+    "proofValid": true,
+    "reasons": [
+      "no disqualifying fact found mechanically; whether the patch resolves the finding and whether the proof is genuine require independent judgment"
+    ],
+    "schemaVersion": "steward-verification-verdict-v1",
+    "scopeValid": true,
+    "unrelatedNewDebt": [],
+    "verdict": "pending"
+  },
+  "models": [],
+  "repairs": [],
+  "result": {
+    "status": "verdict:pending"
+  },
+  "runId": "steward-20261229T034905Z-c272fff00ba02fbb",
+  "scanReceiptId": "steward-20261229T034905Z-5764f9224ee6a505",
+  "schemaVersion": "steward-routing-receipt-v1"
+}
