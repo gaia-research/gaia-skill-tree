@@ -290,7 +290,7 @@
     "character-story-video": [
       {
         "origin": true,
-        "level": "3★",
+        "level": "4★",
         "status": "named",
         "redacted": false,
         "id": "fahniazz/cartoon-3d-short",
@@ -298,7 +298,7 @@
       },
       {
         "origin": true,
-        "level": "3★",
+        "level": "4★",
         "status": "named",
         "redacted": false,
         "id": "fahniazz/minecraft-story",
@@ -24489,7 +24489,7 @@
         "origin": true,
         "genericSkillRef": "character-story-video",
         "status": "named",
-        "level": "3★",
+        "level": "4★",
         "description": "Makes a 55-70 second vertical cartoon story short with 2D characters in a 3D world, rendered with three.js inside Remotion, in painted, PBR, diorama or voxel looks, following proven story formulas. Credits an MIT-licensed upstream skill by Mr omi and carries its own licence.",
         "title": "Cartoon 3D Short",
         "links": {
@@ -24550,6 +24550,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM (none) -> 105.8, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-29T12:00:53Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 3★ to 4★"
           }
         ],
         "trustMagnitude": 105.8,
@@ -24568,11 +24574,15 @@
           "crossOrgVerifier": null,
           "systemWideCap": null
         },
-        "branch": "standard",
-        "rank": 3,
-        "rankWord": "Evolved",
-        "medallion": "◇",
+        "branch": "unique",
+        "rank": 4,
+        "rankWord": "Unique",
+        "medallion": "◉",
         "contractVersion": "gaia-public-v1",
+        "ultimateGateStatus": {
+          "passes": false,
+          "reason": "only 2/3 graded evidence sources"
+        },
         "fusionScore": 120.0,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
@@ -24589,7 +24599,7 @@
         "origin": true,
         "genericSkillRef": "character-story-video",
         "status": "named",
-        "level": "3★",
+        "level": "4★",
         "description": "Produces fictional vertical Minecraft story videos in the In this world / In this town format rendered entirely in Remotion and three.js without opening the game: a director session locks the script and voice-over, then drives cast, shot list, an illustrated storyboard gate, parallel section keying, a draft gate and a final 2K 60 fps render with stems, captions and a publish package.",
         "title": "Minecraft Story",
         "links": {
@@ -24650,6 +24660,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM (none) -> 105.8, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-29T12:01:00Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 3★ to 4★"
           }
         ],
         "trustMagnitude": 105.8,
@@ -24668,11 +24684,15 @@
           "crossOrgVerifier": null,
           "systemWideCap": null
         },
-        "branch": "standard",
-        "rank": 3,
-        "rankWord": "Evolved",
-        "medallion": "◇",
+        "branch": "unique",
+        "rank": 4,
+        "rankWord": "Unique",
+        "medallion": "◉",
         "contractVersion": "gaia-public-v1",
+        "ultimateGateStatus": {
+          "passes": false,
+          "reason": "only 2/3 graded evidence sources"
+        },
         "fusionScore": 120.0,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {

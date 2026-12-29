@@ -1,7 +1,7 @@
 {
   "schema": "gaia.arbor-identity/v1",
-  "sourceRevision": "sha256:ea8b74cf74cd907d24dee71f52d05224600746ad446cd1d7ef54d353777fb677",
-  "sourceDigest": "sha256:0e984efe23ee58d64391d171f979aa2c0f7fbc0a7f53392dae7b0070b765eed2",
+  "sourceRevision": "sha256:bb9ac7331738b02ac8511598913758bb92ce02eaadc19bafa048b2d93b0d8f64",
+  "sourceDigest": "sha256:518e4ef1e73250910254ee7f576bce027694810f7235a95e5f40cfc8440119fe",
   "generatedAt": "2026-12-29T00:00:00.000Z",
   "corpus": "https://gaiaskilltree.com",
   "derivation": "contentSha256 = sha256 of the bytes of registry/named/<id>.md at sourceRevision",
@@ -486,7 +486,7 @@
       "skillFileSha256": "0e0aaf182f9cf22ae8b709abf93a35f8a8e0dc4a8990144c29f3bad7632578bf"
     },
     "fahniazz/cartoon-3d-short": {
-      "contentSha256": "09078bf52af06b8a02922893c9870be2b160171c2ba3480c3b3485b24dcdce44",
+      "contentSha256": "735b6a7cfc5e1ee95fe3451a25e2350fa3ba7689c5742a0c759789538e457f3b",
       "behavioralSha256": "fadab76b5ee648371008b0614bf9e8759dc7a617318cd2a6f0eaaaf12f1e7fe5",
       "canonicalPath": "registry/named/fahniazz/cartoon-3d-short.md",
       "sourceUrl": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/cartoon-3d-short/SKILL.md",
@@ -500,7 +500,7 @@
       "skillFileSha256": "a94e32a6268e43495e5cea360d2a816b93bf24e640845480d11817d473a99500"
     },
     "fahniazz/minecraft-story": {
-      "contentSha256": "35f046acf98e17362281962a30850f34f39073601c945f37c7fb6de44d808c40",
+      "contentSha256": "2fa68337af1edc1d4baf4d8ba912965206292adbaed950303b96744234762b53",
       "behavioralSha256": "54990cd20b9e8dbe92c91a6718078eeedd254d272298d526a8533bc9435fc5ed",
       "canonicalPath": "registry/named/fahniazz/minecraft-story.md",
       "sourceUrl": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-story/SKILL.md",

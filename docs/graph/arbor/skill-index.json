@@ -2,8 +2,8 @@
   "schema": "gaia.skill-index/v2",
   "generatedAt": "2026-12-29T00:00:00.000Z",
   "source": "https://gaiaskilltree.com",
-  "sourceDigest": "sha256:ea8b74cf74cd907d24dee71f52d05224600746ad446cd1d7ef54d353777fb677",
-  "sourceRevision": "sha256:ea8b74cf74cd907d24dee71f52d05224600746ad446cd1d7ef54d353777fb677",
+  "sourceDigest": "sha256:bb9ac7331738b02ac8511598913758bb92ce02eaadc19bafa048b2d93b0d8f64",
+  "sourceRevision": "sha256:bb9ac7331738b02ac8511598913758bb92ce02eaadc19bafa048b2d93b0d8f64",
   "sourceWorkflow": "gaia-skill-tree/scripts/generateNamedIndex.py -> registry/named-skills.json",
   "builder": {
     "version": "skill-index-builder/0.2.0",
@@ -5244,9 +5244,9 @@
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
-      "level": "3★",
+      "level": "4★",
       "trust": {
-        "level": "3★",
+        "level": "4★",
         "grade": "A",
         "trustNumber": 105.8
       },
@@ -5298,9 +5298,9 @@
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
-      "level": "3★",
+      "level": "4★",
       "trust": {
-        "level": "3★",
+        "level": "4★",
         "grade": "A",
         "trustNumber": 105.8
       },

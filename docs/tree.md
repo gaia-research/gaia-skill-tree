@@ -477,6 +477,13 @@ Uniques — Basic Skills that reached elite mastery (4★+) through depth alone,
     └─ ○ garrytan/office-hours  [3★]
   ◉ anthropics/brand-guidelines  [4★]
   ◉ browser-use/browser-harness  [4★]
+  ◉ fahniazz/cartoon-3d-short  [4★]
+    ├─ ○ remi-kailli/three-d-body-animation  [2★]
+    └─ · heygen-com/hyperframes  [4★]
+       ├─ ○ emilkowalski/animate  [4★]
+       ├─ ○ ████████/remotion-studio
+       ├─ ○ heygen-com/hyperframes-core  [3★]
+       └─ ○ heygen-com/hyperframes-cli  [2★]
   ◉ trailhq/trail-code  [4★]
     ├─ · safishamsi/graphify  [5★]
     │  ├─ ○ /extract-entities

@@ -25,7 +25,7 @@
 | ◇ [firecrawl](../docs/u/firecrawl/)/firecrawl-build | Fusion | Web Search, Computer Use | 2★ |  |
 | ◇ [santifer](../docs/u/santifer/)/career-ops | Fusion | Autonomous Web Research, Summarize, Document Editing | 2★ |  |
 | ◇ [aj-geddes](../docs/u/aj-geddes/)/causal-inference | Fusion | Hypothesis Generation, Logical Inference, Statistical Analysis | 2★ |  |
-| ◇ [fahniazz](../docs/u/fahniazz/)/cartoon-3d-short | Fusion | Character Animation, Video Composition | 3★ |  |
+| ◇ [fahniazz](../docs/u/fahniazz/)/cartoon-3d-short | Fusion | Character Animation, Video Composition | 4★ |  |
 | ◇ ████████/rdkit | Fusion | Molecular Databases, Molecular Visualization, Data Analysis | — |  |
 | ◇ [ruvnet](../docs/u/ruvnet/)/flow-nexus-platform | Fusion | API Call, Tool Use | 2★ |  |
 | ◇ [garrytan](../docs/u/garrytan/)/plan-eng-review | Fusion | Code Generation, Diff Content, Evaluate Output | 3★ |  |

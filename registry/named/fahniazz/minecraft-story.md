@@ -5,7 +5,7 @@ contributor: fahniazz
 origin: false
 genericSkillRef: character-story-video
 status: named
-level: 3★
+level: 4★
 description: 'Produces fictional vertical Minecraft story videos in the In this world
   / In this town format rendered entirely in Remotion and three.js without opening
   the game: a director session locks the script and voice-over, then drives cast,
@@ -40,6 +40,10 @@ timeline:
   contributor: mbtiongson1
   details: 'TM (none) -> 105.8, grade (none) -> A (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
+- timestamp: '2026-12-29T12:01:00Z'
+  action: rank_up
+  contributor: mbtiongson1
+  details: Calibrated level from 3★ to 4★
 evidence:
 - source: https://github.com/fahniazz/claude-shorts-skills
   evaluator: mbtiongson1

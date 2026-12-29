@@ -2,14 +2,14 @@
   "id": "fahniazz/cartoon-3d-short",
   "name": "Cartoon 3D Short",
   "contributor": "fahniazz",
-  "level": "3★",
+  "level": "4★",
   "type": "fusion",
   "status": "named",
   "trustMagnitude": 105.8,
   "overallTrustGrade": "A",
-  "branch": "standard",
-  "rankWord": "Evolved",
-  "medallion": "◇",
+  "branch": "unique",
+  "rankWord": "Unique",
+  "medallion": "◉",
   "_links": {
     "self": "/api/v1/skills/fahniazz/cartoon-3d-short.json",
     "contributor": "/api/v1/contributors/fahniazz.json",
@@ -90,6 +90,12 @@
       "action": "recalibrate_trust_magnitude",
       "contributor": "mbtiongson1",
       "details": "TM (none) -> 105.8, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+    },
+    {
+      "timestamp": "2026-12-29T12:00:53Z",
+      "action": "rank_up",
+      "contributor": "mbtiongson1",
+      "details": "Calibrated level from 3★ to 4★"
     }
   ],
   "links": {

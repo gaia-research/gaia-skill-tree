@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T11:46:56Z",
+  "generatedAt": "2026-12-29T12:01:30Z",
   "distribution": {
     "total": 380,
     "S": 3,
@@ -8,7 +8,7 @@
     "C": 247,
     "ungraded": 2,
     "floor": 0,
-    "up": 8
+    "up": 6
   },
   "rows": [
     {
@@ -805,14 +805,14 @@
       "id": "fahniazz/cartoon-3d-short",
       "trustMagnitude": 105.8,
       "grade": "A",
-      "level": "3★",
-      "storedStars": "3★",
+      "level": "4★",
+      "storedStars": "4★",
       "typeBreakdown": {
         "github-stars-own": 69.8,
         "repo-own": 36.0
       },
       "origin": true,
-      "branch": "standard"
+      "branch": "unique"
     },
     {
       "id": "fahniazz/minecraft-shorts",
@@ -831,14 +831,14 @@
       "id": "fahniazz/minecraft-story",
       "trustMagnitude": 105.8,
       "grade": "A",
-      "level": "3★",
-      "storedStars": "3★",
+      "level": "4★",
+      "storedStars": "4★",
       "typeBreakdown": {
         "github-stars-own": 69.8,
         "repo-own": 36.0
       },
       "origin": true,
-      "branch": "standard"
+      "branch": "unique"
     },
     {
       "id": "fahniazz/captions",
@@ -5153,7 +5153,7 @@
     "character-story-video": [
       {
         "origin": true,
-        "level": "3★",
+        "level": "4★",
         "status": "named",
         "redacted": false,
         "id": "fahniazz/cartoon-3d-short",
@@ -5161,7 +5161,7 @@
       },
       {
         "origin": true,
-        "level": "3★",
+        "level": "4★",
         "status": "named",
         "redacted": false,
         "id": "fahniazz/minecraft-story",

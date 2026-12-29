@@ -39,7 +39,7 @@
 | ◇ [aj-geddes](../docs/u/aj-geddes/)/causal-inference | Fusion | 2★ | `/causal-inference` |
 | ○ /chain-of-thought | Basic | — | `/chain-of-thought` |
 | ○ [remi-kailli](../docs/u/remi-kailli/)/three-d-body-animation | Basic | 2★ | `/character-animation` |
-| ◇ [fahniazz](../docs/u/fahniazz/)/cartoon-3d-short | Fusion | 3★ | `/character-story-video` |
+| ◇ [fahniazz](../docs/u/fahniazz/)/cartoon-3d-short | Fusion | 4★ | `/character-story-video` |
 | ◇ ████████/rdkit | Fusion | — | `/cheminformatics-analysis` |
 | ○ /chunk-document | Basic | — | `/chunk-document` |
 | ○ [garrytan](../docs/u/garrytan/)/citation-fixer | Basic | 2★ | `/cite-sources` |
@@ -308,6 +308,7 @@
 | ◉ [obra](../docs/u/obra/)/brainstorming | Unique Skill | 4★ | `/brainstorming` |
 | ◉ [anthropics](../docs/u/anthropics/)/brand-guidelines | Unique Skill | 4★ | `/brand-guideline-application` |
 | ◉ [browser-use](../docs/u/browser-use/)/browser-harness | Unique Skill | 4★ | `/browser-control` |
+| ◉ [fahniazz](../docs/u/fahniazz/)/cartoon-3d-short | Unique Skill | 4★ | `/character-story-video` |
 | ◉ [emilkowalski](../docs/u/emilkowalski/)/write-swift | Unique Skill | 4★ | `/code-generation` |
 | ◉ [trailhq](../docs/u/trailhq/)/trail-code | Unique Skill | 4★ | `/codebase-graph-retrieval` |
 | ◉ [mksglu](../docs/u/mksglu/)/context-mode | Unique Skill | 4★ | `/context-safe-execution` |

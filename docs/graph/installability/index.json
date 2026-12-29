@@ -1377,7 +1377,7 @@
         "entrypoint": "skills/cartoon-3d-short/SKILL.md",
         "installSubpath": "skills/cartoon-3d-short"
       },
-      "currentSkillContentSha256": "09078bf52af06b8a02922893c9870be2b160171c2ba3480c3b3485b24dcdce44",
+      "currentSkillContentSha256": "735b6a7cfc5e1ee95fe3451a25e2350fa3ba7689c5742a0c759789538e457f3b",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -1417,7 +1417,7 @@
         "entrypoint": "skills/minecraft-story/SKILL.md",
         "installSubpath": "skills/minecraft-story"
       },
-      "currentSkillContentSha256": "35f046acf98e17362281962a30850f34f39073601c945f37c7fb6de44d808c40",
+      "currentSkillContentSha256": "2fa68337af1edc1d4baf4d8ba912965206292adbaed950303b96744234762b53",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
