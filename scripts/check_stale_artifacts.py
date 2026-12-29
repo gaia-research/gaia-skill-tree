@@ -133,6 +133,7 @@ COMPARED = (
     "docs/graph/arbor/runtime/",
     "docs/graph/challenges/",
     "docs/sitemap.xml",
+    "docs/named/records/",
     "docs/u/",
 )
 GUARDED = WARN_ONLY + ROUTINE_DRIFT + COMPARED

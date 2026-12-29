@@ -501,6 +501,7 @@ def test_ciRunsTheCheckWhenApiSourcesChange():
     ("registry/registry.md", True), ("registry/combinations.md", True),
     ("registry/real-skills.md", True), ("registry/real-skills.html", True), (TREEPAGE, True),
     ("docs/u/index.html", True), ("docs/u/h/index.html", True), ("docs/sitemap.xml", True),
+    ("docs/named/records/h/skill.html", True),
     ("docs/api/v1/benchmarks/b.json", True), ("docs/api/v1/challenges/index.json", True),
     ("docs/badges/index.html", False), ("docs/api/v1/openapi.json", False),
     ("docs/index.html", False), ("docs/css/site.css", False), ("registry/named/h/a.md", False),

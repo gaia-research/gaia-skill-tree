@@ -55,7 +55,7 @@ def render(sid, entry):
     meta = summary if len(summary) <= 320 else summary[:317].rsplit(" ", 1)[0] + "…"
     canonical = BASE + path_for(sid)
     original = upstream(entry)
-    link = f'<p><a href="{esc(original)}">Read the original skill instructions on GitHub</a>.</p>' if original else ""
+    link = f'<p><a href="{esc(original)}">Original source on GitHub</a>.</p>' if original else '<p>Original source link is not available in this public record.</p>'
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -101,7 +101,7 @@ def render_index(entries):
 <link rel="stylesheet" href="/css/styles.css">
 <link rel="stylesheet" href="/css/atlas.css">
 </head><body class="atlas-page"><main class="atlas"><div class="wrap stack gap-3"><nav><a href="/">Gaia Skill Tree</a> / <a href="/named/">Named skills</a></nav>
-<h1 class="h1">AI agent skill references</h1><p>Public named skills, with author attribution and links to original instructions and the full interactive dossiers.</p>
+<h1 class="h1">AI agent skill references</h1><p>Public named skills, with author attribution and source links where available and links to the full interactive dossiers.</p>
 <ul>{links}</ul></div></main></body></html>
 """
 
@@ -114,7 +114,7 @@ def expected_pages(docs):
     # The same stable metadata contract as the repository JSON-LD injector.
     for path, content in pages.items():
         rel = path.relative_to(docs)
-        url = "/" + str(rel)
+        url = "/" + rel.as_posix()
         if url.endswith("/index.html"):
             url = url[:-len("index.html")]
         title = path.stem.replace("-", " ").title()

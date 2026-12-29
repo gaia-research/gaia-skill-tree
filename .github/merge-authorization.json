@@ -263,6 +263,7 @@
           "scripts/build_docs.py",
           "scripts/contentEngine/**",
           "scripts/generateProfilePages.py",
+          "scripts/generateSkillDossiers.py",
           "scripts/generateProjections.py",
           "scripts/generateBadges.py",
           "scripts/generateOgCards.py",
