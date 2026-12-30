@@ -2,30 +2,30 @@
   "id": "fahniazz/cartoon-3d-short",
   "name": "Cartoon 3D Short",
   "contributor": "fahniazz",
-  "level": "3★",
+  "level": "4★",
   "type": "fusion",
   "status": "named",
   "trustMagnitude": 105.8,
   "overallTrustGrade": "A",
-  "branch": "standard",
-  "rankWord": "Evolved",
-  "medallion": "◇",
+  "branch": "unique",
+  "rankWord": "Unique",
+  "medallion": "◉",
   "_links": {
     "self": "/api/v1/skills/fahniazz/cartoon-3d-short.json",
     "contributor": "/api/v1/contributors/fahniazz.json",
     "list": "/api/v1/skills/index.json"
   },
-  "fusionScore": 160.0,
+  "fusionScore": 120.0,
   "fusionScoreVersion": "yggdrasil-iii-v1",
   "fusionBreakdown": {
-    "directCount": 8,
-    "transitiveCount": 8,
-    "maxDepth": 1,
+    "directCount": 2,
+    "transitiveCount": 6,
+    "maxDepth": 2,
     "nestedSuiteCount": 0
   },
   "title": "Cartoon 3D Short",
-  "genericSkillRef": "video-composition",
-  "origin": false,
+  "genericSkillRef": "character-story-video",
+  "origin": true,
   "description": "Makes a 55-70 second vertical cartoon story short with 2D characters in a 3D world, rendered with three.js inside Remotion, in painted, PBR, diorama or voxel looks, following proven story formulas. Credits an MIT-licensed upstream skill by Mr omi and carries its own licence.",
   "apexGateStatus": {
     "aGradedOriginsGte5": false,
@@ -90,6 +90,12 @@
       "action": "recalibrate_trust_magnitude",
       "contributor": "mbtiongson1",
       "details": "TM (none) -> 105.8, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+    },
+    {
+      "timestamp": "2026-12-29T12:00:53Z",
+      "action": "rank_up",
+      "contributor": "mbtiongson1",
+      "details": "Calibrated level from 3★ to 4★"
     }
   ],
   "links": {

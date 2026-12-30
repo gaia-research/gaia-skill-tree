@@ -4,19 +4,19 @@
     {
       "id": "fahniazz/cartoon-3d-short",
       "name": "Cartoon 3D Short",
-      "level": "3★",
+      "level": "4★",
       "trustMagnitude": 105.8,
       "overallTrustGrade": "A",
-      "fusionScore": 160.0,
+      "fusionScore": 120.0,
       "contributor": "fahniazz",
       "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
+      "branch": "unique",
+      "rankWord": "Unique",
+      "medallion": "◉",
       "_links": {
         "self": "/api/v1/skills/fahniazz/cartoon-3d-short.json"
       },
-      "genericSkillRef": "video-composition"
+      "genericSkillRef": "character-story-video"
     },
     {
       "id": "fahniazz/minecraft-shorts",
@@ -24,7 +24,7 @@
       "level": "3★",
       "trustMagnitude": 105.8,
       "overallTrustGrade": "A",
-      "fusionScore": 160.0,
+      "fusionScore": 80.0,
       "contributor": "fahniazz",
       "type": "fusion",
       "branch": "standard",
@@ -38,19 +38,19 @@
     {
       "id": "fahniazz/minecraft-story",
       "name": "Minecraft Story",
-      "level": "3★",
+      "level": "4★",
       "trustMagnitude": 105.8,
       "overallTrustGrade": "A",
-      "fusionScore": 160.0,
+      "fusionScore": 120.0,
       "contributor": "fahniazz",
       "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
+      "branch": "unique",
+      "rankWord": "Unique",
+      "medallion": "◉",
       "_links": {
         "self": "/api/v1/skills/fahniazz/minecraft-story.json"
       },
-      "genericSkillRef": "video-composition"
+      "genericSkillRef": "character-story-video"
     },
     {
       "id": "fahniazz/captions",
@@ -73,7 +73,7 @@
   "namedSkillsCount": 4,
   "topSkill": {
     "id": "fahniazz/cartoon-3d-short",
-    "level": "3★",
+    "level": "4★",
     "trustMagnitude": 105.8
   },
   "prestigeScore": 422.38,

@@ -1,0 +1,26 @@
+{
+  "id": "anime-music-video",
+  "name": "Anime Music Video",
+  "type": "fusion",
+  "description": "Produces an anime-style music video in which an original character carries the song, drawn or toon-shaded in 3D, with animated lyrics and shots locked to the beat.",
+  "prerequisites": [
+    "character-animation",
+    "music-video",
+    "video-captions"
+  ],
+  "derivatives": [],
+  "evidence": [],
+  "knownAgents": [],
+  "status": "provisional",
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "version": "0.1.0",
+  "timeline": [
+    {
+      "timestamp": "2026-12-29T11:20:05Z",
+      "action": "add",
+      "contributor": "mbtiongson1",
+      "details": "Added generic skill anime-music-video"
+    }
+  ]
+}

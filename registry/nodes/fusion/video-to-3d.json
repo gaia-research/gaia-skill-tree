@@ -1,0 +1,26 @@
+{
+  "id": "video-to-3d",
+  "name": "Video to 3D Scene Reconstruction",
+  "type": "fusion",
+  "description": "Rebuilds a real place or object as a true-scale 3D scene from video or overlapping photos, by solving the camera path first, taking measurements with stated error, then modelling, lighting and comparing renders with the source frames.",
+  "prerequisites": [
+    "code-execution",
+    "modeling-3d",
+    "reference-guided-visual-iteration"
+  ],
+  "derivatives": [],
+  "evidence": [],
+  "knownAgents": [],
+  "status": "provisional",
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "version": "0.1.0",
+  "timeline": [
+    {
+      "timestamp": "2026-12-29T11:20:06Z",
+      "action": "add",
+      "contributor": "mbtiongson1",
+      "details": "Added generic skill video-to-3d"
+    }
+  ]
+}
