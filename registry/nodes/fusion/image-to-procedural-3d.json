@@ -1,0 +1,26 @@
+{
+  "id": "image-to-procedural-3d",
+  "name": "Image-to-Procedural 3D",
+  "type": "fusion",
+  "description": "Reconstructs the object in a single reference image as editable procedural 3D source code, by decomposing it into a structured specification of parts, proportions and materials, building it in gated passes, and comparing renders against the reference before each next pass.",
+  "prerequisites": [
+    "code-generation",
+    "modeling-3d",
+    "reference-guided-visual-iteration"
+  ],
+  "derivatives": [],
+  "evidence": [],
+  "knownAgents": [],
+  "status": "provisional",
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "version": "0.1.0",
+  "timeline": [
+    {
+      "timestamp": "2026-12-29T11:20:05Z",
+      "action": "add",
+      "contributor": "mbtiongson1",
+      "details": "Added generic skill image-to-procedural-3d"
+    }
+  ]
+}

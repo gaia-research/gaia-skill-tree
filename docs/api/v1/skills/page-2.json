@@ -1,6 +1,40 @@
 {
   "skills": [
     {
+      "id": "obra/subagent-driven-development",
+      "name": "Subagent-Driven Development",
+      "level": "4★",
+      "trustMagnitude": 117.65,
+      "overallTrustGrade": "A",
+      "fusionScore": 220.0,
+      "contributor": "obra",
+      "type": "fusion",
+      "branch": "unique",
+      "rankWord": "Unique",
+      "medallion": "◉",
+      "_links": {
+        "self": "/api/v1/skills/obra/subagent-driven-development.json"
+      },
+      "genericSkillRef": "subagent-driven-development"
+    },
+    {
+      "id": "obra/using-git-worktrees",
+      "name": "Using Git Worktrees",
+      "level": "4★",
+      "trustMagnitude": 117.65,
+      "overallTrustGrade": "A",
+      "fusionScore": 40.0,
+      "contributor": "obra",
+      "type": "fusion",
+      "branch": "unique",
+      "rankWord": "Unique",
+      "medallion": "◉",
+      "_links": {
+        "self": "/api/v1/skills/obra/using-git-worktrees.json"
+      },
+      "genericSkillRef": "using-git-worktrees"
+    },
+    {
       "id": "mankidev/antialgorithm",
       "name": "Antialgorithm",
       "level": "4★",
@@ -16,6 +50,23 @@
         "self": "/api/v1/skills/mankidev/antialgorithm.json"
       },
       "genericSkillRef": "creative-divergence"
+    },
+    {
+      "id": "tielixir/blender-anything",
+      "name": "Blender Anything",
+      "level": "4★",
+      "trustMagnitude": 115.56,
+      "overallTrustGrade": "A",
+      "fusionScore": 120.0,
+      "contributor": "tielixir",
+      "type": "fusion",
+      "branch": "unique",
+      "rankWord": "Unique",
+      "medallion": "◉",
+      "_links": {
+        "self": "/api/v1/skills/tielixir/blender-anything.json"
+      },
+      "genericSkillRef": "video-to-3d"
     },
     {
       "id": "k-dense-ai/deepchem",
@@ -105,19 +156,19 @@
     {
       "id": "fahniazz/cartoon-3d-short",
       "name": "Cartoon 3D Short",
-      "level": "3★",
+      "level": "4★",
       "trustMagnitude": 105.8,
       "overallTrustGrade": "A",
-      "fusionScore": 160.0,
+      "fusionScore": 120.0,
       "contributor": "fahniazz",
       "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
+      "branch": "unique",
+      "rankWord": "Unique",
+      "medallion": "◉",
       "_links": {
         "self": "/api/v1/skills/fahniazz/cartoon-3d-short.json"
       },
-      "genericSkillRef": "video-composition"
+      "genericSkillRef": "character-story-video"
     },
     {
       "id": "fahniazz/minecraft-shorts",
@@ -125,7 +176,7 @@
       "level": "3★",
       "trustMagnitude": 105.8,
       "overallTrustGrade": "A",
-      "fusionScore": 160.0,
+      "fusionScore": 80.0,
       "contributor": "fahniazz",
       "type": "fusion",
       "branch": "standard",
@@ -139,19 +190,19 @@
     {
       "id": "fahniazz/minecraft-story",
       "name": "Minecraft Story",
-      "level": "3★",
+      "level": "4★",
       "trustMagnitude": 105.8,
       "overallTrustGrade": "A",
-      "fusionScore": 160.0,
+      "fusionScore": 120.0,
       "contributor": "fahniazz",
       "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
+      "branch": "unique",
+      "rankWord": "Unique",
+      "medallion": "◉",
       "_links": {
         "self": "/api/v1/skills/fahniazz/minecraft-story.json"
       },
-      "genericSkillRef": "video-composition"
+      "genericSkillRef": "character-story-video"
     },
     {
       "id": "fahniazz/captions",
@@ -232,6 +283,23 @@
         "mattpocock/wait-what",
         "mattpocock/write-a-skill"
       ]
+    },
+    {
+      "id": "cloudai-x/threejs-fundamentals",
+      "name": "Three.js Fundamentals",
+      "level": "3★",
+      "trustMagnitude": 98.14,
+      "overallTrustGrade": "B",
+      "fusionScore": 0.0,
+      "contributor": "cloudai-x",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/cloudai-x/threejs-fundamentals.json"
+      },
+      "genericSkillRef": "realtime-3d-scenes"
     },
     {
       "id": "obra/verification-before-completion",
@@ -421,14 +489,39 @@
       "genericSkillRef": "finishing-a-development-branch"
     },
     {
+      "id": "majidmanzarpour/threejs-game-director",
+      "name": "Three.js Game Director",
+      "level": "3★",
+      "trustMagnitude": 92.65,
+      "overallTrustGrade": "B",
+      "fusionScore": 269.28,
+      "contributor": "majidmanzarpour",
+      "type": "fusion",
+      "branch": "suite",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/majidmanzarpour/threejs-game-director.json"
+      },
+      "genericSkillRef": "playable-3d-game",
+      "suiteComponents": [
+        "majidmanzarpour/threejs-audio-generator",
+        "majidmanzarpour/threejs-debug-profiler",
+        "majidmanzarpour/threejs-game-ui-designer",
+        "majidmanzarpour/threejs-gameplay-systems",
+        "majidmanzarpour/threejs-image-generator",
+        "majidmanzarpour/threejs-qa-release"
+      ]
+    },
+    {
       "id": "nateherkai/scroll-craft",
       "name": "Scroll Craft",
       "level": "3★",
       "trustMagnitude": 92.38,
       "overallTrustGrade": "B",
-      "fusionScore": 0.0,
+      "fusionScore": 120.0,
       "contributor": "nateherkai",
-      "type": "basic",
+      "type": "fusion",
       "branch": "standard",
       "rankWord": "Evolved",
       "medallion": "◇",
@@ -661,9 +754,9 @@
       "level": "3★",
       "trustMagnitude": 78.75,
       "overallTrustGrade": "B",
-      "fusionScore": 0.0,
+      "fusionScore": 20.0,
       "contributor": "scrolltide",
-      "type": "basic",
+      "type": "fusion",
       "branch": "standard",
       "rankWord": "Evolved",
       "medallion": "◇",
@@ -671,6 +764,23 @@
         "self": "/api/v1/skills/scrolltide/scrolltide-ai-studio.json"
       },
       "genericSkillRef": "scroll-world"
+    },
+    {
+      "id": "adithya-s-k/manimce-best-practices",
+      "name": "ManimCE Best Practices",
+      "level": "3★",
+      "trustMagnitude": 77.24,
+      "overallTrustGrade": "B",
+      "fusionScore": 40.0,
+      "contributor": "adithya-s-k",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/adithya-s-k/manimce-best-practices.json"
+      },
+      "genericSkillRef": "mathematical-animation"
     },
     {
       "id": "firecrawl/firecrawl-skills",
@@ -796,113 +906,11 @@
         "self": "/api/v1/skills/mattpocock/grill-me.json"
       },
       "genericSkillRef": "interview-me"
-    },
-    {
-      "id": "mattpocock/grill-with-docs",
-      "name": "Grill With Docs",
-      "level": "3★",
-      "trustMagnitude": 63.71,
-      "overallTrustGrade": "B",
-      "fusionScore": 180.0,
-      "contributor": "mattpocock",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/mattpocock/grill-with-docs.json"
-      },
-      "genericSkillRef": "grill-with-docs"
-    },
-    {
-      "id": "mattpocock/handoff",
-      "name": "Handoff",
-      "level": "3★",
-      "trustMagnitude": 63.71,
-      "overallTrustGrade": "B",
-      "fusionScore": 60.0,
-      "contributor": "mattpocock",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/mattpocock/handoff.json"
-      },
-      "genericSkillRef": "agent-handoff"
-    },
-    {
-      "id": "mattpocock/to-spec",
-      "name": "To PRD",
-      "level": "3★",
-      "trustMagnitude": 63.71,
-      "overallTrustGrade": "B",
-      "fusionScore": 40.0,
-      "contributor": "mattpocock",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/mattpocock/to-spec.json"
-      },
-      "genericSkillRef": "prd-generation"
-    },
-    {
-      "id": "oso95/scroll-world",
-      "name": "Scroll World",
-      "level": "3★",
-      "trustMagnitude": 60.98,
-      "overallTrustGrade": "B",
-      "fusionScore": 0.0,
-      "contributor": "oso95",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/oso95/scroll-world.json"
-      },
-      "genericSkillRef": "scroll-world"
-    },
-    {
-      "id": "theqtcompanyrnd/qt-qml-review",
-      "name": "qt-qml-review",
-      "level": "3★",
-      "trustMagnitude": 59.74,
-      "overallTrustGrade": "B",
-      "fusionScore": 60.0,
-      "contributor": "theqtcompanyrnd",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/theqtcompanyrnd/qt-qml-review.json"
-      },
-      "genericSkillRef": "code-review-pipeline"
-    },
-    {
-      "id": "google-deepmind/workflow-skill-creator",
-      "name": "Workflow-Skill-Creator",
-      "level": "3★",
-      "trustMagnitude": 59.65,
-      "overallTrustGrade": "B",
-      "fusionScore": 60.0,
-      "contributor": "google-deepmind",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/google-deepmind/workflow-skill-creator.json"
-      },
-      "genericSkillRef": "skill-authoring"
     }
   ],
   "page": 2,
   "totalPages": 8,
-  "totalSkills": 360,
+  "totalSkills": 380,
   "_links": {
     "self": "/api/v1/skills/page-2.json",
     "prev": "/api/v1/skills/index.json",

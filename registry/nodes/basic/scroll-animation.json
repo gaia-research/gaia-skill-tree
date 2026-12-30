@@ -1,0 +1,22 @@
+{
+  "id": "scroll-animation",
+  "name": "Scroll Animation",
+  "type": "basic",
+  "description": "Binds motion on a page to scroll position, by setting start and end triggers, scrubbing progress, pinning elements, and refreshing or cleaning up as layout changes.",
+  "prerequisites": [],
+  "derivatives": [],
+  "evidence": [],
+  "knownAgents": [],
+  "status": "provisional",
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "version": "0.1.0",
+  "timeline": [
+    {
+      "timestamp": "2026-12-29T11:20:04Z",
+      "action": "add",
+      "contributor": "mbtiongson1",
+      "details": "Added generic skill scroll-animation"
+    }
+  ]
+}

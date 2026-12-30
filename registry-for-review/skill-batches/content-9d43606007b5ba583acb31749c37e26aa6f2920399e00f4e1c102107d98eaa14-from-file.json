@@ -7,16 +7,15 @@
   "knownSkills": [],
   "proposedSkills": [
     {
-      "id": "music-driven-lyric-animation",
-      "name": "Music-Driven Lyric Animation",
+      "id": "anime-music-video",
+      "name": "Anime Music Video",
       "type": "fusion",
       "prerequisites": [
-        "creative-direction",
-        "timeline-animation",
-        "video-captions",
-        "video-rendering"
+        "character-animation",
+        "music-video",
+        "video-captions"
       ],
-      "description": "Turns a song and its lyrics into a finished animated music video, by analysing beats and sections, aligning lyric timing, designing an original illustrated character and visual concept, animating kinetic typography on the beat grid, and rendering the film.",
+      "description": "Produces an anime-style music video in which an original character carries the song, drawn or toon-shaded in 3D, with animated lyrics and shots locked to the beat.",
       "attribution": {
         "upstream_author": "egsecda",
         "skill_file_url": "https://github.com/EGSECDA/vocaloid-style-mv-pipeline/blob/main/skills/vocaloid-style-mv/SKILL.md",
@@ -42,19 +41,19 @@
   ],
   "similarity": [
     {
-      "sourceSkillId": "music-driven-lyric-animation",
+      "sourceSkillId": "anime-music-video",
       "targetSkillId": "timeline-animation",
       "score": 0.565,
       "reason": "Lexical similarity from Gaia push scan."
     },
     {
-      "sourceSkillId": "music-driven-lyric-animation",
+      "sourceSkillId": "anime-music-video",
       "targetSkillId": "mathematical-animation",
       "score": 0.56,
       "reason": "Lexical similarity from Gaia push scan."
     },
     {
-      "sourceSkillId": "music-driven-lyric-animation",
+      "sourceSkillId": "anime-music-video",
       "targetSkillId": "map-animation",
       "score": 0.537,
       "reason": "Lexical similarity from Gaia push scan."
