@@ -1,0 +1,96 @@
+diff --git a/founder/steward/security-dispositions/d1900b51970bdc61-08109091b0eb-0.json b/founder/steward/security-dispositions/d1900b51970bdc61-08109091b0eb-0.json
+new file mode 100644
+index 000000000..753a9c496
+--- /dev/null
++++ b/founder/steward/security-dispositions/d1900b51970bdc61-08109091b0eb-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-steward-test-desk-py:d1900b51970bdc61",
++  "path": "tests/steward/test_desk.py",
++  "line": 189,
++  "pattern": "credential-assignment",
++  "fingerprint": "08109091b0eb",
++  "occurrence": 0,
++  "contextSha256": "ee7bb04ef92355b62a43f8d279f9f88fc67e5dcc946c96fbfc420af79d6e7a0b",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "Line 189 of tests/steward/test_desk.py is inside the test function that checks credential decisions never render the secret. It sets the rawMatch and token fields of a synthetic observed-state dict to the two module-level placeholder constants defined at lines 39-40. The line contains no new literal value; the matched credential-assignment pattern comes from the field name being set to a placeholder constant. The provenance comment at lines 34-35 of the same file states the sentinels are synthetic positive fixtures obtained from no credential issuer. Callers: only the test function itself, which passes the dict to _debt and asserts on the rendered desk output. Context hash ee7bb04e reproduced from the current head by the draft command and matches the FD-01 review list entry. Policy D2 (steward-security-fixtures-2283).",
++  "author": "builder-haiku-5.5",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/d1900b51970bdc61-1a5d44a2dca1-0.json b/founder/steward/security-dispositions/d1900b51970bdc61-1a5d44a2dca1-0.json
+new file mode 100644
+index 000000000..26daeabe9
+--- /dev/null
++++ b/founder/steward/security-dispositions/d1900b51970bdc61-1a5d44a2dca1-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-steward-test-desk-py:d1900b51970bdc61",
++  "path": "tests/steward/test_desk.py",
++  "line": 39,
++  "pattern": "aws-access-key-id",
++  "fingerprint": "1a5d44a2dca1",
++  "occurrence": 0,
++  "contextSha256": "2ceb4f82f36131e6387ee94e9cd9a67f153596e38c0f3afd8d765431a312fb9c",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "Line 39 is a module-level constant in tests/steward/test_desk.py that holds the AWS access key identifier AWS publishes in its own documentation as the placeholder example. It is not an issued key. The provenance comment at lines 34-35 of the same file states that the planted desk-redaction sentinels are synthetic positive fixtures and that no value was obtained from a credential issuer. Callers, checked by a file-scoped search of this file: the constant is read at line 187 (match field of a synthetic finding passed to _debt), line 189 (rawMatch field) and line 200 (the loop asserting the value never appears in rendered output). The matched text is the scanner's aws-access-key-id pattern on that line. Context hash 2ceb4f82 reproduced from the current head by the draft command and matches the FD-01 review list entry. Policy D2 (steward-security-fixtures-2283) covers retained synthetic test fixtures with unmistakable provenance.",
++  "author": "builder-haiku-5.5",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/d1900b51970bdc61-6675cd0c365d-0.json b/founder/steward/security-dispositions/d1900b51970bdc61-6675cd0c365d-0.json
+new file mode 100644
+index 000000000..83c143f1a
+--- /dev/null
++++ b/founder/steward/security-dispositions/d1900b51970bdc61-6675cd0c365d-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-steward-test-desk-py:d1900b51970bdc61",
++  "path": "tests/steward/test_desk.py",
++  "line": 40,
++  "pattern": "github-token",
++  "fingerprint": "6675cd0c365d",
++  "occurrence": 0,
++  "contextSha256": "765fbedfe0d8fc9c1054023572519fe0cac57a5a774be5b4e791f69d8bb42108",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "Line 40 of tests/steward/test_desk.py is a module-level constant assignment to a GitHub personal access token shaped placeholder. Its body is a sequential run of digits and letters in alphabet order (0-9 then a-z), which an issued GitHub token cannot be, since issued tokens are random. The provenance comment at lines 34-35 of the same file states the sentinels are synthetic positive fixtures obtained from no credential issuer. Callers, checked by a file-scoped search of this file: line 187 (value field of a synthetic finding), line 189 (token field) and line 200 (the loop asserting the value never appears in rendered output). Context hash 765fbedf reproduced from the current head by the draft command and matches the FD-01 review list entry. Policy D2 (steward-security-fixtures-2283).",
++  "author": "builder-haiku-5.5",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/d1900b51970bdc61-eb0a67af21be-0.json b/founder/steward/security-dispositions/d1900b51970bdc61-eb0a67af21be-0.json
+new file mode 100644
+index 000000000..45a085f61
+--- /dev/null
++++ b/founder/steward/security-dispositions/d1900b51970bdc61-eb0a67af21be-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-steward-test-desk-py:d1900b51970bdc61",
++  "path": "tests/steward/test_desk.py",
++  "line": 39,
++  "pattern": "credential-assignment",
++  "fingerprint": "eb0a67af21be",
++  "occurrence": 0,
++  "contextSha256": "2ceb4f82f36131e6387ee94e9cd9a67f153596e38c0f3afd8d765431a312fb9c",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "Line 39 of tests/steward/test_desk.py is the same module-level constant assignment as the aws-access-key-id finding on this line, so the credential-assignment match comes from the same placeholder value. The value is the AWS documentation example access key identifier, not an issued key. The provenance comment at lines 34-35 of the same file states the sentinels are synthetic positive fixtures obtained from no credential issuer. Callers, checked by a file-scoped search of this file: line 187, line 189 and line 200, as described for the sibling finding. Context hash 2ceb4f82 reproduced from the current head by the draft command and matches the FD-01 review list entry. Policy D2 (steward-security-fixtures-2283).",
++  "author": "builder-haiku-5.5",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}

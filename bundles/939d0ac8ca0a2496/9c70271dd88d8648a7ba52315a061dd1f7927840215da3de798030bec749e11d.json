@@ -1,0 +1,35 @@
+{
+  "bundleId": "9c70271dd88d8648a7ba52315a061dd1f7927840215da3de798030bec749e11d",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "245261b392bb2251e35d2ec38cc17d1aaff1adaa3b8cfa99eeea011b0c4f2be6",
+        "size": 7070
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "7b5fce034101bbced063ea37f3f52702bf7c88a0137c4c0ca11a625584191c59",
+        "size": 3863
+      }
+    },
+    "debtId": "debt:credential_review:tests-steward-test-desk-py:bbe4127f5cb98ed0",
+    "dispatchId": "dispatch-12201863bbe588ffaf5d",
+    "dispatchReceiptId": "steward-20261230T031359Z-66233f83d5d252da",
+    "kind": "build",
+    "noChange": false,
+    "parent": "ea1d7fbca9e28c2cbde6a3a781b596418b63e40ba1ed194d1d02c357d1b0da6a",
+    "scanReceiptId": "steward-20261230T031359Z-78a222f37b00d304",
+    "sourceCommit": "4e9eab51e3c73aba7ab33f880588a1810bdbfa80",
+    "summary": "Synthetic-fixture dispositions (policy D2) drafted for the four test_desk.py findings; verifier fields left empty.",
+    "writer": {
+      "effort": "medium",
+      "model": "haiku-5.5",
+      "role": "builder"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-30T04:19:19Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
