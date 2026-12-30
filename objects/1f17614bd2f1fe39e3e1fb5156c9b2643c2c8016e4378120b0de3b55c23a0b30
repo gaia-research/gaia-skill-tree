@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "gaia steward scan",
+      "exitCode": 0,
+      "output": "Gaia Steward scan\nObservations       285\nOpen debt          117\nCreated            0\nUpdated            117\nResolved           7\nCoverage unknown   0\nAuthority          A 1  B 116  C 0\nModel dispatches   0\nRepairs            0\nBlocked            0\nResult             debt_reported\nReceipt            .gaia/steward/receipts/steward-20261230T032513Z-12a9c243223429f4.json\n"
+    },
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:tests-steward-issuehygiene-test-e-steward-full-e:1ec57dbc5fd431f0",
+      "exitCode": 0,
+      "output": "[\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:tests-steward-issuehygiene-test-e-steward-full-e:8dd6930a15057584\",\n    \"path\": \"tests/steward/issuehygiene/test_e_steward_full_e2e.py\",\n    \"line\": 135,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"e8ea09ffe951\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"7d7d48ed7c89392d80d0cfe181486277209e833802dc5a76e4ec03a7e20b0234\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  }\n]"
+    },
+    {
+      "contractIndex": 1,
+      "command": "python -m pytest tests/steward/test_credential_dispositions.py -q",
+      "exitCode": 0,
+      "output": "........................................................................ [ 84%]\n.........................................                                [100%]\n257 passed in 11.74s\n"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --stat dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": " .../8dd6930a15057584-e8ea09ffe951-0.json               | 18 ++++++++++++++++++\n 1 file changed, 18 insertions(+)\n"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --name-only dev/steward-integration...HEAD | grep -v '^founder/steward/security-dispositions/' ; test $? -eq 1",
+      "exitCode": 0,
+      "output": "no paths outside founder/steward/security-dispositions/\n"
+    },
+    {
+      "contractIndex": 3,
+      "command": "statement",
+      "exitCode": 0,
+      "output": "Line 135 is the last line of a multi-line closeMain(...) call inside performClosures in tests/steward/issuehygiene/test_e_steward_full_e2e.py (lines 126-146). The matched text is a Python lambda parameter name followed by a code attribute access (self.forge), not a string literal. self.forge is assigned in Steward.__init__ (line 97) from the FakeForge test double, an in-memory object reference. Callers: performClosures is invoked at lines 210 and 239 of the same test module; closeMain is scripts.steward_issue_close.main (line 155), which accepts the forgeFactory callable. Pattern credential-assignment, fingerprint e8ea09ffe951, observed once for this debt at head 87670e24."
+    },
+    {
+      "contractIndex": 4,
+      "command": "grep -n '\"verified' founder/steward/security-dispositions/8dd6930a15057584-e8ea09ffe951-0.json",
+      "exitCode": 0,
+      "output": "14:  \"verifiedBy\": \"\",\n15:  \"verifiedAt\": \"\",\n"
+    },
+    {
+      "contractIndex": 4,
+      "command": "python scripts/check_security_dispositions.py",
+      "exitCode": 0,
+      "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here\n"
+    }
+  ]
+}
