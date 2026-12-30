@@ -7,15 +7,16 @@
   "knownSkills": [],
   "proposedSkills": [
     {
-      "id": "animated-3d-film-production",
-      "name": "Animated 3D Film Production",
+      "id": "animated-3d-film",
+      "name": "Animated 3D Film",
       "type": "fusion",
       "prerequisites": [
-        "code-generation",
         "creative-direction",
-        "evaluate-output"
+        "evaluate-output",
+        "modeling-3d",
+        "timeline-animation"
       ],
-      "description": "Produces animated 3D shots and short films in a 3D content tool through scripted modelling, rigging, body acting, staging, lighting, rendering and finishing, with preview gates that must be judged before full production continues.",
+      "description": "Produces animated 3D shots and short films through scripted modelling, rigging, acting, staging, lighting, rendering and finishing, with preview gates that must be judged before full production continues.",
       "attribution": {
         "upstream_author": "remi-kailli",
         "skill_file_url": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/procedural-blender-animation/SKILL.md",
@@ -41,19 +42,19 @@
   ],
   "similarity": [
     {
-      "sourceSkillId": "animated-3d-film-production",
+      "sourceSkillId": "animated-3d-film",
       "targetSkillId": "project-launch-video-production",
       "score": 0.517,
       "reason": "Lexical similarity from Gaia push scan."
     },
     {
-      "sourceSkillId": "animated-3d-film-production",
+      "sourceSkillId": "animated-3d-film",
       "targetSkillId": "image-caption",
       "score": 0.5,
       "reason": "Lexical similarity from Gaia push scan."
     },
     {
-      "sourceSkillId": "animated-3d-film-production",
+      "sourceSkillId": "animated-3d-film",
       "targetSkillId": "creative-direction",
       "score": 0.489,
       "reason": "Lexical similarity from Gaia push scan."

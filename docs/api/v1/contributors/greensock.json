@@ -1,0 +1,36 @@
+{
+  "handle": "greensock",
+  "namedSkills": [
+    {
+      "id": "greensock/gsap-scrolltrigger",
+      "name": "GSAP ScrollTrigger",
+      "level": "4★",
+      "trustMagnitude": 135.28,
+      "overallTrustGrade": "A",
+      "fusionScore": 0.0,
+      "contributor": "greensock",
+      "type": "basic",
+      "branch": "unique",
+      "rankWord": "Unique",
+      "medallion": "◉",
+      "_links": {
+        "self": "/api/v1/skills/greensock/gsap-scrolltrigger.json"
+      },
+      "genericSkillRef": "scroll-animation"
+    }
+  ],
+  "namedSkillsCount": 1,
+  "topSkill": {
+    "id": "greensock/gsap-scrolltrigger",
+    "level": "4★",
+    "trustMagnitude": 135.28
+  },
+  "prestigeScore": 135.28,
+  "gradeDistribution": {
+    "A": 1
+  },
+  "_links": {
+    "self": "/api/v1/contributors/greensock.json",
+    "list": "/api/v1/contributors/index.json"
+  }
+}

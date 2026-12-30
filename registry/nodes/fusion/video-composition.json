@@ -4,21 +4,17 @@
   "type": "fusion",
   "description": "Guiding agents to create, organize, and render code-defined video compositions using programmatic frameworks across the full workflow from scaffolding to render.",
   "prerequisites": [
-    "video-scaffolding",
     "timeline-animation",
     "video-preview",
     "video-rendering",
-    "map-animation",
-    "video-saas",
-    "video-interactivity",
-    "video-captions"
+    "video-scaffolding"
   ],
   "derivatives": [],
   "evidence": [],
   "knownAgents": [],
   "status": "provisional",
   "createdAt": "2026-08-10",
-  "updatedAt": "2026-09-07",
+  "updatedAt": "2026-12-29",
   "version": "0.1.0",
   "timeline": [
     {
