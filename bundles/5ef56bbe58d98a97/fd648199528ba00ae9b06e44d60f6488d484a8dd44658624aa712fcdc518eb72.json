@@ -1,0 +1,35 @@
+{
+  "bundleId": "fd648199528ba00ae9b06e44d60f6488d484a8dd44658624aa712fcdc518eb72",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "fdb2225590b87e84e8b306db036cc3811193c163560046e20c8e1b7315c7f155",
+        "size": 1654
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "00d6aab3d963c312d7b8a90c4583b910ebab27b1df5d3befa8e925f43be1b5c1",
+        "size": 4111
+      }
+    },
+    "debtId": "debt:credential_review:tests-steward-prmaintenance-test-coordination-py:9c240960c18c272f",
+    "dispatchId": "dispatch-f020b81443aa59492645",
+    "dispatchReceiptId": "steward-20261230T030812Z-395e0e9aa68dd348",
+    "kind": "build",
+    "noChange": false,
+    "parent": "41705f9fc69be4fc7a4802cf0535a4708d22405911f323882db18402ce0dff44",
+    "scanReceiptId": "steward-20261230T030812Z-7e90473eb5e66a2e",
+    "sourceCommit": "4e9eab51e3c73aba7ab33f880588a1810bdbfa80",
+    "summary": "Record harmless-pattern credential-review disposition (D2) for one test_coordination finding; verifiedBy left empty",
+    "writer": {
+      "effort": "medium",
+      "model": "haiku-5.5",
+      "role": "builder"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-30T04:00:52Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}

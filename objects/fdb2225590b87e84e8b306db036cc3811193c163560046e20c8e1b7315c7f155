@@ -1,0 +1,24 @@
+diff --git a/founder/steward/security-dispositions/ec72302cb701d71f-5408c9b40249-0.json b/founder/steward/security-dispositions/ec72302cb701d71f-5408c9b40249-0.json
+new file mode 100644
+index 000000000..a042e2c71
+--- /dev/null
++++ b/founder/steward/security-dispositions/ec72302cb701d71f-5408c9b40249-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-steward-prmaintenance-test-coordination-py:ec72302cb701d71f",
++  "path": "tests/steward/prmaintenance/test_coordination.py",
++  "line": 189,
++  "pattern": "credential-assignment",
++  "fingerprint": "5408c9b40249",
++  "occurrence": 0,
++  "contextSha256": "83b5afb31fe00265f66f4f5ca8244c0116b013176205124f56c830a2426bccf4",
++  "policy": "D2",
++  "disposition": "harmless-pattern",
++  "evidence": "Line 189 is a plain attribute read: a local variable takes the token field of the result object returned by coord.reserve() in the test body. The value is a runtime property read, not a string literal. The field is declared as an optional Token dataclass member at src/gaia_cli/steward/prmaintenance/coordination.py:222, so the matched identifier names a coordination handle, not a secret. The enclosing test is test_every_transition_ack_loss_and_cas_retry in tests/steward/prmaintenance/test_coordination.py, which builds its ledger stores under a pytest tmp_path directory and drives a FakeServices object, with no network call or credential source.",
++  "author": "builder-haiku-5.5-5ef56bbe",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}

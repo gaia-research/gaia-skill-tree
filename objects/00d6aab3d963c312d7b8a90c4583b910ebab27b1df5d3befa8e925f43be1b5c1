@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:tests-steward-prmaintenance-test-coordination-py:9c240960c18c272f",
+      "exitCode": 0,
+      "output": "[\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:tests-steward-prmaintenance-test-coordination-py:ec72302cb701d71f\",\n    \"path\": \"tests/steward/prmaintenance/test_coordination.py\",\n    \"line\": 189,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"5408c9b40249\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"83b5afb31fe00265f66f4f5ca8244c0116b013176205124f56c830a2426bccf4\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  }\n]"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --name-only dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/ec72302cb701d71f-5408c9b40249-0.json"
+    },
+    {
+      "contractIndex": 3,
+      "command": "cat founder/steward/security-dispositions/ec72302cb701d71f-5408c9b40249-0.json",
+      "exitCode": 0,
+      "output": "{\n  \"schemaVersion\": \"steward-credential-disposition-v3\",\n  \"debtId\": \"debt:credential_leak:tests-steward-prmaintenance-test-coordination-py:ec72302cb701d71f\",\n  \"path\": \"tests/steward/prmaintenance/test_coordination.py\",\n  \"line\": 189,\n  \"pattern\": \"credential-assignment\",\n  \"fingerprint\": \"5408c9b40249\",\n  \"occurrence\": 0,\n  \"contextSha256\": \"83b5afb31fe00265f66f4f5ca8244c0116b013176205124f56c830a2426bccf4\",\n  \"policy\": \"D2\",\n  \"disposition\": \"harmless-pattern\",\n  \"evidence\": \"Line 189 is a plain attribute read: a local variable takes the token field of the result object returned by coord.reserve() in the test body. The value is a runtime property read, not a string literal. The field is declared as an optional Token dataclass member at src/gaia_cli/steward/prmaintenance/coordination.py:222, so the matched identifier names a coordination handle, not a secret. The enclosing test is test_every_transition_ack_loss_and_cas_retry in tests/steward/prmaintenance/test_coordination.py, which builds its ledger stores under a pytest tmp_path directory and drives a FakeServices object, with no network call or credential source.\",\n  \"author\": \"builder-haiku-5.5-5ef56bbe\",\n  \"verifiedBy\": \"\",\n  \"verifiedAt\": \"\",\n  \"verificationReceipt\": \"\",\n  \"founderRuling\": \"steward-credential-reconciliation-2283\"\n}"
+    },
+    {
+      "contractIndex": 4,
+      "command": "python scripts/check_security_dispositions.py",
+      "exitCode": 0,
+      "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here"
+    },
+    {
+      "contractIndex": 4,
+      "command": "python -m pytest tests/steward/test_credential_dispositions.py",
+      "exitCode": 0,
+      "output": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0\nrootdir: /home/user/gaia-skill-tree\nconfigfile: pyproject.toml\nplugins: platformdirs-4.16.0, timeout-2.4.0, xdist-3.9.0\ntimeout: 60.0s\ntimeout method: thread\ntimeout func_only: False\ncollected 257 items\n\ntests/steward/test_credential_dispositions.py .......................... [ 10%]\n........................................................................ [ 38%]\n........................................................................ [ 66%]\n........................................................................ [ 94%]\n...............                                                          [100%]\n\n============================= 257 passed in 12.21s ============================="
+    }
+  ]
+}
