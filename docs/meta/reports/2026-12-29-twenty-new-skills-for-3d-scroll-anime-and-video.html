@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twenty New Skills for 3D, Scroll, Anime and Video — Gaia</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/marks/diamond-seal.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Bricolage+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/shell-lens.css">
+  <link rel="stylesheet" href="../../css/paper-shell.css">
+  <style>
+    :root {
+      --paper-bg: #ffffff;
+      --paper-text: #111111;
+      --paper-muted: #666666;
+      --paper-accent: #ef4444;
+      --font-serif: 'EB Garamond', Georgia, serif;
+      --font-sans: 'Bricolage Grotesque', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      background: #f4f4f2;
+      color: var(--paper-text);
+      font-family: var(--font-serif);
+      font-variant-numeric: oldstyle-nums;
+      line-height: 1.6;
+      margin: 0;
+      padding: 6rem 1rem;
+      -webkit-font-smoothing: antialiased;
+      overflow-wrap: break-word;
+    }
+    .paper {
+      background: var(--paper-bg);
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 6rem 7rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 10px 40px rgba(0,0,0,0.02);
+      position: relative;
+      counter-reset: section;
+      overflow-wrap: break-word;
+    }
+    header { text-align: center; margin-bottom: 5rem; }
+    .paper-journal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1.5rem;
+      margin-bottom: 3rem;
+      border-bottom: 1px solid #e0e0dc;
+    }
+    .paper-journal-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: #c8a84b;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+    }
+    .paper-journal-logo img {
+      filter: invert(72%) sepia(40%) saturate(600%) hue-rotate(5deg) brightness(95%);
+    }
+    .paper-journal-series {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #999;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.6rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+    .authors {
+      font-family: var(--font-serif);
+      font-variant-caps: small-caps;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.02em;
+    }
+    .date { font-family: var(--font-serif); font-size: 1.1rem; color: var(--paper-text); }
+    .abstract { margin: 4rem 0; padding: 0 3rem; }
+    .abstract-title {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.75rem;
+      color: var(--paper-muted);
+    }
+    .abstract-content { font-style: italic; text-align: justify; hyphens: auto; font-size: 1.05rem; line-height: 1.5; }
+    h2 {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+      counter-increment: section;
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+    h2::before { content: counter(section) ". "; }
+    h3 { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 600; margin-top: 2.5rem; margin-bottom: 1rem; }
+    p { text-align: justify; margin-bottom: 1.5rem; hyphens: auto; overflow-wrap: break-word; }
+    .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin: 2.5rem 0; }
+    ul { padding-left: 1.2rem; list-style-type: square; }
+    li { margin-bottom: 0.6rem; }
+    code { font-family: var(--font-mono); background: #f7f7f7; padding: 0.15rem 0.35rem; font-size: 0.85em; border: 1px solid #eee; word-break: break-word; }
+    pre { background: #f7f7f7; border: 1px solid #eee; padding: 1.2rem 1.5rem; overflow-x: auto; margin: 2rem 0; }
+    pre code { background: none; border: none; padding: 0; font-size: 0.85rem; }
+    blockquote { border-left: 3px solid #c8a84b; margin: 2rem 0; padding: 1rem 1.5rem; background: #fafaf8; color: #444; font-style: italic; }
+    .report-table-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; -webkit-overflow-scrolling: touch; }
+    .report-table-scroll:focus-visible { outline: 2px solid var(--paper-accent); outline-offset: 3px; }
+    table { width: max-content; min-width: 100%; border-collapse: collapse; margin: 3rem 0; font-family: var(--font-serif); font-size: 1rem; }
+    thead tr { border-top: 2px solid var(--paper-text); border-bottom: 1px solid var(--paper-text); }
+    th { font-weight: 600; text-align: left; padding: 0.8rem 0.5rem; font-variant-caps: small-caps; }
+    td { padding: 0.8rem 0.5rem; border-bottom: 0.5px solid #eee; vertical-align: top; }
+    tbody tr:last-child { border-bottom: 2px solid var(--paper-text); }
+    .chart-container { margin: 4.5rem -2rem; padding: 2.5rem; background: #ffffff; border: 1px solid #eee; }
+    .chart-caption { text-align: center; font-size: 0.85rem; color: var(--paper-muted); margin-top: 1.5rem; line-height: 1.4; }
+    .references { margin-top: 6rem; padding-top: 3rem; border-top: 1px solid #eee; }
+    .ref-item { font-size: 0.9rem; margin-bottom: 1.2rem; text-indent: -1.8rem; padding-left: 1.8rem; text-align: left; }
+    .footer-nav { margin-top: 5rem; text-align: center; font-family: var(--font-sans); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; }
+    .footer-nav a { color: var(--paper-text); text-decoration: none; border-bottom: 1px solid #ddd; padding-bottom: 2px; transition: border-color 0.2s; }
+    .footer-nav a:hover { border-color: var(--paper-accent); }
+    .floating-cluster {
+      position: fixed; top: 2rem; right: 2rem; z-index: 1000;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .pja-btn {
+      background: #fff; border: 1px solid #d0d0cc; border-radius: 0; color: #888;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      width: 2rem; height: 2rem; padding: 0; text-decoration: none;
+      transition: color 0.15s, border-color 0.15s; flex-shrink: 0;
+    }
+    .pja-btn:hover { color: #111; border-color: #111; }
+    .pja-btn.copied { color: #16a34a; border-color: #16a34a; }
+    .pja-btn svg { width: 15px; height: 15px; display: block; }
+    .floating-changelog-btn {
+      background: #000; color: #fff; border: none;
+      padding: 0.8rem 1.4rem;
+      font-family: var(--font-sans); font-weight: 700; font-size: 0.7rem;
+      text-transform: uppercase; letter-spacing: 0.15em; cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .floating-changelog-btn:hover { transform: translateY(-2px); box-shadow: 0 15px 40px rgba(0,0,0,0.2); background: #111; }
+    .meta-sidebar {
+      position: fixed; top: 0; right: 0; bottom: 0; width: 400px;
+      background: #000; color: #fff; z-index: 2000;
+      transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex; flex-direction: column; border-left: 1px solid #222;
+    }
+    .meta-sidebar.open { transform: translateX(0); }
+    .ms-header { padding: 1.5rem; border-bottom: 1px solid #222; display: flex; justify-content: space-between; align-items: center; }
+    .ms-header h2 { margin: 0 !important; border: none !important; font-size: 1.2rem !important; font-family: 'EB Garamond', serif !important; counter-reset: none !important; }
+    .ms-header h2::before { content: none !important; }
+    .ms-body { flex: 1; overflow-y: auto; padding: 1.5rem; font-family: 'Bricolage Grotesque', sans-serif; }
+    .ms-close { background: none; border: none; color: #666; font-size: 1.5rem; cursor: pointer; }
+    @media (max-width: 768px) {
+      .paper { padding: 3rem 2rem; }
+      body { padding: 1rem 0; }
+      .floating-cluster { top: 0.75rem; right: 0.75rem; }
+      .floating-changelog-btn { padding: 0.4rem 0.8rem; font-size: 0.7rem; }
+      .meta-sidebar { width: 100%; }
+    }
+  </style>
+<script type="application/ld+json" data-injector="gaia-json-ld">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "2026 12 29 Twenty New Skills For 3D Scroll Anime And Video",
+  "url": "https://gaiaskilltree.com/meta/reports/2026-12-29-twenty-new-skills-for-3d-scroll-anime-and-video.html"
+}
+</script>
+</head>
+<body class="paper-page">
+  <nav id="site-nav"></nav>
+  <script src="../../js/mounts.js"></script>
+  <script src="../../js/site-nav.js"></script>
+
+  <div class="floating-cluster">
+    <button type="button" class="pja-btn" id="reportShareBtn" aria-label="Share report">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="15" cy="5" r="2"/><circle cx="5" cy="10" r="2"/><circle cx="15" cy="15" r="2"/>
+        <line x1="7" y1="9" x2="13" y2="6"/><line x1="7" y1="11" x2="13" y2="14"/>
+      </svg>
+    </button>
+    <a href="2026-12-29-twenty-new-skills-for-3d-scroll-anime-and-video.html" download="2026-12-29-twenty-new-skills-for-3d-scroll-anime-and-video.html" class="pja-btn" aria-label="Download report">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5"/><path d="M4 15h12"/>
+      </svg>
+    </a>
+    <button type="button" class="pja-btn" id="reportCopyLinkBtn" aria-label="Copy link">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8.5 11.5a4.5 4.5 0 006.364 0l2-2a4.5 4.5 0 00-6.364-6.364L9 4.636"/>
+        <path d="M11.5 8.5a4.5 4.5 0 00-6.364 0l-2 2a4.5 4.5 0 006.364 6.364L11 15.364"/>
+      </svg>
+    </button>
+    <button type="button" class="floating-changelog-btn" id="viewChangelogBtn">View Changelog</button>
+  </div>
+
+  <aside id="metaSidebar" class="meta-sidebar">
+    <div class="ms-header">
+      <h2>Meta Changelog</h2>
+      <button type="button" class="ms-close" id="closeChangelogBtn">✕</button>
+    </div>
+    <div class="ms-body" id="changelogBody">
+      <div style="color:#666;font-size:0.9rem">Loading Skill Tree history…</div>
+    </div>
+  </aside>
+
+  <article class="paper">
+    <div class="paper-journal-header">
+      <a href="../../index.html" class="paper-journal-logo" aria-label="Gaia Skill Tree">
+        <img src="../../assets/marks/diamond-seal.svg" alt="Gaia" width="28" height="28">
+        <span>Gaia Skill Tree</span>
+      </a>
+      <span class="paper-journal-series">Meta Audit Series</span>
+    </div>
+    <header>
+      <h1>Twenty New Skills for 3D, Scroll, Anime and Video</h1>
+      <div class="authors">Gaia Research</div>
+      <div class="date">December 29, 2026</div>
+    </header>
+
+    <section class="abstract">
+      <div class="abstract-title">Abstract</div>
+      <div class="abstract-content">Gaia is a public tree of skills for AI agents, ranked by how much proof stands behind each one. It had gaps for people making 3D, scrolling pages, anime and video. On 29 December twenty skills and twelve new capabilities joined to fill that gap. Of twelve plain requests we tried, one found the right skill before and seven do now. Whether the skills also make better work is the next thing to test.
+</div>
+    </section>
+
+    <style>
+.mf{--m-ink:#111;--m-mute:#5f5f5f;--m-line:#e3e3df;--m-soft:#f6f6f3;--m-new:#1d4ed8;--m-old:#868c98;--m-rule:#a9aeb8;
+  margin:2rem -2rem 2.6rem;padding:1.5rem 1.6rem 1.3rem;background:#fff;border:1px solid var(--m-line);border-radius:6px;
+  font-family:var(--font-sans);font-size:.92rem;line-height:1.45;color:var(--m-ink);font-variant-numeric:lining-nums;
+  print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.mf p,.mf li{text-align:left;hyphens:manual;margin:0}
+.mf h3{margin:0 0 .2rem;font:700 1.25rem/1.25 var(--font-sans);text-wrap:balance}
+.mf h4{margin:0 0 .7rem;font:700 .95rem/1.3 var(--font-sans)}
+.mf .sub{color:var(--m-mute);font-size:.9rem;margin:0 0 1.2rem}
+.mf .lead{font-weight:700;font-size:.9rem;margin:0 0 .4rem}
+.mf figcaption{color:var(--m-mute);font-size:.84rem;margin-top:1.1rem;text-align:left}
+.mf code{background:var(--m-soft)}
+.mf a{color:inherit;text-decoration:underline;text-decoration-color:var(--m-rule);text-underline-offset:2px}
+.mf a:hover{text-decoration-color:currentColor}
+.mf a:focus-visible,.mf summary:focus-visible,.mf .tvs:focus-visible{outline:2px solid var(--m-new);outline-offset:2px}
+.mf s,.mf u{text-decoration:none}
+.mf .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mf .legend{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font-size:.84rem;color:var(--m-mute);margin:0 0 .9rem}
+.mf .legend s{display:inline-block;width:.75rem;height:.75rem;border-radius:3px;margin-right:.35rem;vertical-align:-1px;background:var(--m-old)}
+.mf .legend .new{background:var(--m-new);border-radius:50%}.mf .legend .old{border-radius:50%}
+.mf .tv{margin-top:1rem;font-size:.84rem}.mf .tv summary{cursor:pointer;color:var(--m-mute);width:max-content}
+.mf .tvs{overflow-x:auto}.mf .tv table{margin:.6rem 0 0;font-family:inherit;font-size:.84rem;min-width:100%}
+.mf .tv th,.mf .tv td{padding:.35rem .8rem .35rem 0;font-variant-caps:normal;white-space:nowrap}.mf .more{margin-top:.6rem}
+.mf.hero{border:0;padding:0;margin-top:1rem}
+.mf.hero h3{font-size:1.7rem}.mf.hero .sub{font-size:1rem;max-width:34rem}
+.mf .crown{display:block;width:100%;height:auto;margin:.4rem 0 .5rem}
+.mf .crown path{fill:none}.mf .crown .e{stroke:#7d8492;stroke-width:.7;opacity:.3}.mf .crown .h{stroke:var(--m-new);stroke-width:2.4}
+.mf .crown circle{fill:var(--m-old);stroke:#fff;stroke-width:1}.mf .crown circle:hover{fill:var(--m-ink)}
+.mf .crown .n{fill:var(--m-new);stroke-width:2.5}.mf .crown g text{fill:#fff;font:700 11.5px var(--font-sans);text-anchor:middle;pointer-events:none}.mf .crown .t{fill:var(--m-mute);font:500 12px var(--font-sans)}
+.mf .base{display:flex;justify-content:space-between;gap:1rem;font-size:.84rem;color:var(--m-mute);border-top:1px solid var(--m-line);padding-top:.5rem}
+.mf .key{list-style:none;padding:0;margin:.9rem 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.45rem 1.3rem;font-size:.9rem;font-weight:600}
+.mf .key i{display:inline-grid;place-items:center;width:1.35rem;height:1.35rem;margin-right:.4rem;border-radius:50%;background:var(--m-new);color:#fff;font-style:normal;font-size:.78rem}
+.mf .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.4rem}
+.mf .tile b{display:block;font-size:2.6rem;line-height:1.05;font-weight:700}
+.mf .tile span{display:block;font-size:.95rem}.mf .tile i{display:block;font-style:normal;font-size:.88rem;font-weight:700;color:var(--m-new)}
+.mf .arrivals{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}
+.mf .arrivals li{border-top:1px solid var(--m-line);padding:.75rem 0 .85rem}
+.mf .arrivals .who{font-weight:600;margin-bottom:.15rem;overflow-wrap:anywhere}.mf .arrivals .who b{white-space:nowrap}.mf .hid{color:var(--m-mute)}
+.mf .tag{display:inline-block;margin-top:.4rem;padding:.05rem .55rem;border-radius:999px;font-style:normal;font-size:.74rem;font-weight:600;white-space:nowrap;color:var(--m-new);box-shadow:inset 0 0 0 1px var(--m-new)}
+.mf .tag.gold{color:#7a4a00;box-shadow:inset 0 0 0 1px #c8a84b;background:#fdf8ea}
+.mf .caps{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 1.8rem}
+.mf .cap{text-align:center;display:flex;flex-direction:column}
+.mf .n{border-radius:6px;padding:.5rem .6rem;font-size:.86rem;overflow-wrap:anywhere}
+.mf .skill{border:1.5px solid var(--m-rule)}.mf .skill span{color:var(--m-mute)}
+.mf .v{width:1.5px;height:16px;background:var(--m-old);margin:0 auto}
+.mf .core{background:var(--m-new);color:#fff;position:relative;padding:.65rem .6rem}
+.mf .core i{position:absolute;left:-10px;top:-10px;width:1.6rem;height:1.6rem;line-height:1.6rem;border-radius:50%;background:#fff;color:var(--m-new);box-shadow:0 0 0 2px var(--m-new);font-style:normal;font-weight:700;font-size:.82rem}
+.mf .core strong{display:block;font-size:1rem}.mf .core span{font-size:.84rem}
+.mf .fork{display:block;width:100%;height:22px}.mf .fork path{fill:none;stroke:var(--m-old);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.mf .roots{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.mf .root{background:var(--m-soft);border:1px solid var(--m-line)}
+.mf .solo{text-align:center;font-size:.84rem;color:var(--m-mute);margin-top:.6rem}
+.mf .duel{margin-bottom:1.4rem}
+.mf .dr,.mf .axis{display:grid;grid-template-columns:17.5rem 1fr;gap:.8rem;align-items:center}
+.mf .dl{display:flex;gap:.5rem;align-items:center;font-size:.88rem;line-height:1.35}.mf .dl>div{min-width:0}
+.mf .dl span span,.mf .dl div>span{display:block;font-size:.82rem;color:var(--m-mute)}.mf .dl strong{color:var(--m-ink)}.mf .dl b{white-space:nowrap}
+.mf .laurel{position:relative;flex:none;width:40px;height:40px}.mf .laurel img{position:absolute;inset:0;width:40px;height:40px;display:block}
+.mf .laurel b{position:absolute;inset:8px;border-radius:50%;background:var(--m-new);color:#fff;display:grid;place-items:center;font-size:.85rem}
+.mf .duel .dr{padding:.25rem 0}
+.mf .dp{position:relative;height:2.9rem;border-left:1px solid var(--m-rule)}
+.mf .th{position:absolute;top:0;bottom:0;width:0;border-left:1.5px dashed var(--m-rule)}
+.mf .dp u{position:absolute;left:0;top:50%;height:18px;margin-top:-9px;border-radius:0 4px 4px 0;background:var(--m-old)}
+.mf .win .dp u{background:var(--m-new)}
+.mf .dp em{position:absolute;top:50%;transform:translateY(-50%);display:flex;align-items:center;padding:0 .3rem;margin-left:.2rem;font-style:normal;font-weight:700;font-size:.88rem;background:#fff;white-space:nowrap}
+.mf .dp u.ink{background:var(--m-ink);height:16px;margin-top:-8px}.mf .dp u.open{background:#fff;box-shadow:inset 0 0 0 2px var(--m-ink)}
+.mf .gr{margin-left:.45rem;width:1.35rem;height:1.35rem;display:grid;place-items:center;border:1.5px solid var(--m-ink);border-radius:4px;font-style:normal;font-size:.78rem}
+.mf .rank .dr,.mf .rank .axis{grid-template-columns:19rem 1fr}.mf .rank .dl{align-items:baseline}.mf .rank .dl>i{flex:none;width:1.3rem;font-style:normal;color:var(--m-mute)}
+.mf .ax{position:relative;height:1.3rem;font-size:.8rem;color:var(--m-mute)}
+.mf .ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}.mf .ax span:first-child{transform:none}
+.mf .ax i{font-style:normal}.mf .ax i:before{content:" · "}
+.mf .k0{background:#0d9488!important;color:#111!important}.mf .k1{background:#c2410c!important}.mf .k2{background:#6d28d9!important}.mf .k3{background:#db2777!important}.mf .k4{background:#4d7c0f!important}
+.mf .sc{margin-bottom:1rem}.mf .sc p{margin-bottom:.35rem}.mf .sc p b{margin-left:.4rem}
+.mf .seg{display:flex;gap:2px;height:30px}.mf .seg span{border-radius:4px;color:#fff;font-size:.82rem;font-weight:600;line-height:30px;padding-left:.45rem;min-width:0;white-space:nowrap}.mf .seg b{font-weight:600}
+.mf .sr{display:grid;grid-template-columns:4.6rem 1fr;gap:.8rem;padding:.6rem 0;border-top:1px solid var(--m-line)}
+.mf .sl b{display:block;font-size:1.05rem;line-height:1.2}.mf .sl span{font-size:.84rem;color:var(--m-mute)}
+.mf .sl em{font-style:normal;font-weight:700;color:var(--m-new)}
+.mf .dots{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;gap:3px;padding-top:.25rem}
+.mf .dots i{width:10px;height:10px;border-radius:50%;background:var(--m-old)}
+.mf .dots i.new{width:14px;height:14px;margin:-2px 0;background:var(--m-new)}.mf .dots i:hover{outline:2px solid var(--m-ink);outline-offset:1px}
+.mf .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.mf .cards section{background:var(--m-soft);border-radius:6px;padding:.9rem 1rem}
+.mf .cards section>p{font-size:.84rem;color:var(--m-mute);margin-top:.7rem}
+.mf.small{border:0;padding:0}
+.mf .ub{display:grid;grid-template-columns:3.6rem 1fr 2.2rem;gap:.5rem;align-items:center;font-size:.84rem;margin:.3rem 0}
+.mf .ub div{height:14px;background:#e4e6ea;border-radius:3px}.mf .ub u{display:block;height:100%;background:var(--m-ink);border-radius:3px;min-width:3px}
+.mf .ub b{font-size:1.15rem;text-align:right}
+.mf-tip{position:fixed;z-index:50;pointer-events:none;background:#111;color:#fff;font:500 .82rem/1.35 var(--font-sans);padding:.35rem .6rem;border-radius:4px;max-width:18rem;opacity:0}
+@media print,(max-width:860px){.mf .seg b{display:none}.mf .ax{height:2.4rem;text-align:center}.mf .ax i{display:block}.mf .ax i:before{content:none}}
+@media(max-width:700px){
+.mf{margin:2rem -.6rem;padding:1.1rem .9rem 1rem}.mf.hero,.mf.small{padding:0}
+.mf.hero h3{font-size:1.4rem}.mf .crown circle{r:4.6}.mf .crown .n{r:15}.mf .crown g text{font-size:18px;transform:translateY(2px)}.mf .crown .t{font-size:26px}
+.mf .base{font-size:.8rem}.mf .tiles{gap:.5rem}.mf .tile b{font-size:1.9rem}.mf .tile span{font-size:.84rem}.mf .tile i{font-size:.78rem}
+.mf .arrivals,.mf .caps,.mf .cards{grid-template-columns:1fr}
+.mf .arrivals a,.mf .more a{display:inline-block;padding:.35rem 0}
+.mf .dr,.mf .axis,.mf .rank .dr,.mf .rank .axis{grid-template-columns:1fr;gap:.1rem}.mf .axis>div:first-child{display:none}
+.mf .dp,.mf .ax{margin-right:4.6rem}.mf .dp{height:2rem}.mf .rank .dl{padding-top:.5rem}
+.mf .sr{grid-template-columns:3.6rem 1fr;gap:.4rem}
+}
+@media(forced-colors:active){.mf{forced-color-adjust:none}}
+@media print{.mf{break-inside:avoid;margin-inline:0}.mf .tv,.mf-tip{display:none}h2{break-after:avoid}}
+</style>
+
+<style>
+.mf .asks{list-style:none;padding:0;margin:0}
+.mf .asks li{display:grid;grid-template-columns:1fr 1fr;gap:.1rem 1.6rem;border-top:1px solid var(--m-line);padding:.7rem 0 .75rem}
+.mf .ask{grid-row:span 2;font-weight:600}.mf .got{overflow-wrap:anywhere}.mf .was{font-size:.84rem;color:var(--m-mute);overflow-wrap:anywhere}
+.mf .got b{display:inline-block;margin-right:.35rem;padding:.02rem .5rem;border-radius:999px;font-size:.78rem;white-space:nowrap;box-shadow:inset 0 0 0 1px var(--m-rule)}
+.mf .right .got b{background:var(--m-new);color:#fff;box-shadow:none}.mf .partly .got b{color:var(--m-new);box-shadow:inset 0 0 0 1px var(--m-new)}
+#fig-graph .legend .old{background:var(--m-soft);box-shadow:inset 0 0 0 1px var(--m-rule)}
+.mf .arrivals+h4{margin-top:1.3rem}
+.mf .net{display:block;width:100%;max-width:36rem;height:auto;margin:0 auto}
+.mf .net path{fill:none}.mf .net .e{stroke:var(--m-rule);stroke-width:1}.mf .net .h{stroke:var(--m-new);stroke-width:1.5}
+.mf .net rect{fill:var(--m-soft);stroke:var(--m-rule)}.mf .net .new rect{fill:var(--m-new);stroke:var(--m-new)}
+.mf .net text{font:600 11.5px var(--font-sans);text-anchor:middle;fill:var(--m-ink)}.mf .net .new text{fill:#fff}
+.mf .net .t{font-weight:500;fill:var(--m-mute);text-anchor:start}.mf .net .end{text-anchor:end}
+#fig-graph.mf .tv td:last-child{white-space:normal;min-width:14rem}
+@media(max-width:700px){.mf .asks li{grid-template-columns:1fr}.mf .ask{grid-row:auto}}
+</style>
+
+<h2>What you can ask for now</h2>
+<figure class="mf hero" id="fig-asks" aria-labelledby="fig-asks-t">
+<h3 id="fig-asks-t">Twelve plain requests: 1 found the right skill before, 7 do now</h3>
+<p class="sub">We sent the same words to Skill Heaven on 28 and 29 December. It is the plugin that finds a skill for an agent while it works.</p>
+<ul class="asks"><li class="right"><p class="ask">“Turn this photo into an editable three.js 3D model”</p><p class="got"><b>Right skill</b> <a href="../../named/report.html?id=img2threejs/img2threejs">img2threejs/<wbr>img2threejs</a></p><p class="was">Before: nothing</p></li><li class="right"><p class="ask">“Build a three.js 3D scene for my website”</p><p class="got"><b>Right skill</b> <a href="../../named/report.html?id=cloudai-x/threejs-fundamentals">cloudai-x/<wbr>threejs-fundamentals</a></p><p class="was">Before: the wrong skill (fahniazz/<wbr>cartoon-3d-short)</p></li><li class="right"><p class="ask">“Model this object in Blender”</p><p class="got"><b>Right skill</b> <a href="../../named/report.html?id=tielixir/blender-anything">tielixir/<wbr>blender-anything</a></p><p class="was">Before: the wrong skill (huggingface/<wbr>huggingface-vision-trainer)</p></li><li class="right"><p class="ask">“Reconstruct a room in Blender from phone video”</p><p class="got"><b>Right skill</b> <a href="../../named/report.html?id=tielixir/blender-anything">tielixir/<wbr>blender-anything</a></p><p class="was">Before: nothing</p></li><li class="right"><p class="ask">“Make a playable 3D browser game”</p><p class="got"><b>Right skill</b> <a href="../../named/report.html?id=majidmanzarpour/threejs-gameplay-systems">majidmanzarpour/<wbr>threejs-gameplay-systems</a></p><p class="was">Before: nothing</p></li><li class="right"><p class="ask">“Make an anime music video for my song”</p><p class="got"><b>Right skill</b> <a href="../../named/report.html?id=egsecda/vocaloid-style-mv">egsecda/<wbr>vocaloid-style-mv</a></p><p class="was">Before: nothing</p></li><li class="right"><p class="ask">“Scroll-driven 3D landing page”</p><p class="got"><b>Right skill</b> <a href="../../named/report.html?id=oso95/scroll-world">oso95/<wbr>scroll-world</a></p><p class="was">Before: the same skill</p></li><li class="partly"><p class="ask">“Rig and animate a 3D character”</p><p class="got"><b>Partly right</b> <a href="../../named/report.html?id=remi-kailli/three-d-character-modeling">remi-kailli/<wbr>three-d-character-modeling</a></p><p class="was">Before: nothing</p></li><li class="none"><p class="ask">“Animate a math explanation with manim”</p><p class="got"><b>Nothing</b> Missed the skill we have</p><p class="was">Before: nothing</p></li><li class="none"><p class="ask">“Anime cel-shaded 3D character”</p><p class="got"><b>Nothing</b> No skill yet</p><p class="was">Before: nothing</p></li><li class="none"><p class="ask">“Write a Seedance prompt for an anime fight video”</p><p class="got"><b>Nothing</b> No skill yet</p><p class="was">Before: nothing</p></li><li class="none"><p class="ask">“Write a GLSL shader”</p><p class="got"><b>Nothing</b> No skill yet</p><p class="was">Before: nothing</p></li></ul>
+<figcaption>We wrote the requests ourselves, during the research that found the skills. This tests whether a skill is found, not how good its result is.</figcaption>
+</figure>
+
+<h2>Meet the skills</h2>
+<figure class="mf" id="fig-newcomers" aria-labelledby="fig-newcomers-t">
+<h3 id="fig-newcomers-t">Twenty new skills, and what they do</h3>
+<p class="sub">Open one to see its proof and its source. Stars show how much proof stands behind a skill.</p>
+<h4>Make 3D from what you have</h4><ul class="arrivals"><li><p class="who"><a href="../../named/report.html?id=img2threejs/img2threejs">img2threejs/<wbr>img2threejs</a> <b>4★</b></p><p>Rebuilds the object in one photo as a 3D model written in code, so you can edit it.</p></li><li><p class="who"><a href="../../named/report.html?id=tielixir/blender-anything">tielixir/<wbr>blender-anything</a> <b>4★</b></p><p>Rebuilds a real place or object in Blender, at true scale, from phone video.</p></li></ul><h4>Build for the browser</h4><ul class="arrivals"><li><p class="who"><a href="../../named/report.html?id=greensock/gsap-scrolltrigger">greensock/<wbr>gsap-scrolltrigger</a> <b>4★</b></p><p>GSAP&#x27;s own guide to tying animation to scrolling.</p></li><li><p class="who"><a href="../../named/report.html?id=cloudai-x/threejs-fundamentals">cloudai-x/<wbr>threejs-fundamentals</a> <b>3★</b></p><p>Sets up a live 3D scene in Three.js and keeps it fast.</p></li></ul><h4>Animate</h4><ul class="arrivals"><li><p class="who"><a href="../../named/report.html?id=egsecda/vocaloid-style-mv">egsecda/<wbr>vocaloid-style-mv</a> <b>3★</b></p><p>Turns a song and its lyrics into an anime music video that follows the beat.</p></li><li><p class="who"><a href="../../named/report.html?id=adithya-s-k/manimce-best-practices">adithya-s-k/<wbr>manimce-best-practices</a> <b>3★</b></p><p>Guides math animation in Manim, the open-source math animation tool.</p></li></ul><h4>A 3D game team: one director and six specialists</h4><ul class="arrivals"><li><p class="who"><a href="../../named/report.html?id=majidmanzarpour/threejs-game-director">majidmanzarpour/<wbr>threejs-game-director</a> <b>3★</b></p><p>Runs a browser game from first playable version to release.</p></li><li><p class="who"><a href="../../named/report.html?id=majidmanzarpour/threejs-gameplay-systems">majidmanzarpour/<wbr>threejs-gameplay-systems</a> <b>2★</b></p><p>Builds the core loop, controls, camera and scoring.</p></li><li><p class="who"><a href="../../named/report.html?id=majidmanzarpour/threejs-game-ui-designer">majidmanzarpour/<wbr>threejs-game-ui-designer</a> <b>2★</b></p><p>Designs menus, touch controls and on-screen displays.</p></li><li><p class="who"><a href="../../named/report.html?id=majidmanzarpour/threejs-image-generator">majidmanzarpour/<wbr>threejs-image-generator</a> <b>2★</b></p><p>Makes concept art, textures and icons. Needs a Gemini API key.</p></li><li><p class="who"><a href="../../named/report.html?id=majidmanzarpour/threejs-audio-generator">majidmanzarpour/<wbr>threejs-audio-generator</a> <b>2★</b></p><p>Makes sound effects, music and voices. Needs an ElevenLabs API key.</p></li><li><p class="who"><a href="../../named/report.html?id=majidmanzarpour/threejs-debug-profiler">majidmanzarpour/<wbr>threejs-debug-profiler</a> <b>2★</b></p><p>Finds the cause of bugs and slow frames.</p></li><li><p class="who"><a href="../../named/report.html?id=majidmanzarpour/threejs-qa-release">majidmanzarpour/<wbr>threejs-qa-release</a> <b>2★</b></p><p>Plays the game in a real browser before it ships.</p></li></ul><h4>A 3D film crew: one director and six specialists</h4><ul class="arrivals"><li><p class="who"><a href="../../named/report.html?id=remi-kailli/procedural-blender-animation">remi-kailli/<wbr>procedural-blender-animation</a> <b>3★</b></p><p>Runs a Blender film from brief to final render, with previews to approve on the way.</p></li><li><p class="who"><a href="../../named/report.html?id=remi-kailli/three-d-staging">remi-kailli/<wbr>three-d-staging</a> <b>2★</b></p><p>Plans the story beats, storyboard and cameras.</p></li><li><p class="who"><a href="../../named/report.html?id=remi-kailli/three-d-modeling">remi-kailli/<wbr>three-d-modeling</a> <b>2★</b></p><p>Builds props and sets from references.</p></li><li><p class="who"><a href="../../named/report.html?id=remi-kailli/three-d-character-modeling">remi-kailli/<wbr>three-d-character-modeling</a> <b>2★</b></p><p>Models a full character, ready to rig.</p></li><li><p class="who"><a href="../../named/report.html?id=remi-kailli/three-d-face-modeling">remi-kailli/<wbr>three-d-face-modeling</a> <b>2★</b></p><p>Models a face that can hold expressions.</p></li><li><p class="who"><a href="../../named/report.html?id=remi-kailli/three-d-body-animation">remi-kailli/<wbr>three-d-body-animation</a> <b>2★</b></p><p>Animates poses, weight and walking.</p></li><li><p class="who"><a href="../../named/report.html?id=remi-kailli/three-d-quality-review">remi-kailli/<wbr>three-d-quality-review</a> <b>2★</b></p><p>Checks finished 3D work against set criteria.</p></li></ul>
+</figure>
+
+<p>The two teams are incomplete. Three of the nine game specialists and six of the twelve film specialists are not in the tree yet, because no capability fits their work so far. For the full set, install from the author's own repository.</p>
+<h2>Where they sit in the tree</h2>
+<figure class="mf" id="fig-graph" aria-labelledby="fig-graph-t">
+<h3 id="fig-graph-t">How the new capabilities connect</h3>
+<p class="sub">A capability is one kind of work. Each one on the right builds on those it is joined to.</p>
+<p class="legend"><span><s class="new"></s>New (12)</span><span><s class="old"></s>Already in the tree</span></p>
+<svg class="net" viewBox="0 0 400 700" role="img" aria-label="Links from 14 foundations to 9 capabilities. The table below lists them.">
+<text class="t" x="0" y="12">Foundations</text><text class="t end" x="400" y="12">Built from them</text>
+<path class="e" d="M152 50C200 50 200 50 248 50"/><path class="e" d="M152 98C200 98 200 50 248 50"/><path class="e" d="M152 339C200 339 200 128 248 128"/><path class="e" d="M152 98C200 98 200 128 248 128"/><path class="e" d="M152 243C200 243 200 206 248 206"/><path class="e" d="M152 291C200 291 200 206 248 206"/><path class="e" d="M152 194C200 194 200 206 248 206"/><path class="e" d="M152 339C200 339 200 285 248 285"/><path class="e" d="M152 291C200 291 200 285 248 285"/><path class="e" d="M152 435C200 435 200 363 248 363"/><path class="e" d="M152 580C200 580 200 520 248 520"/><path class="e" d="M152 628C200 628 200 598 248 598"/><path class="e" d="M152 580C200 580 200 676 248 676"/><path class="h" d="M152 146C200 146 200 50 248 50"/><path class="h" d="M152 146C200 146 200 128 248 128"/><path class="h" d="M152 146C200 146 200 206 248 206"/><path class="h" d="M152 387C200 387 200 285 248 285"/><path class="h" d="M152 483C200 483 200 363 248 363"/><path class="h" d="M152 483C200 483 200 441 248 441"/><path class="h" d="M152 532C200 532 200 520 248 520"/><path class="h" d="M152 532C200 532 200 598 248 598"/><path class="h" d="M248 676C208 676 208 598 248 598"/><path class="h" d="M152 676C200 676 200 676 248 676"/><g class="old"><rect x="0.75" y="31.0" width="152" height="38" rx="5"/><text><tspan x="77" y="54.3">Code Execution</tspan></text></g><g class="old"><rect x="0.75" y="79.2" width="152" height="38" rx="5"/><text><tspan x="77" y="95.7">Reference-Guided</tspan><tspan x="77" y="109.3">Visual Iteration</tspan></text></g><g class="new"><rect x="0.75" y="127.3" width="152" height="38" rx="5"/><text><tspan x="77" y="150.6">3D Modeling</tspan></text></g><g class="old"><rect x="0.75" y="175.5" width="152" height="38" rx="5"/><text><tspan x="77" y="198.8">Timeline Animation</tspan></text></g><g class="old"><rect x="0.75" y="223.6" width="152" height="38" rx="5"/><text><tspan x="77" y="246.9">Creative Direction</tspan></text></g><g class="old"><rect x="0.75" y="271.8" width="152" height="38" rx="5"/><text><tspan x="77" y="295.1">Evaluate Output</tspan></text></g><g class="old"><rect x="0.75" y="319.9" width="152" height="38" rx="5"/><text><tspan x="77" y="343.2">Code Generation</tspan></text></g><g class="new"><rect x="0.75" y="368.1" width="152" height="38" rx="5"/><text><tspan x="77" y="391.4">Realtime 3D Scenes</tspan></text></g><g class="old"><rect x="0.75" y="416.2" width="152" height="38" rx="5"/><text><tspan x="77" y="439.5">Design Generation</tspan></text></g><g class="new"><rect x="0.75" y="464.4" width="152" height="38" rx="5"/><text><tspan x="77" y="487.7">Scroll Animation</tspan></text></g><g class="new"><rect x="0.75" y="512.5" width="152" height="38" rx="5"/><text><tspan x="77" y="535.8">Character Animation</tspan></text></g><g class="old"><rect x="0.75" y="560.7" width="152" height="38" rx="5"/><text><tspan x="77" y="584.0">Video Composition</tspan></text></g><g class="old"><rect x="0.75" y="608.8" width="152" height="38" rx="5"/><text><tspan x="77" y="632.1">Video Captions</tspan></text></g><g class="new"><rect x="0.75" y="657.0" width="152" height="38" rx="5"/><text><tspan x="77" y="680.3">Beat Synchronization</tspan></text></g><g class="new"><rect x="247.25" y="31.0" width="152" height="38" rx="5"/><text><tspan x="323" y="54.3">Video to 3D Scene</tspan></text></g><g class="new"><rect x="247.25" y="109.2" width="152" height="38" rx="5"/><text><tspan x="323" y="125.8">Image-to-Procedural</tspan><tspan x="323" y="139.4">3D</tspan></text></g><g class="new"><rect x="247.25" y="187.5" width="152" height="38" rx="5"/><text><tspan x="323" y="210.8">Animated 3D Film</tspan></text></g><g class="new"><rect x="247.25" y="265.8" width="152" height="38" rx="5"/><text><tspan x="323" y="289.1">Playable 3D Game</tspan></text></g><g class="old"><rect x="247.25" y="344.0" width="152" height="38" rx="5"/><text><tspan x="323" y="360.5">Scroll-Driven Web</tspan><tspan x="323" y="374.1">Design</tspan></text></g><g class="old"><rect x="247.25" y="422.2" width="152" height="38" rx="5"/><text><tspan x="323" y="445.6">Scroll World</tspan></text></g><g class="new"><rect x="247.25" y="500.5" width="152" height="38" rx="5"/><text><tspan x="323" y="523.8">Character Story Video</tspan></text></g><g class="new"><rect x="247.25" y="578.8" width="152" height="38" rx="5"/><text><tspan x="323" y="602.0">Anime Music Video</tspan></text></g><g class="new"><rect x="247.25" y="657.0" width="152" height="38" rx="5"/><text><tspan x="323" y="680.3">Music Video</tspan></text></g></svg>
+<details class="tv"><summary>Show as a table</summary><div class="tvs" tabindex="0" role="region" aria-label="Links between capabilities"><table><thead><tr><th>Capability</th><th>Builds on</th></tr></thead><tbody><tr><td>Video to 3D Scene Reconstruction</td><td>Code Execution, 3D Modeling, Reference-Guided Visual Iteration</td></tr><tr><td>Image-to-Procedural 3D</td><td>Code Generation, 3D Modeling, Reference-Guided Visual Iteration</td></tr><tr><td>Animated 3D Film</td><td>Creative Direction, Evaluate Output, 3D Modeling, Timeline Animation</td></tr><tr><td>Playable 3D Game</td><td>Code Generation, Evaluate Output, Realtime 3D Scenes</td></tr><tr><td>Scroll-Driven Web Design</td><td>Design Generation, Scroll Animation</td></tr><tr><td>Scroll World</td><td>Scroll Animation</td></tr><tr><td>Character Story Video</td><td>Character Animation, Video Composition</td></tr><tr><td>Anime Music Video</td><td>Character Animation, Music Video, Video Captions</td></tr><tr><td>Music Video</td><td>Beat Synchronization, Video Composition</td></tr></tbody></table></div></details>
+</figure>
+
+<p>Two skills already in the tree moved as well. <code>fahniazz/cartoon-3d-short</code> and <code>fahniazz/minecraft-story</code> now sit under Character Story Video, share its top spot and rose from 3★ to 4★. Their proof did not change. The move lifted a limit on skills that do not hold the top spot.</p>
+<h2>The one to watch</h2>
+<p><a href="https://gaiaskilltree.com/named/report.html?id=img2threejs/img2threejs">img2threejs</a> turns a single photo into a 3D model made of code. It opens its own capability at 4★ and holds Origin, the top spot for its kind of work. No other skill in the tree does the same job yet, so the spot is open to a stronger one.</p>
+<h2>What we do not know yet</h2>
+<ul>
+  <li><strong>Do these skills give better results?</strong> We have not tested that. Their stars rest on public repositories: GitHub stars and work history. A GitHub star counts for the whole repository, not for one skill.</li>
+  <li><strong>Four requests still find nothing.</strong> They are math animation with Manim, cel-shaded anime characters, Seedance prompts and GLSL shaders. The tree does hold a Manim skill, but the search misses it.</li>
+  <li><strong>Two new capabilities have no skill of their own:</strong> Beat Synchronization and Music Video.</li>
+</ul>
+<h2>What to do next</h2>
+<ul>
+  <li><strong>Use one now.</strong> <a href="https://gaia-research.github.io/gaia-skill-heaven/">Skill Heaven</a> already finds them. The <code>gaia</code> command-line tool gets them with its next release.</li>
+  <li><strong>Do you know a skill for one of these gaps?</strong> <a href="https://gaiaskilltree.com/en/contributing.html">Propose it</a>.</li>
+</ul>
+<div class="references">
+  <div class="abstract-title" style="text-align: left; margin-bottom: 1.5rem;">References</div>
+  <div class="ref-item">[1] Registry data on 29 December 2026 (<code>d4baf170a</code>), compared with the state just before the merge (<code>fc3eb4f0e</code>).</div>
+  <div class="ref-item">[2] <a href="https://github.com/gaia-research/gaia-skill-tree/blob/main/evidence/oneshot/intake-2838/README.md">Decisions, sources and audit</a> for all 29 skills considered: 20 joined and nine wait.</div>
+  <div class="ref-item">[3] <a href="https://github.com/gaia-research/gaia-skill-tree/pull/2857">The merge</a> and the eight proposals it closed, #2838 to #2845.</div>
+  <div class="ref-item">[4] <a href="https://github.com/gaia-research/gaia-skill-tree/tree/main/founder/reports/3d-motion-skills-2026-12-29">The figures' data and script</a>, with the twelve requests and both sets of answers.</div>
+</div>
+
+    <div class="footer-nav">
+      <a href="../../index.html">← Back to Gaia</a>
+    </div>
+  </article>
+
+  <script>
+    const sidebar = document.getElementById('metaSidebar');
+    const openBtn = document.getElementById('viewChangelogBtn');
+    const closeBtn = document.getElementById('closeChangelogBtn');
+    if (openBtn) openBtn.addEventListener('click', () => sidebar.classList.add('open'));
+    if (closeBtn) closeBtn.addEventListener('click', () => sidebar.classList.remove('open'));
+    async function loadChangelog() {
+      try {
+        const res = await fetch('../../graph/gaia.json');
+        const gaia = await res.json();
+        const body = document.getElementById('changelogBody');
+        body.innerHTML = '';
+        let events = [];
+        gaia.skills.forEach(s => {
+          if (s.timeline) s.timeline.forEach(e => events.push({ ...e, skillName: s.name }));
+        });
+        events.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+        events.slice(0, 50).forEach(ev => {
+          const item = document.createElement('div');
+          item.style.cssText = 'margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid #111';
+          const header = document.createElement('div');
+          header.style.cssText = "font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:#666;margin-bottom:0.3rem";
+          header.textContent = `${new Date(ev.timestamp).toLocaleDateString()} · ${(ev.action || '').toUpperCase()}`;
+          const title = document.createElement('div');
+          title.style.cssText = 'font-weight:500;font-size:0.9rem;color:#fff';
+          title.textContent = ev.skillName || '';
+          const details = document.createElement('div');
+          details.style.cssText = 'font-size:0.8rem;color:#aaa;margin-top:0.2rem';
+          details.textContent = ev.details || '';
+          item.appendChild(header);
+          item.appendChild(title);
+          item.appendChild(details);
+          body.appendChild(item);
+        });
+      } catch (e) { console.error('Failed to load changelog', e); }
+    }
+    loadChangelog();
+
+    (function() {
+      var shareBtn = document.getElementById('reportShareBtn');
+      var copyBtn = document.getElementById('reportCopyLinkBtn');
+      function flashBtn(b) { b.classList.add('copied'); setTimeout(function() { b.classList.remove('copied'); }, 1500); }
+      if (shareBtn) shareBtn.addEventListener('click', function() {
+        var url = location.href, title = document.title;
+        if (navigator.share) { navigator.share({ title: title, url: url }).catch(function() {}); }
+        else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function() { flashBtn(shareBtn); }); }
+      });
+      if (copyBtn) copyBtn.addEventListener('click', function() {
+        if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function() { flashBtn(copyBtn); });
+      });
+    })();
+
+  </script>
+  <div id="site-footer-mount"></div>
+  <script src="../../js/site-footer.js"></script>
+</body>
+</html>
