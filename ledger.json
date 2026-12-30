@@ -1,5 +1,5 @@
 {
- "generation": 3128,
+ "generation": 3129,
  "lane": {
   "entries": [
    {
@@ -1337,14 +1337,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-92d1621fb8c0816c371c",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-12-30T04:30:54.498274Z",
+      "from": "dispatched",
+      "reason": "builder stopped: gaia steward evidence accept exited 4: 2 dispatch bundles match the debt (22bb8921419d, 39108176c429), both for dispatch-92d1621fb8c0816c371c; an earlier build and verdict from the prior day's rejected attempt are also on the ref. Choosing a bundle would be a guess about provenance, so no work was done and no --bundle was passed. (stop condition: BLOCKED: provenance unavailable (custody accept refused))",
+      "to": "escalated"
      }
     ],
-    "lastTransitionAt": "2026-12-30T02:57:06.158314Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-12-30T04:30:54.498274Z",
+    "lastVerdict": "escalate",
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "escalated"
    },
    {
     "attempts": 1,
@@ -234920,6 +234926,16 @@
      "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b8-refusal-py:d0b6b153f8934eb2",
      "emittedAt": "2026-12-30T02:57:06.158314Z",
      "idempotencyKey": "dispatch-92d1621fb8c0816c371c:2",
+     "outcome": {
+      "agentId": "builder-haiku-5.5-04a16f55124c",
+      "blocked": {
+       "reason": "gaia steward evidence accept exited 4: 2 dispatch bundles match the debt (22bb8921419d, 39108176c429), both for dispatch-92d1621fb8c0816c371c; an earlier build and verdict from the prior day's rejected attempt are also on the ref. Choosing a bundle would be a guess about provenance, so no work was done and no --bundle was passed.",
+       "stopCondition": "BLOCKED: provenance unavailable (custody accept refused)"
+      },
+      "effort": "medium",
+      "model": "haiku",
+      "summary": "custody accept refused: ambiguous dispatch bundle provenance"
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -234940,7 +234956,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20261230T025024Z-26c29f73/build-04a16f55124c.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-30T04:30:54.498241Z",
+     "status": "done",
      "stepId": "build:04a16f55124c:2",
      "type": "agent.build"
     },
@@ -235272,6 +235289,18 @@
      "model": "haiku",
      "role": "builder",
      "stepId": "build:939d0ac8ca0a:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "builder-haiku-5.5-04a16f55124c",
+     "at": "2026-12-30T04:30:54.498274Z",
+     "costUsd": null,
+     "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b8-refusal-py:d0b6b153f8934eb2",
+     "effort": "medium",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:04a16f55124c:2",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -236309,11 +236338,11 @@
      "stepId": "phase:class_a"
     },
     {
-     "at": "2026-12-30T02:57:06.158314Z",
+     "at": "2026-12-30T04:30:54.498241Z",
      "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b8-refusal-py:d0b6b153f8934eb2",
      "idempotencyKey": "dispatch-92d1621fb8c0816c371c:2",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:04a16f55124c:2"
     },
     {
@@ -236380,11 +236409,11 @@
    "tokensOut": 0,
    "trigger": "scheduled",
    "unresolvedWork": [],
-   "updatedAt": "2026-12-30T04:26:50.292663Z"
+   "updatedAt": "2026-12-30T04:30:54.498241Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-30T04:29:28.468240Z",
+ "updatedAt": "2026-12-30T04:30:54.504703Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -239261,11 +239290,28 @@
      "stepId": "verify:04a16f55124c:1",
      "tokensIn": null,
      "tokensOut": null
+    },
+    {
+     "agentId": "builder-haiku-5.5-04a16f55124c",
+     "at": "2026-12-30T04:30:54.498274Z",
+     "costUsd": null,
+     "effort": "medium",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:04a16f55124c:2",
+     "tokensIn": null,
+     "tokensOut": null
     }
    ],
    "attempt": 2,
    "authority": "B",
    "baseBranch": "dev/steward-integration",
+   "blocker": {
+    "agentId": "builder-haiku-5.5-04a16f55124c",
+    "reason": "gaia steward evidence accept exited 4: 2 dispatch bundles match the debt (22bb8921419d, 39108176c429), both for dispatch-92d1621fb8c0816c371c; an earlier build and verdict from the prior day's rejected attempt are also on the ref. Choosing a bundle would be a guess about provenance, so no work was done and no --bundle was passed.",
+    "recordedAt": "2026-12-30T04:30:54.498274Z",
+    "stopCondition": "BLOCKED: provenance unavailable (custody accept refused)"
+   },
    "branch": "steward/b/credential-review-04a16f55124c",
    "build": null,
    "createdAt": "2026-12-29T02:56:37.848668Z",
@@ -239294,6 +239340,12 @@
      "from": "blocked",
      "reason": "dispatched as dispatch-92d1621fb8c0816c371c (attempt 2)",
      "to": "building"
+    },
+    {
+     "at": "2026-12-30T04:30:54.498274Z",
+     "from": "building",
+     "reason": "builder stopped: gaia steward evidence accept exited 4: 2 dispatch bundles match the debt (22bb8921419d, 39108176c429), both for dispatch-92d1621fb8c0816c371c; an earlier build and verdict from the prior day's rejected attempt are also on the ref. Choosing a bundle would be a guess about provenance, so no work was done and no --bundle was passed. (stop condition: BLOCKED: provenance unavailable (custody accept refused))",
+     "to": "escalated"
     }
    ],
    "kind": "credential_review",
@@ -239311,8 +239363,8 @@
    "routine": "credential-review",
    "runId": "run-20261230T025024Z-26c29f73",
    "source": "secret-scan",
-   "state": "building",
-   "updatedAt": "2026-12-30T02:57:06.158314Z",
+   "state": "escalated",
+   "updatedAt": "2026-12-30T04:30:54.498274Z",
    "verification": null
   },
   "debt:credential_review:tests-steward-issuehygiene-test-e-steward-full-e:1ec57dbc5fd431f0": {
