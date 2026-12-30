@@ -1,0 +1,27 @@
+{
+  "id": "animated-3d-film",
+  "name": "Animated 3D Film",
+  "type": "fusion",
+  "description": "Produces animated 3D shots and short films through scripted modelling, rigging, acting, staging, lighting, rendering and finishing, with preview gates that must be judged before full production continues.",
+  "prerequisites": [
+    "creative-direction",
+    "evaluate-output",
+    "modeling-3d",
+    "timeline-animation"
+  ],
+  "derivatives": [],
+  "evidence": [],
+  "knownAgents": [],
+  "status": "provisional",
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "version": "0.1.0",
+  "timeline": [
+    {
+      "timestamp": "2026-12-29T11:20:06Z",
+      "action": "add",
+      "contributor": "mbtiongson1",
+      "details": "Added generic skill animated-3d-film"
+    }
+  ]
+}

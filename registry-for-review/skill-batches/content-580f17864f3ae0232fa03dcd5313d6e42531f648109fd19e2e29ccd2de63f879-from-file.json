@@ -12,7 +12,7 @@
       "type": "fusion",
       "prerequisites": [
         "code-execution",
-        "data-visualize"
+        "timeline-animation"
       ],
       "description": "Produces programmatic mathematical and algorithmic animations with high pedagogical and visual quality, utilizing LaTeX for notation and geometric coordinate systems for spatial layout.",
       "attribution": {
