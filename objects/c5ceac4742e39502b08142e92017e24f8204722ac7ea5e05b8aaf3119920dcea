@@ -1,0 +1,24 @@
+diff --git a/founder/steward/security-dispositions/209d89010236b210-4d54e332b887-0.json b/founder/steward/security-dispositions/209d89010236b210-4d54e332b887-0.json
+new file mode 100644
+index 000000000..31ce267ea
+--- /dev/null
++++ b/founder/steward/security-dispositions/209d89010236b210-4d54e332b887-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-steward-prmaintenance-test-readiness-safeg:209d89010236b210",
++  "path": "tests/steward/prmaintenance/test_readiness_safeguards.py",
++  "line": 253,
++  "pattern": "bearer-token",
++  "fingerprint": "4d54e332b887",
++  "occurrence": 0,
++  "contextSha256": "47f11c9e51e06564b5bcadd9a4efa14a4dc3595964b6b67ed7a033e49f6a0101",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "Line 253 is an assertion inside the test function that starts at line 232 of tests/steward/prmaintenance/test_readiness_safeguards.py. The assertion checks the request head captured by a loopback TLS server started in the same test (serve at line 242 region, LoopbackTls at line 213). The credential it names is the fixture token passed as the second argument to ex.HttpsTransport at line 242, a fixed literal defined inline in this test, not read from the environment or any file. The transport targets https://127.0.0.1 with a self-signed certificate from the certificate fixture (line 200) trusted only by the test context, so no live endpoint or real credential is involved. Line 254 asserts the same fixture token is absent from the reply repr, and lines 223 and 226 use a separate synthetic fixture token in the untrusted-certificate test. Searching the repository for the fixture token finds it only in this test file. The matched pattern is a header-format assertion on a test fixture value, not a secret.",
++  "author": "builder-haiku-5.5-b09de6c8",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
