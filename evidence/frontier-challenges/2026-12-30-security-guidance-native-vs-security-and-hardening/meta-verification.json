@@ -48,7 +48,7 @@
   "independence": "declared-unauthenticated",
   "declaredSession": {
     "harness": "Claude Code agent session",
-    "model": "claude-sonnet-5-5",
+    "model": "not recorded in this repository",
     "note": "Separate subagent session dispatched by the orchestrator on the same host as the runner. Declared, not authenticated."
   },
   "limitations": [
