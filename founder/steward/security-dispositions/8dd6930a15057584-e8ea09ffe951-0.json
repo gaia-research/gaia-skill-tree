@@ -11,8 +11,8 @@
   "disposition": "harmless-pattern",
   "evidence": "Line 135 is the last line of a multi-line closeMain(...) call inside performClosures in tests/steward/issuehygiene/test_e_steward_full_e2e.py (lines 126-146), passing forgeFactory as a lambda whose parameter list is repo and a credential-named parameter. The matched text is a Python lambda parameter name followed by a code attribute access (self.forge), not a string literal. self.forge is assigned at Steward.__init__ (line 97) from the FakeForge test double supplied by the test fixture, so the right-hand side is an in-memory object reference. Callers: performClosures is invoked at lines 210 and 239 of the same test module; closeMain is scripts.steward_issue_close.main (line 155 of that file), which accepts the forgeFactory callable. Reproduced from head 87670e24 with the draft helper: fingerprint e8ea09ffe951, line 135, pattern credential-assignment, one live finding for this debt.",
   "author": "claude-routine",
-  "verifiedBy": "",
-  "verifiedAt": "",
-  "verificationReceipt": "",
+  "verifiedBy": "verifier-sonnet-5.5-de7841d605ad",
+  "verifiedAt": "2026-12-30T05:21:27Z",
+  "verificationReceipt": "cred-verify-de7841d605ad-20261230",
   "founderRuling": "steward-credential-reconciliation-2283"
 }

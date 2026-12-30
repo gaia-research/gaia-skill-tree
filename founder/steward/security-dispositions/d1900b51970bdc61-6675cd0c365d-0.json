@@ -11,8 +11,8 @@
   "disposition": "synthetic-fixture",
   "evidence": "Line 40 of tests/steward/test_desk.py is a module-level constant assignment to a GitHub personal access token shaped placeholder. Its body is a sequential run of digits and letters in alphabet order (0-9 then a-z), which an issued GitHub token cannot be, since issued tokens are random. The provenance comment at lines 34-35 of the same file states the sentinels are synthetic positive fixtures obtained from no credential issuer. Callers, checked by a file-scoped search of this file: line 187 (value field of a synthetic finding), line 189 (token field) and line 200 (the loop asserting the value never appears in rendered output). Context hash 765fbedf reproduced from the current head by the draft command and matches the FD-01 review list entry. Policy D2 (steward-security-fixtures-2283).",
   "author": "builder-haiku-5.5",
-  "verifiedBy": "",
-  "verifiedAt": "",
-  "verificationReceipt": "",
+  "verifiedBy": "verifier-sonnet-5.5-939d0ac8ca0a",
+  "verifiedAt": "2026-12-30T05:21:27Z",
+  "verificationReceipt": "cred-verify-939d0ac8ca0a-20261230",
   "founderRuling": "steward-credential-reconciliation-2283"
 }

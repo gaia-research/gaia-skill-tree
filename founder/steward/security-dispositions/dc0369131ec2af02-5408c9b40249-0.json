@@ -11,8 +11,8 @@
   "disposition": "harmless-pattern",
   "evidence": "The flagged line 46 is a local-name assignment inside the raceActor test helper (test_coordination_processes.py:22-56). Its right-hand side is an attribute read from the Result returned by coord.reserve(...) on the line above. It is not a string literal. reserve() at src/gaia_cli/steward/prmaintenance/coordination.py:701-707 returns self._transition(...), and the Result dataclass (coordination.py:219-222) carries an optional Token built by the ledger transition, so the value is a generated operation token. The pattern fires on the local name, not on any secret value. The finding is listed in founder ruling steward-credential-review-list-fd-01 (line 100, contextSha256 f627e845...), so it is covered by the approved review list.",
   "author": "builder-haiku-5.5-d5b3fdab",
-  "verifiedBy": "",
-  "verifiedAt": "",
-  "verificationReceipt": "",
+  "verifiedBy": "verifier-sonnet-5.5-d5b3fdabd1a0",
+  "verifiedAt": "2026-12-30T05:21:27Z",
+  "verificationReceipt": "cred-verify-d5b3fdabd1a0-20261230",
   "founderRuling": "steward-credential-reconciliation-2283"
 }
