@@ -1,5 +1,5 @@
 {
- "generation": 3096,
+ "generation": 3097,
  "lane": {
   "entries": [
    {
@@ -9126,7 +9126,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-30T02:50:24.362448Z",
-   "expiresAt": "2026-12-30T03:20:44.684389Z",
+   "expiresAt": "2026-12-30T03:21:04.670155Z",
    "holder": "run-20261230T025024Z-26c29f73"
   }
  },
@@ -234810,6 +234810,17 @@
    "actor": "cli",
    "agentAssignments": [],
    "branches": [],
+   "censusRefreshes": [
+    {
+     "at": "2026-12-30T02:51:04.042333Z",
+     "census": "issues",
+     "detail": "the collector exited 0",
+     "now": "complete",
+     "phase": "observe",
+     "state": "refreshed",
+     "was": "missing"
+    }
+   ],
    "ciResults": [],
    "costUsd": 0.0,
    "decisions": [],
@@ -234877,7 +234888,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-30T02:50:44.684566Z",
+ "updatedAt": "2026-12-30T02:51:04.670505Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
