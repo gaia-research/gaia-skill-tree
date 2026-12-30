@@ -1,5 +1,5 @@
 {
- "generation": 3165,
+ "generation": 3166,
  "lane": {
   "entries": [
    {
@@ -9283,7 +9283,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-30T04:27:03.323635Z",
-   "expiresAt": "2026-12-30T05:59:25.612869Z",
+   "expiresAt": "2026-12-30T05:59:31.158915Z",
    "holder": "run-20261230T025024Z-26c29f73"
   }
  },
@@ -236112,7 +236112,7 @@
     "push": true,
     "routine": null
    },
-   "phase": "verify",
+   "phase": "reobserve",
    "phases": {
     "class_a": {
      "issueClosures": {
@@ -236742,25 +236742,8 @@
     "verify": {
      "deferred": [],
      "expired": [],
-     "results": [
-      {
-       "debtId": "debt:credential_review:tests-steward-prmaintenance-test-readiness-safeg:02b3664a77456f9b",
-       "receipt": "steward-20261230T050149Z-87b9de5d55a00f69",
-       "result": "awaiting-verifier",
-       "verdict": "pending"
-      },
-      {
-       "debtId": "debt:credential_review:tests-steward-test-desk-py:bbe4127f5cb98ed0",
-       "receipt": "steward-20261230T050948Z-7ee6d5ad6dc88731",
-       "result": "awaiting-verifier",
-       "verdict": "pending"
-      }
-     ],
-     "scansShared": {
-      "checkout": 0,
-      "unpatched": 1
-     },
-     "status": "awaiting-verifier"
+     "results": [],
+     "status": "ok"
     }
    },
    "proofArtifacts": [
@@ -237046,6 +237029,12 @@
      "kind": "lead.integrate",
      "status": "done",
      "stepId": "integrate:939d0ac8ca0a:1"
+    },
+    {
+     "at": "2026-12-30T05:29:30.641292Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:verify"
     }
    ],
    "thinkingEfforts": [
@@ -237059,7 +237048,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-30T05:29:25.614344Z",
+ "updatedAt": "2026-12-30T05:29:31.159144Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
