@@ -1,0 +1,36 @@
+{
+  "handle": "egsecda",
+  "namedSkills": [
+    {
+      "id": "egsecda/vocaloid-style-mv",
+      "name": "Vocaloid-Style MV",
+      "level": "3★",
+      "trustMagnitude": 59.82,
+      "overallTrustGrade": "B",
+      "fusionScore": 180.0,
+      "contributor": "egsecda",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/egsecda/vocaloid-style-mv.json"
+      },
+      "genericSkillRef": "anime-music-video"
+    }
+  ],
+  "namedSkillsCount": 1,
+  "topSkill": {
+    "id": "egsecda/vocaloid-style-mv",
+    "level": "3★",
+    "trustMagnitude": 59.82
+  },
+  "prestigeScore": 59.82,
+  "gradeDistribution": {
+    "B": 1
+  },
+  "_links": {
+    "self": "/api/v1/contributors/egsecda.json",
+    "list": "/api/v1/contributors/index.json"
+  }
+}

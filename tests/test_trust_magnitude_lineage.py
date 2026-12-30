@@ -241,7 +241,13 @@ def test_every_undeclared_registry_record_scores_as_the_base_revision(tmp_path, 
         from publication_context import project_suite_metadata
 
         skillMap = project_suite_metadata(skillMap, ROOT)
-    undeclared = {sid: s for sid, s in skillMap.items() if "/" in sid and not tm.lineageRepositories(s)}
+    # A capstone whose suiteRef is its own id is out of scope: the base engine
+    # capped it as its own component, and #2601 L5 fixed that on purpose
+    # (see test_self_referential_capstone_is_not_capped_as_its_own_component).
+    undeclared = {
+        sid: s for sid, s in skillMap.items()
+        if "/" in sid and not tm.lineageRepositories(s) and s.get("suiteRef") != sid
+    }
     assert len(undeclared) > 100
     differences = [
         sid for sid, skill in sorted(undeclared.items())

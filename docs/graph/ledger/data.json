@@ -88,6 +88,16 @@
         "contributor": "panniantong"
       }
     ],
+    "animated-3d-film": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "remi-kailli/procedural-blender-animation",
+        "contributor": "remi-kailli"
+      }
+    ],
     "animation-performance": [
       {
         "origin": true,
@@ -96,6 +106,16 @@
         "redacted": false,
         "id": "emilkowalski/animation-performance",
         "contributor": "emilkowalski"
+      }
+    ],
+    "anime-music-video": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "egsecda/vocaloid-style-mv",
+        "contributor": "egsecda"
       }
     ],
     "architecture-diagram": [
@@ -254,6 +274,34 @@
         "redacted": false,
         "id": "aj-geddes/causal-inference",
         "contributor": "aj-geddes"
+      }
+    ],
+    "character-animation": [
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "remi-kailli/three-d-body-animation",
+        "contributor": "remi-kailli"
+      }
+    ],
+    "character-story-video": [
+      {
+        "origin": true,
+        "level": "4★",
+        "status": "named",
+        "redacted": false,
+        "id": "fahniazz/cartoon-3d-short",
+        "contributor": "fahniazz"
+      },
+      {
+        "origin": true,
+        "level": "4★",
+        "status": "named",
+        "redacted": false,
+        "id": "fahniazz/minecraft-story",
+        "contributor": "fahniazz"
       }
     ],
     "ci-churn-analysis": [
@@ -604,6 +652,14 @@
         "redacted": false,
         "id": "garrytan/qa",
         "contributor": "garrytan"
+      },
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "majidmanzarpour/threejs-qa-release",
+        "contributor": "majidmanzarpour"
       }
     ],
     "engineering-discipline": [
@@ -642,6 +698,14 @@
         "redacted": false,
         "id": "garrytan/plan-ceo-review",
         "contributor": "garrytan"
+      },
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "remi-kailli/three-d-quality-review",
+        "contributor": "remi-kailli"
       }
     ],
     "executing-plans": [
@@ -732,6 +796,16 @@
         "redacted": false,
         "id": "upsonic/unittest-generator",
         "contributor": "upsonic"
+      }
+    ],
+    "generative-media": [
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "majidmanzarpour/threejs-audio-generator",
+        "contributor": "majidmanzarpour"
       }
     ],
     "ghostwrite": [
@@ -916,6 +990,24 @@
         "redacted": false,
         "id": "leonxlnx/imagegen-frontend-web",
         "contributor": "leonxlnx"
+      },
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "majidmanzarpour/threejs-image-generator",
+        "contributor": "majidmanzarpour"
+      }
+    ],
+    "image-to-procedural-3d": [
+      {
+        "origin": true,
+        "level": "4★",
+        "status": "named",
+        "redacted": false,
+        "id": "img2threejs/img2threejs",
+        "contributor": "img2threejs"
       }
     ],
     "implement-with-discernment": [
@@ -1136,6 +1228,16 @@
         "contributor": "firecrawl"
       }
     ],
+    "mathematical-animation": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "adithya-s-k/manimce-best-practices",
+        "contributor": "adithya-s-k"
+      }
+    ],
     "mattpocock-misc": [
       {
         "origin": true,
@@ -1212,6 +1314,32 @@
         "redacted": false,
         "id": "t3dotgg/full-stop",
         "contributor": "t3dotgg"
+      }
+    ],
+    "modeling-3d": [
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "remi-kailli/three-d-character-modeling",
+        "contributor": "remi-kailli"
+      },
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "remi-kailli/three-d-face-modeling",
+        "contributor": "remi-kailli"
+      },
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "remi-kailli/three-d-modeling",
+        "contributor": "remi-kailli"
       }
     ],
     "molecular-machine-learning": [
@@ -1362,6 +1490,16 @@
         "redacted": false,
         "id": "ruvnet/ruflo-v3",
         "contributor": "ruvnet"
+      }
+    ],
+    "playable-3d-game": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "majidmanzarpour/threejs-game-director",
+        "contributor": "majidmanzarpour"
       }
     ],
     "postgres-best-practices": [
@@ -1520,6 +1658,16 @@
         "redacted": false,
         "id": "vercel-labs/vercel-react-best-practices",
         "contributor": "vercel-labs"
+      }
+    ],
+    "realtime-3d-scenes": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "cloudai-x/threejs-fundamentals",
+        "contributor": "cloudai-x"
       }
     ],
     "reasoning-pattern-bank": [
@@ -1690,6 +1838,16 @@
         "redacted": false,
         "id": "garrytan/schema-unify",
         "contributor": "garrytan"
+      }
+    ],
+    "scroll-animation": [
+      {
+        "origin": true,
+        "level": "4★",
+        "status": "named",
+        "redacted": false,
+        "id": "greensock/gsap-scrolltrigger",
+        "contributor": "greensock"
       }
     ],
     "scroll-driven-web-design": [
@@ -2126,6 +2284,16 @@
         "contributor": "heygen-com"
       }
     ],
+    "video-to-3d": [
+      {
+        "origin": true,
+        "level": "4★",
+        "status": "named",
+        "redacted": false,
+        "id": "tielixir/blender-anything",
+        "contributor": "tielixir"
+      }
+    ],
     "vision-qa": [
       {
         "origin": true,
@@ -2245,16 +2413,16 @@
       }
     ]
   },
-  "generatedAt": "2026-12-28T09:03:17Z",
+  "generatedAt": "2026-12-29T12:01:30Z",
   "summary": {
-    "total": 360,
+    "total": 380,
     "S": 3,
-    "A": 59,
-    "B": 61,
-    "C": 235,
+    "A": 62,
+    "B": 66,
+    "C": 247,
     "ungraded": 2,
     "floor": 0,
-    "up": 8
+    "up": 6
   },
   "rows": [
     {
@@ -2742,6 +2910,24 @@
       "branch": "unique"
     },
     {
+      "skillId": "greensock/gsap-scrolltrigger",
+      "tm": 135.28,
+      "grade": "A",
+      "currentStars": "4★",
+      "storedStars": "4★",
+      "mayStars": "4★",
+      "juneStars": "4★",
+      "g7Stars": "4★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "repo-own": 19.27,
+        "github-stars-own": 116.01
+      },
+      "origin": true,
+      "branch": "unique"
+    },
+    {
       "skillId": "cathrynlavery/diagram-design",
       "tm": 132.67,
       "grade": "A",
@@ -2790,6 +2976,24 @@
       "apexResults": null,
       "typeBreakdown": {
         "github-stars-own": 130.23
+      },
+      "origin": true,
+      "branch": "unique"
+    },
+    {
+      "skillId": "img2threejs/img2threejs",
+      "tm": 130.15,
+      "grade": "A",
+      "currentStars": "4★",
+      "storedStars": "4★",
+      "mayStars": "4★",
+      "juneStars": "4★",
+      "g7Stars": "4★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "github-stars-own": 118.42,
+        "repo-own": 11.74
       },
       "origin": true,
       "branch": "unique"
@@ -3221,6 +3425,24 @@
       "branch": "unique"
     },
     {
+      "skillId": "tielixir/blender-anything",
+      "tm": 115.56,
+      "grade": "A",
+      "currentStars": "4★",
+      "storedStars": "4★",
+      "mayStars": "4★",
+      "juneStars": "4★",
+      "g7Stars": "4★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "repo-own": 30.07,
+        "github-stars-own": 85.49
+      },
+      "origin": true,
+      "branch": "unique"
+    },
+    {
       "skillId": "k-dense-ai/deepchem",
       "tm": 111.0,
       "grade": "A",
@@ -3319,19 +3541,19 @@
       "skillId": "fahniazz/cartoon-3d-short",
       "tm": 105.8,
       "grade": "A",
-      "currentStars": "3★",
-      "storedStars": "3★",
-      "mayStars": "3★",
-      "juneStars": "3★",
+      "currentStars": "4★",
+      "storedStars": "4★",
+      "mayStars": "4★",
+      "juneStars": "4★",
       "g7Stars": "4★",
-      "flag": "[up]",
+      "flag": "",
       "apexResults": null,
       "typeBreakdown": {
         "github-stars-own": 69.8,
         "repo-own": 36.0
       },
-      "origin": false,
-      "branch": "standard"
+      "origin": true,
+      "branch": "unique"
     },
     {
       "skillId": "fahniazz/minecraft-shorts",
@@ -3355,19 +3577,19 @@
       "skillId": "fahniazz/minecraft-story",
       "tm": 105.8,
       "grade": "A",
-      "currentStars": "3★",
-      "storedStars": "3★",
-      "mayStars": "3★",
-      "juneStars": "3★",
+      "currentStars": "4★",
+      "storedStars": "4★",
+      "mayStars": "4★",
+      "juneStars": "4★",
       "g7Stars": "4★",
-      "flag": "[up]",
+      "flag": "",
       "apexResults": null,
       "typeBreakdown": {
         "github-stars-own": 69.8,
         "repo-own": 36.0
       },
-      "origin": false,
-      "branch": "standard"
+      "origin": true,
+      "branch": "unique"
     },
     {
       "skillId": "fahniazz/captions",
@@ -3424,6 +3646,24 @@
       },
       "origin": true,
       "branch": "suite"
+    },
+    {
+      "skillId": "cloudai-x/threejs-fundamentals",
+      "tm": 98.14,
+      "grade": "B",
+      "currentStars": "3★",
+      "storedStars": "3★",
+      "mayStars": "3★",
+      "juneStars": "3★",
+      "g7Stars": "3★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "repo-own": 1.35,
+        "github-stars-own": 96.79
+      },
+      "origin": true,
+      "branch": "standard"
     },
     {
       "skillId": "obra/verification-before-completion",
@@ -3634,6 +3874,24 @@
       },
       "origin": true,
       "branch": "standard"
+    },
+    {
+      "skillId": "majidmanzarpour/threejs-game-director",
+      "tm": 92.65,
+      "grade": "B",
+      "currentStars": "3★",
+      "storedStars": "3★",
+      "mayStars": "3★",
+      "juneStars": "3★",
+      "g7Stars": "3★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "repo-own": 1.25,
+        "github-stars-own": 91.4
+      },
+      "origin": true,
+      "branch": "suite"
     },
     {
       "skillId": "nateherkai/scroll-craft",
@@ -3893,6 +4151,24 @@
       "branch": "standard"
     },
     {
+      "skillId": "adithya-s-k/manimce-best-practices",
+      "tm": 77.24,
+      "grade": "B",
+      "currentStars": "3★",
+      "storedStars": "3★",
+      "mayStars": "3★",
+      "juneStars": "3★",
+      "g7Stars": "3★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "repo-own": 1.27,
+        "github-stars-own": 75.97
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
       "skillId": "firecrawl/firecrawl-skills",
       "tm": 72.86,
       "grade": "B",
@@ -4090,6 +4366,24 @@
       "branch": "standard"
     },
     {
+      "skillId": "egsecda/vocaloid-style-mv",
+      "tm": 59.82,
+      "grade": "B",
+      "currentStars": "3★",
+      "storedStars": "3★",
+      "mayStars": "3★",
+      "juneStars": "3★",
+      "g7Stars": "3★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "repo-own": 4.82,
+        "github-stars-own": 55.01
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
       "skillId": "theqtcompanyrnd/qt-qml-review",
       "tm": 59.74,
       "grade": "B",
@@ -4161,6 +4455,24 @@
       },
       "origin": true,
       "branch": "standard"
+    },
+    {
+      "skillId": "remi-kailli/procedural-blender-animation",
+      "tm": 56.06,
+      "grade": "B",
+      "currentStars": "3★",
+      "storedStars": "3★",
+      "mayStars": "3★",
+      "juneStars": "3★",
+      "g7Stars": "3★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "repo-own": 4.88,
+        "github-stars-own": 51.18
+      },
+      "origin": true,
+      "branch": "suite"
     },
     {
       "skillId": "garrytan/db-repair",
@@ -6605,6 +6917,114 @@
       "branch": "standard"
     },
     {
+      "skillId": "majidmanzarpour/threejs-audio-generator",
+      "tm": 49.9,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "2★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "repo-own": 0.67,
+        "github-stars-own": 49.23
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
+      "skillId": "majidmanzarpour/threejs-debug-profiler",
+      "tm": 49.9,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "2★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "repo-own": 0.67,
+        "github-stars-own": 49.23
+      },
+      "origin": false,
+      "branch": "standard"
+    },
+    {
+      "skillId": "majidmanzarpour/threejs-game-ui-designer",
+      "tm": 49.9,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "2★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "repo-own": 0.67,
+        "github-stars-own": 49.23
+      },
+      "origin": false,
+      "branch": "standard"
+    },
+    {
+      "skillId": "majidmanzarpour/threejs-gameplay-systems",
+      "tm": 49.9,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "2★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "repo-own": 0.67,
+        "github-stars-own": 49.23
+      },
+      "origin": false,
+      "branch": "standard"
+    },
+    {
+      "skillId": "majidmanzarpour/threejs-image-generator",
+      "tm": 49.9,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "2★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "repo-own": 0.67,
+        "github-stars-own": 49.23
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
+      "skillId": "majidmanzarpour/threejs-qa-release",
+      "tm": 49.9,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "2★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "repo-own": 0.67,
+        "github-stars-own": 49.23
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
       "skillId": "obra/dispatching-parallel-agents",
       "tm": 49.9,
       "grade": "C",
@@ -6708,6 +7128,114 @@
       "typeBreakdown": {
         "github-stars-own": 39.29,
         "repo-own": 10.61
+      },
+      "origin": false,
+      "branch": "standard"
+    },
+    {
+      "skillId": "remi-kailli/three-d-body-animation",
+      "tm": 49.9,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "2★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "repo-own": 4.34,
+        "github-stars-own": 45.56
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
+      "skillId": "remi-kailli/three-d-character-modeling",
+      "tm": 49.9,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "2★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "repo-own": 4.34,
+        "github-stars-own": 45.56
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
+      "skillId": "remi-kailli/three-d-face-modeling",
+      "tm": 49.9,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "2★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "repo-own": 4.34,
+        "github-stars-own": 45.56
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
+      "skillId": "remi-kailli/three-d-modeling",
+      "tm": 49.9,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "2★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "repo-own": 4.34,
+        "github-stars-own": 45.56
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
+      "skillId": "remi-kailli/three-d-quality-review",
+      "tm": 49.9,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "2★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "repo-own": 4.34,
+        "github-stars-own": 45.56
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
+      "skillId": "remi-kailli/three-d-staging",
+      "tm": 49.9,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "2★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "repo-own": 4.34,
+        "github-stars-own": 45.56
       },
       "origin": false,
       "branch": "standard"

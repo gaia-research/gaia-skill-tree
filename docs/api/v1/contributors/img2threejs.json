@@ -1,0 +1,36 @@
+{
+  "handle": "img2threejs",
+  "namedSkills": [
+    {
+      "id": "img2threejs/img2threejs",
+      "name": "img2threejs",
+      "level": "4★",
+      "trustMagnitude": 130.15,
+      "overallTrustGrade": "A",
+      "fusionScore": 100.0,
+      "contributor": "img2threejs",
+      "type": "fusion",
+      "branch": "unique",
+      "rankWord": "Unique",
+      "medallion": "◉",
+      "_links": {
+        "self": "/api/v1/skills/img2threejs/img2threejs.json"
+      },
+      "genericSkillRef": "image-to-procedural-3d"
+    }
+  ],
+  "namedSkillsCount": 1,
+  "topSkill": {
+    "id": "img2threejs/img2threejs",
+    "level": "4★",
+    "trustMagnitude": 130.15
+  },
+  "prestigeScore": 130.15,
+  "gradeDistribution": {
+    "A": 1
+  },
+  "_links": {
+    "self": "/api/v1/contributors/img2threejs.json",
+    "list": "/api/v1/contributors/index.json"
+  }
+}
