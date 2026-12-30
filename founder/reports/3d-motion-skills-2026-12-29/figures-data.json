@@ -1,0 +1,46 @@
+{
+  "registryBefore": "fc3eb4f0e77a99d8b65f55e383dee58b5aba9eed",
+  "registryAfter": "d4baf170a4878aaad0883e19231ea409a7585e74",
+  "probeNote": "Twelve requests written during the research that found the skills. Same wording both times, Skill Heaven's summon tool, Hell lane, live gaiaskilltree.com. 28 December summoned for real; 29 December ran in preview.",
+  "probe": [
+    {"ask": "Turn this photo into an editable three.js 3D model", "before": null, "now": "img2threejs/img2threejs", "verdict": "right"},
+    {"ask": "Build a three.js 3D scene for my website", "before": "fahniazz/cartoon-3d-short", "beforeRight": false, "now": "cloudai-x/threejs-fundamentals", "verdict": "right"},
+    {"ask": "Model this object in Blender", "before": "huggingface/huggingface-vision-trainer", "beforeRight": false, "now": "tielixir/blender-anything", "verdict": "right"},
+    {"ask": "Reconstruct a room in Blender from phone video", "before": null, "now": "tielixir/blender-anything", "verdict": "right"},
+    {"ask": "Make a playable 3D browser game", "before": null, "now": "majidmanzarpour/threejs-gameplay-systems", "verdict": "right"},
+    {"ask": "Make an anime music video for my song", "before": null, "now": "egsecda/vocaloid-style-mv", "verdict": "right"},
+    {"ask": "Scroll-driven 3D landing page", "before": "oso95/scroll-world", "beforeRight": true, "now": "oso95/scroll-world", "verdict": "right"},
+    {"ask": "Rig and animate a 3D character", "before": null, "now": "remi-kailli/three-d-character-modeling", "verdict": "partly"},
+    {"ask": "Animate a math explanation with manim", "before": null, "now": null, "verdict": "none"},
+    {"ask": "Anime cel-shaded 3D character", "before": null, "now": null, "verdict": "none"},
+    {"ask": "Write a Seedance prompt for an anime fight video", "before": null, "now": null, "verdict": "none"},
+    {"ask": "Write a GLSL shader", "before": null, "now": null, "verdict": "none"}
+  ],
+  "groups": [
+    {"title": "Make 3D from what you have", "skills": {
+      "img2threejs/img2threejs": "Rebuilds the object in one photo as a 3D model written in code, so you can edit it.",
+      "tielixir/blender-anything": "Rebuilds a real place or object in Blender, at true scale, from phone video."}},
+    {"title": "Build for the browser", "skills": {
+      "greensock/gsap-scrolltrigger": "GSAP's own guide to tying animation to scrolling.",
+      "cloudai-x/threejs-fundamentals": "Sets up a live 3D scene in Three.js and keeps it fast."}},
+    {"title": "Animate", "skills": {
+      "egsecda/vocaloid-style-mv": "Turns a song and its lyrics into an anime music video that follows the beat.",
+      "adithya-s-k/manimce-best-practices": "Guides math animation in Manim, the open-source math animation tool."}},
+    {"title": "A 3D game team: one director and six specialists", "skills": {
+      "majidmanzarpour/threejs-game-director": "Runs a browser game from first playable version to release.",
+      "majidmanzarpour/threejs-gameplay-systems": "Builds the core loop, controls, camera and scoring.",
+      "majidmanzarpour/threejs-game-ui-designer": "Designs menus, touch controls and on-screen displays.",
+      "majidmanzarpour/threejs-image-generator": "Makes concept art, textures and icons. Needs a Gemini API key.",
+      "majidmanzarpour/threejs-audio-generator": "Makes sound effects, music and voices. Needs an ElevenLabs API key.",
+      "majidmanzarpour/threejs-debug-profiler": "Finds the cause of bugs and slow frames.",
+      "majidmanzarpour/threejs-qa-release": "Plays the game in a real browser before it ships."}},
+    {"title": "A 3D film crew: one director and six specialists", "skills": {
+      "remi-kailli/procedural-blender-animation": "Runs a Blender film from brief to final render, with previews to approve on the way.",
+      "remi-kailli/three-d-staging": "Plans the story beats, storyboard and cameras.",
+      "remi-kailli/three-d-modeling": "Builds props and sets from references.",
+      "remi-kailli/three-d-character-modeling": "Models a full character, ready to rig.",
+      "remi-kailli/three-d-face-modeling": "Models a face that can hold expressions.",
+      "remi-kailli/three-d-body-animation": "Animates poses, weight and walking.",
+      "remi-kailli/three-d-quality-review": "Checks finished 3D work against set criteria."}}
+  ]
+}
