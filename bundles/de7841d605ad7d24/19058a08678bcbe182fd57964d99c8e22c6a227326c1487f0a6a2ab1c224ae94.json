@@ -1,0 +1,37 @@
+{
+  "bundleId": "19058a08678bcbe182fd57964d99c8e22c6a227326c1487f0a6a2ab1c224ae94",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "1c2669aeb81c3bc815f3ebd4bf08add77e0427de21f31565e4b888115a437410",
+        "size": 1890
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "1f17614bd2f1fe39e3e1fb5156c9b2643c2c8016e4378120b0de3b55c23a0b30",
+        "size": 3752
+      }
+    },
+    "debtId": "debt:credential_review:tests-steward-issuehygiene-test-e-steward-full-e:1ec57dbc5fd431f0",
+    "dispatchId": "dispatch-7f1160d123f1ea530b58",
+    "dispatchReceiptId": "steward-20261230T025950Z-1b247d7f96801f16",
+    "kind": "build",
+    "noChange": false,
+    "parent": "7c88a80ce0887767e9c808202364eaf2c6aabd0406302c91109631bd5ba2bcb1",
+    "scanReceiptId": "steward-20261230T025950Z-1e99060c8ed2235c",
+    "sourceCommit": "4e9eab51e3c73aba7ab33f880588a1810bdbfa80",
+    "summary": "credential-review disposition record(s) drafted for one test file, evidence described without quoting; verified fields left empty",
+    "writer": {
+      "agentId": "builder-haiku-5.5-de7841d605ad",
+      "effort": "medium",
+      "model": "haiku",
+      "role": "builder",
+      "runId": "run-20261230T025024Z-26c29f73"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-30T04:25:47Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
