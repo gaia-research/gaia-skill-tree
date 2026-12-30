@@ -90,6 +90,7 @@ def test_pull_request_fetches_an_event_base_the_shallow_checkout_lacks(tmp_path)
     git("config", "user.email", "ci@example.invalid", cwd=origin)
     git("config", "user.name", "ci", cwd=origin)
     git("config", "uploadpack.allowReachableSHA1InWant", "true", cwd=origin)
+    git("config", "commit.gpgsign", "false", cwd=origin)
 
     def commit(name):
         (origin / name).write_text(name, encoding="utf-8")
