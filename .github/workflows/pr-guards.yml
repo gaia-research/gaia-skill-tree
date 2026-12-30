@@ -200,9 +200,21 @@ jobs:
       - name: Run guards
         env:
           BEFORE: ${{ github.event.before }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           set -euo pipefail
+          # The HTML sink ratchet compares against the event's exact
+          # pull_request.base.sha. That commit is often not the merge commit's
+          # first parent (the base branch moved after the PR was last updated),
+          # so the depth-2 checkout may not hold it: fetch that exact commit
+          # (#2862). A fetch failure leaves it missing and the ratchet fails
+          # closed, as before.
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ] && [ -n "${BASE_SHA:-}" ]; then
+            if ! git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null; then
+              git fetch --no-tags --depth=1 origin "$BASE_SHA" || echo "::warning::could not fetch PR base ${BASE_SHA}"
+            fi
+          fi
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ] && git rev-parse -q --verify HEAD^2 >/dev/null; then
             git diff --name-only HEAD^1 HEAD > "$RUNNER_TEMP/changed-files.txt"
             python scripts/pr_guards.py --files-from "$RUNNER_TEMP/changed-files.txt"
