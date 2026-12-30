@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:tests-steward-issuehygiene-test-pilot-replay-har:b69258cafaacde67",
+      "exitCode": 0,
+      "output": "[\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:tests-steward-issuehygiene-test-pilot-replay-har:0c482a7dec2a45cf\",\n    \"path\": \"tests/steward/issuehygiene/test_pilot_replay_hardening.py\",\n    \"line\": 76,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"64b97d51f67f\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"f065d06850725fc066de03b98e2bde2d69b6dd7b206fd9b598615b979960b83b\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  }\n]\n"
+    },
+    {
+      "contractIndex": 1,
+      "command": "python scripts/check_security_dispositions.py",
+      "exitCode": 0,
+      "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here\n"
+    },
+    {
+      "contractIndex": 1,
+      "command": "python -m pytest tests/steward/test_credential_dispositions.py",
+      "exitCode": 0,
+      "output": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0\nrootdir: /home/user/gaia-skill-tree\nconfigfile: pyproject.toml\nplugins: platformdirs-4.16.0, timeout-2.4.0, xdist-3.9.0\ntimeout: 60.0s\ntimeout method: thread\ntimeout func_only: False\ncollected 257 items\n\ntests/steward/test_credential_dispositions.py .......................... [ 10%]\n........................................................................ [ 38%]\n........................................................................ [ 66%]\n........................................................................ [ 94%]\n...............                                                          [100%]\n\n============================= 257 passed in 10.67s =============================\n"
+    },
+    {
+      "contractIndex": 1,
+      "command": "gaia steward scan",
+      "exitCode": 0,
+      "output": "Gaia Steward scan\nObservations       285\nOpen debt          117\nCreated            0\nUpdated            117\nResolved           0\nCoverage unknown   0\nAuthority          A 1  B 116  C 0\nModel dispatches   0\nRepairs            0\nBlocked            0\nResult             debt_reported\nReceipt            .gaia/steward/receipts/steward-20261230T034220Z-0b395495a114c981.json\n"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --name-only dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/0c482a7dec2a45cf-64b97d51f67f-0.json\n"
+    },
+    {
+      "contractIndex": 3,
+      "command": "python3 -c \"import json;print(json.load(open('/home/user/gaia-skill-tree/founder/steward/security-dispositions/0c482a7dec2a45cf-64b97d51f67f-0.json'))['evidence'])\"",
+      "exitCode": 0,
+      "output": "Line 76 is a URL literal in the parametrize list at lines 72-81 of test_github_remote_forms_name_the_pilot_repository (test at lines 82-83), which asserts githubRepoOf(url) equals the pilot REPO. The flagged token is the userinfo placeholder in the authority; its secret slot is the literal word redacted, so the case checks that userinfo is stripped, not a credential. Sole caller of the value: githubRepoOf in src/gaia_cli/steward/issuehygiene/pilotledger.py line 84, a pure string parser with no network or environment read. Source of the value: authored in this test file, not read from the environment or any external source. Fingerprint 64b97d51f67f matches the debt observation of 2026-12-30T03:02:37Z; the flagged line is unchanged on this head. Decided under D2 (steward-security-fixtures-2283).\n"
+    },
+    {
+      "contractIndex": 4,
+      "command": "python3 -c \"import json;d=json.load(open('/home/user/gaia-skill-tree/founder/steward/security-dispositions/0c482a7dec2a45cf-64b97d51f67f-0.json'));print({k:d[k] for k in ('verifiedBy','verifiedAt','verificationReceipt')})\"",
+      "exitCode": 0,
+      "output": "{'verifiedBy': '', 'verifiedAt': '', 'verificationReceipt': ''}\n"
+    },
+    {
+      "contractIndex": 5,
+      "command": "statement",
+      "exitCode": 0,
+      "output": "Independent review is not performed by the builder. The diff and transcript are handed to a different agent after report; no review result is claimed here."
+    }
+  ]
+}
