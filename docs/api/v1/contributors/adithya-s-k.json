@@ -1,0 +1,36 @@
+{
+  "handle": "adithya-s-k",
+  "namedSkills": [
+    {
+      "id": "adithya-s-k/manimce-best-practices",
+      "name": "ManimCE Best Practices",
+      "level": "3★",
+      "trustMagnitude": 77.24,
+      "overallTrustGrade": "B",
+      "fusionScore": 40.0,
+      "contributor": "adithya-s-k",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/adithya-s-k/manimce-best-practices.json"
+      },
+      "genericSkillRef": "mathematical-animation"
+    }
+  ],
+  "namedSkillsCount": 1,
+  "topSkill": {
+    "id": "adithya-s-k/manimce-best-practices",
+    "level": "3★",
+    "trustMagnitude": 77.24
+  },
+  "prestigeScore": 77.24,
+  "gradeDistribution": {
+    "B": 1
+  },
+  "_links": {
+    "self": "/api/v1/contributors/adithya-s-k.json",
+    "list": "/api/v1/contributors/index.json"
+  }
+}

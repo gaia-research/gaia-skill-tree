@@ -1,0 +1,99 @@
+{
+  "id": "remi-kailli/three-d-body-animation",
+  "name": "3D Body Animation",
+  "contributor": "remi-kailli",
+  "level": "2★",
+  "type": "basic",
+  "status": "named",
+  "trustMagnitude": 49.9,
+  "overallTrustGrade": "C",
+  "branch": "standard",
+  "rankWord": "Named",
+  "medallion": "◇",
+  "_links": {
+    "self": "/api/v1/skills/remi-kailli/three-d-body-animation.json",
+    "contributor": "/api/v1/contributors/remi-kailli.json",
+    "list": "/api/v1/skills/index.json"
+  },
+  "fusionScore": 0.0,
+  "fusionScoreVersion": "yggdrasil-iii-v1",
+  "fusionBreakdown": {
+    "directCount": 0,
+    "transitiveCount": 0,
+    "maxDepth": 0,
+    "nestedSuiteCount": 0
+  },
+  "title": "The Body Actor",
+  "genericSkillRef": "character-animation",
+  "origin": true,
+  "description": "Animates the body action and performance of a 3D character, covering key poses, weight, timing, overlap and locomotion. It does not design the character.",
+  "apexGateStatus": {
+    "aGradedOriginsGte5": false,
+    "sourceTenureDaysGte180AorS": false,
+    "directNestedSuiteGte1": false,
+    "depth2OnlyReachableGte1": false,
+    "overallGradeS": false,
+    "apexPromotionPrSigned": false,
+    "crossOrgVerifier": null,
+    "systemWideCap": null
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/remi-kailli/blender-procedural-animation-skill",
+      "evaluator": "mbtiongson1",
+      "date": "2026-12-29",
+      "type": "repo-own",
+      "notes": "Repository-level row, not skill-specific validation. 26 commits and 2 human contributor(s) from full git history at 66dc2e977c1f, read 2026-12-29; bots and duplicate identities excluded.",
+      "commits": 26,
+      "contributors": 2,
+      "skillCountInRepo": 13,
+      "sourceStartedAt": "2026-12-03"
+    },
+    {
+      "source": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-body-animation/SKILL.md",
+      "evaluator": "mbtiongson1",
+      "date": "2026-12-29",
+      "type": "github-stars-own",
+      "notes": "290 stars on remi-kailli/blender-procedural-animation-skill, read from the GitHub API on 2026-12-29. Whole-repository adoption, not skill-specific usage.",
+      "stars": 290,
+      "skillCountInRepo": 13,
+      "sourceStartedAt": "2026-12-03",
+      "grade": "B"
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-12-29T11:21:43Z",
+      "action": "add",
+      "contributor": "mbtiongson1",
+      "details": "Added named skill remi-kailli/three-d-body-animation"
+    },
+    {
+      "timestamp": "2026-12-29T11:25:04Z",
+      "action": "evidence_added",
+      "contributor": "mbtiongson1",
+      "details": "Added evidence from https://github.com/remi-kailli/blender-procedural-animation-skill (type: repo-own)"
+    },
+    {
+      "timestamp": "2026-12-29T11:28:53Z",
+      "action": "evidence_added",
+      "contributor": "mbtiongson1",
+      "details": "Added evidence from https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-body-animation/SKILL.md (type: github-stars-own)"
+    },
+    {
+      "timestamp": "2026-12-29T11:42:32Z",
+      "action": "rank_up",
+      "contributor": "mbtiongson1",
+      "details": "Calibrated level from 1★ to 2★"
+    },
+    {
+      "timestamp": "2026-12-29T11:42:40Z",
+      "action": "recalibrate_trust_magnitude",
+      "contributor": "mbtiongson1",
+      "details": "TM (none) -> 49.9, grade (none) -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+    }
+  ],
+  "links": {
+    "github": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-body-animation/SKILL.md"
+  }
+}

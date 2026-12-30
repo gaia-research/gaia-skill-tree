@@ -1,15 +1,18 @@
 {
   "id": "scroll-driven-web-design",
   "name": "Scroll-Driven Web Design",
-  "type": "basic",
+  "type": "fusion",
   "description": "Designs and builds scrollytelling websites where scroll position drives timeline animation, layered dimensional visual planes, video scrubbing, and structured visitor journeys with automated rendering and contrast verification.",
-  "prerequisites": [],
+  "prerequisites": [
+    "design-generation",
+    "scroll-animation"
+  ],
   "derivatives": [],
   "evidence": [],
   "knownAgents": [],
   "status": "provisional",
   "createdAt": "2026-09-07",
-  "updatedAt": "2026-09-07",
+  "updatedAt": "2026-12-29",
   "version": "0.1.0",
   "timeline": [
     {
@@ -17,6 +20,12 @@
       "action": "add",
       "contributor": "unknown",
       "details": "Added generic skill scroll-driven-web-design"
+    },
+    {
+      "timestamp": "2026-12-29T11:20:32Z",
+      "action": "type_change",
+      "contributor": "mbtiongson1",
+      "details": "Reclassified from basic to fusion"
     }
   ]
 }
