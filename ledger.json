@@ -1,5 +1,5 @@
 {
- "generation": 3154,
+ "generation": 3155,
  "lane": {
   "entries": [
    {
@@ -1368,14 +1368,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-7f1160d123f1ea530b58",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-12-30T05:26:19.012510Z",
+      "from": "dispatched",
+      "reason": "accepted by independent verification (integration integrate by claude-routine-lead; verified by verifier-sonnet-5.5-de7841d605ad)",
+      "to": "closed"
      }
     ],
-    "lastTransitionAt": "2026-12-30T02:57:06.158314Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-12-30T05:26:19.012510Z",
+    "lastVerdict": "accept",
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "closed"
    },
    {
     "attempts": 1,
@@ -235424,6 +235430,15 @@
      "debtId": "debt:credential_review:tests-steward-issuehygiene-test-e-steward-full-e:1ec57dbc5fd431f0",
      "emittedAt": "2026-12-30T05:19:06.784190Z",
      "idempotencyKey": "integrate:dispatch-7f1160d123f1ea530b58:1",
+     "outcome": {
+      "by": "claude-routine-lead",
+      "decision": "integrate",
+      "mergedSha": "f70f3cb5b52189ce7af7be122a5fcfa984dd8dfc",
+      "pullRequest": {
+       "number": 2853,
+       "repo": "gaia-research/gaia-skill-tree"
+      }
+     },
      "params": {
       "attempt": 1,
       "base": "dev/steward-integration",
@@ -235431,7 +235446,8 @@
       "debtId": "debt:credential_review:tests-steward-issuehygiene-test-e-steward-full-e:1ec57dbc5fd431f0",
       "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261230T025024Z-26c29f73/build-de7841d605ad.diff"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-30T05:26:19.012478Z",
+     "status": "done",
      "stepId": "integrate:de7841d605ad:1",
      "type": "lead.integrate"
     },
@@ -235714,7 +235730,15 @@
    ],
    "ciResults": [],
    "costUsd": 0.0,
-   "decisions": [],
+   "decisions": [
+    {
+     "at": "2026-12-30T05:26:19.012510Z",
+     "by": "claude-routine-lead",
+     "debtId": "debt:credential_review:tests-steward-issuehygiene-test-e-steward-full-e:1ec57dbc5fd431f0",
+     "decision": "integrate",
+     "type": "integrate"
+    }
+   ],
    "deferred": [],
    "desk": {
     "asOf": "2026-12-30T03:19:55.654407Z",
@@ -236653,7 +236677,14 @@
      "stepId": "build:939d0ac8ca0a:1"
     }
    ],
-   "pullRequests": [],
+   "pullRequests": [
+    {
+     "debtId": "debt:credential_review:tests-steward-issuehygiene-test-e-steward-full-e:1ec57dbc5fd431f0",
+     "merged": true,
+     "number": 2853,
+     "repo": "gaia-research/gaia-skill-tree"
+    }
+   ],
    "receipts": [
     {
      "id": "steward-20261230T025335Z-2ce3ad38c8baab4c",
@@ -236815,11 +236846,11 @@
      "stepId": "verify:939d0ac8ca0a:1"
     },
     {
-     "at": "2026-12-30T05:19:06.784190Z",
+     "at": "2026-12-30T05:26:19.012478Z",
      "debtId": "debt:credential_review:tests-steward-issuehygiene-test-e-steward-full-e:1ec57dbc5fd431f0",
      "idempotencyKey": "integrate:dispatch-7f1160d123f1ea530b58:1",
      "kind": "lead.integrate",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "integrate:de7841d605ad:1"
     },
     {
@@ -236870,11 +236901,11 @@
    "tokensOut": 0,
    "trigger": "scheduled",
    "unresolvedWork": [],
-   "updatedAt": "2026-12-30T05:19:43.477790Z"
+   "updatedAt": "2026-12-30T05:26:19.012478Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-30T05:19:43.480978Z",
+ "updatedAt": "2026-12-30T05:26:19.018616Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -239888,9 +239919,16 @@
      "from": "building",
      "reason": "independent verification by verifier-sonnet-5.5-de7841d605ad (sonnet, effort medium)",
      "to": "verified"
+    },
+    {
+     "at": "2026-12-30T05:26:19.012510Z",
+     "from": "verified",
+     "reason": "integrated by claude-routine-lead",
+     "to": "landed"
     }
    ],
    "kind": "credential_review",
+   "mergedSha": "f70f3cb5b52189ce7af7be122a5fcfa984dd8dfc",
    "notes": [],
    "priorVerifications": [
     {
@@ -239901,12 +239939,15 @@
     }
    ],
    "promptPath": ".gaia/steward/full/run-20261230T025024Z-26c29f73/build-de7841d605ad.prompt.md",
-   "pullRequest": null,
+   "pullRequest": {
+    "number": 2853,
+    "repo": "gaia-research/gaia-skill-tree"
+   },
    "routine": "credential-review",
    "runId": "run-20261230T025024Z-26c29f73",
    "source": "secret-scan",
-   "state": "verified",
-   "updatedAt": "2026-12-30T05:19:06.784190Z",
+   "state": "landed",
+   "updatedAt": "2026-12-30T05:26:19.012510Z",
    "verification": {
     "agentId": "verifier-sonnet-5.5-de7841d605ad",
     "rationale": "Independent re-derivation: finding reproduces (line 135, fingerprint e8ea09ffe951); matched text is a lambda parameter name returning an in-memory FakeForge, no literal; D2 harmless-pattern correct; diff confined to security-dispositions with empty verification fields; check_security_dispositions exit 0 in a worktree of the branch.",
