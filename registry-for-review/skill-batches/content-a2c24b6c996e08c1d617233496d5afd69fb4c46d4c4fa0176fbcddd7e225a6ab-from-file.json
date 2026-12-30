@@ -7,11 +7,11 @@
   "knownSkills": [],
   "proposedSkills": [
     {
-      "id": "scroll-driven-web-design",
-      "name": "Scroll-Driven Web Design",
+      "id": "scroll-animation",
+      "name": "Scroll Animation",
       "type": "basic",
       "prerequisites": [],
-      "description": "Designs and builds scrollytelling websites where scroll position drives timeline animation, layered dimensional visual planes, video scrubbing, and structured visitor journeys with automated rendering and contrast verification.",
+      "description": "Binds motion on a page to scroll position, by setting start and end triggers, scrubbing progress, pinning elements, and refreshing or cleaning up as layout changes.",
       "attribution": {
         "upstream_author": "greensock",
         "skill_file_url": "https://github.com/greensock/gsap-skills/blob/main/skills/gsap-scrolltrigger/SKILL.md",
@@ -37,19 +37,19 @@
   ],
   "similarity": [
     {
-      "sourceSkillId": "scroll-driven-web-design",
+      "sourceSkillId": "scroll-animation",
       "targetSkillId": "scroll-driven-web-design",
       "score": 1.0,
       "reason": "Lexical similarity from Gaia push scan."
     },
     {
-      "sourceSkillId": "scroll-driven-web-design",
+      "sourceSkillId": "scroll-animation",
       "targetSkillId": "schema-design",
       "score": 0.541,
       "reason": "Lexical similarity from Gaia push scan."
     },
     {
-      "sourceSkillId": "scroll-driven-web-design",
+      "sourceSkillId": "scroll-animation",
       "targetSkillId": "static-artwork-design",
       "score": 0.533,
       "reason": "Lexical similarity from Gaia push scan."

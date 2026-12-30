@@ -7,11 +7,11 @@
   "knownSkills": [],
   "proposedSkills": [
     {
-      "id": "realtime-3d-scene-authoring",
-      "name": "Realtime 3D Scene Authoring",
+      "id": "realtime-3d-scenes",
+      "name": "Realtime 3D Scenes",
       "type": "basic",
       "prerequisites": [],
-      "description": "Authors interactive real-time 3D scenes for the browser in code, covering scene graph, camera, renderer, geometry, materials, lighting, asset loading, animation loop and resource disposal against a current graphics library API.",
+      "description": "Sets up and maintains interactive 3D scenes that render live, covering the scene, camera, renderer, animation loop, performance and resource cleanup.",
       "attribution": {
         "upstream_author": "cloudai-x",
         "skill_file_url": "https://github.com/CloudAI-X/threejs-skills/blob/main/skills/threejs-fundamentals/SKILL.md",
@@ -37,19 +37,19 @@
   ],
   "similarity": [
     {
-      "sourceSkillId": "realtime-3d-scene-authoring",
+      "sourceSkillId": "realtime-3d-scenes",
       "targetSkillId": "real-time-voice-assistant",
       "score": 0.577,
       "reason": "Lexical similarity from Gaia push scan."
     },
     {
-      "sourceSkillId": "realtime-3d-scene-authoring",
+      "sourceSkillId": "realtime-3d-scenes",
       "targetSkillId": "release-automation",
       "score": 0.533,
       "reason": "Lexical similarity from Gaia push scan."
     },
     {
-      "sourceSkillId": "realtime-3d-scene-authoring",
+      "sourceSkillId": "realtime-3d-scenes",
       "targetSkillId": "pull-request-authoring",
       "score": 0.531,
       "reason": "Lexical similarity from Gaia push scan."

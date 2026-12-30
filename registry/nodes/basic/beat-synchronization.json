@@ -1,0 +1,22 @@
+{
+  "id": "beat-synchronization",
+  "name": "Beat Synchronization",
+  "type": "basic",
+  "description": "Analyses an audio track for tempo, beats and sections, and turns them into a timing grid that other events can lock to.",
+  "prerequisites": [],
+  "derivatives": [],
+  "evidence": [],
+  "knownAgents": [],
+  "status": "provisional",
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "version": "0.1.0",
+  "timeline": [
+    {
+      "timestamp": "2026-12-29T11:20:04Z",
+      "action": "add",
+      "contributor": "mbtiongson1",
+      "details": "Added generic skill beat-synchronization"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28",
+  "generatedAt": "2026-12-29",
   "originStandings": {
     "adaptive-pattern-learning": [
       {
@@ -89,6 +89,16 @@
         "contributor": "panniantong"
       }
     ],
+    "animated-3d-film": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "remi-kailli/procedural-blender-animation",
+        "contributor": "remi-kailli"
+      }
+    ],
     "animation-performance": [
       {
         "origin": true,
@@ -97,6 +107,16 @@
         "redacted": false,
         "id": "emilkowalski/animation-performance",
         "contributor": "emilkowalski"
+      }
+    ],
+    "anime-music-video": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "egsecda/vocaloid-style-mv",
+        "contributor": "egsecda"
       }
     ],
     "architecture-diagram": [
@@ -255,6 +275,34 @@
         "redacted": false,
         "id": "aj-geddes/causal-inference",
         "contributor": "aj-geddes"
+      }
+    ],
+    "character-animation": [
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "remi-kailli/three-d-body-animation",
+        "contributor": "remi-kailli"
+      }
+    ],
+    "character-story-video": [
+      {
+        "origin": true,
+        "level": "4★",
+        "status": "named",
+        "redacted": false,
+        "id": "fahniazz/cartoon-3d-short",
+        "contributor": "fahniazz"
+      },
+      {
+        "origin": true,
+        "level": "4★",
+        "status": "named",
+        "redacted": false,
+        "id": "fahniazz/minecraft-story",
+        "contributor": "fahniazz"
       }
     ],
     "ci-churn-analysis": [
@@ -605,6 +653,14 @@
         "redacted": false,
         "id": "garrytan/qa",
         "contributor": "garrytan"
+      },
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "majidmanzarpour/threejs-qa-release",
+        "contributor": "majidmanzarpour"
       }
     ],
     "engineering-discipline": [
@@ -643,6 +699,14 @@
         "redacted": false,
         "id": "garrytan/plan-ceo-review",
         "contributor": "garrytan"
+      },
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "remi-kailli/three-d-quality-review",
+        "contributor": "remi-kailli"
       }
     ],
     "executing-plans": [
@@ -733,6 +797,16 @@
         "redacted": false,
         "id": "upsonic/unittest-generator",
         "contributor": "upsonic"
+      }
+    ],
+    "generative-media": [
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "majidmanzarpour/threejs-audio-generator",
+        "contributor": "majidmanzarpour"
       }
     ],
     "ghostwrite": [
@@ -917,6 +991,24 @@
         "redacted": false,
         "id": "leonxlnx/imagegen-frontend-web",
         "contributor": "leonxlnx"
+      },
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "majidmanzarpour/threejs-image-generator",
+        "contributor": "majidmanzarpour"
+      }
+    ],
+    "image-to-procedural-3d": [
+      {
+        "origin": true,
+        "level": "4★",
+        "status": "named",
+        "redacted": false,
+        "id": "img2threejs/img2threejs",
+        "contributor": "img2threejs"
       }
     ],
     "implement-with-discernment": [
@@ -1137,6 +1229,16 @@
         "contributor": "firecrawl"
       }
     ],
+    "mathematical-animation": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "adithya-s-k/manimce-best-practices",
+        "contributor": "adithya-s-k"
+      }
+    ],
     "mattpocock-misc": [
       {
         "origin": true,
@@ -1213,6 +1315,32 @@
         "redacted": false,
         "id": "t3dotgg/full-stop",
         "contributor": "t3dotgg"
+      }
+    ],
+    "modeling-3d": [
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "remi-kailli/three-d-character-modeling",
+        "contributor": "remi-kailli"
+      },
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "remi-kailli/three-d-face-modeling",
+        "contributor": "remi-kailli"
+      },
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "remi-kailli/three-d-modeling",
+        "contributor": "remi-kailli"
       }
     ],
     "molecular-machine-learning": [
@@ -1363,6 +1491,16 @@
         "redacted": false,
         "id": "ruvnet/ruflo-v3",
         "contributor": "ruvnet"
+      }
+    ],
+    "playable-3d-game": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "majidmanzarpour/threejs-game-director",
+        "contributor": "majidmanzarpour"
       }
     ],
     "postgres-best-practices": [
@@ -1521,6 +1659,16 @@
         "redacted": false,
         "id": "vercel-labs/vercel-react-best-practices",
         "contributor": "vercel-labs"
+      }
+    ],
+    "realtime-3d-scenes": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "cloudai-x/threejs-fundamentals",
+        "contributor": "cloudai-x"
       }
     ],
     "reasoning-pattern-bank": [
@@ -1691,6 +1839,16 @@
         "redacted": false,
         "id": "garrytan/schema-unify",
         "contributor": "garrytan"
+      }
+    ],
+    "scroll-animation": [
+      {
+        "origin": true,
+        "level": "4★",
+        "status": "named",
+        "redacted": false,
+        "id": "greensock/gsap-scrolltrigger",
+        "contributor": "greensock"
       }
     ],
     "scroll-driven-web-design": [
@@ -2125,6 +2283,16 @@
         "redacted": false,
         "id": "heygen-com/hyperframes-cli",
         "contributor": "heygen-com"
+      }
+    ],
+    "video-to-3d": [
+      {
+        "origin": true,
+        "level": "4★",
+        "status": "named",
+        "redacted": false,
+        "id": "tielixir/blender-anything",
+        "contributor": "tielixir"
       }
     ],
     "vision-qa": [
@@ -8683,6 +8851,108 @@
         }
       },
       {
+        "id": "majidmanzarpour/threejs-debug-profiler",
+        "name": "Three.js Debug Profiler",
+        "contributor": "majidmanzarpour",
+        "origin": false,
+        "genericSkillRef": "systematic-debugging",
+        "status": "named",
+        "level": "2★",
+        "description": "Reproduces and fixes the root cause of Three.js game defects, and profiles draw calls, textures, memory and shader cost.",
+        "title": "The Frame Detective",
+        "links": {
+          "github": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-debug-profiler/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/majidmanzarpour/threejs-game-skills",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "repo-own",
+            "notes": "Repository-level row, not skill-specific validation. 16 commits and 1 human contributor(s) from full git history at def2d5b2525b, read 2026-12-29; bots and duplicate identities excluded.",
+            "commits": 16,
+            "contributors": 1,
+            "skillCountInRepo": 10,
+            "sourceStartedAt": "2026-06-14"
+          },
+          {
+            "source": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-debug-profiler/SKILL.md",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "github-stars-own",
+            "notes": "4088 stars on majidmanzarpour/threejs-game-skills, read from the GitHub API on 2026-12-29. Whole-repository adoption, not skill-specific usage.",
+            "stars": 4088,
+            "skillCountInRepo": 10,
+            "sourceStartedAt": "2026-06-14",
+            "grade": "A"
+          }
+        ],
+        "createdAt": "2026-12-29",
+        "updatedAt": "2026-12-29",
+        "timeline": [
+          {
+            "timestamp": "2026-12-29T11:21:15Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill majidmanzarpour/threejs-debug-profiler"
+          },
+          {
+            "timestamp": "2026-12-29T11:23:22Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/majidmanzarpour/threejs-game-skills (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:27:10Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-debug-profiler/SKILL.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:40:12Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 2★"
+          },
+          {
+            "timestamp": "2026-12-29T11:40:20Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 49.9, grade (none) -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "suiteRef": "majidmanzarpour/threejs-game-director",
+        "trustMagnitude": 49.9,
+        "overallTrustGrade": "C",
+        "trustMagnitudeInputHash": "1637ba9976d8e1e11d15cb19bef0c8aa5e81c1e0a09959f60ea8bc42db0d14b3",
+        "type": "fusion",
+        "installBody": "Add installation instructions here.",
+        "role": "variant",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": true,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 2,
+        "rankWord": "Named",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 40.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 2,
+          "transitiveCount": 2,
+          "maxDepth": 1,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
         "id": "mattpocock/diagnosing-bugs",
         "name": "Diagnosing Bugs",
         "contributor": "mattpocock",
@@ -11213,6 +11483,108 @@
         "trustMagnitude": 49.9,
         "overallTrustGrade": "C",
         "trustMagnitudeInputHash": "f87ecf1b6d94da8f81d66e354d2a9086123928b1a76fb95dc4f56a2ea04aba65",
+        "type": "fusion",
+        "installBody": "Add installation instructions here.",
+        "role": "variant",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": true,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 2,
+        "rankWord": "Named",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 80.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 4,
+          "transitiveCount": 4,
+          "maxDepth": 1,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
+        "id": "majidmanzarpour/threejs-game-ui-designer",
+        "name": "Three.js Game UI Designer",
+        "contributor": "majidmanzarpour",
+        "origin": false,
+        "genericSkillRef": "design-generation",
+        "status": "named",
+        "level": "2★",
+        "description": "Designs game interfaces for Three.js, including HUDs, menus, overlays, touch controls, safe areas and text fit.",
+        "title": "The HUD Designer",
+        "links": {
+          "github": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-game-ui-designer/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/majidmanzarpour/threejs-game-skills",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "repo-own",
+            "notes": "Repository-level row, not skill-specific validation. 16 commits and 1 human contributor(s) from full git history at def2d5b2525b, read 2026-12-29; bots and duplicate identities excluded.",
+            "commits": 16,
+            "contributors": 1,
+            "skillCountInRepo": 10,
+            "sourceStartedAt": "2026-06-14"
+          },
+          {
+            "source": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-game-ui-designer/SKILL.md",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "github-stars-own",
+            "notes": "4088 stars on majidmanzarpour/threejs-game-skills, read from the GitHub API on 2026-12-29. Whole-repository adoption, not skill-specific usage.",
+            "stars": 4088,
+            "skillCountInRepo": 10,
+            "sourceStartedAt": "2026-06-14",
+            "grade": "A"
+          }
+        ],
+        "createdAt": "2026-12-29",
+        "updatedAt": "2026-12-29",
+        "timeline": [
+          {
+            "timestamp": "2026-12-29T11:21:27Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill majidmanzarpour/threejs-game-ui-designer"
+          },
+          {
+            "timestamp": "2026-12-29T11:24:07Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/majidmanzarpour/threejs-game-skills (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:27:56Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-game-ui-designer/SKILL.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:41:22Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 2★"
+          },
+          {
+            "timestamp": "2026-12-29T11:41:30Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 49.9, grade (none) -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "suiteRef": "majidmanzarpour/threejs-game-director",
+        "trustMagnitude": 49.9,
+        "overallTrustGrade": "C",
+        "trustMagnitudeInputHash": "f781b46c7489c6ef792365ee930587cf3ef6e55739fa560e84026f26a6672363",
         "type": "fusion",
         "installBody": "Add installation instructions here.",
         "role": "variant",
@@ -17143,6 +17515,109 @@
         }
       }
     ],
+    "mathematical-animation": [
+      {
+        "id": "adithya-s-k/manimce-best-practices",
+        "name": "ManimCE Best Practices",
+        "contributor": "adithya-s-k",
+        "origin": true,
+        "genericSkillRef": "mathematical-animation",
+        "status": "named",
+        "level": "3★",
+        "description": "Guides mathematical animation in the Manim Community engine, covering scenes, LaTeX notation, coordinate systems, transforms and rendering.",
+        "title": "The Proof Animator",
+        "links": {
+          "github": "https://github.com/adithya-s-k/manim_skill/blob/main/skills/manimce-best-practices/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/adithya-s-k/manim_skill",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "repo-own",
+            "notes": "Repository-level row, not skill-specific validation. 23 commits and 1 human contributor(s) from full git history at cef045011722, read 2026-12-29; bots and duplicate identities excluded.",
+            "commits": 23,
+            "contributors": 1,
+            "skillCountInRepo": 3,
+            "sourceStartedAt": "2026-01-22"
+          },
+          {
+            "source": "https://github.com/adithya-s-k/manim_skill/blob/main/skills/manimce-best-practices/SKILL.md",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "github-stars-own",
+            "notes": "1481 stars on adithya-s-k/manim_skill, read from the GitHub API on 2026-12-29. Whole-repository adoption, not skill-specific usage.",
+            "stars": 1481,
+            "skillCountInRepo": 3,
+            "sourceStartedAt": "2026-01-22",
+            "grade": "A"
+          }
+        ],
+        "createdAt": "2026-12-29",
+        "updatedAt": "2026-12-29",
+        "timeline": [
+          {
+            "timestamp": "2026-12-29T11:21:05Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill adithya-s-k/manimce-best-practices"
+          },
+          {
+            "timestamp": "2026-12-29T11:22:48Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/adithya-s-k/manim_skill (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:26:36Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/adithya-s-k/manim_skill/blob/main/skills/manimce-best-practices/SKILL.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:44:41Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 3★"
+          },
+          {
+            "timestamp": "2026-12-29T11:44:49Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 77.24, grade (none) -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "trustMagnitude": 77.24,
+        "overallTrustGrade": "B",
+        "trustMagnitudeInputHash": "03fc3bb83c3ffeaf30a4202c218b4c289e736faca7a5ef0786f4a098e3075bd1",
+        "type": "fusion",
+        "installBody": "Add installation instructions here.",
+        "role": "origin",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": true,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 3,
+        "rankWord": "Evolved",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 40.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 2,
+          "transitiveCount": 2,
+          "maxDepth": 1,
+          "nestedSuiteCount": 0
+        }
+      }
+    ],
     "causal-inference": [
       {
         "id": "aj-geddes/causal-inference",
@@ -20513,6 +20988,109 @@
         }
       }
     ],
+    "realtime-3d-scenes": [
+      {
+        "id": "cloudai-x/threejs-fundamentals",
+        "name": "Three.js Fundamentals",
+        "contributor": "cloudai-x",
+        "origin": true,
+        "genericSkillRef": "realtime-3d-scenes",
+        "status": "named",
+        "level": "3★",
+        "description": "Sets up and maintains live Three.js scenes, covering cameras, renderer, object hierarchy, the animation loop, resizing, performance and resource cleanup.",
+        "title": "The Scene Keeper",
+        "links": {
+          "github": "https://github.com/CloudAI-X/threejs-skills/blob/main/skills/threejs-fundamentals/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/CloudAI-X/threejs-skills",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "repo-own",
+            "notes": "Repository-level row, not skill-specific validation. 49 commits and 1 human contributor(s) from full git history at 9dd1234d3a3b, read 2026-12-29; bots and duplicate identities excluded.",
+            "commits": 49,
+            "contributors": 1,
+            "skillCountInRepo": 18,
+            "sourceStartedAt": "2026-01-20"
+          },
+          {
+            "source": "https://github.com/CloudAI-X/threejs-skills/blob/main/skills/threejs-fundamentals/SKILL.md",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "github-stars-own",
+            "notes": "5828 stars on CloudAI-X/threejs-skills, read from the GitHub API on 2026-12-29. Whole-repository adoption, not skill-specific usage.",
+            "stars": 5828,
+            "skillCountInRepo": 18,
+            "sourceStartedAt": "2026-01-20",
+            "grade": "A"
+          }
+        ],
+        "createdAt": "2026-12-29",
+        "updatedAt": "2026-12-29",
+        "timeline": [
+          {
+            "timestamp": "2026-12-29T11:21:02Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill cloudai-x/threejs-fundamentals"
+          },
+          {
+            "timestamp": "2026-12-29T11:22:37Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/CloudAI-X/threejs-skills (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:26:25Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/CloudAI-X/threejs-skills/blob/main/skills/threejs-fundamentals/SKILL.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:44:23Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 3★"
+          },
+          {
+            "timestamp": "2026-12-29T11:44:31Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 98.14, grade (none) -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "trustMagnitude": 98.14,
+        "overallTrustGrade": "B",
+        "trustMagnitudeInputHash": "39ed8d4b3294bbb1843b0996f972c55d0d1fab54e91235fe11cf4b0610fcd167",
+        "type": "basic",
+        "installBody": "Add installation instructions here.",
+        "role": "origin",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": true,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 3,
+        "rankWord": "Evolved",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 0.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 0,
+          "transitiveCount": 0,
+          "maxDepth": 0,
+          "nestedSuiteCount": 0
+        }
+      }
+    ],
     "layered-sprite-construction": [
       {
         "id": "danielwh2/sprite-stacking",
@@ -21321,6 +21899,115 @@
         "fusionBreakdown": {
           "directCount": 3,
           "transitiveCount": 8,
+          "maxDepth": 3,
+          "nestedSuiteCount": 0
+        }
+      }
+    ],
+    "anime-music-video": [
+      {
+        "id": "egsecda/vocaloid-style-mv",
+        "name": "Vocaloid-Style MV",
+        "contributor": "egsecda",
+        "origin": true,
+        "genericSkillRef": "anime-music-video",
+        "status": "named",
+        "level": "3★",
+        "description": "Turns a song and its lyrics into an anime music video with an original character, animated lyrics and shots locked to the beat, rendered by code to 16:9 and 9:16. At full quality, the character art comes from a separate image generator.",
+        "title": "The Songbird Animator",
+        "links": {
+          "github": "https://github.com/EGSECDA/vocaloid-style-mv-pipeline/blob/main/skills/vocaloid-style-mv/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/EGSECDA/vocaloid-style-mv-pipeline",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "repo-own",
+            "notes": "Repository-level row, not skill-specific validation. 5 commits and 2 human contributor(s) from full git history at 1b13be4d1669, read 2026-12-29; bots and duplicate identities excluded.",
+            "commits": 5,
+            "contributors": 2,
+            "skillCountInRepo": 1,
+            "sourceStartedAt": "2026-10-04"
+          },
+          {
+            "source": "https://github.com/EGSECDA/vocaloid-style-mv-pipeline/blob/main/skills/vocaloid-style-mv/SKILL.md",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "github-stars-own",
+            "notes": "373 stars on EGSECDA/vocaloid-style-mv-pipeline, read from the GitHub API on 2026-12-29. Whole-repository adoption, not skill-specific usage.",
+            "stars": 373,
+            "skillCountInRepo": 1,
+            "sourceStartedAt": "2026-10-04",
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-12-29",
+        "updatedAt": "2026-12-29",
+        "timeline": [
+          {
+            "timestamp": "2026-12-29T11:20:55Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill egsecda/vocaloid-style-mv"
+          },
+          {
+            "timestamp": "2026-12-29T11:22:14Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/EGSECDA/vocaloid-style-mv-pipeline (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:26:02Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/EGSECDA/vocaloid-style-mv-pipeline/blob/main/skills/vocaloid-style-mv/SKILL.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:39:17Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Updated the named skill description."
+          },
+          {
+            "timestamp": "2026-12-29T11:43:45Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 3★"
+          },
+          {
+            "timestamp": "2026-12-29T11:43:53Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 59.82, grade (none) -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "trustMagnitude": 59.82,
+        "overallTrustGrade": "B",
+        "trustMagnitudeInputHash": "6bdefc2f59f6c9c4a29f244727293e600bc4f0b30ba7d7643083f99c53a55959",
+        "type": "fusion",
+        "installBody": "Add installation instructions here.",
+        "role": "origin",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 3,
+        "rankWord": "Evolved",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 180.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 3,
+          "transitiveCount": 9,
           "maxDepth": 3,
           "nestedSuiteCount": 0
         }
@@ -23794,6 +24481,228 @@
         }
       }
     ],
+    "character-story-video": [
+      {
+        "id": "fahniazz/cartoon-3d-short",
+        "name": "Cartoon 3D Short",
+        "contributor": "fahniazz",
+        "origin": true,
+        "genericSkillRef": "character-story-video",
+        "status": "named",
+        "level": "4★",
+        "description": "Makes a 55-70 second vertical cartoon story short with 2D characters in a 3D world, rendered with three.js inside Remotion, in painted, PBR, diorama or voxel looks, following proven story formulas. Credits an MIT-licensed upstream skill by Mr omi and carries its own licence.",
+        "title": "Cartoon 3D Short",
+        "links": {
+          "github": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/cartoon-3d-short/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/fahniazz/claude-shorts-skills",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-21",
+            "type": "github-stars-own",
+            "notes": "987 stars verified 2026-12-21 via GitHub REST repos/{owner}/{repo} (Composio GitHub connector), re-measured by an independent auditor. Host repository created 2026-11-18; it holds four skills (captions, cartoon-3d-short, minecraft-shorts, minecraft-story), so this is shared host-repository evidence.",
+            "stars": 987,
+            "sourceStartedAt": "2026-11-18",
+            "grade": "A"
+          },
+          {
+            "source": "https://github.com/fahniazz/claude-shorts-skills",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-21",
+            "type": "repo-own",
+            "notes": "Full git history at pinned commit e744eb1d06f87517d308531440c524c904ce0b24: commits=58; contributors=8 human accounts per GitHub contributors API 2026-12-21 (no bots). Host repository evidence is shared across skills in the repo and is not component-specific validation.",
+            "commits": 58,
+            "contributors": 8,
+            "sourceStartedAt": "2026-11-18",
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-12-21",
+        "updatedAt": "2026-12-29",
+        "timeline": [
+          {
+            "timestamp": "2026-12-21T09:17:34Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill fahniazz/cartoon-3d-short"
+          },
+          {
+            "timestamp": "2026-12-21T09:17:47Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/fahniazz/claude-shorts-skills (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-21T09:18:01Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/fahniazz/claude-shorts-skills (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-21T09:19:14Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 2★ to 3★"
+          },
+          {
+            "timestamp": "2026-12-21T09:31:15Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 105.8, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-29T12:00:53Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 3★ to 4★"
+          }
+        ],
+        "trustMagnitude": 105.8,
+        "overallTrustGrade": "A",
+        "trustMagnitudeInputHash": "fed87efe6e3ae6b87cfbf7407f83a33d6fd03975007fee5bebcf140a36c31765",
+        "type": "fusion",
+        "installBody": "Add installation instructions here.",
+        "role": "origin",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "unique",
+        "rank": 4,
+        "rankWord": "Unique",
+        "medallion": "◉",
+        "contractVersion": "gaia-public-v1",
+        "ultimateGateStatus": {
+          "passes": false,
+          "reason": "only 2/3 graded evidence sources"
+        },
+        "fusionScore": 120.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 2,
+          "transitiveCount": 6,
+          "maxDepth": 2,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
+        "id": "fahniazz/minecraft-story",
+        "name": "Minecraft Story",
+        "contributor": "fahniazz",
+        "origin": true,
+        "genericSkillRef": "character-story-video",
+        "status": "named",
+        "level": "4★",
+        "description": "Produces fictional vertical Minecraft story videos in the In this world / In this town format rendered entirely in Remotion and three.js without opening the game: a director session locks the script and voice-over, then drives cast, shot list, an illustrated storyboard gate, parallel section keying, a draft gate and a final 2K 60 fps render with stems, captions and a publish package.",
+        "title": "Minecraft Story",
+        "links": {
+          "github": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-story/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/fahniazz/claude-shorts-skills",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-21",
+            "type": "github-stars-own",
+            "notes": "987 stars verified 2026-12-21 via GitHub REST repos/{owner}/{repo} (Composio GitHub connector), re-measured by an independent auditor. Host repository created 2026-11-18; it holds four skills (captions, cartoon-3d-short, minecraft-shorts, minecraft-story), so this is shared host-repository evidence.",
+            "stars": 987,
+            "sourceStartedAt": "2026-11-18",
+            "grade": "A"
+          },
+          {
+            "source": "https://github.com/fahniazz/claude-shorts-skills",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-21",
+            "type": "repo-own",
+            "notes": "Full git history at pinned commit e744eb1d06f87517d308531440c524c904ce0b24: commits=58; contributors=8 human accounts per GitHub contributors API 2026-12-21 (no bots). Host repository evidence is shared across skills in the repo and is not component-specific validation.",
+            "commits": 58,
+            "contributors": 8,
+            "sourceStartedAt": "2026-11-18",
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-12-21",
+        "updatedAt": "2026-12-29",
+        "timeline": [
+          {
+            "timestamp": "2026-12-21T09:18:39Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill fahniazz/minecraft-story"
+          },
+          {
+            "timestamp": "2026-12-21T09:18:50Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/fahniazz/claude-shorts-skills (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-21T09:19:04Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/fahniazz/claude-shorts-skills (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-21T09:19:43Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 2★ to 3★"
+          },
+          {
+            "timestamp": "2026-12-21T09:31:18Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 105.8, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-29T12:01:00Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 3★ to 4★"
+          }
+        ],
+        "trustMagnitude": 105.8,
+        "overallTrustGrade": "A",
+        "trustMagnitudeInputHash": "25f71e038cac21f6edf42bfcb390d06b482cda269c247ed59b8a408142aa1a09",
+        "type": "fusion",
+        "installBody": "Add installation instructions here.",
+        "role": "origin",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "unique",
+        "rank": 4,
+        "rankWord": "Unique",
+        "medallion": "◉",
+        "contractVersion": "gaia-public-v1",
+        "ultimateGateStatus": {
+          "passes": false,
+          "reason": "only 2/3 graded evidence sources"
+        },
+        "fusionScore": 120.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 2,
+          "transitiveCount": 6,
+          "maxDepth": 2,
+          "nestedSuiteCount": 0
+        }
+      }
+    ],
     "video-composition": [
       {
         "id": "heygen-com/hyperframes",
@@ -24023,111 +24932,11 @@
           "passes": false,
           "reason": "need ≥1 component(s) graded S+, have 0"
         },
-        "fusionScore": 277.46,
+        "fusionScore": 266.33,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 25,
-          "transitiveCount": 25,
-          "maxDepth": 1,
-          "nestedSuiteCount": 0
-        }
-      },
-      {
-        "id": "fahniazz/cartoon-3d-short",
-        "name": "Cartoon 3D Short",
-        "contributor": "fahniazz",
-        "origin": false,
-        "genericSkillRef": "video-composition",
-        "status": "named",
-        "level": "3★",
-        "description": "Makes a 55-70 second vertical cartoon story short with 2D characters in a 3D world, rendered with three.js inside Remotion, in painted, PBR, diorama or voxel looks, following proven story formulas. Credits an MIT-licensed upstream skill by Mr omi and carries its own licence.",
-        "title": "Cartoon 3D Short",
-        "links": {
-          "github": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/cartoon-3d-short/SKILL.md"
-        },
-        "evidence": [
-          {
-            "source": "https://github.com/fahniazz/claude-shorts-skills",
-            "evaluator": "mbtiongson1",
-            "date": "2026-12-21",
-            "type": "github-stars-own",
-            "notes": "987 stars verified 2026-12-21 via GitHub REST repos/{owner}/{repo} (Composio GitHub connector), re-measured by an independent auditor. Host repository created 2026-11-18; it holds four skills (captions, cartoon-3d-short, minecraft-shorts, minecraft-story), so this is shared host-repository evidence.",
-            "stars": 987,
-            "sourceStartedAt": "2026-11-18",
-            "grade": "A"
-          },
-          {
-            "source": "https://github.com/fahniazz/claude-shorts-skills",
-            "evaluator": "mbtiongson1",
-            "date": "2026-12-21",
-            "type": "repo-own",
-            "notes": "Full git history at pinned commit e744eb1d06f87517d308531440c524c904ce0b24: commits=58; contributors=8 human accounts per GitHub contributors API 2026-12-21 (no bots). Host repository evidence is shared across skills in the repo and is not component-specific validation.",
-            "commits": 58,
-            "contributors": 8,
-            "sourceStartedAt": "2026-11-18",
-            "grade": "B"
-          }
-        ],
-        "createdAt": "2026-12-21",
-        "updatedAt": "2026-12-21",
-        "timeline": [
-          {
-            "timestamp": "2026-12-21T09:17:34Z",
-            "action": "add",
-            "contributor": "mbtiongson1",
-            "details": "Added named skill fahniazz/cartoon-3d-short"
-          },
-          {
-            "timestamp": "2026-12-21T09:17:47Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/fahniazz/claude-shorts-skills (type: github-stars-own)"
-          },
-          {
-            "timestamp": "2026-12-21T09:18:01Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/fahniazz/claude-shorts-skills (type: repo-own)"
-          },
-          {
-            "timestamp": "2026-12-21T09:19:14Z",
-            "action": "rank_up",
-            "contributor": "mbtiongson1",
-            "details": "Calibrated level from 2★ to 3★"
-          },
-          {
-            "timestamp": "2026-12-21T09:31:15Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM (none) -> 105.8, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          }
-        ],
-        "trustMagnitude": 105.8,
-        "overallTrustGrade": "A",
-        "trustMagnitudeInputHash": "fed87efe6e3ae6b87cfbf7407f83a33d6fd03975007fee5bebcf140a36c31765",
-        "type": "fusion",
-        "installBody": "Add installation instructions here.",
-        "role": "variant",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "branch": "standard",
-        "rank": 3,
-        "rankWord": "Evolved",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 160.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 8,
-          "transitiveCount": 8,
+          "directCount": 21,
+          "transitiveCount": 21,
           "maxDepth": 1,
           "nestedSuiteCount": 0
         }
@@ -24223,111 +25032,11 @@
         "rankWord": "Evolved",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
-        "fusionScore": 160.0,
+        "fusionScore": 80.0,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 8,
-          "transitiveCount": 8,
-          "maxDepth": 1,
-          "nestedSuiteCount": 0
-        }
-      },
-      {
-        "id": "fahniazz/minecraft-story",
-        "name": "Minecraft Story",
-        "contributor": "fahniazz",
-        "origin": false,
-        "genericSkillRef": "video-composition",
-        "status": "named",
-        "level": "3★",
-        "description": "Produces fictional vertical Minecraft story videos in the In this world / In this town format rendered entirely in Remotion and three.js without opening the game: a director session locks the script and voice-over, then drives cast, shot list, an illustrated storyboard gate, parallel section keying, a draft gate and a final 2K 60 fps render with stems, captions and a publish package.",
-        "title": "Minecraft Story",
-        "links": {
-          "github": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-story/SKILL.md"
-        },
-        "evidence": [
-          {
-            "source": "https://github.com/fahniazz/claude-shorts-skills",
-            "evaluator": "mbtiongson1",
-            "date": "2026-12-21",
-            "type": "github-stars-own",
-            "notes": "987 stars verified 2026-12-21 via GitHub REST repos/{owner}/{repo} (Composio GitHub connector), re-measured by an independent auditor. Host repository created 2026-11-18; it holds four skills (captions, cartoon-3d-short, minecraft-shorts, minecraft-story), so this is shared host-repository evidence.",
-            "stars": 987,
-            "sourceStartedAt": "2026-11-18",
-            "grade": "A"
-          },
-          {
-            "source": "https://github.com/fahniazz/claude-shorts-skills",
-            "evaluator": "mbtiongson1",
-            "date": "2026-12-21",
-            "type": "repo-own",
-            "notes": "Full git history at pinned commit e744eb1d06f87517d308531440c524c904ce0b24: commits=58; contributors=8 human accounts per GitHub contributors API 2026-12-21 (no bots). Host repository evidence is shared across skills in the repo and is not component-specific validation.",
-            "commits": 58,
-            "contributors": 8,
-            "sourceStartedAt": "2026-11-18",
-            "grade": "B"
-          }
-        ],
-        "createdAt": "2026-12-21",
-        "updatedAt": "2026-12-21",
-        "timeline": [
-          {
-            "timestamp": "2026-12-21T09:18:39Z",
-            "action": "add",
-            "contributor": "mbtiongson1",
-            "details": "Added named skill fahniazz/minecraft-story"
-          },
-          {
-            "timestamp": "2026-12-21T09:18:50Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/fahniazz/claude-shorts-skills (type: github-stars-own)"
-          },
-          {
-            "timestamp": "2026-12-21T09:19:04Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/fahniazz/claude-shorts-skills (type: repo-own)"
-          },
-          {
-            "timestamp": "2026-12-21T09:19:43Z",
-            "action": "rank_up",
-            "contributor": "mbtiongson1",
-            "details": "Calibrated level from 2★ to 3★"
-          },
-          {
-            "timestamp": "2026-12-21T09:31:18Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM (none) -> 105.8, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          }
-        ],
-        "trustMagnitude": 105.8,
-        "overallTrustGrade": "A",
-        "trustMagnitudeInputHash": "25f71e038cac21f6edf42bfcb390d06b482cda269c247ed59b8a408142aa1a09",
-        "type": "fusion",
-        "installBody": "Add installation instructions here.",
-        "role": "variant",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "branch": "standard",
-        "rank": 3,
-        "rankWord": "Evolved",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 160.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 8,
-          "transitiveCount": 8,
+          "directCount": 4,
+          "transitiveCount": 4,
           "maxDepth": 1,
           "nestedSuiteCount": 0
         }
@@ -24466,11 +25175,11 @@
         "rankWord": "Evolved",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
-        "fusionScore": 160.0,
+        "fusionScore": 80.0,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 8,
-          "transitiveCount": 8,
+          "directCount": 4,
+          "transitiveCount": 4,
           "maxDepth": 1,
           "nestedSuiteCount": 0
         }
@@ -24609,11 +25318,11 @@
         "rankWord": "Evolved",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
-        "fusionScore": 160.0,
+        "fusionScore": 80.0,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 8,
-          "transitiveCount": 8,
+          "directCount": 4,
+          "transitiveCount": 4,
           "maxDepth": 1,
           "nestedSuiteCount": 0
         }
@@ -24752,11 +25461,11 @@
         "rankWord": "Evolved",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
-        "fusionScore": 160.0,
+        "fusionScore": 80.0,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 8,
-          "transitiveCount": 8,
+          "directCount": 4,
+          "transitiveCount": 4,
           "maxDepth": 1,
           "nestedSuiteCount": 0
         }
@@ -24895,11 +25604,11 @@
         "rankWord": "Evolved",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
-        "fusionScore": 160.0,
+        "fusionScore": 80.0,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 8,
-          "transitiveCount": 8,
+          "directCount": 4,
+          "transitiveCount": 4,
           "maxDepth": 1,
           "nestedSuiteCount": 0
         }
@@ -25038,11 +25747,11 @@
         "rankWord": "Evolved",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
-        "fusionScore": 160.0,
+        "fusionScore": 80.0,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 8,
-          "transitiveCount": 8,
+          "directCount": 4,
+          "transitiveCount": 4,
           "maxDepth": 1,
           "nestedSuiteCount": 0
         }
@@ -25100,11 +25809,11 @@
         "rankWord": "Named",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
-        "fusionScore": 160.0,
+        "fusionScore": 80.0,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 8,
-          "transitiveCount": 8,
+          "directCount": 4,
+          "transitiveCount": 4,
           "maxDepth": 1,
           "nestedSuiteCount": 0
         }
@@ -25196,11 +25905,11 @@
           "passes": false,
           "reason": "only 0/3 components carry graded evidence"
         },
-        "fusionScore": 272.11,
+        "fusionScore": 260.0,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 18,
-          "transitiveCount": 23,
+          "directCount": 14,
+          "transitiveCount": 19,
           "maxDepth": 2,
           "nestedSuiteCount": 0
         }
@@ -29155,6 +29864,108 @@
         },
         "type": "basic",
         "role": "origin",
+        "branch": "standard",
+        "rank": 2,
+        "rankWord": "Named",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 0.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 0,
+          "transitiveCount": 0,
+          "maxDepth": 0,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
+        "id": "remi-kailli/three-d-quality-review",
+        "name": "3D Quality Review",
+        "contributor": "remi-kailli",
+        "origin": true,
+        "genericSkillRef": "evaluate-output",
+        "status": "named",
+        "level": "2★",
+        "description": "Reviews 3D work independently against set criteria, using inspection, measurement and a verdict for each element.",
+        "title": "The Render Critic",
+        "links": {
+          "github": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-quality-review/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/remi-kailli/blender-procedural-animation-skill",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "repo-own",
+            "notes": "Repository-level row, not skill-specific validation. 26 commits and 2 human contributor(s) from full git history at 66dc2e977c1f, read 2026-12-29; bots and duplicate identities excluded.",
+            "commits": 26,
+            "contributors": 2,
+            "skillCountInRepo": 13,
+            "sourceStartedAt": "2026-12-03"
+          },
+          {
+            "source": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-quality-review/SKILL.md",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "github-stars-own",
+            "notes": "290 stars on remi-kailli/blender-procedural-animation-skill, read from the GitHub API on 2026-12-29. Whole-repository adoption, not skill-specific usage.",
+            "stars": 290,
+            "skillCountInRepo": 13,
+            "sourceStartedAt": "2026-12-03",
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-12-29",
+        "updatedAt": "2026-12-29",
+        "timeline": [
+          {
+            "timestamp": "2026-12-29T11:21:50Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill remi-kailli/three-d-quality-review"
+          },
+          {
+            "timestamp": "2026-12-29T11:25:27Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/remi-kailli/blender-procedural-animation-skill (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:29:16Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-quality-review/SKILL.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:43:07Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 2★"
+          },
+          {
+            "timestamp": "2026-12-29T11:43:15Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 49.9, grade (none) -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "suiteRef": "remi-kailli/procedural-blender-animation",
+        "trustMagnitude": 49.9,
+        "overallTrustGrade": "C",
+        "trustMagnitudeInputHash": "fef7e322675aff1d8cb508a7e14cd380a53f8c7ef77fd6747d23b6ab25508f58",
+        "type": "basic",
+        "installBody": "Add installation instructions here.",
+        "role": "origin",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
         "branch": "standard",
         "rank": 2,
         "rankWord": "Named",
@@ -38008,6 +38819,108 @@
         }
       },
       {
+        "id": "majidmanzarpour/threejs-qa-release",
+        "name": "Three.js QA Release",
+        "contributor": "majidmanzarpour",
+        "origin": true,
+        "genericSkillRef": "e2e-testing",
+        "status": "named",
+        "level": "2★",
+        "description": "Tests a Three.js browser game in a real browser with playtests, responsive checks and visual baselines, then checks the production build before release.",
+        "title": "The Launch Tester",
+        "links": {
+          "github": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-qa-release/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/majidmanzarpour/threejs-game-skills",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "repo-own",
+            "notes": "Repository-level row, not skill-specific validation. 16 commits and 1 human contributor(s) from full git history at def2d5b2525b, read 2026-12-29; bots and duplicate identities excluded.",
+            "commits": 16,
+            "contributors": 1,
+            "skillCountInRepo": 10,
+            "sourceStartedAt": "2026-06-14"
+          },
+          {
+            "source": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-qa-release/SKILL.md",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "github-stars-own",
+            "notes": "4088 stars on majidmanzarpour/threejs-game-skills, read from the GitHub API on 2026-12-29. Whole-repository adoption, not skill-specific usage.",
+            "stars": 4088,
+            "skillCountInRepo": 10,
+            "sourceStartedAt": "2026-06-14",
+            "grade": "A"
+          }
+        ],
+        "createdAt": "2026-12-29",
+        "updatedAt": "2026-12-29",
+        "timeline": [
+          {
+            "timestamp": "2026-12-29T11:21:18Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill majidmanzarpour/threejs-qa-release"
+          },
+          {
+            "timestamp": "2026-12-29T11:23:33Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/majidmanzarpour/threejs-game-skills (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:27:22Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-qa-release/SKILL.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:40:30Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 2★"
+          },
+          {
+            "timestamp": "2026-12-29T11:40:37Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 49.9, grade (none) -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "suiteRef": "majidmanzarpour/threejs-game-director",
+        "trustMagnitude": 49.9,
+        "overallTrustGrade": "C",
+        "trustMagnitudeInputHash": "9a8b02453018beff3532aabea9fdf9f68b3ec6b2bd7bbabff2f5caadd1892e99",
+        "type": "fusion",
+        "installBody": "Add installation instructions here.",
+        "role": "origin",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": true,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 2,
+        "rankWord": "Named",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 140.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 2,
+          "transitiveCount": 7,
+          "maxDepth": 2,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
         "id": "garrytan/qa-only",
         "name": "QA Only",
         "contributor": "garrytan",
@@ -40139,6 +41052,114 @@
         }
       }
     ],
+    "scroll-animation": [
+      {
+        "id": "greensock/gsap-scrolltrigger",
+        "name": "GSAP ScrollTrigger",
+        "contributor": "greensock",
+        "origin": true,
+        "genericSkillRef": "scroll-animation",
+        "status": "named",
+        "level": "4★",
+        "description": "Official guidance for linking animation to scroll with GSAP ScrollTrigger, covering triggers, scrub, pinning, refresh and cleanup.",
+        "title": "The Scroll Conductor",
+        "links": {
+          "github": "https://github.com/greensock/gsap-skills/blob/main/skills/gsap-scrolltrigger/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/greensock/gsap-skills",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "repo-own",
+            "notes": "Repository-level row, not skill-specific validation. 24 commits and 4 human contributor(s) from full git history at aed9cfd32777, read 2026-12-29; bots and duplicate identities excluded.",
+            "commits": 24,
+            "contributors": 4,
+            "skillCountInRepo": 8,
+            "sourceStartedAt": "2026-03-04",
+            "grade": "C"
+          },
+          {
+            "source": "https://github.com/greensock/gsap-skills/blob/main/skills/gsap-scrolltrigger/SKILL.md",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "github-stars-own",
+            "notes": "20635 stars on greensock/gsap-skills, read from the GitHub API on 2026-12-29. Whole-repository adoption, not skill-specific usage.",
+            "stars": 20635,
+            "skillCountInRepo": 8,
+            "sourceStartedAt": "2026-03-04",
+            "grade": "A"
+          }
+        ],
+        "createdAt": "2026-12-29",
+        "updatedAt": "2026-12-29",
+        "timeline": [
+          {
+            "timestamp": "2026-12-29T11:21:08Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill greensock/gsap-scrolltrigger"
+          },
+          {
+            "timestamp": "2026-12-29T11:22:59Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/greensock/gsap-skills (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:26:47Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/greensock/gsap-skills/blob/main/skills/gsap-scrolltrigger/SKILL.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:45:01Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 4★"
+          },
+          {
+            "timestamp": "2026-12-29T11:45:09Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 135.28, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "trustMagnitude": 135.28,
+        "overallTrustGrade": "A",
+        "trustMagnitudeInputHash": "70f4f29e42bbed8076f389dc3651ae5c7f4df1b758bcc4daf614cc669594a475",
+        "type": "basic",
+        "installBody": "Add installation instructions here.",
+        "role": "origin",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": true,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "unique",
+        "rank": 4,
+        "rankWord": "Unique",
+        "medallion": "◉",
+        "contractVersion": "gaia-public-v1",
+        "ultimateGateStatus": {
+          "passes": false,
+          "reason": "only 2/3 graded evidence sources"
+        },
+        "fusionScore": 0.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 0,
+          "transitiveCount": 0,
+          "maxDepth": 0,
+          "nestedSuiteCount": 0
+        }
+      }
+    ],
     "design-source-import": [
       {
         "id": "heygen-com/figma",
@@ -40962,6 +41983,108 @@
         "branch": "standard",
         "rank": 3,
         "rankWord": "Evolved",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 0.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 0,
+          "transitiveCount": 0,
+          "maxDepth": 0,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
+        "id": "remi-kailli/three-d-staging",
+        "name": "3D Staging",
+        "contributor": "remi-kailli",
+        "origin": false,
+        "genericSkillRef": "creative-direction",
+        "status": "named",
+        "level": "2★",
+        "description": "Plans a 3D film before production, defining its intent, story beats, storyboard and cameras.",
+        "title": "The Shot Planner",
+        "links": {
+          "github": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-staging/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/remi-kailli/blender-procedural-animation-skill",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "repo-own",
+            "notes": "Repository-level row, not skill-specific validation. 26 commits and 2 human contributor(s) from full git history at 66dc2e977c1f, read 2026-12-29; bots and duplicate identities excluded.",
+            "commits": 26,
+            "contributors": 2,
+            "skillCountInRepo": 13,
+            "sourceStartedAt": "2026-12-03"
+          },
+          {
+            "source": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-staging/SKILL.md",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "github-stars-own",
+            "notes": "290 stars on remi-kailli/blender-procedural-animation-skill, read from the GitHub API on 2026-12-29. Whole-repository adoption, not skill-specific usage.",
+            "stars": 290,
+            "skillCountInRepo": 13,
+            "sourceStartedAt": "2026-12-03",
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-12-29",
+        "updatedAt": "2026-12-29",
+        "timeline": [
+          {
+            "timestamp": "2026-12-29T11:21:47Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill remi-kailli/three-d-staging"
+          },
+          {
+            "timestamp": "2026-12-29T11:25:16Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/remi-kailli/blender-procedural-animation-skill (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:29:04Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-staging/SKILL.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:42:50Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 2★"
+          },
+          {
+            "timestamp": "2026-12-29T11:42:57Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 49.9, grade (none) -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "suiteRef": "remi-kailli/procedural-blender-animation",
+        "trustMagnitude": 49.9,
+        "overallTrustGrade": "C",
+        "trustMagnitudeInputHash": "c6c63af44a40ffad0395943ddd80d7834a91c982c49395cd03f53a7d959e9a45",
+        "type": "basic",
+        "installBody": "Add installation instructions here.",
+        "role": "variant",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 2,
+        "rankWord": "Named",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
         "fusionScore": 0.0,
@@ -42809,6 +43932,132 @@
           "directCount": 3,
           "transitiveCount": 3,
           "maxDepth": 1,
+          "nestedSuiteCount": 0
+        }
+      }
+    ],
+    "image-to-procedural-3d": [
+      {
+        "id": "img2threejs/img2threejs",
+        "name": "img2threejs",
+        "contributor": "img2threejs",
+        "origin": true,
+        "genericSkillRef": "image-to-procedural-3d",
+        "status": "named",
+        "level": "4★",
+        "description": "Rebuilds the object in one image as an editable procedural Three.js model, in gated passes that compare each render with the photo. A separate textured mode needs a paid external generator.",
+        "title": "The Photo Sculptor",
+        "links": {
+          "github": "https://github.com/img2threejs/img2threejs/blob/main/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/img2threejs/img2threejs/blob/main/SKILL.md",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "github-stars-own",
+            "notes": "24175 stars on img2threejs/img2threejs, read from the GitHub API on 2026-12-29. Whole-repository adoption, not skill-specific usage.",
+            "stars": 24175,
+            "skillCountInRepo": 1,
+            "sourceStartedAt": "2026-07-15",
+            "grade": "A"
+          },
+          {
+            "source": "https://github.com/img2threejs/img2threejs",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "repo-own",
+            "notes": "Repository-level row, not skill-specific validation. 312 commits and 3 human contributors from full git history at 1f038f8865c7, read 2026-12-29; bots and duplicate identities excluded.",
+            "commits": 312,
+            "contributors": 3,
+            "skillCountInRepo": 1,
+            "sourceStartedAt": "2026-07-15",
+            "grade": "C"
+          }
+        ],
+        "createdAt": "2026-12-29",
+        "updatedAt": "2026-12-29",
+        "timeline": [
+          {
+            "timestamp": "2026-12-29T11:20:52Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill img2threejs/img2threejs"
+          },
+          {
+            "timestamp": "2026-12-29T11:22:03Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/img2threejs/img2threejs (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:25:51Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/img2threejs/img2threejs/blob/main/SKILL.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:39:34Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/img2threejs/img2threejs (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:43:27Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 4★"
+          },
+          {
+            "timestamp": "2026-12-29T11:43:35Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 130.16, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-29T11:46:14Z",
+            "action": "evidence_removed",
+            "contributor": "mbtiongson1",
+            "details": "Removed dead/invalid evidence: https://github.com/img2threejs/img2threejs"
+          },
+          {
+            "timestamp": "2026-12-29T11:46:28Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 130.16 -> 130.15, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
+          }
+        ],
+        "trustMagnitude": 130.15,
+        "overallTrustGrade": "A",
+        "trustMagnitudeInputHash": "5aba838f567f12b629add471753d983766139b910dc89c9a7ba6bfa4bf712df3",
+        "type": "fusion",
+        "installBody": "Add installation instructions here.",
+        "role": "origin",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "unique",
+        "rank": 4,
+        "rankWord": "Unique",
+        "medallion": "◉",
+        "contractVersion": "gaia-public-v1",
+        "ultimateGateStatus": {
+          "passes": false,
+          "reason": "only 2/3 graded evidence sources"
+        },
+        "fusionScore": 100.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 3,
+          "transitiveCount": 5,
+          "maxDepth": 2,
           "nestedSuiteCount": 0
         }
       }
@@ -44717,11 +45966,11 @@
           "passes": false,
           "reason": "only 2/3 graded evidence sources"
         },
-        "fusionScore": 200.0,
+        "fusionScore": 120.0,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
           "directCount": 2,
-          "transitiveCount": 10,
+          "transitiveCount": 6,
           "maxDepth": 2,
           "nestedSuiteCount": 0
         }
@@ -45393,6 +46642,108 @@
           "maxDepth": 0,
           "nestedSuiteCount": 0
         }
+      },
+      {
+        "id": "majidmanzarpour/threejs-image-generator",
+        "name": "Three.js Image Generator",
+        "contributor": "majidmanzarpour",
+        "origin": true,
+        "genericSkillRef": "image-generate",
+        "status": "named",
+        "level": "2★",
+        "description": "Generates and edits 2D images for Three.js games, such as concept sheets, textures, skies, decals and icons. Needs a Gemini API key.",
+        "title": "The Concept Painter",
+        "links": {
+          "github": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-image-generator/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/majidmanzarpour/threejs-game-skills",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "repo-own",
+            "notes": "Repository-level row, not skill-specific validation. 16 commits and 1 human contributor(s) from full git history at def2d5b2525b, read 2026-12-29; bots and duplicate identities excluded.",
+            "commits": 16,
+            "contributors": 1,
+            "skillCountInRepo": 10,
+            "sourceStartedAt": "2026-06-14"
+          },
+          {
+            "source": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-image-generator/SKILL.md",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "github-stars-own",
+            "notes": "4088 stars on majidmanzarpour/threejs-game-skills, read from the GitHub API on 2026-12-29. Whole-repository adoption, not skill-specific usage.",
+            "stars": 4088,
+            "skillCountInRepo": 10,
+            "sourceStartedAt": "2026-06-14",
+            "grade": "A"
+          }
+        ],
+        "createdAt": "2026-12-29",
+        "updatedAt": "2026-12-29",
+        "timeline": [
+          {
+            "timestamp": "2026-12-29T11:21:21Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill majidmanzarpour/threejs-image-generator"
+          },
+          {
+            "timestamp": "2026-12-29T11:23:44Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/majidmanzarpour/threejs-game-skills (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:27:33Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-image-generator/SKILL.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:40:47Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 2★"
+          },
+          {
+            "timestamp": "2026-12-29T11:40:55Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 49.9, grade (none) -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "suiteRef": "majidmanzarpour/threejs-game-director",
+        "trustMagnitude": 49.9,
+        "overallTrustGrade": "C",
+        "trustMagnitudeInputHash": "5bf8b921afa6c1904e6df4b7a5ef9a82af2409e4e656e4fb09dc24a5ed02884b",
+        "type": "basic",
+        "installBody": "Add installation instructions here.",
+        "role": "origin",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": true,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 2,
+        "rankWord": "Named",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 0.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 0,
+          "transitiveCount": 0,
+          "maxDepth": 0,
+          "nestedSuiteCount": 0
+        }
       }
     ],
     "task-depth-enforcement": [
@@ -45516,6 +46867,397 @@
           "directCount": 2,
           "transitiveCount": 4,
           "maxDepth": 2,
+          "nestedSuiteCount": 0
+        }
+      }
+    ],
+    "generative-media": [
+      {
+        "id": "majidmanzarpour/threejs-audio-generator",
+        "name": "Three.js Audio Generator",
+        "contributor": "majidmanzarpour",
+        "origin": true,
+        "genericSkillRef": "generative-media",
+        "status": "named",
+        "level": "2★",
+        "description": "Generates and integrates sound effects, ambience, music and voice for Three.js games. Needs an ElevenLabs API key.",
+        "title": "The Sound Smith",
+        "links": {
+          "github": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-audio-generator/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/majidmanzarpour/threejs-game-skills",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "repo-own",
+            "notes": "Repository-level row, not skill-specific validation. 16 commits and 1 human contributor(s) from full git history at def2d5b2525b, read 2026-12-29; bots and duplicate identities excluded.",
+            "commits": 16,
+            "contributors": 1,
+            "skillCountInRepo": 10,
+            "sourceStartedAt": "2026-06-14"
+          },
+          {
+            "source": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-audio-generator/SKILL.md",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "github-stars-own",
+            "notes": "4088 stars on majidmanzarpour/threejs-game-skills, read from the GitHub API on 2026-12-29. Whole-repository adoption, not skill-specific usage.",
+            "stars": 4088,
+            "skillCountInRepo": 10,
+            "sourceStartedAt": "2026-06-14",
+            "grade": "A"
+          }
+        ],
+        "createdAt": "2026-12-29",
+        "updatedAt": "2026-12-29",
+        "timeline": [
+          {
+            "timestamp": "2026-12-29T11:21:24Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill majidmanzarpour/threejs-audio-generator"
+          },
+          {
+            "timestamp": "2026-12-29T11:23:56Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/majidmanzarpour/threejs-game-skills (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:27:44Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-audio-generator/SKILL.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:41:05Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 2★"
+          },
+          {
+            "timestamp": "2026-12-29T11:41:13Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 49.9, grade (none) -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "suiteRef": "majidmanzarpour/threejs-game-director",
+        "trustMagnitude": 49.9,
+        "overallTrustGrade": "C",
+        "trustMagnitudeInputHash": "801bd38807759d39417d0664b02d9bfdabe17c219c715275db1b39b4c0803c33",
+        "type": "fusion",
+        "installBody": "Add installation instructions here.",
+        "role": "origin",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": true,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 2,
+        "rankWord": "Named",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 40.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 2,
+          "transitiveCount": 2,
+          "maxDepth": 1,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
+        "id": "remotion-dev/remotion-multimedia",
+        "name": "Remotion Multimedia",
+        "contributor": "remotion-dev",
+        "origin": false,
+        "genericSkillRef": "generative-media",
+        "status": "named",
+        "level": "1★",
+        "description": "remotion-dev named skill for remotion-multimedia",
+        "title": "Remotion Multimedia",
+        "createdAt": "2026-08-10",
+        "updatedAt": "2026-09-10",
+        "timeline": [
+          {
+            "timestamp": "2026-08-10T14:48:08Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill remotion-dev/remotion-multimedia"
+          },
+          {
+            "timestamp": "2026-08-29T17:15:57Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 0.0, grade (none) -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-09-09T20:31:15Z",
+            "action": "demote",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 2★ to 1★"
+          }
+        ],
+        "suiteRef": "remotion-dev/remotion-best-practices",
+        "trustMagnitude": 0.0,
+        "overallTrustGrade": "ungraded",
+        "trustMagnitudeInputHash": "8afb4acb79806517cf1e624be3d0508cc2d954fa8a3144f3f9caa607d9f35c48",
+        "type": "fusion",
+        "installBody": "Add installation instructions here.",
+        "role": "variant",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 1,
+        "rankWord": "Awakened",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 40.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 2,
+          "transitiveCount": 2,
+          "maxDepth": 1,
+          "nestedSuiteCount": 0
+        }
+      }
+    ],
+    "playable-3d-game": [
+      {
+        "id": "majidmanzarpour/threejs-game-director",
+        "name": "Three.js Game Director",
+        "contributor": "majidmanzarpour",
+        "origin": true,
+        "genericSkillRef": "playable-3d-game",
+        "status": "named",
+        "level": "3★",
+        "description": "Directs a Three.js browser game from first playable loop to release by routing work to nine sibling skills. This suite lists 6 of 9: threejs-aaa-graphics-builder, threejs-aaa-vfx-builder and threejs-3d-generator are not in the registry yet, so install the full set from the upstream repository.",
+        "title": "The Game Director",
+        "links": {
+          "github": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-game-director/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/majidmanzarpour/threejs-game-skills",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "repo-own",
+            "notes": "Repository-level row, not skill-specific validation. 16 commits and 1 human contributor(s) from full git history at def2d5b2525b, read 2026-12-29; bots and duplicate identities excluded.",
+            "commits": 16,
+            "contributors": 1,
+            "skillCountInRepo": 10,
+            "sourceStartedAt": "2026-06-14"
+          },
+          {
+            "source": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-game-director/SKILL.md",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "github-stars-own",
+            "notes": "4088 stars on majidmanzarpour/threejs-game-skills, read from the GitHub API on 2026-12-29. Whole-repository adoption, not skill-specific usage.",
+            "stars": 4088,
+            "skillCountInRepo": 10,
+            "sourceStartedAt": "2026-06-14",
+            "grade": "A"
+          }
+        ],
+        "createdAt": "2026-12-29",
+        "updatedAt": "2026-12-29",
+        "timeline": [
+          {
+            "timestamp": "2026-12-29T11:21:31Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill majidmanzarpour/threejs-game-director"
+          },
+          {
+            "timestamp": "2026-12-29T11:24:18Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/majidmanzarpour/threejs-game-skills (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:28:07Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-game-director/SKILL.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:29:38Z",
+            "action": "suite_ref_set",
+            "contributor": "mbtiongson1",
+            "details": "Updated via `gaia dev fuse`: suiteRef=majidmanzarpour/threejs-game-director, suiteComponents+=['majidmanzarpour/threejs-gameplay-systems', 'majidmanzarpour/threejs-debug-profiler', 'majidmanzarpour/threejs-qa-release', 'majidmanzarpour/threejs-image-generator', 'majidmanzarpour/threejs-audio-generator', 'majidmanzarpour/threejs-game-ui-designer']."
+          },
+          {
+            "timestamp": "2026-12-29T11:45:19Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 3★"
+          },
+          {
+            "timestamp": "2026-12-29T11:45:27Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 92.65, grade (none) -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "suiteRef": "majidmanzarpour/threejs-game-director",
+        "suiteComponents": [
+          "majidmanzarpour/threejs-audio-generator",
+          "majidmanzarpour/threejs-debug-profiler",
+          "majidmanzarpour/threejs-game-ui-designer",
+          "majidmanzarpour/threejs-gameplay-systems",
+          "majidmanzarpour/threejs-image-generator",
+          "majidmanzarpour/threejs-qa-release"
+        ],
+        "trustMagnitude": 92.65,
+        "overallTrustGrade": "B",
+        "trustMagnitudeInputHash": "d2afb8c6872f1138fcb6f025af48e8110c206e38d3690bbfd1faaedf884d41e8",
+        "type": "fusion",
+        "installBody": "Add installation instructions here.",
+        "role": "origin",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": true,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "suite",
+        "rank": 3,
+        "rankWord": "Evolved",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "ultimateGateStatus": {
+          "passes": false,
+          "reason": "need ≥1 component(s) graded S+, have 0"
+        },
+        "fusionScore": 269.28,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 9,
+          "transitiveCount": 22,
+          "maxDepth": 3,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
+        "id": "majidmanzarpour/threejs-gameplay-systems",
+        "name": "Three.js Gameplay Systems",
+        "contributor": "majidmanzarpour",
+        "origin": false,
+        "genericSkillRef": "playable-3d-game",
+        "status": "named",
+        "level": "2★",
+        "description": "Builds the playable core of a Three.js browser game: starter scaffold, core loop, input, camera, collision, scoring, objectives and game feel.",
+        "title": "The Loop Builder",
+        "links": {
+          "github": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-gameplay-systems/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/majidmanzarpour/threejs-game-skills",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "repo-own",
+            "notes": "Repository-level row, not skill-specific validation. 16 commits and 1 human contributor(s) from full git history at def2d5b2525b, read 2026-12-29; bots and duplicate identities excluded.",
+            "commits": 16,
+            "contributors": 1,
+            "skillCountInRepo": 10,
+            "sourceStartedAt": "2026-06-14"
+          },
+          {
+            "source": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-gameplay-systems/SKILL.md",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "github-stars-own",
+            "notes": "4088 stars on majidmanzarpour/threejs-game-skills, read from the GitHub API on 2026-12-29. Whole-repository adoption, not skill-specific usage.",
+            "stars": 4088,
+            "skillCountInRepo": 10,
+            "sourceStartedAt": "2026-06-14",
+            "grade": "A"
+          }
+        ],
+        "createdAt": "2026-12-29",
+        "updatedAt": "2026-12-29",
+        "timeline": [
+          {
+            "timestamp": "2026-12-29T11:21:11Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill majidmanzarpour/threejs-gameplay-systems"
+          },
+          {
+            "timestamp": "2026-12-29T11:23:10Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/majidmanzarpour/threejs-game-skills (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:26:59Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-gameplay-systems/SKILL.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:39:55Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 2★"
+          },
+          {
+            "timestamp": "2026-12-29T11:40:03Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 49.9, grade (none) -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "suiteRef": "majidmanzarpour/threejs-game-director",
+        "trustMagnitude": 49.9,
+        "overallTrustGrade": "C",
+        "trustMagnitudeInputHash": "084b7bf6577cf51209b4dfd2dc924b318f7afa9ad121b55a20eef3dc9f6c6146",
+        "type": "fusion",
+        "installBody": "Add installation instructions here.",
+        "role": "variant",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": true,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 2,
+        "rankWord": "Named",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 60.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 3,
+          "transitiveCount": 3,
+          "maxDepth": 1,
           "nestedSuiteCount": 0
         }
       }
@@ -49991,7 +51733,7 @@
         "trustMagnitude": 92.38,
         "overallTrustGrade": "B",
         "trustMagnitudeInputHash": "35f7e8ab61e6954bacdee126937dc301412da161411c1aff29b3877a9c7a7b6b",
-        "type": "basic",
+        "type": "fusion",
         "installBody": "Add installation instructions here.",
         "role": "origin",
         "apexGateStatus": {
@@ -50009,12 +51751,12 @@
         "rankWord": "Evolved",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
-        "fusionScore": 0.0,
+        "fusionScore": 120.0,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 0,
-          "transitiveCount": 0,
-          "maxDepth": 0,
+          "directCount": 2,
+          "transitiveCount": 6,
+          "maxDepth": 2,
           "nestedSuiteCount": 0
         }
       }
@@ -52530,7 +54272,7 @@
         "trustMagnitude": 78.75,
         "overallTrustGrade": "B",
         "trustMagnitudeInputHash": "ed93088438f878585214fc5151d38ebac91ec4f65adea3b634e8cdf1acb89ca8",
-        "type": "basic",
+        "type": "fusion",
         "installBody": "Add installation instructions here.",
         "role": "origin",
         "apexGateStatus": {
@@ -52548,12 +54290,12 @@
         "rankWord": "Evolved",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
-        "fusionScore": 0.0,
+        "fusionScore": 20.0,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 0,
-          "transitiveCount": 0,
-          "maxDepth": 0,
+          "directCount": 1,
+          "transitiveCount": 1,
+          "maxDepth": 1,
           "nestedSuiteCount": 0
         }
       },
@@ -52661,7 +54403,7 @@
         "trustMagnitude": 60.98,
         "overallTrustGrade": "B",
         "trustMagnitudeInputHash": "7e0e17c63325393f3e37796bbce7a2fdd3b91024edccd60dd4fc744d4afc31ac",
-        "type": "basic",
+        "type": "fusion",
         "installBody": "Add installation instructions here.",
         "role": "variant",
         "apexGateStatus": {
@@ -52679,12 +54421,12 @@
         "rankWord": "Evolved",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
-        "fusionScore": 0.0,
+        "fusionScore": 20.0,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 0,
-          "transitiveCount": 0,
-          "maxDepth": 0,
+          "directCount": 1,
+          "transitiveCount": 1,
+          "maxDepth": 1,
           "nestedSuiteCount": 0
         }
       }
@@ -52932,6 +54674,552 @@
         }
       }
     ],
+    "animated-3d-film": [
+      {
+        "id": "remi-kailli/procedural-blender-animation",
+        "name": "Procedural Blender Animation",
+        "contributor": "remi-kailli",
+        "origin": true,
+        "genericSkillRef": "animated-3d-film",
+        "status": "named",
+        "level": "3★",
+        "description": "Pilots a 3D film in Blender from brief to final render through preview gates, with twelve sibling craft skills. This suite lists 6 of 12: rigging, lookdev, mise-en-scene, finishing, hands-contacts and motion-principles are not in the registry yet, so install the full set from the upstream repository. The MIT licence covers the skills and code, not the characters, brand or media.",
+        "title": "The Film Pilot",
+        "links": {
+          "github": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/procedural-blender-animation/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/remi-kailli/blender-procedural-animation-skill",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "repo-own",
+            "notes": "Repository-level row, not skill-specific validation. 26 commits and 2 human contributor(s) from full git history at 66dc2e977c1f, read 2026-12-29; bots and duplicate identities excluded.",
+            "commits": 26,
+            "contributors": 2,
+            "skillCountInRepo": 13,
+            "sourceStartedAt": "2026-12-03"
+          },
+          {
+            "source": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/procedural-blender-animation/SKILL.md",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "github-stars-own",
+            "notes": "290 stars on remi-kailli/blender-procedural-animation-skill, read from the GitHub API on 2026-12-29. Whole-repository adoption, not skill-specific usage.",
+            "stars": 290,
+            "skillCountInRepo": 13,
+            "sourceStartedAt": "2026-12-03",
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-12-29",
+        "updatedAt": "2026-12-29",
+        "timeline": [
+          {
+            "timestamp": "2026-12-29T11:21:53Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill remi-kailli/procedural-blender-animation"
+          },
+          {
+            "timestamp": "2026-12-29T11:25:39Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/remi-kailli/blender-procedural-animation-skill (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:29:27Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/procedural-blender-animation/SKILL.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:29:42Z",
+            "action": "suite_ref_set",
+            "contributor": "mbtiongson1",
+            "details": "Updated via `gaia dev fuse`: suiteRef=remi-kailli/procedural-blender-animation, suiteComponents+=['remi-kailli/three-d-modeling', 'remi-kailli/three-d-character-modeling', 'remi-kailli/three-d-face-modeling', 'remi-kailli/three-d-body-animation', 'remi-kailli/three-d-staging', 'remi-kailli/three-d-quality-review']."
+          },
+          {
+            "timestamp": "2026-12-29T11:39:20Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Updated the named skill description."
+          },
+          {
+            "timestamp": "2026-12-29T11:45:36Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 3★"
+          },
+          {
+            "timestamp": "2026-12-29T11:45:44Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 56.06, grade (none) -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "suiteRef": "remi-kailli/procedural-blender-animation",
+        "suiteComponents": [
+          "remi-kailli/three-d-body-animation",
+          "remi-kailli/three-d-character-modeling",
+          "remi-kailli/three-d-face-modeling",
+          "remi-kailli/three-d-modeling",
+          "remi-kailli/three-d-quality-review",
+          "remi-kailli/three-d-staging"
+        ],
+        "trustMagnitude": 56.06,
+        "overallTrustGrade": "B",
+        "trustMagnitudeInputHash": "85856e59af88fe6ef760e0986fca80e37df8cf9a6ca673ba8250d226eeeeb868",
+        "type": "fusion",
+        "installBody": "Add installation instructions here.",
+        "role": "origin",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "suite",
+        "rank": 3,
+        "rankWord": "Evolved",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "ultimateGateStatus": {
+          "passes": false,
+          "reason": "need ≥1 component(s) graded S+, have 0"
+        },
+        "fusionScore": 200.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 10,
+          "transitiveCount": 10,
+          "maxDepth": 1,
+          "nestedSuiteCount": 0
+        }
+      }
+    ],
+    "character-animation": [
+      {
+        "id": "remi-kailli/three-d-body-animation",
+        "name": "3D Body Animation",
+        "contributor": "remi-kailli",
+        "origin": true,
+        "genericSkillRef": "character-animation",
+        "status": "named",
+        "level": "2★",
+        "description": "Animates the body action and performance of a 3D character, covering key poses, weight, timing, overlap and locomotion. It does not design the character.",
+        "title": "The Body Actor",
+        "links": {
+          "github": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-body-animation/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/remi-kailli/blender-procedural-animation-skill",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "repo-own",
+            "notes": "Repository-level row, not skill-specific validation. 26 commits and 2 human contributor(s) from full git history at 66dc2e977c1f, read 2026-12-29; bots and duplicate identities excluded.",
+            "commits": 26,
+            "contributors": 2,
+            "skillCountInRepo": 13,
+            "sourceStartedAt": "2026-12-03"
+          },
+          {
+            "source": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-body-animation/SKILL.md",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "github-stars-own",
+            "notes": "290 stars on remi-kailli/blender-procedural-animation-skill, read from the GitHub API on 2026-12-29. Whole-repository adoption, not skill-specific usage.",
+            "stars": 290,
+            "skillCountInRepo": 13,
+            "sourceStartedAt": "2026-12-03",
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-12-29",
+        "updatedAt": "2026-12-29",
+        "timeline": [
+          {
+            "timestamp": "2026-12-29T11:21:43Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill remi-kailli/three-d-body-animation"
+          },
+          {
+            "timestamp": "2026-12-29T11:25:04Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/remi-kailli/blender-procedural-animation-skill (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:28:53Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-body-animation/SKILL.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:42:32Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 2★"
+          },
+          {
+            "timestamp": "2026-12-29T11:42:40Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 49.9, grade (none) -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "suiteRef": "remi-kailli/procedural-blender-animation",
+        "trustMagnitude": 49.9,
+        "overallTrustGrade": "C",
+        "trustMagnitudeInputHash": "4950552c98e0e004cc69e9e0f8ab693ccd513247db677140ed4792aed395958f",
+        "type": "basic",
+        "installBody": "Add installation instructions here.",
+        "role": "origin",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 2,
+        "rankWord": "Named",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 0.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 0,
+          "transitiveCount": 0,
+          "maxDepth": 0,
+          "nestedSuiteCount": 0
+        }
+      }
+    ],
+    "modeling-3d": [
+      {
+        "id": "remi-kailli/three-d-character-modeling",
+        "name": "3D Character Modeling",
+        "contributor": "remi-kailli",
+        "origin": true,
+        "genericSkillRef": "modeling-3d",
+        "status": "named",
+        "level": "2★",
+        "description": "Models a full stylized 3D character from reference sheets through to a rig-ready handoff.",
+        "title": "The Figure Sculptor",
+        "links": {
+          "github": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-character-modeling/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/remi-kailli/blender-procedural-animation-skill",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "repo-own",
+            "notes": "Repository-level row, not skill-specific validation. 26 commits and 2 human contributor(s) from full git history at 66dc2e977c1f, read 2026-12-29; bots and duplicate identities excluded.",
+            "commits": 26,
+            "contributors": 2,
+            "skillCountInRepo": 13,
+            "sourceStartedAt": "2026-12-03"
+          },
+          {
+            "source": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-character-modeling/SKILL.md",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "github-stars-own",
+            "notes": "290 stars on remi-kailli/blender-procedural-animation-skill, read from the GitHub API on 2026-12-29. Whole-repository adoption, not skill-specific usage.",
+            "stars": 290,
+            "skillCountInRepo": 13,
+            "sourceStartedAt": "2026-12-03",
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-12-29",
+        "updatedAt": "2026-12-29",
+        "timeline": [
+          {
+            "timestamp": "2026-12-29T11:21:37Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill remi-kailli/three-d-character-modeling"
+          },
+          {
+            "timestamp": "2026-12-29T11:24:41Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/remi-kailli/blender-procedural-animation-skill (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:28:30Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-character-modeling/SKILL.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:39:24Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Updated the named skill description."
+          },
+          {
+            "timestamp": "2026-12-29T11:41:57Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 2★"
+          },
+          {
+            "timestamp": "2026-12-29T11:42:05Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 49.9, grade (none) -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "suiteRef": "remi-kailli/procedural-blender-animation",
+        "trustMagnitude": 49.9,
+        "overallTrustGrade": "C",
+        "trustMagnitudeInputHash": "e2b2b8a4c8271fc681617b02b3d91cf71e6d21d9f1c60311cd0a359f635718bd",
+        "type": "basic",
+        "installBody": "Add installation instructions here.",
+        "role": "origin",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 2,
+        "rankWord": "Named",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 0.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 0,
+          "transitiveCount": 0,
+          "maxDepth": 0,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
+        "id": "remi-kailli/three-d-face-modeling",
+        "name": "3D Face Modeling",
+        "contributor": "remi-kailli",
+        "origin": true,
+        "genericSkillRef": "modeling-3d",
+        "status": "named",
+        "level": "2★",
+        "description": "Models a stylized 3D face that stays smooth and can hold expressions, with gates before it is animated.",
+        "title": "The Face Sculptor",
+        "links": {
+          "github": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-face-modeling/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/remi-kailli/blender-procedural-animation-skill",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "repo-own",
+            "notes": "Repository-level row, not skill-specific validation. 26 commits and 2 human contributor(s) from full git history at 66dc2e977c1f, read 2026-12-29; bots and duplicate identities excluded.",
+            "commits": 26,
+            "contributors": 2,
+            "skillCountInRepo": 13,
+            "sourceStartedAt": "2026-12-03"
+          },
+          {
+            "source": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-face-modeling/SKILL.md",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "github-stars-own",
+            "notes": "290 stars on remi-kailli/blender-procedural-animation-skill, read from the GitHub API on 2026-12-29. Whole-repository adoption, not skill-specific usage.",
+            "stars": 290,
+            "skillCountInRepo": 13,
+            "sourceStartedAt": "2026-12-03",
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-12-29",
+        "updatedAt": "2026-12-29",
+        "timeline": [
+          {
+            "timestamp": "2026-12-29T11:21:40Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill remi-kailli/three-d-face-modeling"
+          },
+          {
+            "timestamp": "2026-12-29T11:24:53Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/remi-kailli/blender-procedural-animation-skill (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:28:41Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-face-modeling/SKILL.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:42:14Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 2★"
+          },
+          {
+            "timestamp": "2026-12-29T11:42:22Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 49.9, grade (none) -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "suiteRef": "remi-kailli/procedural-blender-animation",
+        "trustMagnitude": 49.9,
+        "overallTrustGrade": "C",
+        "trustMagnitudeInputHash": "93cdef2b11433d2a25091e59a021af1eb537c45335c61d88ad89edbd4659d915",
+        "type": "basic",
+        "installBody": "Add installation instructions here.",
+        "role": "origin",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 2,
+        "rankWord": "Named",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 0.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 0,
+          "transitiveCount": 0,
+          "maxDepth": 0,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
+        "id": "remi-kailli/three-d-modeling",
+        "name": "3D Modeling",
+        "contributor": "remi-kailli",
+        "origin": true,
+        "genericSkillRef": "modeling-3d",
+        "status": "named",
+        "level": "2★",
+        "description": "Builds 3D meshes from references for a defined use, checking proportions, silhouette, construction detail and part interfaces.",
+        "title": "The Mesh Maker",
+        "links": {
+          "github": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-modeling/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/remi-kailli/blender-procedural-animation-skill",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "repo-own",
+            "notes": "Repository-level row, not skill-specific validation. 26 commits and 2 human contributor(s) from full git history at 66dc2e977c1f, read 2026-12-29; bots and duplicate identities excluded.",
+            "commits": 26,
+            "contributors": 2,
+            "skillCountInRepo": 13,
+            "sourceStartedAt": "2026-12-03"
+          },
+          {
+            "source": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-modeling/SKILL.md",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "github-stars-own",
+            "notes": "290 stars on remi-kailli/blender-procedural-animation-skill, read from the GitHub API on 2026-12-29. Whole-repository adoption, not skill-specific usage.",
+            "stars": 290,
+            "skillCountInRepo": 13,
+            "sourceStartedAt": "2026-12-03",
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-12-29",
+        "updatedAt": "2026-12-29",
+        "timeline": [
+          {
+            "timestamp": "2026-12-29T11:21:34Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill remi-kailli/three-d-modeling"
+          },
+          {
+            "timestamp": "2026-12-29T11:24:30Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/remi-kailli/blender-procedural-animation-skill (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:28:19Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-modeling/SKILL.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:41:39Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 2★"
+          },
+          {
+            "timestamp": "2026-12-29T11:41:47Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 49.9, grade (none) -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "suiteRef": "remi-kailli/procedural-blender-animation",
+        "trustMagnitude": 49.9,
+        "overallTrustGrade": "C",
+        "trustMagnitudeInputHash": "d60cd3f41d5ad178044015361d67542c0944292cfb26bf1e64f46148dc4ead8f",
+        "type": "basic",
+        "installBody": "Add installation instructions here.",
+        "role": "origin",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 2,
+        "rankWord": "Named",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 0.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 0,
+          "transitiveCount": 0,
+          "maxDepth": 0,
+          "nestedSuiteCount": 0
+        }
+      }
+    ],
     "wiki-search": [
       {
         "id": "remotion-dev/remotion-docs",
@@ -53135,71 +55423,6 @@
           "directCount": 0,
           "transitiveCount": 0,
           "maxDepth": 0,
-          "nestedSuiteCount": 0
-        }
-      }
-    ],
-    "generative-media": [
-      {
-        "id": "remotion-dev/remotion-multimedia",
-        "name": "Remotion Multimedia",
-        "contributor": "remotion-dev",
-        "origin": false,
-        "genericSkillRef": "generative-media",
-        "status": "named",
-        "level": "1★",
-        "description": "remotion-dev named skill for remotion-multimedia",
-        "title": "Remotion Multimedia",
-        "createdAt": "2026-08-10",
-        "updatedAt": "2026-09-10",
-        "timeline": [
-          {
-            "timestamp": "2026-08-10T14:48:08Z",
-            "action": "add",
-            "contributor": "mbtiongson1",
-            "details": "Added named skill remotion-dev/remotion-multimedia"
-          },
-          {
-            "timestamp": "2026-08-29T17:15:57Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM (none) -> 0.0, grade (none) -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-09-09T20:31:15Z",
-            "action": "demote",
-            "contributor": "mbtiongson1",
-            "details": "Calibrated level from 2★ to 1★"
-          }
-        ],
-        "suiteRef": "remotion-dev/remotion-best-practices",
-        "trustMagnitude": 0.0,
-        "overallTrustGrade": "ungraded",
-        "trustMagnitudeInputHash": "8afb4acb79806517cf1e624be3d0508cc2d954fa8a3144f3f9caa607d9f35c48",
-        "type": "fusion",
-        "installBody": "Add installation instructions here.",
-        "role": "variant",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 40.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 2,
-          "transitiveCount": 2,
-          "maxDepth": 1,
           "nestedSuiteCount": 0
         }
       }
@@ -58580,6 +60803,114 @@
           "directCount": 18,
           "transitiveCount": 39,
           "maxDepth": 4,
+          "nestedSuiteCount": 0
+        }
+      }
+    ],
+    "video-to-3d": [
+      {
+        "id": "tielixir/blender-anything",
+        "name": "Blender Anything",
+        "contributor": "tielixir",
+        "origin": true,
+        "genericSkillRef": "video-to-3d",
+        "status": "named",
+        "level": "4★",
+        "description": "Rebuilds a real place or object in Blender at true scale from phone video, by solving the camera path, measuring with stated error, then matching the light to the footage.",
+        "title": "The Scene Surveyor",
+        "links": {
+          "github": "https://github.com/TiElixir/blender-anything/blob/main/skills/blender-anything/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/TiElixir/blender-anything",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "repo-own",
+            "notes": "Repository-level row, not skill-specific validation. 23 commits and 5 human contributor(s) from full git history at 04adc9f1490c, read 2026-12-29; bots and duplicate identities excluded.",
+            "commits": 23,
+            "contributors": 5,
+            "skillCountInRepo": 1,
+            "sourceStartedAt": "2026-12-16",
+            "grade": "B"
+          },
+          {
+            "source": "https://github.com/TiElixir/blender-anything/blob/main/skills/blender-anything/SKILL.md",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-29",
+            "type": "github-stars-own",
+            "notes": "2770 stars on TiElixir/blender-anything, read from the GitHub API on 2026-12-29. Whole-repository adoption, not skill-specific usage.",
+            "stars": 2770,
+            "skillCountInRepo": 1,
+            "sourceStartedAt": "2026-12-16",
+            "grade": "A"
+          }
+        ],
+        "createdAt": "2026-12-29",
+        "updatedAt": "2026-12-29",
+        "timeline": [
+          {
+            "timestamp": "2026-12-29T11:20:59Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill tielixir/blender-anything"
+          },
+          {
+            "timestamp": "2026-12-29T11:22:25Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/TiElixir/blender-anything (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:26:13Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/TiElixir/blender-anything/blob/main/skills/blender-anything/SKILL.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-29T11:44:05Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 4★"
+          },
+          {
+            "timestamp": "2026-12-29T11:44:13Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 115.56, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "trustMagnitude": 115.56,
+        "overallTrustGrade": "A",
+        "trustMagnitudeInputHash": "f1d0c50f9561431eb5638a529efdcbd04d7da0435b48c99830ea97d349bb774a",
+        "type": "fusion",
+        "installBody": "Add installation instructions here.",
+        "role": "origin",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "unique",
+        "rank": 4,
+        "rankWord": "Unique",
+        "medallion": "◉",
+        "contractVersion": "gaia-public-v1",
+        "ultimateGateStatus": {
+          "passes": false,
+          "reason": "only 2/3 graded evidence sources"
+        },
+        "fusionScore": 120.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 3,
+          "transitiveCount": 6,
+          "maxDepth": 2,
           "nestedSuiteCount": 0
         }
       }
@@ -65006,6 +67337,9 @@
       "addy-osmani/spec-driven-development",
       "addy-osmani/test-driven-development"
     ],
+    "adithya-s-k": [
+      "adithya-s-k/manimce-best-practices"
+    ],
     "aj-geddes": [
       "aj-geddes/causal-inference"
     ],
@@ -65051,6 +67385,9 @@
     "citrolabs": [
       "citrolabs/ego-browser"
     ],
+    "cloudai-x": [
+      "cloudai-x/threejs-fundamentals"
+    ],
     "danielwh2": [
       "danielwh2/sprite-stacking"
     ],
@@ -65065,6 +67402,9 @@
     ],
     "dralgorhythm": [
       "dralgorhythm/compliance"
+    ],
+    "egsecda": [
+      "egsecda/vocaloid-style-mv"
     ],
     "emilkowalski": [
       "emilkowalski/animate-expo",
@@ -65267,6 +67607,9 @@
     "gooseworks": [
       "gooseworks/browser-automation-notte"
     ],
+    "greensock": [
+      "greensock/gsap-scrolltrigger"
+    ],
     "heygen-com": [
       "heygen-com/embedded-captions",
       "heygen-com/faceless-explainer",
@@ -65299,6 +67642,9 @@
       "huggingface/huggingface-papers",
       "huggingface/huggingface-vision-trainer",
       "huggingface/transformers-js"
+    ],
+    "img2threejs": [
+      "img2threejs/img2threejs"
     ],
     "intelligentcode-ai": [
       "intelligentcode-ai/database-engineer",
@@ -65356,6 +67702,15 @@
       "leonxlnx/stitch-skill",
       "leonxlnx/taste-skill",
       "leonxlnx/unlazy"
+    ],
+    "majidmanzarpour": [
+      "majidmanzarpour/threejs-audio-generator",
+      "majidmanzarpour/threejs-debug-profiler",
+      "majidmanzarpour/threejs-game-director",
+      "majidmanzarpour/threejs-game-ui-designer",
+      "majidmanzarpour/threejs-gameplay-systems",
+      "majidmanzarpour/threejs-image-generator",
+      "majidmanzarpour/threejs-qa-release"
     ],
     "mankidev": [
       "mankidev/antialgorithm"
@@ -65479,6 +67834,15 @@
     "pexp13": [
       "pexp13/sentiment-analysis"
     ],
+    "remi-kailli": [
+      "remi-kailli/procedural-blender-animation",
+      "remi-kailli/three-d-body-animation",
+      "remi-kailli/three-d-character-modeling",
+      "remi-kailli/three-d-face-modeling",
+      "remi-kailli/three-d-modeling",
+      "remi-kailli/three-d-quality-review",
+      "remi-kailli/three-d-staging"
+    ],
     "remotion-dev": [
       "remotion-dev/remotion-best-practices",
       "remotion-dev/remotion-captions",
@@ -65580,6 +67944,9 @@
     ],
     "theqtcompanyrnd": [
       "theqtcompanyrnd/qt-qml-review"
+    ],
+    "tielixir": [
+      "tielixir/blender-anything"
     ],
     "timini": [
       "timini/verify"

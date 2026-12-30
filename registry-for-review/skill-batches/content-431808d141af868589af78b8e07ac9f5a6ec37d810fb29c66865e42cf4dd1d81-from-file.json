@@ -12,6 +12,7 @@
       "type": "fusion",
       "prerequisites": [
         "code-generation",
+        "modeling-3d",
         "reference-guided-visual-iteration"
       ],
       "description": "Reconstructs the object in a single reference image as editable procedural 3D source code, by decomposing it into a structured specification of parts, proportions and materials, building it in gated passes, and comparing renders against the reference before each next pass.",
