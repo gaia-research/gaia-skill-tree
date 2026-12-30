@@ -1,5 +1,5 @@
 {
- "generation": 3092,
+ "generation": 3093,
  "lane": {
   "entries": [
    {
@@ -9123,7 +9123,13 @@
   },
   "schemaVersion": "steward-lane-v1"
  },
- "leases": {},
+ "leases": {
+  "run": {
+   "acquiredAt": "2026-12-30T02:50:24.362448Z",
+   "expiresAt": "2026-12-30T03:20:24.362448Z",
+   "holder": "run-20261230T025024Z-26c29f73"
+  }
+ },
  "runs": {
   "run-20261021T162622Z-2b8067d3": {
    "abandonedAt": "2026-10-21T17:04:53.527758Z",
@@ -234798,10 +234804,67 @@
     }
    ],
    "updatedAt": "2026-12-29T04:36:33.950645Z"
+  },
+  "run-20261230T025024Z-26c29f73": {
+   "actions": [],
+   "actor": "cli",
+   "agentAssignments": [],
+   "branches": [],
+   "ciResults": [],
+   "costUsd": 0.0,
+   "decisions": [],
+   "finishedAt": null,
+   "integrationBranch": "dev/steward-integration",
+   "integrationHead": null,
+   "leases": [
+    {
+     "acquiredAt": "2026-12-30T02:50:24.362448Z",
+     "holder": "run-20261230T025024Z-26c29f73",
+     "key": "run"
+    }
+   ],
+   "mode": "full",
+   "modelIds": [],
+   "mutated": false,
+   "nextAction": "",
+   "options": {
+    "afk": true,
+    "agents": true,
+    "browser": {
+     "headless": true,
+     "interactive": false
+    },
+    "debt": null,
+    "push": true,
+    "routine": null
+   },
+   "phase": "reconcile",
+   "phases": {},
+   "proofArtifacts": [],
+   "pullRequests": [],
+   "receipts": [],
+   "runId": "run-20261230T025024Z-26c29f73",
+   "sequence": 97,
+   "sourceHead": null,
+   "startedAt": "2026-12-30T02:50:24.362448Z",
+   "status": "active",
+   "steps": [
+    {
+     "at": "2026-12-30T02:50:24.362448Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:recover"
+    }
+   ],
+   "thinkingEfforts": [],
+   "tokensIn": 0,
+   "tokensOut": 0,
+   "trigger": "scheduled",
+   "unresolvedWork": []
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-29T04:39:34.817858Z",
+ "updatedAt": "2026-12-30T02:50:25.149541Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
