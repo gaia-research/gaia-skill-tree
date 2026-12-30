@@ -1,0 +1,36 @@
+{
+  "handle": "cloudai-x",
+  "namedSkills": [
+    {
+      "id": "cloudai-x/threejs-fundamentals",
+      "name": "Three.js Fundamentals",
+      "level": "3★",
+      "trustMagnitude": 98.14,
+      "overallTrustGrade": "B",
+      "fusionScore": 0.0,
+      "contributor": "cloudai-x",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/cloudai-x/threejs-fundamentals.json"
+      },
+      "genericSkillRef": "realtime-3d-scenes"
+    }
+  ],
+  "namedSkillsCount": 1,
+  "topSkill": {
+    "id": "cloudai-x/threejs-fundamentals",
+    "level": "3★",
+    "trustMagnitude": 98.14
+  },
+  "prestigeScore": 98.14,
+  "gradeDistribution": {
+    "B": 1
+  },
+  "_links": {
+    "self": "/api/v1/contributors/cloudai-x.json",
+    "list": "/api/v1/contributors/index.json"
+  }
+}

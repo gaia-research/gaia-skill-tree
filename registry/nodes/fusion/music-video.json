@@ -1,0 +1,25 @@
+{
+  "id": "music-video",
+  "name": "Music Video",
+  "type": "fusion",
+  "description": "Turns a music track into a finished video whose cuts, motion and pacing follow the beat and sections of the song.",
+  "prerequisites": [
+    "beat-synchronization",
+    "video-composition"
+  ],
+  "derivatives": [],
+  "evidence": [],
+  "knownAgents": [],
+  "status": "provisional",
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "version": "0.1.0",
+  "timeline": [
+    {
+      "timestamp": "2026-12-29T11:20:05Z",
+      "action": "add",
+      "contributor": "mbtiongson1",
+      "details": "Added generic skill music-video"
+    }
+  ]
+}

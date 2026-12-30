@@ -1,12 +1,12 @@
 {
   "schema": "gaia.arbor-identity/v1",
-  "sourceRevision": "sha256:ac7cd551b1e18b90a91a2b0d57a6131eb53844883808752dd254fcfae013838d",
-  "sourceDigest": "sha256:f2ec06e524dd3e6ad2fb00f41adce5f161f4a7433c9893adb67894e0405e6161",
-  "generatedAt": "2026-12-27T00:00:00.000Z",
+  "sourceRevision": "sha256:bb9ac7331738b02ac8511598913758bb92ce02eaadc19bafa048b2d93b0d8f64",
+  "sourceDigest": "sha256:518e4ef1e73250910254ee7f576bce027694810f7235a95e5f40cfc8440119fe",
+  "generatedAt": "2026-12-29T00:00:00.000Z",
   "corpus": "https://gaiaskilltree.com",
   "derivation": "contentSha256 = sha256 of the bytes of registry/named/<id>.md at sourceRevision",
   "counts": {
-    "skills": 478
+    "skills": 498
   },
   "skills": {
     "0xdarkmatter/pytest-patterns": {
@@ -205,6 +205,13 @@
       "sourceUrl": "https://github.com/addyosmani/agent-skills/blob/main/skills/test-driven-development/SKILL.md",
       "skillFileSha256": "7e33f760594ae7e3488d83e294439338726e8b4612467e6a8fd31d34e1702cfb"
     },
+    "adithya-s-k/manimce-best-practices": {
+      "contentSha256": "203e036ebfbfd2c46a03d3575bd6e14b6f15627a2ff6fb7d18c471f8a7873636",
+      "behavioralSha256": "a87a37e00513213b383d09c11911154c767f066d8cab31715bf5903797032f0c",
+      "canonicalPath": "registry/named/adithya-s-k/manimce-best-practices.md",
+      "sourceUrl": "https://github.com/adithya-s-k/manim_skill/blob/main/skills/manimce-best-practices/SKILL.md",
+      "skillFileSha256": null
+    },
     "aj-geddes/causal-inference": {
       "contentSha256": "c0e69f8d3049ad6f94a9fe077f56ad632347ee41432ec9581302843acfe19a05",
       "behavioralSha256": "8377258a036caa430c7eace299afad35788861ed457f043b08cfe0e8c5890c20",
@@ -324,6 +331,13 @@
       "sourceUrl": "https://github.com/citrolabs/ego-lite/blob/5ca3c36cba2240b8df2e22ba32127747029039d5/skills/ego-browser/SKILL.md",
       "skillFileSha256": "5a758c3393323dda529fd3809b64a8cde01b4a1d1e2ff10f8d76686345db9807"
     },
+    "cloudai-x/threejs-fundamentals": {
+      "contentSha256": "af7341ccf1a1549bd90a2cfd976e3c65b0ec0132ff5615c41c876fe5cf5b70a3",
+      "behavioralSha256": "c23986c41d60d7a0e573a3e59cee4c781f198df29913e1a7541864a83cf1b7ad",
+      "canonicalPath": "registry/named/cloudai-x/threejs-fundamentals.md",
+      "sourceUrl": "https://github.com/CloudAI-X/threejs-skills/blob/main/skills/threejs-fundamentals/SKILL.md",
+      "skillFileSha256": null
+    },
     "danielwh2/sprite-stacking": {
       "contentSha256": "6732d25ed9994f1de6ebcbfaaeeb8db9cfbf0c15863e25b398e3d17782292050",
       "behavioralSha256": "daad92c2423eaf620e7edf7065c7de9e05b402aa79224abc1f2cc90ea4e62d7c",
@@ -372,6 +386,13 @@
       "canonicalPath": "registry/named/dralgorhythm/compliance.md",
       "sourceUrl": "https://github.com/dralgorhythm/claude-agentic-framework/blob/99eb2c635c67ed35b8613a5a069f027a4d9558f6/.claude/skills/security/compliance/SKILL.md",
       "skillFileSha256": "b7673311a43fcd99479d225cc8b66cf678017b2b1e2a34988e01c1540c0a5fa8"
+    },
+    "egsecda/vocaloid-style-mv": {
+      "contentSha256": "29c59408e4912793930d59b3bf9074204f70eafdc1815c0dc4e5601a567af2bd",
+      "behavioralSha256": "cfc79f437df772db7afa837d796ff86727dcd334ef9156a2e532e5ed76ac65cc",
+      "canonicalPath": "registry/named/egsecda/vocaloid-style-mv.md",
+      "sourceUrl": "https://github.com/EGSECDA/vocaloid-style-mv-pipeline/blob/main/skills/vocaloid-style-mv/SKILL.md",
+      "skillFileSha256": null
     },
     "emilkowalski/animate": {
       "contentSha256": "a2d517430a31b35ffe4480831f3aef45b1814965dd95f4390f882d98fedbf0bc",
@@ -465,8 +486,8 @@
       "skillFileSha256": "0e0aaf182f9cf22ae8b709abf93a35f8a8e0dc4a8990144c29f3bad7632578bf"
     },
     "fahniazz/cartoon-3d-short": {
-      "contentSha256": "859240e71108c688490d05ec2667889a6e32d4baa1d3110809fd1a13e8f267c5",
-      "behavioralSha256": "93eabf5690d9450426218a2afc15ba805a1209ca6ab5f6b121e0011bd629cca8",
+      "contentSha256": "735b6a7cfc5e1ee95fe3451a25e2350fa3ba7689c5742a0c759789538e457f3b",
+      "behavioralSha256": "fadab76b5ee648371008b0614bf9e8759dc7a617318cd2a6f0eaaaf12f1e7fe5",
       "canonicalPath": "registry/named/fahniazz/cartoon-3d-short.md",
       "sourceUrl": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/cartoon-3d-short/SKILL.md",
       "skillFileSha256": "af56eecf2eded155af381ad35339a34a14a500154534fd600019601fba30788e"
@@ -479,8 +500,8 @@
       "skillFileSha256": "a94e32a6268e43495e5cea360d2a816b93bf24e640845480d11817d473a99500"
     },
     "fahniazz/minecraft-story": {
-      "contentSha256": "9c5466b02374aa74e10a45e53be6c163ca7473f3fe924a66dd846f798651be0e",
-      "behavioralSha256": "2c76ca0e611f640a3c07866b3cd929ca574e481c682a5c42765cb9f53245aee8",
+      "contentSha256": "2fa68337af1edc1d4baf4d8ba912965206292adbaed950303b96744234762b53",
+      "behavioralSha256": "54990cd20b9e8dbe92c91a6718078eeedd254d272298d526a8533bc9435fc5ed",
       "canonicalPath": "registry/named/fahniazz/minecraft-story.md",
       "sourceUrl": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-story/SKILL.md",
       "skillFileSha256": "f0c40298384cc0834d25656ca95fae87bfd919c53e71b97776eb16a40e3bbd5c"
@@ -1654,6 +1675,13 @@
       "sourceUrl": "https://github.com/gooseworks-ai/goose-skills/blob/main/skills/research-tools/capabilities/browser-automation-notte/SKILL.md",
       "skillFileSha256": null
     },
+    "greensock/gsap-scrolltrigger": {
+      "contentSha256": "1daa2a7d384c95573cea19e93cdcc5a3d7a8877c31f265864b11d723d3d5e158",
+      "behavioralSha256": "5f678d0df637a01808c120841578bddc42b30124e8defbaeab15bdf13a074ddf",
+      "canonicalPath": "registry/named/greensock/gsap-scrolltrigger.md",
+      "sourceUrl": "https://github.com/greensock/gsap-skills/blob/main/skills/gsap-scrolltrigger/SKILL.md",
+      "skillFileSha256": null
+    },
     "heygen-com/embedded-captions": {
       "contentSha256": "a99ba32dd12b5387b320d85efed507fb0191d0cb125cd42a3c39a7be9d8b488b",
       "behavioralSha256": "1255d0ff24dde8208b5e662827407065291ceb9749719a6ef5aa7f283f76600a",
@@ -1842,6 +1870,13 @@
       "canonicalPath": "registry/named/huggingface/transformers-js.md",
       "sourceUrl": "https://github.com/huggingface/skills/blob/main/skills/transformers-js/SKILL.md",
       "skillFileSha256": "241ef15a39acbdf1d610acab683c0f76500d7c021c9c0303e6bb2c751ac3d395"
+    },
+    "img2threejs/img2threejs": {
+      "contentSha256": "1ce53f8caaaf759b62d9492b2313d36711d524e266cbf2c8c4ff1368e6a35715",
+      "behavioralSha256": "09dde944e95d35926c951c11ca9db08ccd227fdc01981cafcedf0d58a384fae3",
+      "canonicalPath": "registry/named/img2threejs/img2threejs.md",
+      "sourceUrl": "https://github.com/img2threejs/img2threejs/blob/main/SKILL.md",
+      "skillFileSha256": null
     },
     "intelligentcode-ai/database-engineer": {
       "contentSha256": "111a13b3ffb5d7cc7a9d1d20203da35b4d84127532a90e689cdf1dc419ff6976",
@@ -2129,6 +2164,55 @@
       "canonicalPath": "registry/named/leonxlnx/unlazy.md",
       "sourceUrl": "https://github.com/leonxlnx/unlazy/blob/main/SKILL.md",
       "skillFileSha256": "0ea144724398f9df5ce4cb880ff472c8afee0193179eb2f2a5d82f1a0f633450"
+    },
+    "majidmanzarpour/threejs-audio-generator": {
+      "contentSha256": "7c5d1cf8917b982afbacd048a32c2e7b194fd8fe8e5d123173ed53fa25bbda29",
+      "behavioralSha256": "1b64753de258ec31256370f1f017ac64ea3a0f6423ef7702a22b1338016d043c",
+      "canonicalPath": "registry/named/majidmanzarpour/threejs-audio-generator.md",
+      "sourceUrl": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-audio-generator/SKILL.md",
+      "skillFileSha256": null
+    },
+    "majidmanzarpour/threejs-debug-profiler": {
+      "contentSha256": "bd077d59e671e9af3cba435c615ab9002ee17146d9773119a533aac20d21f055",
+      "behavioralSha256": "3c3ddf7aa3b4a7b60478a4686ee681f59b0dc4bc3b9081e637520d35ffbcaafc",
+      "canonicalPath": "registry/named/majidmanzarpour/threejs-debug-profiler.md",
+      "sourceUrl": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-debug-profiler/SKILL.md",
+      "skillFileSha256": null
+    },
+    "majidmanzarpour/threejs-game-director": {
+      "contentSha256": "1608a0ebdb4c991d6c6b0a20988777986fb8d08e1f1765e857dcc174dc17cb49",
+      "behavioralSha256": "1d2ce80f1b647afc7f5ac24ea56225233f75be642da8e1c69886658d75ed698d",
+      "canonicalPath": "registry/named/majidmanzarpour/threejs-game-director.md",
+      "sourceUrl": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-game-director/SKILL.md",
+      "skillFileSha256": null
+    },
+    "majidmanzarpour/threejs-game-ui-designer": {
+      "contentSha256": "623dd675b6e18c2e1d1fcac38d40cba708205f98a0996545d4bb8bcb910967d0",
+      "behavioralSha256": "a4289f317ad95ea2ba56e19e394b2498b56e7c0a634094e20e6a2a7f8c8ef226",
+      "canonicalPath": "registry/named/majidmanzarpour/threejs-game-ui-designer.md",
+      "sourceUrl": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-game-ui-designer/SKILL.md",
+      "skillFileSha256": null
+    },
+    "majidmanzarpour/threejs-gameplay-systems": {
+      "contentSha256": "64f282db6643e55d1b1f5ade1ca433b862ac28005f289b311fa30e907296d714",
+      "behavioralSha256": "de05cf453be765da1c6dfa4820aecd64ea5f441c2d55129fd2c1db6276f0cb6f",
+      "canonicalPath": "registry/named/majidmanzarpour/threejs-gameplay-systems.md",
+      "sourceUrl": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-gameplay-systems/SKILL.md",
+      "skillFileSha256": null
+    },
+    "majidmanzarpour/threejs-image-generator": {
+      "contentSha256": "29331c7d8b716cec915284609489ba96f17c094632ece11e12685505919fdb49",
+      "behavioralSha256": "79b6e73c96a5caaa410b7c822bbdf02bfd59af2714d178cf465851e9f22885f6",
+      "canonicalPath": "registry/named/majidmanzarpour/threejs-image-generator.md",
+      "sourceUrl": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-image-generator/SKILL.md",
+      "skillFileSha256": null
+    },
+    "majidmanzarpour/threejs-qa-release": {
+      "contentSha256": "26a27bd63a79b1d8b6b19d7099ab7519a176eccd238c32154ec55392badc66f5",
+      "behavioralSha256": "0bddc5028019f6502c84e1c81b4f5ce5f91c902443965aa5f93f3c5d98d956c7",
+      "canonicalPath": "registry/named/majidmanzarpour/threejs-qa-release.md",
+      "sourceUrl": "https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-qa-release/SKILL.md",
+      "skillFileSha256": null
     },
     "mankidev/antialgorithm": {
       "contentSha256": "f1f958d7191ca5a6be88f300b8c0c8e43cd6ce776e45ae665516a699319da70e",
@@ -2718,6 +2802,55 @@
       "sourceUrl": null,
       "skillFileSha256": null
     },
+    "remi-kailli/procedural-blender-animation": {
+      "contentSha256": "acad60f38c0afb26caeebddab43d167bc6600e41b6fe20924e5e8e1ee99f1451",
+      "behavioralSha256": "64fe5129985096437f7d1c7dd4e0ba810d372facbb6207eb5b0ea554337cd796",
+      "canonicalPath": "registry/named/remi-kailli/procedural-blender-animation.md",
+      "sourceUrl": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/procedural-blender-animation/SKILL.md",
+      "skillFileSha256": null
+    },
+    "remi-kailli/three-d-body-animation": {
+      "contentSha256": "02bd71653c9cd0356e9655ac5b07e4796361d588365a65fa821c2df43cdcce13",
+      "behavioralSha256": "5726c6e8917e047db6383adb68cbf13012e136ef458f9232fce29ed66bdb1297",
+      "canonicalPath": "registry/named/remi-kailli/three-d-body-animation.md",
+      "sourceUrl": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-body-animation/SKILL.md",
+      "skillFileSha256": null
+    },
+    "remi-kailli/three-d-character-modeling": {
+      "contentSha256": "c4f97771d4c158852ba33894e1fa6adf4e86ff6eca72c0634fcfed0c0a467f93",
+      "behavioralSha256": "d0bc11db063a863cbf93759c0472912a409eaa96aa0c5ad864de358029ca8272",
+      "canonicalPath": "registry/named/remi-kailli/three-d-character-modeling.md",
+      "sourceUrl": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-character-modeling/SKILL.md",
+      "skillFileSha256": null
+    },
+    "remi-kailli/three-d-face-modeling": {
+      "contentSha256": "53fb195f8f4faba3d75abb48b8f46e9588fa5537c6a3df9cb59a668090e60290",
+      "behavioralSha256": "14d0b85dac1ad6dba6d1b2e4111a3012ffa7d800d6d544eac7c5b6ad594bb187",
+      "canonicalPath": "registry/named/remi-kailli/three-d-face-modeling.md",
+      "sourceUrl": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-face-modeling/SKILL.md",
+      "skillFileSha256": null
+    },
+    "remi-kailli/three-d-modeling": {
+      "contentSha256": "c7ab3a00c391e2ac2ab579830ae31ea91f52295d570513bf6a924ab2e83d2f05",
+      "behavioralSha256": "4e8abcc13763bb3dde07e33a0a9a5354bfa28e75f7e38b4daa4aab0185a45017",
+      "canonicalPath": "registry/named/remi-kailli/three-d-modeling.md",
+      "sourceUrl": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-modeling/SKILL.md",
+      "skillFileSha256": null
+    },
+    "remi-kailli/three-d-quality-review": {
+      "contentSha256": "2fcc86ea65507a5b10937df89970a6608a4f12adbfe4a93e8d91776d506555f7",
+      "behavioralSha256": "65cf46984dd798385c130b1c3f09145357bdcf34d1cb3fb8cff85b185682a6d0",
+      "canonicalPath": "registry/named/remi-kailli/three-d-quality-review.md",
+      "sourceUrl": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-quality-review/SKILL.md",
+      "skillFileSha256": null
+    },
+    "remi-kailli/three-d-staging": {
+      "contentSha256": "83d29a8b564f7ef0142420deb438470e92492f1805ab90376f5ac96c8825f89c",
+      "behavioralSha256": "8d68732355b72772513ad38c187fb3056112bfaf4aebeaf8e8bdc04eba190f38",
+      "canonicalPath": "registry/named/remi-kailli/three-d-staging.md",
+      "sourceUrl": "https://github.com/remi-kailli/blender-procedural-animation-skill/blob/main/skills/three-d-staging/SKILL.md",
+      "skillFileSha256": null
+    },
     "remotion-dev/remotion-best-practices": {
       "contentSha256": "fdfdcab944422d5b1c141d07fbef12f37121a9dcdeb34a55af8da7dae6726428",
       "behavioralSha256": "21bf0db93c8f53e71412b2a6949e1165c125b17930c842464bf96c0b689fbad5",
@@ -3277,6 +3410,13 @@
       "canonicalPath": "registry/named/theqtcompanyrnd/qt-qml-review.md",
       "sourceUrl": "https://github.com/TheQtCompanyRnD/agent-skills/blob/main/skills/qt-qml-review/SKILL.md",
       "skillFileSha256": "c88ccaae48eff046582f582291ff420dde47b85bd4eeb52436c9b47aba96382c"
+    },
+    "tielixir/blender-anything": {
+      "contentSha256": "627aa32ac754e304e6d3d776ecf6dc5435c37c612c6b7fdf6fb0ab84a8975043",
+      "behavioralSha256": "4feb2a013edcd0cb2160f05243b741a08380fbf8b784c1cae31f5601e54be65d",
+      "canonicalPath": "registry/named/tielixir/blender-anything.md",
+      "sourceUrl": "https://github.com/TiElixir/blender-anything/blob/main/skills/blender-anything/SKILL.md",
+      "skillFileSha256": null
     },
     "timini/verify": {
       "contentSha256": "13732a0a72369111dabfcfc89bcbe6f82e05c389ad46903e0f062e4d73e2bba0",

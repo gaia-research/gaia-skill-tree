@@ -7,11 +7,12 @@
   "knownSkills": [],
   "proposedSkills": [
     {
-      "id": "footage-to-3d-scene-reconstruction",
-      "name": "Footage-to-3D Scene Reconstruction",
+      "id": "video-to-3d",
+      "name": "Video to 3D Scene Reconstruction",
       "type": "fusion",
       "prerequisites": [
         "code-execution",
+        "modeling-3d",
         "reference-guided-visual-iteration"
       ],
       "description": "Rebuilds a real place or object as a true-scale 3D scene from video or overlapping photos, by solving the camera path first, taking measurements with stated error, then modelling, lighting and comparing renders with the source frames.",
@@ -40,19 +41,19 @@
   ],
   "similarity": [
     {
-      "sourceSkillId": "footage-to-3d-scene-reconstruction",
+      "sourceSkillId": "video-to-3d",
       "targetSkillId": "layered-sprite-construction",
       "score": 0.623,
       "reason": "Lexical similarity from Gaia push scan."
     },
     {
-      "sourceSkillId": "footage-to-3d-scene-reconstruction",
+      "sourceSkillId": "video-to-3d",
       "targetSkillId": "knowledge-graph-build",
       "score": 0.548,
       "reason": "Lexical similarity from Gaia push scan."
     },
     {
-      "sourceSkillId": "footage-to-3d-scene-reconstruction",
+      "sourceSkillId": "video-to-3d",
       "targetSkillId": "stale-pr-reconciliation",
       "score": 0.526,
       "reason": "Lexical similarity from Gaia push scan."
