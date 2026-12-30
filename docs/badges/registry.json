@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30",
+  "generatedAt": "2026-12-02",
   "schema": "gaia-badges-registry/2",
   "description": "Approved repos per contributor for Gaia README badges. Derived from registry/named-skills.json `links.github` URLs. The site Worker at worker/index.js handles /badges/<handle>/<file>.svg (the real SVGs live at /badges/_assets/<handle>/<file>.svg) and serves the `validating\u2026` SVG (docs/badges/not-found.svg) when the `?repo=` query string doesn't match a repo listed here. Schema v2 adds `fileSeal` for the seal-only (no 'Gaia' wordmark) variant.",
   "contributors": {
@@ -1449,58 +1449,6 @@
           "slash": "/design-extract",
           "file": "design-extract.svg",
           "fileSeal": "design-extract-seal.svg"
-        }
-      ]
-    },
-    "wheresryan22": {
-      "repos": [
-        "wheresryan22/anatomy"
-      ],
-      "skillsByRepo": {
-        "wheresryan22/anatomy": [
-          "wheresryan22/anatomy"
-        ]
-      },
-      "topSkill": "wheresryan22/anatomy",
-      "topRank": 4,
-      "topIsUnique": true,
-      "count": 1,
-      "namedSkills": [
-        {
-          "id": "wheresryan22/anatomy",
-          "name": "anatomy",
-          "rank": 4,
-          "type": "basic",
-          "branch": "unique",
-          "slash": "/anatomy",
-          "file": "anatomy.svg",
-          "fileSeal": "anatomy-seal.svg"
-        }
-      ]
-    },
-    "aaryan1524": {
-      "repos": [
-        "Aaryan1524/Visualize"
-      ],
-      "skillsByRepo": {
-        "Aaryan1524/Visualize": [
-          "aaryan1524/visualize"
-        ]
-      },
-      "topSkill": "aaryan1524/visualize",
-      "topRank": 3,
-      "topIsUnique": false,
-      "count": 1,
-      "namedSkills": [
-        {
-          "id": "aaryan1524/visualize",
-          "name": "Visualize",
-          "rank": 3,
-          "type": "basic",
-          "branch": "standard",
-          "slash": "/visualize",
-          "file": "visualize.svg",
-          "fileSeal": "visualize-seal.svg"
         }
       ]
     },
@@ -3056,98 +3004,6 @@
         }
       ]
     },
-    "majidmanzarpour": {
-      "repos": [
-        "majidmanzarpour/threejs-game-skills"
-      ],
-      "skillsByRepo": {
-        "majidmanzarpour/threejs-game-skills": [
-          "majidmanzarpour/threejs-audio-generator",
-          "majidmanzarpour/threejs-debug-profiler",
-          "majidmanzarpour/threejs-game-director",
-          "majidmanzarpour/threejs-game-ui-designer",
-          "majidmanzarpour/threejs-gameplay-systems",
-          "majidmanzarpour/threejs-image-generator",
-          "majidmanzarpour/threejs-qa-release"
-        ]
-      },
-      "topSkill": "majidmanzarpour/threejs-game-director",
-      "topRank": 3,
-      "topIsUnique": false,
-      "count": 7,
-      "namedSkills": [
-        {
-          "id": "majidmanzarpour/threejs-game-director",
-          "name": "Three.js Game Director",
-          "rank": 3,
-          "type": "fusion",
-          "branch": "suite",
-          "slash": "/threejs-game-director",
-          "file": "threejs-game-director.svg",
-          "fileSeal": "threejs-game-director-seal.svg"
-        },
-        {
-          "id": "majidmanzarpour/threejs-audio-generator",
-          "name": "Three.js Audio Generator",
-          "rank": 2,
-          "type": "fusion",
-          "branch": "standard",
-          "slash": "/threejs-audio-generator",
-          "file": "threejs-audio-generator.svg",
-          "fileSeal": "threejs-audio-generator-seal.svg"
-        },
-        {
-          "id": "majidmanzarpour/threejs-debug-profiler",
-          "name": "Three.js Debug Profiler",
-          "rank": 2,
-          "type": "fusion",
-          "branch": "standard",
-          "slash": "/threejs-debug-profiler",
-          "file": "threejs-debug-profiler.svg",
-          "fileSeal": "threejs-debug-profiler-seal.svg"
-        },
-        {
-          "id": "majidmanzarpour/threejs-game-ui-designer",
-          "name": "Three.js Game UI Designer",
-          "rank": 2,
-          "type": "fusion",
-          "branch": "standard",
-          "slash": "/threejs-game-ui-designer",
-          "file": "threejs-game-ui-designer.svg",
-          "fileSeal": "threejs-game-ui-designer-seal.svg"
-        },
-        {
-          "id": "majidmanzarpour/threejs-gameplay-systems",
-          "name": "Three.js Gameplay Systems",
-          "rank": 2,
-          "type": "fusion",
-          "branch": "standard",
-          "slash": "/threejs-gameplay-systems",
-          "file": "threejs-gameplay-systems.svg",
-          "fileSeal": "threejs-gameplay-systems-seal.svg"
-        },
-        {
-          "id": "majidmanzarpour/threejs-image-generator",
-          "name": "Three.js Image Generator",
-          "rank": 2,
-          "type": "basic",
-          "branch": "standard",
-          "slash": "/threejs-image-generator",
-          "file": "threejs-image-generator.svg",
-          "fileSeal": "threejs-image-generator-seal.svg"
-        },
-        {
-          "id": "majidmanzarpour/threejs-qa-release",
-          "name": "Three.js QA Release",
-          "rank": 2,
-          "type": "fusion",
-          "branch": "standard",
-          "slash": "/threejs-qa-release",
-          "file": "threejs-qa-release.svg",
-          "fileSeal": "threejs-qa-release-seal.svg"
-        }
-      ]
-    },
     "spring-ai": {
       "repos": [
         "spring-ai-alibaba/examples"
@@ -3328,7 +3184,7 @@
         {
           "id": "emilkowalski/apple-design",
           "name": "apple-design",
-          "rank": 3,
+          "rank": 2,
           "type": "fusion",
           "branch": "standard",
           "slash": "/apple-design",
@@ -3338,7 +3194,7 @@
         {
           "id": "emilkowalski/emil-design-eng",
           "name": "emil-design-eng",
-          "rank": 3,
+          "rank": 2,
           "type": "fusion",
           "branch": "standard",
           "slash": "/emil-design-eng",
@@ -3521,32 +3377,6 @@
           "slash": "/leaving-pr-comments",
           "file": "leaving-pr-comments.svg",
           "fileSeal": "leaving-pr-comments-seal.svg"
-        }
-      ]
-    },
-    "adithya-s-k": {
-      "repos": [
-        "adithya-s-k/manim_skill"
-      ],
-      "skillsByRepo": {
-        "adithya-s-k/manim_skill": [
-          "adithya-s-k/manimce-best-practices"
-        ]
-      },
-      "topSkill": "adithya-s-k/manimce-best-practices",
-      "topRank": 3,
-      "topIsUnique": false,
-      "count": 1,
-      "namedSkills": [
-        {
-          "id": "adithya-s-k/manimce-best-practices",
-          "name": "ManimCE Best Practices",
-          "rank": 3,
-          "type": "fusion",
-          "branch": "standard",
-          "slash": "/manimce-best-practices",
-          "file": "manimce-best-practices.svg",
-          "fileSeal": "manimce-best-practices-seal.svg"
         }
       ]
     },
@@ -3846,58 +3676,6 @@
         }
       ]
     },
-    "cloudai-x": {
-      "repos": [
-        "CloudAI-X/threejs-skills"
-      ],
-      "skillsByRepo": {
-        "CloudAI-X/threejs-skills": [
-          "cloudai-x/threejs-fundamentals"
-        ]
-      },
-      "topSkill": "cloudai-x/threejs-fundamentals",
-      "topRank": 3,
-      "topIsUnique": false,
-      "count": 1,
-      "namedSkills": [
-        {
-          "id": "cloudai-x/threejs-fundamentals",
-          "name": "Three.js Fundamentals",
-          "rank": 3,
-          "type": "basic",
-          "branch": "standard",
-          "slash": "/threejs-fundamentals",
-          "file": "threejs-fundamentals.svg",
-          "fileSeal": "threejs-fundamentals-seal.svg"
-        }
-      ]
-    },
-    "danielwh2": {
-      "repos": [
-        "danielwh2/ply2d"
-      ],
-      "skillsByRepo": {
-        "danielwh2/ply2d": [
-          "danielwh2/sprite-stacking"
-        ]
-      },
-      "topSkill": "danielwh2/sprite-stacking",
-      "topRank": 3,
-      "topIsUnique": false,
-      "count": 1,
-      "namedSkills": [
-        {
-          "id": "danielwh2/sprite-stacking",
-          "name": "Sprite Stacking",
-          "rank": 3,
-          "type": "basic",
-          "branch": "standard",
-          "slash": "/sprite-stacking",
-          "file": "sprite-stacking.svg",
-          "fileSeal": "sprite-stacking-seal.svg"
-        }
-      ]
-    },
     "dietrichgebert": {
       "repos": [
         "DietrichGebert/ponytail"
@@ -4006,58 +3784,6 @@
           "slash": "/compliance",
           "file": "compliance.svg",
           "fileSeal": "compliance-seal.svg"
-        }
-      ]
-    },
-    "egsecda": {
-      "repos": [
-        "EGSECDA/vocaloid-style-mv-pipeline"
-      ],
-      "skillsByRepo": {
-        "EGSECDA/vocaloid-style-mv-pipeline": [
-          "egsecda/vocaloid-style-mv"
-        ]
-      },
-      "topSkill": "egsecda/vocaloid-style-mv",
-      "topRank": 3,
-      "topIsUnique": false,
-      "count": 1,
-      "namedSkills": [
-        {
-          "id": "egsecda/vocaloid-style-mv",
-          "name": "Vocaloid-Style MV",
-          "rank": 3,
-          "type": "fusion",
-          "branch": "standard",
-          "slash": "/vocaloid-style-mv",
-          "file": "vocaloid-style-mv.svg",
-          "fileSeal": "vocaloid-style-mv-seal.svg"
-        }
-      ]
-    },
-    "el4cteo": {
-      "repos": [
-        "EL4CTEO/blender-skills"
-      ],
-      "skillsByRepo": {
-        "EL4CTEO/blender-skills": [
-          "el4cteo/blender-asset-qa"
-        ]
-      },
-      "topSkill": "el4cteo/blender-asset-qa",
-      "topRank": 4,
-      "topIsUnique": true,
-      "count": 1,
-      "namedSkills": [
-        {
-          "id": "el4cteo/blender-asset-qa",
-          "name": "Blender Asset QA",
-          "rank": 4,
-          "type": "basic",
-          "branch": "unique",
-          "slash": "/blender-asset-qa",
-          "file": "blender-asset-qa.svg",
-          "fileSeal": "blender-asset-qa-seal.svg"
         }
       ]
     },
@@ -4285,65 +4011,6 @@
         }
       ]
     },
-    "fahniazz": {
-      "repos": [
-        "fahniazz/claude-shorts-skills"
-      ],
-      "skillsByRepo": {
-        "fahniazz/claude-shorts-skills": [
-          "fahniazz/captions",
-          "fahniazz/cartoon-3d-short",
-          "fahniazz/minecraft-shorts",
-          "fahniazz/minecraft-story"
-        ]
-      },
-      "topSkill": "fahniazz/captions",
-      "topRank": 4,
-      "topIsUnique": true,
-      "count": 4,
-      "namedSkills": [
-        {
-          "id": "fahniazz/captions",
-          "name": "Captions",
-          "rank": 4,
-          "type": "basic",
-          "branch": "unique",
-          "slash": "/captions",
-          "file": "captions.svg",
-          "fileSeal": "captions-seal.svg"
-        },
-        {
-          "id": "fahniazz/cartoon-3d-short",
-          "name": "Cartoon 3D Short",
-          "rank": 4,
-          "type": "fusion",
-          "branch": "unique",
-          "slash": "/cartoon-3d-short",
-          "file": "cartoon-3d-short.svg",
-          "fileSeal": "cartoon-3d-short-seal.svg"
-        },
-        {
-          "id": "fahniazz/minecraft-story",
-          "name": "Minecraft Story",
-          "rank": 4,
-          "type": "fusion",
-          "branch": "unique",
-          "slash": "/minecraft-story",
-          "file": "minecraft-story.svg",
-          "fileSeal": "minecraft-story-seal.svg"
-        },
-        {
-          "id": "fahniazz/minecraft-shorts",
-          "name": "Minecraft Shorts",
-          "rank": 3,
-          "type": "fusion",
-          "branch": "standard",
-          "slash": "/minecraft-shorts",
-          "file": "minecraft-shorts.svg",
-          "fileSeal": "minecraft-shorts-seal.svg"
-        }
-      ]
-    },
     "gaia-research": {
       "repos": [
         "gaia-research/gaia-skill-tree",
@@ -4381,98 +4048,6 @@
           "slash": "/fuse",
           "file": "fuse.svg",
           "fileSeal": "fuse-seal.svg"
-        }
-      ]
-    },
-    "remi-kailli": {
-      "repos": [
-        "remi-kailli/blender-procedural-animation-skill"
-      ],
-      "skillsByRepo": {
-        "remi-kailli/blender-procedural-animation-skill": [
-          "remi-kailli/procedural-blender-animation",
-          "remi-kailli/three-d-body-animation",
-          "remi-kailli/three-d-character-modeling",
-          "remi-kailli/three-d-face-modeling",
-          "remi-kailli/three-d-modeling",
-          "remi-kailli/three-d-quality-review",
-          "remi-kailli/three-d-staging"
-        ]
-      },
-      "topSkill": "remi-kailli/procedural-blender-animation",
-      "topRank": 3,
-      "topIsUnique": false,
-      "count": 7,
-      "namedSkills": [
-        {
-          "id": "remi-kailli/procedural-blender-animation",
-          "name": "Procedural Blender Animation",
-          "rank": 3,
-          "type": "fusion",
-          "branch": "suite",
-          "slash": "/procedural-blender-animation",
-          "file": "procedural-blender-animation.svg",
-          "fileSeal": "procedural-blender-animation-seal.svg"
-        },
-        {
-          "id": "remi-kailli/three-d-body-animation",
-          "name": "3D Body Animation",
-          "rank": 2,
-          "type": "basic",
-          "branch": "standard",
-          "slash": "/three-d-body-animation",
-          "file": "three-d-body-animation.svg",
-          "fileSeal": "three-d-body-animation-seal.svg"
-        },
-        {
-          "id": "remi-kailli/three-d-character-modeling",
-          "name": "3D Character Modeling",
-          "rank": 2,
-          "type": "basic",
-          "branch": "standard",
-          "slash": "/three-d-character-modeling",
-          "file": "three-d-character-modeling.svg",
-          "fileSeal": "three-d-character-modeling-seal.svg"
-        },
-        {
-          "id": "remi-kailli/three-d-face-modeling",
-          "name": "3D Face Modeling",
-          "rank": 2,
-          "type": "basic",
-          "branch": "standard",
-          "slash": "/three-d-face-modeling",
-          "file": "three-d-face-modeling.svg",
-          "fileSeal": "three-d-face-modeling-seal.svg"
-        },
-        {
-          "id": "remi-kailli/three-d-modeling",
-          "name": "3D Modeling",
-          "rank": 2,
-          "type": "basic",
-          "branch": "standard",
-          "slash": "/three-d-modeling",
-          "file": "three-d-modeling.svg",
-          "fileSeal": "three-d-modeling-seal.svg"
-        },
-        {
-          "id": "remi-kailli/three-d-quality-review",
-          "name": "3D Quality Review",
-          "rank": 2,
-          "type": "basic",
-          "branch": "standard",
-          "slash": "/three-d-quality-review",
-          "file": "three-d-quality-review.svg",
-          "fileSeal": "three-d-quality-review-seal.svg"
-        },
-        {
-          "id": "remi-kailli/three-d-staging",
-          "name": "3D Staging",
-          "rank": 2,
-          "type": "basic",
-          "branch": "standard",
-          "slash": "/three-d-staging",
-          "file": "three-d-staging.svg",
-          "fileSeal": "three-d-staging-seal.svg"
         }
       ]
     },
@@ -4617,32 +4192,6 @@
         }
       ]
     },
-    "greensock": {
-      "repos": [
-        "greensock/gsap-skills"
-      ],
-      "skillsByRepo": {
-        "greensock/gsap-skills": [
-          "greensock/gsap-scrolltrigger"
-        ]
-      },
-      "topSkill": "greensock/gsap-scrolltrigger",
-      "topRank": 4,
-      "topIsUnique": true,
-      "count": 1,
-      "namedSkills": [
-        {
-          "id": "greensock/gsap-scrolltrigger",
-          "name": "GSAP ScrollTrigger",
-          "rank": 4,
-          "type": "basic",
-          "branch": "unique",
-          "slash": "/gsap-scrolltrigger",
-          "file": "gsap-scrolltrigger.svg",
-          "fileSeal": "gsap-scrolltrigger-seal.svg"
-        }
-      ]
-    },
     "vercel": {
       "repos": [
         "vercel-labs/skills"
@@ -4703,32 +4252,6 @@
           "slash": "/office-submit",
           "file": "office-submit.svg",
           "fileSeal": "office-submit-seal.svg"
-        }
-      ]
-    },
-    "img2threejs": {
-      "repos": [
-        "img2threejs/img2threejs"
-      ],
-      "skillsByRepo": {
-        "img2threejs/img2threejs": [
-          "img2threejs/img2threejs"
-        ]
-      },
-      "topSkill": "img2threejs/img2threejs",
-      "topRank": 4,
-      "topIsUnique": true,
-      "count": 1,
-      "namedSkills": [
-        {
-          "id": "img2threejs/img2threejs",
-          "name": "img2threejs",
-          "rank": 4,
-          "type": "fusion",
-          "branch": "unique",
-          "slash": "/img2threejs",
-          "file": "img2threejs.svg",
-          "fileSeal": "img2threejs-seal.svg"
         }
       ]
     },
@@ -4887,58 +4410,6 @@
         }
       ]
     },
-    "mankidev": {
-      "repos": [
-        "mankidev/antialgorithm"
-      ],
-      "skillsByRepo": {
-        "mankidev/antialgorithm": [
-          "mankidev/antialgorithm"
-        ]
-      },
-      "topSkill": "mankidev/antialgorithm",
-      "topRank": 4,
-      "topIsUnique": true,
-      "count": 1,
-      "namedSkills": [
-        {
-          "id": "mankidev/antialgorithm",
-          "name": "Antialgorithm",
-          "rank": 4,
-          "type": "basic",
-          "branch": "unique",
-          "slash": "/antialgorithm",
-          "file": "antialgorithm.svg",
-          "fileSeal": "antialgorithm-seal.svg"
-        }
-      ]
-    },
-    "mizchi": {
-      "repos": [
-        "mizchi/explainer"
-      ],
-      "skillsByRepo": {
-        "mizchi/explainer": [
-          "mizchi/explainer"
-        ]
-      },
-      "topSkill": "mizchi/explainer",
-      "topRank": 3,
-      "topIsUnique": false,
-      "count": 1,
-      "namedSkills": [
-        {
-          "id": "mizchi/explainer",
-          "name": "Explainer",
-          "rank": 3,
-          "type": "fusion",
-          "branch": "standard",
-          "slash": "/explainer",
-          "file": "explainer.svg",
-          "fileSeal": "explainer-seal.svg"
-        }
-      ]
-    },
     "mksglu": {
       "repos": [
         "mksglu/context-mode"
@@ -4983,7 +4454,7 @@
           "id": "nateherkai/scroll-craft",
           "name": "Scroll Craft",
           "rank": 3,
-          "type": "fusion",
+          "type": "basic",
           "branch": "standard",
           "slash": "/scroll-craft",
           "file": "scroll-craft.svg",
@@ -5063,32 +4534,6 @@
         }
       ]
     },
-    "scrolltide": {
-      "repos": [
-        "scrolltide/ai-studio-skill"
-      ],
-      "skillsByRepo": {
-        "scrolltide/ai-studio-skill": [
-          "scrolltide/scrolltide-ai-studio"
-        ]
-      },
-      "topSkill": "scrolltide/scrolltide-ai-studio",
-      "topRank": 3,
-      "topIsUnique": false,
-      "count": 1,
-      "namedSkills": [
-        {
-          "id": "scrolltide/scrolltide-ai-studio",
-          "name": "Scrolltide AI Studio",
-          "rank": 3,
-          "type": "fusion",
-          "branch": "standard",
-          "slash": "/scrolltide-ai-studio",
-          "file": "scrolltide-ai-studio.svg",
-          "fileSeal": "scrolltide-ai-studio-seal.svg"
-        }
-      ]
-    },
     "oso95": {
       "repos": [
         "oso95/scroll-world"
@@ -5107,7 +4552,7 @@
           "id": "oso95/scroll-world",
           "name": "Scroll World",
           "rank": 3,
-          "type": "fusion",
+          "type": "basic",
           "branch": "standard",
           "slash": "/scroll-world",
           "file": "scroll-world.svg",
@@ -5164,32 +4609,6 @@
           "slash": "/career-ops",
           "file": "career-ops.svg",
           "fileSeal": "career-ops-seal.svg"
-        }
-      ]
-    },
-    "tielixir": {
-      "repos": [
-        "TiElixir/blender-anything"
-      ],
-      "skillsByRepo": {
-        "TiElixir/blender-anything": [
-          "tielixir/blender-anything"
-        ]
-      },
-      "topSkill": "tielixir/blender-anything",
-      "topRank": 4,
-      "topIsUnique": true,
-      "count": 1,
-      "namedSkills": [
-        {
-          "id": "tielixir/blender-anything",
-          "name": "Blender Anything",
-          "rank": 4,
-          "type": "fusion",
-          "branch": "unique",
-          "slash": "/blender-anything",
-          "file": "blender-anything.svg",
-          "fileSeal": "blender-anything-seal.svg"
         }
       ]
     },
@@ -5262,6 +4681,32 @@
           "slash": "/vercel-react-best-practices",
           "file": "vercel-react-best-practices.svg",
           "fileSeal": "vercel-react-best-practices-seal.svg"
+        }
+      ]
+    },
+    "wheresryan22": {
+      "repos": [
+        "wheresryan22/anatomy"
+      ],
+      "skillsByRepo": {
+        "wheresryan22/anatomy": [
+          "wheresryan22/anatomy"
+        ]
+      },
+      "topSkill": "wheresryan22/anatomy",
+      "topRank": 4,
+      "topIsUnique": true,
+      "count": 1,
+      "namedSkills": [
+        {
+          "id": "wheresryan22/anatomy",
+          "name": "anatomy",
+          "rank": 4,
+          "type": "basic",
+          "branch": "unique",
+          "slash": "/anatomy",
+          "file": "anatomy.svg",
+          "fileSeal": "anatomy-seal.svg"
         }
       ]
     },
