@@ -11,7 +11,9 @@
 | ◇ ████████/agentdb-learning | Fusion | Adaptive Pattern Learning, Memory Manage | — |  |
 | ◇ [ruvnet](../docs/u/ruvnet/)/agentdb | Fusion | Distributed Vector Memory, Agent Memory Learning, Memory Pattern Design, Vector DB Optimization, Vector Search | 3★ | Requires demonstrating all 5 AgentDB discipline skills in a production distributed system context. |
 | ◇ ████████/sparc-methodology | Fusion | Workflow Automation, Plan and Decompose | — | Requires a workflow orchestration target (e.g. Airflow, Temporal) and access to its authoring API. |
+| ◇ [remi-kailli](../docs/u/remi-kailli/)/procedural-blender-animation | Fusion | Creative Direction, Evaluate Output, 3D Modeling, timeline-animation | 3★ |  |
 | ◇ [emilkowalski](../docs/u/emilkowalski/)/animation-performance | Fusion | Performance Tuning, timeline-animation | 4★ |  |
+| ◇ [egsecda](../docs/u/egsecda/)/vocaloid-style-mv | Fusion | Character Animation, Music Video, video-captions | 3★ |  |
 | ◇ [cathrynlavery](../docs/u/cathrynlavery/)/diagram-design | Fusion | Data Visualize, Format Output, Write Report | 4★ | Requires enough system context to identify components, relationships, boundaries, and rendering constraints. |
 | ◇ [garrytan](../docs/u/garrytan/)/smoke-test | Fusion | Generate Test, Code Execution, Error Interpretation | 2★ |  |
 | ◇ /autonomous-data-scientist | Fusion | Data Analysis, Math Reason, Research | — | Requires dataset access and compute environment. Minimum 3 Class A/B evidence sources. |
@@ -23,6 +25,7 @@
 | ◇ [firecrawl](../docs/u/firecrawl/)/firecrawl-build | Fusion | Web Search, Computer Use | 2★ |  |
 | ◇ [santifer](../docs/u/santifer/)/career-ops | Fusion | Autonomous Web Research, Summarize, Document Editing | 2★ |  |
 | ◇ [aj-geddes](../docs/u/aj-geddes/)/causal-inference | Fusion | Hypothesis Generation, Logical Inference, Statistical Analysis | 2★ |  |
+| ◇ [fahniazz](../docs/u/fahniazz/)/cartoon-3d-short | Fusion | Character Animation, Video Composition | 4★ |  |
 | ◇ ████████/rdkit | Fusion | Molecular Databases, Molecular Visualization, Data Analysis | — |  |
 | ◇ [ruvnet](../docs/u/ruvnet/)/flow-nexus-platform | Fusion | API Call, Tool Use | 2★ |  |
 | ◇ [garrytan](../docs/u/garrytan/)/plan-eng-review | Fusion | Code Generation, Diff Content, Evaluate Output | 3★ |  |
@@ -58,7 +61,7 @@
 | ◇ /full-stack-developer | Fusion | Code Review Pipeline, Automated Testing, Refactor Code | — | Requires access to repository, execution environment, and test runner. Minimum 3 Class A/B evidence sources. |
 | ◇ /function-calling | Fusion | Structured Output Generation, API Call, Tool Select | — | Requires an available function or tool catalog with machine-readable argument schemas and result contracts. |
 | ◇ [garrytan](../docs/u/garrytan/)/gbrain | Fusion | Brain Publishing, Concept Synthesis, Knowledge Management, Knowledge Query, personal-knowledge-management | 4★ |  |
-| ◇ ████████/remotion-multimedia | Fusion | API Call, Data Visualize | — |  |
+| ◇ [majidmanzarpour](../docs/u/majidmanzarpour/)/threejs-audio-generator | Fusion | API Call, Data Visualize | 2★ |  |
 | ◇ [garrytan](../docs/u/garrytan/)/draft-in-voice | Fusion | Research, Write Report, Audience Model | 2★ | Requires research output as input context. |
 | ◇ [addy-osmani](../docs/u/addy-osmani/)/git-workflow-and-versioning | Fusion | Code Review Pipeline, Multi-Repo Coordination, Deployment Automation, Project Management, Workflow Automation | 2★ |  |
 | ◇ [addy-osmani](../docs/u/addy-osmani/)/agent-skills | Fusion | Brainstorming, Writing Plans, Subagent-Driven Development, Verification Before Completion, Finishing a Development Branch | 4★ |  |
@@ -68,13 +71,14 @@
 | ◇ [addy-osmani](../docs/u/addy-osmani/)/source-driven-development | Fusion | Retrieve, Cite Sources, Evaluate Output | 2★ |  |
 | ◇ [garrytan](../docs/u/garrytan/)/careful | Fusion | Evaluate Output, Classify, Structured Output Generation | 3★ | Requires a defined policy schema and an evaluation loop. |
 | ◇ ████████/speak-like-favor | Fusion | Document Editing, Audience Model, Format Output | — | Requires explicit user permission to revise voice, tone, and stylistic markers without changing factual claims. |
+| ◇ [img2threejs](../docs/u/img2threejs/)/img2threejs | Fusion | Code Generation, 3D Modeling, Reference-Guided Visual Iteration | 4★ |  |
 | ◇ [mattpocock](../docs/u/mattpocock/)/grill-me | Fusion | Design Review, Self-Critique | 3★ | Enforces a strict questioning loop that prevents the agent from proceeding to implementation until all branches are resolved. |
 | ◇ [garrytan](../docs/u/garrytan/)/frontmatter-guard | Fusion | Knowledge Management, web-best-practices | 2★ |  |
 | ◇ [safishamsi](../docs/u/safishamsi/)/graphify | Fusion | Extract Entities, Logical Inference | 5★ |  |
 | ◇ [garrytan](../docs/u/garrytan/)/archive-crawler | Fusion | Web Scrape, Extract Entities, Embed Text | 2★ |  |
 | ◇ [garrytan](../docs/u/garrytan/)/brain-ingest-gate | Fusion | API Call, Retrieve | 2★ |  |
 | ◇ ████████/huggingface-papers | Fusion | Cite Sources, Literature Search, Research, Summarize | — | Requires access to academic databases (PubMed, bioRxiv, ChEMBL, or equivalent). |
-| ◇ /mathematical-animation | Fusion | Code Execution, Data Visualize | — |  |
+| ◇ [adithya-s-k](../docs/u/adithya-s-k/)/manimce-best-practices | Fusion | Code Execution, timeline-animation | 3★ |  |
 | ◇ [mattpocock](../docs/u/mattpocock/)/misc | Fusion | Guardrails, Refactor Code, Skill Authoring | 4★ |  |
 | ◇ /mcp-debugger-control | Fusion | MCP Integration, Refactor Code | — | Requires a target debugger integration and a supported MCP client. |
 | ◇ /mcp-server-creation | Fusion | MCP Integration, Tool Creation, API Call | — | Requires an integration target, a supported MCP SDK, tool schemas, authentication handling, and local validation against an MCP client. |
@@ -89,6 +93,7 @@
 | ◇ [ruvnet](../docs/u/ruvnet/)/flow-nexus | Fusion | Multi-Agent Orchestration, Cloud Platform Management, Distributed Neural Training | 2★ |  |
 | ◇ [ruvnet](../docs/u/ruvnet/)/ruflo | Fusion | Flow Nexus Orchestration, Agent Memory Platform, GitHub Platform Mastery, Reasoning Pattern Bank, Platform Modernization Sprint, Dual Mode | 4★ | Requires demonstrating all 6 Ruflo suite fusions together in a production multi-agent context. Grandmaster Path: 34k+ stars on ruvnet/ruflo + agent-memory-platform 5★ Ultimate. |
 | ◇ ████████/transformers-js | Fusion | Image Caption, Question Answer, Logical Inference | — | Requires vision-language model capability. |
+| ◇ /music-video | Fusion | Beat Synchronization, Video Composition | — |  |
 | ◇ ████████/verify | Fusion | Automated Testing, Verification Before Completion | — |  |
 | ◇ [k-dense-ai](../docs/u/k-dense-ai/)/pytorch-lightning | Fusion | ML Pipeline, Distributed Neural Training, ML Artifact Management | 2★ |  |
 | ◇ /ontology-alignment | Fusion | Extract Entities, Knowledge Graph Construction, Schema Design | — |  |
@@ -96,6 +101,7 @@
 | ◇ [mattpocock](../docs/u/mattpocock/)/obsidian-vault | Fusion | Retrieve, Context Compression | 3★ |  |
 | ◇ /plan-and-execute | Fusion | Route Intent, Plan and Decompose, Tool Select | — |  |
 | ◇ [ruvnet](../docs/u/ruvnet/)/ruflo-v3 | Fusion | CLI Modernization, Core Platform Implementation, System Integration, Performance Tuning, Advanced Swarm Coordination | 2★ |  |
+| ◇ [majidmanzarpour](../docs/u/majidmanzarpour/)/threejs-game-director | Fusion | Code Generation, Evaluate Output, Realtime 3D Scenes | 3★ |  |
 | ◇ [t3dotgg](../docs/u/t3dotgg/)/babysit-pr | Fusion | Receiving Code Review, Workflow Automation | 3★ |  |
 | ◇ [t3dotgg](../docs/u/t3dotgg/)/tstack | Fusion | Autonomous PR Delivery, Merge-Ready PR Delivery, Receiving Code Review, Finishing a Development Branch, PR CI Monitoring, Format Output, Multi-Agent Debate, Pull Request Authoring, Stale PR Reconciliation | 4★ |  |
 | ◇ [addy-osmani](../docs/u/addy-osmani/)/spec-driven-development | Fusion | Write Report, Plan and Decompose | 3★ |  |
@@ -124,6 +130,8 @@
 | ◇ /scientific-discovery | Fusion | Computational Biology Workflows, Hypothesis Generation, Math Reason, Research | — | Requires laboratory tool access or simulation environment. Minimum 3 Class A/B evidence sources. |
 | ◇ /scientific-literature-retrieval | Fusion | Literature Search, Retrieve | — |  |
 | ◇ /scientific-writing | Fusion | Write Report, Cite Sources, Scientific Visualization | — |  |
+| ◇ [nateherkai](../docs/u/nateherkai/)/scroll-craft | Fusion | Design Generation, Scroll Animation | 3★ |  |
+| ◇ [scrolltide](../docs/u/scrolltide/)/scrolltide-ai-studio | Fusion | Scroll Animation | 3★ |  |
 | ◇ /search-engine-optimization | Fusion | Parse HTML, Parse JSON | — |  |
 | ◇ [zhaoxuya520](../docs/u/zhaoxuya520/)/reverse-skill | Fusion | Code Review Pipeline, Evaluate Output | 4★ | Requires access to the full codebase or diff; output must include severity classification and reproduction steps. |
 | ◇ ████████/scvi-tools | Fusion | Computational Biology Workflows, Probabilistic Programming, Data Analysis | — |  |
@@ -152,8 +160,9 @@
 | ◇ [obra](../docs/u/obra/)/verification-before-completion | Fusion | Code Execution, Self-Critique | 3★ |  |
 | ◇ [mizchi](../docs/u/mizchi/)/explainer | Fusion | Audience Model, Code Explain | 3★ |  |
 | ◇ [addy-osmani](../docs/u/addy-osmani/)/planning-and-task-breakdown | Fusion | Plan and Decompose, Route Intent | 3★ |  |
-| ◇ [heygen-com](../docs/u/heygen-com/)/hyperframes | Fusion | video-scaffolding, timeline-animation, video-preview, video-rendering, map-animation, video-saas, video-interactivity, video-captions | 4★ |  |
+| ◇ [heygen-com](../docs/u/heygen-com/)/hyperframes | Fusion | timeline-animation, video-preview, video-rendering, video-scaffolding | 4★ |  |
 | ◇ [bradautomates](../docs/u/bradautomates/)/watch | Fusion | Multimodal Reasoning, Speech to Text | 2★ | Requires FFmpeg and multimodal LLM support. |
+| ◇ [tielixir](../docs/u/tielixir/)/blender-anything | Fusion | Code Execution, 3D Modeling, Reference-Guided Visual Iteration | 4★ |  |
 | ◇ /voice-agent | Fusion | Speech to Text, Question Answer, Text to Speech | — | Requires real-time audio I/O or audio file access. |
 | ◇ [garrytan](../docs/u/garrytan/)/voice-note-ingest | Fusion | Knowledge Harvest, Voice Agent | 2★ |  |
 | ◇ /web-accessibility | Fusion | Browser Control, UX Audit | — |  |

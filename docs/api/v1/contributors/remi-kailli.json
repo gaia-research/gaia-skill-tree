@@ -1,0 +1,147 @@
+{
+  "handle": "remi-kailli",
+  "namedSkills": [
+    {
+      "id": "remi-kailli/procedural-blender-animation",
+      "name": "Procedural Blender Animation",
+      "level": "3★",
+      "trustMagnitude": 56.06,
+      "overallTrustGrade": "B",
+      "fusionScore": 200.0,
+      "contributor": "remi-kailli",
+      "type": "fusion",
+      "branch": "suite",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/remi-kailli/procedural-blender-animation.json"
+      },
+      "genericSkillRef": "animated-3d-film",
+      "suiteComponents": [
+        "remi-kailli/three-d-body-animation",
+        "remi-kailli/three-d-character-modeling",
+        "remi-kailli/three-d-face-modeling",
+        "remi-kailli/three-d-modeling",
+        "remi-kailli/three-d-quality-review",
+        "remi-kailli/three-d-staging"
+      ]
+    },
+    {
+      "id": "remi-kailli/three-d-body-animation",
+      "name": "3D Body Animation",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 0.0,
+      "contributor": "remi-kailli",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/remi-kailli/three-d-body-animation.json"
+      },
+      "genericSkillRef": "character-animation"
+    },
+    {
+      "id": "remi-kailli/three-d-character-modeling",
+      "name": "3D Character Modeling",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 0.0,
+      "contributor": "remi-kailli",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/remi-kailli/three-d-character-modeling.json"
+      },
+      "genericSkillRef": "modeling-3d"
+    },
+    {
+      "id": "remi-kailli/three-d-face-modeling",
+      "name": "3D Face Modeling",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 0.0,
+      "contributor": "remi-kailli",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/remi-kailli/three-d-face-modeling.json"
+      },
+      "genericSkillRef": "modeling-3d"
+    },
+    {
+      "id": "remi-kailli/three-d-modeling",
+      "name": "3D Modeling",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 0.0,
+      "contributor": "remi-kailli",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/remi-kailli/three-d-modeling.json"
+      },
+      "genericSkillRef": "modeling-3d"
+    },
+    {
+      "id": "remi-kailli/three-d-quality-review",
+      "name": "3D Quality Review",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 0.0,
+      "contributor": "remi-kailli",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/remi-kailli/three-d-quality-review.json"
+      },
+      "genericSkillRef": "evaluate-output"
+    },
+    {
+      "id": "remi-kailli/three-d-staging",
+      "name": "3D Staging",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 0.0,
+      "contributor": "remi-kailli",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/remi-kailli/three-d-staging.json"
+      },
+      "genericSkillRef": "creative-direction"
+    }
+  ],
+  "namedSkillsCount": 7,
+  "topSkill": {
+    "id": "remi-kailli/procedural-blender-animation",
+    "level": "3★",
+    "trustMagnitude": 56.06
+  },
+  "prestigeScore": 355.46,
+  "gradeDistribution": {
+    "B": 1,
+    "C": 6
+  },
+  "_links": {
+    "self": "/api/v1/contributors/remi-kailli.json",
+    "list": "/api/v1/contributors/index.json"
+  }
+}
