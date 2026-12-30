@@ -1,5 +1,5 @@
 {
- "generation": 3139,
+ "generation": 3140,
  "lane": {
   "entries": [
    {
@@ -9247,7 +9247,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-30T04:27:03.323635Z",
-   "expiresAt": "2026-12-30T05:18:06.557562Z",
+   "expiresAt": "2026-12-30T05:23:28.816013Z",
    "holder": "run-20261230T025024Z-26c29f73"
   }
  },
@@ -235279,6 +235279,29 @@
      "status": "pending",
      "stepId": "verify:eb6ab1d19f54:1",
      "type": "agent.verify"
+    },
+    {
+     "debtId": "debt:credential_review:tests-steward-prmaintenance-test-coordination-pr:c446e238e7fcd4ce",
+     "emittedAt": "2026-12-30T04:53:28.228036Z",
+     "idempotencyKey": "verify:dispatch-e8b34cb26431ec0d4845:1",
+     "params": {
+      "allowedModels": [
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "debtId": "debt:credential_review:tests-steward-prmaintenance-test-coordination-pr:c446e238e7fcd4ce",
+      "effortRequired": true,
+      "forbiddenAgentIds": [
+       "builder-haiku-5.5-d5b3fdabd1a0"
+      ],
+      "verifierPromptPath": ".gaia/steward/full/run-20261230T025024Z-26c29f73/verify-d5b3fdabd1a0.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "verify:d5b3fdabd1a0:1",
+     "type": "agent.verify"
     }
    ],
    "actor": "cli",
@@ -236454,6 +236477,14 @@
      "kind": "agent.verify",
      "status": "awaiting",
      "stepId": "verify:eb6ab1d19f54:1"
+    },
+    {
+     "at": "2026-12-30T04:53:28.228036Z",
+     "debtId": "debt:credential_review:tests-steward-prmaintenance-test-coordination-pr:c446e238e7fcd4ce",
+     "idempotencyKey": "verify:dispatch-e8b34cb26431ec0d4845:1",
+     "kind": "agent.verify",
+     "status": "awaiting",
+     "stepId": "verify:d5b3fdabd1a0:1"
     }
    ],
    "thinkingEfforts": [
@@ -236467,7 +236498,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-30T04:48:06.558008Z",
+ "updatedAt": "2026-12-30T04:53:28.816477Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -239597,7 +239628,12 @@
    "source": "secret-scan",
    "state": "building",
    "updatedAt": "2026-12-30T04:26:15.790210Z",
-   "verification": null
+   "verification": {
+    "receipt": "steward-20261230T044812Z-7ec7d20b4cb87d0a",
+    "stage": "awaiting-verifier",
+    "verdict": "pending",
+    "verifierPromptPath": ".gaia/steward/full/run-20261230T025024Z-26c29f73/verify-d5b3fdabd1a0.prompt.md"
+   }
   },
   "debt:credential_review:tests-steward-prmaintenance-test-coordination-py:9c240960c18c272f": {
    "assignments": [
