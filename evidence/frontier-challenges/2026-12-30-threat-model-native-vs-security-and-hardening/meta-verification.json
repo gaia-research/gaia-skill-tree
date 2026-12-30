@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "frontier-meta-verification-v1.1",
+  "stage": "triage",
+  "verificationId": "meta-threat-model-native-vs-security-and-hardening-triage-2026-12-30",
+  "campaignId": "frontier-scout-2026-12-30",
+  "leadDigest": "sha256:ec675da1bad1fe80f62f84b31a9ecbed3c6949bbcc70bbe34e283ad058a563d8",
+  "matchDigest": "sha256:50f408d3720e2ee84556f56adeef7404fc0712e96e91957ffbfb183e5be3948c",
+  "dedupeDigest": "sha256:a747df9e0b999b87f17519662ee19468b513ec2fd11c5f3dae717e6d8a0958b9",
+  "verifierRunId": "meta-run-335feb1e8d8b1c6937abcfd66c271d70",
+  "outcome": "deferred_at_triage",
+  "recommend": {
+    "action": "hold",
+    "rationale": "Verdict: deferred at triage; recommendAdmission: false. Digests, quoted native statements and the '20 of 524 lines' count check out, and the narrow axis is testable. Defer, not proceed, because (1) the lead attributes content to the native command (trust boundaries, assets, abuse paths) that the captured page never states: the page says only that the command 'drafts a threat model, a file that you can give to later scans' after asking about the system, so the baseline rubric is the comparator's own structure and favours the skill; (2) the page presents the command as a scan input, which makes it a different artifact from an inline design step, so the task framing is closer to a scan-precursor than to a hardening skill; (3) the declared target is probably not the best comparator: advisory match ranks garrytan/cso first, its registry description says 'STRIDE threat modeling' and its body says 'active threat modeling', it is the security-audit Origin holder, and its upstream SKILL.md was never read, so Meta cannot say the declared target is right; (4) the condition list attaches the dynamic-workflows paid-plan requirement to the threat-model command although the page ties it to the scan; the preconditions file written when a scan report exists is omitted. Revise the lead (read cso upstream or justify the target, state the page does not describe threat-model contents, narrow conditions) and then proceed to /gaia-audit. A triage record cannot assert verification."
+  },
+  "counterevidence": {
+    "searched": "Recomputed sha256 of both source captures, registry/named/addy-osmani/security-and-hardening.md (690d29d1...) and compared with lead.json (all match; the SKILL.md capture also equals the digest quoted in the lead's counterevidence); confirmed 524 lines and 27993 bytes; read the Create a threat model, Analyze your attack surface and Prerequisites sections of the native page and lines 15-45, 476-492 of the SKILL.md in full; grepped both for threat, STRIDE, abuse, trust boundary, dynamic workflows, auto mode; inspected match.json (declared target rank 2, garrytan/cso rank 1, signals are lexical) and dedupe.json (isDuplicate false, 9 leads scanned); read registry/named/garrytan/cso.md frontmatter and body for threat-modeling mentions; confirmed target and generic ids exist in the match output.",
+    "items": [
+      {
+        "summary": "The lead's task and baseline score the native command on 'trust boundaries, assets, abuse paths'. The captured page never says what a generated threat model contains; it says only the command 'drafts a threat model, a file that you can give to later scans' and that Claude 'asks about your system and what else it may read'. Those three categories are the comparator's own steps ('Map the trust boundaries', 'Name the assets', 'Write abuse cases'), so the rubric is imported from the skill. The lead should state that native content is undocumented.",
+        "source": "evidence/frontier-challenges/2026-12-30-threat-model-native-vs-security-and-hardening/sources/claude-code-claude-security-2026-12-30.md"
+      },
+      {
+        "summary": "Omitted native behaviour: when a scan report exists, the command offers to write CLAUDE-SECURITY-PRECONDITIONS.md saying whether each finding's preconditions are 'met', 'not met' or 'not shown'. The lead says the command reads 'any scan report' but never mentions this second output, which has no counterpart in the skill and shows the feature is scan-triage tooling more than a design step.",
+        "source": "evidence/frontier-challenges/2026-12-30-threat-model-native-vs-security-and-hardening/sources/claude-code-claude-security-2026-12-30.md"
+      },
+      {
+        "summary": "Overstated condition: the lead lists 'paid plan or API access for dynamic workflows' as a condition of the threat-model command. The page ties that prerequisite to 'the dynamic workflows the scan uses to orchestrate its agents'; it does not say the threat-model command uses them. Likewise 'nondeterministic' is stated of scans ('Scans are nondeterministic'), not of the threat-model command (lead cites it only as scan context, acceptable, but the lead's limitation about run-to-run variation is an inference).",
+        "source": "evidence/frontier-challenges/2026-12-30-threat-model-native-vs-security-and-hardening/sources/claude-code-claude-security-2026-12-30.md"
+      },
+      {
+        "summary": "Declared target may be the wrong comparator. The lead's own limitation admits advisory match ranks garrytan/cso first. Registry description of that skill: 'Infrastructure-first security audit ... Includes OWASP Top 10, STRIDE threat modeling, and active verification'; body: 'active threat modeling'; it carries tag threat-modeling and origin: true for security-audit. Its upstream SKILL.md is unread, so neither target is established as the closer comparator. The declared target spends about 20 of 524 lines (lines 21-40) on the step, matching the lead's count, and itself lists 'Threat modeling is overkill here' as a rationalization at line 485.",
+        "source": "registry/named/garrytan/cso.md"
+      },
+      {
+        "summary": "Comparator description is accurate but incomplete: the skill frames the step as 'spend five minutes', pairs each STRIDE row with a 'Typical mitigation' column, and ties it to OWASP A04 Insecure Design; it also ends 'If you can't name the trust boundaries for a feature, you're not ready to secure it', a gating rule the lead does not mention. These support the lead's claim that the skill step is light-weight and inline.",
+        "source": "evidence/frontier-challenges/2026-12-30-threat-model-native-vs-security-and-hardening/sources/addyosmani-agent-skills-0.6.10-security-and-hardening-SKILL.md"
+      },
+      {
+        "summary": "Supported by bytes: command needs Claude Code session, install via '/plugin install claude-security@claude-plugins-official', 'version 0.13.1 or later', Python 3.9+, git for change scans; draft is saved to '.claude-security/threat-model.md' only if the user chooses Yes; warning 'a wrong statement can hide a vulnerability from a later scan'; 'Claude can be misled by what it reads there, or by text that you paste'; the attack-surface command writes CLAUDE-SECURITY-RESULTS.md and optional attack-surface-patches/PATCHES.md and 'doesn't replace a scan'. SKILL.md is 524 lines and 27993 bytes (28 KB), and produces no file.",
+        "source": "evidence/frontier-challenges/2026-12-30-threat-model-native-vs-security-and-hardening/sources/claude-code-claude-security-2026-12-30.md"
+      },
+      {
+        "summary": "Unverifiable from committed bytes: the changelog claim (Claude Code 2.1.358 newest, 2026-12-24) and the 'changelog-adjacent' context rest on a 6.0 MB HTML capture and llms.txt that were not committed, so the lead's context-only evidence item and the version string cannot be checked.",
+        "source": "evidence/frontier-challenges/2026-12-30-threat-model-native-vs-security-and-hardening/lead.json"
+      }
+    ]
+  },
+  "independence": "declared-unauthenticated",
+  "declaredSession": {
+    "harness": "Claude Code agent session",
+    "model": "claude-sonnet-5-5",
+    "note": "Separate subagent session dispatched by the orchestrator on the same host as the runner. Declared, not authenticated."
+  },
+  "limitations": [
+    "Independence is declared and unauthenticated; same orchestrator and host as the runner.",
+    "This record is an untrusted Meta assessment, not an approval, an admission or a TM, star, grade or Origin input.",
+    "Captured sources are one docs page and one pinned SKILL.md; no live fetch, plugin install or run was made and no behaviour was verified.",
+    "garrytan/cso upstream SKILL.md is not available to this reviewer, so whether it is the better comparator is unresolved; only registry text was read.",
+    "The pinned SKILL.md links ../../references/security-checklist.md, which is not captured; it is outside the claimed step.",
+    "Advisory match scores are lexical and differ by 0.0025; they do not establish comparator fit either way."
+  ],
+  "recordedAtUTC": "2026-12-30T03:23:05Z"
+}

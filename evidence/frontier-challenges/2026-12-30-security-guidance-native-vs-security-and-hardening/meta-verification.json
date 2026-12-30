@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "frontier-meta-verification-v1.1",
+  "stage": "triage",
+  "verificationId": "meta-security-guidance-native-vs-security-and-hardening-triage-2026-12-30",
+  "campaignId": "frontier-scout-2026-12-30",
+  "leadDigest": "sha256:6cd489d4008ebbe8f35bb05eca4d6955609686bac98932a90e162f46d3347f44",
+  "matchDigest": "sha256:a1a0b6ce723082134680b4fc38a76e04c075ab9472a0189a2f0c743be364a70f",
+  "dedupeDigest": "sha256:0465d652f7365b2d9e22a0e3bae01239e77694b2d1f511c331339e0259f3a3d5",
+  "verifierRunId": "meta-run-1fefffa1cf4707bec5f5cefccc47a2d8",
+  "outcome": "deferred_at_triage",
+  "recommend": {
+    "action": "hold",
+    "rationale": "Verdict: deferred at triage, proceeding to /gaia-audit after small revisions; recommendAdmission: false. Digests and nearly every quoted number check out against the captured page (30 files per turn, three consecutive firings, 20 commit reviews per rolling hour, Python 3.7 and 3.10, Opus default, hooks-based, non-blocking, no commits from the user's own shell), and the declared target is the top-ranked advisory match and the right named comparator for the build-time prevention axis. The lead is the sounder of the two. Defects to fix first: (1) it omits the documented extension point '.claude/claude-security-guidance.md' (8 KB cap, loaded into the model-backed reviews), which lets skill-like checklists feed the reviewer and so changes how the 'both' arm and the comparator contrast should be described; (2) its coverage-gap list is incomplete (cloud sessions do not load user-scope plugins, Desktop SSH hooks may not run, model-backed reviews skip with no Anthropic authentication or provider); (3) it lists 'git repository' as a plain condition although the per-edit layer works anywhere; (4) the seeded defect classes in the baseline are the same ones the skill's own sections and checklist name, so the skill-only arm is not blind to the fixture. None is fatal. A triage record cannot assert verification."
+  },
+  "counterevidence": {
+    "searched": "Recomputed sha256 of both source captures and registry/named/addy-osmani/security-and-hardening.md against lead.json (all match); read the full 250-line native page and checked every number in the lead's conditions and counterevidence against it; grepped the SKILL.md for independent, reviewer, subagent, fresh and for each seeded defect class and read its section headings; inspected match.json (declared target rank 1) and dedupe.json (isDuplicate false); confirmed target and generic ids exist.",
+    "items": [
+      {
+        "summary": "Missed capability that bears on the comparison: the page documents '.claude/claude-security-guidance.md' (user, project and local scopes, combined cap 8 KB) where users 'describe your threat model and review checklist in plain language'; 'The model-backed reviews load it as additional context alongside the built-in vulnerability checklist.' The lead describes the reviewer as using a fixed prompt and never mentions that a skill-like checklist can be injected, nor that the page calls these rules 'guidance for the reviewer, not deterministic guardrails'. A third-arm design should state whether this file is empty.",
+        "source": "evidence/frontier-challenges/2026-12-30-security-guidance-native-vs-security-and-hardening/sources/claude-code-security-guidance-2026-12-30.md"
+      },
+      {
+        "summary": "Incomplete coverage-gap list: the page also says 'a cloud session doesn't load plugins from your user settings', Desktop SSH sessions may not receive a plugin's hooks, and 'The session has no Anthropic authentication and no third-party provider configured: the model-backed reviews skip and only the per-edit pattern check runs'. The lead lists the shell-commit, non-git, rate-cap and third-party-SDK gaps only.",
+        "source": "evidence/frontier-challenges/2026-12-30-security-guidance-native-vs-security-and-hardening/sources/claude-code-security-guidance-2026-12-30.md"
+      },
+      {
+        "summary": "Condition overstated: the lead lists 'git repository' as a plugin condition. The page says the end-of-turn and commit reviews skip silently outside a repository while 'The per-edit pattern check works anywhere'. Also the lead says the commit review falls back; the page says agentic commit review needs Python 3.10+ and otherwise 'falls back to a single-shot review' on first-party authentication, a degradation the lead does not state.",
+        "source": "evidence/frontier-challenges/2026-12-30-security-guidance-native-vs-security-and-hardening/sources/claude-code-security-guidance-2026-12-30.md"
+      },
+      {
+        "summary": "Fixture bias: the baseline seeds string-built SQL, innerHTML, server-side fetch of a user URL and a missing authorization check. The pinned skill names each of these (line 47 'Parameterize all database queries', line 71 'Never use eval() or innerHTML', the SSRF section at line 189, the Broken Access Control section at line 130, SSRF and authorization checklist items at lines 436 and 445), so the skill-only arm is primed for exactly these classes while the plugin's per-edit layer is documented for innerHTML and eval patterns and its model layer for authorization bypass, IDOR, injection, SSRF and weak cryptography. The lead's own limitation about gaming a known fixture should name this overlap.",
+        "source": "evidence/frontier-challenges/2026-12-30-security-guidance-native-vs-security-and-hardening/sources/addyosmani-agent-skills-0.6.10-security-and-hardening-SKILL.md"
+      },
+      {
+        "summary": "Comparator description supported: the skill has Always Do, Ask First and Never Do tiers, OWASP Top 10 prevention patterns, a Security Review Checklist (line 427) and a Verification list (line 509), and nothing in the 524 lines states an independent reviewer or fresh-context pass, so 'the SKILL.md states no independent reviewer' holds. Its wider scope (dependency-audit triage line 280, rate limiting 320, secrets 354, privacy 378, LLM features 399) is correctly stated and the plugin page documents none of it.",
+        "source": "evidence/frontier-challenges/2026-12-30-security-guidance-native-vs-security-and-hardening/sources/addyosmani-agent-skills-0.6.10-security-and-hardening-SKILL.md"
+      },
+      {
+        "summary": "Native statements verified: reviews at three points; per-edit 'a pattern match with no model call, so it adds no usage cost'; end-of-turn reviews up to 30 files and 'fires at most three times in a row'; commit and push reviews 'capped at 20 per rolling hour'; 'Commits you run from your own shell ... are not reviewed'; 'None of the layers block writes or commits'; 'not a complete security solution'; the reviewer 'starts from the diff, has no investment in the original approach'; default model 'a Claude Opus model'; 'available on all plans'. The page's own stack table lists the plugin beside /security-review, Claude Security and Code Review as layers, supporting the lead's complementarity framing. The plugin version is indeed not stated.",
+        "source": "evidence/frontier-challenges/2026-12-30-security-guidance-native-vs-security-and-hardening/sources/claude-code-security-guidance-2026-12-30.md"
+      },
+      {
+        "summary": "Possible understatement of the native side: the end-of-turn diff covers 'changes from Claude's edit tools, Bash commands, and subagents', and the commit review 'reads surrounding code, including callers, sanitizers, and related files' to reduce false positives. The lead's false-positive metric should expect this documented design intent; it is not counterevidence to the skill but sharpens what the test measures.",
+        "source": "evidence/frontier-challenges/2026-12-30-security-guidance-native-vs-security-and-hardening/sources/claude-code-security-guidance-2026-12-30.md"
+      }
+    ]
+  },
+  "independence": "declared-unauthenticated",
+  "declaredSession": {
+    "harness": "Claude Code agent session",
+    "model": "claude-sonnet-5-5",
+    "note": "Separate subagent session dispatched by the orchestrator on the same host as the runner. Declared, not authenticated."
+  },
+  "limitations": [
+    "Independence is declared and unauthenticated; same orchestrator and host as the runner.",
+    "This record is an untrusted Meta assessment, not an approval, an admission or a TM, star, grade or Origin input.",
+    "Captured sources are one docs page and one pinned SKILL.md; no plugin install or run was made and no behaviour was verified; the plugin source was not read by this reviewer either.",
+    "Whether a different named skill (for example a code-review skill) is a closer comparator for the per-turn reviewer was not examined beyond the advisory ranking.",
+    "The changelog capture the lead cites for the 2.1.358 version string is not committed and could not be checked."
+  ],
+  "recordedAtUTC": "2026-12-30T03:23:05Z"
+}

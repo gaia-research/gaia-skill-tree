@@ -10,3 +10,11 @@
 - Not done: no experiment, no verification request, no admission, no score, star, Origin or ledger change.
 - Match: advisory lexical; top hit is the declared target `addy-osmani/security-and-hardening` (score 0.0419), driven partly by the lead's own wording.
 - Result: lead `claude-security-guidance-vs-security-and-hardening-001` validated, disposition `candidate`. Counterevidence recorded in the lead: documented non-blocking behaviour, caps and silent-skip conditions, and the skill's wider scope (dependency-audit triage, rate limiting, secrets, privacy, LLM features). The proposed test has a combined arm so that complementarity can be told apart from substitution.
+
+## Triage (separate fresh subagent session, declared-unauthenticated independence)
+- `meta-verification.json`: `deferred_at_triage` (action `hold`). The declared target is right (rank 1 in the advisory match). All numbers check against the page: 30 files per turn, three consecutive firings, 20 commit reviews per rolling hour, Python 3.7 and 3.10, Opus default, non-blocking, no review of commits made from the user's own shell; the statement that the SKILL.md names no independent reviewer also holds. Deferred pending small revisions; this is the sounder lead and proceeds to `/gaia-audit` once revised.
+- Errata (`lead.json` is unchanged because its digest is bound in the triage record):
+  1. The lead omits `.claude/claude-security-guidance.md` (8 KB combined cap), which loads the user's own threat model and review checklist into the model-backed reviews (page lines 120 to 167); that matters for the "both" arm.
+  2. The coverage-gap list is incomplete: a cloud session does not load plugins from user settings (page line 45); Desktop SSH sessions may not receive the plugin's hooks; model-backed reviews skip with no Anthropic authentication or provider.
+  3. "Git repository" is listed as a plain condition, but the page says the per-edit pattern check works anywhere (line 26); the single-shot fallback when Python is older than 3.10 is also omitted.
+  4. The seeded defects in the proposed fixture (string-built SQL, innerHTML, SSRF, missing authorization) are all named in the skill (SKILL.md lines 47, 71, 130, 189, 436, 445), so the skill-only arm is not blind to the fixture; the lead's gaming limitation understates this. A fixture must include defects the skill does not name.
