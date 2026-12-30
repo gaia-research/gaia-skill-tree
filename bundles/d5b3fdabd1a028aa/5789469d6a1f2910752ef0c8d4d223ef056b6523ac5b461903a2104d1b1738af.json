@@ -1,0 +1,35 @@
+{
+  "bundleId": "5789469d6a1f2910752ef0c8d4d223ef056b6523ac5b461903a2104d1b1738af",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "c1b50bd2f1e4795beaec47ee3f69247da375afffc8b6ce348eda0627721aa578",
+        "size": 1747
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "79dc1ab2c7c0d576296b2dbf2bba900ec37460725985678957b8e02687d699b6",
+        "size": 2866
+      }
+    },
+    "debtId": "debt:credential_review:tests-steward-prmaintenance-test-coordination-pr:c446e238e7fcd4ce",
+    "dispatchId": "dispatch-e8b34cb26431ec0d4845",
+    "dispatchReceiptId": "steward-20261230T030527Z-d9b073c53c2c80ac",
+    "kind": "build",
+    "noChange": false,
+    "parent": "d843f7f5c5dd4b44adf65bf89d8cdee94195152060ae7a986a10551f87af7818",
+    "scanReceiptId": "steward-20261230T030527Z-bbe22cd2f3a06cc2",
+    "sourceCommit": "4e9eab51e3c73aba7ab33f880588a1810bdbfa80",
+    "summary": "Draft credential disposition (D2 harmless-pattern) for test_coordination_processes.py line 46; verification fields left empty",
+    "writer": {
+      "effort": "medium",
+      "model": "haiku-5.5",
+      "role": "builder"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-30T03:50:53Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}

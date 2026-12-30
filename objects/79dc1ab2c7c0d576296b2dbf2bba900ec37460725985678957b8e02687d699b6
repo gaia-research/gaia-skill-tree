@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:tests-steward-prmaintenance-test-coordination-pr:c446e238e7fcd4ce --write",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/dc0369131ec2af02-5408c9b40249-0.json"
+    },
+    {
+      "contractIndex": 1,
+      "command": "gaia steward scan",
+      "exitCode": 0,
+      "output": "Gaia Steward scan\nObservations       285\nOpen debt          124\nCreated            0\nUpdated            124\nResolved           0\nCoverage unknown   0\nAuthority          A 1  B 123  C 0\nModel dispatches   0\nRepairs            0\nBlocked            0\nResult             debt_reported\nReceipt            .gaia/steward/receipts/steward-20261230T034731Z-97021091f42b328d.json"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --name-only dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/dc0369131ec2af02-5408c9b40249-0.json"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --stat dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": ".../dc0369131ec2af02-5408c9b40249-0.json               | 18 ++++++++++++++++++\n 1 file changed, 18 insertions(+)"
+    },
+    {
+      "contractIndex": 3,
+      "command": "statement",
+      "exitCode": 0,
+      "output": "Evidence for the single record founder/steward/security-dispositions/dc0369131ec2af02-5408c9b40249-0.json: The flagged line 46 is a local-name assignment inside the raceActor test helper (test_coordination_processes.py:22-56). Its right-hand side is an attribute read from the Result returned by coord.reserve(...) on the line above. It is not a string literal. reserve() at src/gaia_cli/steward/prmaintenance/coordination.py:701-707 returns self._transition(...), and the Result dataclass (coordination.py:219-222) carries an optional Token built by the ledger transition, so the value is a generated operation token. The pattern fires on the local name, not on any secret value. The finding is listed in founder ruling steward-credential-review-list-fd-01 (line 100, contextSha256 f627e845...), so it is covered by the approved review list."
+    },
+    {
+      "contractIndex": 4,
+      "command": "! grep -E '\"(verifiedBy|verifiedAt|verificationReceipt)\": \"[^\"]+\"' founder/steward/security-dispositions/dc0369131ec2af02-5408c9b40249-0.json",
+      "exitCode": 0,
+      "output": "no-stamped-fields-found"
+    },
+    {
+      "contractIndex": 4,
+      "command": "python scripts/check_security_dispositions.py",
+      "exitCode": 0,
+      "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here"
+    }
+  ]
+}
