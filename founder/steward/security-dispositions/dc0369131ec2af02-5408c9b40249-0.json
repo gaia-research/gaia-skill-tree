@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "steward-credential-disposition-v3",
+  "debtId": "debt:credential_leak:tests-steward-prmaintenance-test-coordination-pr:dc0369131ec2af02",
+  "path": "tests/steward/prmaintenance/test_coordination_processes.py",
+  "line": 46,
+  "pattern": "credential-assignment",
+  "fingerprint": "5408c9b40249",
+  "occurrence": 0,
+  "contextSha256": "f627e845f63c9518277fd75d70420392afd010d4e672440d85014212a6d43af5",
+  "policy": "D2",
+  "disposition": "harmless-pattern",
+  "evidence": "The flagged line 46 is a local-name assignment inside the raceActor test helper (test_coordination_processes.py:22-56). Its right-hand side is an attribute read from the Result returned by coord.reserve(...) on the line above. It is not a string literal. reserve() at src/gaia_cli/steward/prmaintenance/coordination.py:701-707 returns self._transition(...), and the Result dataclass (coordination.py:219-222) carries an optional Token built by the ledger transition, so the value is a generated operation token. The pattern fires on the local name, not on any secret value. The finding is listed in founder ruling steward-credential-review-list-fd-01 (line 100, contextSha256 f627e845...), so it is covered by the approved review list.",
+  "author": "builder-haiku-5.5-d5b3fdab",
+  "verifiedBy": "",
+  "verifiedAt": "",
+  "verificationReceipt": "",
+  "founderRuling": "steward-credential-reconciliation-2283"
+}
