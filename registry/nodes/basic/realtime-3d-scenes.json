@@ -1,0 +1,22 @@
+{
+  "id": "realtime-3d-scenes",
+  "name": "Realtime 3D Scenes",
+  "type": "basic",
+  "description": "Sets up and maintains interactive 3D scenes that render live, covering the scene, camera, renderer, animation loop, performance and resource cleanup.",
+  "prerequisites": [],
+  "derivatives": [],
+  "evidence": [],
+  "knownAgents": [],
+  "status": "provisional",
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "version": "0.1.0",
+  "timeline": [
+    {
+      "timestamp": "2026-12-29T11:20:04Z",
+      "action": "add",
+      "contributor": "mbtiongson1",
+      "details": "Added generic skill realtime-3d-scenes"
+    }
+  ]
+}

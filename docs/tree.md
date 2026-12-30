@@ -2,7 +2,7 @@
 
 ```
 ══════════════════════════════════════════════════════════════════════
-GAIA SKILL TREE  ·  generated 2026-12-28
+GAIA SKILL TREE  ·  generated 2026-12-29
 ══════════════════════════════════════════════════════════════════════
 ◆ Suite (4★ Extra · 5★ Ultimate · 6★ Apex) · ◉ Unique (4★ · 5★ Unique Ultimate · 6★ Unique Impossible) · ○ Basic   ·   · = fusion (requires component skills)   ·   [N★] = top named-variant stars (blank = no named implementation yet) · (↑ see above) = shared prerequisite
 Shared prerequisites marked (↑ see above) on second occurrence.
@@ -238,14 +238,10 @@ Shared prerequisites marked (↑ see above) on second occurrence.
 
 ◆ heygen-com/hyperframes  [4★]
 ─────────────────────────────────────────────────────────────────
-  ├─ ○ heygen-com/hyperframes-cli  [2★]
   ├─ ○ emilkowalski/animate  [4★]
   ├─ ○ ████████/remotion-studio
   ├─ ○ heygen-com/hyperframes-core  [3★]
-  ├─ ○ ████████/remotion-maps
-  ├─ ○ ████████/remotion-saas
-  ├─ ○ ████████/remotion-interactivity
-  └─ ○ fahniazz/captions  [4★]
+  └─ ○ heygen-com/hyperframes-cli  [2★]
 
 ◆ leonxlnx/taste-skill  [4★]
 ─────────────────────────────────────────────────────────────────
@@ -384,6 +380,19 @@ Shared prerequisites marked (↑ see above) on second occurrence.
      ├─ ○ arcmira/find-quotes  [2★]  (↑ see above)
      └─ ○ garrytan/context-audit  [2★]
 
+◆ remi-kailli/procedural-blender-animation  [3★]
+─────────────────────────────────────────────────────────────────
+  ├─ ○ heygen-com/hyperframes-creative  [3★]
+  ├─ ○ garrytan/benchmark  [2★]
+  ├─ ○ remi-kailli/three-d-character-modeling  [2★]
+  └─ ○ emilkowalski/animate  [4★]
+
+◆ majidmanzarpour/threejs-game-director  [3★]
+─────────────────────────────────────────────────────────────────
+  ├─ ○ emilkowalski/write-swift  [4★]
+  ├─ ○ garrytan/benchmark  [2★]
+  └─ ○ cloudai-x/threejs-fundamentals  [3★]
+
 ◆ firecrawl/firecrawl-skills  [3★]
 ─────────────────────────────────────────────────────────────────
   ├─ · firecrawl/firecrawl-build-scrape  [4★]
@@ -468,6 +477,13 @@ Uniques — Basic Skills that reached elite mastery (4★+) through depth alone,
     └─ ○ garrytan/office-hours  [3★]
   ◉ anthropics/brand-guidelines  [4★]
   ◉ browser-use/browser-harness  [4★]
+  ◉ fahniazz/cartoon-3d-short  [4★]
+    ├─ ○ remi-kailli/three-d-body-animation  [2★]
+    └─ · heygen-com/hyperframes  [4★]
+       ├─ ○ emilkowalski/animate  [4★]
+       ├─ ○ ████████/remotion-studio
+       ├─ ○ heygen-com/hyperframes-core  [3★]
+       └─ ○ heygen-com/hyperframes-cli  [2★]
   ◉ trailhq/trail-code  [4★]
     ├─ · safishamsi/graphify  [5★]
     │  ├─ ○ /extract-entities
@@ -487,6 +503,13 @@ Uniques — Basic Skills that reached elite mastery (4★+) through depth alone,
     ├─ ○ /generate-sql  (↑ see above)
     └─ ○ /statistical-analysis
   ◉ nvidia/accelerated-computing-cudf  [4★]
+  ◉ img2threejs/img2threejs  [4★]
+    ├─ ○ emilkowalski/write-swift  [4★]
+    ├─ ○ remi-kailli/three-d-character-modeling  [2★]
+    └─ · leonxlnx/cook  [4★]
+       ├─ ○ emilkowalski/write-swift  [4★]  (↑ see above)
+       ├─ ○ garrytan/benchmark  [2★]
+       └─ ○ leonxlnx/image-to-code-skill  [2★]
   ◉ dietrichgebert/ponytail  [4★]
   ◉ wheresryan22/anatomy  [4★]
   ◉ t3dotgg/full-stop  [4★]
@@ -513,20 +536,13 @@ Uniques — Basic Skills that reached elite mastery (4★+) through depth alone,
   ◉ latent-spaces/brag  [4★]
     ├─ ○ heygen-com/hyperframes-creative  [3★]
     └─ · heygen-com/hyperframes  [4★]
-       ├─ ○ heygen-com/hyperframes-cli  [2★]
        ├─ ○ emilkowalski/animate  [4★]
        ├─ ○ ████████/remotion-studio
        ├─ ○ heygen-com/hyperframes-core  [3★]
-       ├─ ○ ████████/remotion-maps
-       ├─ ○ ████████/remotion-saas
-       ├─ ○ ████████/remotion-interactivity
-       └─ ○ fahniazz/captions  [4★]
+       └─ ○ heygen-com/hyperframes-cli  [2★]
   ◉ vercel-labs/vercel-react-best-practices  [4★]
   ◉ addy-osmani/code-simplification  [4★]
-  ◉ leonxlnx/cook  [4★]
-    ├─ ○ emilkowalski/write-swift  [4★]
-    ├─ ○ garrytan/benchmark  [2★]
-    └─ ○ leonxlnx/image-to-code-skill  [2★]
+  ◉ greensock/gsap-scrolltrigger  [4★]
   ◉ zhaoxuya520/reverse-skill  [4★]
     ├─ · garrytan/plan-eng-review  [3★]
     │  ├─ ○ emilkowalski/write-swift  [4★]
@@ -561,6 +577,14 @@ Uniques — Basic Skills that reached elite mastery (4★+) through depth alone,
     ├─ ○ /code-execution
     └─ ○ /tool-use
   ◉ nextlevelbuilder/ui-ux-pro-max  [4★]
+  ◉ fahniazz/captions  [4★]
+  ◉ tielixir/blender-anything  [4★]
+    ├─ ○ /code-execution
+    ├─ ○ remi-kailli/three-d-character-modeling  [2★]
+    └─ · leonxlnx/cook  [4★]
+       ├─ ○ emilkowalski/write-swift  [4★]
+       ├─ ○ garrytan/benchmark  [2★]
+       └─ ○ leonxlnx/image-to-code-skill  [2★]
   ◉ emilkowalski/mobile-native  [4★]
     ├─ · garrytan/plan-eng-review  [3★]
     │  ├─ ○ emilkowalski/write-swift  [4★]
@@ -593,6 +617,7 @@ Basics — basic-tier skills with no prerequisites, listed vertically (not as a 
   ○ heygen-com/slideshow  [2★]
   ○ garrytan/enrich  [2★]
   ○ danielwh2/sprite-stacking  [3★]
+  ○ ████████/remotion-maps
   ○ garrytan/remote-mcp  [2★]
   ○ heygen-com/media-use  [2★]
   ○ ████████/huggingface-vision-trainer
@@ -601,8 +626,6 @@ Basics — basic-tier skills with no prerequisites, listed vertically (not as a 
   ○ garrytan/db-repair  [3★]
   ○ /prompt-caching
   ○ k-dense-ai/qiskit  [2★]
-  ○ nateherkai/scroll-craft  [3★]
-  ○ scrolltide/scrolltide-ai-studio  [3★]
   ○ /self-consistency
   ○ /semantic-cache
   ○ ruvnet/stream-chain  [2★]
@@ -616,6 +639,8 @@ Basics — basic-tier skills with no prerequisites, listed vertically (not as a 
   ○ /time-series-forecasting
   ○ ████████/cost
   ○ ████████/resend-conference-emails-carefully-with-smtp
+  ○ ████████/remotion-interactivity
+  ○ ████████/remotion-saas
 ```
 
-*Generated from gaia.json on 2026-12-28. Do not edit directly.*
+*Generated from gaia.json on 2026-12-29. Do not edit directly.*
