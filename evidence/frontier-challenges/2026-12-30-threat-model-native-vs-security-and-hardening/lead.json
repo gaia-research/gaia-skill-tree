@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "challenger-lead-v1",
+  "contractRevision": "challenger-lead-v1.1",
+  "campaignId": "frontier-scout-2026-12-30",
+  "source": {
+    "url": "https://code.claude.com/docs/en/claude-security.md",
+    "observedAtUTC": "2026-12-30T03:17:57Z",
+    "contentDigest": "sha256:4108611567745970ce7434c019204bb1660eecd7f035a65d36004f559ce8f4ed",
+    "provider": "Anthropic Claude Code docs (live, unversioned markdown page); Claude Code 2.1.358 is the newest changelog entry (2026-12-24)",
+    "capturedBytesPath": "evidence/frontier-challenges/2026-12-30-threat-model-native-vs-security-and-hardening/sources/claude-code-claude-security-2026-12-30.md"
+  },
+  "claimId": "native-threat-model-v1",
+  "leadId": "claude-security-threat-model-vs-security-and-hardening-001",
+  "identity": {
+    "name": "Claude Security plugin: /claude-security:threat-model and attack-surface analysis",
+    "kind": "installable-agent-capability",
+    "installable": true,
+    "version": "plugin 0.13.1 or later per docs; Claude Code 2.1.358 newest changelog entry"
+  },
+  "capability": {
+    "claim": "The Claude Security plugin documents /claude-security:threat-model, which reads the repository and any scan report, asks the user about the system, and drafts a threat model the user reviews and saves to .claude-security/threat-model.md for later scans; a separate /claude-security:attack-surface-analysis command reports reachable code and proposes patches that shrink the attack surface.",
+    "task": "Produce a repository-specific threat model (trust boundaries, assets, abuse paths) for a codebase before hardening or scanning it.",
+    "conditions": "Plugin installed from the official marketplace (/plugin install claude-security@claude-plugins-official); python3 3.9 or later, git, paid plan or API access for dynamic workflows; auto mode recommended; interactive (asks about the system); the draft must be user-checked because a wrong statement can hide a vulnerability from a later scan."
+  },
+  "comparison": {
+    "comparator": "addy-osmani/security-and-hardening at addyosmani/agent-skills tag 0.6.10: the 'Process: Threat Model First' section, a four-step prose procedure (map trust boundaries, name assets, run STRIDE per boundary, write abuse cases beside use cases) the working agent follows inline; it produces no output file.",
+    "baseline": "On one disposable small web service with reviewer-known trust boundaries, assets and abuse paths, which method yields a threat model that names more of the reviewer's reference items with fewer unsupported claims; scanning, patching, OWASP hardening patterns and the rest of the skill are out of scope."
+  },
+  "target": {
+    "skillId": "addy-osmani/security-and-hardening",
+    "kind": "named",
+    "genericSkillId": "security-audit",
+    "revision": "4e9eab51e3c73aba7ab33f880588a1810bdbfa80",
+    "contentDigest": "sha256:690d29d1eab7ae71cf603ee386b23dd2217f92f521ec27223302d846f5a01ff6",
+    "scopeRationale": "Only the threat-model-first step of a mostly preventive hardening guide (boundary tiers, OWASP patterns, checklists) overlaps; the plugin feature has no documented counterpart to the guide's prevention patterns, so no whole-skill substitution is claimed."
+  },
+  "preliminaryEvidence": [
+    {
+      "polarity": "supports-investigation",
+      "url": "https://code.claude.com/docs/en/claude-security.md",
+      "summary": "'Create a threat model' section: /claude-security:threat-model drafts a threat model file that can be given to later scans; Claude reads the code and any scan report, asks about the system and what else it may read (folders, connectors, pasted text), shows a draft, and saves it to .claude-security/threat-model.md only if the user says Yes."
+    },
+    {
+      "polarity": "supports-investigation",
+      "url": "https://code.claude.com/docs/en/claude-security.md",
+      "summary": "'Analyze your attack surface' section: /claude-security:attack-surface-analysis looks for code reachable by default that no default feature uses, sensitive code reachable before login, and option combinations that silently disable a security feature; it writes CLAUDE-SECURITY-RESULTS.md and optional attack-surface-patches/PATCHES.md. The docs say it does not replace a scan and findings and patches are untested until the user checks them. It is an attack-surface review, not a threat model, so it is context for the threat-model claim rather than the claim itself."
+    },
+    {
+      "polarity": "counterevidence",
+      "url": "https://code.claude.com/docs/en/claude-security.md",
+      "summary": "The docs warn the user to check the draft because 'a wrong statement can hide a vulnerability from a later scan', and that Claude can be misled by connector content or pasted text. Scans are described as nondeterministic. The feature is a user-supervised, interactive step, not an inline procedure for the coding agent."
+    },
+    {
+      "polarity": "counterevidence",
+      "url": "https://raw.githubusercontent.com/addyosmani/agent-skills/0.6.10/skills/security-and-hardening/SKILL.md",
+      "summary": "The pinned upstream SKILL.md (sha256 4aa7a433a0a8042f47197f05893343bd9d1cc02a9179537ef3437c05c49b385d, 28 KB) spends about 20 of 524 lines on the threat-model step; the rest is prevention patterns, input validation, dependency-audit triage, rate limiting, secrets, privacy, LLM features and checklists that the native feature does not document. It is not a threat-model generator and does not claim to be."
+    },
+    {
+      "polarity": "counterevidence",
+      "url": "https://code.claude.com/docs/en/claude-security.md",
+      "summary": "The plugin needs a Claude Code session, python3 3.9+, git and a plan or API access that supports dynamic workflows; the upstream skill is portable markdown usable by any harness that loads SKILL.md."
+    },
+    {
+      "polarity": "context-only",
+      "url": "https://code.claude.com/docs/en/changelog",
+      "summary": "Newest changelog entry at observation is 2.1.358 (December 24, 2026); the plugin page states only 'version 0.13.1 or later', so the plugin release that introduced the threat-model command is unknown. Raw changelog HTML sha256 4c47b84b07f2fdc7251630e2a3bde8a318b95efe1b564a4619f420d41671d999, not committed (6.0 MB)."
+    }
+  ],
+  "limitations": [
+    "Documentation of a feature is not evidence of its quality or of local availability; no plugin was installed and no run was made.",
+    "The plugin's own source (anthropics/claude-plugins-official) was not fetched: github.com returns 403 from this lane and the page budget is spent, so the prompt the command uses is unread.",
+    "Only the threat-model command is the claim; the attack-surface analysis is a different artifact (reachability review) and is not compared.",
+    "Comparator pinned to tag 0.6.10 as the registry pins it; upstream main was not checked and may have changed.",
+    "Source is one live, unversioned docs page; the plugin version that introduced the command is unknown.",
+    "Threat-model quality has no ground truth without a reviewer-written reference; model-mediated output varies run to run.",
+    "No third-party adoption evidence or independent report was sampled for the plugin.",
+    "The advisory match ranks garrytan/cso (named, Origin holder of the security-audit generic; its registry description mentions STRIDE threat modeling) above the declared target; its upstream SKILL.md was not read because the page budget is spent, so the declared target may not be the best comparator for this claim."
+  ],
+  "independentTest": {
+    "proposal": "Reviewer-built protocol on one disposable small web service (reviewed fixture code only). Before any run the reviewer writes a reference list of trust boundaries, assets and abuse paths. Run /claude-security:threat-model with defaults in a fresh Claude Code session, and separately have a fresh agent follow only the 'Process: Threat Model First' section of the pinned SKILL.md on the same checkout. Score each output against the reference for items found and unsupported claims, from raw artifacts, blind to which method wrote which.",
+    "traceability": "Would bind protocol, fixture, target and comparator digests in a frontier-verification-request-v1 and keep raw transcripts and tool versions as receipt traces; not built here because it needs a live Claude Code session with the plugin and model access this scout lane lacks."
+  },
+  "disposition": {
+    "status": "candidate",
+    "rationale": "A native plugin command documents drafting a repository-specific threat model, which overlaps one procedural step of a named hardening skill; the claim is narrow and testable against a reviewer-written reference, while counterevidence shows it is a user-supervised scan precursor and the skill is mostly something else.",
+    "nextAction": "Meta triage for verification; no experiment, no admission, no score change."
+  },
+  "dedupe": {
+    "key": "c62be74fe60f94ef00066dd605a1fb1ba324594b37fda2b488c92585987eaa65",
+    "checkedAtUTC": "2026-12-30T03:20:27Z",
+    "matches": []
+  }
+}

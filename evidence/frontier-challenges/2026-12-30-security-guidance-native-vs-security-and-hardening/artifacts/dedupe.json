@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "frontier-dedupe-v1",
+  "advisory": true,
+  "authority": "advisory duplicate check; a prior ledger record is not verification and does not block Meta review",
+  "leadId": "claude-security-guidance-vs-security-and-hardening-001",
+  "dedupeKey": "43c6d1f41cff67bf7d2a98f241744fe0ddaf1386fa52449e225b08eb091daac7",
+  "keyBasis": "full",
+  "isDuplicate": false,
+  "duplicates": [],
+  "related": [],
+  "ledger": {
+    "glob": "evidence/frontier-challenges/*/lead.json",
+    "present": true,
+    "scanned": 9,
+    "skipped": []
+  }
+}

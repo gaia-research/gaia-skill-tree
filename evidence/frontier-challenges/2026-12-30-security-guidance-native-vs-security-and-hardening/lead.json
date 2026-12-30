@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "challenger-lead-v1",
+  "contractRevision": "challenger-lead-v1.1",
+  "campaignId": "frontier-scout-2026-12-30",
+  "source": {
+    "url": "https://code.claude.com/docs/en/security-guidance.md",
+    "observedAtUTC": "2026-12-30T03:17:57Z",
+    "contentDigest": "sha256:7d01e32fb36e83f1f0b8710da8d9fad8a5d0d1bea130a3f0f83e05a937142775",
+    "provider": "Anthropic Claude Code docs (live, unversioned markdown page); Claude Code 2.1.358 is the newest changelog entry (2026-12-24)",
+    "capturedBytesPath": "evidence/frontier-challenges/2026-12-30-security-guidance-native-vs-security-and-hardening/sources/claude-code-security-guidance-2026-12-30.md"
+  },
+  "claimId": "native-security-guidance-v1",
+  "leadId": "claude-security-guidance-vs-security-and-hardening-001",
+  "identity": {
+    "name": "Claude Code security-guidance plugin (per-edit, end-of-turn and commit security reviews)",
+    "kind": "installable-agent-capability",
+    "installable": true,
+    "version": "unknown (plugin version not stated); Claude Code 2.1.358 newest changelog entry"
+  },
+  "capability": {
+    "claim": "Once installed, the security-guidance plugin runs automatically: a per-edit pattern match with no model call, a background end-of-turn security review of the turn's git diff by a separate Claude call with fresh context, and a deeper agentic review on commits and pushes Claude makes; findings are fed back to the writing Claude to fix in the same session. It does not block writes.",
+    "task": "Catch and fix common vulnerability classes (injection, unsafe deserialization, unsafe DOM APIs, authorization bypass, SSRF, weak cryptography) in code an agent writes during a session, before the change reaches a pull request.",
+    "conditions": "Plugin installed (/plugin install security-guidance@claude-plugins-official), git repository, Python 3.7+ (3.10+ for agentic and model-backed reviews); end-of-turn review covers up to 30 files per turn and fires at most three times in a row; commit reviews capped at 20 per rolling hour; commits made from the user's own shell are not reviewed; model-backed reviews run on an Opus model by default and cost usage."
+  },
+  "comparison": {
+    "comparator": "addy-osmani/security-and-hardening at addyosmani/agent-skills tag 0.6.10: the Always/Ask-first/Never boundary tiers, OWASP prevention patterns, Security Review Checklist and Verification checklist, applied by the writing agent itself in its own context; the SKILL.md states no independent reviewer.",
+    "baseline": "On a disposable fixture where the agent implements a small feature whose requirements invite seeded defects (string-built SQL, innerHTML with user data, a server-side fetch of a user URL, one route missing an authorization check), compare seeded defects left in the committed change and false-positive findings across three arms: skill only, plugin only, both. Dependency audit triage, secrets, rate limiting, privacy and LLM-feature guidance are out of scope."
+  },
+  "target": {
+    "skillId": "addy-osmani/security-and-hardening",
+    "kind": "named",
+    "genericSkillId": "security-audit",
+    "revision": "4e9eab51e3c73aba7ab33f880588a1810bdbfa80",
+    "contentDigest": "sha256:690d29d1eab7ae71cf603ee386b23dd2217f92f521ec27223302d846f5a01ff6",
+    "scopeRationale": "Only the build-time 'keep vulnerabilities out of code being written' axis overlaps; the skill also covers dependency-audit triage, rate limiting, secrets, privacy and LLM features that the plugin docs do not mention, and the plugin is documented as one defense-in-depth layer, so complementarity is as plausible as substitution."
+  },
+  "preliminaryEvidence": [
+    {
+      "polarity": "supports-investigation",
+      "url": "https://code.claude.com/docs/en/security-guidance.md",
+      "summary": "'Once installed, the plugin runs automatically.' It reviews Claude's changes at three points: a per-edit deterministic pattern check, an end-of-turn background model review of the turn's git diff, and a deeper agentic review on commits and pushes Claude makes; Claude is re-prompted with findings and addresses them in the same session."
+    },
+    {
+      "polarity": "supports-investigation",
+      "url": "https://code.claude.com/docs/en/security-guidance.md",
+      "summary": "'Review independence and limits': the end-of-turn and commit reviews are a separate Claude call with a fresh context and a security-focused prompt, so the writing instance does not grade its own code. The skill's checklists are self-applied by the writing agent."
+    },
+    {
+      "polarity": "counterevidence",
+      "url": "https://code.claude.com/docs/en/security-guidance.md",
+      "summary": "The docs state none of the layers block writes or commits, the review model can miss issues, and the plugin should be treated as one layer of defense in depth, 'not a complete security solution'. User guidance rules are 'guidance for the reviewer, not deterministic guardrails'."
+    },
+    {
+      "polarity": "counterevidence",
+      "url": "https://code.claude.com/docs/en/security-guidance.md",
+      "summary": "Coverage gaps by documentation: no review of commits the user runs from their own shell, silent skip outside a git repository, commit review capped at 20 per rolling hour, end-of-turn review capped at 30 files and three consecutive firings, model-backed reviews skipped on third-party providers without the Agent SDK."
+    },
+    {
+      "polarity": "counterevidence",
+      "url": "https://raw.githubusercontent.com/addyosmani/agent-skills/0.6.10/skills/security-and-hardening/SKILL.md",
+      "summary": "The pinned SKILL.md (sha256 4aa7a433a0a8042f47197f05893343bd9d1cc02a9179537ef3437c05c49b385d) covers dependency-audit triage with a reachability decision tree, rate limiting, secrets management, data privacy and securing AI/LLM features; the plugin page documents none of these."
+    },
+    {
+      "polarity": "context-only",
+      "url": "https://code.claude.com/docs/en/security-guidance.md",
+      "summary": "The plugin is described as the in-session companion to Code Review (pull requests) and is available on all plans; the per-edit layer adds no model cost, the model-backed layers spend usage. The plugin version is not stated; Claude Code 2.1.358 is the newest changelog entry."
+    }
+  ],
+  "limitations": [
+    "Documentation of a feature is not evidence of its effectiveness; no plugin was installed and no run was made.",
+    "The plugin's source (anthropics/claude-plugins-official) was not fetched, so its actual checklist and prompts are unread.",
+    "Comparator pinned to tag 0.6.10 as the registry pins it; upstream main was not checked.",
+    "Skill and plugin are not like-for-like: one is loaded guidance the agent applies, the other a hook-driven external reviewer. A fair test needs a combined arm and cannot show superiority from one arm alone.",
+    "Model-mediated runs vary; seeded-defect fixtures can be gamed by either side if known in advance, so the fixture must be reviewer-written and unseen.",
+    "Source is one live, unversioned docs page; the plugin version is unknown.",
+    "No third-party adoption evidence or independent benchmark was sampled for the plugin."
+  ],
+  "independentTest": {
+    "proposal": "Reviewer-built protocol on a disposable fixture repository (reviewed code only) with a reviewer-written, unseen feature request and a reviewer-held list of seeded-defect triggers. Run the same request from the same commit in three fresh Claude Code sessions: skill only, plugin only, both. Score from the final commit diff and raw hook or review logs how many seeded defects remain, how many findings were false positives, and token and usage cost; declare in advance that a result favouring 'both' means complementary, not replaced.",
+    "traceability": "Would bind protocol, fixture, target and comparator digests in a frontier-verification-request-v1 and retain raw session logs, plugin and Claude Code versions as receipt traces; not built here because it needs live Claude Code sessions with the plugin installed."
+  },
+  "disposition": {
+    "status": "candidate",
+    "rationale": "A native plugin documents automatic, independent, in-session security review of agent-written code, which overlaps the build-time prevention axis of a named hardening skill; the documented limits and the skill's wider scope make complementarity the likely outcome, which the proposed three-arm test is designed to separate from substitution.",
+    "nextAction": "Meta triage for verification; no experiment, no admission, no score change."
+  },
+  "dedupe": {
+    "key": "43c6d1f41cff67bf7d2a98f241744fe0ddaf1386fa52449e225b08eb091daac7",
+    "checkedAtUTC": "2026-12-30T03:20:28Z",
+    "matches": []
+  }
+}
