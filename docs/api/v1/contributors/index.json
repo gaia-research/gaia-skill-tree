@@ -135,7 +135,7 @@
       "namedSkills": 4,
       "topSkill": {
         "id": "fahniazz/cartoon-3d-short",
-        "level": "3★",
+        "level": "4★",
         "trustMagnitude": 105.8
       },
       "prestigeScore": 422.38,
@@ -170,6 +170,19 @@
       }
     },
     {
+      "handle": "majidmanzarpour",
+      "namedSkills": 7,
+      "topSkill": {
+        "id": "majidmanzarpour/threejs-game-director",
+        "level": "3★",
+        "trustMagnitude": 92.65
+      },
+      "prestigeScore": 392.05,
+      "_links": {
+        "self": "/api/v1/contributors/majidmanzarpour.json"
+      }
+    },
+    {
       "handle": "anthropics",
       "namedSkills": 3,
       "topSkill": {
@@ -180,6 +193,19 @@
       "prestigeScore": 356.22,
       "_links": {
         "self": "/api/v1/contributors/anthropics.json"
+      }
+    },
+    {
+      "handle": "remi-kailli",
+      "namedSkills": 7,
+      "topSkill": {
+        "id": "remi-kailli/procedural-blender-animation",
+        "level": "3★",
+        "trustMagnitude": 56.06
+      },
+      "prestigeScore": 355.46,
+      "_links": {
+        "self": "/api/v1/contributors/remi-kailli.json"
       }
     },
     {
@@ -352,6 +378,19 @@
       }
     },
     {
+      "handle": "greensock",
+      "namedSkills": 1,
+      "topSkill": {
+        "id": "greensock/gsap-scrolltrigger",
+        "level": "4★",
+        "trustMagnitude": 135.28
+      },
+      "prestigeScore": 135.28,
+      "_links": {
+        "self": "/api/v1/contributors/greensock.json"
+      }
+    },
+    {
       "handle": "cathrynlavery",
       "namedSkills": 1,
       "topSkill": {
@@ -388,6 +427,19 @@
       "prestigeScore": 130.23,
       "_links": {
         "self": "/api/v1/contributors/ayghri.json"
+      }
+    },
+    {
+      "handle": "img2threejs",
+      "namedSkills": 1,
+      "topSkill": {
+        "id": "img2threejs/img2threejs",
+        "level": "4★",
+        "trustMagnitude": 130.15
+      },
+      "prestigeScore": 130.15,
+      "_links": {
+        "self": "/api/v1/contributors/img2threejs.json"
       }
     },
     {
@@ -430,6 +482,19 @@
       }
     },
     {
+      "handle": "tielixir",
+      "namedSkills": 1,
+      "topSkill": {
+        "id": "tielixir/blender-anything",
+        "level": "4★",
+        "trustMagnitude": 115.56
+      },
+      "prestigeScore": 115.56,
+      "_links": {
+        "self": "/api/v1/contributors/tielixir.json"
+      }
+    },
+    {
       "handle": "hikari9",
       "namedSkills": 2,
       "topSkill": {
@@ -440,6 +505,19 @@
       "prestigeScore": 113.31,
       "_links": {
         "self": "/api/v1/contributors/hikari9.json"
+      }
+    },
+    {
+      "handle": "cloudai-x",
+      "namedSkills": 1,
+      "topSkill": {
+        "id": "cloudai-x/threejs-fundamentals",
+        "level": "3★",
+        "trustMagnitude": 98.14
+      },
+      "prestigeScore": 98.14,
+      "_links": {
+        "self": "/api/v1/contributors/cloudai-x.json"
       }
     },
     {
@@ -508,6 +586,19 @@
       }
     },
     {
+      "handle": "adithya-s-k",
+      "namedSkills": 1,
+      "topSkill": {
+        "id": "adithya-s-k/manimce-best-practices",
+        "level": "3★",
+        "trustMagnitude": 77.24
+      },
+      "prestigeScore": 77.24,
+      "_links": {
+        "self": "/api/v1/contributors/adithya-s-k.json"
+      }
+    },
+    {
       "handle": "yylo-dev",
       "namedSkills": 2,
       "topSkill": {
@@ -557,6 +648,19 @@
       "prestigeScore": 60.98,
       "_links": {
         "self": "/api/v1/contributors/oso95.json"
+      }
+    },
+    {
+      "handle": "egsecda",
+      "namedSkills": 1,
+      "topSkill": {
+        "id": "egsecda/vocaloid-style-mv",
+        "level": "3★",
+        "trustMagnitude": 59.82
+      },
+      "prestigeScore": 59.82,
+      "_links": {
+        "self": "/api/v1/contributors/egsecda.json"
       }
     },
     {
@@ -820,7 +924,7 @@
       }
     }
   ],
-  "totalContributors": 63,
+  "totalContributors": 71,
   "_links": {
     "self": "/api/v1/contributors/index.json"
   }

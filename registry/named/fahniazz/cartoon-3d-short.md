@@ -3,15 +3,15 @@ id: fahniazz/cartoon-3d-short
 name: Cartoon 3D Short
 contributor: fahniazz
 origin: false
-genericSkillRef: video-composition
+genericSkillRef: character-story-video
 status: named
-level: 3★
+level: 4★
 description: Makes a 55-70 second vertical cartoon story short with 2D characters
   in a 3D world, rendered with three.js inside Remotion, in painted, PBR, diorama
   or voxel looks, following proven story formulas. Credits an MIT-licensed upstream
   skill by Mr omi and carries its own licence.
 createdAt: '2026-12-21'
-updatedAt: '2026-12-21'
+updatedAt: '2026-12-29'
 title: Cartoon 3D Short
 links:
   github: https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/cartoon-3d-short/SKILL.md
@@ -39,6 +39,10 @@ timeline:
   contributor: mbtiongson1
   details: 'TM (none) -> 105.8, grade (none) -> A (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
+- timestamp: '2026-12-29T12:00:53Z'
+  action: rank_up
+  contributor: mbtiongson1
+  details: Calibrated level from 3★ to 4★
 evidence:
 - source: https://github.com/fahniazz/claude-shorts-skills
   evaluator: mbtiongson1
