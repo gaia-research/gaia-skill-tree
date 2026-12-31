@@ -1,5 +1,5 @@
 {
- "generation": 3202,
+ "generation": 3203,
  "lane": {
   "entries": [
    {
@@ -1401,14 +1401,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-66bf8353f74d0a389a8d",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-12-31T03:16:42.140189Z",
+      "from": "dispatched",
+      "reason": "builder stopped: gaia steward evidence accept refused (exit 4). Custody already holds a dispatch, build and verdict chain for this debt's dispatch id from the 2026-12-29/30 runs (content already on dev/steward-integration, open draft PR #2853); today's re-dispatch published a second dispatch bundle, so accept is ambiguous. No builder work was done; no --bundle chosen; no re-dispatch. (stop condition: BLOCKED: provenance unavailable: 2 dispatch bundles match this debt; name the intended one with --bundle)",
+      "to": "escalated"
      }
     ],
-    "lastTransitionAt": "2026-12-31T02:55:46.225000Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-12-31T03:16:42.140189Z",
+    "lastVerdict": "escalate",
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "escalated"
    },
    {
     "attempts": 1,
@@ -238848,6 +238854,16 @@
      "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b7-scrub-py:5207312b06965a12",
      "emittedAt": "2026-12-31T02:55:46.225000Z",
      "idempotencyKey": "dispatch-66bf8353f74d0a389a8d:1",
+     "outcome": {
+      "agentId": "lead-sonnet-5.5-high",
+      "blocked": {
+       "reason": "gaia steward evidence accept refused (exit 4). Custody already holds a dispatch, build and verdict chain for this debt's dispatch id from the 2026-12-29/30 runs (content already on dev/steward-integration, open draft PR #2853); today's re-dispatch published a second dispatch bundle, so accept is ambiguous. No builder work was done; no --bundle chosen; no re-dispatch.",
+       "stopCondition": "BLOCKED: provenance unavailable: 2 dispatch bundles match this debt; name the intended one with --bundle"
+      },
+      "effort": "high",
+      "model": "sonnet",
+      "summary": "blocked: provenance unavailable (duplicate dispatch bundles; disposition already on integration branch)"
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -238868,7 +238884,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20261231T024912Z-3a487d1b/build-41a5d01d10c2.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-12-31T03:16:42.140159Z",
+     "status": "done",
      "stepId": "build:41a5d01d10c2:1",
      "type": "agent.build"
     },
@@ -238988,6 +239005,18 @@
      "model": "sonnet",
      "role": "builder",
      "stepId": "build:c6df8814fa70:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "lead-sonnet-5.5-high",
+     "at": "2026-12-31T03:16:42.140189Z",
+     "costUsd": null,
+     "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b7-scrub-py:5207312b06965a12",
+     "effort": "high",
+     "model": "sonnet",
+     "role": "builder",
+     "stepId": "build:41a5d01d10c2:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -240035,11 +240064,11 @@
      "stepId": "build:c6df8814fa70:1"
     },
     {
-     "at": "2026-12-31T02:55:46.225000Z",
+     "at": "2026-12-31T03:16:42.140159Z",
      "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b7-scrub-py:5207312b06965a12",
      "idempotencyKey": "dispatch-66bf8353f74d0a389a8d:1",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:41a5d01d10c2:1"
     },
     {
@@ -240066,11 +240095,11 @@
    "tokensOut": 0,
    "trigger": "scheduled",
    "unresolvedWork": [],
-   "updatedAt": "2026-12-31T03:16:35.309737Z"
+   "updatedAt": "2026-12-31T03:16:42.140159Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-31T03:16:35.315056Z",
+ "updatedAt": "2026-12-31T03:16:42.145394Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -242881,11 +242910,28 @@
      "stepId": "verify:41a5d01d10c2:1",
      "tokensIn": null,
      "tokensOut": null
+    },
+    {
+     "agentId": "lead-sonnet-5.5-high",
+     "at": "2026-12-31T03:16:42.140189Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "sonnet",
+     "role": "builder",
+     "stepId": "build:41a5d01d10c2:1",
+     "tokensIn": null,
+     "tokensOut": null
     }
    ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "dev/steward-integration",
+   "blocker": {
+    "agentId": "lead-sonnet-5.5-high",
+    "reason": "gaia steward evidence accept refused (exit 4). Custody already holds a dispatch, build and verdict chain for this debt's dispatch id from the 2026-12-29/30 runs (content already on dev/steward-integration, open draft PR #2853); today's re-dispatch published a second dispatch bundle, so accept is ambiguous. No builder work was done; no --bundle chosen; no re-dispatch.",
+    "recordedAt": "2026-12-31T03:16:42.140189Z",
+    "stopCondition": "BLOCKED: provenance unavailable: 2 dispatch bundles match this debt; name the intended one with --bundle"
+   },
    "branch": "steward/b/credential-review-41a5d01d10c2",
    "build": null,
    "createdAt": "2026-12-29T02:56:37.848668Z",
@@ -242926,6 +242972,12 @@
      "from": "resolved",
      "reason": "dispatched as dispatch-66bf8353f74d0a389a8d (attempt 1)",
      "to": "building"
+    },
+    {
+     "at": "2026-12-31T03:16:42.140189Z",
+     "from": "building",
+     "reason": "builder stopped: gaia steward evidence accept refused (exit 4). Custody already holds a dispatch, build and verdict chain for this debt's dispatch id from the 2026-12-29/30 runs (content already on dev/steward-integration, open draft PR #2853); today's re-dispatch published a second dispatch bundle, so accept is ambiguous. No builder work was done; no --bundle chosen; no re-dispatch. (stop condition: BLOCKED: provenance unavailable: 2 dispatch bundles match this debt; name the intended one with --bundle)",
+     "to": "escalated"
     }
    ],
    "kind": "credential_review",
@@ -242948,8 +243000,8 @@
    "routine": "credential-review",
    "runId": "run-20261231T024912Z-3a487d1b",
    "source": "secret-scan",
-   "state": "building",
-   "updatedAt": "2026-12-31T02:55:46.225000Z",
+   "state": "escalated",
+   "updatedAt": "2026-12-31T03:16:42.140189Z",
    "verification": null
   },
   "debt:credential_review:tests-steward-issuehygiene-test-b8-census-py:8e57bfd7d499c5f3": {
