@@ -252,6 +252,12 @@
       .uv-data-map, .uv-metrics { grid-template-columns: 1fr; }
       .uv-step::after { display: none; }
     }
+    /* Phones: wide tables scroll inside their own box, long code breaks (#2265). */
+    .report-table-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; -webkit-overflow-scrolling: touch; }
+    .report-table-scroll:focus-visible { outline: 2px solid var(--paper-accent, #2563eb); outline-offset: 3px; }
+    .report-table-scroll { margin: 3rem 0; }
+    .report-table-scroll > table { margin: 0; }
+    .paper p, .paper li { overflow-wrap: anywhere; }
   </style>
 <script type="application/ld+json" data-injector="gaia-json-ld">
 {
@@ -356,7 +362,7 @@
 <h2>Named Skill Files</h2>
 <h3>New named skills</h3>
 <p>The backlog closeout added 13 named implementation files. Most of the volume came from scientific Python and machine-learning capabilities, with smaller additions in brand governance, daily logging, and hair-styling workflows.</p>
-<table><thead><tr><th>Contributor</th><th>New named skills</th></tr></thead><tbody><tr><td><code>anthropics</code></td><td><code>brand-guidelines</code></td></tr><tr><td><code>aplaceforallmystuff</code></td><td><code>log-to-daily</code></td></tr><tr><td><code>dietrichgebert</code></td><td><code>ponytail</code></td></tr><tr><td><code>k-dense-ai</code></td><td><code>deepchem</code>, <code>pymc</code>, <code>pytorch-lightning</code>, <code>qiskit</code>, <code>rdkit</code>, <code>scanpy</code>, <code>scvi-tools</code>, <code>stable-baselines3</code>, <code>torch-geometric</code>, <code>transformers</code></td></tr></tbody></table>
+<div class="report-table-scroll" role="region" aria-label="Scrollable report table" tabindex="0"><table><thead><tr><th>Contributor</th><th>New named skills</th></tr></thead><tbody><tr><td><code>anthropics</code></td><td><code>brand-guidelines</code></td></tr><tr><td><code>aplaceforallmystuff</code></td><td><code>log-to-daily</code></td></tr><tr><td><code>dietrichgebert</code></td><td><code>ponytail</code></td></tr><tr><td><code>k-dense-ai</code></td><td><code>deepchem</code>, <code>pymc</code>, <code>pytorch-lightning</code>, <code>qiskit</code>, <code>rdkit</code>, <code>scanpy</code>, <code>scvi-tools</code>, <code>stable-baselines3</code>, <code>torch-geometric</code>, <code>transformers</code></td></tr></tbody></table></div>
 <h3>Updated named skills</h3>
 <p>Eight existing named skill files were refreshed so their records better match upstream source material and public evidence:</p>
 <ul>
@@ -368,7 +374,7 @@
 </ul>
 <h2>Generic Skill Nodes</h2>
 <p>The backlog closeout also expanded generic skill coverage. Fourteen files under <code>registry/nodes/</code> were added or updated: 12 new nodes and 2 refreshed nodes.</p>
-<table><thead><tr><th>Area</th><th>Generic nodes</th></tr></thead><tbody><tr><td>Workflow and documentation</td><td><code>brand-guideline-application</code> (<code>basic</code>), <code>prompt-caching</code> (<code>basic</code>), <code>session-journaling</code> (<code>basic</code>)</td></tr><tr><td>Scientific and computational work</td><td><code>cheminformatics-analysis</code> (<code>fusion</code>), <code>molecular-machine-learning</code> (<code>fusion</code>), <code>quantum-circuit-programming</code> (<code>basic</code>), <code>single-cell-analysis</code> (<code>basic</code>), <code>single-cell-omics-modeling</code> (<code>fusion</code>)</td></tr><tr><td>Machine learning systems</td><td><code>graph-neural-network-modeling</code> (<code>fusion</code>), <code>neural-training-orchestration</code> (<code>fusion</code>), <code>reinforcement-learning-training</code> (<code>fusion</code>), <code>transformer-model-engineering</code> (<code>fusion</code>)</td></tr><tr><td>Refreshed nodes</td><td><code>probabilistic-programming</code> (<code>basic</code>), <code>test-driven-development</code> (<code>basic</code>)</td></tr></tbody></table>
+<div class="report-table-scroll" role="region" aria-label="Scrollable report table" tabindex="0"><table><thead><tr><th>Area</th><th>Generic nodes</th></tr></thead><tbody><tr><td>Workflow and documentation</td><td><code>brand-guideline-application</code> (<code>basic</code>), <code>prompt-caching</code> (<code>basic</code>), <code>session-journaling</code> (<code>basic</code>)</td></tr><tr><td>Scientific and computational work</td><td><code>cheminformatics-analysis</code> (<code>fusion</code>), <code>molecular-machine-learning</code> (<code>fusion</code>), <code>quantum-circuit-programming</code> (<code>basic</code>), <code>single-cell-analysis</code> (<code>basic</code>), <code>single-cell-omics-modeling</code> (<code>fusion</code>)</td></tr><tr><td>Machine learning systems</td><td><code>graph-neural-network-modeling</code> (<code>fusion</code>), <code>neural-training-orchestration</code> (<code>fusion</code>), <code>reinforcement-learning-training</code> (<code>fusion</code>), <code>transformer-model-engineering</code> (<code>fusion</code>)</td></tr><tr><td>Refreshed nodes</td><td><code>probabilistic-programming</code> (<code>basic</code>), <code>test-driven-development</code> (<code>basic</code>)</td></tr></tbody></table></div>
 <p>These nodes give the public graph stronger first-class vocabulary for benchmark-backed machine-learning libraries, scientific analysis stacks, and prompt/cache/session workflow primitives.</p>
 <h2>Benchmark-Source Trust Infrastructure</h2>
 <p>The largest trust-infrastructure change is the verified benchmark-source catalog. The backlog closeout added <code>registry/benchmark-sources.json</code>, added <code>registry/schema/benchmarkSourceCatalog.schema.json</code>, and updated benchmark-result, named-skill, and skill schemas.</p>
