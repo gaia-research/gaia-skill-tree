@@ -612,6 +612,23 @@
       "genericSkillRef": "reference-guided-visual-iteration"
     },
     {
+      "id": "el4cteo/blender-asset-qa",
+      "name": "Blender Asset QA",
+      "level": "4★",
+      "trustMagnitude": 138.42,
+      "overallTrustGrade": "A",
+      "fusionScore": 0.0,
+      "contributor": "el4cteo",
+      "type": "basic",
+      "branch": "unique",
+      "rankWord": "Unique",
+      "medallion": "◉",
+      "_links": {
+        "self": "/api/v1/skills/el4cteo/blender-asset-qa.json"
+      },
+      "genericSkillRef": "asset-validation-3d"
+    },
+    {
       "id": "greensock/gsap-scrolltrigger",
       "name": "GSAP ScrollTrigger",
       "level": "4★",
@@ -1040,28 +1057,11 @@
         "self": "/api/v1/skills/k-dense-ai/pymc.json"
       },
       "genericSkillRef": "probabilistic-programming"
-    },
-    {
-      "id": "browser-use/browser-harness",
-      "name": "Browser Harness",
-      "level": "4★",
-      "trustMagnitude": 118.59,
-      "overallTrustGrade": "A",
-      "fusionScore": 0.0,
-      "contributor": "browser-use",
-      "type": "basic",
-      "branch": "unique",
-      "rankWord": "Unique",
-      "medallion": "◉",
-      "_links": {
-        "self": "/api/v1/skills/browser-use/browser-harness.json"
-      },
-      "genericSkillRef": "browser-control"
     }
   ],
   "page": 1,
   "totalPages": 8,
-  "totalSkills": 380,
+  "totalSkills": 381,
   "_links": {
     "self": "/api/v1/skills/index.json",
     "next": "/api/v1/skills/page-2.json"
@@ -1193,6 +1193,16 @@
         "redacted": false,
         "id": "cathrynlavery/diagram-design",
         "contributor": "cathrynlavery"
+      }
+    ],
+    "asset-validation-3d": [
+      {
+        "origin": true,
+        "level": "4★",
+        "status": "named",
+        "redacted": false,
+        "id": "el4cteo/blender-asset-qa",
+        "contributor": "el4cteo"
       }
     ],
     "audio-mixing": [

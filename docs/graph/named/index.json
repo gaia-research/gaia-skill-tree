@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29",
+  "generatedAt": "2026-12-30",
   "originStandings": {
     "adaptive-pattern-learning": [
       {
@@ -127,6 +127,16 @@
         "redacted": false,
         "id": "cathrynlavery/diagram-design",
         "contributor": "cathrynlavery"
+      }
+    ],
+    "asset-validation-3d": [
+      {
+        "origin": true,
+        "level": "4★",
+        "status": "named",
+        "redacted": false,
+        "id": "el4cteo/blender-asset-qa",
+        "contributor": "el4cteo"
       }
     ],
     "audio-mixing": [
@@ -22009,6 +22019,112 @@
           "directCount": 3,
           "transitiveCount": 9,
           "maxDepth": 3,
+          "nestedSuiteCount": 0
+        }
+      }
+    ],
+    "asset-validation-3d": [
+      {
+        "id": "el4cteo/blender-asset-qa",
+        "name": "Blender Asset QA",
+        "contributor": "el4cteo",
+        "origin": true,
+        "genericSkillRef": "asset-validation-3d",
+        "status": "named",
+        "level": "4★",
+        "description": "Inspect generated Blender 3D meshes and assets for geometry and visual defects using structured review criteria.",
+        "title": "Blender Asset QA",
+        "links": {
+          "github": "https://github.com/EL4CTEO/blender-skills/blob/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e/skills/blender-asset-qa/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/EL4CTEO/blender-skills",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-30",
+            "type": "repo-own",
+            "notes": "Verified 2026-12-30: 61 default-branch commits and 16 non-bot contributors, GitHub REST paginated; repository-wide shared metrics, not component-specific activity or individual authorship. Source repository owner EL4CTEO; component frontmatter credits blender-agent-skills, authorship unresolved.",
+            "commits": 61,
+            "contributors": 16,
+            "skillCountInRepo": 28,
+            "grade": "B"
+          },
+          {
+            "source": "https://github.com/EL4CTEO/blender-skills",
+            "evaluator": "mbtiongson1",
+            "date": "2026-12-30",
+            "type": "github-stars-own",
+            "notes": "Verified GitHub repository snapshot 2026-12-30: 8441 stars repository-wide, not component adoption; shared with sibling component, not independent evidence across skills.",
+            "stars": 8441,
+            "skillCountInRepo": 28,
+            "grade": "A"
+          }
+        ],
+        "createdAt": "2026-12-31",
+        "updatedAt": "2026-12-31",
+        "timeline": [
+          {
+            "timestamp": "2026-12-30T16:13:59Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill el4cteo/blender-asset-qa"
+          },
+          {
+            "timestamp": "2026-12-30T16:15:36Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/EL4CTEO/blender-skills (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-12-30T16:17:44Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 3★"
+          },
+          {
+            "timestamp": "2026-12-30T16:19:16Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 138.42, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-30T16:21:04Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 3★ to 4★"
+          }
+        ],
+        "trustMagnitude": 138.42,
+        "overallTrustGrade": "A",
+        "trustMagnitudeInputHash": "ccb485450e777681b29ac6629500fdc243f277d5bfa6adfc38c745e9b6319ada",
+        "type": "basic",
+        "installBody": "Add installation instructions here.",
+        "role": "origin",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "unique",
+        "rank": 4,
+        "rankWord": "Unique",
+        "medallion": "◉",
+        "contractVersion": "gaia-public-v1",
+        "ultimateGateStatus": {
+          "passes": false,
+          "reason": "only 2/3 graded evidence sources"
+        },
+        "fusionScore": 0.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 0,
+          "transitiveCount": 0,
+          "maxDepth": 0,
           "nestedSuiteCount": 0
         }
       }
@@ -61150,7 +61266,7 @@
         "role": "origin",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
+          "sourceTenureDaysGte180AorS": true,
           "directNestedSuiteGte1": false,
           "depth2OnlyReachableGte1": false,
           "overallGradeS": false,
@@ -67405,6 +67521,9 @@
     ],
     "egsecda": [
       "egsecda/vocaloid-style-mv"
+    ],
+    "el4cteo": [
+      "el4cteo/blender-asset-qa"
     ],
     "emilkowalski": [
       "emilkowalski/animate-expo",
