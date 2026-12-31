@@ -6,6 +6,10 @@ upstream watcher follows only suites with GitHub releases. This check clones eve
 linked repository once, without file contents and without the GitHub API, and looks for
 each recorded path in the default branch.
 
+A link fixed to a commit can also fall behind: the file is still there, but the author
+has changed it since. For those links the recorded commit is fetched too, and the Git
+object ids of the file and its folder are compared. A fixed link can be on purpose.
+
 It reads and reports. It changes no record and freezes nothing: what happened to a
 skill (moved, renamed, merged, deleted) is for a steward to find out. Frozen skills are
 skipped, because their dead links are expected. A repository that cannot be cloned is
@@ -56,7 +60,11 @@ class Link:
     level: str
     repo: str
     path: str
-    pinned: bool
+    commit: str  # empty when the link follows a branch
+
+    @property
+    def pinned(self) -> bool:
+        return bool(self.commit)
 
 
 @dataclass
@@ -64,8 +72,11 @@ class Report:
     skills: int = 0
     repos: int = 0
     frozen: int = 0
+    fixed: int = 0
     gone: list[dict] = field(default_factory=list)
+    older: list[dict] = field(default_factory=list)
     unread: list[dict] = field(default_factory=list)
+    unreadCommits: list[dict] = field(default_factory=list)
     unusable: list[str] = field(default_factory=list)
 
 
@@ -81,8 +92,8 @@ def readLink(meta: dict) -> Link | None:
     owner, repo, path = route["owner"], route["repo"], route["entrypoint"].strip("/")
     if not OWNER.fullmatch(owner) or not REPO.fullmatch(repo) or repo in {".", ".."} or not path:
         return None
-    return Link(str(meta["id"]), str(meta.get("level") or ""), f"{owner}/{repo}", path,
-                bool(COMMIT.fullmatch(route["ref"] or "")))
+    ref = route["ref"] or ""
+    return Link(str(meta["id"]), str(meta.get("level") or ""), f"{owner}/{repo}", path, ref if COMMIT.fullmatch(ref) else "")
 
 
 def readRecords(root: Path) -> list[dict]:
@@ -95,38 +106,78 @@ def readRecords(root: Path) -> list[dict]:
     return records
 
 
-def listFiles(repo: str, folder: Path, base: str = "https://github.com/") -> set[str]:
-    """Every file and folder on the repository's default branch, from one light clone."""
+def git(*argv: str) -> bytes:
     env = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_CONFIG_GLOBAL": os.devnull, "GIT_LFS_SKIP_SMUDGE": "1"}
-    subprocess.run(
-        ["git", "clone", "--quiet", "--bare", "--depth", "1", "--filter=blob:none", "--no-tags", "--", base + repo, str(folder)],
-        check=True, capture_output=True, text=True, timeout=CLONE_SECONDS, env=env,
-    )
-    listing = subprocess.run(
-        ["git", "-C", str(folder), "ls-tree", "-r", "-t", "-z", "--name-only", "HEAD"],
-        check=True, capture_output=True, timeout=CLONE_SECONDS, env=env,
-    )
-    return {name for name in listing.stdout.decode("utf-8", "replace").split("\0") if name}
+    return subprocess.run(["git", *argv], check=True, capture_output=True, timeout=CLONE_SECONDS, env=env).stdout
 
 
-def readRepository(repo: str, fetch) -> tuple[set[str] | None, str]:
+def listTree(folder: Path, ref: str) -> dict[str, str]:
+    """Every file and folder at ``ref`` with its Git object id."""
+    rows = git("-C", str(folder), "ls-tree", "-r", "-t", "-z", ref).decode("utf-8", "replace").split("\0")
+    return {path: head.split(" ")[2] for head, _, path in (row.partition("\t") for row in rows if row)}
+
+
+def listFiles(repo: str, folder: Path, base: str = "https://github.com/") -> dict[str, str]:
+    """The tree of the repository's default branch, from one light clone."""
+    git("clone", "--quiet", "--bare", "--depth", "1", "--filter=blob:none", "--no-tags", "--", base + repo, str(folder))
+    return listTree(folder, "HEAD")
+
+
+def listCommit(folder: Path, commit: str) -> tuple[dict[str, str], str]:
+    """The tree and date of one recorded commit, fetched into the light clone."""
+    git("-C", str(folder), "fetch", "--quiet", "--depth", "1", "--filter=blob:none", "--no-tags", "origin", commit)
+    return listTree(folder, commit), git("-C", str(folder), "log", "-1", "--format=%cs", commit).decode().strip()
+
+
+def attempt(work):
+    """The result of ``work``, tried ATTEMPTS times, or None and the last error."""
     error = ""
     for _ in range(ATTEMPTS):
-        with tempfile.TemporaryDirectory(prefix="gaia-upstream-") as scratch:
-            try:
-                files = fetch(repo, Path(scratch) / "repo")
-            except subprocess.CalledProcessError as exc:
-                error = (str(exc.stderr or "").strip().splitlines() or ["git failed"])[-1]
-            except (subprocess.TimeoutExpired, OSError) as exc:
-                error = type(exc).__name__
-            else:
-                if files:
-                    return files, ""
-                error = "the default branch is empty"
+        try:
+            result = work()
+        except subprocess.CalledProcessError as exc:
+            error = ((exc.stderr or b"").decode("utf-8", "replace").strip().splitlines() or ["git failed"])[-1]
+        except (subprocess.TimeoutExpired, OSError) as exc:
+            error = type(exc).__name__
+        else:
+            if result:
+                return result, ""
+            error = "the default branch is empty"
     return None, error
 
 
-def otherPlaces(link: Link, files: set[str]) -> list[str]:
+def readRepository(repo: str, links: list[Link], fetch) -> tuple[dict[str, str] | None, str, dict]:
+    """The default branch, why it could not be read, and the recorded commits (None: could not be read)."""
+    with tempfile.TemporaryDirectory(prefix="gaia-upstream-") as scratch:
+        folders = (Path(scratch) / str(n) for n in range(ATTEMPTS))
+        clone = [Path(scratch)]
+
+        def cloneOnce() -> dict[str, str]:
+            clone[0] = next(folders)
+            return fetch(repo, clone[0])
+
+        files, error = attempt(cloneOnce)
+        commits = {}
+        for commit in sorted({link.commit for link in links if files and link.pinned and link.path in files}):
+            commits[commit] = attempt(lambda: listCommit(clone[0], commit))[0]
+    return files, error, commits
+
+
+def difference(link: Link, now: dict[str, str], then: dict[str, str]) -> str | None:
+    """"file", "folder" or "" for what differs from the recorded commit; None when that commit lacks the path."""
+    if link.path not in then:
+        return None
+    file = link.path
+    inside = f"{link.path}/SKILL.md"
+    if inside in now or inside in then:  # the link names the skill's folder
+        file = inside
+    if now.get(file) != then.get(file):
+        return "file"
+    folder = file.rpartition("/")[0]  # empty at the top of a repository, where everything else is another matter
+    return "folder" if folder and now.get(folder) != then.get(folder) else ""
+
+
+def otherPlaces(link: Link, files: dict[str, str]) -> list[str]:
     """Files with the skill's folder and file name elsewhere: a move to look at first."""
     parts = link.path.split("/")
     if len(parts) < 2:
@@ -151,8 +202,8 @@ def check(records: list[dict], frozen: set[str], fetch=listFiles) -> Report:
         byRepo.setdefault(link.repo.lower(), []).append(link)
     names = [links[0].repo for _, links in sorted(byRepo.items())]
     with ThreadPoolExecutor(WORKERS) as pool:
-        results = list(pool.map(lambda name: readRepository(name, fetch), names))
-    for name, (files, error) in zip(names, results):
+        results = list(pool.map(lambda name: readRepository(name, byRepo[name.lower()], fetch), names))
+    for name, (files, error, commits) in zip(names, results):
         links = byRepo[name.lower()]
         report.repos += 1
         report.skills += len(links)
@@ -161,7 +212,15 @@ def check(records: list[dict], frozen: set[str], fetch=listFiles) -> Report:
             continue
         for link in sorted(links, key=lambda item: item.skillId):
             if link.path not in files:
-                report.gone.append({**asdict(link), "otherPlaces": otherPlaces(link, files)})
+                report.gone.append({**asdict(link), "pinned": link.pinned, "otherPlaces": otherPlaces(link, files)})
+            elif link.pinned:
+                report.fixed += 1
+                then = commits.get(link.commit)
+                changed = difference(link, files, then[0]) if then else None
+                if changed is None:
+                    report.unreadCommits.append(asdict(link))
+                elif changed:
+                    report.older.append({**asdict(link), "date": then[1], "changed": changed})
     if report.repos and len(report.unread) / report.repos > MAX_UNREAD:
         raise RuntimeError(f"{len(report.unread)} of {report.repos} repositories could not be read; no report written")
     return report
@@ -187,6 +246,20 @@ def toMarkdown(report: Report) -> str:
             places = ", ".join(cell(place) for place in row["otherPlaces"]) or "none found"
             link = "fixed to a commit, still opens" if row["pinned"] else "follows a branch"
             lines.append(f"| {cell(row['skillId'])} | {row['level']} | {cell(row['repo'])} | {cell(row['path'])} | {link} | {places} |")
+    if report.older:
+        lines += [
+            "", "### Fixed to an older version", "",
+            f"{report.fixed} links are fixed to a commit and their file is still there. In **{len(report.older)}** of them "
+            "the author's default branch differs from the recorded commit. A fixed link can be on purpose, so this is only "
+            "a list: nothing here says that a link or a rating should change.",
+            "", "| Skill | Level | Recorded commit | Date | What differs today |", "|---|---|---|---|---|",
+        ]
+        for row in report.older:
+            changed = "the skill's file" if row["changed"] == "file" else "only other files in its folder"
+            lines.append(f"| {cell(row['skillId'])} | {row['level']} | {cell(row['commit'][:12])} | {row['date']} | {changed} |")
+    if report.unreadCommits:
+        lines += ["", "### Couldn't check the recorded commit", "", "The commit could not be fetched, or does not hold the recorded path.", ""]
+        lines += [f"- {cell(row['skillId'])}: {cell(row['commit'][:12])} in {cell(row['repo'])}" for row in report.unreadCommits]
     if report.unread:
         lines += ["", "### Couldn't check", "", "These repositories could not be cloned in this run, so nothing is known about their skills.", ""]
         lines += [f"- {cell(row['repo'])}: {', '.join(cell(sid) for sid in row['skills'])}" for row in report.unread]
