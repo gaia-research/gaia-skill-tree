@@ -1,5 +1,5 @@
 {
- "generation": 3192,
+ "generation": 3193,
  "lane": {
   "entries": [
    {
@@ -1326,7 +1326,7 @@
     "state": "dispatched"
    },
    {
-    "attempts": 0,
+    "attempts": 1,
     "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b7-scrub-py:5207312b06965a12",
     "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
     "history": [
@@ -1365,6 +1365,12 @@
       "from": "closed",
       "reason": "condition observed again after closing",
       "to": "queued"
+     },
+     {
+      "at": "2026-12-31T02:55:46.225000Z",
+      "from": "queued",
+      "reason": "handed out as dispatch-66bf8353f74d0a389a8d",
+      "to": "dispatched"
      }
     ],
     "lastTransitionAt": "2026-12-31T02:55:46.225000Z",
@@ -1372,7 +1378,7 @@
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "queued"
+    "state": "dispatched"
    },
    {
     "attempts": 0,
@@ -9433,7 +9439,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-31T02:49:12.158749Z",
-   "expiresAt": "2026-12-31T03:37:07.574409Z",
+   "expiresAt": "2026-12-31T03:39:23.400940Z",
    "holder": "run-20261231T024912Z-3a487d1b"
   }
  },
@@ -238740,6 +238746,34 @@
      "status": "pending",
      "stepId": "build:c6df8814fa70:1",
      "type": "agent.build"
+    },
+    {
+     "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b7-scrub-py:5207312b06965a12",
+     "emittedAt": "2026-12-31T02:55:46.225000Z",
+     "idempotencyKey": "dispatch-66bf8353f74d0a389a8d:1",
+     "params": {
+      "allowedModels": [
+       "haiku",
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "base": "dev/steward-integration",
+      "branch": "steward/b/credential-review-41a5d01d10c2",
+      "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b7-scrub-py:5207312b06965a12",
+      "dispatchId": "dispatch-66bf8353f74d0a389a8d",
+      "effortRequired": true,
+      "outputs": {
+       "diffPath": ".gaia/steward/full/run-20261231T024912Z-3a487d1b/build-41a5d01d10c2.diff",
+       "proofPath": ".gaia/steward/full/run-20261231T024912Z-3a487d1b/build-41a5d01d10c2.proof.json"
+      },
+      "promptPath": ".gaia/steward/full/run-20261231T024912Z-3a487d1b/build-41a5d01d10c2.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "build:41a5d01d10c2:1",
+     "type": "agent.build"
     }
    ],
    "actor": "cli",
@@ -239511,6 +239545,14 @@
      "kind": "agent.build",
      "status": "awaiting",
      "stepId": "build:c6df8814fa70:1"
+    },
+    {
+     "at": "2026-12-31T02:55:46.225000Z",
+     "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b7-scrub-py:5207312b06965a12",
+     "idempotencyKey": "dispatch-66bf8353f74d0a389a8d:1",
+     "kind": "agent.build",
+     "status": "awaiting",
+     "stepId": "build:41a5d01d10c2:1"
     }
    ],
    "thinkingEfforts": [],
@@ -239521,7 +239563,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-31T03:07:07.580703Z",
+ "updatedAt": "2026-12-31T03:09:23.407467Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -242223,24 +242265,14 @@
    "authority": "B",
    "baseBranch": "dev/steward-integration",
    "branch": "steward/b/credential-review-41a5d01d10c2",
-   "build": {
-    "agentId": "builder-haiku-5.5-41a5d01d10c2",
-    "attempt": 1,
-    "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261229T025000Z-13afce08/build-41a5d01d10c2.diff",
-    "dispatchId": "dispatch-66bf8353f74d0a389a8d",
-    "noChange": false,
-    "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261229T025000Z-13afce08/build-41a5d01d10c2.proof.json",
-    "recordedAt": "2026-12-29T03:37:22.589500Z",
-    "summary": "credential disposition records drafted and filled for 41a5d01d10c2"
-   },
+   "build": null,
    "createdAt": "2026-12-29T02:56:37.848668Z",
    "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b7-scrub-py:5207312b06965a12",
    "dispatchId": "dispatch-66bf8353f74d0a389a8d",
-   "dispatchedAt": "2026-12-29T02:56:37.848668Z",
+   "dispatchedAt": "2026-12-31T02:55:46.225000Z",
    "evidence": {
-    "buildBundle": "98a02357896b7a50ff9553a37b38ff1c0b2441701040a51719a1b68093977a45",
-    "dispatchBundle": "053f8f3b8c54a2106e8b35c6628d028b506e21d12eeac6b2d5c5087cbb84fc4e",
-    "evidenceCommit": "d543c46c1d871a6e6426e4b4410e656661864548"
+    "dispatchBundle": "71e191a039dc29a358cb2a340781c1a8addaa329ac0ca2a5653bf5f39576ff77",
+    "evidenceCommit": "a457269d6648132f126f767a063d6f05434cfc13"
    },
    "history": [
     {
@@ -242266,6 +242298,12 @@
      "from": "landed",
      "reason": "re-observation steward-20261230T052942Z-4c6ca0dc54b98671: debt resolved by observation (work was landed)",
      "to": "resolved"
+    },
+    {
+     "at": "2026-12-31T02:55:46.225000Z",
+     "from": "resolved",
+     "reason": "dispatched as dispatch-66bf8353f74d0a389a8d (attempt 1)",
+     "to": "building"
     }
    ],
    "kind": "credential_review",
@@ -242278,7 +242316,7 @@
      "verifierPromptPath": ".gaia/steward/full/run-20261229T025000Z-13afce08/verify-41a5d01d10c2.prompt.md"
     }
    ],
-   "promptPath": ".gaia/steward/full/run-20261229T025000Z-13afce08/build-41a5d01d10c2.prompt.md",
+   "promptPath": ".gaia/steward/full/run-20261231T024912Z-3a487d1b/build-41a5d01d10c2.prompt.md",
    "pullRequest": null,
    "resolvedBy": {
     "kind": "condition_not_reobserved",
@@ -242286,17 +242324,11 @@
     "receipt": "steward-20261230T052942Z-4c6ca0dc54b98671"
    },
    "routine": "credential-review",
-   "runId": "run-20261229T025000Z-13afce08",
+   "runId": "run-20261231T024912Z-3a487d1b",
    "source": "secret-scan",
-   "state": "resolved",
-   "updatedAt": "2026-12-30T05:32:13.019145Z",
-   "verification": {
-    "agentId": "verifier-sonnet-5.5-41a5d0",
-    "rationale": "Diff adds exactly 10 files under founder/steward/security-dispositions/ (no receipts, no other paths); verifiedBy/verifiedAt/verificationReceipt empty. Records cover lines 36-43 with fingerprints matching the sensor finding (jwt x2 on 36/37 occ 0/1, bearer 38, cred-assign 39-42, aws x3 on 43). I read the flagged lines: JWT rows have a 20-char HS256 header, a 27-char payload decoding to a numeric-subject object, and a 43-char signature equal to the public RFC 7515 A.1 signature (boolean check), and the payload appears in no other tracked file. The AWS 40-char value contains the EXAMPLE marker (AWS docs placeholder), the 64-char text row is the planted fixture, and it appears only in this test file. Bearer/password/secret/token/api_key rows are short obviously fake literals inside the SHAPES table which the module header (lines 26-29) declares synthetic redaction fixtures; the table is only consumed by the parametrized scrub tests. Policy D2 and disposition synthetic-fixture fit a test file. scripts/check_security_dispositions.py passes (39 rows) and tests/steward/test_credential_dispositions.py passes (257). Minor: evidence text is partly templated ('Lines N sit in...') but specific and reproducible. Did not run the slow draft; checker validated fingerprints and context.",
-    "recordedAt": "2026-12-29T04:29:40.022018Z",
-    "stage": "judged",
-    "verdict": "accept"
-   }
+   "state": "building",
+   "updatedAt": "2026-12-31T02:55:46.225000Z",
+   "verification": null
   },
   "debt:credential_review:tests-steward-issuehygiene-test-b8-census-py:8e57bfd7d499c5f3": {
    "assignments": [
