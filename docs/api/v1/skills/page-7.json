@@ -1,6 +1,23 @@
 {
   "skills": [
     {
+      "id": "disler/opinion",
+      "name": "Opinion",
+      "level": "2★",
+      "trustMagnitude": 36.34,
+      "overallTrustGrade": "C",
+      "fusionScore": 0.0,
+      "contributor": "disler",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/disler/opinion.json"
+      },
+      "genericSkillRef": "opinion"
+    },
+    {
       "id": "disler/plan-synthesis",
       "name": "Plan Synthesis",
       "level": "2★",
@@ -855,28 +872,11 @@
         "ruvnet/github-release-management",
         "ruvnet/github-workflow-automation"
       ]
-    },
-    {
-      "id": "ruvnet/pair-programming",
-      "name": "Pair Programming",
-      "level": "2★",
-      "trustMagnitude": 36.0,
-      "overallTrustGrade": "C",
-      "fusionScore": 220.0,
-      "contributor": "ruvnet",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/ruvnet/pair-programming.json"
-      },
-      "genericSkillRef": "subagent-driven-development"
     }
   ],
   "page": 7,
   "totalPages": 8,
-  "totalSkills": 380,
+  "totalSkills": 381,
   "_links": {
     "self": "/api/v1/skills/page-7.json",
     "prev": "/api/v1/skills/page-6.json",

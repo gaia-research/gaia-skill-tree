@@ -1,0 +1,59 @@
+{
+  "batchId": "content-04669866d1ce1eb5614b1d4bce4c54ee7dc7785c46100d2159dba80394d6f054-from-file",
+  "userId": "mbtiongson1",
+  "sourceRepo": "gaia-research/gaia-skill-tree",
+  "generatedAt": "2026-12-30T16:11:17Z",
+  "fromFile": true,
+  "knownSkills": [],
+  "proposedSkills": [
+    {
+      "id": "asset-validation-3d",
+      "name": "3D Asset Validation",
+      "type": "basic",
+      "prerequisites": [],
+      "description": "Inspects 3D meshes and assets against destination-specific requirements, identifying geometry, contact, normals, UV, material, texture and skinning defects through measurements and visual inspection, reporting severity and explicit coverage limitations.",
+      "attribution": {
+        "upstream_author": "EL4CTEO",
+        "skill_file_url": "https://github.com/EL4CTEO/blender-skills/blob/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e/skills/blender-asset-qa/SKILL.md",
+        "type": "attributed"
+      },
+      "evidence": [
+        {
+          "grade": "C",
+          "type": "repo",
+          "url": "https://github.com/EL4CTEO/blender-skills",
+          "notes": "Source repository; evidence and installability verification pending."
+        }
+      ],
+      "named": {
+        "contributor": "el4cteo",
+        "skill_name": "blender-asset-qa",
+        "links_github": "https://github.com/EL4CTEO/blender-skills/blob/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e/skills/blender-asset-qa/SKILL.md",
+        "level": "2\u2605"
+      },
+      "sourceRepo": "gaia-research/gaia-skill-tree",
+      "lifecycle": "pending"
+    }
+  ],
+  "similarity": [
+    {
+      "sourceSkillId": "asset-validation-3d",
+      "targetSkillId": "agent-eval",
+      "score": 0.686,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "asset-validation-3d",
+      "targetSkillId": "scientific-visualization",
+      "score": 0.605,
+      "reason": "Lexical similarity from Gaia push scan."
+    },
+    {
+      "sourceSkillId": "asset-validation-3d",
+      "targetSkillId": "map-animation",
+      "score": 0.562,
+      "reason": "Lexical similarity from Gaia push scan."
+    }
+  ],
+  "submissionKey": "04669866d1ce1eb5614b1d4bce4c54ee7dc7785c46100d2159dba80394d6f054"
+}

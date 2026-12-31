@@ -2,7 +2,7 @@
 
 ```
 ══════════════════════════════════════════════════════════════════════
-GAIA SKILL TREE  ·  generated 2026-12-29
+GAIA SKILL TREE  ·  generated 2026-12-30
 ══════════════════════════════════════════════════════════════════════
 ◆ Suite (4★ Extra · 5★ Ultimate · 6★ Apex) · ◉ Unique (4★ · 5★ Unique Ultimate · 6★ Unique Impossible) · ○ Basic   ·   · = fusion (requires component skills)   ·   [N★] = top named-variant stars (blank = no named implementation yet) · (↑ see above) = shared prerequisite
 Shared prerequisites marked (↑ see above) on second occurrence.
@@ -437,6 +437,7 @@ Uniques — Basic Skills that reached elite mastery (4★+) through depth alone,
     ├─ ○ /data-visualize
     ├─ ○ ayghri/i-have-adhd  [4★]
     └─ ○ garrytan/retro  [3★]
+  ◉ el4cteo/blender-asset-qa  [4★]
   ◉ t3dotgg/full-send  [4★]
     ├─ · t3dotgg/takeover  [3★]
     │  ├─ · garrytan/plan-eng-review  [3★]
@@ -643,4 +644,4 @@ Basics — basic-tier skills with no prerequisites, listed vertically (not as a 
   ○ ████████/remotion-saas
 ```
 
-*Generated from gaia.json on 2026-12-29. Do not edit directly.*
+*Generated from gaia.json on 2026-12-30. Do not edit directly.*

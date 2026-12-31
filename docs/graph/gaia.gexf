@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <gexf xmlns="http://www.gexf.net/1.2draft" version="1.2">
-  <meta lastmodifieddate="2026-12-29">
+  <meta lastmodifieddate="2026-12-30">
     <creator>Gaia</creator>
     <description>Gaia Skill Tree Graph</description>
   </meta>
@@ -128,6 +128,13 @@
           <attvalue for="level" value="" />
           <attvalue for="status" value="provisional" />
           <attvalue for="type" value="fusion" />
+        </attvalues>
+      </node>
+      <node id="asset-validation-3d" label="3D Asset Validation">
+        <attvalues>
+          <attvalue for="level" value="" />
+          <attvalue for="status" value="provisional" />
+          <attvalue for="type" value="basic" />
         </attvalues>
       </node>
       <node id="audience-model" label="Audience Model">

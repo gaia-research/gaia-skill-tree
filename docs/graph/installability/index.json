@@ -1103,6 +1103,26 @@
       "resolvedRevision": null,
       "deliveredContentSha256": null
     },
+    "el4cteo/blender-asset-qa": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/EL4CTEO/blender-skills/blob/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e/skills/blender-asset-qa/SKILL.md",
+        "owner": "EL4CTEO",
+        "repo": "blender-skills",
+        "ref": "d26a1324ab74b5e1b952b1f7d5e776231d3aae8e",
+        "subpath": "skills/blender-asset-qa",
+        "entrypoint": "skills/blender-asset-qa/SKILL.md",
+        "installSubpath": "skills/blender-asset-qa"
+      },
+      "currentSkillContentSha256": "c4b0bd14a77f69e2e8ffa218ebe73943240baa280e68e17ee8f8c3491cc2f9fe",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
     "emilkowalski/animate": {
       "state": "unknown",
       "reason": "not-observed",
