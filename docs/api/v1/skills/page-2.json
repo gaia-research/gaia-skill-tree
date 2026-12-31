@@ -1,6 +1,23 @@
 {
   "skills": [
     {
+      "id": "browser-use/browser-harness",
+      "name": "Browser Harness",
+      "level": "4★",
+      "trustMagnitude": 118.59,
+      "overallTrustGrade": "A",
+      "fusionScore": 0.0,
+      "contributor": "browser-use",
+      "type": "basic",
+      "branch": "unique",
+      "rankWord": "Unique",
+      "medallion": "◉",
+      "_links": {
+        "self": "/api/v1/skills/browser-use/browser-harness.json"
+      },
+      "genericSkillRef": "browser-control"
+    },
+    {
       "id": "obra/subagent-driven-development",
       "name": "Subagent-Driven Development",
       "level": "4★",
@@ -889,28 +906,11 @@
         "self": "/api/v1/skills/mizchi/explainer.json"
       },
       "genericSkillRef": "verified-adaptive-explanation"
-    },
-    {
-      "id": "mattpocock/grill-me",
-      "name": "Grill Me",
-      "level": "3★",
-      "trustMagnitude": 63.71,
-      "overallTrustGrade": "B",
-      "fusionScore": 80.0,
-      "contributor": "mattpocock",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/mattpocock/grill-me.json"
-      },
-      "genericSkillRef": "interview-me"
     }
   ],
   "page": 2,
   "totalPages": 8,
-  "totalSkills": 380,
+  "totalSkills": 381,
   "_links": {
     "self": "/api/v1/skills/page-2.json",
     "prev": "/api/v1/skills/index.json",
