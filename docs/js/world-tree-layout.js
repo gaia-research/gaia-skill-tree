@@ -985,7 +985,7 @@
     var goldenAngle = 2.399963229728653;
     seedIds.forEach(function (id, index) {
       var angle = index * goldenAngle + stableHash(id + ':seed-angle') / UINT32_MAX * 0.22;
-      var radius = 12 + 7 * Math.sqrt(index + 1);
+      var radius = 12 + 6.5 * Math.sqrt(index + 1);
       var x = radius * Math.cos(angle);
       var z = radius * Math.sin(angle);
       // Seat the honest-unconnected seeds INSIDE the root fan (the connected roots

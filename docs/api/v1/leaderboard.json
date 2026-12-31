@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-29T12:01:30Z",
+  "generatedAt": "2026-12-30T16:22:18Z",
   "distribution": {
-    "total": 380,
+    "total": 381,
     "S": 3,
-    "A": 62,
+    "A": 63,
     "B": 66,
     "C": 247,
     "ungraded": 2,
@@ -344,6 +344,19 @@
         "github-stars-own": 56.45,
         "self-attestation": 5.0,
         "social-signal": 80.0
+      },
+      "origin": true,
+      "branch": "unique"
+    },
+    {
+      "id": "el4cteo/blender-asset-qa",
+      "trustMagnitude": 138.42,
+      "grade": "A",
+      "level": "4★",
+      "storedStars": "4★",
+      "typeBreakdown": {
+        "repo-own": 36.0,
+        "github-stars-own": 102.42
       },
       "origin": true,
       "branch": "unique"
@@ -4990,6 +5003,16 @@
         "redacted": false,
         "id": "cathrynlavery/diagram-design",
         "contributor": "cathrynlavery"
+      }
+    ],
+    "asset-validation-3d": [
+      {
+        "origin": true,
+        "level": "4★",
+        "status": "named",
+        "redacted": false,
+        "id": "el4cteo/blender-asset-qa",
+        "contributor": "el4cteo"
       }
     ],
     "audio-mixing": [
