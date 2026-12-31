@@ -1,7 +1,16 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-21T17:29:30Z",
+  "generatedAt": "2026-12-28T18:27:28Z",
   "reports": [
+    {
+      "reportId": "2026-53",
+      "url": "/reports/2026-53/",
+      "json": "/api/v1/reports/2026-53.json",
+      "generatedAt": "2026-12-28T18:27:28Z",
+      "salvageLayer": "L3",
+      "isoYear": 2026,
+      "isoWeek": 53
+    },
     {
       "reportId": "2026-52",
       "url": "/reports/2026-52/",

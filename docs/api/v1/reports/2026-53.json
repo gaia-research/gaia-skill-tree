@@ -1,0 +1,241 @@
+{
+  "schemaVersion": "1.0.0",
+  "reportId": "2026-53",
+  "isoYear": 2026,
+  "isoWeek": 53,
+  "generatedAt": "2026-12-28T18:27:28Z",
+  "generator": "gaia-content-engine",
+  "generatorVersion": "10.1.0",
+  "salvageLayer": "L3",
+  "sections": {
+    "trending": {
+      "title": "Trending this week",
+      "entries": [
+        {
+          "id": "mankidev/antialgorithm",
+          "name": "Antialgorithm",
+          "contributor": "mankidev",
+          "level": "4★",
+          "trustMagnitude": 115.68,
+          "trustGrade": "A",
+          "trendingScore": 57.84,
+          "tmDelta": 115.68,
+          "isNew": true,
+          "url": "/named/#explorer/mankidev/antialgorithm"
+        },
+        {
+          "id": "fahniazz/cartoon-3d-short",
+          "name": "Cartoon 3D Short",
+          "contributor": "fahniazz",
+          "level": "3★",
+          "trustMagnitude": 105.8,
+          "trustGrade": "A",
+          "trendingScore": 52.9,
+          "tmDelta": 105.8,
+          "isNew": true,
+          "url": "/named/#explorer/fahniazz/cartoon-3d-short"
+        },
+        {
+          "id": "fahniazz/minecraft-shorts",
+          "name": "Minecraft Shorts",
+          "contributor": "fahniazz",
+          "level": "3★",
+          "trustMagnitude": 105.8,
+          "trustGrade": "A",
+          "trendingScore": 52.9,
+          "tmDelta": 105.8,
+          "isNew": true,
+          "url": "/named/#explorer/fahniazz/minecraft-shorts"
+        },
+        {
+          "id": "fahniazz/minecraft-story",
+          "name": "Minecraft Story",
+          "contributor": "fahniazz",
+          "level": "3★",
+          "trustMagnitude": 105.8,
+          "trustGrade": "A",
+          "trendingScore": 52.9,
+          "tmDelta": 105.8,
+          "isNew": true,
+          "url": "/named/#explorer/fahniazz/minecraft-story"
+        },
+        {
+          "id": "fahniazz/captions",
+          "name": "Captions",
+          "contributor": "fahniazz",
+          "level": "4★",
+          "trustMagnitude": 104.98,
+          "trustGrade": "A",
+          "trendingScore": 52.49,
+          "tmDelta": 104.98,
+          "isNew": true,
+          "url": "/named/#explorer/fahniazz/captions"
+        }
+      ]
+    },
+    "ascended": {
+      "title": "Recently ascended",
+      "entries": [
+        {
+          "id": "emilkowalski/emil-design-eng",
+          "name": "emil-design-eng",
+          "contributor": "emilkowalski",
+          "level": "3★",
+          "previousLevel": "2★",
+          "trustMagnitude": 129.67,
+          "trustGrade": "A",
+          "ascendedAt": "2026-12-27T01:47:55Z",
+          "url": "/named/#explorer/emilkowalski/emil-design-eng"
+        },
+        {
+          "id": "emilkowalski/apple-design",
+          "name": "apple-design",
+          "contributor": "emilkowalski",
+          "level": "3★",
+          "previousLevel": "2★",
+          "trustMagnitude": 129.67,
+          "trustGrade": "A",
+          "ascendedAt": "2026-12-27T01:47:51Z",
+          "url": "/named/#explorer/emilkowalski/apple-design"
+        },
+        {
+          "id": "fahniazz/minecraft-story",
+          "name": "Minecraft Story",
+          "contributor": "fahniazz",
+          "level": "3★",
+          "previousLevel": "2★",
+          "trustMagnitude": 105.8,
+          "trustGrade": "A",
+          "ascendedAt": "2026-12-21T09:19:43Z",
+          "url": "/named/#explorer/fahniazz/minecraft-story"
+        },
+        {
+          "id": "fahniazz/minecraft-shorts",
+          "name": "Minecraft Shorts",
+          "contributor": "fahniazz",
+          "level": "3★",
+          "previousLevel": "2★",
+          "trustMagnitude": 105.8,
+          "trustGrade": "A",
+          "ascendedAt": "2026-12-21T09:19:29Z",
+          "url": "/named/#explorer/fahniazz/minecraft-shorts"
+        },
+        {
+          "id": "fahniazz/cartoon-3d-short",
+          "name": "Cartoon 3D Short",
+          "contributor": "fahniazz",
+          "level": "3★",
+          "previousLevel": "2★",
+          "trustMagnitude": 105.8,
+          "trustGrade": "A",
+          "ascendedAt": "2026-12-21T09:19:14Z",
+          "url": "/named/#explorer/fahniazz/cartoon-3d-short"
+        }
+      ]
+    },
+    "contested": {
+      "title": "Most contested spaces",
+      "entries": [
+        {
+          "genericSkillRef": "knowledge-graph-build",
+          "implementations": 2,
+          "topTM": 318.14,
+          "skills": [
+            {
+              "id": "safishamsi/graphify",
+              "level": "5★",
+              "trustMagnitude": 318.14,
+              "trustGrade": "S",
+              "origin": true,
+              "url": "/named/#explorer/safishamsi/graphify"
+            },
+            {
+              "id": "garrytan/citation-graph-ingest",
+              "level": "2★",
+              "trustMagnitude": 49.9,
+              "trustGrade": "C",
+              "origin": false,
+              "url": "/named/#explorer/garrytan/citation-graph-ingest"
+            }
+          ]
+        },
+        {
+          "genericSkillRef": "ux-audit",
+          "implementations": 5,
+          "topTM": 227.51,
+          "skills": [
+            {
+              "id": "nextlevelbuilder/ui-ux-pro-max",
+              "level": "4★",
+              "trustMagnitude": 227.51,
+              "trustGrade": "A",
+              "origin": true,
+              "url": "/named/#explorer/nextlevelbuilder/ui-ux-pro-max"
+            },
+            {
+              "id": "garrytan/plan-design-review",
+              "level": "2★",
+              "trustMagnitude": 49.9,
+              "trustGrade": "C",
+              "origin": false,
+              "url": "/named/#explorer/garrytan/plan-design-review"
+            },
+            {
+              "id": "garrytan/plan-devex-review",
+              "level": "2★",
+              "trustMagnitude": 49.9,
+              "trustGrade": "C",
+              "origin": false,
+              "url": "/named/#explorer/garrytan/plan-devex-review"
+            },
+            {
+              "id": "garrytan/devex-review",
+              "level": "2★",
+              "trustMagnitude": 36.0,
+              "trustGrade": "C",
+              "origin": false,
+              "url": "/named/#explorer/garrytan/devex-review"
+            },
+            {
+              "id": "martin-stepanoski/nielsen-heuristics-audit",
+              "level": "2★",
+              "trustMagnitude": 31.93,
+              "trustGrade": "C",
+              "origin": false,
+              "url": "/named/#explorer/martin-stepanoski/nielsen-heuristics-audit"
+            }
+          ]
+        },
+        {
+          "genericSkillRef": "autonomous-web-research",
+          "implementations": 2,
+          "topTM": 205.75,
+          "skills": [
+            {
+              "id": "mvanhorn/last30days",
+              "level": "4★",
+              "trustMagnitude": 205.75,
+              "trustGrade": "A",
+              "origin": true,
+              "url": "/named/#explorer/mvanhorn/last30days"
+            },
+            {
+              "id": "balukosuri/autoresearch-universal",
+              "level": "2★",
+              "trustMagnitude": 36.0,
+              "trustGrade": "C",
+              "origin": false,
+              "url": "/named/#explorer/balukosuri/autoresearch-universal"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "urls": {
+    "canonical": "https://gaiaskilltree.com/reports/2026-53/",
+    "json": "/api/v1/reports/2026-53.json",
+    "previous": "/reports/2026-52/",
+    "archive": "/reports/"
+  }
+}
