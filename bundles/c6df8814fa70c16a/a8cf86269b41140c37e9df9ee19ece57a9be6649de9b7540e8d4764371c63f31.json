@@ -1,0 +1,38 @@
+{
+  "bundleId": "a8cf86269b41140c37e9df9ee19ece57a9be6649de9b7540e8d4764371c63f31",
+  "identity": {
+    "artifacts": {
+      "builder-prompt": {
+        "name": "builder-prompt.md",
+        "sha256": "d4511909105d1a6b3d5b6d68c4e8168b5ca8923e1dc3ea2b895cc34eea8f7579",
+        "size": 6416
+      },
+      "dispatch-receipt": {
+        "name": "steward-20261231T030452Z-05a4d7a5c61b0657.json",
+        "sha256": "7cfdba7481aa50f18805e913a3f1a5e337d8f9920bf4343f6a3cd0763878833e",
+        "size": 5272
+      },
+      "scan-receipt": {
+        "name": "steward-20261231T030452Z-c29e39d3ce491ea5.json",
+        "sha256": "f5db68b203ac4f87a96723f321cfed417b9bd22c3c0bd7879a577a124b248c4d",
+        "size": 23018
+      }
+    },
+    "debtId": "debt:credential_review:tests-steward-issuehygiene-test-b6-census-live-p:1843164b45c73a87",
+    "dispatchId": "dispatch-c6b456424dd2a3ebf582",
+    "dispatchReceiptId": "steward-20261231T030452Z-05a4d7a5c61b0657",
+    "kind": "dispatch",
+    "parent": null,
+    "scanReceiptId": "steward-20261231T030452Z-c29e39d3ce491ea5",
+    "sourceCommit": "048eba2894611f291e3275591855433da45ff55e",
+    "writer": {
+      "agentId": "cli",
+      "role": "lead",
+      "runId": "run-20261231T024912Z-3a487d1b"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-31T03:07:03Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
