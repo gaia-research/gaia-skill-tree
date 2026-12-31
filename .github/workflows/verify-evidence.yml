@@ -2,7 +2,7 @@ name: Evidence Health Check
 
 on:
   schedule:
-    - cron: '0 6 * * 1'  # Weekly on Monday 6 AM UTC
+    - cron: '23 6 * * 1'  # Weekly on Monday 06:23 UTC, away from the full hour
   workflow_dispatch: {}
 
 jobs:
