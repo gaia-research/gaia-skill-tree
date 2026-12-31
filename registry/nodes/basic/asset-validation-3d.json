@@ -1,0 +1,22 @@
+{
+  "id": "asset-validation-3d",
+  "name": "3D Asset Validation",
+  "type": "basic",
+  "description": "Inspects 3D meshes and assets against destination-specific requirements, identifying geometry, contact, normals, UV, material, texture and skinning defects through measurements and visual inspection, reporting severity and explicit coverage limitations.",
+  "prerequisites": [],
+  "derivatives": [],
+  "evidence": [],
+  "knownAgents": [],
+  "status": "provisional",
+  "createdAt": "2026-12-31",
+  "updatedAt": "2026-12-31",
+  "version": "0.1.0",
+  "timeline": [
+    {
+      "timestamp": "2026-12-30T16:13:13Z",
+      "action": "add",
+      "contributor": "mbtiongson1",
+      "details": "Added generic skill asset-validation-3d"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "handle": "el4cteo",
+  "namedSkills": [
+    {
+      "id": "el4cteo/blender-asset-qa",
+      "name": "Blender Asset QA",
+      "level": "4★",
+      "trustMagnitude": 138.42,
+      "overallTrustGrade": "A",
+      "fusionScore": 0.0,
+      "contributor": "el4cteo",
+      "type": "basic",
+      "branch": "unique",
+      "rankWord": "Unique",
+      "medallion": "◉",
+      "_links": {
+        "self": "/api/v1/skills/el4cteo/blender-asset-qa.json"
+      },
+      "genericSkillRef": "asset-validation-3d"
+    }
+  ],
+  "namedSkillsCount": 1,
+  "topSkill": {
+    "id": "el4cteo/blender-asset-qa",
+    "level": "4★",
+    "trustMagnitude": 138.42
+  },
+  "prestigeScore": 138.42,
+  "gradeDistribution": {
+    "A": 1
+  },
+  "_links": {
+    "self": "/api/v1/contributors/el4cteo.json",
+    "list": "/api/v1/contributors/index.json"
+  }
+}
