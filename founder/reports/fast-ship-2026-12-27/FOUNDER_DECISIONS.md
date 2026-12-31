@@ -42,13 +42,13 @@ State of 27 December 2026.
 
 | Card | Result |
 |---|---|
-| `craft-page` | gaia-research #397 prepares the site for the filled table. After #2797 is on `main`, the daily sync there puts the new results into its pull request #355, which then needs a review and a merge |
+| `craft-page` | gaia-research #397 prepares the site for the filled table. It is merged. The next daily sync there puts the new results into its pull request #355, which then needs a review and a merge |
 | `pr-2775` | Code unchanged. The description now says that it releases nothing on its own and changes no trigger. Waits for the founder's merge |
 | `pr-2787` | Unchanged, on hold. The question about the stamp was answered in the session |
-| `pr-2778` | A preview of the page was deployed. Waits for the founder's decision |
+| `pr-2778` | A preview of the page was deployed. Merged into `main` after the founder's look (below) |
 | `pr-2715` | Closed, branch kept |
-| `pr-2769` | #2810 raises both skills to 3★. The method refuses 4★, because neither is the Origin of its bucket. #2769 is closed. #2810 is approved (below) and goes into `main` after #2797 |
-| the five watcher answers | #2815 lets exactly the named issues stop holding. Merged into the integration branch. The instruction in #2226 moved to #2817. The open issues are closed after #2797 is on `main` |
+| `pr-2769` | #2810 raises both skills to 3★. The method refuses 4★, because neither is the Origin of its bucket. #2769 is closed. #2810 is approved (below) and merged into `main` |
+| the five watcher answers | #2815 lets exactly the named issues stop holding. Merged into the integration branch. The instruction in #2226 moved to #2817. The three open issues are closed |
 | `fusion-glyph` | #2811 at `16b7203505dced634f264d42a53b03d8bf93d7ca`. Approved after the preview (below) and merged into the integration branch |
 | `share-graph`, `auto-triage` | #2814, merged into the integration branch |
 | `required-check` | After the merge of #2797, the founder makes "Stale Artifact Gate" a required check. How to undo it is in the checkpoint |
@@ -73,11 +73,19 @@ A moment later the founder added:
 
 > go do your merges, checked preview and all.
 
-The campaign carried out its merges into the integration branch on this. For the merges into `main` it asked once more, with the pull requests named.
+The campaign carried out its merges into the integration branch on this. For the merges into `main` it asked once more:
+
+> Do you want me to merge `gaia-research` #397, then #2797, #2810 and #2778 into `main` myself, each once its checks are green?
+
+The founder answered:
+
+> merge.
+
+All four are merged. The exact numbers are in the checkpoint. #2775 and #2787 were not part of the question and are unchanged by this campaign.
 
 ## Still to decide
 
 - **Ruling C1 of 4 November (#1833).** Its repair is dropped, but the record `founder/steward/decisions/issue-question-q-08ecd62d.json` stays in force.
   It makes the Steward hold every new open issue for `ruvnet/ruflo` and `ruvnet/agentdb` without a notice, so also the new one that the watcher
-  creates. No card asked about this. Recommendation: end that hold once #1833 is closed.
-- **Closing #1833** needs the reason "not planned". Closed as "completed", it would come back on the founder desk as a false question.
+  creates. No card asked about this. Recommendation: end that hold now that #1833 is closed.
+- **#1833** was closed with the reason "not planned". Closed as "completed", it would come back on the founder desk as a false question.

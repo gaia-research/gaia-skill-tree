@@ -2,7 +2,7 @@
 
 Backlog campaign ordered by the founder. Integration branch: `dev/fast-ship-2026-12-27`, cut from `main` at
 `9e2f6370e91cbdcff6e44d1519ff8ef3a4add24c`. Work lands here through pull requests with merge commits. Only the
-aggregate pull request, #2797, goes to `main`, and the founder merges it.
+aggregate pull request, #2797, went to `main` on the founder's word.
 
 ADR-0002 (#2793) is not ratified. Nothing here relies on it.
 
@@ -84,9 +84,9 @@ tests passed.
 |---|---|---|
 | #2775 | `f9f661131f773273d6d923f7ee217fc1182a0f5e` | Release workflow. The founder asked whether it adds an automatic release. It does not, and its description now says so. Founder merges |
 | #2787 | `7f728628cb2c441e7875f7b5630d755de9ab7734` | Trust engine. On hold by the founder |
-| #2778 | `9485d3d40c619274eac02d5195e12b3ed2a3e224` | Visible change on `/trust/`. A preview was deployed. Founder decides |
-| #2810 | `2955b3d69038cddb882241e59eeaaf998b274e64` | Raises two Emil Kowalski skills to 3★. Founder merges, after #2797 |
-| gaia-research #397 | `3d5166a16424d59d08d148a12363dc3db66770f5` | Prepares the fusion game for the filled table. Merge it before #2797 |
+| #2778 | `9485d3d40c619274eac02d5195e12b3ed2a3e224` | Visible change on `/trust/`. A preview was deployed. Merged into `main`, see below |
+| #2810 | `2955b3d69038cddb882241e59eeaaf998b274e64` | Raises two Emil Kowalski skills to 3★. Merged into `main`, see below |
+| gaia-research #397 | `3d5166a16424d59d08d148a12363dc3db66770f5` | Prepares the fusion game for the filled table. Merged before #2797 |
 | #2769 | `2dd0cfc37edd11ab30dd789c236a8cdffaaf68f6` | Closed. Its dispositions are in #2802, its star change in #2810 |
 | #2715 | `8e10c7b6a80d9d1f3271856b050ef8b92f9f6c2d` | Closed by the founder's choice. The branch stays |
 
@@ -118,17 +118,30 @@ Trial merges of #2775, #2787 and #2778 on `b759df9a` were clean. The first round
 - **Founder records:** nine credential dispositions with six receipts (#2802), a new section in the handover of #2512, one
   Steward routine text and its README, `founder/MEMORY.md`, and this folder.
 
-**After the merge, in this order**
+**Merged into `main` on 27 December 2026**
+
+On the founder's word (see `FOUNDER_DECISIONS.md`), each with a merge commit and only after every check was green:
+
+| Pull request | Head | Merge |
+|---|---|---|
+| gaia-research #397 | `3d5166a16424d59d08d148a12363dc3db66770f5` | `e1b3f034ab08a7306f83d097dcb17e9365cd88ed` |
+| #2797 | `63ce16689ab909179daae9dc9fbe13ae7c999036` | `18bf6f98b1e46a58c71315e9ff12b72d25a84878` |
+| #2810 | `5545cd290c027557ebad243bb621ff8fabc73e1b` | `5aaece8f1c4e69b3d0558ad943109e467607ce47` |
+| #2778 | `4004fcb928fd1d4167660858e01a31035df8426b` | `c86bd40d541a43799e7223bbff530132fd1048b0` |
+
+The heads differ from the ones above because `main` moved in between (#2818, #2809, #2795 and these merges). Two edits came with that,
+both because #2809 publishes `docs/graph/arbor/identity.json`: the stale artifact check now covers that file (`51482916`, reviewed
+independently), and #2810 rebuilds it for its two skills (`5545cd29`).
+
+**What is left**
 
 1. The founder makes "Stale Artifact Gate" a required check in the Main Ruleset (#2500).
-2. Done already: the instruction about `garrytan/modernize` moved from #2226 to #2817, word for word.
-3. `legacy_migration_plan.py --verify` runs again with both digests. If anything changed, stop. The plan file still calls itself a proposal
-   and says that the code does not exist. Its steps 1 to 6 are done: the answers are in `FOUNDER_DECISIONS.md`, the code is #2815, and the
-   comments are dealt with (#2817). Go on with step 7. Do not edit the plan, because code reads its JSON file.
-4. #2203, #2226 and #1833 are closed without any edit, #1833 with the reason "not planned".
-5. The next scheduled watcher run creates one umbrella for `garrytan/gstack` and one for `ruvnet/ruflo`. `ruvnet/agentdb` gets one only when it has a
+2. Done: the instruction about `garrytan/modernize` moved from #2226 to #2817, word for word.
+3. Done: `legacy_migration_plan.py --verify` passed on the new `main` with both digests. #2203, #2226 and #1833 were then closed without any edit,
+   #1833 with the reason "not planned". The plan file still calls itself a proposal. Do not edit it, because code reads its JSON file.
+4. The next scheduled watcher run creates one umbrella for `garrytan/gstack` and one for `ruvnet/ruflo`. `ruvnet/agentdb` gets one only when it has a
    newer version than the registry. Check steps 8 and 9 of the migration plan, then close #2512 and #2495.
-6. The daily craft sync puts the filled fusion table into gaia-research #355. Somebody must review and merge that pull request.
+5. The daily craft sync puts the filled fusion table into gaia-research #355. Somebody must review and merge that pull request.
 
 **Answers**
 
@@ -148,8 +161,11 @@ ruling C1 are in [`FOUNDER_DECISIONS.md`](FOUNDER_DECISIONS.md).
 
 1. If "Stale Artifact Gate" is already a required check, remove it from the Main Ruleset first. Otherwise the revert can never merge,
    because it deletes the workflow that reports this check.
-2. Revert the merge commit of #2797 on `main`, but keep `.github/labels.yml` as it is. A full revert starts the label sync again, and it would
+2. Run `git revert -m 1 18bf6f98b1e46a58c71315e9ff12b72d25a84878` on a branch named `dev/...`. A branch from GitHub's Revert button fails the required
+   branch scope check unless the pull request has the label `skip-scope-check`. Keep `.github/labels.yml` as it is. A full revert starts the label sync again, and it would
    delete the five labels named above.
-3. To keep the gate as well, keep its workflow and script, and give the revert the label `allow-artifact-rollback`.
+3. To keep the gate as well, keep `.github/workflows/stale-artifact-guard.yml`, `scripts/check_stale_artifacts.py`,
+   `tests/test_check_stale_artifacts.py` and its line in `tests/test_steward_oneshot_gate.py`, and give the revert the label
+   `allow-artifact-rollback`.
 
-No registry record, issue body or release was changed.
+#2797 changed no registry record, issue body or release. #2810 changed two records, and has its own undo.
