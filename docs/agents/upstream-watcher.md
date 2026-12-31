@@ -57,7 +57,7 @@ The watcher is deliberately narrow: it tracks known-existing skills; it does not
 
 **Out of scope — V1:**
 
-- Non-suite skills (deferred to V1.1 once volume proves manageable).
+- Non-suite skills (deferred to V1.1 once volume proves manageable). A skill deleted upstream, in or out of a suite, is listed weekly by `scripts/check_upstream_removals.py` (#2836).
 - Skills with "custom installation instructions" (deferred to V1.1 — see [Non-goals](#non-goals)).
 - Description drift detection (dropped entirely — see design forks below).
 - README parsing (dropped — brittle, high-noise).
