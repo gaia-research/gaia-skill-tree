@@ -335,11 +335,11 @@
     },
     "garrytan/benchmark": {
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/benchmark/SKILL.md",
-      "sha256": "7def0a0115c323106d39b90556f909068226ac7f3d02fc062cbaeb3553a045fe"
+      "sha256": "1017c8e1e7b38f9f44248cefc93a7d632d5b706da6844c609d60bb99625dd5e6"
     },
     "garrytan/benchmark-models": {
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/benchmark-models/SKILL.md",
-      "sha256": "acf2724890434b004a237c715eb7114ea3043e0cba09688c3b3058778325f702"
+      "sha256": "291a69b3de7fad1b8b970bad8ac4d91910189ae171187af58bb88293b21df636"
     },
     "garrytan/blog-ingest": {
       "sourceUrl": "https://github.com/garrytan/gbrain/blob/v0.51.6.0/plugin/skills/blog-ingest/SKILL.md",
@@ -375,7 +375,7 @@
     },
     "garrytan/browse": {
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/browse/SKILL.md",
-      "sha256": "ae2adb76c5ae6b27580ffec7098627078521377c34f94620a423747883cf4354"
+      "sha256": "c703d2a05db59af3935c3bfa04f96e36f7be25cfbd8a99673a0fced0d647ac80"
     },
     "garrytan/bulk-ingestion": {
       "sourceUrl": "https://github.com/garrytan/gbrain/blob/v0.51.6.0/plugin/skills/bulk-ingestion/SKILL.md",
@@ -383,7 +383,7 @@
     },
     "garrytan/canary": {
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/canary/SKILL.md",
-      "sha256": "714b50ff2f7d7b00ebc4aa5c311334f2c4109949f172b5d1277d380a7004d36b"
+      "sha256": "cadc3b536dd95a64891b654e1b1b86adfd261d316bd0f60c599f495aaaf6ad88"
     },
     "garrytan/capture": {
       "sourceUrl": "https://github.com/garrytan/gbrain/blob/8c70f6255047a7647adb30b1d6333a48068d9fa5/skills/capture/SKILL.md",
@@ -407,7 +407,7 @@
     },
     "garrytan/codex": {
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/codex/SKILL.md",
-      "sha256": "2e9b9914ce4751290feea30dd037d50a450255dcfcee275fe4d84ab3ba1ba869"
+      "sha256": "2e96d28c1f68e24b67ff4a810416fad2c6091072a4467ff027ed9f0a31d483ca"
     },
     "garrytan/cold-start": {
       "sourceUrl": "https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/cold-start/SKILL.md",
@@ -475,7 +475,7 @@
     },
     "garrytan/design-consultation": {
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/design-consultation/SKILL.md",
-      "sha256": "97787d927e1b5a24a8bf49b7ab8e87245600e6a5c13396cede61a77153ccf377"
+      "sha256": "e4d19b7f5f95fd156530b9e6f6a3d5b9328f47d8a476ab04ce8fe425e4a923f5"
     },
     "garrytan/design-html": {
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/design-html/SKILL.md",
@@ -483,7 +483,11 @@
     },
     "garrytan/design-shotgun": {
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/design-shotgun/SKILL.md",
-      "sha256": "4c8ed6f4f94fb1d01bca40430ca63ec51ca82b25d3aba1d769d99740d87b1af2"
+      "sha256": "69f3f5374548d889f1fe7d2ac13cf990757b9567a6f36fd88f6080b65bee17eb"
+    },
+    "garrytan/devex-review": {
+      "sourceUrl": "https://github.com/garrytan/gstack/blob/main/devex-review/SKILL.md",
+      "sha256": "766b55c89a51b00e790ce5f0fb6be678d697209d5a6fb4c3e78577105a493aef"
     },
     "garrytan/document-generate": {
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/document-generate/SKILL.md",
@@ -523,7 +527,7 @@
     },
     "garrytan/garrytan": {
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/autoplan/SKILL.md",
-      "sha256": "d9b026c162de7f90b7da377fd48a5145ba953f2ce6239a370011e2a942fa936f"
+      "sha256": "6eb8dec9299cf24baf12798e6429455e2fe9c4276c5690607015ef2b0f8228e5"
     },
     "garrytan/google-loops": {
       "sourceUrl": "https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/google-loops/SKILL.md",
@@ -531,7 +535,7 @@
     },
     "garrytan/gstack": {
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/SKILL.md",
-      "sha256": "1098507f3fcfa673971150bade3a447f1937262226d2dbda69890c50da27b16a"
+      "sha256": "e1d19f226784d86f966b14eaf5a6765aeb121352823482c0cda8a82fd616e355"
     },
     "garrytan/guard": {
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/guard/SKILL.md",
@@ -555,7 +559,7 @@
     },
     "garrytan/land-and-deploy": {
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/land-and-deploy/SKILL.md",
-      "sha256": "94f839ed9ffbbf7bfb80e4b7b9158b3db0c6a64a4ef3626f2ba4aae1017e5836"
+      "sha256": "f2a5891be050001d7579f4ca677e546771474deb28c354c8072b9b284fddced1"
     },
     "garrytan/landing-report": {
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/landing-report/SKILL.md",
@@ -567,7 +571,7 @@
     },
     "garrytan/make-pdf": {
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/make-pdf/SKILL.md",
-      "sha256": "a2b6fe445e187c6323372031992f34eda4878cf6144fac692f244249523cbfbb"
+      "sha256": "140919faf0f10a4076839f529ed2b0ecec6ab7df15062c129eacf4d1d65f963d"
     },
     "garrytan/mcp-access": {
       "sourceUrl": "https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/mcp-access/SKILL.md",
@@ -595,11 +599,11 @@
     },
     "garrytan/open-gstack-browser": {
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/open-gstack-browser/SKILL.md",
-      "sha256": "702477536573cfdb41ed08372cdde96165532ca7ef3d954699f24ee3aec09f46"
+      "sha256": "3620ce8a1e6a07a0ead6b159fe7fa0e00a28cfcec3547dc34727fd54d3f24946"
     },
     "garrytan/pair-agent": {
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/pair-agent/SKILL.md",
-      "sha256": "ae7f77bd7e717e428e7f2b715169bb5727a679df26395c638f6fd6adad70be1a"
+      "sha256": "73a4e1fd35eff039c86fb876d6badbfbab6c03569235145a52b3e8cf5a5ce515"
     },
     "garrytan/perplexity-research": {
       "sourceUrl": "https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/perplexity-research/SKILL.md",
@@ -611,7 +615,11 @@
     },
     "garrytan/plan-design-review": {
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/plan-design-review/SKILL.md",
-      "sha256": "b656b8f14c8c9dbaba8d3351e4490ba579b33aa46c953ef1d6689a46a1c63715"
+      "sha256": "c165094d5a8d10e6ddc42e89f9cf2824d1c9e4571b0705c5e6b9b5ee82334b4e"
+    },
+    "garrytan/plan-devex-review": {
+      "sourceUrl": "https://github.com/garrytan/gstack/blob/main/plan-devex-review/SKILL.md",
+      "sha256": "d84b21119c04a7b9390fc7a8d744db8ec5e668135d847c873ca134740e6bb748"
     },
     "garrytan/plan-eng-review": {
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/plan-eng-review/SKILL.md",
@@ -655,7 +663,7 @@
     },
     "garrytan/retro": {
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/retro/SKILL.md",
-      "sha256": "771103c61a49c9cfa3f4be53c23dfab41bf45d8a0dc22f87fd8c42ea6ca0c91e"
+      "sha256": "ad7901b8912f28997bf01fc0ff6c806d69fc4bcc3891c4adb22b6d51c5a0d0fc"
     },
     "garrytan/review": {
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/review/SKILL.md",
@@ -671,11 +679,11 @@
     },
     "garrytan/scrape": {
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/scrape/SKILL.md",
-      "sha256": "9bffb16d38a96f3e46b8cfe359c40959ca6616d45ff91732702f1dc792b5532e"
+      "sha256": "32eb713678a5ce0be5237e71e825603636e4a29afd0e497081fb2fefa14dbe55"
     },
     "garrytan/ship": {
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/ship/SKILL.md",
-      "sha256": "2885179ed67bcfbed4274415ccfaf47e0c05a6a107774c04d8c814ff5d7ce56f"
+      "sha256": "6c56be1e49b14db8c68bea0b5381eac154935726056c9545b466c8ab450dcf1d"
     },
     "garrytan/signal-detector": {
       "sourceUrl": "https://github.com/garrytan/gbrain/blob/v0.51.6.0/plugin/skills/signal-detector/SKILL.md",
@@ -695,7 +703,7 @@
     },
     "garrytan/skillify": {
       "sourceUrl": "https://github.com/garrytan/gstack/blob/main/skillify/SKILL.md",
-      "sha256": "ee13ca9e0b6977ad1c9370961b27e4907c933b4f95c26f92311b0d2fb776aefe"
+      "sha256": "51e14793fdc91db64f1b67bde1015134ad4ce34ec1546dc57d68dd0068eda278"
     },
     "garrytan/skillpack-harvest": {
       "sourceUrl": "https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/skillpack-harvest/SKILL.md",
@@ -1195,7 +1203,7 @@
     },
     "mattpocock/implement": {
       "sourceUrl": "https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md",
-      "sha256": "8985000d99a4634448f5c82000ef67e65aee9502355a9b90d0b4bc45207b3edb"
+      "sha256": "0e058861263cb768724e3bbe1a768e10e414268a3a3c617911cd9a8674f6ab69"
     },
     "mattpocock/improve-codebase-architecture": {
       "sourceUrl": "https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md",
@@ -1263,7 +1271,7 @@
     },
     "mbtiongson1/gaia-audit": {
       "sourceUrl": "https://github.com/gaia-research/gaia-skill-tree/blob/main/.agents/skills/gaia-audit/SKILL.md",
-      "sha256": "89ccda70b30bbc36d323d3aa3a778e28d1c4b212dd183e2d5f56422ac4f550ad"
+      "sha256": "cdf6658ee6d7db54d10414931f8bb3e43dad1a13975b6891e69edf8fd456e96f"
     },
     "mbtiongson1/gaia-bot-curate": {
       "sourceUrl": "https://github.com/gaia-research/gaia-skill-tree/blob/main/.agents/skills/gaia-bot-curate/SKILL.md",
@@ -1676,14 +1684,6 @@
     "xquik-dev/hermes-tweet": {
       "sourceUrl": "https://github.com/Xquik-dev/hermes-tweet/blob/master/skills/hermes-tweet/SKILL.md",
       "sha256": "94618ac606c66561578df69957f18e546c606da09af8eda24ffcf602c4d3ce31"
-    },
-    "yylo-dev/ledger-tasks-yylo": {
-      "sourceUrl": "https://github.com/yylo-dev/yylo-skills/blob/main/skills/ledger-tasks-yylo/SKILL.md",
-      "sha256": "ef4bd4425b1bf341122341599c2ea6034b60888d81a368287a4f76474efedab3"
-    },
-    "yylo-dev/plan-ledger-tasks-yylo": {
-      "sourceUrl": "https://github.com/yylo-dev/yylo-skills/blob/main/skills/plan-ledger-tasks-yylo/SKILL.md",
-      "sha256": "9427da1d4859138077d2fad1ac2b3902e274e3646e767b0fd61800b0a35fe1a5"
     },
     "zhaoxuya520/reverse-skill": {
       "sourceUrl": "https://github.com/zhaoxuya520/reverse-skill/blob/main/skills/SKILL.md",
