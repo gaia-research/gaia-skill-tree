@@ -16,7 +16,7 @@ Example: `trailhq/trail-code`. The repository `trailhq/Graft` became `trailhq/Tr
 
 ## 2. Read the Git history, not the API
 
-Clone once and read the log locally. Do not walk the GitHub API per skill: a change sensor that did was dropped for its request behaviour (#2586).
+Clone once and read the log locally. Do not walk the GitHub API per skill: a change sensor that did was dropped on review (#2586).
 
 ```bash
 git clone -q --bare --single-branch --filter=blob:none https://github.com/OWNER/REPO repo
@@ -40,7 +40,7 @@ If several skills from one repository fail together, look for one commit that ex
 
 | What the history shows | What it is | Action |
 |---|---|---|
-| Same skill, new folder | Move | `gaia dev update-named <id> --github-link <blob-url> --notes "<commit>"` |
+| Same skill, new folder | Move | `gaia dev update-named <id> --github-link <blob-url> --notes "<commit>"`. A frozen record has no link command yet (#2583) |
 | Same skill, new name, content carried over | Rename | `gaia dev rename`, then the link. Keep history and evidence |
 | Repository renamed or transferred | Lineage | Relink. Declare lineage with `gaia dev lineage` when a successor repository must count as one source (HOLD-037) |
 | Text folded into another skill, or replaced by one with a different shape | Merged | **Freeze candidate.** Name the successor in the reason. Do not relink the old id to it |
@@ -50,13 +50,13 @@ If several skills from one repository fail together, look for one commit that ex
 | Only an evidence row's address is old | Stale address | Not a rating problem. Report it as a stale address |
 | Account or repository gone | Source lost | Try a plain `git clone` and look for the author's new home before you call it a freeze candidate |
 
-Freezing and removal are founder decisions. Bring each candidate with its removing commit, the author's reason, the successor if there is one, and the closest earlier case from section 4. Calibrating to what is true today is normal, and losing a few stars is fine.
+The standing ruling is "If deleted, freeze. If renamed, rename." ([rulings of 2026-11-08](../../founder/reports/steward-campaign-2026-11-05/FOUNDER_RULINGS_CLOSEOUT_2026-11-08.md)). It settles the action once the history is clear. What a steward brings to the founder is the finding that a skill really was deleted, not renamed, and any case where full removal fits better. So the table says candidate: bring each one with its removing commit, the author's reason, the successor if there is one, and the closest earlier case from section 4. The founder confirms the list before `gaia dev freeze` or a removal runs.
 
 Never treat a new folder as a new skill, and never treat a rename as a removal.
 
 ## 4. Earlier cases to compare with
 
-**Frozen.** The standing ruling of 2026-11-08 is that a skill deleted upstream is frozen.
+**Frozen**, under the ruling quoted in section 3.
 
 | Skill | What happened |
 |---|---|
@@ -87,6 +87,6 @@ The daily watcher follows **suites** by their **GitHub releases**. It does not s
 - a skill deleted on the default branch before the next release;
 - a deletion behind a link pinned to a commit.
 
-It also writes nothing for a repository that still has legacy tracking issues. Those show as `held` in the run log, with the upstream version found, so a green run with no new issue is not proof that nothing changed. Read the `held` warnings.
+It also writes nothing for a repository that still has legacy tracking issues. Those show as `is held` warnings on the workflow run, with the upstream version found, so a green run with no new issue is not proof that nothing changed. Read the `held` warnings.
 
 An upstream tracking issue closes when the registry matches upstream: links open on the default branch, components match, and each removed skill has its decision recorded.
