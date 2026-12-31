@@ -1,5 +1,5 @@
 {
- "generation": 3218,
+ "generation": 3219,
  "lane": {
   "entries": [
    {
@@ -9526,13 +9526,7 @@
   },
   "schemaVersion": "steward-lane-v1"
  },
- "leases": {
-  "run": {
-   "acquiredAt": "2026-12-31T02:49:12.158749Z",
-   "expiresAt": "2026-12-31T03:52:28.549272Z",
-   "holder": "run-20261231T024912Z-3a487d1b"
-  }
- },
+ "leases": {},
  "runs": {
   "run-20261021T162622Z-2b8067d3": {
    "abandonedAt": "2026-10-21T17:04:53.527758Z",
@@ -239135,7 +239129,7 @@
    "decisions": [],
    "deferred": [],
    "desk": {
-    "asOf": "2026-12-31T03:14:07.444843Z",
+    "asOf": "2026-12-31T03:22:33.604827Z",
     "decisions": [
      {
       "alternative": "Take the finding yourself as a direct Class C ruling, or retire the routine instead of widening its envelope.",
@@ -239358,7 +239352,7 @@
     "quiet": false,
     "schemaVersion": "steward-desk-v1"
    },
-   "finishedAt": null,
+   "finishedAt": "2026-12-31T03:22:33.604827Z",
    "floor": {
     "branch": "dev/steward-integration",
     "ok": true,
@@ -239366,6 +239360,14 @@
    },
    "integrationBranch": "dev/steward-integration",
    "integrationHead": "f70f3cb5b52189ce7af7be122a5fcfa984dd8dfc",
+   "issueBacklog": {
+    "botOpen": 2,
+    "closedThisRun": 0,
+    "closedTotal": 0,
+    "openIssues": 241,
+    "readyWritesDisabled": 43,
+    "upstreamChildOpen": 66
+   },
    "leases": [
     {
      "acquiredAt": "2026-12-31T02:49:12.158749Z",
@@ -239378,7 +239380,7 @@
     "sonnet"
    ],
    "mutated": true,
-   "nextAction": "",
+   "nextAction": "nothing further for this run",
    "options": {
     "afk": true,
     "agents": true,
@@ -239390,7 +239392,7 @@
     "push": false,
     "routine": null
    },
-   "phase": "report",
+   "phase": "done",
    "phases": {
     "class_a": {
      "issueClosures": {
@@ -240389,6 +240391,31 @@
      ],
      "scanReceiptId": "steward-20261231T032006Z-f32e9f01781305a4"
     },
+    "report": {
+     "coverageUnknown": [],
+     "coverageUnknownReasons": {},
+     "notEvaluated": [
+      {
+       "inputAbsent": true,
+       "reason": "no ci-runs.json supplied; a driver must collect it",
+       "sensor": "ci-health"
+      },
+      {
+       "inputAbsent": true,
+       "reason": "no advisories.json supplied; a driver must collect it",
+       "sensor": "dependency-advisory"
+      },
+      {
+       "inputAbsent": true,
+       "reason": "no test history supplied at .gaia/steward/inputs/test-history.json; flake detection was not evaluated",
+       "sensor": "test-history"
+      }
+     ],
+     "observations": 285,
+     "openDebt": 111,
+     "partialCoverage": [],
+     "scanReceiptId": "steward-20261231T032006Z-f32e9f01781305a4"
+    },
     "retro": {
      "executed": 31,
      "notEvaluated": [
@@ -241374,7 +241401,7 @@
    "sequence": 98,
    "sourceHead": "048eba2894611f291e3275591855433da45ff55e",
    "startedAt": "2026-12-31T02:49:12.158749Z",
-   "status": "active",
+   "status": "completed",
    "steps": [
     {
      "at": "2026-12-31T02:49:12.158749Z",
@@ -241493,6 +241520,12 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:retro"
+    },
+    {
+     "at": "2026-12-31T03:22:33.604827Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:report"
     }
    ],
    "thinkingEfforts": [
@@ -241506,7 +241539,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-31T03:22:28.549506Z",
+ "updatedAt": "2026-12-31T03:22:34.186888Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
