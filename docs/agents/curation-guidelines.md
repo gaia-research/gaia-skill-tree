@@ -60,6 +60,8 @@ are operational learnings and defer to that map.
 
 **rm-evidence --source removes ALL entries at that URL**: If two entries share the same source URL (e.g. `repo` and `github-stars-own`), `--source URL` removes both. Inspect indices first.
 
+**An upstream file moved, the evidence did not**: `gaia dev move-evidence <id> --from <old> --to <new> --notes "<commit>"` changes that one row's address and keeps its date, numbers and grade (#2837). It refuses a frozen skill, and any move that would change a score. Use it only when the new address is the same source.
+
 **CLI run path in worktrees**: In worktrees, `python3 -m gaia_cli` may resolve to the installed system version, not the worktree source. Use `PYTHONPATH=/path/to/worktree/src python3 -m gaia_cli` to ensure branch-local CLI (e.g. when testing a new flag from a pending branch).
 
 **social-signal eligibility, view floor, and no 30-day hold (#2473)**: Both first-party (author/maintainer) and third-party public demonstrations of the target skill are eligible (`sameAsAuthor = 1.0`, `publishCooldownDays = 0` — no 30-day waiting window; see [curation authority map](curation-authority-map.md)). Each row must substantively demonstrate the skill (record `creatorRelation` and `relevanceNote`; reject unrelated uploads), clear the view floor (`views < 1000 → score = 0`; 10K views ≈ 32 score), and obey `(type, url)` dedup, the per-creator 3-row `1.0 / 0.5 / 0.25` plateau (rows without `creator` collapse into `_unknown`), and the 80.0 TM hard cap per skill.
