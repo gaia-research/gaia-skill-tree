@@ -1,5 +1,5 @@
 {
- "generation": 3196,
+ "generation": 3197,
  "lane": {
   "entries": [
    {
@@ -9451,7 +9451,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-31T02:49:12.158749Z",
-   "expiresAt": "2026-12-31T03:44:02.352477Z",
+   "expiresAt": "2026-12-31T03:44:08.054785Z",
    "holder": "run-20261231T024912Z-3a487d1b"
   }
  },
@@ -238870,6 +238870,230 @@
    "ciResults": [],
    "costUsd": 0.0,
    "decisions": [],
+   "desk": {
+    "asOf": "2026-12-31T03:14:07.444843Z",
+    "decisions": [
+     {
+      "alternative": "Take the finding yourself as a direct Class C ruling, or retire the routine instead of widening its envelope.",
+      "debtIds": [
+       "debt:unused_import:scripts-archive-add-hermes-batch-py:d44c8312efe0535a",
+       "debt:unused_import:scripts-check-rank-vocabulary-py:4919ab54251419b9",
+       "debt:unused_import:scripts-jev-advisory-py:2e2799e7eedfcd5a",
+       "debt:unused_import:scripts-lib-tests-test-heartbeat-regression-py:119965096d096663",
+       "debt:unused_import:scripts-lib-tests-test-lib-py:937bb006737be2e0",
+       "debt:unused_import:scripts-merge-gate-check-py:1cff37f84d221787",
+       "debt:unused_import:scripts-quick-validate-skill-py:e5ff1aea8c1acbe0",
+       "debt:unused_import:scripts-run-meta-sweep-py:3e8242f71d3c1aa0",
+       "debt:unused_import:scripts-upstream-watcher-batch-py:429ce6b217f478fe",
+       "debt:unused_import:src-gaia-cli-embeddings-py:d86386eea761c182",
+       "debt:unused_import:src-gaia-cli-semantic-search-py:86a6c96d2bae641f"
+      ],
+      "decision": "Bounded repair exhausted its attempt ceiling on this routine. Decide whether the authority envelope is wrong, whether the finding is a Class C question in disguise, or whether the routine should be retired. Another attempt under the same envelope is not one of the options — that is what the ceiling already ruled out.",
+      "decisionId": "decision-4f3c9a95f2ce381c975c",
+      "evidence": [
+       "debt:unused_import:scripts-archive-add-hermes-batch-py:d44c8312efe0535a - attempts: 2; reason: rejected on attempt 2 of a 2-attempt ceiling; the envelope is the likelier defect (independent …",
+       "debt:unused_import:scripts-check-rank-vocabulary-py:4919ab54251419b9 - attempts: 2; reason: rejected on attempt 2 of a 2-attempt ceiling; the envelope is the likelier defect (independent …",
+       "debt:unused_import:scripts-jev-advisory-py:2e2799e7eedfcd5a - attempts: 2; reason: verification escalated (mechanical verification (steward-20261107T085637Z-4dcbe98e9611b581))",
+       "debt:unused_import:scripts-lib-tests-test-heartbeat-regression-py:119965096d096663 - attempts: 1; reason: verification escalated (mechanical verification (steward-20261107T090113Z-6f3921e053a58cf5))",
+       "debt:unused_import:scripts-lib-tests-test-lib-py:937bb006737be2e0 - attempts: 1; reason: verification escalated (mechanical verification (steward-20261107T090308Z-90fe2724ff62dc77))",
+       "debt:unused_import:scripts-merge-gate-check-py:1cff37f84d221787 - attempts: 1; reason: verification escalated (mechanical verification (steward-20261107T090459Z-40a552168e574c70))",
+       "debt:unused_import:scripts-quick-validate-skill-py:e5ff1aea8c1acbe0 - attempts: 2; reason: verification escalated (mechanical verification (steward-20261107T090655Z-414491deb4b5dbb4))",
+       "debt:unused_import:scripts-run-meta-sweep-py:3e8242f71d3c1aa0 - attempts: 1; reason: verification escalated (mechanical verification (steward-20261107T090926Z-7586ec74d12ad072))",
+       "debt:unused_import:scripts-upstream-watcher-batch-py:429ce6b217f478fe - attempts: 2; reason: verification escalated (independent verification by pi-herdr-batch7-verifier-01bdcf8a1d9c (pi, …",
+       "debt:unused_import:src-gaia-cli-embeddings-py:d86386eea761c182 - attempts: 2; reason: rejected on attempt 2 of a 2-attempt ceiling; the envelope is the likelier defect (independent …",
+       "debt:unused_import:src-gaia-cli-semantic-search-py:86a6c96d2bae641f - attempts: 2; reason: rejected on attempt 2 of a 2-attempt ceiling; the envelope is the likelier defect (independent …"
+      ],
+      "links": [
+       "founder/steward/POLICY.yaml"
+      ],
+      "priority": 10,
+      "recommended": "Bounded repair under `unused-import-cleanup` reached its attempt ceiling. The envelope is the likelier defect, not the attempt — the ceiling has already ruled out trying again under the same terms. The three answers worth weighing are: widen the envelope in `POLICY.yaml`, accept that this finding is a Class C question in disguise and rule on it directly, or retire the routine.",
+      "source": "escalated-lane",
+      "unblocks": "11 open Class C debt item(s) under lane-escalation/unused-import-cleanup.",
+      "whyItMatters": "Bounded repair stopped: the attempt ceiling was reached, a verifier escalated, or a builder stopped. The envelope, not the attempt, is the likelier defect, and nothing retries until you rule."
+     },
+     {
+      "alternative": "Take the finding yourself as a direct Class C ruling, or retire the routine instead of widening its envelope.",
+      "debtIds": [
+       "debt:credential_review:agents-skills-impeccable-scripts-live-poll-mjs:afbe83b79ad337ce",
+       "debt:credential_review:agents-skills-impeccable-scripts-live-server-mjs:ef84c5728de1dbc3",
+       "debt:credential_review:agents-skills-impeccable-scripts-live-status-mjs:2fa80c326361feb5",
+       "debt:credential_review:claude-skills-firecrawl-skill-md:c3360551214391e5",
+       "debt:credential_review:claude-skills-gaia-steward-pr-maintenance-skill-:e81fcdc88ec5aa98",
+       "debt:credential_review:claude-skills-impeccable-scripts-detector-engine:42e0ed4e91050f32",
+       "debt:credential_review:claude-skills-impeccable-scripts-live-browser-js:e9929c4d312057aa",
+       "debt:credential_review:claude-skills-impeccable-scripts-live-complete-m:7e733fb6d8eb6c77",
+       "debt:credential_review:claude-skills-impeccable-scripts-live-manual-edi:a233a6e0c8c303f4",
+       "debt:credential_review:claude-skills-impeccable-scripts-live-poll-mjs:553f98992abb58c0",
+       "debt:credential_review:claude-skills-impeccable-scripts-live-server-mjs:abdd876bca5fb8bd",
+       "debt:credential_review:claude-skills-impeccable-scripts-live-status-mjs:9b0c32302fd6eea1",
+       "debt:credential_review:docs-samples-registry-3d-fonts-html:f40389a1e71481f0",
+       "debt:credential_review:founder-handovers-2026-10-21-steward-issue-hygie:3daf6824556d9ee9",
+       "debt:credential_review:founder-issues-json:821212cf089630b4",
+       "debt:credential_review:github-workflows-sync-artifacts-yml:de998d3ac28cfb79",
+       "debt:credential_review:scripts-jev-ci-budget-py:e208082865ddb6f4",
+       "debt:credential_review:scripts-upstream-watcher-live-py:7a0de1f6584c1794",
+       "debt:credential_review:src-gaia-cli-auth-py:7d652d7a33714ad5",
+       "debt:credential_review:src-gaia-cli-jev-py:9016a11add459580",
+       "debt:credential_review:src-gaia-cli-securityscanner-py:f7db90d11bf49677",
+       "debt:credential_review:src-gaia-cli-steward-prmaintenance-coordination-:f4c8cfbaa5b09ebc",
+       "debt:credential_review:tests-steward-issuehygiene-test-b8-refusal-py:d0b6b153f8934eb2",
+       "debt:credential_review:tests-steward-test-sensors-render-py:29ea7b753c3540de"
+      ],
+      "decision": "Bounded repair exhausted its attempt ceiling on this routine. Decide whether the authority envelope is wrong, whether the finding is a Class C question in disguise, or whether the routine should be retired. Another attempt under the same envelope is not one of the options — that is what the ceiling already ruled out.",
+      "decisionId": "decision-6b836bd488df08ddce52",
+      "evidence": [
+       "debt:credential_review:agents-skills-impeccable-scripts-live-poll-mjs:afbe83b79ad337ce - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:agents-skills-impeccable-scripts-live-server-mjs:ef84c5728de1dbc3 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:agents-skills-impeccable-scripts-live-status-mjs:2fa80c326361feb5 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:claude-skills-firecrawl-skill-md:c3360551214391e5 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:claude-skills-gaia-steward-pr-maintenance-skill-:e81fcdc88ec5aa98 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:claude-skills-impeccable-scripts-detector-engine:42e0ed4e91050f32 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:claude-skills-impeccable-scripts-live-browser-js:e9929c4d312057aa - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:claude-skills-impeccable-scripts-live-complete-m:7e733fb6d8eb6c77 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:claude-skills-impeccable-scripts-live-manual-edi:a233a6e0c8c303f4 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:claude-skills-impeccable-scripts-live-poll-mjs:553f98992abb58c0 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:claude-skills-impeccable-scripts-live-server-mjs:abdd876bca5fb8bd - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:claude-skills-impeccable-scripts-live-status-mjs:9b0c32302fd6eea1 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:docs-samples-registry-3d-fonts-html:f40389a1e71481f0 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:founder-handovers-2026-10-21-steward-issue-hygie:3daf6824556d9ee9 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:founder-issues-json:821212cf089630b4 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:github-workflows-sync-artifacts-yml:de998d3ac28cfb79 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:scripts-jev-ci-budget-py:e208082865ddb6f4 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:scripts-upstream-watcher-live-py:7a0de1f6584c1794 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:src-gaia-cli-auth-py:7d652d7a33714ad5 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:src-gaia-cli-jev-py:9016a11add459580 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:src-gaia-cli-securityscanner-py:f7db90d11bf49677 - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:src-gaia-cli-steward-prmaintenance-coordination-:f4c8cfbaa5b09ebc - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:credential_review:tests-steward-issuehygiene-test-b8-refusal-py:d0b6b153f8934eb2 - attempts: 2; reason: builder stopped: gaia steward evidence accept exited 4: 2 dispatch bundles match the debt (22bb…",
+       "debt:credential_review:tests-steward-test-sensors-render-py:29ea7b753c3540de - attempts: 1; reason: builder stopped: Custody accept succeeded and one disposition record was committed on its branc…"
+      ],
+      "links": [
+       "founder/steward/POLICY.yaml"
+      ],
+      "priority": 10,
+      "recommended": "Bounded repair under `credential-review-disposition` reached its attempt ceiling. The envelope is the likelier defect, not the attempt — the ceiling has already ruled out trying again under the same terms. The three answers worth weighing are: widen the envelope in `POLICY.yaml`, accept that this finding is a Class C question in disguise and rule on it directly, or retire the routine.",
+      "source": "escalated-lane",
+      "unblocks": "24 open Class C debt item(s) under lane-escalation/credential-review-disposition.",
+      "whyItMatters": "Bounded repair stopped: the attempt ceiling was reached, a verifier escalated, or a builder stopped. The envelope, not the attempt, is the likelier defect, and nothing retries until you rule."
+     },
+     {
+      "alternative": "Take the finding yourself as a direct Class C ruling, or retire the routine instead of widening its envelope.",
+      "debtIds": [
+       "debt:workflow_hygiene:github-workflows-auto-merge-small-prs-yml:b901a0390bd1f3a0",
+       "debt:workflow_hygiene:github-workflows-auto-triage-yml:036f036cc637d53f",
+       "debt:workflow_hygiene:github-workflows-backfill-releases-yml:97f55a7daa70a92d",
+       "debt:workflow_hygiene:github-workflows-cf-pr-preview-yml:f7a1a1098f7b0977",
+       "debt:workflow_hygiene:github-workflows-challenge-receipt-issuer-yml:9fb7fc06d4778db7",
+       "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2",
+       "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b",
+       "debt:workflow_hygiene:github-workflows-pr-guards-yml:faa60e755df62f9f",
+       "debt:workflow_hygiene:github-workflows-python-package-yml:a679ed0ef81e803c",
+       "debt:workflow_hygiene:github-workflows-sdk-tests-yml:978c15bb23bc6ef3",
+       "debt:workflow_hygiene:github-workflows-stale-bot-yml:530f8a30332df424",
+       "debt:workflow_hygiene:github-workflows-stargazer-heartbeat-yml:dd4c9efa2faf5ee1",
+       "debt:workflow_hygiene:github-workflows-upstream-approve-yml:98a1885bb302ca66",
+       "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5",
+       "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac",
+       "debt:workflow_hygiene:github-workflows-upstream-watcher-yml:1c35d150efb14249",
+       "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a"
+      ],
+      "decision": "Bounded repair exhausted its attempt ceiling on this routine. Decide whether the authority envelope is wrong, whether the finding is a Class C question in disguise, or whether the routine should be retired. Another attempt under the same envelope is not one of the options — that is what the ceiling already ruled out.",
+      "decisionId": "decision-a55558e591031f88c1dc",
+      "evidence": [
+       "debt:workflow_hygiene:github-workflows-auto-merge-small-prs-yml:b901a0390bd1f3a0 - attempts: 2; reason: rejected on attempt 2 of a 2-attempt ceiling; the envelope is the likelier defect (independent …",
+       "debt:workflow_hygiene:github-workflows-auto-triage-yml:036f036cc637d53f - attempts: 2; reason: verification escalated (independent verification by pi-herdr-batch11-verifier-55b938d79131 (pi,…",
+       "debt:workflow_hygiene:github-workflows-backfill-releases-yml:97f55a7daa70a92d - attempts: 2; reason: rejected on attempt 2 of a 2-attempt ceiling; the envelope is the likelier defect (independent …",
+       "debt:workflow_hygiene:github-workflows-cf-pr-preview-yml:f7a1a1098f7b0977 - attempts: 2; reason: verification escalated (independent verification by pi-herdr-batch11-verifier-52236ab2419b (pi,…",
+       "debt:workflow_hygiene:github-workflows-challenge-receipt-issuer-yml:9fb7fc06d4778db7 - attempts: 2; reason: verification escalated (independent verification by agy-hydrogen-verifier-7e42a9299170-a2 (gemi…",
+       "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2 - attempts: 2; reason: verification escalated (independent verification by pi:reviewer-shared (pi, effort high))",
+       "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b - attempts: 2; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:workflow_hygiene:github-workflows-pr-guards-yml:faa60e755df62f9f - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)",
+       "debt:workflow_hygiene:github-workflows-python-package-yml:a679ed0ef81e803c - attempts: 2; reason: verification escalated (mechanical verification (steward-20261212T165722Z-8620ceea219fb86b))",
+       "debt:workflow_hygiene:github-workflows-sdk-tests-yml:978c15bb23bc6ef3 - attempts: 1; reason: verification escalated (mechanical verification (steward-20261212T170503Z-094714898bc2be82))",
+       "debt:workflow_hygiene:github-workflows-stale-bot-yml:530f8a30332df424 - attempts: 1; reason: verification escalated (mechanical verification (steward-20261212T171432Z-c3c8d4bcb683351f))",
+       "debt:workflow_hygiene:github-workflows-stargazer-heartbeat-yml:dd4c9efa2faf5ee1 - attempts: 1; reason: verification escalated (mechanical verification (steward-20261212T172356Z-12d2cb42e9dd293a))",
+       "debt:workflow_hygiene:github-workflows-upstream-approve-yml:98a1885bb302ca66 - attempts: 2; reason: rejected on attempt 2 of a 2-attempt ceiling; the envelope is the likelier defect (independent …",
+       "debt:workflow_hygiene:github-workflows-upstream-close-children-yml:70ad79523d9da1c5 - attempts: 2; reason: rejected on attempt 2 of a 2-attempt ceiling; the envelope is the likelier defect (independent …",
+       "debt:workflow_hygiene:github-workflows-upstream-reject-yml:789e57c6f1aebdac - attempts: 2; reason: rejected on attempt 2 of a 2-attempt ceiling; the envelope is the likelier defect (independent …",
+       "debt:workflow_hygiene:github-workflows-upstream-watcher-yml:1c35d150efb14249 - attempts: 1; reason: verification escalated (mechanical verification (steward-20261212T173514Z-464909c6993336a9))",
+       "debt:workflow_hygiene:github-workflows-verify-evidence-yml:aacced23c627e88a - attempts: 2; reason: rejected on attempt 2 of a 2-attempt ceiling; the envelope is the likelier defect (mechanical v…"
+      ],
+      "links": [
+       "founder/steward/POLICY.yaml"
+      ],
+      "priority": 10,
+      "recommended": "Bounded repair under `workflow-timeout-repair` reached its attempt ceiling. The envelope is the likelier defect, not the attempt — the ceiling has already ruled out trying again under the same terms. The three answers worth weighing are: widen the envelope in `POLICY.yaml`, accept that this finding is a Class C question in disguise and rule on it directly, or retire the routine.",
+      "source": "escalated-lane",
+      "unblocks": "17 open Class C debt item(s) under lane-escalation/workflow-timeout-repair.",
+      "whyItMatters": "Bounded repair stopped: the attempt ceiling was reached, a verifier escalated, or a builder stopped. The envelope, not the attempt, is the likelier defect, and nothing retries until you rule."
+     }
+    ],
+    "operations": [
+     {
+      "detail": "independent verification by a37c3d44b0fa44254 (sonnet, effort medium): rejected - The census and registry facts hold, but the founder question is incomplete. It omits the recorded decision in #2564 to leave the registry pin as it is on purpos",
+      "kind": "failed_dispatch",
+      "subject": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac"
+     },
+     {
+      "detail": "builder stopped without a repair. Stop condition: gaia steward evidence accept exited 4: BLOCKED: provenance unavailable. Reason: 2 dispatch bundles match debt (a70dded8a763, cd01d314bde7); name the intended one with --bundle",
+      "kind": "builder_blocked",
+      "subject": "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f"
+     },
+     {
+      "detail": "builder stopped without a repair. Stop condition: gaia steward evidence accept exited 4: BLOCKED: provenance unavailable. Reason: 2 dispatch bundles match debt (1f2a10ba7b8e, ec2d93192b36); name the intended one with --bundle",
+      "kind": "builder_blocked",
+      "subject": "debt:credential_review:agents-skills-gaia-steward-pr-maintenance-skill-:37dbeaaeeecc79e3"
+     },
+     {
+      "detail": "builder stopped without a repair. Stop condition: gaia steward evidence accept exited 4: BLOCKED: provenance unavailable. Reason: 2 dispatch bundles match debt (221a936a434d, a3ccd5d1cac7); name the intended one with --bundle",
+      "kind": "builder_blocked",
+      "subject": "debt:credential_review:agents-skills-impeccable-scripts-detector-engine:ba1998a470fd5785"
+     },
+     {
+      "detail": "builder stopped without a repair. Stop condition: gaia steward evidence accept exited 4: BLOCKED: provenance unavailable. Reason: 2 dispatch bundles match debt (16d00af86195, f057d5c03f94); name the intended one with --bundle",
+      "kind": "builder_blocked",
+      "subject": "debt:credential_review:agents-skills-impeccable-scripts-live-browser-js:e545fe38dac6fa60"
+     },
+     {
+      "detail": "builder stopped without a repair. Stop condition: gaia steward evidence accept exited 4: BLOCKED: provenance unavailable. Reason: 2 dispatch bundles match debt (4bf772c12c54, 7997160a4225); name the intended one with --bundle",
+      "kind": "builder_blocked",
+      "subject": "debt:credential_review:agents-skills-impeccable-scripts-live-complete-m:e58de5a2048f4b1d"
+     },
+     {
+      "detail": "builder stopped without a repair. Stop condition: gaia steward evidence accept exited 4: BLOCKED: provenance unavailable. Reason: 2 dispatch bundles match debt (5082525413b9, 9e762cb26c45); name the intended one with --bundle",
+      "kind": "builder_blocked",
+      "subject": "debt:credential_review:agents-skills-impeccable-scripts-live-manual-edi:2651c98569e30fb4"
+     },
+     {
+      "detail": "builder stopped without a repair. Stop condition: BLOCKED: provenance unavailable (custody accept refused). Reason: gaia steward evidence accept exited 4: 2 dispatch bundles match the debt (22bb8921419d, 39108176c429), both for dispatch-92d1621fb8c0816c371c; an earlier build and verdict from the prior day's rejected attempt are also on the ref. Choosing a bundle would be a guess about provenance, so no work was done and no --bundle was passed.",
+      "kind": "builder_blocked",
+      "subject": "debt:credential_review:tests-steward-issuehygiene-test-b8-refusal-py:d0b6b153f8934eb2"
+     },
+     {
+      "detail": "builder stopped without a repair. Stop condition: builder could not complete the proof-transcript hand-off. Reason: Custody accept succeeded and one disposition record was committed on its branch, but the write of the proof transcript was denied by the auto-mode permission classifier, so no proof.json exists and publish-build was not run. The builder did not retry by another route and no work was published to custody. Nothing is claimed as built.",
+      "kind": "builder_blocked",
+      "subject": "debt:credential_review:tests-steward-test-sensors-render-py:29ea7b753c3540de"
+     },
+     {
+      "detail": "builder stopped without a repair. Stop condition: gaia steward evidence accept exited 4: BLOCKED: provenance unavailable. Reason: 2 dispatch bundles match debt (5d5fdb344529, 6f1b14878701); name the intended one with --bundle",
+      "kind": "builder_blocked",
+      "subject": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1"
+     },
+     {
+      "detail": "builder stopped without a repair. Stop condition: gaia steward evidence accept exited 4: BLOCKED: provenance unavailable. Reason: 2 dispatch bundles match debt (d245fe8961a5, f686c1af46b7); name the intended one with --bundle",
+      "kind": "builder_blocked",
+      "subject": "debt:trust_calibration_drift:emilkowalski-emil-design-eng:fa2ebd81b46cf27a"
+     },
+     {
+      "detail": "open issues 241 (bot 2, upstream children 66); closed this run 0 of 0 total; net change +0 since the previous run; ready (writes disabled): 43 proven closures",
+      "kind": "issue_backlog",
+      "subject": "issue backlog"
+     }
+    ],
+    "quiet": false,
+    "schemaVersion": "steward-desk-v1"
+   },
    "finishedAt": null,
    "floor": {
     "branch": "dev/steward-integration",
@@ -238888,7 +239112,7 @@
    "mode": "full",
    "modelIds": [],
    "mutated": false,
-   "nextAction": "",
+   "nextAction": "perform 8 pending action(s) (agent.build), record each with `gaia steward full record run-20261231T024912Z-3a487d1b <stepId> --input FILE`, then `gaia steward full run --resume run-20261231T024912Z-3a487d1b`",
    "options": {
     "afk": true,
     "agents": true,
@@ -239590,7 +239814,7 @@
    "sequence": 98,
    "sourceHead": "048eba2894611f291e3275591855433da45ff55e",
    "startedAt": "2026-12-31T02:49:12.158749Z",
-   "status": "active",
+   "status": "awaiting-action",
    "steps": [
     {
      "at": "2026-12-31T02:49:12.158749Z",
@@ -239695,7 +239919,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-31T03:14:02.352806Z",
+ "updatedAt": "2026-12-31T03:14:08.059874Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
