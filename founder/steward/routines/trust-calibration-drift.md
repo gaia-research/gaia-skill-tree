@@ -32,10 +32,13 @@ skill to be its own bucket's derived Origin, and `gaia dev calibrate` refuses
 either raise when it is not. For a non-frozen record whose 4★/5★ promotion
 target that gate refuses, the target becomes 4★ when a refused 5★ would still
 hold Origin at 4★, else the stored level when it is already 3★ or above, else
-3★. Such a finding carries `uniqueOriginCapped: true`. The cap only lowers a
-promotion target: it never creates a demotion finding for an existing 4★ that
-no longer holds Origin, and frozen records and the Suite branch are never
-capped (`TrustCalibrationDriftSensor._uniqueOriginCapFor`).
+3★. Such a finding carries `uniqueOriginCapped: true`; a record already at
+its capped level is aligned, not drift. The cap applies after the live-usage
+cap, so a target that cap already lowered to 3★ is not capped again and a
+finding never carries both flags. It only lowers a promotion target: it never
+creates a demotion finding for an existing 4★ that no longer holds Origin, and
+frozen records and the Suite branch are never capped
+(`TrustCalibrationDriftSensor._uniqueOriginCapFor`).
 
 ## What a packet may carry (enforced in code, `calibrationroute.py`)
 
