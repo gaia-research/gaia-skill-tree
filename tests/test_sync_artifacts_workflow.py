@@ -167,7 +167,7 @@ def test_every_declared_site_output_is_staged_or_left_out_for_a_reason(repo):
     # json-ld edits existing pages; a page is covered by the tracked-HTML rule.
     declared = {output for specs in (build.STAGE_SPECS, build.AUXILIARY_SPECS) for name, (_, outputs) in specs.items()
                 for output in outputs if output.startswith("docs/") and name != "json-ld"}
-    kinds = {"docs/u/": "example/index.html", "docs/og/": "example/card.svg"}
+    kinds = {"docs/u/": "example/index.html", "docs/named/records/": "example/skill.html", "docs/og/": "example/card.svg"}
     files = {path + kinds.get(path, "example.json") if path.endswith("/") else path for path in declared}
     writeFiles(repo, files)
     result = subprocess.run([sys.executable, ROOT / "scripts/stage_release_artifacts.py"], cwd=repo, check=True,

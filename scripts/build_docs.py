@@ -755,7 +755,8 @@ def build_html_cache_busting(check: bool) -> bool:
     )
     for path in sorted((ROOT / "docs").rglob("*.html")):
         rel = path.relative_to(ROOT / "docs")
-        if rel.parts[0] in ("u", "og") or "DRAFT" in rel.parts:
+        if (rel.parts[0] in ("u", "og") or "DRAFT" in rel.parts
+                or rel.parts[:2] == ("named", "records")):
             continue
         try:
             text = path.read_bytes().decode("utf-8")
@@ -815,6 +816,25 @@ def build_html_cache_busting(check: bool) -> bool:
             else:
                 path.write_bytes(updated_text.encode("utf-8"))
                 print(f"cache-bust: updated docs/{filename}")
+    # Static skill references are registered separately: their generator shares
+    # this CSS-only transform, so --cache-bust-only never needs registry data
+    # and does not inject JavaScript or no-cache meta into the no-JS pages.
+    reference_pages = sorted((ROOT / "docs" / "named" / "records").rglob("*.html"))
+    if reference_pages:
+        from generateSkillDossiers import MARKER, cache_bust_styles
+        for path in reference_pages:
+            original_text = path.read_bytes().decode("utf-8")
+            if MARKER not in original_text:
+                raise RuntimeError(f"Unowned file in generated references: {path}")
+            updated_text = cache_bust_styles(original_text, version)
+            if original_text != updated_text:
+                changed = True
+                rel = path.relative_to(ROOT / "docs").as_posix()
+                if check:
+                    print(f"diff docs/{rel} (cache busting / version stale)")
+                else:
+                    path.write_bytes(updated_text.encode("utf-8"))
+                    print(f"cache-bust: updated docs/{rel}")
     # Per-contributor profile pages: re-stamp with the generator's own transform
     # (version-only; it keeps the pages free of no-cache meta). build_profile_pages
     # compares trees ignoring version stamps, so without this step a regen never
