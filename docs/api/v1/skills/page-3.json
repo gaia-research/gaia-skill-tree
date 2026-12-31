@@ -1,6 +1,23 @@
 {
   "skills": [
     {
+      "id": "mattpocock/grill-me",
+      "name": "Grill Me",
+      "level": "3★",
+      "trustMagnitude": 63.71,
+      "overallTrustGrade": "B",
+      "fusionScore": 80.0,
+      "contributor": "mattpocock",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/mattpocock/grill-me.json"
+      },
+      "genericSkillRef": "interview-me"
+    },
+    {
       "id": "mattpocock/grill-with-docs",
       "name": "Grill With Docs",
       "level": "3★",
@@ -840,28 +857,11 @@
         "self": "/api/v1/skills/addy-osmani/shipping-and-launch.json"
       },
       "genericSkillRef": "finishing-a-development-branch"
-    },
-    {
-      "id": "addy-osmani/source-driven-development",
-      "name": "source-driven-development",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 60.0,
-      "contributor": "addy-osmani",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/addy-osmani/source-driven-development.json"
-      },
-      "genericSkillRef": "grounding"
     }
   ],
   "page": 3,
   "totalPages": 8,
-  "totalSkills": 380,
+  "totalSkills": 381,
   "_links": {
     "self": "/api/v1/skills/page-3.json",
     "prev": "/api/v1/skills/page-2.json",
