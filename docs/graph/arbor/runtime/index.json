@@ -63,19 +63,19 @@
       "id": "gaiabot/gaia-triage"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "c5b5c33b0dc968e142517b30e353784fa12707c813a70b419365646146614f70",
       "contentSha256": "3f338042745eb5b652fb334e7fef2cded5add21a27ced959558461e139d4fe6b",
       "id": "garrytan/careful"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "a33ea9cb7815e4aaec4b22550c587e7dda484a344a72e35070e2ad4e8985bf77",
       "contentSha256": "a835b396e4a87f861a3a3a1c6794655fca175203f8425077173463045c3e508f",
       "id": "garrytan/context-restore"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "b9e40ce9d5e72d2375e313185095e88e6980bdad0fb7112a624577d622cfd636",
       "contentSha256": "a20c8177280f40a843a32eeaa7bdbf7ca0d2ca0dacacbf6e34d2b63e689c9635",
       "id": "garrytan/context-save"
@@ -87,7 +87,7 @@
       "id": "garrytan/cso"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "676f4b37098f3ac14426c150844fa06a1e3085636a93e6caed327a1ea60250b8",
       "contentSha256": "1eb9392db8836494b5c42cb43e75eac861d05a7087aebd41556a722feb0324ca",
       "id": "garrytan/freeze"
@@ -105,25 +105,25 @@
       "id": "garrytan/gstack"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "e4c1b0ca2b04b68bcfc155335c8dca38b7521df6e1bfe5f692f4e6426984c13c",
       "contentSha256": "924f2484f03bf1c2d53f3dcc2ab8b3f8f82ab8b837ab47dbb65509edef45351c",
       "id": "garrytan/guard"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "31eb186d04abf9237fcf592b70c3e92e138c74e2073254d798849566ea4486cd",
       "contentSha256": "3e4638a7937f1bd8ffcb8985ee09988d0910ed2626402cdf24993d1b03652d16",
       "id": "garrytan/land-and-deploy"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "f4879228c3c71960098f7b81cc2c0f57e121fbc85143ebfe70df55aa75886ca1",
       "contentSha256": "266f1bbb6ce9f0036e0af82e91b94b50ad6200d42d81d4b8ef078bc1ebf7f26f",
       "id": "garrytan/qa-only"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "ccd5d7bde1313e889fcfb6818e3157d30f6fec3fbdb80d790f9be4954dc06a32",
       "contentSha256": "6e15d39020bdc2abfa38e513203be05e8583c59f14f82cf4fe14d0422cc13396",
       "id": "garrytan/qa"
@@ -135,7 +135,7 @@
       "id": "garrytan/remote-mcp"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "952ec1081efcc9726719257abcbf69cb890c3cb861e3d0c0d8ea8baa5611a958",
       "contentSha256": "834e21ede4a2f45205b23edb7f26080e599587f9710062250f62663d186ad765",
       "id": "garrytan/ship"
@@ -171,7 +171,7 @@
       "id": "huggingface/huggingface-llm-trainer"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "0e81891e1c8b72cf7e7d921af8f26abd4709310e9196c3b4e54c37b9ef0e03b3",
       "contentSha256": "b78e1f6c6752f00d116466d4d61671f2129a312d04b8c0915f0acc1d408348a8",
       "id": "huggingface/huggingface-vision-trainer"
@@ -189,13 +189,13 @@
       "id": "mattpocock/grill-me"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "9ad075a0676e63a2f9cf3255375b3f98e4eda0253ed1b0c777c77b79ec131a8c",
       "contentSha256": "8d8a891fb9effd773c71484ef01699dd452bfab66c6b9fc24b918649c4339ee7",
       "id": "mattpocock/grilling"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "86d08660b66d500399f739f23633381e6f3b2914bb79c701957d0a18f4eac726",
       "contentSha256": "fb23458098bb2eea695a906fe8b554be9bdbdda851fc1d87682ec23b80f1cff8",
       "id": "mattpocock/handoff"
@@ -207,7 +207,7 @@
       "id": "mattpocock/to-spec"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "deac6f7b00ec4a669d5ed7086e15002b69308201761539a55890afaf8ebaa125",
       "contentSha256": "eb07fcf50aea873ffa809407798eedb586193f7636950d27a457bfc61b7fa7f8",
       "id": "mattpocock/wayfinder"
@@ -231,19 +231,19 @@
       "id": "mbtiongson1/gaia-preview"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "6f30326384f4dc20050ed8ee02dd599f31ff1dd626e4d842359e9de9b94dbc46",
       "contentSha256": "80d1d5722419c551b463bbcceff643579086d586948ac50b51c20cb3231f13db",
       "id": "mbtiongson1/gaia-triage"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "70594ef32e77abccbbd13eafac770a7d5790099d98a727dc51ccaef09c6fbeb7",
       "contentSha256": "4b88547826efb8a6e989119a49267a85107bdd349d0de77ed71aa679923932b9",
       "id": "obra/brainstorming"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "5915c13cd763950da8e6f26d7bbce09a4f024edc14e1867a3b9d61293348d43c",
       "contentSha256": "17b6dbb5903798fd3cc06871b95e4c7ce16763dcc5182b8da5114845b9469b7a",
       "id": "obra/executing-plans"
@@ -255,13 +255,13 @@
       "id": "obra/receiving-code-review"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "bcffa30f3adc56da0e7880defc0f5451476b599fe344904d3ad949d41a1b368c",
       "contentSha256": "1de89db6429470eefe80ab16c65e7742ad96b1155ba4d3aef38715293baacf2e",
       "id": "obra/subagent-driven-development"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "0239acee1f7679dfddf3e0a280420e596ac8465c2d421b14f47fc419732440a7",
       "contentSha256": "cab03ead911bc4726d2f8249d84ab377e0256015e84bcfa53e686999526a70d9",
       "id": "obra/systematic-debugging"
