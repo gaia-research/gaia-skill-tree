@@ -26,6 +26,17 @@ evidence (founder ruling 2026-12-01: at least one OWN `github-stars-own`,
 4★+ raise. Such a finding carries `liveUsageCapped: true`; a record already at
 3★ in that state is aligned, not drift.
 
+A second cap applies on the Unique branch (no `suiteComponents`, META.md §4.1,
+founder ruling 2026-10-30, #2730): 4★ Unique and 5★ Unique Ultimate require the
+skill to be its own bucket's derived Origin, and `gaia dev calibrate` refuses
+either raise when it is not. For a non-frozen record whose 4★/5★ promotion
+target that gate refuses, the target becomes 4★ when a refused 5★ would still
+hold Origin at 4★, else the stored level when it is already 3★ or above, else
+3★. Such a finding carries `uniqueOriginCapped: true`. The cap only lowers a
+promotion target: it never creates a demotion finding for an existing 4★ that
+no longer holds Origin, and frozen records and the Suite branch are never
+capped (`TrustCalibrationDriftSensor._uniqueOriginCapFor`).
+
 ## What a packet may carry (enforced in code, `calibrationroute.py`)
 
 The sensor marks every finding the route may never carry `laneEligible: false`
