@@ -128,6 +128,16 @@
         "contributor": "cathrynlavery"
       }
     ],
+    "asset-validation-3d": [
+      {
+        "origin": true,
+        "level": "4★",
+        "status": "named",
+        "redacted": false,
+        "id": "el4cteo/blender-asset-qa",
+        "contributor": "el4cteo"
+      }
+    ],
     "audio-mixing": [
       {
         "origin": true,
@@ -2413,11 +2423,11 @@
       }
     ]
   },
-  "generatedAt": "2026-12-29T12:01:30Z",
+  "generatedAt": "2026-12-30T16:22:18Z",
   "summary": {
-    "total": 380,
+    "total": 381,
     "S": 3,
-    "A": 62,
+    "A": 63,
     "B": 66,
     "C": 247,
     "ungraded": 2,
@@ -2905,6 +2915,24 @@
         "github-stars-own": 56.45,
         "self-attestation": 5.0,
         "social-signal": 80.0
+      },
+      "origin": true,
+      "branch": "unique"
+    },
+    {
+      "skillId": "el4cteo/blender-asset-qa",
+      "tm": 138.42,
+      "grade": "A",
+      "currentStars": "4★",
+      "storedStars": "4★",
+      "mayStars": "4★",
+      "juneStars": "4★",
+      "g7Stars": "4★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "repo-own": 36.0,
+        "github-stars-own": 102.42
       },
       "origin": true,
       "branch": "unique"

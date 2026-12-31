@@ -1,12 +1,12 @@
 {
   "schema": "gaia.arbor-identity/v1",
-  "sourceRevision": "sha256:bb9ac7331738b02ac8511598913758bb92ce02eaadc19bafa048b2d93b0d8f64",
-  "sourceDigest": "sha256:fa8b8be7e1f8338c4086fc4308749400560402ee6e648e7c6d055a5c5e6da304",
-  "generatedAt": "2026-12-29T00:00:00.000Z",
+  "sourceRevision": "sha256:38cb5ec6435bc45385fdbe2521079dfb654f3fa2927f0fc2a1472a44d9333e74",
+  "sourceDigest": "sha256:69583968c734dc3eee814dc3fd7e99fff1bbb5722edc8820a5b3bc1b666d80b0",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
   "corpus": "https://gaiaskilltree.com",
   "derivation": "contentSha256 = sha256 of the bytes of registry/named/<id>.md at sourceRevision",
   "counts": {
-    "skills": 498
+    "skills": 499
   },
   "skills": {
     "0xdarkmatter/pytest-patterns": {
@@ -392,6 +392,13 @@
       "behavioralSha256": "cfc79f437df772db7afa837d796ff86727dcd334ef9156a2e532e5ed76ac65cc",
       "canonicalPath": "registry/named/egsecda/vocaloid-style-mv.md",
       "sourceUrl": "https://github.com/EGSECDA/vocaloid-style-mv-pipeline/blob/main/skills/vocaloid-style-mv/SKILL.md",
+      "skillFileSha256": null
+    },
+    "el4cteo/blender-asset-qa": {
+      "contentSha256": "c4b0bd14a77f69e2e8ffa218ebe73943240baa280e68e17ee8f8c3491cc2f9fe",
+      "behavioralSha256": "8c4c3ea8b9d33de77e29c21988244227804ec529af860db18ede79f135fdfd6b",
+      "canonicalPath": "registry/named/el4cteo/blender-asset-qa.md",
+      "sourceUrl": "https://github.com/EL4CTEO/blender-skills/blob/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e/skills/blender-asset-qa/SKILL.md",
       "skillFileSha256": null
     },
     "emilkowalski/animate": {
