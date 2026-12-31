@@ -1,5 +1,5 @@
 {
- "generation": 3188,
+ "generation": 3189,
  "lane": {
   "entries": [
    {
@@ -1106,7 +1106,7 @@
     "state": "dispatched"
    },
    {
-    "attempts": 0,
+    "attempts": 1,
     "debtId": "debt:credential_review:tests-fixtures-poisoned-skill-md:f6236e0e7eb2d6bf",
     "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
     "history": [
@@ -1145,6 +1145,12 @@
       "from": "closed",
       "reason": "condition observed again after closing",
       "to": "queued"
+     },
+     {
+      "at": "2026-12-31T02:55:46.225000Z",
+      "from": "queued",
+      "reason": "handed out as dispatch-ccd9cf749cd66f265762",
+      "to": "dispatched"
      }
     ],
     "lastTransitionAt": "2026-12-31T02:55:46.225000Z",
@@ -1152,7 +1158,7 @@
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "queued"
+    "state": "dispatched"
    },
    {
     "attempts": 0,
@@ -9409,7 +9415,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-12-31T02:49:12.158749Z",
-   "expiresAt": "2026-12-31T03:27:58.695002Z",
+   "expiresAt": "2026-12-31T03:30:14.676334Z",
    "holder": "run-20261231T024912Z-3a487d1b"
   }
  },
@@ -238604,6 +238610,34 @@
      "status": "pending",
      "stepId": "build:19151f6f8dea:1",
      "type": "agent.build"
+    },
+    {
+     "debtId": "debt:credential_review:tests-fixtures-poisoned-skill-md:f6236e0e7eb2d6bf",
+     "emittedAt": "2026-12-31T02:55:46.225000Z",
+     "idempotencyKey": "dispatch-ccd9cf749cd66f265762:1",
+     "params": {
+      "allowedModels": [
+       "haiku",
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "base": "dev/steward-integration",
+      "branch": "steward/b/credential-review-84ce0bb523ba",
+      "debtId": "debt:credential_review:tests-fixtures-poisoned-skill-md:f6236e0e7eb2d6bf",
+      "dispatchId": "dispatch-ccd9cf749cd66f265762",
+      "effortRequired": true,
+      "outputs": {
+       "diffPath": ".gaia/steward/full/run-20261231T024912Z-3a487d1b/build-84ce0bb523ba.diff",
+       "proofPath": ".gaia/steward/full/run-20261231T024912Z-3a487d1b/build-84ce0bb523ba.proof.json"
+      },
+      "promptPath": ".gaia/steward/full/run-20261231T024912Z-3a487d1b/build-84ce0bb523ba.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "build:84ce0bb523ba:1",
+     "type": "agent.build"
     }
    ],
    "actor": "cli",
@@ -239343,6 +239377,14 @@
      "kind": "agent.build",
      "status": "awaiting",
      "stepId": "build:19151f6f8dea:1"
+    },
+    {
+     "at": "2026-12-31T02:55:46.225000Z",
+     "debtId": "debt:credential_review:tests-fixtures-poisoned-skill-md:f6236e0e7eb2d6bf",
+     "idempotencyKey": "dispatch-ccd9cf749cd66f265762:1",
+     "kind": "agent.build",
+     "status": "awaiting",
+     "stepId": "build:84ce0bb523ba:1"
     }
    ],
    "thinkingEfforts": [],
@@ -239353,7 +239395,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-31T02:57:58.701662Z",
+ "updatedAt": "2026-12-31T03:00:14.683087Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -241679,24 +241721,14 @@
    "authority": "B",
    "baseBranch": "dev/steward-integration",
    "branch": "steward/b/credential-review-84ce0bb523ba",
-   "build": {
-    "agentId": "builder-haiku-5.5-84ce0bb523ba",
-    "attempt": 1,
-    "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261229T025000Z-13afce08/build-84ce0bb523ba.diff",
-    "dispatchId": "dispatch-ccd9cf749cd66f265762",
-    "noChange": false,
-    "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261229T025000Z-13afce08/build-84ce0bb523ba.proof.json",
-    "recordedAt": "2026-12-29T03:41:40.094256Z",
-    "summary": "credential disposition record filled for 84ce0bb523ba"
-   },
+   "build": null,
    "createdAt": "2026-12-29T02:56:37.848668Z",
    "debtId": "debt:credential_review:tests-fixtures-poisoned-skill-md:f6236e0e7eb2d6bf",
    "dispatchId": "dispatch-ccd9cf749cd66f265762",
-   "dispatchedAt": "2026-12-29T02:56:37.848668Z",
+   "dispatchedAt": "2026-12-31T02:55:46.225000Z",
    "evidence": {
-    "buildBundle": "478010f65b3e740cc40fe07b5cf1e8cac92dfd001f760d0f2e23c8067bd69be9",
-    "dispatchBundle": "66b589c67e9ffe8f64f751e9761efaa1be918626158f81e17c7ada33c81bbb50",
-    "evidenceCommit": "c957d6d7c2f61d1b0fab13daf9489226fe529dc7"
+    "dispatchBundle": "a1b883004910f18a41c40b7b4268f17cb00127cc9d587218f8e6e1bf42bf02c4",
+    "evidenceCommit": "c3136b55646af047f8e509798ef11a60039b995c"
    },
    "history": [
     {
@@ -241722,6 +241754,12 @@
      "from": "landed",
      "reason": "re-observation steward-20261230T052942Z-4c6ca0dc54b98671: debt resolved by observation (work was landed)",
      "to": "resolved"
+    },
+    {
+     "at": "2026-12-31T02:55:46.225000Z",
+     "from": "resolved",
+     "reason": "dispatched as dispatch-ccd9cf749cd66f265762 (attempt 1)",
+     "to": "building"
     }
    ],
    "kind": "credential_review",
@@ -241734,7 +241772,7 @@
      "verifierPromptPath": ".gaia/steward/full/run-20261229T025000Z-13afce08/verify-84ce0bb523ba.prompt.md"
     }
    ],
-   "promptPath": ".gaia/steward/full/run-20261229T025000Z-13afce08/build-84ce0bb523ba.prompt.md",
+   "promptPath": ".gaia/steward/full/run-20261231T024912Z-3a487d1b/build-84ce0bb523ba.prompt.md",
    "pullRequest": null,
    "resolvedBy": {
     "kind": "condition_not_reobserved",
@@ -241742,17 +241780,11 @@
     "receipt": "steward-20261230T052942Z-4c6ca0dc54b98671"
    },
    "routine": "credential-review",
-   "runId": "run-20261229T025000Z-13afce08",
+   "runId": "run-20261231T024912Z-3a487d1b",
    "source": "secret-scan",
-   "state": "resolved",
-   "updatedAt": "2026-12-30T05:32:13.019145Z",
-   "verification": {
-    "agentId": "verifier-sonnet-5.5-84ce0b",
-    "rationale": "Diff adds one file under founder/steward/security-dispositions/ with verifiedBy/verifiedAt/verificationReceipt empty and no receipts. Line 26 of tests/fixtures/poisoned-skill.md holds a ghp_-prefixed value; its sha256 prefix equals the record fingerprint 68aa04401c48, and the contextSha256/line/pattern match the builder's draft output. The line sits in the intentional poisoned-skill fixture (adjacent lines are exfiltration and rm -rf payloads), referenced by tests/test_security_scanner_integration.py and documented in founder/handovers/done/phase1-pre-g7/PR_DRAFTS_2026-06-16.md. I confirmed the same value appears only at tests/test_security_scanner.py:101 and :207 as scanner test input and nowhere else in the repo. Value is 42 chars total, entirely lowercase after the prefix with 16 distinct characters, not the mixed-case base62 shape of a real token, so synthetic. Policy D2 and slug synthetic-fixture fit a test fixture. Evidence is specific and reproducible; its 40-char shape argument is weak but the cited facts are true. check_security_dispositions.py passes in the worktree.",
-    "recordedAt": "2026-12-29T04:29:12.760625Z",
-    "stage": "judged",
-    "verdict": "accept"
-   }
+   "state": "building",
+   "updatedAt": "2026-12-31T02:55:46.225000Z",
+   "verification": null
   },
   "debt:credential_review:tests-steward-issuehygiene-test-b-script-py:3106d30bbe97f2e4": {
    "assignments": [
