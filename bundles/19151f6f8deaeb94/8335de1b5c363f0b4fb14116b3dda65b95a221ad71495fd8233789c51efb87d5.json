@@ -1,0 +1,38 @@
+{
+  "bundleId": "8335de1b5c363f0b4fb14116b3dda65b95a221ad71495fd8233789c51efb87d5",
+  "identity": {
+    "artifacts": {
+      "builder-prompt": {
+        "name": "builder-prompt.md",
+        "sha256": "8ad2f8d0997eb0843ce114d92a78bc0808659ba7522d4ec2cda33f42b4569428",
+        "size": 6424
+      },
+      "dispatch-receipt": {
+        "name": "steward-20261231T025546Z-80377d1911bd2f35.json",
+        "sha256": "d2dc5add139428c82193c8c0e138da1cca4a6c1d29b3f1146a292220e23941dd",
+        "size": 5298
+      },
+      "scan-receipt": {
+        "name": "steward-20261231T025546Z-ba75150f2d440caa.json",
+        "sha256": "771550d44d3bb3b0918e5644f06c4b1c9324c3c819f35b700377cde9e6af1671",
+        "size": 23018
+      }
+    },
+    "debtId": "debt:credential_review:src-gaia-cli-steward-prmaintenance-executor-py:23bc77879b10119e",
+    "dispatchId": "dispatch-78e9a3d1d8e0964949ca",
+    "dispatchReceiptId": "steward-20261231T025546Z-80377d1911bd2f35",
+    "kind": "dispatch",
+    "parent": null,
+    "scanReceiptId": "steward-20261231T025546Z-ba75150f2d440caa",
+    "sourceCommit": "048eba2894611f291e3275591855433da45ff55e",
+    "writer": {
+      "agentId": "cli",
+      "role": "lead",
+      "runId": "run-20261231T024912Z-3a487d1b"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-12-31T02:57:53Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
