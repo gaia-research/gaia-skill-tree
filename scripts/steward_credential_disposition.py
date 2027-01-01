@@ -30,7 +30,8 @@ record never ends.
 a record (the record without verifiedBy, verifiedAt and verificationReceipt).
 
 Default output is a JSON array on stdout. ``--write`` creates one file per
-finding under founder/steward/security-dispositions/ and refuses to overwrite.
+finding under founder/steward/security-dispositions/, refuses to overwrite, and
+prints on stderr which fields the builder fills and the allowed values.
 """
 from __future__ import annotations
 
@@ -221,7 +222,22 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         out.write_bytes(recordBytes(skeleton))
         print(out.relative_to(root).as_posix())
+    print(fillHint(), file=sys.stderr)
     return 0
+
+
+def fillHint() -> str:
+    """What a builder fills in each written skeleton, and with which values (#2854)."""
+
+    return (
+        "Fill these fields by editing each file above (they stay under the allowed path):\n"
+        f"  policy: one of {', '.join(sorted(records.POLICYDECISIONS))}\n"
+        f"  disposition: one of {', '.join(records.DISPOSITIONS)}\n"
+        f"  evidence: specific, reproducible text of at least {records.MINEVIDENCE} characters; describe the line, never quote it\n"
+        "  author: the agentId you report in your builder outcome (the receipt records it as builderAgentId)\n"
+        "Leave verifiedBy, verifiedAt and verificationReceipt empty. Then run: python scripts/check_security_dispositions.py\n"
+        "draft --write refuses to overwrite a record, so do not re-run it as proof; the checker is the proof."
+    )
 
 
 if __name__ == "__main__":
