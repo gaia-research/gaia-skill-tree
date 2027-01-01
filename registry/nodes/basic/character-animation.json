@@ -1,0 +1,22 @@
+{
+  "id": "character-animation",
+  "name": "Character Animation",
+  "type": "basic",
+  "description": "Designs an original drawn or 3D character, keeps it recognisable across poses, expressions and shots, and gives it performed motion.",
+  "prerequisites": [],
+  "derivatives": [],
+  "evidence": [],
+  "knownAgents": [],
+  "status": "provisional",
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "version": "0.1.0",
+  "timeline": [
+    {
+      "timestamp": "2026-12-29T11:20:04Z",
+      "action": "add",
+      "contributor": "mbtiongson1",
+      "details": "Added generic skill character-animation"
+    }
+  ]
+}

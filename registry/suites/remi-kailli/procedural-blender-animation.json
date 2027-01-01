@@ -1,0 +1,19 @@
+{
+  "id": "remi-kailli/procedural-blender-animation",
+  "name": "Procedural Blender Animation",
+  "contributor": "remi-kailli",
+  "description": "",
+  "version": "1.0.0",
+  "capstone": "remi-kailli/procedural-blender-animation",
+  "suites": [],
+  "standalones": [
+    "remi-kailli/three-d-body-animation",
+    "remi-kailli/three-d-character-modeling",
+    "remi-kailli/three-d-face-modeling",
+    "remi-kailli/three-d-modeling",
+    "remi-kailli/three-d-quality-review",
+    "remi-kailli/three-d-staging"
+  ],
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29"
+}

@@ -15,9 +15,12 @@
 | ◇ [ruvnet](../docs/u/ruvnet/)/agentdb | Fusion | 3★ | `/agent-memory-platform` |
 | ○ [panniantong](../docs/u/panniantong/)/agent-reach | Basic | 4★ | `/agent-reach` |
 | ◇ ████████/sparc-methodology | Fusion | — | `/agentic-workflow-design` |
+| ◇ [remi-kailli](../docs/u/remi-kailli/)/procedural-blender-animation | Fusion | 3★ | `/animated-3d-film` |
 | ◇ [emilkowalski](../docs/u/emilkowalski/)/animation-performance | Fusion | 4★ | `/animation-performance` |
+| ◇ [egsecda](../docs/u/egsecda/)/vocaloid-style-mv | Fusion | 3★ | `/anime-music-video` |
 | ○ ████████/hf-cli | Basic | — | `/api-call` |
 | ◇ [cathrynlavery](../docs/u/cathrynlavery/)/diagram-design | Fusion | 4★ | `/architecture-diagram` |
+| ○ [el4cteo](../docs/u/el4cteo/)/blender-asset-qa | Basic | 4★ | `/asset-validation-3d` |
 | ○ /audience-model | Basic | — | `/audience-model` |
 | ○ [disler](../docs/u/disler/)/auto-review | Basic | 2★ | `/auto-review` |
 | ◇ [garrytan](../docs/u/garrytan/)/smoke-test | Fusion | 2★ | `/automated-testing` |
@@ -26,6 +29,7 @@
 | ◇ [hikari9](../docs/u/hikari9/)/auto-office | Fusion | 3★ | `/autonomous-engineering-platform` |
 | ◇ [t3dotgg](../docs/u/t3dotgg/)/full-send | Fusion | 4★ | `/autonomous-pr-delivery` |
 | ◇ [mvanhorn](../docs/u/mvanhorn/)/last30days | Fusion | 4★ | `/autonomous-web-research` |
+| ○ /beat-synchronization | Basic | — | `/beat-synchronization` |
 | ○ /bioinformatic-sequence-analysis | Basic | — | `/bioinformatic-sequence-analysis` |
 | ○ [garrytan](../docs/u/garrytan/)/publish | Basic | 2★ | `/brain-publishing` |
 | ◇ [obra](../docs/u/obra/)/brainstorming | Fusion | 4★ | `/brainstorming` |
@@ -35,6 +39,8 @@
 | ◇ [santifer](../docs/u/santifer/)/career-ops | Fusion | 2★ | `/career-operations` |
 | ◇ [aj-geddes](../docs/u/aj-geddes/)/causal-inference | Fusion | 2★ | `/causal-inference` |
 | ○ /chain-of-thought | Basic | — | `/chain-of-thought` |
+| ○ [remi-kailli](../docs/u/remi-kailli/)/three-d-body-animation | Basic | 2★ | `/character-animation` |
+| ◇ [fahniazz](../docs/u/fahniazz/)/cartoon-3d-short | Fusion | 4★ | `/character-story-video` |
 | ◇ ████████/rdkit | Fusion | — | `/cheminformatics-analysis` |
 | ○ /chunk-document | Basic | — | `/chunk-document` |
 | ○ [garrytan](../docs/u/garrytan/)/citation-fixer | Basic | 2★ | `/cite-sources` |
@@ -98,7 +104,7 @@
 | ○ /generate-sql | Basic | — | `/generate-sql` |
 | ○ [upsonic](../docs/u/upsonic/)/unittest-generator | Basic | 2★ | `/generate-test` |
 | ○ /generate-text | Basic | — | `/generate-text` |
-| ◇ ████████/remotion-multimedia | Fusion | — | `/generative-media` |
+| ◇ [majidmanzarpour](../docs/u/majidmanzarpour/)/threejs-audio-generator | Fusion | 2★ | `/generative-media` |
 | ○ /genomic-data-retrieval | Basic | — | `/genomic-data-retrieval` |
 | ◇ [garrytan](../docs/u/garrytan/)/draft-in-voice | Fusion | 2★ | `/ghostwrite` |
 | ○ [ruvnet](../docs/u/ruvnet/)/agentic-jujutsu | Basic | 2★ | `/git-diff-risk-analysis` |
@@ -117,6 +123,7 @@
 | ○ [ruvnet](../docs/u/ruvnet/)/dual-coordinate | Basic | 2★ | `/hybrid-workflow-coordination` |
 | ○ /hypothesis-generate | Basic | — | `/hypothesis-generate` |
 | ○ /image-caption | Basic | — | `/image-caption` |
+| ◇ [img2threejs](../docs/u/img2threejs/)/img2threejs | Fusion | 4★ | `/image-to-procedural-3d` |
 | ○ [dietrichgebert](../docs/u/dietrichgebert/)/ponytail | Basic | 4★ | `/implement-with-discernment` |
 | ○ [wheresryan22](../docs/u/wheresryan22/)/anatomy | Basic | 4★ | `/interactive-mechanism-illustration` |
 | ◇ [mattpocock](../docs/u/mattpocock/)/grill-me | Fusion | 3★ | `/interview-me` |
@@ -129,9 +136,8 @@
 | ◇ ████████/huggingface-papers | Fusion | — | `/literature-review` |
 | ○ [firecrawl](../docs/u/firecrawl/)/firecrawl-research-index | Basic | 2★ | `/literature-search` |
 | ○ /logical-inference | Basic | — | `/logical-inference` |
-| ○ ████████/remotion-maps | Basic | — | `/map-animation` |
 | ○ /math-reason | Basic | — | `/math-reason` |
-| ◇ /mathematical-animation | Fusion | — | `/mathematical-animation` |
+| ◇ [adithya-s-k](../docs/u/adithya-s-k/)/manimce-best-practices | Fusion | 3★ | `/mathematical-animation` |
 | ◇ [mattpocock](../docs/u/mattpocock/)/misc | Fusion | 4★ | `/mattpocock-misc` |
 | ◇ /mcp-debugger-control | Fusion | — | `/mcp-debugger-control` |
 | ○ [garrytan](../docs/u/garrytan/)/chat-connectors | Basic | 2★ | `/mcp-integration` |
@@ -141,6 +147,7 @@
 | ◇ [t3dotgg](../docs/u/t3dotgg/)/full-stop | Fusion | 4★ | `/merge-ready-pr-delivery` |
 | ◇ /ml-artifact-management | Fusion | — | `/ml-artifact-management` |
 | ◇ /ml-pipeline | Fusion | — | `/ml-pipeline` |
+| ○ [remi-kailli](../docs/u/remi-kailli/)/three-d-character-modeling | Basic | 2★ | `/modeling-3d` |
 | ○ /molecular-databases | Basic | — | `/molecular-databases` |
 | ◇ [k-dense-ai](../docs/u/k-dense-ai/)/deepchem | Fusion | 3★ | `/molecular-machine-learning` |
 | ◇ /molecular-visualization | Fusion | — | `/molecular-visualization` |
@@ -150,6 +157,7 @@
 | ○ [ruvnet](../docs/u/ruvnet/)/github-multi-repo | Basic | 2★ | `/multi-repo-coordination` |
 | ◇ [ruvnet](../docs/u/ruvnet/)/ruflo | Fusion | 4★ | `/multi-topology-orchestration` |
 | ◇ ████████/transformers-js | Fusion | — | `/multimodal-reasoning` |
+| ◇ /music-video | Fusion | — | `/music-video` |
 | ◇ ████████/verify | Fusion | — | `/mutation-based-test-adequacy` |
 | ◇ [k-dense-ai](../docs/u/k-dense-ai/)/pytorch-lightning | Fusion | 2★ | `/neural-training-orchestration` |
 | ◇ /ontology-alignment | Fusion | — | `/ontology-alignment` |
@@ -167,6 +175,7 @@
 | ○ /plan-decompose | Basic | — | `/plan-decompose` |
 | ○ [disler](../docs/u/disler/)/plan-synthesis | Basic | 2★ | `/plan-synthesis` |
 | ◇ [ruvnet](../docs/u/ruvnet/)/ruflo-v3 | Fusion | 2★ | `/platform-modernization-sprint` |
+| ◇ [majidmanzarpour](../docs/u/majidmanzarpour/)/threejs-game-director | Fusion | 3★ | `/playable-3d-game` |
 | ◇ [t3dotgg](../docs/u/t3dotgg/)/babysit-pr | Fusion | 3★ | `/pr-ci-monitoring` |
 | ◇ [t3dotgg](../docs/u/t3dotgg/)/tstack | Fusion | 4★ | `/pr-lifecycle-orchestration` |
 | ◇ [addy-osmani](../docs/u/addy-osmani/)/spec-driven-development | Fusion | 3★ | `/prd-generation` |
@@ -189,6 +198,7 @@
 | ◇ /re-act-reasoning | Fusion | — | `/re-act-reasoning` |
 | ○ [vercel-labs](../docs/u/vercel-labs/)/vercel-react-best-practices | Basic | 4★ | `/react-performance-optimization` |
 | ◇ /real-time-voice-assistant | Fusion | — | `/real-time-voice-assistant` |
+| ○ [cloudai-x](../docs/u/cloudai-x/)/threejs-fundamentals | Basic | 3★ | `/realtime-3d-scenes` |
 | ◇ [ruvnet](../docs/u/ruvnet/)/reasoningbank | Fusion | 3★ | `/reasoning-pattern-bank` |
 | ◇ [t3dotgg](../docs/u/t3dotgg/)/sol-loop | Fusion | 4★ | `/receiving-code-review` |
 | ◇ /recursive-self-improvement | Fusion | — | `/recursive-self-improvement` |
@@ -212,6 +222,9 @@
 | ○ /scientific-visualization | Basic | — | `/scientific-visualization` |
 | ◇ /scientific-writing | Fusion | — | `/scientific-writing` |
 | ○ /score-relevance | Basic | — | `/score-relevance` |
+| ○ [greensock](../docs/u/greensock/)/gsap-scrolltrigger | Basic | 4★ | `/scroll-animation` |
+| ◇ [nateherkai](../docs/u/nateherkai/)/scroll-craft | Fusion | 3★ | `/scroll-driven-web-design` |
+| ◇ [scrolltide](../docs/u/scrolltide/)/scrolltide-ai-studio | Fusion | 3★ | `/scroll-world` |
 | ◇ /search-engine-optimization | Fusion | — | `/search-engine-optimization` |
 | ◇ [zhaoxuya520](../docs/u/zhaoxuya520/)/reverse-skill | Fusion | 4★ | `/security-audit` |
 | ○ /self-critique | Basic | — | `/self-critique` |
@@ -262,11 +275,10 @@
 | ○ [fahniazz](../docs/u/fahniazz/)/captions | Basic | 4★ | `/video-captions` |
 | ◇ [heygen-com](../docs/u/heygen-com/)/hyperframes | Fusion | 4★ | `/video-composition` |
 | ◇ [bradautomates](../docs/u/bradautomates/)/watch | Fusion | 2★ | `/video-intelligence` |
-| ○ ████████/remotion-interactivity | Basic | — | `/video-interactivity` |
 | ○ ████████/remotion-studio | Basic | — | `/video-preview` |
 | ○ [heygen-com](../docs/u/heygen-com/)/hyperframes-core | Basic | 3★ | `/video-rendering` |
-| ○ ████████/remotion-saas | Basic | — | `/video-saas` |
 | ○ [heygen-com](../docs/u/heygen-com/)/hyperframes-cli | Basic | 2★ | `/video-scaffolding` |
+| ◇ [tielixir](../docs/u/tielixir/)/blender-anything | Fusion | 4★ | `/video-to-3d` |
 | ○ [leonxlnx](../docs/u/leonxlnx/)/image-to-code-skill | Basic | 2★ | `/vision-qa` |
 | ◇ /voice-agent | Fusion | — | `/voice-agent` |
 | ◇ [garrytan](../docs/u/garrytan/)/voice-note-ingest | Fusion | 2★ | `/voice-knowledge-ingestion` |
@@ -292,11 +304,13 @@
 | ◉ [panniantong](../docs/u/panniantong/)/agent-reach | Unique Skill | 4★ | `/agent-reach` |
 | ◉ [emilkowalski](../docs/u/emilkowalski/)/animation-performance | Unique Skill | 4★ | `/animation-performance` |
 | ◉ [cathrynlavery](../docs/u/cathrynlavery/)/diagram-design | Unique Skill | 4★ | `/architecture-diagram` |
+| ◉ [el4cteo](../docs/u/el4cteo/)/blender-asset-qa | Unique Skill | 4★ | `/asset-validation-3d` |
 | ◉ [t3dotgg](../docs/u/t3dotgg/)/full-send | Unique Skill | 4★ | `/autonomous-pr-delivery` |
 | ◉ [mvanhorn](../docs/u/mvanhorn/)/last30days | Unique Skill | 4★ | `/autonomous-web-research` |
 | ◉ [obra](../docs/u/obra/)/brainstorming | Unique Skill | 4★ | `/brainstorming` |
 | ◉ [anthropics](../docs/u/anthropics/)/brand-guidelines | Unique Skill | 4★ | `/brand-guideline-application` |
 | ◉ [browser-use](../docs/u/browser-use/)/browser-harness | Unique Skill | 4★ | `/browser-control` |
+| ◉ [fahniazz](../docs/u/fahniazz/)/cartoon-3d-short | Unique Skill | 4★ | `/character-story-video` |
 | ◉ [emilkowalski](../docs/u/emilkowalski/)/write-swift | Unique Skill | 4★ | `/code-generation` |
 | ◉ [trailhq](../docs/u/trailhq/)/trail-code | Unique Skill | 4★ | `/codebase-graph-retrieval` |
 | ◉ [mksglu](../docs/u/mksglu/)/context-mode | Unique Skill | 4★ | `/context-safe-execution` |
@@ -305,6 +319,7 @@
 | ◉ [anthropics](../docs/u/anthropics/)/creating-financial-models | Unique Skill | 4★ | `/financial-modeling` |
 | ◉ [ayghri](../docs/u/ayghri/)/i-have-adhd | Unique Skill | 4★ | `/format-output` |
 | ◉ [nvidia](../docs/u/nvidia/)/accelerated-computing-cudf | Unique Skill | 4★ | `/gpu-dataframe-acceleration` |
+| ◉ [img2threejs](../docs/u/img2threejs/)/img2threejs | Unique Skill | 4★ | `/image-to-procedural-3d` |
 | ◉ [dietrichgebert](../docs/u/dietrichgebert/)/ponytail | Unique Skill | 4★ | `/implement-with-discernment` |
 | ◉ [wheresryan22](../docs/u/wheresryan22/)/anatomy | Unique Skill | 4★ | `/interactive-mechanism-illustration` |
 | ◉ [safishamsi](../docs/u/safishamsi/)/graphify | Unique Skill | 5★ | `/knowledge-graph-build` |
@@ -315,6 +330,7 @@
 | ◉ [t3dotgg](../docs/u/t3dotgg/)/sol-loop | Unique Skill | 4★ | `/receiving-code-review` |
 | ◉ [addy-osmani](../docs/u/addy-osmani/)/code-simplification | Unique Skill | 4★ | `/refactor-code` |
 | ◉ [leonxlnx](../docs/u/leonxlnx/)/cook | Unique Skill | 4★ | `/reference-guided-visual-iteration` |
+| ◉ [greensock](../docs/u/greensock/)/gsap-scrolltrigger | Unique Skill | 4★ | `/scroll-animation` |
 | ◉ [zhaoxuya520](../docs/u/zhaoxuya520/)/reverse-skill | Unique Skill | 4★ | `/security-audit` |
 | ◉ [obra](../docs/u/obra/)/subagent-driven-development | Unique Skill | 4★ | `/subagent-driven-development` |
 | ◉ [emilkowalski](../docs/u/emilkowalski/)/animate | Unique Skill | 4★ | `/timeline-animation` |
@@ -323,6 +339,7 @@
 | ◉ [obra](../docs/u/obra/)/using-git-worktrees | Unique Skill | 4★ | `/using-git-worktrees` |
 | ◉ [nextlevelbuilder](../docs/u/nextlevelbuilder/)/ui-ux-pro-max | Unique Skill | 4★ | `/ux-audit` |
 | ◉ [fahniazz](../docs/u/fahniazz/)/captions | Unique Skill | 4★ | `/video-captions` |
+| ◉ [tielixir](../docs/u/tielixir/)/blender-anything | Unique Skill | 4★ | `/video-to-3d` |
 | ◉ [emilkowalski](../docs/u/emilkowalski/)/mobile-native | Unique Skill | 4★ | `/web-best-practices` |
 | ◉ [firecrawl](../docs/u/firecrawl/)/firecrawl-build-scrape | Unique Skill | 4★ | `/web-scrape` |
 | ◉ [obra](../docs/u/obra/)/writing-plans | Unique Skill | 4★ | `/writing-plans` |
@@ -354,6 +371,7 @@
 | ○ Interactive Presentation Authoring | Intrinsic Skill | 2★ | `/interactive-presentation-authoring` |
 | ○ Knowledge Enrichment | Intrinsic Skill | 2★ | `/knowledge-enrichment` |
 | ○ Layered Sprite Construction | Intrinsic Skill | 3★ | `/layered-sprite-construction` |
+| ○ map-animation | Intrinsic Skill | — | `/map-animation` |
 | ○ MCP Server Deployment | Intrinsic Skill | 2★ | `/mcp-server-deployment` |
 | ○ Media Asset Orchestration | Intrinsic Skill | 2★ | `/media-asset-orchestration` |
 | ○ Object Detection | Intrinsic Skill | — | `/object-detection` |
@@ -362,8 +380,6 @@
 | ○ postgres-best-practices | Intrinsic Skill | 3★ | `/postgres-best-practices` |
 | ○ Prompt Caching | Intrinsic Skill | — | `/prompt-caching` |
 | ○ Quantum Circuit Programming | Intrinsic Skill | 2★ | `/quantum-circuit-programming` |
-| ○ Scroll-Driven Web Design | Intrinsic Skill | 3★ | `/scroll-driven-web-design` |
-| ○ Scroll World | Intrinsic Skill | 3★ | `/scroll-world` |
 | ○ Self-Consistency | Intrinsic Skill | — | `/self-consistency` |
 | ○ Semantic Cache | Intrinsic Skill | — | `/semantic-cache` |
 | ○ Sequential Agent Pipeline | Intrinsic Skill | 2★ | `/sequential-agent-pipeline` |
@@ -377,4 +393,6 @@
 | ○ Time Series Forecasting | Intrinsic Skill | — | `/time-series-forecasting` |
 | ○ Token Observability | Intrinsic Skill | — | `/token-observability` |
 | ○ Transactional Email Resend | Intrinsic Skill | — | `/transactional-email-resend` |
+| ○ video-interactivity | Intrinsic Skill | — | `/video-interactivity` |
+| ○ video-saas | Intrinsic Skill | — | `/video-saas` |
 

@@ -7,12 +7,13 @@
   "knownSkills": [],
   "proposedSkills": [
     {
-      "id": "playable-3d-game-development",
-      "name": "Playable 3D Game Development",
+      "id": "playable-3d-game",
+      "name": "Playable 3D Game",
       "type": "fusion",
       "prerequisites": [
         "code-generation",
-        "evaluate-output"
+        "evaluate-output",
+        "realtime-3d-scenes"
       ],
       "description": "Builds complete playable 3D games that run in the browser, taking a brief from a first playable loop through controls, game state, visual effects and interface, then checking play in a real browser before release.",
       "attribution": {
@@ -40,19 +41,19 @@
   ],
   "similarity": [
     {
-      "sourceSkillId": "playable-3d-game-development",
+      "sourceSkillId": "playable-3d-game",
       "targetSkillId": "test-driven-development",
       "score": 0.627,
       "reason": "Lexical similarity from Gaia push scan."
     },
     {
-      "sourceSkillId": "playable-3d-game-development",
+      "sourceSkillId": "playable-3d-game",
       "targetSkillId": "subagent-driven-development",
       "score": 0.618,
       "reason": "Lexical similarity from Gaia push scan."
     },
     {
-      "sourceSkillId": "playable-3d-game-development",
+      "sourceSkillId": "playable-3d-game",
       "targetSkillId": "company-knowledge-management",
       "score": 0.5,
       "reason": "Lexical similarity from Gaia push scan."

@@ -1,0 +1,22 @@
+{
+  "id": "modeling-3d",
+  "name": "3D Modeling",
+  "type": "basic",
+  "description": "Builds three-dimensional objects and sets as editable geometry in code or a 3D tool, with correct proportions, named parts and materials.",
+  "prerequisites": [],
+  "derivatives": [],
+  "evidence": [],
+  "knownAgents": [],
+  "status": "provisional",
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "version": "0.1.0",
+  "timeline": [
+    {
+      "timestamp": "2026-12-29T11:20:04Z",
+      "action": "add",
+      "contributor": "mbtiongson1",
+      "details": "Added generic skill modeling-3d"
+    }
+  ]
+}
