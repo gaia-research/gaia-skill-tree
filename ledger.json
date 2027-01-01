@@ -1,5 +1,5 @@
 {
- "generation": 3283,
+ "generation": 3284,
  "lane": {
   "entries": [
    {
@@ -1952,14 +1952,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-75d6670c48dea9f17344",
       "to": "dispatched"
+     },
+     {
+      "at": "2027-01-01T04:05:53.840231Z",
+      "from": "dispatched",
+      "reason": "accepted by independent verification (integration integrate by lead-sonnet-5.5-high; verified by verifier-sonnet-5.5-rendered-2d29)",
+      "to": "closed"
      }
     ],
-    "lastTransitionAt": "2027-01-01T02:56:04.139137Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2027-01-01T04:05:53.840231Z",
+    "lastVerdict": "accept",
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "closed"
    },
    {
     "attempts": 1,
@@ -242086,6 +242092,11 @@
      "debtId": "debt:credential_review:tests-test-badge-reconcile-py:7452cbfe6a821708",
      "emittedAt": "2027-01-01T04:00:42.066700Z",
      "idempotencyKey": "integrate:dispatch-75d6670c48dea9f17344:1",
+     "outcome": {
+      "by": "lead-sonnet-5.5-high",
+      "decision": "integrate",
+      "mergedSha": "5fc362146a4227d73e9e4a6de8094c264bc9abf1"
+     },
      "params": {
       "attempt": 1,
       "base": "dev/steward-integration",
@@ -242093,7 +242104,8 @@
       "debtId": "debt:credential_review:tests-test-badge-reconcile-py:7452cbfe6a821708",
       "diffPath": "/tmp/claude-0/-home-user-gaia-skill-tree/29abe428-0182-5cec-8ac7-a599291fb68b/scratchpad/wt/2d2943f87ed8/.gaia/steward/full/run-20270101T024911Z-c98a4e9f/build-2d2943f87ed8.diff"
      },
-     "status": "pending",
+     "recordedAt": "2027-01-01T04:05:53.840194Z",
+     "status": "done",
      "stepId": "integrate:2d2943f87ed8:1",
      "type": "lead.integrate"
     },
@@ -242285,6 +242297,13 @@
      "at": "2027-01-01T04:05:47.134522Z",
      "by": "lead-sonnet-5.5-high",
      "debtId": "debt:credential_review:tests-test-auth-py:7b9720f8dca397b9",
+     "decision": "integrate",
+     "type": "integrate"
+    },
+    {
+     "at": "2027-01-01T04:05:53.840231Z",
+     "by": "lead-sonnet-5.5-high",
+     "debtId": "debt:credential_review:tests-test-badge-reconcile-py:7452cbfe6a821708",
      "decision": "integrate",
      "type": "integrate"
     }
@@ -244789,11 +244808,11 @@
      "stepId": "integrate:4f36e8a63f05:1"
     },
     {
-     "at": "2027-01-01T04:00:42.066700Z",
+     "at": "2027-01-01T04:05:53.840194Z",
      "debtId": "debt:credential_review:tests-test-badge-reconcile-py:7452cbfe6a821708",
      "idempotencyKey": "integrate:dispatch-75d6670c48dea9f17344:1",
      "kind": "lead.integrate",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "integrate:2d2943f87ed8:1"
     },
     {
@@ -244836,11 +244855,11 @@
    "tokensOut": 0,
    "trigger": "scheduled",
    "unresolvedWork": [],
-   "updatedAt": "2027-01-01T04:05:47.134485Z"
+   "updatedAt": "2027-01-01T04:05:53.840194Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2027-01-01T04:05:47.140165Z",
+ "updatedAt": "2027-01-01T04:05:53.846045Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -248958,9 +248977,16 @@
      "from": "building",
      "reason": "independent verification by verifier-sonnet-5.5-rendered-2d29 (sonnet, effort medium)",
      "to": "verified"
+    },
+    {
+     "at": "2027-01-01T04:05:53.840231Z",
+     "from": "verified",
+     "reason": "integrated by lead-sonnet-5.5-high",
+     "to": "landed"
     }
    ],
    "kind": "credential_review",
+   "mergedSha": "5fc362146a4227d73e9e4a6de8094c264bc9abf1",
    "notes": [],
    "priorVerifications": [
     {
@@ -248975,8 +249001,8 @@
    "routine": "credential-review",
    "runId": "run-20270101T024911Z-c98a4e9f",
    "source": "secret-scan",
-   "state": "verified",
-   "updatedAt": "2027-01-01T04:00:42.066700Z",
+   "state": "landed",
+   "updatedAt": "2027-01-01T04:05:53.840231Z",
    "verification": {
     "agentId": "verifier-sonnet-5.5-rendered-2d29",
     "rationale": "Line 861 of tests/test_badge_reconcile.py is a prose comment; the runtime token is uuid4().hex generated at scripts/badge_reconcile.py:1591, never a literal. D2/harmless-pattern and evidence accurate; diff confined; verifier fields empty; proof covers items 1-4. The builder's two read-only out-of-list commands wrote nothing and are not material.",
