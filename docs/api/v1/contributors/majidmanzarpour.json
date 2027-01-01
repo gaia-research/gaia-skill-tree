@@ -1,0 +1,147 @@
+{
+  "handle": "majidmanzarpour",
+  "namedSkills": [
+    {
+      "id": "majidmanzarpour/threejs-game-director",
+      "name": "Three.js Game Director",
+      "level": "3★",
+      "trustMagnitude": 92.65,
+      "overallTrustGrade": "B",
+      "fusionScore": 269.28,
+      "contributor": "majidmanzarpour",
+      "type": "fusion",
+      "branch": "suite",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/majidmanzarpour/threejs-game-director.json"
+      },
+      "genericSkillRef": "playable-3d-game",
+      "suiteComponents": [
+        "majidmanzarpour/threejs-audio-generator",
+        "majidmanzarpour/threejs-debug-profiler",
+        "majidmanzarpour/threejs-game-ui-designer",
+        "majidmanzarpour/threejs-gameplay-systems",
+        "majidmanzarpour/threejs-image-generator",
+        "majidmanzarpour/threejs-qa-release"
+      ]
+    },
+    {
+      "id": "majidmanzarpour/threejs-audio-generator",
+      "name": "Three.js Audio Generator",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 40.0,
+      "contributor": "majidmanzarpour",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/majidmanzarpour/threejs-audio-generator.json"
+      },
+      "genericSkillRef": "generative-media"
+    },
+    {
+      "id": "majidmanzarpour/threejs-debug-profiler",
+      "name": "Three.js Debug Profiler",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 40.0,
+      "contributor": "majidmanzarpour",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/majidmanzarpour/threejs-debug-profiler.json"
+      },
+      "genericSkillRef": "systematic-debugging"
+    },
+    {
+      "id": "majidmanzarpour/threejs-game-ui-designer",
+      "name": "Three.js Game UI Designer",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 80.0,
+      "contributor": "majidmanzarpour",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/majidmanzarpour/threejs-game-ui-designer.json"
+      },
+      "genericSkillRef": "design-generation"
+    },
+    {
+      "id": "majidmanzarpour/threejs-gameplay-systems",
+      "name": "Three.js Gameplay Systems",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 60.0,
+      "contributor": "majidmanzarpour",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/majidmanzarpour/threejs-gameplay-systems.json"
+      },
+      "genericSkillRef": "playable-3d-game"
+    },
+    {
+      "id": "majidmanzarpour/threejs-image-generator",
+      "name": "Three.js Image Generator",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 0.0,
+      "contributor": "majidmanzarpour",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/majidmanzarpour/threejs-image-generator.json"
+      },
+      "genericSkillRef": "image-generate"
+    },
+    {
+      "id": "majidmanzarpour/threejs-qa-release",
+      "name": "Three.js QA Release",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 140.0,
+      "contributor": "majidmanzarpour",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/majidmanzarpour/threejs-qa-release.json"
+      },
+      "genericSkillRef": "e2e-testing"
+    }
+  ],
+  "namedSkillsCount": 7,
+  "topSkill": {
+    "id": "majidmanzarpour/threejs-game-director",
+    "level": "3★",
+    "trustMagnitude": 92.65
+  },
+  "prestigeScore": 392.05,
+  "gradeDistribution": {
+    "B": 1,
+    "C": 6
+  },
+  "_links": {
+    "self": "/api/v1/contributors/majidmanzarpour.json",
+    "list": "/api/v1/contributors/index.json"
+  }
+}

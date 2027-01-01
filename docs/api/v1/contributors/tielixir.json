@@ -1,0 +1,36 @@
+{
+  "handle": "tielixir",
+  "namedSkills": [
+    {
+      "id": "tielixir/blender-anything",
+      "name": "Blender Anything",
+      "level": "4★",
+      "trustMagnitude": 115.56,
+      "overallTrustGrade": "A",
+      "fusionScore": 120.0,
+      "contributor": "tielixir",
+      "type": "fusion",
+      "branch": "unique",
+      "rankWord": "Unique",
+      "medallion": "◉",
+      "_links": {
+        "self": "/api/v1/skills/tielixir/blender-anything.json"
+      },
+      "genericSkillRef": "video-to-3d"
+    }
+  ],
+  "namedSkillsCount": 1,
+  "topSkill": {
+    "id": "tielixir/blender-anything",
+    "level": "4★",
+    "trustMagnitude": 115.56
+  },
+  "prestigeScore": 115.56,
+  "gradeDistribution": {
+    "A": 1
+  },
+  "_links": {
+    "self": "/api/v1/contributors/tielixir.json",
+    "list": "/api/v1/contributors/index.json"
+  }
+}

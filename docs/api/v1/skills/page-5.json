@@ -1,6 +1,159 @@
 {
   "skills": [
     {
+      "id": "garrytan/mcp-access",
+      "name": "mcp-access",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 0.0,
+      "contributor": "garrytan",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/mcp-access.json"
+      },
+      "genericSkillRef": "mcp-integration"
+    },
+    {
+      "id": "garrytan/measure-before-you-fix",
+      "name": "measure-before-you-fix",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 40.0,
+      "contributor": "garrytan",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/measure-before-you-fix.json"
+      },
+      "genericSkillRef": "systematic-debugging"
+    },
+    {
+      "id": "garrytan/media-ingest",
+      "name": "media-ingest",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 100.0,
+      "contributor": "garrytan",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/media-ingest.json"
+      },
+      "genericSkillRef": "knowledge-harvest"
+    },
+    {
+      "id": "garrytan/meeting-ingestion",
+      "name": "meeting-ingestion",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 40.0,
+      "contributor": "garrytan",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/meeting-ingestion.json"
+      },
+      "genericSkillRef": "personal-knowledge-management"
+    },
+    {
+      "id": "garrytan/minion-orchestrator",
+      "name": "minion-orchestrator",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 80.0,
+      "contributor": "garrytan",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/minion-orchestrator.json"
+      },
+      "genericSkillRef": "multi-agent-orchestration-v"
+    },
+    {
+      "id": "garrytan/perplexity-research",
+      "name": "perplexity-research",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 60.0,
+      "contributor": "garrytan",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/perplexity-research.json"
+      },
+      "genericSkillRef": "research"
+    },
+    {
+      "id": "garrytan/plan-ceo-review",
+      "name": "Plan CEO Review",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 0.0,
+      "contributor": "garrytan",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/plan-ceo-review.json"
+      },
+      "genericSkillRef": "evaluate-output"
+    },
+    {
+      "id": "garrytan/plan-design-review",
+      "name": "Plan Design Review",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 0.0,
+      "contributor": "garrytan",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/plan-design-review.json"
+      },
+      "genericSkillRef": "ux-audit"
+    },
+    {
+      "id": "garrytan/plan-devex-review",
+      "name": "Plan DevEx Review",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 0.0,
+      "contributor": "garrytan",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/plan-devex-review.json"
+      },
+      "genericSkillRef": "ux-audit"
+    },
+    {
       "id": "garrytan/publish",
       "name": "publish",
       "level": "2★",
@@ -681,179 +834,26 @@
       "genericSkillRef": "design-system-extraction"
     },
     {
-      "id": "obra/dispatching-parallel-agents",
-      "name": "Dispatching Parallel Agents",
+      "id": "majidmanzarpour/threejs-audio-generator",
+      "name": "Three.js Audio Generator",
       "level": "2★",
       "trustMagnitude": 49.9,
       "overallTrustGrade": "C",
       "fusionScore": 40.0,
-      "contributor": "obra",
+      "contributor": "majidmanzarpour",
       "type": "fusion",
       "branch": "standard",
       "rankWord": "Named",
       "medallion": "◇",
       "_links": {
-        "self": "/api/v1/skills/obra/dispatching-parallel-agents.json"
+        "self": "/api/v1/skills/majidmanzarpour/threejs-audio-generator.json"
       },
-      "genericSkillRef": "dispatching-parallel-agents"
-    },
-    {
-      "id": "obra/writing-skills",
-      "name": "writing-skills",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 60.0,
-      "contributor": "obra",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/obra/writing-skills.json"
-      },
-      "genericSkillRef": "skill-authoring"
-    },
-    {
-      "id": "open-gsd/gsd-discuss-phase",
-      "name": "GSD Discuss Phase",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 40.0,
-      "contributor": "open-gsd",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/open-gsd/gsd-discuss-phase.json"
-      },
-      "genericSkillRef": "brainstorming"
-    },
-    {
-      "id": "open-gsd/gsd-execute-phase",
-      "name": "GSD Execute Phase",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 220.0,
-      "contributor": "open-gsd",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/open-gsd/gsd-execute-phase.json"
-      },
-      "genericSkillRef": "subagent-driven-development"
-    },
-    {
-      "id": "open-gsd/gsd-plan-phase",
-      "name": "GSD Plan Phase",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 40.0,
-      "contributor": "open-gsd",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/open-gsd/gsd-plan-phase.json"
-      },
-      "genericSkillRef": "writing-plans"
-    },
-    {
-      "id": "open-gsd/gsd-ship",
-      "name": "GSD Ship",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 80.0,
-      "contributor": "open-gsd",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/open-gsd/gsd-ship.json"
-      },
-      "genericSkillRef": "finishing-a-development-branch"
-    },
-    {
-      "id": "t3dotgg/file-pr",
-      "name": "file-pr",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 0.0,
-      "contributor": "t3dotgg",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/t3dotgg/file-pr.json"
-      },
-      "genericSkillRef": "pull-request-authoring"
-    },
-    {
-      "id": "t3dotgg/leaving-pr-comments",
-      "name": "leaving-pr-comments",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 0.0,
-      "contributor": "t3dotgg",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/t3dotgg/leaving-pr-comments.json"
-      },
-      "genericSkillRef": "format-output"
-    },
-    {
-      "id": "k-dense-ai/qiskit",
-      "name": "Qiskit Prompt Wrapper",
-      "level": "2★",
-      "trustMagnitude": 48.96,
-      "overallTrustGrade": "C",
-      "fusionScore": 0.0,
-      "contributor": "k-dense-ai",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/k-dense-ai/qiskit.json"
-      },
-      "genericSkillRef": "quantum-circuit-programming"
-    },
-    {
-      "id": "aj-geddes/causal-inference",
-      "name": "causal-inference",
-      "level": "2★",
-      "trustMagnitude": 48.62,
-      "overallTrustGrade": "C",
-      "fusionScore": 60.0,
-      "contributor": "aj-geddes",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/aj-geddes/causal-inference.json"
-      },
-      "genericSkillRef": "causal-inference"
+      "genericSkillRef": "generative-media"
     }
   ],
   "page": 5,
   "totalPages": 8,
-  "totalSkills": 360,
+  "totalSkills": 381,
   "_links": {
     "self": "/api/v1/skills/page-5.json",
     "prev": "/api/v1/skills/page-4.json",

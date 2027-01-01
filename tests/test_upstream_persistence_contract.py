@@ -14,7 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_watcher_scope_validates_without_normalization():
     from scripts.upstream_watcher.finder import iter_suite_skills
     paths = list(iter_suite_skills(ROOT / "registry/named"))
-    assert len(paths) == 24  # 23 original campaign suites + t3dotgg/tstack from pinned main 80fb535bb.
+    # A floor, not an exact count: 24 suites existed at pinned main 80fb535bb, and curation adds more.
+    assert len(paths) >= 24
     for path, _ in paths:
         before = path.read_bytes()
         _validate_proposed_named_record(str(ROOT), before.decode())

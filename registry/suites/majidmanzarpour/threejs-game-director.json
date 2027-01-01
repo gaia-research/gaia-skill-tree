@@ -1,0 +1,19 @@
+{
+  "id": "majidmanzarpour/threejs-game-director",
+  "name": "Threejs Game Director",
+  "contributor": "majidmanzarpour",
+  "description": "",
+  "version": "1.0.0",
+  "capstone": "majidmanzarpour/threejs-game-director",
+  "suites": [],
+  "standalones": [
+    "majidmanzarpour/threejs-audio-generator",
+    "majidmanzarpour/threejs-debug-profiler",
+    "majidmanzarpour/threejs-game-ui-designer",
+    "majidmanzarpour/threejs-gameplay-systems",
+    "majidmanzarpour/threejs-image-generator",
+    "majidmanzarpour/threejs-qa-release"
+  ],
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29"
+}

@@ -1,0 +1,98 @@
+{
+  "id": "el4cteo/blender-asset-qa",
+  "name": "Blender Asset QA",
+  "contributor": "el4cteo",
+  "level": "4★",
+  "type": "basic",
+  "status": "named",
+  "trustMagnitude": 138.42,
+  "overallTrustGrade": "A",
+  "branch": "unique",
+  "rankWord": "Unique",
+  "medallion": "◉",
+  "_links": {
+    "self": "/api/v1/skills/el4cteo/blender-asset-qa.json",
+    "contributor": "/api/v1/contributors/el4cteo.json",
+    "list": "/api/v1/skills/index.json"
+  },
+  "fusionScore": 0.0,
+  "fusionScoreVersion": "yggdrasil-iii-v1",
+  "fusionBreakdown": {
+    "directCount": 0,
+    "transitiveCount": 0,
+    "maxDepth": 0,
+    "nestedSuiteCount": 0
+  },
+  "title": "Blender Asset QA",
+  "genericSkillRef": "asset-validation-3d",
+  "origin": true,
+  "description": "Inspect generated Blender 3D meshes and assets for geometry and visual defects using structured review criteria.",
+  "apexGateStatus": {
+    "aGradedOriginsGte5": false,
+    "sourceTenureDaysGte180AorS": false,
+    "directNestedSuiteGte1": false,
+    "depth2OnlyReachableGte1": false,
+    "overallGradeS": false,
+    "apexPromotionPrSigned": false,
+    "crossOrgVerifier": null,
+    "systemWideCap": null
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/EL4CTEO/blender-skills",
+      "evaluator": "mbtiongson1",
+      "date": "2026-12-30",
+      "type": "repo-own",
+      "notes": "Verified 2026-12-30: 61 default-branch commits and 16 non-bot contributors, GitHub REST paginated; repository-wide shared metrics, not component-specific activity or individual authorship. Source repository owner EL4CTEO; component frontmatter credits blender-agent-skills, authorship unresolved.",
+      "commits": 61,
+      "contributors": 16,
+      "skillCountInRepo": 28,
+      "grade": "B"
+    },
+    {
+      "source": "https://github.com/EL4CTEO/blender-skills",
+      "evaluator": "mbtiongson1",
+      "date": "2026-12-30",
+      "type": "github-stars-own",
+      "notes": "Verified GitHub repository snapshot 2026-12-30: 8441 stars repository-wide, not component adoption; shared with sibling component, not independent evidence across skills.",
+      "stars": 8441,
+      "skillCountInRepo": 28,
+      "grade": "A"
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-12-30T16:13:59Z",
+      "action": "add",
+      "contributor": "mbtiongson1",
+      "details": "Added named skill el4cteo/blender-asset-qa"
+    },
+    {
+      "timestamp": "2026-12-30T16:15:36Z",
+      "action": "evidence_added",
+      "contributor": "mbtiongson1",
+      "details": "Added evidence from https://github.com/EL4CTEO/blender-skills (type: github-stars-own)"
+    },
+    {
+      "timestamp": "2026-12-30T16:17:44Z",
+      "action": "rank_up",
+      "contributor": "mbtiongson1",
+      "details": "Calibrated level from 1★ to 3★"
+    },
+    {
+      "timestamp": "2026-12-30T16:19:16Z",
+      "action": "recalibrate_trust_magnitude",
+      "contributor": "mbtiongson1",
+      "details": "TM (none) -> 138.42, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+    },
+    {
+      "timestamp": "2026-12-30T16:21:04Z",
+      "action": "rank_up",
+      "contributor": "mbtiongson1",
+      "details": "Calibrated level from 3★ to 4★"
+    }
+  ],
+  "links": {
+    "github": "https://github.com/EL4CTEO/blender-skills/blob/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e/skills/blender-asset-qa/SKILL.md"
+  }
+}
