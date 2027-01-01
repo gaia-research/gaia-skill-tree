@@ -378,6 +378,19 @@
       }
     },
     {
+      "handle": "el4cteo",
+      "namedSkills": 1,
+      "topSkill": {
+        "id": "el4cteo/blender-asset-qa",
+        "level": "4★",
+        "trustMagnitude": 138.42
+      },
+      "prestigeScore": 138.42,
+      "_links": {
+        "self": "/api/v1/contributors/el4cteo.json"
+      }
+    },
+    {
       "handle": "greensock",
       "namedSkills": 1,
       "topSkill": {
@@ -924,7 +937,7 @@
       }
     }
   ],
-  "totalContributors": 71,
+  "totalContributors": 72,
   "_links": {
     "self": "/api/v1/contributors/index.json"
   }

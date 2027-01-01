@@ -1,6 +1,23 @@
 {
   "skills": [
     {
+      "id": "ruvnet/pair-programming",
+      "name": "Pair Programming",
+      "level": "2★",
+      "trustMagnitude": 36.0,
+      "overallTrustGrade": "C",
+      "fusionScore": 220.0,
+      "contributor": "ruvnet",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/ruvnet/pair-programming.json"
+      },
+      "genericSkillRef": "subagent-driven-development"
+    },
+    {
       "id": "ruvnet/reasoningbank-intelligence",
       "name": "ReasoningBank Intelligence",
       "level": "2★",
@@ -530,7 +547,7 @@
   ],
   "page": 8,
   "totalPages": 8,
-  "totalSkills": 380,
+  "totalSkills": 381,
   "_links": {
     "self": "/api/v1/skills/page-8.json",
     "prev": "/api/v1/skills/page-7.json"
