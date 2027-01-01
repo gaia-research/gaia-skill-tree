@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "steward-credential-disposition-v3",
+  "debtId": "debt:credential_leak:tests-test-curation-assessment-py:b8c7a3d24c6492cf",
+  "path": "tests/test_curation_assessment.py",
+  "line": 437,
+  "pattern": "bearer-token",
+  "fingerprint": "5a3ec2abc81e",
+  "occurrence": 0,
+  "contextSha256": "8480475cd6f5ab36678ee7d1b2b8d90d00b026450593314a8575367df6a9c276",
+  "policy": "D2",
+  "disposition": "synthetic-fixture",
+  "evidence": "Line 437 of tests/test_curation_assessment.py is an assert inside the nested transport() function of test_native_jev_transport_success_two_calls_map_candidate (defined at line 420). It checks that the Authorization header equals the Bearer form of the test-local sentinel set via monkeypatch.setenv('TYPESAFE_API_KEY', ...) at line 428 of the same test. The sentinel carries the word 'synthetic' and is never a live issuer credential; the test docstring at lines 423-424 states it is synthetic and consumed only by the injected transport. The matched value is the test input, not a credential. Reproduce: sed -n '423,437p' tests/test_curation_assessment.py and confirm line 428 sets the env var and line 437 asserts the header. Provenance: the value is a literal inside the test file, not read from the environment or any secret store.",
+  "author": "builder-haiku-5.5-8789546d",
+  "verifiedBy": "",
+  "verifiedAt": "",
+  "verificationReceipt": "",
+  "founderRuling": "steward-credential-reconciliation-2283"
+}
