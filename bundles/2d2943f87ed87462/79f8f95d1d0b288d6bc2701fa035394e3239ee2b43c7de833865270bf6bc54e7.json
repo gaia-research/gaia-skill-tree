@@ -1,0 +1,35 @@
+{
+  "bundleId": "79f8f95d1d0b288d6bc2701fa035394e3239ee2b43c7de833865270bf6bc54e7",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "8a18445460114d9c2a079b7bed3225979027317b610cb79d3f65c03fcb682ff6",
+        "size": 2107
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "9896a6349a2de264cb8dee213e7b8385592e48452b48e2694e5884f61375482f",
+        "size": 2499
+      }
+    },
+    "debtId": "debt:credential_review:tests-test-badge-reconcile-py:7452cbfe6a821708",
+    "dispatchId": "dispatch-75d6670c48dea9f17344",
+    "dispatchReceiptId": "steward-20270101T030955Z-7bda0164cced5981",
+    "kind": "build",
+    "noChange": false,
+    "parent": "93531c73d6be154f46dc36a201901c438ca39606f563dd880cda7c192aa9671f",
+    "scanReceiptId": "steward-20270101T030955Z-f8e3300fe8e9ce5e",
+    "sourceCommit": "1a8b762439ccf2b525ce9c51bcd97df207188932",
+    "summary": "Record harmless-pattern credential disposition (D2) for test_badge_reconcile.py line 861 comment match",
+    "writer": {
+      "effort": "medium",
+      "model": "claude-haiku-5-5",
+      "role": "builder"
+    }
+  },
+  "meta": {
+    "createdAt": "2027-01-01T03:25:07Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}

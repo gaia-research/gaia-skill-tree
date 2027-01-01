@@ -1,0 +1,47 @@
+{
+ "schemaVersion": "steward-proof-transcript-v1",
+ "entries": [
+  {
+   "contractIndex": 1,
+   "command": "gaia steward scan --json",
+   "exitCode": 0,
+   "output": "scan exit 0; debtId debt:credential_review:tests-test-badge-reconcile-py:7452cbfe6a821708 present in scan output; the credential-review finding reproduces on the current head (scanner observed tests/test_badge_reconcile.py line 861, pattern credential-assignment, fingerprint a3522810e912, occurrence 0)."
+  },
+  {
+   "contractIndex": 1,
+   "command": "python scripts/steward_credential_disposition.py draft <debt id> --write",
+   "exitCode": 0,
+   "output": "founder/steward/security-dispositions/062a191c5b535bb7-a3522810e912-0.json"
+  },
+  {
+   "contractIndex": 2,
+   "command": "git diff --stat origin/dev/steward-integration...HEAD",
+   "exitCode": 0,
+   "output": ".../062a191c5b535bb7-a3522810e912-0.json               | 18 ++++++++++++++++++\n 1 file changed, 18 insertions(+)"
+  },
+  {
+   "contractIndex": 2,
+   "command": "python scripts/check_security_dispositions.py",
+   "exitCode": 0,
+   "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here"
+  },
+  {
+   "contractIndex": 2,
+   "command": "python -m pytest tests/steward/test_credential_dispositions.py",
+   "exitCode": 0,
+   "output": "257 passed in 8.56s"
+  },
+  {
+   "contractIndex": 3,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "Line 861 of tests/test_badge_reconcile.py is a prose comment inside test_cli_predispatch_exit_codes_and_pr_open_requires_token (starts at line 840). The credential-assignment match is the prose word token followed by a colon; no secret value is on the line. The token used at lines 862 and 893 is read at runtime from the reservation lock file (line 848), and scripts/badge_reconcile.py line 1591 generates it with uuid.uuid4().hex, so it is never a literal. The only caller is the pytest runner. Fingerprint a3522810e912 and contextSha256 6c1a0336c90c00966d2169c127e9ac4ae58df0ab986721d613e6573d89fea140 come from the draft. Disposition harmless-pattern under policy D2 (steward-security-fixtures-2283), matching precedent records for test files."
+  },
+  {
+   "contractIndex": 4,
+   "command": "python3 -c \"read founder/steward/security-dispositions/062a191c5b535bb7-a3522810e912-0.json and print verifiedBy, verifiedAt, verificationReceipt\"",
+   "exitCode": 0,
+   "output": "verifiedBy='' verifiedAt='' verificationReceipt=''"
+  }
+ ]
+}
