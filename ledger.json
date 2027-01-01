@@ -1,5 +1,5 @@
 {
- "generation": 3251,
+ "generation": 3252,
  "lane": {
   "entries": [
    {
@@ -241890,6 +241890,15 @@
      "debtId": "debt:credential_review:tests-test-badge-reconcile-py:7452cbfe6a821708",
      "emittedAt": "2027-01-01T02:56:04.139137Z",
      "idempotencyKey": "dispatch-75d6670c48dea9f17344:1",
+     "outcome": {
+      "agentId": "builder-haiku-5.5-2d2943f87ed8",
+      "diffPath": "/tmp/claude-0/-home-user-gaia-skill-tree/29abe428-0182-5cec-8ac7-a599291fb68b/scratchpad/wt/2d2943f87ed8/.gaia/steward/full/run-20270101T024911Z-c98a4e9f/build-2d2943f87ed8.diff",
+      "effort": "medium",
+      "model": "haiku",
+      "noChange": false,
+      "proofPath": "/tmp/claude-0/-home-user-gaia-skill-tree/29abe428-0182-5cec-8ac7-a599291fb68b/scratchpad/wt/2d2943f87ed8/.gaia/steward/full/run-20270101T024911Z-c98a4e9f/build-2d2943f87ed8.proof.json",
+      "summary": "D2 harmless-pattern disposition for the one credential match in tests/test_badge_reconcile.py"
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -241910,7 +241919,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20270101T024911Z-c98a4e9f/build-2d2943f87ed8.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2027-01-01T03:37:09.495400Z",
+     "status": "done",
      "stepId": "build:2d2943f87ed8:1",
      "type": "agent.build"
     },
@@ -242036,6 +242046,18 @@
      "model": "haiku",
      "role": "builder",
      "stepId": "build:8789546d61cc:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "builder-haiku-5.5-2d2943f87ed8",
+     "at": "2027-01-01T03:37:09.495434Z",
+     "costUsd": null,
+     "debtId": "debt:credential_review:tests-test-badge-reconcile-py:7452cbfe6a821708",
+     "effort": "medium",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:2d2943f87ed8:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -243026,6 +243048,12 @@
      "diffPath": "/tmp/claude-0/-home-user-gaia-skill-tree/29abe428-0182-5cec-8ac7-a599291fb68b/scratchpad/wt/8789546d61cc/.gaia/steward/full/run-20270101T024911Z-c98a4e9f/build-8789546d61cc.diff",
      "proofPath": "/tmp/claude-0/-home-user-gaia-skill-tree/29abe428-0182-5cec-8ac7-a599291fb68b/scratchpad/wt/8789546d61cc/.gaia/steward/full/run-20270101T024911Z-c98a4e9f/build-8789546d61cc.proof.json",
      "stepId": "build:8789546d61cc:1"
+    },
+    {
+     "debtId": "debt:credential_review:tests-test-badge-reconcile-py:7452cbfe6a821708",
+     "diffPath": "/tmp/claude-0/-home-user-gaia-skill-tree/29abe428-0182-5cec-8ac7-a599291fb68b/scratchpad/wt/2d2943f87ed8/.gaia/steward/full/run-20270101T024911Z-c98a4e9f/build-2d2943f87ed8.diff",
+     "proofPath": "/tmp/claude-0/-home-user-gaia-skill-tree/29abe428-0182-5cec-8ac7-a599291fb68b/scratchpad/wt/2d2943f87ed8/.gaia/steward/full/run-20270101T024911Z-c98a4e9f/build-2d2943f87ed8.proof.json",
+     "stepId": "build:2d2943f87ed8:1"
     }
    ],
    "pullRequests": [],
@@ -243120,11 +243148,11 @@
      "stepId": "build:4f36e8a63f05:1"
     },
     {
-     "at": "2027-01-01T02:56:04.139137Z",
+     "at": "2027-01-01T03:37:09.495400Z",
      "debtId": "debt:credential_review:tests-test-badge-reconcile-py:7452cbfe6a821708",
      "idempotencyKey": "dispatch-75d6670c48dea9f17344:1",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:2d2943f87ed8:1"
     },
     {
@@ -243143,11 +243171,11 @@
    "tokensOut": 0,
    "trigger": "scheduled",
    "unresolvedWork": [],
-   "updatedAt": "2027-01-01T03:33:02.956339Z"
+   "updatedAt": "2027-01-01T03:37:09.495400Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2027-01-01T03:33:02.959159Z",
+ "updatedAt": "2027-01-01T03:37:09.497660Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -247168,19 +247196,41 @@
    "verification": null
   },
   "debt:credential_review:tests-test-badge-reconcile-py:7452cbfe6a821708": {
-   "assignments": [],
+   "assignments": [
+    {
+     "agentId": "builder-haiku-5.5-2d2943f87ed8",
+     "at": "2027-01-01T03:37:09.495434Z",
+     "costUsd": null,
+     "effort": "medium",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:2d2943f87ed8:1",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "dev/steward-integration",
    "branch": "steward/b/credential-review-2d2943f87ed8",
-   "build": null,
+   "build": {
+    "agentId": "builder-haiku-5.5-2d2943f87ed8",
+    "attempt": 1,
+    "diffPath": "/tmp/claude-0/-home-user-gaia-skill-tree/29abe428-0182-5cec-8ac7-a599291fb68b/scratchpad/wt/2d2943f87ed8/.gaia/steward/full/run-20270101T024911Z-c98a4e9f/build-2d2943f87ed8.diff",
+    "dispatchId": "dispatch-75d6670c48dea9f17344",
+    "noChange": false,
+    "proofPath": "/tmp/claude-0/-home-user-gaia-skill-tree/29abe428-0182-5cec-8ac7-a599291fb68b/scratchpad/wt/2d2943f87ed8/.gaia/steward/full/run-20270101T024911Z-c98a4e9f/build-2d2943f87ed8.proof.json",
+    "recordedAt": "2027-01-01T03:37:09.495434Z",
+    "summary": "D2 harmless-pattern disposition for the one credential match in tests/test_badge_reconcile.py"
+   },
    "createdAt": "2027-01-01T02:56:04.139137Z",
    "debtId": "debt:credential_review:tests-test-badge-reconcile-py:7452cbfe6a821708",
    "dispatchId": "dispatch-75d6670c48dea9f17344",
    "dispatchedAt": "2027-01-01T02:56:04.139137Z",
    "evidence": {
+    "buildBundle": "86e14d3ada75d3813755e0359e3c38a3fe6deef829bfd139b3a3a2a41d51070a",
     "dispatchBundle": "93531c73d6be154f46dc36a201901c438ca39606f563dd880cda7c192aa9671f",
-    "evidenceCommit": "dcd0bae68109dfb3ff72ff42a0d0de3bc9959b62"
+    "evidenceCommit": "b807f7321c44498e933eb4179e8fe268af08809f"
    },
    "history": [
     {
@@ -247198,7 +247248,7 @@
    "runId": "run-20270101T024911Z-c98a4e9f",
    "source": "secret-scan",
    "state": "building",
-   "updatedAt": "2027-01-01T02:56:04.139137Z",
+   "updatedAt": "2027-01-01T03:37:09.495434Z",
    "verification": null
   },
   "debt:credential_review:tests-test-curation-assessment-py:7569c1f503357845": {
