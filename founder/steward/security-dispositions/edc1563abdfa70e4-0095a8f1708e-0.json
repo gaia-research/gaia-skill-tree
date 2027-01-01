@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "steward-credential-disposition-v3",
+  "debtId": "debt:credential_leak:tests-test-auth-py:edc1563abdfa70e4",
+  "path": "tests/test_auth.py",
+  "line": 406,
+  "pattern": "credential-assignment",
+  "fingerprint": "0095a8f1708e",
+  "occurrence": 0,
+  "contextSha256": "788527748df0352b0ee2e14744202520a7959796510672c4bf1f4f7b4d6c1867",
+  "policy": "D2",
+  "disposition": "synthetic-fixture",
+  "evidence": "Literal sentinel passed to Credentials() in test_save_uses_keyring_and_keeps_token_out_of_file at line 406. It is saved only into the in-file _FakeKeyring and asserted absent from the on-disk JSON. Fixture with no live value and no external source; the same fingerprint is a D2 fixture in the reviewed matrix.",
+  "author": "claude-routine",
+  "verifiedBy": "",
+  "verifiedAt": "",
+  "verificationReceipt": "",
+  "founderRuling": "steward-credential-reconciliation-2283"
+}

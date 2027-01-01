@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "steward-credential-disposition-v3",
+  "debtId": "debt:credential_leak:tests-test-auth-py:edc1563abdfa70e4",
+  "path": "tests/test_auth.py",
+  "line": 353,
+  "pattern": "credential-assignment",
+  "fingerprint": "7105abe1b034",
+  "occurrence": 0,
+  "contextSha256": "b4203d5dc0c7e43e2fa0788e36159c430b70aa6f88dfd3734f43f127461d7036",
+  "policy": "D2",
+  "disposition": "synthetic-fixture",
+  "evidence": "Literal sentinel passed to Credentials() in test_env_override_wins at line 353. Used only by that test's isolated TokenStore and never read from the environment or any external source. The reviewed D2 matrix row records this fingerprint as an ordinary fixture.",
+  "author": "claude-routine",
+  "verifiedBy": "",
+  "verifiedAt": "",
+  "verificationReceipt": "",
+  "founderRuling": "steward-credential-reconciliation-2283"
+}
