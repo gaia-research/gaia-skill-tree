@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "steward-credential-disposition-v3",
+  "debtId": "debt:credential_leak:tests-steward-issuehygiene-test-b7-scrub-py:c82313badc903f74",
+  "path": "tests/steward/issuehygiene/test_b7_scrub.py",
+  "line": 37,
+  "pattern": "jwt",
+  "fingerprint": "59b647a4197a",
+  "occurrence": 1,
+  "contextSha256": "ea9e5c2315bcaac3f27d63aa272e8ea821b90df3f78d3c49c53fd6c20e558654",
+  "policy": "D2",
+  "disposition": "synthetic-fixture",
+  "evidence": "JWT row (fingerprint 59b647a4197a): the header-declared fixture combines a minimal HS256 header, a numeric subject and the public RFC 7515 Appendix A.1 signature, so no live signing key is involved. Lines 36-37 sit in the SHAPES table of tests/steward/issuehygiene/test_b7_scrub.py, which the module header (lines 26-29) declares synthetic positive redaction fixtures (#2283 D2), not issuer-provided credentials. SHAPES is read only by the two parametrized scrub tests (lines 47-77); no other tracked file contains this value.",
+  "author": "builder-haiku-5.5-41a5d01d10c2",
+  "verifiedBy": "verifier-sonnet-5.5-41a5d0",
+  "verifiedAt": "2026-12-29T04:35:09Z",
+  "verificationReceipt": "cred-verify-41a5d01d10c2-20261229",
+  "founderRuling": "steward-credential-reconciliation-2283"
+}

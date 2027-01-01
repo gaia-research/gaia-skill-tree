@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "steward-credential-verification-receipt-v1",
+  "receiptId": "cred-verify-5ef56bbe58d9-20261230",
+  "action": "agent.verify",
+  "outcome": "verified",
+  "dispatchRule": "credential-review-disposition",
+  "reviewDebtId": "debt:credential_review:tests-steward-prmaintenance-test-coordination-py:9c240960c18c272f",
+  "builderAgentId": "builder-haiku-5.5-5ef56bbe",
+  "verifierAgentId": "verifier-sonnet-5.5-5ef56bbe58d9",
+  "recordedAt": "2026-12-30T05:21:27Z",
+  "records": [
+    "1b25b535d49b998c640a91ca846b7172488584804716a3c4246deb80d2b4adff"
+  ]
+}

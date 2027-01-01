@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "steward-credential-disposition-v3",
+  "debtId": "debt:credential_leak:tests-steward-issuehygiene-test-pilot-replay-har:0c482a7dec2a45cf",
+  "path": "tests/steward/issuehygiene/test_pilot_replay_hardening.py",
+  "line": 76,
+  "pattern": "credential-assignment",
+  "fingerprint": "64b97d51f67f",
+  "occurrence": 0,
+  "contextSha256": "f065d06850725fc066de03b98e2bde2d69b6dd7b206fd9b598615b979960b83b",
+  "policy": "D2",
+  "disposition": "synthetic-fixture",
+  "evidence": "Line 76 is a URL literal in the parametrize list at lines 72-81 of test_github_remote_forms_name_the_pilot_repository (test at lines 82-83), which asserts githubRepoOf(url) equals the pilot REPO. The flagged token is the userinfo placeholder in the authority; its secret slot is the literal word redacted, so the case checks that userinfo is stripped, not a credential. Sole caller of the value: githubRepoOf in src/gaia_cli/steward/issuehygiene/pilotledger.py line 84, a pure string parser with no network or environment read. Source of the value: authored in this test file, not read from the environment or any external source. Fingerprint 64b97d51f67f matches the debt observation of 2026-12-30T03:02:37Z; the flagged line is unchanged on this head. Decided under D2 (steward-security-fixtures-2283).",
+  "author": "claude-routine",
+  "verifiedBy": "verifier-sonnet-5.5-eb6ab1d19f54",
+  "verifiedAt": "2026-12-30T05:21:27Z",
+  "verificationReceipt": "cred-verify-eb6ab1d19f54-20261230",
+  "founderRuling": "steward-credential-reconciliation-2283"
+}

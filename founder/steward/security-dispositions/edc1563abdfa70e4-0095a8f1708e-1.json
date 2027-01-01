@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "steward-credential-disposition-v3",
+  "debtId": "debt:credential_leak:tests-test-auth-py:edc1563abdfa70e4",
+  "path": "tests/test_auth.py",
+  "line": 420,
+  "pattern": "credential-assignment",
+  "fingerprint": "0095a8f1708e",
+  "occurrence": 1,
+  "contextSha256": "64027621660fb79ec6e7191a1d397369304ba065f970f7c4ef6e61c726d3a6ca",
+  "policy": "D2",
+  "disposition": "synthetic-fixture",
+  "evidence": "Second occurrence of the same literal sentinel, passed to Credentials() in test_delete_clears_keyring at line 420. It is stored only in the in-file _FakeKeyring and deleted by the test. Fixture with no live value and no external source.",
+  "author": "claude-routine",
+  "verifiedBy": "verifier-sonnet-5.5-rendered-4f36",
+  "verifiedAt": "2027-01-01T04:05:12Z",
+  "verificationReceipt": "cred-verify-4f36e8a63f05-20270101",
+  "founderRuling": "steward-credential-reconciliation-2283"
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "steward-credential-disposition-v3",
+  "debtId": "debt:credential_leak:tests-steward-issuehygiene-test-b-script-py:82d92c373e57e5b6",
+  "path": "tests/steward/issuehygiene/test_b_script.py",
+  "line": 252,
+  "pattern": "credential-assignment",
+  "fingerprint": "7c6791c527dc",
+  "occurrence": 0,
+  "contextSha256": "2f5332a0761a7a72e49b0387291b3bbb3bf1179d460cf58de1e4c94567954ba6",
+  "policy": "D2",
+  "disposition": "harmless-pattern",
+  "evidence": "Line 252 is an assert that calls main with a forgeFactory lambda. The matched text is the lambda's second parameter name followed by a colon in the lambda signature, not a literal value. The lambda takes name and secret as parameters, ignores them and returns a replay object, so no string is bound or sent. The only enclosing test is the replay test that begins above this line in the same file. Decision: harmless code pattern (a parameter name) under policy D2; the scanner flags the parameter name, not a credential.",
+  "author": "claude-routine",
+  "verifiedBy": "verifier-sonnet-5.5-6fdad2",
+  "verifiedAt": "2026-12-29T04:35:09Z",
+  "verificationReceipt": "cred-verify-6fdad234a042-20261229",
+  "founderRuling": "steward-credential-reconciliation-2283"
+}

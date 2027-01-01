@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "steward-credential-disposition-v3",
+  "debtId": "debt:credential_leak:tests-steward-issuehygiene-test-b5-identity-py:affc47d215e53abe",
+  "path": "tests/steward/issuehygiene/test_b5_identity.py",
+  "line": 16,
+  "pattern": "credential-assignment",
+  "fingerprint": "9210a2236f68",
+  "occurrence": 0,
+  "contextSha256": "a6a10a6472c938427ab59a22d5016c7e588be785d8adde3fd45db08b40fbf096",
+  "policy": "D2",
+  "disposition": "synthetic-fixture",
+  "evidence": "Line 16 binds a short descriptive string constant in a test module. The header comment at line 6 declares it a local fake-transport sentinel. All four callers in the same file pass it to GhForge together with an injected fake Transport class, so no network credential is involved. The same fingerprint is already classified as a fixture in docs/agents/security/2283-dispositions.json, which records it at line 15; the line has since shifted by one.",
+  "author": "claude-routine",
+  "verifiedBy": "verifier-sonnet-5.5-3528f7",
+  "verifiedAt": "2026-12-29T04:35:09Z",
+  "verificationReceipt": "cred-verify-3528f76374dd-20261229",
+  "founderRuling": "steward-credential-reconciliation-2283"
+}

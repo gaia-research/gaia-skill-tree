@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "steward-credential-disposition-v3",
+  "debtId": "debt:credential_leak:tests-steward-test-desk-py:d1900b51970bdc61",
+  "path": "tests/steward/test_desk.py",
+  "line": 39,
+  "pattern": "aws-access-key-id",
+  "fingerprint": "1a5d44a2dca1",
+  "occurrence": 0,
+  "contextSha256": "2ceb4f82f36131e6387ee94e9cd9a67f153596e38c0f3afd8d765431a312fb9c",
+  "policy": "D2",
+  "disposition": "synthetic-fixture",
+  "evidence": "Line 39 is a module-level constant in tests/steward/test_desk.py that holds the AWS access key identifier AWS publishes in its own documentation as the placeholder example. It is not an issued key. The provenance comment at lines 34-35 of the same file states that the planted desk-redaction sentinels are synthetic positive fixtures and that no value was obtained from a credential issuer. Callers, checked by a file-scoped search of this file: the constant is read at line 187 (match field of a synthetic finding passed to _debt), line 189 (rawMatch field) and line 200 (the loop asserting the value never appears in rendered output). The matched text is the scanner's aws-access-key-id pattern on that line. Context hash 2ceb4f82 reproduced from the current head by the draft command and matches the FD-01 review list entry. Policy D2 (steward-security-fixtures-2283) covers retained synthetic test fixtures with unmistakable provenance.",
+  "author": "builder-haiku-5.5",
+  "verifiedBy": "verifier-sonnet-5.5-939d0ac8ca0a",
+  "verifiedAt": "2026-12-30T05:21:27Z",
+  "verificationReceipt": "cred-verify-939d0ac8ca0a-20261230",
+  "founderRuling": "steward-credential-reconciliation-2283"
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "steward-credential-disposition-v3",
+  "debtId": "debt:credential_leak:tests-steward-issuehygiene-test-b-script-py:82d92c373e57e5b6",
+  "path": "tests/steward/issuehygiene/test_b_script.py",
+  "line": 17,
+  "pattern": "credential-assignment",
+  "fingerprint": "7eb3777115fa",
+  "occurrence": 0,
+  "contextSha256": "258bd693f2c9db853e10b221af89a0e260be48d4c132ebab1aff2a48d094c321",
+  "policy": "D2",
+  "disposition": "synthetic-fixture",
+  "evidence": "Line 17 is a module-level constant in a test file. The module header comment declares it a local transport sentinel, never issuer-provided. The value is 27 characters with a ghp_ prefix, so its body is 23 characters; GitHub-issued classic tokens carry a 36-character body, so this cannot be a complete issued token. The exact value occurs in no other repository file (git grep, one file). Its only callers are in this file: GhForge constructors at lines 52, 64, 70, 72, 76, 78, 87 and 96, the Authorization header assertion at line 58, and the environment-isolation test at lines 199-200. Every call goes to FakeTransport, which records headers and returns canned responses, so no request leaves the process. Introduced with the test module in merge e9cd6f754. Decision: synthetic test fixture under policy D2; no issuer or revocation evidence indicates a live credential.",
+  "author": "claude-routine",
+  "verifiedBy": "verifier-sonnet-5.5-6fdad2",
+  "verifiedAt": "2026-12-29T04:35:09Z",
+  "verificationReceipt": "cred-verify-6fdad234a042-20261229",
+  "founderRuling": "steward-credential-reconciliation-2283"
+}

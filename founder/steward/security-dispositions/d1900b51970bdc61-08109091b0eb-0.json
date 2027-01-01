@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "steward-credential-disposition-v3",
+  "debtId": "debt:credential_leak:tests-steward-test-desk-py:d1900b51970bdc61",
+  "path": "tests/steward/test_desk.py",
+  "line": 189,
+  "pattern": "credential-assignment",
+  "fingerprint": "08109091b0eb",
+  "occurrence": 0,
+  "contextSha256": "ee7bb04ef92355b62a43f8d279f9f88fc67e5dcc946c96fbfc420af79d6e7a0b",
+  "policy": "D2",
+  "disposition": "synthetic-fixture",
+  "evidence": "Line 189 of tests/steward/test_desk.py is inside the test function that checks credential decisions never render the secret. It sets the rawMatch and token fields of a synthetic observed-state dict to the two module-level placeholder constants defined at lines 39-40. The line contains no new literal value; the matched credential-assignment pattern comes from the field name being set to a placeholder constant. The provenance comment at lines 34-35 of the same file states the sentinels are synthetic positive fixtures obtained from no credential issuer. Callers: only the test function itself, which passes the dict to _debt and asserts on the rendered desk output. Context hash ee7bb04e reproduced from the current head by the draft command and matches the FD-01 review list entry. Policy D2 (steward-security-fixtures-2283).",
+  "author": "builder-haiku-5.5",
+  "verifiedBy": "verifier-sonnet-5.5-939d0ac8ca0a",
+  "verifiedAt": "2026-12-30T05:21:27Z",
+  "verificationReceipt": "cred-verify-939d0ac8ca0a-20261230",
+  "founderRuling": "steward-credential-reconciliation-2283"
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "steward-credential-verification-receipt-v1",
+  "receiptId": "cred-verify-41a5d01d10c2-20261229",
+  "action": "agent.verify",
+  "outcome": "verified",
+  "dispatchRule": "credential-review-disposition",
+  "reviewDebtId": "debt:credential_review:tests-steward-issuehygiene-test-b7-scrub-py:5207312b06965a12",
+  "builderAgentId": "builder-haiku-5.5-41a5d01d10c2",
+  "verifierAgentId": "verifier-sonnet-5.5-41a5d0",
+  "recordedAt": "2026-12-29T04:35:09Z",
+  "records": [
+    "025f791c2bf289dd80c643ce63c8598a68487ec0883001a2181c3722180650fb",
+    "062fee81779a2770930e8344e0a6c1b54f93bd0d07a46a5e4a6787be1cf5a2cd",
+    "1d4f5232fd66cd2b90e9760b9c3860264215b469789449ed81559f15b53eabe4",
+    "4446e9cbb349acc357bd79960cc029b848aecba2bcba7f2821c983318cee5f39",
+    "4679cf823f9ab1023beebac841d85722da1c401a2a00ac0e0c7a93b580aa4aa0",
+    "6b3673ad6f03131663dd54ffb47950e453b319daaa71f69fb411424f1f602805",
+    "9da3d11496c62c05531a50ea6b1388b7ab7e4718000cca67e342beb403d2ea5e",
+    "a72498fc44851a0daeec347e72a84ef3fce08adf612f1f5119a9de3ffabb33d9",
+    "e0d4a55892327595d1141fee0f783e0c0299edb3a23c36dd5f45e670b8d4b89b",
+    "ebe0ed0deeb4174f3fc8a5a259a1949a9059be6d64118545a12f2adf622ce6db"
+  ]
+}
