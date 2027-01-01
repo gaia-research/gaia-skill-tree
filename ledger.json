@@ -1,5 +1,5 @@
 {
- "generation": 3282,
+ "generation": 3283,
  "lane": {
   "entries": [
    {
@@ -1921,14 +1921,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-6ff042f1e8f94a95a7de",
       "to": "dispatched"
+     },
+     {
+      "at": "2027-01-01T04:05:47.134522Z",
+      "from": "dispatched",
+      "reason": "accepted by independent verification (integration integrate by lead-sonnet-5.5-high; verified by verifier-sonnet-5.5-rendered-4f36)",
+      "to": "closed"
      }
     ],
-    "lastTransitionAt": "2027-01-01T02:56:04.139137Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2027-01-01T04:05:47.134522Z",
+    "lastVerdict": "accept",
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "closed"
    },
    {
     "attempts": 1,
@@ -242059,6 +242065,11 @@
      "debtId": "debt:credential_review:tests-test-auth-py:7b9720f8dca397b9",
      "emittedAt": "2027-01-01T04:00:36.024473Z",
      "idempotencyKey": "integrate:dispatch-6ff042f1e8f94a95a7de:1",
+     "outcome": {
+      "by": "lead-sonnet-5.5-high",
+      "decision": "integrate",
+      "mergedSha": "5fc362146a4227d73e9e4a6de8094c264bc9abf1"
+     },
      "params": {
       "attempt": 1,
       "base": "dev/steward-integration",
@@ -242066,7 +242077,8 @@
       "debtId": "debt:credential_review:tests-test-auth-py:7b9720f8dca397b9",
       "diffPath": "/tmp/claude-0/-home-user-gaia-skill-tree/29abe428-0182-5cec-8ac7-a599291fb68b/scratchpad/wt/4f36e8a63f05/.gaia/steward/full/run-20270101T024911Z-c98a4e9f/build-4f36e8a63f05.diff"
      },
-     "status": "pending",
+     "recordedAt": "2027-01-01T04:05:47.134485Z",
+     "status": "done",
      "stepId": "integrate:4f36e8a63f05:1",
      "type": "lead.integrate"
     },
@@ -242268,7 +242280,15 @@
    ],
    "ciResults": [],
    "costUsd": 0.0,
-   "decisions": [],
+   "decisions": [
+    {
+     "at": "2027-01-01T04:05:47.134522Z",
+     "by": "lead-sonnet-5.5-high",
+     "debtId": "debt:credential_review:tests-test-auth-py:7b9720f8dca397b9",
+     "decision": "integrate",
+     "type": "integrate"
+    }
+   ],
    "deferred": [],
    "desk": {
     "asOf": "2027-01-01T04:04:04.192596Z",
@@ -244761,11 +244781,11 @@
      "stepId": "verify:8789546d61cc:1"
     },
     {
-     "at": "2027-01-01T04:00:36.024473Z",
+     "at": "2027-01-01T04:05:47.134485Z",
      "debtId": "debt:credential_review:tests-test-auth-py:7b9720f8dca397b9",
      "idempotencyKey": "integrate:dispatch-6ff042f1e8f94a95a7de:1",
      "kind": "lead.integrate",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "integrate:4f36e8a63f05:1"
     },
     {
@@ -244816,11 +244836,11 @@
    "tokensOut": 0,
    "trigger": "scheduled",
    "unresolvedWork": [],
-   "updatedAt": "2027-01-01T04:00:48.167070Z"
+   "updatedAt": "2027-01-01T04:05:47.134485Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2027-01-01T04:04:21.759972Z",
+ "updatedAt": "2027-01-01T04:05:47.140165Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -248844,9 +248864,16 @@
      "from": "building",
      "reason": "independent verification by verifier-sonnet-5.5-rendered-4f36 (sonnet, effort medium)",
      "to": "verified"
+    },
+    {
+     "at": "2027-01-01T04:05:47.134522Z",
+     "from": "verified",
+     "reason": "integrated by lead-sonnet-5.5-high",
+     "to": "landed"
     }
    ],
    "kind": "credential_review",
+   "mergedSha": "5fc362146a4227d73e9e4a6de8094c264bc9abf1",
    "notes": [],
    "priorVerifications": [
     {
@@ -248861,8 +248888,8 @@
    "routine": "credential-review",
    "runId": "run-20270101T024911Z-c98a4e9f",
    "source": "secret-scan",
-   "state": "verified",
-   "updatedAt": "2027-01-01T04:00:36.024473Z",
+   "state": "landed",
+   "updatedAt": "2027-01-01T04:05:47.134522Z",
    "verification": {
     "agentId": "verifier-sonnet-5.5-rendered-4f36",
     "rationale": "All four flagged values in tests/test_auth.py (353, 368, 406, 420) are short synthetic Credentials() literals used with isolated stores or an in-file fake keyring; D2/synthetic-fixture labels and contextSha256 match the reviewed list; no secret reproduced; verifier fields empty; diff confined to founder/steward/security-dispositions/; proof covers items 1-4.",
