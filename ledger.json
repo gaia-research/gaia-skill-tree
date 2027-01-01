@@ -1,5 +1,5 @@
 {
- "generation": 3234,
+ "generation": 3235,
  "lane": {
   "entries": [
    {
@@ -1570,7 +1570,7 @@
     "state": "escalated"
    },
    {
-    "attempts": 0,
+    "attempts": 1,
     "debtId": "debt:credential_review:tests-steward-issuehygiene-test-pilot-replay-har:b69258cafaacde67",
     "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
     "history": [
@@ -1603,14 +1603,26 @@
       "from": "queued",
       "reason": "the condition is no longer observed",
       "to": "closed"
+     },
+     {
+      "at": "2027-01-01T02:56:04.139137Z",
+      "from": "closed",
+      "reason": "condition observed again after closing",
+      "to": "queued"
+     },
+     {
+      "at": "2027-01-01T02:56:04.139137Z",
+      "from": "queued",
+      "reason": "handed out as dispatch-9ce5bce8c6b5fbab29bd",
+      "to": "dispatched"
      }
     ],
-    "lastTransitionAt": "2026-12-31T03:22:09.920111Z",
+    "lastTransitionAt": "2027-01-01T02:56:04.139137Z",
     "lastVerdict": null,
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "closed"
+    "state": "dispatched"
    },
    {
     "attempts": 0,
@@ -1646,14 +1658,20 @@
       "from": "queued",
       "reason": "the condition is no longer observed",
       "to": "closed"
+     },
+     {
+      "at": "2027-01-01T02:56:04.139137Z",
+      "from": "closed",
+      "reason": "condition observed again after closing",
+      "to": "queued"
      }
     ],
-    "lastTransitionAt": "2026-12-31T03:22:09.920111Z",
+    "lastTransitionAt": "2027-01-01T02:56:04.139137Z",
     "lastVerdict": null,
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "closed"
+    "state": "queued"
    },
    {
     "attempts": 0,
@@ -1689,14 +1707,20 @@
       "from": "queued",
       "reason": "the condition is no longer observed",
       "to": "closed"
+     },
+     {
+      "at": "2027-01-01T02:56:04.139137Z",
+      "from": "closed",
+      "reason": "condition observed again after closing",
+      "to": "queued"
      }
     ],
-    "lastTransitionAt": "2026-12-31T03:22:09.920111Z",
+    "lastTransitionAt": "2027-01-01T02:56:04.139137Z",
     "lastVerdict": null,
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "closed"
+    "state": "queued"
    },
    {
     "attempts": 0,
@@ -1732,14 +1756,20 @@
       "from": "queued",
       "reason": "the condition is no longer observed",
       "to": "closed"
+     },
+     {
+      "at": "2027-01-01T02:56:04.139137Z",
+      "from": "closed",
+      "reason": "condition observed again after closing",
+      "to": "queued"
      }
     ],
-    "lastTransitionAt": "2026-12-31T03:22:09.920111Z",
+    "lastTransitionAt": "2027-01-01T02:56:04.139137Z",
     "lastVerdict": null,
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "closed"
+    "state": "queued"
    },
    {
     "attempts": 0,
@@ -1775,14 +1805,20 @@
       "from": "queued",
       "reason": "the condition is no longer observed",
       "to": "closed"
+     },
+     {
+      "at": "2027-01-01T02:56:04.139137Z",
+      "from": "closed",
+      "reason": "condition observed again after closing",
+      "to": "queued"
      }
     ],
-    "lastTransitionAt": "2026-12-31T03:22:09.920111Z",
+    "lastTransitionAt": "2027-01-01T02:56:04.139137Z",
     "lastVerdict": null,
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "closed"
+    "state": "queued"
    },
    {
     "attempts": 1,
@@ -9529,7 +9565,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2027-01-01T02:49:11.177761Z",
-   "expiresAt": "2027-01-01T03:25:58.825430Z",
+   "expiresAt": "2027-01-01T03:28:14.989278Z",
    "holder": "run-20270101T024911Z-c98a4e9f"
   }
  },
@@ -241544,7 +241580,36 @@
    "updatedAt": "2026-12-31T03:16:56.030946Z"
   },
   "run-20270101T024911Z-c98a4e9f": {
-   "actions": [],
+   "actions": [
+    {
+     "debtId": "debt:credential_review:tests-steward-issuehygiene-test-pilot-replay-har:b69258cafaacde67",
+     "emittedAt": "2027-01-01T02:56:04.139137Z",
+     "idempotencyKey": "dispatch-9ce5bce8c6b5fbab29bd:1",
+     "params": {
+      "allowedModels": [
+       "haiku",
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "base": "dev/steward-integration",
+      "branch": "steward/b/credential-review-eb6ab1d19f54",
+      "debtId": "debt:credential_review:tests-steward-issuehygiene-test-pilot-replay-har:b69258cafaacde67",
+      "dispatchId": "dispatch-9ce5bce8c6b5fbab29bd",
+      "effortRequired": true,
+      "outputs": {
+       "diffPath": ".gaia/steward/full/run-20270101T024911Z-c98a4e9f/build-eb6ab1d19f54.diff",
+       "proofPath": ".gaia/steward/full/run-20270101T024911Z-c98a4e9f/build-eb6ab1d19f54.proof.json"
+      },
+      "promptPath": ".gaia/steward/full/run-20270101T024911Z-c98a4e9f/build-eb6ab1d19f54.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "build:eb6ab1d19f54:1",
+     "type": "agent.build"
+    }
+   ],
    "actor": "cli",
    "agentAssignments": [],
    "branches": [],
@@ -242274,6 +242339,14 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:class_a"
+    },
+    {
+     "at": "2027-01-01T02:56:04.139137Z",
+     "debtId": "debt:credential_review:tests-steward-issuehygiene-test-pilot-replay-har:b69258cafaacde67",
+     "idempotencyKey": "dispatch-9ce5bce8c6b5fbab29bd:1",
+     "kind": "agent.build",
+     "status": "awaiting",
+     "stepId": "build:eb6ab1d19f54:1"
     }
    ],
    "thinkingEfforts": [],
@@ -242284,7 +242357,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2027-01-01T02:55:58.826878Z",
+ "updatedAt": "2027-01-01T02:58:14.996016Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -245604,24 +245677,14 @@
    "authority": "B",
    "baseBranch": "dev/steward-integration",
    "branch": "steward/b/credential-review-eb6ab1d19f54",
-   "build": {
-    "agentId": "builder-haiku-5.5-eb6ab1d19f54",
-    "attempt": 1,
-    "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261230T025024Z-26c29f73/build-eb6ab1d19f54.diff",
-    "dispatchId": "dispatch-9ce5bce8c6b5fbab29bd",
-    "noChange": false,
-    "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261230T025024Z-26c29f73/build-eb6ab1d19f54.proof.json",
-    "recordedAt": "2026-12-30T04:26:04.786734Z",
-    "summary": "credential-review disposition record(s) drafted for one test file, evidence described without quoting; verified fields left empty"
-   },
+   "build": null,
    "createdAt": "2026-12-30T02:57:06.158314Z",
    "debtId": "debt:credential_review:tests-steward-issuehygiene-test-pilot-replay-har:b69258cafaacde67",
    "dispatchId": "dispatch-9ce5bce8c6b5fbab29bd",
-   "dispatchedAt": "2026-12-30T02:57:06.158314Z",
+   "dispatchedAt": "2027-01-01T02:56:04.139137Z",
    "evidence": {
-    "buildBundle": "b81976bf527461de16b3ff3e03924b16d9e01d5271a171d444980975e5c3718d",
-    "dispatchBundle": "b8ac1170646748a48d7be7adfcb61164474445d995525c011b2419a9da8d5c90",
-    "evidenceCommit": "8bc8bd37eb676dbb21cee640edc4f96c57a0f206"
+    "dispatchBundle": "e984376619b82bd2ee61c36db210d1133d2e2180133c5cc28437220692404a60",
+    "evidenceCommit": "c7a10c47d301c7c11bd5ad7a4c770b529dfcb5f2"
    },
    "history": [
     {
@@ -245647,6 +245710,12 @@
      "from": "landed",
      "reason": "re-observation steward-20261230T052942Z-4c6ca0dc54b98671: debt resolved by observation (work was landed)",
      "to": "resolved"
+    },
+    {
+     "at": "2027-01-01T02:56:04.139137Z",
+     "from": "resolved",
+     "reason": "dispatched as dispatch-9ce5bce8c6b5fbab29bd (attempt 1)",
+     "to": "building"
     }
    ],
    "kind": "credential_review",
@@ -245660,7 +245729,7 @@
      "verifierPromptPath": ".gaia/steward/full/run-20261230T025024Z-26c29f73/verify-eb6ab1d19f54.prompt.md"
     }
    ],
-   "promptPath": ".gaia/steward/full/run-20261230T025024Z-26c29f73/build-eb6ab1d19f54.prompt.md",
+   "promptPath": ".gaia/steward/full/run-20270101T024911Z-c98a4e9f/build-eb6ab1d19f54.prompt.md",
    "pullRequest": {
     "number": 2853,
     "repo": "gaia-research/gaia-skill-tree"
@@ -245673,17 +245742,11 @@
     "verifiedBy": "verifier-sonnet-5.5-eb6ab1d19f54"
    },
    "routine": "credential-review",
-   "runId": "run-20261230T025024Z-26c29f73",
+   "runId": "run-20270101T024911Z-c98a4e9f",
    "source": "secret-scan",
-   "state": "resolved",
-   "updatedAt": "2026-12-30T05:32:13.019145Z",
-   "verification": {
-    "agentId": "verifier-sonnet-5.5-eb6ab1d19f54",
-    "rationale": "Independent re-derivation: finding reproduces (line 76, fingerprint 64b97d51f67f); the secret slot of the URL literal is the placeholder word, sole consumer is a pure regex parser; D2 synthetic-fixture correct; scope confined, verification fields empty; checker exit 0. Verifier's own custody retrieval reported two evidence chains for the debt and was not resolved by the verifier.",
-    "recordedAt": "2026-12-30T05:19:15.103289Z",
-    "stage": "judged",
-    "verdict": "accept"
-   }
+   "state": "building",
+   "updatedAt": "2027-01-01T02:56:04.139137Z",
+   "verification": null
   },
   "debt:credential_review:tests-steward-prmaintenance-test-coordination-pr:c446e238e7fcd4ce": {
    "assignments": [
