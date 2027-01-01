@@ -1,5 +1,5 @@
 {
- "generation": 3238,
+ "generation": 3239,
  "lane": {
   "entries": [
    {
@@ -1790,7 +1790,7 @@
     "state": "dispatched"
    },
    {
-    "attempts": 0,
+    "attempts": 1,
     "debtId": "debt:credential_review:tests-steward-test-desk-py:bbe4127f5cb98ed0",
     "firstQueuedAt": "2026-12-23T03:07:05.823373Z",
     "history": [
@@ -1829,6 +1829,12 @@
       "from": "closed",
       "reason": "condition observed again after closing",
       "to": "queued"
+     },
+     {
+      "at": "2027-01-01T02:56:04.139137Z",
+      "from": "queued",
+      "reason": "handed out as dispatch-12201863bbe588ffaf5d",
+      "to": "dispatched"
      }
     ],
     "lastTransitionAt": "2027-01-01T02:56:04.139137Z",
@@ -1836,7 +1842,7 @@
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "queued"
+    "state": "dispatched"
    },
    {
     "attempts": 1,
@@ -9583,7 +9589,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2027-01-01T02:49:11.177761Z",
-   "expiresAt": "2027-01-01T03:35:13.167374Z",
+   "expiresAt": "2027-01-01T03:37:30.954678Z",
    "holder": "run-20270101T024911Z-c98a4e9f"
   }
  },
@@ -241710,6 +241716,34 @@
      "status": "pending",
      "stepId": "build:b09de6c824cf:1",
      "type": "agent.build"
+    },
+    {
+     "debtId": "debt:credential_review:tests-steward-test-desk-py:bbe4127f5cb98ed0",
+     "emittedAt": "2027-01-01T02:56:04.139137Z",
+     "idempotencyKey": "dispatch-12201863bbe588ffaf5d:1",
+     "params": {
+      "allowedModels": [
+       "haiku",
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "base": "dev/steward-integration",
+      "branch": "steward/b/credential-review-939d0ac8ca0a",
+      "debtId": "debt:credential_review:tests-steward-test-desk-py:bbe4127f5cb98ed0",
+      "dispatchId": "dispatch-12201863bbe588ffaf5d",
+      "effortRequired": true,
+      "outputs": {
+       "diffPath": ".gaia/steward/full/run-20270101T024911Z-c98a4e9f/build-939d0ac8ca0a.diff",
+       "proofPath": ".gaia/steward/full/run-20270101T024911Z-c98a4e9f/build-939d0ac8ca0a.proof.json"
+      },
+      "promptPath": ".gaia/steward/full/run-20270101T024911Z-c98a4e9f/build-939d0ac8ca0a.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "build:939d0ac8ca0a:1",
+     "type": "agent.build"
     }
    ],
    "actor": "cli",
@@ -242473,6 +242507,14 @@
      "kind": "agent.build",
      "status": "awaiting",
      "stepId": "build:b09de6c824cf:1"
+    },
+    {
+     "at": "2027-01-01T02:56:04.139137Z",
+     "debtId": "debt:credential_review:tests-steward-test-desk-py:bbe4127f5cb98ed0",
+     "idempotencyKey": "dispatch-12201863bbe588ffaf5d:1",
+     "kind": "agent.build",
+     "status": "awaiting",
+     "stepId": "build:939d0ac8ca0a:1"
     }
    ],
    "thinkingEfforts": [],
@@ -242483,7 +242525,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2027-01-01T03:05:13.174513Z",
+ "updatedAt": "2027-01-01T03:07:30.961595Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -246203,24 +246245,14 @@
    "authority": "B",
    "baseBranch": "dev/steward-integration",
    "branch": "steward/b/credential-review-939d0ac8ca0a",
-   "build": {
-    "agentId": "builder-haiku-5.5-939d0ac8ca0a",
-    "attempt": 1,
-    "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261230T025024Z-26c29f73/build-939d0ac8ca0a.diff",
-    "dispatchId": "dispatch-12201863bbe588ffaf5d",
-    "noChange": false,
-    "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20261230T025024Z-26c29f73/build-939d0ac8ca0a.proof.json",
-    "recordedAt": "2026-12-30T04:26:50.292700Z",
-    "summary": "credential-review disposition record(s) drafted for one test file, evidence described without quoting; verified fields left empty"
-   },
+   "build": null,
    "createdAt": "2026-12-30T02:57:06.158314Z",
    "debtId": "debt:credential_review:tests-steward-test-desk-py:bbe4127f5cb98ed0",
    "dispatchId": "dispatch-12201863bbe588ffaf5d",
-   "dispatchedAt": "2026-12-30T02:57:06.158314Z",
+   "dispatchedAt": "2027-01-01T02:56:04.139137Z",
    "evidence": {
-    "buildBundle": "24387cd543f19ce91b59dee08cc853d5c351bba7bbdc117a89fe51e02fbc3664",
-    "dispatchBundle": "ea1d7fbca9e28c2cbde6a3a781b596418b63e40ba1ed194d1d02c357d1b0da6a",
-    "evidenceCommit": "9b60af24ebd1bae7035a40f0edd27ef2d1d198b5"
+    "dispatchBundle": "adb6c78d192b093e377cba545bf07b880209d4453c037c649b6ffd7ee551d147",
+    "evidenceCommit": "05b56f3394223135aedcc42e2488e8be6423a88b"
    },
    "history": [
     {
@@ -246246,6 +246278,12 @@
      "from": "landed",
      "reason": "re-observation steward-20261230T052942Z-4c6ca0dc54b98671: debt resolved by observation (work was landed)",
      "to": "resolved"
+    },
+    {
+     "at": "2027-01-01T02:56:04.139137Z",
+     "from": "resolved",
+     "reason": "dispatched as dispatch-12201863bbe588ffaf5d (attempt 1)",
+     "to": "building"
     }
    ],
    "kind": "credential_review",
@@ -246259,7 +246297,7 @@
      "verifierPromptPath": ".gaia/steward/full/run-20261230T025024Z-26c29f73/verify-939d0ac8ca0a.prompt.md"
     }
    ],
-   "promptPath": ".gaia/steward/full/run-20261230T025024Z-26c29f73/build-939d0ac8ca0a.prompt.md",
+   "promptPath": ".gaia/steward/full/run-20270101T024911Z-c98a4e9f/build-939d0ac8ca0a.prompt.md",
    "pullRequest": {
     "number": 2853,
     "repo": "gaia-research/gaia-skill-tree"
@@ -246272,17 +246310,11 @@
     "verifiedBy": "verifier-sonnet-5.5-939d0ac8ca0a"
    },
    "routine": "credential-review",
-   "runId": "run-20261230T025024Z-26c29f73",
+   "runId": "run-20270101T024911Z-c98a4e9f",
    "source": "secret-scan",
-   "state": "resolved",
-   "updatedAt": "2026-12-30T05:32:13.019145Z",
-   "verification": {
-    "agentId": "verifier-sonnet-5.5-939d0ac8ca0a",
-    "rationale": "Independent re-derivation of four findings: AWS documentation placeholder key (line 39, two patterns), ghp_-prefixed sequential-run body that cannot be an issued token (line 40), and constants reused at line 189; provenance comment at lines 34-35; D2 synthetic-fixture correct for all four; scope confined, verification fields empty; checker exit 0.",
-    "recordedAt": "2026-12-30T05:19:43.477873Z",
-    "stage": "judged",
-    "verdict": "accept"
-   }
+   "state": "building",
+   "updatedAt": "2027-01-01T02:56:04.139137Z",
+   "verification": null
   },
   "debt:credential_review:tests-steward-test-sensors-render-py:29ea7b753c3540de": {
    "assignments": [
