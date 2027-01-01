@@ -1,5 +1,5 @@
 {
- "generation": 3284,
+ "generation": 3285,
  "lane": {
   "entries": [
    {
@@ -1983,14 +1983,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-1fe85bfe5b0a316ef45c",
       "to": "dispatched"
+     },
+     {
+      "at": "2027-01-01T04:06:00.141901Z",
+      "from": "dispatched",
+      "reason": "accepted by independent verification (integration integrate by lead-sonnet-5.5-high; verified by verifier-sonnet-5.5-rendered-8789)",
+      "to": "closed"
      }
     ],
-    "lastTransitionAt": "2027-01-01T02:56:04.139137Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2027-01-01T04:06:00.141901Z",
+    "lastVerdict": "accept",
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "closed"
    },
    {
     "attempts": 0,
@@ -242113,6 +242119,11 @@
      "debtId": "debt:credential_review:tests-test-curation-assessment-py:7569c1f503357845",
      "emittedAt": "2027-01-01T04:00:48.167136Z",
      "idempotencyKey": "integrate:dispatch-1fe85bfe5b0a316ef45c:1",
+     "outcome": {
+      "by": "lead-sonnet-5.5-high",
+      "decision": "integrate",
+      "mergedSha": "5fc362146a4227d73e9e4a6de8094c264bc9abf1"
+     },
      "params": {
       "attempt": 1,
       "base": "dev/steward-integration",
@@ -242120,7 +242131,8 @@
       "debtId": "debt:credential_review:tests-test-curation-assessment-py:7569c1f503357845",
       "diffPath": "/tmp/claude-0/-home-user-gaia-skill-tree/29abe428-0182-5cec-8ac7-a599291fb68b/scratchpad/wt/8789546d61cc/.gaia/steward/full/run-20270101T024911Z-c98a4e9f/build-8789546d61cc.diff"
      },
-     "status": "pending",
+     "recordedAt": "2027-01-01T04:06:00.141870Z",
+     "status": "done",
      "stepId": "integrate:8789546d61cc:1",
      "type": "lead.integrate"
     }
@@ -242304,6 +242316,13 @@
      "at": "2027-01-01T04:05:53.840231Z",
      "by": "lead-sonnet-5.5-high",
      "debtId": "debt:credential_review:tests-test-badge-reconcile-py:7452cbfe6a821708",
+     "decision": "integrate",
+     "type": "integrate"
+    },
+    {
+     "at": "2027-01-01T04:06:00.141901Z",
+     "by": "lead-sonnet-5.5-high",
+     "debtId": "debt:credential_review:tests-test-curation-assessment-py:7569c1f503357845",
      "decision": "integrate",
      "type": "integrate"
     }
@@ -244816,11 +244835,11 @@
      "stepId": "integrate:2d2943f87ed8:1"
     },
     {
-     "at": "2027-01-01T04:00:48.167136Z",
+     "at": "2027-01-01T04:06:00.141870Z",
      "debtId": "debt:credential_review:tests-test-curation-assessment-py:7569c1f503357845",
      "idempotencyKey": "integrate:dispatch-1fe85bfe5b0a316ef45c:1",
      "kind": "lead.integrate",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "integrate:8789546d61cc:1"
     },
     {
@@ -244855,11 +244874,11 @@
    "tokensOut": 0,
    "trigger": "scheduled",
    "unresolvedWork": [],
-   "updatedAt": "2027-01-01T04:05:53.840194Z"
+   "updatedAt": "2027-01-01T04:06:00.141870Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2027-01-01T04:05:53.846045Z",
+ "updatedAt": "2027-01-01T04:06:00.147348Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -249071,9 +249090,16 @@
      "from": "building",
      "reason": "independent verification by verifier-sonnet-5.5-rendered-8789 (sonnet, effort medium)",
      "to": "verified"
+    },
+    {
+     "at": "2027-01-01T04:06:00.141901Z",
+     "from": "verified",
+     "reason": "integrated by lead-sonnet-5.5-high",
+     "to": "landed"
     }
    ],
    "kind": "credential_review",
+   "mergedSha": "5fc362146a4227d73e9e4a6de8094c264bc9abf1",
    "notes": [],
    "priorVerifications": [
     {
@@ -249088,8 +249114,8 @@
    "routine": "credential-review",
    "runId": "run-20270101T024911Z-c98a4e9f",
    "source": "secret-scan",
-   "state": "verified",
-   "updatedAt": "2027-01-01T04:00:48.167136Z",
+   "state": "landed",
+   "updatedAt": "2027-01-01T04:06:00.141901Z",
    "verification": {
     "agentId": "verifier-sonnet-5.5-rendered-8789",
     "rationale": "Line 437 of tests/test_curation_assessment.py asserts the header against a synthetic sentinel set via monkeypatch at line 428 and consumed only by an injected transport; D2/synthetic-fixture accurate; no secret reproduced; diff confined; verifier fields empty; proof covers items 1-4.",
