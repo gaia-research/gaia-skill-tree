@@ -33,7 +33,7 @@ A minor release (27 `feat(...)` commits since `v10.0.1`), tagged by the release 
 
 ### Registry
 
-- **Ten new named skills and four new generics.** Named: `aaryan1524/visualize`, `danielwh2/sprite-stacking`, `fahniazz/captions`, `fahniazz/cartoon-3d-short`, `fahniazz/minecraft-shorts`, `fahniazz/minecraft-story`, `mankidev/antialgorithm`, `mizchi/explainer`, `scrolltide/scrolltide-ai-studio` and `timini/verify`. Generics: `creative-divergence`, `layered-sprite-construction` (basic), `mutation-based-test-adequacy` and `verified-adaptive-explanation` (fusion). Three more `claude-shorts` skills were deferred because their bucket's Origin is blocked (#2730). Landed through the founder-locked one-shot batches #2725, #2274 and #2275 (#2729, #2739, #2743); the registry now holds 478 named records (468) and 322 generics (318), and the public named index lists 360 skills at 2★ or above (351).
+- **Ten new named skills and four new generics.** Named: `aaryan1524/visualize`, `danielwh2/sprite-stacking`, `fahniazz/captions`, `fahniazz/cartoon-3d-short`, `fahniazz/minecraft-shorts`, `fahniazz/minecraft-story`, `mankidev/antialgorithm`, `mizchi/explainer`, `scrolltide/scrolltide-ai-studio` and `timini/verify`. Generics: `creative-divergence`, `layered-sprite-construction` (basic), `mutation-based-test-adequacy` and `verified-adaptive-explanation` (fusion). Three more `claude-shorts` skills were deferred because their bucket's Origin is blocked (#2730). Landed through the founder-locked one-shot batches for intake issues #2725, #2274 and #2275 (PRs #2729, #2739, #2743); the registry now holds 478 named records (468) and 322 generics (318), and the public named index lists 360 skills at 2★ or above (351).
 - **37 `ruvnet` skills point at their own SKILL.md.** Their `links.github` was the `ruvnet/ruflo` repository root, so installing any of them linked Ruflo's top-level SKILL.md under the wrong name (#2635). Suite roots pass the Star Bar through their components in the meta sweep, not by themselves (#2635).
 - **Records are read strictly.** A named record is split on whole fence lines in every reader and writer, and the index generator writes nothing while a skill record is damaged (the apex count names the damaged record instead of counting one fewer).
 
@@ -46,7 +46,7 @@ A minor release (27 `feat(...)` commits since `v10.0.1`), tagged by the release 
 
 ### Release and maintenance tooling
 
-- **Publishing.** A PyPI install smoke test runs after each publish, and the publish workflow bundles a registry snapshot into every wheel and refuses a wheel without one (#2710). Releases keep committing refreshed trending data and new share cards (#2501).
+- **Publishing.** A PyPI install smoke test runs after each publish. Making every wheel carry its own release snapshot, and refusing a mixed one, is not in this release: it is held in the open PR #2775 (#2710). Releases keep committing refreshed trending data and new share cards (#2501).
 - **Docs build.** `scripts/build_docs.py --check` works on a scratch copy and changes no file, and stops early with a working remedy when the named index is missing.
 - **Steward and one-shot gate.** The gate has an absolute floor and a structural path-rule set after two independent reviews; issue hygiene, PR maintenance, credential dispositions, the weekly recovery and the founder desk were hardened. These are maintainer tooling and do not change what the CLI installs for a user.
 
