@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "steward-credential-disposition-v3",
+  "debtId": "debt:credential_leak:tests-test-badge-reconcile-py:062a191c5b535bb7",
+  "path": "tests/test_badge_reconcile.py",
+  "line": 861,
+  "pattern": "credential-assignment",
+  "fingerprint": "a3522810e912",
+  "occurrence": 0,
+  "contextSha256": "6c1a0336c90c00966d2169c127e9ac4ae58df0ab986721d613e6573d89fea140",
+  "policy": "D2",
+  "disposition": "harmless-pattern",
+  "evidence": "Line 861 of tests/test_badge_reconcile.py is a comment line inside test_cli_predispatch_exit_codes_and_pr_open_requires_token (starts at line 840). The text reads that two concurrent processes race with the same valid reservation, and the word token appears in that prose. The credential-assignment match is the scanner reading that prose word followed by a colon. No secret value is present on the line. The same test's identifier is used at lines 862 and 893 as a runtime variable, not a literal. At line 848 it is read from the reservation lock file written by the CLI: json.loads of the lock file, key token. scripts/badge_reconcile.py line 1591 generates that value with uuid.uuid4().hex at run time, so it is a fresh random value per test run and is never committed. The only caller of this test is the pytest runner. Context hash 6c1a0336 reproduced from the current head by the draft command (fingerprint a3522810e912, occurrence 0, one live finding for this file). Policy D2 (steward-security-fixtures-2283) covers test-file matches, matching the precedent harmless-pattern records for tests/steward/prmaintenance/test_coordination_processes.py.",
+  "author": "claude-routine",
+  "verifiedBy": "",
+  "verifiedAt": "",
+  "verificationReceipt": "",
+  "founderRuling": "steward-credential-reconciliation-2283"
+}
