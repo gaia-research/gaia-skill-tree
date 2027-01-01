@@ -1,5 +1,5 @@
 {
- "generation": 3244,
+ "generation": 3245,
  "lane": {
   "entries": [
    {
@@ -1615,14 +1615,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-9ce5bce8c6b5fbab29bd",
       "to": "dispatched"
+     },
+     {
+      "at": "2027-01-01T03:32:06.169353Z",
+      "from": "dispatched",
+      "reason": "builder stopped: gaia steward evidence accept exited 4: 2 dispatch bundles match the debt (b8ac11706467, e984376619b8); see issue 2874 (stop condition: custody accept must succeed before any work (BLOCKED: provenance unavailable))",
+      "to": "escalated"
      }
     ],
-    "lastTransitionAt": "2027-01-01T02:56:04.139137Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2027-01-01T03:32:06.169353Z",
+    "lastVerdict": "escalate",
     "priority": 0.3375,
     "rule": "credential-review-disposition",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "escalated"
    },
    {
     "attempts": 1,
@@ -241627,6 +241633,16 @@
      "debtId": "debt:credential_review:tests-steward-issuehygiene-test-pilot-replay-har:b69258cafaacde67",
      "emittedAt": "2027-01-01T02:56:04.139137Z",
      "idempotencyKey": "dispatch-9ce5bce8c6b5fbab29bd:1",
+     "outcome": {
+      "agentId": "builder-haiku-5.5-eb6ab1d19f54",
+      "blocked": {
+       "reason": "gaia steward evidence accept exited 4: 2 dispatch bundles match the debt (b8ac11706467, e984376619b8); see issue 2874",
+       "stopCondition": "custody accept must succeed before any work (BLOCKED: provenance unavailable)"
+      },
+      "effort": "medium",
+      "model": "haiku",
+      "summary": "custody accept refused: duplicate dispatch bundles; no work done"
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -241647,7 +241663,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20270101T024911Z-c98a4e9f/build-eb6ab1d19f54.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2027-01-01T03:32:06.169321Z",
+     "status": "done",
      "stepId": "build:eb6ab1d19f54:1",
      "type": "agent.build"
     },
@@ -241849,7 +241866,20 @@
     }
    ],
    "actor": "cli",
-   "agentAssignments": [],
+   "agentAssignments": [
+    {
+     "agentId": "builder-haiku-5.5-eb6ab1d19f54",
+     "at": "2027-01-01T03:32:06.169353Z",
+     "costUsd": null,
+     "debtId": "debt:credential_review:tests-steward-issuehygiene-test-pilot-replay-har:b69258cafaacde67",
+     "effort": "medium",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:eb6ab1d19f54:1",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "branches": [],
    "censusRefreshes": [
     {
@@ -242130,8 +242160,10 @@
     }
    ],
    "mode": "full",
-   "modelIds": [],
-   "mutated": false,
+   "modelIds": [
+    "haiku"
+   ],
+   "mutated": true,
    "nextAction": "perform 8 pending action(s) (agent.build), record each with `gaia steward full record run-20270101T024911Z-c98a4e9f <stepId> --input FILE`, then `gaia steward full run --resume run-20270101T024911Z-c98a4e9f`",
    "options": {
     "afk": true,
@@ -242867,11 +242899,11 @@
      "stepId": "phase:class_a"
     },
     {
-     "at": "2027-01-01T02:56:04.139137Z",
+     "at": "2027-01-01T03:32:06.169321Z",
      "debtId": "debt:credential_review:tests-steward-issuehygiene-test-pilot-replay-har:b69258cafaacde67",
      "idempotencyKey": "dispatch-9ce5bce8c6b5fbab29bd:1",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:eb6ab1d19f54:1"
     },
     {
@@ -242931,15 +242963,18 @@
      "stepId": "build:8789546d61cc:1"
     }
    ],
-   "thinkingEfforts": [],
+   "thinkingEfforts": [
+    "medium"
+   ],
    "tokensIn": 0,
    "tokensOut": 0,
    "trigger": "scheduled",
-   "unresolvedWork": []
+   "unresolvedWork": [],
+   "updatedAt": "2027-01-01T03:32:06.169321Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2027-01-01T03:14:38.334180Z",
+ "updatedAt": "2027-01-01T03:32:06.174807Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -246253,11 +246288,28 @@
      "stepId": "verify:eb6ab1d19f54:1",
      "tokensIn": null,
      "tokensOut": null
+    },
+    {
+     "agentId": "builder-haiku-5.5-eb6ab1d19f54",
+     "at": "2027-01-01T03:32:06.169353Z",
+     "costUsd": null,
+     "effort": "medium",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:eb6ab1d19f54:1",
+     "tokensIn": null,
+     "tokensOut": null
     }
    ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "dev/steward-integration",
+   "blocker": {
+    "agentId": "builder-haiku-5.5-eb6ab1d19f54",
+    "reason": "gaia steward evidence accept exited 4: 2 dispatch bundles match the debt (b8ac11706467, e984376619b8); see issue 2874",
+    "recordedAt": "2027-01-01T03:32:06.169353Z",
+    "stopCondition": "custody accept must succeed before any work (BLOCKED: provenance unavailable)"
+   },
    "branch": "steward/b/credential-review-eb6ab1d19f54",
    "build": null,
    "createdAt": "2026-12-30T02:57:06.158314Z",
@@ -246298,6 +246350,12 @@
      "from": "resolved",
      "reason": "dispatched as dispatch-9ce5bce8c6b5fbab29bd (attempt 1)",
      "to": "building"
+    },
+    {
+     "at": "2027-01-01T03:32:06.169353Z",
+     "from": "building",
+     "reason": "builder stopped: gaia steward evidence accept exited 4: 2 dispatch bundles match the debt (b8ac11706467, e984376619b8); see issue 2874 (stop condition: custody accept must succeed before any work (BLOCKED: provenance unavailable))",
+     "to": "escalated"
     }
    ],
    "kind": "credential_review",
@@ -246326,8 +246384,8 @@
    "routine": "credential-review",
    "runId": "run-20270101T024911Z-c98a4e9f",
    "source": "secret-scan",
-   "state": "building",
-   "updatedAt": "2027-01-01T02:56:04.139137Z",
+   "state": "escalated",
+   "updatedAt": "2027-01-01T03:32:06.169353Z",
    "verification": null
   },
   "debt:credential_review:tests-steward-prmaintenance-test-coordination-pr:c446e238e7fcd4ce": {
