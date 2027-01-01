@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "frontier-match-v1",
+  "advisory": true,
+  "authority": "advisory ranking only; never admission, approval, verification, rank or Trust Magnitude",
+  "leadId": "claude-security-threat-model-vs-security-and-hardening-001",
+  "method": "lexical-bm25-v1",
+  "query": [
+    "10",
+    "about",
+    "abuse",
+    "addy",
+    "addyosmani",
+    "agent",
+    "analysi",
+    "any",
+    "asks",
+    "asset",
+    "attack",
+    "before",
+    "beside",
+    "boundari",
+    "boundary",
+    "case",
+    "claude",
+    "code",
+    "codebase",
+    "command",
+    "document",
+    "draft",
+    "file",
+    "first",
+    "follow",
+    "four",
+    "harden",
+    "inline",
+    "later",
+    "map",
+    "md",
+    "model",
+    "name",
+    "osmani",
+    "output",
+    "patch",
+    "path",
+    "per",
+    "plugin",
+    "procedure",
+    "proces",
+    "produc",
+    "produce",
+    "propos",
+    "prose",
+    "reachable",
+    "read",
+    "report",
+    "repository",
+    "review",
+    "run",
+    "save",
+    "scan",
+    "scann",
+    "section",
+    "security",
+    "separate",
+    "shrink",
+    "skill",
+    "specific",
+    "step",
+    "stride",
+    "surface",
+    "system",
+    "tag",
+    "threat",
+    "trust",
+    "user",
+    "work",
+    "write"
+  ],
+  "registeredElsewhere": false,
+  "registeredAs": [],
+  "ambiguousRepository": null,
+  "declaredTarget": {
+    "skillId": "addy-osmani/security-and-hardening",
+    "kind": "named",
+    "exists": true,
+    "contentRank": 2
+  },
+  "candidates": [
+    {
+      "rank": 1,
+      "kind": "named",
+      "skillId": "garrytan/cso",
+      "genericSkillId": "security-audit",
+      "score": 0.0482,
+      "signals": [
+        {
+          "signal": "lexical-overlap",
+          "terms": [
+            "stride",
+            "threat",
+            "10",
+            "scan",
+            "security",
+            "first",
+            "model"
+          ]
+        }
+      ],
+      "rationale": "lexical overlap on stride, threat, 10, scan, security; named implementation of generic security-audit."
+    },
+    {
+      "rank": 2,
+      "kind": "named",
+      "skillId": "addy-osmani/security-and-hardening",
+      "genericSkillId": "security-audit",
+      "score": 0.0457,
+      "signals": [
+        {
+          "signal": "lexical-overlap",
+          "terms": [
+            "harden",
+            "security",
+            "addy",
+            "osmani",
+            "any",
+            "user",
+            "code"
+          ]
+        }
+      ],
+      "rationale": "lexical overlap on harden, security, addy, osmani, any; named implementation of generic security-audit."
+    },
+    {
+      "rank": 3,
+      "kind": "named",
+      "skillId": "garrytan/review",
+      "genericSkillId": "code-review-pipeline",
+      "score": 0.0419,
+      "signals": [
+        {
+          "signal": "lexical-overlap",
+          "terms": [
+            "boundary",
+            "trust",
+            "claude",
+            "security",
+            "analysi",
+            "before",
+            "review",
+            "code"
+          ]
+        }
+      ],
+      "rationale": "lexical overlap on boundary, trust, claude, security, analysi; named implementation of generic code-review-pipeline."
+    },
+    {
+      "rank": 4,
+      "kind": "named",
+      "skillId": "mattpocock/write-a-skill",
+      "genericSkillId": "tool-creation",
+      "score": 0.0411,
+      "signals": [
+        {
+          "signal": "lexical-overlap",
+          "terms": [
+            "write",
+            "claude",
+            "md",
+            "file",
+            "produc",
+            "any",
+            "code",
+            "skill"
+          ]
+        }
+      ],
+      "rationale": "lexical overlap on write, claude, md, file, produc; named implementation of generic tool-creation."
+    },
+    {
+      "rank": 5,
+      "kind": "generic",
+      "skillId": "security-audit",
+      "genericSkillId": "security-audit",
+      "score": 0.0381,
+      "signals": [
+        {
+          "signal": "lexical-overlap",
+          "terms": [
+            "attack",
+            "surface",
+            "produce",
+            "security",
+            "code"
+          ]
+        }
+      ],
+      "rationale": "lexical overlap on attack, surface, produce, security, code."
+    }
+  ],
+  "rationale": "Ranked by lexical overlap between the lead's claim and registry text; a human or Meta audit must still choose any target.",
+  "registry": {
+    "digest": "sha256:e40fcc1fd863e038eb9b1e813844f593c35d855805b9557567c77ffee23289e4",
+    "files": 833,
+    "readOnly": true
+  }
+}

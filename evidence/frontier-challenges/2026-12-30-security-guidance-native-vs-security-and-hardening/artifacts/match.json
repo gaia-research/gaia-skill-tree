@@ -1,0 +1,224 @@
+{
+  "schemaVersion": "frontier-match-v1",
+  "advisory": true,
+  "authority": "advisory ranking only; never admission, approval, verification, rank or Trust Magnitude",
+  "leadId": "claude-security-guidance-vs-security-and-hardening-001",
+  "method": "lexical-bm25-v1",
+  "query": [
+    "10",
+    "addy",
+    "addyosmani",
+    "agent",
+    "agentic",
+    "alway",
+    "apis",
+    "appli",
+    "ask",
+    "authorization",
+    "automatically",
+    "back",
+    "background",
+    "before",
+    "block",
+    "boundary",
+    "bypas",
+    "call",
+    "catch",
+    "change",
+    "checklist",
+    "class",
+    "claude",
+    "code",
+    "commit",
+    "common",
+    "context",
+    "cryptography",
+    "deeper",
+    "deserialization",
+    "diff",
+    "does",
+    "dom",
+    "during",
+    "edit",
+    "end",
+    "fed",
+    "finding",
+    "first",
+    "fix",
+    "fresh",
+    "git",
+    "guidance",
+    "harden",
+    "independent",
+    "injection",
+    "install",
+    "itself",
+    "make",
+    "match",
+    "md",
+    "model",
+    "never",
+    "once",
+    "osmani",
+    "owasp",
+    "own",
+    "pattern",
+    "per",
+    "plugin",
+    "prevention",
+    "pull",
+    "push",
+    "reach",
+    "request",
+    "review",
+    "reviewer",
+    "runs",
+    "same",
+    "security",
+    "separate",
+    "session",
+    "skill",
+    "ssrf",
+    "stat",
+    "tag",
+    "tier",
+    "turn",
+    "unsafe",
+    "verification",
+    "vulnerability",
+    "weak",
+    "writ"
+  ],
+  "registeredElsewhere": false,
+  "registeredAs": [],
+  "ambiguousRepository": null,
+  "declaredTarget": {
+    "skillId": "addy-osmani/security-and-hardening",
+    "kind": "named",
+    "exists": true,
+    "contentRank": 1
+  },
+  "candidates": [
+    {
+      "rank": 1,
+      "kind": "named",
+      "skillId": "addy-osmani/security-and-hardening",
+      "genericSkillId": "security-audit",
+      "score": 0.0419,
+      "signals": [
+        {
+          "signal": "lexical-overlap",
+          "terms": [
+            "harden",
+            "owasp",
+            "finding",
+            "security",
+            "addy",
+            "osmani",
+            "session",
+            "code"
+          ]
+        }
+      ],
+      "rationale": "lexical overlap on harden, owasp, finding, security, addy; named implementation of generic security-audit."
+    },
+    {
+      "rank": 2,
+      "kind": "named",
+      "skillId": "addy-osmani/git-workflow-and-versioning",
+      "genericSkillId": "git-integration",
+      "score": 0.037,
+      "signals": [
+        {
+          "signal": "lexical-overlap",
+          "terms": [
+            "push",
+            "change",
+            "commit",
+            "git",
+            "addy",
+            "osmani",
+            "pull",
+            "request"
+          ]
+        }
+      ],
+      "rationale": "lexical overlap on push, change, commit, git, addy; named implementation of generic git-integration."
+    },
+    {
+      "rank": 3,
+      "kind": "named",
+      "skillId": "mattpocock/code-review",
+      "genericSkillId": "requesting-code-review",
+      "score": 0.037,
+      "signals": [
+        {
+          "signal": "lexical-overlap",
+          "terms": [
+            "reviewer",
+            "tag",
+            "does",
+            "commit",
+            "match",
+            "runs",
+            "review",
+            "code"
+          ]
+        }
+      ],
+      "rationale": "lexical overlap on reviewer, tag, does, commit, match; named implementation of generic requesting-code-review."
+    },
+    {
+      "rank": 4,
+      "kind": "generic",
+      "skillId": "pull-request-authoring",
+      "genericSkillId": "pull-request-authoring",
+      "score": 0.0358,
+      "signals": [
+        {
+          "signal": "lexical-overlap",
+          "terms": [
+            "push",
+            "diff",
+            "first",
+            "pull",
+            "writ",
+            "runs",
+            "request",
+            "review"
+          ]
+        }
+      ],
+      "rationale": "lexical overlap on push, diff, first, pull, writ."
+    },
+    {
+      "rank": 5,
+      "kind": "named",
+      "skillId": "garrytan/review",
+      "genericSkillId": "code-review-pipeline",
+      "score": 0.0355,
+      "signals": [
+        {
+          "signal": "lexical-overlap",
+          "terms": [
+            "checklist",
+            "boundary",
+            "catch",
+            "claude",
+            "security",
+            "before",
+            "review",
+            "code"
+          ]
+        }
+      ],
+      "rationale": "lexical overlap on checklist, boundary, catch, claude, security; named implementation of generic code-review-pipeline."
+    }
+  ],
+  "rationale": "Ranked by lexical overlap between the lead's claim and registry text; a human or Meta audit must still choose any target.",
+  "registry": {
+    "digest": "sha256:e40fcc1fd863e038eb9b1e813844f593c35d855805b9557567c77ffee23289e4",
+    "files": 833,
+    "readOnly": true
+  }
+}
