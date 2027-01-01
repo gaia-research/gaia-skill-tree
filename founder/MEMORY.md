@@ -15,6 +15,22 @@ Maintained by the Orchestrator agent. Newest entries first within each section.
 > [Frontier ruling](GAIA_FRONTIER_RULING_2026-10-26.md), and the orchestrator rules.
 > **New pause/resume/recovery documents go in `founder/handovers/<initiative>/`.**
 
+## State Snapshot (2027-01-01 UTC, G12 weekly documentation run — curation intake PRs stall on stage-allowlist gaps (sitemap, Atlas pages); stale snapshot docs rot while founder gates hold PRs)
+
+### TLDR
+- **One new lesson.** Intake #2867 (batch #2866) needed a separate commit for the Atlas pages (`eeaab71f5`) and one for the sitemap (`f49fa892b`). `review_meta_close.py stage` leaves both out of its allowlist, and step 7 of `gaia-review-meta-close` called everything outside the allowlist discardable. The skill and `DEV.md` § 4.A now say otherwise; the script gap is #2880.
+- **A contradiction settled.** `DEV.md` § 4.A told agents to `git add docs/`, while `CLAUDE.md` § "Curation PR" and the Stale Artifact Guard (§ 4.H) forbid committing trending, OKF and most OG/badge files on a curation branch. `CLAUDE.md` and the guard win; § 4.A now says so.
+- **This PR carries #2783 forward.** Its 2026-12-30 changes-requested review is answered (section letters, the `META.md` anchor, the duplicate "not implemented" line, the `oneshot land` grant caveat). #2783 is closed as superseded.
+- **Counts fixed in code, not in guidance:** the suite-count and seed-bulb test failures on the December intakes were repaired by #2849 and #2868; no text was added for them.
+
+### Hazards learned
+- **A PR that waits on the founder goes stale.** #2784 (release notes "unreleased"), #2820 (weekly brief cards) and #2698 (registry snapshot) were each found stale by the 2026-12-30 review because `main` moved. Keep dated state out of guidance files where possible; when it must be there, say the date.
+- **Counts in tests are floors, not equals.** Curation adds suites and root generics; a test that pins an exact number fails the next intake.
+
+### Open questions for next orchestrator
+- `CLAUDE.md` § "Curation PR" does not list `docs/sitemap.xml` under "Commit these". Proposed line: "`docs/sitemap.xml` — regenerated when a new contributor profile appears; a stale copy fails `tests/test_seo.py` and `--check`." Left for its own founder-reviewed PR.
+- #2732 (`startup_failure` on `pull_request_target`) still stops auto-merge.
+
 ## State Snapshot (2026-12-27 UTC, Fast Ship Campaign)
 
 ### TLDR

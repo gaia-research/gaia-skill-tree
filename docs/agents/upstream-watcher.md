@@ -747,8 +747,6 @@ Mutates a named skill:
 
 Mutates `links.github`, appends a timeline event. Used when link liveness detects an upstream file was renamed/moved and the maintainer wants to point at the new location without opening a full-scale review.
 
-**Not implemented.** No `relink` verb exists in `gaia dev` (checked 2026-12-18, #2583). Use `gaia dev update-named --github-link`, which refuses frozen records, so a frozen record's link cannot be changed through the CLI yet.
-
 ---
 
 ## Bootstrap protocol

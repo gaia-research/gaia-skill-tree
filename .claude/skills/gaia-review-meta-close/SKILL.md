@@ -169,7 +169,11 @@ renormalizes to LF (killing CRLF churn) and never stages a leak. Badges are only
 2★+ (1★ carry none). Everything else the build touched (version-bump churn on
 unrelated profiles, other contributors' badges) is intentionally left out —
 never `git add -A`. If `stage` lists real changes OUTSIDE the allowlist, review
-them: they are either version-churn (discard) or need another `--contributor`.
+them: they are version-churn (discard), need another `--contributor`, or are one of
+two hard-fail files the allowlist does not cover. Add those by hand: `docs/sitemap.xml`
+when a new contributor profile appeared (`tests/test_seo.py` fails on a stale one) and
+the Atlas prerender pages (`node scripts/atlas/prerender.mjs --check` lists them). The
+Intake #2867 needed a separate commit for each. Do not stage `docs/api/v1/trending/`.
 
 ### 8. Validate + commit + push
 
