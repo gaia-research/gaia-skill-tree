@@ -1,5 +1,5 @@
 {
- "generation": 3219,
+ "generation": 3220,
  "lane": {
   "entries": [
    {
@@ -9526,7 +9526,13 @@
   },
   "schemaVersion": "steward-lane-v1"
  },
- "leases": {},
+ "leases": {
+  "run": {
+   "acquiredAt": "2027-01-01T02:49:11.177761Z",
+   "expiresAt": "2027-01-01T03:19:11.177761Z",
+   "holder": "run-20270101T024911Z-c98a4e9f"
+  }
+ },
  "runs": {
   "run-20261021T162622Z-2b8067d3": {
    "abandonedAt": "2026-10-21T17:04:53.527758Z",
@@ -241536,10 +241542,67 @@
    "trigger": "scheduled",
    "unresolvedWork": [],
    "updatedAt": "2026-12-31T03:16:56.030946Z"
+  },
+  "run-20270101T024911Z-c98a4e9f": {
+   "actions": [],
+   "actor": "cli",
+   "agentAssignments": [],
+   "branches": [],
+   "ciResults": [],
+   "costUsd": 0.0,
+   "decisions": [],
+   "finishedAt": null,
+   "integrationBranch": "dev/steward-integration",
+   "integrationHead": null,
+   "leases": [
+    {
+     "acquiredAt": "2027-01-01T02:49:11.177761Z",
+     "holder": "run-20270101T024911Z-c98a4e9f",
+     "key": "run"
+    }
+   ],
+   "mode": "full",
+   "modelIds": [],
+   "mutated": false,
+   "nextAction": "",
+   "options": {
+    "afk": true,
+    "agents": true,
+    "browser": {
+     "headless": true,
+     "interactive": false
+    },
+    "debt": null,
+    "push": true,
+    "routine": null
+   },
+   "phase": "reconcile",
+   "phases": {},
+   "proofArtifacts": [],
+   "pullRequests": [],
+   "receipts": [],
+   "runId": "run-20270101T024911Z-c98a4e9f",
+   "sequence": 99,
+   "sourceHead": null,
+   "startedAt": "2027-01-01T02:49:11.177761Z",
+   "status": "active",
+   "steps": [
+    {
+     "at": "2027-01-01T02:49:11.177761Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:recover"
+    }
+   ],
+   "thinkingEfforts": [],
+   "tokensIn": 0,
+   "tokensOut": 0,
+   "trigger": "scheduled",
+   "unresolvedWork": []
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-12-31T03:22:34.186888Z",
+ "updatedAt": "2027-01-01T02:49:11.848761Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
