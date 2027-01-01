@@ -1,0 +1,37 @@
+{
+  "bundleId": "86e14d3ada75d3813755e0359e3c38a3fe6deef829bfd139b3a3a2a41d51070a",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "8a18445460114d9c2a079b7bed3225979027317b610cb79d3f65c03fcb682ff6",
+        "size": 2107
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "9896a6349a2de264cb8dee213e7b8385592e48452b48e2694e5884f61375482f",
+        "size": 2499
+      }
+    },
+    "debtId": "debt:credential_review:tests-test-badge-reconcile-py:7452cbfe6a821708",
+    "dispatchId": "dispatch-75d6670c48dea9f17344",
+    "dispatchReceiptId": "steward-20270101T030955Z-7bda0164cced5981",
+    "kind": "build",
+    "noChange": false,
+    "parent": "93531c73d6be154f46dc36a201901c438ca39606f563dd880cda7c192aa9671f",
+    "scanReceiptId": "steward-20270101T030955Z-f8e3300fe8e9ce5e",
+    "sourceCommit": "1a8b762439ccf2b525ce9c51bcd97df207188932",
+    "summary": "D2 harmless-pattern disposition for the one credential match in tests/test_badge_reconcile.py",
+    "writer": {
+      "agentId": "builder-haiku-5.5-2d2943f87ed8",
+      "effort": "medium",
+      "model": "haiku",
+      "role": "builder",
+      "runId": "run-20270101T024911Z-c98a4e9f"
+    }
+  },
+  "meta": {
+    "createdAt": "2027-01-01T03:37:04Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
