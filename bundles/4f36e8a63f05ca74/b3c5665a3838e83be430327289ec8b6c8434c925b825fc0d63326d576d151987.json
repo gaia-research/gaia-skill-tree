@@ -1,0 +1,37 @@
+{
+  "bundleId": "b3c5665a3838e83be430327289ec8b6c8434c925b825fc0d63326d576d151987",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "4edd0085284abc639a5e54c6e31a94d370f48295a037a8608b27c30c9372544f",
+        "size": 4809
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "e80448f1e8330ac682f03e8737408f0265a758e606c0f42aa367472f16f5c0b9",
+        "size": 3732
+      }
+    },
+    "debtId": "debt:credential_review:tests-test-auth-py:7b9720f8dca397b9",
+    "dispatchId": "dispatch-6ff042f1e8f94a95a7de",
+    "dispatchReceiptId": "steward-20270101T030736Z-43d83c8486d1d376",
+    "kind": "build",
+    "noChange": false,
+    "parent": "accdea804983a7ad5a92be58475ca043bf1a861333ae4fc426c47cd1679fd6da",
+    "scanReceiptId": "steward-20270101T030736Z-347b4f5783b22383",
+    "sourceCommit": "1a8b762439ccf2b525ce9c51bcd97df207188932",
+    "summary": "D2 synthetic-fixture dispositions for the four credential matches in tests/test_auth.py",
+    "writer": {
+      "agentId": "builder-haiku-5.5-4f36e8a63f05",
+      "effort": "medium",
+      "model": "haiku",
+      "role": "builder",
+      "runId": "run-20270101T024911Z-c98a4e9f"
+    }
+  },
+  "meta": {
+    "createdAt": "2027-01-01T03:32:48Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
