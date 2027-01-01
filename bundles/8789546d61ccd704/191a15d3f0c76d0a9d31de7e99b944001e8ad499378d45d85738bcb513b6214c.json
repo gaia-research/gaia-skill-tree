@@ -1,0 +1,37 @@
+{
+  "bundleId": "191a15d3f0c76d0a9d31de7e99b944001e8ad499378d45d85738bcb513b6214c",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "de02e9aeaca217735ddb97d5462b82f88554caf0ce2c3f49a95bf039d6a9eb05",
+        "size": 1800
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "1bdd6d8fdb4804e21211856afa605b937c8f6e5e237e666310b58b1819cf8bab",
+        "size": 2315
+      }
+    },
+    "debtId": "debt:credential_review:tests-test-curation-assessment-py:7569c1f503357845",
+    "dispatchId": "dispatch-1fe85bfe5b0a316ef45c",
+    "dispatchReceiptId": "steward-20270101T031214Z-9319247b3a9347fe",
+    "kind": "build",
+    "noChange": false,
+    "parent": "f57803ea2545c831c506f8bbd314c160ad882efdaa8e5d256b5397f1a40cefe9",
+    "scanReceiptId": "steward-20270101T031214Z-ec225f92fbef1627",
+    "sourceCommit": "1a8b762439ccf2b525ce9c51bcd97df207188932",
+    "summary": "D2 synthetic-fixture disposition for the one credential match in tests/test_curation_assessment.py",
+    "writer": {
+      "agentId": "builder-haiku-5.5-8789546d61cc",
+      "effort": "medium",
+      "model": "haiku",
+      "role": "builder",
+      "runId": "run-20270101T024911Z-c98a4e9f"
+    }
+  },
+  "meta": {
+    "createdAt": "2027-01-01T03:32:58Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
