@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:tests-test-curation-assessment-py:7569c1f503357845",
+      "exitCode": 0,
+      "output": "One live finding reproduced on current head: schemaVersion steward-credential-disposition-v3, debtId debt:credential_leak:tests-test-curation-assessment-py:b8c7a3d24c6492cf, path tests/test_curation_assessment.py, line 437, pattern bearer-token, fingerprint 5a3ec2abc81e, occurrence 0. Matches the debt packet."
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --stat origin/dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": ".../b8c7a3d24c6492cf-5a3ec2abc81e-0.json               | 18 ++++++++++++++++++\n 1 file changed, 18 insertions(+)"
+    },
+    {
+      "contractIndex": 3,
+      "command": "statement",
+      "exitCode": 0,
+      "output": "Evidence for the single record: line 437 of tests/test_curation_assessment.py asserts the Authorization header in the nested transport() of test_native_jev_transport_success_two_calls_map_candidate (defined at line 420). The expected value is the test-local synthetic sentinel set through monkeypatch.setenv at line 428 of the same test, and the docstring at lines 423-424 states it is synthetic and consumed only by the injected transport. The value is a literal in the test file, not read from the environment or a secret store, so it is a synthetic fixture under policy D2. The matched value is not reproduced in this proof or the record."
+    },
+    {
+      "contractIndex": 4,
+      "command": "python scripts/check_security_dispositions.py",
+      "exitCode": 0,
+      "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here"
+    },
+    {
+      "contractIndex": 4,
+      "command": "python -c \"...assert verifiedBy, verifiedAt, verificationReceipt empty...\"",
+      "exitCode": 0,
+      "output": "verifiedBy, verifiedAt, verificationReceipt are all empty strings"
+    },
+    {
+      "contractIndex": 4,
+      "command": "python -m pytest tests/steward/test_credential_dispositions.py",
+      "exitCode": 0,
+      "output": "257 passed in 8.62s"
+    }
+  ]
+}
