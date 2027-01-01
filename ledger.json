@@ -1,5 +1,5 @@
 {
- "generation": 3264,
+ "generation": 3265,
  "lane": {
   "entries": [
    {
@@ -9637,7 +9637,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2027-01-01T02:49:11.177761Z",
-   "expiresAt": "2027-01-01T04:28:26.235183Z",
+   "expiresAt": "2027-01-01T04:28:31.275430Z",
    "holder": "run-20270101T024911Z-c98a4e9f"
   }
  },
@@ -242166,7 +242166,7 @@
    "decisions": [],
    "deferred": [],
    "desk": {
-    "asOf": "2027-01-01T03:14:37.795165Z",
+    "asOf": "2027-01-01T03:58:30.762813Z",
     "decisions": [
      {
       "alternative": "Take the finding yourself as a direct Class C ruling, or retire the routine instead of widening its envelope.",
@@ -242241,6 +242241,11 @@
        "debt:credential_review:tests-steward-issuehygiene-test-b8-census-py:8e57bfd7d499c5f3",
        "debt:credential_review:tests-steward-issuehygiene-test-b8-refusal-py:d0b6b153f8934eb2",
        "debt:credential_review:tests-steward-issuehygiene-test-e-steward-full-e:1ec57dbc5fd431f0",
+       "debt:credential_review:tests-steward-issuehygiene-test-pilot-replay-har:b69258cafaacde67",
+       "debt:credential_review:tests-steward-prmaintenance-test-coordination-pr:c446e238e7fcd4ce",
+       "debt:credential_review:tests-steward-prmaintenance-test-coordination-py:9c240960c18c272f",
+       "debt:credential_review:tests-steward-prmaintenance-test-readiness-safeg:02b3664a77456f9b",
+       "debt:credential_review:tests-steward-test-desk-py:bbe4127f5cb98ed0",
        "debt:credential_review:tests-steward-test-sensors-render-py:29ea7b753c3540de"
       ],
       "decision": "Bounded repair exhausted its attempt ceiling on this routine. Decide whether the authority envelope is wrong, whether the finding is a Class C question in disguise, or whether the routine should be retired. Another attempt under the same envelope is not one of the options — that is what the ceiling already ruled out.",
@@ -242277,6 +242282,11 @@
        "debt:credential_review:tests-steward-issuehygiene-test-b8-census-py:8e57bfd7d499c5f3 - attempts: 1; reason: builder stopped: gaia steward evidence accept refused (exit 4). Custody already holds a dispatc…",
        "debt:credential_review:tests-steward-issuehygiene-test-b8-refusal-py:d0b6b153f8934eb2 - attempts: 2; reason: builder stopped: gaia steward evidence accept exited 4: 2 dispatch bundles match the debt (22bb…",
        "debt:credential_review:tests-steward-issuehygiene-test-e-steward-full-e:1ec57dbc5fd431f0 - attempts: 1; reason: builder stopped: gaia steward evidence accept refused (exit 4). Custody already holds a dispatc…",
+       "debt:credential_review:tests-steward-issuehygiene-test-pilot-replay-har:b69258cafaacde67 - attempts: 1; reason: builder stopped: gaia steward evidence accept exited 4: 2 dispatch bundles match the debt (b8ac…",
+       "debt:credential_review:tests-steward-prmaintenance-test-coordination-pr:c446e238e7fcd4ce - attempts: 1; reason: builder stopped: gaia steward evidence accept exited 4: 2 dispatch bundles match the debt (1045…",
+       "debt:credential_review:tests-steward-prmaintenance-test-coordination-py:9c240960c18c272f - attempts: 1; reason: builder stopped: gaia steward evidence accept exited 4: 2 dispatch bundles match the debt (4170…",
+       "debt:credential_review:tests-steward-prmaintenance-test-readiness-safeg:02b3664a77456f9b - attempts: 1; reason: builder stopped: gaia steward evidence accept exited 4: 2 dispatch bundles match the debt (bf68…",
+       "debt:credential_review:tests-steward-test-desk-py:bbe4127f5cb98ed0 - attempts: 1; reason: builder stopped: gaia steward evidence accept exited 4: 2 dispatch bundles match the debt (adb6…",
        "debt:credential_review:tests-steward-test-sensors-render-py:29ea7b753c3540de - attempts: 1; reason: builder stopped: Custody accept succeeded and one disposition record was committed on its branc…"
       ],
       "links": [
@@ -242285,7 +242295,7 @@
       "priority": 10,
       "recommended": "Bounded repair under `credential-review-disposition` reached its attempt ceiling. The envelope is the likelier defect, not the attempt — the ceiling has already ruled out trying again under the same terms. The three answers worth weighing are: widen the envelope in `POLICY.yaml`, accept that this finding is a Class C question in disguise and rule on it directly, or retire the routine.",
       "source": "escalated-lane",
-      "unblocks": "32 open Class C debt item(s) under lane-escalation/credential-review-disposition.",
+      "unblocks": "37 open Class C debt item(s) under lane-escalation/credential-review-disposition.",
       "whyItMatters": "Bounded repair stopped: the attempt ceiling was reached, a verifier escalated, or a builder stopped. The envelope, not the attempt, is the likelier defect, and nothing retries until you rule."
      },
      {
@@ -242382,6 +242392,31 @@
       "subject": "debt:credential_review:tests-steward-issuehygiene-test-b8-refusal-py:d0b6b153f8934eb2"
      },
      {
+      "detail": "builder stopped without a repair. Stop condition: custody accept must succeed before any work (BLOCKED: provenance unavailable). Reason: gaia steward evidence accept exited 4: 2 dispatch bundles match the debt (b8ac11706467, e984376619b8); see issue 2874",
+      "kind": "builder_blocked",
+      "subject": "debt:credential_review:tests-steward-issuehygiene-test-pilot-replay-har:b69258cafaacde67"
+     },
+     {
+      "detail": "builder stopped without a repair. Stop condition: custody accept must succeed before any work (BLOCKED: provenance unavailable). Reason: gaia steward evidence accept exited 4: 2 dispatch bundles match the debt (10452914bb7a, d843f7f5c5dd); see issue 2874",
+      "kind": "builder_blocked",
+      "subject": "debt:credential_review:tests-steward-prmaintenance-test-coordination-pr:c446e238e7fcd4ce"
+     },
+     {
+      "detail": "builder stopped without a repair. Stop condition: custody accept must succeed before any work (BLOCKED: provenance unavailable). Reason: gaia steward evidence accept exited 4: 2 dispatch bundles match the debt (41705f9fc69b, ef0e2be1e073); see issue 2874",
+      "kind": "builder_blocked",
+      "subject": "debt:credential_review:tests-steward-prmaintenance-test-coordination-py:9c240960c18c272f"
+     },
+     {
+      "detail": "builder stopped without a repair. Stop condition: custody accept must succeed before any work (BLOCKED: provenance unavailable). Reason: gaia steward evidence accept exited 4: 2 dispatch bundles match the debt (bf6884a311f9, f04ec607ec4b); see issue 2874",
+      "kind": "builder_blocked",
+      "subject": "debt:credential_review:tests-steward-prmaintenance-test-readiness-safeg:02b3664a77456f9b"
+     },
+     {
+      "detail": "builder stopped without a repair. Stop condition: custody accept must succeed before any work (BLOCKED: provenance unavailable). Reason: gaia steward evidence accept exited 4: 2 dispatch bundles match the debt (adb6c78d192b, ea1d7fbca9e2); see issue 2874",
+      "kind": "builder_blocked",
+      "subject": "debt:credential_review:tests-steward-test-desk-py:bbe4127f5cb98ed0"
+     },
+     {
       "detail": "builder stopped without a repair. Stop condition: builder could not complete the proof-transcript hand-off. Reason: Custody accept succeeded and one disposition record was committed on its branch, but the write of the proof transcript was denied by the auto-mode permission classifier, so no proof.json exists and publish-build was not run. The builder did not retry by another route and no work was published to custody. Nothing is claimed as built.",
       "kind": "builder_blocked",
       "subject": "debt:credential_review:tests-steward-test-sensors-render-py:29ea7b753c3540de"
@@ -242425,7 +242460,7 @@
     "haiku"
    ],
    "mutated": true,
-   "nextAction": "",
+   "nextAction": "perform 3 pending action(s) (agent.verify), record each with `gaia steward full record run-20270101T024911Z-c98a4e9f <stepId> --input FILE`, then `gaia steward full run --resume run-20270101T024911Z-c98a4e9f`",
    "options": {
     "afk": true,
     "agents": true,
@@ -243132,7 +243167,7 @@
    "sequence": 99,
    "sourceHead": "1a8b762439ccf2b525ce9c51bcd97df207188932",
    "startedAt": "2027-01-01T02:49:11.177761Z",
-   "status": "active",
+   "status": "awaiting-action",
    "steps": [
     {
      "at": "2027-01-01T02:49:11.177761Z",
@@ -243270,7 +243305,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2027-01-01T03:58:26.235823Z",
+ "updatedAt": "2027-01-01T03:58:31.286720Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
