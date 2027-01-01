@@ -1,0 +1,33 @@
+{
+  "bundleId": "1473a037808f8c505696115f60193dff5c0d1a164227c88e66897c3f813c6e7b",
+  "identity": {
+    "artifacts": {
+      "verification-receipt": {
+        "name": "steward-20270101T032237Z-f5e66c0b44d759ea.json",
+        "sha256": "87b5c760decb22ca137f23b00d28596a212f96ad422ef09a0266f907da8b1f30",
+        "size": 2578
+      }
+    },
+    "binds": {
+      "candidateDiff": "de02e9aeaca217735ddb97d5462b82f88554caf0ce2c3f49a95bf039d6a9eb05",
+      "diffHash": "e42f3d740bf52e2ead35c4b83ff3e99f0ceda574c27d2af20d6a88aadb9158eb",
+      "proofTranscript": "1bdd6d8fdb4804e21211856afa605b937c8f6e5e237e666310b58b1819cf8bab",
+      "transcriptHash": "4b42af8549a8c29ab3b2ea4c1ccf6569174c28ceb950f0a919c894941c6ce8da"
+    },
+    "debtId": "debt:credential_review:tests-test-curation-assessment-py:7569c1f503357845",
+    "dispatchId": "dispatch-1fe85bfe5b0a316ef45c",
+    "dispatchReceiptId": "steward-20270101T031214Z-9319247b3a9347fe",
+    "kind": "verdict",
+    "parent": "d9850ebb109867d464c833f884cda39bdf8f52b5b946126a14e2884cfa263149",
+    "scanReceiptId": "steward-20270101T031214Z-ec225f92fbef1627",
+    "sourceCommit": "1a8b762439ccf2b525ce9c51bcd97df207188932",
+    "verdict": "pending",
+    "writer": {
+      "role": "mechanical"
+    }
+  },
+  "meta": {
+    "createdAt": "2027-01-01T03:29:10Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
