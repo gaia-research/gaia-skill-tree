@@ -1,0 +1,38 @@
+{
+  "bundleId": "10452914bb7a81add3d2832ad9a1d728d1166cdd0d32ab1329fd9a458a250e59",
+  "identity": {
+    "artifacts": {
+      "builder-prompt": {
+        "name": "builder-prompt.md",
+        "sha256": "e63afbe6cdd7f2dd70e51724cc6345dbc7da0ca8f202ccfcc8bd620193140906",
+        "size": 6451
+      },
+      "dispatch-receipt": {
+        "name": "steward-20270101T025820Z-bb46d4cd43864309.json",
+        "sha256": "a5f1ba0c614d64b09c969de0ad91a06298944865abc701d32bedb700bebcfca6",
+        "size": 5324
+      },
+      "scan-receipt": {
+        "name": "steward-20270101T025820Z-f453b91c6635f2cb.json",
+        "sha256": "d8dc5f0d77bf67bb203e7e66f82aae58606efb0fda29f7fe8c8717d81b02728c",
+        "size": 23018
+      }
+    },
+    "debtId": "debt:credential_review:tests-steward-prmaintenance-test-coordination-pr:c446e238e7fcd4ce",
+    "dispatchId": "dispatch-e8b34cb26431ec0d4845",
+    "dispatchReceiptId": "steward-20270101T025820Z-bb46d4cd43864309",
+    "kind": "dispatch",
+    "parent": null,
+    "scanReceiptId": "steward-20270101T025820Z-f453b91c6635f2cb",
+    "sourceCommit": "1a8b762439ccf2b525ce9c51bcd97df207188932",
+    "writer": {
+      "agentId": "cli",
+      "role": "lead",
+      "runId": "run-20270101T024911Z-c98a4e9f"
+    }
+  },
+  "meta": {
+    "createdAt": "2027-01-01T03:00:30Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
