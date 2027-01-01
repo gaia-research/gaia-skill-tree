@@ -1,0 +1,35 @@
+{
+  "bundleId": "e51db1ff1c702625f290037e72ff8f38497d1bcfbb6196c80c715622017942c1",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "4edd0085284abc639a5e54c6e31a94d370f48295a037a8608b27c30c9372544f",
+        "size": 4809
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "e80448f1e8330ac682f03e8737408f0265a758e606c0f42aa367472f16f5c0b9",
+        "size": 3732
+      }
+    },
+    "debtId": "debt:credential_review:tests-test-auth-py:7b9720f8dca397b9",
+    "dispatchId": "dispatch-6ff042f1e8f94a95a7de",
+    "dispatchReceiptId": "steward-20270101T030736Z-43d83c8486d1d376",
+    "kind": "build",
+    "noChange": false,
+    "parent": "accdea804983a7ad5a92be58475ca043bf1a861333ae4fc426c47cd1679fd6da",
+    "scanReceiptId": "steward-20270101T030736Z-347b4f5783b22383",
+    "sourceCommit": "1a8b762439ccf2b525ce9c51bcd97df207188932",
+    "summary": "Record four D2 synthetic-fixture credential dispositions for tests/test_auth.py; verifier fields left empty",
+    "writer": {
+      "effort": "medium",
+      "model": "claude-haiku-5-5",
+      "role": "builder"
+    }
+  },
+  "meta": {
+    "createdAt": "2027-01-01T03:19:53Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}

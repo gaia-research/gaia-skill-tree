@@ -1,0 +1,96 @@
+diff --git a/founder/steward/security-dispositions/edc1563abdfa70e4-0095a8f1708e-0.json b/founder/steward/security-dispositions/edc1563abdfa70e4-0095a8f1708e-0.json
+new file mode 100644
+index 000000000..2b5087544
+--- /dev/null
++++ b/founder/steward/security-dispositions/edc1563abdfa70e4-0095a8f1708e-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-test-auth-py:edc1563abdfa70e4",
++  "path": "tests/test_auth.py",
++  "line": 406,
++  "pattern": "credential-assignment",
++  "fingerprint": "0095a8f1708e",
++  "occurrence": 0,
++  "contextSha256": "788527748df0352b0ee2e14744202520a7959796510672c4bf1f4f7b4d6c1867",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "Literal sentinel passed to Credentials() in test_save_uses_keyring_and_keeps_token_out_of_file at line 406. It is saved only into the in-file _FakeKeyring and asserted absent from the on-disk JSON. Fixture with no live value and no external source; the same fingerprint is a D2 fixture in the reviewed matrix.",
++  "author": "claude-routine",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/edc1563abdfa70e4-0095a8f1708e-1.json b/founder/steward/security-dispositions/edc1563abdfa70e4-0095a8f1708e-1.json
+new file mode 100644
+index 000000000..938697196
+--- /dev/null
++++ b/founder/steward/security-dispositions/edc1563abdfa70e4-0095a8f1708e-1.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-test-auth-py:edc1563abdfa70e4",
++  "path": "tests/test_auth.py",
++  "line": 420,
++  "pattern": "credential-assignment",
++  "fingerprint": "0095a8f1708e",
++  "occurrence": 1,
++  "contextSha256": "64027621660fb79ec6e7191a1d397369304ba065f970f7c4ef6e61c726d3a6ca",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "Second occurrence of the same literal sentinel, passed to Credentials() in test_delete_clears_keyring at line 420. It is stored only in the in-file _FakeKeyring and deleted by the test. Fixture with no live value and no external source.",
++  "author": "claude-routine",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/edc1563abdfa70e4-4c7ad6353034-0.json b/founder/steward/security-dispositions/edc1563abdfa70e4-4c7ad6353034-0.json
+new file mode 100644
+index 000000000..4fbc2b6d2
+--- /dev/null
++++ b/founder/steward/security-dispositions/edc1563abdfa70e4-4c7ad6353034-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-test-auth-py:edc1563abdfa70e4",
++  "path": "tests/test_auth.py",
++  "line": 368,
++  "pattern": "credential-assignment",
++  "fingerprint": "4c7ad6353034",
++  "occurrence": 0,
++  "contextSha256": "6c1518ecacb4f0f5d6829e4c0e4c2f4cff98f90261ff2b2feb2151410a35c606",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "Literal sentinel passed to Credentials() in test_public_dict_hides_token at line 368. The test asserts the value never appears in public_dict output. No external source or live value is involved, and the reviewed D2 matrix row records it as an ordinary short fixture sentinel.",
++  "author": "claude-routine",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/edc1563abdfa70e4-7105abe1b034-0.json b/founder/steward/security-dispositions/edc1563abdfa70e4-7105abe1b034-0.json
+new file mode 100644
+index 000000000..9752746de
+--- /dev/null
++++ b/founder/steward/security-dispositions/edc1563abdfa70e4-7105abe1b034-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-test-auth-py:edc1563abdfa70e4",
++  "path": "tests/test_auth.py",
++  "line": 353,
++  "pattern": "credential-assignment",
++  "fingerprint": "7105abe1b034",
++  "occurrence": 0,
++  "contextSha256": "b4203d5dc0c7e43e2fa0788e36159c430b70aa6f88dfd3734f43f127461d7036",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "Literal sentinel passed to Credentials() in test_env_override_wins at line 353. Used only by that test's isolated TokenStore and never read from the environment or any external source. The reviewed D2 matrix row records this fingerprint as an ordinary fixture.",
++  "author": "claude-routine",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
