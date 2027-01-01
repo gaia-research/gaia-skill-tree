@@ -1,5 +1,5 @@
 {
- "generation": 3255,
+ "generation": 3256,
  "lane": {
   "entries": [
    {
@@ -9637,7 +9637,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2027-01-01T02:49:11.177761Z",
-   "expiresAt": "2027-01-01T04:10:05.110572Z",
+   "expiresAt": "2027-01-01T04:10:10.809497Z",
    "holder": "run-20270101T024911Z-c98a4e9f"
   }
  },
@@ -242355,7 +242355,7 @@
     "haiku"
    ],
    "mutated": true,
-   "nextAction": "perform 8 pending action(s) (agent.build), record each with `gaia steward full record run-20270101T024911Z-c98a4e9f <stepId> --input FILE`, then `gaia steward full run --resume run-20270101T024911Z-c98a4e9f`",
+   "nextAction": "",
    "options": {
     "afk": true,
     "agents": true,
@@ -243076,7 +243076,7 @@
    "sequence": 99,
    "sourceHead": "1a8b762439ccf2b525ce9c51bcd97df207188932",
    "startedAt": "2027-01-01T02:49:11.177761Z",
-   "status": "awaiting-action",
+   "status": "active",
    "steps": [
     {
      "at": "2027-01-01T02:49:11.177761Z",
@@ -243184,7 +243184,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2027-01-01T03:40:05.110812Z",
+ "updatedAt": "2027-01-01T03:40:10.809735Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
