@@ -1,5 +1,5 @@
 {
- "generation": 3281,
+ "generation": 3282,
  "lane": {
   "entries": [
    {
@@ -9637,7 +9637,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2027-01-01T02:49:11.177761Z",
-   "expiresAt": "2027-01-01T04:34:15.976540Z",
+   "expiresAt": "2027-01-01T04:34:21.759653Z",
    "holder": "run-20270101T024911Z-c98a4e9f"
   }
  },
@@ -244820,7 +244820,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2027-01-01T04:04:15.976981Z",
+ "updatedAt": "2027-01-01T04:04:21.759972Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
