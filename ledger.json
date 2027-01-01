@@ -1,5 +1,5 @@
 {
- "generation": 3272,
+ "generation": 3273,
  "lane": {
   "entries": [
    {
@@ -9637,7 +9637,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2027-01-01T02:49:11.177761Z",
-   "expiresAt": "2027-01-01T04:31:18.217684Z",
+   "expiresAt": "2027-01-01T04:31:23.731866Z",
    "holder": "run-20270101T024911Z-c98a4e9f"
   }
  },
@@ -242578,7 +242578,7 @@
     "push": true,
     "routine": null
    },
-   "phase": "verify",
+   "phase": "reobserve",
    "phases": {
     "class_a": {
      "issueClosures": {
@@ -243215,31 +243215,8 @@
     "verify": {
      "deferred": [],
      "expired": [],
-     "results": [
-      {
-       "debtId": "debt:credential_review:tests-test-auth-py:7b9720f8dca397b9",
-       "receipt": "steward-20270101T034248Z-de875f7afb59ff79",
-       "result": "awaiting-verifier",
-       "verdict": "pending"
-      },
-      {
-       "debtId": "debt:credential_review:tests-test-badge-reconcile-py:7452cbfe6a821708",
-       "receipt": "steward-20270101T034927Z-4b82cc972468c111",
-       "result": "awaiting-verifier",
-       "verdict": "pending"
-      },
-      {
-       "debtId": "debt:credential_review:tests-test-curation-assessment-py:7569c1f503357845",
-       "receipt": "steward-20270101T035359Z-fda6d2bcd003c15a",
-       "result": "awaiting-verifier",
-       "verdict": "pending"
-      }
-     ],
-     "scansShared": {
-      "checkout": 0,
-      "unpatched": 2
-     },
-     "status": "awaiting-verifier"
+     "results": [],
+     "status": "ok"
     }
    },
    "proofArtifacts": [
@@ -243422,6 +243399,12 @@
      "kind": "lead.integrate",
      "status": "awaiting",
      "stepId": "integrate:8789546d61cc:1"
+    },
+    {
+     "at": "2027-01-01T04:01:23.236329Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:verify"
     }
    ],
    "thinkingEfforts": [
@@ -243435,7 +243418,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2027-01-01T04:01:18.219095Z",
+ "updatedAt": "2027-01-01T04:01:23.732107Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
