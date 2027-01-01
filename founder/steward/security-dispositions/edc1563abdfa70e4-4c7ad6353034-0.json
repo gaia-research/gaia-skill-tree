@@ -11,8 +11,8 @@
   "disposition": "synthetic-fixture",
   "evidence": "Literal sentinel passed to Credentials() in test_public_dict_hides_token at line 368. The test asserts the value never appears in public_dict output. No external source or live value is involved, and the reviewed D2 matrix row records it as an ordinary short fixture sentinel.",
   "author": "claude-routine",
-  "verifiedBy": "",
-  "verifiedAt": "",
-  "verificationReceipt": "",
+  "verifiedBy": "verifier-sonnet-5.5-rendered-4f36",
+  "verifiedAt": "2027-01-01T04:05:12Z",
+  "verificationReceipt": "cred-verify-4f36e8a63f05-20270101",
   "founderRuling": "steward-credential-reconciliation-2283"
 }

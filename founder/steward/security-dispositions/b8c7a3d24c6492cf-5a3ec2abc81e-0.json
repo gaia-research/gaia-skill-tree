@@ -11,8 +11,8 @@
   "disposition": "synthetic-fixture",
   "evidence": "Line 437 of tests/test_curation_assessment.py is an assert inside the nested transport() function of test_native_jev_transport_success_two_calls_map_candidate (defined at line 420). It checks that the Authorization header equals the Bearer form of the test-local sentinel set via monkeypatch.setenv('TYPESAFE_API_KEY', ...) at line 428 of the same test. The sentinel carries the word 'synthetic' and is never a live issuer credential; the test docstring at lines 423-424 states it is synthetic and consumed only by the injected transport. The matched value is the test input, not a credential. Reproduce: sed -n '423,437p' tests/test_curation_assessment.py and confirm line 428 sets the env var and line 437 asserts the header. Provenance: the value is a literal inside the test file, not read from the environment or any secret store.",
   "author": "builder-haiku-5.5-8789546d",
-  "verifiedBy": "",
-  "verifiedAt": "",
-  "verificationReceipt": "",
+  "verifiedBy": "verifier-sonnet-5.5-rendered-8789",
+  "verifiedAt": "2027-01-01T04:05:12Z",
+  "verificationReceipt": "cred-verify-8789546d61cc-20270101",
   "founderRuling": "steward-credential-reconciliation-2283"
 }

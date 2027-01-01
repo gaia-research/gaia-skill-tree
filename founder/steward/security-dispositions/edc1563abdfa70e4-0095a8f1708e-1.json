@@ -11,8 +11,8 @@
   "disposition": "synthetic-fixture",
   "evidence": "Second occurrence of the same literal sentinel, passed to Credentials() in test_delete_clears_keyring at line 420. It is stored only in the in-file _FakeKeyring and deleted by the test. Fixture with no live value and no external source.",
   "author": "claude-routine",
-  "verifiedBy": "",
-  "verifiedAt": "",
-  "verificationReceipt": "",
+  "verifiedBy": "verifier-sonnet-5.5-rendered-4f36",
+  "verifiedAt": "2027-01-01T04:05:12Z",
+  "verificationReceipt": "cred-verify-4f36e8a63f05-20270101",
   "founderRuling": "steward-credential-reconciliation-2283"
 }

@@ -11,8 +11,8 @@
   "disposition": "synthetic-fixture",
   "evidence": "Literal sentinel passed to Credentials() in test_save_uses_keyring_and_keeps_token_out_of_file at line 406. It is saved only into the in-file _FakeKeyring and asserted absent from the on-disk JSON. Fixture with no live value and no external source; the same fingerprint is a D2 fixture in the reviewed matrix.",
   "author": "claude-routine",
-  "verifiedBy": "",
-  "verifiedAt": "",
-  "verificationReceipt": "",
+  "verifiedBy": "verifier-sonnet-5.5-rendered-4f36",
+  "verifiedAt": "2027-01-01T04:05:12Z",
+  "verificationReceipt": "cred-verify-4f36e8a63f05-20270101",
   "founderRuling": "steward-credential-reconciliation-2283"
 }

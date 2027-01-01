@@ -11,8 +11,8 @@
   "disposition": "synthetic-fixture",
   "evidence": "Literal sentinel passed to Credentials() in test_env_override_wins at line 353. Used only by that test's isolated TokenStore and never read from the environment or any external source. The reviewed D2 matrix row records this fingerprint as an ordinary fixture.",
   "author": "claude-routine",
-  "verifiedBy": "",
-  "verifiedAt": "",
-  "verificationReceipt": "",
+  "verifiedBy": "verifier-sonnet-5.5-rendered-4f36",
+  "verifiedAt": "2027-01-01T04:05:12Z",
+  "verificationReceipt": "cred-verify-4f36e8a63f05-20270101",
   "founderRuling": "steward-credential-reconciliation-2283"
 }
