@@ -798,6 +798,33 @@
     ]
   },
   {
+    "id": "el4cteo/blender-asset-qa",
+    "name": "Blender Asset QA",
+    "contributor": "el4cteo",
+    "level": "4★",
+    "grade": "A",
+    "trustMagnitude": 138.42,
+    "branch": "unique",
+    "tokens": [
+      "3d",
+      "asset",
+      "assets",
+      "blender",
+      "criteria",
+      "defects",
+      "generated",
+      "geometry",
+      "inspect",
+      "meshes",
+      "qa",
+      "review",
+      "structured",
+      "using",
+      "validation",
+      "visual"
+    ]
+  },
+  {
     "id": "greensock/gsap-scrolltrigger",
     "name": "GSAP ScrollTrigger",
     "contributor": "greensock",

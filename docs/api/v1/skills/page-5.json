@@ -1,6 +1,23 @@
 {
   "skills": [
     {
+      "id": "garrytan/mcp-access",
+      "name": "mcp-access",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 0.0,
+      "contributor": "garrytan",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/mcp-access.json"
+      },
+      "genericSkillRef": "mcp-integration"
+    },
+    {
       "id": "garrytan/measure-before-you-fix",
       "name": "measure-before-you-fix",
       "level": "2★",
@@ -832,28 +849,11 @@
         "self": "/api/v1/skills/majidmanzarpour/threejs-audio-generator.json"
       },
       "genericSkillRef": "generative-media"
-    },
-    {
-      "id": "majidmanzarpour/threejs-debug-profiler",
-      "name": "Three.js Debug Profiler",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 40.0,
-      "contributor": "majidmanzarpour",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/majidmanzarpour/threejs-debug-profiler.json"
-      },
-      "genericSkillRef": "systematic-debugging"
     }
   ],
   "page": 5,
   "totalPages": 8,
-  "totalSkills": 380,
+  "totalSkills": 381,
   "_links": {
     "self": "/api/v1/skills/page-5.json",
     "prev": "/api/v1/skills/page-4.json",

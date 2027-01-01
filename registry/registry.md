@@ -20,6 +20,7 @@
 | ◇ [egsecda](../docs/u/egsecda/)/vocaloid-style-mv | Fusion | 3★ | `/anime-music-video` |
 | ○ ████████/hf-cli | Basic | — | `/api-call` |
 | ◇ [cathrynlavery](../docs/u/cathrynlavery/)/diagram-design | Fusion | 4★ | `/architecture-diagram` |
+| ○ [el4cteo](../docs/u/el4cteo/)/blender-asset-qa | Basic | 4★ | `/asset-validation-3d` |
 | ○ /audience-model | Basic | — | `/audience-model` |
 | ○ [disler](../docs/u/disler/)/auto-review | Basic | 2★ | `/auto-review` |
 | ◇ [garrytan](../docs/u/garrytan/)/smoke-test | Fusion | 2★ | `/automated-testing` |
@@ -303,6 +304,7 @@
 | ◉ [panniantong](../docs/u/panniantong/)/agent-reach | Unique Skill | 4★ | `/agent-reach` |
 | ◉ [emilkowalski](../docs/u/emilkowalski/)/animation-performance | Unique Skill | 4★ | `/animation-performance` |
 | ◉ [cathrynlavery](../docs/u/cathrynlavery/)/diagram-design | Unique Skill | 4★ | `/architecture-diagram` |
+| ◉ [el4cteo](../docs/u/el4cteo/)/blender-asset-qa | Unique Skill | 4★ | `/asset-validation-3d` |
 | ◉ [t3dotgg](../docs/u/t3dotgg/)/full-send | Unique Skill | 4★ | `/autonomous-pr-delivery` |
 | ◉ [mvanhorn](../docs/u/mvanhorn/)/last30days | Unique Skill | 4★ | `/autonomous-web-research` |
 | ◉ [obra](../docs/u/obra/)/brainstorming | Unique Skill | 4★ | `/brainstorming` |
