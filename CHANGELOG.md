@@ -2,6 +2,54 @@
 
 All notable changes to GAIA are documented in this file. Versions follow semver (MAJOR.MINOR.PATCH); the three manifests (`pyproject.toml`, `packages/cli-npm/package.json`, `registry/gaia.json`) move in lockstep.
 
+## [10.2.0] - unreleased (version proposed by the release bot in #2859)
+
+A minor release, and a content release: `v10.1.0..main` changes the registry, the generated site files and badges, and one line of site script (`docs/js/world-tree-layout.js`). **Nothing under `src/`, `packages/`, `scripts/`, `.github/` or `registry/schema/` changed since 10.1.0**, so the CLI behaves as in 10.1.0. It is minor rather than patch because only `X.Y.0` wheels carry a bundled registry snapshot (#2710): a 10.1.1 patch would inherit the 10.1.0 snapshot and `gaia skills search blender` would find nothing in the published wheel. **No Trust Magnitude weight, grade floor, suite-component cap, Origin rule or schema change in this release.**
+
+### Registry
+
+- **Twenty-one new named skills for 3D, scroll, anime and video** (#2856, #2857, #2867, #2869). `adithya-s-k/manimce-best-practices`, `cloudai-x/threejs-fundamentals`, `egsecda/vocaloid-style-mv`, `el4cteo/blender-asset-qa`, `greensock/gsap-scrolltrigger`, `img2threejs/img2threejs`, seven `majidmanzarpour/threejs-*` skills (`audio-generator`, `debug-profiler`, `game-director`, `game-ui-designer`, `gameplay-systems`, `image-generator`, `qa-release`), seven `remi-kailli/*` skills (`procedural-blender-animation` and six `three-d-*` skills) and `tielixir/blender-anything`. Published levels range from 2★ to 4★: four are at 4★ (`el4cteo/blender-asset-qa`, `greensock/gsap-scrolltrigger`, `img2threejs/img2threejs`, `tielixir/blender-anything`). The named index grows from 434 to 455 records (360 to 381 at 2★ or above), from 233 to 245 buckets and from 82 to 91 contributors.
+- **Thirteen new generic skills and two reclassified.** Basic: `asset-validation-3d`, `beat-synchronization`, `character-animation`, `modeling-3d`, `realtime-3d-scenes`, `scroll-animation`. Fusion: `animated-3d-film`, `anime-music-video`, `character-story-video`, `image-to-procedural-3d`, `music-video`, `playable-3d-game`, `video-to-3d`. `scroll-driven-web-design` and `scroll-world` move from basic to fusion; `mathematical-animation` swaps its prerequisite `data-visualize` for `timeline-animation`, and `video-composition` no longer lists `map-animation`, `video-saas`, `video-interactivity` and `video-captions` among its derivatives. Generics total 322 to 335.
+- **Two story skills move to 4★ under a new generic.** `fahniazz/cartoon-3d-short` and `fahniazz/minecraft-story` go from 3★ in `video-composition` to 4★ in `character-story-video`, following the founder ruling recorded in #2849.
+
+### Website and content
+
+- **Report.** "Twenty New Skills for 3D, Scroll, Anime and Video" (#2860).
+- **World Tree.** The seed bulb stays compact when new root generics are added, so the new basic generics do not stretch it (#2868).
+- **Badges.** Current badge assets are regenerated for the new registry (#2870); badge drift is warn-only in CI and badges only change through reviewed badge PRs.
+
+## [10.1.0] - 2026-12-28 (GitHub pre-release, never published to PyPI)
+
+A minor release (13 `feat:` commits since `v10.0.1`), tagged by the release bot on 2026-12-28 after #2764 merged. It is still a GitHub pre-release (`prerelease: true`) and PyPI's newest `gaia-cli` is `10.0.0`, so **no PyPI user has received 10.0.1 or 10.1.0**; `10.2.0` below is the next version that can. 10.0.1 was also tagged as a GitHub pre-release (2026-12-02) and never promoted, so this entry covers both. Because the version ends in `.0`, its release asset carries a refreshed registry snapshot; the published 9.5.1 patch wheel and a 10.0.1 build carried none (#2710). **No Trust Magnitude weight, grade floor, suite-component cap, Origin rule or schema change in this release.** Registry content that reached `main` since 10.0.1 is listed under Registry.
+
+### What a CLI user will notice
+
+- **`gaia dev oneshot`: issue-first one-shot runs.** New verb (`plan`, `steward-plan`, `forecast`, `grant`, `merge-check`, `land`, `status` and more) with a run ledger, a forecast and a founder-grant record, backing the one-shot route on the merge gate that the founder ratified on 2026-12-20 (RFC #2723, #2722, #2726). The route only ever merges a PR on its own allowlisted profile once an independent reviewer approved the exact head, required checks are green and the grant is valid; merge authority, governance text, schemas, the trust engine and releases stay founder-gated. `gaia steward full run --oneshot` binds a Steward run to a campaign (ADR-0001, #2754, #2757).
+- **Calibrating a new record writes its first Trust Magnitude stamp.** `gaia dev calibrate` used to leave a freshly added named record unstamped, so `gaia dev validate` failed in CI; it now stamps through `calibrate-trust-magnitude`, checked before the level is written, and leaves existing stamps alone (#2744). Calibrating a record below its 2★ placeholder before it was ever published is logged as a `note`, not a `demote` (#2745).
+- **Safer failures.** `gaia dev docs` exits non-zero when a build step errors and reports a failed rebuild after a `--build` verb cleanly (#2498). `gaia trust explain` loads the merged registry map and returns the right exit code (#2516, #2618). A damaged named record no longer crashes lookups (#2608); `freeze`, `trust restamp` and `calibrate-evidence-grades` refuse to run on unreadable or unprovable frozen custody instead of treating members as unfrozen. `gaia init` no longer crashes on a Git identity the locale cannot decode.
+- **Evidence and links.** An in-place `gaia dev evidence --index` refresh is no longer flagged as a same-source duplicate (#2594), and the schema text for `github-stars-own` freshness points at that flag. `gaia dev update-named --github-link` timeline events carry `--notes`; there is still no relink verb for frozen records (#2583).
+- **Jev advice is off unless you ask for it** (from 10.0.1, #2665). `gaia dev assess --jev off` always returns the fallback; cached replay is the explicit `--jev offline` mode. The monthly dollar envelope is gone. Documented in `docs/agents/jev.md`.
+- **Python 3.10 installs get a TOML parser.** `pyproject.toml` adds `tomli>=2.0.1` for Python older than 3.11 (#2661).
+
+### Registry
+
+- **Ten new named skills and four new generics.** Named: `aaryan1524/visualize`, `danielwh2/sprite-stacking`, `fahniazz/captions`, `fahniazz/cartoon-3d-short`, `fahniazz/minecraft-shorts`, `fahniazz/minecraft-story`, `mankidev/antialgorithm`, `mizchi/explainer`, `scrolltide/scrolltide-ai-studio` and `timini/verify`. Generics: `creative-divergence`, `layered-sprite-construction` (basic), `mutation-based-test-adequacy` and `verified-adaptive-explanation` (fusion). Three more `claude-shorts` skills were deferred because their bucket's Origin is blocked (#2730). Landed through the founder-locked one-shot batches #2725, #2274 and #2275 (#2729, #2739, #2743); the registry now holds 478 named records (468) and 322 generics (318), and the public named index lists 360 skills at 2★ or above (351).
+- **37 `ruvnet` skills point at their own SKILL.md.** Their `links.github` was the `ruvnet/ruflo` repository root, so installing any of them linked Ruflo's top-level SKILL.md under the wrong name (#2635). Suite roots pass the Star Bar through their components in the meta sweep, not by themselves (#2635).
+- **Records are read strictly.** A named record is split on whole fence lines in every reader and writer, and the index generator writes nothing while a skill record is damaged (the apex count names the damaged record instead of counting one fewer).
+
+### Website and content
+
+- **Trending.** The page compares with the closest older snapshot when the history has a gap, keeps a usable baseline when pruning and names the comparison date in the feed, so a skill is no longer listed as new because yesterday's snapshot was missing (#2772, #2773). A failed refresh publishes nothing, and damaged trending files are refused. Showing the comparison date on the page is held for design review (#2774).
+- **"Copy page for agents"** works on the docs, badges and share pages, and the footer script runs its own copy button.
+- **Reports.** The December meta report in pictures (#2765), the Holiday Steward Marathon report, and weekly content-engine reports 2026-50, 2026-51 and 2026-52. A weekly page no longer counts as damaged for linking the real previous week.
+- **Hardening.** Evidence library, skill graph, skill explorer, share bundle and benchmark pages build DOM with `createElement` instead of markup strings, and share and attestor links are validated.
+
+### Release and maintenance tooling
+
+- **Publishing.** A PyPI install smoke test runs after each publish, and the publish workflow bundles a registry snapshot into every wheel and refuses a wheel without one (#2710). Releases keep committing refreshed trending data and new share cards (#2501).
+- **Docs build.** `scripts/build_docs.py --check` works on a scratch copy and changes no file, and stops early with a working remedy when the named index is missing.
+- **Steward and one-shot gate.** The gate has an absolute floor and a structural path-rule set after two independent reviews; issue hygiene, PR maintenance, credential dispositions, the weekly recovery and the founder desk were hardened. These are maintainer tooling and do not change what the CLI installs for a user.
+
 ## [10.0.0] - 2026-12-02
 
 ### November 2026 closeout — EPIC #2527 — support skills unranked, Origin needs 2★, renamed ids get aliases
