@@ -20,7 +20,7 @@ Maintained by the Orchestrator agent. Newest entries first within each section.
 ### TLDR
 - **One new lesson.** Intake #2867 (batch #2866) needed a separate commit for the Atlas pages (`eeaab71f5`) and one for the sitemap (`f49fa892b`). `review_meta_close.py stage` leaves both out of its allowlist, and step 7 of `gaia-review-meta-close` called everything outside the allowlist discardable. The skill and `DEV.md` § 4.A now say otherwise; the script gap is #2880.
 - **A contradiction settled.** `DEV.md` § 4.A told agents to `git add docs/`, while `CLAUDE.md` § "Curation PR" and the Stale Artifact Guard (§ 4.H) forbid committing trending, OKF and most OG/badge files on a curation branch. `CLAUDE.md` and the guard win; § 4.A now says so.
-- **This PR carries #2783 forward.** Its 2026-12-30 changes-requested review is answered (section letters, the `META.md` anchor, the duplicate "not implemented" line, the `oneshot land` grant caveat). #2783 is closed as superseded.
+- **This PR carries #2783 forward.** Its 2026-12-30 changes-requested review is answered (section letters, the `META.md` anchor, the duplicate "not implemented" line, the `oneshot land` grant caveat). #2783 is superseded by this PR and closed once this one is green.
 - **Counts fixed in code, not in guidance:** the suite-count and seed-bulb test failures on the December intakes were repaired by #2849 and #2868; no text was added for them.
 
 ### Hazards learned

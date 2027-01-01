@@ -39,7 +39,7 @@ Closure goes through `gaia-steward-issue-hygiene`, not by hand.
 
 | Issue | Observation |
 |---|---|
-| #2732 | Every `pull_request_target` workflow ends in `startup_failure` (open since 2026-12-07). A repository or organization Actions setting, so it is the founder's to read; no agent session can. Nothing auto-merges or auto-labels until it is fixed. |
+| #2732 | Every `pull_request_target` workflow ends in `startup_failure` (opened 2026-12-19; failing since at least 2026-12-07). A repository or organization Actions setting, so it is the founder's to read; no agent session can. Nothing auto-merges or auto-labels until it is fixed. |
 | #2740 | Founder review: 13 registry records retired upstream (HyperFrames). |
 | #2874 | Steward: the daily run re-dispatches debts already built on the integration branch. |
 | #2817 | Curate `garrytan/modernize` as its own intake (reuses `stale-pr-reconciliation`); L4 topology approval stays with the founder. |
