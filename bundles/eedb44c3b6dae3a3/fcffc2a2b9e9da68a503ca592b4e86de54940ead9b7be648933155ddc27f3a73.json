@@ -1,0 +1,38 @@
+{
+  "bundleId": "fcffc2a2b9e9da68a503ca592b4e86de54940ead9b7be648933155ddc27f3a73",
+  "identity": {
+    "artifacts": {
+      "builder-prompt": {
+        "name": "builder-prompt.md",
+        "sha256": "bbbb9a7d24e35770e9079d9ef1360e06e325d0b9bfd7c722b003ddeae7aece8d",
+        "size": 5896
+      },
+      "dispatch-receipt": {
+        "name": "steward-20270102T025454Z-af341360875fdb57.json",
+        "sha256": "6ae7cd8a181d964b01d6547743706ea408711c707ca24e8d368676ddafbe4a9e",
+        "size": 5098
+      },
+      "scan-receipt": {
+        "name": "steward-20270102T025454Z-8b45f52cd677c495.json",
+        "sha256": "d1761db754dd7c596bcd38ec84f7b29e396028e4f8c80689b06ed799f0a3b5b4",
+        "size": 23018
+      }
+    },
+    "debtId": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac",
+    "dispatchId": "dispatch-3ee9ed6b9866ce537b12",
+    "dispatchReceiptId": "steward-20270102T025454Z-af341360875fdb57",
+    "kind": "dispatch",
+    "parent": null,
+    "scanReceiptId": "steward-20270102T025454Z-8b45f52cd677c495",
+    "sourceCommit": "1a8b762439ccf2b525ce9c51bcd97df207188932",
+    "writer": {
+      "agentId": "cli",
+      "role": "lead",
+      "runId": "run-20270102T025046Z-183d0afa"
+    }
+  },
+  "meta": {
+    "createdAt": "2027-01-02T02:59:36Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
