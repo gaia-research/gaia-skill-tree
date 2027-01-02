@@ -1,5 +1,5 @@
 {
- "generation": 3325,
+ "generation": 3326,
  "lane": {
   "entries": [
    {
@@ -2306,14 +2306,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-3ee9ed6b9866ce537b12",
       "to": "dispatched"
+     },
+     {
+      "at": "2027-01-02T03:14:31.637691Z",
+      "from": "dispatched",
+      "reason": "builder stopped: 2 dispatch bundles match debt hikari9-auto-office (839ec47d4820, fcffc2a2b9e9); accept refuses to choose without --bundle. No work was done, nothing committed or published; no re-dispatch and no receipts were created. (stop condition: BLOCKED: provenance unavailable (custody preflight `gaia steward evidence accept` exit 4))",
+      "to": "escalated"
      }
     ],
-    "lastTransitionAt": "2027-01-02T02:58:26.155508Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2027-01-02T03:14:31.637691Z",
+    "lastVerdict": "escalate",
     "priority": 0.324,
     "rule": "issue-suite-review",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "escalated"
    },
    {
     "attempts": 0,
@@ -245214,6 +245220,16 @@
      "debtId": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac",
      "emittedAt": "2027-01-02T02:58:26.155508Z",
      "idempotencyKey": "dispatch-3ee9ed6b9866ce537b12:2",
+     "outcome": {
+      "agentId": "builder-haiku-eedb44c3b6da",
+      "blocked": {
+       "reason": "2 dispatch bundles match debt hikari9-auto-office (839ec47d4820, fcffc2a2b9e9); accept refuses to choose without --bundle. No work was done, nothing committed or published; no re-dispatch and no receipts were created.",
+       "stopCondition": "BLOCKED: provenance unavailable (custody preflight `gaia steward evidence accept` exit 4)"
+      },
+      "effort": "medium",
+      "model": "haiku",
+      "summary": "Blocked at custody preflight: ambiguous dispatch bundles for the debt"
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -245234,7 +245250,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20270102T025046Z-183d0afa/build-eedb44c3b6da.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2027-01-02T03:14:31.637658Z",
+     "status": "done",
      "stepId": "build:eedb44c3b6da:2",
      "type": "agent.build"
     }
@@ -245322,6 +245339,18 @@
      "model": "haiku",
      "role": "builder",
      "stepId": "build:f7e275833e00:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "builder-haiku-eedb44c3b6da",
+     "at": "2027-01-02T03:14:31.637691Z",
+     "costUsd": null,
+     "debtId": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac",
+     "effort": "medium",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:eedb44c3b6da:2",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -246482,11 +246511,11 @@
      "stepId": "build:f7e275833e00:1"
     },
     {
-     "at": "2027-01-02T02:58:26.155508Z",
+     "at": "2027-01-02T03:14:31.637658Z",
      "debtId": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac",
      "idempotencyKey": "dispatch-3ee9ed6b9866ce537b12:2",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:eedb44c3b6da:2"
     }
    ],
@@ -246497,11 +246526,11 @@
    "tokensOut": 0,
    "trigger": "scheduled",
    "unresolvedWork": [],
-   "updatedAt": "2027-01-02T03:13:42.160973Z"
+   "updatedAt": "2027-01-02T03:14:31.637658Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2027-01-02T03:14:11.299070Z",
+ "updatedAt": "2027-01-02T03:14:31.644386Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -251261,11 +251290,28 @@
      "stepId": "verify:eedb44c3b6da:1",
      "tokensIn": null,
      "tokensOut": null
+    },
+    {
+     "agentId": "builder-haiku-eedb44c3b6da",
+     "at": "2027-01-02T03:14:31.637691Z",
+     "costUsd": null,
+     "effort": "medium",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:eedb44c3b6da:2",
+     "tokensIn": null,
+     "tokensOut": null
     }
    ],
    "attempt": 2,
    "authority": "B",
    "baseBranch": "dev/steward-integration",
+   "blocker": {
+    "agentId": "builder-haiku-eedb44c3b6da",
+    "reason": "2 dispatch bundles match debt hikari9-auto-office (839ec47d4820, fcffc2a2b9e9); accept refuses to choose without --bundle. No work was done, nothing committed or published; no re-dispatch and no receipts were created.",
+    "recordedAt": "2027-01-02T03:14:31.637691Z",
+    "stopCondition": "BLOCKED: provenance unavailable (custody preflight `gaia steward evidence accept` exit 4)"
+   },
    "branch": "steward/b/issue-suite-review-eedb44c3b6da",
    "build": null,
    "createdAt": "2026-12-22T14:08:52.435350Z",
@@ -251294,6 +251340,12 @@
      "from": "blocked",
      "reason": "dispatched as dispatch-3ee9ed6b9866ce537b12 (attempt 2)",
      "to": "building"
+    },
+    {
+     "at": "2027-01-02T03:14:31.637691Z",
+     "from": "building",
+     "reason": "builder stopped: 2 dispatch bundles match debt hikari9-auto-office (839ec47d4820, fcffc2a2b9e9); accept refuses to choose without --bundle. No work was done, nothing committed or published; no re-dispatch and no receipts were created. (stop condition: BLOCKED: provenance unavailable (custody preflight `gaia steward evidence accept` exit 4))",
+     "to": "escalated"
     }
    ],
    "kind": "issue_suite_review",
@@ -251311,8 +251363,8 @@
    "routine": "issue-hygiene",
    "runId": "run-20270102T025046Z-183d0afa",
    "source": "issue-hygiene",
-   "state": "building",
-   "updatedAt": "2027-01-02T02:58:26.155508Z",
+   "state": "escalated",
+   "updatedAt": "2027-01-02T03:14:31.637691Z",
    "verification": null
   },
   "debt:issue_suite_review:obra-superpowers:dc92428120a70e04": {
