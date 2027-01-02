@@ -1,0 +1,85 @@
+name: Upstream Removals
+
+# Authors delete skills, and a link fixed to a commit still opens afterwards. Weekly,
+# this clones each linked repository once (no file contents, no GitHub API reads of
+# other repositories) and lists the skills whose file is gone from the author's default
+# branch, in one tracking issue that is updated in place. It changes no registry record.
+
+on:
+  schedule:
+    - cron: '47 5 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upstream-removals
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Look for skills removed upstream
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install
+        run: pip install -e ".[dev]"
+
+      - name: Compare recorded paths with the default branches
+        run: |
+          set -euo pipefail
+          python scripts/check_upstream_removals.py --output reports
+          cat reports/upstream-removals.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: upstream-removals
+          path: reports/
+
+      # The marker on the first line of the body finds the issue again, whatever its title.
+      # With nothing to report and no open issue, no issue is opened.
+      - name: Open or update the tracking issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os
+          limit = 60000
+          body = open("reports/upstream-removals.md", encoding="utf-8").read()
+          if len(body) > limit:
+              body = body[:limit].rsplit("\n", 1)[0] + "\n\n_Cut short: the full list is in the run's artifact._\n"
+          with open("reports/issue-body.md", "w", encoding="utf-8") as out:
+              out.write(f"{body}\nRun: {os.environ['RUN_URL']}\n")
+          PY
+          GONE=$(python -c "import json; print(len(json.load(open('reports/upstream-removals.json'))['gone']))")
+          EXISTING=$(gh api --paginate "repos/$REPO/issues?state=open&creator=github-actions%5Bbot%5D&per_page=100" \
+            --jq '.[] | select(.pull_request | not) | select((.body // "") | startswith("<!-- gaia-upstream-removals -->")) | .number' | sort -n | sed -n 1p)
+          if [ -n "$EXISTING" ]; then
+            gh api -X PATCH "repos/$REPO/issues/$EXISTING" -F body=@reports/issue-body.md --silent
+            echo "Updated tracking issue #$EXISTING"
+          elif [ "$GONE" -gt 0 ]; then
+            gh api -X POST "repos/$REPO/issues" -f title="Upstream removals: skills whose file is gone" \
+              -F body=@reports/issue-body.md --jq '"Opened tracking issue #\(.number)"'
+          else
+            echo "Nothing is gone, and no issue is open."
+          fi
