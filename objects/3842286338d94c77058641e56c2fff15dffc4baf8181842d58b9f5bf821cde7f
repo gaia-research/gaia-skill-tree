@@ -1,0 +1,24 @@
+diff --git a/founder/steward/security-dispositions/50a878d42ae01243-4d631a121aac-0.json b/founder/steward/security-dispositions/50a878d42ae01243-4d631a121aac-0.json
+new file mode 100644
+index 000000000..a72737034
+--- /dev/null
++++ b/founder/steward/security-dispositions/50a878d42ae01243-4d631a121aac-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-test-installability-py:50a878d42ae01243",
++  "path": "tests/test_installability.py",
++  "line": 126,
++  "pattern": "bearer-token",
++  "fingerprint": "4d631a121aac",
++  "occurrence": 0,
++  "contextSha256": "1f50162af0a120be916d691d1f309330899eb01187e740d773caeaf5e882ef7e",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "Line 126 of tests/test_installability.py is a string literal passed as the diagnostic input to install_parity.sanitize_diagnostic inside test_diagnostics_are_bounded_and_redacted (defined at line 122). The value is a synthetic positive fixture: the comment at line 123 states the sentinels exercise positive redaction (#2283 D2), and the assertions at lines 129-131 check that the sentinel secret text is absent from the sanitized tail. The value is a test input, not an issued credential, and it does not follow a real issuer token format. Reproduce: sed -n '122,131p' tests/test_installability.py.",
++  "author": "builder-haiku-5.5-7929b306",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "/root/gaia-venv/bin/python scripts/steward_credential_disposition.py draft \"debt:credential_review:tests-test-installability-py:28b541a2a1d2e650\"",
+      "exitCode": 0,
+      "output": "[\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:tests-test-installability-py:50a878d42ae01243\",\n    \"path\": \"tests/test_installability.py\",\n    \"line\": 126,\n    \"pattern\": \"bearer-token\",\n    \"fingerprint\": \"4d631a121aac\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"1f50162af0a120be916d691d1f309330899eb01187e740d773caeaf5e882ef7e\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  }\n]"
+    },
+    {
+      "contractIndex": 1,
+      "command": "/root/gaia-venv/bin/python scripts/check_security_dispositions.py",
+      "exitCode": 0,
+      "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --name-only origin/dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/50a878d42ae01243-4d631a121aac-0.json"
+    },
+    {
+      "contractIndex": 2,
+      "command": "! git diff --name-only origin/dev/steward-integration...HEAD | grep -v '^founder/steward/security-dispositions/'",
+      "exitCode": 0,
+      "output": "no path outside founder/steward/security-dispositions/"
+    },
+    {
+      "contractIndex": 4,
+      "command": "/root/gaia-venv/bin/python -c \"import json;d=json.load(open('founder/steward/security-dispositions/50a878d42ae01243-4d631a121aac-0.json'));bad=[k for k in ('verifiedBy','verifiedAt','verificationReceipt') if d[k]!='' ];assert not bad, bad;print('verifiedBy, verifiedAt, verificationReceipt are empty')\"",
+      "exitCode": 0,
+      "output": "verifiedBy, verifiedAt, verificationReceipt are empty"
+    },
+    {
+      "contractIndex": 1,
+      "command": "/root/gaia-venv/bin/python -m pytest tests/steward/test_credential_dispositions.py -q",
+      "exitCode": 0,
+      "output": "........................................................................ [ 28%]\n........................................................................ [ 56%]\n........................................................................ [ 84%]\n.........................................                                [100%]\n257 passed in 17.23s"
+    },
+    {
+      "contractIndex": 3,
+      "command": "statement",
+      "exitCode": 0,
+      "output": "Line 126 of tests/test_installability.py is a string literal passed to install_parity.sanitize_diagnostic inside test_diagnostics_are_bounded_and_redacted (line 122). Line 123 states it is a synthetic positive fixture for redaction (#2283 D2); lines 129-131 assert the sentinel secret text is absent from the sanitized output. It is a test input, not an issued credential. The finding is on FD-01 list at path tests/test_installability.py, pattern bearer-token, fingerprint 4d631a121aac, occurrence 0. Record 50a878d42ae01243-4d631a121aac-0.json sets policy D2 and disposition synthetic-fixture. No source, test, policy, decision or receipt was edited. Independent review is not requested here."
+    }
+  ]
+}
