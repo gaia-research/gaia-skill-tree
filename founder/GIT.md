@@ -77,8 +77,8 @@ When a phase produces many interlocking PRs (Phase 1.5 = I1–I12 + I8 + sources
 1. Open the consolidation PR as a **draft** before any feature work lands. Body documents the issues it will absorb.
 2. Each feature branch (e.g. `cli/apex-gate-fixes`, `design/trust-leaderboard`) opens its own PR targeting the consolidation branch — these are reviewed and merged into the consolidation branch.
 3. Feature PRs are **closed/merged into dev**, not main. Their issues stay open until the consolidation PR merges.
-4. Once the consolidation branch is fully baked and inspected, the orchestrator updates the consolidation PR body to reflect final state (all I-numbers, status checkmarks, gate checklist) and removes the draft flag for Marco's review.
-5. Marco merges the consolidation PR into main as one giant atomic merge. Issues auto-close via their `Resolves` keywords.
+4. Once the consolidation branch is fully baked and inspected, the orchestrator updates the consolidation PR body to reflect final state (all I-numbers, status checkmarks, gate checklist) and removes the draft flag for review.
+5. The consolidation PR merges into main as one giant atomic merge, under [ADR-0002](../docs/adr/0002-merge-authority.md): Marco decides when it holds Class C or visible design. Issues auto-close via their `Resolves` keywords.
 
 **Why this pattern:** Marco wants to inspect Phase 1.5 holistically before main is touched, not piecemeal. A consolidation lane lets agents ship independent slices without contaminating main, and lets Marco see the entire phase delta in one diff.
 
@@ -86,7 +86,7 @@ When a phase produces many interlocking PRs (Phase 1.5 = I1–I12 + I8 + sources
 
 ### 3.3 The `skip-scope-check` label — pre-authorized
 
-**Standing pre-approval (decision 2026-06-18):** the orchestrator may apply `skip-scope-check` to any PR being merged when branch-scope CI blocks an otherwise-clean merge. The merge itself still routes through Marco; only the labelling is pre-authorized. Common cases: long-running consolidation PRs that span all branch prefixes, infra PRs that legitimately mix `docs/` + `scripts/`.
+**Standing pre-approval (decision 2026-06-18):** the orchestrator may apply `skip-scope-check` to any PR being merged when branch-scope CI blocks an otherwise-clean merge. This covers the labelling only; the merge itself follows [ADR-0002](../docs/adr/0002-merge-authority.md). Common cases: long-running consolidation PRs that span all branch prefixes, infra PRs that legitimately mix `docs/` + `scripts/`.
 
 ### 3.4 Forbidden: hand-edited timeline entries
 

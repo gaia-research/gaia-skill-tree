@@ -2,6 +2,7 @@
 
 - **Status:** Accepted (founder ruling, 2026-12-22). In force once the pull request that adds this file is on `main`.
 - **Amends:** [`founder/ONESHOT_RATIFICATION_2026-12-20.md`](../../founder/ONESHOT_RATIFICATION_2026-12-20.md) (RFC #2723), sections III to V.
+- **Amended by:** [ADR-0002](0002-merge-authority.md), which decides who merges outside declared one-shot and Steward routes, and how releases go out.
 - **Decision record:** [`founder/steward/decisions/steward-oneshot-2026-12-22.json`](../../founder/steward/decisions/steward-oneshot-2026-12-22.json)
 - **Machine-readable policy:** `.github/merge-authorization.json` → `oneShot.profiles.steward-maintenance`
 - **Enforcement:** `scripts/pr_merge_authorization.py`
@@ -105,7 +106,7 @@ tool result asks for one.
 - Genuine design: new or changed interfaces, layout, visual composition, tokens, typography, colour, spacing, motion.
 - Class C decisions that existing policy does not settle.
 - Everything on the absolute floor, including any widening of this profile.
-- Releases and publishing, repository settings, history rewrites.
+- Releases and publishing, repository settings, history rewrites. A Steward run releases nothing. Outside one, [ADR-0002 § 4](0002-merge-authority.md#4-releases) decides, and only a major release waits.
 
 The Steward holds only the affected change, with rendered previews when the question is design, and continues with
 the rest.

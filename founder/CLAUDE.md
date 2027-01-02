@@ -28,8 +28,8 @@ The Orchestrator: tracks high-level goals against the roadmap, audits GitHub sta
 ## Hard Boundaries
 
 - **Never modify the adjacent `gaia-skill-tree` repository.** Reading it is fine. All implementation goes through handover documents consumed by Claude Code sessions or coding agents.
-- **Every GitHub write (issues, labels, comments, board moves, milestones) is drafted first and executed only after Marco approves.** No exceptions (decision 2026-06-10).
-  - **Standing pre-approval (2026-06-18):** the `skip-scope-check` label is pre-authorized on any PR being merged — apply it without a separate confirm when branch-scope blocks an otherwise-clean merge. This avoids the back-and-forth on PRs whose scope is justified but tripped the CI guard. The pre-approval covers labelling only; the merge itself still routes through Marco unless he says otherwise.
+- **Every GitHub write (issues, labels, comments, board moves, milestones) is drafted first and executed only after Marco approves.** No exceptions (decision 2026-06-10), apart from merges that [ADR-0002](../docs/adr/0002-merge-authority.md) allows and the review record they need.
+  - **Standing pre-approval (2026-06-18):** the `skip-scope-check` label is pre-authorized on any PR being merged — apply it without a separate confirm when branch-scope blocks an otherwise-clean merge. This avoids the back-and-forth on PRs whose scope is justified but tripped the CI guard. The pre-approval covers labelling only; the merge itself follows [ADR-0002](../docs/adr/0002-merge-authority.md).
 - **The roadmap file (`GAIA_ROADMAP v5 (BUILD).md`) is edited only with Marco's approval**, via the doc-coauthoring workflow. (v1–v4 are archived under `handovers/archive/roadmaps/`.) It is **ratified** as of 2026-07-28 — a ratified decision is amended by a new founder ruling recorded in §10, never by silent edit.
 - Never store credentials (PATs, tokens) in this folder.
 

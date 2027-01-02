@@ -8,7 +8,7 @@
 >
 > All historical V1/staging design sections and any record-reset (`--reset-records`), weekly staging activation, journal bootstrap/recovery, and rollback instructions in this document are **historical / deployed-legacy reference only — never actionable on this P1 candidate**, and do not claim that `main`'s optional configuration (`UPSTREAM_BATCH_STAGING`, `UPSTREAM_STAGING_INITIALIZED`, `STEWARD_ISSUE_HYGIENE_V2`, or `GAIA_CHALLENGE_WATCH_ENABLED`) is activated. All FOUNDER decisions and actual deployment, permissions, and exception gates documented below remain preserved and in force.
 
-The upstream watcher is a background agent that polls the source repositories of curated Gaia skills for new releases and opens **GitHub issues** (not PRs, not branches) proposing version bumps, component adds/removes, and structural link liveness. Approved issues fire a small workflow that opens a draft `review/meta/` PR against the registry, keeping every registry mutation behind the standard human-merge boundary.
+The upstream watcher is a background agent that polls the source repositories of curated Gaia skills for new releases and opens **GitHub issues** (not PRs, not branches) proposing version bumps, component adds/removes, and structural link liveness. Approved issues fire a small workflow that opens a draft `review/meta/` PR against the registry, keeping every registry mutation behind a human approval and a reviewed PR.
 
 The watcher is deliberately narrow: it tracks known-existing skills; it does not discover new ones. Skill discovery remains the job of the `scripts/crawlers/` infrastructure and the `bot/*` branch flow. The two systems share no runtime code path and should not be conflated.
 
@@ -41,7 +41,7 @@ The watcher is deliberately narrow: it tracks known-existing skills; it does not
 
 **The current gap.** The existing `scripts/crawlers/` infrastructure discovers *new* skills and proposes them via `bot/*` branches. It does not track *existing* skills for version updates. `scripts/stargazerHeartbeat.py` refreshes star counts monthly on evidence rows but touches nothing else.
 
-**The desired shape.** A background agent that watches known-curated suites, opens issues for detected changes, and — on maintainer approval — opens a draft PR that atomically bumps `upstream.version` and appends the corresponding timeline event. Never mutates the registry outside a human-merged PR.
+**The desired shape.** A background agent that watches known-curated suites, opens issues for detected changes, and — on maintainer approval — opens a draft PR that atomically bumps `upstream.version` and appends the corresponding timeline event. Never mutates the registry outside a reviewed PR.
 
 ---
 
@@ -61,7 +61,7 @@ The watcher is deliberately narrow: it tracks known-existing skills; it does not
 - Skills with "custom installation instructions" (deferred to V1.1 — see [Non-goals](#non-goals)).
 - Description drift detection (dropped entirely — see design forks below).
 - README parsing (dropped — brittle, high-noise).
-- Auto-merge to `main` (never — human review is invariant).
+- Auto-merge to `main` by the watcher (never). A maintainer's `upstream:approved` label is the human decision; the merge that carries it out follows [ADR-0002](../adr/0002-merge-authority.md).
 
 **Auto-derived scope adjustments:**
 
@@ -245,7 +245,7 @@ Why manual first: control, verify outputs are useful before making it ambient. E
 - If child issues are still open, workflow comments back: `Cannot sync yet — 2 child intakes still open: #123, #124.` No PR opened. Reapply label after children close (or a re-trigger workflow fires automatically on the last child's `issues.closed`).
 - `skip-child-gate` label bypasses the check (documented, auditable, follows existing `skip-*` convention).
 
-Draft PR is human-merged as normal. Auto-merge is never enabled.
+The draft PR is reviewed, marked ready and merged under [ADR-0002](../adr/0002-merge-authority.md). GitHub auto-merge is never enabled.
 
 **Rejected:**
 - *Comment-command grammar (`/approve`)* — over-engineered for V1.
@@ -823,9 +823,9 @@ Each PR is scoped to be independently mergeable. CI must be green on each before
 The watcher explicitly does not:
 
 - Discover new skills from GitHub search / trending / topics. That's `scripts/crawlers/`.
-- Mutate the registry outside a human-merged PR. Every registry write goes through `gaia dev` verbs on a `review/meta/` branch.
+- Mutate the registry outside a reviewed PR. Every registry write goes through `gaia dev` verbs on a `review/meta/` branch.
 - Track descriptions, README prose, or any editorial text. Description staleness is a human-refresh concern.
-- Auto-merge PRs. Human review is invariant.
+- Merge its own PRs. A human approves the upstream change with the `upstream:approved` label; the merge follows [ADR-0002](../adr/0002-merge-authority.md).
 - Handle upstream repos that never tag releases (V1). They fall through the net silently. A `upstream:untracked` label might surface these in V1.1.
 - Alter the star count / evidence refresh path. That remains `scripts/stargazerHeartbeat.py`'s job.
 - Replace `.claude/skills/update-suite-instructions/`. That skill's automation is V1.1 scope.

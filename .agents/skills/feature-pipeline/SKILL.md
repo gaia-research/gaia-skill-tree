@@ -35,7 +35,9 @@ boundary by itself.
 
 Stop before an unapproved destructive action, outward contract break, schema or
 ontology ruling, governance-policy landing, founder design/CLI visual gate,
-production publication, external contact or final merge. Name the applicable
+production publication, external contact or a final merge that
+[ADR-0002](../../../docs/adr/0002-merge-authority.md) leaves with the founder
+(Class C, visible design). Name the applicable
 rule and decision, prepare reviewable evidence, and continue unaffected work.
 Respect previously granted authorization within its exact scope. Do not re-ask
 for an action already authorized. Never infer human L4 approval from operator
@@ -146,8 +148,8 @@ pending, identify the concrete held action and evidence without claiming it ran.
 Receipt: feature and scope; reused PR/branch and commit SHAs; defect fixes;
 commands/results; independent reviewer evidence or explicit self-review limit;
 current-SHA CI; any remaining human decisions. A pending check or blocked review
-is recoverable interim state, never "all green". Do not merge or close issues as
-an automatic pipeline step.
+is recoverable interim state, never "all green". Do not close issues or merge as
+an automatic pipeline step: a merge needs every check in ADR-0002 § 5, never green CI alone.
 
 Behavioral examples and adversarial evaluation prompts are in
 `evals/evals.json`. Checkpoint/recovery regressions are in

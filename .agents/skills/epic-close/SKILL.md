@@ -3,13 +3,14 @@ name: epic-close
 description: >
   Close out a completed EPIC / sprint end-to-end: author a fact-verified meta-post
   announcing what shipped, archive the EPIC's handovers, snapshot orchestrator memory,
-  gate the integration→main merge on CI-green + explicit human go, drive the version
+  merge integration→main under ADR-0002 (Class C, visible design and major releases wait
+  for the founder), drive the version
   bump (merge-commit conventions that auto-sync classifies), and verify the release
   reached the registry/PyPI. Use when the user says "close out EPIC <n>", "wrap up the
   sprint", "ship the meta shift", "/epic-close", or asks to finalize an integration
   branch that is ready to merge to main. Generalizes the EPIC 1002 (Yggdrasil II)
   close-out. This skill orchestrates — it authors founder docs directly (superadmin)
-  and delegates code/regen to workers; it NEVER merges to main without the human gate.
+  and delegates code/regen to workers; it NEVER merges to main what ADR-0002 leaves with the founder.
 version: 1.0.0
 argument-hint: "<EPIC number or name, e.g. 1002 / Yggdrasil II>"
 ---
@@ -18,13 +19,14 @@ argument-hint: "<EPIC number or name, e.g. 1002 / Yggdrasil II>"
 
 Deterministic close-out procedure for a completed EPIC or sprint. It turns "the work is
 done on the integration branch" into "released on main, announced, archived, and
-snapshotted" — with the one mandated human gate (the merge to main) preserved.
+snapshotted". Who merges to main is [ADR-0002](../../../docs/adr/0002-merge-authority.md): a close-out that holds Class C, visible design or a
+major release waits for the founder.
 
 This skill is **orchestrator-facing**. It assumes the `/gaia-orchestrator` persona:
 founder docs (`root *.md`, `founder/`) are authored directly under superadmin mode; code,
 schema, and regen (`src/`, `scripts/`, `registry/`, `docs/js/`, `docs/**/*.html`,
 `.github/`) are delegated to workers. It never pushes to `main` directly and never merges
-the integration PR without an explicit founder go on CI-green.
+the integration PR outside ADR-0002.
 
 ## Preconditions (verify before starting)
 
@@ -89,22 +91,25 @@ Invoke `/memory-snapshot` (or write directly, additive-only) to prepend a dated
 SHAs, issues/PRs, routing, lessons, open questions, token cost. Preserve every prior
 snapshot verbatim.
 
-### 4 — CI green + HUMAN GATE (hard stop)
+### 4 — CI green + merge decision
 
 - Push the integration branch; wait for checks. Distinguish **regressions** from
   **pre-existing baseline reds** (a red that predates the EPIC and is untouched by it is
-  not a merge blocker — document it, don't chase it, unless asked). Merge on the green
-  gate that the EPIC's changes actually exercise (Test / Build / Smoke).
-- **STOP.** The integration→main merge is the ONLY mandated hard human gate. Do NOT
-  merge without the founder's explicit go on CI-green. This is non-negotiable and
-  survives every "all auto" instruction.
+  not an EPIC regression: document it). A baseline red still stops an agent's merge, because
+  ADR-0002 § 5 allows no failed check. Fix it first, or leave the merge to the founder.
+- **Decide who merges by [ADR-0002](../../../docs/adr/0002-merge-authority.md).** STOP for the founder's explicit go when the PR holds Class C
+  or visible design, or when its merge message or any commit it brings in makes a major
+  release (`!:`, `BREAKING CHANGE:` or `BREAKING-CHANGE:`). This stop survives every "all auto" instruction.
+- Anything else merges once every check in § 5 of the ADR holds: CI on the exact head, an
+  independent review recorded on the PR, a merge commit, and a written way to undo it.
 
 ### 5 — Version bump via the merge commit
 
-- The merge-to-main IS the release trigger; auto-sync classifies the bump from the HEAD
-  merge-commit message. **The merge commit message MUST carry the right conventional
+- The merge to main triggers auto-sync, which opens the release PR; merging that PR is the
+  release. Auto-sync reads every commit since the last tag, not only the merge message, and
+  takes the highest bump. **The merge commit message MUST carry the right conventional
   token:** `feat!:` or a `BREAKING CHANGE:` footer → **major**; `feat:` → minor; `fix:` /
-  `chore:` → patch. A meta shift is breaking → major. A plain merge commit ships the
+  `chore:` → patch. A meta shift is breaking → major, so it waits for the founder (step 4). A plain merge commit can ship the
   wrong version.
 - **Never squash an EPIC integration PR** (destroys child-commit topology — founder/
   CLAUDE.md § EPIC branching). Use a merge commit.
@@ -117,7 +122,7 @@ snapshot verbatim.
 ### 6 — Post-merge verify
 
 - Release CD reached the target version.
-- PyPI received the new CLI wheel. For `vX.Y.0` (minor/major) the "Bundle fresh registry
+- PyPI received the new CLI wheel, if it was published (only a major release is, by itself). For a published wheel the "Bundle fresh registry
   snapshot" step injects the fresh registry into the wheel; verify
   `unzip -l dist/*.whl | grep data/registry`.
 - The EPIC's issues are closed; `main` is healthy.
@@ -128,8 +133,9 @@ snapshot verbatim.
 
 ## Hard boundaries (survive any "all auto" instruction)
 
-- **Never push to `main`.** All work lands via the integration PR through the human gate.
-- **Never merge the integration PR without the explicit human go on CI-green** (step 4).
+- **Never push to `main`.** All work lands via the integration PR.
+- **Never merge the integration PR outside ADR-0002** (step 4). Class C, visible design and a
+  major release need the founder's explicit go.
 - **Never hand-edit generated HTML** (`add_post.py` owns it) or **timeline arrays** (CLI
   only) or **`registry/gaia.json`** (Class P, gitignored).
 - **Author founder docs directly (superadmin); delegate code/regen to workers.**
@@ -139,8 +145,8 @@ snapshot verbatim.
 ## Why this skill exists
 
 The EPIC 1002 (Yggdrasil II) close-out ran this exact sequence — verified meta-post,
-founder archive, memory snapshot, CI-green human gate, `feat!:` major bump, post-merge
+founder archive, memory snapshot, CI-green founder gate, `feat!:` major bump, post-merge
 verify. Capturing it as a skill removes the variance the next EPIC would otherwise
-rediscover: the merge-commit token that drives the version, the human gate that must not
-be automated away, the "show don't tell" bar on the announcement, and the hex-guard /
+rediscover: the merge-commit token that drives the version, the founder's call on a major
+release that must not be automated away, the "show don't tell" bar on the announcement, and the hex-guard /
 Class-P / regen footguns that make the mechanical steps safe.

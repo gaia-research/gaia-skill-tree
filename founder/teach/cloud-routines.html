@@ -130,26 +130,30 @@ THE SHORT LIST THAT STILL WAITS FOR THE FOUNDER
 Do all the work up to the gate, leave the PR ready with the evidence in it, then stop at:
 - published trust numbers, star levels, Origin, and L4 topology approval for new skills
 - schema changes and canonical data migrations
-- tags, releases, PyPI or npm publishes, plugin marketplace version bumps
+- tags, releases, PyPI or npm publishes, plugin marketplace version bumps (in gaia-skill-tree a minor or patch release does not wait; the workflow tags and publishes, never you by hand)
 - anything a visitor sees differently on a public page (layout, styling, new surfaces, positioning copy)
 - repository settings, secrets, branch protection, workflow permissions
 - deleting history, evidence, audit trails or other people&#x27;s branches
-- rulings: RATIFICATION entries, lexicon states, governance and policy files under founder/
+- rulings: RATIFICATION entries, lexicon states, governance and policy files under founder/ (in gaia-skill-tree, wording that changes no rule follows docs/adr/0002-merge-authority.md instead; if unsure, it waits)
 For each one, write ONE decision line: what you need decided, your recommendation, what it unblocks, and the PR link. Put those lines at the top of your final report.</pre><div id="doc-bold-wrap"><pre id="doc-bold" class="tall">MERGE GRANT (from the founder, standing, for scheduled runs)
 You may merge your own pull request into the default branch when ALL of these hold:
 - nothing in it is on the short list above
 - every required check is green at the exact head commit you merge
 - an independent reviewer subagent that did not write it has passed it, and its verdict is in the PR
+- in gaia-skill-tree, every check in section 5 of docs/adr/0002-merge-authority.md holds too
 - you use the repo&#x27;s own merge verb (merge commit in gaia-skill-tree, gaia-research, gaia-security, gaia-lore and agent-playbook; squash in gaia-skill-heaven) and delete the branch
 - the PR body says &quot;Merged unattended under the scheduled-routine merge grant&quot; and names the revert command
 If a repo ruleset refuses the merge, do not work around it: leave the PR ready and report it. If you merge something that turns main red, revert it in the same run before doing anything else.</pre></div><div id="doc-standard-wrap" class="hidden"><pre id="doc-standard" class="tall">MERGE RULE
-Merge into dev/* integration branches yourself. Merge into a default branch only where the repo&#x27;s own machine policy already allows it (for example gaia-skill-tree&#x27;s .github/merge-authorization.json and the Steward PR-maintenance route). Everything else: leave the PR ready, green and reviewed, and list it under &quot;Ready for your merge&quot; in the report.</pre></div><pre id="doc-report" class="tall">FINAL REPORT (keep it under 25 lines)
+Merge into dev/* integration branches yourself.
+In gaia-skill-tree, merge into main yourself when docs/adr/0002-merge-authority.md allows it: the branch is in that repository (never a fork), the change is neither Class C nor visible design, and every check in its section 5 holds (all checks finished and none failed at the exact head, an independent reviewer&#x27;s verdict for that head is on the PR, the PR says how to undo it, merge commit only). A file on the absolute floor needs the same one independent review, not a founder click, unless the change is Class C or design. A Steward run still merges only by its own two routes, and a change one of those routes refused does not come in this way. If it is unclear whether a change is Class C, it waits. Everything on the list of what always waits for the founder still waits.
+In the other repos, merge into a default branch only where that repo&#x27;s own machine policy already allows it.
+Everything else: leave the PR ready, green and reviewed, list it under &quot;Ready for merge&quot; in the report, and name the rule that holds it.</pre></div><pre id="doc-report" class="tall">FINAL REPORT (keep it under 25 lines)
 1. Decisions waiting on the founder (one line each, or &quot;none&quot;)
 2. Shipped: merged PRs, with links
 3. Ready for merge: green, reviewed PRs, with links
 4. Blocked: what, why, and the exact thing that would unblock it
 5. No-change verdicts
-State plainly what you verified and how. Do not claim a check you did not run.</pre><div class="bar"><button id="copy-doctrine">Copy the doctrine alone</button></div><p class="origin">Bold contradicts two standing repo rules: gaia-skill-tree says merges to main are founder-gated, and gaia-research says agents do not merge their own policy PRs. Agents read those files too and may still hold back. To make Bold stick, the lever is in the repos: widen <code>unattendedPaths</code> in gaia-skill-tree's <code>.github/merge-authorization.json</code> (today it allows tests only) and add one line to each CLAUDE.md. The Right-to-Ship Audit routine prepares that change for you each month.</p></section>
+State plainly what you verified and how. Do not claim a check you did not run.</pre><div class="bar"><button id="copy-doctrine">Copy the doctrine alone</button></div><p class="origin">gaia-skill-tree follows <code>docs/adr/0002-merge-authority.md</code> in both variants: Class C and visible design wait for you, and the rest merges on green checks and one independent review. Bold still contradicts one standing repo rule: gaia-research says agents do not merge their own policy PRs, and agents may hold back there. The merge workflow in gaia-skill-tree lets through tests only until <code>unattendedPaths</code> in <code>.github/merge-authorization.json</code> is widened. The Right-to-Ship Audit routine prepares that change for you each month.</p></section>
 <section id="week"><h2>The week</h2><p>All times are Manila. They avoid the top of the hour and sit after the GitHub Actions jobs they pick up from.</p><div class="tablewrap"><table><thead><tr><th>When</th><th>Routine</th><th>Repositories</th><th>Model</th></tr></thead><tbody>
 <tr><td class="t">Every day, 10:45 Manila</td><td><a href="#steward-daily">Gaia Steward Daily</a></td><td>skill-tree</td><td class="mono">sonnet-5-5</td></tr>
 <tr><td class="t">Every day, 17:20 Manila</td><td><a href="#pr-shepherd">PR Shepherd</a></td><td>all six</td><td class="mono">sonnet-5-5</td></tr>
@@ -343,7 +347,7 @@ Step 3, remember. In gaia-skill-tree run the memory-snapshot skill with a one-li
 Step 4, contradictions. If two source-of-truth documents disagree, do not pick a winner silently: fix it when the code settles it, otherwise write a decision line.
 
 One PR per repo that needs one. A repo with no lesson this week gets no PR.</pre></article>
-<article class="card routine" id="release-train" data-cadence="weekly"><header><h3><span class="num">13</span>Release Train</h3><button class="primary" data-prompt="release-train">Copy prompt</button></header><div class="meta"><div><span class="k">Name</span><span class="copyline">Release Train <button data-copy="Release Train">Copy</button></span></div><div><span class="k">Schedule</span><span>Fridays, 15:20 Manila</span><span class="copyline"><code>CRON_TZ=Asia/Manila 20 15 * * 5</code> <button data-copy="CRON_TZ=Asia/Manila 20 15 * * 5">Copy</button></span></div><div><span class="k">Model</span><span class="copyline"><code>claude-sonnet-5-5</code> <button data-copy="claude-sonnet-5-5">Copy</button></span></div><div><span class="k">Repositories</span><span class="chips"><span class="chip">gaia-skill-tree</span><span class="chip">gaia-skill-heaven</span></span></div></div><div class="two"><div class="note ship"><b>Ships on its own</b>Changelog, version lockstep, a verified canary and a release PR ready to tag.</div><div class="note hold"><b>Waits for you</b>The tag, the PyPI or npm publish, the canary-to-latest promotion, a marketplace version bump.</div></div><p class="origin">Schedules the gaia-release skill. v10.0.1 was left as a canary that never reached PyPI; this stops releases from stalling half-done.</p><pre id="p-release-train" tabindex="0">Get the week&#x27;s merged work to the point where releasing it is one click for the founder. Work in gaia-research/gaia-skill-tree and gaia-research/gaia-skill-heaven.
+<article class="card routine" id="release-train" data-cadence="weekly"><header><h3><span class="num">13</span>Release Train</h3><button class="primary" data-prompt="release-train">Copy prompt</button></header><div class="meta"><div><span class="k">Name</span><span class="copyline">Release Train <button data-copy="Release Train">Copy</button></span></div><div><span class="k">Schedule</span><span>Fridays, 15:20 Manila</span><span class="copyline"><code>CRON_TZ=Asia/Manila 20 15 * * 5</code> <button data-copy="CRON_TZ=Asia/Manila 20 15 * * 5">Copy</button></span></div><div><span class="k">Model</span><span class="copyline"><code>claude-sonnet-5-5</code> <button data-copy="claude-sonnet-5-5">Copy</button></span></div><div><span class="k">Repositories</span><span class="chips"><span class="chip">gaia-skill-tree</span><span class="chip">gaia-skill-heaven</span></span></div></div><div class="two"><div class="note ship"><b>Ships on its own</b>Changelog, version lockstep, a verified canary and, in gaia-skill-tree, a release that is not major.</div><div class="note hold"><b>Waits for you</b>A major gaia-skill-tree release, every gaia-skill-heaven release, a publish or promotion by hand, a marketplace version bump.</div></div><p class="origin">Schedules the gaia-release skill. v10.0.1 was left as a canary that never reached PyPI; this stops releases from stalling half-done.</p><pre id="p-release-train" tabindex="0">Get the week&#x27;s merged work released, or to the point where the release is one click for the founder. In gaia-skill-tree only a major release needs that click. Work in gaia-research/gaia-skill-tree and gaia-research/gaia-skill-heaven.
 
 gaia-skill-tree (use the gaia-release skill):
 1. What merged to main since the last tag? If nothing user-visible, report &quot;nothing to release&quot; and stop for this repo.
@@ -351,14 +355,14 @@ gaia-skill-tree (use the gaia-release skill):
 3. Compile the changelog between tags into CHANGELOG.md, grouped by what a user would notice.
 4. Decide the bump (patch, minor or major) from the changes and say why. Remember the bundled registry snapshot only refreshes on X.Y.0.
 5. Build the wheel in a clean temp dir, install it outside the repo, and run gaia version, gaia whoami, gaia tree and gaia skills search against it. Check for an existing canary or pre-release that was never promoted and say what state it is in.
-6. Open the release PR with the changelog, the bump, the install proof and the exact commands the founder runs to tag and publish.
+6. Open the PR with the changelog and the install proof. sync-artifacts.yml opens the version PR, and it tags and creates the GitHub Release after that PR merges; never tag or publish by hand. The version PR merges under docs/adr/0002-merge-authority.md. If the next release is major, stop: leave it ready and write the decision line for the founder.
 
 gaia-skill-heaven:
 1. Same question: what merged since the last plugin version?
 2. npm test, npm run typecheck, npm run check:mcp, node scripts/release-acceptance.mjs.
 3. Check that the marketplace manifest, the plugin manifest and the site&#x27;s RECEIPT agree. Prepare the version bump as a PR.
 
-After any release the founder made since the last run: verify the published package installs from the public index and that the docs and site show the right version. If it does not, that is the first line of your report.
+After any release since the last run: if it was published, verify the package installs from the public index (gaia-skill-tree publishes only major releases), and check that the docs and site show the right version. If it does not, that is the first line of your report.
 
 Never tag, publish or promote. Never bake a version stamp into a decorative docs artifact.</pre></article>
 <article class="card routine" id="security-sweep" data-cadence="weekly"><header><h3><span class="num">14</span>Security and Supply Chain Sweep</h3><button class="primary" data-prompt="security-sweep">Copy prompt</button></header><div class="meta"><div><span class="k">Name</span><span class="copyline">Security and Supply Chain Sweep <button data-copy="Security and Supply Chain Sweep">Copy</button></span></div><div><span class="k">Schedule</span><span>Saturdays, 10:20 Manila</span><span class="copyline"><code>CRON_TZ=Asia/Manila 20 10 * * 6</code> <button data-copy="CRON_TZ=Asia/Manila 20 10 * * 6">Copy</button></span></div><div><span class="k">Model</span><span class="copyline"><code>claude-sonnet-5-5</code> <button data-copy="claude-sonnet-5-5">Copy</button></span></div><div><span class="k">Repositories</span><span class="chips"><span class="chip">gaia-security</span><span class="chip">gaia-skill-tree</span><span class="chip">gaia-skill-heaven</span><span class="chip">gaia-research</span></span></div></div><div class="two"><div class="note ship"><b>Ships on its own</b>Dependency and action-pin fixes as PRs in each product repo; scanner pin updates in gaia-security.</div><div class="note hold"><b>Waits for you</b>GitHub security settings, dispositions (human-only), and any finding that looks like a live secret.</div></div><p class="origin">New. gaia-security has no cron of its own: its comprehensive scan is manual-dispatch only.</p><pre id="p-security-sweep" tabindex="0">Run Gaia&#x27;s weekly security pass. gaia-research/gaia-security governs; fixes execute in each product repo. Read gaia-security README.md, SECURITY.md and governance/ first.
@@ -392,7 +396,7 @@ Heartbeat rule: report coverage-unknown sensors, escalated debt, and any dispatc
 Build the brief as a claude.ai Artifact page if the Artifact tool is available; otherwise write founder/reports/weekly-brief/&lt;date&gt;.html in gaia-skill-tree and say so. Layout:
 1. Top: three sentences on the state of Gaia this week.
 2. Decisions: one card each, deduplicated across routines. Context in two lines, your labelled recommendation, the explicit options, what each choice unblocks, the link. Never pre-select. If the page can save choices, make writes owner-only and keep a &quot;copy as JSON&quot; button.
-3. Ready for your merge: links only.
+3. Waiting for your merge: only what a rule holds for you (in gaia-skill-tree, Class C and visible design). Links, each with its rule.
 4. Shipped.
 5. Red or stuck.
 6. One paragraph: where Gaia stands against the frontier, from this week&#x27;s Frontier Scout and Model Watch output.
@@ -518,7 +522,7 @@ async function copy(str,btn,label){
 function setMode(m){mode=m;try{localStorage.setItem('gaia-routines-mode',m)}catch(e){}
   $$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
   $('#doc-bold-wrap').classList.toggle('hidden',m!=='bold');$('#doc-standard-wrap').classList.toggle('hidden',m!=='standard');
-  $('#mode-say').textContent=m==='bold'?'Bold: routines may merge their own reversible, green, independently reviewed PRs.':'Standard: routines merge into dev/ branches and leave PRs to main ready for you.'}
+  $('#mode-say').textContent=m==='bold'?'Bold: routines may merge their own reversible, green, independently reviewed PRs.':'Standard: routines merge into dev/ branches. In gaia-skill-tree they also merge what ADR-0002 allows; elsewhere they leave PRs ready for you.'}
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
   if(b.dataset.mode)return setMode(b.dataset.mode);
   if(b.dataset.prompt)return copy(full(b.dataset.prompt),b,'Prompt copied with the ship doctrine');

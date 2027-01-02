@@ -55,11 +55,11 @@ THE SHORT LIST THAT STILL WAITS FOR THE FOUNDER
 Do all the work up to the gate, leave the PR ready with the evidence in it, then stop at:
 - published trust numbers, star levels, Origin, and L4 topology approval for new skills
 - schema changes and canonical data migrations
-- tags, releases, PyPI or npm publishes, plugin marketplace version bumps
+- tags, releases, PyPI or npm publishes, plugin marketplace version bumps (in gaia-skill-tree a minor or patch release does not wait; the workflow tags and publishes, never you by hand)
 - anything a visitor sees differently on a public page (layout, styling, new surfaces, positioning copy)
 - repository settings, secrets, branch protection, workflow permissions
 - deleting history, evidence, audit trails or other people's branches
-- rulings: RATIFICATION entries, lexicon states, governance and policy files under founder/
+- rulings: RATIFICATION entries, lexicon states, governance and policy files under founder/ (in gaia-skill-tree, wording that changes no rule follows docs/adr/0002-merge-authority.md instead; if unsure, it waits)
 For each one, write ONE decision line: what you need decided, your recommendation, what it unblocks, and the PR link. Put those lines at the top of your final report.
 ```
 
@@ -71,6 +71,7 @@ You may merge your own pull request into the default branch when ALL of these ho
 - nothing in it is on the short list above
 - every required check is green at the exact head commit you merge
 - an independent reviewer subagent that did not write it has passed it, and its verdict is in the PR
+- in gaia-skill-tree, every check in section 5 of docs/adr/0002-merge-authority.md holds too
 - you use the repo's own merge verb (merge commit in gaia-skill-tree, gaia-research, gaia-security, gaia-lore and agent-playbook; squash in gaia-skill-heaven) and delete the branch
 - the PR body says "Merged unattended under the scheduled-routine merge grant" and names the revert command
 If a repo ruleset refuses the merge, do not work around it: leave the PR ready and report it. If you merge something that turns main red, revert it in the same run before doing anything else.
@@ -80,7 +81,10 @@ If a repo ruleset refuses the merge, do not work around it: leave the PR ready a
 
 ```text
 MERGE RULE
-Merge into dev/* integration branches yourself. Merge into a default branch only where the repo's own machine policy already allows it (for example gaia-skill-tree's .github/merge-authorization.json and the Steward PR-maintenance route). Everything else: leave the PR ready, green and reviewed, and list it under "Ready for your merge" in the report.
+Merge into dev/* integration branches yourself.
+In gaia-skill-tree, merge into main yourself when docs/adr/0002-merge-authority.md allows it: the branch is in that repository (never a fork), the change is neither Class C nor visible design, and every check in its section 5 holds (all checks finished and none failed at the exact head, an independent reviewer's verdict for that head is on the PR, the PR says how to undo it, merge commit only). A file on the absolute floor needs the same one independent review, not a founder click, unless the change is Class C or design. A Steward run still merges only by its own two routes, and a change one of those routes refused does not come in this way. If it is unclear whether a change is Class C, it waits. Everything on the list of what always waits for the founder still waits.
+In the other repos, merge into a default branch only where that repo's own machine policy already allows it.
+Everything else: leave the PR ready, green and reviewed, list it under "Ready for merge" in the report, and name the rule that holds it.
 ```
 
 ### Report
@@ -418,11 +422,11 @@ One PR per repo that needs one. A repo with no lesson this week gets no PR.
 - **Repos:** gaia-research/gaia-skill-tree, gaia-research/gaia-skill-heaven
 - **Model:** `claude-sonnet-5-5`
 - **Where it comes from:** Schedules the gaia-release skill. v10.0.1 was left as a canary that never reached PyPI; this stops releases from stalling half-done.
-- **Ships on its own:** Changelog, version lockstep, a verified canary and a release PR ready to tag.
-- **Waits for you:** The tag, the PyPI or npm publish, the canary-to-latest promotion, a marketplace version bump.
+- **Ships on its own:** Changelog, version lockstep, a verified canary and, in gaia-skill-tree, a release that is not major.
+- **Waits for you:** A major gaia-skill-tree release, every gaia-skill-heaven release, a publish or promotion by hand, a marketplace version bump.
 
 ```text
-Get the week's merged work to the point where releasing it is one click for the founder. Work in gaia-research/gaia-skill-tree and gaia-research/gaia-skill-heaven.
+Get the week's merged work released, or to the point where the release is one click for the founder. In gaia-skill-tree only a major release needs that click. Work in gaia-research/gaia-skill-tree and gaia-research/gaia-skill-heaven.
 
 gaia-skill-tree (use the gaia-release skill):
 1. What merged to main since the last tag? If nothing user-visible, report "nothing to release" and stop for this repo.
@@ -430,14 +434,14 @@ gaia-skill-tree (use the gaia-release skill):
 3. Compile the changelog between tags into CHANGELOG.md, grouped by what a user would notice.
 4. Decide the bump (patch, minor or major) from the changes and say why. Remember the bundled registry snapshot only refreshes on X.Y.0.
 5. Build the wheel in a clean temp dir, install it outside the repo, and run gaia version, gaia whoami, gaia tree and gaia skills search against it. Check for an existing canary or pre-release that was never promoted and say what state it is in.
-6. Open the release PR with the changelog, the bump, the install proof and the exact commands the founder runs to tag and publish.
+6. Open the PR with the changelog and the install proof. sync-artifacts.yml opens the version PR, and it tags and creates the GitHub Release after that PR merges; never tag or publish by hand. The version PR merges under docs/adr/0002-merge-authority.md. If the next release is major, stop: leave it ready and write the decision line for the founder.
 
 gaia-skill-heaven:
 1. Same question: what merged since the last plugin version?
 2. npm test, npm run typecheck, npm run check:mcp, node scripts/release-acceptance.mjs.
 3. Check that the marketplace manifest, the plugin manifest and the site's RECEIPT agree. Prepare the version bump as a PR.
 
-After any release the founder made since the last run: verify the published package installs from the public index and that the docs and site show the right version. If it does not, that is the first line of your report.
+After any release since the last run: if it was published, verify the package installs from the public index (gaia-skill-tree publishes only major releases), and check that the docs and site show the right version. If it does not, that is the first line of your report.
 
 Never tag, publish or promote. Never bake a version stamp into a decorative docs artifact.
 ```
@@ -495,7 +499,7 @@ Heartbeat rule: report coverage-unknown sensors, escalated debt, and any dispatc
 Build the brief as a claude.ai Artifact page if the Artifact tool is available; otherwise write founder/reports/weekly-brief/<date>.html in gaia-skill-tree and say so. Layout:
 1. Top: three sentences on the state of Gaia this week.
 2. Decisions: one card each, deduplicated across routines. Context in two lines, your labelled recommendation, the explicit options, what each choice unblocks, the link. Never pre-select. If the page can save choices, make writes owner-only and keep a "copy as JSON" button.
-3. Ready for your merge: links only.
+3. Waiting for your merge: only what a rule holds for you (in gaia-skill-tree, Class C and visible design). Links, each with its rule.
 4. Shipped.
 5. Red or stuck.
 6. One paragraph: where Gaia stands against the frontier, from this week's Frontier Scout and Model Watch output.

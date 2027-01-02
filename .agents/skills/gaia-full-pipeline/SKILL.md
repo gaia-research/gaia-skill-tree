@@ -21,7 +21,7 @@ skill when you reach the phase. Lost? `/gaia-consult`.
 
 | Mode | Invocation | Approvals | Use when |
 |---|---|---|---|
-| **Standard** (default) | `/gaia-full-pipeline <source>` | human at L4, evidence, calibration, merge | learning the pipeline, unfamiliar sources, recovery, no grant |
+| **Standard** (default) | `/gaia-full-pipeline <source>` | human at L4, evidence, calibration; merge by ADR-0002 | learning the pipeline, unfamiliar sources, recovery, no grant |
 | **One-shot** | `/gaia-full-pipeline --oneshot <source> [<source> ...]` | **one founder run grant** at the start, then none | a routine batch the founder has authorized in that invocation |
 
 One-shot delegates **approval authority**, never **validation**: evidence audits, deterministic
@@ -124,7 +124,9 @@ or [`/gaia-suite-intake`](../gaia-suite-intake/SKILL.md). **Support components**
 
 [`/gaia-intake-close`](../gaia-intake-close/SKILL.md) owns both paths and the closing-comment contract.
 - **Path A (accepted):** the promotion PR passes independent review and required CI, then merges
-  with a merge commit. Standard: the founder merges. One-shot: the PR carries the run trailers
+  with a merge commit. Standard: [ADR-0002](../../../docs/adr/0002-merge-authority.md) decides who merges; a
+  Class C batch (for example new generics, mappings, suites, promotions, stars, canonical evidence)
+  waits for the founder, and so does one you are unsure about. One-shot: the PR carries the run trailers
   (`gaia dev oneshot trailers`) and merges on the policy's one-shot route; confirm the merge SHA
   and generated outputs on `main`, then close.
 - **Path B (rejected/deferred/duplicate):** structured closing record on the intake issue, then
