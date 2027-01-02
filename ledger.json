@@ -1,5 +1,5 @@
 {
- "generation": 3314,
+ "generation": 3315,
  "lane": {
   "entries": [
    {
@@ -244948,6 +244948,15 @@
      "debtId": "debt:credential_review:tests-test-curation-environment-py:cbc6bc7fe4dd2a42",
      "emittedAt": "2027-01-02T02:58:26.155508Z",
      "idempotencyKey": "dispatch-6f2bdef480ed1c208283:1",
+     "outcome": {
+      "agentId": "builder-haiku-da33fb6072d6",
+      "diffPath": ".gaia/steward/full/run-20270102T025046Z-183d0afa/build-da33fb6072d6.diff",
+      "effort": "medium",
+      "model": "haiku",
+      "noChange": false,
+      "proofPath": ".gaia/steward/full/run-20270102T025046Z-183d0afa/build-da33fb6072d6.proof.json",
+      "summary": "Builder resolved dispatch da33fb6072d6 (see custody bundle)"
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -244968,7 +244977,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20270102T025046Z-183d0afa/build-da33fb6072d6.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2027-01-02T03:12:33.946733Z",
+     "status": "done",
      "stepId": "build:da33fb6072d6:1",
      "type": "agent.build"
     },
@@ -245170,7 +245180,20 @@
     }
    ],
    "actor": "cli",
-   "agentAssignments": [],
+   "agentAssignments": [
+    {
+     "agentId": "builder-haiku-da33fb6072d6",
+     "at": "2027-01-02T03:12:33.946775Z",
+     "costUsd": null,
+     "debtId": "debt:credential_review:tests-test-curation-environment-py:cbc6bc7fe4dd2a42",
+     "effort": "medium",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:da33fb6072d6:1",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "branches": [],
    "censusRefreshes": [
     {
@@ -245486,8 +245509,10 @@
     }
    ],
    "mode": "full",
-   "modelIds": [],
-   "mutated": false,
+   "modelIds": [
+    "haiku"
+   ],
+   "mutated": true,
    "nextAction": "perform 8 pending action(s) (agent.build), record each with `gaia steward full record run-20270102T025046Z-183d0afa <stepId> --input FILE`, then `gaia steward full run --resume run-20270102T025046Z-183d0afa`",
    "options": {
     "afk": false,
@@ -246181,7 +246206,14 @@
      "skippedActive": []
     }
    },
-   "proofArtifacts": [],
+   "proofArtifacts": [
+    {
+     "debtId": "debt:credential_review:tests-test-curation-environment-py:cbc6bc7fe4dd2a42",
+     "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20270102T025046Z-183d0afa/build-da33fb6072d6.diff",
+     "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20270102T025046Z-183d0afa/build-da33fb6072d6.proof.json",
+     "stepId": "build:da33fb6072d6:1"
+    }
+   ],
    "pullRequests": [],
    "receipts": [
     {
@@ -246226,11 +246258,11 @@
      "stepId": "phase:class_a"
     },
     {
-     "at": "2027-01-02T02:58:26.155508Z",
+     "at": "2027-01-02T03:12:33.946733Z",
      "debtId": "debt:credential_review:tests-test-curation-environment-py:cbc6bc7fe4dd2a42",
      "idempotencyKey": "dispatch-6f2bdef480ed1c208283:1",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:da33fb6072d6:1"
     },
     {
@@ -246290,15 +246322,18 @@
      "stepId": "build:eedb44c3b6da:2"
     }
    ],
-   "thinkingEfforts": [],
+   "thinkingEfforts": [
+    "medium"
+   ],
    "tokensIn": 0,
    "tokensOut": 0,
    "trigger": "scheduled",
-   "unresolvedWork": []
+   "unresolvedWork": [],
+   "updatedAt": "2027-01-02T03:12:33.946733Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2027-01-02T02:59:51.260752Z",
+ "updatedAt": "2027-01-02T03:12:33.949990Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -250545,19 +250580,41 @@
    }
   },
   "debt:credential_review:tests-test-curation-environment-py:cbc6bc7fe4dd2a42": {
-   "assignments": [],
+   "assignments": [
+    {
+     "agentId": "builder-haiku-da33fb6072d6",
+     "at": "2027-01-02T03:12:33.946775Z",
+     "costUsd": null,
+     "effort": "medium",
+     "model": "haiku",
+     "role": "builder",
+     "stepId": "build:da33fb6072d6:1",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "dev/steward-integration",
    "branch": "steward/b/credential-review-da33fb6072d6",
-   "build": null,
+   "build": {
+    "agentId": "builder-haiku-da33fb6072d6",
+    "attempt": 1,
+    "diffPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20270102T025046Z-183d0afa/build-da33fb6072d6.diff",
+    "dispatchId": "dispatch-6f2bdef480ed1c208283",
+    "noChange": false,
+    "proofPath": "/home/user/gaia-skill-tree/.gaia/steward/full/run-20270102T025046Z-183d0afa/build-da33fb6072d6.proof.json",
+    "recordedAt": "2027-01-02T03:12:33.946775Z",
+    "summary": "Builder resolved dispatch da33fb6072d6 (see custody bundle)"
+   },
    "createdAt": "2027-01-02T02:58:26.155508Z",
    "debtId": "debt:credential_review:tests-test-curation-environment-py:cbc6bc7fe4dd2a42",
    "dispatchId": "dispatch-6f2bdef480ed1c208283",
    "dispatchedAt": "2027-01-02T02:58:26.155508Z",
    "evidence": {
+    "buildBundle": "9a6cd3dac3d74c322229af09884493d642e242b4d2df5818fc4d63c3d5884793",
     "dispatchBundle": "0482ec15cd3a196f46369ce997924a04d473af3592a72c607728d005817309f0",
-    "evidenceCommit": "a447801342f69933c828766d4cabd3780a6ee84a"
+    "evidenceCommit": "75e78e2cab3243fbadd6b0d9a6bc2bb87a1c73e9"
    },
    "history": [
     {
@@ -250575,7 +250632,7 @@
    "runId": "run-20270102T025046Z-183d0afa",
    "source": "secret-scan",
    "state": "building",
-   "updatedAt": "2027-01-02T02:58:26.155508Z",
+   "updatedAt": "2027-01-02T03:12:33.946775Z",
    "verification": null
   },
   "debt:credential_review:tests-test-curation-error-contract-py:c17a31c3ad7376de": {
