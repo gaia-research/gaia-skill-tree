@@ -1,0 +1,59 @@
+{
+ "schemaVersion": "steward-proof-transcript-v1",
+ "entries": [
+  {
+   "contractIndex": 1,
+   "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:tests-test-curation-environment-py:cbc6bc7fe4dd2a42 --write",
+   "exitCode": 0,
+   "output": "founder/steward/security-dispositions/dab549a937d6dc31-df403a966e7a-0.json\nfounder/steward/security-dispositions/dab549a937d6dc31-994c49929095-0.json\nEXIT=0\n(Both findings of the debt reproduce from the current head: line 771 credential-assignment fingerprint df403a966e7a; line 793 openai-api-key fingerprint 994c49929095.)"
+  },
+  {
+   "contractIndex": 1,
+   "command": "python scripts/check_security_dispositions.py",
+   "exitCode": 0,
+   "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here\n"
+  },
+  {
+   "contractIndex": 1,
+   "command": "python -m pytest tests/steward/test_credential_dispositions.py",
+   "exitCode": 0,
+   "output": "........................................................................ [ 28%]\n........................................................................ [ 56%]\n........................................................................ [ 84%]\n.........................................                                [100%]\n257 passed in 58.34s\n"
+  },
+  {
+   "contractIndex": 1,
+   "command": "gaia steward scan",
+   "exitCode": 0,
+   "output": "Gaia Steward scan\nObservations       253\nOpen debt          83\nCreated            83\nUpdated            0\nResolved           0\nCoverage unknown   0\nAuthority          A 0  B 83  C 0\nModel dispatches   0\nRepairs            0\nBlocked            0\nResult             debt_reported\nReceipt            .gaia/steward/receipts/steward-20270102T030641Z-e09debb55793e41a.json\n"
+  },
+  {
+   "contractIndex": 2,
+   "command": "git diff --name-only origin/dev/steward-integration...HEAD",
+   "exitCode": 0,
+   "output": "founder/steward/security-dispositions/dab549a937d6dc31-994c49929095-0.json\nfounder/steward/security-dispositions/dab549a937d6dc31-df403a966e7a-0.json\n"
+  },
+  {
+   "contractIndex": 3,
+   "command": "git grep -c -e CANARY_FAILING_MODEL_EXCEPTION_TOKEN -- tests/",
+   "exitCode": 0,
+   "output": "tests/test_curation_environment.py:1\n"
+  },
+  {
+   "contractIndex": 3,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "Line 771 (credential-assignment): f-string assignment in test_smoke_sanitizes_errors (tests/test_curation_environment.py:767). Values fake_gh and fake_sk are built on lines 769-770 from a literal prefix plus a fixed digit run. The test asserts scripts/environment/smoke.py sanitize_secrets redacts them. The only caller is that test; the literal occurs nowhere else. Last touched by 6d3cfa520 (git blame). Disposition: synthetic-fixture under D2. Line 793 (openai-api-key): canary_token in test_canary_injected_token_in_failing_model_exception_never_leaks (line 787), carrying the CANARY marker and a 12345 suffix, injected into a RuntimeError; the test asserts it never appears in stdout, stderr or receipts. Only occurrence in the repository. Last touched by 6d3cfa520. Disposition: synthetic-fixture under D2."
+  },
+  {
+   "contractIndex": 4,
+   "command": "python3 (verify verifiedBy, verifiedAt, verificationReceipt empty in both records)",
+   "exitCode": 0,
+   "output": "dab549a937d6dc31-994c49929095-0.json verifiedBy/verifiedAt/verificationReceipt empty\ndab549a937d6dc31-df403a966e7a-0.json verifiedBy/verifiedAt/verificationReceipt empty\n"
+  },
+  {
+   "contractIndex": 5,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "Independent review is not performed by the builder. Steward hands the diff and transcript to a separate verifier after this report; no review entry is written here."
+  }
+ ]
+}

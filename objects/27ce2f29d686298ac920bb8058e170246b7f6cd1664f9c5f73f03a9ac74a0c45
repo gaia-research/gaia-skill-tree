@@ -1,0 +1,48 @@
+diff --git a/founder/steward/security-dispositions/dab549a937d6dc31-994c49929095-0.json b/founder/steward/security-dispositions/dab549a937d6dc31-994c49929095-0.json
+new file mode 100644
+index 000000000..b1587421b
+--- /dev/null
++++ b/founder/steward/security-dispositions/dab549a937d6dc31-994c49929095-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-test-curation-environment-py:dab549a937d6dc31",
++  "path": "tests/test_curation_environment.py",
++  "line": 793,
++  "pattern": "openai-api-key",
++  "fingerprint": "994c49929095",
++  "occurrence": 0,
++  "contextSha256": "5d5af9495852db412d58aa3813a0c85133e4ba22c7419f7f31834e17df391ca1",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "Line 793 assigns canary_token inside test_canary_injected_token_in_failing_model_exception_never_leaks (tests/test_curation_environment.py:787). The value carries the literal CANARY marker and a 12345 counter suffix. It is injected into a RuntimeError, and the test asserts it never appears in stdout, stderr or receipts. The literal occurs only on that line in the repository. Line 793 was last touched by commit 6d3cfa520 (git blame). This is a deliberately named synthetic canary fixture, not an issued credential.",
++  "author": "builder-haiku-5.5-da33fb6072d6",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/dab549a937d6dc31-df403a966e7a-0.json b/founder/steward/security-dispositions/dab549a937d6dc31-df403a966e7a-0.json
+new file mode 100644
+index 000000000..e2cbd4fa3
+--- /dev/null
++++ b/founder/steward/security-dispositions/dab549a937d6dc31-df403a966e7a-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-test-curation-environment-py:dab549a937d6dc31",
++  "path": "tests/test_curation_environment.py",
++  "line": 771,
++  "pattern": "credential-assignment",
++  "fingerprint": "df403a966e7a",
++  "occurrence": 0,
++  "contextSha256": "ddb86b9f90e352858240ceeb6ce26f6d0115119c72808832b01725d591056c8d",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "Line 771 is an f-string assignment inside test_smoke_sanitizes_errors (tests/test_curation_environment.py:767). Its interpolated values fake_gh and fake_sk are built on lines 769-770 from a literal prefix plus a fixed digit run. The test asserts scripts/environment/smoke.py sanitize_secrets redacts them. The only caller is that test, and the literal occurs nowhere else in the repository. Line 771 was last touched by commit 6d3cfa520 (git blame). This is a synthetic test fixture, not a live credential.",
++  "author": "builder-haiku-5.5-da33fb6072d6",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
