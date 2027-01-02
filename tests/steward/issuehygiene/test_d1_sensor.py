@@ -92,14 +92,11 @@ def makeManifest(items: list[dict], **extra) -> dict:
 
 @pytest.fixture
 def repo(tmp_path: Path) -> Path:
-    """A checkout whose POLICY is explicitly writable (the shipped policy is dry-run, B5)."""
+    """A checkout whose POLICY is explicitly writable (pinned, independent of the live switch)."""
     subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
     (tmp_path / "founder/steward").mkdir(parents=True)
-    text = (REPO_ROOT / "founder/steward/POLICY.yaml").read_text(encoding="utf-8")
-    assert "writesEnabled: false" in text
-    (tmp_path / "founder/steward/POLICY.yaml").write_text(
-        text.replace("writesEnabled: false", "writesEnabled: true", 1), encoding="utf-8")
-    from .e_fakes import approveClosureFixture
+    from .e_fakes import approveClosureFixture, pinnedPolicyText
+    (tmp_path / "founder/steward/POLICY.yaml").write_text(pinnedPolicyText(True), encoding="utf-8")
     approveClosureFixture(tmp_path)
     return tmp_path
 
@@ -277,10 +274,8 @@ def test_not_evaluated_issues_are_one_partial_subject_so_nothing_sweeps(repo: Pa
 
 
 def test_writes_disabled_still_reports_the_closure_debt_because_the_runner_gates_writes(repo: Path, monkeypatch) -> None:
-    text = (repo / "founder/steward/POLICY.yaml").read_text(encoding="utf-8")
-    (repo / "founder/steward/POLICY.yaml").write_text(
-        text.replace("writesEnabled: true", "writesEnabled: false", 1), encoding="utf-8"
-    )
+    from .e_fakes import pinPolicyFile
+    pinPolicyFile(repo / "founder/steward/POLICY.yaml", False)
     writeCensus(repo, makeCensus([makeRow(70, "[intake] lambda")]))
     stubReconcile(monkeypatch, makeManifest([makeItem(70, "upstream-candidate:o/r:lambda", "A", ruleId="A1-child-curated")]))
     scan = scanOf(repo)
