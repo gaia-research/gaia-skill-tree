@@ -1,5 +1,5 @@
 {
- "generation": 3310,
+ "generation": 3311,
  "lane": {
   "entries": [
    {
@@ -2217,7 +2217,7 @@
     "state": "closed"
    },
    {
-    "attempts": 0,
+    "attempts": 1,
     "debtId": "debt:issue_suite_review:garrytan-gstack:8571c523aa2a0517",
     "firstQueuedAt": "2026-12-29T02:56:37.848668Z",
     "history": [
@@ -2226,14 +2226,20 @@
       "from": "none",
       "reason": "observed by a sensor",
       "to": "queued"
+     },
+     {
+      "at": "2027-01-02T02:58:26.155508Z",
+      "from": "queued",
+      "reason": "handed out as dispatch-522e8ec3c4f885175433",
+      "to": "dispatched"
      }
     ],
-    "lastTransitionAt": "2026-12-29T02:56:37.848668Z",
+    "lastTransitionAt": "2027-01-02T02:58:26.155508Z",
     "lastVerdict": null,
     "priority": 0.324,
     "rule": "issue-suite-review",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "queued"
+    "state": "dispatched"
    },
    {
     "attempts": 0,
@@ -9709,7 +9715,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2027-01-02T02:50:46.538314Z",
-   "expiresAt": "2027-01-02T03:29:21.418353Z",
+   "expiresAt": "2027-01-02T03:29:30.927765Z",
    "holder": "run-20270102T025046Z-183d0afa"
   }
  },
@@ -245099,6 +245105,34 @@
      "status": "pending",
      "stepId": "build:ff0a35b88f83:1",
      "type": "agent.build"
+    },
+    {
+     "debtId": "debt:issue_suite_review:garrytan-gstack:8571c523aa2a0517",
+     "emittedAt": "2027-01-02T02:58:26.155508Z",
+     "idempotencyKey": "dispatch-522e8ec3c4f885175433:1",
+     "params": {
+      "allowedModels": [
+       "haiku",
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "base": "dev/steward-integration",
+      "branch": "steward/b/issue-suite-review-f7e275833e00",
+      "debtId": "debt:issue_suite_review:garrytan-gstack:8571c523aa2a0517",
+      "dispatchId": "dispatch-522e8ec3c4f885175433",
+      "effortRequired": true,
+      "outputs": {
+       "diffPath": ".gaia/steward/full/run-20270102T025046Z-183d0afa/build-f7e275833e00.diff",
+       "proofPath": ".gaia/steward/full/run-20270102T025046Z-183d0afa/build-f7e275833e00.proof.json"
+      },
+      "promptPath": ".gaia/steward/full/run-20270102T025046Z-183d0afa/build-f7e275833e00.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "build:f7e275833e00:1",
+     "type": "agent.build"
     }
    ],
    "actor": "cli",
@@ -245881,6 +245915,14 @@
      "kind": "agent.build",
      "status": "awaiting",
      "stepId": "build:ff0a35b88f83:1"
+    },
+    {
+     "at": "2027-01-02T02:58:26.155508Z",
+     "debtId": "debt:issue_suite_review:garrytan-gstack:8571c523aa2a0517",
+     "idempotencyKey": "dispatch-522e8ec3c4f885175433:1",
+     "kind": "agent.build",
+     "status": "awaiting",
+     "stepId": "build:f7e275833e00:1"
     }
    ],
    "thinkingEfforts": [],
@@ -245891,7 +245933,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2027-01-02T02:59:21.427143Z",
+ "updatedAt": "2027-01-02T02:59:30.936537Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -250337,6 +250379,40 @@
    "routine": "credential-review",
    "runId": "run-20270102T025046Z-183d0afa",
    "source": "secret-scan",
+   "state": "building",
+   "updatedAt": "2027-01-02T02:58:26.155508Z",
+   "verification": null
+  },
+  "debt:issue_suite_review:garrytan-gstack:8571c523aa2a0517": {
+   "assignments": [],
+   "attempt": 1,
+   "authority": "B",
+   "baseBranch": "dev/steward-integration",
+   "branch": "steward/b/issue-suite-review-f7e275833e00",
+   "build": null,
+   "createdAt": "2027-01-02T02:58:26.155508Z",
+   "debtId": "debt:issue_suite_review:garrytan-gstack:8571c523aa2a0517",
+   "dispatchId": "dispatch-522e8ec3c4f885175433",
+   "dispatchedAt": "2027-01-02T02:58:26.155508Z",
+   "evidence": {
+    "dispatchBundle": "4d3b4d19f75d353d2f3aa5a013734a9b5f8fb04dad9aa499090f550932ef1747",
+    "evidenceCommit": "d3aa2ba7c089a1c985c32a42cdd422f484ea0a7e"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T02:58:26.155508Z",
+     "from": "queued",
+     "reason": "dispatched as dispatch-522e8ec3c4f885175433 (attempt 1)",
+     "to": "building"
+    }
+   ],
+   "kind": "issue_suite_review",
+   "notes": [],
+   "promptPath": ".gaia/steward/full/run-20270102T025046Z-183d0afa/build-f7e275833e00.prompt.md",
+   "pullRequest": null,
+   "routine": "issue-hygiene",
+   "runId": "run-20270102T025046Z-183d0afa",
+   "source": "issue-hygiene",
    "state": "building",
    "updatedAt": "2027-01-02T02:58:26.155508Z",
    "verification": null
