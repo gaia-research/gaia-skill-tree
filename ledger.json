@@ -1,5 +1,5 @@
 {
- "generation": 3300,
+ "generation": 3301,
  "lane": {
   "entries": [
    {
@@ -9655,7 +9655,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2027-01-02T02:50:46.538314Z",
-   "expiresAt": "2027-01-02T03:27:54.697712Z",
+   "expiresAt": "2027-01-02T03:28:01.689960Z",
    "holder": "run-20270102T025046Z-183d0afa"
   }
  },
@@ -244905,6 +244905,11 @@
    "costUsd": 0.0,
    "decisions": [],
    "finishedAt": null,
+   "floor": {
+    "branch": "dev/steward-integration",
+    "ok": true,
+    "reason": null
+   },
    "integrationBranch": "dev/steward-integration",
    "integrationHead": "3ad2f026921483d13aeef87d9d3d80238d6446da",
    "leases": [
@@ -245599,7 +245604,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2027-01-02T02:57:54.698204Z",
+ "updatedAt": "2027-01-02T02:58:01.690335Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
