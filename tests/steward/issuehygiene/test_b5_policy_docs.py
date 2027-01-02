@@ -46,21 +46,37 @@ def writesFixture(tmp_path: Path, writes: bool) -> Path:
 # ---------------------------------------------------------------- B5: the shipped policy does not write
 
 
-def test_the_repo_policy_ships_with_closure_writes_disabled() -> None:
-    raw = yaml.safe_load(POLICY.read_text(encoding="utf-8"))
+BATCH_RECORD = REPO_ROOT / "founder" / "steward" / "decisions" / "steward-issue-hygiene-batch-2026-12-21.json"
 
+
+def test_the_repo_policy_writes_only_under_an_approved_bounded_batch() -> None:
+    """Writes stay off unless a decided, approved bounded-batch record exists, and then only for A1.
+
+    Founder decision 2026-12-21 (card a-held-closures) turned writes on for a bounded A1 batch. Without that
+    record, or with any other rule enabled, the shipped policy must not write.
+    """
+    import json
+
+    raw = yaml.safe_load(POLICY.read_text(encoding="utf-8"))
     policy = loadHygienePolicy(raw["issueHygiene"])
 
-    assert raw["issueHygiene"]["writesEnabled"] is False
-    assert policy.writesEnabled is False
+    if raw["issueHygiene"]["writesEnabled"] is False:
+        assert policy.writesEnabled is False
+        return
+    record = json.loads(BATCH_RECORD.read_text(encoding="utf-8"))
+    assert (record["status"], record["resolution"]) == ("decided", "approved")
+    assert policy.writesEnabled is True
+    assert policy.enabledRules == ("A1-child-curated",)
+    assert policy.maxClosuresPerRun == 10
 
 
-def test_raw_policy_retains_the_five_implementation_rules_without_ratification() -> None:
+def test_raw_policy_enables_only_implemented_rules() -> None:
     policy = loadHygienePolicy(yaml.safe_load(POLICY.read_text(encoding="utf-8"))["issueHygiene"])
 
-    assert policy.enabledRules == (
+    implemented = {
         "A1-child-curated", "A2-umbrella-synced", "A3-umbrella-superseded", "A4-duplicate-child", "A5-botreport-superseded",
-    )
+    }
+    assert policy.enabledRules and set(policy.enabledRules) <= implemented
     assert policy.maxClosuresPerRun == 10
 
 
