@@ -1,0 +1,41 @@
+{
+ "schemaVersion": "steward-proof-transcript-v1",
+ "entries": [
+  {
+   "contractIndex": 1,
+   "command": "python3 -c \"import json;d=json.load(open('.gaia/steward/inputs/github-issues.json'));print([(i['number'],i['state'],i['labels']) for i in d['issues'] if i['number']==2850])\"",
+   "exitCode": 0,
+   "output": "[(2850, 'open', ['needs-triage', 'upstream:release'])]"
+  },
+  {
+   "contractIndex": 1,
+   "command": "grep -n '^  version:' registry/named/garrytan/garrytan.md registry/named/garrytan/gstack.md",
+   "exitCode": 0,
+   "output": "registry/named/garrytan/garrytan.md:127:  version: v1.91.318.0\nregistry/named/garrytan/gstack.md:306:  version: v1.91.318.0"
+  },
+  {
+   "contractIndex": 1,
+   "command": "python scripts/check_steward_coverage.py --check",
+   "exitCode": 0,
+   "output": "Steward coverage check: ok"
+  },
+  {
+   "contractIndex": 2,
+   "command": "! git diff --name-only origin/dev/steward-integration...HEAD | grep -v -E '^(docs/agents/issue-hygiene|tests/steward)/'",
+   "exitCode": 0,
+   "output": ""
+  },
+  {
+   "contractIndex": 2,
+   "command": "git diff --stat origin/dev/steward-integration...HEAD",
+   "exitCode": 0,
+   "output": "docs/agents/issue-hygiene/gstack-umbrella-2850.md | 112 ++++++++++++++++++++++\n 1 file changed, 112 insertions(+)"
+  },
+  {
+   "contractIndex": 3,
+   "command": "python -m pytest tests/steward/issuehygiene -q",
+   "exitCode": 0,
+   "output": "........................................................................ [  6%]\n........................................................................ [ 12%]\n........................................................................ [ 18%]\n........................................................................ [ 25%]\n........................................................................ [ 31%]\n........................................................................ [ 37%]\n........................................................................ [ 44%]\n........................................................................ [ 50%]\n........................................................................ [ 56%]\n........................................................................ [ 63%]\n........................................................................ [ 69%]\n........................................................................ [ 75%]\n........................................................................ [ 81%]\n........................................................................ [ 88%]\n........................................................................ [ 94%]\n..............................................................           [100%]\n1142 passed in 211.43s (0:03:31)"
+  }
+ ]
+}
