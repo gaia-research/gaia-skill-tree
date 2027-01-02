@@ -87,6 +87,7 @@ Registry development commands (requires Verifier authorization):
   gaia dev update-named <skill_id> [--status <status>] [--generic-ref <ref>]
   gaia dev evidence <skillId> <source> [--type <type>] [--trust <number>] [--evaluator <user>]
   gaia dev rm-evidence <skill_id> (--index N | --source URL) [--yes]
+  gaia dev move-evidence <skill_id> --from URL --to URL --notes "<why>" [--type <type>] [--dry-run]
   gaia dev timeline <skill_id> --action <action> --notes <notes> [--user <username>]
   gaia dev timeline-resort <contributor/skill_id> [--dry-run]
   gaia dev fuse <generic_id> [--name ...] [--prereqs a,b,c] \\
@@ -144,6 +145,9 @@ class DevCommand(Command):
 
         from gaia_cli.commands.dev.lineageCmd import configureLineage
         configureLineage(dev_sub.add_parser("lineage", help="Declare or withdraw a founder-approved repository lineage (rename/successor) on a named skill or suite"))
+
+        from gaia_cli.commands.dev.moveEvidenceCmd import configureMoveEvidence
+        configureMoveEvidence(dev_sub.add_parser("move-evidence", help="Correct the address of one evidence row in place; refuses if a score would change"))
 
         from gaia_cli.commands.dev.oneshotCmd import configureOneshot
         configureOneshot(dev_sub.add_parser("oneshot", help="Issue-first one-shot run: plan, steward-plan, grant, merge-check, land (RFC #2723)"))
@@ -1303,6 +1307,7 @@ class DevCommand(Command):
             "calibrate-trust-magnitude",
             "evidence",
             "rm-evidence",
+            "move-evidence",
             "link",
             "reclassify",
             "update-named",
@@ -1399,6 +1404,9 @@ class DevCommand(Command):
         if dev_cmd == "lineage":
             from gaia_cli.commands.dev.lineageCmd import lineageCommand
             return lineageCommand(args)
+        if dev_cmd == "move-evidence":
+            from gaia_cli.commands.dev.moveEvidenceCmd import moveEvidenceCommand
+            return moveEvidenceCommand(args)
         if dev_cmd == "oneshot":
             from gaia_cli.commands.dev.oneshotCmd import oneshotCommand
             return oneshotCommand(args)
