@@ -413,7 +413,7 @@ Mutating registry operations are grouped within the developer subpackage `gaia_c
 The codebase produces two categorically different classes of generated files; the distinction governs storage policy.
 
 **Class P (pipeline-internal artifacts):**
-Regenerated from `registry/nodes/` + `registry/named/` by `gaia dev docs`. Consumed by Python tooling and the wheel-build pipeline; never served to a browser at runtime. Members: `registry/gaia.json`, `registry/named-skills.json`, `registry/gaia.gexf`, `registry/gaia.svg`, `registry/layouts_3d.json`, `registry/real-skills.{json,md}`, `base_gaia.json`, and the bundled snapshot under `src/gaia_cli/data/registry/`. Storage: **gitignored**. Bundled into PyPI wheels at vX.Y.0 minor releases via the "Bundle fresh registry snapshot" step in `publish-pypi.yml`.
+Regenerated from `registry/nodes/` + `registry/named/` by `gaia dev docs`. Consumed by Python tooling and the wheel-build pipeline; never served to a browser at runtime. Members: `registry/gaia.json`, `registry/named-skills.json`, `registry/gaia.gexf`, `registry/gaia.svg`, `registry/layouts_3d.json`, `registry/real-skills.{json,md}`, `base_gaia.json`, and the bundled snapshot under `src/gaia_cli/data/registry/`. Storage: **gitignored**. Bundled into every PyPI wheel via the "Bundle registry snapshot" step in `publish-pypi.yml`.
 
 _Avoid_: tracking Class P in git (manufactures merge conflicts on every PR touching source); editing Class P by hand (always derived).
 

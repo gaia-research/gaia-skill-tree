@@ -28,9 +28,8 @@ def scenario(tmp_path: Path):
     manifest, census = a1Scenario(tmp_path)
     policy = tmp_path / "founder" / "steward" / "POLICY.yaml"
     policy.parent.mkdir(parents=True, exist_ok=True)
-    text = (REPO_ROOT / "founder" / "steward" / "POLICY.yaml").read_text(encoding="utf-8")
-    policy.write_text(text.replace("writesEnabled: false", "writesEnabled: true", 1), encoding="utf-8")
-    from .e_fakes import approveClosureFixture
+    from .e_fakes import approveClosureFixture, pinnedPolicyText
+    policy.write_text(pinnedPolicyText(True), encoding="utf-8")
     approveClosureFixture(tmp_path)
     target = tmp_path / CENSUS_INPUT
     target.parent.mkdir(parents=True, exist_ok=True)
