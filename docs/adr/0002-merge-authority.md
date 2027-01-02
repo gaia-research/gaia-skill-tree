@@ -116,9 +116,10 @@ So:
 - A floor change that is neither Class C nor visible design merges once section 5 holds, with **one** independent reviewer.
 - Guard code outside Steward and one-shot runs takes **one** independent reviewer.
 - Policy, schema and Trust Magnitude rule changes still wait, because they are Class C.
-- Steward runs and one-shot runs keep their own rules, including two reviewers for guard code inside a Steward run. The machine gates are unchanged.
+- Landings that declare the Steward route or a one-shot grant keep their own rules, including two reviewers for guard code on the Steward route.
+  The machine gates are unchanged.
 
-The known risk, accepted with this ruling: an agent can now change the code or text that decides what agents may merge without a person
+The known risk of this ruling: an agent can now change the code or text that decides what agents may merge without a person
 looking. The independent review and the recorded way to undo are the controls that remain.
 
 ## Older texts this amends
@@ -138,7 +139,7 @@ are not edited here; a separate pull request brings their words into line.
 | `founder/GIT.md` § 3.2 and § 3.3, `founder/CLAUDE.md` § Hard Boundaries | "Marco merges the consolidation PR"; "the merge itself still routes through Marco" | Section 1 |
 | `founder/CLOUD_ROUTINES.md` § Merge rule (standard variant) and its copy page | everything outside the machine policy goes under "Ready for your merge" | Section 1, for this repository |
 | `founder/ROUTINES.md` routine 14 | never "merge to `main`" without "the human gate" | Section 4 for releases. Dependency changes follow section 1 |
-| `docs/adr/0001-steward-one-shot.md` § 1, `CLAUDE.md` § One-shot execution, `GOVERNANCE.md` § 2 | the absolute floor stays with the founder | Outside a one-shot or Steward run, a floor change that is neither Class C nor visible design follows section 1 |
+| `docs/adr/0001-steward-one-shot.md` § 1, `CLAUDE.md` § One-shot execution, `GOVERNANCE.md` § 2 | the absolute floor stays with the founder | Outside a declared one-shot or Steward route, a floor change that is neither Class C nor visible design follows section 1 |
 | `founder/CLOUD_ROUTINES.md` short list and merge grant (bold variant) | "tags, releases, PyPI or npm publishes" wait for the founder; a merge needs only the required checks | Section 4; section 5. Both for this repository only |
 | `CLAUDE.md` § One-shot execution and `GOVERNANCE.md` § 2 | "releases" stay with the founder | Section 4 |
 | Skill `gaia-steward-full` | merging into `main` has "two ratified routes and no other" | True of the Steward itself. Another agent may merge its integration pull request under section 1 |

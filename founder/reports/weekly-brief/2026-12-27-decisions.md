@@ -35,7 +35,7 @@ No card carried a note. The option text is the page's own.
 |---|---|
 | M1 | #2797 already merged. Making "Stale Artifact Gate" a required check was not yet done. |
 | M3 | #2778 already merged. |
-| R1 | `v10.1.0` tagged, pre-release, not on PyPI. Tags, releases and PyPI stay the founder's. #2784 is closed; #2882 carries the newer commands. |
+| R1 | `v10.1.0` tagged, pre-release, not on PyPI. Tags, releases and PyPI stay the founder's. #2784 is closed. Its publish step used `--ref main`, which #2775 now refuses: publish 10.1.0 with `--ref v10.1.0`. The commands in #2882 are for 10.2.0. |
 | AR1 | Deferred to January 2027. That month has begun, so the campaign is due for a ruling now; #2660 and heaven #307 stay drafts until then. |
 | M2, G1, S1, I1, W1, W2, P1 | Acted on through the integration branches. |
 | A1, X1, X2, E1, H1 | Settings, new work or the founder's answers; followed up after the merges. |
