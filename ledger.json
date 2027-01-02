@@ -1,5 +1,5 @@
 {
- "generation": 3311,
+ "generation": 3312,
  "lane": {
   "entries": [
    {
@@ -2279,7 +2279,7 @@
     "state": "queued"
    },
    {
-    "attempts": 1,
+    "attempts": 2,
     "debtId": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac",
     "firstQueuedAt": "2026-12-22T14:08:52.435350Z",
     "history": [
@@ -2300,14 +2300,20 @@
       "from": "dispatched",
       "reason": "rejected on attempt 1; returned to the queue (independent verification by a37c3d44b0fa44254 (sonnet, effort medium))",
       "to": "queued"
+     },
+     {
+      "at": "2027-01-02T02:58:26.155508Z",
+      "from": "queued",
+      "reason": "handed out as dispatch-3ee9ed6b9866ce537b12",
+      "to": "dispatched"
      }
     ],
-    "lastTransitionAt": "2026-12-22T15:50:03.974269Z",
-    "lastVerdict": "reject",
+    "lastTransitionAt": "2027-01-02T02:58:26.155508Z",
+    "lastVerdict": null,
     "priority": 0.324,
     "rule": "issue-suite-review",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "queued"
+    "state": "dispatched"
    },
    {
     "attempts": 0,
@@ -9715,7 +9721,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2027-01-02T02:50:46.538314Z",
-   "expiresAt": "2027-01-02T03:29:30.927765Z",
+   "expiresAt": "2027-01-02T03:29:40.433820Z",
    "holder": "run-20270102T025046Z-183d0afa"
   }
  },
@@ -245133,6 +245139,34 @@
      "status": "pending",
      "stepId": "build:f7e275833e00:1",
      "type": "agent.build"
+    },
+    {
+     "debtId": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac",
+     "emittedAt": "2027-01-02T02:58:26.155508Z",
+     "idempotencyKey": "dispatch-3ee9ed6b9866ce537b12:2",
+     "params": {
+      "allowedModels": [
+       "haiku",
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 2,
+      "base": "dev/steward-integration",
+      "branch": "steward/b/issue-suite-review-eedb44c3b6da",
+      "debtId": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac",
+      "dispatchId": "dispatch-3ee9ed6b9866ce537b12",
+      "effortRequired": true,
+      "outputs": {
+       "diffPath": ".gaia/steward/full/run-20270102T025046Z-183d0afa/build-eedb44c3b6da.diff",
+       "proofPath": ".gaia/steward/full/run-20270102T025046Z-183d0afa/build-eedb44c3b6da.proof.json"
+      },
+      "promptPath": ".gaia/steward/full/run-20270102T025046Z-183d0afa/build-eedb44c3b6da.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "build:eedb44c3b6da:2",
+     "type": "agent.build"
     }
    ],
    "actor": "cli",
@@ -245923,6 +245957,14 @@
      "kind": "agent.build",
      "status": "awaiting",
      "stepId": "build:f7e275833e00:1"
+    },
+    {
+     "at": "2027-01-02T02:58:26.155508Z",
+     "debtId": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac",
+     "idempotencyKey": "dispatch-3ee9ed6b9866ce537b12:2",
+     "kind": "agent.build",
+     "status": "awaiting",
+     "stepId": "build:eedb44c3b6da:2"
     }
    ],
    "thinkingEfforts": [],
@@ -245933,7 +245975,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2027-01-02T02:59:30.936537Z",
+ "updatedAt": "2027-01-02T02:59:40.442022Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -250541,20 +250583,18 @@
      "tokensOut": null
     }
    ],
-   "attempt": 1,
+   "attempt": 2,
    "authority": "B",
-   "baseBranch": "dev/steward-oneshot-2756",
-   "blockedReason": "independent verification by a37c3d44b0fa44254 (sonnet, effort medium): rejected - The census and registry facts hold, but the founder question is incomplete. It omits the recorded decision in #2564 to leave the registry pin as it is on purpos",
+   "baseBranch": "dev/steward-integration",
    "branch": "steward/b/issue-suite-review-eedb44c3b6da",
    "build": null,
    "createdAt": "2026-12-22T14:08:52.435350Z",
    "debtId": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac",
    "dispatchId": "dispatch-3ee9ed6b9866ce537b12",
-   "dispatchedAt": "2026-12-22T14:08:52.435350Z",
+   "dispatchedAt": "2027-01-02T02:58:26.155508Z",
    "evidence": {
-    "buildBundle": "fbd3624eafbf7c53c62b2708477e229123d7a4357ea6c117409c03495d462254",
-    "dispatchBundle": "839ec47d482098768fb5588b40a97006d8de0c5dfb32849d76eb9ddaff0e6682",
-    "evidenceCommit": "4dc18bbb35e35af205e5b6ed47046ade4dade8c9"
+    "dispatchBundle": "fcffc2a2b9e9da68a503ca592b4e86de54940ead9b7be648933155ddc27f3a73",
+    "evidenceCommit": "eaacde879a0f85aa393125a928058ebd37087a0d"
    },
    "history": [
     {
@@ -250568,6 +250608,12 @@
      "from": "building",
      "reason": "independent verification by a37c3d44b0fa44254 (sonnet, effort medium): rejected - The census and registry facts hold, but the founder question is incomplete. It omits the recorded decision in #2564 to leave the registry pin as it is on purpos",
      "to": "blocked"
+    },
+    {
+     "at": "2027-01-02T02:58:26.155508Z",
+     "from": "blocked",
+     "reason": "dispatched as dispatch-3ee9ed6b9866ce537b12 (attempt 2)",
+     "to": "building"
     }
    ],
    "kind": "issue_suite_review",
@@ -250580,20 +250626,14 @@
      "verifierPromptPath": ".gaia/steward/full/run-20261222T152102Z-69bc41b7/verify-eedb44c3b6da.prompt.md"
     }
    ],
-   "promptPath": ".gaia/steward/full/run-20261222T140348Z-ff20a4a3/build-eedb44c3b6da.prompt.md",
+   "promptPath": ".gaia/steward/full/run-20270102T025046Z-183d0afa/build-eedb44c3b6da.prompt.md",
    "pullRequest": null,
    "routine": "issue-hygiene",
-   "runId": "run-20261222T140348Z-ff20a4a3",
+   "runId": "run-20270102T025046Z-183d0afa",
    "source": "issue-hygiene",
-   "state": "blocked",
-   "updatedAt": "2026-12-22T15:50:03.974269Z",
-   "verification": {
-    "agentId": "a37c3d44b0fa44254",
-    "rationale": "The census and registry facts hold, but the founder question is incomplete. It omits the recorded decision in #2564 to leave the registry pin as it is on purpose, it does not say that approving adds an upstream block that detaches the admitted Arbor records with t3dotgg/sol-loop, and the approval route it describes is refused as written because #2693 does not carry upstream:approved. Smallest repair: state the pin decision and the Arbor consequence in the disposition and the question, and add the labelling step.",
-    "recordedAt": "2026-12-22T15:50:03.974269Z",
-    "stage": "judged",
-    "verdict": "reject"
-   }
+   "state": "building",
+   "updatedAt": "2027-01-02T02:58:26.155508Z",
+   "verification": null
   },
   "debt:issue_suite_review:obra-superpowers:dc92428120a70e04": {
    "assignments": [
