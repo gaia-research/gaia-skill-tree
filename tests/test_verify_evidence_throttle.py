@@ -164,13 +164,6 @@ def test_503_with_retry_after_is_retried_end_to_end():
     assert waits == [4.0]
 
 
-def test_503_without_retry_after_is_dead_not_retried():
-    url = "https://example.org/down"
-    opener = scriptedOpener([503])
-    status, code, _latency, _detail = ve.check_url(url, retries=2, opener=opener, sleep=lambda s: None)
-    assert (status, code) == ("dead", 503)
-
-
 class FakeClock:
     def __init__(self):
         self.now = 1000.0
@@ -226,13 +219,13 @@ def test_latency_excludes_backoff():
     assert latency < 150
 
 
-def test_high_throttled_share_marks_the_run_incomplete(tmp_path):
+def test_high_unread_share_marks_the_run_incomplete(tmp_path):
     results = [ve.URLResult(f"https://github.com/{i}", f"s{i}", 0, "repo", "throttled", 429) for i in range(2)]
     results += [ve.URLResult(f"https://example.org/{i}", f"e{i}", 0, "doc", "alive", 200) for i in range(8)]
     jsonPath, mdPath = ve.generate_report(results, str(tmp_path))
     summary = json.loads(open(jsonPath, encoding="utf-8").read())["summary"]
-    assert summary["throttled_share"] == 0.2
-    assert summary["throttled_over_limit"] is True
+    assert summary["unread_share"] == 0.2
+    assert summary["unread_over_limit"] is True
     assert "Incomplete check" in open(mdPath, encoding="utf-8").read()
 
     few = results[1:]  # 1 of 9 throttled: ~11% is still over; drop to 1 of 11
@@ -240,7 +233,7 @@ def test_high_throttled_share_marks_the_run_incomplete(tmp_path):
             ve.URLResult("https://example.org/z2", "z2", 0, "doc", "alive", 200)]
     jsonPath, mdPath = ve.generate_report(few, str(tmp_path))
     summary = json.loads(open(jsonPath, encoding="utf-8").read())["summary"]
-    assert summary["throttled_over_limit"] is False
+    assert summary["unread_over_limit"] is False
     assert "Incomplete check" not in open(mdPath, encoding="utf-8").read()
 
 

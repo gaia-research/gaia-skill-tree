@@ -45,7 +45,7 @@ jobs:
         run: |
           mkdir -p reports
           python scripts/verify_evidence.py --output reports/ --timeout 20
-          echo "has_issues=$(python -c "import json; d=json.load(open('reports/evidence-health.json')); s=d['summary']; print('true' if s['dead']+s['timeout']+s['error']>0 or s.get('throttled_over_limit') else 'false')")" >> $GITHUB_OUTPUT
+          echo "has_issues=$(python -c "import json; d=json.load(open('reports/evidence-health.json')); s=d['summary']; print('true' if s['dead']+s['timeout']+s['error']>0 or s['unread_over_limit'] else 'false')")" >> $GITHUB_OUTPUT
 
       - name: Upload report artifact
         uses: actions/upload-artifact@v4
@@ -54,7 +54,8 @@ jobs:
           path: reports/
 
       # Runs when links are dead/timing out/erroring, or when more than 10% of
-      # URLs stayed throttled (the check was incomplete).
+      # URLs could not be read: throttled, refused, or a server error that outlasted
+      # its retries (the check was incomplete).
       # One tracking issue, not one per week (#2504): update the open
       # "Evidence Health:" issue if there is one, otherwise open it. Only the
       # existing `evidence` label is used. GitHub caps an issue body at 65,536
