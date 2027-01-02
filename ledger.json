@@ -1,5 +1,5 @@
 {
- "generation": 3341,
+ "generation": 3342,
  "lane": {
   "entries": [
    {
@@ -9727,7 +9727,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2027-01-02T02:50:46.538314Z",
-   "expiresAt": "2027-01-02T04:22:10.485677Z",
+   "expiresAt": "2027-01-02T04:22:18.249114Z",
    "holder": "run-20270102T025046Z-183d0afa"
   }
  },
@@ -245549,6 +245549,7 @@
    "ciResults": [],
    "costUsd": 0.0,
    "decisions": [],
+   "deferred": [],
    "desk": {
     "asOf": "2027-01-02T02:59:50.657660Z",
     "decisions": [
@@ -246492,6 +246493,59 @@
       "debt:swallowed_exception:src-gaia-cli-jev-py:6f15782f2bede31e"
      ],
      "skippedActive": []
+    },
+    "verify": {
+     "deferred": [],
+     "expired": [],
+     "results": [
+      {
+       "debtId": "debt:credential_review:tests-test-curation-environment-py:cbc6bc7fe4dd2a42",
+       "receipt": "steward-20270102T031809Z-e5384a737b36cb36",
+       "result": "awaiting-verifier",
+       "verdict": "pending"
+      },
+      {
+       "debtId": "debt:credential_review:tests-test-curation-error-contract-py:c17a31c3ad7376de",
+       "receipt": "steward-20270102T031809Z-cbca2261d492c3bd",
+       "result": "awaiting-verifier",
+       "verdict": "pending"
+      },
+      {
+       "debtId": "debt:credential_review:tests-test-installability-py:28b541a2a1d2e650",
+       "receipt": "steward-20270102T031809Z-06ada1c42bdc87f5",
+       "result": "awaiting-verifier",
+       "verdict": "pending"
+      },
+      {
+       "debtId": "debt:credential_review:tests-test-jev-py:7b037f7b572933c6",
+       "receipt": "steward-20270102T031809Z-b20d3c6add07094e",
+       "result": "awaiting-verifier",
+       "verdict": "pending"
+      },
+      {
+       "debtId": "debt:credential_review:tests-test-security-scanner-py:60d003302b55a3d5",
+       "receipt": "steward-20270102T031809Z-1dfc2f541c9ef1cd",
+       "result": "awaiting-verifier",
+       "verdict": "pending"
+      },
+      {
+       "debtId": "debt:credential_review:tests-upstream-watcher-test-metadata-probe-py:d698ba7e9d79b4cd",
+       "receipt": "steward-20270102T031809Z-0d420d5aba752ce4",
+       "result": "awaiting-verifier",
+       "verdict": "pending"
+      },
+      {
+       "debtId": "debt:issue_suite_review:garrytan-gstack:8571c523aa2a0517",
+       "receipt": "steward-20270102T034401Z-3a5122641dae8d45",
+       "result": "awaiting-verifier",
+       "verdict": "pending"
+      }
+     ],
+     "scansShared": {
+      "checkout": 5,
+      "unpatched": 5
+     },
+     "status": "awaiting-verifier"
     }
    },
    "proofArtifacts": [
@@ -246719,7 +246773,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2027-01-02T03:52:10.486399Z",
+ "updatedAt": "2027-01-02T03:52:18.249806Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
