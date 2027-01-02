@@ -87,5 +87,5 @@ around it.
 - Running the proposed verbs needs Verifier authorization, and CI bots need
   `GAIA_OPERATOR_OVERRIDE=1`. That gate is deliberate: the dispatch proposes,
   a Verifier disposes.
-- A Class S regeneration (`gaia dev docs`) is a separate commit in the same PR,
-  never part of a repair dispatch. Do not let a repair dispatch quietly regenerate site artifacts.
+- A Class S regeneration (`gaia dev docs`) is a separate human-gated commit.
+  Do not let a repair dispatch quietly regenerate site artifacts.

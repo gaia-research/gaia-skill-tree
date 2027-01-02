@@ -35,7 +35,7 @@ Verifiers are trusted members of the community who hold at least one **4★ (Ext
 
 ## 2. Decision Making
 
-Decisions are made through Pull Requests. Most PRs require one Maintainer approval. For a PR from a branch in this repository that is neither Class C nor visible design, an independent review of the exact head under [ADR-0002](docs/adr/0002-merge-authority.md) § 5 serves as that approval.
+Decisions are made through Pull Requests. Most PRs require one Maintainer approval. For a PR from a branch in this repository that is neither Class C nor visible design, an independent review of the exact head under [ADR-0002](docs/adr/0002-merge-authority.md) § 5 serves as that approval. The approvals listed below stay as they are.
 - **Basic / Fusion nodes**: 1 Maintainer approval.
 - **5★ Ultimate / 6★ Apex promotions**: 2 Core Maintainer approvals. (named-fusion criteria apply — see §2.2)
 - **Schema Changes**: the founder's (repository owner's) approval.

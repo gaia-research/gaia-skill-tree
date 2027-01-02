@@ -55,11 +55,11 @@ THE SHORT LIST THAT STILL WAITS FOR THE FOUNDER
 Do all the work up to the gate, leave the PR ready with the evidence in it, then stop at:
 - published trust numbers, star levels, Origin, and L4 topology approval for new skills
 - schema changes and canonical data migrations
-- tags, releases, PyPI or npm publishes, plugin marketplace version bumps (in gaia-skill-tree only a major release waits; the workflow tags and publishes, never you by hand)
+- tags, releases, PyPI or npm publishes, plugin marketplace version bumps (in gaia-skill-tree a minor or patch release does not wait; the workflow tags and publishes, never you by hand)
 - anything a visitor sees differently on a public page (layout, styling, new surfaces, positioning copy)
 - repository settings, secrets, branch protection, workflow permissions
 - deleting history, evidence, audit trails or other people's branches
-- rulings: RATIFICATION entries, lexicon states, governance and policy files under founder/ (in gaia-skill-tree, wording that changes no rule follows docs/adr/0002-merge-authority.md instead)
+- rulings: RATIFICATION entries, lexicon states, governance and policy files under founder/ (in gaia-skill-tree, wording that changes no rule follows docs/adr/0002-merge-authority.md instead; if unsure, it waits)
 For each one, write ONE decision line: what you need decided, your recommendation, what it unblocks, and the PR link. Put those lines at the top of your final report.
 ```
 
@@ -82,7 +82,7 @@ If a repo ruleset refuses the merge, do not work around it: leave the PR ready a
 ```text
 MERGE RULE
 Merge into dev/* integration branches yourself.
-In gaia-skill-tree, merge into main yourself when docs/adr/0002-merge-authority.md allows it: the branch is in that repository (never a fork), the change is neither Class C nor visible design, and every check in its section 5 holds (all checks finished and none failed at the exact head, an independent reviewer's verdict for that head is on the PR, the PR says how to undo it, merge commit only). A file on the absolute floor needs the same one independent review, not a founder click, unless the change is Class C or design. A Steward run still merges only by its own two routes, and a change one of those routes refused does not come in this way.
+In gaia-skill-tree, merge into main yourself when docs/adr/0002-merge-authority.md allows it: the branch is in that repository (never a fork), the change is neither Class C nor visible design, and every check in its section 5 holds (all checks finished and none failed at the exact head, an independent reviewer's verdict for that head is on the PR, the PR says how to undo it, merge commit only). A file on the absolute floor needs the same one independent review, not a founder click, unless the change is Class C or design. A Steward run still merges only by its own two routes, and a change one of those routes refused does not come in this way. If it is unclear whether a change is Class C, it waits. Everything on the list of what always waits for the founder still waits.
 In the other repos, merge into a default branch only where that repo's own machine policy already allows it.
 Everything else: leave the PR ready, green and reviewed, list it under "Ready for merge" in the report, and name the rule that holds it.
 ```

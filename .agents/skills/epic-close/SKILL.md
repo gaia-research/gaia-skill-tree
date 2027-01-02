@@ -122,7 +122,7 @@ snapshot verbatim.
 ### 6 — Post-merge verify
 
 - Release CD reached the target version.
-- PyPI received the new CLI wheel (major releases only). For `vX.Y.0` (minor/major) the "Bundle fresh registry
+- PyPI received the new CLI wheel, if it was published (only a major release is, by itself). For a published wheel the "Bundle fresh registry
   snapshot" step injects the fresh registry into the wheel; verify
   `unzip -l dist/*.whl | grep data/registry`.
 - The EPIC's issues are closed; `main` is healthy.

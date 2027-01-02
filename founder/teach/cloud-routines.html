@@ -130,11 +130,11 @@ THE SHORT LIST THAT STILL WAITS FOR THE FOUNDER
 Do all the work up to the gate, leave the PR ready with the evidence in it, then stop at:
 - published trust numbers, star levels, Origin, and L4 topology approval for new skills
 - schema changes and canonical data migrations
-- tags, releases, PyPI or npm publishes, plugin marketplace version bumps (in gaia-skill-tree only a major release waits; the workflow tags and publishes, never you by hand)
+- tags, releases, PyPI or npm publishes, plugin marketplace version bumps (in gaia-skill-tree a minor or patch release does not wait; the workflow tags and publishes, never you by hand)
 - anything a visitor sees differently on a public page (layout, styling, new surfaces, positioning copy)
 - repository settings, secrets, branch protection, workflow permissions
 - deleting history, evidence, audit trails or other people&#x27;s branches
-- rulings: RATIFICATION entries, lexicon states, governance and policy files under founder/ (in gaia-skill-tree, wording that changes no rule follows docs/adr/0002-merge-authority.md instead)
+- rulings: RATIFICATION entries, lexicon states, governance and policy files under founder/ (in gaia-skill-tree, wording that changes no rule follows docs/adr/0002-merge-authority.md instead; if unsure, it waits)
 For each one, write ONE decision line: what you need decided, your recommendation, what it unblocks, and the PR link. Put those lines at the top of your final report.</pre><div id="doc-bold-wrap"><pre id="doc-bold" class="tall">MERGE GRANT (from the founder, standing, for scheduled runs)
 You may merge your own pull request into the default branch when ALL of these hold:
 - nothing in it is on the short list above
@@ -145,7 +145,7 @@ You may merge your own pull request into the default branch when ALL of these ho
 - the PR body says &quot;Merged unattended under the scheduled-routine merge grant&quot; and names the revert command
 If a repo ruleset refuses the merge, do not work around it: leave the PR ready and report it. If you merge something that turns main red, revert it in the same run before doing anything else.</pre></div><div id="doc-standard-wrap" class="hidden"><pre id="doc-standard" class="tall">MERGE RULE
 Merge into dev/* integration branches yourself.
-In gaia-skill-tree, merge into main yourself when docs/adr/0002-merge-authority.md allows it: the branch is in that repository (never a fork), the change is neither Class C nor visible design, and every check in its section 5 holds (all checks finished and none failed at the exact head, an independent reviewer&#x27;s verdict for that head is on the PR, the PR says how to undo it, merge commit only). A file on the absolute floor needs the same one independent review, not a founder click, unless the change is Class C or design. A Steward run still merges only by its own two routes, and a change one of those routes refused does not come in this way.
+In gaia-skill-tree, merge into main yourself when docs/adr/0002-merge-authority.md allows it: the branch is in that repository (never a fork), the change is neither Class C nor visible design, and every check in its section 5 holds (all checks finished and none failed at the exact head, an independent reviewer&#x27;s verdict for that head is on the PR, the PR says how to undo it, merge commit only). A file on the absolute floor needs the same one independent review, not a founder click, unless the change is Class C or design. A Steward run still merges only by its own two routes, and a change one of those routes refused does not come in this way. If it is unclear whether a change is Class C, it waits. Everything on the list of what always waits for the founder still waits.
 In the other repos, merge into a default branch only where that repo&#x27;s own machine policy already allows it.
 Everything else: leave the PR ready, green and reviewed, list it under &quot;Ready for merge&quot; in the report, and name the rule that holds it.</pre></div><pre id="doc-report" class="tall">FINAL REPORT (keep it under 25 lines)
 1. Decisions waiting on the founder (one line each, or &quot;none&quot;)
