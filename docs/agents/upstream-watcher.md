@@ -747,8 +747,6 @@ Mutates a named skill:
 
 Mutates `links.github`, appends a timeline event. Used when link liveness detects an upstream file was renamed/moved and the maintainer wants to point at the new location without opening a full-scale review.
 
-**Not V1 core**, but the watcher will surface cases that need it. Implement alongside the watcher if trivial; defer to V1.1 if not.
-
 ---
 
 ## Bootstrap protocol

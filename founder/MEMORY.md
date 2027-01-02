@@ -15,6 +15,22 @@ Maintained by the Orchestrator agent. Newest entries first within each section.
 > [Frontier ruling](GAIA_FRONTIER_RULING_2026-10-26.md), and the orchestrator rules.
 > **New pause/resume/recovery documents go in `founder/handovers/<initiative>/`.**
 
+## State Snapshot (2027-01-01 UTC, G12 weekly documentation run — curation intake PRs stall on stage-allowlist gaps (sitemap, Atlas pages); stale snapshot docs rot while founder gates hold PRs)
+
+### TLDR
+- **One new lesson.** Intake #2867 (batch #2866) needed a separate commit for the Atlas pages (`eeaab71f5`) and one for the sitemap (`f49fa892b`). `review_meta_close.py stage` leaves both out of its allowlist, and step 7 of `gaia-review-meta-close` called everything outside the allowlist discardable. The skill and `DEV.md` § 4.A now say otherwise; the script gap is #2880.
+- **A contradiction settled.** `DEV.md` § 4.A told agents to `git add docs/`, while `CLAUDE.md` § "Curation PR" and the Stale Artifact Guard (§ 4.H) forbid committing trending, OKF and most OG/badge files on a curation branch. `CLAUDE.md` and the guard win; § 4.A now says so.
+- **This PR carries #2783 forward.** Its 2026-12-30 changes-requested review is answered (section letters, the `META.md` anchor, the duplicate "not implemented" line, the `oneshot land` grant caveat). #2783 is superseded by this PR and closed once this one is green.
+- **Counts fixed in code, not in guidance:** the suite-count and seed-bulb test failures on the December intakes were repaired by #2849 and #2868; no text was added for them.
+
+### Hazards learned
+- **A PR that waits on the founder goes stale.** #2784 (release notes "unreleased"), #2820 (weekly brief cards) and #2698 (registry snapshot) were each found stale by the 2026-12-30 review because `main` moved. Keep dated state out of guidance files where possible; when it must be there, say the date.
+- **Counts in tests are floors, not equals.** Curation adds suites and root generics; a test that pins an exact number fails the next intake.
+
+### Open questions for next orchestrator
+- `CLAUDE.md` § "Curation PR" does not list `docs/sitemap.xml` under "Commit these". Proposed line: "`docs/sitemap.xml` — regenerated when a new contributor profile appears; a stale copy fails `tests/test_seo.py` and `--check`." Left for its own PR, reviewed under ADR-0002.
+- #2732 (`startup_failure` on `pull_request_target`) still stops auto-merge.
+
 ## State Snapshot (2026-12-27 UTC, Fast Ship Campaign)
 
 ### TLDR
@@ -29,6 +45,33 @@ Maintained by the Orchestrator agent. Newest entries first within each section.
 - **Review the whole diff once more at the end.** Each slice had passed its own reviews. Only the last look at everything together found the label deletion and a line in the Steward's own code that its credential scanner reads as a leak.
 - **The Python job takes 30 to 45 minutes.** Put small follow-up fixes into one pull request.
 - **A local clone may be shallow.** `scripts/check_stale_artifacts.py` then stops with exit 2 on purpose. Fetch the full history or read the CI result.
+
+## State Snapshot (2026-12-25, G12 weekly documentation run — stale `gaia promote` and Node-suite, prerender and startup_failure guidance fixed; #2709 carried forward)
+
+### TLDR
+- The week was the Steward Holiday Marathon (#2754 to #2761), one-shot curation landings (#2729, #2739, #2743), and Skill Heaven releases 0.1.4 to 0.1.14. The CI failures that repeated were intake branches missing a first Trust Magnitude stamp (fixed in code by #2753 and #2755; the `dev-ingest-named` playbook already says so) and the holiday landing's stale changelog prerender.
+- Four guidance gaps were real and are fixed in this run's PR: `CONTRIBUTING.md` and `AGENTS.md` still taught the retired `gaia promote`; `DEV.md` did not say the Node suites now run inside the unit gate (`tests/test_node_suites.py`, since ebfe10b95), how to clear a stale atlas prerender, or that `startup_failure` on `pull_request_target` checks is #2732, not the PR.
+- Last week's #2709 had gone stale (conflict in `CLAUDE.md`, whose `relink` line landed as #2716). Its other five files are merged forward here and #2709 is superseded.
+- `founder/ISSUE_BACKLOG_NEXT.md` was re-checked against 247 open issues: every PR it called ready on 12-18 has merged, and the closed issues are dropped.
+
+### What changed this session
+| Layer | State |
+|---|---|
+| `CONTRIBUTING.md` § 9, `AGENTS.md` | ✅ no `gaia promote` (the CLI rejects it); Unique branch described by `suiteComponents`, level by `gaia dev calibrate` |
+| `DEV.md` § 3, § 4.J, § 4.K | ✅ Node suites in the unit gate; stale atlas prerender; #2732 `startup_failure` |
+| `founder/ISSUE_BACKLOG_NEXT.md` | ✅ counts, PR states and new issues of 12-18 to 12-25 |
+| `CLAUDE.md` | no change (own-PR rule; nothing this week justified a line) |
+| Skills | no change; `dev-ingest-named` already carries the stamp lesson |
+
+### Issues + PRs touched
+- Superseded: #2709. Waiting on the founder: #2732 (Actions setting), #2740, #2710/#2775 (merged 2027-01-02).
+
+### Lessons / hazards preserved
+- A test wrapper that newly runs old suites turns latent staleness into red unit gates; regenerate with `gaia dev docs` after merging `main` into a long-lived `dev/*` branch.
+- `gaia-research` #378/#379 (CLAUDE.md says "no build, no test suite, no lint") is already in an open PR; this run did not duplicate it.
+
+### Open questions for next orchestrator
+- #2732 is the only thing keeping auto-merge and auto-triage dark; it needs someone who can read repo and org Actions settings.
 
 ## State Snapshot (2026-12-22 UTC, Holiday Steward Marathon)
 
@@ -46,6 +89,37 @@ Maintained by the Orchestrator agent. Newest entries first within each section.
 - Shared Steward ledger: set `GAIA_STEWARD_LEDGER_MAX_BYTES=67108864` on checkouts older than #2757. A full run with verification needs well over 25 minutes; do not cut it off.
 - The pull request census is valid for one hour. Refresh it right before `gaia steward full run --verify`.
 - `pull_request_target` workflows have failed at startup since early December (#2732), so land with `gaia dev oneshot land`, not the auto-merge workflow.
+
+## State Snapshot (2026-12-18, G12 weekly documentation run — guidance caught up with the week of 12-11 to 12-18)
+
+### TLDR
+- The week was Steward Ultra (#2679 and its lanes), weekly-report recovery (#2680), the cloud routine directory (#2698) and a batch of issue-resolver fixes (#2703, #2704, #2706, #2708). Most red CI was on `dev/*` branches, which is expected.
+- Three agent-guidance gaps were real and are fixed in this run's PR: a time-derived API projection failed an unrelated PR (#2682), a reviewed-source hash gate fails any edit to a pinned file (#2686), and `CLAUDE.md` named a `gaia dev relink` verb that does not exist (#2583).
+- `founder/ISSUE_BACKLOG_NEXT.md` was the August queue for #1395 and no longer matched anything; it is rewritten against 270 open issues.
+
+### What changed this session
+| Layer | State |
+|---|---|
+| `DEV.md` § 4 | ✅ date-rollover symptom added to A; new H for the reviewed-source hash gate; dead `file:///Users/...` links fixed (GEMINI.md does not exist) |
+| `CONTRIBUTING.md` | ✅ two `../` links that broke from the repo root fixed |
+| `docs/agents/upstream-watcher.md` | ✅ `relink` section now says it is not implemented |
+| `CLAUDE.md` | ✅ one line (Upstream Watcher): names the verb that exists, separate commit |
+| `founder/ISSUE_BACKLOG_NEXT.md` | ✅ rewritten, 2026-12-18 counts |
+| Other five repos | no tree-side lesson; no PR |
+
+### Issues + PRs touched
+Read, not changed: #2682, #2686, #2583, #2278, #2504, #2680, #2701, #2516/#2618. Open PRs that close issues: #2703, #2704, #2706, #2708, #2698, and #2691 (draft).
+
+### Lessons / hazards preserved
+- A date-derived projection (`sourceTenureDaysGte180AorS`) fails any PR on the day it flips; regenerate, do not debug.
+- Do not refresh `reviewedSourceSha256` in `docs/agents/security/2283-dispositions.json` to get green; hold the PR for human security re-review.
+- Upstream Watcher scheduled runs failed 7 days in a row (exit 3, `garrytan/gstack` umbrella identity conflict) with no alert; green since 12-14. #2278 still carries the older symptom.
+- When `gh api .../issues` is used to count open issues, page it: the first page of 100 includes pull requests and hid 190 issues in this run's first pass.
+
+### Open questions for next orchestrator
+- #2504: Evidence Health Check "Open issue on failures" step still fails (12-15).
+- Close or retitle #2278.
+- gaia-research CLAUDE.md image-model rule predates the 2026-12-09 two-model ruling in draft PR #363 (Tree mirror #2677).
 
 ## State Snapshot (2026-12-02 UTC, November 2026 Closeout — CLOSEOUT COMPLETE, v10.0.0 released)
 
