@@ -1,0 +1,81 @@
+{
+  "action": "verify",
+  "artifact": {
+    "attributionFailed": false,
+    "authorityStillValid": true,
+    "changeSet": {
+      "deletedGuardFiles": [],
+      "diffHash": "639d1f26e4bbfcd0dd5a814797aaa72ccfe45b73d9bb604f22621c5e829e445a",
+      "fileCount": 1,
+      "files": [
+        {
+          "added": 112,
+          "createdFile": true,
+          "deletedFile": false,
+          "path": "docs/agents/issue-hygiene/gstack-umbrella-2850.md",
+          "removed": 0
+        }
+      ],
+      "guardSignalAdded": 0,
+      "guardSignalRemoved": 0
+    },
+    "debtId": "debt:issue_suite_review:garrytan-gstack:8571c523aa2a0517",
+    "decidedBy": "pending-independent-judgment",
+    "dispatchId": "dispatch-522e8ec3c4f885175433",
+    "findingConfirmed": true,
+    "globalNewDebt": [],
+    "guardsWeakened": false,
+    "newDebt": [],
+    "proof": {
+      "entries": [
+        {
+          "command": "grep -n '^  version:' registry/named/garrytan/garrytan.md registry/named/garrytan/gstack.md",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "python scripts/check_steward_coverage.py --check",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "python3 -c \"import json;d=json.load(open('.gaia/steward/inputs/github-issues.json'));print([(i['number'],i['state'],i['labels']) for i in d['issues'] if i['number']==2850])\"",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "! git diff --name-only origin/dev/steward-integration...HEAD | grep -v -E '^(docs/agents/issue-hygiene|tests/steward)/'",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "git diff --stat origin/dev/steward-integration...HEAD",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m pytest tests/steward/issuehygiene -q",
+          "contractIndex": 3,
+          "exitCode": 0
+        }
+      ],
+      "transcriptHash": "a2f2ac3fe08eee0736342a9a07653f142c88634a6b4d443d8d6e16a569254829"
+    },
+    "proofValid": true,
+    "reasons": [
+      "no disqualifying fact found mechanically; whether the patch resolves the finding and whether the proof is genuine require independent judgment"
+    ],
+    "schemaVersion": "steward-verification-verdict-v1",
+    "scopeValid": true,
+    "unrelatedNewDebt": [],
+    "verdict": "pending"
+  },
+  "models": [],
+  "repairs": [],
+  "result": {
+    "status": "verdict:pending"
+  },
+  "runId": "steward-20270102T034401Z-3a5122641dae8d45",
+  "scanReceiptId": "steward-20270102T034401Z-6ed639859b56a76a",
+  "schemaVersion": "steward-routing-receipt-v1"
+}
