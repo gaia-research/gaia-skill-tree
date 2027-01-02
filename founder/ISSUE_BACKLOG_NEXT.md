@@ -8,7 +8,7 @@ This file replaces the 2026-08-04 queue that readied `dev/issue-backlog` for the
 
 - Open issues (pull requests excluded): **243** on 2027-01-01 (247 on 2026-12-25, 270 on 2026-12-18, 67 on 2026-08-04). Counted by paging `GET /issues?state=open` and dropping pull requests.
 - By label: `needs-triage` 83, `intake` 71 (of which `upstream:child` 66), `tech-debt` 33, `enhancement` 29, `CLI` 16, `evidence` 14, `RFC` 12, `frontend` 11, `documentation` 10, `infrastructure` 6.
-- Every issue and pull request number below was read from the API on 2027-01-01. A state that changes later is not tracked here, with one exception: #2710 and #2697 left the table below because #2775 and #2698 merged on 2027-01-02 (#2886) and closed them.
+- Every issue and pull request number below was read from the API on 2027-01-01. A state that changes later is not tracked here, with one exception: four issues left the table below because their pull requests merged on 2027-01-02. They are #2710 (#2775), #2697 (#2698), #2837 (#2871) and #2836 (#2872).
 
 ## 1. Open issues with an open pull request
 
@@ -18,8 +18,6 @@ This file replaces the 2026-08-04 queue that readied `dev/issue-backlog` for the
 | #2830 | #2876 | open |
 | #2862 | #2864 | open |
 | #2833 | #2834 | open |
-| #2837 | #2871 | open |
-| #2836 | #2872 | open |
 | #2854 | #2855 | open |
 | #2812 | #2819 | open, visible design change: founder review |
 | #2865 | #2858 | open (SEO reconciliation blocked by strict API projection drift) |
@@ -76,7 +74,7 @@ Not exhaustive; use labels for the full list.
 
 - **CI and infrastructure:** #2496, #2732, #2862, #2865.
 - **Steward:** #2283, #2415, #2416, #2418, #2419, #2426, #2434, #2447, #2658, #2671, #2854, #2874.
-- **CLI gaps:** #2277 and #2583 (no verb corrects or relinks a frozen record), #2831, #2837, #2880 (`review_meta_close stage` leaves out the sitemap and Atlas pages).
+- **CLI gaps:** #2277 and #2583 (no verb corrects or relinks a frozen record), #2831, #2880 (`review_meta_close stage` leaves out the sitemap and Atlas pages).
 - **Website endgame and redesign (founder-gated, user-visible):** #2462, #2463, #2464, #2481 to #2484, #2528.
 - **Arbor:** #2488, #2489, #2517, #2563, #2659.
 - **Intake queue:** 71 issues labelled `intake`, e.g. #2438, #2477. L4 topology approval stays with the founder.

@@ -4,7 +4,7 @@ All notable changes to GAIA are documented in this file. Versions follow semver 
 
 ## [10.2.0] - unreleased (version proposed by the release bot in #2859)
 
-A minor release, and mostly a content release: `v10.1.0..main` changes the registry, the generated site files and badges, one site script (`docs/js/world-tree-layout.js`), how a PyPI wheel is built and checked, and maintainer documents. **Nothing under `src/`, `packages/` or `registry/schema/` changed since 10.1.0**, so the CLI behaves as in 10.1.0. It is minor because it brings new skills (`feat` commits). **No Trust Magnitude weight, grade floor, suite-component cap, Origin rule or schema change in this release.**
+A minor release, and mostly a content release: `v10.1.0..main` changes the registry, the generated site files and badges, one site script (`docs/js/world-tree-layout.js`), how a PyPI wheel is built and checked, and maintainer tools and documents. **Nothing under `packages/` or `registry/schema/` changed since 10.1.0, and under `src/` only two `gaia dev` maintainer commands did**, so every other command behaves as in 10.1.0. It is minor because it brings new skills and one new command (`feat` commits). **No Trust Magnitude weight, grade floor, suite-component cap, Origin rule or schema change in this release.**
 
 ### Registry
 
@@ -20,6 +20,9 @@ A minor release, and mostly a content release: `v10.1.0..main` changes the regis
 
 ### Release and maintenance tooling
 
+- **`gaia dev move-evidence`** corrects the address of one evidence row after an author moves or renames a file. It keeps the row's type, numbers, dates and verification, logs both addresses, and refuses a frozen skill and any move that would change a score (#2871, closes #2837).
+- **`gaia dev calibrate-trust-magnitude --refresh-apex` keeps who signed an apex promotion and when.** Each refresh used to drop both from the record (#2879, part of #2272).
+- **A weekly check for skills removed upstream.** It clones each linked repository once, without the GitHub API, and lists in one tracking issue the skills whose file the author deleted, and the skills whose link is fixed to an older version. It changes no record (#2872, #2877, closes #2836). The weekly evidence check now starts at 06:23 UTC, away from the full hour (#2878).
 - **Every wheel carries its own registry snapshot.** The publish workflow now takes the snapshot from the release being published, patches included; before, a patch wheel reused the snapshot of its `X.Y.0` release. A new check, `scripts/check_wheel_snapshot.py`, refuses a wheel whose snapshot is missing or empty, or whose index and records list different skills (#2775, closes #2710). Publish from the release tag, not from `main`.
 - **Who merges.** ADR-0002 records the founder's rulings of 2026-12-26 and 2027-01-02: Class C and visible design wait for the founder, releases follow their automation, and everything else merges on finished checks and one independent review (#2793, #2886).
 - **Steward and founder documents.** The Steward may close issues under one rule (A1) for the one approved batch (#2741), and the cloud routines have a directory with owners, checks and recovery steps (#2698).
