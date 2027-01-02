@@ -60,7 +60,7 @@ are operational learnings and defer to that map.
 
 **rm-evidence --source removes ALL entries at that URL**: If two entries share the same source URL (e.g. `repo` and `github-stars-own`), `--source URL` removes both. Inspect indices first.
 
-**An upstream file moved, the evidence did not**: `gaia dev move-evidence <id> --from <old> --to <new> --notes "<commit>"` changes that one row's address and keeps its date, numbers and grade (#2837). It refuses a frozen skill, and any move that would change a score. Use it only when the new address is the same source.
+**An upstream file moved, the evidence did not**: `gaia dev move-evidence <id> --from <old> --to <new> --notes "<commit>"` changes that one row's address and keeps its date, numbers and grade (#2837). It refuses a frozen skill, and any move that would change a score. Use it only when the new address is the same source. Pointing a row at a different source changes the evidence itself, which is a Class C decision; the command prints a note when the repository or site differs, but it cannot check this for you.
 
 **CLI run path in worktrees**: In worktrees, `python3 -m gaia_cli` may resolve to the installed system version, not the worktree source. Use `PYTHONPATH=/path/to/worktree/src python3 -m gaia_cli` to ensure branch-local CLI (e.g. when testing a new flag from a pending branch).
 

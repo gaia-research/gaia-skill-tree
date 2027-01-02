@@ -17,6 +17,7 @@ import argparse
 import datetime
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from gaia_cli.commands.dev.evidence import _restampAfter, _restampSnapshot
 from gaia_cli.commands.dev.helpers import (
@@ -49,6 +50,13 @@ def configureMoveEvidence(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--dry-run", dest="dryRun", action="store_true", help="Run every check and write nothing")
     _add_build_flags(parser, "moving evidence")
     _add_restamp_flag(parser)
+
+
+def _origin(url: str) -> tuple[str, ...]:
+    """The repository of a GitHub address, otherwise its site."""
+    parts = urlsplit(url.lower())
+    host = parts.netloc.removeprefix("www.")
+    return (host, *parts.path.strip("/").split("/")[:2]) if host == "github.com" else (host,)
 
 
 def _findNode(registryPath: str, skillId: str) -> Path | None:
@@ -154,6 +162,8 @@ def moveEvidenceCommand(args) -> int:
 
     row = record["evidence"][index]
     label = f"evidence #{index} ({row.get('type') or 'untyped'}) of {skillId}"
+    if _origin(args.oldSource) != _origin(args.newSource):
+        print("Note: the new address is in another repository or on another site. Move the row only if it is the same source.")
     if args.dryRun:
         print(f"[dry-run] Would move {label}\n  from {args.oldSource}\n  to   {args.newSource}\nNo score changes. Nothing was written.")
         return 0

@@ -100,7 +100,7 @@ Maintained by the Orchestrator agent. Newest entries first within each section.
 ### What changed this session
 | Layer | State |
 |---|---|
-| `DEV.md` § 4 | ✅ date-rollover symptom added to A; new H for the reviewed-source hash gate; dead `file:///Users/...` links fixed (GEMINI.md does not exist) |
+| `DEV.md` § 4 | ✅ date-rollover symptom added to A; new I for the reviewed-source hash gate; dead `file:///Users/...` links fixed (GEMINI.md does not exist) |
 | `CONTRIBUTING.md` | ✅ two `../` links that broke from the repo root fixed |
 | `docs/agents/upstream-watcher.md` | ✅ `relink` section now says it is not implemented |
 | `CLAUDE.md` | ✅ one line (Upstream Watcher): names the verb that exists, separate commit |

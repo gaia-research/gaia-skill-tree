@@ -84,6 +84,15 @@ def test_a_generic_row_can_move(root, monkeypatch):
     assert old in data["timeline"][-1]["details"]
 
 
+def test_another_repository_gets_a_note_and_the_same_one_does_not(root, monkeypatch, capsys):
+    write(root, "acme/one", [STARS])
+
+    assert move(root, monkeypatch, "acme/one", OLD, NEW, "--dry-run") == 0
+    assert "another repository" not in capsys.readouterr().out
+    assert move(root, monkeypatch, "acme/one", OLD, "https://github.com/other/skills", "--dry-run") == 0
+    assert "another repository" in capsys.readouterr().out
+
+
 def test_a_dry_run_writes_nothing(root, monkeypatch, capsys):
     path = write(root, "acme/one", [STARS])
     before = path.read_bytes()
