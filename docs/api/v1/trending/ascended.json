@@ -1,6 +1,305 @@
 {
-  "generatedAt": "2026-12-28T09:03:19Z",
+  "generatedAt": "2027-01-02T04:49:33Z",
   "skills": [
+    {
+      "id": "el4cteo/blender-asset-qa",
+      "name": "Blender Asset QA",
+      "level": "4★",
+      "contributor": "el4cteo",
+      "trustMagnitude": 138.42,
+      "overallTrustGrade": "A",
+      "ascendedAt": "2026-12-30T16:21:04Z",
+      "_links": {
+        "self": "/api/v1/skills/el4cteo/blender-asset-qa.json"
+      },
+      "previousLevel": "3★"
+    },
+    {
+      "id": "fahniazz/minecraft-story",
+      "name": "Minecraft Story",
+      "level": "4★",
+      "contributor": "fahniazz",
+      "trustMagnitude": 105.8,
+      "overallTrustGrade": "A",
+      "ascendedAt": "2026-12-29T12:01:00Z",
+      "_links": {
+        "self": "/api/v1/skills/fahniazz/minecraft-story.json"
+      },
+      "previousLevel": "3★"
+    },
+    {
+      "id": "fahniazz/cartoon-3d-short",
+      "name": "Cartoon 3D Short",
+      "level": "4★",
+      "contributor": "fahniazz",
+      "trustMagnitude": 105.8,
+      "overallTrustGrade": "A",
+      "ascendedAt": "2026-12-29T12:00:53Z",
+      "_links": {
+        "self": "/api/v1/skills/fahniazz/cartoon-3d-short.json"
+      },
+      "previousLevel": "3★"
+    },
+    {
+      "id": "remi-kailli/procedural-blender-animation",
+      "name": "Procedural Blender Animation",
+      "level": "3★",
+      "contributor": "remi-kailli",
+      "trustMagnitude": 56.06,
+      "overallTrustGrade": "B",
+      "ascendedAt": "2026-12-29T11:45:36Z",
+      "_links": {
+        "self": "/api/v1/skills/remi-kailli/procedural-blender-animation.json"
+      },
+      "previousLevel": "1★"
+    },
+    {
+      "id": "majidmanzarpour/threejs-game-director",
+      "name": "Three.js Game Director",
+      "level": "3★",
+      "contributor": "majidmanzarpour",
+      "trustMagnitude": 92.65,
+      "overallTrustGrade": "B",
+      "ascendedAt": "2026-12-29T11:45:19Z",
+      "_links": {
+        "self": "/api/v1/skills/majidmanzarpour/threejs-game-director.json"
+      },
+      "previousLevel": "1★"
+    },
+    {
+      "id": "greensock/gsap-scrolltrigger",
+      "name": "GSAP ScrollTrigger",
+      "level": "4★",
+      "contributor": "greensock",
+      "trustMagnitude": 135.28,
+      "overallTrustGrade": "A",
+      "ascendedAt": "2026-12-29T11:45:01Z",
+      "_links": {
+        "self": "/api/v1/skills/greensock/gsap-scrolltrigger.json"
+      },
+      "previousLevel": "1★"
+    },
+    {
+      "id": "adithya-s-k/manimce-best-practices",
+      "name": "ManimCE Best Practices",
+      "level": "3★",
+      "contributor": "adithya-s-k",
+      "trustMagnitude": 77.24,
+      "overallTrustGrade": "B",
+      "ascendedAt": "2026-12-29T11:44:41Z",
+      "_links": {
+        "self": "/api/v1/skills/adithya-s-k/manimce-best-practices.json"
+      },
+      "previousLevel": "1★"
+    },
+    {
+      "id": "cloudai-x/threejs-fundamentals",
+      "name": "Three.js Fundamentals",
+      "level": "3★",
+      "contributor": "cloudai-x",
+      "trustMagnitude": 98.14,
+      "overallTrustGrade": "B",
+      "ascendedAt": "2026-12-29T11:44:23Z",
+      "_links": {
+        "self": "/api/v1/skills/cloudai-x/threejs-fundamentals.json"
+      },
+      "previousLevel": "1★"
+    },
+    {
+      "id": "tielixir/blender-anything",
+      "name": "Blender Anything",
+      "level": "4★",
+      "contributor": "tielixir",
+      "trustMagnitude": 115.56,
+      "overallTrustGrade": "A",
+      "ascendedAt": "2026-12-29T11:44:05Z",
+      "_links": {
+        "self": "/api/v1/skills/tielixir/blender-anything.json"
+      },
+      "previousLevel": "1★"
+    },
+    {
+      "id": "egsecda/vocaloid-style-mv",
+      "name": "Vocaloid-Style MV",
+      "level": "3★",
+      "contributor": "egsecda",
+      "trustMagnitude": 59.82,
+      "overallTrustGrade": "B",
+      "ascendedAt": "2026-12-29T11:43:45Z",
+      "_links": {
+        "self": "/api/v1/skills/egsecda/vocaloid-style-mv.json"
+      },
+      "previousLevel": "1★"
+    },
+    {
+      "id": "img2threejs/img2threejs",
+      "name": "img2threejs",
+      "level": "4★",
+      "contributor": "img2threejs",
+      "trustMagnitude": 130.15,
+      "overallTrustGrade": "A",
+      "ascendedAt": "2026-12-29T11:43:27Z",
+      "_links": {
+        "self": "/api/v1/skills/img2threejs/img2threejs.json"
+      },
+      "previousLevel": "1★"
+    },
+    {
+      "id": "remi-kailli/three-d-quality-review",
+      "name": "3D Quality Review",
+      "level": "2★",
+      "contributor": "remi-kailli",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "ascendedAt": "2026-12-29T11:43:07Z",
+      "_links": {
+        "self": "/api/v1/skills/remi-kailli/three-d-quality-review.json"
+      },
+      "previousLevel": "1★"
+    },
+    {
+      "id": "remi-kailli/three-d-staging",
+      "name": "3D Staging",
+      "level": "2★",
+      "contributor": "remi-kailli",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "ascendedAt": "2026-12-29T11:42:50Z",
+      "_links": {
+        "self": "/api/v1/skills/remi-kailli/three-d-staging.json"
+      },
+      "previousLevel": "1★"
+    },
+    {
+      "id": "remi-kailli/three-d-body-animation",
+      "name": "3D Body Animation",
+      "level": "2★",
+      "contributor": "remi-kailli",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "ascendedAt": "2026-12-29T11:42:32Z",
+      "_links": {
+        "self": "/api/v1/skills/remi-kailli/three-d-body-animation.json"
+      },
+      "previousLevel": "1★"
+    },
+    {
+      "id": "remi-kailli/three-d-face-modeling",
+      "name": "3D Face Modeling",
+      "level": "2★",
+      "contributor": "remi-kailli",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "ascendedAt": "2026-12-29T11:42:14Z",
+      "_links": {
+        "self": "/api/v1/skills/remi-kailli/three-d-face-modeling.json"
+      },
+      "previousLevel": "1★"
+    },
+    {
+      "id": "remi-kailli/three-d-character-modeling",
+      "name": "3D Character Modeling",
+      "level": "2★",
+      "contributor": "remi-kailli",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "ascendedAt": "2026-12-29T11:41:57Z",
+      "_links": {
+        "self": "/api/v1/skills/remi-kailli/three-d-character-modeling.json"
+      },
+      "previousLevel": "1★"
+    },
+    {
+      "id": "remi-kailli/three-d-modeling",
+      "name": "3D Modeling",
+      "level": "2★",
+      "contributor": "remi-kailli",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "ascendedAt": "2026-12-29T11:41:39Z",
+      "_links": {
+        "self": "/api/v1/skills/remi-kailli/three-d-modeling.json"
+      },
+      "previousLevel": "1★"
+    },
+    {
+      "id": "majidmanzarpour/threejs-game-ui-designer",
+      "name": "Three.js Game UI Designer",
+      "level": "2★",
+      "contributor": "majidmanzarpour",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "ascendedAt": "2026-12-29T11:41:22Z",
+      "_links": {
+        "self": "/api/v1/skills/majidmanzarpour/threejs-game-ui-designer.json"
+      },
+      "previousLevel": "1★"
+    },
+    {
+      "id": "majidmanzarpour/threejs-audio-generator",
+      "name": "Three.js Audio Generator",
+      "level": "2★",
+      "contributor": "majidmanzarpour",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "ascendedAt": "2026-12-29T11:41:05Z",
+      "_links": {
+        "self": "/api/v1/skills/majidmanzarpour/threejs-audio-generator.json"
+      },
+      "previousLevel": "1★"
+    },
+    {
+      "id": "majidmanzarpour/threejs-image-generator",
+      "name": "Three.js Image Generator",
+      "level": "2★",
+      "contributor": "majidmanzarpour",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "ascendedAt": "2026-12-29T11:40:47Z",
+      "_links": {
+        "self": "/api/v1/skills/majidmanzarpour/threejs-image-generator.json"
+      },
+      "previousLevel": "1★"
+    },
+    {
+      "id": "majidmanzarpour/threejs-qa-release",
+      "name": "Three.js QA Release",
+      "level": "2★",
+      "contributor": "majidmanzarpour",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "ascendedAt": "2026-12-29T11:40:30Z",
+      "_links": {
+        "self": "/api/v1/skills/majidmanzarpour/threejs-qa-release.json"
+      },
+      "previousLevel": "1★"
+    },
+    {
+      "id": "majidmanzarpour/threejs-debug-profiler",
+      "name": "Three.js Debug Profiler",
+      "level": "2★",
+      "contributor": "majidmanzarpour",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "ascendedAt": "2026-12-29T11:40:12Z",
+      "_links": {
+        "self": "/api/v1/skills/majidmanzarpour/threejs-debug-profiler.json"
+      },
+      "previousLevel": "1★"
+    },
+    {
+      "id": "majidmanzarpour/threejs-gameplay-systems",
+      "name": "Three.js Gameplay Systems",
+      "level": "2★",
+      "contributor": "majidmanzarpour",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "ascendedAt": "2026-12-29T11:39:55Z",
+      "_links": {
+        "self": "/api/v1/skills/majidmanzarpour/threejs-gameplay-systems.json"
+      },
+      "previousLevel": "1★"
+    },
     {
       "id": "emilkowalski/emil-design-eng",
       "name": "emil-design-eng",
@@ -28,19 +327,6 @@
       "previousLevel": "2★"
     },
     {
-      "id": "fahniazz/minecraft-story",
-      "name": "Minecraft Story",
-      "level": "3★",
-      "contributor": "fahniazz",
-      "trustMagnitude": 105.8,
-      "overallTrustGrade": "A",
-      "ascendedAt": "2026-12-21T09:19:43Z",
-      "_links": {
-        "self": "/api/v1/skills/fahniazz/minecraft-story.json"
-      },
-      "previousLevel": "2★"
-    },
-    {
       "id": "fahniazz/minecraft-shorts",
       "name": "Minecraft Shorts",
       "level": "3★",
@@ -50,19 +336,6 @@
       "ascendedAt": "2026-12-21T09:19:29Z",
       "_links": {
         "self": "/api/v1/skills/fahniazz/minecraft-shorts.json"
-      },
-      "previousLevel": "2★"
-    },
-    {
-      "id": "fahniazz/cartoon-3d-short",
-      "name": "Cartoon 3D Short",
-      "level": "3★",
-      "contributor": "fahniazz",
-      "trustMagnitude": 105.8,
-      "overallTrustGrade": "A",
-      "ascendedAt": "2026-12-21T09:19:14Z",
-      "_links": {
-        "self": "/api/v1/skills/fahniazz/cartoon-3d-short.json"
       },
       "previousLevel": "2★"
     },
@@ -117,149 +390,6 @@
         "self": "/api/v1/skills/aaryan1524/visualize.json"
       },
       "previousLevel": "2★"
-    },
-    {
-      "id": "fahniazz/captions",
-      "name": "Captions",
-      "level": "4★",
-      "contributor": "fahniazz",
-      "trustMagnitude": 104.98,
-      "overallTrustGrade": "A",
-      "ascendedAt": "2026-12-19T19:52:49Z",
-      "_links": {
-        "self": "/api/v1/skills/fahniazz/captions.json"
-      },
-      "previousLevel": "2★"
-    },
-    {
-      "id": "mankidev/antialgorithm",
-      "name": "Antialgorithm",
-      "level": "4★",
-      "contributor": "mankidev",
-      "trustMagnitude": 115.68,
-      "overallTrustGrade": "A",
-      "ascendedAt": "2026-12-19T19:52:41Z",
-      "_links": {
-        "self": "/api/v1/skills/mankidev/antialgorithm.json"
-      },
-      "previousLevel": "2★"
-    },
-    {
-      "id": "k-dense-ai/torch-geometric",
-      "name": "Torch Geometric Prompt Wrapper",
-      "level": "3★",
-      "contributor": "k-dense-ai",
-      "trustMagnitude": 111.0,
-      "overallTrustGrade": "A",
-      "ascendedAt": "2026-12-01T09:09:20Z",
-      "_links": {
-        "self": "/api/v1/skills/k-dense-ai/torch-geometric.json"
-      },
-      "previousLevel": "1★"
-    },
-    {
-      "id": "k-dense-ai/pymc",
-      "name": "PyMC Prompt Wrapper",
-      "level": "3★",
-      "contributor": "k-dense-ai",
-      "trustMagnitude": 120.0,
-      "overallTrustGrade": "A",
-      "ascendedAt": "2026-12-01T09:09:10Z",
-      "_links": {
-        "self": "/api/v1/skills/k-dense-ai/pymc.json"
-      },
-      "previousLevel": "1★"
-    },
-    {
-      "id": "k-dense-ai/deepchem",
-      "name": "DeepChem Prompt Wrapper",
-      "level": "3★",
-      "contributor": "k-dense-ai",
-      "trustMagnitude": 111.0,
-      "overallTrustGrade": "A",
-      "ascendedAt": "2026-12-01T09:09:01Z",
-      "_links": {
-        "self": "/api/v1/skills/k-dense-ai/deepchem.json"
-      },
-      "previousLevel": "1★"
-    },
-    {
-      "id": "k-dense-ai/transformers",
-      "name": "Transformers Prompt Wrapper",
-      "level": "3★",
-      "contributor": "k-dense-ai",
-      "trustMagnitude": 50.0,
-      "overallTrustGrade": "B",
-      "ascendedAt": "2026-12-01T07:45:15Z",
-      "_links": {
-        "self": "/api/v1/skills/k-dense-ai/transformers.json"
-      },
-      "previousLevel": "1★"
-    },
-    {
-      "id": "k-dense-ai/stable-baselines3",
-      "name": "Stable Baselines3 Prompt Wrapper",
-      "level": "3★",
-      "contributor": "k-dense-ai",
-      "trustMagnitude": 50.0,
-      "overallTrustGrade": "B",
-      "ascendedAt": "2026-12-01T07:45:07Z",
-      "_links": {
-        "self": "/api/v1/skills/k-dense-ai/stable-baselines3.json"
-      },
-      "previousLevel": "1★"
-    },
-    {
-      "id": "k-dense-ai/scanpy",
-      "name": "Scanpy Prompt Wrapper",
-      "level": "3★",
-      "contributor": "k-dense-ai",
-      "trustMagnitude": 50.0,
-      "overallTrustGrade": "B",
-      "ascendedAt": "2026-12-01T07:44:58Z",
-      "_links": {
-        "self": "/api/v1/skills/k-dense-ai/scanpy.json"
-      },
-      "previousLevel": "1★"
-    },
-    {
-      "id": "k-dense-ai/qiskit",
-      "name": "Qiskit Prompt Wrapper",
-      "level": "2★",
-      "contributor": "k-dense-ai",
-      "trustMagnitude": 48.96,
-      "overallTrustGrade": "C",
-      "ascendedAt": "2026-12-01T07:44:47Z",
-      "_links": {
-        "self": "/api/v1/skills/k-dense-ai/qiskit.json"
-      },
-      "previousLevel": "1★"
-    },
-    {
-      "id": "k-dense-ai/pytorch-lightning",
-      "name": "PyTorch Lightning Prompt Wrapper",
-      "level": "2★",
-      "contributor": "k-dense-ai",
-      "trustMagnitude": 41.0,
-      "overallTrustGrade": "C",
-      "ascendedAt": "2026-12-01T07:44:38Z",
-      "_links": {
-        "self": "/api/v1/skills/k-dense-ai/pytorch-lightning.json"
-      },
-      "previousLevel": "1★"
-    },
-    {
-      "id": "xquik-dev/hermes-tweet",
-      "name": "Hermes Tweet",
-      "level": "2★",
-      "contributor": "xquik-dev",
-      "trustMagnitude": 42.47,
-      "overallTrustGrade": "C",
-      "ascendedAt": "2026-11-29T20:19:43Z",
-      "_links": {
-        "self": "/api/v1/skills/xquik-dev/hermes-tweet.json"
-      },
-      "previousLevel": "1★"
     }
   ],
   "_links": {

@@ -3,86 +3,149 @@
   <channel>
     <title>Gaia Trending Skills</title>
     <link>https://gaiaskilltree.com/trending/</link>
-    <description>Skills gaining trust since 2026-12-07 — ranked by evidence velocity, not hype.</description>
+    <description>Skills gaining trust since 2026-12-28 — ranked by evidence velocity, not hype.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 28 Dec 2026 09:03:19 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 04:49:33 +0000</lastBuildDate>
     <atom:link href="https://gaiaskilltree.com/api/v1/trending/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>Antialgorithm (+115.7 TM)</title>
-      <link>https://gaiaskilltree.com/named/#explorer/mankidev/antialgorithm</link>
-      <description>Trust Magnitude: 115.7 · Grade A</description>
-      <pubDate>Mon, 28 Dec 2026 09:03:19 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-mankidev/antialgorithm-2026-12-28</guid>
+      <title>Blender Asset QA (+138.4 TM)</title>
+      <link>https://gaiaskilltree.com/named/#explorer/el4cteo/blender-asset-qa</link>
+      <description>Trust Magnitude: 138.4 · Grade A</description>
+      <pubDate>Sat, 02 Jan 2027 04:49:33 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-el4cteo/blender-asset-qa-2027-01-02</guid>
     </item>
     <item>
-      <title>Cartoon 3D Short (+105.8 TM)</title>
-      <link>https://gaiaskilltree.com/named/#explorer/fahniazz/cartoon-3d-short</link>
-      <description>Trust Magnitude: 105.8 · Grade A</description>
-      <pubDate>Mon, 28 Dec 2026 09:03:19 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-fahniazz/cartoon-3d-short-2026-12-28</guid>
+      <title>GSAP ScrollTrigger (+135.3 TM)</title>
+      <link>https://gaiaskilltree.com/named/#explorer/greensock/gsap-scrolltrigger</link>
+      <description>Trust Magnitude: 135.3 · Grade A</description>
+      <pubDate>Sat, 02 Jan 2027 04:49:33 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-greensock/gsap-scrolltrigger-2027-01-02</guid>
     </item>
     <item>
-      <title>Minecraft Shorts (+105.8 TM)</title>
-      <link>https://gaiaskilltree.com/named/#explorer/fahniazz/minecraft-shorts</link>
-      <description>Trust Magnitude: 105.8 · Grade A</description>
-      <pubDate>Mon, 28 Dec 2026 09:03:19 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-fahniazz/minecraft-shorts-2026-12-28</guid>
+      <title>img2threejs (+130.2 TM)</title>
+      <link>https://gaiaskilltree.com/named/#explorer/img2threejs/img2threejs</link>
+      <description>Trust Magnitude: 130.2 · Grade A</description>
+      <pubDate>Sat, 02 Jan 2027 04:49:33 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-img2threejs/img2threejs-2027-01-02</guid>
     </item>
     <item>
-      <title>Minecraft Story (+105.8 TM)</title>
-      <link>https://gaiaskilltree.com/named/#explorer/fahniazz/minecraft-story</link>
-      <description>Trust Magnitude: 105.8 · Grade A</description>
-      <pubDate>Mon, 28 Dec 2026 09:03:19 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-fahniazz/minecraft-story-2026-12-28</guid>
-    </item>
-    <item>
-      <title>Captions (+105.0 TM)</title>
-      <link>https://gaiaskilltree.com/named/#explorer/fahniazz/captions</link>
-      <description>Trust Magnitude: 105.0 · Grade A</description>
-      <pubDate>Mon, 28 Dec 2026 09:03:19 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-fahniazz/captions-2026-12-28</guid>
+      <title>Blender Anything (+115.6 TM)</title>
+      <link>https://gaiaskilltree.com/named/#explorer/tielixir/blender-anything</link>
+      <description>Trust Magnitude: 115.6 · Grade A</description>
+      <pubDate>Sat, 02 Jan 2027 04:49:33 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-tielixir/blender-anything-2027-01-02</guid>
     </item>
     <item>
       <title>apple-design</title>
       <link>https://gaiaskilltree.com/named/#explorer/emilkowalski/apple-design</link>
       <description>Trust Magnitude: 129.7 · Grade A</description>
-      <pubDate>Mon, 28 Dec 2026 09:03:19 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-emilkowalski/apple-design-2026-12-28</guid>
+      <pubDate>Sat, 02 Jan 2027 04:49:33 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-emilkowalski/apple-design-2027-01-02</guid>
     </item>
     <item>
       <title>emil-design-eng</title>
       <link>https://gaiaskilltree.com/named/#explorer/emilkowalski/emil-design-eng</link>
       <description>Trust Magnitude: 129.7 · Grade A</description>
-      <pubDate>Mon, 28 Dec 2026 09:03:19 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-emilkowalski/emil-design-eng-2026-12-28</guid>
+      <pubDate>Sat, 02 Jan 2027 04:49:33 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-emilkowalski/emil-design-eng-2027-01-02</guid>
     </item>
     <item>
-      <title>Sprite Stacking (+87.5 TM)</title>
-      <link>https://gaiaskilltree.com/named/#explorer/danielwh2/sprite-stacking</link>
-      <description>Trust Magnitude: 87.5 · Grade B</description>
-      <pubDate>Mon, 28 Dec 2026 09:03:19 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-danielwh2/sprite-stacking-2026-12-28</guid>
+      <title>Cartoon 3D Short</title>
+      <link>https://gaiaskilltree.com/named/#explorer/fahniazz/cartoon-3d-short</link>
+      <description>Trust Magnitude: 105.8 · Grade A</description>
+      <pubDate>Sat, 02 Jan 2027 04:49:33 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-fahniazz/cartoon-3d-short-2027-01-02</guid>
     </item>
     <item>
-      <title>Visualize (+84.8 TM)</title>
-      <link>https://gaiaskilltree.com/named/#explorer/aaryan1524/visualize</link>
-      <description>Trust Magnitude: 84.8 · Grade B</description>
-      <pubDate>Mon, 28 Dec 2026 09:03:19 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-aaryan1524/visualize-2026-12-28</guid>
+      <title>Minecraft Story</title>
+      <link>https://gaiaskilltree.com/named/#explorer/fahniazz/minecraft-story</link>
+      <description>Trust Magnitude: 105.8 · Grade A</description>
+      <pubDate>Sat, 02 Jan 2027 04:49:33 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-fahniazz/minecraft-story-2027-01-02</guid>
     </item>
     <item>
-      <title>Scrolltide AI Studio (+78.8 TM)</title>
-      <link>https://gaiaskilltree.com/named/#explorer/scrolltide/scrolltide-ai-studio</link>
-      <description>Trust Magnitude: 78.8 · Grade B</description>
-      <pubDate>Mon, 28 Dec 2026 09:03:19 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-scrolltide/scrolltide-ai-studio-2026-12-28</guid>
+      <title>Three.js Fundamentals (+98.1 TM)</title>
+      <link>https://gaiaskilltree.com/named/#explorer/cloudai-x/threejs-fundamentals</link>
+      <description>Trust Magnitude: 98.1 · Grade B</description>
+      <pubDate>Sat, 02 Jan 2027 04:49:33 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-cloudai-x/threejs-fundamentals-2027-01-02</guid>
     </item>
     <item>
-      <title>Explainer (+63.9 TM)</title>
-      <link>https://gaiaskilltree.com/named/#explorer/mizchi/explainer</link>
-      <description>Trust Magnitude: 63.9 · Grade B</description>
-      <pubDate>Mon, 28 Dec 2026 09:03:19 +0000</pubDate>
-      <guid isPermaLink="false">gaia-trending-mizchi/explainer-2026-12-28</guid>
+      <title>Three.js Game Director (+92.7 TM)</title>
+      <link>https://gaiaskilltree.com/named/#explorer/majidmanzarpour/threejs-game-director</link>
+      <description>Trust Magnitude: 92.7 · Grade B</description>
+      <pubDate>Sat, 02 Jan 2027 04:49:33 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-majidmanzarpour/threejs-game-director-2027-01-02</guid>
+    </item>
+    <item>
+      <title>ManimCE Best Practices (+77.2 TM)</title>
+      <link>https://gaiaskilltree.com/named/#explorer/adithya-s-k/manimce-best-practices</link>
+      <description>Trust Magnitude: 77.2 · Grade B</description>
+      <pubDate>Sat, 02 Jan 2027 04:49:33 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-adithya-s-k/manimce-best-practices-2027-01-02</guid>
+    </item>
+    <item>
+      <title>Vocaloid-Style MV (+59.8 TM)</title>
+      <link>https://gaiaskilltree.com/named/#explorer/egsecda/vocaloid-style-mv</link>
+      <description>Trust Magnitude: 59.8 · Grade B</description>
+      <pubDate>Sat, 02 Jan 2027 04:49:33 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-egsecda/vocaloid-style-mv-2027-01-02</guid>
+    </item>
+    <item>
+      <title>Procedural Blender Animation (+56.1 TM)</title>
+      <link>https://gaiaskilltree.com/named/#explorer/remi-kailli/procedural-blender-animation</link>
+      <description>Trust Magnitude: 56.1 · Grade B</description>
+      <pubDate>Sat, 02 Jan 2027 04:49:33 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-remi-kailli/procedural-blender-animation-2027-01-02</guid>
+    </item>
+    <item>
+      <title>Three.js Audio Generator (+49.9 TM)</title>
+      <link>https://gaiaskilltree.com/named/#explorer/majidmanzarpour/threejs-audio-generator</link>
+      <description>Trust Magnitude: 49.9 · Grade C</description>
+      <pubDate>Sat, 02 Jan 2027 04:49:33 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-majidmanzarpour/threejs-audio-generator-2027-01-02</guid>
+    </item>
+    <item>
+      <title>Three.js Debug Profiler (+49.9 TM)</title>
+      <link>https://gaiaskilltree.com/named/#explorer/majidmanzarpour/threejs-debug-profiler</link>
+      <description>Trust Magnitude: 49.9 · Grade C</description>
+      <pubDate>Sat, 02 Jan 2027 04:49:33 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-majidmanzarpour/threejs-debug-profiler-2027-01-02</guid>
+    </item>
+    <item>
+      <title>Three.js Game UI Designer (+49.9 TM)</title>
+      <link>https://gaiaskilltree.com/named/#explorer/majidmanzarpour/threejs-game-ui-designer</link>
+      <description>Trust Magnitude: 49.9 · Grade C</description>
+      <pubDate>Sat, 02 Jan 2027 04:49:33 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-majidmanzarpour/threejs-game-ui-designer-2027-01-02</guid>
+    </item>
+    <item>
+      <title>Three.js Gameplay Systems (+49.9 TM)</title>
+      <link>https://gaiaskilltree.com/named/#explorer/majidmanzarpour/threejs-gameplay-systems</link>
+      <description>Trust Magnitude: 49.9 · Grade C</description>
+      <pubDate>Sat, 02 Jan 2027 04:49:33 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-majidmanzarpour/threejs-gameplay-systems-2027-01-02</guid>
+    </item>
+    <item>
+      <title>Three.js Image Generator (+49.9 TM)</title>
+      <link>https://gaiaskilltree.com/named/#explorer/majidmanzarpour/threejs-image-generator</link>
+      <description>Trust Magnitude: 49.9 · Grade C</description>
+      <pubDate>Sat, 02 Jan 2027 04:49:33 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-majidmanzarpour/threejs-image-generator-2027-01-02</guid>
+    </item>
+    <item>
+      <title>Three.js QA Release (+49.9 TM)</title>
+      <link>https://gaiaskilltree.com/named/#explorer/majidmanzarpour/threejs-qa-release</link>
+      <description>Trust Magnitude: 49.9 · Grade C</description>
+      <pubDate>Sat, 02 Jan 2027 04:49:33 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-majidmanzarpour/threejs-qa-release-2027-01-02</guid>
+    </item>
+    <item>
+      <title>3D Body Animation (+49.9 TM)</title>
+      <link>https://gaiaskilltree.com/named/#explorer/remi-kailli/three-d-body-animation</link>
+      <description>Trust Magnitude: 49.9 · Grade C</description>
+      <pubDate>Sat, 02 Jan 2027 04:49:33 +0000</pubDate>
+      <guid isPermaLink="false">gaia-trending-remi-kailli/three-d-body-animation-2027-01-02</guid>
     </item>
   </channel>
 </rss>
