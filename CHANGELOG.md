@@ -4,7 +4,7 @@ All notable changes to GAIA are documented in this file. Versions follow semver 
 
 ## [10.2.0] - unreleased (version proposed by the release bot in #2859)
 
-A minor release, and a content release: `v10.1.0..main` changes the registry, the generated site files and badges, one line of site script (`docs/js/world-tree-layout.js`), and tests and intake records. **Nothing under `src/`, `packages/`, `scripts/`, `.github/` or `registry/schema/` changed since 10.1.0**, so the CLI behaves as in 10.1.0. It is minor rather than patch because only `X.Y.0` wheels carry a bundled registry snapshot (#2710): a 10.1.1 patch would inherit the 10.1.0 snapshot and `gaia skills search blender` would find nothing in the published wheel. **No Trust Magnitude weight, grade floor, suite-component cap, Origin rule or schema change in this release.**
+A minor release, and mostly a content release: `v10.1.0..main` changes the registry, the generated site files and badges, one site script (`docs/js/world-tree-layout.js`), how a PyPI wheel is built and checked, and maintainer documents. **Nothing under `src/`, `packages/` or `registry/schema/` changed since 10.1.0**, so the CLI behaves as in 10.1.0. It is minor because it brings new skills (`feat` commits). **No Trust Magnitude weight, grade floor, suite-component cap, Origin rule or schema change in this release.**
 
 ### Registry
 
@@ -17,6 +17,12 @@ A minor release, and a content release: `v10.1.0..main` changes the registry, th
 - **Report.** "Twenty New Skills for 3D, Scroll, Anime and Video" (#2860).
 - **World Tree.** The seed bulb stays compact when new root generics are added, so the new basic generics do not stretch it (#2868).
 - **Badges.** Current badge assets are regenerated for the new registry (#2870); badge drift is warn-only in CI and badges only change through reviewed badge PRs.
+
+### Release and maintenance tooling
+
+- **Every wheel carries its own registry snapshot.** The publish workflow now takes the snapshot from the release being published, patches included; before, a patch wheel reused the snapshot of its `X.Y.0` release. A new check, `scripts/check_wheel_snapshot.py`, refuses a wheel whose snapshot is missing or empty, or whose index and records list different skills (#2775, closes #2710). Publish from the release tag, not from `main`.
+- **Who merges.** ADR-0002 records the founder's rulings of 2026-12-26 and 2027-01-02: Class C and visible design wait for the founder, releases follow their automation, and everything else merges on finished checks and one independent review (#2793, #2886).
+- **Steward and founder documents.** The Steward may close issues under one rule (A1) for the one approved batch (#2741), and the cloud routines have a directory with owners, checks and recovery steps (#2698).
 
 ## [10.1.0] - 2026-12-28 (GitHub pre-release, never published to PyPI)
 
@@ -46,7 +52,7 @@ A minor release (27 `feat(...)` commits since `v10.0.1`), tagged by the release 
 
 ### Release and maintenance tooling
 
-- **Publishing.** A PyPI install smoke test runs after each publish. Making every wheel carry its own release snapshot, and refusing a mixed one, is not in this release: it is held in the open PR #2775 (#2710). Releases keep committing refreshed trending data and new share cards (#2501).
+- **Publishing.** A PyPI install smoke test runs after each publish. Making every wheel carry its own release snapshot, and refusing a mixed one, is not in this release: it follows in 10.2.0 (#2775, #2710). Releases keep committing refreshed trending data and new share cards (#2501).
 - **Docs build.** `scripts/build_docs.py --check` works on a scratch copy and changes no file, and stops early with a working remedy when the named index is missing.
 - **Steward and one-shot gate.** The gate has an absolute floor and a structural path-rule set after two independent reviews; issue hygiene, PR maintenance, credential dispositions, the weekly recovery and the founder desk were hardened. These are maintainer tooling and do not change what the CLI installs for a user.
 
