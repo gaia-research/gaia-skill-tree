@@ -40,7 +40,7 @@ The YAML schema **is** the new skill intake issue template — that template is 
 
 Canonical worked examples: intake #1020 (mixed basic/fusion) and intake #1123 (named implementation on existing provisional generic).
 
-> **CLI vs. no CLI:** submitting a skill never requires the CLI — the intake issue form is self-sufficient. You only need `gaia` installed when you want to *fully interact with the tree* (scan, promote, fuse, share). For a one-off submission, the form alone is enough.
+> **CLI vs. no CLI:** submitting a skill never requires the CLI — the intake issue form is self-sufficient. You only need `gaia` installed when you want to *fully interact with the tree* (scan, fuse, share). For a one-off submission, the form alone is enough.
 
 ### 2. Modify the registry as a reviewer / maintainer
 
