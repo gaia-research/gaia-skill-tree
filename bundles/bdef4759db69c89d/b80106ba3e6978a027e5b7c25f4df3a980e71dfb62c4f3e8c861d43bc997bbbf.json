@@ -1,0 +1,37 @@
+{
+  "bundleId": "b80106ba3e6978a027e5b7c25f4df3a980e71dfb62c4f3e8c861d43bc997bbbf",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "f80cc3003cd67d61e7db701fcd7803b63080b1e390f1199fcc5480f0b2943ae2",
+        "size": 6545
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "f1a829e38b6c6a0320e18917f0bc0bda52b3b6c63358dd69d4608487fe8c15b1",
+        "size": 5989
+      }
+    },
+    "debtId": "debt:credential_review:tests-test-security-scanner-py:60d003302b55a3d5",
+    "dispatchId": "dispatch-1954787aacf45390e6a9",
+    "dispatchReceiptId": "steward-20270102T025454Z-713e26589e4aa1ea",
+    "kind": "build",
+    "noChange": false,
+    "parent": "dce36dda19c4fc17520b091dabe660e9086d3db5f097695125eaccb7631b27d0",
+    "scanReceiptId": "steward-20270102T025454Z-8b45f52cd677c495",
+    "sourceCommit": "1a8b762439ccf2b525ce9c51bcd97df207188932",
+    "summary": "Builder resolved dispatch bdef4759db69 (see custody bundle)",
+    "writer": {
+      "agentId": "builder-haiku-bdef4759db69",
+      "effort": "medium",
+      "model": "haiku",
+      "role": "builder",
+      "runId": "run-20270102T025046Z-183d0afa"
+    }
+  },
+  "meta": {
+    "createdAt": "2027-01-02T03:13:16Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}
