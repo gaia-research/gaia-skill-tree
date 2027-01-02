@@ -1,5 +1,7 @@
 import json
 import os
+import re
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -102,6 +104,30 @@ def test_write_graph_artifact_defaults_to_standalone_html(tmp_path):
     assert "Research Companion" in html
     assert "fetch('graph/gaia.json')" not in html
     assert 'fetch("graph/gaia.json")' not in html
+
+
+def test_html_loads_the_world_tree_layout_before_the_graph_script():
+    """skill-graph.js needs GaiaWorldTreeLayout; without it the page says the field is unavailable (#2812)."""
+    html = graph_mod.render_html({"skills": []})
+    layout = html.index("/js/world-tree-layout.js")
+    assert layout < html.index("/js/skill-graph.js")
+    assert "/css/world-tree-hero.css" in html
+
+
+def test_html_draws_its_icons_from_a_sprite_inside_the_page():
+    """A saved page cannot reference icons.svg in another file, so the sprite is embedded (#2812)."""
+    html = graph_mod.render_html({"skills": []}, icons_svg='<svg xmlns="http://www.w3.org/2000/svg"><symbol id="copy"/></svg>')
+    assert 'symbol id=\\"copy\\"' in html
+    assert "document.importNode(sprite, true)" in html
+    assert "use.getAttribute('href').replace(/^.*#/, '#')" in html
+
+
+def test_every_site_file_the_html_loads_exists_in_docs():
+    html = graph_mod.render_html({"skills": []})
+    docs = Path(__file__).resolve().parents[1] / "docs"
+    paths = re.findall(r'(?:src|href)="https://gaiaskilltree\.com/([^"]+)"', html)
+    assert len(paths) >= 9
+    assert [p for p in paths if not (docs / p).is_file()] == []
 
 
 def test_write_graph_artifact_keeps_render_json_default_path(tmp_path):
