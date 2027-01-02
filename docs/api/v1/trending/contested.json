@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T09:03:19Z",
+  "generatedAt": "2027-01-02T04:49:33Z",
   "buckets": [
     {
       "genericSkillRef": "knowledge-graph-build",
@@ -157,7 +157,7 @@
     },
     {
       "genericSkillRef": "design-generation",
-      "implementations": 10,
+      "implementations": 11,
       "topTM": 174.68,
       "skills": [
         {
@@ -224,6 +224,13 @@
           "origin": false
         },
         {
+          "id": "majidmanzarpour/threejs-game-ui-designer",
+          "trustMagnitude": 49.9,
+          "level": "2★",
+          "overallTrustGrade": "C",
+          "origin": false
+        },
+        {
           "id": "nexu-io/open-design",
           "trustMagnitude": 36.0,
           "level": "2★",
@@ -234,7 +241,7 @@
     },
     {
       "genericSkillRef": "video-composition",
-      "implementations": 10,
+      "implementations": 8,
       "topTM": 171.92,
       "skills": [
         {
@@ -245,21 +252,7 @@
           "origin": true
         },
         {
-          "id": "fahniazz/cartoon-3d-short",
-          "trustMagnitude": 105.8,
-          "level": "3★",
-          "overallTrustGrade": "A",
-          "origin": false
-        },
-        {
           "id": "fahniazz/minecraft-shorts",
-          "trustMagnitude": 105.8,
-          "level": "3★",
-          "overallTrustGrade": "A",
-          "origin": false
-        },
-        {
-          "id": "fahniazz/minecraft-story",
           "trustMagnitude": 105.8,
           "level": "3★",
           "overallTrustGrade": "A",

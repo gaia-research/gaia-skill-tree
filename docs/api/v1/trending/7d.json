@@ -1,77 +1,63 @@
 {
   "window": "7d",
-  "generatedAt": "2026-12-28T09:03:19Z",
+  "generatedAt": "2027-01-02T04:49:33Z",
   "firstRun": false,
-  "comparedWith": "2026-12-07",
+  "comparedWith": "2026-12-28",
   "skills": [
     {
-      "id": "mankidev/antialgorithm",
-      "name": "Antialgorithm",
+      "id": "el4cteo/blender-asset-qa",
+      "name": "Blender Asset QA",
       "level": "4★",
-      "contributor": "mankidev",
-      "trustMagnitude": 115.68,
+      "contributor": "el4cteo",
+      "trustMagnitude": 138.42,
       "overallTrustGrade": "A",
-      "trendingScore": 57.84,
-      "tmDelta": 115.68,
+      "trendingScore": 69.21,
+      "tmDelta": 138.42,
       "new": true,
       "_links": {
-        "self": "/api/v1/skills/mankidev/antialgorithm.json"
+        "self": "/api/v1/skills/el4cteo/blender-asset-qa.json"
       }
     },
     {
-      "id": "fahniazz/cartoon-3d-short",
-      "name": "Cartoon 3D Short",
-      "level": "3★",
-      "contributor": "fahniazz",
-      "trustMagnitude": 105.8,
-      "overallTrustGrade": "A",
-      "trendingScore": 52.9,
-      "tmDelta": 105.8,
-      "new": true,
-      "_links": {
-        "self": "/api/v1/skills/fahniazz/cartoon-3d-short.json"
-      }
-    },
-    {
-      "id": "fahniazz/minecraft-shorts",
-      "name": "Minecraft Shorts",
-      "level": "3★",
-      "contributor": "fahniazz",
-      "trustMagnitude": 105.8,
-      "overallTrustGrade": "A",
-      "trendingScore": 52.9,
-      "tmDelta": 105.8,
-      "new": true,
-      "_links": {
-        "self": "/api/v1/skills/fahniazz/minecraft-shorts.json"
-      }
-    },
-    {
-      "id": "fahniazz/minecraft-story",
-      "name": "Minecraft Story",
-      "level": "3★",
-      "contributor": "fahniazz",
-      "trustMagnitude": 105.8,
-      "overallTrustGrade": "A",
-      "trendingScore": 52.9,
-      "tmDelta": 105.8,
-      "new": true,
-      "_links": {
-        "self": "/api/v1/skills/fahniazz/minecraft-story.json"
-      }
-    },
-    {
-      "id": "fahniazz/captions",
-      "name": "Captions",
+      "id": "greensock/gsap-scrolltrigger",
+      "name": "GSAP ScrollTrigger",
       "level": "4★",
-      "contributor": "fahniazz",
-      "trustMagnitude": 104.98,
+      "contributor": "greensock",
+      "trustMagnitude": 135.28,
       "overallTrustGrade": "A",
-      "trendingScore": 52.49,
-      "tmDelta": 104.98,
+      "trendingScore": 67.64,
+      "tmDelta": 135.28,
       "new": true,
       "_links": {
-        "self": "/api/v1/skills/fahniazz/captions.json"
+        "self": "/api/v1/skills/greensock/gsap-scrolltrigger.json"
+      }
+    },
+    {
+      "id": "img2threejs/img2threejs",
+      "name": "img2threejs",
+      "level": "4★",
+      "contributor": "img2threejs",
+      "trustMagnitude": 130.15,
+      "overallTrustGrade": "A",
+      "trendingScore": 65.08,
+      "tmDelta": 130.15,
+      "new": true,
+      "_links": {
+        "self": "/api/v1/skills/img2threejs/img2threejs.json"
+      }
+    },
+    {
+      "id": "tielixir/blender-anything",
+      "name": "Blender Anything",
+      "level": "4★",
+      "contributor": "tielixir",
+      "trustMagnitude": 115.56,
+      "overallTrustGrade": "A",
+      "trendingScore": 57.78,
+      "tmDelta": 115.56,
+      "new": true,
+      "_links": {
+        "self": "/api/v1/skills/tielixir/blender-anything.json"
       }
     },
     {
@@ -103,63 +89,273 @@
       }
     },
     {
-      "id": "danielwh2/sprite-stacking",
-      "name": "Sprite Stacking",
-      "level": "3★",
-      "contributor": "danielwh2",
-      "trustMagnitude": 87.45,
-      "overallTrustGrade": "B",
-      "trendingScore": 43.73,
-      "tmDelta": 87.45,
-      "new": true,
+      "id": "fahniazz/cartoon-3d-short",
+      "name": "Cartoon 3D Short",
+      "level": "4★",
+      "contributor": "fahniazz",
+      "trustMagnitude": 105.8,
+      "overallTrustGrade": "A",
+      "trendingScore": 50.0,
+      "tmDelta": 0.0,
+      "new": false,
       "_links": {
-        "self": "/api/v1/skills/danielwh2/sprite-stacking.json"
+        "self": "/api/v1/skills/fahniazz/cartoon-3d-short.json"
       }
     },
     {
-      "id": "aaryan1524/visualize",
-      "name": "Visualize",
-      "level": "3★",
-      "contributor": "aaryan1524",
-      "trustMagnitude": 84.85,
-      "overallTrustGrade": "B",
-      "trendingScore": 42.42,
-      "tmDelta": 84.85,
-      "new": true,
+      "id": "fahniazz/minecraft-story",
+      "name": "Minecraft Story",
+      "level": "4★",
+      "contributor": "fahniazz",
+      "trustMagnitude": 105.8,
+      "overallTrustGrade": "A",
+      "trendingScore": 50.0,
+      "tmDelta": 0.0,
+      "new": false,
       "_links": {
-        "self": "/api/v1/skills/aaryan1524/visualize.json"
+        "self": "/api/v1/skills/fahniazz/minecraft-story.json"
       }
     },
     {
-      "id": "scrolltide/scrolltide-ai-studio",
-      "name": "Scrolltide AI Studio",
+      "id": "cloudai-x/threejs-fundamentals",
+      "name": "Three.js Fundamentals",
       "level": "3★",
-      "contributor": "scrolltide",
-      "trustMagnitude": 78.75,
+      "contributor": "cloudai-x",
+      "trustMagnitude": 98.14,
       "overallTrustGrade": "B",
-      "trendingScore": 39.38,
-      "tmDelta": 78.75,
+      "trendingScore": 49.07,
+      "tmDelta": 98.14,
       "new": true,
       "_links": {
-        "self": "/api/v1/skills/scrolltide/scrolltide-ai-studio.json"
+        "self": "/api/v1/skills/cloudai-x/threejs-fundamentals.json"
       }
     },
     {
-      "id": "mizchi/explainer",
-      "name": "Explainer",
+      "id": "majidmanzarpour/threejs-game-director",
+      "name": "Three.js Game Director",
       "level": "3★",
-      "contributor": "mizchi",
-      "trustMagnitude": 63.85,
+      "contributor": "majidmanzarpour",
+      "trustMagnitude": 92.65,
       "overallTrustGrade": "B",
-      "trendingScore": 31.93,
-      "tmDelta": 63.85,
+      "trendingScore": 46.33,
+      "tmDelta": 92.65,
       "new": true,
       "_links": {
-        "self": "/api/v1/skills/mizchi/explainer.json"
+        "self": "/api/v1/skills/majidmanzarpour/threejs-game-director.json"
+      }
+    },
+    {
+      "id": "adithya-s-k/manimce-best-practices",
+      "name": "ManimCE Best Practices",
+      "level": "3★",
+      "contributor": "adithya-s-k",
+      "trustMagnitude": 77.24,
+      "overallTrustGrade": "B",
+      "trendingScore": 38.62,
+      "tmDelta": 77.24,
+      "new": true,
+      "_links": {
+        "self": "/api/v1/skills/adithya-s-k/manimce-best-practices.json"
+      }
+    },
+    {
+      "id": "egsecda/vocaloid-style-mv",
+      "name": "Vocaloid-Style MV",
+      "level": "3★",
+      "contributor": "egsecda",
+      "trustMagnitude": 59.82,
+      "overallTrustGrade": "B",
+      "trendingScore": 29.91,
+      "tmDelta": 59.82,
+      "new": true,
+      "_links": {
+        "self": "/api/v1/skills/egsecda/vocaloid-style-mv.json"
+      }
+    },
+    {
+      "id": "remi-kailli/procedural-blender-animation",
+      "name": "Procedural Blender Animation",
+      "level": "3★",
+      "contributor": "remi-kailli",
+      "trustMagnitude": 56.06,
+      "overallTrustGrade": "B",
+      "trendingScore": 28.03,
+      "tmDelta": 56.06,
+      "new": true,
+      "_links": {
+        "self": "/api/v1/skills/remi-kailli/procedural-blender-animation.json"
+      }
+    },
+    {
+      "id": "majidmanzarpour/threejs-audio-generator",
+      "name": "Three.js Audio Generator",
+      "level": "2★",
+      "contributor": "majidmanzarpour",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "trendingScore": 24.95,
+      "tmDelta": 49.9,
+      "new": true,
+      "_links": {
+        "self": "/api/v1/skills/majidmanzarpour/threejs-audio-generator.json"
+      }
+    },
+    {
+      "id": "majidmanzarpour/threejs-debug-profiler",
+      "name": "Three.js Debug Profiler",
+      "level": "2★",
+      "contributor": "majidmanzarpour",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "trendingScore": 24.95,
+      "tmDelta": 49.9,
+      "new": true,
+      "_links": {
+        "self": "/api/v1/skills/majidmanzarpour/threejs-debug-profiler.json"
+      }
+    },
+    {
+      "id": "majidmanzarpour/threejs-game-ui-designer",
+      "name": "Three.js Game UI Designer",
+      "level": "2★",
+      "contributor": "majidmanzarpour",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "trendingScore": 24.95,
+      "tmDelta": 49.9,
+      "new": true,
+      "_links": {
+        "self": "/api/v1/skills/majidmanzarpour/threejs-game-ui-designer.json"
+      }
+    },
+    {
+      "id": "majidmanzarpour/threejs-gameplay-systems",
+      "name": "Three.js Gameplay Systems",
+      "level": "2★",
+      "contributor": "majidmanzarpour",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "trendingScore": 24.95,
+      "tmDelta": 49.9,
+      "new": true,
+      "_links": {
+        "self": "/api/v1/skills/majidmanzarpour/threejs-gameplay-systems.json"
+      }
+    },
+    {
+      "id": "majidmanzarpour/threejs-image-generator",
+      "name": "Three.js Image Generator",
+      "level": "2★",
+      "contributor": "majidmanzarpour",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "trendingScore": 24.95,
+      "tmDelta": 49.9,
+      "new": true,
+      "_links": {
+        "self": "/api/v1/skills/majidmanzarpour/threejs-image-generator.json"
+      }
+    },
+    {
+      "id": "majidmanzarpour/threejs-qa-release",
+      "name": "Three.js QA Release",
+      "level": "2★",
+      "contributor": "majidmanzarpour",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "trendingScore": 24.95,
+      "tmDelta": 49.9,
+      "new": true,
+      "_links": {
+        "self": "/api/v1/skills/majidmanzarpour/threejs-qa-release.json"
+      }
+    },
+    {
+      "id": "remi-kailli/three-d-body-animation",
+      "name": "3D Body Animation",
+      "level": "2★",
+      "contributor": "remi-kailli",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "trendingScore": 24.95,
+      "tmDelta": 49.9,
+      "new": true,
+      "_links": {
+        "self": "/api/v1/skills/remi-kailli/three-d-body-animation.json"
+      }
+    },
+    {
+      "id": "remi-kailli/three-d-character-modeling",
+      "name": "3D Character Modeling",
+      "level": "2★",
+      "contributor": "remi-kailli",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "trendingScore": 24.95,
+      "tmDelta": 49.9,
+      "new": true,
+      "_links": {
+        "self": "/api/v1/skills/remi-kailli/three-d-character-modeling.json"
+      }
+    },
+    {
+      "id": "remi-kailli/three-d-face-modeling",
+      "name": "3D Face Modeling",
+      "level": "2★",
+      "contributor": "remi-kailli",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "trendingScore": 24.95,
+      "tmDelta": 49.9,
+      "new": true,
+      "_links": {
+        "self": "/api/v1/skills/remi-kailli/three-d-face-modeling.json"
+      }
+    },
+    {
+      "id": "remi-kailli/three-d-modeling",
+      "name": "3D Modeling",
+      "level": "2★",
+      "contributor": "remi-kailli",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "trendingScore": 24.95,
+      "tmDelta": 49.9,
+      "new": true,
+      "_links": {
+        "self": "/api/v1/skills/remi-kailli/three-d-modeling.json"
+      }
+    },
+    {
+      "id": "remi-kailli/three-d-quality-review",
+      "name": "3D Quality Review",
+      "level": "2★",
+      "contributor": "remi-kailli",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "trendingScore": 24.95,
+      "tmDelta": 49.9,
+      "new": true,
+      "_links": {
+        "self": "/api/v1/skills/remi-kailli/three-d-quality-review.json"
+      }
+    },
+    {
+      "id": "remi-kailli/three-d-staging",
+      "name": "3D Staging",
+      "level": "2★",
+      "contributor": "remi-kailli",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "trendingScore": 24.95,
+      "tmDelta": 49.9,
+      "new": true,
+      "_links": {
+        "self": "/api/v1/skills/remi-kailli/three-d-staging.json"
       }
     }
   ],
-  "totalTrending": 11,
+  "totalTrending": 25,
   "_links": {
     "self": "/api/v1/trending/7d.json"
   }
