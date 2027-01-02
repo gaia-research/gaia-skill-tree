@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registry Audit Report: January 2027 Meta Sweep (partial) — Gaia</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/marks/diamond-seal.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Bricolage+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <style>
+    :root {
+      --paper-bg: #ffffff;
+      --paper-text: #111111;
+      --paper-muted: #666666;
+      --accent: #ef4444;
+      --font-serif: 'EB Garamond', Georgia, serif;
+      --font-sans: 'Bricolage Grotesque', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      background: #f4f4f2;
+      color: var(--paper-text);
+      font-family: var(--font-serif);
+      line-height: 1.6;
+      margin: 0;
+      padding: 4rem 1rem;
+    }
+    .paper {
+      background: var(--paper-bg);
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 5rem 6rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 10px 40px rgba(0,0,0,0.02);
+    }
+    .header {
+      border-bottom: 2px solid #111;
+      padding-bottom: 2rem;
+      margin-bottom: 3rem;
+    }
+    h1 { font-family: var(--font-sans); font-size: 2.4rem; line-height: 1.2; margin: 0 0 0.5rem 0; }
+    .meta-byline { font-family: var(--font-sans); color: var(--paper-muted); font-size: 0.95rem; }
+    h2 { font-family: var(--font-sans); font-size: 1.5rem; margin-top: 2.5rem; border-bottom: 1px solid #e5e5e5; padding-bottom: 0.4rem; }
+    h3 { font-family: var(--font-sans); font-size: 1.15rem; margin-top: 1.8rem; }
+    p, li { font-size: 1.05rem; }
+    code { font-family: var(--font-mono); font-size: 0.9em; background: #f3f3f3; padding: 0.15em 0.3em; border-radius: 3px; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    .stat-card {
+      background: #fafaf9;
+      border: 1px solid #e7e5e4;
+      padding: 1rem;
+      border-radius: 4px;
+      text-align: center;
+    }
+    .stat-num { font-family: var(--font-sans); font-size: 1.8rem; font-weight: 700; color: #111; }
+    .stat-lbl { font-family: var(--font-sans); font-size: 0.85rem; color: var(--paper-muted); text-transform: uppercase; }
+    .audit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      margin: 1rem 0 2rem 0;
+    }
+    .audit-table th, .audit-table td {
+      padding: 0.6rem 0.8rem;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+    }
+    .audit-table th { background: #f8f8f8; font-weight: 600; }
+    .badge {
+      display: inline-block;
+      padding: 0.15em 0.4em;
+      border-radius: 3px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .badge-p0 { background: #fee2e2; color: #991b1b; }
+    .badge-p1 { background: #ffedd5; color: #9a3412; }
+    .badge-p2 { background: #fef9c3; color: #854d0e; }
+    .badge-p3 { background: #f1f5f9; color: #475569; }
+    .card {
+      background: #fafaf9;
+      border-left: 3px solid #2563eb;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .card h4 { margin: 0 0 0.5rem 0; font-family: var(--font-sans); font-size: 1rem; }
+    .card p { margin: 0.25rem 0; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <div class="paper">
+    <div class="header">
+      <h1>Whole-Registry Meta Sweep Report</h1>
+      <div class="meta-byline">
+        <strong>Gaia Research &amp; Operations</strong> · January 2, 2027 · Evaluator: <code>Claude</code> · Engine: <code>scripts/run_meta_sweep.py</code> · <strong>PARTIAL META AUDIT</strong>
+      </div>
+    </div>
+
+    <h2>1. Executive Summary &amp; Abstract</h2>
+    <p>
+      This is a <strong>PARTIAL META AUDIT</strong>: the deterministic Survey phase of the meta sweep, running 12 of 13 audit dimensions across <strong>335 generic capabilities</strong> and <strong>499 named skills</strong> against the canonical invariants of <code>META.md</code>.
+      Findings passed a well-formedness filter only (228 of 228 kept). They were not adversarially verified, and the Appraise, Fuse and Propose phases were not run; see section 7 for coverage.
+    </p>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num">499</div>
+        <div class="stat-lbl">Named Skills</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">335</div>
+        <div class="stat-lbl">Generic Nodes</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">228</div>
+        <div class="stat-lbl">Findings (unverified)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3 / 57</div>
+        <div class="stat-lbl">5★ / 4★ Skills</div>
+      </div>
+    </div>
+
+    <h2>2. Current Rank Distribution</h2>
+    <table class="audit-table">
+      <thead><tr><th>Rank Tier</th><th>Count</th><th>Gate Ceiling</th><th>TM Requirement</th></tr></thead>
+      <tbody>
+        <tr><td>6★ (Apex)</td><td>0</td><td>Grade S</td><td>TM ≥ 250.0 + 6-Predicate Apex Gate</td></tr>
+        <tr><td>5★ (Master / Suite Capstone)</td><td>3</td><td>Grade S</td><td>TM ≥ 250.0 (Independent witness required)</td></tr>
+        <tr><td>4★ (Senior Specialist)</td><td>57</td><td>Grade A</td><td>TM ≥ 100.0 (Logarithmic star cap ceiling)</td></tr>
+        <tr><td>3★ (Journeyman)</td><td>73</td><td>Grade B</td><td>TM ≥ 50.0 (Grounded multi-source evidence)</td></tr>
+        <tr><td>2★ (Apprentice)</td><td>249</td><td>Grade C</td><td>TM ≥ 20.0 (Initial verified skill implementation)</td></tr>
+        <tr><td>1★ (Awakened / Demoted)</td><td>117</td><td>Ungraded</td><td>TM &lt; 20.0 or Star Bar broken</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. Audit Dimensions &amp; Findings</h2>
+    
+        <div class="dimension-block">
+          <h3>Dimension: <code>star-bar</code> <small>(META §2.4 · 1 findings)</small></h3>
+          <table class="audit-table">
+            <thead>
+              <tr><th>Target</th><th>Priority</th><th>Reason</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              
+            <tr>
+              <td><code>ruvnet/ruflo</code></td>
+              <td><span class="badge badge-p1">P1</span></td>
+              <td>4★ suite root has components without a concrete blob/ link: ruvnet/dual-collect (links.github https://github.com/ruvnet/ruflo), ruvnet/dual-coordinate (links.github https://github.com/ruvnet/ruflo), ruvnet/dual-spawn (links.github https://github.com/ruvnet/ruflo)</td>
+              <td>Point each component&#x27;s links.github at its SKILL.md blob URL</td>
+            </tr>
+            
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="dimension-block">
+          <h3>Dimension: <code>unbacked-star</code> <small>(META §1.1/§2.1 · 1 findings)</small></h3>
+          <table class="audit-table">
+            <thead>
+              <tr><th>Target</th><th>Priority</th><th>Reason</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              
+            <tr>
+              <td><code>jpoutrin/create-plugin</code></td>
+              <td><span class="badge badge-p1">P1</span></td>
+              <td>Level 2★ exceeds TM Grade ungraded ceiling (max 1★, TM 7.14)</td>
+              <td>Calibrate level down to 1★ or ingest verified independent witness evidence</td>
+            </tr>
+            
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="dimension-block">
+          <h3>Dimension: <code>brand-coupled</code> <small>(META §1/§2.4 · 4 findings)</small></h3>
+          <table class="audit-table">
+            <thead>
+              <tr><th>Target</th><th>Priority</th><th>Reason</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              
+            <tr>
+              <td><code>firecrawl</code></td>
+              <td><span class="badge badge-p2">P2</span></td>
+              <td>Generic skill node &#x27;firecrawl&#x27; is brand-coupled to vendor/product &#x27;firecrawl&#x27;</td>
+              <td>Rename to vendor-neutral abstract capability (META §1)</td>
+            </tr>
+            
+            <tr>
+              <td><code>postgres-best-practices</code></td>
+              <td><span class="badge badge-p2">P2</span></td>
+              <td>Generic skill node &#x27;postgres-best-practices&#x27; is brand-coupled to vendor/product &#x27;postgres&#x27;</td>
+              <td>Rename to vendor-neutral abstract capability (META §1)</td>
+            </tr>
+            
+            <tr>
+              <td><code>supabase</code></td>
+              <td><span class="badge badge-p2">P2</span></td>
+              <td>Generic skill node &#x27;supabase&#x27; is brand-coupled to vendor/product &#x27;supabase&#x27;</td>
+              <td>Rename to vendor-neutral abstract capability (META §1)</td>
+            </tr>
+            
+            <tr>
+              <td><code>react-performance-optimization</code></td>
+              <td><span class="badge badge-p2">P2</span></td>
+              <td>Generic skill node &#x27;react-performance-optimization&#x27; is brand-coupled to vendor/product &#x27;react&#x27;</td>
+              <td>Rename to vendor-neutral abstract capability (META §1)</td>
+            </tr>
+            
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="dimension-block">
+          <h3>Dimension: <code>placeholder-bodies</code> <small>(META §4.1 · 211 findings (showing 10 of 211))</small></h3>
+          <table class="audit-table">
+            <thead>
+              <tr><th>Target</th><th>Priority</th><th>Reason</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              
+            <tr>
+              <td><code>cloudai-x/threejs-fundamentals</code></td>
+              <td><span class="badge badge-p3">P3</span></td>
+              <td>Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)</td>
+              <td>Author concrete usage documentation and operational guidance</td>
+            </tr>
+            
+            <tr>
+              <td><code>arcmira/find-quotes</code></td>
+              <td><span class="badge badge-p3">P3</span></td>
+              <td>Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)</td>
+              <td>Author concrete usage documentation and operational guidance</td>
+            </tr>
+            
+            <tr>
+              <td><code>oso95/scroll-world</code></td>
+              <td><span class="badge badge-p3">P3</span></td>
+              <td>Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)</td>
+              <td>Author concrete usage documentation and operational guidance</td>
+            </tr>
+            
+            <tr>
+              <td><code>mankidev/antialgorithm</code></td>
+              <td><span class="badge badge-p3">P3</span></td>
+              <td>Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)</td>
+              <td>Author concrete usage documentation and operational guidance</td>
+            </tr>
+            
+            <tr>
+              <td><code>emilkowalski/break-ui</code></td>
+              <td><span class="badge badge-p3">P3</span></td>
+              <td>Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)</td>
+              <td>Author concrete usage documentation and operational guidance</td>
+            </tr>
+            
+            <tr>
+              <td><code>emilkowalski/improve-animations</code></td>
+              <td><span class="badge badge-p3">P3</span></td>
+              <td>Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)</td>
+              <td>Author concrete usage documentation and operational guidance</td>
+            </tr>
+            
+            <tr>
+              <td><code>emilkowalski/apple-design</code></td>
+              <td><span class="badge badge-p3">P3</span></td>
+              <td>Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)</td>
+              <td>Author concrete usage documentation and operational guidance</td>
+            </tr>
+            
+            <tr>
+              <td><code>emilkowalski/find-animation-opportunities</code></td>
+              <td><span class="badge badge-p3">P3</span></td>
+              <td>Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)</td>
+              <td>Author concrete usage documentation and operational guidance</td>
+            </tr>
+            
+            <tr>
+              <td><code>emilkowalski/review-animations</code></td>
+              <td><span class="badge badge-p3">P3</span></td>
+              <td>Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)</td>
+              <td>Author concrete usage documentation and operational guidance</td>
+            </tr>
+            
+            <tr>
+              <td><code>emilkowalski/emil-design-eng</code></td>
+              <td><span class="badge badge-p3">P3</span></td>
+              <td>Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)</td>
+              <td>Author concrete usage documentation and operational guidance</td>
+            </tr>
+            
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="dimension-block">
+          <h3>Dimension: <code>testuser-timelines</code> <small>(META §5 · 1 findings)</small></h3>
+          <table class="audit-table">
+            <thead>
+              <tr><th>Target</th><th>Priority</th><th>Reason</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              
+            <tr>
+              <td><code>mbtiongson1/gaia-meta-audit</code></td>
+              <td><span class="badge badge-p2">P2</span></td>
+              <td>Skill frontmatter contains testuser mock fixture in timeline or evaluator field</td>
+              <td>Purge testuser and replace with canonical contributor or reviewer identity</td>
+            </tr>
+            
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="dimension-block">
+          <h3>Dimension: <code>product-attribution</code> <small>(META §2.4 · 10 findings)</small></h3>
+          <table class="audit-table">
+            <thead>
+              <tr><th>Target</th><th>Priority</th><th>Reason</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              
+            <tr>
+              <td><code>google-deepmind/pymol</code></td>
+              <td><span class="badge badge-p1">P1</span></td>
+              <td>Body documents &#x27;PyMOL&#x27; with no credit to its actual maker (Schrödinger/Schrodinger/Warren DeLano/DeLano Scientific) anywhere in body or evidence</td>
+              <td>Add attribution to the tool&#x27;s actual maker in the skill body, or reclassify/demote per the intake bar applied in #1766</td>
+            </tr>
+            
+            <tr>
+              <td><code>google-deepmind/uniprot-database</code></td>
+              <td><span class="badge badge-p1">P1</span></td>
+              <td>Body documents &#x27;UniProt&#x27; with no credit to its actual maker (UniProt Consortium/EBI/SIB/PIR) anywhere in body or evidence</td>
+              <td>Add attribution to the tool&#x27;s actual maker in the skill body, or reclassify/demote per the intake bar applied in #1766</td>
+            </tr>
+            
+            <tr>
+              <td><code>k-dense-ai/rdkit</code></td>
+              <td><span class="badge badge-p1">P1</span></td>
+              <td>Body documents &#x27;RDKit&#x27; with no credit to its actual maker (Greg Landrum/RDKit community/RDKit contributors) anywhere in body or evidence</td>
+              <td>Add attribution to the tool&#x27;s actual maker in the skill body, or reclassify/demote per the intake bar applied in #1766</td>
+            </tr>
+            
+            <tr>
+              <td><code>k-dense-ai/deepchem</code></td>
+              <td><span class="badge badge-p1">P1</span></td>
+              <td>Body documents &#x27;DeepChem&#x27; with no credit to its actual maker (DeepChem project/DeepChem contributors/DeepChem developers) anywhere in body or evidence</td>
+              <td>Add attribution to the tool&#x27;s actual maker in the skill body, or reclassify/demote per the intake bar applied in #1766</td>
+            </tr>
+            
+            <tr>
+              <td><code>k-dense-ai/pymc</code></td>
+              <td><span class="badge badge-p1">P1</span></td>
+              <td>Body documents &#x27;PyMC&#x27; with no credit to its actual maker (PyMC Labs/PyMC Developers/PyMC contributors) anywhere in body or evidence</td>
+              <td>Add attribution to the tool&#x27;s actual maker in the skill body, or reclassify/demote per the intake bar applied in #1766</td>
+            </tr>
+            
+            <tr>
+              <td><code>k-dense-ai/pytorch-lightning</code></td>
+              <td><span class="badge badge-p1">P1</span></td>
+              <td>Body documents &#x27;PyTorch Lightning&#x27; with no credit to its actual maker (Lightning AI) anywhere in body or evidence</td>
+              <td>Add attribution to the tool&#x27;s actual maker in the skill body, or reclassify/demote per the intake bar applied in #1766</td>
+            </tr>
+            
+            <tr>
+              <td><code>k-dense-ai/scanpy</code></td>
+              <td><span class="badge badge-p1">P1</span></td>
+              <td>Body documents &#x27;Scanpy&#x27; with no credit to its actual maker (Theis Lab/scverse/Scanpy contributors) anywhere in body or evidence</td>
+              <td>Add attribution to the tool&#x27;s actual maker in the skill body, or reclassify/demote per the intake bar applied in #1766</td>
+            </tr>
+            
+            <tr>
+              <td><code>k-dense-ai/scvi-tools</code></td>
+              <td><span class="badge badge-p1">P1</span></td>
+              <td>Body documents &#x27;scvi-tools&#x27; with no credit to its actual maker (YosefLab/scverse/scvi-tools contributors) anywhere in body or evidence</td>
+              <td>Add attribution to the tool&#x27;s actual maker in the skill body, or reclassify/demote per the intake bar applied in #1766</td>
+            </tr>
+            
+            <tr>
+              <td><code>k-dense-ai/stable-baselines3</code></td>
+              <td><span class="badge badge-p1">P1</span></td>
+              <td>Body documents &#x27;Stable-Baselines3&#x27; with no credit to its actual maker (DLR-RM/Stable-Baselines3 contributors) anywhere in body or evidence</td>
+              <td>Add attribution to the tool&#x27;s actual maker in the skill body, or reclassify/demote per the intake bar applied in #1766</td>
+            </tr>
+            
+            <tr>
+              <td><code>k-dense-ai/torch-geometric</code></td>
+              <td><span class="badge badge-p1">P1</span></td>
+              <td>Body documents &#x27;PyTorch Geometric&#x27; with no credit to its actual maker (PyG Team/PyG contributors) anywhere in body or evidence</td>
+              <td>Add attribution to the tool&#x27;s actual maker in the skill body, or reclassify/demote per the intake bar applied in #1766</td>
+            </tr>
+            
+            </tbody>
+          </table>
+        </div>
+        
+
+    <h2>4. Semantic Fusion Candidates (META §6.2)</h2>
+    <p><em>Not computed by this runner (Fuse phase not covered).</em></p>
+
+    <h2>5. Proposed Generic Capability References (META §1)</h2>
+    <p><em>Not computed by this runner (Propose phase not covered).</em></p>
+
+    <h2>6. Governance &amp; Next Actions</h2>
+    <ol>
+      <li><strong>Origin is automatic:</strong> the build derives each bucket's Origin from merit; regenerate the public projection without rewriting historical source attribution.</li>
+      <li><strong>Unbacked ranks:</strong> 1 <code>unbacked-star</code> finding(s); any calibration needs the canonical appraisal (<code>gaia steward scan</code>) and founder approval, not this report.</li>
+      <li><strong>Brand-coupled generics:</strong> 4 <code>brand-coupled</code> finding(s); renames and supersessions need L4 approval.</li>
+      <li><strong>Verify before acting:</strong> every finding above still needs independent adversarial verification.</li>
+    </ol>
+
+    <h2>7. Coverage</h2>
+    <p>This artifact is a <strong>PARTIAL META AUDIT</strong>. Phases and dimensions not fully covered by this runner:</p>
+    <table class="audit-table">
+      <thead><tr><th>Phase / dimension</th><th>Status</th></tr></thead>
+      <tbody><tr><td><code>survey</code></td><td>partial: 12 of 13 deterministic dimensions ran</td></tr><tr><td><code>appraise</code></td><td>not covered: no per-skill stored-vs-computed rank delta, Origin review or evidence re-appraisal; run `gaia steward scan` (TrustCalibrationDriftSensor) for the canonical appraisal</td></tr><tr><td><code>fuse</code></td><td>not covered: Semantic Fusion candidates (META §6.2) are agent work in the skill</td></tr><tr><td><code>propose</code></td><td>not covered: new generic proposals (META §1) are agent work in the skill</td></tr><tr><td><code>verify</code></td><td>not covered: findings passed a well-formedness filter only; no independent refutation (skill Phase 5) was run, so no precision figure is claimed</td></tr><tr><td><code>dimension:grade-mismatch</code></td><td>not run: grade re-derivation needs the full evidence computation (TM, distinct scoring types, independent witness); that is Appraise work, run `gaia steward scan`</td></tr></tbody>
+    </table>
+  </div>
+</body>
+</html>

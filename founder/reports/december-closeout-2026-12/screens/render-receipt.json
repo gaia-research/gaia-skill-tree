@@ -1,0 +1,172 @@
+{
+ "tip": "1a8b762439ccf2b525ce9c51bcd97df207188932",
+ "base": "http://127.0.0.1:8765",
+ "capturedAtUtc": "2027-01-02T03:25:38.546Z",
+ "parity": [
+  {
+   "file": "docs/graph/ledger/data.json",
+   "status": 200,
+   "gitSha256": "3a32a46bc09d5af82d0654db30465d2602f01427ffe619bda1ebc5f33aecf31f",
+   "servedSha256": "3a32a46bc09d5af82d0654db30465d2602f01427ffe619bda1ebc5f33aecf31f",
+   "identical": true
+  },
+  {
+   "file": "docs/api/v1/leaderboard.json",
+   "status": 200,
+   "gitSha256": "9a0a6bd72c327844844e6bad48a964d91938135f64e0203412a388e74237ac18",
+   "servedSha256": "9a0a6bd72c327844844e6bad48a964d91938135f64e0203412a388e74237ac18",
+   "identical": true
+  },
+  {
+   "file": "docs/graph/named/index.json",
+   "status": 200,
+   "gitSha256": "240d372ee597451bf431d1c4ae6e00a5d40b98de8be43bbdb6ceb95d4744a4f4",
+   "servedSha256": "240d372ee597451bf431d1c4ae6e00a5d40b98de8be43bbdb6ceb95d4744a4f4",
+   "identical": true
+  }
+ ],
+ "captures": [
+  {
+   "page": "home",
+   "path": "/",
+   "width": "desktop",
+   "status": 200,
+   "screenshot": "founder/reports/december-closeout-2026-12/screens/home-desktop.png",
+   "errors": [
+    "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "title": "Gaia Skill Tree - The Evidence-Backed AI Agent Capability Registry",
+   "bodyText": 7869,
+   "tableRows": 0,
+   "horizontalOverflow": false
+  },
+  {
+   "page": "skills",
+   "path": "/named/",
+   "width": "desktop",
+   "status": 200,
+   "screenshot": "founder/reports/december-closeout-2026-12/screens/skills-desktop.png",
+   "errors": [
+    "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "title": "Named skills: every implementation on the record | Gaia Skill Tree",
+   "bodyText": 41545,
+   "tableRows": 0,
+   "horizontalOverflow": false
+  },
+  {
+   "page": "dossier-agent-reach",
+   "path": "/named/report.html?id=panniantong/agent-reach",
+   "width": "desktop",
+   "status": 200,
+   "screenshot": "founder/reports/december-closeout-2026-12/screens/dossier-agent-reach-desktop.png",
+   "errors": [
+    "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "title": "/agent-reach by @panniantong | Gaia Skill Tree",
+   "bodyText": 5468,
+   "tableRows": 0,
+   "horizontalOverflow": false
+  },
+  {
+   "page": "trust-ledger",
+   "path": "/trust/ledger/",
+   "width": "desktop",
+   "status": 200,
+   "screenshot": "founder/reports/december-closeout-2026-12/screens/trust-ledger-desktop.png",
+   "errors": [
+    "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "title": "Trust Ledger: every graded record | Gaia Skill Tree",
+   "bodyText": 4533,
+   "tableRows": 60,
+   "horizontalOverflow": false
+  },
+  {
+   "page": "leaderboard",
+   "path": "/trust/leaderboard/",
+   "width": "desktop",
+   "status": 200,
+   "screenshot": "founder/reports/december-closeout-2026-12/screens/leaderboard-desktop.png",
+   "errors": [
+    "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "title": "Leaderboard: every graded skill by Trust Magnitude | Gaia Skill Tree",
+   "bodyText": 5999,
+   "tableRows": 0,
+   "horizontalOverflow": false
+  },
+  {
+   "page": "home",
+   "path": "/",
+   "width": "phone",
+   "status": 200,
+   "screenshot": "founder/reports/december-closeout-2026-12/screens/home-phone.png",
+   "errors": [
+    "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "title": "Gaia Skill Tree - The Evidence-Backed AI Agent Capability Registry",
+   "bodyText": 7628,
+   "tableRows": 0,
+   "horizontalOverflow": false
+  },
+  {
+   "page": "skills",
+   "path": "/named/",
+   "width": "phone",
+   "status": 200,
+   "screenshot": "founder/reports/december-closeout-2026-12/screens/skills-phone.png",
+   "errors": [
+    "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "title": "Named skills: every implementation on the record | Gaia Skill Tree",
+   "bodyText": 22147,
+   "tableRows": 0,
+   "horizontalOverflow": false
+  },
+  {
+   "page": "dossier-agent-reach",
+   "path": "/named/report.html?id=panniantong/agent-reach",
+   "width": "phone",
+   "status": 200,
+   "screenshot": "founder/reports/december-closeout-2026-12/screens/dossier-agent-reach-phone.png",
+   "errors": [
+    "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "title": "/agent-reach by @panniantong | Gaia Skill Tree",
+   "bodyText": 5371,
+   "tableRows": 0,
+   "horizontalOverflow": false
+  },
+  {
+   "page": "trust-ledger",
+   "path": "/trust/ledger/",
+   "width": "phone",
+   "status": 200,
+   "screenshot": "founder/reports/december-closeout-2026-12/screens/trust-ledger-phone.png",
+   "errors": [
+    "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "title": "Trust Ledger: every graded record | Gaia Skill Tree",
+   "bodyText": 3728,
+   "tableRows": 60,
+   "horizontalOverflow": false
+  },
+  {
+   "page": "leaderboard",
+   "path": "/trust/leaderboard/",
+   "width": "phone",
+   "status": 200,
+   "screenshot": "founder/reports/december-closeout-2026-12/screens/leaderboard-phone.png",
+   "errors": [
+    "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "title": "Leaderboard: every graded skill by Trust Magnitude | Gaia Skill Tree",
+   "bodyText": 5007,
+   "tableRows": 0,
+   "horizontalOverflow": false
+  }
+ ]
+}

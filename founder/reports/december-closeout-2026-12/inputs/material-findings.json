@@ -1,0 +1,426 @@
+{
+ "sourceSha": "1a8b762439ccf2b525ce9c51bcd97df207188932",
+ "count": 35,
+ "findings": [
+  {
+   "findingId": "DEC-2026-12-001",
+   "dimension": "star-bar",
+   "targetId": "ruvnet/ruflo",
+   "priority": "P1",
+   "reason": "4★ suite root has components without a concrete blob/ link: ruvnet/dual-collect (links.github https://github.com/ruvnet/ruflo), ruvnet/dual-coordinate (links.github https://github.com/ruvnet/ruflo), ruvnet/dual-spawn (links.github https://github.com/ruvnet/ruflo)",
+   "sources": [
+    "registry/named/ruvnet/ruflo.md"
+   ],
+   "carriedFromNovember": false,
+   "frozen": false
+  },
+  {
+   "findingId": "DEC-2026-12-002",
+   "dimension": "unbacked-star",
+   "targetId": "jpoutrin/create-plugin",
+   "priority": "P1",
+   "reason": "Level 2★ exceeds TM Grade ungraded ceiling (max 1★, TM 7.14)",
+   "sources": [
+    "registry/named/jpoutrin/create-plugin.md"
+   ],
+   "carriedFromNovember": true,
+   "frozen": false
+  },
+  {
+   "findingId": "DEC-2026-12-003",
+   "dimension": "brand-coupled",
+   "targetId": "firecrawl",
+   "priority": "P2",
+   "reason": "Generic skill node 'firecrawl' is brand-coupled to vendor/product 'firecrawl'",
+   "sources": [
+    "registry/nodes/fusion/firecrawl.json"
+   ],
+   "carriedFromNovember": true,
+   "frozen": false
+  },
+  {
+   "findingId": "DEC-2026-12-004",
+   "dimension": "brand-coupled",
+   "targetId": "postgres-best-practices",
+   "priority": "P2",
+   "reason": "Generic skill node 'postgres-best-practices' is brand-coupled to vendor/product 'postgres'",
+   "sources": [
+    "registry/nodes/basic/postgres-best-practices.json"
+   ],
+   "carriedFromNovember": true,
+   "frozen": false
+  },
+  {
+   "findingId": "DEC-2026-12-005",
+   "dimension": "brand-coupled",
+   "targetId": "supabase",
+   "priority": "P2",
+   "reason": "Generic skill node 'supabase' is brand-coupled to vendor/product 'supabase'",
+   "sources": [
+    "registry/nodes/basic/supabase.json"
+   ],
+   "carriedFromNovember": true,
+   "frozen": false
+  },
+  {
+   "findingId": "DEC-2026-12-006",
+   "dimension": "brand-coupled",
+   "targetId": "react-performance-optimization",
+   "priority": "P2",
+   "reason": "Generic skill node 'react-performance-optimization' is brand-coupled to vendor/product 'react'",
+   "sources": [
+    "registry/nodes/basic/react-performance-optimization.json"
+   ],
+   "carriedFromNovember": true,
+   "frozen": false
+  },
+  {
+   "findingId": "DEC-2026-12-007",
+   "dimension": "testuser-timelines",
+   "targetId": "mbtiongson1/gaia-meta-audit",
+   "priority": "P2",
+   "reason": "Skill frontmatter contains testuser mock fixture in timeline or evaluator field",
+   "sources": [
+    "registry/named/mbtiongson1/gaia-meta-audit.md"
+   ],
+   "carriedFromNovember": true,
+   "frozen": false
+  },
+  {
+   "findingId": "DEC-2026-12-008",
+   "dimension": "product-attribution",
+   "targetId": "google-deepmind/pymol",
+   "priority": "P1",
+   "reason": "Body documents 'PyMOL' with no credit to its actual maker (Schrödinger/Schrodinger/Warren DeLano/DeLano Scientific) anywhere in body or evidence",
+   "sources": [
+    "registry/named/google-deepmind/pymol.md"
+   ],
+   "carriedFromNovember": true,
+   "frozen": false
+  },
+  {
+   "findingId": "DEC-2026-12-009",
+   "dimension": "product-attribution",
+   "targetId": "google-deepmind/uniprot-database",
+   "priority": "P1",
+   "reason": "Body documents 'UniProt' with no credit to its actual maker (UniProt Consortium/EBI/SIB/PIR) anywhere in body or evidence",
+   "sources": [
+    "registry/named/google-deepmind/uniprot-database.md"
+   ],
+   "carriedFromNovember": true,
+   "frozen": false
+  },
+  {
+   "findingId": "DEC-2026-12-010",
+   "dimension": "product-attribution",
+   "targetId": "k-dense-ai/rdkit",
+   "priority": "P1",
+   "reason": "Body documents 'RDKit' with no credit to its actual maker (Greg Landrum/RDKit community/RDKit contributors) anywhere in body or evidence",
+   "sources": [
+    "registry/named/k-dense-ai/rdkit.md"
+   ],
+   "carriedFromNovember": true,
+   "frozen": false
+  },
+  {
+   "findingId": "DEC-2026-12-011",
+   "dimension": "product-attribution",
+   "targetId": "k-dense-ai/deepchem",
+   "priority": "P1",
+   "reason": "Body documents 'DeepChem' with no credit to its actual maker (DeepChem project/DeepChem contributors/DeepChem developers) anywhere in body or evidence",
+   "sources": [
+    "registry/named/k-dense-ai/deepchem.md"
+   ],
+   "carriedFromNovember": true,
+   "frozen": false
+  },
+  {
+   "findingId": "DEC-2026-12-012",
+   "dimension": "product-attribution",
+   "targetId": "k-dense-ai/pymc",
+   "priority": "P1",
+   "reason": "Body documents 'PyMC' with no credit to its actual maker (PyMC Labs/PyMC Developers/PyMC contributors) anywhere in body or evidence",
+   "sources": [
+    "registry/named/k-dense-ai/pymc.md"
+   ],
+   "carriedFromNovember": true,
+   "frozen": false
+  },
+  {
+   "findingId": "DEC-2026-12-013",
+   "dimension": "product-attribution",
+   "targetId": "k-dense-ai/pytorch-lightning",
+   "priority": "P1",
+   "reason": "Body documents 'PyTorch Lightning' with no credit to its actual maker (Lightning AI) anywhere in body or evidence",
+   "sources": [
+    "registry/named/k-dense-ai/pytorch-lightning.md"
+   ],
+   "carriedFromNovember": true,
+   "frozen": false
+  },
+  {
+   "findingId": "DEC-2026-12-014",
+   "dimension": "product-attribution",
+   "targetId": "k-dense-ai/scanpy",
+   "priority": "P1",
+   "reason": "Body documents 'Scanpy' with no credit to its actual maker (Theis Lab/scverse/Scanpy contributors) anywhere in body or evidence",
+   "sources": [
+    "registry/named/k-dense-ai/scanpy.md"
+   ],
+   "carriedFromNovember": true,
+   "frozen": false
+  },
+  {
+   "findingId": "DEC-2026-12-015",
+   "dimension": "product-attribution",
+   "targetId": "k-dense-ai/scvi-tools",
+   "priority": "P1",
+   "reason": "Body documents 'scvi-tools' with no credit to its actual maker (YosefLab/scverse/scvi-tools contributors) anywhere in body or evidence",
+   "sources": [
+    "registry/named/k-dense-ai/scvi-tools.md"
+   ],
+   "carriedFromNovember": true,
+   "frozen": false
+  },
+  {
+   "findingId": "DEC-2026-12-016",
+   "dimension": "product-attribution",
+   "targetId": "k-dense-ai/stable-baselines3",
+   "priority": "P1",
+   "reason": "Body documents 'Stable-Baselines3' with no credit to its actual maker (DLR-RM/Stable-Baselines3 contributors) anywhere in body or evidence",
+   "sources": [
+    "registry/named/k-dense-ai/stable-baselines3.md"
+   ],
+   "carriedFromNovember": true,
+   "frozen": false
+  },
+  {
+   "findingId": "DEC-2026-12-017",
+   "dimension": "product-attribution",
+   "targetId": "k-dense-ai/torch-geometric",
+   "priority": "P1",
+   "reason": "Body documents 'PyTorch Geometric' with no credit to its actual maker (PyG Team/PyG contributors) anywhere in body or evidence",
+   "sources": [
+    "registry/named/k-dense-ai/torch-geometric.md"
+   ],
+   "carriedFromNovember": true,
+   "frozen": false
+  },
+  {
+   "findingId": "DEC-2026-12-018",
+   "dimension": "grade-mismatch",
+   "targetId": "jpoutrin/create-plugin",
+   "priority": "P2",
+   "reason": "stored 2★, computed grade ungraded (TM 7.14) publishes 1★ (ceiling-exceeded); present at month start (tolerated drift)",
+   "sources": [
+    "registry/named/jpoutrin/create-plugin.md"
+   ],
+   "carriedFromNovember": true,
+   "frozen": false
+  },
+  {
+   "findingId": "DEC-2026-12-019",
+   "dimension": "grade-mismatch",
+   "targetId": "pexp13/sentiment-analysis",
+   "priority": "P2",
+   "reason": "stored 1★, computed grade A (TM 126.07) publishes 3★ (promotion-candidate); present at month start (tolerated drift)",
+   "sources": [
+    "registry/named/pexp13/sentiment-analysis.md"
+   ],
+   "carriedFromNovember": true,
+   "frozen": false
+  },
+  {
+   "findingId": "DEC-2026-12-020",
+   "dimension": "liveness",
+   "targetId": "garrytan/design-review",
+   "priority": "P1",
+   "reason": "links.github HTTP 404 on https://github.com/garrytan/gstack/blob/main/design-review/SKILL.md (hosted Evidence Health run 52324344693, 2026-12-28)",
+   "sources": [
+    "https://github.com/garrytan/gstack/blob/main/design-review/SKILL.md"
+   ],
+   "carriedFromNovember": false,
+   "frozen": false
+  },
+  {
+   "findingId": "DEC-2026-12-021",
+   "dimension": "liveness",
+   "targetId": "garrytan/investigate",
+   "priority": "P1",
+   "reason": "links.github HTTP 404 on https://github.com/garrytan/gstack/blob/main/investigate/SKILL.md (hosted Evidence Health run 52324344693, 2026-12-28)",
+   "sources": [
+    "https://github.com/garrytan/gstack/blob/main/investigate/SKILL.md"
+   ],
+   "carriedFromNovember": true,
+   "frozen": true
+  },
+  {
+   "findingId": "DEC-2026-12-022",
+   "dimension": "liveness",
+   "targetId": "garrytan/qa-only",
+   "priority": "P1",
+   "reason": "links.github HTTP 404 on https://github.com/garrytan/gstack/blob/main/qa-only/SKILL.md (hosted Evidence Health run 52324344693, 2026-12-28)",
+   "sources": [
+    "https://github.com/garrytan/gstack/blob/main/qa-only/SKILL.md"
+   ],
+   "carriedFromNovember": false,
+   "frozen": false
+  },
+  {
+   "findingId": "DEC-2026-12-023",
+   "dimension": "liveness",
+   "targetId": "garrytan/qa",
+   "priority": "P1",
+   "reason": "links.github HTTP 404 on https://github.com/garrytan/gstack/blob/main/qa/SKILL.md (hosted Evidence Health run 52324344693, 2026-12-28)",
+   "sources": [
+    "https://github.com/garrytan/gstack/blob/main/qa/SKILL.md"
+   ],
+   "carriedFromNovember": false,
+   "frozen": false
+  },
+  {
+   "findingId": "DEC-2026-12-024",
+   "dimension": "liveness",
+   "targetId": "gooseworks/browser-automation-notte",
+   "priority": "P1",
+   "reason": "links.github HTTP 404 on https://github.com/gooseworks-ai/goose-skills/blob/main/skills/research-tools/capabilities/browser-automation-notte/SKILL.md (hosted Evidence Health run 52324344693, 2026-12-28)",
+   "sources": [
+    "https://github.com/gooseworks-ai/goose-skills/blob/main/skills/research-tools/capabilities/browser-automation-notte/SKILL.md"
+   ],
+   "carriedFromNovember": true,
+   "frozen": true
+  },
+  {
+   "findingId": "DEC-2026-12-025",
+   "dimension": "liveness",
+   "targetId": "langgenius/frontend-code-review",
+   "priority": "P1",
+   "reason": "links.github HTTP 404 on https://github.com/langgenius/dify/blob/main/.agents/skills/frontend-code-review/SKILL.md (hosted Evidence Health run 52324344693, 2026-12-28)",
+   "sources": [
+    "https://github.com/langgenius/dify/blob/main/.agents/skills/frontend-code-review/SKILL.md"
+   ],
+   "carriedFromNovember": true,
+   "frozen": true
+  },
+  {
+   "findingId": "DEC-2026-12-026",
+   "dimension": "liveness",
+   "targetId": "leonxlnx/output-skill",
+   "priority": "P1",
+   "reason": "links.github HTTP 404 on https://github.com/leonxlnx/taste-skill/blob/main/skills/output-skill/SKILL.md (hosted Evidence Health run 52324344693, 2026-12-28)",
+   "sources": [
+    "https://github.com/leonxlnx/taste-skill/blob/main/skills/output-skill/SKILL.md"
+   ],
+   "carriedFromNovember": true,
+   "frozen": true
+  },
+  {
+   "findingId": "DEC-2026-12-027",
+   "dimension": "liveness",
+   "targetId": "mattpocock/edit-article",
+   "priority": "P1",
+   "reason": "links.github HTTP 404 on https://github.com/mattpocock/skills/blob/main/skills/personal/edit-article/SKILL.md (hosted Evidence Health run 52324344693, 2026-12-28)",
+   "sources": [
+    "https://github.com/mattpocock/skills/blob/main/skills/personal/edit-article/SKILL.md"
+   ],
+   "carriedFromNovember": true,
+   "frozen": true
+  },
+  {
+   "findingId": "DEC-2026-12-028",
+   "dimension": "liveness",
+   "targetId": "mattpocock/obsidian-vault",
+   "priority": "P1",
+   "reason": "links.github HTTP 404 on https://github.com/mattpocock/skills/blob/main/skills/personal/obsidian-vault (hosted Evidence Health run 52324344693, 2026-12-28)",
+   "sources": [
+    "https://github.com/mattpocock/skills/blob/main/skills/personal/obsidian-vault"
+   ],
+   "carriedFromNovember": true,
+   "frozen": true
+  },
+  {
+   "findingId": "DEC-2026-12-029",
+   "dimension": "liveness",
+   "targetId": "mattpocock/setup-pre-commit",
+   "priority": "P1",
+   "reason": "links.github HTTP 404 on https://github.com/mattpocock/skills/blob/main/skills/misc/setup-pre-commit/SKILL.md (hosted Evidence Health run 52324344693, 2026-12-28)",
+   "sources": [
+    "https://github.com/mattpocock/skills/blob/main/skills/misc/setup-pre-commit/SKILL.md"
+   ],
+   "carriedFromNovember": false,
+   "frozen": false
+  },
+  {
+   "findingId": "DEC-2026-12-030",
+   "dimension": "liveness",
+   "targetId": "mattpocock/ubiquitous-language",
+   "priority": "P1",
+   "reason": "links.github HTTP 404 on https://github.com/mattpocock/skills/blob/main/skills/deprecated/ubiquitous-language/SKILL.md (hosted Evidence Health run 52324344693, 2026-12-28)",
+   "sources": [
+    "https://github.com/mattpocock/skills/blob/main/skills/deprecated/ubiquitous-language/SKILL.md"
+   ],
+   "carriedFromNovember": true,
+   "frozen": true
+  },
+  {
+   "findingId": "DEC-2026-12-031",
+   "dimension": "liveness",
+   "targetId": "mattpocock/write-a-skill",
+   "priority": "P1",
+   "reason": "links.github HTTP 404 on https://github.com/mattpocock/skills/blob/main/skills/productivity/write-a-skill/SKILL.md (hosted Evidence Health run 52324344693, 2026-12-28)",
+   "sources": [
+    "https://github.com/mattpocock/skills/blob/main/skills/productivity/write-a-skill/SKILL.md"
+   ],
+   "carriedFromNovember": true,
+   "frozen": true
+  },
+  {
+   "findingId": "DEC-2026-12-032",
+   "dimension": "liveness",
+   "targetId": "mattpocock/zoom-out",
+   "priority": "P1",
+   "reason": "links.github HTTP 404 on https://github.com/mattpocock/skills/blob/main/skills/engineering/zoom-out/SKILL.md (hosted Evidence Health run 52324344693, 2026-12-28)",
+   "sources": [
+    "https://github.com/mattpocock/skills/blob/main/skills/engineering/zoom-out/SKILL.md"
+   ],
+   "carriedFromNovember": true,
+   "frozen": true
+  },
+  {
+   "findingId": "DEC-2026-12-033",
+   "dimension": "liveness",
+   "targetId": "yonatangross/rag-retrieval",
+   "priority": "P1",
+   "reason": "links.github HTTP 404 on https://github.com/yonatangross/orchestkit/blob/main/plugins/ork-extras/skills/rag-retrieval/SKILL.md (hosted Evidence Health run 52324344693, 2026-12-28)",
+   "sources": [
+    "https://github.com/yonatangross/orchestkit/blob/main/plugins/ork-extras/skills/rag-retrieval/SKILL.md"
+   ],
+   "carriedFromNovember": true,
+   "frozen": false
+  },
+  {
+   "findingId": "DEC-2026-12-034",
+   "dimension": "liveness",
+   "targetId": "yylo-dev/ledger-tasks-yylo",
+   "priority": "P1",
+   "reason": "links.github HTTP 404 on https://github.com/yylo-dev/yylo-skills/blob/main/skills/ledger-tasks-yylo/SKILL.md (hosted Evidence Health run 52324344693, 2026-12-28)",
+   "sources": [
+    "https://github.com/yylo-dev/yylo-skills/blob/main/skills/ledger-tasks-yylo/SKILL.md"
+   ],
+   "carriedFromNovember": false,
+   "frozen": false
+  },
+  {
+   "findingId": "DEC-2026-12-035",
+   "dimension": "liveness",
+   "targetId": "yylo-dev/plan-ledger-tasks-yylo",
+   "priority": "P1",
+   "reason": "links.github HTTP 404 on https://github.com/yylo-dev/yylo-skills/blob/main/skills/plan-ledger-tasks-yylo/SKILL.md (hosted Evidence Health run 52324344693, 2026-12-28)",
+   "sources": [
+    "https://github.com/yylo-dev/yylo-skills/blob/main/skills/plan-ledger-tasks-yylo/SKILL.md"
+   ],
+   "carriedFromNovember": false,
+   "frozen": false
+  }
+ ]
+}

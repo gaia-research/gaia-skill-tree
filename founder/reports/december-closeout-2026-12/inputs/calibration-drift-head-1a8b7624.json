@@ -1,0 +1,24 @@
+{
+ "sourceSha": "1a8b762439ccf2b525ce9c51bcd97df207188932",
+ "generator": "scripts/check_calibration_drift.py scan_drift (head tree)",
+ "driftCount": 2,
+ "unscored": [],
+ "drift": [
+  {
+   "skillId": "jpoutrin/create-plugin",
+   "storedLevel": "2\u2605",
+   "publishedTarget": "1\u2605",
+   "trustGrade": "ungraded",
+   "trustMagnitude": 7.14,
+   "direction": "ceiling-exceeded"
+  },
+  {
+   "skillId": "pexp13/sentiment-analysis",
+   "storedLevel": "1\u2605",
+   "publishedTarget": "3\u2605",
+   "trustGrade": "A",
+   "trustMagnitude": 126.07,
+   "direction": "promotion-candidate"
+  }
+ ]
+}

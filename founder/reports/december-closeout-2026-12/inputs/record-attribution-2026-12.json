@@ -1,0 +1,4408 @@
+{
+ "base": "cdc9c32ad14ccac24b8ff75cbc970113d9ba6e89",
+ "tip": "1a8b762439ccf2b525ce9c51bcd97df207188932",
+ "method": "git log --first-parent BASE..TIP -- <record path>; PR number from the merge subject",
+ "counts": {
+  "baselineProvided": true,
+  "genericsAdded": 17,
+  "genericsRemoved": 0,
+  "genericsChanged": 21,
+  "namedAdded": 38,
+  "namedRemoved": 22,
+  "namedChanged": 108,
+  "rankChanges": 17,
+  "evidenceDeltas": 44
+ },
+ "attributedPrs": [
+  2556,
+  2566,
+  2729,
+  2739,
+  2743,
+  2761,
+  2810,
+  2857,
+  2869
+ ],
+ "unattributed": [],
+ "records": [
+  {
+   "kind": "generic",
+   "id": "animated-3d-film",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "anime-music-video",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "asset-validation-3d",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "048eba289461",
+     "committedAt": "2026-12-30T12:30:13-06:00",
+     "pr": 2869,
+     "subject": "Merge pull request #2869 from gaia-research/dev/oneshot-2866"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "beat-synchronization",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "character-animation",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "character-story-video",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "creative-divergence",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "3de328f848ca",
+     "committedAt": "2026-12-20T06:30:26+08:00",
+     "pr": 2729,
+     "subject": "Merge pull request #2729 from gaia-research/dev/oneshot-2725 (one-shot run oneshot-009d5d56b4bc)"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "image-to-procedural-3d",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "layered-sprite-construction",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "3de328f848ca",
+     "committedAt": "2026-12-20T06:30:26+08:00",
+     "pr": 2729,
+     "subject": "Merge pull request #2729 from gaia-research/dev/oneshot-2725 (one-shot run oneshot-009d5d56b4bc)"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "modeling-3d",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "music-video",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "mutation-based-test-adequacy",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "f5a12f4d0328",
+     "committedAt": "2026-12-21T17:59:19+08:00",
+     "pr": 2739,
+     "subject": "Merge pull request #2739 from gaia-research/dev/oneshot-2274 (one-shot run oneshot-1882b00e5acf)"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "playable-3d-game",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "realtime-3d-scenes",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "scroll-animation",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "verified-adaptive-explanation",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "f5a12f4d0328",
+     "committedAt": "2026-12-21T17:59:19+08:00",
+     "pr": 2739,
+     "subject": "Merge pull request #2739 from gaia-research/dev/oneshot-2274 (one-shot run oneshot-1882b00e5acf)"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "video-to-3d",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "aaryan1524/visualize",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "3de328f848ca",
+     "committedAt": "2026-12-20T06:30:26+08:00",
+     "pr": 2729,
+     "subject": "Merge pull request #2729 from gaia-research/dev/oneshot-2725 (one-shot run oneshot-009d5d56b4bc)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "adithya-s-k/manimce-best-practices",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "cloudai-x/threejs-fundamentals",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "danielwh2/sprite-stacking",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "3de328f848ca",
+     "committedAt": "2026-12-20T06:30:26+08:00",
+     "pr": 2729,
+     "subject": "Merge pull request #2729 from gaia-research/dev/oneshot-2725 (one-shot run oneshot-009d5d56b4bc)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "egsecda/vocaloid-style-mv",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "el4cteo/blender-asset-qa",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "048eba289461",
+     "committedAt": "2026-12-30T12:30:13-06:00",
+     "pr": 2869,
+     "subject": "Merge pull request #2869 from gaia-research/dev/oneshot-2866"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "fahniazz/captions",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "3de328f848ca",
+     "committedAt": "2026-12-20T06:30:26+08:00",
+     "pr": 2729,
+     "subject": "Merge pull request #2729 from gaia-research/dev/oneshot-2725 (one-shot run oneshot-009d5d56b4bc)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "fahniazz/cartoon-3d-short",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    },
+    {
+     "mainCommit": "abc2825829cc",
+     "committedAt": "2026-12-21T19:21:18+08:00",
+     "pr": 2743,
+     "subject": "Merge pull request #2743 from gaia-research/review/meta/oneshot-2274-video-composition (one-shot run oneshot-1882b00e5acf)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "fahniazz/minecraft-shorts",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "abc2825829cc",
+     "committedAt": "2026-12-21T19:21:18+08:00",
+     "pr": 2743,
+     "subject": "Merge pull request #2743 from gaia-research/review/meta/oneshot-2274-video-composition (one-shot run oneshot-1882b00e5acf)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "fahniazz/minecraft-story",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    },
+    {
+     "mainCommit": "abc2825829cc",
+     "committedAt": "2026-12-21T19:21:18+08:00",
+     "pr": 2743,
+     "subject": "Merge pull request #2743 from gaia-research/review/meta/oneshot-2274-video-composition (one-shot run oneshot-1882b00e5acf)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "greensock/gsap-scrolltrigger",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "img2threejs/img2threejs",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "majidmanzarpour/threejs-audio-generator",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "majidmanzarpour/threejs-debug-profiler",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "majidmanzarpour/threejs-game-director",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "majidmanzarpour/threejs-game-ui-designer",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "majidmanzarpour/threejs-gameplay-systems",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "majidmanzarpour/threejs-image-generator",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "majidmanzarpour/threejs-qa-release",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "mankidev/antialgorithm",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "3de328f848ca",
+     "committedAt": "2026-12-20T06:30:26+08:00",
+     "pr": 2729,
+     "subject": "Merge pull request #2729 from gaia-research/dev/oneshot-2725 (one-shot run oneshot-009d5d56b4bc)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "mizchi/explainer",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "f5a12f4d0328",
+     "committedAt": "2026-12-21T17:59:19+08:00",
+     "pr": 2739,
+     "subject": "Merge pull request #2739 from gaia-research/dev/oneshot-2274 (one-shot run oneshot-1882b00e5acf)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "open-gsd/get-shit-done",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "open-gsd/gsd-discuss-phase",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "open-gsd/gsd-execute-phase",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "open-gsd/gsd-plan-phase",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "open-gsd/gsd-ship",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "open-gsd/gsd-verify-work",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "remi-kailli/procedural-blender-animation",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "remi-kailli/three-d-body-animation",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "remi-kailli/three-d-character-modeling",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "remi-kailli/three-d-face-modeling",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "remi-kailli/three-d-modeling",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "remi-kailli/three-d-quality-review",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "remi-kailli/three-d-staging",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "scrolltide/scrolltide-ai-studio",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "3de328f848ca",
+     "committedAt": "2026-12-20T06:30:26+08:00",
+     "pr": 2729,
+     "subject": "Merge pull request #2729 from gaia-research/dev/oneshot-2725 (one-shot run oneshot-009d5d56b4bc)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "tielixir/blender-anything",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "timini/verify",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "f5a12f4d0328",
+     "committedAt": "2026-12-21T17:59:19+08:00",
+     "pr": 2739,
+     "subject": "Merge pull request #2739 from gaia-research/dev/oneshot-2274 (one-shot run oneshot-1882b00e5acf)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "trailhq/trail-code",
+   "change": "added",
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "firecrawl/firecrawl-build-onboarding",
+   "change": "removed",
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "gaiabot/gaia-triage",
+   "change": "removed",
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "garrytan/gbrain-upgrade",
+   "change": "removed",
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "garrytan/gstack-upgrade",
+   "change": "removed",
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "garrytan/setup-browser-cookies",
+   "change": "removed",
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "garrytan/setup-deploy",
+   "change": "removed",
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "garrytan/setup-gbrain",
+   "change": "removed",
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "garrytan/sync-gbrain",
+   "change": "removed",
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "gsd-build/get-shit-done",
+   "change": "removed",
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "gsd-build/gsd-discuss-phase",
+   "change": "removed",
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "gsd-build/gsd-execute-phase",
+   "change": "removed",
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "gsd-build/gsd-plan-phase",
+   "change": "removed",
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "gsd-build/gsd-ship",
+   "change": "removed",
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "gsd-build/gsd-verify-work",
+   "change": "removed",
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "heygen-com/remotion-to-hyperframes",
+   "change": "removed",
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "laravel/upgrade-laravel-v13",
+   "change": "removed",
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "majiayu000/edge-model-compression",
+   "change": "removed",
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/setup-matt-pocock-skills",
+   "change": "removed",
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "mbtiongson1/gaia-integrity",
+   "change": "removed",
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "mbtiongson1/gaia-wiki-sync",
+   "change": "removed",
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "remotion-dev/remotion-upgrade",
+   "change": "removed",
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "trailhq/graft",
+   "change": "removed",
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "agent-memory-learning",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "code-explain",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "design-generation",
+   "change": "changed",
+   "fields": [
+    "prerequisites",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "3de328f848ca",
+     "committedAt": "2026-12-20T06:30:26+08:00",
+     "pr": 2729,
+     "subject": "Merge pull request #2729 from gaia-research/dev/oneshot-2725 (one-shot run oneshot-009d5d56b4bc)"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "few-shot-learning",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "fine-tune",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "image-caption",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "issue-triage",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "knowledge-graph-build",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "mathematical-animation",
+   "change": "changed",
+   "fields": [
+    "prerequisites",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "mcp-server-creation",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "ontology-alignment",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "optical-character-recognition",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "performance-tuning",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "real-time-voice-assistant",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "scroll-driven-web-design",
+   "change": "changed",
+   "fields": [
+    "type",
+    "prerequisites",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "scroll-world",
+   "change": "changed",
+   "fields": [
+    "type",
+    "prerequisites",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "sentiment-analysis",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "text-to-speech",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "time-series-forecasting",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "video-composition",
+   "change": "changed",
+   "fields": [
+    "prerequisites",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "d4baf170a487",
+     "committedAt": "2026-12-29T08:07:00-06:00",
+     "pr": 2857,
+     "subject": "Merge pull request #2857 from gaia-research/dev/oneshot-2838"
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "id": "vision-qa",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "browser-use/browser-harness",
+   "change": "changed",
+   "fields": [
+    "level",
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "cis2042/product-design-harness",
+   "change": "changed",
+   "fields": [
+    "level",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "emilkowalski/apple-design",
+   "change": "changed",
+   "fields": [
+    "level",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "5aaece8f1c4e",
+     "committedAt": "2026-12-27T13:04:07-06:00",
+     "pr": 2810,
+     "subject": "Merge pull request #2810 from gaia-research/review/meta/emilkowalski-design-3star"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "emilkowalski/emil-design-eng",
+   "change": "changed",
+   "fields": [
+    "level",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "5aaece8f1c4e",
+     "committedAt": "2026-12-27T13:04:07-06:00",
+     "pr": 2810,
+     "subject": "Merge pull request #2810 from gaia-research/review/meta/emilkowalski-design-3star"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "favorchurch/speak-like-favor",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "firecrawl/firecrawl-skills",
+   "change": "changed",
+   "fields": [
+    "suiteComponents",
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "garrytan/browse",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "garrytan/cso",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "garrytan/gbrain",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "garrytan/gstack",
+   "change": "changed",
+   "fields": [
+    "suiteComponents",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "garrytan/land-and-deploy",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "gooseworks/browser-automation-notte",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "heygen-com/hyperframes",
+   "change": "changed",
+   "fields": [
+    "suiteComponents",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "huggingface/huggingface-llm-trainer",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "intelligentcode-ai/database-engineer",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "intelligentcode-ai/devops-engineer",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "intelligentcode-ai/mcp-client",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "intelligentcode-ai/parallel-execution",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "intelligentcode-ai/release",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "intelligentcode-ai/requirements-engineer",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "intelligentcode-ai/security-engineer",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "intelligentcode-ai/user-tester",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "k-dense-ai/deepchem",
+   "change": "changed",
+   "fields": [
+    "level",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "k-dense-ai/pymc",
+   "change": "changed",
+   "fields": [
+    "level",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "k-dense-ai/pytorch-lightning",
+   "change": "changed",
+   "fields": [
+    "level",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "k-dense-ai/qiskit",
+   "change": "changed",
+   "fields": [
+    "level",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "k-dense-ai/scanpy",
+   "change": "changed",
+   "fields": [
+    "level",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "k-dense-ai/stable-baselines3",
+   "change": "changed",
+   "fields": [
+    "level",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "k-dense-ai/torch-geometric",
+   "change": "changed",
+   "fields": [
+    "level",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "k-dense-ai/transformers",
+   "change": "changed",
+   "fields": [
+    "level",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "kishorkukreja/inventory-optimization",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "langgenius/backend-code-review",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "langgenius/e2e-cucumber-playwright",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "langgenius/frontend-code-review",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "langgenius/frontend-testing",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "martin-stepanoski/nielsen-heuristics-audit",
+   "change": "changed",
+   "fields": [
+    "level",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/ask-matt",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/codebase-design",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/diagnosing-bugs",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/domain-modeling",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/engineering",
+   "change": "changed",
+   "fields": [
+    "suiteComponents",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/git-guardrails-claude-code",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/grilling",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/implement",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/migrate-to-shoehorn",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/prototype",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "aafcc7452f73",
+     "committedAt": "2026-12-08T02:21:10+08:00",
+     "pr": 2566,
+     "subject": "Merge pull request #2566 from gaia-research/claude/arbor-dependency-heaven-integration-dp6s82"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/resolving-merge-conflicts",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/scaffold-exercises",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/setup-pre-commit",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/skills",
+   "change": "changed",
+   "fields": [
+    "suiteComponents",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/tdd",
+   "change": "changed",
+   "fields": [
+    "level",
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/teach",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/writing-for-agents",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "obra/brainstorming",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "obra/executing-plans",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "obra/subagent-driven-development",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "obra/systematic-debugging",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "obra/using-git-worktrees",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "obra/verification-before-completion",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "obra/writing-plans",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "panniantong/agent-reach",
+   "change": "changed",
+   "fields": [
+    "level",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "pbakaus/impeccable",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "remotion-dev/remotion-best-practices",
+   "change": "changed",
+   "fields": [
+    "suiteComponents",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/agentdb-advanced",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/agentdb-learning",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/agentdb-memory-patterns",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/agentdb-optimization",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/agentdb-vector-search",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/agentic-jujutsu",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/browser",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/flow-nexus-neural",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/flow-nexus-platform",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/flow-nexus-swarm",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/github-code-review",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/github-multi-repo",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/github-project-management",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/github-release-management",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/github-workflow-automation",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/hooks-automation",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/pair-programming",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/performance-analysis",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/reasoningbank-agentdb",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/reasoningbank-intelligence",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/ruflo",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/skill-builder",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/sparc-methodology",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/stream-chain",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/swarm-advanced",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/swarm-orchestration",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/v3-cli-modernization",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/v3-core-implementation",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/v3-ddd-architecture",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/v3-integration-deep",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/v3-mcp-optimization",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/v3-memory-unification",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/v3-performance-optimization",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/v3-security-overhaul",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/v3-swarm-coordination",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/verification-quality",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/worker-benchmarks",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/worker-integration",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "16e972938f13",
+     "committedAt": "2026-12-23T07:08:20-06:00",
+     "pr": 2761,
+     "subject": "Merge pull request #2761: land the holiday integration branch"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "sickn33/ai-dev-jobs-mcp",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "sickn33/mcp-builder",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "sickn33/n8n-mcp-tools-expert",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "xquik-dev/hermes-tweet",
+   "change": "changed",
+   "fields": [
+    "status",
+    "level",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "yonatangross/rag-retrieval",
+   "change": "changed",
+   "fields": [
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "yylo-dev/plan-ledger-tasks-yylo",
+   "change": "changed",
+   "fields": [
+    "evidence",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  },
+  {
+   "kind": "named",
+   "id": "zhaoxuya520/reverse-skill",
+   "change": "changed",
+   "fields": [
+    "level",
+    "content"
+   ],
+   "merges": [
+    {
+     "mainCommit": "0f9042949ec0",
+     "committedAt": "2026-12-03T04:40:52+08:00",
+     "pr": 2556,
+     "subject": "feat!: November 2026 closeout, Phase II meta reappraisal (EPIC #2527, PR #2556)"
+    }
+   ]
+  }
+ ],
+ "trustLedger": {
+  "summaryBefore": {
+   "total": 353,
+   "S": 3,
+   "A": 51,
+   "B": 55,
+   "C": 237,
+   "ungraded": 7,
+   "floor": 0,
+   "up": 6
+  },
+  "summaryAfter": {
+   "total": 381,
+   "S": 3,
+   "A": 63,
+   "B": 66,
+   "C": 247,
+   "ungraded": 2,
+   "floor": 0,
+   "up": 6
+  },
+  "rowsBefore": 353,
+  "rowsAfter": 381,
+  "movedCount": 74,
+  "moved": [
+   {
+    "skillId": "aaryan1524/visualize",
+    "tmBefore": null,
+    "tmAfter": 84.85,
+    "gradeBefore": null,
+    "gradeAfter": "B",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "3★"
+   },
+   {
+    "skillId": "adithya-s-k/manimce-best-practices",
+    "tmBefore": null,
+    "tmAfter": 77.24,
+    "gradeBefore": null,
+    "gradeAfter": "B",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "3★"
+   },
+   {
+    "skillId": "browser-use/browser-harness",
+    "tmBefore": 118.59,
+    "tmAfter": 118.59,
+    "gradeBefore": "A",
+    "gradeAfter": "A",
+    "publishedStarsBefore": "3★",
+    "publishedStarsAfter": "4★"
+   },
+   {
+    "skillId": "cis2042/product-design-harness",
+    "tmBefore": 9.76,
+    "tmAfter": null,
+    "gradeBefore": "ungraded",
+    "gradeAfter": null,
+    "publishedStarsBefore": "1★",
+    "publishedStarsAfter": null
+   },
+   {
+    "skillId": "cloudai-x/threejs-fundamentals",
+    "tmBefore": null,
+    "tmAfter": 98.14,
+    "gradeBefore": null,
+    "gradeAfter": "B",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "3★"
+   },
+   {
+    "skillId": "danielwh2/sprite-stacking",
+    "tmBefore": null,
+    "tmAfter": 87.45,
+    "gradeBefore": null,
+    "gradeAfter": "B",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "3★"
+   },
+   {
+    "skillId": "egsecda/vocaloid-style-mv",
+    "tmBefore": null,
+    "tmAfter": 59.82,
+    "gradeBefore": null,
+    "gradeAfter": "B",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "3★"
+   },
+   {
+    "skillId": "el4cteo/blender-asset-qa",
+    "tmBefore": null,
+    "tmAfter": 138.42,
+    "gradeBefore": null,
+    "gradeAfter": "A",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "4★"
+   },
+   {
+    "skillId": "emilkowalski/apple-design",
+    "tmBefore": 129.67,
+    "tmAfter": 129.67,
+    "gradeBefore": "A",
+    "gradeAfter": "A",
+    "publishedStarsBefore": "2★",
+    "publishedStarsAfter": "3★"
+   },
+   {
+    "skillId": "emilkowalski/emil-design-eng",
+    "tmBefore": 129.67,
+    "tmAfter": 129.67,
+    "gradeBefore": "A",
+    "gradeAfter": "A",
+    "publishedStarsBefore": "2★",
+    "publishedStarsAfter": "3★"
+   },
+   {
+    "skillId": "fahniazz/captions",
+    "tmBefore": null,
+    "tmAfter": 104.98,
+    "gradeBefore": null,
+    "gradeAfter": "A",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "4★"
+   },
+   {
+    "skillId": "fahniazz/cartoon-3d-short",
+    "tmBefore": null,
+    "tmAfter": 105.8,
+    "gradeBefore": null,
+    "gradeAfter": "A",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "4★"
+   },
+   {
+    "skillId": "fahniazz/minecraft-shorts",
+    "tmBefore": null,
+    "tmAfter": 105.8,
+    "gradeBefore": null,
+    "gradeAfter": "A",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "3★"
+   },
+   {
+    "skillId": "fahniazz/minecraft-story",
+    "tmBefore": null,
+    "tmAfter": 105.8,
+    "gradeBefore": null,
+    "gradeAfter": "A",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "4★"
+   },
+   {
+    "skillId": "firecrawl/firecrawl-build-onboarding",
+    "tmBefore": 49.9,
+    "tmAfter": null,
+    "gradeBefore": "C",
+    "gradeAfter": null,
+    "publishedStarsBefore": "2★",
+    "publishedStarsAfter": null
+   },
+   {
+    "skillId": "garrytan/gbrain-upgrade",
+    "tmBefore": 49.9,
+    "tmAfter": null,
+    "gradeBefore": "C",
+    "gradeAfter": null,
+    "publishedStarsBefore": "2★",
+    "publishedStarsAfter": null
+   },
+   {
+    "skillId": "garrytan/gstack-upgrade",
+    "tmBefore": 36.0,
+    "tmAfter": null,
+    "gradeBefore": "C",
+    "gradeAfter": null,
+    "publishedStarsBefore": "2★",
+    "publishedStarsAfter": null
+   },
+   {
+    "skillId": "garrytan/setup-browser-cookies",
+    "tmBefore": 36.0,
+    "tmAfter": null,
+    "gradeBefore": "C",
+    "gradeAfter": null,
+    "publishedStarsBefore": "2★",
+    "publishedStarsAfter": null
+   },
+   {
+    "skillId": "garrytan/setup-deploy",
+    "tmBefore": 36.0,
+    "tmAfter": null,
+    "gradeBefore": "C",
+    "gradeAfter": null,
+    "publishedStarsBefore": "2★",
+    "publishedStarsAfter": null
+   },
+   {
+    "skillId": "garrytan/setup-gbrain",
+    "tmBefore": 36.0,
+    "tmAfter": null,
+    "gradeBefore": "C",
+    "gradeAfter": null,
+    "publishedStarsBefore": "2★",
+    "publishedStarsAfter": null
+   },
+   {
+    "skillId": "garrytan/sync-gbrain",
+    "tmBefore": 36.0,
+    "tmAfter": null,
+    "gradeBefore": "C",
+    "gradeAfter": null,
+    "publishedStarsBefore": "2★",
+    "publishedStarsAfter": null
+   },
+   {
+    "skillId": "greensock/gsap-scrolltrigger",
+    "tmBefore": null,
+    "tmAfter": 135.28,
+    "gradeBefore": null,
+    "gradeAfter": "A",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "4★"
+   },
+   {
+    "skillId": "gsd-build/get-shit-done",
+    "tmBefore": 169.31,
+    "tmAfter": null,
+    "gradeBefore": "A",
+    "gradeAfter": null,
+    "publishedStarsBefore": "4★",
+    "publishedStarsAfter": null
+   },
+   {
+    "skillId": "gsd-build/gsd-discuss-phase",
+    "tmBefore": 49.9,
+    "tmAfter": null,
+    "gradeBefore": "C",
+    "gradeAfter": null,
+    "publishedStarsBefore": "2★",
+    "publishedStarsAfter": null
+   },
+   {
+    "skillId": "gsd-build/gsd-execute-phase",
+    "tmBefore": 49.9,
+    "tmAfter": null,
+    "gradeBefore": "C",
+    "gradeAfter": null,
+    "publishedStarsBefore": "2★",
+    "publishedStarsAfter": null
+   },
+   {
+    "skillId": "gsd-build/gsd-plan-phase",
+    "tmBefore": 49.9,
+    "tmAfter": null,
+    "gradeBefore": "C",
+    "gradeAfter": null,
+    "publishedStarsBefore": "2★",
+    "publishedStarsAfter": null
+   },
+   {
+    "skillId": "gsd-build/gsd-ship",
+    "tmBefore": 49.9,
+    "tmAfter": null,
+    "gradeBefore": "C",
+    "gradeAfter": null,
+    "publishedStarsBefore": "2★",
+    "publishedStarsAfter": null
+   },
+   {
+    "skillId": "gsd-build/gsd-verify-work",
+    "tmBefore": 52.56,
+    "tmAfter": null,
+    "gradeBefore": "B",
+    "gradeAfter": null,
+    "publishedStarsBefore": "3★",
+    "publishedStarsAfter": null
+   },
+   {
+    "skillId": "heygen-com/remotion-to-hyperframes",
+    "tmBefore": 49.9,
+    "tmAfter": null,
+    "gradeBefore": "C",
+    "gradeAfter": null,
+    "publishedStarsBefore": "2★",
+    "publishedStarsAfter": null
+   },
+   {
+    "skillId": "img2threejs/img2threejs",
+    "tmBefore": null,
+    "tmAfter": 130.15,
+    "gradeBefore": null,
+    "gradeAfter": "A",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "4★"
+   },
+   {
+    "skillId": "jpoutrin/create-plugin",
+    "tmBefore": 7.14,
+    "tmAfter": null,
+    "gradeBefore": "ungraded",
+    "gradeAfter": null,
+    "publishedStarsBefore": "1★",
+    "publishedStarsAfter": null
+   },
+   {
+    "skillId": "k-dense-ai/deepchem",
+    "tmBefore": null,
+    "tmAfter": 111.0,
+    "gradeBefore": null,
+    "gradeAfter": "A",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "3★"
+   },
+   {
+    "skillId": "k-dense-ai/pymc",
+    "tmBefore": null,
+    "tmAfter": 120.0,
+    "gradeBefore": null,
+    "gradeAfter": "A",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "3★"
+   },
+   {
+    "skillId": "k-dense-ai/pytorch-lightning",
+    "tmBefore": null,
+    "tmAfter": 41.0,
+    "gradeBefore": null,
+    "gradeAfter": "C",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "2★"
+   },
+   {
+    "skillId": "k-dense-ai/qiskit",
+    "tmBefore": null,
+    "tmAfter": 48.96,
+    "gradeBefore": null,
+    "gradeAfter": "C",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "2★"
+   },
+   {
+    "skillId": "k-dense-ai/scanpy",
+    "tmBefore": null,
+    "tmAfter": 50.0,
+    "gradeBefore": null,
+    "gradeAfter": "B",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "3★"
+   },
+   {
+    "skillId": "k-dense-ai/stable-baselines3",
+    "tmBefore": null,
+    "tmAfter": 50.0,
+    "gradeBefore": null,
+    "gradeAfter": "B",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "3★"
+   },
+   {
+    "skillId": "k-dense-ai/torch-geometric",
+    "tmBefore": null,
+    "tmAfter": 111.0,
+    "gradeBefore": null,
+    "gradeAfter": "A",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "3★"
+   },
+   {
+    "skillId": "k-dense-ai/transformers",
+    "tmBefore": null,
+    "tmAfter": 50.0,
+    "gradeBefore": null,
+    "gradeAfter": "B",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "3★"
+   },
+   {
+    "skillId": "kishorkukreja/inventory-optimization",
+    "tmBefore": 13.31,
+    "tmAfter": 35.3,
+    "gradeBefore": "ungraded",
+    "gradeAfter": "C",
+    "publishedStarsBefore": "1★",
+    "publishedStarsAfter": "2★"
+   },
+   {
+    "skillId": "majiayu000/edge-model-compression",
+    "tmBefore": 0.0,
+    "tmAfter": null,
+    "gradeBefore": "ungraded",
+    "gradeAfter": null,
+    "publishedStarsBefore": "1★",
+    "publishedStarsAfter": null
+   },
+   {
+    "skillId": "majidmanzarpour/threejs-audio-generator",
+    "tmBefore": null,
+    "tmAfter": 49.9,
+    "gradeBefore": null,
+    "gradeAfter": "C",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "2★"
+   },
+   {
+    "skillId": "majidmanzarpour/threejs-debug-profiler",
+    "tmBefore": null,
+    "tmAfter": 49.9,
+    "gradeBefore": null,
+    "gradeAfter": "C",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "2★"
+   },
+   {
+    "skillId": "majidmanzarpour/threejs-game-director",
+    "tmBefore": null,
+    "tmAfter": 92.65,
+    "gradeBefore": null,
+    "gradeAfter": "B",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "3★"
+   },
+   {
+    "skillId": "majidmanzarpour/threejs-game-ui-designer",
+    "tmBefore": null,
+    "tmAfter": 49.9,
+    "gradeBefore": null,
+    "gradeAfter": "C",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "2★"
+   },
+   {
+    "skillId": "majidmanzarpour/threejs-gameplay-systems",
+    "tmBefore": null,
+    "tmAfter": 49.9,
+    "gradeBefore": null,
+    "gradeAfter": "C",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "2★"
+   },
+   {
+    "skillId": "majidmanzarpour/threejs-image-generator",
+    "tmBefore": null,
+    "tmAfter": 49.9,
+    "gradeBefore": null,
+    "gradeAfter": "C",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "2★"
+   },
+   {
+    "skillId": "majidmanzarpour/threejs-qa-release",
+    "tmBefore": null,
+    "tmAfter": 49.9,
+    "gradeBefore": null,
+    "gradeAfter": "C",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "2★"
+   },
+   {
+    "skillId": "mankidev/antialgorithm",
+    "tmBefore": null,
+    "tmAfter": 115.68,
+    "gradeBefore": null,
+    "gradeAfter": "A",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "4★"
+   },
+   {
+    "skillId": "martin-stepanoski/nielsen-heuristics-audit",
+    "tmBefore": null,
+    "tmAfter": 31.93,
+    "gradeBefore": null,
+    "gradeAfter": "C",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "2★"
+   },
+   {
+    "skillId": "mattpocock/setup-matt-pocock-skills",
+    "tmBefore": 56.21,
+    "tmAfter": null,
+    "gradeBefore": "B",
+    "gradeAfter": null,
+    "publishedStarsBefore": "3★",
+    "publishedStarsAfter": null
+   },
+   {
+    "skillId": "mattpocock/tdd",
+    "tmBefore": 50.0,
+    "tmAfter": 50.0,
+    "gradeBefore": "B",
+    "gradeAfter": "B",
+    "publishedStarsBefore": "2★",
+    "publishedStarsAfter": "3★"
+   },
+   {
+    "skillId": "mizchi/explainer",
+    "tmBefore": null,
+    "tmAfter": 63.85,
+    "gradeBefore": null,
+    "gradeAfter": "B",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "3★"
+   },
+   {
+    "skillId": "open-gsd/get-shit-done",
+    "tmBefore": null,
+    "tmAfter": 169.31,
+    "gradeBefore": null,
+    "gradeAfter": "A",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "4★"
+   },
+   {
+    "skillId": "open-gsd/gsd-discuss-phase",
+    "tmBefore": null,
+    "tmAfter": 49.9,
+    "gradeBefore": null,
+    "gradeAfter": "C",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "2★"
+   },
+   {
+    "skillId": "open-gsd/gsd-execute-phase",
+    "tmBefore": null,
+    "tmAfter": 49.9,
+    "gradeBefore": null,
+    "gradeAfter": "C",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "2★"
+   },
+   {
+    "skillId": "open-gsd/gsd-plan-phase",
+    "tmBefore": null,
+    "tmAfter": 49.9,
+    "gradeBefore": null,
+    "gradeAfter": "C",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "2★"
+   },
+   {
+    "skillId": "open-gsd/gsd-ship",
+    "tmBefore": null,
+    "tmAfter": 49.9,
+    "gradeBefore": null,
+    "gradeAfter": "C",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "2★"
+   },
+   {
+    "skillId": "open-gsd/gsd-verify-work",
+    "tmBefore": null,
+    "tmAfter": 52.56,
+    "gradeBefore": null,
+    "gradeAfter": "B",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "3★"
+   },
+   {
+    "skillId": "panniantong/agent-reach",
+    "tmBefore": 260.83,
+    "tmAfter": 260.83,
+    "gradeBefore": "A",
+    "gradeAfter": "A",
+    "publishedStarsBefore": "3★",
+    "publishedStarsAfter": "4★"
+   },
+   {
+    "skillId": "remi-kailli/procedural-blender-animation",
+    "tmBefore": null,
+    "tmAfter": 56.06,
+    "gradeBefore": null,
+    "gradeAfter": "B",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "3★"
+   },
+   {
+    "skillId": "remi-kailli/three-d-body-animation",
+    "tmBefore": null,
+    "tmAfter": 49.9,
+    "gradeBefore": null,
+    "gradeAfter": "C",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "2★"
+   },
+   {
+    "skillId": "remi-kailli/three-d-character-modeling",
+    "tmBefore": null,
+    "tmAfter": 49.9,
+    "gradeBefore": null,
+    "gradeAfter": "C",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "2★"
+   },
+   {
+    "skillId": "remi-kailli/three-d-face-modeling",
+    "tmBefore": null,
+    "tmAfter": 49.9,
+    "gradeBefore": null,
+    "gradeAfter": "C",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "2★"
+   },
+   {
+    "skillId": "remi-kailli/three-d-modeling",
+    "tmBefore": null,
+    "tmAfter": 49.9,
+    "gradeBefore": null,
+    "gradeAfter": "C",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "2★"
+   },
+   {
+    "skillId": "remi-kailli/three-d-quality-review",
+    "tmBefore": null,
+    "tmAfter": 49.9,
+    "gradeBefore": null,
+    "gradeAfter": "C",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "2★"
+   },
+   {
+    "skillId": "remi-kailli/three-d-staging",
+    "tmBefore": null,
+    "tmAfter": 49.9,
+    "gradeBefore": null,
+    "gradeAfter": "C",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "2★"
+   },
+   {
+    "skillId": "scrolltide/scrolltide-ai-studio",
+    "tmBefore": null,
+    "tmAfter": 78.75,
+    "gradeBefore": null,
+    "gradeAfter": "B",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "3★"
+   },
+   {
+    "skillId": "tielixir/blender-anything",
+    "tmBefore": null,
+    "tmAfter": 115.56,
+    "gradeBefore": null,
+    "gradeAfter": "A",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "4★"
+   },
+   {
+    "skillId": "trailhq/graft",
+    "tmBefore": 145.16,
+    "tmAfter": null,
+    "gradeBefore": "A",
+    "gradeAfter": null,
+    "publishedStarsBefore": "4★",
+    "publishedStarsAfter": null
+   },
+   {
+    "skillId": "trailhq/trail-code",
+    "tmBefore": null,
+    "tmAfter": 145.16,
+    "gradeBefore": null,
+    "gradeAfter": "A",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "4★"
+   },
+   {
+    "skillId": "xquik-dev/hermes-tweet",
+    "tmBefore": null,
+    "tmAfter": 42.47,
+    "gradeBefore": null,
+    "gradeAfter": "C",
+    "publishedStarsBefore": null,
+    "publishedStarsAfter": "2★"
+   },
+   {
+    "skillId": "yylo-dev/plan-ledger-tasks-yylo",
+    "tmBefore": 0.0,
+    "tmAfter": 40.45,
+    "gradeBefore": "ungraded",
+    "gradeAfter": "C",
+    "publishedStarsBefore": "1★",
+    "publishedStarsAfter": "2★"
+   },
+   {
+    "skillId": "zhaoxuya520/reverse-skill",
+    "tmBefore": 127.37,
+    "tmAfter": 127.37,
+    "gradeBefore": "A",
+    "gradeAfter": "A",
+    "publishedStarsBefore": "2★",
+    "publishedStarsAfter": "4★"
+   }
+  ]
+ },
+ "rankChanges": [
+  {
+   "id": "browser-use/browser-harness",
+   "fromLevel": "3★",
+   "toLevel": "4★"
+  },
+  {
+   "id": "cis2042/product-design-harness",
+   "fromLevel": "2★",
+   "toLevel": "1★"
+  },
+  {
+   "id": "emilkowalski/apple-design",
+   "fromLevel": "2★",
+   "toLevel": "3★"
+  },
+  {
+   "id": "emilkowalski/emil-design-eng",
+   "fromLevel": "2★",
+   "toLevel": "3★"
+  },
+  {
+   "id": "k-dense-ai/deepchem",
+   "fromLevel": "1★",
+   "toLevel": "3★"
+  },
+  {
+   "id": "k-dense-ai/pymc",
+   "fromLevel": "1★",
+   "toLevel": "3★"
+  },
+  {
+   "id": "k-dense-ai/pytorch-lightning",
+   "fromLevel": "1★",
+   "toLevel": "2★"
+  },
+  {
+   "id": "k-dense-ai/qiskit",
+   "fromLevel": "1★",
+   "toLevel": "2★"
+  },
+  {
+   "id": "k-dense-ai/scanpy",
+   "fromLevel": "1★",
+   "toLevel": "3★"
+  },
+  {
+   "id": "k-dense-ai/stable-baselines3",
+   "fromLevel": "1★",
+   "toLevel": "3★"
+  },
+  {
+   "id": "k-dense-ai/torch-geometric",
+   "fromLevel": "1★",
+   "toLevel": "3★"
+  },
+  {
+   "id": "k-dense-ai/transformers",
+   "fromLevel": "1★",
+   "toLevel": "3★"
+  },
+  {
+   "id": "martin-stepanoski/nielsen-heuristics-audit",
+   "fromLevel": "1★",
+   "toLevel": "2★"
+  },
+  {
+   "id": "mattpocock/tdd",
+   "fromLevel": "2★",
+   "toLevel": "3★"
+  },
+  {
+   "id": "panniantong/agent-reach",
+   "fromLevel": "3★",
+   "toLevel": "4★"
+  },
+  {
+   "id": "xquik-dev/hermes-tweet",
+   "fromLevel": "1★",
+   "toLevel": "2★"
+  },
+  {
+   "id": "zhaoxuya520/reverse-skill",
+   "fromLevel": "2★",
+   "toLevel": "4★"
+  }
+ ],
+ "evidenceDeltas": [
+  {
+   "kind": "generic",
+   "id": "agent-memory-learning",
+   "beforeCount": 2,
+   "afterCount": 0,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "4d6f5c59a6d3e3a814b500578f2280d15cff13a25bf9663aeae5c27fa8c9c821",
+   "afterDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+   "kind": "generic",
+   "id": "code-explain",
+   "beforeCount": 2,
+   "afterCount": 2,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "dec41484fa8053507fe017b3647f9939835a8c8d7c081ba63d6933c1ce619a33",
+   "afterDigest": "2fc84eccdefe5b77a93ad14f7ef56b44a4142e321e13cd2d400702db09325f37"
+  },
+  {
+   "kind": "generic",
+   "id": "few-shot-learning",
+   "beforeCount": 1,
+   "afterCount": 1,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "743fef21108c3d86d110a6b1de0fdc0a40dd3d8d6bacc2f726f2615b5b2388a2",
+   "afterDigest": "5a0a3879c26877ae9d52211d54d312b9cb4bc2d21f417af0a3e5765cf8578e3e"
+  },
+  {
+   "kind": "generic",
+   "id": "fine-tune",
+   "beforeCount": 3,
+   "afterCount": 3,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "095a915f58f1ec8cf280e1c6e1b3bffca1bc487051803b0f894f228d0e6dc2dd",
+   "afterDigest": "1042fa2ac53e4a2a86bc822da5c130679fd68cc32e1906fa1a5405cd3f74abf3"
+  },
+  {
+   "kind": "generic",
+   "id": "image-caption",
+   "beforeCount": 1,
+   "afterCount": 1,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "c7069d6429778adcab0a3afe9879f7a9639a1c75c252ecaa4e97cddd90109c9b",
+   "afterDigest": "9e9abdd47410bc56fc6242cc0db3c8389c147ddaa15b138e2d20d61dc6b58757"
+  },
+  {
+   "kind": "generic",
+   "id": "issue-triage",
+   "beforeCount": 2,
+   "afterCount": 2,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "a4d53a8f5722db60f7970cff32547fd0befa8606bbc6f0cba8ad9e744d0e49a5",
+   "afterDigest": "f8d112dcd18ea090cdd78dfdd5eb0217c4d3fcbbc8a11544f742aa546e5b3f5b"
+  },
+  {
+   "kind": "generic",
+   "id": "knowledge-graph-build",
+   "beforeCount": 3,
+   "afterCount": 3,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "d881bb4f6b9c117a5312bd350c5685ea94825e8d21f8107dddb166c49c5b5332",
+   "afterDigest": "15e9bc1c3197ee13407d07446f1032e7ee535c284f92fa818bb9c9e8f65fad25"
+  },
+  {
+   "kind": "generic",
+   "id": "mcp-server-creation",
+   "beforeCount": 3,
+   "afterCount": 3,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "8b859cb6390afac323dac06045beb24de1426471f27a209b6635743deb8cdbb1",
+   "afterDigest": "3066399094db5d1ce1f4fca81e80bf7f43b6bc116eda64074c8ed96b9fbafc28"
+  },
+  {
+   "kind": "generic",
+   "id": "ontology-alignment",
+   "beforeCount": 3,
+   "afterCount": 3,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "4d24265a4d025f8ba37b1068ef36e23b50c81c794e255bdd32e06ac256fe5fa4",
+   "afterDigest": "1e7112fd5d67d302733e52022300bcd155c7305df9409b39e5a5115615339f6f"
+  },
+  {
+   "kind": "generic",
+   "id": "optical-character-recognition",
+   "beforeCount": 2,
+   "afterCount": 2,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "032ea8c23e20c485b6fe435a3ba9cfa18c0107f69daa7471aa4a7a32dd7b18b6",
+   "afterDigest": "207e6913908ef7f4694d4a78c3d0ce8ad932387866f76e63ba85e26bcb9dd0a1"
+  },
+  {
+   "kind": "generic",
+   "id": "performance-tuning",
+   "beforeCount": 1,
+   "afterCount": 0,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "a9cdeb57740aa11dac1fd2a9402fd3da05b7a5bdf6cf0acb927d70b4f1b06ae2",
+   "afterDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+   "kind": "generic",
+   "id": "real-time-voice-assistant",
+   "beforeCount": 3,
+   "afterCount": 3,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "dfa48108b5c4800efe5819877e48afc7551e071654963cfd6d1bad0c244c7e5c",
+   "afterDigest": "740fc3f96cc96e967d9b0add20b935f3572bb6de751981c70ac1ca2f5db34c1f"
+  },
+  {
+   "kind": "generic",
+   "id": "sentiment-analysis",
+   "beforeCount": 9,
+   "afterCount": 9,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "ab264aae75324f7f2743a3e115070b43406ebd3658852152e052d0e803f20961",
+   "afterDigest": "4610e76f7574921042264756ef6c75dd94eda0f3f9881cd5a519f6550d9f799c"
+  },
+  {
+   "kind": "generic",
+   "id": "text-to-speech",
+   "beforeCount": 1,
+   "afterCount": 1,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "2224c6c7176b63d0cb2e1a2d0f804a07d6d326d7745a628812eab26838fac847",
+   "afterDigest": "3ec916a904c1521853b1c6d22df2f1bb48afbdc6e3834b39d19a5a8ca6cc7445"
+  },
+  {
+   "kind": "generic",
+   "id": "time-series-forecasting",
+   "beforeCount": 3,
+   "afterCount": 3,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "07518e8ffa5a1ea76f9d73186a41427c86cea68b5376b546882600a8c3746cac",
+   "afterDigest": "c1cacf4721b841efce0d3bafa8d0eaad060096d71bc55b2367c15a4dad72cc42"
+  },
+  {
+   "kind": "generic",
+   "id": "vision-qa",
+   "beforeCount": 2,
+   "afterCount": 2,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "398ae5807f937d329de0316fa9e4d1fb4aebfc33644c340db07058aa539d49a2",
+   "afterDigest": "457a6c63db68744e399f2922c659ca7c428309632e4b55a435c4fe9f9b86d977"
+  },
+  {
+   "kind": "named",
+   "id": "browser-use/browser-harness",
+   "beforeCount": 5,
+   "afterCount": 4,
+   "addedUrls": [],
+   "removedUrls": [
+    "https://browser-use.com/posts/online-mind2web-benchmark"
+   ],
+   "beforeDigest": "a74c1eac9729276418a8c5f7ef633b736446e48dc7fdf9500fe98a3652754010",
+   "afterDigest": "10ede5feed5ed39f7f97a64c736fcbf79dd19e77722ef65649476ca723e88834"
+  },
+  {
+   "kind": "named",
+   "id": "favorchurch/speak-like-favor",
+   "beforeCount": 2,
+   "afterCount": 2,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "40a3b463450d1600089c616f2629e7c6bacc6efc54bfa62e3bd329b413cdc2f3",
+   "afterDigest": "1d61c4efd4751d78a1dd04894754bb264f4024af13eec167ff8949fffa06ff41"
+  },
+  {
+   "kind": "named",
+   "id": "firecrawl/firecrawl-skills",
+   "beforeCount": 3,
+   "afterCount": 2,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "b3cf3a4198921c73dcf7dc14af52d27bb683795f3d7515dbb68425c723063b33",
+   "afterDigest": "a422ce6cf02fc1ec5dd6f77a1fb88a40368bc51542ee4d3e082373e455b69e65"
+  },
+  {
+   "kind": "named",
+   "id": "kishorkukreja/inventory-optimization",
+   "beforeCount": 1,
+   "afterCount": 1,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "143f6999a2f5be4c2545964c28ab25c7ad06fab744dcf8096b8115f150af8bce",
+   "afterDigest": "cf5fdfd9208efa5557677fd51baa5cb146903c1031cbdf60f3bf2265615fe43b"
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/ask-matt",
+   "beforeCount": 6,
+   "afterCount": 5,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "6dbda31435fb6e497c7860d0c46e4da9a5b01d0bfdb0eebe0f905026d4a57de1",
+   "afterDigest": "e23f9a87916ee0e6fa69003833416221fbeeba719f486b366cc3df1b01487818"
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/codebase-design",
+   "beforeCount": 4,
+   "afterCount": 3,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "4b3f91459156a2e5ccbad2255ded308ce3ce1e0901b6f4118f30ada07c5fcc4f",
+   "afterDigest": "86e20d4ed8e3755cf2c98296253623b664d4cdeae1fb9036540c139529892847"
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/diagnosing-bugs",
+   "beforeCount": 4,
+   "afterCount": 3,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "bef670951988323cd65fa022e26a844e6c75cd9a5af61a290660cd4f8274d911",
+   "afterDigest": "12afdda59f9937a1678340dfeb82b0db8c7bbb3899b4de822f3811a3758fc331"
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/domain-modeling",
+   "beforeCount": 4,
+   "afterCount": 3,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "2f2b995d3293d2c3cd669d986fcd725150a4c859d4c4d329a764b4cdc62a5a2f",
+   "afterDigest": "6b850271025d6137429dca7cb38e3decf0b7b0eba30d5f70a96f90ba748b59e0"
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/git-guardrails-claude-code",
+   "beforeCount": 4,
+   "afterCount": 3,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "870e23c28ffaed23967c77cb245a2ee4d449a524f844055da75dabbab42dd75a",
+   "afterDigest": "e209fde9c3665cbae9b7c271592d6431897ec3cffddbd956c57bce8edbbbfc80"
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/grilling",
+   "beforeCount": 4,
+   "afterCount": 3,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "1172be0e250546ed48da67d76f3e55893a3bcb37ab7a1bca99e05ce4ffe1bd8f",
+   "afterDigest": "91df5f56e41b24bd53992450314c9f97e196eae60428c8ded1fb7d18e6021208"
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/implement",
+   "beforeCount": 4,
+   "afterCount": 3,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "faa85605763f3cf9037ce061d826ecd8c3c720b12cafa39bfbe39549dbdef04b",
+   "afterDigest": "16c4d8d253382782a033ad098cc10074fd1565445ebdee21463407d6191a42b0"
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/migrate-to-shoehorn",
+   "beforeCount": 4,
+   "afterCount": 3,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "5b532cde98c1d1d14ec959e216390e233d13007b3c870168164b7fd42568e182",
+   "afterDigest": "d71514fb34c3a5e78a63fbe6259f97ab10db24b420364d9ec6f685827cfa64fb"
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/resolving-merge-conflicts",
+   "beforeCount": 4,
+   "afterCount": 3,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "8113bdd60d536f840c3c114e501a8208229bfdcb61c578c808f7ec657729235c",
+   "afterDigest": "df0b3f2ef31bd2c8a74ef069a071a269d5e1f32f9c75bd3d5868ae715e8b2ab1"
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/scaffold-exercises",
+   "beforeCount": 4,
+   "afterCount": 3,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "585be166cef3aedc6f6209c6a6a9ab2a33fc10137d2f0bab98c5b4405ba5ed4a",
+   "afterDigest": "39fb57dff5c3552ad8458643651b0f0a2d24fef5f094bffa8affb843d293f8b1"
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/setup-pre-commit",
+   "beforeCount": 4,
+   "afterCount": 3,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "93f877926596fafdda14f420988fadbf044bb095208ccdad521652b1066a6857",
+   "afterDigest": "1bd6eaec4304aaa6d29bda37b1cd797de7a75ce3672a323bdbc95337ffaf31b8"
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/tdd",
+   "beforeCount": 4,
+   "afterCount": 3,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "1f42536d0b2ba5d1621b44143845a1e0621c27f3d2201d309e7756eadd4273d9",
+   "afterDigest": "b29d586a01a14b64afa325c12f0464eef96283dbe5257d4b478bc55650c35f6d"
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/teach",
+   "beforeCount": 4,
+   "afterCount": 3,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "c066ac0b2c1793bc554b0d304adc4cd048ec241cba0b03b2ae6d7d09589a2fcc",
+   "afterDigest": "fcc7ead5389a52d42094f65b78d0695bf46b34ebf5ec9b3e4ec4f7175da462d0"
+  },
+  {
+   "kind": "named",
+   "id": "mattpocock/writing-for-agents",
+   "beforeCount": 4,
+   "afterCount": 3,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "fe71d1feda9b7c737c9e99d386064b6549a5c23a265a6a4dbb4643ad02c6de97",
+   "afterDigest": "96ced4724bb3705bd56d71d453e2e8376b192b130af50a0dfcb2ccc0bd62f452"
+  },
+  {
+   "kind": "named",
+   "id": "obra/brainstorming",
+   "beforeCount": 6,
+   "afterCount": 5,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "ab4750c46f2978fab26183b7a5107b5e4c7d55efef2ac1df184e4159ca9fc99a",
+   "afterDigest": "a32f106264085d9586c66ba5127705e4cd19f2da6c60ee29d32c660107e55466"
+  },
+  {
+   "kind": "named",
+   "id": "obra/executing-plans",
+   "beforeCount": 5,
+   "afterCount": 4,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "77aeea4ed57a78e993db87087a3d2b05cba308eed0545c335ce120b25d877ac3",
+   "afterDigest": "e0fd624cebb220a82ed875759a44f2ebc9c2f6db5f88235fb26d591aa62b1815"
+  },
+  {
+   "kind": "named",
+   "id": "obra/subagent-driven-development",
+   "beforeCount": 8,
+   "afterCount": 7,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "9b21a16dc144f112faa64183a60a01c99794eeefebece1230bb976ac3f63bb5f",
+   "afterDigest": "a208d0d1ad9977e87a7d0fdc8d56ad62ba17346f8d2b31f080cc24abfb505779"
+  },
+  {
+   "kind": "named",
+   "id": "obra/systematic-debugging",
+   "beforeCount": 4,
+   "afterCount": 3,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "7cf1af403e5eea5433bf7103399a8bfc90929dd62f0bc0f24bde6b5246b03444",
+   "afterDigest": "b32c3aa000584a9eb0e649d9b80cba7a54e3bb032222d363455d9efd04052f41"
+  },
+  {
+   "kind": "named",
+   "id": "obra/using-git-worktrees",
+   "beforeCount": 7,
+   "afterCount": 6,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "ebed653120cfad406488726cd4e64bb5c8f083366be158cfe30750f3a22e41c7",
+   "afterDigest": "602a03e5260929044a29d37e24c26a4bca43cec79684965859badb491d9e616f"
+  },
+  {
+   "kind": "named",
+   "id": "obra/verification-before-completion",
+   "beforeCount": 5,
+   "afterCount": 4,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "9e2d4bed34f7d8e693748691f6769adb4ffd3e4e57e791ab5c742a5d1324c9b6",
+   "afterDigest": "2af3976f4092ab570ed61c14d422bcfd87e3671d46b639b2f16d786b10546740"
+  },
+  {
+   "kind": "named",
+   "id": "obra/writing-plans",
+   "beforeCount": 8,
+   "afterCount": 7,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "b8050cd2a6adc28c5c0c839a6dba49d58ad9e8be40be398c1dd1e9cc962a3231",
+   "afterDigest": "00d2efc837a398eb999819359f2b49834426014eeb17381fba4b2a80f97c2479"
+  },
+  {
+   "kind": "named",
+   "id": "pbakaus/impeccable",
+   "beforeCount": 3,
+   "afterCount": 3,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "24798d36b5a4e2c0bea7c0c161ab620e25952ccd6ed30b750d7ec5834563dd83",
+   "afterDigest": "4668989039be3963ebee0693508708753c95618be1e4fa1357a797c590a816d5"
+  },
+  {
+   "kind": "named",
+   "id": "ruvnet/ruflo",
+   "beforeCount": 5,
+   "afterCount": 4,
+   "addedUrls": [],
+   "removedUrls": [],
+   "beforeDigest": "3a4cd407afa8655498aadca8967403bb874b1b398e4f86556f58c994b73b203e",
+   "afterDigest": "8378f544bf69c6527016e29a82905e133891d20485ed5ce70a1dd48a3e25ef1c"
+  },
+  {
+   "kind": "named",
+   "id": "yylo-dev/plan-ledger-tasks-yylo",
+   "beforeCount": 1,
+   "afterCount": 2,
+   "addedUrls": [
+    "https://github.com/sickn33/agentic-awesome-skills/blob/ee8ccaad5d3e1ffc7b31dd236e54e0aadf0bba3b/skills/plan-ledger-tasks-yylo/SKILL.md"
+   ],
+   "removedUrls": [],
+   "beforeDigest": "5d1982633b3ea4c6e07b3d220a07b484c823a4559551219968aac18d6d5dd4a6",
+   "afterDigest": "859fa828b00f6950c313e3b4f988991c8f5de63dc73484ce0ce441852f49e992"
+  }
+ ]
+}

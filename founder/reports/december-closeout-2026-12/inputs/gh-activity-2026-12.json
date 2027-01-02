@@ -1,0 +1,4739 @@
+{
+ "capturedAtUtc": "2027-01-02T03:19:49Z",
+ "window": [
+  "2026-12-01T00:00:00Z",
+  "2027-01-01T00:00:00Z"
+ ],
+ "calls": [
+  "GET repos/gaia-research/gaia-skill-tree/pulls?state=all&sort=updated&direction=desc&per_page=100 pages 1-3 (stopped once updated_at < 2026-12-01; any PR merged or closed in December has updated_at >= that time)",
+  "GET repos/gaia-research/gaia-skill-tree/pulls?state=all&sort=created&direction=desc&per_page=100 pages 1-4",
+  "GET repos/gaia-research/gaia-skill-tree/issues?state=all&since=2026-12-01T00:00:00Z&per_page=100 pages 1-4 (complete: last page 94)",
+  "GET repos/gaia-research/gaia-skill-tree/releases?per_page=50"
+ ],
+ "coverage": "Complete for the window: issue pages ended short of the page size; PR pages reached updated_at before the window start. Serial calls, 12 requests.",
+ "summary": {
+  "prsMerged": 186,
+  "prsOpened": 228,
+  "prsClosedUnmerged": 25,
+  "issuesOpened": 65,
+  "issuesClosed": 101,
+  "releases": 3
+ },
+ "pulls": [
+  {
+   "number": 2493,
+   "title": "infra(watcher): weekly-gated legacy fanout cutover (inert until UPSTREAM_BATCH_STAGING=weekly)",
+   "state": "closed",
+   "draft": true,
+   "base": "main",
+   "head": "ccr-210135a3-ylvaqi",
+   "createdAt": "2026-11-23T07:29:16Z",
+   "mergedAt": null,
+   "closedAt": "2026-12-06T19:29:38Z",
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2506,
+   "title": "docs(founder): PR reconciliation round 2026-11-23 — handoff and records",
+   "state": "closed",
+   "draft": true,
+   "base": "main",
+   "head": "claude/gaia-skill-tree-reconcile-w6vakl",
+   "createdAt": "2026-11-23T19:03:40Z",
+   "mergedAt": null,
+   "closedAt": "2026-12-06T19:33:36Z",
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2525,
+   "title": "docs(en): routine 081 — star-change wording on contributing page",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "docs/routines/072",
+   "createdAt": "2026-11-25T01:09:29Z",
+   "mergedAt": "2026-12-06T19:37:41Z",
+   "closedAt": "2026-12-06T19:37:41Z",
+   "mergeCommit": "76c0123f91ff1c11f3e511932148090158d23f34",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2526,
+   "title": "fix(watcher): route scheduled runs to repo-envelope batch settlement (#2495 / #2512)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "fix/watcher-repo-envelope-2512",
+   "createdAt": "2026-11-25T06:18:36Z",
+   "mergedAt": "2026-12-06T19:29:22Z",
+   "closedAt": "2026-12-06T19:29:22Z",
+   "mergeCommit": "6efc4467e619345a39c99356252039d4495466c1",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2529,
+   "title": "docs(founder): November 2026 closeout campaign record",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "docs/november-closeout-campaign",
+   "createdAt": "2026-11-26T09:03:29Z",
+   "mergedAt": "2026-12-02T06:00:45Z",
+   "closedAt": "2026-12-02T06:00:45Z",
+   "mergeCommit": "4b65a184cd8fa91bb301016ce516bedc467359e3",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2554,
+   "title": "chore(auto): release v9.5.2 [skip-gen]",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "chore/auto-release-v9.5.2",
+   "createdAt": "2026-11-28T00:15:15Z",
+   "mergedAt": null,
+   "closedAt": "2026-12-02T16:07:10Z",
+   "mergeCommit": null,
+   "user": "github-actions[bot]"
+  },
+  {
+   "number": 2556,
+   "title": "November 2026 closeout — Phase II: November Meta reappraisal (meta aggregate)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/november-2026-meta",
+   "createdAt": "2026-11-28T00:24:21Z",
+   "mergedAt": "2026-12-02T20:40:53Z",
+   "closedAt": "2026-12-02T20:40:53Z",
+   "mergeCommit": "0f9042949ec0b741037723f9ae2d5a1d4aff415c",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2565,
+   "title": "feat(arbor): propose Sol Loop x Auto Office pair drafts (edge declaration + 2 observations)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "review/meta/arbor-sol-loop-x-auto-office-pair-20261129",
+   "createdAt": "2026-11-29T07:56:24Z",
+   "mergedAt": null,
+   "closedAt": "2026-12-01T06:16:12Z",
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2566,
+   "title": "founder(arbor): dependency audit + decision log, and D1 verified relinks (#2563)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "claude/arbor-dependency-heaven-integration-dp6s82",
+   "createdAt": "2026-11-29T07:57:03Z",
+   "mergedAt": "2026-12-07T18:21:10Z",
+   "closedAt": "2026-12-07T18:21:10Z",
+   "mergeCommit": "aafcc7452f73ab03624fac8f1f91421b095eb7f1",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2569,
+   "title": "curation(meta): restore Hermes Tweet to Named 2 stars (#2527)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "review/meta/nov30-hermes-tweet",
+   "createdAt": "2026-11-29T20:43:28Z",
+   "mergedAt": "2026-12-01T05:30:18Z",
+   "closedAt": "2026-12-01T05:30:18Z",
+   "mergeCommit": "1732a1f9b07bfe67b71377368993b628464c6c73",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2572,
+   "title": "cli(origin): published Named 2★+ Origin eligibility and support skills (#2527 HOLD-086/047)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "cli/nov30-origin-eligibility",
+   "createdAt": "2026-11-30T06:17:33Z",
+   "mergedAt": "2026-12-01T06:30:46Z",
+   "closedAt": "2026-12-01T06:30:46Z",
+   "mergeCommit": "b103fc64a4031de05d4e7ea8ae7664c328703d5d",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2573,
+   "title": "fix(infra): check OG PNG parity without writing to main (#2527)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "infra/nov30-og-png-parity",
+   "createdAt": "2026-11-30T06:24:39Z",
+   "mergedAt": "2026-12-01T07:18:17Z",
+   "closedAt": "2026-12-01T07:18:17Z",
+   "mergeCommit": "56d990d9dadfd4aa6ca1fa2ce4be66c3869f0793",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2577,
+   "title": "schema(named): optional supportSkill boolean (#2527 HOLD-047)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "schema/nov30-support-skill",
+   "createdAt": "2026-11-30T07:27:14Z",
+   "mergedAt": "2026-12-01T06:19:08Z",
+   "closedAt": "2026-12-01T06:19:08Z",
+   "mergeCommit": "2f85bd935349165fc6eac695b1e07bf8fff1e1da",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2578,
+   "title": "infra(scripts): Origin eligibility and support skills in the projection scripts (#2527)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "infra/nov30-origin-scripts",
+   "createdAt": "2026-11-30T07:27:28Z",
+   "mergedAt": "2026-12-01T06:43:44Z",
+   "closedAt": "2026-12-01T06:43:44Z",
+   "mergeCommit": "6fcededfba3abc56fc35246405a8d3c1a66c6660",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2579,
+   "title": "curation(meta): Origin eligibility regeneration + framework-upgrade support skills (#2527 HOLD-086/047)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "review/meta/nov30-origin-regen",
+   "createdAt": "2026-11-30T07:27:55Z",
+   "mergedAt": "2026-12-01T09:41:02Z",
+   "closedAt": "2026-12-01T09:41:02Z",
+   "mergeCommit": "018cc3835ace304ecced0a2a8e69b9a30b6575ad",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2581,
+   "title": "curation(meta): apply approved November clear-CLI closeout cards (#2527)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "review/meta/nov30-clear-cli",
+   "createdAt": "2026-11-30T07:34:26Z",
+   "mergedAt": "2026-12-01T04:53:22Z",
+   "closedAt": "2026-12-01T04:53:22Z",
+   "mergeCommit": "af303bd79853097115f4a62d4b99dbbc01629520",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2582,
+   "title": "curation(meta): add verified external proxy-containment evidence for yylo plan-ledger-tasks (#2527, HOLD-005)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "review/meta/nov30-yylo-containment",
+   "createdAt": "2026-11-30T07:42:20Z",
+   "mergedAt": "2026-12-01T06:08:24Z",
+   "closedAt": "2026-12-01T06:08:24Z",
+   "mergeCommit": "4aea889c83dcd42c1a68f2ce8e0ede06c5c80c94",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2585,
+   "title": "fix(adjudication): match founder approvals by target first (#2527)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "dev/nov30-adjudication-target-first",
+   "createdAt": "2026-12-01T03:44:32Z",
+   "mergedAt": "2026-12-01T04:16:59Z",
+   "closedAt": "2026-12-01T04:16:59Z",
+   "mergeCommit": "26a20bf7c00f977f8036dc3fb69fe95a567ece3f",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2586,
+   "title": "infra(upstream): change sensor and trace ledger (DEF-2, #2527)",
+   "state": "closed",
+   "draft": true,
+   "base": "main",
+   "head": "infra/upstream-change-sensor",
+   "createdAt": "2026-12-01T03:55:34Z",
+   "mergedAt": null,
+   "closedAt": "2026-12-01T04:20:42Z",
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2587,
+   "title": "Jev: single on/off switch with fallback; drop the monthly dollar envelope (DEF-3, #2527)",
+   "state": "closed",
+   "draft": true,
+   "base": "main",
+   "head": "cli/dec01-jev-switch",
+   "createdAt": "2026-12-01T04:13:52Z",
+   "mergedAt": null,
+   "closedAt": "2026-12-02T22:24:03Z",
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2588,
+   "title": "Sprint follow-through: Origin wording, nested-suite remover, CLI docs, #2562 flake (#2527)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "dev/dec01-sprint-followthrough",
+   "createdAt": "2026-12-01T04:39:50Z",
+   "mergedAt": "2026-12-01T07:17:51Z",
+   "closedAt": "2026-12-01T07:17:51Z",
+   "mergeCommit": "19d01abc488b7185c82e75581513a0433fad411c",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2589,
+   "title": "feat(arbor): Auto Office x Sol Loop pair findings (declaration, 2 observations, founder reading) + observed-relation labels",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/arbor-sol-loop-x-auto-office-findings-20261201",
+   "createdAt": "2026-12-01T04:41:54Z",
+   "mergedAt": "2026-12-01T06:15:52Z",
+   "closedAt": "2026-12-01T06:15:52Z",
+   "mergeCommit": "5e5aad73e097512f9d6279e528888b51d68bb727",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2590,
+   "title": "test(arbor): pin the two ruled subjects to their landed state (#2527)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "cli/dec01-arbor-exception-tighten",
+   "createdAt": "2026-12-01T04:54:24Z",
+   "mergedAt": "2026-12-01T05:26:42Z",
+   "closedAt": "2026-12-01T05:26:42Z",
+   "mergeCommit": "909378e8d19b907c82c173ef94b08e1f36c83809",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2595,
+   "title": "chore(auto): release v9.6.0 [skip-gen]",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "chore/auto-release-v9.6.0",
+   "createdAt": "2026-12-01T06:19:08Z",
+   "mergedAt": null,
+   "closedAt": "2026-12-02T16:07:14Z",
+   "mergeCommit": null,
+   "user": "github-actions[bot]"
+  },
+  {
+   "number": 2596,
+   "title": "cli: update-named --docs-link (links.docs); --installable false keeps provenance links (HOLD-055, #2593)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "cli/dec01-docs-link",
+   "createdAt": "2026-12-01T07:28:20Z",
+   "mergedAt": "2026-12-02T02:29:51Z",
+   "closedAt": "2026-12-02T02:29:51Z",
+   "mergeCommit": "d6fd52af3141a50d2ad1a913940bf5ae7a0f449d",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2597,
+   "title": "docs(meta): retire Champion; META §6.1 features the Origin holder first (#2527)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "dev/dec01-retire-champion",
+   "createdAt": "2026-12-01T07:33:09Z",
+   "mergedAt": "2026-12-01T08:18:46Z",
+   "closedAt": "2026-12-01T08:18:47Z",
+   "mergeCommit": "6361c62c4e37ecec259008d621a9adc3efb2cdf4",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2598,
+   "title": "schema(named): optional repositoryLineage declaration (HOLD-037)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "schema/dec01-evidence-lineage",
+   "createdAt": "2026-12-01T07:41:14Z",
+   "mergedAt": "2026-12-02T02:54:35Z",
+   "closedAt": "2026-12-02T02:54:35Z",
+   "mergeCommit": "2d937193fe4120614bf9043313e6d7e37fd91c21",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2599,
+   "title": "design(web): remove unloaded named-skills.js and plaque-reveal.js; fix stale Skills guidance (#2527)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "design/dec01-origin-first-grid",
+   "createdAt": "2026-12-01T07:41:40Z",
+   "mergedAt": "2026-12-01T09:41:35Z",
+   "closedAt": "2026-12-01T09:41:35Z",
+   "mergeCommit": "c3184a6ce89ab4e04044dd6c7aa907573ebd12b4",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2600,
+   "title": "cli(rename): safe cross-namespace and suite renames for gaia dev rename (#2592)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "cli/dec01-rename-namespace",
+   "createdAt": "2026-12-01T07:41:57Z",
+   "mergedAt": "2026-12-02T02:53:05Z",
+   "closedAt": "2026-12-02T02:53:05Z",
+   "mergeCommit": "8a74deec11ba184e462143df5d8978bbd4ad56d8",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2601,
+   "title": "feat(trust,cli): declared repository lineage, one source + cap across it (HOLD-037)",
+   "state": "closed",
+   "draft": false,
+   "base": "schema/dec01-evidence-lineage",
+   "head": "cli/dec01-evidence-lineage",
+   "createdAt": "2026-12-01T07:41:59Z",
+   "mergedAt": "2026-12-02T02:53:15Z",
+   "closedAt": "2026-12-02T02:53:15Z",
+   "mergeCommit": "b7a8392beab2f8a2d3af21f2f52cb51d9070e2c6",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2602,
+   "title": "curation(meta): December 1 packet dispositions (HOLD-017, HOLD-082, HOLD-001, K-Dense, HOLD-002, DEF-1)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "review/meta/dec01-packet-dispositions",
+   "createdAt": "2026-12-01T08:15:08Z",
+   "mergedAt": "2026-12-01T11:01:35Z",
+   "closedAt": "2026-12-01T11:01:35Z",
+   "mergeCommit": "235d0cc8fa6ec223a5dc8a40cb134ac9769ddd31",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2603,
+   "title": "schema(support): optional formerNamedId on support components (HOLD-047)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "schema/dec01-support-former-id",
+   "createdAt": "2026-12-01T09:02:33Z",
+   "mergedAt": "2026-12-02T03:03:52Z",
+   "closedAt": "2026-12-02T03:03:52Z",
+   "mergeCommit": "b86da4b5ff9b5ed0055fdce2266628022d58384a",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2604,
+   "title": "design(graph): Tree Explorer mouse controls follow Yggdrasil 3D (founder-gated)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "design/dec01-graph-mouse-controls",
+   "createdAt": "2026-12-01T09:41:28Z",
+   "mergedAt": "2026-12-01T10:03:34Z",
+   "closedAt": "2026-12-01T10:03:34Z",
+   "mergeCommit": "242a2fce3c89481abcaa2660b38d4538a95b3dd8",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2605,
+   "title": "design(skills): By capability lists Origin holders first (founder-gated)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "design/dec01-bycap-origin-first",
+   "createdAt": "2026-12-01T09:45:42Z",
+   "mergedAt": "2026-12-01T10:03:44Z",
+   "closedAt": "2026-12-01T10:03:44Z",
+   "mergeCommit": "2c20b3c62302684fff9d6e41f11a32f02435e996",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2606,
+   "title": "fix(gate): calibration toward the same target narrows drift, not new drift",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "infra/dec01-calibration-gate-narrowing",
+   "createdAt": "2026-12-01T10:09:01Z",
+   "mergedAt": "2026-12-01T11:01:22Z",
+   "closedAt": "2026-12-01T11:01:22Z",
+   "mergeCommit": "e7c2edef2e24acd79942095a9b3bd108f7b53280",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2607,
+   "title": "curation(meta): refresh hash-only TM stamps, re-stamp hermes-tweet expansion, redirect Graft link (HOLD-049)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "review/meta/dec01-stamps-graft-redirect",
+   "createdAt": "2026-12-01T10:25:46Z",
+   "mergedAt": "2026-12-01T12:05:37Z",
+   "closedAt": "2026-12-01T12:05:37Z",
+   "mergeCommit": "c38395ccd789eecbe5b040f28956f1cd1ea0bf46",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2609,
+   "title": "cli(support): gaia dev support migrate|add|rm|list, rm cascade, installer fixes (HOLD-047)",
+   "state": "closed",
+   "draft": false,
+   "base": "schema/dec01-support-former-id",
+   "head": "cli/dec01-support-verbs",
+   "createdAt": "2026-12-01T11:17:02Z",
+   "mergedAt": "2026-12-02T03:03:30Z",
+   "closedAt": "2026-12-02T03:03:30Z",
+   "mergeCommit": "248bdd6668198b3671d0bb90099f0867945c8e6f",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2610,
+   "title": "infra(support): meta-guard covers registry/support/**; CLI reference for dev support (HOLD-047)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "infra/dec01-support-meta-guard",
+   "createdAt": "2026-12-01T11:19:39Z",
+   "mergedAt": "2026-12-02T06:13:47Z",
+   "closedAt": "2026-12-02T06:13:47Z",
+   "mergeCommit": "e2155efb47a3e6958b8fa7ae23a75535f11b674c",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2611,
+   "title": "fix(install): commit-pinned links.github fail to install (git clone -b <sha>)",
+   "state": "closed",
+   "draft": true,
+   "base": "main",
+   "head": "cli/hotfix-commit-pinned-install",
+   "createdAt": "2026-12-01T12:34:47Z",
+   "mergedAt": null,
+   "closedAt": "2026-12-02T16:07:17Z",
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2612,
+   "title": "feat(cli): 4★+ live-usage gate (META §2.4, founder ruling 2026-12-01)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "cli/dec01-live-usage-gate",
+   "createdAt": "2026-12-01T13:21:46Z",
+   "mergedAt": "2026-12-02T02:55:48Z",
+   "closedAt": "2026-12-02T02:55:48Z",
+   "mergeCommit": "a7cdc61efeface9442ffba1b3a12a199c2d6f759",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2613,
+   "title": "fix(registry): clear README link on garrytan/gbrain suite root",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "review/meta/dec01-gbrain-root-link",
+   "createdAt": "2026-12-01T14:33:55Z",
+   "mergedAt": "2026-12-01T14:34:41Z",
+   "closedAt": "2026-12-01T14:34:41Z",
+   "mergeCommit": "2f2ede730619c31c84bed5285bd703b9825a2424",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2614,
+   "title": "curation(meta): migrate support skills to unranked support pieces — 9 of 9 (HOLD-047 step 4)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "review/meta/dec02-support-migrate",
+   "createdAt": "2026-12-02T03:52:13Z",
+   "mergedAt": "2026-12-02T05:55:24Z",
+   "closedAt": "2026-12-02T05:55:24Z",
+   "mergeCommit": "002a53c4f94ee73ad37d36d4dfd5142d76586f59",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2615,
+   "title": "meta(HOLD-049): rename trailhq/graft -> trailhq/trail-code (keep name)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "review/meta/dec02-graft-trail-code",
+   "createdAt": "2026-12-02T04:23:00Z",
+   "mergedAt": "2026-12-02T06:37:12Z",
+   "closedAt": "2026-12-02T06:37:12Z",
+   "mergeCommit": "0bcfde53f6536c9b21707fb36966130d05f0fd71",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2616,
+   "title": "cli: support migrate retires a record still unlocked in a user tree (HOLD-047)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "cli/dec02-support-migrate-unlocked",
+   "createdAt": "2026-12-02T04:34:58Z",
+   "mergedAt": "2026-12-02T05:54:52Z",
+   "closedAt": "2026-12-02T05:54:52Z",
+   "mergeCommit": "3292421ecabc2a683502f0141109b84db4426ddc",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2617,
+   "title": "meta(HOLD-037): GSD lineage declaration + move to open-gsd",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "review/meta/dec02-gsd-open-gsd",
+   "createdAt": "2026-12-02T04:43:07Z",
+   "mergedAt": "2026-12-02T06:31:12Z",
+   "closedAt": "2026-12-02T06:31:12Z",
+   "mergeCommit": "5644b1ad7a1ec1fe8534f9ed412fbcd77c66a552",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2619,
+   "title": "refactor(cli): retire the supportSkill mark and close HOLD-047 (option A steps 6–7)",
+   "state": "closed",
+   "draft": false,
+   "base": "review/meta/dec02-support-migrate",
+   "head": "cli/dec02-retire-support-mark",
+   "createdAt": "2026-12-02T05:05:02Z",
+   "mergedAt": "2026-12-02T05:55:04Z",
+   "closedAt": "2026-12-02T05:55:04Z",
+   "mergeCommit": "8440c23245e2ec394d6eaf7907fe72e9f81ca6dd",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2620,
+   "title": "cli(rename): keep history, move unlocks to the new owner, publish id aliases",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "cli/dec02-rename-fidelity",
+   "createdAt": "2026-12-02T05:17:08Z",
+   "mergedAt": "2026-12-02T06:25:45Z",
+   "closedAt": "2026-12-02T06:25:45Z",
+   "mergeCommit": "00e0a48cad020ee0822320ebf8809dd9c12d9dbc",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2621,
+   "title": "fix(registry): clear bare-repo link on firecrawl/firecrawl-skills suite root",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "review/meta/dec02-firecrawl-root-link",
+   "createdAt": "2026-12-02T05:51:14Z",
+   "mergedAt": "2026-12-02T06:06:50Z",
+   "closedAt": "2026-12-02T06:06:51Z",
+   "mergeCommit": "7060b1e99ada97ada313cdb6cb77cc63339ec871",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2622,
+   "title": "arbor(HOLD-037): new declaration for open-gsd/gsd-ship",
+   "state": "closed",
+   "draft": false,
+   "base": "review/meta/dec02-gsd-open-gsd",
+   "head": "review/meta/dec02-arbor-open-gsd-ship",
+   "createdAt": "2026-12-02T05:53:33Z",
+   "mergedAt": "2026-12-02T06:25:57Z",
+   "closedAt": "2026-12-02T06:25:57Z",
+   "mergeCommit": "790118aea9c281281a15e7c931de135d492bc541",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2623,
+   "title": "chore(badges): November closeout badge and OG pass (support retire, counts, ranks, new contributors, renames)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "infra/badge-support-retire",
+   "createdAt": "2026-12-02T06:06:01Z",
+   "mergedAt": "2026-12-02T07:23:24Z",
+   "closedAt": "2026-12-02T07:23:24Z",
+   "mergeCommit": "a61d30f969ff7ef5b1b327a7e6b57e71868d823f",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2624,
+   "title": "docs(cli): supportCmd docstring matches post-transaction --build",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "cli/dec02-support-docstring",
+   "createdAt": "2026-12-02T06:07:39Z",
+   "mergedAt": "2026-12-02T06:07:52Z",
+   "closedAt": "2026-12-02T06:07:52Z",
+   "mergeCommit": "10ad82193937116b4f6b4822471cdee0cb3c1019",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2626,
+   "title": "review(meta): re-key 7 renamed skills' Arbor expansions, prune 8 orphans",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "review/meta/dec02-expansions-refresh",
+   "createdAt": "2026-12-02T06:55:34Z",
+   "mergedAt": "2026-12-02T07:26:55Z",
+   "closedAt": "2026-12-02T07:26:55Z",
+   "mergeCommit": "9fffa47d52c4660d84c1446cec73285dd7fa2eaf",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2627,
+   "title": "docs(campaign): November closeout record — 2026-12-02 founder answers",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "docs/november-closeout-campaign",
+   "createdAt": "2026-12-02T07:27:32Z",
+   "mergedAt": "2026-12-02T07:27:45Z",
+   "closedAt": "2026-12-02T07:27:45Z",
+   "mergeCommit": "cf493d06f74b15c4e55bcaa1182ab21cff36db15",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2628,
+   "title": "arbor: scripted re-key step for renamed skills' expansion phrases (#2527)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "dev/nov-expansions-rekey-step",
+   "createdAt": "2026-12-02T07:40:16Z",
+   "mergedAt": "2026-12-02T09:01:56Z",
+   "closedAt": "2026-12-02T09:01:56Z",
+   "mergeCommit": "c83337bb76f86ba3c20a2a209e257af863f1d821",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2629,
+   "title": "docs(closeout): dispositions ledger for DEF-1..6 and HOLD-001..086",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "dev/nov-closeout-dispositions",
+   "createdAt": "2026-12-02T07:43:42Z",
+   "mergedAt": "2026-12-02T09:22:35Z",
+   "closedAt": "2026-12-02T09:22:35Z",
+   "mergeCommit": "75a0b5194d76fb16cfbabd2cb6d7140d67113e58",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2630,
+   "title": "curation(meta): HOLD-055 huggingface-llm-trainer to registry-only with its Space docs link",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "review/meta/nov-hold055-hf-llm-trainer",
+   "createdAt": "2026-12-02T09:09:52Z",
+   "mergedAt": "2026-12-02T09:15:40Z",
+   "closedAt": "2026-12-02T09:15:40Z",
+   "mergeCommit": "4f4bd90d2ec0ed684af73792ef316ec9596377a6",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2631,
+   "title": "fix: close the November rename/migration remainders (#2527)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "dev/nov-rename-remainders",
+   "createdAt": "2026-12-02T09:10:39Z",
+   "mergedAt": "2026-12-02T09:16:06Z",
+   "closedAt": "2026-12-02T09:16:06Z",
+   "mergeCommit": "c7fe7630c655329ef584ef690ae9cea19d4c17e6",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2632,
+   "title": "docs(campaign): November closeout record — #2623, #2626, HOLD-055 answers",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "docs/november-closeout-campaign",
+   "createdAt": "2026-12-02T09:16:23Z",
+   "mergedAt": "2026-12-02T09:16:32Z",
+   "closedAt": "2026-12-02T09:16:32Z",
+   "mergeCommit": "9012b5d43311bd0271831a041a630d230ffbf810",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2633,
+   "title": "docs(campaign): Steward A1 answer and #1957 route",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "docs/november-closeout-campaign",
+   "createdAt": "2026-12-02T09:23:10Z",
+   "mergedAt": "2026-12-02T09:23:15Z",
+   "closedAt": "2026-12-02T09:23:16Z",
+   "mergeCommit": "817f029a804f0d0f9245fc5a4707019b010bc873",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2634,
+   "title": "docs(closeout): seal November final at 817f029a8, verdict held (#2527)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "dev/nov-closeout-seal",
+   "createdAt": "2026-12-02T09:52:06Z",
+   "mergedAt": "2026-12-02T09:53:06Z",
+   "closedAt": "2026-12-02T09:53:06Z",
+   "mergeCommit": "4fdc90a295c804f8d103c550d0d6ab2430ad6be2",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2637,
+   "title": "Merge main into dev/november-2026-meta (#2589)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "dev/nov-merge-main",
+   "createdAt": "2026-12-02T09:58:23Z",
+   "mergedAt": "2026-12-02T10:41:21Z",
+   "closedAt": "2026-12-02T10:41:21Z",
+   "mergeCommit": "9aa51fcbaa6a3d53b53829be17c6f8b6213f0d20",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2638,
+   "title": "infra: prune stale workflow-timeout baseline entry before main",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "dev/nov-prune-hygiene",
+   "createdAt": "2026-12-02T10:45:04Z",
+   "mergedAt": "2026-12-02T10:45:12Z",
+   "closedAt": "2026-12-02T10:45:12Z",
+   "mergeCommit": "8c271ab57eff599dae4450990faa506c87bc1ef6",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2639,
+   "title": "post: November 2026 Meta report (founder-gated preview, #2527)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "docs/nov-2026-meta-report",
+   "createdAt": "2026-12-02T14:01:31Z",
+   "mergedAt": "2026-12-02T14:04:13Z",
+   "closedAt": "2026-12-02T14:04:13Z",
+   "mergeCommit": "91a214ecde0bb145b3f55341cf37667befb64198",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2640,
+   "title": "fix(cli): installer upgrade path for support pieces and old ids (#2527)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "cli/dec02-install-upgrade-path",
+   "createdAt": "2026-12-02T14:02:05Z",
+   "mergedAt": "2026-12-02T15:51:03Z",
+   "closedAt": "2026-12-02T15:51:03Z",
+   "mergeCommit": "230e37b70bcb82709550af1883c64f77a614bed8",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2641,
+   "title": "fix(infra): add_post refreshes the prerendered pages after the redesign (#2527)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "infra/dec02-post-pipeline-prerender",
+   "createdAt": "2026-12-02T14:06:44Z",
+   "mergedAt": "2026-12-02T15:51:23Z",
+   "closedAt": "2026-12-02T15:51:24Z",
+   "mergeCommit": "02eb1a334abb9c2f3eebca62cbb012f7b98bdd3f",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2642,
+   "title": "fix: Origin and frozen manifest consistency, rename aliases, release timeout (#2527)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "cli/dec02-review-consistency",
+   "createdAt": "2026-12-02T14:13:44Z",
+   "mergedAt": "2026-12-02T15:51:13Z",
+   "closedAt": "2026-12-02T15:51:13Z",
+   "mergeCommit": "3ba5d711dfa5e36fc71069eceffa8aebb58ea84c",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2643,
+   "title": "docs(meta): add JSON-LD to the November report; alias count 69",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "docs/nov-2026-report-jsonld",
+   "createdAt": "2026-12-02T15:50:36Z",
+   "mergedAt": "2026-12-02T15:51:18Z",
+   "closedAt": "2026-12-02T15:51:18Z",
+   "mergeCommit": "e953d057a58f68e14b518b4353054057b814be50",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2647,
+   "title": "fix: delta-review findings (aliases without compiled index, uninstall keeps support pieces, JSON-LD stays in docs)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "cli/dec02-delta-review-fixes",
+   "createdAt": "2026-12-02T16:10:35Z",
+   "mergedAt": "2026-12-02T16:59:02Z",
+   "closedAt": "2026-12-02T16:59:02Z",
+   "mergeCommit": "bc300aaa5f6aba0f671fae1f5f91e73df21cd810",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2648,
+   "title": "docs(founder): November 2026 closeout records, cost report and final review",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "docs/november-closeout-campaign",
+   "createdAt": "2026-12-02T16:12:57Z",
+   "mergedAt": "2026-12-02T16:59:09Z",
+   "closedAt": "2026-12-02T16:59:09Z",
+   "mergeCommit": "e6fcd4b1eeddc3758bea2885655c82d7bebb25ae",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2649,
+   "title": "fix(cli): named-add runs the star gate; one frozen-custody loader (#2644)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "cli/nov-debt-add-preflight",
+   "createdAt": "2026-12-02T16:48:15Z",
+   "mergedAt": "2026-12-02T17:01:36Z",
+   "closedAt": "2026-12-02T17:01:36Z",
+   "mergeCommit": "b34b676034ec0019d6e0b717a03a3564e8c04da8",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2650,
+   "title": "fix(posts): validate the report date and keep output inside docs (#2646)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "infra/nov-debt-report-date",
+   "createdAt": "2026-12-02T16:48:25Z",
+   "mergedAt": "2026-12-02T17:01:41Z",
+   "closedAt": "2026-12-02T17:01:41Z",
+   "mergeCommit": "503dd5f842101bde29d965591fb4d101a7f3e9ac",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2651,
+   "title": "fix(schema): accept the rank-up and demotion history the CLI writes (#2645)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "schema/nov-debt-tree-history",
+   "createdAt": "2026-12-02T16:48:34Z",
+   "mergedAt": "2026-12-02T17:01:48Z",
+   "closedAt": "2026-12-02T17:01:48Z",
+   "mergeCommit": "ba82578899e56351dfe60442fef5bc85cb2acc40",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2652,
+   "title": "docs(registry): real-skills.json is a tracked, hand-maintained catalog source (#2645)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "review/meta/nov-debt-catalog-label",
+   "createdAt": "2026-12-02T16:48:41Z",
+   "mergedAt": "2026-12-02T17:01:53Z",
+   "closedAt": "2026-12-02T17:01:53Z",
+   "mergeCommit": "32618f0cf8765a0197e0b2fabc5580fbb8bc40dc",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2653,
+   "title": "fix(registry): repair nine named records with provenance through the CLI (#2645)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "review/meta/nov-debt-public-data",
+   "createdAt": "2026-12-02T16:48:51Z",
+   "mergedAt": "2026-12-02T17:05:16Z",
+   "closedAt": "2026-12-02T17:05:16Z",
+   "mergeCommit": "ebdd7c57517dbfabe39d4fb493f5cb94fb65afd8",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2654,
+   "title": "fix(publication): withhold pre-named profiles and the 1★ leaderboard row (#2645)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "dev/nov-debt-public-redaction",
+   "createdAt": "2026-12-02T16:48:58Z",
+   "mergedAt": "2026-12-02T17:09:12Z",
+   "closedAt": "2026-12-02T17:09:12Z",
+   "mergeCommit": "f82d644731a26e2c1c1d94183bc932dd00e75d39",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2655,
+   "title": "docs(closeout): record the tech-debt lane (#2649 to #2654)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "docs/november-debt-records",
+   "createdAt": "2026-12-02T17:11:14Z",
+   "mergedAt": "2026-12-02T17:11:20Z",
+   "closedAt": "2026-12-02T17:11:20Z",
+   "mergeCommit": "8236c7d18dd0ee419c63375c42c85a9952580a1c",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2656,
+   "title": "fix(schema): exempt the frozen design-extract id; schema census test (#2645)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "schema/nov-frozen-id-exception",
+   "createdAt": "2026-12-02T17:14:19Z",
+   "mergedAt": "2026-12-02T17:18:46Z",
+   "closedAt": "2026-12-02T17:18:46Z",
+   "mergeCommit": "88e2ac67ac42c2781e630f65c0fbcf70b1ca788d",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2657,
+   "title": "docs(closeout): founder ruling on #2645 frozen residual; merge message synced",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "docs/november-merge-message",
+   "createdAt": "2026-12-02T17:14:23Z",
+   "mergedAt": "2026-12-02T17:18:51Z",
+   "closedAt": "2026-12-02T17:18:51Z",
+   "mergeCommit": "474bea65809432eb300ce6b7d870107bebc97e21",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2660,
+   "title": "Arbor I research campaign (2026-12-03): ledger tooling, skills and founder packet",
+   "state": "open",
+   "draft": true,
+   "base": "main",
+   "head": "dev/arbor-i-research-20261203",
+   "createdAt": "2026-12-02T17:44:42Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2661,
+   "title": "feat(steward): inherit retired documentation team routines (#2658)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/steward-inherit-docs-routines-2658",
+   "createdAt": "2026-12-02T18:28:19Z",
+   "mergedAt": "2026-12-07T14:35:44Z",
+   "closedAt": "2026-12-07T14:35:45Z",
+   "mergeCommit": "fae36119fe32ddb84573b3a901f4d86fa5adcc21",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2662,
+   "title": "fix(lint): unused import in schema census test; prune stale ruff baseline",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "infra/nov-ruff-unused-import",
+   "createdAt": "2026-12-02T18:54:24Z",
+   "mergedAt": "2026-12-02T18:54:29Z",
+   "closedAt": "2026-12-02T18:54:30Z",
+   "mergeCommit": "1ae8c29776079dd536b4738e97a008fbe6239fe3",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2663,
+   "title": "test: accept the anyOf id rule in the rename preflight message",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/november-2026-meta",
+   "head": "infra/rename-test-anyof",
+   "createdAt": "2026-12-02T19:58:23Z",
+   "mergedAt": "2026-12-02T19:58:32Z",
+   "closedAt": "2026-12-02T19:58:33Z",
+   "mergeCommit": "abe32503d09a1d5b274e91ae7628478b542eabb4",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2664,
+   "title": "chore(auto): release v10.0.0 [skip-gen]",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "chore/auto-release-v10.0.0",
+   "createdAt": "2026-12-02T20:44:28Z",
+   "mergedAt": "2026-12-02T21:31:31Z",
+   "closedAt": "2026-12-02T21:31:31Z",
+   "mergeCommit": "b2dffb8d78422976c20acb9937ed4cd1212c1a0d",
+   "user": "github-actions[bot]"
+  },
+  {
+   "number": 2665,
+   "title": "Jev: single on/off switch with fallback; drop the monthly dollar envelope (DEF-3, #2527)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "claude/def3-jev-switch",
+   "createdAt": "2026-12-02T22:23:53Z",
+   "mergedAt": "2026-12-02T22:54:23Z",
+   "closedAt": "2026-12-02T22:54:23Z",
+   "mergeCommit": "f8cab4a33fb4e466b5a6ff09402dafbed2041053",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2666,
+   "title": "chore(auto): release v10.0.1 [skip-gen]",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "chore/auto-release-v10.0.1",
+   "createdAt": "2026-12-02T22:57:49Z",
+   "mergedAt": "2026-12-02T23:23:29Z",
+   "closedAt": "2026-12-02T23:23:29Z",
+   "mergeCommit": "7061a8db3a93f6ce8ab15b0dd829eb46cdacf5df",
+   "user": "github-actions[bot]"
+  },
+  {
+   "number": 2667,
+   "title": "docs(closeout): Phase D record, v10.0.0 release and final cost (EPIC #2527)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "docs/november-closeout-phase-d",
+   "createdAt": "2026-12-02T23:36:33Z",
+   "mergedAt": "2026-12-02T23:39:13Z",
+   "closedAt": "2026-12-02T23:39:13Z",
+   "mergeCommit": "0e3320886ffd415de3abbc5340a34ca96dbc2d10",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2669,
+   "title": "Five-rule audit remediation: suite-root link check, gated PyPI publish, hermetic TLS tests (#2668)",
+   "state": "closed",
+   "draft": true,
+   "base": "main",
+   "head": "ccr-3de282f5-mnhd9g",
+   "createdAt": "2026-12-06T10:38:57Z",
+   "mergedAt": null,
+   "closedAt": "2026-12-06T15:54:41Z",
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2670,
+   "title": "test(steward): hermetic TLS transport tests against inherited CA overrides (#2668)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "infra/steward-tls-test-hermetic",
+   "createdAt": "2026-12-06T15:58:43Z",
+   "mergedAt": "2026-12-06T17:18:06Z",
+   "closedAt": "2026-12-06T17:18:06Z",
+   "mergeCommit": "3f9fe0e9ec1478ef37ceac49c7301597b0b004e3",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2672,
+   "title": "chore(auto): release v10.0.2 [skip-gen]",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "chore/auto-release-v10.0.2",
+   "createdAt": "2026-12-06T17:20:46Z",
+   "mergedAt": null,
+   "closedAt": "2026-12-14T10:42:05Z",
+   "mergeCommit": null,
+   "user": "github-actions[bot]"
+  },
+  {
+   "number": 2673,
+   "title": "chore(auto): release v10.1.0 [skip-gen]",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "chore/auto-release-v10.1.0",
+   "createdAt": "2026-12-07T14:40:09Z",
+   "mergedAt": null,
+   "closedAt": "2026-12-14T10:41:59Z",
+   "mergeCommit": null,
+   "user": "github-actions[bot]"
+  },
+  {
+   "number": 2674,
+   "title": "feat(content-engine): weekly report 2026-50",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "docs/content-engine-2026-50",
+   "createdAt": "2026-12-07T21:18:51Z",
+   "mergedAt": null,
+   "closedAt": "2026-12-26T09:54:16Z",
+   "mergeCommit": null,
+   "user": "github-actions[bot]"
+  },
+  {
+   "number": 2675,
+   "title": "docs(arbor): record 2026-12-08 founder verdicts (FD-Q4, FD-Q9, FD-B5-INFRA, FD-OPS-R3, FD-ARBOR-I)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "docs/record-arbor-founder-verdicts-2026-12-08",
+   "createdAt": "2026-12-08T14:34:51Z",
+   "mergedAt": "2026-12-08T14:37:44Z",
+   "closedAt": "2026-12-08T14:37:44Z",
+   "mergeCommit": "f4526cfb5af5c1f18008060b11d02e889b378026",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2677,
+   "title": "docs: synchronize Nano Banana 3 image model policy",
+   "state": "open",
+   "draft": true,
+   "base": "main",
+   "head": "docs/image-model-allowlist-20261209",
+   "createdAt": "2026-12-08T21:46:47Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2678,
+   "title": "Steward Full Integration (2026-12-12): Plan, Class C Founder Handoff & Orchestrator A/B Handoff",
+   "state": "closed",
+   "draft": true,
+   "base": "main",
+   "head": "dev/steward-integration-2026-12-12",
+   "createdAt": "2026-12-12T15:37:52Z",
+   "mergedAt": null,
+   "closedAt": "2026-12-14T07:37:33Z",
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2679,
+   "title": "Steward Ultra 2026-12-13: verified Class A and B maintenance repairs (integration)",
+   "state": "closed",
+   "draft": true,
+   "base": "main",
+   "head": "integration/steward-ultra-2026-12-13",
+   "createdAt": "2026-12-12T22:56:59Z",
+   "mergedAt": "2026-12-22T13:57:45Z",
+   "closedAt": "2026-12-22T13:57:45Z",
+   "mergeCommit": "c1b79500bb34a259918f6a5c35b13189a62b0cd6",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2681,
+   "title": "docs(steward): record 13 December 14 rulings and report-first constraint",
+   "state": "closed",
+   "draft": false,
+   "base": "integration/steward-ultra-2026-12-13",
+   "head": "dev/ultra-completion-record-1214",
+   "createdAt": "2026-12-14T07:29:36Z",
+   "mergedAt": "2026-12-14T09:41:36Z",
+   "closedAt": "2026-12-14T09:41:36Z",
+   "mergeCommit": "69585f7c2079485c81e6a4ab59112755b822014e",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2682,
+   "title": "fix(reports): recover 2026 W46 and W49 from historical projections",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/weekly-recovery-2680",
+   "createdAt": "2026-12-14T07:37:20Z",
+   "mergedAt": "2026-12-14T09:51:08Z",
+   "closedAt": "2026-12-14T09:51:08Z",
+   "mergeCommit": "8f73e9c8368468da179537aeca9132df7328b609",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2683,
+   "title": "feat(steward): detect historical report gaps and route bounded recovery (#2680)",
+   "state": "closed",
+   "draft": true,
+   "base": "main",
+   "head": "dev/steward-report-gaps-2680",
+   "createdAt": "2026-12-14T09:43:24Z",
+   "mergedAt": "2026-12-22T17:37:46Z",
+   "closedAt": "2026-12-22T17:37:47Z",
+   "mergeCommit": "0d9dc44492108bb9e4bcae9a84aa0aa175582392",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2684,
+   "title": "fix(steward): skip frozen stale stamps only (FD-02)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/fast-ship-2026-12-27",
+   "head": "dev/ultra-frozen-1214",
+   "createdAt": "2026-12-14T09:43:24Z",
+   "mergedAt": "2026-12-26T18:17:18Z",
+   "closedAt": "2026-12-26T18:17:18Z",
+   "mergeCommit": "c5fffabd4a46bf53243c60b6aeb1a21d41f72c67",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2685,
+   "title": "docs(steward): record FD-23 evidence and pilot-b receipts",
+   "state": "closed",
+   "draft": false,
+   "base": "integration/steward-ultra-2026-12-13",
+   "head": "dev/ultra-receipts-1214",
+   "createdAt": "2026-12-14T09:43:25Z",
+   "mergedAt": "2026-12-14T10:13:26Z",
+   "closedAt": "2026-12-14T10:13:26Z",
+   "mergeCommit": "93e97cc00335bceab12cf0790c351bd8527c2f54",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2686,
+   "title": "fix(ci): repair Steward artifacts, release proposals and evidence label (FD-25, FD-09)",
+   "state": "closed",
+   "draft": true,
+   "base": "main",
+   "head": "dev/ultra-workflows-1214",
+   "createdAt": "2026-12-14T09:43:40Z",
+   "mergedAt": "2026-12-22T17:37:46Z",
+   "closedAt": "2026-12-22T17:37:46Z",
+   "mergeCommit": "4e74622aaf001616d54f531ba11f9ec6625840d1",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2687,
+   "title": "feat(steward): pin the exact ten post-pilot A1 pairs (FD-04)",
+   "state": "closed",
+   "draft": false,
+   "base": "integration/steward-ultra-2026-12-13",
+   "head": "dev/ultra-pilot-ten-1214",
+   "createdAt": "2026-12-14T10:02:54Z",
+   "mergedAt": "2026-12-14T10:30:51Z",
+   "closedAt": "2026-12-14T10:30:51Z",
+   "mergeCommit": "ef933c3243abdd7e20226a01c5a0db9b1df1c77b",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2688,
+   "title": "fix(ci): retain scoped Steward receipts and use evidence label",
+   "state": "closed",
+   "draft": false,
+   "base": "integration/steward-ultra-2026-12-13",
+   "head": "dev/ultra-health-1214",
+   "createdAt": "2026-12-14T10:03:10Z",
+   "mergedAt": "2026-12-14T10:43:36Z",
+   "closedAt": "2026-12-14T10:43:36Z",
+   "mergeCommit": "e1ec4deb2e449c34249741bf3b74a4d4c1487751",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2689,
+   "title": "fix(steward): verify PR review threads through paginated GraphQL",
+   "state": "closed",
+   "draft": false,
+   "base": "integration/steward-ultra-2026-12-13",
+   "head": "dev/ultra-weekly-census-1214",
+   "createdAt": "2026-12-14T10:12:38Z",
+   "mergedAt": "2026-12-14T10:43:49Z",
+   "closedAt": "2026-12-14T10:43:49Z",
+   "mergeCommit": "857059ca312cf8eb467fe76eb330fbf0ab460ee2",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2690,
+   "title": "docs(steward): record credential inventory and issue-suite decisions",
+   "state": "closed",
+   "draft": true,
+   "base": "main",
+   "head": "dev/ultra-reconciliation-1214",
+   "createdAt": "2026-12-14T10:22:56Z",
+   "mergedAt": "2026-12-22T13:57:49Z",
+   "closedAt": "2026-12-22T13:57:49Z",
+   "mergeCommit": "a59872be097798c799c38e752116f754ba3b3731",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2691,
+   "title": "fix(content-engine): keep structured metadata on archive rebuild (#2680)",
+   "state": "closed",
+   "draft": true,
+   "base": "main",
+   "head": "dev/report-archive-metadata-2680",
+   "createdAt": "2026-12-14T10:46:46Z",
+   "mergedAt": "2026-12-22T13:57:45Z",
+   "closedAt": "2026-12-22T13:57:46Z",
+   "mergeCommit": "4ca86aadd68b7e86f659c9b86594b0be1888a8af",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2692,
+   "title": "fix(steward): account for the intentional #1796 repository repoint",
+   "state": "closed",
+   "draft": true,
+   "base": "main",
+   "head": "dev/ultra-repoint-1214",
+   "createdAt": "2026-12-14T10:47:32Z",
+   "mergedAt": "2026-12-22T17:37:46Z",
+   "closedAt": "2026-12-22T17:37:47Z",
+   "mergeCommit": "05c91f57d35655250f7c9397f3a955a8b3f29405",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2694,
+   "title": "feat(content-engine): weekly report 2026-51",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "docs/content-engine-2026-51",
+   "createdAt": "2026-12-15T04:22:44Z",
+   "mergedAt": null,
+   "closedAt": "2026-12-26T09:54:19Z",
+   "mergeCommit": null,
+   "user": "github-actions[bot]"
+  },
+  {
+   "number": 2695,
+   "title": "docs(founder): record cloud routine prompts and environment",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/amazing-davinci-mbgpsq",
+   "createdAt": "2026-12-15T23:26:19Z",
+   "mergedAt": "2026-12-15T23:32:52Z",
+   "closedAt": "2026-12-15T23:32:52Z",
+   "mergeCommit": "f4884fbe43b2136494bc43104236a49f74647fb8",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2696,
+   "title": "chore(auto): release v10.0.2 [skip-gen]",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "chore/auto-release-v10.0.2",
+   "createdAt": "2026-12-15T23:37:29Z",
+   "mergedAt": null,
+   "closedAt": "2026-12-26T09:54:29Z",
+   "mergeCommit": null,
+   "user": "github-actions[bot]"
+  },
+  {
+   "number": 2698,
+   "title": "docs(founder): add the cloud routine directory and operating handoff",
+   "state": "open",
+   "draft": false,
+   "base": "main",
+   "head": "dev/cloud-fleet-directory",
+   "createdAt": "2026-12-16T00:35:35Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2699,
+   "title": "frontier: 2026-12-16 scout leads (native /code-review, /goal) with Meta triage",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/gifted-archimedes-l7j51w",
+   "createdAt": "2026-12-16T03:21:22Z",
+   "mergedAt": "2026-12-26T11:12:35Z",
+   "closedAt": "2026-12-26T11:12:35Z",
+   "mergeCommit": "33dfc8bdf501c5aa25598546da7ba263db2e99eb",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2702,
+   "title": "docs(founder): G17 mid-month meta sweep receipt and calibration packet (2026-12-16)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/relaxed-einstein-7a5tdv",
+   "createdAt": "2026-12-16T03:39:49Z",
+   "mergedAt": "2026-12-22T13:57:45Z",
+   "closedAt": "2026-12-22T13:57:45Z",
+   "mergeCommit": "eb56fccdb6a5bae10fe34269905275b11b6e477a",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2703,
+   "title": "fix(cli): repair gaia trust explain loader and exit code (#2516)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/friendly-fermi-l72q69",
+   "createdAt": "2026-12-16T05:41:14Z",
+   "mergedAt": "2026-12-22T13:57:45Z",
+   "closedAt": "2026-12-22T13:57:46Z",
+   "mergeCommit": "9b6628e6027f8a20a3ca1f2a015be598e89d9dc8",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2704,
+   "title": "fix(cli): gaia dev docs exits non-zero when a build step errors (#2498)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/dreamy-edison-rn61j3",
+   "createdAt": "2026-12-16T07:50:30Z",
+   "mergedAt": "2026-12-22T13:57:45Z",
+   "closedAt": "2026-12-22T13:57:45Z",
+   "mergeCommit": "906eb574e6adb33ab6d80841f91d0e2dc74f18fc",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2705,
+   "title": "docs(founder): G09 curation scout receipt 2026-12-17 (discovery blocked)",
+   "state": "closed",
+   "draft": true,
+   "base": "main",
+   "head": "dev/pensive-maxwell-yj5m2v",
+   "createdAt": "2026-12-17T03:21:18Z",
+   "mergedAt": "2026-12-22T13:57:45Z",
+   "closedAt": "2026-12-22T13:57:46Z",
+   "mergeCommit": "f755b1b735d68dd933271c154acb0ac083e23d14",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2706,
+   "title": "fix(scripts): run_meta_sweep parses args, dates its report, drops fabricated precision (#2701)",
+   "state": "closed",
+   "draft": false,
+   "base": "integration/holiday-2026",
+   "head": "dev/friendly-fermi-0c5gwf",
+   "createdAt": "2026-12-17T05:41:21Z",
+   "mergedAt": "2026-12-21T20:18:48Z",
+   "closedAt": "2026-12-21T20:18:48Z",
+   "mergeCommit": "2c73942511326092f5bb9b927e787de96350b00e",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2708,
+   "title": "fix(cli): named-record lookup survives one malformed record (#2608)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/friendly-fermi-owlsb3",
+   "createdAt": "2026-12-18T05:42:21Z",
+   "mergedAt": "2026-12-22T13:57:45Z",
+   "closedAt": "2026-12-22T13:57:46Z",
+   "mergeCommit": "5a350925f615df7d14b54b1d8c00541c0488d056",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2709,
+   "title": "docs(agents): G12 weekly guidance fixes, backlog queue and memory snapshot (2026-12-18)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/relaxed-archimedes-1ffsnv",
+   "createdAt": "2026-12-18T06:41:49Z",
+   "mergedAt": null,
+   "closedAt": "2026-12-25T06:42:48Z",
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2711,
+   "title": "docs(changelog): release train 2026-12-18, notes for 10.0.2 (patch)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/loving-brown-7xslxm",
+   "createdAt": "2026-12-18T07:24:52Z",
+   "mergedAt": null,
+   "closedAt": "2026-12-25T07:34:37Z",
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2712,
+   "title": "fix(steward): verify the published weekly-report archive",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/steward-weekly-archive-proof-2674",
+   "createdAt": "2026-12-18T10:24:39Z",
+   "mergedAt": "2026-12-22T13:57:45Z",
+   "closedAt": "2026-12-22T13:57:45Z",
+   "mergeCommit": "398e320747acda5793b7716b2e325666e6fff0dd",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2713,
+   "title": "docs(reports): reconcile 2026-50 on the current archive",
+   "state": "closed",
+   "draft": true,
+   "base": "main",
+   "head": "docs/steward-pr-2674-2026-50",
+   "createdAt": "2026-12-18T10:25:10Z",
+   "mergedAt": null,
+   "closedAt": "2026-12-26T09:54:12Z",
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2714,
+   "title": "docs(reports): reconcile 2026-51 on the current archive",
+   "state": "closed",
+   "draft": true,
+   "base": "docs/steward-pr-2674-2026-50",
+   "head": "docs/steward-pr-2694-2026-51",
+   "createdAt": "2026-12-18T10:25:16Z",
+   "mergedAt": null,
+   "closedAt": "2026-12-26T09:54:08Z",
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2715,
+   "title": "fix(cli): let one documentation-link edit go ahead beside a damaged named record",
+   "state": "closed",
+   "draft": true,
+   "base": "dev/fast-ship-2026-12-27",
+   "head": "dev/isolated-named-body-2608",
+   "createdAt": "2026-12-18T10:29:21Z",
+   "mergedAt": null,
+   "closedAt": "2026-12-27T01:39:11Z",
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2716,
+   "title": "docs(claude-md): replace nonexistent `gaia dev relink` with the real link-change route",
+   "state": "closed",
+   "draft": false,
+   "base": "integration/holiday-2026",
+   "head": "infra/claude-md-relink",
+   "createdAt": "2026-12-18T14:55:28Z",
+   "mergedAt": "2026-12-20T11:47:27Z",
+   "closedAt": "2026-12-20T11:47:27Z",
+   "mergeCommit": "3d0712aae810b9864abf74402f2afe2add11068d",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2717,
+   "title": "schema(meta): point star freshness text at `gaia dev evidence --index`",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "schema/meta-refresh-stars",
+   "createdAt": "2026-12-18T14:55:30Z",
+   "mergedAt": null,
+   "closedAt": "2026-12-18T14:58:34Z",
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2718,
+   "title": "test(steward): add tests/steward/__init__.py so issuehygiene fixtures apply in any order",
+   "state": "closed",
+   "draft": false,
+   "base": "integration/holiday-2026",
+   "head": "infra/steward-tests-init",
+   "createdAt": "2026-12-18T14:56:04Z",
+   "mergedAt": "2026-12-20T11:47:31Z",
+   "closedAt": "2026-12-20T11:47:31Z",
+   "mergeCommit": "257383446f56ed15cd10de0db50e78fc511787a8",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2719,
+   "title": "ci(publish-pypi): patch wheels inherit the vX.Y.0 registry snapshot; fail on empty wheels",
+   "state": "closed",
+   "draft": false,
+   "base": "integration/holiday-2026",
+   "head": "infra/pypi-patch-snapshot",
+   "createdAt": "2026-12-18T14:57:34Z",
+   "mergedAt": "2026-12-20T11:47:39Z",
+   "closedAt": "2026-12-20T11:47:39Z",
+   "mergeCommit": "6f268c36282db9710e3ed1d3d81fb41dcf02bd6e",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2720,
+   "title": "schema(meta): point star freshness text at `gaia dev evidence --index` (all evidence-type surfaces)",
+   "state": "closed",
+   "draft": false,
+   "base": "integration/holiday-2026",
+   "head": "dev/meta-refresh-stars",
+   "createdAt": "2026-12-18T14:58:31Z",
+   "mergedAt": "2026-12-20T11:47:35Z",
+   "closedAt": "2026-12-20T11:47:35Z",
+   "mergeCommit": "adb3948ee6774f6a79004708a53d55c6afc34f22",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2721,
+   "title": "ci: smoke-test each PyPI release from a clean install",
+   "state": "closed",
+   "draft": false,
+   "base": "integration/holiday-2026",
+   "head": "infra/pypi-install-smoke",
+   "createdAt": "2026-12-18T16:24:34Z",
+   "mergedAt": "2026-12-20T11:47:43Z",
+   "closedAt": "2026-12-20T11:47:43Z",
+   "mergeCommit": "e73e993fb4c79e9334763c7ada2df74961311a10",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2726,
+   "title": "feat(governance): one-shot execution and policy-driven merge authority (RFC #2723, #2722)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/practical-ride-hkgrla",
+   "createdAt": "2026-12-19T19:40:24Z",
+   "mergedAt": "2026-12-19T20:13:29Z",
+   "closedAt": "2026-12-19T20:13:29Z",
+   "mergeCommit": "7b14623bda69678b9e006ec0211399ef8980404c",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2727,
+   "title": "fix(cli): oneshot merge-check imports the main-branch gate correctly",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/practical-ride-hkgrla",
+   "createdAt": "2026-12-19T20:14:15Z",
+   "mergedAt": "2026-12-19T20:57:22Z",
+   "closedAt": "2026-12-19T20:57:22Z",
+   "mergeCommit": "b623f53e351b86c7228a45e13e099fe3c6c58534",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2728,
+   "title": "[intake] evidence-approved batch #2725",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/oneshot-2725",
+   "head": "review/meta/intake-2725",
+   "createdAt": "2026-12-19T20:26:50Z",
+   "mergedAt": "2026-12-19T20:40:26Z",
+   "closedAt": "2026-12-19T20:40:26Z",
+   "mergeCommit": "16896c4cf56d396f8186c27e56b45ed4ac155a49",
+   "user": "github-actions[bot]"
+  },
+  {
+   "number": 2729,
+   "title": "intake(#2725): one-shot curation landing — 8 named skills, 2 new basic generics",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/oneshot-2725",
+   "createdAt": "2026-12-19T20:40:50Z",
+   "mergedAt": "2026-12-19T22:30:27Z",
+   "closedAt": "2026-12-19T22:30:27Z",
+   "mergeCommit": "3de328f848cad4390d222a5c9ff97da87fce9d65",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2731,
+   "title": "fix(merge): one-shot curation profile covers prerendered pages via region guard",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/practical-ride-hkgrla",
+   "createdAt": "2026-12-19T21:11:05Z",
+   "mergedAt": "2026-12-19T21:46:45Z",
+   "closedAt": "2026-12-19T21:46:45Z",
+   "mergeCommit": "576c00c265908043bd84efb540e13e292680157f",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2734,
+   "title": "docs(founder): weekly brief 2026-12-20 (G15)",
+   "state": "closed",
+   "draft": true,
+   "base": "main",
+   "head": "dev/kind-ride-tkn8rq",
+   "createdAt": "2026-12-20T10:52:53Z",
+   "mergedAt": "2026-12-22T13:57:45Z",
+   "closedAt": "2026-12-22T13:57:45Z",
+   "mergeCommit": "651e40defc00874e144aa4b087ed6062a06d1040",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2735,
+   "title": "fix(steward): frozen skills' locked stamps are not trust_stamp_stale (#2700)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/friendly-fermi-lg07a3",
+   "createdAt": "2026-12-21T05:42:06Z",
+   "mergedAt": "2026-12-22T13:57:45Z",
+   "closedAt": "2026-12-22T13:57:45Z",
+   "mergeCommit": "57305a71e0673af06c66d4c65789cd8c50b351fb",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2736,
+   "title": "fix(steward): drift sensor caps promotions the Unique-branch Origin gate refuses (#2730)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/confident-heisenberg-o8dta5",
+   "createdAt": "2026-12-21T08:48:38Z",
+   "mergedAt": "2026-12-21T10:44:49Z",
+   "closedAt": "2026-12-21T10:44:49Z",
+   "mergeCommit": "19238261cd876e5efdda3f5a26930d65f1d88447",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2737,
+   "title": "[intake] evidence-approved batch #2275",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/oneshot-2274",
+   "head": "review/meta/intake-2275",
+   "createdAt": "2026-12-21T08:52:59Z",
+   "mergedAt": "2026-12-21T09:16:08Z",
+   "closedAt": "2026-12-21T09:16:08Z",
+   "mergeCommit": "99155cfde5f146290b8a377bfabe45996d2078ad",
+   "user": "github-actions[bot]"
+  },
+  {
+   "number": 2738,
+   "title": "[intake] evidence-approved batch #2274",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/oneshot-2274",
+   "head": "review/meta/intake-2274",
+   "createdAt": "2026-12-21T08:52:59Z",
+   "mergedAt": "2026-12-21T09:09:09Z",
+   "closedAt": "2026-12-21T09:09:09Z",
+   "mergeCommit": "d4ca801d728934bd3e8c2cbdf5671614290e701c",
+   "user": "github-actions[bot]"
+  },
+  {
+   "number": 2739,
+   "title": "intake(#2274, #2275): one-shot curation landing — 2 named skills, 2 new fusion generics",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/oneshot-2274",
+   "createdAt": "2026-12-21T09:16:36Z",
+   "mergedAt": "2026-12-21T09:59:20Z",
+   "closedAt": "2026-12-21T09:59:20Z",
+   "mergeCommit": "f5a12f4d032820c32935d2305d04d13e8442cffa",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2741,
+   "title": "steward(policy): bounded A1 issue-closure batch for the released GBrain/Addy children (founder decision 2026-12-21)",
+   "state": "open",
+   "draft": false,
+   "base": "main",
+   "head": "dev/steward-issue-hygiene-batch-2026-12-21",
+   "createdAt": "2026-12-21T10:20:18Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2742,
+   "title": "docs(founder): December 2026 intake reconciliation and one-shot curation report",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/december-intake-report-2026-12",
+   "createdAt": "2026-12-21T10:34:58Z",
+   "mergedAt": "2026-12-22T13:57:45Z",
+   "closedAt": "2026-12-22T13:57:45Z",
+   "mergeCommit": "f667872273239c18aee40ef06977da3dbf0d9b59",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2743,
+   "title": "intake(#2725 D4a-c): one-shot landing — fahniazz cartoon-3d-short, minecraft-shorts, minecraft-story under video-composition (3★)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "review/meta/oneshot-2274-video-composition",
+   "createdAt": "2026-12-21T10:47:57Z",
+   "mergedAt": "2026-12-21T11:21:19Z",
+   "closedAt": "2026-12-21T11:21:19Z",
+   "mergeCommit": "abc2825829cc572fd13392337ade55b44e02c961",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2746,
+   "title": "feat(content-engine): weekly report 2026-52",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "docs/content-engine-2026-52",
+   "createdAt": "2026-12-21T17:29:35Z",
+   "mergedAt": null,
+   "closedAt": "2026-12-26T09:54:23Z",
+   "mergeCommit": null,
+   "user": "github-actions[bot]"
+  },
+  {
+   "number": 2747,
+   "title": "fix(dev evidence): in-place --index refresh is not a same-source duplicate (#2594)",
+   "state": "closed",
+   "draft": false,
+   "base": "integration/holiday-2026",
+   "head": "cli/evidence-index-dedup",
+   "createdAt": "2026-12-21T20:15:19Z",
+   "mergedAt": "2026-12-21T21:03:56Z",
+   "closedAt": "2026-12-21T21:03:56Z",
+   "mergeCommit": "7558deef112472934036d74a6adff0090ffd88a2",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2748,
+   "title": "fix(meta-sweep): suite roots pass star-bar through their components (#2635)",
+   "state": "closed",
+   "draft": false,
+   "base": "integration/holiday-2026",
+   "head": "infra/meta-sweep-suite-roots",
+   "createdAt": "2026-12-21T20:22:02Z",
+   "mergedAt": "2026-12-21T21:04:05Z",
+   "closedAt": "2026-12-21T21:04:05Z",
+   "mergeCommit": "1290d3f48decf8dec6908f57ffd42bc77e8e7af0",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2749,
+   "title": "test(registry): run the evidence dedup and suite star-bar rules registry-wide",
+   "state": "closed",
+   "draft": false,
+   "base": "integration/holiday-2026",
+   "head": "infra/registry-wide-rule-tests",
+   "createdAt": "2026-12-21T21:25:25Z",
+   "mergedAt": "2026-12-21T22:13:31Z",
+   "closedAt": "2026-12-21T22:13:32Z",
+   "mergeCommit": "c524667f2e9e3370a8fb221784da17b574b0438a",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2750,
+   "title": "fix(registry): point 37 ruvnet skills at their own SKILL.md (#2635)",
+   "state": "closed",
+   "draft": false,
+   "base": "integration/holiday-2026",
+   "head": "review/meta/ruvnet-skill-file-links",
+   "createdAt": "2026-12-22T02:58:57Z",
+   "mergedAt": "2026-12-22T03:41:14Z",
+   "closedAt": "2026-12-22T03:41:14Z",
+   "mergeCommit": "d242a96a49d9b48f0c26614960a8584fefd90830",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2751,
+   "title": "docs: add a release and rollback plan",
+   "state": "closed",
+   "draft": false,
+   "base": "integration/holiday-2026",
+   "head": "docs/release-and-rollback-plan",
+   "createdAt": "2026-12-22T02:58:58Z",
+   "mergedAt": "2026-12-22T03:01:50Z",
+   "closedAt": "2026-12-22T03:01:50Z",
+   "mergeCommit": "0a09659d4e02c92e94d8cbb67093177770d0d565",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2752,
+   "title": "fix(meta-sweep): judge suite-root Star Bar by components (#2635)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/friendly-fermi-k18fr8",
+   "createdAt": "2026-12-22T05:39:07Z",
+   "mergedAt": null,
+   "closedAt": "2026-12-26T09:54:26Z",
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2753,
+   "title": "fix(cli): gaia dev calibrate writes the first Trust Magnitude stamp (#2744)",
+   "state": "closed",
+   "draft": false,
+   "base": "integration/holiday-2026",
+   "head": "dev/first-trust-stamp-2744",
+   "createdAt": "2026-12-22T07:43:41Z",
+   "mergedAt": "2026-12-22T16:32:50Z",
+   "closedAt": "2026-12-22T16:32:50Z",
+   "mergeCommit": "d0820e2872403b7ed0b09f644d3c469bd3777a17",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2754,
+   "title": "Steward one-shot: land verified non-design maintenance on main (ADR-0001)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/blissful-heisenberg-bzekbh",
+   "createdAt": "2026-12-22T09:39:34Z",
+   "mergedAt": "2026-12-22T12:40:54Z",
+   "closedAt": "2026-12-22T12:40:54Z",
+   "mergeCommit": "e271db916be1bbdc1658b9fbd58d935eef6b254b",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2755,
+   "title": "fix(cli): a first calibration below the placeholder is not a demotion (#2745)",
+   "state": "closed",
+   "draft": false,
+   "base": "integration/holiday-2026",
+   "head": "dev/first-calibration-note-2745",
+   "createdAt": "2026-12-22T12:28:26Z",
+   "mergedAt": "2026-12-22T16:33:21Z",
+   "closedAt": "2026-12-22T16:33:21Z",
+   "mergeCommit": "444bafc6c206704f4c944e846af3734685d9336a",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2757,
+   "title": "fix(steward): land the Steward backlog, weekly reports 50 to 52 and the marathon's first repairs",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/steward-oneshot-2756",
+   "createdAt": "2026-12-22T12:43:51Z",
+   "mergedAt": "2026-12-22T13:57:43Z",
+   "closedAt": "2026-12-22T13:57:43Z",
+   "mergeCommit": "3b565c07e87e19b5ccaae311504b87b907d46895",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2758,
+   "title": "fix(steward): second Steward landing: fresh weekly data, safer page scripts, read-only docs check",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/steward-oneshot-2756-batch2",
+   "createdAt": "2026-12-22T15:05:57Z",
+   "mergedAt": "2026-12-22T15:41:49Z",
+   "closedAt": "2026-12-22T15:41:49Z",
+   "mergeCommit": "af76c11be198b9d80c581adf3fb6d233d31a5d06",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2759,
+   "title": "Founder merge: Steward policy, decision records and workflow repairs from the holiday marathon",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/steward-governed-2026-12-22",
+   "createdAt": "2026-12-22T15:42:49Z",
+   "mergedAt": "2026-12-22T17:37:44Z",
+   "closedAt": "2026-12-22T17:37:44Z",
+   "mergeCommit": "fec5f80436e6a1d705015007476dbb6d6c05064a",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2760,
+   "title": "docs(meta): publish the Holiday Steward Marathon report and close its records",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/steward-oneshot-2756-report",
+   "createdAt": "2026-12-22T15:56:13Z",
+   "mergedAt": "2026-12-22T16:54:32Z",
+   "closedAt": "2026-12-22T16:54:33Z",
+   "mergeCommit": "fd5502646b7a430c3a8fb3cbfb9fafde46735d50",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2761,
+   "title": "chore: land the holiday integration branch",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/holiday-2026-landing",
+   "createdAt": "2026-12-22T16:38:58Z",
+   "mergedAt": "2026-12-23T13:08:21Z",
+   "closedAt": "2026-12-23T13:08:21Z",
+   "mergeCommit": "16e972938f1362fee5d75b974003f8415e54c9b3",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2764,
+   "title": "chore(auto): release v10.1.0 [skip-gen]",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "chore/auto-release-v10.1.0",
+   "createdAt": "2026-12-22T17:41:39Z",
+   "mergedAt": "2026-12-28T09:39:19Z",
+   "closedAt": "2026-12-28T09:39:19Z",
+   "mergeCommit": "49abe40fa584a1145b6a5858170350f873e3b496",
+   "user": "github-actions[bot]"
+  },
+  {
+   "number": 2765,
+   "title": "docs(meta): show the December meta in pictures, and repair a weekly report false alarm",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/blissful-heisenberg-bzekbh",
+   "createdAt": "2026-12-22T17:49:39Z",
+   "mergedAt": "2026-12-22T23:29:39Z",
+   "closedAt": "2026-12-22T23:29:39Z",
+   "mergeCommit": "223b90efa83c5574c5b0c6c230164ceb48bf22e4",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2766,
+   "title": "test(steward): keep the caller's GAIA_STEWARD_* variables out of the tests (#2763)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "infra/steward-test-env-2763",
+   "createdAt": "2026-12-22T21:43:31Z",
+   "mergedAt": "2026-12-26T11:00:16Z",
+   "closedAt": "2026-12-26T11:00:16Z",
+   "mergeCommit": "ba94318475ad896427be86822174d7bb8eff4784",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2767,
+   "title": "fix(web): keep keyboard focus in the Trust Magnitude calculator (#2762)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "fix/calculator-focus-2762",
+   "createdAt": "2026-12-22T21:43:39Z",
+   "mergedAt": "2026-12-26T11:00:16Z",
+   "closedAt": "2026-12-26T11:00:16Z",
+   "mergeCommit": "fb349666f93a62835dadc40006f3e6da4a617c6b",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2768,
+   "title": "frontier: 2026-12-23 scout leads (native /steward, /ship) with Meta triage",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/gifted-archimedes-wrs2bj",
+   "createdAt": "2026-12-23T03:26:46Z",
+   "mergedAt": "2026-12-26T11:12:35Z",
+   "closedAt": "2026-12-26T11:12:35Z",
+   "mergeCommit": "976bb5b769f8eefef701566a77fcf493957a7416",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2769,
+   "title": "steward: credential dispositions for six FD-01 files (daily pass 2026-12-23)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/steward-integration",
+   "createdAt": "2026-12-23T05:03:28Z",
+   "mergedAt": null,
+   "closedAt": "2026-12-27T02:29:42Z",
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2771,
+   "title": "fix(evidence): stop counting throttling as dead links; keep one tracking issue (#2504)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/friendly-fermi-6gg9k0",
+   "createdAt": "2026-12-23T05:41:35Z",
+   "mergedAt": "2026-12-26T11:00:15Z",
+   "closedAt": "2026-12-26T11:00:16Z",
+   "mergeCommit": "9e9b23a3b00d37921d1e010599976a8e914b9840",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2773,
+   "title": "fix(trending): stop listing every skill as new when a weekly snapshot is missing",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/trending-baseline-2772",
+   "createdAt": "2026-12-23T06:26:14Z",
+   "mergedAt": "2026-12-23T13:54:09Z",
+   "closedAt": "2026-12-23T13:54:09Z",
+   "mergeCommit": "9f220f57e0a3ec52bc06a4b62105dab012672b4e",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2774,
+   "title": "feat(trending): show the date the Trending page compares with",
+   "state": "open",
+   "draft": true,
+   "base": "main",
+   "head": "design/trending-compared-with",
+   "createdAt": "2026-12-23T13:10:10Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2775,
+   "title": "ci(publish-pypi): build every wheel from its own release snapshot, and refuse a mixed one (#2710)",
+   "state": "open",
+   "draft": false,
+   "base": "main",
+   "head": "infra/pypi-own-snapshot-2710",
+   "createdAt": "2026-12-24T00:07:40Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2776,
+   "title": "docs(founder): G09 curation scout receipt 2026-12-24 (discovery blocked)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/pensive-maxwell-v4gm4f",
+   "createdAt": "2026-12-24T03:21:10Z",
+   "mergedAt": "2026-12-26T11:00:15Z",
+   "closedAt": "2026-12-26T11:00:15Z",
+   "mergeCommit": "73731340dfdf1fa87af4f736cc23f4893aea3a38",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2777,
+   "title": "fix(meta-sweep): judge suite-root Star Bar by components, settled against main (#2635)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/meta-sweep-star-bar-2635",
+   "createdAt": "2026-12-24T07:29:40Z",
+   "mergedAt": "2026-12-26T11:00:16Z",
+   "closedAt": "2026-12-26T11:00:16Z",
+   "mergeCommit": "45df521f94d38fe470bf223c3af459f903e025bc",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2778,
+   "title": "fix(web): score evidence on the site exactly as the engine does (#2549)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/tm-config-parity-2549",
+   "createdAt": "2026-12-24T07:40:10Z",
+   "mergedAt": "2026-12-27T19:58:25Z",
+   "closedAt": "2026-12-27T19:58:25Z",
+   "mergeCommit": "c86bd40d541a43799e7223bbff530132fd1048b0",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2779,
+   "title": "fix(steward): refuse disposition evidence the secret scanner would flag (#2770, part 1)",
+   "state": "closed",
+   "draft": true,
+   "base": "main",
+   "head": "dev/disposition-evidence-guard-2770",
+   "createdAt": "2026-12-24T12:31:58Z",
+   "mergedAt": "2026-12-26T11:00:15Z",
+   "closedAt": "2026-12-26T11:00:15Z",
+   "mergeCommit": "9ceb20cdf52018c9f02fd7cef5d6c9f6d4fd526a",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2780,
+   "title": "docs(curation): keep main's trending data when merging main into a curation branch (#2500, step 1)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/fast-ship-2026-12-27",
+   "head": "infra/keep-main-trending-2500",
+   "createdAt": "2026-12-25T00:40:44Z",
+   "mergedAt": "2026-12-26T18:17:27Z",
+   "closedAt": "2026-12-26T18:17:27Z",
+   "mergeCommit": "8de1a08d9e66906151e4c99a735a6ff9988ad8a7",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2781,
+   "title": "docs(steward): recovery steps for a stale scan lock and aged censuses (#2770, parts 2 and 3)",
+   "state": "closed",
+   "draft": true,
+   "base": "main",
+   "head": "infra/custody-recovery-steps-2770",
+   "createdAt": "2026-12-25T02:30:12Z",
+   "mergedAt": "2026-12-26T11:00:16Z",
+   "closedAt": "2026-12-26T11:00:16Z",
+   "mergeCommit": "e4d3d714e52e23d0c0b803c74cc3db089244d30c",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2782,
+   "title": "feat(cli): repair a legacy URL-valued origin through repair-named-metadata (#2513)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/friendly-fermi-c9dh1p",
+   "createdAt": "2026-12-25T05:45:29Z",
+   "mergedAt": "2026-12-26T11:00:15Z",
+   "closedAt": "2026-12-26T11:00:15Z",
+   "mergeCommit": "3ea8e07b076390b350861400dd5ceb7fb6d7ecd0",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2783,
+   "title": "docs(agents): G12 weekly guidance fixes 2026-12-25 (supersedes #2709)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/relaxed-archimedes-6b6qui",
+   "createdAt": "2026-12-25T06:38:42Z",
+   "mergedAt": null,
+   "closedAt": "2027-01-01T06:49:51Z",
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2784,
+   "title": "docs(changelog): release train 2026-12-25, notes for 10.1.0 (minor)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/loving-brown-91u37e",
+   "createdAt": "2026-12-25T07:26:06Z",
+   "mergedAt": null,
+   "closedAt": "2027-01-01T07:28:28Z",
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2785,
+   "title": "fix(curation): ratify names a stale generated catalog and the command that refreshes it (#2454, part 2)",
+   "state": "closed",
+   "draft": true,
+   "base": "main",
+   "head": "dev/ratify-stale-catalog-2454",
+   "createdAt": "2026-12-25T07:31:18Z",
+   "mergedAt": "2026-12-26T11:00:16Z",
+   "closedAt": "2026-12-26T11:00:16Z",
+   "mergeCommit": "816c6bfcdf9ae9821fdce38b03f25188c1d769be",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2786,
+   "title": "feat(meta-sweep): flag leftover template text beside real content (#2636)",
+   "state": "closed",
+   "draft": true,
+   "base": "main",
+   "head": "dev/meta-sweep-placeholder-text-2636",
+   "createdAt": "2026-12-25T12:30:17Z",
+   "mergedAt": "2026-12-26T11:00:15Z",
+   "closedAt": "2026-12-26T11:00:16Z",
+   "mergeCommit": "c391a0273b466e4a16f6165ac303bbbfce008523",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2787,
+   "title": "fix(trust): hash the creator that groups social posts, so a creator edit marks the stamp stale",
+   "state": "open",
+   "draft": true,
+   "base": "main",
+   "head": "dev/tm-hash-creator-2515",
+   "createdAt": "2026-12-26T01:03:03Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2788,
+   "title": "docs(founder): G14 security and supply chain sweep receipt 2026-12-26",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/clever-brahmagupta-09mffe",
+   "createdAt": "2026-12-26T02:26:16Z",
+   "mergedAt": "2026-12-26T11:00:15Z",
+   "closedAt": "2026-12-26T11:00:15Z",
+   "mergeCommit": "ccdd758dfcbd42bfc90540cb2e5e1c48a251fb1b",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2789,
+   "title": "fix(projections): list fusion skills on the combinations page again (#1230, slice 1)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/fast-ship-2026-12-27",
+   "head": "dev/fusion-projections-1230",
+   "createdAt": "2026-12-26T02:36:26Z",
+   "mergedAt": "2026-12-26T18:17:00Z",
+   "closedAt": "2026-12-26T18:17:00Z",
+   "mergeCommit": "d0a030ba4b64415a2b93d9362f9d42bbbce76096",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2790,
+   "title": "fix(okf): list fusion skills in the public skills index (#1230, slice 2)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/fast-ship-2026-12-27",
+   "head": "dev/okf-fusion-1230",
+   "createdAt": "2026-12-26T07:32:46Z",
+   "mergedAt": "2026-12-26T18:17:09Z",
+   "closedAt": "2026-12-26T18:17:09Z",
+   "mergeCommit": "c3f2d66787b4be64157712225692e37c7eab546e",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2791,
+   "title": "chore: land twelve reviewed pull requests (2026-12-26)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/landing-2026-12-26",
+   "createdAt": "2026-12-26T10:09:01Z",
+   "mergedAt": null,
+   "closedAt": "2026-12-26T10:19:59Z",
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2792,
+   "title": "chore: land eleven reviewed pull requests (2026-12-26)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/landing-2026-12-26-b",
+   "createdAt": "2026-12-26T10:19:56Z",
+   "mergedAt": "2026-12-26T11:00:14Z",
+   "closedAt": "2026-12-26T11:00:14Z",
+   "mergeCommit": "b2634cfe0fe4e036347e2fa97e84a7e183e7c065",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2793,
+   "title": "docs(adr): ADR-0002, only Class C and visible design wait for the founder at the merge",
+   "state": "open",
+   "draft": false,
+   "base": "main",
+   "head": "dev/adr-0002-merge-authority",
+   "createdAt": "2026-12-26T10:21:08Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2794,
+   "title": "chore: land the two scout evidence pull requests with their review records",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/landing-evidence-2026-12-26",
+   "createdAt": "2026-12-26T11:04:05Z",
+   "mergedAt": "2026-12-26T11:12:33Z",
+   "closedAt": "2026-12-26T11:12:33Z",
+   "mergeCommit": "9e2f6370e91cbdcff6e44d1519ff8ef3a4add24c",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2795,
+   "title": "feat(your-skill-tree): Living Tree contract v0, fixtures and two mock hosts",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "claude/project-thread-4hdcms",
+   "createdAt": "2026-12-26T18:12:01Z",
+   "mergedAt": "2026-12-27T17:15:38Z",
+   "closedAt": "2026-12-27T17:15:38Z",
+   "mergeCommit": "c63ddaf8a7537b957fd7ed5fcba1e9231660ea35",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2796,
+   "title": "docs(founder): fast ship campaign checkpoint, 2026-12-27",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/fast-ship-2026-12-27",
+   "head": "dev/fast-ship-checkpoint-2026-12-27",
+   "createdAt": "2026-12-26T18:20:54Z",
+   "mergedAt": "2026-12-26T18:20:57Z",
+   "closedAt": "2026-12-26T18:20:57Z",
+   "mergeCommit": "a4708aae447f2f2845966506b3b3454c0acc4c02",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2797,
+   "title": "Fast ship 2026-12-27: taxonomy, Steward, upstream watcher and artifact integrity",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/fast-ship-2026-12-27",
+   "createdAt": "2026-12-26T18:20:59Z",
+   "mergedAt": "2026-12-27T18:11:52Z",
+   "closedAt": "2026-12-27T18:11:52Z",
+   "mergeCommit": "18bf6f98b1e46a58c71315e9ff12b72d25a84878",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2798,
+   "title": "Finish the basic/fusion type cleanup and make the CI guard find every form of it (#1230)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/fast-ship-2026-12-27",
+   "head": "dev/fast-ship-taxonomy-1230",
+   "createdAt": "2026-12-26T21:49:24Z",
+   "mergedAt": "2026-12-26T22:32:53Z",
+   "closedAt": "2026-12-26T22:32:53Z",
+   "mergeCommit": "186a6405ae8b9c9a73c6358f001e0ea17865e85e",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2799,
+   "title": "Steward runs recover on their own and measure their ledger use (#2770, #2420)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/fast-ship-2026-12-27",
+   "head": "dev/fast-ship-steward-2770-2420",
+   "createdAt": "2026-12-26T21:49:27Z",
+   "mergedAt": "2026-12-26T22:18:22Z",
+   "closedAt": "2026-12-26T22:18:22Z",
+   "mergeCommit": "3fea947ebad05dbd7a0c680b992a257c2f6bc9aa",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2800,
+   "title": "Upstream watcher: survive a crash mid-umbrella, prove sibling scopes, plan the legacy migration (#2512, #2495)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/fast-ship-2026-12-27",
+   "head": "dev/fast-ship-watcher-2512",
+   "createdAt": "2026-12-26T21:49:31Z",
+   "mergedAt": "2026-12-26T22:33:05Z",
+   "closedAt": "2026-12-26T22:33:05Z",
+   "mergeCommit": "0617e118148db123ed185bf7a6b62d3827d6d431",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2801,
+   "title": "Stop stale generated files from rolling back main, and add gaia dev build --registry-only (#2500, #2454)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/fast-ship-2026-12-27",
+   "head": "dev/fast-ship-artifacts-2500-2454",
+   "createdAt": "2026-12-26T21:49:34Z",
+   "mergedAt": "2026-12-26T22:20:43Z",
+   "closedAt": "2026-12-26T22:20:43Z",
+   "mergeCommit": "89a0eb7c5ddff74437f0adc990668efa5ea86d9f",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2802,
+   "title": "Land the reviewed credential dispositions of #2769 without its star changes",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/fast-ship-2026-12-27",
+   "head": "dev/fast-ship-dispositions-2769",
+   "createdAt": "2026-12-26T21:52:20Z",
+   "mergedAt": "2026-12-26T21:55:55Z",
+   "closedAt": "2026-12-26T21:55:55Z",
+   "mergeCommit": "266606c45414a182b635e8c7c2021a0e40fd02cf",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2803,
+   "title": "Close the review notes of the four fast-ship workstreams",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/fast-ship-2026-12-27",
+   "head": "dev/fast-ship-review-notes",
+   "createdAt": "2026-12-26T23:04:49Z",
+   "mergedAt": "2026-12-26T23:58:11Z",
+   "closedAt": "2026-12-26T23:58:11Z",
+   "mergeCommit": "b1f86b6b46995366fbc0954b5644d7d2b5e27417",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2805,
+   "title": "Keep live labels through the label sync, and stop the Steward flagging its own code",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/fast-ship-2026-12-27",
+   "head": "dev/fast-ship-aggregate-fixes",
+   "createdAt": "2026-12-27T00:07:41Z",
+   "mergedAt": "2026-12-27T00:53:08Z",
+   "closedAt": "2026-12-27T00:53:08Z",
+   "mergeCommit": "b759df9adfb4a21ceb1c322a0c894b10949911e9",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2806,
+   "title": "docs(founder): close the fast-ship campaign record",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/fast-ship-2026-12-27",
+   "head": "dev/fast-ship-closeout",
+   "createdAt": "2026-12-27T00:53:51Z",
+   "mergedAt": "2026-12-27T00:55:33Z",
+   "closedAt": "2026-12-27T00:55:33Z",
+   "mergeCommit": "7e08775bef9be01e6c93609d3fc1d9864210dfa5",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2808,
+   "title": "docs(founder): record the founder's answers of 27 December word for word",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/fast-ship-2026-12-27",
+   "head": "dev/fast-ship-founder-decisions",
+   "createdAt": "2026-12-27T01:40:26Z",
+   "mergedAt": "2026-12-27T01:43:50Z",
+   "closedAt": "2026-12-27T01:43:50Z",
+   "mergeCommit": "4218d3dd5a424c65249d83bd1ebe0770831d4bed",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2809,
+   "title": "feat(arbor): publish record and SKILL.md hashes in one identity file",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "claude/skill-identity",
+   "createdAt": "2026-12-27T02:23:14Z",
+   "mergedAt": "2026-12-27T16:34:54Z",
+   "closedAt": "2026-12-27T16:34:54Z",
+   "mergeCommit": "44a436834d359f0832bdba2a137662aabeba8f36",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2810,
+   "title": "Raise two Emil Kowalski skills to 3★",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "review/meta/emilkowalski-design-3star",
+   "createdAt": "2026-12-27T02:29:10Z",
+   "mergedAt": "2026-12-27T19:04:09Z",
+   "closedAt": "2026-12-27T19:04:09Z",
+   "mergeCommit": "5aaece8f1c4e69b3d0558ad943109e467607ce47",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2811,
+   "title": "Mark a fusion with the open diamond in cards, stats and skill lists (#1230)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/fast-ship-2026-12-27",
+   "head": "dev/fusion-mark-1230",
+   "createdAt": "2026-12-27T02:29:12Z",
+   "mergedAt": "2026-12-27T03:09:32Z",
+   "closedAt": "2026-12-27T03:09:32Z",
+   "mergeCommit": "4b4b19af1b62c8144141229886e403cb931274c1",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2814,
+   "title": "Draw fusions as fusions on the share page and drop the old triage rule (#1230)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/fast-ship-2026-12-27",
+   "head": "dev/fast-ship-share-graph-1230",
+   "createdAt": "2026-12-27T02:44:25Z",
+   "mergedAt": "2026-12-27T03:18:36Z",
+   "closedAt": "2026-12-27T03:18:36Z",
+   "mergeCommit": "3b1db5129d9fdce8fa16ea85d9e21798866920f4",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2815,
+   "title": "Let the 36 watcher issues the founder settled stop holding gstack and Ruflo (#2512)",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/fast-ship-2026-12-27",
+   "head": "dev/fast-ship-watcher-settled-2512",
+   "createdAt": "2026-12-27T02:48:00Z",
+   "mergedAt": "2026-12-27T03:20:22Z",
+   "closedAt": "2026-12-27T03:20:22Z",
+   "mergeCommit": "866f0e41bc6d4d52ac5aa1df3d145f61e7464c5b",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2816,
+   "title": "Record what was done with the founder's answers of 27 December",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/fast-ship-2026-12-27",
+   "head": "dev/fast-ship-answers-done",
+   "createdAt": "2026-12-27T02:48:47Z",
+   "mergedAt": "2026-12-27T04:16:48Z",
+   "closedAt": "2026-12-27T04:16:48Z",
+   "mergeCommit": "dfea574b1ab62254456d193c30782c983dcb8979",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2818,
+   "title": "fix(cli): gaia dev build no longer waits forever for its own docs rebuild (#2807)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "cli/docs-rebuild-lock-2807",
+   "createdAt": "2026-12-27T08:09:40Z",
+   "mergedAt": "2026-12-27T08:46:35Z",
+   "closedAt": "2026-12-27T08:46:35Z",
+   "mergeCommit": "24c346f51db65a7fd8b20a12ffe4a97fdd5c4968",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2819,
+   "title": "fix(cli): the gaia graph page opens its explorer and draws its icons (#2812) [design gate]",
+   "state": "open",
+   "draft": false,
+   "base": "main",
+   "head": "cli/graph-explorer-opens-2812",
+   "createdAt": "2026-12-27T08:09:46Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2820,
+   "title": "docs(founder): weekly brief 2026-12-27 (G15)",
+   "state": "open",
+   "draft": false,
+   "base": "main",
+   "head": "dev/kind-ride-cvsvlu",
+   "createdAt": "2026-12-27T10:52:38Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2821,
+   "title": "fix(cli): no dev command changes or deletes a frozen record",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "cli/frozen-records-2804",
+   "createdAt": "2026-12-27T13:05:13Z",
+   "mergedAt": "2026-12-28T03:11:10Z",
+   "closedAt": "2026-12-28T03:11:10Z",
+   "mergeCommit": "67bc321d662c6a4e92505bd4ec6138dfbdff381d",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2822,
+   "title": "test(arbor): accept a recorded source change",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "cli/arbor-recorded-drift-2505",
+   "createdAt": "2026-12-27T13:08:12Z",
+   "mergedAt": "2026-12-28T03:11:10Z",
+   "closedAt": "2026-12-28T03:11:11Z",
+   "mergeCommit": "50203ea5494ab5841582aa0cd33fc14117f3f694",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2823,
+   "title": "meta(arbor): record 23 source changes found on 2026-12-27",
+   "state": "open",
+   "draft": true,
+   "base": "main",
+   "head": "review/meta/arbor-upstream-2026-12-27",
+   "createdAt": "2026-12-27T13:09:36Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2824,
+   "title": "docs(founder): close the fast ship record after the merges into main",
+   "state": "open",
+   "draft": true,
+   "base": "main",
+   "head": "dev/fast-ship-final-record",
+   "createdAt": "2026-12-27T19:59:08Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2825,
+   "title": "fix(cli): land the frozen record guard and the Arbor test fix (#2821, #2822)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/landing-2026-12-28",
+   "createdAt": "2026-12-28T02:27:34Z",
+   "mergedAt": "2026-12-28T03:11:09Z",
+   "closedAt": "2026-12-28T03:11:09Z",
+   "mergeCommit": "7ece7b8a73388c1b741ee9943d3708fbc4f50bc5",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2826,
+   "title": "design(reports): make 14 published reports fit a phone screen (#2265) [design gate]",
+   "state": "open",
+   "draft": true,
+   "base": "main",
+   "head": "design/reports-fit-phone-2265",
+   "createdAt": "2026-12-28T02:42:42Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2828,
+   "title": "fix(install): a skill gets the version its own tag has (#2827)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "cli/install-ref-cache-2827",
+   "createdAt": "2026-12-28T03:11:57Z",
+   "mergedAt": "2026-12-28T07:25:32Z",
+   "closedAt": "2026-12-28T07:25:32Z",
+   "mergeCommit": "1a784cbd2bca4bd1bfa77ddd05f48d1b54a9f735",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2829,
+   "title": "docs(dev-calibrate): a non-Origin standalone skill targets 3★, not 4★ (#2813)",
+   "state": "open",
+   "draft": false,
+   "base": "main",
+   "head": "infra/dev-calibrate-origin-2813",
+   "createdAt": "2026-12-28T05:40:07Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2832,
+   "title": "fix(cli): gaia skills update says what it could not update (#2831)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "cli/skills-update-report-2831",
+   "createdAt": "2026-12-28T07:28:11Z",
+   "mergedAt": "2026-12-28T09:01:54Z",
+   "closedAt": "2026-12-28T09:01:54Z",
+   "mergeCommit": "162502c2b254f4939f3aea3a928eff4eb496c4a1",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2834,
+   "title": "fix(evidence-check): a link the checker could not read is not dead (#2833)",
+   "state": "open",
+   "draft": false,
+   "base": "main",
+   "head": "infra/evidence-check-unread-links-2833",
+   "createdAt": "2026-12-28T12:37:27Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2835,
+   "title": "docs(agents): upstream change playbook for stewards",
+   "state": "open",
+   "draft": false,
+   "base": "main",
+   "head": "docs/upstream-change-playbook",
+   "createdAt": "2026-12-28T12:52:14Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2846,
+   "title": "[intake] batch files for eight 3D, scroll, anime and video skills",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "claude/project-thread-hn3kh8",
+   "createdAt": "2026-12-28T14:31:23Z",
+   "mergedAt": "2026-12-28T14:45:39Z",
+   "closedAt": "2026-12-28T14:45:39Z",
+   "mergeCommit": "82cc45b49a5bbec4983acecf928b3f8fd7bed081",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2847,
+   "title": "chore(auto): release v10.1.1 [skip-gen]",
+   "state": "open",
+   "draft": false,
+   "base": "main",
+   "head": "chore/auto-release-v10.1.1",
+   "createdAt": "2026-12-28T14:50:22Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "github-actions[bot]"
+  },
+  {
+   "number": 2848,
+   "title": "chore(arbor): refresh skill file hashes",
+   "state": "open",
+   "draft": false,
+   "base": "main",
+   "head": "chore/skill-file-refresh",
+   "createdAt": "2026-12-28T14:52:09Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "github-actions[bot]"
+  },
+  {
+   "number": 2849,
+   "title": "test: let the suite and lineage tests accept newly curated suites",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "claude/project-thread-hn3kh8",
+   "createdAt": "2026-12-28T14:53:14Z",
+   "mergedAt": "2026-12-29T13:07:08Z",
+   "closedAt": "2026-12-29T13:07:08Z",
+   "mergeCommit": "fc3eb4f0e77a99d8b65f55e383dee58b5aba9eed",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2852,
+   "title": "feat(content-engine): weekly report 2026-53",
+   "state": "open",
+   "draft": false,
+   "base": "main",
+   "head": "docs/content-engine-2026-53",
+   "createdAt": "2026-12-28T18:27:33Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "github-actions[bot]"
+  },
+  {
+   "number": 2853,
+   "title": "steward: credential-review dispositions (7 verified builds 2026-12-29; 6 more 2026-12-30, custody pending)",
+   "state": "open",
+   "draft": true,
+   "base": "main",
+   "head": "dev/steward-integration",
+   "createdAt": "2026-12-29T04:37:26Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2855,
+   "title": "fix(steward): disposition checker applies the consumer's record checks (#2854)",
+   "state": "open",
+   "draft": false,
+   "base": "main",
+   "head": "dev/friendly-fermi-szwyjs",
+   "createdAt": "2026-12-29T05:52:40Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2856,
+   "title": "[intake] evidence-approved batch #2838",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/oneshot-2838",
+   "head": "review/meta/intake-2838",
+   "createdAt": "2026-12-29T11:49:31Z",
+   "mergedAt": "2026-12-29T11:53:00Z",
+   "closedAt": "2026-12-29T11:53:00Z",
+   "mergeCommit": "da2e2e9ad0f02e44b4be543d1ccd5a2f42124597",
+   "user": "github-actions[bot]"
+  },
+  {
+   "number": 2857,
+   "title": "feat(registry): add 3D, scroll, anime and video skills (one-shot #2838)",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/oneshot-2838",
+   "createdAt": "2026-12-29T11:53:11Z",
+   "mergedAt": "2026-12-29T14:07:01Z",
+   "closedAt": "2026-12-29T14:07:01Z",
+   "mergeCommit": "d4baf170a4878aaad0883e19231ea409a7585e74",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2858,
+   "title": "SEO: make public named skill references crawlable without JavaScript",
+   "state": "open",
+   "draft": false,
+   "base": "main",
+   "head": "codex/nova-tree-seo",
+   "createdAt": "2026-12-29T13:11:01Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2859,
+   "title": "chore(auto): release v10.2.0 [skip-gen]",
+   "state": "open",
+   "draft": false,
+   "base": "main",
+   "head": "chore/auto-release-v10.2.0",
+   "createdAt": "2026-12-29T14:11:54Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "github-actions[bot]"
+  },
+  {
+   "number": 2860,
+   "title": "post: twenty new skills for 3D, scroll, anime and video [design gate]",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "claude/project-thread-hn3kh8",
+   "createdAt": "2026-12-29T14:18:52Z",
+   "mergedAt": "2026-12-29T14:24:03Z",
+   "closedAt": "2026-12-29T14:24:03Z",
+   "mergeCommit": "4e9eab51e3c73aba7ab33f880588a1810bdbfa80",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2863,
+   "title": "frontier: 2026-12-30 scout leads (Claude Security threat-model, security-guidance) with Meta triage",
+   "state": "open",
+   "draft": false,
+   "base": "main",
+   "head": "dev/gifted-archimedes-hbs7u1",
+   "createdAt": "2026-12-30T03:24:26Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2864,
+   "title": "ci(pr-guards): fetch the PR's exact base commit before the sink ratchet (#2862)",
+   "state": "open",
+   "draft": false,
+   "base": "main",
+   "head": "dev/friendly-fermi-sm97n1",
+   "createdAt": "2026-12-30T05:40:04Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2867,
+   "title": "[intake] evidence-approved batch #2866",
+   "state": "closed",
+   "draft": false,
+   "base": "dev/oneshot-2866",
+   "head": "review/meta/intake-2866",
+   "createdAt": "2026-12-30T13:58:20Z",
+   "mergedAt": "2026-12-30T17:42:10Z",
+   "closedAt": "2026-12-30T17:42:10Z",
+   "mergeCommit": "9ce82306d6619f8cddc3348b629a7a56ebfc8695",
+   "user": "github-actions[bot]"
+  },
+  {
+   "number": 2868,
+   "title": "Keep seed bulb compact when new root generics are added",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "fix/world-tree-seed-bulb-compactness",
+   "createdAt": "2026-12-30T17:41:50Z",
+   "mergedAt": "2026-12-30T17:43:33Z",
+   "closedAt": "2026-12-30T17:43:33Z",
+   "mergeCommit": "8c7f81bfbd8cbd8770840d5c641f0611a5ad97fe",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2869,
+   "title": "Land Blender Asset QA intake (#2866): asset-validation-3d",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "dev/oneshot-2866",
+   "createdAt": "2026-12-30T17:53:06Z",
+   "mergedAt": "2026-12-30T18:30:14Z",
+   "closedAt": "2026-12-30T18:30:14Z",
+   "mergeCommit": "048eba2894611f291e3275591855433da45ff55e",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2870,
+   "title": "chore(badges): regenerate current badge assets",
+   "state": "closed",
+   "draft": false,
+   "base": "main",
+   "head": "infra/badge-regeneration-2026-12-30",
+   "createdAt": "2026-12-31T01:27:15Z",
+   "mergedAt": "2026-12-31T05:19:29Z",
+   "closedAt": "2026-12-31T05:19:29Z",
+   "mergeCommit": "1a8b762439ccf2b525ce9c51bcd97df207188932",
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2871,
+   "title": "feat(cli): correct the address of one evidence row in place",
+   "state": "open",
+   "draft": false,
+   "base": "main",
+   "head": "cli/move-evidence-2837",
+   "createdAt": "2026-12-31T02:35:12Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2872,
+   "title": "feat(infra): weekly check for skills removed upstream",
+   "state": "open",
+   "draft": false,
+   "base": "main",
+   "head": "infra/upstream-removals-2836",
+   "createdAt": "2026-12-31T02:35:19Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2873,
+   "title": "chore: remove two leftover files from the top folder",
+   "state": "open",
+   "draft": false,
+   "base": "main",
+   "head": "chore/remove-leftover-files",
+   "createdAt": "2026-12-31T02:35:52Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2875,
+   "title": "docs(founder): curation scout receipt 2026-12-31 (trending sources unreachable from cloud lane)",
+   "state": "open",
+   "draft": true,
+   "base": "main",
+   "head": "dev/pensive-maxwell-7yl9pu",
+   "createdAt": "2026-12-31T03:33:36Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2876,
+   "title": "docs(steward): trust-calibration-drift routine names the Unique Origin cap (#2830)",
+   "state": "open",
+   "draft": false,
+   "base": "main",
+   "head": "dev/friendly-fermi-rcjydm",
+   "createdAt": "2026-12-31T05:41:30Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2877,
+   "title": "feat(infra): show links fixed to an older version in the weekly upstream report",
+   "state": "open",
+   "draft": false,
+   "base": "infra/upstream-removals-2836",
+   "head": "infra/upstream-fixed-versions",
+   "createdAt": "2026-12-31T07:46:05Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  },
+  {
+   "number": 2878,
+   "title": "ci(evidence-check): start the weekly check away from the full hour",
+   "state": "open",
+   "draft": false,
+   "base": "main",
+   "head": "infra/evidence-check-minute",
+   "createdAt": "2026-12-31T07:46:11Z",
+   "mergedAt": null,
+   "closedAt": null,
+   "mergeCommit": null,
+   "user": "mbtiongson1"
+  }
+ ],
+ "issues": [
+  {
+   "number": 565,
+   "title": "[meta-parking] Name drafts for 7 Class B-backed starless skills (origin + star ranges)",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-06-03T23:03:15Z",
+   "closedAt": "2026-12-21T08:52:16Z",
+   "labels": [
+    "v2-unrelated",
+    "intake"
+   ]
+  },
+  {
+   "number": 814,
+   "title": "reverse-skill",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-06-23T09:45:35Z",
+   "closedAt": "2026-12-21T09:47:35Z",
+   "labels": [
+    "needs-review",
+    "intake"
+   ]
+  },
+  {
+   "number": 1202,
+   "title": "Schema↔feed↔source field-set mismatch: built gaia.json is invalid vs its own schema (additionalProperties:false)",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-07-16T15:43:10Z",
+   "closedAt": "2026-12-14T07:34:19Z",
+   "labels": [
+    "bug",
+    "schema"
+   ]
+  },
+  {
+   "number": 1230,
+   "title": "Dead type-enum reads (ultimate/unique/extra) + stype='extra' writes persist in shared scripts + CLI post-#997",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-07-17T12:26:08Z",
+   "closedAt": "2026-12-27T18:11:53Z",
+   "labels": [
+    "CLI",
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 1231,
+   "title": "Taxonomy logic triplicated across client / projection / CLI (Ygg I↔II compat) — website pays the drift cost",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-07-17T12:26:33Z",
+   "closedAt": "2026-12-14T07:34:24Z",
+   "labels": [
+    "CLI",
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 1482,
+   "title": "Termux/aarch64: gaia dev prefill requires torch/sentence-transformers which are unavailable",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-08-08T11:34:32Z",
+   "closedAt": "2026-12-28T02:44:02Z",
+   "labels": [
+    "bug",
+    "CLI",
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 1541,
+   "title": "[intake] deferred trending candidate: create-plugin",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-08-13T23:47:33Z",
+   "closedAt": "2026-12-21T08:52:00Z",
+   "labels": [
+    "needs-triage",
+    "intake"
+   ]
+  },
+  {
+   "number": 1832,
+   "title": "[intake] single: yylo plan-ledger-tasks-yylo (project-management named implementation)",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-09-14T22:15:00Z",
+   "closedAt": "2026-12-21T08:52:02Z",
+   "labels": []
+  },
+  {
+   "number": 1833,
+   "title": "[upstream] ruvnet/ruflo → v3.63.8",
+   "state": "closed",
+   "stateReason": "not_planned",
+   "createdAt": "2026-09-15T10:37:37Z",
+   "closedAt": "2026-12-27T18:20:36Z",
+   "labels": [
+    "upstream:release",
+    "upstream:needs-info",
+    "P2"
+   ]
+  },
+  {
+   "number": 1926,
+   "title": "[intake] garrytan/ask-user",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-09-23T10:25:59Z",
+   "closedAt": "2026-12-14T07:52:31Z",
+   "labels": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ]
+  },
+  {
+   "number": 1929,
+   "title": "[intake] garrytan/brain-ingest-gate",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-09-23T10:26:05Z",
+   "closedAt": "2026-12-14T07:54:03Z",
+   "labels": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ]
+  },
+  {
+   "number": 1930,
+   "title": "[intake] garrytan/brain-link-discipline",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-09-23T10:26:07Z",
+   "closedAt": "2026-12-14T07:56:20Z",
+   "labels": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ]
+  },
+  {
+   "number": 1984,
+   "title": "[intake] garrytan/skillify",
+   "state": "closed",
+   "stateReason": "not_planned",
+   "createdAt": "2026-09-23T10:27:49Z",
+   "closedAt": "2026-12-21T09:47:33Z",
+   "labels": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ]
+  },
+  {
+   "number": 1996,
+   "title": "[intake] heygen-com/hyperframes-studio",
+   "state": "closed",
+   "stateReason": "not_planned",
+   "createdAt": "2026-09-23T10:28:15Z",
+   "closedAt": "2026-12-21T09:48:17Z",
+   "labels": [
+    "needs-triage",
+    "intake",
+    "upstream:child"
+   ]
+  },
+  {
+   "number": 2042,
+   "title": "docs(en): extend build_html_cache_busting() to cover all docs/en/*.html pages, not just 3",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-10-07T03:03:07Z",
+   "closedAt": "2026-12-14T07:34:30Z",
+   "labels": []
+  },
+  {
+   "number": 2050,
+   "title": "Allow issue-backed recovery for gaia push intakes without the original local batch",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-10-08T20:31:04Z",
+   "closedAt": "2026-12-14T07:34:35Z",
+   "labels": [
+    "CLI",
+    "tech-debt",
+    "needs-triage",
+    "intake",
+    "P1"
+   ]
+  },
+  {
+   "number": 2052,
+   "title": "Curation pollution controls: canonical context, metric provenance and appraisal scope",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-10-08T21:06:22Z",
+   "closedAt": "2026-12-14T07:34:40Z",
+   "labels": [
+    "CLI",
+    "tech-debt",
+    "P2"
+   ]
+  },
+  {
+   "number": 2055,
+   "title": "fix(cli): add rejects case-preserved contributor IDs accepted by ratify (blocks #2044)",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-10-08T21:34:03Z",
+   "closedAt": "2026-12-14T07:34:45Z",
+   "labels": [
+    "CLI",
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2081,
+   "title": "[intake] Timestamped spoken quote retrieval — Arcmira find-quotes",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-10-12T18:50:12Z",
+   "closedAt": "2026-12-21T08:52:05Z",
+   "labels": []
+  },
+  {
+   "number": 2082,
+   "title": "[intake] single: qml-code-review — TheQtCompanyRnD qt-qml-review",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-10-13T08:15:54Z",
+   "closedAt": "2026-12-21T08:52:08Z",
+   "labels": [
+    "needs-triage",
+    "intake"
+   ]
+  },
+  {
+   "number": 2083,
+   "title": "[intake] single: branded-diagram-authoring — cathrynlavery diagram-design",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-10-13T08:15:56Z",
+   "closedAt": "2026-12-21T08:52:10Z",
+   "labels": [
+    "needs-triage",
+    "intake"
+   ]
+  },
+  {
+   "number": 2088,
+   "title": "CLI: support canonical multi-packet named intake and human-approved MAP overrides",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-10-14T04:02:11Z",
+   "closedAt": "2026-12-14T07:34:49Z",
+   "labels": [
+    "CLI",
+    "tech-debt",
+    "P1"
+   ]
+  },
+  {
+   "number": 2137,
+   "title": "[intake] single: bounded-product-execution-review — UX3 complete MIT source",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-10-23T03:57:18Z",
+   "closedAt": "2026-12-21T08:52:14Z",
+   "labels": []
+  },
+  {
+   "number": 2138,
+   "title": "Founder-scoped Steward ruling: evaluate 1★ exception for addy-osmani/api-and-interface-design",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-10-23T06:07:07Z",
+   "closedAt": "2026-12-14T07:34:53Z",
+   "labels": [
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2152,
+   "title": "[P2][CLI] Match GitHub repositories case-insensitively in sync-upstream preflight",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-10-25T23:20:26Z",
+   "closedAt": "2026-12-14T07:37:48Z",
+   "labels": [
+    "CLI",
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2201,
+   "title": "Steward: discover qualifying evidence before treating zero-row trust calibration as demotion",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-10-28T08:40:40Z",
+   "closedAt": "2026-12-14T07:34:57Z",
+   "labels": []
+  },
+  {
+   "number": 2203,
+   "title": "[upstream:bootstrap] garrytan/garrytan → baseline at v1.91.242.0",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-10-28T11:47:07Z",
+   "closedAt": "2026-12-27T18:20:34Z",
+   "labels": [
+    "upstream:bootstrap",
+    "upstream:approved"
+   ]
+  },
+  {
+   "number": 2226,
+   "title": "[upstream:bootstrap] garrytan/gstack → baseline at v1.91.242.0",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-10-28T11:48:24Z",
+   "closedAt": "2026-12-27T18:20:35Z",
+   "labels": [
+    "upstream:bootstrap",
+    "upstream:approved"
+   ]
+  },
+  {
+   "number": 2261,
+   "title": "Intake: verified upstream authors get recommended L4 defaults, then evidence, Meta audit next cycle",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-10-30T07:11:06Z",
+   "closedAt": "2026-12-02T23:40:18Z",
+   "labels": [
+    "enhancement",
+    "intake",
+    "P2"
+   ]
+  },
+  {
+   "number": 2262,
+   "title": "November: deferred evidence corrections (ADJ-152, ADJ-179, ADJ-090)",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-10-30T07:11:09Z",
+   "closedAt": "2026-12-14T07:37:54Z",
+   "labels": [
+    "evidence",
+    "technical-debt",
+    "P3"
+   ]
+  },
+  {
+   "number": 2274,
+   "title": "[intake] single: reader-adapted-technical-explanation — mizchi/explainer",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-11-03T00:57:57Z",
+   "closedAt": "2026-12-21T09:59:22Z",
+   "labels": [
+    "intake",
+    "intake:topology-approved",
+    "intake:evidence-review",
+    "intake:evidence-ready",
+    "oneshot:authorized"
+   ]
+  },
+  {
+   "number": 2275,
+   "title": "[intake] single: mutation-guided-change-verification — timini/agentic-verification",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-11-03T00:57:59Z",
+   "closedAt": "2026-12-21T09:59:23Z",
+   "labels": [
+    "intake",
+    "intake:topology-approved",
+    "intake:evidence-review",
+    "intake:evidence-ready"
+   ]
+  },
+  {
+   "number": 2278,
+   "title": "[CI] Upstream Watcher fails every scheduled run: open-issue listing 215 vs repository 218 (refusing)",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-11-03T13:18:13Z",
+   "closedAt": "2026-12-28T02:44:00Z",
+   "labels": [
+    "tech-debt",
+    "infrastructure",
+    "P1"
+   ]
+  },
+  {
+   "number": 2301,
+   "title": "fix(cli): gaia dev list --generic --json must work without generated registry/gaia.json",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-11-06T10:46:16Z",
+   "closedAt": "2026-12-14T07:35:01Z",
+   "labels": []
+  },
+  {
+   "number": 2306,
+   "title": "tech-debt(curation): implement trustworthy L4 authorization for new-discovery ratify route",
+   "state": "closed",
+   "stateReason": "not_planned",
+   "createdAt": "2026-11-06T12:21:37Z",
+   "closedAt": "2026-12-19T20:14:55Z",
+   "labels": []
+  },
+  {
+   "number": 2338,
+   "title": "Steward workflows upload hidden .gaia paths that upload-artifact@v4 skips",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-11-07T01:26:24Z",
+   "closedAt": "2026-12-22T17:37:46Z",
+   "labels": [
+    "tech-debt",
+    "ci-cd"
+   ]
+  },
+  {
+   "number": 2420,
+   "title": "Steward leftover: 64 MiB ledger cap default + durable ledger telemetry (from closed #2393)",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-11-08T12:40:12Z",
+   "closedAt": "2026-12-27T18:11:54Z",
+   "labels": [
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2431,
+   "title": "namedSkill schema has drifted from the registry: 472/472 named files fail full schema validation",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-11-08T19:17:40Z",
+   "closedAt": "2026-12-14T07:35:06Z",
+   "labels": [
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2453,
+   "title": "Docs/tooling drift: CONTRIBUTING and CURATION-CORE describe an unwired L4 authorization-envelope route",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-11-14T01:42:06Z",
+   "closedAt": "2026-12-19T20:13:30Z",
+   "labels": [
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2454,
+   "title": "gaia dev build rewrites hundreds of tracked Class S files; ratify freshness error hides stale-catalog cause",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-11-14T01:42:08Z",
+   "closedAt": "2026-12-27T18:11:55Z",
+   "labels": [
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2476,
+   "title": "[intake] single: fastify-api-development — mcollina/fastify-best-practices",
+   "state": "closed",
+   "stateReason": "not_planned",
+   "createdAt": "2026-11-17T01:03:34Z",
+   "closedAt": "2026-12-21T09:47:29Z",
+   "labels": [
+    "needs-triage",
+    "intake",
+    "intake:rejected"
+   ]
+  },
+  {
+   "number": 2480,
+   "title": "World Tree layout: 31 Unique skills collapse onto 6 outside anchors, so only 6 black holes can be seen or clicked",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-11-19T23:05:57Z",
+   "closedAt": "2026-12-14T07:35:10Z",
+   "labels": [
+    "bug"
+   ]
+  },
+  {
+   "number": 2485,
+   "title": "gaia-image-production skill copy drifts from the canonical gaia-research skill",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-11-20T13:17:33Z",
+   "closedAt": "2026-12-14T07:35:14Z",
+   "labels": [
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2495,
+   "title": "[CI] Scheduled Upstream Watcher refuses on shared-source sibling suites (garrytan/gstack): legacy fanout writer cannot represent repo_envelope siblings",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-11-23T18:57:04Z",
+   "closedAt": "2026-12-29T19:00:54Z",
+   "labels": [
+    "tech-debt",
+    "infrastructure"
+   ]
+  },
+  {
+   "number": 2497,
+   "title": "[CI] Release bump classifier reads only main's HEAD commit message, so feat commits inside merged PRs never produce a minor bump",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-11-23T18:57:44Z",
+   "closedAt": "2026-12-22T17:37:47Z",
+   "labels": [
+    "tech-debt",
+    "infrastructure"
+   ]
+  },
+  {
+   "number": 2498,
+   "title": "[CLI] gaia dev docs (build_docs.py write mode) exits 0 when build steps fail, so partial regenerations look successful",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-11-23T18:57:58Z",
+   "closedAt": "2026-12-22T13:57:47Z",
+   "labels": [
+    "CLI",
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2499,
+   "title": "[infra] review_meta_close.py: stage allowlist diverges from CLAUDE.md curation artifact list; check flags main's incoming founder/handovers files as leaks mid-merge",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-11-23T18:58:16Z",
+   "closedAt": "2026-12-22T14:02:48Z",
+   "labels": [
+    "tech-debt",
+    "infrastructure"
+   ]
+  },
+  {
+   "number": 2500,
+   "title": "[infra] Merging main into a curation branch can silently revert main's warn-only Class S artifacts (docs/api/v1/trending/**); no guard catches it",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-11-23T18:59:16Z",
+   "closedAt": "2026-12-27T18:11:55Z",
+   "labels": [
+    "tech-debt",
+    "infrastructure"
+   ]
+  },
+  {
+   "number": 2501,
+   "title": "[docs] Release commits contradict CLAUDE.md Class S rules: sync-artifacts `git add .` commits trending/layouts_3d/og, and ledger/layouts carry version stamps",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-11-23T18:59:31Z",
+   "closedAt": "2026-12-22T17:37:46Z",
+   "labels": [
+    "tech-debt",
+    "docs"
+   ]
+  },
+  {
+   "number": 2503,
+   "title": "[CI] og-png-regen.yml pushes directly to main and is now rejected by the Main Ruleset (GH013); 108 OG SVGs on main have no PNG",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-11-23T19:00:07Z",
+   "closedAt": "2026-12-14T07:35:18Z",
+   "labels": [
+    "tech-debt",
+    "infrastructure"
+   ]
+  },
+  {
+   "number": 2504,
+   "title": "[CI] Weekly Evidence Health Check has failed on all 30 retained runs: issue step uses nonexistent 'automated' label",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-11-23T19:00:21Z",
+   "closedAt": "2026-12-26T11:00:17Z",
+   "labels": [
+    "tech-debt",
+    "infrastructure",
+    "evidence",
+    "P2"
+   ]
+  },
+  {
+   "number": 2508,
+   "title": "tests: issue-hygiene conftest fixtures are skipped when its files follow a tests/steward/*.py file on the pytest command line",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-11-23T19:19:47Z",
+   "closedAt": "2026-12-22T14:02:51Z",
+   "labels": [
+    "tech-debt",
+    "infrastructure"
+   ]
+  },
+  {
+   "number": 2510,
+   "title": "Flaky: test_trusted_certificate_sends_one_bearer_request_and_ignores_proxy_environment fails on an unrelated markdown-only change",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-11-23T20:11:43Z",
+   "closedAt": "2026-12-22T14:02:53Z",
+   "labels": [
+    "tech-debt",
+    "infrastructure"
+   ]
+  },
+  {
+   "number": 2512,
+   "title": "[watcher] Implement the repo_envelope writer: one umbrella per upstream repo for sibling suites",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-11-24T00:00:49Z",
+   "closedAt": "2026-12-29T19:00:52Z",
+   "labels": [
+    "tech-debt",
+    "infrastructure"
+   ]
+  },
+  {
+   "number": 2513,
+   "title": "CLI gap: no verb normalizes a URL-valued `origin` in named-skill frontmatter to the required boolean",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-11-24T00:04:40Z",
+   "closedAt": "2026-12-26T11:00:17Z",
+   "labels": [
+    "CLI",
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2516,
+   "title": "[CLI] `gaia trust explain` crashes: ImportError for load_registry from gaia_cli.registry",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-11-24T00:14:26Z",
+   "closedAt": "2026-12-22T13:57:47Z",
+   "labels": [
+    "bug",
+    "CLI",
+    "tech-debt",
+    "P2"
+   ]
+  },
+  {
+   "number": 2520,
+   "title": "[badges] Committed docs/badges tree is stale since 2026-10-11; a full regeneration rewrites many contributors",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-11-24T00:55:41Z",
+   "closedAt": "2026-12-14T07:37:58Z",
+   "labels": [
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2521,
+   "title": "[intake] single: model-serving-performance-tuning — sybil-solutions/inference-optimisation",
+   "state": "closed",
+   "stateReason": "not_planned",
+   "createdAt": "2026-11-24T00:56:02Z",
+   "closedAt": "2026-12-21T09:47:32Z",
+   "labels": [
+    "needs-triage",
+    "intake",
+    "intake:rejected"
+   ]
+  },
+  {
+   "number": 2527,
+   "title": "[EPIC] November 2026 Closeout — website redesign, November Meta, closeout report",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-11-26T08:59:18Z",
+   "closedAt": "2026-12-02T23:40:35Z",
+   "labels": [
+    "epic"
+   ]
+  },
+  {
+   "number": 2550,
+   "title": "Origin contenders: origin.py counts awakened records, META.md §4.1 says they do not compete",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-11-27T23:07:50Z",
+   "closedAt": "2026-12-14T07:35:23Z",
+   "labels": [
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2562,
+   "title": "Flaky test: legacy fanout parity compares second-resolution generatedAt",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-11-28T08:44:16Z",
+   "closedAt": "2026-12-02T23:40:14Z",
+   "labels": [
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2564,
+   "title": "Arbor: Sol Loop x Auto Office skill-pair evaluation and a reusable pair-experiment workflow",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-11-29T07:54:53Z",
+   "closedAt": "2026-12-01T06:16:15Z",
+   "labels": [
+    "enhancement"
+   ]
+  },
+  {
+   "number": 2591,
+   "title": "[CLI] update-named --github-link accepts a commit SHA ref that the installer cannot clone",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-01T06:09:46Z",
+   "closedAt": "2026-12-14T07:35:27Z",
+   "labels": [
+    "CLI",
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2592,
+   "title": "[CLI] gaia dev rename never rewrites contributor, has no --notes, and leaves a stale TM stamp",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-01T06:09:52Z",
+   "closedAt": "2026-12-14T07:35:32Z",
+   "labels": [
+    "CLI",
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2593,
+   "title": "[CLI] update-named --installable false deletes all links, leaving no provenance pointer",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-01T06:09:57Z",
+   "closedAt": "2026-12-25T12:30:43Z",
+   "labels": [
+    "CLI",
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2594,
+   "title": "[CLI] schema meta.json cites a nonexistent 'gaia refresh-stars'; in-place evidence refresh warns as a duplicate",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-01T06:10:03Z",
+   "closedAt": "2026-12-25T12:30:41Z",
+   "labels": [
+    "CLI",
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2608,
+   "title": "CLI: one malformed named record makes dev verbs crash with a YAML traceback (_find_named_file)",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-01T10:34:33Z",
+   "closedAt": "2026-12-22T13:57:47Z",
+   "labels": [
+    "CLI",
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2618,
+   "title": "gaia trust explain crashes: ImportError load_registry",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-02T04:45:02Z",
+   "closedAt": "2026-12-22T13:57:47Z",
+   "labels": [
+    "duplicate",
+    "CLI",
+    "tech-debt",
+    "P2"
+   ]
+  },
+  {
+   "number": 2625,
+   "title": "generateBadges.py never prunes SVGs for retired skills",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-02T06:07:58Z",
+   "closedAt": "2026-12-22T14:02:56Z",
+   "labels": [
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2635,
+   "title": "run_meta_sweep: star-bar flags suite roots that need no links.github",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-02T09:53:25Z",
+   "closedAt": "2026-12-26T11:00:17Z",
+   "labels": [
+    "tech-debt",
+    "P3"
+   ]
+  },
+  {
+   "number": 2636,
+   "title": "garrytan/gbrain carries a template stub body; meta sweep misses stubs",
+   "state": "open",
+   "stateReason": null,
+   "createdAt": "2026-12-02T09:53:29Z",
+   "closedAt": null,
+   "labels": [
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2644,
+   "title": "gaia dev add --named skips the 4★ star gate; custody-edge loaders duplicated",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-02T16:05:31Z",
+   "closedAt": "2026-12-02T20:40:56Z",
+   "labels": [
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2645,
+   "title": "Public data drift: skill-tree schema enum, pre-named /u/ pages, 1★ leaderboard row, tracked Class P file",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-02T16:05:34Z",
+   "closedAt": "2026-12-02T20:41:00Z",
+   "labels": [
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2646,
+   "title": "add_post.py: validate the report date path; pin {{include:}} as trusted",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-02T16:05:36Z",
+   "closedAt": "2026-12-02T20:40:58Z",
+   "labels": [
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2658,
+   "title": "[Steward] Inherit retired documentation team routines",
+   "state": "open",
+   "stateReason": null,
+   "createdAt": "2026-12-02T17:44:06Z",
+   "closedAt": null,
+   "labels": []
+  },
+  {
+   "number": 2659,
+   "title": "[Arbor I] First broad empirical research campaign (2026-12-03): receipts, ledger tooling, pipeline skills",
+   "state": "open",
+   "stateReason": null,
+   "createdAt": "2026-12-02T17:44:25Z",
+   "closedAt": null,
+   "labels": [
+    "CLI",
+    "backend",
+    "epic"
+   ]
+  },
+  {
+   "number": 2668,
+   "title": "Epic: five-rule brownfield audit and targeted remediation across Gaia repositories",
+   "state": "open",
+   "stateReason": null,
+   "createdAt": "2026-12-06T05:27:53Z",
+   "closedAt": null,
+   "labels": []
+  },
+  {
+   "number": 2671,
+   "title": "Steward: read-only observational sensor for suite-root and installation-source anomalies (follow-up to #2669 VETO B)",
+   "state": "open",
+   "stateReason": null,
+   "createdAt": "2026-12-06T16:41:50Z",
+   "closedAt": null,
+   "labels": [
+    "enhancement",
+    "needs-triage",
+    "evidence"
+   ]
+  },
+  {
+   "number": 2676,
+   "title": "[intake] NickCrew/Claude-Cortex — processed and rejected at discovery",
+   "state": "closed",
+   "stateReason": "not_planned",
+   "createdAt": "2026-12-08T19:02:10Z",
+   "closedAt": "2026-12-08T19:02:13Z",
+   "labels": []
+  },
+  {
+   "number": 2680,
+   "title": "[Steward][P1] Detect missing weekly reports and backfill from historical repo state before calibration",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-14T06:32:50Z",
+   "closedAt": "2026-12-22T17:37:48Z",
+   "labels": [
+    "content-engine"
+   ]
+  },
+  {
+   "number": 2693,
+   "title": "[upstream] hikari9/auto-office → v3.28.12",
+   "state": "open",
+   "stateReason": null,
+   "createdAt": "2026-12-15T01:10:09Z",
+   "closedAt": null,
+   "labels": [
+    "needs-triage",
+    "upstream:release"
+   ]
+  },
+  {
+   "number": 2697,
+   "title": "Document cloud routine ownership, verification and recovery",
+   "state": "open",
+   "stateReason": null,
+   "createdAt": "2026-12-16T00:13:25Z",
+   "closedAt": null,
+   "labels": [
+    "docs"
+   ]
+  },
+  {
+   "number": 2700,
+   "title": "Steward trust-calibration-drift reports frozen skills as trust_stamp_stale with a restamp command the CLI refuses",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-16T03:34:34Z",
+   "closedAt": "2026-12-22T13:57:47Z",
+   "labels": [
+    "bug",
+    "CLI",
+    "tech-debt",
+    "P2"
+   ]
+  },
+  {
+   "number": 2701,
+   "title": "run_meta_sweep.py overwrites the 2026-09-04 report in place, ignores CLI args and reports a fabricated 100% adversarial precision",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-16T03:34:35Z",
+   "closedAt": "2026-12-25T02:30:30Z",
+   "labels": [
+    "bug",
+    "tech-debt",
+    "P2"
+   ]
+  },
+  {
+   "number": 2710,
+   "title": "[CLI] Patch-release wheels ship with no bundled registry snapshot (gaia skills search and whoami are empty)",
+   "state": "open",
+   "stateReason": null,
+   "createdAt": "2026-12-18T07:24:21Z",
+   "closedAt": null,
+   "labels": [
+    "bug",
+    "CLI",
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2722,
+   "title": "feat(curation): /gaia-full-pipeline one-shot mode — preauthorize all lifecycle gates",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-19T18:58:40Z",
+   "closedAt": "2026-12-19T22:33:24Z",
+   "labels": []
+  },
+  {
+   "number": 2723,
+   "title": "RFC: policy-driven one-shot execution and merge authority for mature Gaia workflows",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-19T19:03:59Z",
+   "closedAt": "2026-12-19T22:33:26Z",
+   "labels": [
+    "RFC"
+   ]
+  },
+  {
+   "number": 2724,
+   "title": "research(skills): ablate mature Gaia maintainer workflows, retain onboarding guidance",
+   "state": "open",
+   "stateReason": null,
+   "createdAt": "2026-12-19T19:04:28Z",
+   "closedAt": null,
+   "labels": []
+  },
+  {
+   "number": 2725,
+   "title": "[intake] Five-repository one-shot pilot — founder-locked L4 topology (8 named candidates)",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-19T19:29:15Z",
+   "closedAt": "2026-12-19T22:30:28Z",
+   "labels": [
+    "intake",
+    "intake:evidence-review",
+    "intake:evidence-ready",
+    "oneshot:authorized"
+   ]
+  },
+  {
+   "number": 2730,
+   "title": "tech-debt(CLI): Calibration Drift Gate demands 4★ that the Unique-branch Origin gate forbids (new Origin-blocked named skills)",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-19T21:01:11Z",
+   "closedAt": "2026-12-21T10:44:50Z",
+   "labels": [
+    "CLI",
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2732,
+   "title": "infra: every pull_request_target workflow ends in startup_failure (auto-merge, auto-triage, first-time-contributor)",
+   "state": "open",
+   "stateReason": null,
+   "createdAt": "2026-12-19T22:33:37Z",
+   "closedAt": null,
+   "labels": [
+    "tech-debt",
+    "infrastructure"
+   ]
+  },
+  {
+   "number": 2733,
+   "title": "tech-debt(steward): gaia steward founder fails closed on credential_leak and trust_stamp_stale (no founder rule)",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-20T10:48:53Z",
+   "closedAt": "2026-12-22T15:41:51Z",
+   "labels": [
+    "CLI",
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2740,
+   "title": "Founder review: 13 HyperFrames registry records retired upstream (heygen-com/hyperframes #5651)",
+   "state": "open",
+   "stateReason": null,
+   "createdAt": "2026-12-21T09:48:16Z",
+   "closedAt": null,
+   "labels": [
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2744,
+   "title": "tech-debt(CLI): new named records land without a TM stamp; gaia dev validate fails CI (ingest playbook gap)",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-21T11:26:18Z",
+   "closedAt": "2026-12-23T13:08:23Z",
+   "labels": [
+    "CLI",
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2745,
+   "title": "tech-debt(CLI): new named record calibrated below its 2★ placeholder records a spurious demote event",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-21T11:26:19Z",
+   "closedAt": "2026-12-23T13:08:23Z",
+   "labels": [
+    "CLI",
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2756,
+   "title": "[steward one-shot] steward-marathon-2026-12-22",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-22T12:41:15Z",
+   "closedAt": "2026-12-22T17:24:26Z",
+   "labels": [
+    "oneshot:authorized"
+   ]
+  },
+  {
+   "number": 2762,
+   "title": "Trust Magnitude calculator drops keyboard focus after every change",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-22T17:15:17Z",
+   "closedAt": "2026-12-26T11:00:16Z",
+   "labels": [
+    "tech-debt",
+    "frontend"
+   ]
+  },
+  {
+   "number": 2763,
+   "title": "Steward tests fail when GAIA_STEWARD_EVIDENCE is set in the shell",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-22T17:15:18Z",
+   "closedAt": "2026-12-26T11:00:15Z",
+   "labels": [
+    "tech-debt",
+    "infrastructure"
+   ]
+  },
+  {
+   "number": 2770,
+   "title": "Steward: credential disposition evidence can self-match the scanner; stale-lock run replay; census ages out mid-run",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-23T05:21:16Z",
+   "closedAt": "2026-12-27T18:11:54Z",
+   "labels": [
+    "CLI",
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2772,
+   "title": "[trending] The 7-day list shows every skill as new when there is no snapshot from a week ago",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-23T05:58:14Z",
+   "closedAt": "2026-12-23T13:54:11Z",
+   "labels": []
+  },
+  {
+   "number": 2804,
+   "title": "gaia dev verify-tier, merge --named and rm change frozen named records",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-26T23:07:00Z",
+   "closedAt": "2026-12-28T03:11:10Z",
+   "labels": [
+    "bug",
+    "CLI",
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2807,
+   "title": "gaia dev build waits forever when a suite field is missing from a skill record",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-27T01:04:58Z",
+   "closedAt": "2026-12-27T08:46:36Z",
+   "labels": [
+    "bug",
+    "CLI",
+    "tech-debt"
+   ]
+  },
+  {
+   "number": 2812,
+   "title": "gaia graph shows an error message over a graph that works",
+   "state": "open",
+   "stateReason": null,
+   "createdAt": "2026-12-27T02:30:15Z",
+   "closedAt": null,
+   "labels": [
+    "bug",
+    "CLI",
+    "frontend"
+   ]
+  },
+  {
+   "number": 2813,
+   "title": "dev-calibrate playbook aims at 4★ for standalone skills that are not the Origin",
+   "state": "open",
+   "stateReason": null,
+   "createdAt": "2026-12-27T02:30:15Z",
+   "closedAt": null,
+   "labels": [
+    "tech-debt",
+    "docs"
+   ]
+  },
+  {
+   "number": 2817,
+   "title": "Curate `garrytan/modernize` as its own intake, reusing `stale-pr-reconciliation`",
+   "state": "open",
+   "stateReason": null,
+   "createdAt": "2026-12-27T03:20:44Z",
+   "closedAt": null,
+   "labels": [
+    "needs-triage",
+    "skills"
+   ]
+  },
+  {
+   "number": 2827,
+   "title": "gaia install delivers the wrong version when two skills link to different tags of one repository",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-28T02:43:58Z",
+   "closedAt": "2026-12-28T07:25:33Z",
+   "labels": [
+    "bug",
+    "CLI"
+   ]
+  },
+  {
+   "number": 2830,
+   "title": "trust-calibration-drift routine page omits the Unique Origin cap the sensor applies (#2730)",
+   "state": "open",
+   "stateReason": null,
+   "createdAt": "2026-12-28T05:49:29Z",
+   "closedAt": null,
+   "labels": [
+    "tech-debt",
+    "docs"
+   ]
+  },
+  {
+   "number": 2831,
+   "title": "gaia skills update says \"Update complete\" when a skill broke or could not be updated",
+   "state": "open",
+   "stateReason": null,
+   "createdAt": "2026-12-28T07:28:08Z",
+   "closedAt": null,
+   "labels": [
+    "bug",
+    "CLI"
+   ]
+  },
+  {
+   "number": 2833,
+   "title": "Evidence Health: dead links detected",
+   "state": "open",
+   "stateReason": null,
+   "createdAt": "2026-12-28T09:56:13Z",
+   "closedAt": null,
+   "labels": [
+    "evidence"
+   ]
+  },
+  {
+   "number": 2836,
+   "title": "Upstream removals stay hidden behind pinned links and unwatched repositories",
+   "state": "open",
+   "stateReason": null,
+   "createdAt": "2026-12-28T12:52:54Z",
+   "closedAt": null,
+   "labels": []
+  },
+  {
+   "number": 2837,
+   "title": "[CLI] No way to correct the address of an evidence row after an upstream move or rename",
+   "state": "open",
+   "stateReason": null,
+   "createdAt": "2026-12-28T12:52:55Z",
+   "closedAt": null,
+   "labels": []
+  },
+  {
+   "number": 2838,
+   "title": "[intake] single: image-to-procedural-3d — img2threejs/img2threejs",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-28T14:31:04Z",
+   "closedAt": "2026-12-29T14:07:21Z",
+   "labels": [
+    "needs-review",
+    "intake",
+    "intake:topology-approved",
+    "intake:evidence-review",
+    "intake:evidence-ready",
+    "oneshot:authorized"
+   ]
+  },
+  {
+   "number": 2839,
+   "title": "[intake] single: music-driven-lyric-animation — egsecda/vocaloid-style-mv",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-28T14:31:05Z",
+   "closedAt": "2026-12-29T14:07:23Z",
+   "labels": [
+    "needs-review",
+    "intake"
+   ]
+  },
+  {
+   "number": 2840,
+   "title": "[intake] single: footage-to-3d-scene-reconstruction — tielixir/blender-anything",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-28T14:31:06Z",
+   "closedAt": "2026-12-29T14:07:25Z",
+   "labels": [
+    "needs-review",
+    "intake"
+   ]
+  },
+  {
+   "number": 2841,
+   "title": "[intake] single: realtime-3d-scene-authoring — cloudai-x/threejs-fundamentals",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-28T14:31:07Z",
+   "closedAt": "2026-12-29T14:07:27Z",
+   "labels": [
+    "needs-review",
+    "intake"
+   ]
+  },
+  {
+   "number": 2842,
+   "title": "[intake] single: playable-3d-game-development — majidmanzarpour/threejs-game-director",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-28T14:31:07Z",
+   "closedAt": "2026-12-29T14:07:29Z",
+   "labels": [
+    "needs-review",
+    "intake"
+   ]
+  },
+  {
+   "number": 2843,
+   "title": "[intake] single: animated-3d-film-production — remi-kailli/procedural-blender-animation",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-28T14:31:08Z",
+   "closedAt": "2026-12-29T14:07:31Z",
+   "labels": [
+    "needs-review",
+    "intake"
+   ]
+  },
+  {
+   "number": 2844,
+   "title": "[intake] single: mathematical-animation — adithya-s-k/manimce-best-practices",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-28T14:31:09Z",
+   "closedAt": "2026-12-29T14:07:33Z",
+   "labels": [
+    "needs-review",
+    "intake"
+   ]
+  },
+  {
+   "number": 2845,
+   "title": "[intake] single: scroll-driven-web-design — greensock/gsap-scrolltrigger",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-28T14:31:10Z",
+   "closedAt": "2026-12-29T14:07:35Z",
+   "labels": [
+    "needs-review",
+    "intake"
+   ]
+  },
+  {
+   "number": 2850,
+   "title": "[upstream] garrytan/gstack → v1.116.2.0",
+   "state": "open",
+   "stateReason": null,
+   "createdAt": "2026-12-28T16:01:55Z",
+   "closedAt": null,
+   "labels": [
+    "needs-triage",
+    "upstream:release"
+   ]
+  },
+  {
+   "number": 2851,
+   "title": "[upstream] ruvnet/ruflo → v3.88.23",
+   "state": "open",
+   "stateReason": null,
+   "createdAt": "2026-12-28T16:02:56Z",
+   "closedAt": null,
+   "labels": [
+    "needs-triage",
+    "upstream:release"
+   ]
+  },
+  {
+   "number": 2854,
+   "title": "steward: credential-review dispatch prompt omits the fill path, and the disposition checker accepts unknown slugs",
+   "state": "open",
+   "stateReason": null,
+   "createdAt": "2026-12-29T04:47:19Z",
+   "closedAt": null,
+   "labels": [
+    "CLI"
+   ]
+  },
+  {
+   "number": 2861,
+   "title": "[upstream] remi-kailli/blender-procedural-animation-skill → v2.2.0",
+   "state": "open",
+   "stateReason": null,
+   "createdAt": "2026-12-29T14:51:20Z",
+   "closedAt": null,
+   "labels": [
+    "needs-triage",
+    "upstream:release"
+   ]
+  },
+  {
+   "number": 2862,
+   "title": "CI: PR Guards fails to resolve event base main in shallow checkout",
+   "state": "open",
+   "stateReason": null,
+   "createdAt": "2026-12-29T16:57:13Z",
+   "closedAt": null,
+   "labels": [
+    "bug",
+    "ci-cd",
+    "P2"
+   ]
+  },
+  {
+   "number": 2865,
+   "title": "Strict generated API projection drift on trailhq/trail-code blocks SEO reconciliation",
+   "state": "open",
+   "stateReason": null,
+   "createdAt": "2026-12-30T07:51:49Z",
+   "closedAt": null,
+   "labels": []
+  },
+  {
+   "number": 2866,
+   "title": "Intake: one-shot run oneshot-69ded799dd0e (1 sources)",
+   "state": "closed",
+   "stateReason": "completed",
+   "createdAt": "2026-12-30T12:38:52Z",
+   "closedAt": "2026-12-30T18:30:16Z",
+   "labels": [
+    "intake",
+    "intake:topology-approved",
+    "intake:evidence-review",
+    "intake:evidence-ready",
+    "intake:evidence-approved",
+    "oneshot:authorized"
+   ]
+  },
+  {
+   "number": 2874,
+   "title": "Steward: daily run re-dispatches debts already built on the integration branch, making custody accept ambiguous",
+   "state": "open",
+   "stateReason": null,
+   "createdAt": "2026-12-31T03:29:21Z",
+   "closedAt": null,
+   "labels": [
+    "tech-debt"
+   ]
+  }
+ ],
+ "releases": [
+  {
+   "tag": "v10.1.0",
+   "name": "v10.1.0 (beta)",
+   "createdAt": "2026-12-28T09:39:18Z",
+   "publishedAt": "2026-12-28T09:44:05Z",
+   "prerelease": true,
+   "draft": false,
+   "targetCommitish": "main"
+  },
+  {
+   "tag": "v10.0.1",
+   "name": "v10.0.1 (canary)",
+   "createdAt": "2026-12-02T23:23:27Z",
+   "publishedAt": "2026-12-02T23:30:53Z",
+   "prerelease": true,
+   "draft": false,
+   "targetCommitish": "main"
+  },
+  {
+   "tag": "v10.0.0",
+   "name": "v10.0.0 (production)",
+   "createdAt": "2026-12-02T21:31:29Z",
+   "publishedAt": "2026-12-02T21:37:16Z",
+   "prerelease": false,
+   "draft": false,
+   "targetCommitish": "main"
+  }
+ ]
+}
