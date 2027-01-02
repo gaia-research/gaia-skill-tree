@@ -1,0 +1,35 @@
+{
+  "bundleId": "e3e52c9699fe0f052685583e32f7b6df5682da6dd4362ffbca475e506f237668",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "70970ede1fa39382d40d2ae58080d4467404b99bb70eddcd4e428d3abd6cb115",
+        "size": 2818
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "aa976831cca281b2be3f1609ae69135bff65e06d4ffb1c0d2a1e63e20cd7be08",
+        "size": 2761
+      }
+    },
+    "debtId": "debt:credential_review:tests-upstream-watcher-test-metadata-probe-py:d698ba7e9d79b4cd",
+    "dispatchId": "dispatch-143862c0a74e6f715c85",
+    "dispatchReceiptId": "steward-20270102T025454Z-f918da90fe33033f",
+    "kind": "build",
+    "noChange": false,
+    "parent": "fef31a58abd2827409cda76da01da394b2d283d19183650f9e051e246e3e1cbd",
+    "scanReceiptId": "steward-20270102T025454Z-8b45f52cd677c495",
+    "sourceCommit": "1a8b762439ccf2b525ce9c51bcd97df207188932",
+    "summary": "Draft two synthetic-fixture (D2) disposition records for upstream-watcher test probe; stamps left empty",
+    "writer": {
+      "effort": "medium",
+      "model": "haiku-5.5",
+      "role": "builder"
+    }
+  },
+  "meta": {
+    "createdAt": "2027-01-02T03:11:32Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}

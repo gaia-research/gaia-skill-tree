@@ -1,0 +1,48 @@
+diff --git a/founder/steward/security-dispositions/264e7f53c38d470d-68854f3f0aac-0.json b/founder/steward/security-dispositions/264e7f53c38d470d-68854f3f0aac-0.json
+new file mode 100644
+index 000000000..c66d14341
+--- /dev/null
++++ b/founder/steward/security-dispositions/264e7f53c38d470d-68854f3f0aac-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-upstream-watcher-test-metadata-probe-py:264e7f53c38d470d",
++  "path": "tests/upstream_watcher/test_metadata_probe.py",
++  "line": 15,
++  "pattern": "credential-assignment",
++  "fingerprint": "68854f3f0aac",
++  "occurrence": 0,
++  "contextSha256": "9bcadd0ba63be3a37d4558c80c35dc6929ccd94ea15b1d33cb7f8b64da16437b",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "Line 15 is a module-level sentinel constant in tests/upstream_watcher/test_metadata_probe.py, whose header comment says offline probes only. The value is a descriptive, non-credential-shaped string with no vendor prefix and no credential format. It is used only as a redaction canary: it is returned by fake transports and asserted absent from serialized output (lines 36 through 676). Synthetic fixture, not a live credential.",
++  "author": "claude-routine:build-ff0a35b88f83",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/264e7f53c38d470d-743f6dca184c-0.json b/founder/steward/security-dispositions/264e7f53c38d470d-743f6dca184c-0.json
+new file mode 100644
+index 000000000..fb6e8e286
+--- /dev/null
++++ b/founder/steward/security-dispositions/264e7f53c38d470d-743f6dca184c-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-upstream-watcher-test-metadata-probe-py:264e7f53c38d470d",
++  "path": "tests/upstream_watcher/test_metadata_probe.py",
++  "line": 216,
++  "pattern": "credential-assignment",
++  "fingerprint": "743f6dca184c",
++  "occurrence": 0,
++  "contextSha256": "a40b587c2cef7f3042716039e53e8efa75fac62110876677a86e15b890f431f1",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "Line 216 is one case of a parametrized negative test, test_unsafe_links_are_not_serialized, in the same file. It is a synthetic Link header URL with a placeholder query parameter, asserted to raise DiagnosticError by validateLinks; no request is made and the test is offline. The value exists to prove query-string credentials are rejected. Synthetic fixture, not a live credential.",
++  "author": "claude-routine:build-ff0a35b88f83",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}

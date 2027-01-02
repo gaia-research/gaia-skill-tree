@@ -1,0 +1,47 @@
+{
+ "schemaVersion": "steward-proof-transcript-v1",
+ "entries": [
+  {
+   "contractIndex": 1,
+   "command": "grep -c d698ba7e9d79b4cd .gaia/steward/receipts/steward-20270102T030501Z-525d14279b17c533.json",
+   "exitCode": 0,
+   "output": "2\n"
+  },
+  {
+   "contractIndex": 1,
+   "command": "python -m pytest tests/steward/test_credential_dispositions.py -q",
+   "exitCode": 0,
+   "output": "........................................................................ [ 28%]\n........................................................................ [ 56%]\n........................................................................ [ 84%]\n.........................................                                [100%]\n257 passed in 21.69s\n"
+  },
+  {
+   "contractIndex": 2,
+   "command": "git diff --stat origin/dev/steward-integration...HEAD",
+   "exitCode": 0,
+   "output": " .../264e7f53c38d470d-68854f3f0aac-0.json               | 18 ++++++++++++++++++\n .../264e7f53c38d470d-743f6dca184c-0.json               | 18 ++++++++++++++++++\n 2 files changed, 36 insertions(+)\n"
+  },
+  {
+   "contractIndex": 2,
+   "command": "python scripts/check_security_dispositions.py",
+   "exitCode": 0,
+   "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here\n"
+  },
+  {
+   "contractIndex": 3,
+   "command": "python3 -c \"import json,glob; [print(p, json.load(open(p))['line'], json.load(open(p))['policy'], json.load(open(p))['disposition'], json.load(open(p))['fingerprint']) for p in sorted(glob.glob('founder/steward/security-dispositions/264e7f53c38d470d-*.json'))]\"",
+   "exitCode": 0,
+   "output": "founder/steward/security-dispositions/264e7f53c38d470d-68854f3f0aac-0.json 15 D2 synthetic-fixture 68854f3f0aac\nfounder/steward/security-dispositions/264e7f53c38d470d-743f6dca184c-0.json 216 D2 synthetic-fixture 743f6dca184c\n"
+  },
+  {
+   "contractIndex": 4,
+   "command": "python3 -c \"import json,glob; ok=all(json.load(open(p))[k]=='' for p in glob.glob('founder/steward/security-dispositions/264e7f53c38d470d-*.json') for k in ('verifiedBy','verifiedAt','verificationReceipt')); print('stamp fields empty:', ok); assert ok\"",
+   "exitCode": 0,
+   "output": "stamp fields empty: True\n"
+  },
+  {
+   "contractIndex": 3,
+   "command": "statement",
+   "exitCode": 0,
+   "output": "Evidence per record: line 15 is a module-level synthetic sentinel constant in the test file (redaction canary, asserted absent from output, offline only); line 216 is a parametrized negative-test placeholder query value asserted to be rejected by validateLinks, no request made. Neither matches a live credential format; both are synthetic test fixtures (disposition synthetic-fixture, policy D2)."
+  }
+ ]
+}
