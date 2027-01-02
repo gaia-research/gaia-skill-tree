@@ -1,5 +1,5 @@
 {
- "generation": 3333,
+ "generation": 3334,
  "lane": {
   "entries": [
    {
@@ -9727,7 +9727,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2027-01-02T02:50:46.538314Z",
-   "expiresAt": "2027-01-02T03:48:02.692017Z",
+   "expiresAt": "2027-01-02T03:56:37.708844Z",
    "holder": "run-20270102T025046Z-183d0afa"
   }
  },
@@ -245254,6 +245254,29 @@
      "status": "done",
      "stepId": "build:eedb44c3b6da:2",
      "type": "agent.build"
+    },
+    {
+     "debtId": "debt:credential_review:tests-test-curation-environment-py:cbc6bc7fe4dd2a42",
+     "emittedAt": "2027-01-02T03:26:36.937006Z",
+     "idempotencyKey": "verify:dispatch-6f2bdef480ed1c208283:1",
+     "params": {
+      "allowedModels": [
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi"
+      ],
+      "attempt": 1,
+      "debtId": "debt:credential_review:tests-test-curation-environment-py:cbc6bc7fe4dd2a42",
+      "effortRequired": true,
+      "forbiddenAgentIds": [
+       "builder-haiku-da33fb6072d6"
+      ],
+      "verifierPromptPath": ".gaia/steward/full/run-20270102T025046Z-183d0afa/verify-da33fb6072d6.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "verify:da33fb6072d6:1",
+     "type": "agent.verify"
     }
    ],
    "actor": "cli",
@@ -246480,6 +246503,14 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:class_b"
+    },
+    {
+     "at": "2027-01-02T03:26:36.937006Z",
+     "debtId": "debt:credential_review:tests-test-curation-environment-py:cbc6bc7fe4dd2a42",
+     "idempotencyKey": "verify:dispatch-6f2bdef480ed1c208283:1",
+     "kind": "agent.verify",
+     "status": "awaiting",
+     "stepId": "verify:da33fb6072d6:1"
     }
    ],
    "thinkingEfforts": [
@@ -246493,7 +246524,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2027-01-02T03:18:02.694093Z",
+ "updatedAt": "2027-01-02T03:26:37.709482Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
@@ -250793,7 +250824,12 @@
    "source": "secret-scan",
    "state": "building",
    "updatedAt": "2027-01-02T03:12:33.946775Z",
-   "verification": null
+   "verification": {
+    "receipt": "steward-20270102T031809Z-e5384a737b36cb36",
+    "stage": "awaiting-verifier",
+    "verdict": "pending",
+    "verifierPromptPath": ".gaia/steward/full/run-20270102T025046Z-183d0afa/verify-da33fb6072d6.prompt.md"
+   }
   },
   "debt:credential_review:tests-test-curation-error-contract-py:c17a31c3ad7376de": {
    "assignments": [
