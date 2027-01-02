@@ -1,0 +1,95 @@
+{
+  "action": "verify",
+  "artifact": {
+    "attributionFailed": false,
+    "authorityStillValid": true,
+    "changeSet": {
+      "deletedGuardFiles": [],
+      "diffHash": "dc85825e79795440aa4467c264cc0ee5e9f0d8f152af0ab640021629f0ac29f4",
+      "fileCount": 3,
+      "files": [
+        {
+          "added": 18,
+          "createdFile": true,
+          "deletedFile": false,
+          "path": "founder/steward/security-dispositions/30a58d0ac04e28de-5d47666b7611-0.json",
+          "removed": 0
+        },
+        {
+          "added": 18,
+          "createdFile": true,
+          "deletedFile": false,
+          "path": "founder/steward/security-dispositions/30a58d0ac04e28de-66450349f711-0.json",
+          "removed": 0
+        },
+        {
+          "added": 18,
+          "createdFile": true,
+          "deletedFile": false,
+          "path": "founder/steward/security-dispositions/30a58d0ac04e28de-6dd966b0f7c0-0.json",
+          "removed": 0
+        }
+      ],
+      "guardSignalAdded": 0,
+      "guardSignalRemoved": 0
+    },
+    "debtId": "debt:credential_review:tests-test-curation-error-contract-py:c17a31c3ad7376de",
+    "decidedBy": "pending-independent-judgment",
+    "dispatchId": "dispatch-6da428c8e0efe33aed21",
+    "findingConfirmed": true,
+    "globalNewDebt": [],
+    "guardsWeakened": false,
+    "newDebt": [],
+    "proof": {
+      "entries": [
+        {
+          "command": "python scripts/steward_credential_disposition.py draft \"debt:credential_review:tests-test-curation-error-contract-py:c17a31c3ad7376de\"",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "! git diff --name-only origin/dev/steward-integration...HEAD | grep -v '^founder/steward/security-dispositions/'",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "git diff --name-only origin/dev/steward-integration...HEAD",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "grep -n -o 'SECRET' tests/test_curation_error_contract.py | head -3",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "sed -n '43p;174p;185p' tests/test_curation_error_contract.py",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "python3 -c \"import json,glob,sys; ps=glob.glob('founder/steward/security-dispositions/30a58d0ac04e28de-*.json'); ok=len(ps)==3 and all(json.load(open(p))[k]=='' for p in ps for k in ('verifiedBy','verifiedAt','verificationReceipt')); print('records', len(ps), 'verifier fields empty:', ok); sys.exit(0 if ok else 1)\"",
+          "contractIndex": 4,
+          "exitCode": 0
+        }
+      ],
+      "transcriptHash": "c10faa1c0b768e92d0cb54e18c24e34f93148405e63c94f735dd45b63c6b7ecb"
+    },
+    "proofValid": true,
+    "reasons": [
+      "no disqualifying fact found mechanically; whether the patch resolves the finding and whether the proof is genuine require independent judgment"
+    ],
+    "schemaVersion": "steward-verification-verdict-v1",
+    "scopeValid": true,
+    "unrelatedNewDebt": [],
+    "verdict": "pending"
+  },
+  "models": [],
+  "repairs": [],
+  "result": {
+    "status": "verdict:pending"
+  },
+  "runId": "steward-20270102T031809Z-cbca2261d492c3bd",
+  "scanReceiptId": "steward-20270102T031809Z-00f33d071630ece2",
+  "schemaVersion": "steward-routing-receipt-v1"
+}
