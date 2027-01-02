@@ -330,6 +330,33 @@ def calibrate_evidence_grades_command(args):
         print("Skipping documentation rebuild as requested (--no-build).")
 
 
+APEX_ATTRIBUTION_KEYS = ("apexPromotionPrSignedBy", "apexPromotionPrSignedAt")
+
+
+def keepApexAttribution(oldStatus, newStatus):
+    """Carry the historical apex sign-off attribution into a refreshed apexGateStatus.
+
+    ``passesSuiteApexGate`` returns predicates only. ``apexPromotionPrSignedBy``
+    and ``apexPromotionPrSignedAt`` are historical attribution (namedSkill schema),
+    not predicates, so a refresh must not drop them (#2272 item 1). They are kept
+    right after ``apexPromotionPrSigned``, where they sit in the records that carry
+    them. A value the new status already holds wins.
+    """
+    if not isinstance(oldStatus, dict) or not isinstance(newStatus, dict):
+        return newStatus
+    carried = {key: oldStatus[key] for key in APEX_ATTRIBUTION_KEYS
+               if key in oldStatus and key not in newStatus}
+    if not carried:
+        return newStatus
+    merged = {}
+    for key, value in newStatus.items():
+        merged[key] = value
+        if key == "apexPromotionPrSigned":
+            merged.update(carried)
+    merged.update({key: value for key, value in carried.items() if key not in merged})
+    return merged
+
+
 def calibrate_trust_magnitude_command(args):
     """CLI entry point. The writer authorizes and locks itself; this adds no bypass."""
     return _calibrateTrustMagnitudeLocked(args)
@@ -509,10 +536,10 @@ def _calibrateTrustMagnitudeLocked(args):
                 named_map[skill_id] = fresh
                 generic_node = generic_map.get(fresh.get("genericSkillRef"))
                 withEffective = {**fresh, "evidence": inherited_evidence(fresh, generic_node)}
-                new_apex = passesSuiteApexGate(
+                new_apex = keepApexAttribution(old_apex, passesSuiteApexGate(
                     withEffective,
                     {"genericSkillMap": generic_map, "namedSkillMap": named_map},
-                )
+                ))
             apex_same = (not refresh_apex) or old_apex == new_apex
 
             same_tm = old_tm is not None and abs(float(old_tm) - new_tm) < 0.005

@@ -116,7 +116,7 @@ class TestBuildCatalogue:
         """
         MUTATING = {
             "add", "merge", "split", "rename", "calibrate", "evidence",
-            "rm-evidence", "link", "reclassify", "update-named", "timeline",
+            "rm-evidence", "move-evidence", "link", "reclassify", "update-named", "timeline",
             "rm", "verify", "build",
         }
         dev_argvs = self._all_argvs_starting_with_dev()

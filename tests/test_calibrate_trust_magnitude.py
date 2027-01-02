@@ -228,3 +228,72 @@ def test_refresh_apex_writes_generator_equivalent_status_and_logs(tmp_path, monk
     assert fm["apexGateStatus"] != {"overallGradeS": True}
     assert events and events[0][0] == "recalibrate_trust_magnitude"
     assert "apexGateStatus" in events[0][1]
+
+
+def test_refresh_apex_keeps_historical_signoff_attribution(tmp_path, monkeypatch):
+    """#2272 item 1: a refresh recomputes the predicates but keeps SignedBy/SignedAt."""
+    import yaml
+
+    root = _make_registry(tmp_path)
+    path = Path(root) / "registry" / "named" / "acme" / "suite.md"
+    _prime_valid_hash(path)
+    text = path.read_text(encoding="utf-8")
+    _, fm, body = text.split("---", 2)
+    meta = yaml.safe_load(fm)
+    meta["apexGateStatus"] = {
+        "overallGradeS": True,
+        "apexPromotionPrSigned": True,
+        "apexPromotionPrSignedBy": "founder",
+        "apexPromotionPrSignedAt": "2026-06-20",
+    }
+    path.write_text("---\n" + yaml.safe_dump(meta, allow_unicode=True) + "---" + body, encoding="utf-8")
+    monkeypatch.setattr("gaia_cli.commands.dev.calibrate._get_contributor", lambda: "op")
+    monkeypatch.setattr("gaia_cli.commands.dev.calibrate.append_skill_event", lambda *a, **kw: None)
+
+    calibrate_trust_magnitude_command(_args(root, refresh_apex=True))
+
+    status = _read_frontmatter(path)["apexGateStatus"]
+    assert status["apexPromotionPrSigned"] is True
+    assert status["apexPromotionPrSignedBy"] == "founder"
+    assert str(status["apexPromotionPrSignedAt"]) == "2026-06-20"
+    keys = list(status)
+    assert keys.index("apexPromotionPrSignedBy") == keys.index("apexPromotionPrSigned") + 1
+    assert "aGradedOriginsGte5" in status  # the predicates were recomputed
+
+
+def test_refresh_apex_is_idempotent_with_attribution(tmp_path, monkeypatch, capsys):
+    """A second refresh of a record that keeps its attribution reports no change."""
+    root = _make_registry(tmp_path)
+    path = Path(root) / "registry" / "named" / "acme" / "suite.md"
+    _prime_valid_hash(path)
+    monkeypatch.setattr("gaia_cli.commands.dev.calibrate._get_contributor", lambda: "op")
+    monkeypatch.setattr("gaia_cli.commands.dev.calibrate.append_skill_event", lambda *a, **kw: None)
+    calibrate_trust_magnitude_command(_args(root, refresh_apex=True))
+    import yaml
+    text = path.read_text(encoding="utf-8")
+    _, fm, body = text.split("---", 2)
+    meta = yaml.safe_load(fm)
+    meta["apexGateStatus"]["apexPromotionPrSignedBy"] = "founder"
+    path.write_text("---\n" + yaml.safe_dump(meta, allow_unicode=True) + "---" + body, encoding="utf-8")
+    before = path.read_text(encoding="utf-8")
+    capsys.readouterr()
+
+    calibrate_trust_magnitude_command(_args(root, refresh_apex=True))
+
+    assert "0 updated" in capsys.readouterr().out
+    assert path.read_text(encoding="utf-8") == before
+
+
+def test_keep_apex_attribution_unit():
+    from gaia_cli.commands.dev.calibrate import keepApexAttribution
+
+    assert keepApexAttribution(None, {"a": True}) == {"a": True}
+    assert keepApexAttribution({"a": False}, {"a": True}) == {"a": True}
+    kept = keepApexAttribution(
+        {"apexPromotionPrSignedBy": "x", "apexPromotionPrSignedAt": "2026-01-01"},
+        {"overallGradeS": False, "apexPromotionPrSigned": True, "systemWideCap": None},
+    )
+    assert list(kept) == ["overallGradeS", "apexPromotionPrSigned", "apexPromotionPrSignedBy",
+                          "apexPromotionPrSignedAt", "systemWideCap"]
+    assert keepApexAttribution({"apexPromotionPrSignedBy": "x"}, {"z": 1}) == {"z": 1, "apexPromotionPrSignedBy": "x"}
+    assert keepApexAttribution({"apexPromotionPrSignedBy": "x"}, {"apexPromotionPrSignedBy": "y"}) == {"apexPromotionPrSignedBy": "y"}

@@ -57,7 +57,7 @@ The watcher is deliberately narrow: it tracks known-existing skills; it does not
 
 **Out of scope — V1:**
 
-- Non-suite skills (deferred to V1.1 once volume proves manageable).
+- Non-suite skills (deferred to V1.1 once volume proves manageable). A skill deleted upstream, in or out of a suite, is listed weekly by `scripts/check_upstream_removals.py` (#2836).
 - Skills with "custom installation instructions" (deferred to V1.1 — see [Non-goals](#non-goals)).
 - Description drift detection (dropped entirely — see design forks below).
 - README parsing (dropped — brittle, high-noise).
@@ -746,8 +746,6 @@ Mutates a named skill:
 **Status: not implemented.** The verb does not exist in the current CLI. For non-frozen records use `gaia dev update-named <id> --github-link <blob-url> --notes "<why>"`; frozen records are refused and have no relink path yet.
 
 Mutates `links.github`, appends a timeline event. Used when link liveness detects an upstream file was renamed/moved and the maintainer wants to point at the new location without opening a full-scale review.
-
-**Not V1 core**, but the watcher will surface cases that need it. Implement alongside the watcher if trivial; defer to V1.1 if not.
 
 ---
 
