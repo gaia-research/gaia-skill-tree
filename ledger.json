@@ -1,5 +1,5 @@
 {
- "generation": 3342,
+ "generation": 3343,
  "lane": {
   "entries": [
    {
@@ -9727,7 +9727,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2027-01-02T02:50:46.538314Z",
-   "expiresAt": "2027-01-02T04:22:18.249114Z",
+   "expiresAt": "2027-01-02T04:22:23.824242Z",
    "holder": "run-20270102T025046Z-183d0afa"
   }
  },
@@ -245551,7 +245551,7 @@
    "decisions": [],
    "deferred": [],
    "desk": {
-    "asOf": "2027-01-02T02:59:50.657660Z",
+    "asOf": "2027-01-02T03:52:23.177354Z",
     "decisions": [
      {
       "alternative": "Take the finding yourself as a direct Class C ruling, or retire the routine instead of widening its envelope.",
@@ -245733,14 +245733,28 @@
       "source": "escalated-lane",
       "unblocks": "17 open Class C debt item(s) under lane-escalation/workflow-timeout-repair.",
       "whyItMatters": "Bounded repair stopped: the attempt ceiling was reached, a verifier escalated, or a builder stopped. The envelope, not the attempt, is the likelier defect, and nothing retries until you rule."
+     },
+     {
+      "alternative": "Take the finding yourself as a direct Class C ruling, or retire the routine instead of widening its envelope.",
+      "debtIds": [
+       "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac"
+      ],
+      "decision": "Bounded repair exhausted its attempt ceiling on this routine. Decide whether the authority envelope is wrong, whether the finding is a Class C question in disguise, or whether the routine should be retired. Another attempt under the same envelope is not one of the options — that is what the ceiling already ruled out.",
+      "decisionId": "decision-bffb847cb2743b372404",
+      "evidence": [
+       "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac - attempts: 2; reason: builder stopped: 2 dispatch bundles match debt hikari9-auto-office (839ec47d4820, fcffc2a2b9e9)…"
+      ],
+      "links": [
+       "founder/steward/POLICY.yaml"
+      ],
+      "priority": 10,
+      "recommended": "Bounded repair under `issue-suite-review` reached its attempt ceiling. The envelope is the likelier defect, not the attempt — the ceiling has already ruled out trying again under the same terms. The three answers worth weighing are: widen the envelope in `POLICY.yaml`, accept that this finding is a Class C question in disguise and rule on it directly, or retire the routine.",
+      "source": "escalated-lane",
+      "unblocks": "1 open Class C debt item(s) under lane-escalation/issue-suite-review.",
+      "whyItMatters": "Bounded repair stopped: the attempt ceiling was reached, a verifier escalated, or a builder stopped. The envelope, not the attempt, is the likelier defect, and nothing retries until you rule."
      }
     ],
     "operations": [
-     {
-      "detail": "2 of 2 attempts used under issue-suite-review while still dispatched; the next rejection escalates it to you.",
-      "kind": "exhausted_attempts",
-      "subject": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac"
-     },
      {
       "detail": "builder stopped without a repair. Stop condition: gaia steward evidence accept exited 4: BLOCKED: provenance unavailable. Reason: 2 dispatch bundles match debt (a70dded8a763, cd01d314bde7); name the intended one with --bundle",
       "kind": "builder_blocked",
@@ -245807,6 +245821,11 @@
       "subject": "debt:credential_review:tests-steward-test-sensors-render-py:29ea7b753c3540de"
      },
      {
+      "detail": "builder stopped without a repair. Stop condition: BLOCKED: provenance unavailable (custody preflight `gaia steward evidence accept` exit 4). Reason: 2 dispatch bundles match debt hikari9-auto-office (839ec47d4820, fcffc2a2b9e9); accept refuses to choose without --bundle. No work was done, nothing committed or published; no re-dispatch and no receipts were created.",
+      "kind": "builder_blocked",
+      "subject": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac"
+     },
+     {
       "detail": "builder stopped without a repair. Stop condition: gaia steward evidence accept exited 4: BLOCKED: provenance unavailable. Reason: 2 dispatch bundles match debt (5d5fdb344529, 6f1b14878701); name the intended one with --bundle",
       "kind": "builder_blocked",
       "subject": "debt:trust_calibration_drift:emilkowalski-apple-design:014431e1be1a73b1"
@@ -245845,7 +245864,7 @@
     "haiku"
    ],
    "mutated": true,
-   "nextAction": "",
+   "nextAction": "perform 7 pending action(s) (agent.verify), record each with `gaia steward full record run-20270102T025046Z-183d0afa <stepId> --input FILE`, then `gaia steward full run --resume run-20270102T025046Z-183d0afa`",
    "options": {
     "afk": false,
     "agents": true,
@@ -246603,7 +246622,7 @@
    "sequence": 100,
    "sourceHead": "1a8b762439ccf2b525ce9c51bcd97df207188932",
    "startedAt": "2027-01-02T02:50:46.538314Z",
-   "status": "active",
+   "status": "awaiting-action",
    "steps": [
     {
      "at": "2027-01-02T02:50:46.538314Z",
@@ -246773,7 +246792,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2027-01-02T03:52:18.249806Z",
+ "updatedAt": "2027-01-02T03:52:23.831141Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
