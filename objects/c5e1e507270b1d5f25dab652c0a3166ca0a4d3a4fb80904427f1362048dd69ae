@@ -1,0 +1,103 @@
+{
+  "action": "verify",
+  "artifact": {
+    "attributionFailed": false,
+    "authorityStillValid": true,
+    "changeSet": {
+      "deletedGuardFiles": [],
+      "diffHash": "cb57bfd10a9ed7ac0a23885c9f3ce44510f47b6061c35a268788d0cf903572e8",
+      "fileCount": 2,
+      "files": [
+        {
+          "added": 18,
+          "createdFile": true,
+          "deletedFile": false,
+          "path": "founder/steward/security-dispositions/dab549a937d6dc31-994c49929095-0.json",
+          "removed": 0
+        },
+        {
+          "added": 18,
+          "createdFile": true,
+          "deletedFile": false,
+          "path": "founder/steward/security-dispositions/dab549a937d6dc31-df403a966e7a-0.json",
+          "removed": 0
+        }
+      ],
+      "guardSignalAdded": 0,
+      "guardSignalRemoved": 0
+    },
+    "debtId": "debt:credential_review:tests-test-curation-environment-py:cbc6bc7fe4dd2a42",
+    "decidedBy": "pending-independent-judgment",
+    "dispatchId": "dispatch-6f2bdef480ed1c208283",
+    "findingConfirmed": true,
+    "globalNewDebt": [],
+    "guardsWeakened": false,
+    "newDebt": [],
+    "proof": {
+      "entries": [
+        {
+          "command": "gaia steward scan",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "python -m pytest tests/steward/test_credential_dispositions.py",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "python scripts/check_security_dispositions.py",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:tests-test-curation-environment-py:cbc6bc7fe4dd2a42 --write",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "git diff --name-only origin/dev/steward-integration...HEAD",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "git grep -c -e CANARY_FAILING_MODEL_EXCEPTION_TOKEN -- tests/",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "statement",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "python3 (verify verifiedBy, verifiedAt, verificationReceipt empty in both records)",
+          "contractIndex": 4,
+          "exitCode": 0
+        },
+        {
+          "command": "statement",
+          "contractIndex": 5,
+          "exitCode": 0
+        }
+      ],
+      "transcriptHash": "d05cd5bc1e302c2a57c5b72e3f16875ae6fc55960a778bf4c28bcc25fd82f3ba"
+    },
+    "proofValid": true,
+    "reasons": [
+      "no disqualifying fact found mechanically; whether the patch resolves the finding and whether the proof is genuine require independent judgment"
+    ],
+    "schemaVersion": "steward-verification-verdict-v1",
+    "scopeValid": true,
+    "unrelatedNewDebt": [],
+    "verdict": "pending"
+  },
+  "models": [],
+  "repairs": [],
+  "result": {
+    "status": "verdict:pending"
+  },
+  "runId": "steward-20270102T031809Z-e5384a737b36cb36",
+  "scanReceiptId": "steward-20270102T031809Z-00f33d071630ece2",
+  "schemaVersion": "steward-routing-receipt-v1"
+}
