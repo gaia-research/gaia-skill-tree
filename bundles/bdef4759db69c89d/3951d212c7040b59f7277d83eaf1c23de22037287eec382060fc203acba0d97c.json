@@ -1,0 +1,35 @@
+{
+  "bundleId": "3951d212c7040b59f7277d83eaf1c23de22037287eec382060fc203acba0d97c",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "f80cc3003cd67d61e7db701fcd7803b63080b1e390f1199fcc5480f0b2943ae2",
+        "size": 6545
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "f1a829e38b6c6a0320e18917f0bc0bda52b3b6c63358dd69d4608487fe8c15b1",
+        "size": 5989
+      }
+    },
+    "debtId": "debt:credential_review:tests-test-security-scanner-py:60d003302b55a3d5",
+    "dispatchId": "dispatch-1954787aacf45390e6a9",
+    "dispatchReceiptId": "steward-20270102T025454Z-713e26589e4aa1ea",
+    "kind": "build",
+    "noChange": false,
+    "parent": "dce36dda19c4fc17520b091dabe660e9086d3db5f097695125eaccb7631b27d0",
+    "scanReceiptId": "steward-20270102T025454Z-8b45f52cd677c495",
+    "sourceCommit": "1a8b762439ccf2b525ce9c51bcd97df207188932",
+    "summary": "Draft four D2 synthetic-fixture dispositions for tests/test_security_scanner.py; verifier fields left empty",
+    "writer": {
+      "effort": "medium",
+      "model": "haiku-5.5",
+      "role": "builder"
+    }
+  },
+  "meta": {
+    "createdAt": "2027-01-02T03:09:40Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}

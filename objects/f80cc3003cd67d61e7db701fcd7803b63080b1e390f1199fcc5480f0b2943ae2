@@ -1,0 +1,96 @@
+diff --git a/founder/steward/security-dispositions/9726a4ed71ea7075-457643f44d19-0.json b/founder/steward/security-dispositions/9726a4ed71ea7075-457643f44d19-0.json
+new file mode 100644
+index 000000000..03ad8b834
+--- /dev/null
++++ b/founder/steward/security-dispositions/9726a4ed71ea7075-457643f44d19-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-test-security-scanner-py:9726a4ed71ea7075",
++  "path": "tests/test_security_scanner.py",
++  "line": 281,
++  "pattern": "aws-access-key-id",
++  "fingerprint": "457643f44d19",
++  "occurrence": 0,
++  "contextSha256": "4d65ccd4423da58d98af6f0513809f87d2264781ea865ea888ee700db964f5b8",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "Line 281 of tests/test_security_scanner.py is inside test_aws_access_key_detected (def at line 280). It is the input string for detectCredentialHarvesting; the test asserts an aws-access-key finding (line 283). The flagged aws-access-key-id match is an AWS access-key-id prefix followed by an uppercase alphabet run, a counting sequence no issued key uses, so it is a fixture, not a live key. Nothing outside this test reads it. Reproduce: sed -n '280,284p' tests/test_security_scanner.py; draft helper rescan reproduces fingerprint 457643f44d19 at line 281 with contextSha256 4d65ccd4.",
++  "author": "builder-haiku-5.5-aac3a0a6",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/9726a4ed71ea7075-68aa04401c48-0.json b/founder/steward/security-dispositions/9726a4ed71ea7075-68aa04401c48-0.json
+new file mode 100644
+index 000000000..c4a144d87
+--- /dev/null
++++ b/founder/steward/security-dispositions/9726a4ed71ea7075-68aa04401c48-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-test-security-scanner-py:9726a4ed71ea7075",
++  "path": "tests/test_security_scanner.py",
++  "line": 101,
++  "pattern": "github-token",
++  "fingerprint": "68aa04401c48",
++  "occurrence": 0,
++  "contextSha256": "9c06d7f02d17aa046ec618cf1a22effeb70acd53eac13750d08e926d0b2c4c02",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "Line 101 of tests/test_security_scanner.py is the same input line as the credential-assignment record for this file (occurrence 0 of token fingerprint 68aa04401c48, inside test_raw_github_token_detected_high, def at line 100). The token is a fabricated GitHub personal-access-token shape with a counting-sequence body, used only as input to detectCredentialHarvesting, which the test asserts returns a high-severity github-token finding. It is not an issued credential and no other file or runtime path consumes it. Reproduce: sed -n '100,104p' tests/test_security_scanner.py; draft helper rescan reproduces fingerprint 68aa04401c48 at line 101 with contextSha256 9c06d7f0.",
++  "author": "builder-haiku-5.5-aac3a0a6",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/9726a4ed71ea7075-68aa04401c48-1.json b/founder/steward/security-dispositions/9726a4ed71ea7075-68aa04401c48-1.json
+new file mode 100644
+index 000000000..6a7555c3a
+--- /dev/null
++++ b/founder/steward/security-dispositions/9726a4ed71ea7075-68aa04401c48-1.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-test-security-scanner-py:9726a4ed71ea7075",
++  "path": "tests/test_security_scanner.py",
++  "line": 207,
++  "pattern": "github-token",
++  "fingerprint": "68aa04401c48",
++  "occurrence": 1,
++  "contextSha256": "4e8eed54387d17016d28ba350b29d41b14b953afcc1fd1cf8c0011350a01260f",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "Line 207 of tests/test_security_scanner.py is a bare line inside the triple-quoted textwrap.dedent block of test_findings_sorted_high_first (def at line 201). The block is wrapped by _wrapPython and scanned by scanSkillContent; the test asserts findings are ordered high first. The token is the same fabricated GitHub personal-access-token shape with a counting-sequence body as occurrence 0 at line 101, so it is a scanner test input, not a credential. No caller outside this test module reads it. Reproduce: sed -n '201,209p' tests/test_security_scanner.py; draft helper rescan reproduces fingerprint 68aa04401c48 occurrence 1 at line 207 with contextSha256 4e8eed54.",
++  "author": "builder-haiku-5.5-aac3a0a6",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/9726a4ed71ea7075-d888a70eb437-0.json b/founder/steward/security-dispositions/9726a4ed71ea7075-d888a70eb437-0.json
+new file mode 100644
+index 000000000..6e3aebef5
+--- /dev/null
++++ b/founder/steward/security-dispositions/9726a4ed71ea7075-d888a70eb437-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-test-security-scanner-py:9726a4ed71ea7075",
++  "path": "tests/test_security_scanner.py",
++  "line": 101,
++  "pattern": "credential-assignment",
++  "fingerprint": "d888a70eb437",
++  "occurrence": 0,
++  "contextSha256": "9c06d7f02d17aa046ec618cf1a22effeb70acd53eac13750d08e926d0b2c4c02",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "Line 101 of tests/test_security_scanner.py is inside test_raw_github_token_detected_high (def at line 100). It is the input sentence for detectCredentialHarvesting; the test asserts a high-severity github-token finding (line 103). The flagged credential-assignment match is the colon-separated phrase in that prose sentence. The value after it is a fabricated GitHub personal-access-token shape whose characters after the prefix form a counting sequence (alphabet run then digit run, repeated), not random characters, so it is a test input and not an issued credential. Nothing outside this test reads it. Reproduce: sed -n '100,104p' tests/test_security_scanner.py; the draft helper rescan reproduces fingerprint d888a70eb437 at line 101 with contextSha256 9c06d7f0.",
++  "author": "builder-haiku-5.5-aac3a0a6",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}

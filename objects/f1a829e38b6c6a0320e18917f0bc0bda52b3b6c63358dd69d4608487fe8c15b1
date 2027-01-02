@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft \"debt:credential_review:tests-test-security-scanner-py:60d003302b55a3d5\"",
+      "exitCode": 0,
+      "output": "[\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:tests-test-security-scanner-py:9726a4ed71ea7075\",\n    \"path\": \"tests/test_security_scanner.py\",\n    \"line\": 101,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"d888a70eb437\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"9c06d7f02d17aa046ec618cf1a22effeb70acd53eac13750d08e926d0b2c4c02\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  },\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:tests-test-security-scanner-py:9726a4ed71ea7075\",\n    \"path\": \"tests/test_security_scanner.py\",\n    \"line\": 101,\n    \"pattern\": \"github-token\",\n    \"fingerprint\": \"68aa04401c48\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"9c06d7f02d17aa046ec618cf1a22effeb70acd53eac13750d08e926d0b2c4c02\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  },\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:tests-test-security-scanner-py:9726a4ed71ea7075\",\n    \"path\": \"tests/test_security_scanner.py\",\n    \"line\": 207,\n    \"pattern\": \"github-token\",\n    \"fingerprint\": \"68aa04401c48\",\n    \"occurrence\": 1,\n    \"contextSha256\": \"4e8eed54387d17016d28ba350b29d41b14b953afcc1fd1cf8c0011350a01260f\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  },\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:tests-test-security-scanner-py:9726a4ed71ea7075\",\n    \"path\": \"tests/test_security_scanner.py\",\n    \"line\": 281,\n    \"pattern\": \"aws-access-key-id\",\n    \"fingerprint\": \"457643f44d19\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"4d65ccd4423da58d98af6f0513809f87d2264781ea865ea888ee700db964f5b8\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  }\n]"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --stat origin/dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": " .../9726a4ed71ea7075-457643f44d19-0.json               | 18 ++++++++++++++++++\n .../9726a4ed71ea7075-68aa04401c48-0.json               | 18 ++++++++++++++++++\n .../9726a4ed71ea7075-68aa04401c48-1.json               | 18 ++++++++++++++++++\n .../9726a4ed71ea7075-d888a70eb437-0.json               | 18 ++++++++++++++++++\n 4 files changed, 72 insertions(+)\n"
+    },
+    {
+      "contractIndex": 3,
+      "command": "statement",
+      "exitCode": 0,
+      "output": "Per-record evidence (line, enclosing test, reproduction). All four records: policy D2, disposition synthetic-fixture, author builder-haiku-5.5-aac3a0a6. (1) line 101 credential-assignment d888a70eb437: inside test_raw_github_token_detected_high (def line 100), input to detectCredentialHarvesting, asserts a high github-token finding; counting-sequence fabricated token shape; no other consumer. (2) line 101 github-token 68aa04401c48 occurrence 0: same input line, same test. (3) line 207 github-token 68aa04401c48 occurrence 1: bare line in the textwrap block of test_findings_sorted_high_first (def line 201), scanned via _wrapPython and scanSkillContent; counting-sequence shape; no consumer outside the test module. (4) line 281 aws-access-key-id 457643f44d19: input to detectCredentialHarvesting inside test_aws_access_key_detected (def line 280); asserts an aws-access-key finding; fabricated key shape with an uppercase alphabet run. No source file, test, workflow, policy, decision or receipt was changed."
+    },
+    {
+      "contractIndex": 3,
+      "command": "python scripts/check_security_dispositions.py",
+      "exitCode": 0,
+      "output": "39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here\n"
+    },
+    {
+      "contractIndex": 3,
+      "command": "python -m pytest tests/steward/test_credential_dispositions.py -q",
+      "exitCode": 0,
+      "output": "........................................................................ [ 28%]\n........................................................................ [ 56%]\n........................................................................ [ 84%]\n.........................................                                [100%]\n257 passed in 43.60s\n"
+    },
+    {
+      "contractIndex": 4,
+      "command": "python -c \"import json,glob\nfor f in sorted(glob.glob('founder/steward/security-dispositions/9726a4ed71ea7075-*.json')):\n    d=json.load(open(f))\n    assert d['verifiedBy']=='' and d['verifiedAt']=='' and d['verificationReceipt']==''\nprint('verifier fields empty in all', len(glob.glob('founder/steward/security-dispositions/9726a4ed71ea7075-*.json')), 'records')\"",
+      "exitCode": 0,
+      "output": "verifier fields empty in all 4 records\n"
+    }
+  ]
+}
