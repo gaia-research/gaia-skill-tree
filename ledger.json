@@ -1,5 +1,5 @@
 {
- "generation": 3312,
+ "generation": 3313,
  "lane": {
   "entries": [
    {
@@ -9721,7 +9721,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2027-01-02T02:50:46.538314Z",
-   "expiresAt": "2027-01-02T03:29:40.433820Z",
+   "expiresAt": "2027-01-02T03:29:45.706069Z",
    "holder": "run-20270102T025046Z-183d0afa"
   }
  },
@@ -245237,6 +245237,54 @@
      "landings": [],
      "status": "ok"
     },
+    "class_b": {
+     "dispatchId": "dispatch-6f2bdef480ed1c208283",
+     "dispatched": "debt:credential_review:tests-test-curation-environment-py:cbc6bc7fe4dd2a42",
+     "dispatchedAll": [
+      {
+       "dispatchId": "dispatch-6f2bdef480ed1c208283",
+       "dispatched": "debt:credential_review:tests-test-curation-environment-py:cbc6bc7fe4dd2a42",
+       "stepId": "build:da33fb6072d6:1"
+      },
+      {
+       "dispatchId": "dispatch-6da428c8e0efe33aed21",
+       "dispatched": "debt:credential_review:tests-test-curation-error-contract-py:c17a31c3ad7376de",
+       "stepId": "build:00b3e3e8d355:1"
+      },
+      {
+       "dispatchId": "dispatch-ceca228f9f357b0640b5",
+       "dispatched": "debt:credential_review:tests-test-installability-py:28b541a2a1d2e650",
+       "stepId": "build:7929b306a134:1"
+      },
+      {
+       "dispatchId": "dispatch-4ca26fa4663334489060",
+       "dispatched": "debt:credential_review:tests-test-jev-py:7b037f7b572933c6",
+       "stepId": "build:b23656bb6deb:1"
+      },
+      {
+       "dispatchId": "dispatch-1954787aacf45390e6a9",
+       "dispatched": "debt:credential_review:tests-test-security-scanner-py:60d003302b55a3d5",
+       "stepId": "build:bdef4759db69:1"
+      },
+      {
+       "dispatchId": "dispatch-143862c0a74e6f715c85",
+       "dispatched": "debt:credential_review:tests-upstream-watcher-test-metadata-probe-py:d698ba7e9d79b4cd",
+       "stepId": "build:ff0a35b88f83:1"
+      },
+      {
+       "dispatchId": "dispatch-522e8ec3c4f885175433",
+       "dispatched": "debt:issue_suite_review:garrytan-gstack:8571c523aa2a0517",
+       "stepId": "build:f7e275833e00:1"
+      },
+      {
+       "dispatchId": "dispatch-3ee9ed6b9866ce537b12",
+       "dispatched": "debt:issue_suite_review:hikari9-auto-office:276227816ccd5dac",
+       "stepId": "build:eedb44c3b6da:2"
+      }
+     ],
+     "status": "awaiting-build",
+     "stepId": "build:da33fb6072d6:1"
+    },
     "observe": {
      "authorityCounts": {
       "A": 1,
@@ -245975,7 +246023,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2027-01-02T02:59:40.442022Z",
+ "updatedAt": "2027-01-02T02:59:45.706601Z",
  "work": {
   "debt:credential_review:agents-skills-firecrawl-skill-md:3753fc4facaa0d8f": {
    "adoptedBy": "run-20261223T040729Z-a7b62601",
