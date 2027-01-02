@@ -1,6 +1,6 @@
 # Issue Backlog Next Queue
 
-Updated: 2027-01-01 (G12 weekly documentation run)
+Updated: 2027-01-01 (G12 weekly documentation run); merged pull requests taken out on 2027-01-02
 
 This file replaces the 2026-08-04 queue that readied `dev/issue-backlog` for the #1395 merge. #1395 merged the same day, so every "close after #1395" and "final-review" step in that queue is done. The old text is in git history: `git show f4884fbe4:founder/ISSUE_BACKLOG_NEXT.md`.
 
@@ -8,7 +8,7 @@ This file replaces the 2026-08-04 queue that readied `dev/issue-backlog` for the
 
 - Open issues (pull requests excluded): **243** on 2027-01-01 (247 on 2026-12-25, 270 on 2026-12-18, 67 on 2026-08-04). Counted by paging `GET /issues?state=open` and dropping pull requests.
 - By label: `needs-triage` 83, `intake` 71 (of which `upstream:child` 66), `tech-debt` 33, `enhancement` 29, `CLI` 16, `evidence` 14, `RFC` 12, `frontend` 11, `documentation` 10, `infrastructure` 6.
-- Every issue and pull request number below was read from the API on 2027-01-01. A state that changes later is not tracked here.
+- Every issue and pull request number below was read from the API on 2027-01-01. A state that changes later is not tracked here, with one exception: #2710 and #2697 left the table below because #2775 and #2698 merged on 2027-01-02 (#2886) and closed them.
 
 ## 1. Open issues with an open pull request
 
@@ -22,8 +22,6 @@ This file replaces the 2026-08-04 queue that readied `dev/issue-backlog` for the
 | #2836 | #2872 | open |
 | #2854 | #2855 | open |
 | #2812 | #2819 | open, visible design change: founder review |
-| #2710 | #2775 | open; the 2026-12-30 review asks for a founder decision on its `CLAUDE.md` and `CONTEXT.md` lines |
-| #2697 | #2698 | open; the 2026-12-30 review found its registry snapshot two weeks old |
 | #2865 | #2858 | open (SEO reconciliation blocked by strict API projection drift) |
 
 ## 2. Resolved on `main`, issue still open

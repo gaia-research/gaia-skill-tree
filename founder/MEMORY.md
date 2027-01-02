@@ -28,7 +28,7 @@ Maintained by the Orchestrator agent. Newest entries first within each section.
 - **Counts in tests are floors, not equals.** Curation adds suites and root generics; a test that pins an exact number fails the next intake.
 
 ### Open questions for next orchestrator
-- `CLAUDE.md` § "Curation PR" does not list `docs/sitemap.xml` under "Commit these". Proposed line: "`docs/sitemap.xml` — regenerated when a new contributor profile appears; a stale copy fails `tests/test_seo.py` and `--check`." Left for its own founder-reviewed PR.
+- `CLAUDE.md` § "Curation PR" does not list `docs/sitemap.xml` under "Commit these". Proposed line: "`docs/sitemap.xml` — regenerated when a new contributor profile appears; a stale copy fails `tests/test_seo.py` and `--check`." Left for its own PR, reviewed under ADR-0002.
 - #2732 (`startup_failure` on `pull_request_target`) still stops auto-merge.
 
 ## State Snapshot (2026-12-27 UTC, Fast Ship Campaign)
@@ -64,7 +64,7 @@ Maintained by the Orchestrator agent. Newest entries first within each section.
 | Skills | no change; `dev-ingest-named` already carries the stamp lesson |
 
 ### Issues + PRs touched
-- Superseded: #2709. Waiting on the founder: #2732 (Actions setting), #2740, #2710/#2775.
+- Superseded: #2709. Waiting on the founder: #2732 (Actions setting), #2740, #2710/#2775 (merged 2027-01-02).
 
 ### Lessons / hazards preserved
 - A test wrapper that newly runs old suites turns latent staleness into red unit gates; regenerate with `gaia dev docs` after merging `main` into a long-lived `dev/*` branch.
