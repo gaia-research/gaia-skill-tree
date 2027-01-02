@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "steward-proof-transcript-v1",
+  "entries": [
+    {
+      "contractIndex": 1,
+      "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:tests-test-jev-py:7b037f7b572933c6 --write",
+      "exitCode": 0,
+      "output": "founder/steward/security-dispositions/29db1b7469907462-be6e8e2fecc9-0.json\nEXIT=0\n?? founder/steward/security-dispositions/29db1b7469907462-be6e8e2fecc9-0.json\n\n[exited with code 0]\n"
+    },
+    {
+      "contractIndex": 2,
+      "command": "git diff --stat origin/dev/steward-integration...HEAD",
+      "exitCode": 0,
+      "output": " .../29db1b7469907462-be6e8e2fecc9-0.json               | 18 ++++++++++++++++++\n 1 file changed, 18 insertions(+)\n"
+    },
+    {
+      "contractIndex": 3,
+      "command": "statement",
+      "exitCode": 0,
+      "output": "Finding reproduced from current head 3ad2f026921483d13aeef87d9d3d80238d6446da at line 547 of tests/test_jev.py, fingerprint be6e8e2fecc9, occurrence 0, contextSha256 244a5ddbcb485b6780e44cb133425d467991ad0759e0fcb0fcca3f4e4fa2e950. Disposition: synthetic-fixture under policy D2. Evidence: line 520 sets TYPESAFE_API_KEY to a fixed test placeholder via monkeypatch; line 547 asserts the header built by the client matches that placeholder; the mock transport (lines 521-526) performs no network call. The only reader in src/ is src/gaia_cli/jev.py line 651 (process environment). The value is not a live credential. Left unchanged: every other finding and the review list; no verifier fields were set."
+    },
+    {
+      "contractIndex": 4,
+      "command": "python3 -c \"print verifier fields of 29db1b7469907462-be6e8e2fecc9-0.json\" && python scripts/check_security_dispositions.py",
+      "exitCode": 0,
+      "output": "{'verifiedBy': '', 'verifiedAt': '', 'verificationReceipt': ''}\n\n39 matrix rows pass count, shape and reviewed-source-byte checks; identity and scanner authority are not authenticated here\n"
+    }
+  ]
+}

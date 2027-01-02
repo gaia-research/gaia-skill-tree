@@ -1,0 +1,24 @@
+diff --git a/founder/steward/security-dispositions/29db1b7469907462-be6e8e2fecc9-0.json b/founder/steward/security-dispositions/29db1b7469907462-be6e8e2fecc9-0.json
+new file mode 100644
+index 000000000..7433ff380
+--- /dev/null
++++ b/founder/steward/security-dispositions/29db1b7469907462-be6e8e2fecc9-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-test-jev-py:29db1b7469907462",
++  "path": "tests/test_jev.py",
++  "line": 547,
++  "pattern": "bearer-token",
++  "fingerprint": "be6e8e2fecc9",
++  "occurrence": 0,
++  "contextSha256": "244a5ddbcb485b6780e44cb133425d467991ad0759e0fcb0fcca3f4e4fa2e950",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "Synthetic test sentinel, not a live credential. tests/test_jev.py line 520 sets the environment variable TYPESAFE_API_KEY to a fixed placeholder string via monkeypatch.setenv, inside the test that exercises the live JevClient path with a mock transport. The flagged line 547 is an assertion that the Authorization header the client built equals the bearer form of that same placeholder. Callers: the only reader of TYPESAFE_API_KEY in src/ is src/gaia_cli/jev.py line 651, which reads it from the process environment at call time and never from a file; the test sets it only for its own duration and the mock transport (lines 521-526) captures headers without any network call. The value appears nowhere else in tests/ or src/. Verified from the current head 3ad2f026921483d13aeef87d9d3d80238d6446da: scripts/steward_credential_disposition.py draft reproduced this finding at line 547, fingerprint be6e8e2fecc9, occurrence 0, with contextSha256 244a5ddbcb485b6780e44cb133425d467991ad0759e0fcb0fcca3f4e4fa2e950, matching the debt observed 2027-01-02T02:54:54Z and the review list entry for tests/test_jev.py.",
++  "author": "builder-haiku-5.5",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
