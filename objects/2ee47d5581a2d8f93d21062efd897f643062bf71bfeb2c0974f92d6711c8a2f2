@@ -1,0 +1,72 @@
+diff --git a/founder/steward/security-dispositions/30a58d0ac04e28de-5d47666b7611-0.json b/founder/steward/security-dispositions/30a58d0ac04e28de-5d47666b7611-0.json
+new file mode 100644
+index 000000000..6749282c2
+--- /dev/null
++++ b/founder/steward/security-dispositions/30a58d0ac04e28de-5d47666b7611-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-test-curation-error-contract-py:30a58d0ac04e28de",
++  "path": "tests/test_curation_error_contract.py",
++  "line": 176,
++  "pattern": "credential-assignment",
++  "fingerprint": "5d47666b7611",
++  "occurrence": 0,
++  "contextSha256": "b90318b98d3871bb3eae9e9c431307fd3bd3e9b31a6bb8c82781caf9b0e782ab",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "Line 176 writes the same module-level SECRET sentinel into a temporary malformed authorization envelope to check that ratify does not echo the document. Line 174 comments it as a synthetic malformed-envelope sentinel, not an issuer credential (#2283 D2), and line 185 asserts SECRET is absent from stderr. The matched token is the line 44 fixture, not a live credential. Reproduce: sed -n '174,176p;185p' tests/test_curation_error_contract.py.",
++  "author": "builder-haiku-5.5-00b3e3e8d355",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/30a58d0ac04e28de-66450349f711-0.json b/founder/steward/security-dispositions/30a58d0ac04e28de-66450349f711-0.json
+new file mode 100644
+index 000000000..979d1fe21
+--- /dev/null
++++ b/founder/steward/security-dispositions/30a58d0ac04e28de-66450349f711-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-test-curation-error-contract-py:30a58d0ac04e28de",
++  "path": "tests/test_curation_error_contract.py",
++  "line": 44,
++  "pattern": "github-token",
++  "fingerprint": "66450349f711",
++  "occurrence": 0,
++  "contextSha256": "c6551e69556d45ed884b438253f9a4e6f93361a2b131b8577d1e4e1bc19a6c61",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "Line 44 of tests/test_curation_error_contract.py is the module-level constant SECRET, defined with a comment at line 43 stating it stands in for material a real protected verifier could surface. The value carries the literal EXAMPLE marker and a sequential digit run, so it is a synthetic sentinel, not an issuer credential. Every use of SECRET is an assert-not-in check inside this file (grep SECRET shows lines 77-261). Reproduce: sed -n '43,44p' tests/test_curation_error_contract.py and grep -n SECRET tests/test_curation_error_contract.py.",
++  "author": "builder-haiku-5.5-00b3e3e8d355",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}
+diff --git a/founder/steward/security-dispositions/30a58d0ac04e28de-6dd966b0f7c0-0.json b/founder/steward/security-dispositions/30a58d0ac04e28de-6dd966b0f7c0-0.json
+new file mode 100644
+index 000000000..95937cac4
+--- /dev/null
++++ b/founder/steward/security-dispositions/30a58d0ac04e28de-6dd966b0f7c0-0.json
+@@ -0,0 +1,18 @@
++{
++  "schemaVersion": "steward-credential-disposition-v3",
++  "debtId": "debt:credential_leak:tests-test-curation-error-contract-py:30a58d0ac04e28de",
++  "path": "tests/test_curation_error_contract.py",
++  "line": 44,
++  "pattern": "credential-assignment",
++  "fingerprint": "6dd966b0f7c0",
++  "occurrence": 0,
++  "contextSha256": "c6551e69556d45ed884b438253f9a4e6f93361a2b131b8577d1e4e1bc19a6c61",
++  "policy": "D2",
++  "disposition": "synthetic-fixture",
++  "evidence": "Line 44 of tests/test_curation_error_contract.py is the module-level constant SECRET, defined with a comment at line 43 stating it stands in for material a real protected verifier could surface. The value carries the literal EXAMPLE marker and a sequential digit run, so it is a synthetic sentinel, not an issuer credential. Every use of SECRET is an assert-not-in check inside this file (grep SECRET shows lines 77-261). Reproduce: sed -n '43,44p' tests/test_curation_error_contract.py and grep -n SECRET tests/test_curation_error_contract.py.",
++  "author": "builder-haiku-5.5-00b3e3e8d355",
++  "verifiedBy": "",
++  "verifiedAt": "",
++  "verificationReceipt": "",
++  "founderRuling": "steward-credential-reconciliation-2283"
++}

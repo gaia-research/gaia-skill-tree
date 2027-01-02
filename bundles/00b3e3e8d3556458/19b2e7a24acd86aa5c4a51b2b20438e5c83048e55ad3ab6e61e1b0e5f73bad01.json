@@ -1,0 +1,35 @@
+{
+  "bundleId": "19b2e7a24acd86aa5c4a51b2b20438e5c83048e55ad3ab6e61e1b0e5f73bad01",
+  "identity": {
+    "artifacts": {
+      "candidate-diff": {
+        "name": "candidate.diff",
+        "sha256": "2ee47d5581a2d8f93d21062efd897f643062bf71bfeb2c0974f92d6711c8a2f2",
+        "size": 4478
+      },
+      "proof-transcript": {
+        "name": "proof.json",
+        "sha256": "5a8c642705b6e29fe0c76ca4eb4506c72a5c82468e3496d5ba26c4c200606d2b",
+        "size": 3915
+      }
+    },
+    "debtId": "debt:credential_review:tests-test-curation-error-contract-py:c17a31c3ad7376de",
+    "dispatchId": "dispatch-6da428c8e0efe33aed21",
+    "dispatchReceiptId": "steward-20270102T025454Z-ec16200cfd2a8d43",
+    "kind": "build",
+    "noChange": false,
+    "parent": "b8c94bd3e6907fe11e16760c6985c13b8c16b2c44ead315e17f0bdd928777b6b",
+    "scanReceiptId": "steward-20270102T025454Z-8b45f52cd677c495",
+    "sourceCommit": "1a8b762439ccf2b525ce9c51bcd97df207188932",
+    "summary": "Draft three D2 synthetic-fixture dispositions for test error-contract sentinel (verifier fields empty)",
+    "writer": {
+      "effort": "medium",
+      "model": "haiku-5.5",
+      "role": "builder"
+    }
+  },
+  "meta": {
+    "createdAt": "2027-01-02T03:10:45Z"
+  },
+  "schemaVersion": "steward-evidence-bundle-v1"
+}

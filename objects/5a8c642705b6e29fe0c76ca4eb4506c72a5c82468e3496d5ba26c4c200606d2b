@@ -1,0 +1,41 @@
+{
+ "schemaVersion": "steward-proof-transcript-v1",
+ "entries": [
+  {
+   "contractIndex": 1,
+   "command": "python scripts/steward_credential_disposition.py draft \"debt:credential_review:tests-test-curation-error-contract-py:c17a31c3ad7376de\"",
+   "exitCode": 0,
+   "output": "[\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:tests-test-curation-error-contract-py:30a58d0ac04e28de\",\n    \"path\": \"tests/test_curation_error_contract.py\",\n    \"line\": 44,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"6dd966b0f7c0\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"c6551e69556d45ed884b438253f9a4e6f93361a2b131b8577d1e4e1bc19a6c61\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  },\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:tests-test-curation-error-contract-py:30a58d0ac04e28de\",\n    \"path\": \"tests/test_curation_error_contract.py\",\n    \"line\": 44,\n    \"pattern\": \"github-token\",\n    \"fingerprint\": \"66450349f711\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"c6551e69556d45ed884b438253f9a4e6f93361a2b131b8577d1e4e1bc19a6c61\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  },\n  {\n    \"schemaVersion\": \"steward-credential-disposition-v3\",\n    \"debtId\": \"debt:credential_leak:tests-test-curation-error-contract-py:30a58d0ac04e28de\",\n    \"path\": \"tests/test_curation_error_contract.py\",\n    \"line\": 176,\n    \"pattern\": \"credential-assignment\",\n    \"fingerprint\": \"5d47666b7611\",\n    \"occurrence\": 0,\n    \"contextSha256\": \"b90318b98d3871bb3eae9e9c431307fd3bd3e9b31a6bb8c82781caf9b0e782ab\",\n    \"policy\": \"\",\n    \"disposition\": \"\",\n    \"evidence\": \"\",\n    \"author\": \"\",\n    \"verifiedBy\": \"\",\n    \"verifiedAt\": \"\",\n    \"verificationReceipt\": \"\",\n    \"founderRuling\": \"steward-credential-reconciliation-2283\"\n  }\n]"
+  },
+  {
+   "contractIndex": 2,
+   "command": "! git diff --name-only origin/dev/steward-integration...HEAD | grep -v '^founder/steward/security-dispositions/'",
+   "exitCode": 0,
+   "output": ""
+  },
+  {
+   "contractIndex": 2,
+   "command": "git diff --name-only origin/dev/steward-integration...HEAD",
+   "exitCode": 0,
+   "output": "founder/steward/security-dispositions/30a58d0ac04e28de-5d47666b7611-0.json\nfounder/steward/security-dispositions/30a58d0ac04e28de-66450349f711-0.json\nfounder/steward/security-dispositions/30a58d0ac04e28de-6dd966b0f7c0-0.json"
+  },
+  {
+   "contractIndex": 3,
+   "command": "sed -n '43p;174p;185p' tests/test_curation_error_contract.py",
+   "exitCode": 0,
+   "output": "#: Stands in for material a real protected verifier could surface.\n    # Synthetic malformed-envelope sentinel, not an issuer credential (#2283 D2).\n    assert SECRET not in err"
+  },
+  {
+   "contractIndex": 3,
+   "command": "grep -n -o 'SECRET' tests/test_curation_error_contract.py | head -3",
+   "exitCode": 0,
+   "output": "44:SECRET\n77:SECRET\n79:SECRET"
+  },
+  {
+   "contractIndex": 4,
+   "command": "python3 -c \"import json,glob,sys; ps=glob.glob('founder/steward/security-dispositions/30a58d0ac04e28de-*.json'); ok=len(ps)==3 and all(json.load(open(p))[k]=='' for p in ps for k in ('verifiedBy','verifiedAt','verificationReceipt')); print('records', len(ps), 'verifier fields empty:', ok); sys.exit(0 if ok else 1)\"",
+   "exitCode": 0,
+   "output": "records 3 verifier fields empty: True"
+  }
+ ]
+}
