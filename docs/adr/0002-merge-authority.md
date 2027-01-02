@@ -125,7 +125,8 @@ looking. The independent review and the recorded way to undo are the controls th
 ## Older texts this amends
 
 Where one of these says that every merge to `main` needs the founder, or stops at the merge for that reason alone, this ADR governs. The files
-are not edited here; a separate pull request brings their words into line.
+were not edited with this ADR. Their words now match it, apart from `gaia-quick-curate` and `gaia-monthly-closeout`, which a test and a script still pin
+([enforced gates](#enforced-gates-that-still-differ)). The table quotes the old words.
 
 | Text | Words | Now |
 |---|---|---|
@@ -172,7 +173,7 @@ Changing words does not open these. Each stays exactly as it is until a separate
 ## Consequences
 
 - Reviewed, green, reversible work reaches `main` without waiting for the founder.
-- Agents read `CLAUDE.md` and their skills before they read an ADR. Until those texts change, some runs will still stop at the merge.
+- Agents read `CLAUDE.md` and their skills before they read an ADR. Where a text or a live routine prompt still has the old words, some runs will still stop at the merge.
 - Agents act under the founder's GitHub account, so GitHub cannot tell a founder merge from an agent's. That limit is the one
   [ratification § II](../../founder/ONESHOT_RATIFICATION_2026-12-20.md) already states. The record on the pull request is what shows who decided.
 - This ADR gives no authority to tag, publish, change repository settings, rewrite history or widen a gate.
@@ -187,6 +188,6 @@ Changing words does not open these. Each stays exactly as it is until a separate
 
 | Scope | How |
 |---|---|
-| This ruling | `git revert -m 1 <merge commit>` through a pull request. The older texts govern again. Nothing needs rebuilding |
+| This ruling | `git revert -m 1 <merge commit>` through a pull request. Revert the pull request that brought the older texts into line first, so that they govern again. Nothing needs rebuilding |
 | One merge made under it | `git revert -m 1 <merge commit>` through a pull request, then `gaia dev docs` if registry sources or generated files were involved. A published release is not undone this way: see the [release and rollback plan](../agents/release-and-rollback.md) |
 | One pull request | Add `founder-hold`, or turn it back into a draft |

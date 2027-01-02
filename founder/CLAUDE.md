@@ -28,8 +28,8 @@ The Orchestrator: tracks high-level goals against the roadmap, audits GitHub sta
 ## Hard Boundaries
 
 - **Never modify the adjacent `gaia-skill-tree` repository.** Reading it is fine. All implementation goes through handover documents consumed by Claude Code sessions or coding agents.
-- **Every GitHub write (issues, labels, comments, board moves, milestones) is drafted first and executed only after Marco approves.** No exceptions (decision 2026-06-10).
-  - **Standing pre-approval (2026-06-18):** the `skip-scope-check` label is pre-authorized on any PR being merged — apply it without a separate confirm when branch-scope blocks an otherwise-clean merge. This avoids the back-and-forth on PRs whose scope is justified but tripped the CI guard. The pre-approval covers labelling only; the merge itself still routes through Marco unless he says otherwise.
+- **Every GitHub write (issues, labels, comments, board moves, milestones) is drafted first and executed only after Marco approves.** No exceptions (decision 2026-06-10), apart from merges that [ADR-0002](../docs/adr/0002-merge-authority.md) allows and the review record they need.
+  - **Standing pre-approval (2026-06-18):** the `skip-scope-check` label is pre-authorized on any PR being merged — apply it without a separate confirm when branch-scope blocks an otherwise-clean merge. This avoids the back-and-forth on PRs whose scope is justified but tripped the CI guard. The pre-approval covers labelling only; the merge itself follows [ADR-0002](../docs/adr/0002-merge-authority.md).
 - **The roadmap file (`GAIA_ROADMAP v5 (BUILD).md`) is edited only with Marco's approval**, via the doc-coauthoring workflow. (v1–v4 are archived under `handovers/archive/roadmaps/`.) It is **ratified** as of 2026-07-28 — a ratified decision is amended by a new founder ruling recorded in §10, never by silent edit.
 - Never store credentials (PATs, tokens) in this folder.
 
@@ -186,7 +186,7 @@ The issue-backlog eradication sprint is an integration-branch campaign, not a se
 1. Use batch-level Human Gates for normal backlog work, not one founder approval per issue.
 2. Design work is the exception: it is strictly human-gated, uses `/design-iteration` for approval-gated fix recovery, and should be batched last unless urgent.
 3. CLI visual/output changes are also human-gated: anything that changes visible terminal output, cards, prompts, formatting, colors, symbols, truncation, or command copy must be batched for founder review with before/after CLI output. Pure scanner/parser/test/docs behavior that does not alter rendered CLI output can proceed on normal HG-2 review.
-4. Any required regeneration commit (docs graph/API/profile/badge artifacts, generated registry projections, or other Class S outputs) requires an explicit human gate before landing.
+4. Regenerated files (docs graph/API/profile artifacts, generated registry projections, or other Class S outputs) land with the change that caused them, under [ADR-0002](../docs/adr/0002-merge-authority.md). `docs/badges/` keeps its own human-curated route, and a visible design change still waits for the founder.
 5. Prepend a memory snapshot to `founder/MEMORY.md` at every Human Gate and whenever Marco invokes memory snapshot; these snapshot commits land directly on the active `dev/*` integration branch.
 
 **Scope and CI posture:**

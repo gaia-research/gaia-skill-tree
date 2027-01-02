@@ -160,8 +160,8 @@ python scripts/sync_agent_skill_mirror.py --check
   the same change that caused the drift.
 - Differences in batch size, cadence, or recoverability are parameters of one
   playbook. Different terminal proof or authority is a different playbook.
-- Final integration-to-`main` merges remain human decisions regardless of a
-  playbook's class or capability prose.
+- A playbook's class or capability prose never grants a merge to `main`. Who may merge
+  is [ADR-0002](../../docs/adr/0002-merge-authority.md).
 
 ## Test fixture naming and location convention (#1692)
 

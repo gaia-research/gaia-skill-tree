@@ -9,7 +9,7 @@ description: >
   says "close the review/meta branch", "land the ingest batch", "wrap up the
   intake PR", "/gaia-review-meta-close". Wraps the deterministic hygiene in
   scripts/review_meta_close.py and gates the judgment calls (calibration, Origin,
-  suite promotion, naming, merge) behind explicit human checkpoints.
+  suite promotion, naming) behind explicit human checkpoints; ADR-0002 decides the merge.
 version: "1.0.0"
 ---
 
@@ -42,7 +42,8 @@ if the nodes/evidence do not yet exist, do §1–§3 first.
 - **Human gates catch what the pipes missed.** Stop at each GATE below for an
   explicit decision. These are the four places prior phases most often ship a
   wrong star, a stripped suite, a capability-vs-upstream name mismatch, or an
-  accidental merge. A gate is a genuine stop — present the finding, wait.
+  accidental merge. A gate is a genuine stop — present the finding, wait. At the merge
+  gate, §10 says whether it waits.
 - **Prefix every `gaia dev` call** with `GAIA_OPERATOR_OVERRIDE=1 PYTHONPATH=src`
   and pass `--no-build` on every mutation; run exactly one build at the end.
 
@@ -218,8 +219,13 @@ Open (or edit) the PR with `--body-file` (real newlines):
 
 ### 10. GATE — merge
 
-Do **not** merge. Report the PR URL, CI status, and the calibration table. The
-final merge to `main` is a human decision (this skill never merges).
+Who merges is [ADR-0002](../../../docs/adr/0002-merge-authority.md). Most ingest landings are
+Class C as § 2 of the ADR defines it (for example new generics, mappings, suites, promotions,
+stars, Trust Magnitude, canonical evidence, Origin): do **not** merge those. Report the PR URL,
+CI status and the calibration table, and leave the merge to the founder. A landing that is
+neither Class C nor visible design, such as a dead-link fix, merges once § 5 of the ADR holds
+(CI on the exact head, an independent review recorded on the PR, a merge commit, a written
+way to undo it). If you are unsure which it is, it waits.
 
 ## What the script owns vs what you own
 

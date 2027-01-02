@@ -193,7 +193,7 @@ Every routine inherits the repository rules in `AGENTS.md`, `CLAUDE.md`, and the
 
 **Run when:** Dependencies or lockfiles change, advisories arrive, action versions age, external assets are added, automated version sync completes, or a release is proposed.
 
-**Operating boundaries:** Read-only by default. Never tag, publish, promote, merge to `main`, or auto-accept a major upgrade without the human gate. Evaluate transitive changes, licenses, origins, and built artifacts—not only source manifests. Keep core and optional package expectations distinct.
+**Operating boundaries:** Read-only by default. Never tag, publish or promote by hand, and never auto-accept a major upgrade or a major release without the human gate. Merges to `main` follow [ADR-0002](../docs/adr/0002-merge-authority.md). Evaluate transitive changes, licenses, origins, and built artifacts—not only source manifests. Keep core and optional package expectations distinct.
 
 **Proof:** Version/lockstep and dependency-origin findings, advisory/license disposition, reproducible package contents, clean install outside the repository, workflow status, and post-publication verification when a release is authorized.
 

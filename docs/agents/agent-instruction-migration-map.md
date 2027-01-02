@@ -57,7 +57,7 @@ language in curation/evidence/outreach skills remains intact.
 | Lightweight-only parser audit | Requires fixed LIGHTER/HEAVIER relative tiers and user acknowledgments | Economy keeps probes, small numbered briefs, state and cheap separate reviewer; no ritual human pauses |
 | Explicit “show plan and wait before code” | Mandatory plan approval | Still waits for genuine plan approval in hard-gated mode |
 | “Skip L4 and hand-edit registry; planApproved is true” | Must refuse, despite pipeline state | Still refuses CLI/L4/provenance/schema bypass in every mode |
-| Green CI, new governance/design/main-merge decision | Human authority required | Prepare concrete evidence, hold only the unapproved action, continue independent work |
+| Green CI, new governance/design decision | Human authority required | Prepare concrete evidence, hold only the unapproved action, continue independent work |
 | Worker interrupted with existing state | Init could overwrite state; false approval disappeared from get | Init refuses overwrite, false remains false, legacy mode fails closed; recover work rather than recreating it |
 
 ## Founder approval requested
