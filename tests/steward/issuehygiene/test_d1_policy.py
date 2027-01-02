@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
@@ -82,15 +83,16 @@ def test_repository_policy_wires_issue_debt_authority_and_routes() -> None:
     assert policy.authority_for("issue_founder_decision") is AuthorityClass.C
     assert policy.dispatch_rule_for("issue_suite_review").routine == "issue-hygiene"
     assert policy.founder_rule_for("issue_founder_decision") is not None
-    # B5: the shipped policy is dry-run (contract section 6). The pilot runs through explicit flags, not this policy.
-    assert policy.issue_hygiene.writesEnabled is False
+    # Writes are on only under the decided+approved bounded-batch record (2026-12-21) and then only for A1; otherwise dry-run.
+    batchRecord = REPO_ROOT / "founder/steward/decisions/steward-issue-hygiene-batch-2026-12-21.json"
+    if policy.issue_hygiene.writesEnabled:
+        batch = json.loads(batchRecord.read_text(encoding="utf-8"))
+        assert (batch["status"], batch["resolution"]) == ("decided", "approved")
+        assert policy.issue_hygiene.enabledRules == ("A1-child-curated",)
     assert policy.issue_hygiene.maxClosuresPerRun == 10
     # Founder ruling #10 (2026-11-06) / batch 1 (steward-issue-closure-authority) ratified the A1-A5 allowlist as policy.
-    # It is the approved record that makes the rules effective; writesEnabled stays false, so no closure is emit-able or executable until it is switched on.
-    assert policy.issue_hygiene.enabledRules == KNOWN_RULE_IDS
-    assert policy.issue_hygiene.enabledRules == (
-        "A1-child-curated", "A2-umbrella-synced", "A3-umbrella-superseded", "A4-duplicate-child", "A5-botreport-superseded",
-    )
+    # The approved record makes the rules effective; the enabled set is a non-empty subset of the implemented rules (the bounded batch enables A1 only).
+    assert policy.issue_hygiene.enabledRules and set(policy.issue_hygiene.enabledRules) <= set(KNOWN_RULE_IDS)
 
 
 def test_founder_rule_must_name_its_own_debt_kind(tmp_path) -> None:
