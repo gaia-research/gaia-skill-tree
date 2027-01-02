@@ -1,0 +1,71 @@
+{
+  "action": "verify",
+  "artifact": {
+    "attributionFailed": false,
+    "authorityStillValid": true,
+    "changeSet": {
+      "deletedGuardFiles": [],
+      "diffHash": "25161caaccb578011b05eee196e2c667790426895f6184635ec07810d2974f7b",
+      "fileCount": 1,
+      "files": [
+        {
+          "added": 18,
+          "createdFile": true,
+          "deletedFile": false,
+          "path": "founder/steward/security-dispositions/29db1b7469907462-be6e8e2fecc9-0.json",
+          "removed": 0
+        }
+      ],
+      "guardSignalAdded": 0,
+      "guardSignalRemoved": 0
+    },
+    "debtId": "debt:credential_review:tests-test-jev-py:7b037f7b572933c6",
+    "decidedBy": "pending-independent-judgment",
+    "dispatchId": "dispatch-4ca26fa4663334489060",
+    "findingConfirmed": true,
+    "globalNewDebt": [],
+    "guardsWeakened": false,
+    "newDebt": [],
+    "proof": {
+      "entries": [
+        {
+          "command": "python scripts/steward_credential_disposition.py draft debt:credential_review:tests-test-jev-py:7b037f7b572933c6 --write",
+          "contractIndex": 1,
+          "exitCode": 0
+        },
+        {
+          "command": "git diff --stat origin/dev/steward-integration...HEAD",
+          "contractIndex": 2,
+          "exitCode": 0
+        },
+        {
+          "command": "statement",
+          "contractIndex": 3,
+          "exitCode": 0
+        },
+        {
+          "command": "python3 -c \"print verifier fields of 29db1b7469907462-be6e8e2fecc9-0.json\" && python scripts/check_security_dispositions.py",
+          "contractIndex": 4,
+          "exitCode": 0
+        }
+      ],
+      "transcriptHash": "23cd1b0547f811f4c6a392209c7cfc0baeb1cf057b280ad0b9c8202f00e45de9"
+    },
+    "proofValid": true,
+    "reasons": [
+      "no disqualifying fact found mechanically; whether the patch resolves the finding and whether the proof is genuine require independent judgment"
+    ],
+    "schemaVersion": "steward-verification-verdict-v1",
+    "scopeValid": true,
+    "unrelatedNewDebt": [],
+    "verdict": "pending"
+  },
+  "models": [],
+  "repairs": [],
+  "result": {
+    "status": "verdict:pending"
+  },
+  "runId": "steward-20270102T031809Z-b20d3c6add07094e",
+  "scanReceiptId": "steward-20270102T031809Z-00f33d071630ece2",
+  "schemaVersion": "steward-routing-receipt-v1"
+}
