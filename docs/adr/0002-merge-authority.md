@@ -1,7 +1,7 @@
 # ADR-0002: Merge authority, only Class C and visible design wait for the founder
 
-- **Status:** Accepted (founder ruling, 2026-12-26). In force once the pull request that adds this file is on `main`. One point is
-  open and waits for the founder's answer: [the floor](#open-point-the-floor-and-guard-code).
+- **Status:** Accepted (founder ruling, 2026-12-26; the floor and guard code ruled 2027-01-02, see
+  [the floor and guard code](#the-floor-and-guard-code-ruled-2027-01-02)). In force once the pull request that adds this file is on `main`.
 - **Amends:** every text in [Older texts this amends](#older-texts-this-amends).
 - **Builds on:** [ADR-0001](0001-steward-one-shot.md) and
   [`founder/ONESHOT_RATIFICATION_2026-12-20.md`](../../founder/ONESHOT_RATIFICATION_2026-12-20.md) (RFC #2723). Their routes stay as they are.
@@ -37,16 +37,10 @@ producer's pull request, that means test files. So a reviewed change to a report
 
 A mixed pull request takes its strictest row. Split it when the rest should not wait.
 
-Until the [open point](#open-point-the-floor-and-guard-code) is answered, its holding rule limits every row: a pull request that touches the
-absolute floor waits, and guard code takes two independent reviewers.
+A pull request that touches the absolute floor, and is neither Class C nor visible design, is in the "everything else" row
+([ruled 2027-01-02](#the-floor-and-guard-code-ruled-2027-01-02)).
 
 This applies to pull requests whose branch is in this repository. It changes nothing for pull requests from forks.
-
-**A Class C decision already made.** This is a reading of the ruling, for the founder to strike if it is wrong. When the founder has already decided
-exactly this change (for example a topology or a calibration they approved), the merge that carries it out needs no second click, on two conditions:
-the pull request quotes their words and links to them, and the independent reviewer confirms that the diff does that and nothing more. It
-never stretches to a neighbouring change. It does not apply to visible design, where the founder looks at the pull request itself, and it
-does not lift the holding rule on the floor or an approval count in `GOVERNANCE.md` § 2.
 
 ### 2. What Class C is
 
@@ -78,8 +72,8 @@ green. Touching a frontend file is not by itself a design change.
 it is merged. Only a major release goes on to PyPI ([release and rollback plan](../agents/release-and-rollback.md)). Nobody tags, publishes or changes a channel by hand on the strength of
 this ADR. Two things are not automated today:
 
-- **Merging the release pull request.** No workflow does it, and it edits version files on the floor. Under the holding position below it still
-  waits for the founder, against the plain sense of "releases are also automated". That is the first thing the open point settles.
+- **Merging the release pull request.** No workflow does it. It edits version files on the floor, and under the 2027-01-02 ruling it merges
+  under section 5 like any other pull request that is neither Class C nor visible design.
 - **A major release** is a Class C decision (section 2). The workflow reads every commit since the last tag, not only the merge message, so a pull
   request waits when its merge message or any commit it brings in has a `!:` type, or a
   `BREAKING CHANGE:` or `BREAKING-CHANGE:` line. The plan linked above still says the bump comes from the merge message; the workflow wins.
@@ -105,31 +99,27 @@ One-shot runs and routine 19 keep their own routes, grants and limits. A change 
 a new pull request, until the reason is fixed. A Steward integration pull request that declares neither route follows section 1. The Steward
 itself still merges only by its two routes.
 
-## Open point: the floor and guard code
+## The floor and guard code (ruled 2027-01-02)
 
-The rules in force are wider than the ruling. [ADR-0001 § 1](0001-steward-one-shot.md#1-the-floor-has-two-layers) names an **absolute floor**
-that stays with the founder: merge authority, Steward policy, governance text and `docs/adr/**`, schemas, the trust engine, supply chain,
-publishing workflows and design assets. For the Steward profile, its [§ 3](0001-steward-one-shot.md#3-compensating-controls) asks for **two** independent reviewers on **guard code**, which includes all of
-`src/gaia_cli/` and `scripts/`. The founder's words name only Class C and design. Both readings below are possible, and this ADR does not choose.
+The rules in force before this ADR were wider than the 2026-12-26 ruling. [ADR-0001 § 1](0001-steward-one-shot.md#1-the-floor-has-two-layers)
+names an **absolute floor** that stayed with the founder: merge authority, Steward policy, governance text and `docs/adr/**`, schemas, the trust
+engine, supply chain, publishing workflows and design assets. For the Steward profile, its [§ 3](0001-steward-one-shot.md#3-compensating-controls)
+asks for **two** independent reviewers on **guard code**, which includes all of `src/gaia_cli/` and `scripts/`.
 
-The question for the founder: **do floor changes that are neither Class C nor visible design still wait for you, and does guard code
-outside Steward runs need one independent reviewer or two?** The release pull request is the first one the answer decides.
+The question put to the founder: do floor changes that are neither Class C nor visible design still wait for you, and does guard code outside
+Steward runs need one independent reviewer or two? The founder's saved choice on the 2026-12-27 weekly brief (card G1), sent on 2027-01-02:
 
-| | Reading A: the ruling replaces the floor | Reading B: the floor stands beside the ruling |
-|---|---|---|
-| What waits for the founder | Class C and visible design, nothing else | Class C, visible design, and any pull request that touches a floor path |
-| Policy, schema and Trust Magnitude rule changes | Still wait: they are Class C | Still wait |
-| A bug fix in the merge gate or in Steward's executors that changes no rule | Merges after section 5 | Waits |
-| A factual correction in `CLAUDE.md`, `GOVERNANCE.md` or an ADR | Merges after section 5 | Waits |
-| A dependency bump, or a fix in a publishing workflow | Merges after section 5 | Waits |
-| The release pull request, which edits version files on the floor | Can merge without the founder | Waits, although its other steps are automated |
-| Guard code | One independent review | Two independent reviews |
-| What it takes | New words in ADR-0001 § 1 and § 5, `CLAUDE.md` § One-shot execution and `GOVERNANCE.md` § 2. The gate's pinned list also changes if the unattended or one-shot route should follow | Only the wider two-reviewer rule, recorded here |
-| Main risk | An agent could change the code that decides what agents may merge, with no person looking. ADR-0001 rejected that for the Steward | Small corrections and releases keep waiting |
+> "Option B: Rule: non-C, non-design floor changes merge on one independent review"
 
-**Until the founder answers,** the stricter rule holds: a pull request that touches the absolute floor waits for the founder, and guard code takes two
-independent reviewers. ADR-0001 asks for two only in Steward runs. Using it for every guard-code pull request is new here, because the founder's click
-was the second look until now. This is a holding position, not an answer.
+So:
+
+- A floor change that is neither Class C nor visible design merges once section 5 holds, with **one** independent reviewer.
+- Guard code outside Steward and one-shot runs takes **one** independent reviewer.
+- Policy, schema and Trust Magnitude rule changes still wait, because they are Class C.
+- Steward runs and one-shot runs keep their own rules, including two reviewers for guard code inside a Steward run. The machine gates are unchanged.
+
+The known risk, accepted with this ruling: an agent can now change the code or text that decides what agents may merge without a person
+looking. The independent review and the recorded way to undo are the controls that remain.
 
 ## Older texts this amends
 
@@ -147,7 +137,8 @@ are not edited here; a separate pull request brings their words into line.
 | `docs/agents/upstream-watcher.md` | "Auto-merge to `main` (never — human review is invariant)" | The approval of an upstream change stays human; the merge that carries it out follows section 1 |
 | `founder/GIT.md` § 3.2 and § 3.3, `founder/CLAUDE.md` § Hard Boundaries | "Marco merges the consolidation PR"; "the merge itself still routes through Marco" | Section 1 |
 | `founder/CLOUD_ROUTINES.md` § Merge rule (standard variant) and its copy page | everything outside the machine policy goes under "Ready for your merge" | Section 1, for this repository |
-| `founder/ROUTINES.md` routine 14 | never "merge to `main`" without "the human gate" | Section 4 for releases. Dependency changes are on the floor (open point) |
+| `founder/ROUTINES.md` routine 14 | never "merge to `main`" without "the human gate" | Section 4 for releases. Dependency changes follow section 1 |
+| `docs/adr/0001-steward-one-shot.md` § 1, `CLAUDE.md` § One-shot execution, `GOVERNANCE.md` § 2 | the absolute floor stays with the founder | Outside a one-shot or Steward run, a floor change that is neither Class C nor visible design follows section 1 |
 | `founder/CLOUD_ROUTINES.md` short list and merge grant (bold variant) | "tags, releases, PyPI or npm publishes" wait for the founder; a merge needs only the required checks | Section 4; section 5. Both for this repository only |
 | `CLAUDE.md` § One-shot execution and `GOVERNANCE.md` § 2 | "releases" stay with the founder | Section 4 |
 | Skill `gaia-steward-full` | merging into `main` has "two ratified routes and no other" | True of the Steward itself. Another agent may merge its integration pull request under section 1 |
@@ -188,8 +179,8 @@ Changing words does not open these. Each stays exactly as it is until a separate
 ## Verification required before relying on it
 
 1. An independent review of this text against the sources it cites.
-2. The founder merges the pull request that adds it, or says to. It touches `docs/adr/**`, which is on the floor today, so it does not use the rule it writes down.
-3. The founder's answer to the open point, recorded here with its date before anyone acts on Reading A.
+2. The founder merges the pull request that adds it, or says to. It touches `docs/adr/**`, which was on the floor when it was written, so it does not use the rule it writes down.
+3. The founder's answer on the floor and guard code, recorded above with its date.
 
 ## Rollback
 

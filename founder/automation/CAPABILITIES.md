@@ -1,5 +1,7 @@
 # Cloud fleet handoff · 16 December 2026
 
+> **Dated snapshot.** Everything below is what the author's session recorded on 2026-12-16 and has not been re-read since. No other file in this repository records the founder confirmations it mentions. Where its merge wording differs from [ADR-0002](../../docs/adr/0002-merge-authority.md), the ADR governs.
+
 [Directory](../teach/automation-fleet.html) · [Registry](registry.yaml) · [Operations](OPERATIONS.md)
 
 **19 active schedules on one hosted scheduler. No scheduled completion yet verified.** G14 is a maintenance subset; the other 18 carry the standard prompts with stricter execution limits. No V3 or V4 claim. The monthly estimates and next times are a dated snapshot, not telemetry. This handoff covers #2697; it grants no new authority.
